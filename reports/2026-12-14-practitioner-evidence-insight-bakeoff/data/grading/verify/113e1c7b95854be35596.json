@@ -1,0 +1,22 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "18fcdae4449e1837",
+ "resolved_url": "https://github.com/lbildzinkas/rag-findings**",
+ "url": "https://github.com/lbildzinkas/rag-findings**",
+ "verdicts": {
+  "An oracle per-question router reached 0.5552–0.5575 in rag-findings, leaving about +0.13 headroom over section-aware chunking.": null,
+  "At 1024 tokens with bge-small, section-aware chunking was best in 0.9997 of bootstrap resamples in the rag-findings study.": null,
+  "In rag-findings v2, Late-128 chunking scored 0.0686 below section-aware, the largest gap among the contenders listed.": null,
+  "In rag-findings, at 1024 tokens section-aware chunking packed chunks from past rank 30 for 58% of QASPER questions and 85% of NQ questions, though the reranker only orders the top 30.": null,
+  "In rag-findings, at 4096 and 8192 tokens an 8-chunk cap favored large fixed windows over section-aware chunking.": null,
+  "In rag-findings, indexing chunks with document and section titles raised recall from 0.4269 to 0.4497 (+0.0228), with QASPER +0.0168 and NQ +0.0361.": null,
+  "In rag-findings, section-aware chunking was best at 1024 and 2048 tokens on both datasets and both embedders.": null,
+  "In rag-findings, small-to-big chunking beat section-aware chunking at 512 tokens and below.": null,
+  "In the GitHub rag-findings study, section-aware chunking was the best single chunking, with retrieval recall of 0.4256 (bge-small) and 0.4262 (nomic) at a 1024-token budget.": null,
+  "Small-to-big chunking trailed section-aware chunking by -0.0174 in the rag-findings study.": null,
+  "The rag-findings study pooled QASPER (2,197 questions over 684 NLP papers) and 1,000 Natural Questions items into 3,197 questions.": null,
+  "With a depth-50 rerank, the titles margin in rag-findings narrowed to +0.0209.": null,
+  "With a local Qwen3-8B reader on 1,000 questions, section-aware answers scored 0.1822 versus 0.1193 with no retrieval.": null
+ },
+ "version": "insight-verify-v4"
+}

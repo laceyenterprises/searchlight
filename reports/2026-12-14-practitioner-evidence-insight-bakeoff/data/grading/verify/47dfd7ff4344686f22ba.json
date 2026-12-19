@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: block_page",
+ "digest": "384f900b56ed62da",
+ "resolved_url": "https://serprelay.eu/articles/ai-content-workflow-case-study.php",
+ "url": "https://serprelay.eu/articles/ai-content-workflow-case-study.php",
+ "verdicts": {
+  "SERP Relay final checks include ±15% of target length, Flesch score of at least 60, and at least three internal links.": null,
+  "SERP Relay regenerates a brief if it fails two or more strategist checks.": null,
+  "SERP Relay's brief prompt specifies 15–20 mandatory concepts, 4–6 H2s, 3–5 internal-link targets, and 3–4 FAQ questions.": null
+ },
+ "version": "insight-verify-v4"
+}

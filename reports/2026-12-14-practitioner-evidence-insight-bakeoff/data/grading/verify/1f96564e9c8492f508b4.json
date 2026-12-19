@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "929355ec2ed388d9",
+ "resolved_url": "https://arxiv.org/html/2607.01904v4",
+ "url": "https://arxiv.org/html/2607.01904v4",
+ "verdicts": {
+  "A study of a mid-sized software firm used staggered difference-in-differences on 802 developers and 196,212 PRs, with 113 never-adopters used only for the calendar trend.": 1,
+  "At that firm, PR throughput rose about 12% when a developer started using AI, reaching about 1.5× under strict calendar-month controls, and review load per reviewer roughly doubled.": 1
+ },
+ "version": "insight-verify-v4"
+}

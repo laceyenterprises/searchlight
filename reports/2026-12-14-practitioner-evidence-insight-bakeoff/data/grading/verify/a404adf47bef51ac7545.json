@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4adc4a2399f7024f",
+ "resolved_url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval/",
+ "url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval/",
+ "verdicts": {
+  "For GPT-3.5-Turbo in Li et al., long context (32.07) beat RAG (30.33) by under two points.": 1,
+  "In Li et al. (EMNLP 2024 industry track), averaged across nine datasets with the Contriever retriever, Gemini-1.5-Pro scored 49.70 with long context versus 37.33 with RAG.": 1,
+  "In the same study, GPT-4O scored 48.67 with long context versus 32.60 with RAG.": 1,
+  "On the QMSum summarization dataset, long context scored higher than RAG for all three models, by under two ROUGE points.": 1,
+  "RAG and long context produced identical predictions for 63% of queries in Li et al., motivating the Self-Route approach that routes each query to RAG or long context.": 1,
+  "Self-Route sent 76.78% of Gemini-1.5-Pro queries and 57.36% of GPT-4O queries to RAG, using 38.39% and 61.40% of the tokens long context needed, while keeping performance comparable to long context.": 1
+ },
+ "version": "insight-verify-v4"
+}

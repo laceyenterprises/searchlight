@@ -1,0 +1,29 @@
+{
+ "capture": "captured",
+ "digest": "a89606a8b2acea01",
+ "resolved_url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+ "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+ "verdicts": {
+  "Burnam (Savanta) suggests monitoring the agent itself as a governance signal: repeated failed retrievals, low-confidence answers, user corrections or consistently poor results can reveal knowledge base gaps.": 1,
+  "Burnam says re-testing should occur after any content migration or restructuring, not just on a fixed calendar.": 0,
+  "Burnam suggests monitoring the agent itself as a governance signal: repeated failed retrievals, low-confidence answers, user corrections or consistently poor results can reveal knowledge base gaps that warrant refresh.": 1,
+  "EY's metadata schema adds a confidence level field and an authoritative source flag on top of its minimum fields (topic, business domain, content owner, SME approver, last review date, version, source system).": 1,
+  "EY's minimum field set includes a source system field, identifying where each entry originates, alongside owner, SME approver, review date and version.": 1,
+  "IBM tags entries with Current, Deprecated or Superseded status plus a Supersedes/Superseded By link to the replacing document, so agents can tell which source is current and authoritative.": 1,
+  "Nair (IBM) uses the same event triggers as Sengupta but with a tighter quarterly backstop.": 1,
+  "Nair says policy changes, product releases or declining retrieval accuracy should automatically trigger a content review.": 1,
+  "Nair uses the same event triggers as Sengupta but with a tighter quarterly backstop, and says policy changes, product releases or declining retrieval accuracy should automatically trigger a content review.": 1,
+  "Nair's approach to detecting drift is rerunning the same 50 to 100 benchmark questions on a regular schedule; declining accuracy without code changes indicates content has drifted.": 1,
+  "Nair's ongoing metric is to rerun the same 50 to 100 benchmark questions regularly; a decline in accuracy with no code changes indicates content drift.": 1,
+  "Re-testing is recommended after any content migration or restructuring, not just on a fixed calendar.": 1,
+  "Savanta also uses a separate lifecycle status field tracking whether a document is Draft, Approved, Needs Review, Deprecated or Excluded.": 1,
+  "Savanta's schema includes a five-tier authority scale ranging from Source of Truth down to Unverified, to signal how authoritative an entry is.": 1,
+  "Sengupta (EY) says policy changes, product releases, regulatory updates, repeated user feedback and consistent conflicting agent responses all warrant a content review.": 1,
+  "Sengupta recommends an annual review as a backstop for lower-risk content, with more frequent review for policy, regulatory or product information.": 1,
+  "Sengupta recommends an annual review backstop for lower-risk content, with more frequent review for policy, regulatory or product information.": 1,
+  "Sengupta says policy changes, product releases, regulatory updates, repeated user feedback and consistent conflicting agent responses all warrant a content review.": 1,
+  "The Reworked article presents a 7-step playbook for auditing, tagging and testing enterprise knowledge so that AI agents work effectively, which frames content-quality work as something to do before deploying an agent on a knowledge base.": 0,
+  "The three organizations independently converged on a common minimum: an owner, a review date and a current-vs.-outdated marker.": 1
+ },
+ "version": "insight-verify-v4"
+}

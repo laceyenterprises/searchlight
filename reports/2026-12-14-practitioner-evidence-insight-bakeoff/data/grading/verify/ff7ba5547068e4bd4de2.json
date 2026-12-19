@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6e367e7ad3f6834e",
+ "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+ "url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+ "verdicts": {
+  "DZone tutorials average over 4,000 pageviews in the first month, particularly for enterprise-focused content.": 1,
+  "Dev.to tagged tutorials typically get 1,500–5,000 views, making it a syndication channel for developer engagement.": 1,
+  "Developers discover content mainly through community feeds, aggregators, and forums rather than by browsing individual blogs.": 1,
+  "Hacker News posts that gain traction can drive significant traffic, but visibility is short-lived because posts typically drop off the front page within hours.": 1,
+  "Medium has over 100 million monthly readers, but its algorithm favors keeping readers on-platform, so click-through to the original blog may be lower.": 1,
+  "The daily.dev article says a company blog alone reaches only about 10% of the potential developer audience, so syndication across other platforms is recommended.": 1
+ },
+ "version": "insight-verify-v4"
+}

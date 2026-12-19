@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "75c37b63d44a6b68",
+ "resolved_url": "https://arxiv.org/html/2603.23533v2",
+ "url": "https://arxiv.org/html/2603.23533v2",
+ "verdicts": {
+  "In the MDKeyChunker evaluation, structure-only chunking with dense retrieval (Config B) achieved Recall@5 of 0.867 and MRR of 0.742, lower than fixed-size 512-character chunking (Config A) at Recall@5 0.933 and MRR 0.858.": 1,
+  "MDKeyChunker's evaluation reports that structural chunking with BM25 retrieval achieves Recall@5 = 1.000 and MRR = 0.911.": 1,
+  "Structural chunking with dense retrieval gave lower Recall@3 (0.767) than fixed-size chunking (0.900), so the accuracy effect depends on the retriever used.": 1,
+  "Structural integrity validation found zero code-block or table splits across all parsed chunks.": 1,
+  "Structure-aware chunking reduced the chunk count from 717 (fixed-size 512 char) to 269 chunks on the evaluation corpus.": 1,
+  "Structure-only chunking with BM25 retrieval (Config D) achieved Recall@5 = 1.000 and MRR = 0.911, the best results among the four configurations, exceeding fixed-size chunking (R@5 0.933, MRR 0.858).": 1
+ },
+ "version": "insight-verify-v4"
+}

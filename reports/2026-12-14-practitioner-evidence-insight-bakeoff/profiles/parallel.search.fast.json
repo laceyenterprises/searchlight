@@ -1,0 +1,61 @@
+{
+ "arm": "parallel",
+ "docs": [
+  {
+   "read_on": "2026-11-11",
+   "supports": "objective <=5000 chars, 1-5 keyword queries of 3-6 words, pitfalls",
+   "url": "https://docs.parallel.ai/search/best-practices.md"
+  }
+ ],
+ "endpoint": "POST https://api.parallel.ai/v1/search",
+ "est_cost_usd_per_question": 0.004,
+ "freshness_overlay": {
+  "advanced_settings.source_policy": {
+   "after_date": "{{AFTER_DATE}}"
+  }
+ },
+ "headers": {
+  "x-api-key": "<PARALLEL_API_KEY>"
+ },
+ "operation": "search",
+ "pace_seconds": 0.2,
+ "params": {
+  "advanced_settings": {
+   "max_results": 10
+  },
+  "client_model": "{{EXTRACTOR_MODEL}}",
+  "max_chars_total": 50000,
+  "mode": "fast",
+  "objective": "{{OBJECTIVE}}",
+  "search_queries": "{{KEYWORD_QUERIES}}",
+  "session_id": "{{SESSION_ID}}"
+ },
+ "post_steps": [
+  {
+   "endpoint": "POST https://api.parallel.ai/v1/extract",
+   "op": "fetch",
+   "params": {
+    "advanced_settings": {
+     "full_content": true
+    },
+    "client_model": "{{EXTRACTOR_MODEL}}",
+    "objective": "{{OBJECTIVE}}",
+    "search_queries": "{{KEYWORD_QUERIES}}",
+    "session_id": "{{SESSION_ID}}",
+    "urls": "{{TOP_K_URLS}}"
+   },
+   "top_k": 3,
+   "why": "Search/Extract best practices: reuse one session_id across Search and Extract for a task; full_content when the whole page is needed."
+  }
+ ],
+ "query_transform": "objective+subqueries",
+ "query_transform_notes": "Fast with the same excerpt and fetch limits should preserve most verified coverage at lower cost and latency.",
+ "unverified_fields": {
+  "client_model": {
+   "note": "Docs give examples (claude-opus-4-7, gpt-5.4, gemini-3.1-pro); whether newer ids are recognised is not stated.",
+   "unverified": true
+  }
+ },
+ "variant": "fast",
+ "variant_of": "parallel.search"
+}

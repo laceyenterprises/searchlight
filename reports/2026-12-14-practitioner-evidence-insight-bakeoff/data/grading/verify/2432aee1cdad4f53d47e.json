@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "9c2fd78cc9d1429b",
+ "resolved_url": "https://arxiv.org/html/2612.10600",
+ "url": "https://arxiv.org/html/2612.10600",
+ "verdicts": {
+  "Chen reports that structurally valid copy still sounded far too AI, which led to explicit style rules, manually edited examples, and exact-copy review.": 1,
+  "Chen's AI news digest pipeline specifies digest copy as a headline plus a 250–300-character body, at most two items per topic, and only verified or qualified news first reported in the weekly window.": 1,
+  "Chen's arXiv news-digest pipeline assigns each event a verification state of verified, qualified, unresolved, contradicted, or ineligible, and admits only verified or qualified news first reported in the weekly window.": 0,
+  "Chen's pipeline limits public copy to a headline plus a 250–300-character body and selects at most two items per each of five topics.": 1,
+  "Chen's pipeline uses verification states verified, qualified, unresolved, contradicted, or ineligible, with a second pass auditing the exact proposed copy.": 1,
+  "In Chen's pipeline, design authority and publication responsibility stayed human.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "b77fc14611577f0d",
+ "resolved_url": "https://openai.com/safety-alignment/prod-evals/",
+ "url": "https://openai.com/safety-alignment/prod-evals/",
+ "verdicts": {
+  "GPT-5 conversation prefixes exposed a GPT-5.1 failure before deployment where the model used the browser as a calculator while implying it had searched.": 1,
+  "OpenAI found verbalized eval awareness on these evals was close to live traffic, where GPT-5 and GPT-5.1 suspected evaluation 10% and 4% of the time.": 1,
+  "OpenAI sampled ChatGPT conversations from consenting users, removed identifiers, replaced identifying details with synthetic substitutes, removed the final assistant response and regenerated it from the prefix.": 1,
+  "OpenAI used broad LLM monitors to find novel behaviors, targeted monitors to estimate incidence, and a smaller suite retaining contexts that repeatedly elicited a known behavior.": 1
+ },
+ "version": "insight-verify-v4"
+}

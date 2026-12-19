@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b4147f5999e7d4c6",
+ "resolved_url": "https://www.maximem.ai/blog/what-is-rag",
+ "url": "https://www.maximem.ai/blog/what-is-rag",
+ "verdicts": {
+  "Anthropic's documentation states that accuracy and recall degrade as token count grows in a long prompt, a phenomenon it calls context rot, which is a reason to retrieve relevant passages rather than paste a whole corpus into the prompt.": 1,
+  "IBM's explainer states that RAG cannot make a model error-proof.": 1,
+  "In Maximem's study of 50,000 documents and 5,000 queries, vector search won the five-dataset average on MRR@10, but keyword search won the average of the other four datasets (0.5931 vs 0.5614) once the natural-language-to-code dataset was removed.": 1,
+  "Maximem's study measured MRR@10, which captures where the right document ranks rather than whether the final answer was correct, so it does not directly measure answer accuracy.": 1,
+  "RAG reduces hallucination by giving the model relevant source text, but does not eliminate it: a model can still misread retrieved passages or answer confidently when retrieval returned nothing useful.": 1,
+  "The Lost in the Middle study found models use information at the start or end of a long input better than information buried in the middle.": 1
+ },
+ "version": "insight-verify-v4"
+}

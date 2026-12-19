@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "1c6706c5b4f5ac37",
+ "resolved_url": "https://dl.acm.org/doi/10.1145/3793302.3793589",
+ "url": "https://dl.acm.org/doi/10.1145/3793302.3793589",
+ "verdicts": {
+  "An MSR 2026 matched-control staggered DiD found large velocity gains (+36.3% commits, +76.6% lines added) only in repos where agents were the first observable AI tool.": null
+ },
+ "version": "insight-verify-v4"
+}

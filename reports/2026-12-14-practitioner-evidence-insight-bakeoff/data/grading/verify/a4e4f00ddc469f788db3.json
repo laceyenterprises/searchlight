@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "aa21ebaea75641e8",
+ "resolved_url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+ "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+ "verdicts": {
+  "A 2025 clinical study that changed only the chunking strategy found that chunks following the content's own structure gave far more accurate answers than fixed-token chunks.": 1,
+  "A 2025 clinical study that changed only the chunking strategy found that chunks following the content's own structure gave far more accurate answers than fixed-token chunks; the question set was small and medical, so the gain size should be treated with care.": 1,
+  "A 2025 clinical study that changed only the chunking strategy found that structure-following chunks gave far more accurate answers than fixed-token chunks.": 1,
+  "Chunking determines what the model can see and therefore caps retrieval quality before search runs.": 1,
+  "Covalience found structural splitting more consistent than embedding-based topic detection, which was dropped for producing unpredictable, tiny fragments for some document types.": 1,
+  "Covalience's pipeline splits documents on structure (headings, sections, speaker turns), re-splits oversized units, and never splits mid-sentence.": 1,
+  "Fixed-size chunking is a common source of retrieval problems because it can split related ideas across boundaries.": 1,
+  "The article does not report a measured effect specifically for splitting knowledge-base articles by section heading; it only advises preserving structure such as a section with its heading during context assembly.": 0,
+  "The article's chunking evidence comes from a small medical question set, so the size of the structure-aware chunking gain should be treated cautiously and no specific percentage for heading-based splitting is given.": 1,
+  "The clinical chunking study used a small, medical question set, so the size of the structure-aware chunking gain should be treated with care.": 1,
+  "The clinical study's question set was small and medical, so the size of the gain from structure-based chunking should be treated with care.": 1,
+  "The source gives no quantified measurement specific to splitting knowledge-base articles by section heading; the only measured evidence cited is the small clinical study.": 1
+ },
+ "version": "insight-verify-v4"
+}

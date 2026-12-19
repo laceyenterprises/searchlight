@@ -1,0 +1,438 @@
+{
+ "arm_id": "perplexity.search",
+ "cell_sha": "8186f941d2fb07f7",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "This preregistered survey experiment (N = 599, German-speaking Switzerland) examines (i) perceptions of article quality",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 1,
+   "text": "A preregistered survey experiment (N = 599, German-speaking Switzerland) compared perceived quality of human-written, AI-assisted, and fully AI-generated news excerpts and intentions to engage after AI disclosure.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "when readers learn AI contributed to a text, their trust in the human author declines even if the quality of the text is unchanged",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Several studies report that when readers learn AI contributed to a text, their trust in the human author declines, even when the text's quality is unchanged.",
+   "url": "https://dl.acm.org/doi/10.1145/3742413.3789076",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "media that disclose to the public the use of GenAI, which garnered 11.3% (*p* < 0.001) more credibility and 11.3% (*p* < 0.001) more selectivity",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In a Chilean pre-registered choice-based conjoint experiment, news organizations that disclosed their GenAI use to the public received 11.3% more perceived credibility than media that did not disclose.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2649018",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "we report the results of a conjoint experiment (*N* = 683) on the effects of task-specific AI disclosures on the perceived trustworthiness of news.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A conjoint experiment with 683 participants tested the effects of task-specific AI disclosures on the perceived trustworthiness of news.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "In a 2×2 between-subjects experiment (≈ 180 U.S. participants) plus a baseline control (45), articles were adapted from real news and transformed with LLMs.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In a 2×2 between-subjects experiment of about 180 U.S. participants plus a 45-person baseline control, researchers tested how sentiment, framing, and disclosure of LLM involvement in LLM-transformed news affect readers' emotions, perceptions, and credibility judgments.",
+   "url": "https://dl.acm.org/doi/10.1145/3772318.3791527",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "AI-attributed versions received lower overall credibility and media-trust ratings, higher production–process trust",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In a 2×2 laboratory eye-tracking experiment (N = 412, university-community sample), AI-attributed article versions received lower overall credibility and media-trust ratings than closely matched human-attributed versions.",
+   "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "An experiment (*N* = 393) manipulating AI use disclosure levels (no disclosure, simple disclosure, detailed disclosure, third-party disclosure)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "An experiment with 393 participants manipulated AI-use disclosure level in AI-assisted fact-checking (no disclosure, simple, detailed, third-party disclosure) to measure audience trust and misbelief correction.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/08838151.2026.2656696",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "participants perceived AI assisted news as more trustworthy and more worthy of being subscribed to after exposure to an AI disclosure policy relative to a no-disclosure control.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In a study of AI disclosure policies, participants perceived AI-assisted news as more trustworthy after exposure to an AI disclosure policy than a no-disclosure control group did.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/15205436.2026.2679456",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we report the results of a conjoint experiment (N = 683) on the effects of task-specific AI disclosures on the perceived trustworthiness of news",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A conjoint experiment with 683 participants tested the effects of task-specific AI disclosures on the perceived trustworthiness of news.",
+   "url": "https://sciety.org/articles/activity/10.31219/osf.io/tmzq4_v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We found no significant differences in perceived expertise, readability, or credibility across conditions, with equivalence tests confirming that readers evaluated the articles as comparable in qualit",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 1,
+   "text": "The study found no significant differences in perceived expertise, readability, or credibility across human-written, AI-assisted, and AI-generated articles, with equivalence tests confirming comparable quality.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "This “transparency penalty” challenges the conventional assumption that openness builds trust [50].",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The decline in reader trust following AI disclosure has been termed a \"transparency penalty\", which challenges the assumption that openness builds trust.",
+   "url": "https://dl.acm.org/doi/10.1145/3742413.3789076",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "11.3% (*p* < 0.001) more credibility and 11.3% (*p* < 0.001) more selectivity compared to media that do not disclose (H5)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the same Chilean conjoint experiment, news organizations that disclosed GenAI use to the public were selected 11.3% more often than non-disclosing media (p < 0.001).",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2649018",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "indicating that an AI performed a particular task had a significant negative effect on perceived trustworthiness ratings (reducing trustworthiness ratings between 0.23 and 0.62 on a 7-point Likert sca",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Every task-specific AI disclosure tested in the conjoint experiment reduced perceived trustworthiness ratings by between 0.23 and 0.62 points on a 7-point Likert scale.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Disclosure of LLM involvement modestly improved trustworthiness without undermining fairness or credibility.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The study found that disclosing LLM involvement modestly improved the trustworthiness of the news article without undermining fairness or credibility.",
+   "url": "https://dl.acm.org/doi/10.1145/3772318.3791527",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "higher production–process trust, and longer fixations and more re-fixations on factual-claim regions",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "AI-attributed versions received higher production-process trust ratings than human-attributed versions in the Zheng (2026) study.",
+   "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "disclosing AI use does not reduce message, author, or source credibility.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study found that disclosing AI use did not reduce message, author, or source credibility.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/08838151.2026.2656696",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "participants perceived AI assisted news as more trustworthy and more worthy of being subscribed to after exposure to an AI disclosure policy relative to a no-disclosure control.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the same study, participants exposed to an AI disclosure policy judged AI-assisted news as more worthy of being subscribed to than a no-disclosure control group did.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/15205436.2026.2679456",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While the magnitude of effects varies, we consistently find negative effects across all task-specific AI disclosures.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The conjoint experiment consistently found negative effects on perceived news trustworthiness across all task-specific AI disclosures, though the magnitude of the effects varied.",
+   "url": "https://sciety.org/articles/activity/10.31219/osf.io/tmzq4_v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "participants in both AI conditions reported higher willingness to continue reading the presented articles (a moderate-to-large effect, *d* = 0.53–0.61)",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 1,
+   "text": "After disclosure of AI involvement, participants in the AI-assisted and AI-generated conditions reported higher willingness to continue reading their assigned articles than the control group, a moderate-to-large effect (d = 0.53–0.61).",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Research on AI disclosure highlights its paradoxical effect on interpersonal trust.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Research on AI disclosure describes its effect on interpersonal trust as paradoxical.",
+   "url": "https://dl.acm.org/doi/10.1145/3742413.3789076",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Human oversight and disclosure emerge as the strongest positive predictors of both credibility and selection.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Chilean study found that human oversight and disclosure were the strongest positive predictors of both perceived credibility and outlet selection.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2649018",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Overall, we find that all task-specific AI disclosures have significant negative effects on the perceived trustworthiness of news.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The study found significant negative effects on perceived news trustworthiness for all task-specific AI disclosures.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "participants’ evaluations of credibility, bias, and argument balance were highly stable and did not meaningfully change after disclosure",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Participants' evaluations of credibility, bias, and argument balance were highly stable and did not meaningfully change after LLM disclosure.",
+   "url": "https://dl.acm.org/doi/10.1145/3772318.3791527",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "longer fixations and more re-fixations on factual-claim regions",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Readers of AI-attributed articles showed longer fixations and more re-fixations on factual-claim regions, indicating greater visual scrutiny of factual claims.",
+   "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Detailed disclosure that clarifies procedures and human oversight enhances author and source credibility through increased perceived transparency.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Detailed disclosure that explains procedures and human oversight increased author and source credibility, via greater perceived transparency.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/08838151.2026.2656696",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Study results show the critical role played by AI ethics policies for improving receptivity toward AI assisted news.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The study's results indicate that AI ethics policies play a critical role in improving receptivity toward AI-assisted news.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/15205436.2026.2679456",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "these effects are not universal, but depend on individual-level characteristics that co-determine AI disclosure effects",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Moderation and cluster analyses in the study suggest the negative effects of AI disclosure on news trustworthiness are not universal but depend on individual-level characteristics.",
+   "url": "https://sciety.org/articles/activity/10.31219/osf.io/tmzq4_v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "but future willingness to read AI-generated news did not differ across conditions.",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 1,
+   "text": "Disclosure did not change future willingness to read AI-generated news across conditions.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "We conducted a pre-registered choice-based conjoint experiment in Chile (*N* = 2145), a context marked by declining trust in news and increasing AI adoption.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Chilean study was a pre-registered choice-based conjoint experiment with 2,145 participants, conducted in a context of declining trust in news and increasing AI adoption.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2649018",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the effects of different AI disclosure attributes were often not significantly different from each other, which suggests a general skepticism towards AI use in journalism.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The effects of different AI disclosure attributes often did not differ significantly from each other, which the authors interpret as general skepticism towards AI use in journalism.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "disclosure had little effect on perceived credibility or argument balance, suggesting that audiences continue to rely on traditional markers of journalistic quality",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Disclosure of LLM involvement had little effect on perceived credibility or argument balance, which the authors interpret as audiences relying on traditional markers of journalistic quality such as clarity, evidentiary support, and rhetorical fairness.",
+   "url": "https://dl.acm.org/doi/10.1145/3772318.3791527",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Readers also spent more time on the AI disclosure zone and returned to it more often",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Readers spent more time on the AI disclosure zone and returned to it more often, as measured by gaze behavior.",
+   "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "third-party revelation of undisclosed AI use substantially undermines credibility and weakens misbelief correction.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "When a third party revealed undisclosed AI use, credibility dropped substantially and misbelief correction was weaker.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/08838151.2026.2656696",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "suggesting short-term curiosity rather than lasting acceptance.",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 1,
+   "text": "The authors interpret the post-disclosure increase as short-term curiosity rather than lasting acceptance.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The design varied seven domains of GenAI use—including supporting tasks, content creation, personalization, human oversight, and transparency",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The experiment varied seven domains of GenAI use, including supporting tasks, content creation, personalization, human oversight, and transparency, to estimate causal effects on credibility and outlet selection.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2649018",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "moderation and cluster analyses suggest that these effects are not universal, but depend on individual-level characteristics that co-determine AI disclosure effects.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Moderation and cluster analyses showed that AI disclosure effects on trust are not universal but depend on individual-level characteristics.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "supplementary-link clicking did not decline",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Supplementary-link clicking did not decline for AI-attributed articles.",
+   "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "disclosure timing and detail, rather than AI use per se, are central to maintaining trust in journalistic fact-checking.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The researchers conclude that the timing and detail of disclosure, rather than AI use itself, are central to maintaining trust in journalistic fact-checking.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/08838151.2026.2656696",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "even though broader aspects such as source credibility or media trust were not directly measured here.",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 1,
+   "text": "The study measured message (content) credibility only; source credibility and media trust were not directly measured, so it cannot show effects of disclosure on broader trust.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The results provide strong support for hypotheses concerning human oversight and transparency of GenAI use in news, while offering more limited evidence for expectations about task-specific uses of Ge",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The study found strong support for hypotheses on human oversight and transparency of GenAI use, but only limited evidence for expectations about task-specific GenAI uses.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2649018",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "While the magnitude of effects varies, we consistently find negative effects across all task-specific AI disclosures.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The magnitude of the negative effects of AI disclosures varied across tasks, but the direction was consistently negative.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Topic salience amplified the credibility and media-trust deficits.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Topic salience amplified the credibility and media-trust deficits for AI-attributed news.",
+   "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "our design captures self-reported intentions rather than actual behavior, and only at a single point in time",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 1,
+   "text": "The study relied on self-reported intentions at a single point in time, so it cannot speak to longer-term effects on reading habits or trust.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Results show that users differentiate sharply across GenAI functions.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Users in the Chilean study differentiated sharply across different GenAI functions in news.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2649018",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "across high- and low-salience topics while recording gaze behavior with a Tobii Pro eye-tracker",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The study used a Tobii Pro eye-tracker to record gaze behavior, comparing AI- and human-attributed article versions across high- and low-salience topics.",
+   "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Disclosure about AI authorship can reduce trust and ad acceptance even when content evaluations are equivalent^20^",
+   "quote_found": true,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 1,
+   "text": "Prior literature cited in the paper reports that disclosure of AI authorship can reduce trust and ad acceptance even when content evaluations are equivalent, while transparency and labeling can build trust where digital literacy and local relevance are high.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "support disclosure that specifies what the system did, what humans verified, and who retained editorial responsibility",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The authors' findings support disclosure that specifies what the AI system did, what humans verified, and who retained editorial responsibility.",
+   "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q05"
+}

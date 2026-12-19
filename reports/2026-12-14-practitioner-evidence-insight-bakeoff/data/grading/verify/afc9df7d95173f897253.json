@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "16657057f9138a2f",
+ "resolved_url": "https://www.ce-strategy.com/the-brief/humain-peer-review/",
+ "url": "https://www.ce-strategy.com/the-brief/humain-peer-review/",
+ "verdicts": {
+  "In NEJM AI's Fast Track process, a human editor writes a complete review independent of AI input before using two LLMs (GPT-5 with Thinking and Gemini 2.5 Pro) to generate a structured review.": 1,
+  "In NEJM AI's Fast Track, a human editor must write a complete review independently before using AI input.": 1,
+  "NEJM AI extends invitations to participate in its AI-assisted peer review only for articles that multiple editors initially judged to have a high likelihood of eventual acceptance.": 1,
+  "NEJM AI found AI review effective at checking whether articles followed NEJM AI reporting guidelines and whether analyses aligned with the Statistical Analysis Plan.": 1,
+  "NEJM AI found the AI review effective at checking adherence to NEJM AI reporting guidelines and alignment of analyses with the Statistical Analysis Plan.": 1,
+  "NEJM AI introduced a six-step structured process for human–AI interaction in statistical review after unstructured LLM use produced off-topic critiques, to keep the LLM an assistant rather than a reviewer.": 1,
+  "NEJM AI introduced a six-step structured process for statistical review to keep the LLM an assistant rather than a reviewer, after unstructured use produced off-topic critiques.": 1,
+  "NEJM AI's AI review generates a structured review with a summary, major comments, minor comments, and an overall assessment, using two LLMs (GPT-5 with Thinking and Gemini 2.5 Pro).": 1,
+  "NEJM AI's AI-generated structured review contains a summary, major comments, minor comments, and an overall assessment.": 1,
+  "NEJM AI's Fast Track Human + AI review only invites articles that multiple editors initially judged to have a high likelihood of eventual acceptance.": 1,
+  "NEJM AI's Fast Track Human + AI review pilot restricts invitations to articles that multiple editors initially judged highly likely to be eventually accepted.": 1,
+  "NEJM AI's Fast Track process offers an initial decision within seven days.": 1
+ },
+ "version": "insight-verify-v4"
+}

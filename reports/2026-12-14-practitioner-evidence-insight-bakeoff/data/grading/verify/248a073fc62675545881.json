@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "8f77284c13797908",
+ "resolved_url": "https://makeyouragent.ai/blog/keep-product-agent-answers-fresh-when-help-docs-change",
+ "url": "https://makeyouragent.ai/blog/keep-product-agent-answers-fresh-when-help-docs-change",
+ "verdicts": {
+  "A weekly full scan is recommended to catch deletions and coverage drift that event-based triggers miss.": 1,
+  "A weekly full scan is used to catch deletions and coverage drift that event-based triggers miss.": 1,
+  "For docs-as-code, git merges are documented as a trigger for detecting changed content that needs refreshing.": 1,
+  "Git merges in docs-as-code workflows are a documented change-detection trigger for refreshing agent knowledge bases.": 1,
+  "Hash comparison is recommended as a change-detection trigger when timestamps are unreliable.": 1,
+  "Hash comparison of content is used as a change-detection trigger when timestamps are unreliable.": 1,
+  "Help-center publish webhooks (e.g., Zendesk, Intercom, Confluence) are a documented trigger for detecting changes and refreshing agent knowledge-base content.": 1,
+  "In the described lifecycle, webhooks, git merges, and release events enqueue affected sources for refresh, while scheduled scans catch silent drift.": 1,
+  "Product release events are used as a trigger that flags related help articles for review.": 1,
+  "Product release events can trigger refresh by flagging related articles for review.": 1,
+  "Refresh urgency is tied to document class: near-zero lag for compliance and live pricing, about 24 hours for policies and procedures, and longer windows for evergreen reference material.": 1,
+  "The guide lists help-center publish webhooks (e.g., Zendesk, Intercom, Confluence) as a change-detection trigger for refreshing agent knowledge-base content.": 1
+ },
+ "version": "insight-verify-v4"
+}

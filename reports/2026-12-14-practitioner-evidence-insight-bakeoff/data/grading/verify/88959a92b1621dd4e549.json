@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "88da77f7f661b35d",
+ "resolved_url": "https://ai-cards.org/ai-disclosure-for-social-science-research/",
+ "url": "https://ai-cards.org/ai-disclosure-for-social-science-research/",
+ "verdicts": {
+  "COPE warns that AI tools raise confidentiality, authorship, and accountability problems in scholarly publishing.": 1,
+  "Elsevier's policy distinguishes between generative AI used in writing (separate declaration) and AI used in research design or methods (described in the Methods section).": 1,
+  "ICMJE says authors should disclose AI-assisted technologies used in submitted work and describe how they were used, and that AI tools cannot be authors because humans must take responsibility.": 1,
+  "Nature journals say LLM use for text assistance should be documented in the methods or acknowledgements, and that AI tools cannot be authors.": 1,
+  "Sage does not require disclosure of assistive AI that improves language or structure, but requires disclosure of generative AI that produces text, references, images, translations, or other content.": 1,
+  "The source does not report any measurement of reader trust; it instead describes what disclosure should contain, saying readers need to know what the tool touched, what was input, and how output was checked.": 1
+ },
+ "version": "insight-verify-v4"
+}

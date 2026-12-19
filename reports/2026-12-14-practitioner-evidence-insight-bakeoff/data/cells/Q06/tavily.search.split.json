@@ -1,0 +1,405 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:05:37.030897Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1978,
+   "chars_kept": 1996,
+   "clip": false,
+   "page_chars_delivered": 1928,
+   "page_chars_kept": 1923,
+   "page_clip": true,
+   "page_sha256_kept": "817c7582e3c1b257023ee258a9f6517c6a683880757af3e4bc635dd064474cde",
+   "post_step": "fetched",
+   "published": "2026-02-08",
+   "sha256": null,
+   "sha256_kept": "dc0f81680c49cfbf04f7dda5b5189a8cf2303ac514dcf89e4a895b7e5136085c",
+   "title": "How to Start a Developer Blog That Gets Read (2026)",
+   "url": "https://rockstardeveloperuniversity.com/start-developer-blog"
+  },
+  {
+   "chars_delivered": 1660,
+   "chars_kept": 1679,
+   "clip": false,
+   "page_chars_delivered": 1629,
+   "page_chars_kept": 1626,
+   "page_clip": true,
+   "page_sha256_kept": "a15f015e6d7228670996cd96300b82798d1b749069c16f39d8583129c2be9c13",
+   "post_step": "fetched",
+   "published": "2026-07-14",
+   "sha256": null,
+   "sha256_kept": "11cfbf13316abc76594675326bec9cea8450135bf84186834016c63400fd058e",
+   "title": "What the Engineering Blog Says That the Founder Won't — RJP",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal"
+  },
+  {
+   "chars_delivered": 1769,
+   "chars_kept": 1789,
+   "clip": false,
+   "page_chars_delivered": 2025,
+   "page_chars_kept": 2008,
+   "page_clip": true,
+   "page_sha256_kept": "4691a62c00a7210d629e21396d7e91af659b0687ebf1e670a21f69d9191a04c2",
+   "post_step": "fetched",
+   "published": "2026-11-21",
+   "sha256": null,
+   "sha256_kept": "14acdcef7647a79bd2aeec2b38df51935937549833879d066c7ead7642a143be",
+   "title": "A publishing cadence that compounds instead of burning out - DEV Community",
+   "url": "https://dev.to/batscoutdotcom/a-publishing-cadence-that-compounds-instead-of-burning-out-15n6"
+  },
+  {
+   "chars_delivered": 2387,
+   "chars_kept": 2406,
+   "clip": false,
+   "page_chars_delivered": 2132,
+   "page_chars_kept": 2126,
+   "page_clip": true,
+   "page_sha256_kept": "81f701fbbec3efbaf2bdd134cf0055645b05b561a0d3a223708df00befeffde4",
+   "post_step": "fetched",
+   "published": "2026-04-06",
+   "sha256": null,
+   "sha256_kept": "92b998c3bc0d624b8a7a8e7cc7f7e578bc7b50285b45275dc84cae445a1fae8c",
+   "title": "Blogging Statistics 2026: Evidence and Planning Limits",
+   "url": "https://www.digitalapplied.com/blog/blogging-statistics-2026-data-points"
+  },
+  {
+   "chars_delivered": 1906,
+   "chars_kept": 1924,
+   "clip": false,
+   "page_chars_delivered": 1953,
+   "page_chars_kept": 1946,
+   "page_clip": true,
+   "page_sha256_kept": "62d274f65e0f5b09e47b228808b1c42a224fa3a71c3c2c7d2c9adc598b2ac300",
+   "post_step": "fetched",
+   "published": "2026-08-26",
+   "sha256": null,
+   "sha256_kept": "001c522dca9bed8837093f6c44891c8ef0e74a4c4010f07ab4d82b1d47d9c687",
+   "title": "What Is Posting Cadence and Why It Matters for LinkedIn | RedactAI's blog",
+   "url": "https://redactai.io/blog/what-is-posting-cadence"
+  },
+  {
+   "chars_delivered": 2288,
+   "chars_kept": 2304,
+   "clip": false,
+   "page_chars_delivered": 2111,
+   "page_chars_kept": 2086,
+   "page_clip": true,
+   "page_sha256_kept": "dc7e5e9c20aa7c275bfbedb487242ebec7651a251cf9ba819982797a077d25d2",
+   "post_step": "fetched",
+   "published": "2026-08-07",
+   "sha256": null,
+   "sha256_kept": "be7a69fc2c2d13340606d87d6e8b0864acc89d5c7989199d9e778127515619d1",
+   "title": "Channel and cadence for retention results",
+   "url": "https://www.subsets.com/blog/channel-and-cadence-for-retention-results"
+  },
+  {
+   "chars_delivered": 2047,
+   "chars_kept": 2068,
+   "clip": false,
+   "page_chars_delivered": 1857,
+   "page_chars_kept": 1853,
+   "page_clip": true,
+   "page_sha256_kept": "dc5b1493c690771bddda5d2d3cbafbe32b0da30663dcf1c352ddd79fff6dff80",
+   "post_step": "fetched",
+   "published": "2026-01-20",
+   "sha256": null,
+   "sha256_kept": "636a884e007a56cc2159ec240834a8a804b0c8e154d1ac17a0eae66e9cf5ce16",
+   "title": "How often to publish SEO blog content for ecommerce",
+   "url": "https://contentgecko.io/blog/seo-publishing-frequency"
+  },
+  {
+   "chars_delivered": 2017,
+   "chars_kept": 2030,
+   "clip": false,
+   "page_chars_delivered": 1971,
+   "page_chars_kept": 1962,
+   "page_clip": true,
+   "page_sha256_kept": "bad7b8712310c932b18374342978389801fb62953d219c4a4a1b2b66424fc060",
+   "post_step": "fetched",
+   "published": "2026-10-06",
+   "sha256": null,
+   "sha256_kept": "524e9326fcdf41e55a30cdf41fb63b22c3e2c603a82267f013f4b21cc455decc",
+   "title": "New Research: How Much Does Posting Frequency Actually Affect Social Media Reach?",
+   "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach"
+  },
+  {
+   "chars_delivered": 1951,
+   "chars_kept": 1968,
+   "clip": false,
+   "page_chars_delivered": 2112,
+   "page_chars_kept": 2106,
+   "page_clip": true,
+   "page_sha256_kept": "cd39cfb5646f356725cb02f3dfd6b627aa40d49e06d2d20fd9378b30a2beb599",
+   "post_step": "fetched",
+   "published": "2026-08-28",
+   "sha256": null,
+   "sha256_kept": "349eaa2a62d68ea4097ffb5d4f50617734a0baa1aecadab9b29702e76849bf87",
+   "title": "Telegram Engagement Rate: Formula, Benchmarks, and Tracking | Statiko",
+   "url": "https://statiko.io/blog/telegram-engagement-rate"
+  },
+  {
+   "chars_delivered": 2492,
+   "chars_kept": 2497,
+   "clip": false,
+   "page_chars_delivered": 2285,
+   "page_chars_kept": 2269,
+   "page_clip": true,
+   "page_sha256_kept": "3309c41136c9c3f9123f4bb22a11906680c266bd0c1015c344906e137b22689a",
+   "post_step": "fetched",
+   "published": "2025-05-22",
+   "sha256": null,
+   "sha256_kept": "2b43edc981ff425b8bd040df8e158ca87e5bf3483d15a29380cc9c7cbacc69b3",
+   "title": "How Often Should You (or Your Company) Blog? [New Data]",
+   "url": "https://blog.hubspot.com/marketing/blogging-frequency-benchmarks"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 13795.0,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q06",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What traffic or readership changes did an engineering blog report after increasing its publishing frequency?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q06-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "87c1a9ef99354afa856c8b51ac40dcea",
+ "response": {
+  "chars": 63552,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What traffic or readership changes did an engineering blog report after increasing its publishing frequency?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What traffic or readership changes did an engineering blog report after increasing its publishing frequency?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q06-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://rockstardeveloperuniversity.com/start-developer-blog",
+     "https://www.digitalapplied.com/blog/blogging-statistics-2026-data-points",
+     "https://contentgecko.io/blog/seo-publishing-frequency",
+     "https://blog.hubspot.com/marketing/blogging-frequency-benchmarks",
+     "https://magazinemanager.com/resources/guides/a-complete-guide-to-content-publishing-frequency",
+     "https://seosherpa.com/blogging-statistics",
+     "https://postdigitalist.xyz/how-many-blog-posts-generate-organic-traffic",
+     "https://contentmarketinginstitute.com/content-marketing-strategy/how-to-decide-the-ideal-publishing-frequency-for-social-media-blogs-emails-and-more",
+     "https://www.blazehive.io/statistics/blogging-statistics",
+     "https://www.articlesfactory.com/articles/marketing/blogging-developing-a-readership.html"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What did an engineering blog report about readership after reducing posts or moving to a slower cadence?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What did an engineering blog report about readership after reducing posts or moving to a slower cadence?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q06-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://ryanjpeterson.com/insights/engineering-blog-signal",
+     "https://redactai.io/blog/what-is-posting-cadence",
+     "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+     "https://www.misar.blog/@misar-blog/articles/how-to-start-tech-blog-that-gets-read-2026",
+     "https://www.therankmasters.com/insights/strategy/saas-blog-roi-timeline",
+     "https://blog.choto.co/click-decay-curves",
+     "https://narrareach-blog.ghost.io/content-distribution-service",
+     "https://content-directory.com/blog-content-performance-report-template",
+     "https://theblue.social/articles/posting-too-often-vs-too-little-engagement-impact",
+     "https://www.researchgate.net/publication/382070313_The_Influence_of_Posting_Frequency_Content_Quality_and_Interaction_with_Customers_on_Social_Media_on_Customer_Loyalty_in_a_Start-up_Business"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How did engineering blog teams measure readership, subscribers, or engagement before and after a cadence change?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How did engineering blog teams measure readership, subscribers, or engagement before and after a cadence change?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q06-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://dev.to/batscoutdotcom/a-publishing-cadence-that-compounds-instead-of-burning-out-15n6",
+     "https://www.subsets.com/blog/channel-and-cadence-for-retention-results",
+     "https://statiko.io/blog/telegram-engagement-rate",
+     "https://lite14.net/blog/2026/03/04/marketers-debate-optimal-email-frequency-and-engagement-models",
+     "https://www.audienceengagementforjournalism.com/audience-engagement/measuring-success",
+     "https://www.guideflow.com/blog/how-to-measure-solutions-engineering-impact",
+     "https://www.tryletterhead.com/blog/how-long-does-it-take-to-build-an-engaged-newsletter-audience",
+     "https://www.subsets.com/blog/ai-decisioning-for-subscriber-retention",
+     "https://www.volanea.com/blog/how-often-email-saas-users",
+     "https://narrareach-blog.ghost.io/content-distribution-service"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T07:05:23.235851Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "99bd195e91dfc3d4",
+ "resolved_url": "https://arxiv.org/html/2601.22025v1",
+ "url": "https://arxiv.org/html/2601.22025v1#S12",
+ "verdicts": {
+  "In a 15-case local experiment, switching from task-specific to generic prompts reduced the share passing all RAG checks from 93.3% to 80.0% for Llama 3 8B and to 86.7% for Qwen 2.5 7B.": 1
+ },
+ "version": "insight-verify-v4"
+}

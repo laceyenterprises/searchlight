@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "70342122c19a33bb",
+ "resolved_url": "https://aclanthology.org/2026.groundlm-1.54.pdf",
+ "url": "https://aclanthology.org/2026.groundlm-1.54.pdf",
+ "verdicts": {
+  "After inspection, a dev-backed rule for explicit replacement language removed the sole false green in a non-headline post-hoc audit, while unverifiable F1 remained 0.000.": 1,
+  "ContextTrace is a deterministic, local-first SDK and CLI for evidence-chain forensics that separates claim support, citation state, source condition, abstention need, root cause, repair, and regression prevention.": 1,
+  "Fine-grained labels were weaker than binary detection: failure-label macro-F1 was 0.457, root accuracy 0.583, and unverifiable F1 0.000, all missing targets.": 1,
+  "On a fresh 84-case public-document evaluation, ContextTrace caught 76 of 77 failure-bearing cases and preserved all seven clean cases, matching the binary confusion counts of a frozen GPT-4.1-mini judge without additional model calls.": 1,
+  "On the fresh evaluation, sensitivity was 0.987 and specificity 1.000, but the specificity interval is wide because only seven clean cases exist; dangerous false-green rate was 0.012.": 1,
+  "The authors evaluated with a controlled conformance suite (Groundedness-Truth-Gap), while frozen RAGTruth and stress tests served as failure-safety controls.": 1
+ },
+ "version": "insight-verify-v4"
+}

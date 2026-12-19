@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:28:05.270495Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 7444,
+   "chars_kept": 5593,
+   "clip": true,
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "ac8992fa085627524d4e2df3c941b5628cb31fa8e72064f63591d8a2805f43e6",
+   "title": "Thought Leadership Isn't Just What You Say. It's What People Do With It. | Edelman",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it"
+  },
+  {
+   "chars_delivered": 6254,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-27",
+   "sha256": null,
+   "sha256_kept": "0815334d8e074d1ea4441208bad1ff82ca7f434ce4cf688f2ba9faf03a140aaa",
+   "title": "What Thought Leadership Actually Is | lowob",
+   "url": "https://lowob.com/research/what-thought-leadership-actually-is/"
+  },
+  {
+   "chars_delivered": 9317,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-14",
+   "sha256": null,
+   "sha256_kept": "2290cd9f1a9623c812cff82a45a93386673df17b2acdc9c723ed2f904fc1d4d3",
+   "title": "82% of B2B buyers value thought leadership more as AI spreads, Edelman finds",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/"
+  },
+  {
+   "chars_delivered": 3889,
+   "chars_kept": 3160,
+   "clip": true,
+   "published": "2026-02-23",
+   "sha256": null,
+   "sha256_kept": "df777fad74b11e27518db565db408ba1c087d12ceaab2283896552f0ae0f0d34",
+   "title": "If you want B2B buyers to trust your content, here’s what the data actually says. | Becky Lawlor",
+   "url": "https://www.linkedin.com/posts/beckylawlor_if-you-want-b2b-buyers-to-trust-your-content-activity-7431726284600385536-pdvY"
+  },
+  {
+   "chars_delivered": 6254,
+   "chars_kept": 5841,
+   "clip": true,
+   "published": "2025-09-16",
+   "sha256": null,
+   "sha256_kept": "fdf1e1b25883af32fe3635e0f4ab865f5d021a5051753f1b43dba647fa708d5f",
+   "title": "The Evidence Gap: Original Research From UserEvidence",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/"
+  },
+  {
+   "chars_delivered": 6416,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-21",
+   "sha256": null,
+   "sha256_kept": "fe2e1d0a89e3533b0241ba33da1636f5548a1f6f9eb082d26bf45b5071967380",
+   "title": "What B2B CMOs need to know about winning the shortlist",
+   "url": "https://emmettandchurchman.com/the-trust-advantage-2026-what-cmos-need-to-know-about-winning-the-shortlist/"
+  },
+  {
+   "chars_delivered": 9487,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-10",
+   "sha256": null,
+   "sha256_kept": "4c855b3b5ccf76f54b933cf7d8bf3a22ca6cb05b4fd54f9306a01e2ded388a4f",
+   "title": "Industrial Marketing Account Based Marketing Best Practices",
+   "url": "https://rhblake.com/what-b2b-manufacturing-buyers-want-from-your-thought-leadership/"
+  },
+  {
+   "chars_delivered": 6248,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-29",
+   "sha256": null,
+   "sha256_kept": "053961de48fc5b91634f6d247ae572327297c68bff4baa1cf25580e79c018304",
+   "title": "Edelman-LinkedIn 2026: 84% of Buyers Summarize With AI | lowob",
+   "url": "https://lowob.com/news/edelman-linkedin-thought-leadership-2026/"
+  },
+  {
+   "chars_delivered": 6247,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-07-31",
+   "sha256": null,
+   "sha256_kept": "dcc86f189f155ff0dd6b33bd60d5862de2e8be8be991fda300d42af727683101",
+   "title": "From Impressions to Impact: Crafting Thought Leadership to Drive Sales and Revenue | Edelman",
+   "url": "https://www.edelman.com/uk/insights/impressions-impact-crafting-thought-leadership-drive-sales-and-revenue"
+  },
+  {
+   "chars_delivered": 6866,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-10-20",
+   "sha256": null,
+   "sha256_kept": "dbbbece4cb4e12e07dd5c383686716e0eb1d52698a36249ea6ef1a9309ca405a",
+   "title": "From Prompt to Purchase: How B2B decision-makers buy in the LLM era  - Omniscient Digital",
+   "url": "https://beomniscient.com/blog/from-prompt-to-purchase/"
+  }
+ ],
+ "latency_ms": 1457.5,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q13",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "Which kinds of evidence do B2B buyers say make thought leadership credible, according to buyer surveys?",
+   "startPublishedDate": "2024-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "aaf59ce5f9904f58a45bd196db31cba8",
+ "response": {
+  "chars": 75108,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:28:03.812984Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

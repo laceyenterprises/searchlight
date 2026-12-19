@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "d6af8b17fc31d08b",
+ "resolved_url": "https://arxiv.org/abs/2601.09620",
+ "url": "https://arxiv.org/abs/2601.09620",
+ "verdicts": {
+  "A 3×2×2 mixed factorial study with 40 participants examined how three levels of AI disclosure (none, one-line, detailed), two news types (politics, lifestyle) and two levels of AI involvement (low, high) affect news readers' trust.": 1,
+  "About two-thirds of participants in the Prajod et al. study preferred detailed disclosures, and most who preferred one-line disclosures wanted detail-on-demand.": 1,
+  "About two-thirds of participants preferred detailed AI disclosures, and most who preferred one-line disclosures wanted detail-on-demand formats.": 1,
+  "In the Prajod et al. study, questionnaire trust scores and subscription rates fell only for detailed AI disclosures, not for one-line disclosures.": 1,
+  "In the Prajod et al. study, source-checking increased for both one-line and detailed disclosures, more strongly for detailed ones.": 1,
+  "In the Prajod et al. study, source-checking was driven mainly by topic interest and then trust, while subscription decisions were driven mainly by trust.": 1,
+  "Interviews suggested source-checking was driven mainly by topic interest, then trust, while trust was the main factor in subscription decisions.": 1,
+  "Questionnaire responses and subscription rates showed a decline in trust only for detailed AI disclosures, not for one-line disclosures.": 1,
+  "Source-checking behavior increased for both one-line and detailed AI disclosures, and the increase was larger for detailed disclosures.": 1,
+  "The Prajod et al. study (arXiv 2601.09620) used a 3×2×2 mixed factorial design with 40 participants, varying disclosure level (none, one-line, detailed), news type (politics or lifestyle), and AI involvement (low or high).": 1,
+  "The authors of arXiv 2601.09620 conclude that not all AI disclosures produce a transparency dilemma, describing a trade-off between readers' desire for transparency and their trust in AI-assisted news.": 1,
+  "The study measured trust with the News Media Trust questionnaire plus two decision behaviors: source-checking and subscription decisions.": 1
+ },
+ "version": "insight-verify-v4"
+}

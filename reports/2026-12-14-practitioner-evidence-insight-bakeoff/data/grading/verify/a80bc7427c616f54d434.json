@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "10dccf68990a4867",
+ "resolved_url": "https://alicelabs.ai/en/insights/ai-agents-enterprise-roi",
+ "url": "https://alicelabs.ai/en/insights/ai-agents-enterprise-roi",
+ "verdicts": {
+  "Benchmarking should use function-specific and industry-specific reference datasets matched on function, transaction volume, and workflow complexity, rather than generic AI ROI figures.": 1,
+  "Cost reduction is estimated by a pre/post comparison against a documented baseline, with data available 30–90 days after deployment.": 1,
+  "Cycle time impact is measured by comparing automated process logs from the agent against the historical average.": 1,
+  "Enterprises benchmark AI agent ROI by comparing cost-per-transaction, cycle time reduction, and error rate improvements against documented ranges for their function and industry.": 1,
+  "Revenue impact is estimated using CRM attribution and pipeline velocity tracking, with data typically available 90–180 days after deployment.": 1,
+  "The ROI measurement framework compares post-deployment results against documented pre-deployment baselines, which serve as the comparison group for AI agent impact.": 1,
+  "The source recommends using median industry performance as the base case, rather than top-decile vendor case study figures.": 1
+ },
+ "version": "insight-verify-v4"
+}

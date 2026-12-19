@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4aedcc34fbd8ec49",
+ "resolved_url": "https://www.retellai.com/blog/how-to-keep-voice-ai-knowledge-base-updated-sharepoint-azure-private-docs",
+ "url": "https://www.retellai.com/blog/how-to-keep-voice-ai-knowledge-base-updated-sharepoint-azure-private-docs",
+ "verdicts": {
+  "A daily reconciliation job walking the Azure Blob change feed against the knowledge base manifest is documented as a safety-net trigger underneath the real-time Event Grid path.": 1,
+  "Delta queries (replaying the persisted @odata.deltaLink) are used to return only items added, modified, renamed, or deleted since the last call, driving incremental knowledge-base updates and scheduled replays that recover from dropped webhooks.": 1,
+  "For Azure Blob sources, Event Grid events on blob creation and deletion are used as real-time refresh triggers, filtered at the storage account level.": 1,
+  "Graph webhook subscriptions expire and should be renewed at 75% of maximum lifetime; failed renewals are a common cause of stale content, so renewal is a needed recurring trigger.": 1,
+  "Retell AI's guide documents Microsoft Graph webhook subscriptions on a SharePoint drive as a trigger: a change notification signals the sync worker to call the delta endpoint to fetch actual changes.": 1,
+  "The guide states that Copilot Studio's SharePoint connector does not automatically refresh when files change, which motivates building an external sync worker that pushes updates.": 1
+ },
+ "version": "insight-verify-v4"
+}

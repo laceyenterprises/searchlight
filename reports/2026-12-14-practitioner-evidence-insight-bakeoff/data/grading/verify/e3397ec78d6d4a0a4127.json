@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "9326f2f2c00edccc",
+ "resolved_url": "https://www.microsoft.com/insidetrack/blog/transforming-it-support-across-microsoft-with-the-employee-self-service-agent/",
+ "url": "https://www.microsoft.com/insidetrack/blog/transforming-it-support-across-microsoft-with-the-employee-self-service-agent/",
+ "verdicts": {
+  "Microsoft measures ESS Agent success as ticket reduction versus calling the global help desk, with a long-term ambition of reducing human-led support tickets by 40%.": 1,
+  "Microsoft's ESS Agent rolled out to more than 300,000 employees and vendors in 103 countries.": 1,
+  "Microsoft's Employee Self-Service Agent was compared against the Legacy Bot and phone, email and web channels; in Europe North ESS rose to more than half of support interactions after six months.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,175 @@
+{
+ "arm_id": "parallel.research.pro",
+ "cell_sha": "0470e1538f66862d",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Newsroom daily publishing capacity **+~40%**; one reporter **~6 → ~10 stories/day**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "TUKO.co.ke reported that newsroom daily publishing capacity rose by roughly 40% after introducing its editorial AI assistant.",
+   "url": "https://www.tuko.co.ke/editorial/opinion/641415-ai-agents-newsroom-assistants-substitutes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one reporter **~6 → ~10 stories/day**, or **~30 → ~50/week**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "At TUKO.co.ke, one reporter's output was reported to rise from about 6 to 10 stories per day, or about 30 to 50 per week.",
+   "url": "https://www.tuko.co.ke/editorial/opinion/641415-ai-agents-newsroom-assistants-substitutes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Same number of stories per week**; absolute weekly counts not disclosed",
+   "quote_found": false,
+   "resolved_url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "source_index": 2,
+   "text": "Cleveland.com and The Plain Dealer reported the same number of stories per week after introducing an AI rewrite desk, while freeing reporting time.",
+   "url": "https://cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The stated objective was more reporting time rather than increased story count.",
+   "quote_found": false,
+   "resolved_url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "source_index": 2,
+   "text": "Cleveland's editor said the stated objective was more reporting time rather than increased story count.",
+   "url": "https://cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The editor said reporters gained enough time for an extra day of field reporting.",
+   "quote_found": false,
+   "resolved_url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "source_index": 2,
+   "text": "Cleveland's editor said reporters gained enough time for an extra day of field reporting.",
+   "url": "https://cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they sent **414 drafts** to the content-management system, with a peak of **21 in a day**",
+   "quote_found": false,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 5,
+   "text": "Stuff's AI workflows sent 414 drafts to its content-management system from 1 September to 28 October 2026, peaking at 21 in a day.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "output rose from about **nine to 11 drafts per working day**, but the pilot also expanded from four people to five",
+   "quote_found": false,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 5,
+   "text": "At Stuff, after automated police-release drafting began, output rose from about nine to 11 drafts per working day, while the pilot expanded from four people to five.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fell from **20 to 13 minutes**",
+   "quote_found": false,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 5,
+   "text": "Stuff reported that the time from a police release to a draft reaching its system fell from 20 to 13 minutes.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a roughly **four-minute workflow run** could be slower than a reporter on breaking news",
+   "quote_found": false,
+   "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "source_index": 5,
+   "text": "Stuff's team found a roughly four-minute workflow run could be slower than a reporter on breaking news.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "published **20–30 of about 100 daily AI drafts** after automated checks",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Moj Kraj published 20–30 of about 100 daily AI drafts after automated checks.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/inside-rise-ai-native-newsrooms-run-autonomous-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**95 editors** used the tool daily and the publisher produced **70–160 AI-assisted articles per month**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Nikkei's SCOPE tool was used daily by 95 editors in 2026, with 70–160 AI-assisted articles produced per month.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "**12 → 104 posts/month**, or about **8.7 times** the baseline, after six months",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "An anonymous publisher in a Digital Applied case study reported output rising from 12 to 104 posts per month after six months.",
+   "url": "https://www.digitalapplied.com/blog/case-study-ai-content-engine-publisher-100-posts-month-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "The consultancy reports a **96% fact-check pass rate**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The Digital Applied case study reported a 96% fact-check pass rate.",
+   "url": "https://www.digitalapplied.com/blog/case-study-ai-content-engine-publisher-100-posts-month-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**200 → 2,100 articles/month**, or **10.5 times**, by month 18",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "An anonymous regional publisher in a Business+AI case study reported output rising from 200 to 2,100 articles per month by month 18.",
+   "url": "https://www.businessplusai.com/blog/case-study-how-a-media-company-scaled-content-production-10x-with-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "assignment-to-publication time falling **48 → 12 hours** for standard articles",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The Business+AI case study reported assignment-to-publication time for standard articles falling from 48 to 12 hours.",
+   "url": "https://www.businessplusai.com/blog/case-study-how-a-media-company-scaled-content-production-10x-with-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Vendor reports **5 times** content output",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "A CognyX case study vendor reported five times content output for an anonymous media company.",
+   "url": "https://www.cognyx.ai/case-studies/media-ai-content-pipeline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a target rising from **six to ten stories per reporter per day**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "TUKO's human-interest desk described a target rising from six to ten stories per reporter per day, a target rather than a demonstrated achievement.",
+   "url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q01",
+ "render": {
+  "chars_in": 9465,
+  "chars_out": 9465,
+  "citations_mapped": 35,
+  "citations_unmapped": 0,
+  "renderer": "parallel-task"
+ },
+ "render_sha": "9bff1dd9641e283e"
+}

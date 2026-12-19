@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "283186658b85c795",
+ "resolved_url": "https://mem0.ai/library/agent-memory/mem0-vs-building-your-own-vector-store-for-agent-memory",
+ "url": "https://mem0.ai/blog/mem0-vs-building-your-own-vector-store-for-agent-memory",
+ "verdicts": {
+  "mem0's reference memory schema includes source, confidence and tags as additional metadata alongside id, user_id, agent_id, embedding, text, type and timestamps.": 0
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "824aab964f349771",
+ "resolved_url": "https://arxiv.org/html/2510.12049v6",
+ "url": "https://arxiv.org/html/2510.12049v6#S3.SS1",
+ "verdicts": {
+  "In the retail marketing-push experiment, about 2,000 human-written control messages were compared with up to roughly 2.7 million AI variants, with only about 40% of treatment customers exposed, yielding a 1.6% sales effect.": 1
+ },
+ "version": "insight-verify-v4"
+}

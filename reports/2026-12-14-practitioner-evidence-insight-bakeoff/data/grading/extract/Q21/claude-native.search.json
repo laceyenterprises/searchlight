@@ -1,0 +1,294 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "124f4162da07a3d8",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Every diagnosed production failure should leave behind a trace, a label, a dataset row, and a scorer.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Dubrov's trace-to-eval flywheel states that every diagnosed production failure should leave behind a trace, a label, a dataset row, and a scorer.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Send recurring online failure clusters back into the offline dataset.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Dubrov's flywheel has seven steps: capture traces, label failures, group them and keep reviewed goldens, version the dataset in git, run it in CI, score sampled production traces online, and feed recurring online failure clusters back into the offline dataset.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "open coding of trace notes, axial coding into named categories, then tests for the largest clusters.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Dubrov's labeling method uses open coding of trace notes, then axial coding into named categories, then tests for the largest clusters; vague labels like reasoning_issue are too broad to test.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "keep one golden per cluster, plus variants that differ in permissions, arguments, recovery states or expected outcomes.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Dubrov recommends keeping one golden per failure cluster plus variants differing in permissions, arguments, recovery states or expected outcomes; a cluster recurring after a fix means the regression case did not generalize.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "keep development regressions, judge-calibration examples, held-out validation and monitoring samples separate.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Dubrov advises keeping development regressions, judge-calibration examples, held-out validation and monitoring samples separate, grouping related sessions, users and tasks before splitting to prevent leakage.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a mined failure suite's average does not estimate production success rate.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Dubrov states that the average on a mined failure suite does not estimate production success rate, and that a case which shapes a prompt or rubric becomes development evidence.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mark them `source: synthetic` and require reviewer approval.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "For cold start with no history, Dubrov suggests drafting tasks from policies and tool schemas, marking them source: synthetic and requiring reviewer approval.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "run the current agent on the golden input, not a replayed trace.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Dubrov's CI gating, the current agent is run on the golden input (not a replayed trace) after restoring the fixture, and the build fails if a recorded failure mode reappears or a tool-correctness threshold is missed.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "report Cohen's kappa, a confusion matrix, and false-pass and false-fail rates.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Dubrov says to calibrate judges against human labels before they gate anything, reporting Cohen's kappa, a confusion matrix, and false-pass and false-fail rates.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the buggy v1 agent failed five and the fixed v2 agent passed all ten.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Dubrov's companion demo (trace2evals, synthetic cases), the buggy v1 agent failed five of ten reference tasks and the fixed v2 agent passed all ten.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A LangChain survey of 1,340 respondents found 89% had observability, 52.4% ran offline evals and 37.3% ran online evals.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Dubrov cites a LangChain survey of 1,340 respondents in which 89% had observability, 52.4% ran offline evals and 37.3% ran online evals.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`max_samples` triggers MinHash sampling to drop repetitive messages.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Microsoft Foundry's begin_create_generation_job samples traces from Application Insights into a versioned dataset, with max_samples triggering MinHash sampling to drop repetitive messages and redact_private_content=True by default.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewers add reviewed outcome fields to `ground_truth` and keep the original response as the historical record.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Foundry's refund-agent example, reviewers add reviewed outcome fields to ground_truth and keep the original response as the historical record, and cases run against tool doubles and a resettable ledger snapshot.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A held-out regression suite named `refund-loop-release` goes to CI/CD gating and stays out of the optimizer's reach.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Foundry sends training and validation data to the Agent Optimizer while a held-out regression suite (refund-loop-release) is used for CI/CD gating and kept out of the optimizer's reach; all requests from one incident stay in one split.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It flags `repeated_submission`, `unverified_claim` and `claim_state_mismatch`.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Foundry's custom refund-state evaluator checks tool-call sequences and ledger state, flagging repeated_submission, unverified_claim and claim_state_mismatch.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "missing evaluation records or failed evaluator jobs block release.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Foundry blocks release when evaluation records are missing or evaluator jobs fail.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the Agent Optimizer is in preview, and the example is synthetic with no benchmark numbers.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The Foundry example is synthetic with no benchmark numbers, and the Agent Optimizer is in preview.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the agent retrieved a 14-day return policy but answered \"30 days.\"",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The DEV Community post advises saving the exact evidence the agent had at the time of failure, such as the 14-day return policy version retrieved when the agent answered \"30 days.\"",
+   "url": "https://dev.to/shubhampalriwala/how-to-turn-production-ai-agent-failures-into-regression-tests-2562",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`case_id`, `input`, `tool_fixture`, `expected`, `failure_type`, `split`.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The DEV post proposes a case format with case_id, input, tool_fixture, expected, failure_type and split.",
+   "url": "https://dev.to/shubhampalriwala/how-to-turn-production-ai-agent-failures-into-regression-tests-2562",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixture failures are logged as infrastructure errors, not wrong answers.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The DEV post recommends fixtures that fail on unrecognized operations, with fixture failures logged as infrastructure errors rather than wrong answers.",
+   "url": "https://dev.to/shubhampalriwala/how-to-turn-production-ai-agent-failures-into-regression-tests-2562",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the confirmed incident, similar failures in the same cluster, nearby edge cases, and healthy controls.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The DEV post recommends replaying four buckets: the confirmed incident, similar failures in the same cluster, nearby edge cases, and healthy controls.",
+   "url": "https://dev.to/shubhampalriwala/how-to-turn-production-ai-agent-failures-into-regression-tests-2562",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "hold back related cases, such as a different policy window.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The DEV post advises holding back related variant cases, such as a different policy window, so an \"always say 14 days\" prompt doesn't look like a grounding fix.",
+   "url": "https://dev.to/shubhampalriwala/how-to-turn-production-ai-agent-failures-into-regression-tests-2562",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Vendor comparison (author's own company is Agnost)",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The DEV post gives no results and its author's company is Agnost.",
+   "url": "https://dev.to/shubhampalriwala/how-to-turn-production-ai-agent-failures-into-regression-tests-2562",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An online evaluator can promote a flagged production trace to a dataset in one action.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In LangChain's LangSmith, an online evaluator can promote a flagged production trace to a dataset in one action, where it becomes the regression baseline.",
+   "url": "https://www.langchain.com/resources/agent-evals",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It recommends starting with 20–50 manually reviewed production traces.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "LangChain recommends starting with 20–50 manually reviewed production traces.",
+   "url": "https://www.langchain.com/resources/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A subject-matter expert's correction in an Annotation Queue can also be added to a dataset.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "LangChain says a subject-matter expert's correction in an Annotation Queue can be added to a dataset.",
+   "url": "https://www.langchain.com/resources/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the failed prompt, retrieved documents, tool sequence, workflow state, expected behavior and observed failure.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The Substack post says a regression case should contain the failed prompt, retrieved documents, tool sequence, workflow state, expected behavior and observed failure.",
+   "url": "https://postsyntax.substack.com/p/the-agent-improvement-loop-turning",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a PR-review agent approved vulnerable code because retrieval missed the secure-coding guidelines.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The Substack post uses a PR-review agent that approved vulnerable code because retrieval missed secure-coding guidelines as its single illustrative example and reports no quantitative results.",
+   "url": "https://postsyntax.substack.com/p/the-agent-improvement-loop-turning",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"reference-instance divergence\". A retrieved reference applies the right procedure to a different entity",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "CARGO identifies 'reference-instance divergence', where a retrieved reference applies the right procedure to a different entity so a literal judge penalizes mismatched identifiers or dates.",
+   "url": "https://arxiv.org/abs/2609.30471",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A standard reference-based judge penalized 100% of correct entity-transplanted answers.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "In CARGO's evaluation, a standard reference-based judge penalized 100% of correct entity-transplanted answers while CARGO had 0/50 false penalties.",
+   "url": "https://arxiv.org/abs/2609.30471",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CARGO-Bench has 246 perturbation-based items, scored by two judge models in 7,872 judgments.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "CARGO-Bench has 246 perturbation-based items scored by two judge models in 7,872 judgments, and procedural-corruption recall was only 20%.",
+   "url": "https://arxiv.org/abs/2609.30471",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q21",
+ "render": {
+  "chars_in": 10568,
+  "chars_out": 10568,
+  "citations_mapped": 12,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "bbbb35f95fa4d171"
+}

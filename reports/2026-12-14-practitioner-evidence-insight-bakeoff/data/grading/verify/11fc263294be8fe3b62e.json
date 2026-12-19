@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "0345178a797e88df",
+ "resolved_url": "https://today.umd.edu/report-ai-use-in-newspapers-is-widespread-uneven-and-rarely-disclosed",
+ "url": "https://today.umd.edu/report-ai-use-in-newspapers-is-widespread-uneven-and-rarely-disclosed",
+ "verdicts": {
+  "AI content appeared in 4.5% of opinion pages at The New York Times, The Wall Street Journal and The Washington Post, versus 0.7% of their news pages.": 1,
+  "AI use was 4.5% in opinion pages of The New York Times, The Wall Street Journal and The Washington Post, versus 0.7% in their news pages.": 1,
+  "Among 100 manually analyzed articles flagged for AI use by Pangram, only five disclosed AI use, and only seven of the newspapers had public AI policies.": 1,
+  "At U.S. newspapers with circulation above 100,000, only 1.7% of articles were found to be partially or fully AI-generated.": 1,
+  "At smaller newspapers, nearly 1 in 10 articles (9.3%) was shown to be partially or fully AI-generated.": 1,
+  "In a manual review of 100 articles flagged by Pangram for AI use, only five disclosed AI use.": 1,
+  "Only 1.7% of articles at newspapers with circulation over 100,000 were partially or fully AI-generated, versus 9.3% at smaller papers.": 1,
+  "Researcher Mohit Iyyer noted that generative AI chatbots frequently get facts wrong and hallucinate, but the source gives no percentage of AI-assisted articles needing factual corrections.": 1,
+  "Researchers say AI chatbots frequently get facts wrong and hallucinate, which makes AI-generated content hard to trust, but the article gives no correction rate.": 1,
+  "The UMD/Pangram Labs study found that 9.1% of 186,000 articles from 1,500 U.S. newspapers in summer 2025 were AI-generated or mixed (AI-detected content), not a share requiring factual corrections.": 1,
+  "The source does not report a share of AI-assisted articles needing factual corrections; it reports that a UMD/Pangram Labs study of 186,000 articles from 1,500 newspapers found 9.1% were AI-generated or mixed.": 1
+ },
+ "version": "insight-verify-v4"
+}

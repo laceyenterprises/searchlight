@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "c33f5628605ecbc2",
+ "resolved_url": "https://www.fooyo.sg/knowledge-base-gap-analysis-how-enterprises-find-out-what-their-rag-system-doesn-t-know-yet/",
+ "url": "https://www.fooyo.sg/knowledge-base-gap-analysis-how-enterprises-find-out-what-their-rag-system-doesn-t-know-yet/",
+ "verdicts": {
+  "Fooyo identifies recurring fallback or low-confidence responses on the same category of question as the usual first sign of knowledge base gaps, pointing to a document or topic area that needs attention.": 1,
+  "Fooyo says gap analysis is a repeating cycle, not a one-time audit, and re-evaluation should be scheduled according to how often the underlying business information changes.": 1,
+  "Fooyo says low context recall on a sample of real and edge-case questions indicates a content gap, such as a missing document, in the knowledge base.": 1,
+  "Fooyo says the review cadence should be tied to the business process rather than a default calendar interval.": 1,
+  "Fooyo states that the cadence for reviewing a knowledge base depends on how fast its information changes, e.g. a policy knowledge base tied to regulatory updates needs more frequent review than a static product catalog.": 1,
+  "Fooyo's gap analysis process begins with mining query logs for answers given with low confidence, no answer, or a fallback response, which can trigger content fixes.": 1
+ },
+ "version": "insight-verify-v4"
+}

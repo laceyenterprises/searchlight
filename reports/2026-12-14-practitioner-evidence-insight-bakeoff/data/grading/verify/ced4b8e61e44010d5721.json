@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "31cafc2145caaaf4",
+ "resolved_url": "https://lp.jetbrains.com/python-developers-survey-2024/",
+ "url": "https://lp.jetbrains.com/python-developers-survey-2024/",
+ "verdicts": {
+  "In the Python Developers Survey 2024, 58% of respondents learned about new tools through documentation and APIs, 43% via Stack Overflow, 41% via Python.org, 38% via blogs, and 22% via books.": 1,
+  "In the Python survey, YouTube rose from 45% to 51% and AI tools from 19% to 27% as sources for learning about tools.": 1,
+  "The prior-year Python survey figures were 55% documentation and APIs, 42% Stack Overflow, 44% Python.org, 41% blogs, and 28% books.": 1
+ },
+ "version": "insight-verify-v4"
+}

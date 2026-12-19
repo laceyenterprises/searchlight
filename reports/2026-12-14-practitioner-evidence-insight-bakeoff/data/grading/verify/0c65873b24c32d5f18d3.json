@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "70d87ab4b0fdfdd0",
+ "resolved_url": "https://dora.dev/guides/dora-metrics/",
+ "url": "https://dora.dev/guides/dora-metrics/",
+ "verdicts": {
+  "DORA groups its software delivery metrics into throughput and instability factors, which are about delivery performance rather than reader behavior.": 1,
+  "DORA's software delivery performance metrics are intended to let technology-driven teams assess current performance, prioritize improvements, and validate progress; the source does not address developer relations or reader action on technical articles.": 1,
+  "The source describes DORA's software delivery metrics, which are not developer relations metrics for measuring whether readers act on technical articles; it offers no direct evidence on that question.": 1
+ },
+ "version": "insight-verify-v4"
+}

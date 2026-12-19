@@ -1,0 +1,234 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "5e5ad997cab2dfdd",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Quillhouse Media went from **180 to 540 published pieces per month** with the same editorial headcount.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Emerson Technology reported that Quillhouse Media went from 180 to 540 published pieces per month with the same editorial headcount.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average time from brief to editor-ready draft fell **58%**, first-pass editor acceptance reached **87%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "At Quillhouse Media, average time from brief to editor-ready draft fell 58% and first-pass editor acceptance reached 87%.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "output tripled within two quarters, average time from brief to editor-ready draft fell **58%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Quillhouse Media's organic traffic grew 34% and output tripled within two quarters, per Emerson's vendor case study.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The rollout went from **2 to 8 to 14 editorial verticals** over 12 weeks.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Quillhouse Media's rollout went from 2 to 8 to 14 editorial verticals over 12 weeks.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reporters produced **the same number of stories per week** and gained **one extra day per week for field reporting**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "At Cleveland.com and The Plain Dealer, reporters produced the same number of stories per week and gained one extra day per week for field reporting.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Atassi said quotes were especially prone to errors and that no errors from the workflow had reached publication as of the interview.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Cleveland.com editor Leila Atassi said quotes were especially prone to errors and no errors from the workflow had reached publication as of the interview.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nick Lichtenberg had written **more than 600 stories since returning in July 2025**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Fortune's Nick Lichtenberg wrote more than 600 stories since returning in July 2025, per the WSJ.",
+   "url": "https://archive.ph/KoSGf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "He produced **seven** on one February Wednesday and said a short item on Disney naming Josh D’Amaro CEO took **10 minutes** to get online.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Lichtenberg produced seven stories on one February Wednesday, and a short Disney CEO item took 10 minutes to get online.",
+   "url": "https://archive.ph/KoSGf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounted for **nearly 20% of Fortune’s web traffic** in the second half of 2025",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "AI-assisted stories, most written by Lichtenberg, accounted for nearly 20% of Fortune's web traffic in the second half of 2025.",
+   "url": "https://archive.ph/KoSGf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**3,713 items pulled from 30 sources**, **144 duplicates filtered out**, **3,569 AI rewrites**, and **383 articles published**, about **70 per month**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "An unnamed industry news site using ContentWire recorded 3,713 items pulled, 144 duplicates filtered, 3,569 AI rewrites and 383 articles published (about 70 per month) from May 26 to Nov. 19, 2026.",
+   "url": "https://eighty9.pl/en/case-studies/ai-in-newsroom-industry-news-site/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**251 went live within four hours** of ingestion, including **98 within one hour**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Of the 383 published articles on the ContentWire site, 251 went live within four hours of ingestion, including 98 within one hour.",
+   "url": "https://eighty9.pl/en/case-studies/ai-in-newsroom-industry-news-site/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "four live-feed workflows sent **414 drafts** to the CMS, with **21 on the busiest day**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Stuff's four live-feed workflows sent 414 drafts to the CMS from Sept. 1 to Oct. 28, 2026, with 21 on the busiest day.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/?lang=fr",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Draft volume rose from about **9 to 11 per working day** after police releases began triggering drafts automatically on Oct. 16",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Stuff's draft volume rose from about 9 to 11 per working day after police releases began triggering drafts automatically on Oct. 16.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/?lang=fr",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time from police release to CMS draft fell **from 20 to 13 minutes**.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Stuff's time from police release to CMS draft fell from 20 to 13 minutes.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/?lang=fr",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Published stories matched in Parse.ly drew **at least 3.5 million views**.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Stuff's published stories matched in Parse.ly drew at least 3.5 million views.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/?lang=fr",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A run took **nearly four minutes**, slower than manual drafting for breaking news.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Stuff's tribunal workflow run took nearly four minutes, slower than manual drafting for breaking news.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/?lang=fr",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "roundtable feature production at **about 5 hours, down from about 30 hours**, an **83% reduction**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Fukushima Minpo's Minsuke tool cut roundtable feature production from about 30 hours to about 5 hours, an 83% reduction.",
+   "url": "https://newsinitiative.withgoogle.com/id/resources/stories/improving-news-editing-efficiency-with-original-generative-ai-minsuke/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the first alert often went out **within six seconds** against a **30-second target**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Reuters' Fact Genie could suggest alerts in under five seconds, with the first alert often going out within six seconds against a 30-second target.",
+   "url": "https://case-studies.ai/case-studies/process-automation/PA-226-press-release-news-alerts-reuters/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "generation time dropping from **one minute with GPT-3.5 Turbo to 10 seconds with GPT-4o mini**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Reuters alert generation time dropped from one minute with GPT-3.5 Turbo to 10 seconds with GPT-4o mini.",
+   "url": "https://case-studies.ai/case-studies/process-automation/PA-226-press-release-news-alerts-reuters/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "bullet-point summary coverage rose from **33% to 94% of major news stories**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Reuters bullet-point summary coverage rose from 33% to 94% of major news stories with AI summarization and journalist review.",
+   "url": "https://www.thomsonreuters.com/en-us/blog/the-tools-that-keep-reuters-journalists-and-its-customers-ahead-of-the-story/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "extended Reuters earnings coverage to **more than 3,600 additional companies**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Reuters' Super Summaries, launched July 2025, extended earnings coverage to more than 3,600 additional companies.",
+   "url": "https://www.thomsonreuters.com/en-us/blog/the-tools-that-keep-reuters-journalists-and-its-customers-ahead-of-the-story/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "raised production from **5 to up to 30 articles per day**",
+   "quote_found": false,
+   "resolved_url": "https://s3.eu-west-2.amazonaws.com/document-api-images-live.ch.gov.uk/docs/hs-txCO_aRJ9i7P94l0O9nu1b8s091y2T4GbNicTCdE/application-pdf",
+   "source_index": 9,
+   "text": "Pondo Bot raised production at Pondoland Times from 5 to up to 30 articles per day, per the Thomson Reuters Foundation annual report.",
+   "url": "https://find-and-update.company-information.service.gov.uk/company/04047905/filing-history/MzUyMjU0NDI1OWFkaXF6a2N4/document#page=16",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "monthly impressions rising from **2.4 million to 10 million** for three consecutive months and a **15% increase in income**",
+   "quote_found": false,
+   "resolved_url": "https://s3.eu-west-2.amazonaws.com/document-api-images-live.ch.gov.uk/docs/hs-txCO_aRJ9i7P94l0O9nu1b8s091y2T4GbNicTCdE/application-pdf",
+   "source_index": 9,
+   "text": "Monthly impressions rose from 2.4 million to 10 million and income rose 15%, with Pondo Bot contributing.",
+   "url": "https://find-and-update.company-information.service.gov.uk/company/04047905/filing-history/MzUyMjU0NDI1OWFkaXF6a2N4/document#page=16",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: pdf_unreadable",
+   "quote": "output rising from **80–90 to 150–200 articles per day** and page views increasing **22% over six months**",
+   "quote_found": false,
+   "resolved_url": "https://s3.eu-west-2.amazonaws.com/document-api-images-live.ch.gov.uk/docs/hs-txCO_aRJ9i7P94l0O9nu1b8s091y2T4GbNicTCdE/application-pdf",
+   "source_index": 9,
+   "text": "Editorial Eye output rose from 80–90 to 150–200 articles per day with page views up 22% over six months.",
+   "url": "https://find-and-update.company-information.service.gov.uk/company/04047905/filing-history/MzUyMjU0NDI1OWFkaXF6a2N4/document#page=16",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q01",
+ "render": {
+  "chars_in": 8559,
+  "chars_out": 8559,
+  "citations_mapped": 13,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "ad70d17e01c39ce3"
+}

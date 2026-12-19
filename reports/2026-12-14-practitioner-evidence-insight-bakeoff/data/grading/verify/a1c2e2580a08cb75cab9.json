@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "6b12192cbeb82223",
+ "resolved_url": "https://sugaku.net/oa/W4403444146/investigating-developers-preferences-for-learning-and-issue-resolution-resources-in-the-chatgpt-era",
+ "url": "https://sugaku.net/oa/W4403444146/investigating-developers-preferences-for-learning-and-issue-resolution-resources-in-the-chatgpt-era",
+ "verdicts": {
+  "A developer survey found that a significant number of respondents view AI chatbots as potential replacements for written tutorials, indicating a shift toward more interactive and personalized learning.": null,
+  "In a developer survey on learning and issue-resolution resources, a significant number of respondents viewed AI chatbots as potential replacements for written tutorials.": null,
+  "The survey found developers increasingly consider AI chatbots valuable supplements to video tutorials.": null,
+  "The survey found that video tutorials remain highly preferred by developers for their comprehensive coverage, as a non-written format compared with written tutorials.": null,
+  "The survey found video tutorials remain highly preferred by developers for their comprehensive coverage.": null,
+  "The survey indicates AI chatbots are increasingly considered valuable supplements to video tutorials in developers' learning resources.": null
+ },
+ "version": "insight-verify-v4"
+}

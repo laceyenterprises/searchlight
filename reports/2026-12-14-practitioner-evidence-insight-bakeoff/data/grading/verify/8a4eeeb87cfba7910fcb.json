@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "f3b82bf8f9a88bd3",
+ "resolved_url": "https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/data-pipelines-and-lineage",
+ "url": "https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/data-pipelines-and-lineage",
+ "verdicts": {
+  "A document version or revision number lets the agent qualify what it retrieved with version information.": 1,
+  "A source system tag enables filtering by origin, such as retrieving only from Confluence policy pages rather than GitHub README files.": 1,
+  "AWS guidance says every knowledge-base chunk should carry metadata covering provenance, freshness, access permissions, and domain, which also lets the agent judge how reliable retrieved content is.": 1,
+  "For audio and video, a modality field plus modality-specific attributes (timestamps and speaker for audio; bounding boxes or frame numbers for images and video) are used in the metadata schema.": 1,
+  "Responses grounded in user-supplied material can be recorded and tagged as user-provided so audits can distinguish them from answers built on governed knowledge.": 1,
+  "The AWS minimum metadata for a production knowledge base includes a source URI, ingestion timestamp, source modification date, domain/category, access level, and a SHA-256 content hash.": 1
+ },
+ "version": "insight-verify-v4"
+}

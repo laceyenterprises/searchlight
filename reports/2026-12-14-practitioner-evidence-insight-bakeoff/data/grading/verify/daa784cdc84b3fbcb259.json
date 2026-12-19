@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "0aa6ac9123c0b470",
+ "resolved_url": "https://blog.cybozu.io/entry/2025/12/26/113000",
+ "url": "https://blog.cybozu.io/entry/2025/12/26/113000",
+ "verdicts": {
+  "Cybozu capped its festival output at two articles daily and avoided holidays, which had attracted less traffic.": 1,
+  "Cybozu reported that attention per article in its blog festival was little different from the previous year after it reduced daily publishing intensity.": 1,
+  "Cybozu reported that enthusiasm and event response declined as the festival was stretched to about three and a half months.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,18 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "c13ef2fcd65678fc",
+ "resolved_url": "https://help.hootsuite.com/s/article/social-strategy-create",
+ "url": "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content",
+ "verdicts": {
+  "Captions or headlines of 10 to 20 words (138-150 characters) are recommended for best engagement.": null,
+  "Headlines or captions of 10 to 20 words (138-150 characters) are recommended for the best engagement.": null,
+  "Hootsuite's guidance lists recommended posting frequency by network, with LinkedIn at 1-5 posts per day, but this is a frequency recommendation, not engagement data by post format.": null,
+  "Instagram carousel posts can be especially effective at driving engagement because the algorithm shows a different image from the post to users who did not engage the first time.": null,
+  "LinkedIn's algorithms prioritize videos hosted directly on LinkedIn over videos hosted on external sites and other content types.": null,
+  "On LinkedIn, posts with visual elements have the highest engagement levels, with video content performing best.": null,
+  "Posts that include video are becoming the best-performing content on X.": null,
+  "Posts that mention other businesses, organizations, contributors, and influencers can increase engagement through reshares and interactions, which may affect algorithms that push content up in feeds.": null,
+  "Visual posts statistically get consistently more clicks, shares, and comments than text-only posts.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:10:15.039585Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 147,
+   "chars_kept": 147,
+   "clip": false,
+   "published": null,
+   "sha256": "33f739048178a5c327e7d07286142a220c4abdccd72516a60b6081f3b1c4cd81",
+   "sha256_kept": "33f739048178a5c327e7d07286142a220c4abdccd72516a60b6081f3b1c4cd81",
+   "title": "15 Chatbot vs AI Agent Performance Statistics for 2026",
+   "url": "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics"
+  },
+  {
+   "chars_delivered": 1956,
+   "chars_kept": 1675,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "b3a9d46de0154f80f0db4315173b30e5d2da8e649abbec42cf5bbeaca1dd2803",
+   "title": "How can AI reduce wait times in customer service?",
+   "url": "https://www.phonely.ai/learn/voice-ai/how-ai-reduces-wait-times"
+  },
+  {
+   "chars_delivered": 421,
+   "chars_kept": 420,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "5f255c32540ba66476191fc810904591c5d648e9081dfc3d62597380ace3563a",
+   "title": "What 165 million tickets reveal about customer service",
+   "url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/"
+  },
+  {
+   "chars_delivered": 236,
+   "chars_kept": 236,
+   "clip": false,
+   "published": null,
+   "sha256": "a28a4422d68b3722d790bd201e094161e98de5833a43390d308e5e272ebfcd7d",
+   "sha256_kept": "a28a4422d68b3722d790bd201e094161e98de5833a43390d308e5e272ebfcd7d",
+   "title": "What is Agentic AI? Why It Matters for CX in 2026 - Fin",
+   "url": "https://fin.ai/learn/agentic-ai-cx-teams"
+  },
+  {
+   "chars_delivered": 143,
+   "chars_kept": 143,
+   "clip": false,
+   "published": null,
+   "sha256": "f482c9661c7f8bf49e7af002f58f42a6acdefb7cf223de2a18473e4ab205958d",
+   "sha256_kept": "f482c9661c7f8bf49e7af002f58f42a6acdefb7cf223de2a18473e4ab205958d",
+   "title": "Hey, question for anyone running AI agents for customer support.",
+   "url": "https://www.reddit.com/r/CustomerSuccess/comments/1toy345/hey_question_for_anyone_running_ai_agents_for/"
+  },
+  {
+   "chars_delivered": 155,
+   "chars_kept": 155,
+   "clip": false,
+   "published": null,
+   "sha256": "02cb21506c323a81b9e965f6f2d87b855065b4b1f84a016cb3f63b290ba5d87c",
+   "sha256_kept": "02cb21506c323a81b9e965f6f2d87b855065b4b1f84a016cb3f63b290ba5d87c",
+   "title": "Why AI agents exacerbate false positives in service health metrics",
+   "url": "https://www.facebook.com/groups/204895153420929/posts/2211934992716925/"
+  },
+  {
+   "chars_delivered": 254,
+   "chars_kept": 254,
+   "clip": false,
+   "published": null,
+   "sha256": "eddb3dc249048358e6b0d7e1adacb6607ccc6b9e91ce65ef06750ad608e9eea4",
+   "sha256_kept": "eddb3dc249048358e6b0d7e1adacb6607ccc6b9e91ce65ef06750ad608e9eea4",
+   "title": "How AI Agents are Revolutionizing Customer Support and Service",
+   "url": "https://mrgulshanyadav.medium.com/how-ai-agents-are-revolutionizing-customer-support-and-service-automation-b0608de21316"
+  },
+  {
+   "chars_delivered": 160,
+   "chars_kept": 160,
+   "clip": false,
+   "published": null,
+   "sha256": "a28b59f0be8dabe97b5e42bb72e9a17b6b460dc080da3aeeae57a80fa77ce06e",
+   "sha256_kept": "a28b59f0be8dabe97b5e42bb72e9a17b6b460dc080da3aeeae57a80fa77ce06e",
+   "title": "A Complete Guide to Customer Service Automation",
+   "url": "https://www.comm100.com/blog/guide-to-customer-service-automation/"
+  },
+  {
+   "chars_delivered": 1511,
+   "chars_kept": 1506,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "20c4ab37759c90ad6538862808f1571232c2c6b1903bdf03f9c724ae6e06b24d",
+   "title": "When Do AI Agents Help Teams Deploy Software Changes Faster?",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/"
+  },
+  {
+   "chars_delivered": 458,
+   "chars_kept": 457,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "215a501f4697261c2a0247d3a30e7bc333c7da81f7db50e0f60d810d587c2dee",
+   "title": "AI for Customer Service: 2026 Costs, ROI and Real Limits",
+   "url": "https://www.tommasomariaricci.com/blog/ai-for-customer-service-guide-2026"
+  }
+ ],
+ "latency_ms": 2052.9,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q23",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What changes in time to resolve customer requests have teams measured after deploying AI agents in live support queues?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "00db8171ba664007bf28b50c96d7cacc",
+ "response": {
+  "chars": 7547,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:10:12.986612Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

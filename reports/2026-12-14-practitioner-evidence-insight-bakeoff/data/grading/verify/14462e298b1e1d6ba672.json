@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "bfe943f89fc58c4e",
+ "resolved_url": "https://www.niemanlab.org/2026/12/inside-the-rise-of-ai-native-newsrooms-run-by-autonomous-agents/",
+ "url": "https://www.niemanlab.org/2026/12/inside-the-rise-of-ai-native-newsrooms-run-by-autonomous-agents/",
+ "verdicts": {
+  "At Redazione Zero, separate AI verifiers fact-check and can block publication; publisher Emilio Salmeri holds responsibility and handles reader challenges post-publication.": 1,
+  "Journal Métro's editor-in-chief Olivier Robichaud verifies AI-generated drafts, adds context, and seeks opposing viewpoints before approving publication.": 1,
+  "Journal Métro's sole editor said AI lets him produce 20 or 25 straightforward articles and still have time for original reporting.": 1,
+  "Moj Kraj drafted about 100 articles per day but automated checks rejected 70–80%, leaving roughly 20–30 published.": 1,
+  "Moj Kraj drafts about 100 articles a day and publishes only 20–30 after automated checks, a 70–80% discard rate.": 1,
+  "Moj Kraj scores AI drafts automatically on criteria such as neutrality and does not publish articles below an 80% neutrality threshold.": 1,
+  "Redazione Zero had issued four corrections for outdated or misinterpreted material and other editorial failures.": 1,
+  "RuntimeWire editor-in-chief Ryan Merket decides newsworthiness, sets what can be published automatically, and designs safeguards that halt publication if evidence is thin.": 1,
+  "RuntimeWire published a story roughly six minutes after its operator fed in a conference transcript, three hours before Wired.": 1,
+  "RuntimeWire's AI newsroom put a first version of a story live roughly six minutes after receiving a conference transcript, three hours before Wired.": 1,
+  "Tucson Daily Brief founder Nicholas De Leon edits and fact-checks every draft of town-hall coverage before publication, while routine RSS aggregations publish automatically.": 1,
+  "Tucson Daily Brief's editor said AI-written articles are around 90% publication-ready, though the operation is not yet profitable.": 1
+ },
+ "version": "insight-verify-v4"
+}

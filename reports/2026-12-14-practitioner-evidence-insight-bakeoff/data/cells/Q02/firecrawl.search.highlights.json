@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:21:04.758168Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 159,
+   "chars_kept": 159,
+   "clip": false,
+   "published": null,
+   "sha256": "0028777f84f2014cbc0253781c7c52c712bb29441f6cb62514a5fd7c2108ee3d",
+   "sha256_kept": "0028777f84f2014cbc0253781c7c52c712bb29441f6cb62514a5fd7c2108ee3d",
+   "title": "AI Policy for Authors, Reviewers, and Editors - InterPore Journal",
+   "url": "https://ipjournal.interpore.org/index.php/interpore/AI_Policy"
+  },
+  {
+   "chars_delivered": 164,
+   "chars_kept": 164,
+   "clip": false,
+   "published": null,
+   "sha256": "9f8b217a46caa17f316d44722b29dfcf973aa76be7778e60fbea6341d88f3a46",
+   "sha256_kept": "9f8b217a46caa17f316d44722b29dfcf973aa76be7778e60fbea6341d88f3a46",
+   "title": "AI Editorial Policies — CIViC documentation",
+   "url": "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html"
+  },
+  {
+   "chars_delivered": 154,
+   "chars_kept": 154,
+   "clip": false,
+   "published": null,
+   "sha256": "bc31658f19aa05b975b3a5bd5584bb0c0c6e8b6c651b39d8c46fcddada34a226",
+   "sha256_kept": "bc31658f19aa05b975b3a5bd5584bb0c0c6e8b6c651b39d8c46fcddada34a226",
+   "title": "AI Use Policy for Journals - AI Tools for Research",
+   "url": "https://cshl.libguides.com/aitools/aijournalpolicies"
+  },
+  {
+   "chars_delivered": 200,
+   "chars_kept": 200,
+   "clip": false,
+   "published": null,
+   "sha256": "7b58697de1bf0cbac7e024253041ee8469d436ef2e07e9f7f8a982cfd105e1bf",
+   "sha256_kept": "7b58697de1bf0cbac7e024253041ee8469d436ef2e07e9f7f8a982cfd105e1bf",
+   "title": "Use of artificial intelligence tools in the publishing process - PMC - NIH",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13216014/"
+  },
+  {
+   "chars_delivered": 157,
+   "chars_kept": 157,
+   "clip": false,
+   "published": null,
+   "sha256": "034434c3d145dcc337bb6f6a20e045b3881c34f05198f9ca4eb25fd89c44aad0",
+   "sha256_kept": "034434c3d145dcc337bb6f6a20e045b3881c34f05198f9ca4eb25fd89c44aad0",
+   "title": "Small AI Policy 2026: ChatGPT Disclosure",
+   "url": "https://manusights.com/blog/small-ai-policy"
+  },
+  {
+   "chars_delivered": 150,
+   "chars_kept": 150,
+   "clip": false,
+   "published": null,
+   "sha256": "5ec451f3999147174f8bc1b758d3c8598dda75019c88c050d0189bba32d28d5c",
+   "sha256_kept": "5ec451f3999147174f8bc1b758d3c8598dda75019c88c050d0189bba32d28d5c",
+   "title": "AI guidelines for marketing and communications",
+   "url": "https://ucomm.stanford.edu/policies-and-guidance/ai-guidelines-marketing-and-communications"
+  },
+  {
+   "chars_delivered": 130,
+   "chars_kept": 130,
+   "clip": false,
+   "published": null,
+   "sha256": "83e76af60e4bd3d0cd3bda38759bc44e5e6531b19a34d5a5707c55bb22d0d14e",
+   "sha256_kept": "83e76af60e4bd3d0cd3bda38759bc44e5e6531b19a34d5a5707c55bb22d0d14e",
+   "title": "AI Best Practices for Authors",
+   "url": "https://authorsguild.org/resource/ai-best-practices-for-authors/"
+  },
+  {
+   "chars_delivered": 152,
+   "chars_kept": 152,
+   "clip": false,
+   "published": null,
+   "sha256": "3f9d56afbddedc46424dbf9b48192cc48b5eeed53cbf55ed81acd49042488b29",
+   "sha256_kept": "3f9d56afbddedc46424dbf9b48192cc48b5eeed53cbf55ed81acd49042488b29",
+   "title": "AI Use Guidelines",
+   "url": "https://rams.org/ai-use-guidelines/"
+  },
+  {
+   "chars_delivered": 154,
+   "chars_kept": 154,
+   "clip": false,
+   "published": null,
+   "sha256": "b13e618527cd681d25c6787470bb286e48a08bcbe31c73b162ea1639c671044e",
+   "sha256_kept": "b13e618527cd681d25c6787470bb286e48a08bcbe31c73b162ea1639c671044e",
+   "title": "Human Editing vs AI Writing: Disclosure & Rejection",
+   "url": "https://pubrica.com/academy/journal-selection/human-editing-vs-ai-writing-tools/"
+  },
+  {
+   "chars_delivered": 157,
+   "chars_kept": 157,
+   "clip": false,
+   "published": null,
+   "sha256": "fd4cf48f152bf7a8c279c350b4aa549b28544285a762459ae1ea3adccb10e81a",
+   "sha256_kept": "fd4cf48f152bf7a8c279c350b4aa549b28544285a762459ae1ea3adccb10e81a",
+   "title": "Hum(ai)n Peer Review",
+   "url": "https://www.ce-strategy.com/the-brief/humain-peer-review/"
+  }
+ ],
+ "latency_ms": 5366.9,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q02",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What acceptance criteria have editorial teams documented in briefs for AI-assisted articles?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "47e02c8154ed440e9829a2691fff38b2",
+ "response": {
+  "chars": 3343,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:20:59.391218Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

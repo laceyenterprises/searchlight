@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "7d6d6e6c938de4c9",
+ "resolved_url": "https://windowsforum.com/news/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/",
+ "url": "https://windowsforum.com/threads/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/",
+ "verdicts": {
+  "About 20% of AI assistant responses in the EBU/BBC audit included major accuracy problems such as invented events and outdated information.": 1,
+  "Google's Gemini performed particularly poorly on sourcing in the EBU/BBC audit.": 1,
+  "Roughly one-third of AI assistant outputs in the EBU/BBC audit showed serious sourcing issues.": 1,
+  "The EBU/BBC audit examined roughly 3,000 AI assistant replies from four assistants, with input from 22 broadcasters across 18 countries.": 1,
+  "The EBU/BBC-led audit of AI assistants found that 45% of answers contained at least one significant issue.": 1,
+  "The audit assessed AI assistant answers rather than AI-assisted articles, and used topics that stress fast-changing news, so the percentages reflect a high-risk news mix.": 1
+ },
+ "version": "insight-verify-v4"
+}

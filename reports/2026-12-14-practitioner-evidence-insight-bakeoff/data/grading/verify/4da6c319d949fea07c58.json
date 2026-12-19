@@ -1,0 +1,28 @@
+{
+ "capture": "captured",
+ "digest": "8e581db239f3b230",
+ "resolved_url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+ "url": "https://www.trust.org/wp-content/uploads/2026/09/TRF-Newsroom-AI-Casebook-AUG-2026.pdf",
+ "verdicts": {
+  "A layered review sequence is used in which the journalist reviews first, then a role-specific checker: an editor for on-air content and a social media manager for platforms.": 1,
+  "At Radio Domus's Safeguard, the review loop runs in Slack: journalists submit drafts, an editor reviews for accuracy and balance, revisions follow, and approval precedes publication.": 1,
+  "At the Slack-based image chatbot, every output goes with the requester's brief to the art director, who must approve it before use.": 1,
+  "In the weather-bulletin drafting workflow, a journalist verifies every number (wind speeds, rainfall amounts, departments affected) before publication, so the figures get subject-specific human checking.": 1,
+  "In the weather/figures-based auto-drafting workflow, a journalist verifies every number before publication, including wind speeds, rainfall amounts and affected departments.": 1,
+  "La Diaria's Núbel tool cut the time to produce a weather forecast article from about 20 minutes to 10 minutes.": 1,
+  "La Diaria's weather-drafting tool was no longer running by mid-2026 because the staff member who drove it changed sections and no routine existed to check whether tools still worked.": 1,
+  "Lake Region Bulletin centralised fact-checking in one trained agent run by two editors, with human review of the drafted fact-check before publication; lower-risk uses are left open to staff.": 1,
+  "Lake Region Bulletin centralised sensitive fact-checking in one trained agent run by two editors, with a human editor reviewing all outputs before publication.": 1,
+  "Newsrooms route every AI output to a named approver, such as an art director or an editor at the end of a Slack submission chain.": 1,
+  "Orkonerei FM's Facebook and Instagram followings grew roughly two and a half times, to 6,092 and 785 respectively.": 1,
+  "Orkonerei FM's TikTok following grew more than sixfold, from 2,000 to over 12,000 followers, over the course of the project.": 1,
+  "Orkonerei FM's social media manager mostly produces three to five posts per week using its AI-assisted workflow.": 1,
+  "Orkonerei FM's written policy sets a layered review sequence in which the journalist reviews AI-assisted output first, followed by a role-specific checker.": 1,
+  "Radio Domus routes drafts through Slack: journalists submit, an editor reviews for accuracy and balance, revisions follow, and approval precedes publication.": 1,
+  "Review intensity varies by audience: internal-facing outputs are checked lightly and audience-facing ones strictly.": 1,
+  "Review rigor is scaled to audience exposure: internal-facing outputs are checked lightly and audience-facing outputs strictly.": 1,
+  "The art-image chatbot routes every output with the requester's brief to the art director, who must approve it before use.": 1,
+  "The casebook describes role-specific checkers in a layered review: an editor checks on-air content and a social media manager checks platform content.": 1
+ },
+ "version": "insight-verify-v4"
+}

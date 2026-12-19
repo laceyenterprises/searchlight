@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "6d9a957b82345bbb",
+ "resolved_url": "https://www.algolia.com/blog/ai/ai-agent-evaluation-frameworks-metrics-testing-strategies",
+ "url": "https://www.algolia.com/blog/ai/ai-agent-evaluation-frameworks-metrics-testing-strategies",
+ "verdicts": {
+  "The Algolia article lists answer relevancy as a retrieval and grounding metric for RAG-enabled agents, measuring whether the final response addresses what was actually asked; it reports no accuracy comparison between retrieval and putting reference material directly in the prompt.": 1,
+  "The Algolia guide says RAG agent failures can originate in the retrieval layer (wrong documents, stale data, poor ranking) or the generation layer (hallucination, misinterpretation of context), so the two must be disentangled when evaluating accuracy.": 1,
+  "The Algolia guide says retrieval-driven agents in ecommerce or content discovery depend on business-aware retrieval (relevance tuning, reranking, query understanding), which directly shapes agent output quality, so retrieval and generation should be evaluated as separate components.": 1,
+  "The guide lists answer relevancy as a metric for RAG-enabled agents, measuring whether the final response addresses what was asked, and names NDCG and MRR as ranking-quality metrics for search-based retrieval layers.": 1
+ },
+ "version": "insight-verify-v4"
+}

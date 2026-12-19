@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "23ca822c25a774fb",
+ "resolved_url": "https://arxiv.org/html/2608.04625",
+ "url": "https://arxiv.org/html/2608.04625",
+ "verdicts": {
+  "In arXiv 2608.04625, human experts reached GMV +2.679% after 10 iterations over 14 days, while the agent took five strategies over 8 days.": 1,
+  "In arXiv 2608.04625, the final agent strategy showed GMV +4.829% (95% CI [2.38, 7.27]) versus control.": 0,
+  "Kuaishou tested each agent-generated strategy on 10% of production traffic against an equally sized baseline group; the final strategy lifted GMV 4.829%.": 0,
+  "Kuaishou's expert-designed strategy achieved 2.679% GMV lift after 10 iterations in 14 days, while the agent completed five iterations in eight days.": 0,
+  "The A/B Agent paper (arXiv 2608.04625) put 10% of production traffic in a treatment group in each online round, alongside a same-size baseline control group.": 1
+ },
+ "version": "insight-verify-v4"
+}

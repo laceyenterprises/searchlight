@@ -1,0 +1,340 @@
+{
+ "arm_id": "perplexity.search",
+ "cell_sha": "c32c2036c776b296",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Top resources for learning to code remain technical documentation (68%), online resources (59%) and Stack Overflow (51%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In Stack Overflow's 2025 Developer Survey, technical documentation was the top resource developers used for learning to code, at 68%.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "respondents overwhelmingly favored technical documentation (**82%**) ahead of written tutorials and how-to videos (**66%** each), and blogs (**63%**)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In Docker's 2025 State of Application Development survey, 82% of respondents learning to code via online resources favored technical documentation, the most favored format.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developers learning to code in the past year are continuing to use technical documentation more than other resources (68%)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Among developers who learned to code in the past year, technical documentation was used more than other resources, at 68% in the 2025 Stack Overflow Developer Survey.",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reading** **documentation tops the list**, as in last year’s report",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In Docker's 2025 State of App Dev report, reading documentation is the most common way developers prefer to learn, cited by 29% of respondents.",
+   "url": "https://www.docker.com/blog/docker-state-of-app-dev-dev-ex-productivity/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "As part of our annual Developer Survey, we ask about how developers learned to code originally, if they’re learning new tools, and what sources they use.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Stack Overflow annual Developer Survey asks developers how they originally learned to code, whether they are learning new tools, and which sources they use.",
+   "url": "https://stackoverflow.blog/2026/01/29/are-you-learning-with-ai-we-want-to-know-about-it/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "continued reliance on traditional formats like written documentation (72%) and video tutorials (67.1%)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In Instruqt's State of Developer Adoption 2025 report, 72% of companies rely on written documentation as a traditional format for developer enablement.",
+   "url": "https://www.prweb.com/releases/instruqt-launches-state-of-developer-adoption-2025-report-302456169.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "58.9% turned to technical documentation, 52.7% used AI code-generation tools, 51.7% sought out other online resources, and 33.8% visited Stack Overflow.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Stack Overflow's 2026 Developer Survey, 58.9% of respondents who learned a new coding skill or language this year used technical documentation, the most common of the resources listed.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-annual-developer-survey-ai-trust-conditional/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "developers most often relied on developer community websites and forums (60%)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the SAP 2026 Developer Insights Survey, 60% of developers most often relied on developer community websites and forums for learning.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "a significant number of respondents view AI chatbots as potential replacements for written tutorials",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In a developer survey on learning and issue-resolution resources, a significant number of respondents viewed AI chatbots as potential replacements for written tutorials.",
+   "url": "https://sugaku.net/oa/W4403444146/investigating-developers-preferences-for-learning-and-issue-resolution-resources-in-the-chatgpt-era",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "technical documentation (68%), online resources (59%) and Stack Overflow (51%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the 2025 Stack Overflow Developer Survey, 59% of developers used online resources to learn to code.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "written tutorials and how-to videos (**66%** each)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In Docker's 2025 survey, written tutorials were favored by 66% of respondents learning to code via online resources, tied with how-to videos.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "44% learned with the help of AI-enabled tools, up from 37% in 2024.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the 2025 Stack Overflow Developer Survey, 44% of developers who learned to code in the past year used AI tools, up from 37% in 2024.",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some **29%** say they lean on documentation, edging out videos and side projects (**28% each**) and slightly ahead of structured online training (**26%**).",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Docker's survey found 29% of developers lean on documentation to learn, slightly ahead of videos and side projects (28% each) and structured online training (26%).",
+   "url": "https://www.docker.com/blog/docker-state-of-app-dev-dev-ex-productivity/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "developers use less tools to learn on average in the last year, showing a consolidation to fewer key resources.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Stack Overflow's survey data shows developers used fewer learning tools on average in the last year, indicating consolidation to fewer key resources.",
+   "url": "https://stackoverflow.blog/2026/01/29/are-you-learning-with-ai-we-want-to-know-about-it/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "written documentation (72%) and video tutorials (67.1%)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In Instruqt's State of Developer Adoption 2025 report, video tutorials are used by 67.1% of companies, slightly less than written documentation (72%).",
+   "url": "https://www.prweb.com/releases/instruqt-launches-state-of-developer-adoption-2025-report-302456169.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "52.7% used AI code-generation tools",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the 2026 Stack Overflow survey, 52.7% of learners used AI code-generation tools to learn, second to technical documentation (58.9%).",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-annual-developer-survey-ai-trust-conditional/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "self-directed learning using documentation and sample code (41%)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the SAP 2026 Developer Insights Survey, 41% of developers used self-directed learning with documentation and sample code.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "video tutorials continue to be highly preferred for their comprehensive coverage",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The survey found video tutorials remain highly preferred by developers for their comprehensive coverage.",
+   "url": "https://sugaku.net/oa/W4403444146/investigating-developers-preferences-for-learning-and-issue-resolution-resources-in-the-chatgpt-era",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "technical documentation (68%), online resources (59%) and Stack Overflow (51%) though all show lower usage this year compared to last.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the 2025 Stack Overflow Developer Survey, 51% of developers used Stack Overflow as a learning resource for coding.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "and blogs (**63%**)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In Docker's 2025 survey, blogs were favored by 63% of respondents learning to code via online resources, behind documentation and written tutorials.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "69% of developers have spent time in the last year learning new coding techniques or a new programming language",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the 2025 Stack Overflow Developer Survey, 69% of developers spent time in the last year learning new coding techniques or a new programming language.",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "as in last year’s report — that despite the rise in new and interactive forms of learning.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Documentation was also the top learning preference in Docker's previous year's report, despite the rise of new and interactive forms of learning.",
+   "url": "https://www.docker.com/blog/docker-state-of-app-dev-dev-ex-productivity/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "developers need to use multiple sources to learn how to code: web forums, videos, technical documentation, etc.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Stack Overflow holds that developers need multiple sources to learn to code, including web forums, videos, and technical documentation.",
+   "url": "https://stackoverflow.blog/2026/01/29/are-you-learning-with-ai-we-want-to-know-about-it/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "hands-on, real-world training is ranked as the most effective method for developer enablement—yet only 32.9% of companies are using it today.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Instruqt's report ranks hands-on, real-world training as the most effective developer enablement method, yet only 32.9% of companies use it, far fewer than use written documentation.",
+   "url": "https://www.prweb.com/releases/instruqt-launches-state-of-developer-adoption-2025-report-302456169.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "51.7% sought out other online resources",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the 2026 Stack Overflow survey, 51.7% of learners sought out other online resources.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-annual-developer-survey-ai-trust-conditional/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "online tutorials, how-to videos, or webinars (47%)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the SAP 2026 Developer Insights Survey, 47% of developers relied on online tutorials, how-to videos, or webinars for learning.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "AI chatbots are increasingly considered valuable supplements to video tutorials",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The survey found developers increasingly consider AI chatbots valuable supplements to video tutorials.",
+   "url": "https://sugaku.net/oa/W4403444146/investigating-developers-preferences-for-learning-and-issue-resolution-resources-in-the-chatgpt-era",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "though all show lower usage this year compared to last.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Usage of technical documentation, online resources and Stack Overflow for learning to code was lower in 2025 than in the previous year.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**reading documentation tops the list**, as in last year’s report",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Reading documentation was the top way developers prefer to learn in Docker's 2025 report, as in the previous year's report.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stack Overflow (84%), GitHub (67%), and YouTube (61%) leading the pack.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The 2025 Stack Overflow Developer Survey found developers rely on a portfolio of community resources, led by Stack Overflow (84%), GitHub (67%), and YouTube (61%).",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "33.8% visited Stack Overflow",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the 2026 Stack Overflow survey, 33.8% of learners visited Stack Overflow itself, the least used of the listed resources.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-annual-developer-survey-ai-trust-conditional/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "strong reliance on tutorials, documentation, forums, and community resources.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The SAP 2026 Developer Insights Survey report says developers rely strongly on tutorials, documentation, forums, and community resources to build skills.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "44% of developers are turning to AI tools to learn to code, up from last year (37%).",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "44% of developers in the 2025 Stack Overflow survey used AI tools to learn to code, up from 37% the previous year.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some **29%** say they lean on documentation, edging out videos and side projects (**28% each**) and slightly ahead of structured online training (**26%**).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In Docker's 2025 survey, 29% of developers said they lean on documentation to learn, slightly ahead of videos and side projects (28% each) and structured online training (26%).",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "over half of our respondents (52%) acquiring a new coding skill or learning a new programming language this year",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "52% of respondents in Stack Overflow's 2026 Developer Survey acquired a new coding skill or learned a new programming language this year.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-annual-developer-survey-ai-trust-conditional/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For those specifically learning to code for AI, 53% used AI tools.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Among developers specifically learning to code for AI, 53% used AI tools in the 2025 Stack Overflow survey.",
+   "url": "https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Drawing insights from over 4,500 developers, engineers, and tech leaders",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Docker's 2025 State of Application Development survey drew over 4,500 developers, engineers, and tech leaders and was conducted by Docker's User Research Team in fall 2024.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q07"
+}

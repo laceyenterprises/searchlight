@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "fe883f7cd2175061",
+ "resolved_url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution/",
+ "url": "https://www.3dissue.com/ethical-ai-for-editors-fact-checking-bias-controls-and-attribution",
+ "verdicts": {
+  "3D Issue's bias controls include human editor bias reviews of AI-assisted stories, checking whether communities are described fairly and claims are properly qualified and sourced.": 1,
+  "3D Issue's checklist requires editors to record source URLs and access dates in project notes as part of fact verification.": 1,
+  "3D Issue's checklist requires extra sign-off from a subject expert and/or senior editor before release of sensitive or high-impact AI-assisted pieces.": 1,
+  "3D Issue's checklist requires hallucination scrubbing: any AI-generated content that cannot be traced to a real document must be cut.": 1,
+  "3D Issue's editorial checklist requires dual-source verification: every fact in an AI-assisted article must be checked against at least two independent, reputable sources.": 1,
+  "3D Issue's rule of thumb is that no uncited, AI-originated facts may reach publication, and a human editor must verify all data from reputable, independent sources.": 1
+ },
+ "version": "insight-verify-v4"
+}

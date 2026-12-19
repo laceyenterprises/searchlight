@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "1571592d72fd9811",
+ "resolved_url": "https://labs.beconfident.app/papers/introducing-groom",
+ "url": "https://labs.beconfident.app/papers/introducing-groom",
+ "verdicts": {
+  "A GROOM example page's frontmatter shows the confidence field set to the value \"established\".": 1,
+  "GROOM also records confidence in a namespaced front-matter field, 'x-groom.confidence', with the value 'established'.": 1,
+  "GROOM can run on its own format or on Google's Open Knowledge Format, keeping the corpus portable.": 1,
+  "GROOM entries carry 'updated' and 'timestamp' fields, and a page's timestamp is used to decide whether a refresh is due after the 24-hour freshness window.": 0,
+  "GROOM entries use front-matter metadata fields such as tags, updated and timestamp to show provenance and freshness (e.g. tags: [groom, gates]).": 0,
+  "GROOM's plain knowledge-base format uses markdown with YAML frontmatter containing a title, summary, tags, an updated date, and a confidence level.": 1,
+  "GROOM's runtime does not read the frontmatter metadata (such as confidence) to do its job.": 1,
+  "The GROOM paper's page front matter carries a 'confidence' tag with the value 'established' to mark how reliable the entry is.": 0
+ },
+ "version": "insight-verify-v4"
+}

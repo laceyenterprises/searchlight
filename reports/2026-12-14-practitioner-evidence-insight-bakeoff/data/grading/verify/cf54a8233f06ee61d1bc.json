@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "e363e683cecbf8c1",
+ "resolved_url": "https://globalnodes.com/blogs/how-to-build-an-evaluation-harness-for-production-ai-agents",
+ "url": "https://globalnodes.com/blogs/how-to-build-an-evaluation-harness-for-production-ai-agents",
+ "verdicts": {
+  "Automated evaluation runs execute on every meaningful change (prompt, tool definition, model version, retrieval index) and on a schedule against live or shadow traffic samples.": 1,
+  "Each test case in the suite should have an expected outcome or a scoring rubric.": 1,
+  "Evaluation results should act as release gates, with failures blocking promotion or triggering alerts, and be surfaced in the same observability stack as production telemetry.": 1,
+  "LLM-as-judge scoring should be validated and combined with deterministic checks (exact tool calls, schema validation, citation presence) and human review of a sample.": 1,
+  "The evaluation harness guidance recommends starting the test suite with a curated set of real or realistic tasks that reflect production traffic.": 1,
+  "The harness regression-tests the agent against a frozen golden set of cases.": 1,
+  "The suite should include happy paths, edge cases, ambiguous inputs, and deliberate failure scenarios.": 1,
+  "The test suite should be stored under version control so that it evolves along with the agent.": 1
+ },
+ "version": "insight-verify-v4"
+}

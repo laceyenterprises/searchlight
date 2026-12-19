@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "5e6d34be28e19800",
+ "resolved_url": "https://www.boneconsulting.com/insight/evaluation-suite-agents-that-ship",
+ "url": "https://www.boneconsulting.com/insight/evaluation-suite-agents-that-ship",
+ "verdicts": {
+  "B One Consulting describes golden sets as a representative sample of real cases drawn from production traffic or operator examples, with documented expected outputs.": 1,
+  "B One Consulting describes regression suites as running every change against the golden set automatically, where a regression is a case that previously passed and now fails.": 1,
+  "B One Consulting recommends growing the golden set over time, especially with cases where the agent surprised the team.": 1,
+  "B One Consulting recommends starting with a small golden set of real operator examples and a clear pass criterion, running it on every change, and adding adversarial probes, drift detection and online sampling later.": 1,
+  "B One Consulting says teams feed cases from sampled production sessions that human reviewers tagged as surprising or poorly handled back into the golden set and adversarial probes.": 1,
+  "B One Consulting says teams pull a small fraction of real sessions for human review by operators, domain experts, or the build team, who tag surprising or poorly handled cases and new patterns.": 1
+ },
+ "version": "insight-verify-v4"
+}

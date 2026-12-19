@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "5fe3e0a45545076b",
+ "resolved_url": "https://github.com/OpenVTC/vta-agent-memory/pull/44",
+ "url": "https://github.com/OpenVTC/vta-agent-memory/pull/44",
+ "verdicts": {
+  "In PR #44 a verified record must cite at least one evidence item or it ranks as an inference.": 1,
+  "In PR #44 an optional 0–1 confidence is shown in recall output but never used for ranking because different writers' numbers aren't on the same scale.": 1,
+  "OpenVTC vta-agent-memory PR #44 requires a `basis` field with values declared, observed, verified or inferred; saves without one are rejected and older records read as unstated.": 1,
+  "PR #44 includes basis and confidence in the record's signature so they can't be changed after saving.": 1,
+  "PR #44 multiplies relevance by a basis weight: verified 10, observed 9, unstated 8, inferred 6.": 1
+ },
+ "version": "insight-verify-v4"
+}

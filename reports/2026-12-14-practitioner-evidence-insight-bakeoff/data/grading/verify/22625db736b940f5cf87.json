@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "e289338806b7852c",
+ "resolved_url": "https://count.co/ai/do-citations-reduce-ai-hallucinations",
+ "url": "https://count.co/ai/do-citations-reduce-ai-hallucinations",
+ "verdicts": {
+  "Count tested its canvas agent on 16 GDPval professional tasks (13 written reports, 3 spreadsheet analyses).": 1,
+  "Count used independent models, in three passes with majority wins, to list and judge every factual statement against what the agent fetched or computed.": 1,
+  "Count's median share of statements supported by sources was 66.7% with no citations, 86.7% when citing, and 88.9% when every sentence was labelled.": 1,
+  "Count's two checking models agreed on 75% to 89% of statements depending on condition.": 1,
+  "In Count's planted-fault test, the reviewer found the fault in 14 of 15 plain reports (93%).": 1,
+  "In Count's reviewer-and-repair loop, 28 of 105 repairs made the page worse.": 1,
+  "In Count's test, giving the writer the list of unsupported sentences removed 65% of them, while reviewer notes removed 8% to 20%.": 1
+ },
+ "version": "insight-verify-v4"
+}

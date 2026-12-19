@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "63d323402a0950bf",
+ "resolved_url": "https://arxiv.org/html/2609.22537v1",
+ "url": "https://arxiv.org/html/2609.22537v1",
+ "verdicts": {
+  "EvidenT checked extracted passages against cited documents using five-token overlap with a 0.7 threshold, searched other retrieved documents when the cited one had zero overlap, and dropped unmatched passages.": 1,
+  "EvidenT verifies extracted evidence against retrieved documents using deterministic lexical alignment before answer generation, without model retraining, to filter unsupported content and correct citation drift.": 1,
+  "EvidenT was evaluated on approximately 500 real enterprise queries, where it improved gold-source hit rate by an average of 29% over prompting baselines.": 1,
+  "EvidenT's pilot with 55 users and about 4,000 queries exposed plausible URLs absent from retrieval, valid documents lacking the claimed evidence, and hard-to-locate supporting text.": 1,
+  "In the EvidenT evaluation, the pipeline produced no citations to non-retrieved URLs and achieved near-saturated answer-to-source lexical coverage.": 1,
+  "The EvidenT authors ran a month-long pilot of a standard RAG enterprise assistant with 55 users and about 4,000 real queries, and used the resulting dataset to evaluate their approach.": 1,
+  "The EvidenT gold dataset is intentionally non-exhaustive: it holds SME-identified documents sufficient to answer each question rather than all valid sources.": 1,
+  "The EvidenT pilot identified three citation failure modes: hallucinated links, citation drift (cited passage doesn't support the claim), and limited traceability.": 1
+ },
+ "version": "insight-verify-v4"
+}

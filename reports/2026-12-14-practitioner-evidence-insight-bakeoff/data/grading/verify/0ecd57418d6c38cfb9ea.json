@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "558aa02a1e6e3050",
+ "resolved_url": "https://arxiv.org/abs/2607.01418",
+ "url": "https://arxiv.org/abs/2607.01418",
+ "verdicts": {
+  "Microsoft's command-line coding agent study used a Bayesian structural-time-series synthetic control from 10 groups of never-users, finding merged PRs per engineer per day 24.0% higher than the counterfactual.": 0,
+  "Microsoft's synthetic control used 461 pre-rollout days and 115 post-rollout days.": 0
+ },
+ "version": "insight-verify-v4"
+}

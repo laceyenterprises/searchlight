@@ -1,0 +1,16 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "0762409facecc258",
+ "resolved_url": "https://every.to/p/this-is-how-the-every-editorial-team-uses-ai",
+ "url": "https://every.to/p/this-is-how-the-every-editorial-team-uses-ai",
+ "verdicts": {
+  "A writer at Every (the staff writer and AI editorial lead) keeps final review for themselves, reading the piece as a reader and killing content that feels like brand broadcasting rather than a friend reporting from the frontier.": null,
+  "As a final editing step, Every runs a style check skill against its house guide, and the editorial skills (triage, AI tells, style checker) are stored in Every's GitHub for easy updating.": null,
+  "Editors at Every run a colleague's top-edit skill on a piece before sending it to that colleague, making the skill a pre-review checkpoint between editors.": null,
+  "Every built a 'top-edit' skill that screens drafts for recurring problems such as vague openers, unsourced quotes and data, AI tells, hedging, and marketing speak, mainly for other editors on the team.": null,
+  "Every's editors read and edit pieces on their own first, and use AI only as a backup (a 'bullpen') when on deadline or needing an outside opinion, so human editors remain the primary reviewers of AI-assisted drafts.": null,
+  "Every's editors use AI during line editing to break down technical passages paragraph by paragraph, making dense material accessible to a sophisticated but non-technical audience.": null,
+  "Every's editors use AI to give a first-pass judgment on pitches and drafts, assessing potential, fit with what Every publishes, and whether the draft has a coherent thesis.": null
+ },
+ "version": "insight-verify-v4"
+}

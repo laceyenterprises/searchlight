@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "advanced",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.8,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:15:18.247328Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5190,
+   "chars_kept": 5087,
+   "clip": true,
+   "page_chars_delivered": 83947,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "196530a15a91ce0b3127984596f976b953304c1aab0f093f51dba35b9d2d82a4",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1418d7b70305906fdbd83455f1e10f4099de969ff1bfd8d5235dde63082c2067",
+   "title": "Building Customer Support AI Agents at 100M-User Scale: An Evaluation-Driven Framework",
+   "url": "https://arxiv.org/html/2606.08867"
+  },
+  {
+   "chars_delivered": 5037,
+   "chars_kept": 4909,
+   "clip": true,
+   "page_chars_delivered": 48409,
+   "page_chars_kept": 19999,
+   "page_clip": true,
+   "page_sha256_kept": "6ea3b5c887ea92cb59ceb1e8468e506f51b3c426aceede26203e278dcd439e8b",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "872e94d5d007d8104694bd634a12f39004dd852f1cd4991995143671241f95ec",
+   "title": "Randomized Controlled Trials for Conditional Access Optimization Agent",
+   "url": "https://arxiv.org/html/2511.13865"
+  },
+  {
+   "chars_delivered": 4929,
+   "chars_kept": 4889,
+   "clip": true,
+   "page_chars_delivered": 188138,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "9383a8d7ef020d219c2879c75fad8ac62774242eafe7639db45d588cc24a1cb6",
+   "post_step": "fetched",
+   "published": "2026-06-30",
+   "sha256": null,
+   "sha256_kept": "72ac22873bc9aaaf85bac11d73d07277d72d0e93b80bb458dd9aafb6afd9fae8",
+   "title": "Generative AI and Sales Productivity:Field Experiments in Online Retail",
+   "url": "https://arxiv.org/html/2510.12049v6"
+  },
+  {
+   "chars_delivered": 5135,
+   "chars_kept": 5117,
+   "clip": true,
+   "published": "2026-06-07",
+   "sha256": null,
+   "sha256_kept": "68e7bbe0b059a85dabc1e7e81464f8b4e151c5e5225678662f186356593078df",
+   "title": "Building Customer Support AI Agents at 100M-User Scale: An Evaluation-Driven Framework",
+   "url": "https://arxiv.org/pdf/2606.08867"
+  },
+  {
+   "chars_delivered": 5236,
+   "chars_kept": 5247,
+   "clip": false,
+   "published": "2026-04-20",
+   "sha256": null,
+   "sha256_kept": "58ab3933c018963ada67853bd36ec4c849b0225ebf2159523b77cd8f36251bdb",
+   "title": "Going AI-Native: How We Handed Our Backlog to Agents - MerciYanis Engineering Blog",
+   "url": "https://engineering.merciyanis.com/blog/going-ai-native-how-we-handed-our-backlog-to-agents"
+  },
+  {
+   "chars_delivered": 5568,
+   "chars_kept": 5112,
+   "clip": true,
+   "published": "2026-11-04",
+   "sha256": null,
+   "sha256_kept": "4c38b532f4a571be28ed98efaca566b9e6ad1345bfa23021278b2a2229aba38d",
+   "title": "Compare AI agent changes with Online Experiments in Agent Observability | Datadog",
+   "url": "https://www.datadoghq.com/blog/online-experiments-agent-observability"
+  },
+  {
+   "chars_delivered": 4563,
+   "chars_kept": 4472,
+   "clip": true,
+   "published": "2026-10-15",
+   "sha256": null,
+   "sha256_kept": "004958335c38ddb8b3c6e5a712a847452589161c0fad2fccfc5a444a26b6905c",
+   "title": "Collaborating with AI Agents: A Field Experiment on Teamwork, Productivity, and Performance",
+   "url": "https://arxiv.org/html/2503.18238"
+  },
+  {
+   "chars_delivered": 3962,
+   "chars_kept": 3957,
+   "clip": true,
+   "published": "2026-11-12",
+   "sha256": null,
+   "sha256_kept": "53294bcef40e19e00ba4be2967471844e23835a9c28cc4940fb49f1232104bf0",
+   "title": "Optimizing cost per task and proving agent ROI on Amazon Bedrock | Artificial Intelligence",
+   "url": "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/"
+  },
+  {
+   "chars_delivered": 4962,
+   "chars_kept": 4819,
+   "clip": true,
+   "published": "2026-08-07",
+   "sha256": null,
+   "sha256_kept": "31958327728e8aaa5072567df69818f2b7b053d8355e91f946913933f51109b7",
+   "title": "How to Prove AI Agent ROI: An Attribution Method",
+   "url": "https://brainverse.ai/insights/how-to-prove-ai-agent-roi-attribution-method"
+  },
+  {
+   "chars_delivered": 5117,
+   "chars_kept": 5056,
+   "clip": true,
+   "published": "2026-11-05",
+   "sha256": null,
+   "sha256_kept": "053677ff8d95f0664aa532b8b8f67ba6fef5e4d9805d39a8992bf82bd98120d1",
+   "title": "AI Research Brief Nubank cuts AI agent update cycles from three weeks to under five days by testing on simulated",
+   "url": "https://filemanager-cdn.mziq.com/published/59a081d2-0d63-4bb5-b786-4c07ae26bc74/4b1538a6-efd4-4e0f-9681-000c39b39f60"
+  }
+ ],
+ "latency_ms": 2931.7,
+ "notices": null,
+ "profile_sha256": "88308d01ed23b49ec569daa2ee71d3c899468937cb93d84db6f9d9f9cebfd885",
+ "question_id": "Q24",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "advanced",
+   "objective": "Identify which comparison groups (control groups, baselines, counterfactuals) teams have used to estimate the business impact of AI agents deployed in production, such as randomized holdouts, A/B tests, phased rollouts, difference-in-differences against non-adopting teams, pre-deployment baselines, and human-only workflows. Prioritize primary sources (company engineering blogs, case studies, academic papers, field experiments) and credible reporting that describe the methodology and report verifiable details like sample size, metrics (resolution rate, cost per ticket, productivity, revenue), duration, and measured lift.",
+   "search_queries": [
+    "AI agents production impact control group",
+    "AI agent deployment A/B test holdout measurement",
+    "measuring AI agents business impact baseline comparison"
+   ],
+   "session_id": "sl-parallel.search-Q24-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "7175459c2e6845da98082f0e350ade43",
+ "response": {
+  "chars": 53484,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:15:15.315543Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

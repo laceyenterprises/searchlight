@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "b9f4c8903b1c4c96",
+ "resolved_url": "https://fly.io/blog/a-blog-if-kept/",
+ "url": "https://fly.io/blog/a-blog-if-kept",
+ "verdicts": {
+  "Fly.io's Thomas Ptacek says the team serializes behind an editorial function and noodles on posts interminably.": 1,
+  "Fly.io's post discloses no readership data for its cadence change.": 0,
+  "Ptacek called his worry about wearing out Fly.io's welcome on Hacker News dumb and plans to write a normal blog like it's 2008.": 1
+ },
+ "version": "insight-verify-v4"
+}

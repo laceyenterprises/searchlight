@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "0c622524b9801a12",
+ "resolved_url": "https://terencekok.com/blog/attribution-methods-for-ai-benefits/",
+ "url": "https://terencekok.com/blog/attribution-methods-for-ai-benefits/",
+ "verdicts": {
+  "A randomised holdout keeps a random share of teams, agents, cases or customers without the AI during the pilot, and the difference in outcomes between the groups is taken as the effect.": 1,
+  "A randomised holdout keeps a random share of teams, agents, cases or customers without the AI for the pilot's length, so the outcome difference between groups is attributed to the AI.": 1,
+  "A staggered rollout compares each wave of teams receiving the AI with teams still waiting, using difference-in-differences, as an alternative when withholding the tool for the whole pilot is unacceptable.": 1,
+  "Brynjolfsson, Li and Raymond used a staggered rollout to study 5,172 customer-support agents, finding productivity rose 15 per cent on average and 30 per cent for novice and lower-skilled workers.": 1,
+  "Cui and colleagues pooled three randomised experiments (Microsoft, Accenture, a Fortune 100 company) covering 4,867 developers given an AI coding assistant, finding completed tasks rose 26.08 per cent with a standard error of 10.3 per cent.": 1,
+  "Cui and colleagues pooled three randomised experiments (Microsoft, Accenture, a Fortune 100 company) with 4,867 developers using an AI coding assistant, using no-AI comparison groups, and found completed tasks rose 26.08 per cent (SE 10.3 per cent).": 1,
+  "Difference-in-differences relies on the assumption that treated and comparison groups would have moved in parallel absent the AI, which the pre-rollout baseline is used to check.": 1,
+  "For AI systems that cannot be split by user (e.g. routing, pricing, dispatch), a switchback test randomises by time and place, running the AI in some time blocks and the old rules in others; DoorDash described using it for its dispatch algorithm.": 1,
+  "For an organisation-wide change such as a finance close assistant, the recommended approach is a trend-adjusted before-and-after comparison, reported as capacity and graded low.": 0,
+  "If the order of rollout waves is drawn by lot, the design becomes a stepped-wedge trial, a variant of the randomised controlled trial, with nearly the same confidence as a holdout.": 1,
+  "In a staggered rollout, the AI reaches teams in waves and each wave is compared, using difference-in-differences, with the teams still waiting; this is an alternative when withholding the tool from some teams for the whole pilot is unacceptable.": 1,
+  "Randomising whole teams or sites prevents most leakage, such as held-out agents copying AI drafts from colleagues or supervisors moving hard cases to the AI group.": 1,
+  "Switchback testing randomises by time and place, running the AI in some time blocks and the old rules in others; DoorDash used it for its dispatch algorithm, switching between treatment and control in particular regions over time.": 1,
+  "Synthetic control builds a weighted combination of untreated units matching the treated unit's pre-change history, for cases where the AI goes live in a single unit such as a country, branch network or plant.": 1,
+  "The unit of randomisation for a holdout should be where the AI is used and its effects stay contained, such as individuals for a drafting assistant or whole teams or sites for tools that change how teams share work, to limit leakage between groups.": 1
+ },
+ "version": "insight-verify-v4"
+}

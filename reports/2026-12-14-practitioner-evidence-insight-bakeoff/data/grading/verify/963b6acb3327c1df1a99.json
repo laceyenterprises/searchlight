@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "18c17761616a53ac",
+ "resolved_url": "https://www.facebook.com/officialstackoverflow/posts/software-developers-are-constantly-learning-especially-when-the-technology-we-us/1275551811286998/",
+ "url": "https://www.facebook.com/officialstackoverflow/posts/software-developers-are-constantly-learning-especially-when-the-technology-we-us/1275551811286998/",
+ "verdicts": {
+  "The Stack Overflow 2024 Developer Survey asked developers which tools they turn to when learning a new programming language or technology, but the supplied excerpt does not name any specific written formats or give results.": null,
+  "The Stack Overflow 2024 Developer Survey asked developers which tools they turn to when they want to learn a new programming language or technology.": null
+ },
+ "version": "insight-verify-v4"
+}

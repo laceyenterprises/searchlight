@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "82d61756a7fc17d6",
+ "resolved_url": "https://ikawn.com/blog/agent-intervention-holdouts-commerce-automation-incrementality/",
+ "url": "https://ikawn.com/blog/agent-intervention-holdouts-commerce-automation-incrementality/",
+ "verdicts": {
+  "In iKawn's design, the holdout group is a comparable group of customers who did not receive the discretionary agent intervention, used to estimate incremental outcomes beyond what would have happened anyway.": 1,
+  "Required service, order updates, and existing customer commitments stay available to both the intervention and holdout groups, so the holdout covers only discretionary guidance.": 1,
+  "iKawn describes randomized holdouts, where eligible customers are randomly assigned to the proposed agent intervention or to the normal experience, as the way to measure whether an ecommerce AI agent improves outcomes.": 1,
+  "iKawn recommends assigning customers consistently to the intervention or holdout group rather than assigning individual messages, so the same person is not in both groups across sessions.": 1,
+  "iKawn says assignment should be recorded before execution and retained even if a message fails to send, rather than comparing only delivered messages against everyone else, which introduces selection differences.": 1,
+  "iKawn's illustrative example compares two groups of 1,000 eligible customers, with 120 orders in the intervention group versus 110 in the holdout, giving an incremental lift of 10 orders (one percentage point), not 120 orders credited to the agent.": 1
+ },
+ "version": "insight-verify-v4"
+}

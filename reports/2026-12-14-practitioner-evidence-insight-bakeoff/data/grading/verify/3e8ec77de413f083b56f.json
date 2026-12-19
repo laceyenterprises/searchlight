@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "f6b79f0422e2319f",
+ "resolved_url": "https://dev.to/scaccogatto/dont-store-trust-derive-it-a-trust-model-for-agent-written-docs-515e",
+ "url": "https://dev.to/scaccogatto/dont-store-trust-derive-it-a-trust-model-for-agent-written-docs-515e",
+ "verdicts": {
+  "OKF derives trust tiers at read time from the frontmatter: unverified if no `verified` key, machine-confirmed if only non-human verifiers, human-reviewed if any human verifier, and stale once stale_after has passed.": 1,
+  "OKF frontmatter uses a `generated: {by, at}` field to record who produced the current content and when it last meaningfully changed.": 1,
+  "OKF records sources with per-source credibility signals such as author, last_modified, and usage_count in a `sources[]` field.": 1,
+  "OKF uses a machine-parseable actor prefix convention to distinguish humans, automation processes, and agents/tools in the provenance fields.": 1,
+  "OKF uses lifecycle fields `status` (draft/stable/deprecated) and an absolute `stale_after` date to mark staleness.": 1,
+  "The Open Knowledge Format (OKF) v0.2 frontmatter uses a `verified` field recording who confirmed a document against its sources and when, as a list of {by, at} entries.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "2f50701220302735",
+ "resolved_url": "https://www.gpthuman.org/blog/ai-assisted-writing-editorial-workflow",
+ "url": "https://www.gpthuman.org/blog/ai-assisted-writing-editorial-workflow",
+ "verdicts": {
+  "The GPTHuman editorial workflow says a good brief for AI-assisted writing should specify the audience level, business goal, required examples, forbidden claims, and desired tone.": 1,
+  "The GPTHuman workflow recommends adding a definition of done to the brief, stating which claims require links, who can approve the draft, what must be tested in the product, and when specialist review is necessary.": 1,
+  "The GPTHuman workflow says a plain-language brief should define the reader, the job the article must do, the claim it should defend, and the proof already available.": 1,
+  "The GPTHuman workflow says tone in a brief should be concrete, for example 'clear and practical for content managers' rather than 'professional and engaging.'": 1,
+  "The GPTHuman workflow separates drafting from approval: the writer owns structure and clarity, a reviewer challenges evidence and missing context, and a final editor checks presentation, links, accessibility, and disclosure.": 1,
+  "The GPTHuman workflow states that an AI draft should not be published without human review, and that an editor should verify purpose, facts, sources, examples, disclosures, and final wording first.": 1
+ },
+ "version": "insight-verify-v4"
+}

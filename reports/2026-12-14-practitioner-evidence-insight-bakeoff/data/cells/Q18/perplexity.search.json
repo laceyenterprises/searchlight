@@ -1,0 +1,165 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 12
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:48:57.316009Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1181,
+   "chars_kept": 1192,
+   "clip": false,
+   "published": "2026-11-23",
+   "sha256": null,
+   "sha256_kept": "dabdc579a5194264f383818e8153ada8e25287d3659da66100bf14bef82d7eed",
+   "title": "Knowledge Base Overview: Train Your AI Agents",
+   "url": "https://support.fgfunnels.com/article/2117-knowledge-base-overview-train-your-ai-agents"
+  },
+  {
+   "chars_delivered": 2107,
+   "chars_kept": 2114,
+   "clip": false,
+   "published": "2026-12-05",
+   "sha256": null,
+   "sha256_kept": "f0f4c88bae14664a9d554cee74424e7ddb2e8d41de8867c105d6c0215985a915",
+   "title": "Notes on: RAG Knowledge Base Freshness: The Staleness Problem Teams Solve Last - TianPan.co",
+   "url": "https://ericmjl.github.io/autolearn-knowledge-graph/Source-Notes/notes-on-rag-knowledge-base-freshness-the-staleness-problem-teams-solve-last-tianpan-co"
+  },
+  {
+   "chars_delivered": 1579,
+   "chars_kept": 1582,
+   "clip": false,
+   "published": "2026-04-07",
+   "sha256": null,
+   "sha256_kept": "9cf9b00d24390e86ec9c05225c7d73cdf6efcdad53f1a3fac085f089bdcb3de6",
+   "title": "LLM Knowledge Base Staleness: How Active Metadata Fixes It",
+   "url": "https://atlan.com/know/llm-knowledge-base-staleness/"
+  },
+  {
+   "chars_delivered": 1522,
+   "chars_kept": 1525,
+   "clip": false,
+   "published": "2026-03-12",
+   "sha256": null,
+   "sha256_kept": "d0a56db49f672834bc2b4f64a4d7669692082468a30291010e12414de038f986",
+   "title": "Knowledge Management Agent for Enterprise | ibl.ai",
+   "url": "https://ibl.ai/resources/agents/knowledge-management-agent"
+  },
+  {
+   "chars_delivered": 1154,
+   "chars_kept": 1169,
+   "clip": false,
+   "published": "2026-12-11",
+   "sha256": null,
+   "sha256_kept": "9c62a294c831c7f25d76c45ecece5cf513957de2ca5c30cd707a082b1f99cc2e",
+   "title": "RAG Data Freshness: Measure It Per Answer, Not Per Sync",
+   "url": "https://ctxflow.sh/blog/rag-data-freshness/"
+  },
+  {
+   "chars_delivered": 1137,
+   "chars_kept": 1148,
+   "clip": false,
+   "published": "2026-02-22",
+   "sha256": null,
+   "sha256_kept": "293b09b044f7d2058964de670ceda9151f62c1224ef8349b81d1073ce0703889",
+   "title": "6 Agentic Knowledge Base Patterns: How AI Agents Are Replacing ...",
+   "url": "https://opennash.com/blog/6-agentic-knowledge-base-patterns-how-ai-agents-are/"
+  },
+  {
+   "chars_delivered": 1159,
+   "chars_kept": 1162,
+   "clip": false,
+   "published": "2026-12-04",
+   "sha256": null,
+   "sha256_kept": "692b8434a31dfc5e7de7244bf7d62190175d79fd23c2a1bacc53606785687db9",
+   "title": "How to measure knowledge base staleness",
+   "url": "https://exabase.io/blog/how-to-measure-knowledge-base-staleness"
+  },
+  {
+   "chars_delivered": 488,
+   "chars_kept": 511,
+   "clip": false,
+   "published": "2026-09-08",
+   "sha256": null,
+   "sha256_kept": "4a043436205977e31431f895e6cc2210d8d2e5b03d191ab804f5396bc2d9ec4b",
+   "title": "Keep AI Agent Knowledge Up to Date: A Refresh Plan",
+   "url": "https://docsbot.ai/article/keep-ai-chatbot-knowledge-up-to-date-a-refresh-plan"
+  },
+  {
+   "chars_delivered": 1534,
+   "chars_kept": 1537,
+   "clip": false,
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "bbcb747a4921c982305051561299305302db9b3e995b6bb4e7484bb30f01b58a",
+   "title": "RAG Knowledge Base Maintenance: Versions, Duplicates, Staleness",
+   "url": "https://smartmobilehouse.com/blog/rag-knowledge-base-maintenance-versions-duplicates-staleness/"
+  },
+  {
+   "chars_delivered": 868,
+   "chars_kept": 871,
+   "clip": false,
+   "published": "2026-06-14",
+   "sha256": null,
+   "sha256_kept": "8d2ed2d241abc7518abe6c5c4532b4b6f6e9b5fd2b7c141988b444131734a692",
+   "title": "Freshness in RAG: keeping the index in sync with the world",
+   "url": "https://mohithg.com/writing/freshness-in-rag"
+  }
+ ],
+ "latency_ms": 413.6,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q18",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "knowledge base refresh triggers AI agents",
+    "stale knowledge base content agents re-indexing",
+    "RAG knowledge base staleness detection refresh"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "7595d076215e472381fabe952571b2ab",
+ "response": {
+  "chars": 17536,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:48:56.902338Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,528 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "16e56a2e84cdbd10",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "This setting prioritizes your sources rather than blocking general AI knowledge.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The source does not describe how teams test whether agent answers are supported by cited knowledge-base pages; it only describes configuring knowledge sources in Agent Builder, such as the 'Only use specified sources' setting that prioritizes designated sources.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an agent’s responses were up to 4x faster and 30% more token-efficient with the knowledge base when retrieving content to answer questions and performing team tasks",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Microsoft's early internal testing found that agent responses using the team knowledge base were up to 4x faster and 30% more token-efficient when retrieving content to answer questions and perform team tasks.",
+   "url": "https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The trace confirms which version served each request, not whether the new version answers better, so gate each promotion on your own checks.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The trace in Amazon Bedrock managed knowledge base retrieval confirms which instruction version served each request, but not whether the new version answers better, so teams must gate promotions on their own checks.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "guardrails that check whether a question is in scope and whether the sources can answer it, so agents and customers get reliable answers instead of a list of links.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SupportLogic Knowledge Agent uses guardrails that check whether a question is in scope and whether the connected sources can actually answer it, as a way to control hallucination.",
+   "url": "https://www.supportlogic.com/platform/supportlogic-ambient-ai-agents/knowledge-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Enjo Help Center uses one index, so the article a requester reads in the portal is the source Enjo cites in Slack, Microsoft Teams and website chat.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Enjo Help Center uses a single index, so the article a requester reads in the portal is the same source Enjo cites in Slack, Microsoft Teams and website chat, which keeps cited answers traceable to the pages shown to readers.",
+   "url": "https://www.enjo.ai/post/best-knowledge-base-software",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citation Quality Agent | Checks if the retrieved URLs actually support the legal arguments made",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Harvey uses a Citation Quality Agent to check whether the retrieved URLs actually support the legal arguments the agent makes.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This is easier to audit than \"black box\" chat because every response can point back to the exact doc, ticket, or meeting line it used.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source describes a knowledge management agent as a governed RAG flow that retrieves internal sources first and then writes an answer with citations, which makes it easier to audit because each response can point to the exact doc, ticket, or meeting line used.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "suggests that we should isolate the retrieval stage from the final output-generation stage.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/answers/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "source_index": 8,
+   "text": "A Microsoft Learn advisor recommended isolating the retrieval stage from the final output-generation stage when troubleshooting the Agent Builder agent.",
+   "url": "https://learn.microsoft.com/en-us/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Users could ask the agents questions in Teams, Copilot and it would serve up the relevant content from the SP knowledge base.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The forum poster tested whether the agent's SharePoint-based answers were grounded by asking questions in Teams, Copilot and Copilot Studio and checking that relevant knowledge-base content was returned; this worked until the agents began returning fallback responses.",
+   "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "respects document permissions, and cites specific documents so users can verify answers.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "EPC Group says its SharePoint Copilot agents cite specific documents so users can manually verify answers against the source.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded?srsltid=AY6E9602emzCRu4qxq31lCztadOtNC6uLvHAjFqpXjnX_jayn5nPjk6S",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the agent can't find relevant information in the knowledge sources you provide, it responds with a fallback message that states it can't find the information.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Agent Builder agents respond with a fallback message when relevant information is not found in the provided knowledge sources.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in a recent paper, we evaluated agents on the task of answering complex questions that require connecting information across multiple documents.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Microsoft evaluated agents in a paper on answering complex questions that require connecting information across multiple documents.",
+   "url": "https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the notes are retrieved, though, an answer can still name the mechanism or record ID.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Amazon Bedrock answer policies are best effort: even with a policy like \"Never share restricted engineering notes\", an answer can still name the mechanism or record ID if the notes are retrieved.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Guardrails detect whether a query is within your knowledge domain, whether the retrieved results contain information relevant to answering it, and focus retrieval on a very specific set of items",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SupportLogic's Precision RAG guardrails detect whether a query is within the knowledge domain and whether retrieved results contain information relevant to answering it, and restrict retrieval to a very specific set of items so the LLM uses only relevant information.",
+   "url": "https://www.supportlogic.com/platform/supportlogic-ambient-ai-agents/knowledge-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Once an AI knowledge base answers from the same articles, one outdated page misleads the requester who reads it and the agent that cites it.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Enjo argues that stale content in an AI knowledge base misleads both the human reader and the agent that cites the page, which is the risk that checking answers against cited pages addresses.",
+   "url": "https://www.enjo.ai/post/best-knowledge-base-software",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tests whether agents can actually use new sources to solve legal problems, using synthetic scenario generation, production simulation, and multi-agent quality assessment",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Harvey's evaluation pipeline tests whether agents can actually use new sources to solve legal problems, using synthetic scenario generation, production simulation, and multi-agent quality assessment before launch.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if it can't find sources, it should say so, ask a clarifying question, or route the user to the right owner.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source says a KM agent should follow refusal rules: if it cannot find sources, it should say so, ask a clarifying question, or route the user to the right owner.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Create a small test copy containing only a limited section of the document (for example, 20–30 pages) and add that copy as the Agent’s knowledge source/attachment.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/answers/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "source_index": 8,
+   "text": "The advisor suggested testing with a small copy of the document (20–30 pages) as the agent's knowledge source or attachment to see whether document size affects retrieval.",
+   "url": "https://learn.microsoft.com/en-us/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I can see it searching for relevant content, but no matches.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The poster observed in Copilot Studio test runs that the agent searched for content but found no matches, returning a 'couldn't find' message and a fallback response instead of cited content.",
+   "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The agent retrieves the relevant policy document, extracts the answer, and cites the source.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "EPC Group describes the agent retrieving the relevant policy document, extracting the answer, and citing the source, which is a user-side check of support rather than a formal test.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded?srsltid=AY6E9602emzCRu4qxq31lCztadOtNC6uLvHAjFqpXjnX_jayn5nPjk6S",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent Builder doesn't support blocking general AI knowledge from your agent's responses. For stricter control over knowledge sources, use Copilot Studio.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Agent Builder cannot block general AI knowledge from agent responses; Copilot Studio is recommended for stricter control over knowledge sources.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "To keep restricted content out of answers, exclude it with a metadata filter.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the AnyCompany example, restricted content is kept out of answers by excluding it with a metadata filter rather than relying on the answer policy.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A precise answer, with the items it’s based on",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SupportLogic Knowledge Agent returns an answer together with the items it is based on, which lets users see the sources behind the answer.",
+   "url": "https://www.supportlogic.com/platform/supportlogic-ambient-ai-agents/knowledge-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The questions no article covers show what to write next, and Enjo Help Center's Self-Improving Loop turns each one into a draft article once your team resolves it.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Enjo Help Center's Self-Improving Loop turns questions that no article covers into draft articles once the team resolves them, which closes knowledge gaps found in agent answers.",
+   "url": "https://www.enjo.ai/post/best-knowledge-base-software",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A model identifies specific legal materials (like statutes and judicial decisions) within the source, then reverse-engineers a precise, fact-pattern-based scenario",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Harvey generates test scenarios 'answer-first': a model identifies specific legal materials in a source, then reverse-engineers a fact-pattern scenario that forces the agent to find and interpret that material.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG works like this: retrieve top sources → draft the answer → attach citations.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source describes RAG as retrieving top sources, drafting the answer, and then attaching citations, which is the flow whose citation support can be checked.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Separately, test whether the Agent can generate a simple text response from the retrieved information without attempting to create the ZIP package.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/answers/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "source_index": 8,
+   "text": "The advisor suggested separately testing whether the agent can produce a simple text response from retrieved information without generating the ZIP package.",
+   "url": "https://learn.microsoft.com/en-us/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If I add a Confluence knowledge source, it works without issue. This is specific to Sharepoint knowledge.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The poster isolated the problem to SharePoint knowledge by comparing knowledge source types: a Confluence source worked while SharePoint did not.",
+   "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a user does not have access to a document in the agent's knowledge base, the agent will not include that document's content in its response to that user.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "EPC Group's agents only return content from documents the asking user can access, with permission filtering enforced at the Microsoft Graph level, which constrains which pages can be cited.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded?srsltid=AY6E9602emzCRu4qxq31lCztadOtNC6uLvHAjFqpXjnX_jayn5nPjk6S",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You can still test your agent on the **Preview** tab if sources aren't ready.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Users can test an agent on the Preview tab even if newly uploaded sources are not ready, but responses will not include information from files that are not yet ready.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Two restricted engineering notes belong to no tenant, so no tenant’s filter should return them.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the example setup, two restricted engineering notes belong to no tenant, so no tenant's filter should return them, which is the expectation to check against.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The gap is widest on technical and domain-specific data, where SupportLogic leads by 9 to 11 points.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SupportLogic claims Precision RAG outperforms industry benchmarks, leading by 9 to 11 points on technical and domain-specific data.",
+   "url": "https://www.supportlogic.com/platform/supportlogic-ambient-ai-agents/knowledge-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each query is paired with \"underlying materials\" (the specific statutes or decisions the evaluator expects to find), creating ground truth without human labeling.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Harvey pairs each generated query with the underlying materials the evaluator expects to find, creating ground truth without human labeling.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Yes (source-linked answers)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source's comparison table lists TicNote Cloud as providing source-linked answers (citations support), and it lists audit logs for the tools compared.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the same behavior occurs with both SharePoint knowledge sources and files uploaded directly to the Agent",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/answers/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "source_index": 8,
+   "text": "The team compared SharePoint knowledge sources with files attached directly to the agent; the same behavior occurred in both, so it did not appear limited to SharePoint permissions or indexing.",
+   "url": "https://learn.microsoft.com/en-us/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If I upload the knowledge directly into the Agent (not from Sharepoint), it works just fine.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The poster also compared against directly uploading knowledge into the agent, which worked, indicating the failure was in the SharePoint retrieval path.",
+   "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you should still audit SharePoint permissions before deploying an agent to ensure the permission model reflects your intended access boundaries.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "EPC Group recommends auditing SharePoint permissions before deploying an agent so the permission model reflects the intended access boundaries.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded?srsltid=AY6E9602emzCRu4qxq31lCztadOtNC6uLvHAjFqpXjnX_jayn5nPjk6S",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When you upload new files to SharePoint or OneDrive, it can take up to several minutes for the agent to include them in its response.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Newly uploaded SharePoint or OneDrive files can take several minutes before the agent includes them in responses.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A pin fixes the instruction, not the exact wording of each answer.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Pinning an instruction version fixes the instruction but not the exact wording of each answer.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hallucination control | Little or none | Guardrails check scope and whether sources can answer",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SupportLogic contrasts its approach with CRM knowledge search and common RAG, which it says have little or no hallucination control.",
+   "url": "https://www.supportlogic.com/platform/supportlogic-ambient-ai-agents/knowledge-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "general queries allowed agents to answer from base knowledge without citing documents, leading to false negatives due to lack of citations",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Harvey adopted answer-first scenarios because general queries let agents answer from base knowledge without citing documents, producing false negatives due to lack of citations.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fast, grounded answers (citations), permission-aware access (RBAC/SSO), audit logs, and freshness checks that cut time-to-answer.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source names permission-aware access, audit logs, and freshness checks as key criteria for a KM agent, alongside grounded citations.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I would not recommend assuming that the 200–500-page documents are unsupported solely because of their page count.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/answers/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "source_index": 8,
+   "text": "The advisor advised against assuming that 200–500-page documents are unsupported solely because of page count, and proposed a test to determine whether document size or content contributes to the failures.",
+   "url": "https://learn.microsoft.com/en-us/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I have a test user with the same permissions. There are no issues accessing the site, folder, and reading the documents as the users.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The poster ruled out permission problems by testing with a test user having the same visitor permissions and confirming they could access and read the documents.",
+   "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Knowledge domain workshop** to define the agent's scope, primary use cases, and success metrics.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "EPC Group's deployment process includes a knowledge domain workshop to define the agent's scope, use cases, and success metrics, though the source does not describe a citation-support test.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded?srsltid=AY6E9602emzCRu4qxq31lCztadOtNC6uLvHAjFqpXjnX_jayn5nPjk6S",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scoping knowledge to specific chats improves the accuracy and relevancy of agents' responses.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Scoping Teams knowledge to specific chats is said to improve accuracy and relevancy of agent responses, with a limit of five chats.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use metadata filters or separate knowledge bases to control what each tenant can retrieve.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Retrieval instructions are not an authorization or data-isolation boundary; metadata filters or separate knowledge bases control what each tenant can retrieve.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "analyzes only the information needed to produce an answer, with guardrails for relevance and correctness.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Precision RAG analyzes only the information needed to produce an answer, with guardrails for relevance and correctness.",
+   "url": "https://www.supportlogic.com/platform/supportlogic-ambient-ai-agents/knowledge-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Decision Agent | Aggregates all signals, weighs citation distributions and consistency, then makes a pass/fail determination",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Harvey's Decision Agent aggregates signals (including citation distributions and consistency) from the evaluation agents to make a pass/fail determination, with ambiguous cases routed to human review.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I also recommend including the exact Agent Instructions and the configured knowledge sources/URLs in the support ticket.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/answers/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "source_index": 8,
+   "text": "The advisor recommended including the exact agent instructions and the configured knowledge sources/URLs in the support ticket so Microsoft can determine whether the cause is configuration, indexing/retrieval, file access, or a service-side issue.",
+   "url": "https://learn.microsoft.com/en-us/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I've removed and re-added the SP knowledge multiple times. Created new agents from scratch and all have the same issue.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The poster tried removing and re-adding the SharePoint knowledge and creating new agents from scratch, and the same failure persisted.",
+   "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Answer Quality Agent | Evaluates whether the reasoning would satisfy a licensed attorney",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Harvey also uses an Answer Quality Agent to evaluate whether the agent's reasoning would satisfy a licensed attorney.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The generation of this final ZIP output fails consistently, even when the agent appears to have successfully identified the relevant source documents",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/answers/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "source_index": 8,
+   "text": "The team observed that the agent could validate the Excel mapping and recognize the source files, yet generation of the final ZIP output failed consistently.",
+   "url": "https://learn.microsoft.com/en-us/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Create a new SharePoint site with a test document and add it as knowledge to see if the issue is site-specific or tenant-wide",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A suggested check is to create a new SharePoint site with a test document and add it as knowledge, to determine whether the issue is site-specific or tenant-wide.",
+   "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We don't just check if a URL is active; we check if an agent can use it to solve a problem.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Harvey's testing goes beyond checking that a URL is active; it checks whether an agent can use the source to solve a problem.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only **modern SharePoint pages** are supported; modern pages with **SPFx components** are not supported.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/answers/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "source_index": 8,
+   "text": "Documented SharePoint knowledge limitations noted in the thread include support only for modern pages (not those with SPFx components) and that classic .aspx page content is not used for answers.",
+   "url": "https://learn.microsoft.com/en-us/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ensure the knowledge source index in Copilot Studio displays \"Ready\" and not \"Indexing\" or \"Error\"",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A Microsoft employee suggested verifying that the knowledge source index shows 'Ready' rather than 'Indexing' or 'Error', as a check on whether content is retrievable.",
+   "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q20"
+}

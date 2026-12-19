@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:53:44.237054Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 293,
+   "chars_kept": 293,
+   "clip": false,
+   "published": null,
+   "sha256": "13966b422184000be796d4fdab6ef616e407a7fc65f477772ef8e6ab177c3246",
+   "sha256_kept": "13966b422184000be796d4fdab6ef616e407a7fc65f477772ef8e6ab177c3246",
+   "title": "Rethinking Editorial Workflows in the Age of AI | Apex CoVantage",
+   "url": "https://www.apexcovantage.com/resources/blog/rethinking-editorial-workflows-in-the-age-of-ai"
+  },
+  {
+   "chars_delivered": 296,
+   "chars_kept": 296,
+   "clip": false,
+   "published": null,
+   "sha256": "a46a1a0f45dc70e68bdbf034a2d55951a3916a058b1fb615717408f88f8db290",
+   "sha256_kept": "a46a1a0f45dc70e68bdbf034a2d55951a3916a058b1fb615717408f88f8db290",
+   "title": "The AI-Assist Reckoning Inside Big Five Editorial Departments",
+   "url": "https://publishingpost.com/the-ai-assist-reckoning-inside-big-five-editorial-departments-2/"
+  },
+  {
+   "chars_delivered": 562,
+   "chars_kept": 443,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ed5c42824bbcea595b09e620d57cc78eb3b4e66f6b2fd0b72d0b1c67648ad2d4",
+   "title": "How Stuff uses AI to draft and help fact-check news",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/"
+  },
+  {
+   "chars_delivered": 234,
+   "chars_kept": 233,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "e0b30e90fd4233b23be1211c064fe2704ef635ceda41b85a554856913e84e69a",
+   "title": "AI in Publishing Workflows: 7 Smart Quality Controls",
+   "url": "https://publishingdigitaldaily.com/ai-in-publishing-workflows/"
+  },
+  {
+   "chars_delivered": 304,
+   "chars_kept": 304,
+   "clip": false,
+   "published": null,
+   "sha256": "9c8f4f52909f78d2110835480e4cd1fd514f6cd8149bc1ce82f5d1c2ddb3ee93",
+   "sha256_kept": "9c8f4f52909f78d2110835480e4cd1fd514f6cd8149bc1ce82f5d1c2ddb3ee93",
+   "title": "AI in the Editorial Room: Who’s Using It, Who’s Lying About It",
+   "url": "https://publishingpost.com/ai-in-the-editorial-room-whos-using-it-whos-lying-about-it/"
+  },
+  {
+   "chars_delivered": 469,
+   "chars_kept": 328,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ef329cdcd526d5244d8d24b290b7e24ae55332e4963cf1faf87a54a1c56ae7be",
+   "title": "Cookbook | Sanity Docs",
+   "url": "https://www.sanity.io/docs/workflows/cookbook"
+  },
+  {
+   "chars_delivered": 159,
+   "chars_kept": 159,
+   "clip": false,
+   "published": null,
+   "sha256": "9b5a86c235e637249a74d859c7e9f07c5988601f24557de04371c0e8a6709aa2",
+   "sha256_kept": "9b5a86c235e637249a74d859c7e9f07c5988601f24557de04371c0e8a6709aa2",
+   "title": "How to Build an AI Content Governance Framework for Business",
+   "url": "https://www.outrightsystems.org/blog/ai-content-governance-for-businesses/"
+  },
+  {
+   "chars_delivered": 433,
+   "chars_kept": 432,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "29027973e1a03c8fdaec3482ad5e70c02aab274debef9ca0af820125ce8eb435",
+   "title": "Editorial Policies and Publication Ethics",
+   "url": "https://stacksjournal.org/editorial-policies/"
+  },
+  {
+   "chars_delivered": 511,
+   "chars_kept": 511,
+   "clip": false,
+   "published": null,
+   "sha256": "2f744735ae623ccbea8294e68fc9b2c96a6bb8d44a2d32141b0e9ec9d226bd69",
+   "sha256_kept": "2f744735ae623ccbea8294e68fc9b2c96a6bb8d44a2d32141b0e9ec9d226bd69",
+   "title": "Best AI Software for Higher Education Admissions Teams",
+   "url": "https://www.fullfabric.com/articles/best-ai-software-admissions-teams"
+  },
+  {
+   "chars_delivered": 140,
+   "chars_kept": 140,
+   "clip": false,
+   "published": null,
+   "sha256": "993a54ef45ee5d25e906c00b80b295dfbbf9bdc037d7a7071cc93cdd34fb0a60",
+   "sha256_kept": "993a54ef45ee5d25e906c00b80b295dfbbf9bdc037d7a7071cc93cdd34fb0a60",
+   "title": "Tools That Automatically Update Documentation When Code ...",
+   "url": "https://ekline.io/blog/tools-that-automatically-update-documentation-when-code-changes"
+  }
+ ],
+ "latency_ms": 5542.3,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q03",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "How have editorial teams assigned subject-matter review of AI-assisted drafts in publicly documented workflows?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "60d0194a4d7147eeaf297cec29ced83a",
+ "response": {
+  "chars": 5434,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T06:53:38.694656Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

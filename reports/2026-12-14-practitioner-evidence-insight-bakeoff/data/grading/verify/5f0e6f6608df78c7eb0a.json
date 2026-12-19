@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "6192a2cee53e58eb",
+ "resolved_url": "https://elevenlabs.io/blog/ai-customer-service-agents",
+ "url": "https://elevenlabs.io/blog/ai-customer-service-agents",
+ "verdicts": {
+  "For queries handled by the ElevenAgents agent at Klarna, time to resolution became 10x faster.": 1,
+  "Klarna deployed ElevenAgents as first-line phone support for its 35 million US customers.": 1,
+  "Klarna's ElevenAgents deployment as first-line phone support for its 35 million US customers made time to resolution 10x faster for queries the agent handled.": 1,
+  "Revolut's ElevenAgents deployment achieved a 99.7% call success rate.": 1,
+  "Revolut's ElevenAgents deployment across the UK and Europe cut time to resolution by 8x, with a 99.7% call success rate.": 1,
+  "Revolut's deployment of ElevenAgents across the UK and Europe, serving customers in 31+ languages, reduced time to resolution by 8x.": 1,
+  "eDreams ODIGEO scaled ElevenAgents from a single-language test to production across five languages, achieving double-digit improvements in resolution speed and transfer rates.": 1,
+  "eDreams ODIGEO, after scaling ElevenAgents from a single-language test to five languages in production, achieved double-digit improvements in resolution speed and transfer rates.": 1,
+  "mdhub's AI agents handle 90% of inbound calls end-to-end, including capturing demographics, verifying insurance, and booking appointments.": 1,
+  "mdhub's time from first inquiry to appointment dropped from weeks to days after deploying ElevenAgents, and bookings increased by 30%.": 1
+ },
+ "version": "insight-verify-v4"
+}

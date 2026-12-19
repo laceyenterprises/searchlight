@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "114e30371b02f7d9",
+ "resolved_url": "https://www.intercom.com/help/en/articles/13584513-monitors-explained",
+ "url": "https://www.intercom.com/help/en/articles/13584513-monitors-explained",
+ "verdicts": {
+  "Intercom's Fin lets teams sample conversations weekly or select them by low CX scores, repeated escalations, poor answers, loops, policy breaches, legal threats, or a specific launch or pricing change.": 0
+ },
+ "version": "insight-verify-v4"
+}

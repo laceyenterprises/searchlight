@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "fc003e8cb242c1b9",
+ "resolved_url": "https://arxiv.org/html/2512.04123",
+ "url": "https://arxiv.org/html/2512.04123",
+ "verdicts": {
+  "75% of MAP case-study teams evaluate without benchmark sets, relying on A/B testing, user feedback, and production monitoring.": 1,
+  "Among practitioners who evaluated alternatives for the same objectives, 83% prefer agents over non-agentic solutions (software or human execution).": 1,
+  "Comparison to a baseline is hard when the non-agentic system mixes human procedures, legacy software, and document systems, as in the C17 HR agent case.": 1,
+  "In the MAP study of deployed agent systems, 74% of deployed agents rely primarily on human-in-the-loop evaluation.": 1,
+  "In the MAP study, 52% of deployed agents use model-based evaluation (LLM-as-a-judge) and 39% combine model-based evaluation with human verification.": 1,
+  "In the MAP study, 68% of deployed agents execute fewer than 10 steps before human intervention and 47% execute fewer than 5.": 1,
+  "In the MAP survey, only 39% of teams compare agent systems to non-agentic baselines (existing software, human execution), while 26% report no meaningful baseline exists.": 1,
+  "Interviewed practitioners report minutes-scale agents outperform human baselines by 10x, citing cases C01, C02 and C16.": 1,
+  "MAP case-study teams using an LLM judge (cases C01 and C15) have judges score confidence, send low-confidence cases to experts, and randomly sample some high-confidence outputs for validation; exact percentages are not disclosed.": 1
+ },
+ "version": "insight-verify-v4"
+}

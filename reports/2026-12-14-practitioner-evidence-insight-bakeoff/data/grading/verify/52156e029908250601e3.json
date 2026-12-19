@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "6a57a28b1afb214e",
+ "resolved_url": "https://careersatdoordash.com/blog/building-ask-doordash-part-three-evaluation",
+ "url": "https://doordash.engineering/2024/05/08/building-ask-doordash-part-three-evaluation",
+ "verdicts": {
+  "DoorDash clusters failed sessions by the rubric criterion each violated, turning a long list of failures into a ranked set of themes.": null,
+  "DoorDash instruments each agent session with OpenTelemetry, making each session a trace stored in an internal ClickHouse instance, which is the raw material every eval starts from.": null,
+  "DoorDash uses LLM-as-a-judge rather than human review as the default grading path because it needs enough samples daily to estimate production quality and fast scores to catch regressions.": null,
+  "DoorDash uses a Transcript Builder because raw traces are hard to grade directly: tool responses are large, schema scaffolding adds noise, and evidence for a criterion can span multiple spans or turns that must be reassembled.": null,
+  "DoorDash's rubrics describe what a successful session looks like rather than a single right answer, with each criterion graded as a binary check and aggregated into a session-level score.": null,
+  "DoorDash's traces record the user's input, model output, tool calls and responses, and widgets shown to the user, providing the full record of production sessions.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "e531b67631a1f011",
+ "resolved_url": "https://www.contentful.com/blog/blog-tl-dr-widget-ai-actions",
+ "url": "https://www.contentful.com/blog/blog-tl-dr-widget-ai-actions",
+ "verdicts": {
+  "Contentful's Brand Studio team used bulk AI Actions to retroactively apply TL;DRs to hundreds of older blog posts in batches of up to 200, avoiding a lengthy manual effort.": null,
+  "In Contentful's blog workflow, an AI Action drafts the TL;DR and a content editor reviews, revises, and publishes it, so editors get a faster first draft while retaining editorial judgment.": null
+ },
+ "version": "insight-verify-v4"
+}

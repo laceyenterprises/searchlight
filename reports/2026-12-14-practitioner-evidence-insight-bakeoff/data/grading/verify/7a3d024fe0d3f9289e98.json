@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "4554503d2a981e48",
+ "resolved_url": "https://www.arcade.software/post/ai-video-for-developer-marketing",
+ "url": "https://www.arcade.software/post/ai-video-for-developer-marketing",
+ "verdicts": {
+  "The Arcade article does not report developer survey results on which written formats developers use to learn a new tool; it only advises that AI-generated developer videos be published next to written docs rather than instead of them.": 1,
+  "The Arcade article identifies API quickstarts, SDK walkthroughs and changelog clips as the video formats developers actually look for, which is the article's own recommendation and not survey data.": 1,
+  "The Arcade article says developers pushed code changes to GitHub 17.9 billion times in the past 12 months, per GitHub's Octoverse 2026 report, which is a code-activity statistic and not a survey of learning formats.": 1
+ },
+ "version": "insight-verify-v4"
+}

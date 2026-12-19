@@ -1,0 +1,88 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "7f07f892c326649b",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "higher AI adoption is associated with an increase in both software delivery throughput and software delivery instability.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "DORA reports that higher AI adoption is associated with an increase in software delivery throughput (in software development, not specifically editorial publication).",
+   "url": "https://dora.dev/insights/balancing-ai-tensions/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they can produce drafts faster than they can review them, which means the backlog grows",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The geoseolab.com article states that teams scaling AI content without planning can produce drafts faster than they can review them, causing a review backlog to grow.",
+   "url": "https://geoseolab.com/blog/ai-content-is-cheap-to-produce-why-is-it-still-expensive-to-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In some cases, AI drafting took longer than manual drafting because writers had to spend time verifying what the AI got wrong.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "According to a HubSpot blog manager's account of going AI-first, AI drafting sometimes took longer than manual drafting because writers had to spend time verifying and correcting the AI's errors.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Publish:** only content that has passed verification and edit goes live",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The AI Workforce Content Model states that only content that has passed verification and edit goes live, a publishing gate rather than a measured throughput change.",
+   "url": "https://www.aiworkforce.co.uk/blogs/best-ai-tools-for-content-creation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Analysis of nearly 7000 manuscripts reveals a 42% increase in submissions",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "An analysis of nearly 7000 manuscripts found a 42% increase in manuscript submissions associated with AI use, straining peer review.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A healthy AI workflow reduces revision rounds over time as prompts, schemas, and editor habits mature.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The llmcms.org guide states that a healthy AI workflow reduces revision rounds over time as prompts, schemas, and editor habits mature.",
+   "url": "https://www.llmcms.org/guides/how-to-measure-the-impact-of-ai-on-content-production-time-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "With the assistance of AI tools, they can independently handle editing, marketing and distribution.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The guest editorial states that with AI tools, authors can independently handle editing, marketing and distribution of their work; it reports no measured publication throughput figures from editorial teams.",
+   "url": "https://www.emerald.com/aiie/article/2/2/247/1365521/Guest-editorial-AI-assisted-academic-writing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "higher AI adoption is associated with an increase in both software delivery throughput and software delivery instability.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "DORA reports that higher AI adoption is also associated with an increase in software delivery instability.",
+   "url": "https://dora.dev/insights/balancing-ai-tensions/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "links intensive use of artificial intelligence to a declining quality",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The analysis linked intensive use of artificial intelligence to declining manuscript quality.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q01"
+}

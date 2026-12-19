@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "5a620f330bd2f30d",
+ "resolved_url": "https://www.mindstudio.ai/blog/what-is-llm-wiki-karpathy-knowledge-base-architecture",
+ "url": "https://mindstudio.ai/blog/what-is-llm-knowledge-base-karpathy-wiki-architecture",
+ "verdicts": {
+  "MindStudio's summary of the LLM wiki argues stale wikis give confident answers from outdated information, requiring tracking of when entries were last verified.": 1
+ },
+ "version": "insight-verify-v4"
+}

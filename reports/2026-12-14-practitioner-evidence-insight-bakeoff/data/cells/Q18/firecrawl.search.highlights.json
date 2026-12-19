@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:48:34.510420Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 446,
+   "chars_kept": 443,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c2d72bd69d45e4c67aa28a9b8aa8f0ca713b4d85a35c1f13f1df58a97d70e592",
+   "title": "Why my Copilot Agent in Teams is not using my new knowledge source ...",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new"
+  },
+  {
+   "chars_delivered": 147,
+   "chars_kept": 147,
+   "clip": false,
+   "published": null,
+   "sha256": "176367e3b5895badfe743ae4d6917eb5baec38a5b48cc6f93a17ba9b97ec8f0d",
+   "sha256_kept": "176367e3b5895badfe743ae4d6917eb5baec38a5b48cc6f93a17ba9b97ec8f0d",
+   "title": "Add knowledge sources to an agent in Agent Builder",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge"
+  },
+  {
+   "chars_delivered": 156,
+   "chars_kept": 156,
+   "clip": false,
+   "published": null,
+   "sha256": "d4afd35d7a461240bd7862761258fa1cf95f389ac0f0cbcc5c17d6b416600f82",
+   "sha256_kept": "d4afd35d7a461240bd7862761258fa1cf95f389ac0f0cbcc5c17d6b416600f82",
+   "title": "Auto Refresh for Knowledge Base Trained Links",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links"
+  },
+  {
+   "chars_delivered": 159,
+   "chars_kept": 159,
+   "clip": false,
+   "published": null,
+   "sha256": "ebdfac2865ecdf52a6c171b20f83df706b57d1477b32bd2dd640f9c048ba9a18",
+   "sha256_kept": "ebdfac2865ecdf52a6c171b20f83df706b57d1477b32bd2dd640f9c048ba9a18",
+   "title": "AI knowledge base: 7 steps to fix wrong answers - Rezolve.ai",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it"
+  },
+  {
+   "chars_delivered": 144,
+   "chars_kept": 144,
+   "clip": false,
+   "published": null,
+   "sha256": "d2d3c83017fad8b821785be1a7ab518a943779c11a2664177994da261592cf7b",
+   "sha256_kept": "d2d3c83017fad8b821785be1a7ab518a943779c11a2664177994da261592cf7b",
+   "title": "How to Keep Your Knowledge Base Up to Date Automatically",
+   "url": "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically"
+  },
+  {
+   "chars_delivered": 164,
+   "chars_kept": 164,
+   "clip": false,
+   "published": null,
+   "sha256": "f82fabc6371aa306143447fe9193a4d3d05a9a72e63f0fb271f585821171d4bd",
+   "sha256_kept": "f82fabc6371aa306143447fe9193a4d3d05a9a72e63f0fb271f585821171d4bd",
+   "title": "What Is a Knowledge Base? Types, Examples & How to Build",
+   "url": "https://pluno.ai/blog/knowledge-base"
+  },
+  {
+   "chars_delivered": 145,
+   "chars_kept": 145,
+   "clip": false,
+   "published": null,
+   "sha256": "f6303789ea6cd89203a5301e0befe7731b3602ee7b62546d2afca8e11d5ee9ea",
+   "sha256_kept": "f6303789ea6cd89203a5301e0befe7731b3602ee7b62546d2afca8e11d5ee9ea",
+   "title": "What Is an Agent Knowledge Base? How To Build It (and Why You Need ...",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one"
+  },
+  {
+   "chars_delivered": 162,
+   "chars_kept": 162,
+   "clip": false,
+   "published": null,
+   "sha256": "6db051cb19f0ac3cf4ab8866f0e265a74cfe58320a8f0fe1fd7bdad5e32466ab",
+   "sha256_kept": "6db051cb19f0ac3cf4ab8866f0e265a74cfe58320a8f0fe1fd7bdad5e32466ab",
+   "title": "AI Agent Knowledge Base Management Guide for 2026",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/"
+  },
+  {
+   "chars_delivered": 148,
+   "chars_kept": 148,
+   "clip": false,
+   "published": null,
+   "sha256": "9688973506566789c52e0aaf9eeba4201ee679d34ad5414378fb77eba41e52ab",
+   "sha256_kept": "9688973506566789c52e0aaf9eeba4201ee679d34ad5414378fb77eba41e52ab",
+   "title": "Self-Updating Knowledge Base: How to Keep Documentation Up to Date",
+   "url": "https://www.dewstack.com/blog/self-updating-knowledge-base"
+  },
+  {
+   "chars_delivered": 145,
+   "chars_kept": 145,
+   "clip": false,
+   "published": null,
+   "sha256": "325080defcda2a98148b8a2bc3116de1638e0224639a130bf58a29e69efc0393",
+   "sha256_kept": "325080defcda2a98148b8a2bc3116de1638e0224639a130bf58a29e69efc0393",
+   "title": "What to Fix Before You Deploy an AI Agent on Your Knowledge Base",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/"
+  }
+ ],
+ "latency_ms": 1993.6,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q18",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What triggers have teams documented for refreshing stale knowledge-base content supplied to agents?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "d3e212a09bee42aeaf6254463da21df1",
+ "response": {
+  "chars": 3934,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:48:32.516810Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

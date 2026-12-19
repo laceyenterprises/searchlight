@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "2688dfad4a272909",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "No content is published without editor review and explicit sign-off by a named editor. This applies to every piece on every Site, at every level from 0 to 4.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Biotech Times requires a named human editor to review and approve every piece before publication, at every AI level from 0 to 4.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before an AI-prepared piece is published, a member of the newsroom:\n- reviews the headline, the summary and the text;",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Quantum is Coming has a member of the newsroom review the headline, summary and text of an AI-prepared piece before it is published.",
+   "url": "https://quantumiscoming.com/en/use-of-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nothing reaches a reader unreviewed. A named person reviews and publishes, under Stuff’s published AI policy and an AI Council,",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "At Stuff, a named person reviews and publishes every AI-assisted draft, under Stuff's published AI policy and an AI Council, so nothing reaches readers unreviewed.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Washington Times routes AI-assisted articles through a specialised team of experienced writers and editors who select stories, manage the technology, and manually approve every article before publ",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Washington Times routes AI-assisted articles through a specialised team of experienced writers and editors who select stories, manage the technology, and manually approve every article before publication.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The subject-matter expert checks technical substance and missing context.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The AI content governance framework from Prose and Consonants assigns the subject-matter expert to check technical substance and missing context in AI-assisted drafts.",
+   "url": "https://proseandconsonants.co/ai-content-governance/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Desk Editors: validate output in live editorial contexts.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Trustworthy AI Governance Playbook for Publishers lists Desk Editors as responsible for validating AI output in live editorial contexts.",
+   "url": "https://globalnews.cloud/a-publisher-s-playbook-for-trustworthy-ai-governance-templat",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The fact/technical reviewer reads the complete candidate and material original evidence, checking dates, scope, quotations, numerical claims, causal/AI attribution, practical advice and omissions.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum's SOP-154 requires an independent fact/technical reviewer who reads the complete candidate and material original evidence, checking dates, scope, quotations, numerical claims, causal/AI attribution, practical advice and omissions.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dike | Independently review claims and brand risk | Findings tied to the exact candidate",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Digital Sanctum assigns independent claims and brand-risk review of AI-assisted drafts to a named AI assistant, Dike, rather than to the drafting assistant.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the short answer to your question is yes, more than one human looks at",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Ars Technica's newsroom AI policy states that more than one human looks at content as part of its editorial review, though the post does not detail every step of the process.",
+   "url": "https://arstechnica.com/civis/threads/our-newsroom-ai-policy.1512701/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Every Reader article is put before an agentic council of “judges” drawn from a library of stakeholder personas that make up our target audience, including executives, researchers, practitioners, and c",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The New Future of Work Reader puts every article before an agentic council of AI \"judges\" drawn from stakeholder personas (executives, researchers, practitioners, communicators), each reviewing the piece through a different audience lens.",
+   "url": "https://microsoft.github.io/nfw-reader/posts/how-we-built-the-reader",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A named editor fact-checked it, edited it as needed and signed off.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "For AI-drafted news (Level 2), The Biotech Times has a named editor fact-check, edit and sign off on the AI draft, which the policy describes as its standard.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ticks every verifiable claim one by one: without those ticks, the piece cannot be published;",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "At Quantum is Coming, a newsroom reviewer must tick every verifiable claim in an AI-prepared piece one by one, and the piece cannot be published without those ticks.",
+   "url": "https://quantumiscoming.com/en/use-of-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In eight weeks, they sent 414 drafts to its publishing system, with journalists deciding what to publish.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Stuff's journalists decide what to publish from the AI drafts that are sent to its publishing system (CMS); 414 drafts were sent in eight weeks.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Silat Wassel requires a designated team lead to approve output at the end of a mandatory workflow (draft, internal review, verification, approval).",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Silat Wassel requires a designated team lead to approve output at the end of a mandatory workflow of draft, internal review, verification and approval.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Give each reviewer a defined lane.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The framework gives each reviewer a defined lane (writer, subject-matter expert, legal/privacy reviewer, editor), with one publication owner accepting the final version.",
+   "url": "https://proseandconsonants.co/ai-content-governance/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Legal/Risk Reviewer: reviews sensitive domains and policy exceptions.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The playbook assigns a Legal/Risk Reviewer to review sensitive domains and policy exceptions.",
+   "url": "https://globalnews.cloud/a-publisher-s-playbook-for-trustworthy-ai-governance-templat",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Record reviewer identity, method and limits.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum's SOP-154 requires the fact/technical reviewer to record their identity, method and limits.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Thalia | Review as Managing Editor and give senior editorial approval | A recorded decision on that same candidate",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Digital Sanctum assigns editorial review and senior approval to a Managing Editor assistant, Thalia, who records a decision on the same candidate that was reviewed.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the people who use these tools most successfully are domain experts working within their area of expertise, and within clear guardrails.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Ars Technica's editor says the people who use AI tools most successfully are domain experts working within their own area of expertise and within clear guardrails.",
+   "url": "https://arstechnica.com/civis/threads/our-newsroom-ai-policy.1512701/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Judges can only provide margin comments and not make changes directly. Final decisions remain with the Reader editorial team.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Reader's AI judges are limited to margin comments and cannot edit directly; final decisions stay with the Reader editorial team.",
+   "url": "https://microsoft.github.io/nfw-reader/posts/how-we-built-the-reader",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI produced the draft. A named editor fact-checked it and signed off with little or no editing.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "At Level 3, The Biotech Times has a named editor fact-check the AI draft and sign off with little or no editing.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "checks that the cited sources exist and respond: if a source does not respond, the system blocks publication;",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Quantum is Coming's reviewer checks that cited sources exist and respond, and the system blocks publication if a source does not respond.",
+   "url": "https://quantumiscoming.com/en/use-of-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewers can inspect each stage.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Stuff's reviewers can inspect each stage of the AI workflow, which supports review of the pipeline's work.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an editor reads each draft against its source (the recording, the filing, the document) and corrects names, figures and attributions.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Alaska's AI-drafted news site has an editor read each draft against its source (recording, filing, document) and correct names, figures and attributions.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Medium-risk content may need editorial and subject-matter review. High-risk content may need source verification, a subject expert, privacy or legal input, and a named final approver.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The framework ties subject-matter review to risk tier: medium-risk content may need editorial and subject-matter review, while high-risk content may need a subject expert plus source verification, privacy or legal input, and a named final approver.",
+   "url": "https://proseandconsonants.co/ai-content-governance/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "and subject-matter editors for the highest-risk desks.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The playbook's minimum viable structure includes subject-matter editors for the highest-risk desks, alongside an executive sponsor, standards lead, AI lead, risk/compliance reviewer and data engineer or systems editor.",
+   "url": "https://globalnews.cloud/a-publisher-s-playbook-for-trustworthy-ai-governance-templat",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The editor checks genre/angle, fairness, clarity, citations, rights/privacy, conflicts and AI-use disclosure, brand and accessibility.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum's SOP-154 separates the technical review role from the editor, who checks genre/angle, fairness, clarity, citations, rights/privacy, conflicts and AI-use disclosure, brand and accessibility.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Independence here means separation from authoring the candidate. It does not mean independent human judgement, accredited review or a guarantee of accuracy.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Digital Sanctum defines reviewer independence as separation from authoring the candidate, not independent human judgement, accredited review or a guarantee of accuracy.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Expertise alone isn't enough. That's why we have a policy, why we require training and approval, and why violations have consequences.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Ars Technica pairs the domain-expertise principle with required training and approval for AI tool use, and says policy violations have consequences.",
+   "url": "https://arstechnica.com/civis/threads/our-newsroom-ai-policy.1512701/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "General Purpose: Audit scientific rigor Working",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Reader's illustrative review tasks include a scientific rigor audit, which assigns a subject-matter-style check to an AI reviewer alongside readability, usability, people relevance and manager scanning checks.",
+   "url": "https://microsoft.github.io/nfw-reader/posts/how-we-built-the-reader",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an editor pointed it at a specific trusted source, or at the feed it came from",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Biotech Times assigns responsibility for what AI is asked to look at to the editor, who selects the trusted source material the AI drafts from.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "decides whether the piece is published, corrected or discarded.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "At Quantum is Coming, the newsroom reviewer decides whether an AI-prepared piece is published, corrected or discarded.",
+   "url": "https://quantumiscoming.com/en/use-of-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the system refers an Employment Court decision for editorial assessment because it lacks criteria for that source type.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Stuff's system refers a court decision to editorial assessment when it lacks criteria for that source type, so such items go to human editorial judgment.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "leave final say on AI-assisted Spanish translation to a native speaker.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "RANGE leaves final say on AI-assisted Spanish translation to a native speaker, and listens to the audio section being quoted even when AI transcribed it.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Low-risk content may need one editorial review.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Low-risk content, such as a product update based on approved release notes, may need only one editorial review rather than subject-matter review.",
+   "url": "https://proseandconsonants.co/ai-content-governance/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "editors approve publication, the CoE approves policy exceptions, legal or standards counsel handles sensitive cases",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The playbook states that editors approve publication, while the Center of Excellence approves policy exceptions and legal or standards counsel handles sensitive cases.",
+   "url": "https://globalnews.cloud/a-publisher-s-playbook-for-trustworthy-ai-governance-templat",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Neither accepting reviewer may have authored or materially co-authored the candidate.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Under Digital Sanctum's SOP-154, neither the accepting fact/technical reviewer nor the editor may have authored or materially co-authored the candidate.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The claims reviewer’s task is to challenge whether the explanation is supportable.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Digital Sanctum separates the writer's role (explaining) from the claims reviewer's role (challenging whether the explanation is supportable), with the editor handling clarity, fairness, audience fit, disclosure and the publication decision.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-powered tools may be used to assist with editing and workflow in ways that don’t displace human authorship, including grammar checks, style suggestions, and structural feedback.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Ars Technica's policy permits AI-powered tools for editing and workflow assistance, such as grammar checks, style suggestions and structural feedback, provided they do not displace human authorship.",
+   "url": "https://arstechnica.com/civis/threads/our-newsroom-ai-policy.1512701/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "By Tuesday, a first web draft is ready to be reviewed and interrogated by the editorial team, who each provide their input and review.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Reader's editorial team reviews the first web draft on Tuesday, with each member providing input and review.",
+   "url": "https://microsoft.github.io/nfw-reader/posts/how-we-built-the-reader",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The editor is responsible for what AI is asked to look at.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Biotech Times makes the editor responsible for the sources given to AI, and does not let AI choose its own sources.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the agent changes a piece after it has been reviewed, the ticks are cleared and the review has to be done again.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Quantum is Coming requires re-review if the AI agent changes a piece after review, because the claim ticks are cleared.",
+   "url": "https://quantumiscoming.com/en/use-of-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Another shows an audit tracing 18 claims to paragraphs in a police release.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Stuff's workflow includes a claim-by-claim audit tracing 18 claims to paragraphs in a police release, which reviewers can check; the audit was found cumbersome to review.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Ithacan has an editor review the prompts and inputs behind substantial AI content, including data analysis, as well as the output.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Ithacan has an editor review the prompts and inputs behind substantial AI content, including data analysis, as well as the output.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use a short risk screen at the brief stage. A draft needs closer review if it contains one or more of the following:",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A risk screen at the brief stage determines whether a draft needs closer review, triggered by items such as legal, medical or financial guidance, product claims, new research findings, or confidential information.",
+   "url": "https://proseandconsonants.co/ai-content-governance/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "desk editors are Consulted before rollout",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the playbook's RACI for editorial AI, desk editors are Consulted before rollout.",
+   "url": "https://globalnews.cloud/a-publisher-s-playbook-for-trustworthy-ai-governance-templat",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One qualified non-author reviewer may supply both technical and editorial verdicts only where applicable governance permits and the publisher explicitly records that combination",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum's SOP-154 allows one qualified non-author reviewer to supply both technical and editorial verdicts only where governance permits and the publisher explicitly records the combination.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a reviewer accepts one draft and the writer then changes a material claim, that earlier verdict cannot silently cover the changed text.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Digital Sanctum requires that a review verdict apply to an exact draft version; a later material change to a claim is not covered by an earlier reviewer's acceptance.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Style suggestions and structural feedback\" seems like it could be a truck-sized loophole, if an author wanted to wield it that way.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A forum commenter argued that Ars Technica's allowance for style suggestions and structural feedback could be a loophole, since an author could have an LLM improve a rough draft and accept every suggestion.",
+   "url": "https://arstechnica.com/civis/threads/our-newsroom-ai-policy.1512701/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "On Wednesday, the team tightens the argument while partners - from marketing, communications, or whichever functions may have a vested interest in the piece- contribute in parallel.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On Wednesday, the Reader brings in partners from marketing, communications, or other interested functions to contribute in parallel while the team tightens the argument.",
+   "url": "https://microsoft.github.io/nfw-reader/posts/how-we-built-the-reader",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fact-checked, edited and signed off by [Editor Name].",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Biotech Times discloses the reviewing editor's name in the on-article AI-level statement, e.g. 'fact-checked, edited and signed off by [Editor Name]'.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The agent can only leave pieces pending review; the system prevents it even if it tries.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Quantum is Coming's AI agent can only leave pieces pending review and cannot publish, with the system enforcing this.",
+   "url": "https://quantumiscoming.com/en/use-of-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The system screens for details the newsroom excludes from copy, including the identities of sexual violence complainants, anyone under 18 in a criminal case,",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Stuff's system screens for details the newsroom excludes from copy, such as identities of sexual violence complainants and under-18s in criminal cases, mostly required by NZ law.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gannett's guidelines require human review before publication of any AI-assisted content and leave final responsibility with the journalist.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Gannett requires human review before publication of any AI-assisted content and leaves final responsibility with the journalist.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "High-risk material may need a second reviewer for points outside the first person’s expertise.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "For high-risk material, the framework suggests a second reviewer may be needed to cover points outside the first reviewer's expertise.",
+   "url": "https://proseandconsonants.co/ai-content-governance/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a review queue that flags high-risk outputs for human review.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The playbook proposes a review queue that flags high-risk AI outputs for human review.",
+   "url": "https://globalnews.cloud/a-publisher-s-playbook-for-trustworthy-ai-governance-templat",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI reviews are advisory and cannot satisfy required human acceptance or an owner decision; identify them honestly without implying human or accredited review.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Digital Sanctum's SOP-154 treats AI reviews as advisory only; they cannot satisfy required human acceptance or an owner decision and must be identified honestly as AI.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Thalia’s recorded senior approval of the exact reviewed draft is the publication decision. There is no additional human release step.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In this arrangement Thalia's recorded senior approval of the exact reviewed draft is the publication decision, with no additional human release step, though Digital Sanctum notes its general standard contains human-acceptance and release requirements.",
+   "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "When does a data visual need specialist review?",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Reader's workflow routes specific cases, such as data visuals, to specialist review, using explicit heuristics rather than one large prompt.",
+   "url": "https://microsoft.github.io/nfw-reader/posts/how-we-built-the-reader",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the editor named on each piece holds it for that piece.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Biotech Times assigns editorial responsibility for each piece to the named editor, and overall responsibility to Disrupts Media Limited.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q03"
+}

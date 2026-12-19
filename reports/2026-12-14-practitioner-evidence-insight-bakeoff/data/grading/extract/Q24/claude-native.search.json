@@ -1,0 +1,213 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "cc21b7ae13e46205",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The treatment arm gets the agent's actions. The holdout gets business-as-usual messaging, human outreach, or nothing.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The influencers-time page describes a randomized holdout in which the treatment arm gets the agent's actions and the holdout gets business-as-usual messaging, human outreach, or nothing; the outcome gap is the incremental lift.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about 8.8 million users, split 90/10 between an agentic system and business-as-usual messaging",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The influencers-time page reports a study of about 8.8 million users split 90/10 between an agentic system and business-as-usual messaging, covering 11 months of data.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same control group was kept across a human-managed phase and a later autonomous phase.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the 8.8-million-user study, the same control group was kept across a human-managed phase and a later autonomous phase.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Autonomous agents sustained about a 57% lift in notification clicks during the passive period.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the 8.8-million-user study, autonomous agents sustained about a 57% lift in notification clicks during the passive period, and lift dampened by about 15% for overall engagement when humans stepped back.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Geo-based holdouts for media-buying agents, citing Google's Meridian guidance.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The influencers-time page recommends geo-based holdouts for media-buying agents, citing Google's Meridian guidance on matching regions.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An A/B test compares two active treatments. A holdout compares the agent against no treatment or the existing baseline.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The influencers-time page distinguishes A/B tests (two active treatments) from holdouts (agent versus no treatment or the existing baseline).",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the party being measured controls the holdout, you are not running a test.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The influencers-time page warns that if the party being measured controls the holdout, it is not a real test.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agents target people who would have acted anyway, and last-touch attribution credits them.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The influencers-time page says agents can target people who would have acted anyway, and last-touch attribution credits the agent, producing flattering dashboards.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It compares each treatment group's outcome against that baseline in the same time window.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "An Aampe guide uses a small no-contact holdout as the baseline and compares each treatment group's outcome against it in the same time window.",
+   "url": "https://aampe.com/blog/how-to-set-up-a-holdout-group-for-ai-agents/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "match messages by purpose, for example abandoned-cart against abandoned-cart.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The Aampe guide says to match messages by purpose (e.g., abandoned-cart against abandoned-cart) and exclude messages only one side could send.",
+   "url": "https://aampe.com/blog/how-to-set-up-a-holdout-group-for-ai-agents/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Aampe default outcome is an app visit within a short window after a message.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Aampe's default outcome is an app visit within a short window after a message.",
+   "url": "https://aampe.com/blog/how-to-set-up-a-holdout-group-for-ai-agents/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "compares different jobs",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Aampe notes that comparing a generalist agent with a legacy system that sends cart, birthday and incentive messages compares different jobs.",
+   "url": "https://aampe.com/blog/how-to-set-up-a-holdout-group-for-ai-agents/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the larger group posted the highest value about 80% of the time, purely from having more draws.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In an Aampe simulation of two identical groups split 80/20, the larger group posted the highest value about 80% of the time purely from having more draws.",
+   "url": "https://aampe.com/blog/how-to-set-up-a-holdout-group-for-ai-agents/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each online round put 10% of production traffic in a treatment group.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The A/B Agent paper (arXiv 2608.04625) put 10% of production traffic in a treatment group in each online round, alongside a same-size baseline control group.",
+   "url": "https://arxiv.org/html/2608.04625",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GMV +4.829% (95% CI [2.38, 7.27])",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In arXiv 2608.04625, the final agent strategy showed GMV +4.829% (95% CI [2.38, 7.27]) versus control.",
+   "url": "https://arxiv.org/html/2608.04625",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The experts reached GMV +2.679% (CI [-0.22, 5.58]) after 10 iterations over 14 days.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In arXiv 2608.04625, human experts reached GMV +2.679% after 10 iterations over 14 days, while the agent took five strategies over 8 days.",
+   "url": "https://arxiv.org/html/2608.04625",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "randomized online A/B experiments in production",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The IndustryLLM paper abstract (arXiv 2609.31871) describes randomized online A/B experiments in production reporting GMV +4.25% and satisfied inquiries +8.3%.",
+   "url": "https://arxiv.org/abs/2609.31871",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Insight7 recommends it only when traffic can't be split.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Insight7 recommends a before-and-after comparison only as a weaker fallback when traffic can't be split, because seasonality, campaigns and customer mix can shift along with the change.",
+   "url": "https://insight7.io/holdout-group/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Randomize by customer ID, not by call.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Insight7 advises randomizing by customer ID (hash of ID plus a test-specific salt, modulo 100, buckets 0–9 as a 10% holdout) rather than by call.",
+   "url": "https://insight7.io/holdout-group/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5–20% is typical.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Insight7 says holdouts of 5–20% are typical, and keeping 1–5% on the old version for months can catch drift and novelty effects.",
+   "url": "https://insight7.io/holdout-group/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "needs about 6,500 customers per arm",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Insight7 gives a sample-size example: a 20% baseline and 22% target needs about 6,500 customers per arm.",
+   "url": "https://insight7.io/holdout-group/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stopping at the first significant result pushes false positives above 5%.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Insight7 names failure modes including splitting by call, sample ratio mismatch, leakage, peeking, harmful wins and multiple comparisons.",
+   "url": "https://insight7.io/holdout-group/",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q24",
+ "render": {
+  "chars_in": 7515,
+  "chars_out": 7515,
+  "citations_mapped": 35,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "0e9378ee10eff968"
+}

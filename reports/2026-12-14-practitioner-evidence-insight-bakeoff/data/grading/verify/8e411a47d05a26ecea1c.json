@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "77e380119340f089",
+ "resolved_url": "https://themoderncoder.com/3-years-in-review-2019-2022/",
+ "url": "https://www.themoderncoder.com/3-years-in-review-2019-2022",
+ "verdicts": {
+  "Desktop devices accounted for 93.61% of The Modern Coder blog's visitors (2016-2019), with mobile at 5.94%.": 0,
+  "Direct traffic accounted for 10.4% of The Modern Coder blog's acquisition (2016-2019), the smallest of the three listed channels.": 0,
+  "Organic Search was the largest acquisition channel for The Modern Coder developer blog (2016-2019), at 71.5% of traffic.": 0,
+  "Social was the second-largest acquisition channel for The Modern Coder blog (2016-2019), at 17.2%.": 0,
+  "The Modern Coder blog had 118,145 new users and 172,257 pageviews over 2016-2019.": 0,
+  "The Modern Coder blog's top article, on adding Git branch information to a ZSH prompt, drew 90,141 pageviews, far more than any other page, which suggests search-driven how-to content dominates its traffic.": 0
+ },
+ "version": "insight-verify-v4"
+}

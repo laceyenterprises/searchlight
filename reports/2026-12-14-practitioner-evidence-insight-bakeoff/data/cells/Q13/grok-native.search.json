@@ -1,0 +1,83 @@
+{
+ "arm_id": "grok-native.search",
+ "attempted": true,
+ "auth": "subscription",
+ "auth_source": "account",
+ "budget": {
+  "max_fetches": 10,
+  "max_searches": 6,
+  "max_turns": 12,
+  "timeout_s": 600.0
+ },
+ "budget_enforcement": {
+  "max_fetches": "advisory",
+  "max_searches": "advisory",
+  "max_turns": "enforced",
+  "timeout_s": "enforced"
+ },
+ "cited_urls": [
+  "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+  "https://customerthink.com/research-demonstrates-the-continuing-influence-of-thought-leadership/",
+  "https://customerthink.com/thought-leadership-or-brand-which-matters-more-to-hidden-buyers/",
+  "https://www.edelman.com/sites/g/files/aatuss191/files/2025-06/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf",
+  "https://meetsona.ai/blog/thought-leadership-statistics/",
+  "https://www.edelman.com/insights/hidden-buyer-b2b",
+  "https://www.sourceglobalresearch.com/reports/9589-client-perceptions-of-thought-leadership-2025",
+  "https://reports.sourceglobalresearch.com/report/download/9589/extract/Client+Perceptions+of+Thought+Leadership+2025"
+ ],
+ "cost": {
+  "basis": "subscription",
+  "credits": 0.0,
+  "usd": 0.0
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T17:09:28.806641Z",
+ "error_class": null,
+ "items": [],
+ "kind": "answer",
+ "latency_ms": 107847.3,
+ "model": "grok-4.6",
+ "profile_sha256": "9721a27331b9391f9a081ee117d8df41d601f7027f75be15b2b97842d6dcbbe9",
+ "question_id": "Q13",
+ "reported_models": [
+  "grok-4.6"
+ ],
+ "request": {
+  "body": {
+   "brief": "Question: Which kinds of evidence do B2B buyers say make thought leadership credible, according to buyer surveys?\n\nSearch the web and read at most 10 pages. From what the pages actually state, list every specific, verifiable finding that answers the question (mechanisms, design details, numbers, names, dates, measured results, failure modes), each with the URL of the page that states it. Do not use prior knowledge. If something is not publicly disclosed, say so.\n\nOnly use sources published on or after 2024-12-14.\n\nUse at most 12 turns, 6 web searches and 10 page fetches. Return the cited answer within 600 seconds.",
+   "max_fetches": 10,
+   "max_searches": 6,
+   "max_turns": 12,
+   "model": "grok-4.6"
+  },
+  "headers": {},
+  "method": "CLI",
+  "url": "grok"
+ },
+ "reservation_id": "da6def8c28b04653838d855e54edd93d",
+ "response": {
+  "chars": 8648,
+  "local_only": true
+ },
+ "started_at": "2026-12-14T17:07:40.953533Z",
+ "status": "ok",
+ "stop_reason": "end_turn",
+ "subagents_enabled": false,
+ "timeout_s": 600.0,
+ "tool_counts": {
+  "fetches": 7,
+  "searches": 9,
+  "turns": 2
+ },
+ "tools_enabled": [
+  "web_search",
+  "web_fetch"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 143616,
+  "input_tokens": 59977,
+  "output_tokens": 9147
+ },
+ "version": "insight-run-v6"
+}

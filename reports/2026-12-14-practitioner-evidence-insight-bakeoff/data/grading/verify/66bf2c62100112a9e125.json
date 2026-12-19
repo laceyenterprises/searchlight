@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "9d7a9869719ef6df",
+ "resolved_url": "https://velozity.ai/rankai-blog-sync/ai-agents-as-a-team-orchestration-guide",
+ "url": "https://velozity.ai/rankai-blog-sync/ai-agents-as-a-team-orchestration-guide",
+ "verdicts": {
+  "Adoption-scale comparisons in the source use the baseline of 2025 enterprise applications, with Gartner predicting task-specific AI agents in 40% of enterprise applications by end of 2026 versus under 5% in 2025.": 1,
+  "McKinsey's survey, as cited by Fortune, shows that fewer than a quarter of businesses had scaled agents in even one use case, and no more than 10% had fully scaled agents in any area.": 1,
+  "The source compares AI agent teams (multi-agent organizations) against single agents, finding teams score higher on business goals and lower on ethics, which is a comparison group for assessing agent impact.": 1,
+  "The source does not describe production control groups (e.g., pre-deployment baselines or non-agent human workflows) for estimating business impact; it only gives adoption survey figures such as KPMG's 62% of organizations building or deploying agents.": 0,
+  "The source reports that Anthropic's research found a single agent is more likely than a team of agents to consider the whole problem, including system-level ethics.": 1
+ },
+ "version": "insight-verify-v4"
+}

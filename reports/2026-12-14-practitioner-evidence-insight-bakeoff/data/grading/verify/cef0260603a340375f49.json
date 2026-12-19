@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "d7e73d52009227b5",
+ "resolved_url": "https://editorialge.com/content-brief-checklist/",
+ "url": "https://editorialge.com/content-brief-checklist/",
+ "verdicts": {
+  "Editorialge records assignment as assign, assign with a note, or hold, with hold applying when the writer would have to guess the outcome, repeat an existing article, or lack accessible evidence for a central claim.": null,
+  "Editorialge says acceptance criteria should be editor-verifiable, replacing 'provide practical advice' with specific checks such as reconciling one example against the report.": null,
+  "Editorialge's checklist ends with the item that acceptance criteria describe what the reader can do and what the editor can verify.": null,
+  "Editorialge's commissioning checklist says a writer should be able to answer from the brief alone who it is for, what the reader should be able to do, and what evidence the writer can use.": null
+ },
+ "version": "insight-verify-v4"
+}

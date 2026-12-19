@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "770cef4522d5dd60",
+ "resolved_url": "https://www.vertexcybertech.com/blog/ai-agents-for-knowledge-management",
+ "url": "https://www.vertexcybertech.com/blog/ai-agents-for-knowledge-management",
+ "verdicts": {
+  "Access control lists are stored with each chunk as permission metadata, which chunks inherit from their source document.": 1,
+  "Authoritative documents carry metadata tags for a named owner and a review date, which the agent can display next to each citation.": 1,
+  "Drafts and superseded versions are either excluded from retrieval or clearly labeled to avoid wrong answers from conflicting versions.": 1,
+  "Knowledge management agents present answers with clickable citations, dates and owners, and warn when sources are stale.": 1,
+  "Staleness signals used to indicate reliability of entries combine last-modified date, review date, references to retired products or systems, and negative user feedback rates.": 1,
+  "Vertex Cyber Tech describes marking each knowledge source with an authority tier (authoritative vs supporting) so the agent prefers the authoritative source when sources conflict.": 1
+ },
+ "version": "insight-verify-v4"
+}

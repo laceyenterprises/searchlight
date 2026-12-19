@@ -1,0 +1,405 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:37:40.606016Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2259,
+   "chars_kept": 2270,
+   "clip": false,
+   "page_chars_delivered": 2181,
+   "page_chars_kept": 2166,
+   "page_clip": true,
+   "page_sha256_kept": "71e8b8debf9eaca9254136d6072a8d1886bc9a03b1b199f80ee183fab0426ac2",
+   "post_step": "fetched",
+   "published": "2025-01-09",
+   "sha256": null,
+   "sha256_kept": "0f87d4f8564a427270e48cb4be836a000f25cd62607219419b0caac4a5e46a4c",
+   "title": "B2B SaaS LinkedIn Ads Case Studies | 2026 Linkedin Playbook",
+   "url": "https://www.tripledart.com/blog/b2b-saas-linkedin-playbook-06c0c"
+  },
+  {
+   "chars_delivered": 2022,
+   "chars_kept": 2040,
+   "clip": false,
+   "page_chars_delivered": 1842,
+   "page_chars_kept": 1837,
+   "page_clip": true,
+   "page_sha256_kept": "b8f70e03e8f77f7b2be787f0098969a46c5f85bac4379774486b5c21574b3064",
+   "post_step": "fetched",
+   "published": "2026-03-09",
+   "sha256": null,
+   "sha256_kept": "10c5c45713d191728f01da5ec0a2396f9eae166ddc6c18ac5e32fa5ed96ea9ee",
+   "title": "How to Measure and Prove Thought Leadership ROI in B2B",
+   "url": "https://www.kevinharrington.com/2026/03/how-to-measure-and-prove-thought-leadership-roi-in-b2b"
+  },
+  {
+   "chars_delivered": 2231,
+   "chars_kept": 2252,
+   "clip": false,
+   "page_chars_delivered": 2145,
+   "page_chars_kept": 2136,
+   "page_clip": true,
+   "page_sha256_kept": "c1f1798ca92eda4d5d0b232c360eef701d07e64618fe3dc8f5e4a91a38e1cfde",
+   "post_step": "fetched",
+   "published": "2026-06-30",
+   "sha256": null,
+   "sha256_kept": "46f01c994d9c4867c659c683d62d4697a4a0864e179748ad6cc38f53d2e36a31",
+   "title": "B2B SaaS Marketing Statistics (2026): Data Points on CAC, Pipeline, Conversion Rates, and AI Adoption",
+   "url": "https://www.omnibound.ai/blog/b2b-saas-marketing-statistics"
+  },
+  {
+   "chars_delivered": 1874,
+   "chars_kept": 1889,
+   "clip": false,
+   "page_chars_delivered": 2138,
+   "page_chars_kept": 2103,
+   "page_clip": true,
+   "page_sha256_kept": "90b47a0d22c3a6572b85d793e7d396fc61c9e7b2921f3726bd21785f9d649f7d",
+   "post_step": "fetched",
+   "published": "2026-01-22",
+   "sha256": null,
+   "sha256_kept": "fc8d4942d2cc1c801100dee88ef40b643fbdfc317e0489057650b49221a6b3ee",
+   "title": "Thought Leadership: The Ultimate Guide (2026)",
+   "url": "https://thoughtleadership.app/blog/thought-leadership-ultimate-guide"
+  },
+  {
+   "chars_delivered": 1955,
+   "chars_kept": 1973,
+   "clip": false,
+   "page_chars_delivered": 1571,
+   "page_chars_kept": 1567,
+   "page_clip": true,
+   "page_sha256_kept": "eea8df3b459467ab2fee0bacde7e97e4e4d38d9d4d0217b3e239599093617bc3",
+   "post_step": "fetched",
+   "published": "2026-09-10",
+   "sha256": null,
+   "sha256_kept": "43c3cfad41bcbaf4581a9f343822106881461a45197eb51943c123692cc1d4dc",
+   "title": "How Do B2B Teams Attribute Organic Distribution? | Conbersa",
+   "url": "https://www.conbersa.ai/learn/b2b-distribution-attribution"
+  },
+  {
+   "chars_delivered": 2178,
+   "chars_kept": 2197,
+   "clip": false,
+   "page_chars_delivered": 2404,
+   "page_chars_kept": 2404,
+   "page_clip": false,
+   "page_sha256_kept": "7bed58dfb06e8f2b61fe8c412f8d8b2df5ca1404e3feeebc2fe5cb3016b6ee87",
+   "post_step": "fetched",
+   "published": "2026-11-12",
+   "sha256": null,
+   "sha256_kept": "264bceca03506fbfa249be510522694c1214bdc966d19122445438283162312e",
+   "title": "B2B Lead to Opportunity Conversion Rates: 2024 Benchmarks | Keendai",
+   "url": "https://keendai.com/blog/average-b2b-lead-to-opportunity-conversion-rates-by-channel"
+  },
+  {
+   "chars_delivered": 1795,
+   "chars_kept": 1816,
+   "clip": false,
+   "page_chars_delivered": 1940,
+   "page_chars_kept": 1939,
+   "page_clip": true,
+   "page_sha256_kept": "1f9bab0a143f6982d22a7f0dbc5c63a2ae639b75ad0c58b4de3c17dfc6f89246",
+   "post_step": "fetched",
+   "published": "2026-05-21",
+   "sha256": null,
+   "sha256_kept": "acc44f6292b4ac40909b25357506b992c32e993e1e2d0048f677308a59f32871",
+   "title": "B2B Lead Generation Case Study: $2.4M Pipeline with Content & Thought Leadership",
+   "url": "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret"
+  },
+  {
+   "chars_delivered": 2181,
+   "chars_kept": 2199,
+   "clip": false,
+   "page_chars_delivered": 1885,
+   "page_chars_kept": 1883,
+   "page_clip": true,
+   "page_sha256_kept": "e21ee6a1b1e88a9c17b40d894182892d20297af68dae47740cb3e977f64c086d",
+   "post_step": "fetched",
+   "published": "2025-11-05",
+   "sha256": null,
+   "sha256_kept": "542466539e30ce6b66f38416e6c4284889914a09aaf598aad8c8e22ce9041ba4",
+   "title": "Dark Social and Multi-Stakeholder B2B Attribution • 1827 Marketing",
+   "url": "https://1827marketing.com/smart-thinking/b2b-dark-social-attribution"
+  },
+  {
+   "chars_delivered": 1622,
+   "chars_kept": 1638,
+   "clip": false,
+   "page_chars_delivered": 2317,
+   "page_chars_kept": 2307,
+   "page_clip": true,
+   "page_sha256_kept": "fb593467cece85e89fff6be2722c6114645d23ff9ae720b7dcbea28d258a980d",
+   "post_step": "fetched",
+   "published": "2026-01-16",
+   "sha256": null,
+   "sha256_kept": "e3dc5ab44a1a651c1ad4fb51cd0e27c8cb48ca346067e907f974aff81112a124",
+   "title": "B2B Thought Leadership for Lead Gen Vendors",
+   "url": "https://www.leadgen-economy.com/blog/b2b-thought-leadership-content-lead-generation"
+  },
+  {
+   "chars_delivered": 2241,
+   "chars_kept": 2259,
+   "clip": false,
+   "page_chars_delivered": 2232,
+   "page_chars_kept": 2022,
+   "page_clip": true,
+   "page_sha256_kept": "bf0764eb3debf447eb454802350f1efdb0b08e9797afcbb4d74c468da3a96eca",
+   "post_step": "fetched",
+   "published": "2025-01-30",
+   "sha256": null,
+   "sha256_kept": "eca554b7cf0a16aaa511354d7e0ea635677e7b5cb7725de3236be418157c61e7",
+   "title": "B2B Social Media Case Studies: Real Examples from Maersk, Adobe, IBM & More",
+   "url": "https://socialrails.com/blog/b2b-social-media-case-studies-results-strategies"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 4978.1,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q15",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What case studies show B2B thought leadership organic posts generating qualified leads or pipeline, with numbers?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q15-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "d30d6c8d467a447b90d32d176006614e",
+ "response": {
+  "chars": 66832,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What case studies show B2B thought leadership organic posts generating qualified leads or pipeline, with numbers?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What case studies show B2B thought leadership organic posts generating qualified leads or pipeline, with numbers?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q15-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.tripledart.com/blog/b2b-saas-linkedin-playbook-06c0c",
+     "https://thoughtleadership.app/blog/thought-leadership-ultimate-guide",
+     "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret",
+     "https://socialrails.com/blog/b2b-social-media-case-studies-results-strategies",
+     "https://thoughtleadership.app/blog/b2b-thought-leadership",
+     "https://leadsuitenow.com/blog/b2b-content-marketing-pipeline",
+     "https://www.linkedhelper.com/blog/b2b-lead-generation",
+     "https://socialnexis.com/guides/linkedin-thought-leadership-vs-tips",
+     "https://theb2bplaybook.com/linkedin-thought-leader-ads",
+     "https://www.iamdanfogarty.com/intel/v5iprcxmd76rfp7hhyt3oig64hlwvr"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do B2B teams attribute qualified leads to organic thought leadership posts, including self-reported attribution and dark social?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do B2B teams attribute qualified leads to organic thought leadership posts, including self-reported attribution and dark social?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q15-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.kevinharrington.com/2026/03/how-to-measure-and-prove-thought-leadership-roi-in-b2b",
+     "https://www.conbersa.ai/learn/b2b-distribution-attribution",
+     "https://1827marketing.com/smart-thinking/b2b-dark-social-attribution",
+     "https://www.oktopost.com/blog/dark-social-in-b2b-marketing",
+     "https://www.trendcandy.io/blog/how-to-measure-thought-leadership",
+     "https://www.a88lab.com/blog/founder-led-content-b2b-saas",
+     "https://www.contentgrip.com/influencer-marketing-attribution-b2b",
+     "https://www.team4.agency/post/b2b-saas-marketing",
+     "https://www.geisheker.com/is-marketing-attribution-dead-dark-funnel-dark-social",
+     "https://www.youtube.com/watch?v=KnYTvKXPsRU"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What surveys or benchmark reports cover B2B thought leadership organic content and lead quality or conversion rates?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What surveys or benchmark reports cover B2B thought leadership organic content and lead quality or conversion rates?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q15-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.omnibound.ai/blog/b2b-saas-marketing-statistics",
+     "https://keendai.com/blog/average-b2b-lead-to-opportunity-conversion-rates-by-channel",
+     "https://www.leadgen-economy.com/blog/b2b-thought-leadership-content-lead-generation",
+     "https://callboxinc.com/blog/b2b-lead-generation-statistics",
+     "https://konabayev.com/blog/b2b-marketing-benchmarks-2026",
+     "https://loudspeakermarketing.com/blog/organic-lead-generation-statistics.html",
+     "https://www.digitalapplied.com/blog/lead-magnet-conversion-benchmarks-2026-b2b-data-guide",
+     "https://conversionxperts.com/average-b2b-lead-conversion-rate",
+     "https://www.thegrowthsyndicate.com/resources/b2b-marketing-benchmarks",
+     "https://martal.ca/b2b-digital-marketing-benchmarks-lb"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:37:35.627892Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

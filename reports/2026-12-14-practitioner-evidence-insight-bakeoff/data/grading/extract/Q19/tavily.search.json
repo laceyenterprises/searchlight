@@ -1,0 +1,324 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "782e8763b8078c2b",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Evidence Override — the model ignoring correct retrieved context — accounted for 28.4% of hallucinations in medical QA and 42.3% in HotpotQA.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "An Elchafei et al. 2025 facet-level hallucination tracing study found that Evidence Override, where the model ignores correct retrieved context, accounted for 28.4% of hallucinations in medical QA.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The relevant Wikipedia page is no longer supplied as part of the question.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source describes NQ-Open as a RAG-derived setup where the system receives only the question and must produce an answer string, without the relevant Wikipedia page being supplied.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Experimental results show that dialogue-based retrieval significantly improves generation quality relative to direct prompting",
+   "quote_found": true,
+   "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145/",
+   "source_index": 3,
+   "text": "In a PMC-reported evaluation of medical QA dialogue datasets in RAG systems, dialogue-based retrieval significantly improved generation quality compared with direct prompting.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "More accurate due to real-time retrieval.",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 5,
+   "text": "The TestingDocs comparison states that RAG is more accurate than CAG because it retrieves information in real time.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "The Microsoft 365 Copilot Agent Evaluations CLI includes a set of evaluators that automatically score your agent's responses.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source does not report any accuracy comparison between retrieving reference material and placing it directly in an agent's prompt; it only describes the evaluators used to score agent responses.",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/m365copilot-docs/main/docs/evaluations-cli-evaluators.md",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most reviewed studies emphasize generation-focused dimensions (especially faithfulness), whereas retrieval-focused evaluation is addressed less frequently",
+   "quote_found": true,
+   "resolved_url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "source_index": 7,
+   "text": "The review found that most reviewed RAG evaluation studies emphasize generation-focused dimensions (especially faithfulness), while retrieval-focused evaluation is addressed less frequently.",
+   "url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "poor retrieval, such as outdated or duplicate context, cannot be fixed through prompt engineering alone.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The source does not report any evaluation comparing answer accuracy of retrieved reference material versus placing it directly in an agent's prompt; it only states that poor retrieval (outdated or duplicate context) cannot be fixed through prompt engineering alone.",
+   "url": "https://www.moderndata101.com/blogs/guide-to-llm-evaluation-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounted for 28.4% of hallucinations in medical QA and 42.3% in HotpotQA",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The same study found Evidence Override accounted for 42.3% of hallucinations in HotpotQA.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Matching 70 of 100 questions would give 70% accuracy.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "NQ-Open's reference evaluation scores answer accuracy by matching predicted strings against accepted answers (e.g., 70 of 100 matched equals 70% accuracy).",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accuracy depends on the quality of the given context.",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 5,
+   "text": "The TestingDocs comparison states that CAG accuracy depends on the quality of the context supplied in the prompt.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "The \\*\\*Groundedness\\*\\* evaluator checks whether the agent's response is consistent with and supported by the provided grounding context.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Groundedness evaluator checks whether an agent's response is consistent with and supported by the provided grounding context.",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/m365copilot-docs/main/docs/evaluations-cli-evaluators.md",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "strong generation metrics can still mask performance bottlenecks if retrieval quality is not measured explicitly",
+   "quote_found": true,
+   "resolved_url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "source_index": 7,
+   "text": "The review notes that strong generation metrics can mask retrieval performance bottlenecks if retrieval quality is not measured explicitly.",
+   "url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retrieval quality should be part of evaluation from day one.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The guide says retrieval quality should be evaluated from the start of a RAG project.",
+   "url": "https://www.moderndata101.com/blogs/guide-to-llm-evaluation-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evidence Failure, where retrieval actually returned the wrong documents, caused problems 4 to 7 times less often.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Evidence Failure, where retrieval returned the wrong documents, caused problems 4 to 7 times less often than Evidence Override, so generation was the dominant failure mode rather than retrieval.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Their use in RAG depends on the evaluation setup: whether evidence is supplied or the system must retrieve it.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source says whether Natural Questions and TriviaQA serve as RAG benchmarks depends on whether evidence is supplied or the system must retrieve it.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "improve response accuracy by retrieving relevant information from external sources before generating an answer",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 5,
+   "text": "RAG retrieves relevant information from external sources before generating an answer, which is said to improve response accuracy and factual correctness.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "measures the degree of semantic similarity between the agent's response and a provided `expected\\_response` (ground truth).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Similarity evaluator measures semantic similarity between the agent's response and a ground-truth expected_response.",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/m365copilot-docs/main/docs/evaluations-cli-evaluators.md",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "overly long or loosely related contexts may bury the crucial evidence and degrade answer quality",
+   "quote_found": true,
+   "resolved_url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "source_index": 7,
+   "text": "Overly long or loosely related retrieved contexts may bury crucial evidence and degrade answer quality, creating a trade-off between coverage and focus.",
+   "url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Enterprise ontologies further improve retrieval by providing shared semantic context, reducing hallucinations at the source.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The guide claims enterprise ontologies improve retrieval by providing shared semantic context, which reduces hallucinations at the source.",
+   "url": "https://www.moderndata101.com/blogs/guide-to-llm-evaluation-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"incorrect\" has at least two distinct causes, and they require different fixes.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Incorrect answers in RAG have at least two distinct causes, retrieval returning irrelevant documents or the model hallucinating despite good retrieval, which need different fixes.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evaluation must then examine whether the system retrieves useful evidence and uses it correctly.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source reports no quantitative accuracy comparison between retrieval and placing reference material directly in the prompt; it only notes that RAG evaluation must examine whether the system retrieves useful evidence and uses it correctly.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CAG does not perform external retrieval; instead, it enriches the input prompt with relevant context",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 5,
+   "text": "CAG does not perform external retrieval; it enriches the input prompt with context such as conversation history, predefined knowledge, or structured input.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "By default, a score of 3 or higher is required to pass.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "LLM-based evaluators (Relevance, Coherence, Groundedness, Similarity) use an Azure OpenAI model in a Microsoft Foundry project and pass by default at a score of 3 or higher.",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/m365copilot-docs/main/docs/evaluations-cli-evaluators.md",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it reduces the risk that irrelevant passages distract the generator",
+   "quote_found": true,
+   "resolved_url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "source_index": 7,
+   "text": "High context relevance in RAG reduces the risk that irrelevant retrieved passages distract the generator.",
+   "url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent evaluation metrics need to score the entire execution trace, not just the final text",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Agent evaluation metrics need to score the whole execution trace rather than only the final text, because an agent can fail mid-process even when the final answer looks fine.",
+   "url": "https://www.moderndata101.com/blogs/guide-to-llm-evaluation-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A perfect retrieval score with poor faithfulness means your model is the bottleneck.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Perfect retrieval with poor faithfulness indicates the model is the bottleneck, while poor retrieval with high faithfulness indicates the retrieval pipeline needs work.",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tests these behaviors through controlled changes to the supplied documents.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "RGB tests RAG robustness behaviors (handling distraction, missing information, and false claims in retrieved documents) through controlled changes to the supplied documents.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fact-checking, research assistance, answering questions with up-to-date data.",
+   "quote_found": true,
+   "resolved_url": "https://testingdocs.com/differences-between-rag-and-cag/",
+   "source_index": 5,
+   "text": "RAG is described as suited to fact-checking, research assistance, and answering questions with up-to-date data, whereas CAG is suited to chatbots, personalized recommendations, and structured content generation.",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "| RetrievalResult | Non-LLM | Proportional | 1.0 | No | `prompt`, evaluator config |.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The RetrievalResult evaluator is a non-LLM evaluator with proportional scoring, and RetrievalQuery is a non-LLM pass/fail evaluator; both are configured via evaluator config.",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/m365copilot-docs/main/docs/evaluations-cli-evaluators.md",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "avoid prompt overload, where extraneous data can dilute coherence and clarity",
+   "quote_found": true,
+   "resolved_url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "source_index": 7,
+   "text": "In RAG prompt construction, extraneous retrieved data can dilute coherence and clarity, which is why focusing on the most pertinent information matters.",
+   "url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "QAG (Question-Answer Generation) scoring extracts claims from an output and checks each against source context with confined yes/no answers",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "QAG scoring extracts claims from an output and checks each against source context with yes/no answers, which avoids asking an LLM to invent a score directly.",
+   "url": "https://www.moderndata101.com/blogs/guide-to-llm-evaluation-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "keep the task type consistent while increasing the amount of surrounding material.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "RULER evaluates long-input performance by generating controlled inputs with configurable length and difficulty across 13 tasks, keeping task type constant while increasing surrounding material.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "The Relevance evaluator doesn't require an `expected\\_response` - it evaluates the relationship between the query and the response only.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Relevance evaluator assesses how well the response addresses the user's query and needs no expected_response.",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/m365copilot-docs/main/docs/evaluations-cli-evaluators.md",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hallucination: Harder to measure than RAG faithfulness because there’s often no definitive ground truth.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Hallucination is harder to measure than RAG faithfulness because there is often no definitive ground truth.",
+   "url": "https://www.moderndata101.com/blogs/guide-to-llm-evaluation-metrics",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q19"
+}

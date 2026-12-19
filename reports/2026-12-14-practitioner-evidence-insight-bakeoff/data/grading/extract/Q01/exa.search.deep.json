@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "4f62abc167f77164",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "From 1 September to 28 October 2026, the workflows sent 414 drafts to the CMS, including 21 on the busiest day.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Stuff's AI workflows sent 414 drafts to its CMS between 1 September and 28 October 2026, with 21 drafts on the busiest day.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "News production increased by 23.06%, more than double the initial goal, driven by faster research, drafting support, and transcription.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "KosovaPress's news production increased by 23.06% after adopting AI tools, more than double the project's initial goal.",
+   "url": "https://ipi.media/how-kosovapress-made-ai-actually-work-for-their-newsroom/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before introducing the AI tool, our daily article target was six articles per journalist. We have since increased this to 10, a 66.7% increase in expected daily output.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "At the Tuko.co.ke Human Interest Desk, the daily article target per journalist rose from six to ten after the AI tool was introduced, a 66.7% increase in expected daily output.",
+   "url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our daily output grew from 80-90 articles to 150-200 per day.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Briefly News' daily article output grew from 80-90 articles to 150-200 per day after implementing its EditorialEye editorial GPT.",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "La productivité éditoriale a progressé de 40 %",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "After 12 months of daily use of AI automation, L'épicentre's editorial productivity increased by 40%.",
+   "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nikkei was publishing between 70 and 160 articles a month with its assistance.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Nikkei publishes between 70 and 160 articles a month with the assistance of its SCOPE AI drafting tool, as of September 2026.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reporters have produced the same number of stories per week as before, but they’ve saved enough time for an extra day to report in the field",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "After Cleveland.com and the Plain Dealer launched the AI rewrite desk, reporters produced the same number of stories per week as before, according to editor Leila Atassi.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the level of accuracy we require with fact-checking and verification led to little or no time saved.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Bay City News/Local News Matters' Datebook experiment found that the accuracy required for fact-checking and verification led to little or no time saved when using AI-assisted drafting.",
+   "url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "output tripled from 180 to 540 pieces a month with unchanged editorial headcount",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Quillhouse Media's monthly publishing output tripled from 180 to 540 pieces within two quarters after adopting a GenAI editorial pipeline, with unchanged editorial headcount.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The time from filed copy to a live story has dropped from roughly an hour and a half to two hours, down to about 40 minutes",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Haitian Times reduced the time from filed copy to a live story from roughly 1.5–2 hours to about 40 minutes after adopting a custom GPT editor.",
+   "url": "https://newspack.com/haitian-times-built-custom-gpt-editor/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "output rose from about nine drafts per working day to about 11.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "After police releases began triggering drafts automatically on 16 October and the pilot team grew from four to five people, Stuff's output rose from about nine drafts per working day to about 11.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "driven by faster research, drafting support, and transcription.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "KosovaPress attributed its news production increase to faster research, drafting support, and transcription enabled by AI.",
+   "url": "https://ipi.media/how-kosovapress-made-ai-actually-work-for-their-newsroom/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In the second quarter, the Human Interest desk recorded a 35% increase in pageviews compared to the first quarter.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Human Interest desk recorded a 35% increase in pageviews in the second quarter compared to the first quarter, which the author links to increased publishing capacity from the AI tool.",
+   "url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over six months, pageviews increased by 22%.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Briefly News reported a 22% increase in pageviews over six months after adopting EditorialEye.",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "le temps de traitement d’un communiqué a été divisé par 3 (passant d’une heure en moyenne à vingt minutes)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "L'épicentre reduced the processing time of a press release by a factor of 3, from an average of one hour to twenty minutes.",
+   "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Kida puts SCOPE-assisted articles at approximately 10 percent of all Nikkei business articles.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Nikkei's Kazuhiro Kida estimates SCOPE-assisted articles make up approximately 10 percent of all Nikkei business articles.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they’ve saved enough time for an extra day to report in the field",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Cleveland.com reporters saved enough time with the AI rewrite desk to gain an extra day of field reporting each week, per Leila Atassi.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sports and community events-related news briefs were fast and easy, taking under 5 minutes to write and fact-check.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the Datebook experiment, Gemini-drafted sports and community event briefs took under 5 minutes to write and fact-check.",
+   "url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "First-pass editor acceptance reached 87%, meaning the overwhelming majority of drafts arrive publishable after one review cycle",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Editor first-pass acceptance of drafts at Quillhouse Media reached 87% after adopting the GenAI editorial pipeline.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cutting story production time from nearly two hours to 40 minutes",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Haitian Times' custom GPT editor cut story production time from nearly two hours to 40 minutes.",
+   "url": "https://newspack.com/haitian-times-built-custom-gpt-editor/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the time between a release being issued and a draft reaching the publishing system fell from 20 minutes to 13",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Automating drafting from police releases cut the time between a release being issued and a draft reaching Stuff's publishing system from 20 minutes to 13.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Audience engagement up 20%, meeting the project target through stronger SEO, text to speech, and AI supported social media management.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "KosovaPress's audience engagement rose 20%, meeting the project target, through stronger SEO, text to speech, and AI-supported social media management.",
+   "url": "https://ipi.media/how-kosovapress-made-ai-actually-work-for-their-newsroom/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An article that previously took an hour can now take as little as 30 minutes, sometimes even 20.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "With the AI tool, an article that previously took about an hour to process takes as little as 30 minutes, sometimes 20.",
+   "url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That increase happened because we removed the friction from processes that did not require editorial judgement in the first place",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Briefly News attributed the output increase to removing friction from processes that did not require editorial judgement, freeing editors for higher-value work.",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "80 % des publications sur les réseaux sociaux sont désormais automatisées",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "At L'épicentre, 80% of social media publications are now automated.",
+   "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "As of September 2026, 95 editors were using SCOPE daily",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "95 Nikkei editors were using SCOPE daily as of September 2026.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It’s not even to increase production. Instead, it’s to grow the newsroom’s reporting and give reporters more time.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Cleveland.com's editor Chris Quinn said the goal of the AI desk is not to increase production but to grow reporting and give reporters more time.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For news briefs related to infrastructure or science, I checked technical claims for accuracy for about 10 minutes.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Infrastructure or science briefs drafted by Gemini required about 10 minutes of checking technical claims for accuracy.",
+   "url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average draft time fell 58% from brief to editor-ready",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Average draft time at Quillhouse Media, from brief to editor-ready, fell 58%.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a reduction of more than half. That’s a significant gain for a lean, under-resourced newsroom covering fast-moving news.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Haitian Times described its production time reduction as more than half, a significant gain for a lean, under-resourced newsroom covering fast-moving news.",
+   "url": "https://newspack.com/haitian-times-built-custom-gpt-editor/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stuff recorded at least 3.5 million views for the published stories it could match in Parse.ly.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Stuff recorded at least 3.5 million views for the published stories from the AI workflows that it could match in Parse.ly.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "this also proved necessary for our editors, as higher efficiency was achieved in a shorter amount of time.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "KosovaPress editors found AI use in editorial work such as headlines and text content brought higher efficiency in a shorter time, though adoption was initially more challenging than for transcription.",
+   "url": "https://ipi.media/how-kosovapress-made-ai-actually-work-for-their-newsroom/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The increased publishing capacity allowed us to put more stories before readers, creating more opportunities to attract traffic.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author says the increased publishing capacity let the desk put more stories before readers, creating more opportunities to attract traffic.",
+   "url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editorial consistency improved across all our platforms. Post-publication correction rates dropped.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Post-publication correction rates dropped and editorial consistency improved across platforms at Briefly News after EditorialEye adoption.",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "l’audience numérique a progressé de 30 % en pages vues mensuelles, et les interactions sur les réseaux sociaux ont augmenté de 25 % en 2024",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "L'épicentre's digital audience grew 30% in monthly page views, and social media interactions rose 25% in 2024.",
+   "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Japan has approximately 4,000 listed companies, but Nikkei’s reporters regularly covered only around half of them.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Before SCOPE, Nikkei reporters regularly covered only around half of Japan's approximately 4,000 listed companies, which led the publisher to reduce corporate coverage.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "found that they had more stories on their hands than they expected and as a result, reporters spent more time typing than ever",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "An earlier set of AI tools at Cleveland.com, including a first-draft assistant, produced more stories than expected, leaving reporters spending more time typing than before.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it took at least 10 minutes for me to polish these drafts as they needed the most scrutiny.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Politics or legal briefs drafted by Gemini took at least 10 minutes to polish because they needed the most scrutiny.",
+   "url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organic traffic grew 34% across the two quarters as coverage depth expanded into mid-tail topics",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Quillhouse Media's organic traffic grew 34% across the two quarters as coverage expanded into mid-tail topics.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The tool also generates the complete submission form at this stage, including headlines, subheadings, and categories.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Haitian Times' custom GPT generates the complete submission form (headlines, subheadings, categories) during the second edit, which contributes to faster publishing.",
+   "url": "https://newspack.com/haitian-times-built-custom-gpt-editor/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Four in five stories once came from one reporter; now the other four send more than half,",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Stuff's In-depth Editor said that four in five stories once came from one reporter, whereas now the other four send more than half.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6 AI tools and features integrated into newsroom and platform workflows.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "KosovaPress integrated 6 AI tools and features and trained 30 staff members who actively use AI in daily work.",
+   "url": "https://ipi.media/how-kosovapress-made-ai-actually-work-for-their-newsroom/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The tool can generate story ideas, summarise lengthy reports, help draft articles and handle some of the manual tasks that traditionally took up journalists' time.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The custom-built AI tool at the Human Interest Desk generates story ideas, summarises reports, helps draft articles and handles manual tasks.",
+   "url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Critically, EditorialEye does not generate publishable copy. It provides diagnostic feedback and recommendations.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "EditorialEye at Briefly News does not generate publishable copy; it provides diagnostic feedback, so the throughput gains came from AI-assisted editing rather than AI drafting.",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "un communiqué traité en 6 à 30 minutes contre environ une heure auparavant",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "L'épicentre now processes a press release in 6 to 30 minutes versus about one hour previously.",
+   "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its database began with 500 major Japanese companies and expanded to around 2,000 by the end of 2025.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "SCOPE's company database grew from 500 major Japanese companies to around 2,000 by the end of 2025, and still covered approximately 2,000 in September 2026.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Errors come up sometimes, but none, she told me, have made it to publication.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Atassi said errors from AI hallucinations arise at Cleveland.com but none have reached publication, owing to verification by Newman and reporters.",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An editor besides me had to spend more than eight minutes removing the false allegations",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "An editor spent more than eight minutes removing false allegations that Gemini invented in a draft about Sheriff Christina Corpus (Aug. 22, 2025).",
+   "url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The growth target was met without the $1.9M hiring bill.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Tripling output at Quillhouse Media avoided a $1.9M annual hiring cost for equivalent writing capacity.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nearly four minutes a run; on breaking news a reporter is still faster by hand,",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "On breaking news, Stuff's AI workflow takes nearly four minutes per run, so a reporter is still faster by hand.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the editorial team reported having more time for deeper reporting feedback and coaching conversations with writers.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Briefly News' editorial team reported having more time for deeper reporting feedback and coaching of writers after adopting EditorialEye.",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Chaque jour, entre 50 et 100 communiqués de presse arrivent dans les boîtes mail de la rédaction.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "L'épicentre's newsroom receives 50 to 100 press releases daily; the automation checks editorial fit and generates a draft article that journalists only need to review and validate.",
+   "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "From July to September 2026, it acquired 50 paid subscribers to its online edition through SCOPE-assisted articles, according to Kida.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "From July to September 2026, Nikkei acquired 50 paid online-edition subscribers through SCOPE-assisted articles.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We did not publish the briefs; this was just a test to see how the tools might work.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The experiment ran from August to October 2025, and the resulting briefs were not published; it was only a test.",
+   "url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quillhouse Media is a digital publishing company producing 180 articles a month across 14 verticals",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Before the pipeline, Quillhouse Media produced 180 articles a month across 14 verticals.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It’s already having a really positive direct impact on improving the productivity of the newsroom",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A Stuff reporter said the workflow improved newsroom productivity by processing single-source stories accurately and quickly, freeing reporters to chase leads.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "plus de contenus produits, une meilleure réactivité face à l’actualité, une ligne éditoriale plus homogène",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "L'épicentre reports more content produced and better responsiveness to news, with time freed for journalist-written added-value articles.",
+   "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Using Amazon Bedrock, SCOPE produces an initial draft of two to three paragraphs.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "SCOPE generates an initial draft of two to three paragraphs using Amazon Bedrock, which editors review, verify and edit before publication.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The AI worked well for more than half of Datebook items, which were mainly sports and community content.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Gemini worked well for more than half of Datebook items, mainly sports and community content, but the remainder required strict human review.",
+   "url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editors then spent roughly 60% of their time on formatting and SEO hygiene",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Before the pipeline, Quillhouse Media editors spent roughly 60% of their time on formatting and SEO hygiene rather than judgment work.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q01"
+}

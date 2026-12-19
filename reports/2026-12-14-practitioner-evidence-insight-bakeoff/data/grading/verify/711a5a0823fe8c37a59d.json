@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "fe1c7fb2d35356b1",
+ "resolved_url": "https://arxiv.org/html/2605.11032v1",
+ "url": "https://arxiv.org/html/2605.11032v1",
+ "verdicts": {
+  "Microsoft's Portable Agent Memory paper gives semantic entries a confidence score, records parent_ids/source_event_ids, and in a 50-task pilot detected 1,000 of 1,000 tampered fields.": 0
+ },
+ "version": "insight-verify-v4"
+}

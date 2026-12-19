@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "c0c9637f497f3b95",
+ "resolved_url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+ "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+ "verdicts": {
+  "AI translation let Enlace Latino NC launch its first English-language newsletter, which has attracted new donors and expanded reach.": 1,
+  "CT Mirror's Clare Dignan said generic ChatGPT didn't know how the newsroom talked or its impact.": 1,
+  "Enlace Latino NC estimated AI-assisted translation saved about 150 hours and $6,500 over its first five newsletter editions.": 1,
+  "Enlace Latino NC's AI-assisted translation workflow saved an estimated 150 hours of work and $6,500 across the first five newsletter editions.": 1,
+  "In an AJP survey of 28 local newsrooms, teams self-reported 30%–50% time savings on drafting emails, proposals and campaign messaging in reader-revenue campaigns.": 1,
+  "In the survey of all 28 newsrooms, 17 reported using AI for campaign and fundraising copy, 14 for audience and data analysis, and 13 for transcription and summarization.": 1,
+  "Newsrooms in the American Journalism Project cohort self-reported 30–50% time savings on drafting emails, proposals and campaign messaging in reader revenue campaigns.": 1,
+  "Newsrooms in the American Journalism Project cohort self-reported 30–50% time savings when drafting emails, proposals and campaign messaging.": 1,
+  "Seventeen of the 28 newsrooms used AI for campaign and fundraising copy, 14 for audience and data analysis, and 13 for transcription and summarization.": 1,
+  "Signal Ohio reported 23% year-over-year revenue growth from 2024 to 2025, attributed to multiple factors with AI drafting speed as one.": 1,
+  "Signal Ohio saw 23% year-over-year revenue growth across its three publications from 2024 to 2025, with AI campaign tools credited as enabling a faster fundraising pace by reducing drafting time (multiple factors contributed).": 1,
+  "Signal Ohio's chief audience officer said AI campaign tools enabled a faster fundraising pace by significantly reducing drafting time, and that the pace would not have been possible without AI.": 1,
+  "Signal Ohio's team used BlueLena's AI Campaign Assistant to reduce time spent drafting fundraising emails and campaign messaging, removing a major bottleneck, which supported a goal of weekly fundraising campaigns.": 1,
+  "Signal Ohio's three publications grew revenue 23% year over year from 2024 to 2025 after adopting an AI Campaign Assistant that reduced drafting time, though multiple factors contributed.": 1,
+  "The AJP article gives no article-throughput numbers.": 1,
+  "The Beacon concluded that covering statewide committee meetings and hearings with AI exceeded current capabilities and moved to smaller support tasks.": 1
+ },
+ "version": "insight-verify-v4"
+}

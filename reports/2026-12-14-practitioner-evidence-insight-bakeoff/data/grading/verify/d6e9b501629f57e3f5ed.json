@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "960b3532a85f3cd2",
+ "resolved_url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+ "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+ "verdicts": {
+  "Harvey adopted answer-first scenarios because general queries let agents answer from base knowledge without citing documents, producing false negatives due to lack of citations.": 1,
+  "Harvey also uses an Answer Quality Agent to evaluate whether the agent's reasoning would satisfy a licensed attorney.": 1,
+  "Harvey found that general queries let agents answer from base knowledge without citing documents, producing false negatives due to missing citations, which motivated the Answer-First design.": 1,
+  "Harvey generates test scenarios 'answer-first': a model identifies specific legal materials in a source, then reverse-engineers a fact-pattern scenario that forces the agent to find and interpret that material.": 1,
+  "Harvey pairs each generated query with \"underlying materials\" the evaluator expects the agent to find, creating ground truth without human labeling.": 1,
+  "Harvey pairs each generated query with the underlying materials the evaluator expects to find, creating ground truth without human labeling.": 1,
+  "Harvey uses a Citation Quality Agent to check whether the retrieved URLs actually support the legal arguments made, i.e., whether cited sources back the answer's claims.": 1,
+  "Harvey uses a Citation Quality Agent to check whether the retrieved URLs actually support the legal arguments the agent makes.": 1,
+  "Harvey uses a two-stage decision flow: deterministic rules catch obvious failures such as low citation counts or many poorly cited answers, while a separate model handles nuanced cases in an uncertainty band.": 1,
+  "Harvey uses an \"Answer-First\" approach in which a model identifies specific statutes or judicial decisions in a source and reverse-engineers a fact-pattern scenario that forces the agent to find and interpret that material.": 1,
+  "Harvey's Decision Agent aggregates signals (including citation distributions and consistency) from the evaluation agents to make a pass/fail determination, with ambiguous cases routed to human review.": 1,
+  "Harvey's evaluation pipeline tests whether agents can actually use new sources to solve legal problems, using synthetic scenario generation, production simulation, and multi-agent quality assessment before launch.": 1,
+  "Harvey's testing goes beyond checking that a URL is active; it checks whether an agent can use the source to solve a problem.": 1,
+  "Harvey's trace validation automatically rejects answers containing hallucinated citations.": 1,
+  "Harvey's trace validation feeds the agent's reasoning trace, retrieved documents, and final answer into a multi-step evaluator that checks whether the agent reached the right content or got stuck on search results.": 1
+ },
+ "version": "insight-verify-v4"
+}

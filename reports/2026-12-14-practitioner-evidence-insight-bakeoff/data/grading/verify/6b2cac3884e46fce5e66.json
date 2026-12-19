@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "daaee13abc1b8a82",
+ "resolved_url": "https://aclanthology.org/2026.acl-industry.141/",
+ "url": "https://doi.org/10.18653/v1/2026.acl-industry.141",
+ "verdicts": {
+  "Against the chatbot-plus-scripted-steps production baseline, the copilot pipeline reduced AAT from 124.67 s to 104.72 s, a statistically significant 16% decrease, with unchanged resolution correctness.": 0,
+  "Against the human-only baseline, automation-enabled selective operation reduced average agent active time (AAT) from 227.37 s to 139.15 s, a statistically significant 39% decrease (p < 0.05).": 0,
+  "Business impact was quantified via two controlled A/B tests on live production traffic against production baselines.": 0,
+  "Resolution correctness versus the human-only baseline showed no statistically significant difference, and the system fully automated 45% of sessions.": 0,
+  "The deployed copilot/automation pipeline was compared in A/B tests against two production baselines: a chatbot-assisted workflow with curated intents and scripted UI steps, and the standard human-operated BPM workflow without copilot or automation.": 0,
+  "The online A/B evaluation used approximately 15k customers per group.": 0
+ },
+ "version": "insight-verify-v4"
+}

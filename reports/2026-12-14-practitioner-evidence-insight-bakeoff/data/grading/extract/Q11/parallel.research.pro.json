@@ -1,0 +1,209 @@
+{
+ "arm_id": "parallel.research.pro",
+ "cell_sha": "b43443bdd35df122",
+ "claims": [
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "−9% at 2/week; −16% at 3–4; −23% at 5–7",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LigoSocial found engagements per post were 9% lower at 2 posts/week, 16% lower at 3–4, and 23% lower at 5–7 compared with single-post weeks within authors.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "posts published within 24 hours of the previous post received 10% less engagement than posts spaced two–four days apart",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LigoSocial found posts published within 24 hours of the previous post received 10% less engagement than posts spaced two–four days apart (95% CI −13% to −7%, 869 authors).",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "134,522 posts, 1,499 personal profiles, January 2023–September 2026; weekly-frequency comparison: 958 authors",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LigoSocial's overall report covers 134,522 posts from 1,499 personal profiles, with the weekly-frequency comparison using 958 authors.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reported normalized engagements/post: 1.00× at all displayed bands, from 1 to 8+ posts/week",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Traxy's study of 5,694 posts from 204 tracked B2B accounts reported normalized engagements per post of 1.00× across all displayed weekly frequency bands from 1 to 8+ posts/week.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "0.98× usual engagement within 24 hours versus 1.02× with three–six days between posts",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Traxy found posts within 24 hours of the previous post earned 0.98× usual engagement versus 1.02× with three–six days between posts.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median engagement rate: 2.40%, 2.50%, 2.60%, 2.41%, 2.33% at 1, 2–3, 4–5, 6–7, 8+ posts/week",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "AuthoredUp's analysis of 12,418 personal profiles found median engagement rates of 2.40%, 2.50%, 2.60%, 2.41% and 2.33% at 1, 2–3, 4–5, 6–7 and 8+ posts/week, peaking at 4–5 posts/week.",
+   "url": "https://authoredup.com/blog/linkedin-post-best-practices",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "0.62% below 1/week versus 0.10% at 7+/week",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Flux's analysis of 13,275 posts from 133 personal profiles found a median follower-based engagement rate of 0.62% below 1 post/week versus 0.10% at 7+/week, confounded by audience size.",
+   "url": "https://www.fluxgraph.app/blog/linkedin-engagement-rate-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "98,500 median followers, versus 7,700 among infrequent posters",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "In Flux's sample, high-frequency accounts had 98,500 median followers versus 7,700 among infrequent posters, and Flux did not separate size from frequency.",
+   "url": "https://www.fluxgraph.app/blog/linkedin-engagement-rate-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1.25×–2× | −2% | +46%",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Vista Social's LinkedIn data show posts at 1.25–2× usual weekly pace had 2% fewer engagements per post but 46% more total engagements.",
+   "url": "https://vistasocial.com/research/how-often-to-post/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3× or more | −5% | +302%",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Vista Social found LinkedIn posting at 3× or more of usual pace was associated with 5% fewer engagements per post but 302% more total engagements, while posting under 0.5× pace was associated with 13% more per post and 66% fewer total.",
+   "url": "https://vistasocial.com/research/how-often-to-post/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "12.1 million posts from 67,000 brand profiles across seven networks",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Vista Social's report covers 12.1 million posts from 67,000 brand profiles across seven networks and compares each profile with its other weeks in the same quarter.",
+   "url": "https://vistasocial.com/research/how-often-to-post/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3.7 engagements/post, versus 8.0 in the once-weekly regular tier",
+   "quote_found": false,
+   "resolved_url": "https://willow.co/assets/media/LinkedIn-Consistency-Report---Willow.pdf",
+   "source_index": 10,
+   "text": "Willow found company pages posting twice weekly had median 3.7 engagements/post versus 8.0 for once-weekly pages, about 54% lower, but higher annual impressions (49,385 vs 31,135) and followers gained (330 vs 202).",
+   "url": "http://willow.co/assets/media/LinkedIn-Consistency-Report---Willow.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "43,738 posts from 488 company pages",
+   "quote_found": false,
+   "resolved_url": "https://willow.co/blog-linkedin-consistency-report",
+   "source_index": 9,
+   "text": "Willow's analysis covered 43,738 posts from 488 company pages, March 2025–February 2026.",
+   "url": "https://www.willow.co/blog/linkedin-consistency-report",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "8.4 versus 0.9 engagements/post",
+   "quote_found": false,
+   "resolved_url": "https://willow.co/assets/media/LinkedIn-Consistency-Report---Willow.pdf",
+   "source_index": 10,
+   "text": "Willow's steady pages (about 103 posts/year, active in 88.5% of weeks) received 8.4 engagements/post versus 0.9 for bursty pages (138 posts/year, 28.8% of weeks).",
+   "url": "http://willow.co/assets/media/LinkedIn-Consistency-Report---Willow.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "0.233, 0.758, and 1.405 percentage points at 2–5, 6–10, and 11+ posts/week",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Buffer's technical analysis found account-fixed-effects engagement-rate increases of 0.233, 0.758 and 1.405 percentage points at 2–5, 6–10 and 11+ posts/week relative to one-post weeks.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "+1,182, +5,001, and +16,946 impressions/post",
+   "quote_found": false,
+   "resolved_url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "source_index": 7,
+   "text": "Buffer's public summary describes more than two million posts from 94,000+ accounts, and reports impressions per post rising with frequency (+1,182, +5,001, +16,946).",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "−41.6, −184.0, and −650.2 reach/post",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Buffer's linked technical model estimates declining reach per post at higher frequencies (−41.6, −184.0, −650.2), conflicting with the public summary.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "filters out posts with five or fewer engagements before counting weekly posts",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Buffer's technical extraction filters out posts with five or fewer engagements before counting weekly posts, which may bias frequency bins.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting more than once daily will not hurt total reach, but members will likely see the most relevant of several closely spaced posts",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "LinkedIn's Gyanda Sachdeva said posting more than once daily will not hurt total reach, but members will likely see the most relevant of closely spaced posts; LinkedIn recommends 2–5 posts/week.",
+   "url": "https://www.linkedin.com/pulse/top-linkedin-feed-questions-2025-gyanda-sachdeva-anl2e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "more than 1,000 historical interactions",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "LinkedIn's engineering account describes a feed ranking model using more than 1,000 historical interactions to predict interests, without disclosing a posting-frequency penalty.",
+   "url": "https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "native documents averaged two posts/month and 6.90% engagement",
+   "quote_found": false,
+   "resolved_url": "https://www.socialinsider.io/blog/social-media-posting-frequency/",
+   "source_index": 11,
+   "text": "Socialinsider found LinkedIn native documents averaged two posts/month with 6.90% engagement, versus images at seven posts/month with 5.00% and links at four with 3.55%.",
+   "url": "https://www.socialinsider.io/blog/social-media-posting-frequency",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q11",
+ "render": {
+  "chars_in": 16817,
+  "chars_out": 16817,
+  "citations_mapped": 68,
+  "citations_unmapped": 0,
+  "renderer": "parallel-task"
+ },
+ "render_sha": "74854aff324a6b4b"
+}

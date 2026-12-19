@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6000c89589bb25e3",
+ "resolved_url": "https://knowmax.ai/feeds/blog/knowledge-lifecycle-management",
+ "url": "https://knowmax.ai/feeds/blog/knowledge-lifecycle-management",
+ "verdicts": {
+  "Agents bypassing the knowledge base to ask colleagues is a documented signal that informal knowledge is trusted more than documented content, indicating a need for refresh.": 1,
+  "Customer experience signals such as CSAT drops on specific issue categories and rising escalation rates on self-serviceable topics are documented indicators of knowledge base staleness.": 1,
+  "Knowmax lists business events such as product or service launches, pricing adjustments, process changes, M&A activity, and regulatory updates as predictable change events that should automatically prompt knowledge base review.": 1,
+  "Knowmax recommends an annual structural review of the whole knowledge base, covering taxonomy reassessment, content gaps against current product scope, archiving low-value content, and search/navigation alignment.": 1,
+  "Knowmax says validation should re-trigger whenever business conditions shift, for example when a pricing article that passed review months earlier becomes wrong after a product update.": 1,
+  "Rising agent-submitted correction requests or 'flag as incorrect' submissions are a documented warning sign that knowledge base content is stale.": 1
+ },
+ "version": "insight-verify-v4"
+}

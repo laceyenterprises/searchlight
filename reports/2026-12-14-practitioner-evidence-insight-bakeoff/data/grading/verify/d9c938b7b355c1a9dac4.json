@@ -1,0 +1,25 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "c14f7fe83cc26b98",
+ "resolved_url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+ "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+ "verdicts": {
+  "AI-assisted peer review reports became narrower in scope, focusing more on theory and less on assessment of data and empirical evidence.": null,
+  "AI-assisted reviews have become narrower, focusing more on theory and less on assessing data and empirical evidence.": null,
+  "An analysis of nearly 7000 manuscripts found a 42% increase in manuscript submissions associated with AI use, straining peer review.": null,
+  "Peer review report quality declined sharply after ChatGPT's release, driven by more reviews written largely with generative AI assistance.": null,
+  "Peer review report quality deteriorated sharply after ChatGPT's release, driven by more reviews written largely with generative AI assistance.": null,
+  "Submissions to the journal Organization Science have increased by 42% since ChatGPT's launch in November 2022.": null,
+  "The Organization Science study analyzed 6,957 manuscript submissions and 10,389 peer reviews from January 2021 to February 2026, covering periods before and after ChatGPT's release.": null,
+  "The analysis linked intensive use of artificial intelligence to declining manuscript quality.": null,
+  "The authors report that AI has worsened prose quality in both submitted manuscripts and reviews, rather than improving it.": null,
+  "The editors describe the growing volume of low-quality AI-driven submissions as making the current system unsustainable.": null,
+  "The researchers used the Pangram tool to produce an AI assistance score from 0 to 1 indicating the extent of AI use in a text.": null,
+  "The study analyzed 6,957 manuscript submissions and 10,389 peer reviews from Organization Science's editorial system between January 2021 and February 2026.": null,
+  "The study authors (who are editors) describe the current system as unsustainable given the influx of poor-quality AI-driven submissions.": null,
+  "The study used the Pangram tool to produce an AI assistance score from 0 to 1 indicating the extent of AI use in a text.": null,
+  "Writing readability of manuscripts submitted in January 2026 was 1.28 standard deviations lower (Flesch Reading Ease) than those submitted in January 2021.": null,
+  "Writing readability of manuscripts submitted to Organization Science in January 2026 was 1.28 standard deviations lower (Flesch Reading Ease) than in January 2021.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "292da3c789a17e92",
+ "resolved_url": "https://arxiv.org/html/2605.19806v2",
+ "url": "https://arxiv.org/html/2605.19806v2",
+ "verdicts": {
+  "A top-25 section evaluation ablation confirmed the finding that structure-aligned chunking performs best.": 1,
+  "Chunking that preserves the native legal structure (section/subsection) gave the strongest recall, while fixed-size and Lumber chunking performed worst, with Fixed 256 / 64 lowest.": 1,
+  "In the German Civil Code (BGB) benchmark, subsection-level retrieval achieved the highest mean Recall@10 of 0.47, and section-level retrieval was very close behind at 0.46.": 1,
+  "Section retrieval was not significantly different from the other structural base units, but was significantly better than all other strategies after Holm-corrected paired permutation tests.": 1,
+  "The evaluation compared 21 retrieval strategies on 525 validation questions, with about 1.7 gold sections per question, using Recall@10 as the primary metric.": 1,
+  "The study concludes that preserving statutory structure at section or subsection level improves retrieval quality more than complex global or fixed-window chunk organizations under strict top-10 evaluation.": 1
+ },
+ "version": "insight-verify-v4"
+}

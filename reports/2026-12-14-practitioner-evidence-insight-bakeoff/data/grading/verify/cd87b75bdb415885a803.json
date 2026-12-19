@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "8565c8b27e848610",
+ "resolved_url": "https://aitracelab.com/case-studies/reference-free-agent-evaluation/",
+ "url": "https://aitracelab.com/case-studies/reference-free-agent-evaluation/",
+ "verdicts": {
+  "AITraceLab evaluated 136 real conversations and 533 assistant actions without human ground-truth labels, using three models from different vendors as judges with two votes setting the verdict.": 1,
+  "AITraceLab replayed all 136 conversations verbatim through three nonproduction configurations, comparing cost, latency, ungrounded results and tool-error recovery.": 1,
+  "AITraceLab's replay exposed replies addressed to the test identity instead of the employee.": 1
+ },
+ "version": "insight-verify-v4"
+}

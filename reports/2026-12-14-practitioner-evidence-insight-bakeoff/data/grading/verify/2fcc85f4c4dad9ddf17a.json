@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "96559d768f45e7e4",
+ "resolved_url": "https://www.trendcandy.io/blog/b2b-thought-leadership-research-guide",
+ "url": "https://www.trendcandy.io/blog/b2b-thought-leadership-research-guide",
+ "verdicts": {
+  "The TrendCandy guide advises that analysis distinguish reported results from the author's explanation, and that an association reported by respondents not be presented as proof of cause.": 1,
+  "The TrendCandy guide advises that percentages stay attached to their respondent group and that limitations be easy to find.": 1,
+  "The TrendCandy guide recommends tracing each major headline back to the exact question and result, checking the denominator and the validity of subgroup comparisons.": 1,
+  "The TrendCandy guide says a credible B2B thought leadership report makes its sample, questions, analysis, and limitations visible.": 1,
+  "The TrendCandy guide says every important claim in a credible report should be traceable to evidence that supports its scope.": 1
+ },
+ "version": "insight-verify-v4"
+}

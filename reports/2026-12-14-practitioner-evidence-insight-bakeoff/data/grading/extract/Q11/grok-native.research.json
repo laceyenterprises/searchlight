@@ -1,0 +1,213 @@
+{
+ "arm_id": "grok-native.research",
+ "cell_sha": "97a7201fe86635bd",
+ "claims": [
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "weeks with 2 posts saw each post get **−9%** versus single-post weeks; 3–4 posts **−16%**; 5–7 posts **−23%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LigoSocial Research found that in weeks with 2 posts, each LinkedIn post got 9% less engagement than in single-post weeks, with 3-4 posts 16% less and 5-7 posts 23% less.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Posts within 24 hours of the author’s previous post got **−10%** versus posts 2–4 days later",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LigoSocial Research found posts made within 24 hours of the author's previous post got 10% less engagement than posts made 2-4 days later.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "total impressions were **123,719 (−22%** versus a normal week) despite double the posts",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Van der Blom reported that on his own account, posting twice a day cut total weekly impressions by 22% to 123,719 despite doubling the posts.",
+   "url": "https://www.linkedin.com/pulse/85-twice-day-linkedin-my-first-week-numbers-richard-van-der-blom-tt1be",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "4–5 posts, each post **12% lower**, the week **4.96×** higher",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Van der Blom's within-creator data show 4-5 posts a week gave each post 12% lower results but the week 4.96x higher than one-post weeks.",
+   "url": "https://www.linkedin.com/pulse/85-twice-day-linkedin-my-first-week-numbers-richard-van-der-blom-tt1be",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a 1-post week earned **1.07** typical posts of total engagement, a 2-post week **2.18**, and a 3-or-more week **4.11**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Depost AI found that for creators with both quiet and busy weeks, a 1-post week earned 1.07 typical posts of total engagement and a 3-or-more week earned 4.11.",
+   "url": "https://depost.ai/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At 7+ posts, only **36%** of those 91 writers beat their own median, versus about **50%** at 2–6",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Depost AI found that at 7 or more posts a week only 36% of writers beat their own median post, versus about 50% at 2-6 posts.",
+   "url": "https://depost.ai/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median engagements per post rose from **252** (under 1 post/week, 146 creators, median 61,663 followers) to **590**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Depost AI's cross-sectional data show median engagements per post rose from 252 (under 1 post/week) to 590 (5-7/week) then fell to 439 at daily or more, with audience size confounding cadence.",
+   "url": "https://depost.ai/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "total impressions **+47%**, impressions per post **−3%**, total engagements **+46%**, engagements per post **−2%**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Vista Social found that LinkedIn brand weeks with 1.25-2x usual posts had total impressions up 47% but impressions per post down 3%.",
+   "url": "https://vistasocial.com/research/how-often-to-post/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "lost **16%** impressions per post in weeks they posted 2–3× as much, versus **5%** for brands that usually post 1–3 times a week",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Vista Social found that LinkedIn brands already posting 14+ times a week lost 16% impressions per post when posting 2-3x as much, versus 5% for brands usually posting 1-3 times a week.",
+   "url": "https://vistasocial.com/research/how-often-to-post/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**−41.6** (SE 21.9, p = 0.057)",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Buffer's fixed-effects analysis of about 2 million LinkedIn posts found reach per post fell with weekly frequency (-41.6 at 2-5 posts, -184.0 at 6-10, -650.2 at 11+) relative to 1-post weeks.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**+0.233** (SE 0.024)",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Buffer's analysis found engagement rate rose with posting frequency in fixed-effects results (+0.233pp at 2-5 posts, +0.758 at 6-10, +1.405 at 11+).",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**+1,182** impressions per post at 2–5 posts, **+5,001** at 6–10, **+16,946** at 11+",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Buffer's blog recap of the same study reports impressions per post rising (+1,182 at 2-5 posts, +5,001 at 6-10, +16,946 at 11+), which conflicts with the published regression coefficients.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Social Media Today repeated the recap’s impression figures the same day.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Social Media Today repeated Buffer's recap impression figures.",
+   "url": "https://www.socialmediatoday.com/news/report-shows-posting-frequency-key-to-linkedin-success/758918/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**122.7K** (5–10, n=7), **73.6K** (10 or more, n=3)",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Favikon's top-50 LinkedIn creators sample showed median views per post of 122.7K at 5-10 posts/week but 73.6K at 10 or more.",
+   "url": "https://www.favikon.com/blog/how-often-to-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn median engagement rate was **1.5%** at under 1 post/week and at 1–3/week, and **1.7%** at 3–7 and at 7 or more",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Vista Social's brand benchmarks show LinkedIn median engagement rate of 1.5% at under 1 post/week and 1.7% at 7 or more posts/week.",
+   "url": "https://vistasocial.com/research/social-media-benchmarks.pdf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Profiles at 4–5 posts/week had the highest median engagement rate, **2.60%**",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "SocialSprint, citing AuthoredUp, reports profiles posting 4-5 times a week had the highest median engagement rate (2.60%), falling to 1.79% above 8 posts/week.",
+   "url": "https://socialsprint.co/resources/blog/how-often-to-post-on-linkedin-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the highest average engagement was at **twice a week** or **twenty times a week**",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Hootsuite's healthcare benchmarks found LinkedIn average engagement highest at twice a week or twenty times a week.",
+   "url": "https://blog.hootsuite.com/healthcare-social-media-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**−5%** impressions per post, **−54%** engagements per post (8.0 → 3.7), **+59%** yearly impressions",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "Willow found LinkedIn company Pages posting twice weekly had 54% lower engagements per post (8.0 to 3.7) than once weekly, but 59% more yearly impressions.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "more than doubled impressions per post (106 → 233) and engagements per post (2.7 → 5.9)",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "Willow found Pages posting in most weeks rather than some weeks more than doubled impressions per post (106 to 233).",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "bursty pages had about **6×** fewer impressions per post (**42** vs **256**), **9×** fewer engagements per post",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "Willow found bursty Pages had about 6x fewer impressions per post and 9x fewer engagements per post than steady Pages.",
+   "url": "https://willow.co/assets/media/LinkedIn-Consistency-Report---Willow.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Consistency is one of the biggest drivers of reach on LinkedIn.",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "LinkedIn's in-app checklist recommends two to three posts per week and calls consistency one of the biggest drivers of reach.",
+   "url": "https://www.socialmediatoday.com/news/linkedin-shares-tips-on-effective-posting/824780/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Consistency is more important than volume.",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "LinkedIn VP of Marketing Davang Shah said consistency is more important than volume and recommended posting at least two to three times per week.",
+   "url": "https://www.linkedin.com/business/marketing/blog/ai-search/how-to-maximize-ai-visibility-for-your-linkedin-posts",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q11",
+ "render": {
+  "chars_in": 15356,
+  "chars_out": 15356,
+  "citations_mapped": 62,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "95fd3391102d779c"
+}

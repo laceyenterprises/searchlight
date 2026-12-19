@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "6f6842da1273cda0",
+ "resolved_url": "https://www.langchain.com/resources/llm-monitoring-observability",
+ "url": "https://www.langchain.com/resources/llm-monitoring-observability",
+ "verdicts": {
+  "A live production failure becomes a dataset example once the expected behavior is known.": 1,
+  "After a fix, LangChain recommends running offline evals against the dataset built from production failures before shipping.": 1,
+  "After a fix, teams run offline evals against the dataset before shipping.": 1,
+  "LangChain describes a workflow where, after a user reports bad behavior, teams find the trace, add it to a dataset, anonymize sensitive content if needed, and write the expected behavior.": 1,
+  "LangSmith Engine clusters production failures, proposes fixes, and generates evals to prevent recurrence.": 1,
+  "LangSmith Engine extends trace-to-dataset by clustering production failures, proposing fixes, and generating evals to prevent recurrence.": 1,
+  "LangSmith lets teams add production traces to datasets, which supports turning production cases into evaluation suites.": 1,
+  "LangSmith lets teams add production traces to datasets.": 1,
+  "ServiceNow builds golden datasets from successful agent runs to catch regressions before they reach users.": 1,
+  "Tracing captures messages, retrieved context, tool calls, files, and environment state at the point of failure, providing the material for a regression test.": 1,
+  "Tracing captures the messages, retrieved context, tool calls, files, and environment state at the point of failure, which is what makes a production case reproducible as a test.": 1,
+  "When a user reports bad behavior, the recommended workflow is to find the trace, add it to a dataset, anonymize sensitive content if needed, and write the expected behavior.": 1
+ },
+ "version": "insight-verify-v4"
+}

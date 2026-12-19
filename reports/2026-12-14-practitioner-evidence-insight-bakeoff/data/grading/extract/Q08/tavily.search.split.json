@@ -1,0 +1,442 @@
+{
+ "arm_id": "tavily.search.split",
+ "cell_sha": "1560d5086bf6ae57",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Semrush reported that posts of 3,000+ words got 138% more page views than posts under 500 words.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Semrush reported that blog posts of 3,000+ words got 138% more page views than posts under 500 words.",
+   "url": "https://www.outrank.so/blog/what-is-long-form-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Long-form blog posts (2,000+ words): 20–30% of readers reach the end",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sleek Analytics reports that for long-form blog posts of 2,000+ words, only 20–30% of readers reach the end.",
+   "url": "https://www.getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Latent Space | Low (weekly) | Very High | Very High | Deep dives into AI products, research, and practitioner thinking |",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/ai-engineers-online-community-map-2026/",
+   "source_index": 3,
+   "text": "The source reports no readership data from teams for long-form posts on engineering blogs; it only gives qualitative comparisons of community platforms, rating Latent Space's depth as 'Very High' with 'Low (weekly)' speed.",
+   "url": "https://daily.dev/blog/ai-engineers-online-community-map-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Backlinko's study found content over 3,000 words gets 77.2% more referring domain links than content under 1,000 words",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Backlinko's study of 912 million blog posts found that content over 3,000 words gets 77.2% more referring domains than content under 1,000 words.",
+   "url": "https://www.outrank.so/blog/long-form-content-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Long-form Articles: 50 to 60 percent average.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Swetrix's scroll depth guide reports an average scroll depth of 50 to 60 percent as the benchmark for long-form articles.",
+   "url": "https://swetrix.com/blog/what-is-scroll-depth-tracking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It was featured in the TLDR;sec newsletter, and several folks brought it up in conversations at RSAConf and BSidesSF",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A client's article that Copytree helped write was featured in the TLDR;sec newsletter and was brought up in conversations at RSAConf and BSidesSF, according to a Slack message from the client.",
+   "url": "https://www.copytree.io/blog/how-to-start-an-engineering-blog-and-keep-it-going",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "A study by NP Digital found that people stayed around two-fifths (40%) longer on a page with long-form content compared to short-form content.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "An NP Digital study found that people stayed about 40% longer on a page with long-form content than on a page with short-form content.",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts#viewer-89yhp340862",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blog posts and long-form articles typically see 50-70%.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Plausible's documentation says blog posts and long-form articles typically see 50-70% average scroll depth.",
+   "url": "https://plausible.io/docs/scroll-depth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A 100-subscriber newsletter target by the end of this month is a reasonable benchmark for a blogger actively promoting each post and cross-posting consistently",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Misar.Blog guide gives a benchmark of 100 email subscribers by the end of month 2 for a blogger actively promoting each post and cross-posting consistently, though the number varies by niche and promotion intensity.",
+   "url": "https://www.misar.blog/@misar-blog/articles/how-to-start-tech-blog-that-gets-read-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Unique visitors measures reach. It answers how many distinct people visited during a chosen reporting window, not how much they did after they arrived.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The LLMrefs article on unique visitors does not report any readership data for long-form posts on engineering blogs; it only defines the unique visitors metric as a measure of reach.",
+   "url": "https://llmrefs.com/blog/unique-visitors-to-a-website",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content over 3,000 words earned 77.2% more referring domain links than content under 1,000 words",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Backlinko's analysis of 912 million blog posts found content over 3,000 words earned 77.2% more referring domains than content under 1,000 words (a correlation, not a cause).",
+   "url": "https://www.outrank.so/blog/what-is-long-form-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Standard blog posts (800–1,500 words): 40–55% reach the end",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sleek's benchmarks, aggregated from Chartbeat, Hotjar, and Crazy Egg studies through 2024, put standard blog posts (800–1,500 words) at 40–55% of readers reaching the end.",
+   "url": "https://www.getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "daily.dev pulls from 2,000+ developer-focused sources.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/ai-engineers-online-community-map-2026/",
+   "source_index": 3,
+   "text": "daily.dev is described as pulling from more than 2,000 developer-focused sources, a scale figure about its feed rather than readership of engineering blog posts.",
+   "url": "https://daily.dev/blog/ai-engineers-online-community-map-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Semrush reports 3,000+ word posts get 138% more page views than posts under 500 words.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Semrush's State of Content Marketing (2022) reports that 3,000+ word posts get 138% more page views than posts under 500 words.",
+   "url": "https://www.outrank.so/blog/long-form-content-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You produce exceptional content if readers pass the 75 percent mark.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Swetrix's guide states that long-form articles are considered exceptional if readers pass the 75 percent scroll mark.",
+   "url": "https://swetrix.com/blog/what-is-scroll-depth-tracking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the response from the security community has been incredible.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A client reported that the security community's response to a blog post Copytree worked on was incredible.",
+   "url": "https://www.copytree.io/blog/how-to-start-an-engineering-blog-and-keep-it-going",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "long-form content typically gained around three-quarters (77.2%) more backlinks compared to shorter articles.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Backlinko's analysis of 912 million blog posts found that long-form content typically gained about 77.2% more backlinks than shorter articles.",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts#viewer-89yhp340862",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blog posts and long-form content: 50-70% is a reasonable baseline. Readers who find the content relevant tend to scroll deep; those who do not leave early.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Plausible's documentation describes 50-70% scroll depth as a reasonable baseline for blog posts and long-form content, since readers who find it relevant scroll deep and others leave early.",
+   "url": "https://plausible.io/docs/scroll-depth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "your earliest month-1 posts start showing initial signs of ranking for their target long-tail keywords",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Misar.Blog guide says earliest month-1 posts typically start showing initial signs of ranking for target long-tail keywords at the end of month 2, alongside measurable direct traffic from distribution efforts.",
+   "url": "https://www.misar.blog/@misar-blog/articles/how-to-start-tech-blog-that-gets-read-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That can still be one unique visitor, two visits if each day begins a new session, and several page views because every page load is counted separately.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The LLMrefs article gives only a hypothetical blog-reader scenario, not real team data: one person reading three articles across two days counts as one unique visitor, two visits, and several page views.",
+   "url": "https://llmrefs.com/blog/unique-visitors-to-a-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ahrefs found 53.4% of pages cited in Google AI Overviews are under 1,000 words.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Ahrefs found 53.4% of pages cited in Google AI Overviews are under 1,000 words.",
+   "url": "https://www.outrank.so/blog/what-is-long-form-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Average scroll depth on a typical blog post lands at 50–60%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sleek states that average scroll depth on a typical blog post is around 50–60%.",
+   "url": "https://www.getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By 2026, it had become a major hub across its channels.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/ai-engineers-online-community-map-2026/",
+   "source_index": 3,
+   "text": "Latent Space is described as a major hub across its channels (podcast, newsletter, Paper Club) by 2026, with no audience or readership numbers given.",
+   "url": "https://daily.dev/blog/ai-engineers-online-community-map-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In Ahrefs' study of 174,048 pages cited in Google AI Overviews, 53.4% were under 1,000 words and the correlation with word count was near zero.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Ahrefs' study of 174,048 pages cited in Google AI Overviews found 53.4% were under 1,000 words, with near-zero correlation between word count and being cited.",
+   "url": "https://www.outrank.so/blog/long-form-content-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track referral traffic to job postings, mentions by job candidates during interviews, and broader metrics like social shares and community engagement.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Copytree recommends measuring engineering blog success through referral traffic to job postings, mentions by job candidates in interviews, social shares, and community engagement.",
+   "url": "https://www.copytree.io/blog/how-to-start-an-engineering-blog-and-keep-it-going",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "the overwhelming majority (94%) of blog posts assessed actually had zero backlinks.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Backlinko's analysis, 94% of the blog posts assessed had zero backlinks, suggesting no hard-and-fast rule between content length and backlinks.",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts#viewer-89yhp340862",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For most pages, an average above 50% suggests visitors are engaging meaningfully with your content.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Plausible suggests that an average scroll depth above 50% indicates visitors are engaging meaningfully with content on most pages.",
+   "url": "https://plausible.io/docs/scroll-depth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Analytics platforms are not counting people directly. They are counting identifiers, then using those signals to estimate how many people were present.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Analytics platforms count identifiers rather than people, so unique visitor figures are estimates of audience size and not literal headcounts.",
+   "url": "https://llmrefs.com/blog/unique-visitors-to-a-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average blog post, 2026 | 1,312 words | Orbit Media survey of 1,042 content marketers",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Orbit Media's 2026 survey of 1,042 content marketers put the average blog post at 1,312 words, down from a 2023 peak of 1,427 words.",
+   "url": "https://www.outrank.so/blog/what-is-long-form-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Aim higher than your category baseline rather than chasing a universal number.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sleek says 20–30% of long-form blog readers reaching the end is normal, and recommends aiming above the category baseline rather than a universal number.",
+   "url": "https://www.getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1,312\nwords in the average blog post\nOrbit Media, 1,042 bloggers (2026)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Orbit Media's 2026 survey of 1,042 bloggers found the average blog post is 1,312 words.",
+   "url": "https://www.outrank.so/blog/long-form-content-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "go over stats like impressions, social media engagement, and anecdotes.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Copytree suggests reviewing stats such as impressions, social media engagement, and anecdotes with engineering partners each quarter.",
+   "url": "https://www.copytree.io/blog/how-to-start-an-engineering-blog-and-keep-it-going",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "blog articles between 1,000 and 2,000 words received an average of 56.1% more social shares than content containing less than 1,000 words.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Backlinko found that blog articles of 1,000 to 2,000 words received on average 56.1% more social shares than content under 1,000 words.",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts#viewer-89yhp340862",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A blog post averaging 30% scroll depth warrants attention. A pricing page at 30% probably does not.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Plausible advises that a blog post averaging 30% scroll depth warrants attention, whereas a pricing page at 30% probably does not.",
+   "url": "https://plausible.io/docs/scroll-depth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each tool applies its own identity rules and time-window logic, which is why the same traffic can look slightly different in Similarweb and Siteimprove",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Unique visitor counts can differ between tools such as Similarweb and Siteimprove because each applies its own identity rules and time-window logic.",
+   "url": "https://llmrefs.com/blog/unique-visitors-to-a-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Orbit Media's survey puts the average blog post at 3 hours and 20 minutes of writing time.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Orbit Media's survey puts the average blog post at 3 hours and 20 minutes of writing time.",
+   "url": "https://www.outrank.so/blog/what-is-long-form-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "News articles: 25–35% finish (Chartbeat's widely-cited 2018–2024 data)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sleek cites Chartbeat's 2018–2024 data showing 25–35% of readers finish news articles.",
+   "url": "https://www.getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Both are correlations: long posts are also more often the \"best resource\" on a topic, which is what really earns the link.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Backlinko and Semrush long-form figures are correlations, as longer posts are often the 'best resource' on a topic, which is what earns the link.",
+   "url": "https://www.outrank.so/blog/long-form-content-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "their findings indicate diminishing returns once you exceed 2,000 words.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Backlinko found long-form content generated more social shares than shorter content, with diminishing returns beyond 2,000 words.",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts#viewer-89yhp340862",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If it's low on a long article, the content itself may not be holding attention past the introduction.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Plausible notes that low scroll depth on a long article may mean the content fails to hold attention past the introduction.",
+   "url": "https://plausible.io/docs/scroll-depth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a monthly report and a weekly report are answering different questions, even if they are looking at the same audience.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Unique visitor counts depend on the reporting window, so monthly and weekly reports of the same audience answer different questions.",
+   "url": "https://llmrefs.com/blog/unique-visitors-to-a-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "spending more time on longer posts has historically been associated with stronger reported results.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Orbit Media's 2026 survey notes that spending more time on longer posts has historically been associated with stronger reported results.",
+   "url": "https://www.outrank.so/blog/what-is-long-form-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Documentation and reference pages: 50–70% scroll because readers are searching, not reading linearly",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sleek reports that documentation and reference pages see 50–70% scroll, because readers search rather than read linearly.",
+   "url": "https://www.getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "more than four-fifths (83%) of internet users read blog articles.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Master Blogging reports that 83% of internet users read blog articles.",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts#viewer-89yhp340862",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Landing pages: 30-50% is common. Most conversions happen above the fold",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Plausible reports landing pages commonly see 30-50% scroll depth, lower than blog posts, because most conversions happen above the fold.",
+   "url": "https://plausible.io/docs/scroll-depth",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same study found 94% of posts had no external links at all.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Backlinko's study found 94% of posts had no external links at all.",
+   "url": "https://www.outrank.so/blog/what-is-long-form-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "people mostly read blogs at least once per month (29%), followed by less than a fifth (18%) who read blogs daily.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Master Blogging survey data shows 29% of people read blogs at least once per month and 18% read blogs daily.",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts#viewer-89yhp340862",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "32% of those who always use analytics report strong results, compared with 22% who usually do and 13% who never or rarely do.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Orbit Media stats show 32% of bloggers who always use analytics report strong results, versus 22% who usually do and 13% who never or rarely do.",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts#viewer-89yhp340862",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q08"
+}

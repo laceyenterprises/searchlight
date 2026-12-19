@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:24:11.001275Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 10091,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-11",
+   "sha256": null,
+   "sha256_kept": "d62f5824f40927101ac894505061fbbe6c61c82a6842896e52420a82ab1bc235",
+   "title": "From Found How Thought Leadership Makes B2B Companies Easier to Find, Trust,",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report%20(1).pdf"
+  },
+  {
+   "chars_delivered": 6935,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-07",
+   "sha256": null,
+   "sha256_kept": "b46a6e655c4af57df33ba19963a49af124b56ff090da38833d9ad3b75dcd40b5",
+   "title": "What Makes Thought Leadership Credible | Phronesis Partners",
+   "url": "https://www.phronesis-partners.com/resources/publication/what-makes-thought-leadership-credible"
+  },
+  {
+   "chars_delivered": 10772,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-25",
+   "sha256": null,
+   "sha256_kept": "b91f40cd0aadfc15866c42f74b37328bfeb19e484e2c675b31f83f8908682ba7",
+   "title": "B2B Thought Leadership Research 2026: 9 Studies Compared",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/"
+  },
+  {
+   "chars_delivered": 6138,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-04",
+   "sha256": null,
+   "sha256_kept": "93d42c69d7210f91778d20fb7f8f7609830be7e0fdc58505f5ba230c414ef79f",
+   "title": "B2B thought leadership effectiveness: what the data says in 2026 | Considered Content",
+   "url": "https://www.consideredcontent.com/b2b-thought-leadership-effectiveness-what-the-data-says-in-2026/"
+  },
+  {
+   "chars_delivered": 3996,
+   "chars_kept": 4009,
+   "clip": false,
+   "published": "2026-12-05",
+   "sha256": null,
+   "sha256_kept": "b8578f5d2025a6afbfc1ef1b7a1926f650c94d4f9dbbe22252cba9d22a33670b",
+   "title": "B2B Thought Leadership Strategy: Build a Lasting Programme",
+   "url": "https://www.startuprad.io/post/how-to-build-a-b2b-thought-leadership-programme-that-lasts"
+  },
+  {
+   "chars_delivered": 2946,
+   "chars_kept": 2961,
+   "clip": false,
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "051035cdd877d1d8388b9ac12048afa2cb999d3f751042672f709f348a8de26d",
+   "title": "Thought Leadership Isn't Just What You Say. It's What People Do With It. | Edelman",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it"
+  },
+  {
+   "chars_delivered": 6878,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-27",
+   "sha256": null,
+   "sha256_kept": "2cffdc2496a2d9adad3455b0e0a195ccefb6dd3931942a38d0f3b26e5c8cb4a8",
+   "title": "B2B Thought Leadership: Edelman-LinkedIn 2026 Key Findings | ITCOMMS",
+   "url": "https://itcomms.io/blog/b2b-thought-leadership-edelman-linkedin-2026-report-key-takeaways"
+  },
+  {
+   "chars_delivered": 12538,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-14",
+   "sha256": null,
+   "sha256_kept": "2483851f88868615e85e9e38f0339a959c89da6d34f34d4eeabe75116deaa3d1",
+   "title": "82% of B2B buyers value thought leadership more as AI spreads, Edelman finds",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/"
+  },
+  {
+   "chars_delivered": 4656,
+   "chars_kept": 4668,
+   "clip": false,
+   "published": "2026-11-11",
+   "sha256": null,
+   "sha256_kept": "c11bc7eb02fc1fbc539f53182138d218c56c60b0cd7431aa4ee992f2ccc2a268",
+   "title": "Edelman: 84% of B2B buyers use AI on thought leadership",
+   "url": "https://www.contentgrip.com/edelman-ai-thought-leadership-buyers/"
+  },
+  {
+   "chars_delivered": 3929,
+   "chars_kept": 3942,
+   "clip": false,
+   "published": "2026-11-04",
+   "sha256": null,
+   "sha256_kept": "7a84ef62505b5181d8633bf4bc5f15dbd158b5aecbab6d9abe9d99b24143e3ec",
+   "title": "What Is Thought Leadership and Why Do B2B Buyers Trust It | Partner content | gmtoday.com",
+   "url": "https://www.gmtoday.com/partner/what-is-thought-leadership-and-why-do-b2b-buyers-trust-it/article_7ece0010-c3b0-4ef6-b7a3-bf34a8f704fb.html"
+  }
+ ],
+ "latency_ms": 737.5,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q13",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "Which kinds of evidence do B2B buyers say make thought leadership credible, according to buyer surveys?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "81e3f3bcfe7a40a28426d05266a13a59",
+ "response": {
+  "chars": 77662,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:24:10.263577Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

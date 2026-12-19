@@ -1,0 +1,240 @@
+{
+ "arm_id": "tavily.research.mini",
+ "cell_sha": "905e3c03a575cb5d",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "His publishing output dropped from 81 posts in 2023 to 60 in 2024 and 57 in 2025.",
+   "quote_found": false,
+   "resolved_url": "https://idratherbewriting.com/analytics/",
+   "source_index": 3,
+   "text": "Tom Johnson's publishing output dropped from 81 posts in 2023 to 60 in 2024 and 57 in 2025.",
+   "url": "https://idratherbewriting.com/analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "sessions fell 46% from 2023 to 2024 and another 20% from 2024 to 2025",
+   "quote_found": false,
+   "resolved_url": "https://idratherbewriting.com/analytics/",
+   "source_index": 3,
+   "text": "Tom Johnson's sessions fell 46% from 2023 to 2024 and another 20% from 2024 to 2025.",
+   "url": "https://idratherbewriting.com/analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "across 2023–2025, pageviews fell 54% and users fell 56%",
+   "quote_found": false,
+   "resolved_url": "https://idratherbewriting.com/analytics/",
+   "source_index": 3,
+   "text": "Across 2023–2025, Tom Johnson's pageviews fell 54% and users fell 56%.",
+   "url": "https://idratherbewriting.com/analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting less is \"part of this\" but \"can't be most of it,\"",
+   "quote_found": false,
+   "resolved_url": "https://idratherbewriting.com/analytics/",
+   "source_index": 3,
+   "text": "Tom Johnson says posting less is part of the traffic decline but cannot be most of it, since it does not explain why older pages lost search traffic.",
+   "url": "https://idratherbewriting.com/analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Universal Analytics stopped processing data in mid-2023 and GA4 counts users differently",
+   "quote_found": false,
+   "resolved_url": "https://idratherbewriting.com/analytics/",
+   "source_index": 3,
+   "text": "Tom Johnson cites the Universal Analytics shutdown in mid-2023 and GA4's different, generally lower user counting as a measurement confounder.",
+   "url": "https://idratherbewriting.com/analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the pages that lost the most were the ones \"an AI can answer,\"",
+   "quote_found": false,
+   "resolved_url": "https://idratherbewriting.com/analytics/",
+   "source_index": 3,
+   "text": "Tom Johnson found the pages that lost the most traffic were ones an AI can answer, such as how to access a JSON value.",
+   "url": "https://idratherbewriting.com/analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "His blog home page grew 2.3% in 2025 and his author page was flat",
+   "quote_found": false,
+   "resolved_url": "https://idratherbewriting.com/analytics/",
+   "source_index": 3,
+   "text": "Tom Johnson's blog home page grew 2.3% in 2025 and his author page was flat, while other pages roughly halved.",
+   "url": "https://idratherbewriting.com/analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pages per session rose from 1.27 in 2023 to 1.34 in 2025",
+   "quote_found": false,
+   "resolved_url": "https://idratherbewriting.com/analytics/",
+   "source_index": 3,
+   "text": "Tom Johnson's pages per session rose from 1.27 in 2023 to 1.34 in 2025.",
+   "url": "https://idratherbewriting.com/analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reports a lifetime total of 463,362 pageviews",
+   "quote_found": false,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 5,
+   "text": "Sahan Serasinghe's blog reports a lifetime total of 463,362 pageviews.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "just five articles account for roughly 46% of all pageviews recorded since launch",
+   "quote_found": false,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 5,
+   "text": "Five articles account for roughly 46% of all pageviews on Serasinghe's blog since launch.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "he published two posts in 2023, none in 2024, and seven in 2025",
+   "quote_found": false,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 5,
+   "text": "Serasinghe published two posts in 2023, none in 2024, and seven in 2025.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "was not driven by a perfectly consistent publishing schedule",
+   "quote_found": false,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 5,
+   "text": "Serasinghe states growth was not driven by a perfectly consistent publishing schedule.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "collected a lot of traffic data without defining what success should mean beyond pageviews",
+   "quote_found": false,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 5,
+   "text": "Serasinghe collected traffic data without defining success beyond pageviews and has no conversion events configured.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "From November 2025 through February 2026 the blog published zero posts for four consecutive months.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's blog published zero posts for four consecutive months from November 2025 through February 2026, yet total visits rose from 2,854 in October to 3,328 in February.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average daily visits grew from 92 in October to 119 in February — a 29% increase with no new content",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's average daily visits grew from 92 in October to 119 in February, a 29% increase with no new content.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organic visits peaked at 979 in September 2025, fell to 846 in October (−14%)",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's organic visits peaked at 979 in September 2025, fell to 727 by February 2026, and recovered to 923 in March 2026 after publishing resumed.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "SEO content \"doesn't peak on publish day\" and often takes 3–6 months to reach its traffic ceiling",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog attributes growth during the gap to the SEO compound effect of 62 posts published April–October 2025, which often take 3–6 months to reach their traffic ceiling.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "treat 2–4 posts per month as the minimum viable cadence",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog recommends 2–4 posts per month as the minimum viable cadence.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "without fresh content, your existing posts maintain their rankings for a while",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog says without fresh content, existing posts keep rankings for a while but the domain loses the crawl-frequency and topical-authority boost from new content.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "serializes behind an 'editorial' function",
+   "quote_found": false,
+   "resolved_url": "https://fly.io/blog/a-blog-if-kept/",
+   "source_index": 1,
+   "text": "Fly.io's Thomas Ptacek says the team serializes behind an editorial function and noodles on posts interminably.",
+   "url": "https://fly.io/blog/a-blog-if-kept",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "write a normal blog like it's 2008",
+   "quote_found": false,
+   "resolved_url": "https://fly.io/blog/a-blog-if-kept/",
+   "source_index": 1,
+   "text": "Ptacek called his worry about wearing out Fly.io's welcome on Hacker News dumb and plans to write a normal blog like it's 2008.",
+   "url": "https://fly.io/blog/a-blog-if-kept",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it reports no readership figures whatsoever",
+   "quote_found": false,
+   "resolved_url": "https://fly.io/blog/a-blog-if-kept/",
+   "source_index": 1,
+   "text": "Fly.io's post discloses no readership data for its cadence change.",
+   "url": "https://fly.io/blog/a-blog-if-kept",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About half of all marketers now publish 2–4 times a month",
+   "quote_found": false,
+   "resolved_url": "https://www.trylyra.ai/blog/how-many-blog-posts-per-month/",
+   "source_index": 4,
+   "text": "Per Orbit Media's 2025 survey summarized by Lyra, about half of marketers publish 2–4 times a month, and 'several times a month' is the most common cadence at 25%.",
+   "url": "https://www.trylyra.ai/blog/how-many-blog-posts-per-month",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06",
+ "render": {
+  "chars_in": 16311,
+  "chars_out": 16311,
+  "citations_from_list": 50,
+  "citations_mapped": 55,
+  "citations_unmapped": 0,
+  "renderer": "tavily-research"
+ },
+ "render_sha": "1259b5d755052353"
+}

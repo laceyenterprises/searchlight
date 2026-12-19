@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "a490ac86b980f030",
+ "resolved_url": "https://answers.databricks.com/evaluating-ai-agents-grounded-internal-knowledge",
+ "url": "https://answers.databricks.com/evaluating-ai-agents-grounded-internal-knowledge",
+ "verdicts": {
+  "Databricks asks for auditable lineage from query to source document.": 1,
+  "Databricks describes using automated LLM judges to score responses against retrieved context, with human review of edge cases.": 1,
+  "Databricks names faithfulness score, hallucination rate, context relevance, answer correctness and Recall@K as metrics.": 1,
+  "Databricks says evaluating only the final response is insufficient because failures can come from retrieval, missed documents, or tool misuse.": 0,
+  "Databricks says to verify that each claim maps to a specific source passage that supports it.": 1
+ },
+ "version": "insight-verify-v4"
+}

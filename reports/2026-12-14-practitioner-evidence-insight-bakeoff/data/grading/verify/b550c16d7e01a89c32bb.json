@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "28a2cf7ec09e17ef",
+ "resolved_url": "https://medium.com/write-a-catalyst/does-anyone-still-read-blogs-61b2939f592e",
+ "url": "https://medium.com/write-a-catalyst/does-anyone-still-read-blogs-61b2939f592e",
+ "verdicts": {
+  "The Medium article 'Does Anyone Still Read Blogs?' describes 'The Reservoir' as long-form content.": null,
+  "The Medium article states that posting times, hashtags, and relevancy shape content visibility across all platforms.": null
+ },
+ "version": "insight-verify-v4"
+}

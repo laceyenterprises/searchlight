@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "321c3786c6372b3d",
+ "resolved_url": "https://edukatesg.com/2026/10/01/how-to-keep-super-intelligence-workplace-knowledge-current/",
+ "url": "https://edukatesg.com/2026/10/01/how-to-keep-super-intelligence-workplace-knowledge-current/",
+ "verdicts": {
+  "Disagreement between two current-looking sources is itself an update trigger, requiring the organisation to resolve authority.": 1,
+  "Per the article, product launches, feature changes or deprecations can invalidate support guidance, sales materials and training content, making them refresh triggers.": 1,
+  "Repeated employee corrections of the same SI answer should trigger a source review instead of permanent manual correction.": 1,
+  "Repeated unanswered or zero-result queries signal missing knowledge and should be routed to an owner who decides whether new documentation is needed.": 1,
+  "Software updates, UI changes, API changes or workflow redesign are documented as triggers because they can make runbooks and screenshots obsolete immediately.": 1,
+  "The eduKateSG article says a new policy, regulation or management decision should trigger review of related SOPs, knowledge articles, prompts and retrieval sources.": 1
+ },
+ "version": "insight-verify-v4"
+}

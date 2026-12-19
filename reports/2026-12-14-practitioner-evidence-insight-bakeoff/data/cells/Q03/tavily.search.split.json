@@ -1,0 +1,401 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 2,
+ "ended_at": "2026-12-14T06:54:26.581100Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2799,
+   "chars_kept": 2799,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": null,
+   "sha256": "e1ebb367c51100768ac08d47a30c782d9831e53ca80c024f9636cf94f1eb55ec",
+   "sha256_kept": "e1ebb367c51100768ac08d47a30c782d9831e53ca80c024f9636cf94f1eb55ec",
+   "title": "Ethics & AI Policy | NeuralWired",
+   "url": "https://neuralwired.com/ethics-ai-policy"
+  },
+  {
+   "chars_delivered": 1783,
+   "chars_kept": 1799,
+   "clip": false,
+   "page_chars_delivered": 1530,
+   "page_chars_kept": 1525,
+   "page_clip": true,
+   "page_sha256_kept": "bff417261a0be0da181a58499fedc8451f62d2f16da9001c9c59cd38ab7579b8",
+   "post_step": "fetched",
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "219b35d3410845fac0666c34dd3082e54c82bbb48300ca998300a697690a9bea",
+   "title": "Guidelines for Reviewers - Journal of Spine Surgery",
+   "url": "https://jss.amegroups.org/pages/view/guidelines-for-reviewers"
+  },
+  {
+   "chars_delivered": 2411,
+   "chars_kept": 2434,
+   "clip": false,
+   "page_chars_delivered": 2244,
+   "page_chars_kept": 2243,
+   "page_clip": true,
+   "page_sha256_kept": "f1094b3766dea71e3ea450c32ccd8dbfe37420065b64e9610a3ecf3fade15557",
+   "post_step": "fetched",
+   "published": "2026-02-21",
+   "sha256": null,
+   "sha256_kept": "0951d061ef3e95da66dfae69e471ad9aa2f1349ca78f053c1637a24b3a202062",
+   "title": "AI Integration in Publishing Workflows: 2026 SOP Guide",
+   "url": "https://aibuzz.blog/ai-content-publishing-workflow"
+  },
+  {
+   "chars_delivered": 1878,
+   "chars_kept": 1894,
+   "clip": false,
+   "page_chars_delivered": 2079,
+   "page_chars_kept": 2069,
+   "page_clip": true,
+   "page_sha256_kept": "f69b13f9b4f2f1d8c3b895560b0b1e031e76cd4ca5a2ed0803636587f8385d25",
+   "post_step": "fetched",
+   "published": "2026-07-27",
+   "sha256": null,
+   "sha256_kept": "70ffb5b96bb0474fd51d3663dba0e1ec12bd43096121863d4f772200c9f2a5c9",
+   "title": "SME Review Queue: Build a Better AI Content Workflow",
+   "url": "https://rightblogger.com/blog/sme-review-queue"
+  },
+  {
+   "chars_delivered": 1955,
+   "chars_kept": 1974,
+   "clip": false,
+   "page_chars_delivered": 1543,
+   "page_chars_kept": 1537,
+   "page_clip": true,
+   "page_sha256_kept": "38472f5a1502f84ecbd39f1c0c3cf21f16610dcb079fc941ac9e2eff73c584ab",
+   "post_step": "fetched",
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "a7daabd6066fffcbebc39270d4563f4d97dd0dea125db9e2d3a65ae34cee011f",
+   "title": "Publisher Editorial and AI Use Policies - Publishing Support at the TMC Library - LibGuides at Texas Medical Center Library",
+   "url": "https://libguides.library.tmc.edu/c.php?g=1475585&p=10988143"
+  },
+  {
+   "chars_delivered": 2098,
+   "chars_kept": 2112,
+   "clip": false,
+   "page_chars_delivered": 2118,
+   "page_chars_kept": 2112,
+   "page_clip": true,
+   "page_sha256_kept": "a409b0db2564faa7767ff7ad4b2bf8a3c76c4440665d78ed5f13cbf7a4396f7c",
+   "post_step": "fetched",
+   "published": "2026-09-01",
+   "sha256": null,
+   "sha256_kept": "8403c92f528c729b4d7db849297472c81bf1c5fc0cac49eda6a239cc828b5d3e",
+   "title": "The Role of AI in Modern Content Operations | WP Engine®",
+   "url": "https://wpengine.com/blog/ai-modern-content-operations"
+  },
+  {
+   "chars_delivered": 2427,
+   "chars_kept": 2431,
+   "clip": false,
+   "page_chars_delivered": 2338,
+   "page_chars_kept": 2320,
+   "page_clip": true,
+   "page_sha256_kept": "1105f936158f64dedb6af5c4515a8f045735865c29a6021ced266fc274d6e076",
+   "post_step": "fetched",
+   "published": "2026-09-22",
+   "sha256": null,
+   "sha256_kept": "404d8abeb1237591225b9e7a46a7de2c9c2e49c9def03c15f24ccc790ac6752d",
+   "title": "How Editorial Teams Can Review AI-Assisted Content at Scale - DEV Community",
+   "url": "https://dev.to/jeric-19/how-editorial-teams-can-review-ai-assisted-content-at-scale-3ob8"
+  },
+  {
+   "chars_delivered": 1542,
+   "chars_kept": 1565,
+   "clip": false,
+   "page_chars_delivered": 1796,
+   "page_chars_kept": 1796,
+   "page_clip": false,
+   "page_sha256_kept": "84119e9919be1e12babe46019498fb4334e80f189778bcd7e676db58076846f6",
+   "post_step": "fetched",
+   "published": "2026-08-12",
+   "sha256": null,
+   "sha256_kept": "0661b9e8ef2a6309f31cf28647d9f258b04fc437f46aeccae39daa303ea1ffd6",
+   "title": "Publisher AI Policies, Guidelines, & Checklists - Academic Publishing - Research Guides at The Florida State University",
+   "url": "https://guides.lib.fsu.edu/academicpublishing/ai_policies"
+  },
+  {
+   "chars_delivered": 2091,
+   "chars_kept": 2102,
+   "clip": false,
+   "page_chars_delivered": 2389,
+   "page_chars_kept": 2381,
+   "page_clip": true,
+   "page_sha256_kept": "8f60db1cd8446943ae63a890236ef59d2e39f484c7c2a34e01daa116007030f5",
+   "post_step": "fetched",
+   "published": "2026-09-18",
+   "sha256": null,
+   "sha256_kept": "bd9175212303f04479b1eea7bc0bf2987b0be87dd5c8fe3a2c674470a51c6a1f",
+   "title": "Who Owns Mistakes in an AI-Assisted Content Pipeline | SkillVeris",
+   "url": "https://skillveris.com/blog/who-owns-mistakes-in-an-ai-assisted-newsroom"
+  },
+  {
+   "chars_delivered": 584,
+   "chars_kept": 607,
+   "clip": false,
+   "page_chars_delivered": 1877,
+   "page_chars_kept": 1865,
+   "page_clip": true,
+   "page_sha256_kept": "b2173a888180418be286af5542e001fef769d5ece140d9d3b65b33e7c55ca2f4",
+   "post_step": "fetched",
+   "published": "2026-01-21",
+   "sha256": null,
+   "sha256_kept": "ced52fdb93ad6d513bdcff170ed54aeb60ff79e0b7d71b8db4a08c8ec0a8cb36",
+   "title": "Building an AI Editorial Review Process for Accuracy",
+   "url": "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 9712.1,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q03",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How do editorial teams assign subject-matter experts to review AI-assisted drafts before publication?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q03-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "ce4418e822ae4cdfbe44d6c6af829096",
+ "response": {
+  "chars": 64316,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do editorial teams assign subject-matter experts to review AI-assisted drafts before publication?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do editorial teams assign subject-matter experts to review AI-assisted drafts before publication?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q03-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://neuralwired.com/ethics-ai-policy",
+     "https://rightblogger.com/blog/sme-review-queue",
+     "https://dev.to/jeric-19/how-editorial-teams-can-review-ai-assisted-content-at-scale-3ob8",
+     "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+     "https://trustedaiseo.com/ai-content-review-checklist",
+     "https://bloggingautomationai.com/2026/10/13/how-to-create-an-ai-blogging-workflow-for-subject-matter-expert-review",
+     "https://www.articsledge.com/post/hire-ai-content-editor",
+     "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+     "https://proedit.com/ai-content-review-and-validation",
+     "https://eightohtwo.com/blog/how-to-build-ai-tool-content-review"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "Which publishers document expert or medical reviewer sign-off for AI-assisted editorial content in their policies?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "Which publishers document expert or medical reviewer sign-off for AI-assisted editorial content in their policies?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q03-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://jss.amegroups.org/pages/view/guidelines-for-reviewers",
+     "https://libguides.library.tmc.edu/c.php?g=1475585&p=10988143",
+     "https://guides.lib.fsu.edu/academicpublishing/ai_policies",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13216014",
+     "https://researcher-resources.acs.org/publish/aipolicy",
+     "https://www.psychiatrist.com/jcp/on-use-ai-medical-publishing",
+     "https://rheumnow.com/news/updated-guidance-artificial-intelligence-use-medical-publications",
+     "https://janetsalmons.substack.com/p/what-do-academic-publishers-say-about",
+     "https://utsouthwestern.libguides.com/c.php?g=1325390&p=11187305",
+     "https://www.ama-assn.org/practice-management/digital-health/jama-takes-action-combat-ai-slop-submissions"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What roles do editors and fact-checkers play in reviewing AI-assisted drafts in documented editorial workflows?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What roles do editors and fact-checkers play in reviewing AI-assisted drafts in documented editorial workflows?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q03-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://aibuzz.blog/ai-content-publishing-workflow",
+     "https://wpengine.com/blog/ai-modern-content-operations",
+     "https://skillveris.com/blog/who-owns-mistakes-in-an-ai-assisted-newsroom",
+     "https://dev.to/jeric-19/how-editorial-teams-can-review-ai-assisted-content-at-scale-3ob8",
+     "https://www.remoteworkunion.com/blog/how-journalists-and-editors-can-get-paid-reviewing-ai-writing",
+     "https://www.singlegrain.com/artificial-intelligence/building-an-editorial-review-process-for-ai-accuracy",
+     "https://tatarek.co.uk/content-editor-vs-content-writer",
+     "https://www.newsbolts.com/post/how-human-editors-can-review-ai-generated-news-without-slowing-down-the-newsroom",
+     "https://research.com/online-degrees/creative-writing/writing-roles-at-the-center-of-ai-assisted-content-workflows",
+     "https://edtek.ai/kb/ai-editorial-review-tools"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T06:54:16.868945Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

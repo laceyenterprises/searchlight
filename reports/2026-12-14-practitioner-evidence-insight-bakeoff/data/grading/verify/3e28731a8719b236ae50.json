@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "7cbe1abd453cb684",
+ "resolved_url": "https://blog.venturemagazine.net/it-feels-ai-generated-3b964729ddca",
+ "url": "https://blog.venturemagazine.net/it-feels-ai-generated-3b964729ddca?gi=39c0ea4c0e79",
+ "verdicts": {
+  "A meta-analysis of the Schilke and Reimann experiments (4,093 observations) found a large drop in trust from AI disclosure (θ = 0.81, 95% CI 0.66 to 0.96).": null,
+  "Across Schilke and Reimann's 13 preregistered experiments, actors who disclosed their AI usage were trusted less than those who did not.": null,
+  "In Study 13 (195 people, tax adviser), trust averaged 4.02 with no statement, 3.15 when the adviser disclosed AI use, and 2.49 when a news article revealed through a leak that he had used AI; being exposed lowered trust most.": null,
+  "In Study 3, 345 investors rated trust in a fund on a 7-point scale: 4.18 when the ad was disclosed as prepared by generative AI, 4.90 when prepared by a human analyst, and 5.08 with no statement.": null,
+  "In Study 9 (518 people), all six tested disclosure wordings, including human review and AI-only-for-proofreading, were trusted less than no disclosure.": null,
+  "The trust penalty appeared whether disclosure was described as voluntary or legally required (Study 12), and persisted even when readers already knew AI had been used (Study 11, 1,048 people).": null
+ },
+ "version": "insight-verify-v4"
+}

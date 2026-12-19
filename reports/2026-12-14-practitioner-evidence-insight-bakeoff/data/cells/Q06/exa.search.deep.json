@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search.deep",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "total": 0.012
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.012
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:04:29.522292Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 8347,
+   "chars_kept": 5805,
+   "clip": true,
+   "published": "2025-10-21",
+   "sha256": null,
+   "sha256_kept": "6bf6d3accbadc3c17c22328c4d1e2dcca5fb60c2389e5de76dd30e5babe646bd",
+   "title": "SK플래닛 TECH TOPIC",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/"
+  },
+  {
+   "chars_delivered": 11452,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-01-14",
+   "sha256": null,
+   "sha256_kept": "df45339493df36b7225be6c077ba154a36b35e0baaf8a630659354e5c4257f21",
+   "title": "Behind the Scenes of Tech Blog Growth: Building the \"Mechanisms\" and \"Culture\" to Deliver Impact with a 3x Increase in Traffic｜enechain",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en"
+  },
+  {
+   "chars_delivered": 4528,
+   "chars_kept": 4339,
+   "clip": true,
+   "published": "2025-11-12",
+   "sha256": null,
+   "sha256_kept": "185e273effba6218e2587c74d2bb0669b0466f9a115fc45d74c632d157be5cda",
+   "title": "After writing daily for a month, what happened? | Alex Hsu",
+   "url": "https://alexhsu.com/en/daily2"
+  },
+  {
+   "chars_delivered": 8918,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-16",
+   "sha256": null,
+   "sha256_kept": "b36601e331e7354c118223ff552a0b4bc12c7ea95ac069764d8831b64321b0f0",
+   "title": "Self-Running Content Calendar: 30-Day Data, +43% Views - DEV Community",
+   "url": "https://dev.to/leejackson/i-built-a-content-calendar-that-runs-itself-heres-what-30-days-of-data-taught-me-2oac"
+  },
+  {
+   "chars_delivered": 7549,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-01-31",
+   "sha256": null,
+   "sha256_kept": "1b671bfdab8fe2dfc2b5f01c9388933d5bb21c8ea76f0376a8a599fb42001d15",
+   "title": "100,000 🎉 - by Ryan Peterman - The Peterman Post",
+   "url": "https://www.developing.dev/p/100000"
+  },
+  {
+   "chars_delivered": 4503,
+   "chars_kept": 2699,
+   "clip": true,
+   "published": "2025-06-04",
+   "sha256": null,
+   "sha256_kept": "be1499bd6555b623ae3f5bd527fcb635b33e05dae3f1dc3f5612856db1e78390",
+   "title": "Subtle Software v0.2: Reflections, posting cadence, time to build, and\n      services",
+   "url": "https://www.subtle.so/subtle-v0.2.html"
+  },
+  {
+   "chars_delivered": 12858,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-07-04",
+   "sha256": null,
+   "sha256_kept": "ea6b830675ba4b807c1e6798b70f90a24f56a1544eb0847b3918dca72ef323e2",
+   "title": "A Year of the Friday Deploy! - by Tom Elliott",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy"
+  },
+  {
+   "chars_delivered": 7090,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-30",
+   "sha256": null,
+   "sha256_kept": "6fa5a2d8765e74d4bd7f2ecdcb0aeaf798b3c1f7d6861454f14fcf3765f3a24a",
+   "title": "49. Machine Learning with a Honk turns one!",
+   "url": "https://mlhonk.substack.com/p/49-machine-learning-with-a-honk-turns"
+  },
+  {
+   "chars_delivered": 7508,
+   "chars_kept": 5979,
+   "clip": true,
+   "published": "2026-08-03",
+   "sha256": null,
+   "sha256_kept": "eb8d953f386ee1ffff34f095c68bc72358238e3cd44db7c30ab85235e58302f7",
+   "title": "What I Learned Growing an Engineering Blog from 0 to 463,000 Pageviews - Sahan Serasinghe",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/"
+  },
+  {
+   "chars_delivered": 2469,
+   "chars_kept": 1351,
+   "clip": true,
+   "published": "2025-06-04",
+   "sha256": null,
+   "sha256_kept": "e7a23a6ad5abbe0a9edead415f7fdcb540603ad2aa3e33cf37f0a204b9bb1a75",
+   "title": "Updated Schedule  - by Joe Wrote - JoeWrote",
+   "url": "https://www.joewrote.com/p/updated-schedule"
+  }
+ ],
+ "latency_ms": 9126.2,
+ "notices": null,
+ "profile_sha256": "18b3a08c0d3ea8b8458af3dfaf52d4ddf05df3830027d11280525958d79f414d",
+ "question_id": "Q06",
+ "request": {
+  "body": {
+   "additionalQueries": [
+    "engineering blog publishing cadence readership change",
+    "engineering blog posting frequency traffic results",
+    "company tech blog fewer posts higher engagement"
+   ],
+   "contents": {
+    "highlights": true,
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "objective": "Find what engineering blog teams (company tech blogs) have reported about readership, traffic, subscribers, or engagement after changing their publishing cadence, such as publishing more or less often, moving to a fixed schedule, or pausing. Top results should be first-person postmortems or retrospectives by engineering blog editors and teams, plus credible reporting or case studies on developer content strategy. Pages should include verifiable details: the cadence before and after, the timeframe, specific metrics (page views, subscribers, referral traffic, Hacker News or social pickup), and the stated reasons or lessons.",
+   "query": "What have engineering blog teams reported about readership after changing their publishing cadence?",
+   "startPublishedDate": "2024-12-14T00:00:00.000Z",
+   "type": "deep"
+  },
+  "headers": {
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "1c713d549dce4bd38d9209d01da2109e",
+ "response": {
+  "chars": 106199,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:04:20.395958Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

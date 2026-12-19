@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "38ac6b7ea5d38497",
+ "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+ "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+ "verdicts": {
+  "Fixed-size chunks achieved an MRR@5 of 0.862, higher than the 0.724 for properly handled full articles, meaning the correct passage ranked higher when retrieved.": 1,
+  "Fixed-size chunks scored MRR@5 of 0.862, higher than 0.724 for the properly handled full article and 0.506 for the naive full article, so the correct passage ranked higher once retrieved.": 1,
+  "In Chad Wyatt's experiment, fixed-size chunking reached Passage-hit@5 of 0.930, versus 0.882 for a properly handled full article, so the correct passage was found in the top five 93% of the time versus 88%.": 1,
+  "In the experiment, fixed-size chunks found the correct passage in the top five results (Passage-hit@5) 93% of the time, versus about 88% for properly handled full articles.": 1,
+  "Structure-aware (paragraph-aligned) chunks scored Passage-hit@5 of 0.654 and MRR@5 of 0.506, identical to the naive full article and below fixed-size chunks.": 1,
+  "Structure-aware (paragraph-aligned) chunks scored Passage-hit@5 of 0.654, lower than fixed-size chunks (0.930) and the same as the naive full article (0.654).": 1,
+  "Structure-aware chunks had an MRR@5 of 0.506, identical to the naive full-article condition and below fixed-size chunks (0.862).": 1,
+  "Structured content achieved MRR@5 of 0.704 versus 0.531 for dense prose, so it ranked the correct passage much higher.": 1,
+  "The naive full-article approach scored Passage-hit@5 of 0.654 because MiniLM effectively indexed only the start of each page; properly representing the full article raised it to 0.882.": 1,
+  "The naive full-article condition scored Passage-hit@5 of 0.654, well below chunked and properly handled full-article indexing, because only the start of each page was effectively indexed.": 0,
+  "The test used 165 long-form articles from about 29 domains, with a median length of 1,792 words, and measured retrieval with MiniLM embeddings; it did not specifically test splitting by section heading.": 0,
+  "With needle queries, structured content (headings and paragraphs preserved) reached Passage-hit@5 of 0.80, versus 0.68 for dense prose with headings removed.": 1
+ },
+ "version": "insight-verify-v4"
+}

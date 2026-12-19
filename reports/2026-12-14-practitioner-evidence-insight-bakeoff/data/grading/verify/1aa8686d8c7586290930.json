@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "9a228d905c67a885",
+ "resolved_url": "https://thenewstack.io/agent-memory-decay-contamination/",
+ "url": "https://thenewstack.io/agent-memory-decay-contamination",
+ "verdicts": {
+  "A schema discussed by The New Stack uses a superseded_by soft-delete pointer so contradicted memories are excluded from recall but retained for audit.": 0,
+  "The New Stack schema keeps summary for recall and raw_payload for audit and re-summarization.": 0,
+  "The New Stack schema uses source_count and last_confirmed_at to feed a decay function applied at recall time rather than write time.": 0
+ },
+ "version": "insight-verify-v4"
+}

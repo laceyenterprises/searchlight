@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "2458bc69e6724c36",
+ "resolved_url": "https://ourworldindata.org/grapher/share-of-professional-software-developers-using-ai-tools",
+ "url": "https://ourworldindata.org/grapher/share-of-professional-software-developers-using-ai-tools",
+ "verdicts": {
+  "The Stack Overflow Developer Survey asks respondents about the tools they use, how they learn, and how they work, and since 2023 whether and how they use AI tools.": 1,
+  "The Stack Overflow Developer Survey, run annually since 2011, asks developers about the tools they use and how they learn, but the source does not break out which written formats (docs, tutorials, blogs) they use to learn a new tool.": 1,
+  "The Stack Overflow Developer Survey, run annually since 2011, asks developers about the tools they use and how they learn, but the source text does not break down which written formats (docs, tutorials, blogs) developers use to learn a new tool.": 1,
+  "The Stack Overflow survey is not a random sample, because respondents self-select and are recruited mainly via Stack Overflow's own channels, so any findings about learning formats may not represent all developers.": 1,
+  "The Stack Overflow survey's respondents are self-selected rather than a random sample, so findings on how developers learn may not represent all developers worldwide.": 1
+ },
+ "version": "insight-verify-v4"
+}

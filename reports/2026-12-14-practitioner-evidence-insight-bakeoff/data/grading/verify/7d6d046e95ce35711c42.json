@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "9fa440af05694b39",
+ "resolved_url": "https://www.reddit.com/r/SaaS/comments/1qwgr2j/",
+ "url": "https://www.reddit.com/r/SaaS/comments/1qwgr2j/",
+ "verdicts": {
+  "A Reddit user reported roughly 15–20 qualified leads per month after shifting to substantive comments and personalized video DMs, versus 2–3 poor-fit leads per month from posting alone.": null,
+  "A r/SaaS commenter said posting alone generated awareness and zero demos, with results coming when paired with outbound.": null
+ },
+ "version": "insight-verify-v4"
+}

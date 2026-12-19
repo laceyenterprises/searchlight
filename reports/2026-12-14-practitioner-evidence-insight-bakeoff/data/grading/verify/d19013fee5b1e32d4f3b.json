@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "2e66be4860665ec5",
+ "resolved_url": "https://arstechnica.com/civis/threads/our-newsroom-ai-policy.1512701/",
+ "url": "https://arstechnica.com/civis/threads/our-newsroom-ai-policy.1512701/",
+ "verdicts": {
+  "A forum commenter argued that Ars Technica's allowance for style suggestions and structural feedback could be a loophole, since an author could have an LLM improve a rough draft and accept every suggestion.": 1,
+  "Ars Technica pairs the domain-expertise principle with required training and approval for AI tool use, and says policy violations have consequences.": 1,
+  "Ars Technica's editor says the people who use AI tools most successfully are domain experts working within their own area of expertise and within clear guardrails.": 1,
+  "Ars Technica's newsroom AI policy states that more than one human looks at content as part of its editorial review, though the post does not detail every step of the process.": 0,
+  "Ars Technica's policy permits AI-powered tools for editing and workflow assistance, such as grammar checks, style suggestions and structural feedback, provided they do not displace human authorship.": 1
+ },
+ "version": "insight-verify-v4"
+}

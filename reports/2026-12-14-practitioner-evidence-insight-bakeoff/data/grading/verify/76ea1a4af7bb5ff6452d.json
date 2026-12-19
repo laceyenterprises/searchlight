@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "3e080e9a388c67e4",
+ "resolved_url": "https://blog.nashtechglobal.com/practical-ai-engineering-2-chunking-strategies-compared-with-a-benchmark-you-can-run/",
+ "url": "https://blog.nashtechglobal.com/practical-ai-engineering-2-chunking-strategies-compared-with-a-benchmark-you-can-run/",
+ "verdicts": {
+  "Fixed-size chunking put the right chunk first on 24 of 30 questions, recursive on 28, and recursive-with-headings on all 30.": 1,
+  "In NashTech's 30-question policy benchmark, recursive chunking with heading prefixes reached 100% hit@1 versus 80% for fixed-size (400 chars, 50 overlap) and 93% for plain recursive.": 1,
+  "Semantic chunking matched the heading method's 100% hit@1 but used 204 embedding calls versus 42.": 1,
+  "The NashTech author cautions that 30 questions is small; the 28-versus-30 gap might not be real.": 1
+ },
+ "version": "insight-verify-v4"
+}

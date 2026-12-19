@@ -1,0 +1,21 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "ab1034a9b0b59123",
+ "resolved_url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+ "url": "http://ligosocial.com/research/linkedin-company-page-engagement-rate",
+ "verdicts": {
+  "At the same follower count, company pages match personal profiles at 3,000 to 6,000 followers (0.31% each) and slightly exceed them at 6,000 to 10,000 (0.20% vs 0.18%).": null,
+  "Engagement rate in the LigoSocial study falls steeply with page size: 0.37% under 2,500 followers, 0.25% at 2,500-15,000, 0.06% at 15,000-100,000, 0.03% at 100,000-1 million, and under 0.01% beyond 1 million.": null,
+  "Engagement rate is defined as reactions plus comments plus reposts divided by followers, using each page's median post over 12 months; the sample is 200 selected company pages and 5,530 posts (Jan 2025 to Sep 2026).": null,
+  "LigoSocial Research found LinkedIn company pages with under 2,500 followers have a typical engagement rate of 0.37% per post, with the top 25% of pages reaching 0.98%.": null,
+  "LigoSocial Research's sample of 200 selected LinkedIn company pages found a typical engagement rate of 0.37% of followers per post for pages under 2,500 followers, with a top-quarter rate of 0.98%.": null,
+  "LinkedIn company pages with 15,000 to 100,000 followers have a typical engagement rate of 0.06% (top 25%: 0.10%), and pages with 100,000 to 1 million followers have 0.03% (top 25%: 0.06%).": null,
+  "LinkedIn company pages with 15,000 to 100,000 followers have a typical engagement rate of 0.06% per post (top 25%: 0.10%), based on 25 engagements per post.": null,
+  "LinkedIn company pages with 2,500 to 15,000 followers have a typical engagement rate of 0.25% per post, and the top quarter reaches 0.50%.": null,
+  "LinkedIn company pages with 2,500 to 15,000 followers have a typical engagement rate of 0.25% per post, with the top quarter at 0.50%.": null,
+  "LinkedIn company pages with over 1 million followers have a typical engagement rate under 0.01% per post, despite about 200 engagements per post.": null,
+  "Pages with 100,000 to 1 million followers have a typical engagement rate of 0.03% (top 25%: 0.06%), and pages with over 1 million followers sit under 0.01% despite about 200 engagements per post.": null,
+  "The study measures engagement rate as reactions plus comments plus reposts divided by followers, using each page's median post over 12 months.": null
+ },
+ "version": "insight-verify-v4"
+}

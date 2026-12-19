@@ -1,0 +1,509 @@
+{
+ "arm_id": "perplexity.search.context",
+ "cell_sha": "28d4f638cce2583d",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "#### 7) Other Campaigns",
+   "quote_found": true,
+   "resolved_url": "https://blog.hubspot.com/website/website-traffic-analysis-tools",
+   "source_index": 1,
+   "text": "HubSpot's article lists seven website traffic source categories: organic search, referrals, social media, email marketing, paid search, direct traffic, and other campaigns.",
+   "url": "https://blog.hubspot.com/blog/tabid/6307/bid/33986/a-breakdown-of-all-your-website-s-traffic-sources-what-means-what.aspx",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Direct traffic (41.6%)** - 7,939 views from users directly accessing articles",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In Gabriel Koo's dev.to analytics, direct traffic was the largest referrer, at 41.6% (7,939 views) of 19,096 total views.",
+   "url": "https://gabrielkoo.com/blog/building-github-style-contribution-grids-for-devto-articles-with-ai-3fpn/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Globally, Google referred the most traffic to sites protected and delivered by Cloudflare, with a nearly 90% share in 2025.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Google referred the most traffic to sites protected and delivered by Cloudflare in 2025, with a nearly 90% share.",
+   "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "people usually discover me through Google Search, finding dannb.org or my YouTube channel through searches for `Function Health` or `Obsidian`.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Dann Berg's readers usually discover dannb.org or his YouTube channel through Google Search, with searches for 'Function Health' or 'Obsidian' as the entry points.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engage SDK surfaces deliver your content to over 30 million monthly active users and drive millions of app opens every month—a massive 45% increase year-over-year.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Google Play's Engage SDK surfaces deliver developers' content to over 30 million monthly active users and drive millions of app opens every month, a 45% year-over-year increase.",
+   "url": "https://android-developers.googleblog.com/2026/05/io-2026-whats-new-in-google-play.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "people were very surprised to find out that most of the traffic moved from websites to LLMs.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Vlad Mihalcea's blog post reports that most developer-site traffic has moved from websites to LLMs, a pattern that surprised people when a similar chart circulated.",
+   "url": "https://vladmihalcea.com/thirteen-years-of-blogging/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "The top traffic source to blog.angular.dev is Organic Search traffic, driving 46.53% of desktop visits last month",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Organic Search is the top traffic source to blog.angular.dev, driving 46.53% of its desktop visits in the month reported by Similarweb.",
+   "url": "https://www.similarweb.com/website/blog.angular.dev/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "63% of websites receive traffic from AI tools, with ChatGPT alone driving 50% of that traffic.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fern's developer documentation metrics guide says 63% of websites receive traffic from AI tools, with ChatGPT alone driving 50% of that AI traffic.",
+   "url": "https://buildwithfern.com/post/developer-documentation-metrics",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google remains my largest traffic source, driving **49%** of total pageviews in 2024",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Google was Code with Andrea's largest traffic source in 2024, driving 49% of total pageviews.",
+   "url": "https://codewithandrea.com/meta/my-2024-retro/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_502",
+   "quote": "Over the last year, my impression in search more than doubled, my clicks fell 75% #AgeOfAI",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A Hacker News commenter reported that over the last year their search impressions more than doubled while their clicks from search fell 75%, which they attributed to AI.",
+   "url": "https://hn.bitsplea.se/viewtopic.php?t=45073791&start=50",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "many of the visits we receive each month come from subscribers who get pinged in their inboxes that a new blog post is published, prompting a click through to the post!",
+   "quote_found": true,
+   "resolved_url": "https://blog.hubspot.com/website/website-traffic-analysis-tools",
+   "source_index": 1,
+   "text": "HubSpot reports that email marketing drives many monthly visits to its blog, from subscribers notified of new posts who click through.",
+   "url": "https://blog.hubspot.com/blog/tabid/6307/bid/33986/a-breakdown-of-all-your-website-s-traffic-sources-what-means-what.aspx",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Google.com (24.3%)** - 4,639 views from organic search",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Google organic search was the second-largest source for Gabriel Koo's dev.to articles, at 24.3% (4,639 views).",
+   "url": "https://gabrielkoo.com/blog/building-github-style-contribution-grids-for-devto-articles-with-ai-3fpn/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The other search engines in the top 5 include Bing (3.1%), Yandex (2.0%), Baidu (1.4%), and DuckDuckGo (1.2%).",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Other search engines in the top 5 referral sources were Bing (3.1%), Yandex (2.0%), Baidu (1.4%), and DuckDuckGo (1.2%).",
+   "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There was a new step-function in my traffic in 2025 that dwarfs last year’s growth, all due to a single article (and companion YouTube video): my review of the service Function Health.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Dann Berg's 2025 traffic jump came from a single article, his Function Health review, and its companion YouTube video.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "See your app’s total visibility on Play with our new reach metric.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Google Play announced a new reach metric that shows an app's total visibility on Play.",
+   "url": "https://android-developers.googleblog.com/2026/05/io-2026-whats-new-in-google-play.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "In fact, a similar pattern can be seen on many blogs, mine included:",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Vlad Mihalcea states that a traffic decline pattern like the StackOverflow one (2008 to 2026) is also visible on many blogs, including his own.",
+   "url": "https://vladmihalcea.com/thirteen-years-of-blogging/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Direct is the 2nd and Referrals is the 3rd.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "For blog.angular.dev, Direct traffic ranks second and Referrals ranks third among its traffic channels.",
+   "url": "https://www.similarweb.com/website/blog.angular.dev/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Organic search reflects active problem-solving, while direct traffic usually comes from developers already integrating your API.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fern says organic search traffic reflects developers actively problem-solving, while direct traffic usually comes from developers already integrating the API.",
+   "url": "https://buildwithfern.com/post/developer-documentation-metrics",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "my Bing traffic **grew 33%** year-over-year, but it only makes up 2% of my total traffic",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Code with Andrea's Bing traffic grew 33% year-over-year in 2024 but made up only about 2% of total traffic.",
+   "url": "https://codewithandrea.com/meta/my-2024-retro/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_502",
+   "quote": "The other reason you might put analytics on your site is to know when someone links to your writing.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Referrer headers can be used by blog authors to detect when other sites link to their writing, which is one reason given for running analytics.",
+   "url": "https://hn.bitsplea.se/viewtopic.php?t=45073791&start=50",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "any website sending traffic your way via an inbound link.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hubspot.com/website/website-traffic-analysis-tools",
+   "source_index": 1,
+   "text": "The HubSpot article defines referral traffic as any website sending traffic via an inbound link, and notes that HubSpot's software excludes social media sites from it.",
+   "url": "https://blog.hubspot.com/blog/tabid/6307/bid/33986/a-breakdown-of-all-your-website-s-traffic-sources-what-means-what.aspx",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**t.co (3.2%)** - 619 views from Twitter links",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Twitter (t.co) and LinkedIn each sent only about 3% of views to Gabriel Koo's articles (3.2% and 3.0%).",
+   "url": "https://gabrielkoo.com/blog/building-github-style-contribution-grids-for-devto-articles-with-ai-3fpn/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We use the HTTP referer header to identify the search engine sending traffic to customer sites and applications",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Cloudflare identifies the search engine referring traffic using the HTTP referer header, and breaks market share out by device type and operating system.",
+   "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The majority of my traffic comes organically through Google Search.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The majority of Dann Berg's traffic comes organically through Google Search.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Analyze downstream impact—like engagement, retention, and monetization—with our new traffic source breakdowns.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Google Play introduced new traffic source breakdowns for analyzing downstream impact such as engagement, retention, and monetization.",
+   "url": "https://android-developers.googleblog.com/2026/05/io-2026-whats-new-in-google-play.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "A similar image has been circulating on LinkedIn and X for over two years now",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A chart of StackOverflow traffic from 2008 to 2026 has been circulating on LinkedIn and X for over two years.",
+   "url": "https://vladmihalcea.com/thirteen-years-of-blogging/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "The most underutilized channel is Paid Search.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Paid Search is the most underutilized channel for blog.angular.dev according to Similarweb.",
+   "url": "https://www.similarweb.com/website/blog.angular.dev/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Referral traffic from Stack Overflow, GitHub, and partner sites highlights influential communities and potential partnership opportunities.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fern says referral traffic from Stack Overflow, GitHub, and partner sites highlights influential communities and potential partnership opportunities.",
+   "url": "https://buildwithfern.com/post/developer-documentation-metrics",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Unique visitors: down 28% 🔻**",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Code with Andrea's unique visitors fell 28% in 2024 compared with 2023.",
+   "url": "https://codewithandrea.com/meta/my-2024-retro/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_502",
+   "quote": "I think Search Console is useful",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Commenters cited Google Search Console as a useful tool for blog authors to see search traffic.",
+   "url": "https://hn.bitsplea.se/viewtopic.php?t=45073791&start=50",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organic search traffic used to just mean the amount of traffic that came to your site via someone who found your site using a search engine.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hubspot.com/website/website-traffic-analysis-tools",
+   "source_index": 1,
+   "text": "Organic search traffic is traffic from people who found the site through a search engine; Google's SSL encryption hid keyword data for logged-in users.",
+   "url": "https://blog.hubspot.com/blog/tabid/6307/bid/33986/a-breakdown-of-all-your-website-s-traffic-sources-what-means-what.aspx",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "From my 19,096 total views, the top 10 referrers account for 14,974 views (78.4%)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The top 10 referrers accounted for 78.4% (14,974) of Gabriel Koo's 19,096 total views.",
+   "url": "https://gabrielkoo.com/blog/building-github-style-contribution-grids-for-devto-articles-with-ai-3fpn/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anthropic had the highest crawl-to-refer ratios this year, reaching as much as 500,000:1",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Anthropic had the highest AI crawl-to-refer ratios in 2025, up to 500,000:1, indicating very little referral traffic back to source sites.",
+   "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This post did gangbusters this year, both in terms of traffic and affiliate revenue.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Dann Berg's Function Health review performed strongly in both traffic and affiliate revenue in 2025.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "GitHub links often come from README recommendations, signaling strong confidence, while Stack Overflow referrals highlight common troubleshooting needs.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fern says GitHub referrals often come from README recommendations, while Stack Overflow referrals highlight common troubleshooting needs.",
+   "url": "https://buildwithfern.com/post/developer-documentation-metrics",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Total pageviews: down 27% 🔻**",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Code with Andrea's total pageviews fell 27% in 2024 compared with 2023.",
+   "url": "https://codewithandrea.com/meta/my-2024-retro/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there is *no* referring URL when someone reaches your site via direct traffic.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hubspot.com/website/website-traffic-analysis-tools",
+   "source_index": 1,
+   "text": "Direct traffic is traffic with no referring URL and may include untracked 'dark social' traffic from emails and instant messengers.",
+   "url": "https://blog.hubspot.com/blog/tabid/6307/bid/33986/a-breakdown-of-all-your-website-s-traffic-sources-what-means-what.aspx",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**dev.to (2.4%)** - 459 views from platform internal discovery",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "dev.to's internal discovery contributed only 2.4% (459 views) of Gabriel Koo's traffic, indicating most readers arrive from external sources.",
+   "url": "https://gabrielkoo.com/blog/building-github-style-contribution-grids-for-devto-articles-with-ai-3fpn/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Starting the year just over 3:1, Google’s crawl-to-refer ratio increased steadily through April, reaching as high as 30:1.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Google's crawl-to-refer ratio started 2025 just over 3:1, rose to as high as 30:1 by April, then fell back to 3:1 by mid-July.",
+   "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This article continues to drive traffic thanks to high search engine ranking",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Dann Berg's Obsidian Daily Note Template article continues to drive traffic because of its high search engine ranking.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "LinkedIn traffic usually stems from professional posts or integration announcements that may inspire case studies.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fern says LinkedIn traffic usually stems from professional posts or integration announcements.",
+   "url": "https://buildwithfern.com/post/developer-documentation-metrics",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- Traffic from Google 🔻\n- Traffic from social media 🔻\n- Newsletter signups 🔻",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Code with Andrea saw declines in traffic from Google and from social media in 2024, along with fewer newsletter signups.",
+   "url": "https://codewithandrea.com/meta/my-2024-retro/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "when someone finds your site via a link on a social network, they'll be bucketed under social media as a traffic source.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hubspot.com/website/website-traffic-analysis-tools",
+   "source_index": 1,
+   "text": "Social media traffic comes from links on social networks, such as a tweeted link or a Facebook page post.",
+   "url": "https://blog.hubspot.com/blog/tabid/6307/bid/33986/a-breakdown-of-all-your-website-s-traffic-sources-what-means-what.aspx",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**duckduckgo.com (0.9%)** - 172 views from privacy-focused search",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Smaller search engines (DuckDuckGo 0.9%, Bing 0.8%) and Facebook (0.6%) contributed minor shares to Gabriel Koo's article traffic.",
+   "url": "https://gabrielkoo.com/blog/building-github-style-contribution-grids-for-devto-articles-with-ai-3fpn/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DuckDuckGo’s ratio remained below 1:1 for the first three calendar quarters of 2025, but experienced a sudden jump to 1.5:1 in mid-October",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "DuckDuckGo's crawl-to-refer ratio stayed below 1:1 for the first three quarters of 2025, then jumped to 1.5:1 in mid-October.",
+   "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a segment of my blog traffic will explore other articles on my website (either from the Articles page or the Start Here page).",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A segment of Dann Berg's blog visitors go on to explore other articles via the Articles page or Start Here page.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Social channels typically drive smaller volumes, but spikes often coincide with launches or when developers share especially useful content.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fern says social channels typically drive smaller volumes of traffic, with spikes often coinciding with launches or when developers share useful content.",
+   "url": "https://buildwithfern.com/post/developer-documentation-metrics",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "these definitions are pretty common across most tools you'll encounter.",
+   "quote_found": true,
+   "resolved_url": "https://blog.hubspot.com/website/website-traffic-analysis-tools",
+   "source_index": 1,
+   "text": "The article is a general explainer of channel definitions and does not give per-channel traffic shares for any developer blog's articles.",
+   "url": "https://blog.hubspot.com/blog/tabid/6307/bid/33986/a-breakdown-of-all-your-website-s-traffic-sources-what-means-what.aspx",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**71% direct traffic** - Indicating strong word-of-mouth sharing",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Gabriel Koo's top article, 'I bought us-east-1.com' (9,021 views), had 71% direct traffic, 6.6% Twitter and 5.7% LinkedIn traffic.",
+   "url": "https://gabrielkoo.com/blog/building-github-style-contribution-grids-for-devto-articles-with-ai-3fpn/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "OpenAI’s ratios over time were quite spiky, and reached as much as 3,700:1 in March.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "ChatGPT search links can increase referral counts and lower OpenAI's crawl-to-refer ratio, which reached as much as 3,700:1 in March.",
+   "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A smaller segment still will discover my monthly newsletter and subscribe.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Only a smaller segment of Dann Berg's audience discovers and subscribes to his monthly newsletter.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "A high direct-to-organic ratio signals strong retention and ongoing use.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fern says a high direct-to-organic ratio signals strong retention and ongoing use of the docs.",
+   "url": "https://buildwithfern.com/post/developer-documentation-metrics",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Yandex users are primarily based in Russia, where the domestic platform holds a 65% market share, almost double that of Google at 34%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In Russia, Yandex held a 65% search market share versus Google's 34%, showing regional variation in search referral sources.",
+   "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My internet presence continues to be mainly across these three channels:",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Dann Berg's main channels are dannb.org, The Dann Chronicles newsletter, and his YouTube channel.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "You can also track how agents and humans access machine-readable content like `llms.txt` files and raw markdown versions of your pages",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fern says channel analytics can show referring domains such as GitHub, Stack Overflow, or community forums, and track agent versus human access to llms.txt and raw markdown pages.",
+   "url": "https://buildwithfern.com/post/developer-documentation-metrics",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q09"
+}

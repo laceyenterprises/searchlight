@@ -1,0 +1,314 @@
+{
+ "arm_id": "claude-native.research.cli",
+ "cell_sha": "0f28c04d10e8aaa6",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "GPT-5.4 Thinking at maximum reasoning effort reads the whole interaction: chains of thought, messages, tool calls and outputs.",
+   "quote_found": false,
+   "resolved_url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/",
+   "source_index": 1,
+   "text": "OpenAI's internal coding-agent monitor uses GPT-5.4 Thinking at maximum reasoning effort to read the whole interaction, including chains of thought, messages, tool calls and outputs.",
+   "url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each flag gets a category and a severity level. Flagged anomalies go to human reviewers.",
+   "quote_found": false,
+   "resolved_url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/",
+   "source_index": 1,
+   "text": "OpenAI's monitor assigns each flag a category and severity level and sends flagged anomalies to human reviewers; moderate-severity alerts also notify safety and security teams.",
+   "url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reviews happen within 30 minutes of an interaction ending.",
+   "quote_found": false,
+   "resolved_url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/",
+   "source_index": 1,
+   "text": "OpenAI's monitor reviews interactions within 30 minutes of ending and covers tens of millions of trajectories, with under 0.1% of traffic unmonitored.",
+   "url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It says it can't yet confidently measure the false-negative rate on real traffic.",
+   "quote_found": false,
+   "resolved_url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/",
+   "source_index": 1,
+   "text": "OpenAI says it cannot yet confidently measure the false-negative rate of its monitor on real traffic and does not publish a false-positive rate.",
+   "url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An LLM judge reviews every conversation and points teams to the ones needing attention",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sierra's Monitors use an LLM judge to review every conversation and point teams to those needing attention, with its reasoning attached.",
+   "url": "https://sierra.ai/blog/agent-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each monitor starts from hand-picked example conversations.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sierra builds each monitor from hand-picked example conversations and refines the definition by comparing several models against team-made labels.",
+   "url": "https://sierra.ai/blog/agent-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rules send matching traces to an annotation queue.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Datadog LLM Observability Automations route matching traces to an annotation queue based on triggers such as low evaluation scores, negative feedback, errors, slow responses, and a sampling rate.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "100–200 annotated traces are often enough to noticeably improve an evaluator.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Datadog claims 100–200 annotated traces are often enough to noticeably improve an evaluator.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sampling into a queue is capped at 5% (the docs' example is 2%).",
+   "quote_found": false,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 4,
+   "text": "Datadog's docs cap sampling into an annotation queue at 5%, and each queue holds up to 1,000 records before the automation pauses.",
+   "url": "https://docs.datadoghq.com/llm_observability/evaluations/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rules only apply to new traces, not to past ones that match.",
+   "quote_found": false,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 4,
+   "text": "Datadog automation rules apply only to new traces, not past ones.",
+   "url": "https://docs.datadoghq.com/llm_observability/evaluations/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run online evaluators on 10–20% of traffic.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "LangChain recommends running online evaluators on 10–20% of traffic and sending negative-feedback, expensive, or time-window traces to annotation queues.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a reviewer gets through about 50–100 traces an hour",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "LangChain says a reviewer handles about 50–100 traces an hour, so reviewing 1,000 requests a day would take 10–20 hours daily.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "specific high-value traces rather than attempting comprehensive coverage.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "LangChain recommends annotation queues for specific high-value traces rather than comprehensive coverage.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "random sampling wastes reviewer time because most traces are fine.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Latitude argues random sampling wastes reviewer time and recommends reviewing traces with warning signs such as long sessions, high token use, resubmitted requests, unexpected tool-call sequences, or hedging.",
+   "url": "https://latitude.so/blog/how-to-generate-ai-evaluations-from-production-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "targeted queues give 5–10x more signal",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Latitude claims targeted queues give 5–10x more signal and suggests running evaluators on 10–30% of traces, 100% for high-severity failures.",
+   "url": "https://latitude.so/blog/how-to-generate-ai-evaluations-from-production-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bias the sample toward traces where evaluators were uncertain, user feedback was negative, or the agent took an unusual tool path.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Scorable recommends sending 5–10% of traces to the queue, biased toward evaluator uncertainty, negative feedback, or unusual tool paths.",
+   "url": "https://scorable.ai/post/annotation-queue-bridge",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5% of pricing traces went to two domain reviewers, who found 73 mismatches in two weeks.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "In Scorable's pricing-agent example, sending 5% of pricing traces to two domain reviewers found 73 mismatches in two weeks that generic evaluators scoring 0.95–1.00 had missed.",
+   "url": "https://scorable.ai/post/annotation-queue-bridge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reached 0.91 agreement with human labels.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Scorable's evaluator built from 73 failures plus 200 passing traces reached 0.91 agreement with human labels.",
+   "url": "https://scorable.ai/post/annotation-queue-bridge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "random if you're estimating failure rates, oversampled flagged traces if you're fixing failures, both if you're checking an evaluator.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Arize advises choosing the sample by purpose: random to estimate failure rates, oversampled flagged traces to fix failures, both to check an evaluator.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Take all 40 from the newest prompt version, a random 80 of the remaining failures, and a random 30 unflagged traces as a control.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Arize's worked example with 400 flagged traces and capacity for about 150 reviews takes all 40 from the newest prompt version, 80 random other failures, and 30 unflagged controls.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Showing the automated score next to an item pulls reviewers toward it, so label blind first.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Arize says showing the automated score next to an item biases reviewers, so labeling should be blind first.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "User feedback \"skews toward severe issues\"",
+   "quote_found": false,
+   "resolved_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "source_index": 9,
+   "text": "Anthropic recommends reading sampled transcripts weekly and notes user feedback skews toward severe issues.",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Everything else (shell commands, web fetches, external tools, subagents, operations outside the project) goes to a two-stage classifier built on Sonnet 4.6.",
+   "quote_found": false,
+   "resolved_url": "https://www.anthropic.com/research/claude-code-auto-mode",
+   "source_index": 10,
+   "text": "Claude Code auto mode skips checks for read-only tools and in-project file edits, and sends other actions to a two-stage classifier built on Sonnet 4.6.",
+   "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The human is only brought in after 3 consecutive denials or 20 in total.",
+   "quote_found": false,
+   "resolved_url": "https://www.anthropic.com/research/claude-code-auto-mode",
+   "source_index": 10,
+   "text": "In auto mode, blocked actions return to the agent, and a human is brought in only after 3 consecutive or 20 total denials.",
+   "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "0.4% false positives on 10,000 real internal actions; 17% missed on 52 real \"overeager\" actions",
+   "quote_found": false,
+   "resolved_url": "https://www.anthropic.com/research/claude-code-auto-mode",
+   "source_index": 10,
+   "text": "Anthropic reports the auto mode pipeline had 0.4% false positives on 10,000 real actions and missed 17% of 52 real overeager actions.",
+   "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "users approved 93% of the manual permission prompts.",
+   "quote_found": false,
+   "resolved_url": "https://www.anthropic.com/research/claude-code-auto-mode",
+   "source_index": 10,
+   "text": "Anthropic's motivation for auto mode was that users approved 93% of manual permission prompts.",
+   "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A protected policy file always requires a human for authentication, authorization, secrets, encryption",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Rewind's Diff Vader grades pull requests LOW, MEDIUM or HIGH by risk using a deterministic verdict engine, and a protected policy file always requires a human for sensitive areas like authentication and secrets.",
+   "url": "https://rewind.com/blog/ai-approve-pull-requests-safely/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About 40% of pull requests were auto-approved, against a 30–40% target.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Rewind reports about 40% of pull requests auto-approved, about 99% human agreement on bot-approved ones, and zero linked reverts or incidents.",
+   "url": "https://rewind.com/blog/ai-approve-pull-requests-safely/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About 300 newly labeled explanations a week, each with at least three human raters.",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "Netflix's evaluation of LLM-generated recommendation explanations labels about 300 new explanations weekly with at least three human raters each to validate the judge.",
+   "url": "https://rdel.substack.com/p/rdel-164-what-does-it-take-to-keep",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Groups of conversations are pulled at random, by embedding similarity, or by customer intent.",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Zalando's fashion assistant runs daily automated quality checks over a sample of production conversations, grouped at random, by embedding similarity, or by customer intent.",
+   "url": "https://arxiv.org/html/2609.32092",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "its gate flagged 0 of 100 rounds, while humans found 23 defects.",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "In a deployed food-ordering agent study, the automated judge caught well under a quarter of problems humans confirmed, and one gate flagged 0 of 100 rounds while humans found 23 defects.",
+   "url": "https://arxiv.org/abs/2606.10315",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a regression floor, not a substitute for human review.",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "The food-ordering study found the judge missed cross-turn problems because the rubric lacked a category, and authors call automated judging a regression floor, not a substitute for human review.",
+   "url": "https://arxiv.org/abs/2606.10315",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q22",
+ "render": {
+  "chars_in": 10837,
+  "chars_out": 10837,
+  "citations_mapped": 15,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "7dfb44aaa3f0c0bd"
+}

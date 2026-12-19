@@ -1,0 +1,2305 @@
+{
+ "digest": "54655e411b54c80a",
+ "text_digests": {
+  "Q14-k1": "755669154feb4345",
+  "Q14-k10": "f8c428bf22d16c3b",
+  "Q14-k100": "933ad39a13d0234b",
+  "Q14-k101": "fdc62bf4e2a9d486",
+  "Q14-k102": "bd5ad76db407ac8a",
+  "Q14-k103": "8802f2d793d05356",
+  "Q14-k104": "634a2f81eebef3bd",
+  "Q14-k105": "70a16cb7937c6527",
+  "Q14-k106": "9c11b462970bcd43",
+  "Q14-k107": "51fddc73cdb38861",
+  "Q14-k108": "b74270ccb3dee4c0",
+  "Q14-k109": "accb4d26b0347089",
+  "Q14-k11": "2f843147111d2a22",
+  "Q14-k110": "9556d4a6b5f658f2",
+  "Q14-k111": "e66688e8f2ae1009",
+  "Q14-k113": "d377257d73ea8b22",
+  "Q14-k114": "1fc42cc0889e4fda",
+  "Q14-k115": "4dd64a11d07d85c8",
+  "Q14-k116": "e71aba92c44ddd0c",
+  "Q14-k117": "9fb7730502ec3a50",
+  "Q14-k118": "bc92e9ec1dcfbdf6",
+  "Q14-k119": "6603ef6e5c9f7a74",
+  "Q14-k12": "2c7a17fbb5cf5f9b",
+  "Q14-k120": "5646278c6b62029b",
+  "Q14-k121": "0be935b34ba8b900",
+  "Q14-k122": "3b88baf988b99db6",
+  "Q14-k123": "32d76d6f484a8925",
+  "Q14-k124": "00410808e0d06702",
+  "Q14-k126": "5e27b73356f60764",
+  "Q14-k127": "662030abc39f5b21",
+  "Q14-k128": "9ab01f52d8d52bb2",
+  "Q14-k129": "fa5eac3dcfa36294",
+  "Q14-k13": "143c411317d100b0",
+  "Q14-k130": "72899a5b5190c0ac",
+  "Q14-k131": "68942b1186f251c0",
+  "Q14-k134": "03593a4f2425c4bc",
+  "Q14-k135": "ec12269bbd5b3ab2",
+  "Q14-k137": "77ea26296e95e0a9",
+  "Q14-k138": "7b50bbb3b6fb2ff1",
+  "Q14-k14": "663e58f24e64376c",
+  "Q14-k140": "bf1091ffe0b5f63a",
+  "Q14-k141": "0310fb83db72f47d",
+  "Q14-k142": "6b8bba47ebdd4374",
+  "Q14-k143": "5dc419933ad6493e",
+  "Q14-k144": "8c7e07295ab0e8e4",
+  "Q14-k146": "adc2a007df94d374",
+  "Q14-k147": "64ebefb8e680c9e9",
+  "Q14-k148": "103a2dd5e6f402c6",
+  "Q14-k149": "c3522cd710d84c0d",
+  "Q14-k15": "428cccf848e3d077",
+  "Q14-k152": "eaf07b3fb4ba061a",
+  "Q14-k153": "b26886f31ee835c6",
+  "Q14-k154": "c0b784d0f8e79135",
+  "Q14-k155": "167c3356f5903a72",
+  "Q14-k156": "6049ba7188a1a53f",
+  "Q14-k157": "8ecdc262a26a138e",
+  "Q14-k158": "5e80b2531d61bee6",
+  "Q14-k159": "7bf9b51675ad46b6",
+  "Q14-k16": "75b380ac247e0a87",
+  "Q14-k161": "1366d799174232c5",
+  "Q14-k162": "2bb43876560ff0cc",
+  "Q14-k163": "7f3996d05a32612a",
+  "Q14-k168": "cd8347302cdfa509",
+  "Q14-k17": "9d216cb72dc5f337",
+  "Q14-k173": "1c4c529c6502867f",
+  "Q14-k174": "f63de483ca6ecc75",
+  "Q14-k175": "d38886887557bd9a",
+  "Q14-k177": "dc6a7b6a1e92c55b",
+  "Q14-k178": "606e1659eb42c7d9",
+  "Q14-k179": "20ea63efee3c9533",
+  "Q14-k18": "6a22b54af2ac72eb",
+  "Q14-k180": "7ecf4762e3c53db9",
+  "Q14-k181": "ea14f255fc6b742e",
+  "Q14-k182": "3101e8b36437a40a",
+  "Q14-k183": "2f49272e8cd1813b",
+  "Q14-k184": "fdf22d2f2f721c12",
+  "Q14-k185": "d7c53dcedfd29f31",
+  "Q14-k186": "396b0aeaa762f6f6",
+  "Q14-k187": "9ca5917b1bc73545",
+  "Q14-k188": "8844f7c2a575243e",
+  "Q14-k189": "28d5d499ef55c128",
+  "Q14-k19": "72d63c932f98bc67",
+  "Q14-k190": "97e53e526bee60a2",
+  "Q14-k191": "24463537c00ab665",
+  "Q14-k192": "8884a59bb7b19719",
+  "Q14-k193": "617a8f57ce01a9a3",
+  "Q14-k194": "4c7b3eec6677dc1d",
+  "Q14-k195": "f44085b2aa540683",
+  "Q14-k196": "c0c30cc1b80c734b",
+  "Q14-k197": "0f4e99390f3d47da",
+  "Q14-k198": "a1701a4c722fdf4c",
+  "Q14-k199": "072386d736785bdd",
+  "Q14-k20": "144fef5343f989e9",
+  "Q14-k200": "b0a602d6daf8fa7b",
+  "Q14-k201": "d31ef8de5ff0a2ff",
+  "Q14-k202": "5bef1aec1f51480b",
+  "Q14-k204": "f8d0a51776064dc7",
+  "Q14-k205": "37ab4263854a29b1",
+  "Q14-k206": "6aa88abc24373eae",
+  "Q14-k207": "ca53a978942137cc",
+  "Q14-k208": "0faf80f8e48b4093",
+  "Q14-k21": "998c6b95aa8f1ce4",
+  "Q14-k210": "bff7bc9b0cfefd39",
+  "Q14-k211": "16878f1fa7112033",
+  "Q14-k212": "36717ddbb853126e",
+  "Q14-k213": "49f0187725da03ea",
+  "Q14-k214": "8b845d09aa2908ae",
+  "Q14-k215": "d8d8feaa7c265e6d",
+  "Q14-k216": "8d09cfb7f0c7f958",
+  "Q14-k217": "456487a733051700",
+  "Q14-k218": "6c751b457e36d1af",
+  "Q14-k219": "6152525db3d5c963",
+  "Q14-k22": "6247a92370c70f44",
+  "Q14-k222": "0bbc4b9425845916",
+  "Q14-k223": "866d04ee7b56236b",
+  "Q14-k224": "c20c2165041dd047",
+  "Q14-k225": "b121baf1b9166029",
+  "Q14-k226": "adef403d719d2c6d",
+  "Q14-k228": "4010430b26d7b3ba",
+  "Q14-k229": "6174846efdc97091",
+  "Q14-k23": "3ff4fb12b97ec823",
+  "Q14-k230": "1d200ba1aa6f0ced",
+  "Q14-k231": "c102bb8e32b9e808",
+  "Q14-k232": "3e232d361c3f0824",
+  "Q14-k233": "f9a2c52ce9a30451",
+  "Q14-k234": "d6a84be1fe7203ee",
+  "Q14-k237": "078d4e597900cf61",
+  "Q14-k238": "eed3564daeda4e93",
+  "Q14-k239": "d82f1bebc2ad61e7",
+  "Q14-k24": "2263f6e627dfc27e",
+  "Q14-k240": "03ad900df144ca30",
+  "Q14-k241": "b31aa872a386c214",
+  "Q14-k242": "9394a4920777c04a",
+  "Q14-k243": "abd6959ed8a92e19",
+  "Q14-k246": "99deff997b4ba7c4",
+  "Q14-k247": "288c9c60c84b8ead",
+  "Q14-k248": "edfc15fe7d8d602a",
+  "Q14-k249": "05971494a8ed430d",
+  "Q14-k25": "82adbe173b4048c6",
+  "Q14-k250": "a5ee494066f66326",
+  "Q14-k251": "92d70eea14a874fb",
+  "Q14-k252": "44894418bf43500a",
+  "Q14-k253": "cb9e0378d2e4c497",
+  "Q14-k254": "c9f8828471e9bb68",
+  "Q14-k255": "f1d56348384e8be8",
+  "Q14-k256": "dfeaae46cb8d486d",
+  "Q14-k257": "0a5f1a786f1441cf",
+  "Q14-k259": "02c57ede4643b64e",
+  "Q14-k26": "4be0d3c18247efb3",
+  "Q14-k260": "5d349bc0b1cfe711",
+  "Q14-k261": "74b5dd9bd219038d",
+  "Q14-k264": "e8bcfb92106fa092",
+  "Q14-k265": "26b2f872f8c9de1c",
+  "Q14-k266": "381363aef1105a3c",
+  "Q14-k267": "13ed87006dce87fe",
+  "Q14-k268": "09f15a4850e0e74a",
+  "Q14-k269": "85404b5f2ddd0a79",
+  "Q14-k270": "5ea80234bd771b2b",
+  "Q14-k271": "d566962f952a4d6a",
+  "Q14-k272": "97c0c9910cc7cf81",
+  "Q14-k273": "bb8843107997c837",
+  "Q14-k274": "1ef9d1be7045e8e3",
+  "Q14-k276": "389fe4205f3e7941",
+  "Q14-k277": "6e0f946678d97ea1",
+  "Q14-k278": "f0827b75487177cf",
+  "Q14-k279": "c0f0fe698fd6b07d",
+  "Q14-k28": "f0832ab996f9441b",
+  "Q14-k280": "eb9cd49028329578",
+  "Q14-k282": "32537f28fa171916",
+  "Q14-k283": "7cfce2c5f603ec21",
+  "Q14-k284": "533b2b4c91fdbd68",
+  "Q14-k286": "6e6f4b5b806d27c7",
+  "Q14-k287": "656085879b0601ae",
+  "Q14-k288": "cff12e06e947d20d",
+  "Q14-k289": "f98a4b750aedd0e2",
+  "Q14-k29": "2fbad58d413fe339",
+  "Q14-k290": "b72da7852b958391",
+  "Q14-k291": "5646201480392fda",
+  "Q14-k292": "1fd7c04975d2e9b5",
+  "Q14-k294": "8e896d1640cf19c5",
+  "Q14-k296": "21ae82d5f5dfb69a",
+  "Q14-k298": "a1303e6164f8113e",
+  "Q14-k299": "35795cd8d25b1690",
+  "Q14-k3": "6a1ac7a095802164",
+  "Q14-k30": "ff433ccad516c990",
+  "Q14-k301": "70f64bf2445b65eb",
+  "Q14-k302": "f29c07924e5704c2",
+  "Q14-k303": "9f55ab77395511b6",
+  "Q14-k304": "80af5679f62d079b",
+  "Q14-k305": "409923a60b1c9135",
+  "Q14-k306": "5370deb35112fdd8",
+  "Q14-k307": "d0f8dc957dfa9357",
+  "Q14-k308": "32472d584a77c1eb",
+  "Q14-k309": "6c233faf19b0a923",
+  "Q14-k31": "bef8360e8f64d395",
+  "Q14-k310": "0be0add2dcc7b661",
+  "Q14-k311": "a6ab1e957e8a1470",
+  "Q14-k314": "962324eab558bda9",
+  "Q14-k315": "bce04720bf9363a8",
+  "Q14-k316": "de035ece651b93da",
+  "Q14-k317": "b23038e0b45a7a3d",
+  "Q14-k319": "c16e1f430cf917c3",
+  "Q14-k32": "d4d19b84d02ffd00",
+  "Q14-k320": "7f64e3af2f5ebbd4",
+  "Q14-k321": "56eb5505c521950f",
+  "Q14-k322": "105ac1e0ea7df944",
+  "Q14-k323": "ddcfd629dca5b849",
+  "Q14-k324": "5871f1e0b4f965b1",
+  "Q14-k326": "3938330b872a41ff",
+  "Q14-k329": "00c7848dc2b09864",
+  "Q14-k330": "9f75f88e5f0ef4a0",
+  "Q14-k331": "ce1288fd6983a0a8",
+  "Q14-k333": "754ab3d375b569cb",
+  "Q14-k334": "aa39ba6156a8a6cf",
+  "Q14-k335": "6444f3210b2dc324",
+  "Q14-k336": "5762e03f444d6955",
+  "Q14-k337": "e22bb024187b1caa",
+  "Q14-k338": "e5d682ba922dd1e0",
+  "Q14-k339": "c34dda63c5805c07",
+  "Q14-k34": "c57a60a391124dcb",
+  "Q14-k340": "c68813731a84166a",
+  "Q14-k341": "b75a8a43190693e2",
+  "Q14-k344": "aaf55c393c6cccac",
+  "Q14-k345": "4b37f3d4929898eb",
+  "Q14-k346": "d0b86d7eca4b680a",
+  "Q14-k347": "296173dead04e4a7",
+  "Q14-k348": "0900ba0737ed4587",
+  "Q14-k349": "8da137d7b4b7b99f",
+  "Q14-k35": "b9911cf4737b0773",
+  "Q14-k350": "c9c244265add1712",
+  "Q14-k351": "0ed956acb86f27e0",
+  "Q14-k352": "bbf56cb0b07bd97b",
+  "Q14-k353": "e0c55b79aa3f1f29",
+  "Q14-k355": "42123071f8410869",
+  "Q14-k356": "9346fbe3d19bf9e9",
+  "Q14-k36": "cac4807c48d7022b",
+  "Q14-k361": "ca6fa1626ad9477a",
+  "Q14-k362": "587e7f2073510e88",
+  "Q14-k363": "00b4ab1c2d9c5666",
+  "Q14-k364": "14d79694d76cb069",
+  "Q14-k365": "36ebdd0babb08bc4",
+  "Q14-k366": "d1ccbcb56d3ea9e1",
+  "Q14-k367": "54f523796c4b9dcb",
+  "Q14-k368": "d03e1d1aac509b56",
+  "Q14-k369": "0650d07e8b659e3a",
+  "Q14-k37": "4fb62404cb970ce8",
+  "Q14-k371": "026c7a243a664689",
+  "Q14-k372": "0150002c736a54a1",
+  "Q14-k375": "964deee5dc42e0df",
+  "Q14-k376": "fa79f7798482d460",
+  "Q14-k377": "485c7a64c1b34013",
+  "Q14-k379": "104415b52a80e52b",
+  "Q14-k38": "86cc56169fe29d44",
+  "Q14-k380": "e75ef0f2775f34c3",
+  "Q14-k381": "1d25a2d058323ec9",
+  "Q14-k382": "ae556ed01d5070e9",
+  "Q14-k383": "9a6acbc61f68ad36",
+  "Q14-k384": "c33d99235c31bb4c",
+  "Q14-k386": "5b83516f2dc4fa4b",
+  "Q14-k387": "53b92849eca2f67d",
+  "Q14-k388": "8dd99efcfac51b10",
+  "Q14-k39": "88bae419c1f62fbd",
+  "Q14-k390": "b1df8d1ea735c47e",
+  "Q14-k391": "a8d95f1e9657e21b",
+  "Q14-k392": "75ea840af47828f9",
+  "Q14-k393": "11ba9a3617aecbbc",
+  "Q14-k396": "f21a2b6466c17c4a",
+  "Q14-k397": "bf987b82e998b6b4",
+  "Q14-k398": "ce9ab8a2a7d7450a",
+  "Q14-k4": "09bcf61baf22af83",
+  "Q14-k40": "22e7dabeb444225f",
+  "Q14-k400": "2b6321ff764feed7",
+  "Q14-k401": "9189d1fa0732f527",
+  "Q14-k402": "c919573ee00a4cb6",
+  "Q14-k404": "ae0fb21105c1ed2d",
+  "Q14-k405": "fea0b764c2293681",
+  "Q14-k406": "fc7cf70632c14993",
+  "Q14-k407": "c809ef639b5f4748",
+  "Q14-k409": "03f0c4e1abbcda27",
+  "Q14-k41": "47e7d0ce40663b19",
+  "Q14-k410": "e7f01c38681fdc96",
+  "Q14-k411": "55036fab0e4e9989",
+  "Q14-k412": "0adc54c8cab5e5f5",
+  "Q14-k413": "d29378319c484941",
+  "Q14-k414": "0d2a6ed5f69a5ea7",
+  "Q14-k415": "2b079b1d1e36e350",
+  "Q14-k416": "016841000d085715",
+  "Q14-k417": "e9883a83e253d034",
+  "Q14-k418": "9a713b44db102ac1",
+  "Q14-k42": "449b13958a22289e",
+  "Q14-k420": "64b51b5be348e651",
+  "Q14-k421": "546ab5f6cb81dc6e",
+  "Q14-k422": "82d6c1b8ed53c4d5",
+  "Q14-k423": "d22d3828b3dc418c",
+  "Q14-k424": "9237f026d7a6dc46",
+  "Q14-k426": "84b37198e4552055",
+  "Q14-k427": "1ceaef878fb2dcdf",
+  "Q14-k428": "d907e0d8920fb9be",
+  "Q14-k429": "7543c5217db4a5b1",
+  "Q14-k43": "e1fd1dc069bdea85",
+  "Q14-k430": "bc522432ae0193cb",
+  "Q14-k431": "2ee6f1834eb3bbb8",
+  "Q14-k432": "7b69004c0fd04bec",
+  "Q14-k433": "2d3ec9a329eec714",
+  "Q14-k434": "822e5ad8b36181e5",
+  "Q14-k435": "535cd43a95471ec9",
+  "Q14-k436": "4eb0b883f4664c43",
+  "Q14-k437": "1dd101896a811633",
+  "Q14-k438": "45eb88f1d87f8ebc",
+  "Q14-k439": "96f354740011b00c",
+  "Q14-k44": "f79efaf4ca55c22c",
+  "Q14-k440": "bdfe58e39acecd27",
+  "Q14-k441": "328150616326eae2",
+  "Q14-k442": "7c7ac143215f0a23",
+  "Q14-k443": "f3824e2945058eac",
+  "Q14-k444": "276cfb8b6641240b",
+  "Q14-k445": "eadc7506ef72cb7a",
+  "Q14-k446": "c8b980961716d2d6",
+  "Q14-k447": "c40485467779d978",
+  "Q14-k448": "54dc1e3e4e4a9a53",
+  "Q14-k449": "dd163b5ec4d97087",
+  "Q14-k45": "bad6b6d84a3daf87",
+  "Q14-k450": "526cb6b69b90725a",
+  "Q14-k451": "f61c10a9d7edc768",
+  "Q14-k452": "8bb25fc324d5dbc5",
+  "Q14-k453": "cb01c95daaa4df1b",
+  "Q14-k454": "0d508d0522d64682",
+  "Q14-k455": "bb8ca8d773637664",
+  "Q14-k456": "dc97dc256dc09c0d",
+  "Q14-k457": "31273757dfa261aa",
+  "Q14-k459": "286705331397c04c",
+  "Q14-k46": "2fb32937e6f69b63",
+  "Q14-k460": "ac415c5089878c8b",
+  "Q14-k47": "575b3d8d79821a09",
+  "Q14-k48": "cf56fc9d718a90c1",
+  "Q14-k5": "0eeb22768bd4d669",
+  "Q14-k50": "91b707d7c2106c9c",
+  "Q14-k51": "c4ac5e6c9f026417",
+  "Q14-k52": "2649baba7063f9d1",
+  "Q14-k54": "eea829a96a02b269",
+  "Q14-k55": "9e0deb7f1d496dfb",
+  "Q14-k56": "9510773ba17ee182",
+  "Q14-k57": "d9a0a449295b2a49",
+  "Q14-k58": "fbbde9172ce77f8a",
+  "Q14-k59": "25038289c1d4884f",
+  "Q14-k6": "aa74aba3f76f1448",
+  "Q14-k60": "8a2dede4bdfea58e",
+  "Q14-k61": "ad6e2f4c8b9ae660",
+  "Q14-k62": "70e2105acb93b0bf",
+  "Q14-k63": "c1ca1d2f06113e60",
+  "Q14-k64": "8b4eac4813a877d2",
+  "Q14-k66": "b7bddb86c8c0c2a0",
+  "Q14-k67": "3382678397c5473f",
+  "Q14-k68": "951459a6be6d59a8",
+  "Q14-k7": "e736e86cf43bce52",
+  "Q14-k70": "a4651fdfeb1253db",
+  "Q14-k71": "87025fd5af8bbced",
+  "Q14-k73": "ea331c80889db5f8",
+  "Q14-k74": "9c2222d5750da048",
+  "Q14-k75": "4f61b3b7aa6d9c3c",
+  "Q14-k76": "39f356afe0c0f43c",
+  "Q14-k77": "e5513901d368ab47",
+  "Q14-k78": "3281cb659be91450",
+  "Q14-k8": "2f9abc0d1884122e",
+  "Q14-k80": "712cb0f27b82589d",
+  "Q14-k81": "397395f857ae852f",
+  "Q14-k82": "3db3087e3bcf92cf",
+  "Q14-k83": "4cb043e038f25cfd",
+  "Q14-k85": "eeb0944f8afcd99c",
+  "Q14-k86": "0d208874b74c40d9",
+  "Q14-k87": "8998c77b9da46ba3",
+  "Q14-k88": "5bcd7b3e628dc7c8",
+  "Q14-k89": "34f48371b95619af",
+  "Q14-k9": "bccf0f08b947da17",
+  "Q14-k90": "05bfd791f973166e",
+  "Q14-k91": "ecc78afa7573aa4e",
+  "Q14-k92": "f5174034ad2db854",
+  "Q14-k93": "f22a0562c9cbd779",
+  "Q14-k94": "6c0e692884571d85",
+  "Q14-k96": "0ab25651967a8b99",
+  "Q14-k97": "cf57aef9dd2eefdb",
+  "Q14-k98": "e1cbc977d7e4ae3b",
+  "Q14-k99": "0864b589008f3a9b"
+ },
+ "values": {
+  "Q14-k1": {
+   "position": 292,
+   "reason": "A large, dated personal-profile sample with impression-based medians by size, directly answering the question.",
+   "score": 3
+  },
+  "Q14-k10": {
+   "position": 105,
+   "reason": "Impression-based LinkedIn percentiles over 7,238 profiles give a useful distribution, though not split by size.",
+   "score": 2
+  },
+  "Q14-k100": {
+   "position": 308,
+   "reason": "Gives a large-sample, dated, impression-based median for the smallest personal-profile tier, a precise size-tier result.",
+   "score": 3
+  },
+  "Q14-k101": {
+   "position": 178,
+   "reason": "This is a large organic company-page sample with a defined impression-based formula and format split, which makes a strong baseline even though it is not split by size.",
+   "score": 2
+  },
+  "Q14-k102": {
+   "position": 12,
+   "reason": "Sample size and timing for the Favikon bands help judge reliability, but this is metadata only.",
+   "score": 1
+  },
+  "Q14-k103": {
+   "position": 144,
+   "reason": "Size-qualified threshold opinion without data.",
+   "score": 1
+  },
+  "Q14-k104": {
+   "position": 122,
+   "reason": "Recent B2B company-page median with p75 and p90 is a solid benchmark, though not by size and its formula includes clicks.",
+   "score": 2
+  },
+  "Q14-k105": {
+   "position": 11,
+   "reason": "Measured evidence of an inverse size effect across company sizes in every month of the quarter, from an independent benchmark.",
+   "score": 2
+  },
+  "Q14-k106": {
+   "position": 139,
+   "reason": "A formula detail that explains why Oktopost's rates are inflated relative to others, useful for comparing benchmarks.",
+   "score": 2
+  },
+  "Q14-k107": {
+   "position": 243,
+   "reason": "Gives a specific company-size decline for Technology pages, though its high values suggest a different metric.",
+   "score": 2
+  },
+  "Q14-k108": {
+   "position": 108,
+   "reason": "Measured gap between personal profiles and company pages is a relevant segmentation factor alongside size.",
+   "score": 2
+  },
+  "Q14-k109": {
+   "position": 380,
+   "reason": "Shows a reach and share jump at 100K for personal profiles, size-related but not an engagement rate.",
+   "score": 1
+  },
+  "Q14-k11": {
+   "position": 98,
+   "reason": "A typical impression-based range for 5K-50K accounts gives no source detail.",
+   "score": 1
+  },
+  "Q14-k110": {
+   "position": 204,
+   "reason": "Reports impression and engagement growth by size from a named study, but these are change rates rather than engagement-rate levels.",
+   "score": 1
+  },
+  "Q14-k111": {
+   "position": 301,
+   "reason": "This is an overall median with explicitly no size breakdown, so it is only minor context.",
+   "score": 1
+  },
+  "Q14-k113": {
+   "position": 280,
+   "reason": "Gives company-page impression-based rates from smallest to largest pages, showing a much shallower size decline than follower-based figures do.",
+   "score": 2
+  },
+  "Q14-k114": {
+   "position": 352,
+   "reason": "Only notes that a size-segmented report exists behind a form, with no data.",
+   "score": 0
+  },
+  "Q14-k115": {
+   "position": 193,
+   "reason": "Absolute likes rising with page size is a useful counterpoint to falling rates.",
+   "score": 1
+  },
+  "Q14-k116": {
+   "position": 338,
+   "reason": "This is a follower-growth figure by size rather than an engagement rate.",
+   "score": 1
+  },
+  "Q14-k117": {
+   "position": 48,
+   "reason": "A specific follower-based median and p75 for small company pages, directly relevant.",
+   "score": 2
+  },
+  "Q14-k118": {
+   "position": 145,
+   "reason": "Company-page reaction-rate median for the 1K-5K tier is a specific size measurement, though narrow (reactions only).",
+   "score": 2
+  },
+  "Q14-k119": {
+   "position": 1,
+   "reason": "Gives a specific median company-page engagement rate for a defined follower band, which directly answers the question.",
+   "score": 2
+  },
+  "Q14-k12": {
+   "position": 39,
+   "reason": "A top-performer range for company pages with no size breakdown or method.",
+   "score": 1
+  },
+  "Q14-k120": {
+   "position": 371,
+   "reason": "A specific median for a company-page size tier that diverges sharply from other sources, which is decision-relevant for metric definitions.",
+   "score": 3
+  },
+  "Q14-k121": {
+   "position": 382,
+   "reason": "A specific company-page median for the 50K-99K tier that conflicts sharply with other sources' figures for the same tier, which is decision-relevant.",
+   "score": 3
+  },
+  "Q14-k122": {
+   "position": 281,
+   "reason": "A specific median for a large band that pairs with k24 for the follower-based decline.",
+   "score": 2
+  },
+  "Q14-k123": {
+   "position": 273,
+   "reason": "A specific median for the largest company-page band, which shows the extreme low end on a follower basis.",
+   "score": 2
+  },
+  "Q14-k124": {
+   "position": 87,
+   "reason": "Its large sample and reactions-per-follower metric give a distribution threshold, but no size breakdown.",
+   "score": 1
+  },
+  "Q14-k126": {
+   "position": 254,
+   "reason": "Compiled planning ranges for one size band with unclear provenance, so it serves mainly as corroboration.",
+   "score": 1
+  },
+  "Q14-k127": {
+   "position": 30,
+   "reason": "Compiled planning ranges for one band, with unclear provenance.",
+   "score": 1
+  },
+  "Q14-k128": {
+   "position": 232,
+   "reason": "Compiled planning ranges for one band with unclear provenance.",
+   "score": 1
+  },
+  "Q14-k129": {
+   "position": 224,
+   "reason": "Compiled planning ranges for one band whose underlying sample is unclear.",
+   "score": 1
+  },
+  "Q14-k13": {
+   "position": 35,
+   "reason": "A full set of medians across six follower bands showing a monotonic decline, which directly answers the question, though the source and method are unstated.",
+   "score": 2
+  },
+  "Q14-k130": {
+   "position": 328,
+   "reason": "This is a compiled planning range for one large tier, secondhand and corroborating only.",
+   "score": 1
+  },
+  "Q14-k131": {
+   "position": 319,
+   "reason": "This is a provenance note showing Creator's ranges are compiled secondhand, which is a minor caveat.",
+   "score": 1
+  },
+  "Q14-k134": {
+   "position": 133,
+   "reason": "Sample and formula metadata for a large personal-profile study, useful context without rates.",
+   "score": 1
+  },
+  "Q14-k135": {
+   "position": 90,
+   "reason": "It locates where the engagement rate declines by size (after 20K, then 100K) on a large dataset.",
+   "score": 2
+  },
+  "Q14-k137": {
+   "position": 299,
+   "reason": "Follower-based company-page medians at both size extremes with a stated formula, though k7's selection-bias caveat applies.",
+   "score": 2
+  },
+  "Q14-k138": {
+   "position": 63,
+   "reason": "Median likes by company-page band are absolute counts, not rates, and give only endpoints.",
+   "score": 1
+  },
+  "Q14-k14": {
+   "position": 315,
+   "reason": "Quantifies the nano-to-mega ratio on LinkedIn as roughly 5x and compares it across platforms, which is a useful size-effect magnitude.",
+   "score": 2
+  },
+  "Q14-k140": {
+   "position": 137,
+   "reason": "Follower-based medians for personal profiles across four size bands show a clear decline, directly answering the question.",
+   "score": 3
+  },
+  "Q14-k141": {
+   "position": 225,
+   "reason": "A two-profile anecdote that is explicitly not a benchmark.",
+   "score": 0
+  },
+  "Q14-k142": {
+   "position": 210,
+   "reason": "Gives specific medians per 100 followers by size band for personal profiles, a distinct follower-based metric.",
+   "score": 2
+  },
+  "Q14-k143": {
+   "position": 150,
+   "reason": "Specific, dated B2B company-page medians and top-quartile rates across three follower bands directly answer the size question.",
+   "score": 3
+  },
+  "Q14-k144": {
+   "position": 325,
+   "reason": "Metricool gives full impression-based rates for personal profiles across four tiers with a stated method, showing a non-monotonic curve.",
+   "score": 3
+  },
+  "Q14-k146": {
+   "position": 136,
+   "reason": "Metricool's LinkedIn rates by size tier, showing little variation and very high values, contrast with other studies and highlight methodology dependence.",
+   "score": 3
+  },
+  "Q14-k147": {
+   "position": 85,
+   "reason": "Per-impression rates by creator band show no clear size decline, a specific counterpoint to other data.",
+   "score": 2
+  },
+  "Q14-k148": {
+   "position": 52,
+   "reason": "A named median for the 1K-5K bracket with an explicit formula and denominator is directly useful.",
+   "score": 3
+  },
+  "Q14-k149": {
+   "position": 261,
+   "reason": "Year-over-year changes by band are a specific data point, but the click-inclusive definition and the lack of absolute values limit their use.",
+   "score": 2
+  },
+  "Q14-k15": {
+   "position": 170,
+   "reason": "Gives specific reach-based LinkedIn medians across three size tiers, which directly answers the question.",
+   "score": 2
+  },
+  "Q14-k152": {
+   "position": 345,
+   "reason": "Gives means and interquartile ranges by follower band from a large impression-based study, showing a moderate size gradient.",
+   "score": 3
+  },
+  "Q14-k153": {
+   "position": 59,
+   "reason": "A B2B benchmark with a disclosed sample and engagements per 100 followers is useful, though not broken out by size.",
+   "score": 2
+  },
+  "Q14-k154": {
+   "position": 311,
+   "reason": "This is a measured per-100-follower engagement figure by size tier from a stated sample, showing a steep drop with size, though the sample is small.",
+   "score": 2
+  },
+  "Q14-k155": {
+   "position": 141,
+   "reason": "Company-page medians across three size bands show a steep decline on a follower basis, directly answering the question.",
+   "score": 3
+  },
+  "Q14-k156": {
+   "position": 337,
+   "reason": "Flags a selection bias that inflates one library's medians, a useful caveat.",
+   "score": 1
+  },
+  "Q14-k157": {
+   "position": 364,
+   "reason": "A large-sample median, mean and p90 for personal profiles, though not broken down by size, so it is a solid baseline that only corroborates.",
+   "score": 2
+  },
+  "Q14-k158": {
+   "position": 186,
+   "reason": "A data-quality detail on how readings are collected, which is relevant to agents building measurement pipelines.",
+   "score": 2
+  },
+  "Q14-k159": {
+   "position": 300,
+   "reason": "Gives specific Metricool tier-level rates for both company pages and small personal profiles, directly answering the size question, though the comparison mixes account types.",
+   "score": 2
+  },
+  "Q14-k16": {
+   "position": 207,
+   "reason": "A large-sample study (673K posts) with a trend in overall engagement and impressions, but no breakdown by account size.",
+   "score": 1
+  },
+  "Q14-k161": {
+   "position": 172,
+   "reason": "Gives specific percentile rates for one company-size band and month, though employee count is not the same as follower count.",
+   "score": 2
+  },
+  "Q14-k162": {
+   "position": 190,
+   "reason": "A minor coverage gap in the Oktopost dataset.",
+   "score": 1
+  },
+  "Q14-k163": {
+   "position": 271,
+   "reason": "A methodological caveat that Metricool figures may include paid amplification, which matters for comparing organic benchmarks.",
+   "score": 2
+  },
+  "Q14-k168": {
+   "position": 131,
+   "reason": "Shows the size-rate relationship is non-monotonic, an important nuance for interpreting tiered benchmarks.",
+   "score": 2
+  },
+  "Q14-k17": {
+   "position": 106,
+   "reason": "Industry and format figure unrelated to account size.",
+   "score": 1
+  },
+  "Q14-k173": {
+   "position": 177,
+   "reason": "Notes that Socialinsider's size cuts are given in absolute numbers rather than rates, so it largely duplicates other caveats.",
+   "score": 1
+  },
+  "Q14-k174": {
+   "position": 376,
+   "reason": "Identifies a sweet-spot tier and a decline threshold from a named dataset, adding size-specific detail.",
+   "score": 2
+  },
+  "Q14-k175": {
+   "position": 326,
+   "reason": "Gives the sample and method (impression-based medians) for a benchmark, but no size-tier rates are given here.",
+   "score": 1
+  },
+  "Q14-k177": {
+   "position": 79,
+   "reason": "Median and IQR for 10K-50K accounts is specific, though higher than other sources and the method is unstated.",
+   "score": 2
+  },
+  "Q14-k178": {
+   "position": 251,
+   "reason": "Provides a dated median for a specific LinkedIn size band, including the underlying impression and reaction counts.",
+   "score": 2
+  },
+  "Q14-k179": {
+   "position": 220,
+   "reason": "Gives a follower-based percentile distribution for the 1K–5K band, which is useful for setting targets.",
+   "score": 2
+  },
+  "Q14-k18": {
+   "position": 57,
+   "reason": "Instagram follower-based averages are off-platform for this question about professional networks.",
+   "score": 0
+  },
+  "Q14-k180": {
+   "position": 94,
+   "reason": "Follower-denominator medians across size bands show a steep decline and contrast with impression-based data.",
+   "score": 3
+  },
+  "Q14-k181": {
+   "position": 242,
+   "reason": "A narrow P90 industry figure that is of limited use for size benchmarks.",
+   "score": 1
+  },
+  "Q14-k182": {
+   "position": 262,
+   "reason": "Gives a specific median and interquartile range for one band, though the 5.62% figure sits far above other medians and its denominator is unclear.",
+   "score": 2
+  },
+  "Q14-k183": {
+   "position": 229,
+   "reason": "Gives a percentile distribution for the 50K–100K band from a named study.",
+   "score": 2
+  },
+  "Q14-k184": {
+   "position": 206,
+   "reason": "Gives detailed poor/typical/strong thresholds across four follower bands, directly usable for tiered benchmarking.",
+   "score": 2
+  },
+  "Q14-k185": {
+   "position": 336,
+   "reason": "Gives a follower-based median and percentile spread for the 5K–10K tier, which shows how much the denominator changes the figure.",
+   "score": 2
+  },
+  "Q14-k186": {
+   "position": 378,
+   "reason": "Gives an activation ratio by account size that illustrates dilution, but it is presented as typical rather than as a measured result.",
+   "score": 1
+  },
+  "Q14-k187": {
+   "position": 286,
+   "reason": "Quartiles for a band, but the platform and band definition are unclear.",
+   "score": 1
+  },
+  "Q14-k188": {
+   "position": 78,
+   "reason": "An industry P90 figure for large organizations is niche and not a size breakdown.",
+   "score": 1
+  },
+  "Q14-k189": {
+   "position": 107,
+   "reason": "Dated LinkedIn median for under-1K accounts, with impressions and reactions, is a specific size-tier measurement.",
+   "score": 3
+  },
+  "Q14-k19": {
+   "position": 365,
+   "reason": "A year-over-year trend not segmented by account size, so it is minor.",
+   "score": 1
+  },
+  "Q14-k190": {
+   "position": 129,
+   "reason": "LinkedIn Macro-tier median and interquartile range is a specific size-tier benchmark.",
+   "score": 3
+  },
+  "Q14-k191": {
+   "position": 350,
+   "reason": "Gives a specific measured median engagement rate with impression and reaction counts for the 10K+ follower tier, directly answering by account size.",
+   "score": 3
+  },
+  "Q14-k192": {
+   "position": 18,
+   "reason": "A specific follower-based median with percentile spread for one size band, useful for calibrating targets.",
+   "score": 2
+  },
+  "Q14-k193": {
+   "position": 19,
+   "reason": "Absolute engagement counts for founders by size band, which complements rates but does not give rates.",
+   "score": 1
+  },
+  "Q14-k194": {
+   "position": 68,
+   "reason": "Quartile ranges for 10-100K LinkedIn accounts are specific, though no method or sample is given.",
+   "score": 2
+  },
+  "Q14-k195": {
+   "position": 112,
+   "reason": "Sector-by-company-size trend is a niche detail with limited figures.",
+   "score": 1
+  },
+  "Q14-k196": {
+   "position": 41,
+   "reason": "A median and interquartile range for the largest tier, a specific measured data point by size.",
+   "score": 2
+  },
+  "Q14-k197": {
+   "position": 252,
+   "reason": "A general qualitative statement that engagement declines with audience size, which corroborates the specific figures elsewhere.",
+   "score": 1
+  },
+  "Q14-k198": {
+   "position": 250,
+   "reason": "Gives specific follower-based median rates for large LinkedIn size bands, directly answering the question, though the methodology isn't detailed.",
+   "score": 2
+  },
+  "Q14-k199": {
+   "position": 124,
+   "reason": "Breakout rates by size tier are a novel size-segmented measurement relevant to setting expectations.",
+   "score": 2
+  },
+  "Q14-k20": {
+   "position": 360,
+   "reason": "A typical range for 50K+ accounts with no sample or source detail, so it only corroborates.",
+   "score": 1
+  },
+  "Q14-k200": {
+   "position": 296,
+   "reason": "Q4 thresholds by micro sub-band, but the platform and denominator are unclear.",
+   "score": 1
+  },
+  "Q14-k201": {
+   "position": 201,
+   "reason": "Vague industry comparison with no figures or size breakdown, so it adds little to the account-size question.",
+   "score": 0
+  },
+  "Q14-k202": {
+   "position": 142,
+   "reason": "Follower-based percentiles for under-1K accounts over 81K posts are a specific size-tier benchmark with a stated sample.",
+   "score": 3
+  },
+  "Q14-k204": {
+   "position": 155,
+   "reason": "This is a large-sample personal-profile baseline under both denominators, which is a useful reference, though it is not split by size.",
+   "score": 2
+  },
+  "Q14-k205": {
+   "position": 259,
+   "reason": "Breakout rates are a different metric from engagement rate, and the platform and context are unclear, so relevance is limited.",
+   "score": 1
+  },
+  "Q14-k206": {
+   "position": 92,
+   "reason": "Quartile ranges for macro influencers on a follower basis are specific.",
+   "score": 2
+  },
+  "Q14-k207": {
+   "position": 278,
+   "reason": "Describes the scope of a benchmark (size bands, company pages only, no ads) but gives no values.",
+   "score": 1
+  },
+  "Q14-k208": {
+   "position": 44,
+   "reason": "A size-specific finding about impressions, not engagement rate.",
+   "score": 1
+  },
+  "Q14-k21": {
+   "position": 320,
+   "reason": "This is a generic personal-profile range with no sample, method, or size tiers.",
+   "score": 0
+  },
+  "Q14-k210": {
+   "position": 76,
+   "reason": "A median for the 1K-5K bracket with supporting impression and reaction counts is concrete.",
+   "score": 2
+  },
+  "Q14-k211": {
+   "position": 330,
+   "reason": "This is a specific median for the 5K–10K tier with impression and reaction counts, but the source and sample are unclear.",
+   "score": 2
+  },
+  "Q14-k212": {
+   "position": 103,
+   "reason": "Large-sample LinkedIn study with a stated formula and percentiles for the 0-1K tier directly answers the question.",
+   "score": 3
+  },
+  "Q14-k213": {
+   "position": 276,
+   "reason": "A median for the 10k+ band with raw counts, which complements k2 for comparing size bands.",
+   "score": 2
+  },
+  "Q14-k214": {
+   "position": 22,
+   "reason": "Specific medians and percentiles by follower band from Taplio that directly answer the question.",
+   "score": 2
+  },
+  "Q14-k215": {
+   "position": 191,
+   "reason": "Gives poor, typical and exceptional thresholds for the smallest band, which are usable targets, though the methodology is unclear.",
+   "score": 1
+  },
+  "Q14-k216": {
+   "position": 370,
+   "reason": "Gives specific poor, typical and exceptional thresholds for one size tier, which is useful for setting targets.",
+   "score": 2
+  },
+  "Q14-k217": {
+   "position": 316,
+   "reason": "Describes sample sizes by tier but explicitly reports no rates by size.",
+   "score": 1
+  },
+  "Q14-k218": {
+   "position": 24,
+   "reason": "Change in the p90 over time is not tied to account size.",
+   "score": 1
+  },
+  "Q14-k219": {
+   "position": 77,
+   "reason": "A dated median for accounts under 1K with impressions and reactions is specific practitioner data.",
+   "score": 2
+  },
+  "Q14-k22": {
+   "position": 173,
+   "reason": "A single approximate size-band figure with no methodology given.",
+   "score": 1
+  },
+  "Q14-k222": {
+   "position": 174,
+   "reason": "Prevents misattributing Socialinsider's 5.20% overall rate to a particular size band, which is a useful caveat.",
+   "score": 1
+  },
+  "Q14-k223": {
+   "position": 160,
+   "reason": "Flags that a commonly cited report has no organic LinkedIn size data, which helps avoid choosing the wrong source.",
+   "score": 1
+  },
+  "Q14-k224": {
+   "position": 51,
+   "reason": "Large-sample medians by reach tier show engagement rate inversely related to reach, which is relevant context though not segmented by follower count.",
+   "score": 2
+  },
+  "Q14-k225": {
+   "position": 179,
+   "reason": "A worked example of how the choice of denominator changes the rate, which is illustrative rather than measured.",
+   "score": 1
+  },
+  "Q14-k226": {
+   "position": 275,
+   "reason": "A platform-level figure without size bands.",
+   "score": 1
+  },
+  "Q14-k228": {
+   "position": 222,
+   "reason": "Describes the methodology (organic only, follower brackets) but gives no rates.",
+   "score": 1
+  },
+  "Q14-k229": {
+   "position": 134,
+   "reason": "Inbound engagement counts by industry in EMEA, not related to size.",
+   "score": 0
+  },
+  "Q14-k23": {
+   "position": 163,
+   "reason": "A clearly defined impression-based formula shows rates are flat up to 20K followers before falling, a non-obvious result that could change how targets are set.",
+   "score": 3
+  },
+  "Q14-k230": {
+   "position": 60,
+   "reason": "It explains why benchmarks diverge (median per follower vs average per post), a key design detail for choosing a metric.",
+   "score": 2
+  },
+  "Q14-k231": {
+   "position": 294,
+   "reason": "A cross-platform explanation that is tangentially relevant to normalizing rates.",
+   "score": 1
+  },
+  "Q14-k232": {
+   "position": 314,
+   "reason": "This is a secondhand personal-versus-company split without size tiers, which corroborates the account-type difference only.",
+   "score": 1
+  },
+  "Q14-k233": {
+   "position": 158,
+   "reason": "This is a website engagement metric for nonprofits and is irrelevant to the question.",
+   "score": 0
+  },
+  "Q14-k234": {
+   "position": 113,
+   "reason": "Generic 'good engagement' range with no size breakdown.",
+   "score": 0
+  },
+  "Q14-k237": {
+   "position": 29,
+   "reason": "Industry inbound engagement counts in APAC are irrelevant to size-based rates.",
+   "score": 0
+  },
+  "Q14-k238": {
+   "position": 37,
+   "reason": "Contrasts per-follower and per-post industry ranges, showing that the definition drives a several-fold difference, useful for interpreting benchmarks.",
+   "score": 2
+  },
+  "Q14-k239": {
+   "position": 125,
+   "reason": "Notes a source lacks size breakdowns, which has little value.",
+   "score": 0
+  },
+  "Q14-k24": {
+   "position": 373,
+   "reason": "A general claim with an asserted mechanism but no data.",
+   "score": 1
+  },
+  "Q14-k240": {
+   "position": 130,
+   "reason": "Feed-share and organic page reach decline figures are material context for company-page expectations.",
+   "score": 2
+  },
+  "Q14-k241": {
+   "position": 372,
+   "reason": "Covers website analytics benchmarks, not social post engagement.",
+   "score": 0
+  },
+  "Q14-k242": {
+   "position": 227,
+   "reason": "An Instagram average that is not about professional networks.",
+   "score": 0
+  },
+  "Q14-k243": {
+   "position": 265,
+   "reason": "An industry average with no size breakdown or sample detail.",
+   "score": 1
+  },
+  "Q14-k246": {
+   "position": 244,
+   "reason": "Shows a fifteenfold disagreement across sources on methodology, an important caution for anyone adopting benchmarks.",
+   "score": 2
+  },
+  "Q14-k247": {
+   "position": 101,
+   "reason": "Methodology caveat recommending trailing-median self-benchmarking is a useful practice note but gives no size-specific data.",
+   "score": 1
+  },
+  "Q14-k248": {
+   "position": 65,
+   "reason": "The organic reach decline is context, not an engagement rate by account size.",
+   "score": 1
+  },
+  "Q14-k249": {
+   "position": 45,
+   "reason": "Website page-type engagement, which is irrelevant.",
+   "score": 0
+  },
+  "Q14-k25": {
+   "position": 171,
+   "reason": "A minor caveat about LinkedIn reporting impressions rather than unique reach.",
+   "score": 1
+  },
+  "Q14-k250": {
+   "position": 93,
+   "reason": "Instagram industry medians are off-platform.",
+   "score": 0
+  },
+  "Q14-k251": {
+   "position": 355,
+   "reason": "A sector average with no account-size breakdown, so it does not address the question.",
+   "score": 0
+  },
+  "Q14-k252": {
+   "position": 13,
+   "reason": "Notes that Hootsuite gives no breakdown by size; this is a negative finding with little value.",
+   "score": 1
+  },
+  "Q14-k253": {
+   "position": 47,
+   "reason": "Posting frequency across networks, not engagement by size.",
+   "score": 0
+  },
+  "Q14-k254": {
+   "position": 49,
+   "reason": "A generic remark on what counts as a healthy rate.",
+   "score": 1
+  },
+  "Q14-k255": {
+   "position": 306,
+   "reason": "This is a decline in aggregate metrics with no size breakdown or context.",
+   "score": 0
+  },
+  "Q14-k256": {
+   "position": 34,
+   "reason": "An industry figure, not a size breakdown.",
+   "score": 1
+  },
+  "Q14-k257": {
+   "position": 321,
+   "reason": "This is an industry average with a speculative explanation and no size tiers.",
+   "score": 1
+  },
+  "Q14-k259": {
+   "position": 167,
+   "reason": "Clarifies that the size breakdown is in reactions rather than rates, which is a minor but useful caveat.",
+   "score": 1
+  },
+  "Q14-k26": {
+   "position": 209,
+   "reason": "The advice to match follower tiers is useful, but the excerpt gives no actual rates.",
+   "score": 1
+  },
+  "Q14-k260": {
+   "position": 168,
+   "reason": "These are Facebook figures, so they are off-topic.",
+   "score": 0
+  },
+  "Q14-k261": {
+   "position": 359,
+   "reason": "A useful methodological caveat that follower-based rates are not comparable across account sizes, which matters when choosing a metric.",
+   "score": 2
+  },
+  "Q14-k264": {
+   "position": 297,
+   "reason": "Instagram brand-vs-all-account niche data, which is off-target.",
+   "score": 0
+  },
+  "Q14-k265": {
+   "position": 324,
+   "reason": "This is a methodology note that explicitly lacks a size breakdown.",
+   "score": 0
+  },
+  "Q14-k266": {
+   "position": 88,
+   "reason": "A metric definition that includes clicks for company pages only is a useful methodology detail.",
+   "score": 2
+  },
+  "Q14-k267": {
+   "position": 267,
+   "reason": "Covers impressions by format within size bands rather than engagement rate, so it is only tangential.",
+   "score": 1
+  },
+  "Q14-k268": {
+   "position": 4,
+   "reason": "This is a Facebook reach figure, not an engagement rate on a professional network by account size.",
+   "score": 0
+  },
+  "Q14-k269": {
+   "position": 245,
+   "reason": "A worked example about travel creators that is not on professional networks.",
+   "score": 0
+  },
+  "Q14-k270": {
+   "position": 213,
+   "reason": "A video view-count trend that is tangential to engagement rate by size.",
+   "score": 1
+  },
+  "Q14-k271": {
+   "position": 148,
+   "reason": "Posting-consistency claim unrelated to size benchmarks.",
+   "score": 1
+  },
+  "Q14-k272": {
+   "position": 43,
+   "reason": "A generic cross-platform range.",
+   "score": 1
+  },
+  "Q14-k273": {
+   "position": 247,
+   "reason": "Covers traffic share, not engagement, and the finding itself says so.",
+   "score": 0
+  },
+  "Q14-k274": {
+   "position": 91,
+   "reason": "A generic statement that rates fall with follower count, with no numbers.",
+   "score": 1
+  },
+  "Q14-k276": {
+   "position": 28,
+   "reason": "Posting volume for the media industry is unrelated to engagement by account size.",
+   "score": 0
+  },
+  "Q14-k277": {
+   "position": 42,
+   "reason": "A product metric definition with no benchmark value.",
+   "score": 0
+  },
+  "Q14-k278": {
+   "position": 236,
+   "reason": "A minor quarter-on-quarter format change.",
+   "score": 0
+  },
+  "Q14-k279": {
+   "position": 237,
+   "reason": "Posting volume trivia that is irrelevant here.",
+   "score": 0
+  },
+  "Q14-k28": {
+   "position": 216,
+   "reason": "An unattributed overall company-page average with no size breakdown.",
+   "score": 1
+  },
+  "Q14-k280": {
+   "position": 285,
+   "reason": "A generic healthy-range statement.",
+   "score": 0
+  },
+  "Q14-k282": {
+   "position": 309,
+   "reason": "Posting volume in one industry is trivia unrelated to engagement rates by account size.",
+   "score": 0
+  },
+  "Q14-k283": {
+   "position": 264,
+   "reason": "Instagram niche averages that are not broken down by size or tied to professional networks.",
+   "score": 0
+  },
+  "Q14-k284": {
+   "position": 268,
+   "reason": "A generic cross-platform range with no size breakdown.",
+   "score": 0
+  },
+  "Q14-k286": {
+   "position": 175,
+   "reason": "These are Instagram niche rates and are off-topic.",
+   "score": 0
+  },
+  "Q14-k287": {
+   "position": 234,
+   "reason": "Format-level changes with no size dimension.",
+   "score": 1
+  },
+  "Q14-k288": {
+   "position": 0,
+   "reason": "HubSpot report filtering options are product documentation with no engagement-rate data by account size.",
+   "score": 0
+  },
+  "Q14-k289": {
+   "position": 75,
+   "reason": "It covers website engagement, not social posts, so it is irrelevant.",
+   "score": 0
+  },
+  "Q14-k29": {
+   "position": 198,
+   "reason": "Describes a sample with no results.",
+   "score": 0
+  },
+  "Q14-k290": {
+   "position": 109,
+   "reason": "Revenue trivia that is irrelevant to engagement benchmarks.",
+   "score": 0
+  },
+  "Q14-k291": {
+   "position": 287,
+   "reason": "Notes a coverage gap in major reports, a minor but useful sourcing note.",
+   "score": 1
+  },
+  "Q14-k292": {
+   "position": 55,
+   "reason": "It shows conflicting figures and opaque methodology across publishers, which matters for metric choice but gives little size-specific data.",
+   "score": 2
+  },
+  "Q14-k294": {
+   "position": 269,
+   "reason": "Instagram Reels data, which is off-target for professional networks by size.",
+   "score": 0
+  },
+  "Q14-k296": {
+   "position": 83,
+   "reason": "Instagram format trivia is irrelevant here.",
+   "score": 0
+  },
+  "Q14-k298": {
+   "position": 169,
+   "reason": "This is a generic methodological point with no data behind it.",
+   "score": 1
+  },
+  "Q14-k299": {
+   "position": 277,
+   "reason": "Saves by format are not an engagement-rate measure by size.",
+   "score": 1
+  },
+  "Q14-k3": {
+   "position": 17,
+   "reason": "A large measured sample showing very low follower-based rates for martech vendors, a strong reality check, though it is not split by size.",
+   "score": 2
+  },
+  "Q14-k30": {
+   "position": 270,
+   "reason": "Gives a large-sample median range with tiers, but no breakdown by account size.",
+   "score": 1
+  },
+  "Q14-k301": {
+   "position": 40,
+   "reason": "Instagram benchmarks, not a professional network.",
+   "score": 0
+  },
+  "Q14-k302": {
+   "position": 226,
+   "reason": "Instagram Reels comment counts, which are off-platform for this question.",
+   "score": 0
+  },
+  "Q14-k303": {
+   "position": 374,
+   "reason": "Only defines a different metric (virality rate), so it is trivia here.",
+   "score": 0
+  },
+  "Q14-k304": {
+   "position": 327,
+   "reason": "This is a practice effect on engagement that is unrelated to account size.",
+   "score": 1
+  },
+  "Q14-k305": {
+   "position": 219,
+   "reason": "Covers Instagram growth, not engagement on professional networks.",
+   "score": 0
+  },
+  "Q14-k306": {
+   "position": 310,
+   "reason": "Flags a vendor conflict of interest across benchmark publishers, a useful caveat but not a measurement.",
+   "score": 1
+  },
+  "Q14-k307": {
+   "position": 9,
+   "reason": "Defining one study's metric as follower-based is minor methodological context.",
+   "score": 1
+  },
+  "Q14-k308": {
+   "position": 64,
+   "reason": "A single platform mean without a size breakdown or formula is minor.",
+   "score": 1
+  },
+  "Q14-k309": {
+   "position": 159,
+   "reason": "Gives a specific percentile distribution for the 100K+ bracket with a stated sample size, which is useful for setting size-specific targets.",
+   "score": 2
+  },
+  "Q14-k31": {
+   "position": 199,
+   "reason": "Wide size ranges with no stated methodology.",
+   "score": 1
+  },
+  "Q14-k310": {
+   "position": 180,
+   "reason": "Gives a specific comments-per-impressions decline by size band, which is a useful alternative metric.",
+   "score": 2
+  },
+  "Q14-k311": {
+   "position": 208,
+   "reason": "A large-sample company-page median with a clear decline by reach band, which matters for choosing which denominator to benchmark against.",
+   "score": 3
+  },
+  "Q14-k314": {
+   "position": 241,
+   "reason": "Shows a divergence in engagement change between tiny and big pages, a useful size-related trend.",
+   "score": 2
+  },
+  "Q14-k315": {
+   "position": 164,
+   "reason": "Pairs rising impressions with a falling follower-based rate across size bands, showing that the denominator drives the apparent decline.",
+   "score": 3
+  },
+  "Q14-k316": {
+   "position": 322,
+   "reason": "Shows views rising with follower tier, which gives useful denominator context, but it is not an engagement rate.",
+   "score": 1
+  },
+  "Q14-k317": {
+   "position": 3,
+   "reason": "Measured medians show personal profiles beating company pages at the same follower band, which could change whether a team posts from people or from pages.",
+   "score": 3
+  },
+  "Q14-k319": {
+   "position": 283,
+   "reason": "A large personal-post sample with impression-based typical and p75 values from the smallest to the largest band, directly usable for target setting.",
+   "score": 3
+  },
+  "Q14-k32": {
+   "position": 194,
+   "reason": "Notes which formula is used, which is minor methodological context.",
+   "score": 1
+  },
+  "Q14-k320": {
+   "position": 187,
+   "reason": "Gives specific follower-based medians for two size bands, which corroborates the decline.",
+   "score": 2
+  },
+  "Q14-k321": {
+   "position": 260,
+   "reason": "A very large longitudinal sample showing large accounts' follower-based rate tripling down while small accounts held steady, a key trend by size.",
+   "score": 3
+  },
+  "Q14-k322": {
+   "position": 334,
+   "reason": "Gives a follower-based, 60-day-window definition of the metric, which is a relevant methodology detail for comparing benchmarks.",
+   "score": 1
+  },
+  "Q14-k323": {
+   "position": 212,
+   "reason": "Gives median ceilings by follower band that show a steep follower-based decline, in sharp contrast to impression-based figures.",
+   "score": 2
+  },
+  "Q14-k324": {
+   "position": 318,
+   "reason": "Gives threshold values by follower band showing a large gap between small and large accounts, but these are vendor grading cutoffs rather than measured medians.",
+   "score": 2
+  },
+  "Q14-k326": {
+   "position": 221,
+   "reason": "Extreme-tail percentile figures that are of minor use.",
+   "score": 1
+  },
+  "Q14-k329": {
+   "position": 36,
+   "reason": "Cohort medians showing a steep decline with size, which diverge sharply from other benchmarks and directly inform size-adjusted targets.",
+   "score": 3
+  },
+  "Q14-k330": {
+   "position": 256,
+   "reason": "An important sample-bias caveat that shapes how the innernote size-band figures should be weighted.",
+   "score": 2
+  },
+  "Q14-k331": {
+   "position": 15,
+   "reason": "A sample-size caveat on one Traxy band is minor.",
+   "score": 1
+  },
+  "Q14-k333": {
+   "position": 69,
+   "reason": "Percentiles with sample size for creators under 1K are directly relevant.",
+   "score": 3
+  },
+  "Q14-k334": {
+   "position": 266,
+   "reason": "The ~15% flat-across-size claim contradicts other sources and probably reflects click-inclusive or paid counting, so it matters mainly as an outlier.",
+   "score": 2
+  },
+  "Q14-k335": {
+   "position": 50,
+   "reason": "Specific percentile engagement rates for the smallest LinkedIn follower bracket from a named benchmark directly answer the size question.",
+   "score": 3
+  },
+  "Q14-k336": {
+   "position": 54,
+   "reason": "Creator percentiles with sample size for 10K-100K, an order of magnitude below other benchmarks, show how much methodology changes results.",
+   "score": 3
+  },
+  "Q14-k337": {
+   "position": 100,
+   "reason": "Describes Metricool's tier structure, which helps interpret its size benchmarks but contains no rates itself.",
+   "score": 1
+  },
+  "Q14-k338": {
+   "position": 357,
+   "reason": "Gives a measured median and percentiles for 100K+ creators with the sample size, showing very low rates at large scale.",
+   "score": 3
+  },
+  "Q14-k339": {
+   "position": 20,
+   "reason": "A text-post average that ignores account size.",
+   "score": 1
+  },
+  "Q14-k34": {
+   "position": 165,
+   "reason": "This is a generic algorithm claim with no size-based engagement data.",
+   "score": 0
+  },
+  "Q14-k340": {
+   "position": 358,
+   "reason": "Compares company pages with personal profiles on impressions and interactions, but not by account size.",
+   "score": 1
+  },
+  "Q14-k341": {
+   "position": 53,
+   "reason": "Percentile rates with sample size for the 10K-25K bracket are a specific, well-contextualized measurement.",
+   "score": 3
+  },
+  "Q14-k344": {
+   "position": 188,
+   "reason": "Directly compares company pages with personal profiles in the same size band.",
+   "score": 2
+  },
+  "Q14-k345": {
+   "position": 353,
+   "reason": "Gives a size-bracket median with sample size and percentile distribution, a strong measured benchmark.",
+   "score": 3
+  },
+  "Q14-k346": {
+   "position": 341,
+   "reason": "Shows a consistent month-by-month inverse size pattern for B2B pages, but it is sized by employees and gives no numbers.",
+   "score": 2
+  },
+  "Q14-k347": {
+   "position": 248,
+   "reason": "Gives a follower-based LinkedIn distribution with percentiles, useful context but not tiered by size.",
+   "score": 2
+  },
+  "Q14-k348": {
+   "position": 7,
+   "reason": "A company-size breakdown with a very small sample (n=4 cells) is of limited weight.",
+   "score": 1
+  },
+  "Q14-k349": {
+   "position": 72,
+   "reason": "A cross-network comparison of company pages with a top-decile figure lacks size segmentation.",
+   "score": 1
+  },
+  "Q14-k35": {
+   "position": 25,
+   "reason": "A negative finding that one source has no LinkedIn size breakdown.",
+   "score": 0
+  },
+  "Q14-k350": {
+   "position": 298,
+   "reason": "Uses employee-count bands with a tiny n=4, so its value is weak.",
+   "score": 1
+  },
+  "Q14-k351": {
+   "position": 71,
+   "reason": "A generic definition of engagement rate by followers adds little new.",
+   "score": 1
+  },
+  "Q14-k352": {
+   "position": 230,
+   "reason": "Gives a company-size gradient of engagement on company pages, an adjacent size dimension with specific figures.",
+   "score": 2
+  },
+  "Q14-k353": {
+   "position": 140,
+   "reason": "Sample and period metadata without rates.",
+   "score": 1
+  },
+  "Q14-k355": {
+   "position": 185,
+   "reason": "This figure comes from a single cell (n=1) and is weak evidence.",
+   "score": 1
+  },
+  "Q14-k356": {
+   "position": 288,
+   "reason": "Notes that a benchmark lacks a size breakdown, a minor scope note.",
+   "score": 1
+  },
+  "Q14-k36": {
+   "position": 253,
+   "reason": "A generic industry-level claim with no numbers and no account-size breakdown.",
+   "score": 0
+  },
+  "Q14-k361": {
+   "position": 86,
+   "reason": "An unsourced high range for 1K-5K accounts conflicts with measured medians.",
+   "score": 1
+  },
+  "Q14-k362": {
+   "position": 97,
+   "reason": "A vague study claim about algorithm fairness with no numbers.",
+   "score": 1
+  },
+  "Q14-k363": {
+   "position": 195,
+   "reason": "A vague range with no methodology given.",
+   "score": 1
+  },
+  "Q14-k364": {
+   "position": 368,
+   "reason": "Measures follower growth rather than engagement rate, so it does not answer the question.",
+   "score": 0
+  },
+  "Q14-k365": {
+   "position": 249,
+   "reason": "A format-level average with no size dimension.",
+   "score": 1
+  },
+  "Q14-k366": {
+   "position": 239,
+   "reason": "An unattributed range for one band.",
+   "score": 1
+  },
+  "Q14-k367": {
+   "position": 340,
+   "reason": "This is follower growth by tier, not engagement rate.",
+   "score": 1
+  },
+  "Q14-k368": {
+   "position": 66,
+   "reason": "An unsourced range for large accounts, which conflicts with other data, is minor.",
+   "score": 1
+  },
+  "Q14-k369": {
+   "position": 16,
+   "reason": "A small-account range with no stated source, method or denominator.",
+   "score": 1
+  },
+  "Q14-k37": {
+   "position": 121,
+   "reason": "Facebook evidence that smaller pages engage better is corroborating but off-platform.",
+   "score": 1
+  },
+  "Q14-k371": {
+   "position": 2,
+   "reason": "Separates personal profiles from company pages with ranges by follower count, but the averages are aggregated and the method is unclear.",
+   "score": 2
+  },
+  "Q14-k372": {
+   "position": 152,
+   "reason": "This is an important sample caveat: the contentin.io rates describe personal profiles, not company pages, which matters for how they are applied.",
+   "score": 2
+  },
+  "Q14-k375": {
+   "position": 305,
+   "reason": "This is a qualitative inverse-relationship statement with no numbers.",
+   "score": 1
+  },
+  "Q14-k376": {
+   "position": 205,
+   "reason": "Gives specific organic engagement ranges for small (1K–5K) versus large (50K+) LinkedIn pages, showing a clear size gradient.",
+   "score": 2
+  },
+  "Q14-k377": {
+   "position": 126,
+   "reason": "Shows reach as a share of followers falling sharply with size (45% to 3%), which explains why follower-based rates decline.",
+   "score": 3
+  },
+  "Q14-k379": {
+   "position": 184,
+   "reason": "Offers a causal explanation and a normal range for 50K+ accounts, which corroborates the decline.",
+   "score": 1
+  },
+  "Q14-k38": {
+   "position": 335,
+   "reason": "This is a generic good-range claim with no data on account size.",
+   "score": 0
+  },
+  "Q14-k380": {
+   "position": 343,
+   "reason": "Gives specific rates for small and large accounts from one source, directly answering the question.",
+   "score": 2
+  },
+  "Q14-k381": {
+   "position": 291,
+   "reason": "Contrasts the median with the outlier-skewed mean, an important statistical caveat for picking a benchmark.",
+   "score": 2
+  },
+  "Q14-k382": {
+   "position": 189,
+   "reason": "Gives a specific median for 50K+ accounts relative to small accounts, which corroborates the decline.",
+   "score": 1
+  },
+  "Q14-k383": {
+   "position": 89,
+   "reason": "An Instagram influencer median is off-platform.",
+   "score": 0
+  },
+  "Q14-k384": {
+   "position": 331,
+   "reason": "This is an X figure for large networks that is secondhand and off the professional-network focus.",
+   "score": 0
+  },
+  "Q14-k386": {
+   "position": 176,
+   "reason": "This is an Instagram figure and is off-topic.",
+   "score": 0
+  },
+  "Q14-k387": {
+   "position": 118,
+   "reason": "Instagram mid-tier median, not a professional network.",
+   "score": 1
+  },
+  "Q14-k388": {
+   "position": 116,
+   "reason": "Vague statement about X reach with no concrete size-tier numbers.",
+   "score": 0
+  },
+  "Q14-k39": {
+   "position": 62,
+   "reason": "Ranges by size tier are useful but come without source methodology or sample.",
+   "score": 1
+  },
+  "Q14-k390": {
+   "position": 258,
+   "reason": "An Instagram example rather than a professional network, so it is off-target.",
+   "score": 0
+  },
+  "Q14-k391": {
+   "position": 157,
+   "reason": "These are Instagram figures, so they fall outside the scope of professional networks.",
+   "score": 0
+  },
+  "Q14-k392": {
+   "position": 14,
+   "reason": "Recommending a target relative to the account's own median is a practical practice that could shape how agents set goals.",
+   "score": 2
+  },
+  "Q14-k393": {
+   "position": 367,
+   "reason": "Generic advice to treat benchmarks as guidelines.",
+   "score": 0
+  },
+  "Q14-k396": {
+   "position": 58,
+   "reason": "It quantifies how including clicks inflates the median, a specific methodology detail that affects metric definitions.",
+   "score": 2
+  },
+  "Q14-k397": {
+   "position": 363,
+   "reason": "Reports Instagram mega-account ranges, which are off-topic for professional networks.",
+   "score": 0
+  },
+  "Q14-k398": {
+   "position": 115,
+   "reason": "A metric definition that helps compare reach benchmarks, but it is minor.",
+   "score": 1
+  },
+  "Q14-k4": {
+   "position": 323,
+   "reason": "This is a qualitative illustration with no numeric rates by size.",
+   "score": 0
+  },
+  "Q14-k40": {
+   "position": 10,
+   "reason": "A generic caveat that the benchmarks are aggregated estimates.",
+   "score": 1
+  },
+  "Q14-k400": {
+   "position": 61,
+   "reason": "TikTok size-bracket data is off-platform for professional networks, though it corroborates the size trend.",
+   "score": 1
+  },
+  "Q14-k401": {
+   "position": 235,
+   "reason": "Notes a blended source and calls size the biggest factor, but gives no figures.",
+   "score": 1
+  },
+  "Q14-k402": {
+   "position": 23,
+   "reason": "A generic caveat that account size matters more than industry.",
+   "score": 1
+  },
+  "Q14-k404": {
+   "position": 128,
+   "reason": "Qualitative explanation that corroborates the profile-versus-page gap.",
+   "score": 1
+  },
+  "Q14-k405": {
+   "position": 228,
+   "reason": "Instagram data with small samples, which is off-topic.",
+   "score": 0
+  },
+  "Q14-k406": {
+   "position": 203,
+   "reason": "A useful caveat that methodology differences (follower- vs reach-based, sampling) make benchmarks imprecise, though it is a general point.",
+   "score": 1
+  },
+  "Q14-k407": {
+   "position": 102,
+   "reason": "Explains how sample composition skews medians, but it concerns Instagram rather than professional networks.",
+   "score": 1
+  },
+  "Q14-k409": {
+   "position": 346,
+   "reason": "This is an overall year-over-year trend with no size dimension.",
+   "score": 1
+  },
+  "Q14-k41": {
+   "position": 274,
+   "reason": "A large, well-described impression-based average for company pages, a key reference point, though it isn't split by size.",
+   "score": 2
+  },
+  "Q14-k410": {
+   "position": 223,
+   "reason": "A worked example showing how denominator choice changes the rate twentyfold, which is critical for metric design.",
+   "score": 2
+  },
+  "Q14-k411": {
+   "position": 362,
+   "reason": "Reports Threads data, which is not a professional network, so it is off-topic.",
+   "score": 0
+  },
+  "Q14-k412": {
+   "position": 312,
+   "reason": "This is a format-level carousel rate with no account-size dimension, so it is only tangential.",
+   "score": 1
+  },
+  "Q14-k413": {
+   "position": 348,
+   "reason": "This is an Instagram fitness niche claim that is off-target.",
+   "score": 0
+  },
+  "Q14-k414": {
+   "position": 279,
+   "reason": "A sensible caution against comparing across sizes, but it is generic.",
+   "score": 1
+  },
+  "Q14-k415": {
+   "position": 104,
+   "reason": "Generic 2-5% B2B range with no size breakdown or methodology.",
+   "score": 0
+  },
+  "Q14-k416": {
+   "position": 111,
+   "reason": "Size-tier percentiles for Threads, which is not a professional network, so only marginally relevant.",
+   "score": 1
+  },
+  "Q14-k417": {
+   "position": 295,
+   "reason": "Instagram size bands rather than a professional network.",
+   "score": 0
+  },
+  "Q14-k418": {
+   "position": 114,
+   "reason": "Generic, Instagram-oriented industry ranges.",
+   "score": 0
+  },
+  "Q14-k42": {
+   "position": 317,
+   "reason": "This is generic content advice with no data on engagement by account size.",
+   "score": 0
+  },
+  "Q14-k420": {
+   "position": 233,
+   "reason": "Threads data for one band, which is marginally relevant.",
+   "score": 1
+  },
+  "Q14-k421": {
+   "position": 27,
+   "reason": "Explains why follower-based rates for large accounts fall well below 1%, useful context for choosing a denominator.",
+   "score": 2
+  },
+  "Q14-k422": {
+   "position": 349,
+   "reason": "This is a generic posting-frequency recommendation.",
+   "score": 0
+  },
+  "Q14-k423": {
+   "position": 123,
+   "reason": "Qualitative claim that personal profiles out-engage company pages, without data.",
+   "score": 1
+  },
+  "Q14-k424": {
+   "position": 80,
+   "reason": "Threads data for mega accounts is a different network and only marginally relevant.",
+   "score": 1
+  },
+  "Q14-k426": {
+   "position": 81,
+   "reason": "Threads methodology is off-target for professional networks.",
+   "score": 0
+  },
+  "Q14-k427": {
+   "position": 38,
+   "reason": "Engagement by format with no size dimension.",
+   "score": 1
+  },
+  "Q14-k428": {
+   "position": 132,
+   "reason": "Cross-platform overall decline without platform or size context.",
+   "score": 0
+  },
+  "Q14-k429": {
+   "position": 215,
+   "reason": "A practical methodological insight: follower-based rates are the only cross-account comparable metric, which shapes how to design a benchmarking pipeline.",
+   "score": 2
+  },
+  "Q14-k43": {
+   "position": 151,
+   "reason": "Reports impressions by content type, not engagement rate by account size, so it is only tangential.",
+   "score": 0
+  },
+  "Q14-k430": {
+   "position": 307,
+   "reason": "This is a Threads nano-tier figure, which is off the professional-network focus.",
+   "score": 0
+  },
+  "Q14-k431": {
+   "position": 96,
+   "reason": "A single practitioner guideline for accounts under 1K is minor corroboration.",
+   "score": 1
+  },
+  "Q14-k432": {
+   "position": 289,
+   "reason": "A single practitioner's 'good' range for one band that corroborates others.",
+   "score": 1
+  },
+  "Q14-k433": {
+   "position": 119,
+   "reason": "Important caveat that common 'good/excellent' bands are planning targets rather than measured percentiles, which guards against misusing them.",
+   "score": 2
+  },
+  "Q14-k434": {
+   "position": 26,
+   "reason": "A recommended target for small brands with no data behind it.",
+   "score": 1
+  },
+  "Q14-k435": {
+   "position": 366,
+   "reason": "A generic qualitative claim that smaller pages engage better, with no data.",
+   "score": 1
+  },
+  "Q14-k436": {
+   "position": 347,
+   "reason": "This is a single-author threshold for one tier with no sample described.",
+   "score": 1
+  },
+  "Q14-k437": {
+   "position": 21,
+   "reason": "Notes that Favikon's formula and window are unstated, which helps discount that source.",
+   "score": 1
+  },
+  "Q14-k438": {
+   "position": 110,
+   "reason": "A target band for 5K-50K brands is size-specific but is a recommendation without measurement details.",
+   "score": 1
+  },
+  "Q14-k439": {
+   "position": 356,
+   "reason": "An overall company-page average with no size segmentation or sample context, so it is minor.",
+   "score": 1
+  },
+  "Q14-k44": {
+   "position": 67,
+   "reason": "Follower loss rates are not engagement rate benchmarks.",
+   "score": 0
+  },
+  "Q14-k440": {
+   "position": 257,
+   "reason": "An unsupported causal explanation for the size decline that adds little.",
+   "score": 1
+  },
+  "Q14-k441": {
+   "position": 46,
+   "reason": "A 'good' range for large accounts given as opinion, without data.",
+   "score": 1
+  },
+  "Q14-k442": {
+   "position": 379,
+   "reason": "Compares reaction counts rather than rates, so it is minor.",
+   "score": 1
+  },
+  "Q14-k443": {
+   "position": 354,
+   "reason": "A target recommendation for 50K+ brands without a stated sample, so it mostly corroborates.",
+   "score": 1
+  },
+  "Q14-k444": {
+   "position": 95,
+   "reason": "A generic good range with no size detail.",
+   "score": 1
+  },
+  "Q14-k445": {
+   "position": 161,
+   "reason": "This is a vague content-type range with no size dimension or methodology.",
+   "score": 0
+  },
+  "Q14-k446": {
+   "position": 74,
+   "reason": "Generic good/average thresholds are not segmented by account size.",
+   "score": 1
+  },
+  "Q14-k447": {
+   "position": 182,
+   "reason": "These are generic ranges with no stated source methodology.",
+   "score": 1
+  },
+  "Q14-k448": {
+   "position": 162,
+   "reason": "Describes a sample with no actual results attached.",
+   "score": 1
+  },
+  "Q14-k449": {
+   "position": 143,
+   "reason": "Sample composition only, with no results.",
+   "score": 1
+  },
+  "Q14-k45": {
+   "position": 166,
+   "reason": "Offers an interpretive principle with illustrative numbers rather than measured benchmarks.",
+   "score": 1
+  },
+  "Q14-k450": {
+   "position": 84,
+   "reason": "A generic claim of a 1.5-2x outperformance comes without method.",
+   "score": 1
+  },
+  "Q14-k451": {
+   "position": 146,
+   "reason": "Follower growth, not engagement.",
+   "score": 0
+  },
+  "Q14-k452": {
+   "position": 192,
+   "reason": "Specific impressions-per-follower figures by page size explain why follower-based rates fall as pages grow.",
+   "score": 2
+  },
+  "Q14-k453": {
+   "position": 377,
+   "reason": "An illustrative arithmetic example, not a benchmark.",
+   "score": 0
+  },
+  "Q14-k454": {
+   "position": 56,
+   "reason": "Platform-wide percentile ranges lack segmentation by account size and attribution of method.",
+   "score": 1
+  },
+  "Q14-k455": {
+   "position": 375,
+   "reason": "Reports impressions by format for small pages, not engagement rates.",
+   "score": 1
+  },
+  "Q14-k456": {
+   "position": 99,
+   "reason": "Follower growth rates are not engagement rate benchmarks.",
+   "score": 0
+  },
+  "Q14-k457": {
+   "position": 381,
+   "reason": "Reports click-through rate rather than engagement rate for small pages, so it is tangential.",
+   "score": 1
+  },
+  "Q14-k459": {
+   "position": 211,
+   "reason": "Repeats the 4–8% figure with an inconsistent band and no source or sample.",
+   "score": 1
+  },
+  "Q14-k46": {
+   "position": 333,
+   "reason": "Gives a nano-tier median with an interquartile range from a named 2026 benchmark, a specific size-tier result.",
+   "score": 2
+  },
+  "Q14-k460": {
+   "position": 153,
+   "reason": "Gives size-banded LinkedIn rates, but with no sample, period or formula stated, so it only corroborates the pattern.",
+   "score": 1
+  },
+  "Q14-k47": {
+   "position": 332,
+   "reason": "Comes from a large-sample, impression-based median split by account type, which is useful context though it has no size tiers.",
+   "score": 2
+  },
+  "Q14-k48": {
+   "position": 154,
+   "reason": "States a consistent cross-network pattern of decline with size, but gives no figures, so it is corroborating only.",
+   "score": 1
+  },
+  "Q14-k5": {
+   "position": 217,
+   "reason": "A recent large-sample benchmark with an explicit formula and size-tiered medians.",
+   "score": 3
+  },
+  "Q14-k50": {
+   "position": 31,
+   "reason": "Defines the denominator and tier boundaries for a reach-based benchmark, useful context for comparing figures.",
+   "score": 2
+  },
+  "Q14-k51": {
+   "position": 120,
+   "reason": "An impressions figure by format, not engagement by size.",
+   "score": 0
+  },
+  "Q14-k52": {
+   "position": 196,
+   "reason": "A generic note on why follower-based rates remain the default.",
+   "score": 1
+  },
+  "Q14-k54": {
+   "position": 293,
+   "reason": "Points out that the denominator (followers vs. impressions) must be checked, which explains the wide variance across benchmarks.",
+   "score": 2
+  },
+  "Q14-k55": {
+   "position": 181,
+   "reason": "Gives the sample size, period and overall median and mean for the AuthoredUp dataset, which provides context for its size findings.",
+   "score": 2
+  },
+  "Q14-k56": {
+   "position": 135,
+   "reason": "Reach-based LinkedIn median for Nano accounts is size-specific, though sample details are missing.",
+   "score": 2
+  },
+  "Q14-k57": {
+   "position": 202,
+   "reason": "Generic claim about LinkedIn's audience with no measured data.",
+   "score": 0
+  },
+  "Q14-k58": {
+   "position": 33,
+   "reason": "Engagement by format with no breakdown by size.",
+   "score": 1
+  },
+  "Q14-k59": {
+   "position": 329,
+   "reason": "Gives cross-platform follower-based rates without LinkedIn or size tiers, so it is off-target.",
+   "score": 0
+  },
+  "Q14-k6": {
+   "position": 369,
+   "reason": "Gives follower-based medians across size tiers with the sample size, showing a steep decline with scale.",
+   "score": 3
+  },
+  "Q14-k60": {
+   "position": 290,
+   "reason": "Fine-grained impression-based medians across five size bands, showing a mild mid-band peak and a decline at 10k+.",
+   "score": 3
+  },
+  "Q14-k61": {
+   "position": 147,
+   "reason": "Large-sample company-page average with a stated formula, but from 2024 and not split by size.",
+   "score": 2
+  },
+  "Q14-k62": {
+   "position": 183,
+   "reason": "Gives a specific creator-tier median, but the tier definition and formula are unclear.",
+   "score": 1
+  },
+  "Q14-k63": {
+   "position": 263,
+   "reason": "Gives a median and quartiles for a micro band, which is useful percentile data, but the source and denominator are unstated.",
+   "score": 2
+  },
+  "Q14-k64": {
+   "position": 302,
+   "reason": "This is an unsourced claim of 5–8% for small accounts with a speculative cause.",
+   "score": 1
+  },
+  "Q14-k66": {
+   "position": 197,
+   "reason": "This duplicates the Socialinsider 5.20% organic baseline already given in k29.",
+   "score": 1
+  },
+  "Q14-k67": {
+   "position": 70,
+   "reason": "It gives only the nano top-quartile threshold, corroborating that small accounts are highest.",
+   "score": 1
+  },
+  "Q14-k68": {
+   "position": 255,
+   "reason": "A large-sample measurement contrasting company pages with personal profiles, but it isn't broken down by follower size.",
+   "score": 2
+  },
+  "Q14-k7": {
+   "position": 313,
+   "reason": "Rival IQ gives specific follower-based company-page rates at the small and large tiers, directly quantifying the size effect.",
+   "score": 3
+  },
+  "Q14-k70": {
+   "position": 214,
+   "reason": "Gives a percentile distribution for one mid-tier band, a specific but partial data point.",
+   "score": 2
+  },
+  "Q14-k71": {
+   "position": 127,
+   "reason": "Size-specific claim with a causal assertion but no stated sample or methodology.",
+   "score": 1
+  },
+  "Q14-k73": {
+   "position": 361,
+   "reason": "Gives size-tiered medians and means from a named source, directly answering the question.",
+   "score": 3
+  },
+  "Q14-k74": {
+   "position": 344,
+   "reason": "Shows that cross-platform figures in the same study use different denominators, an important comparability caveat.",
+   "score": 2
+  },
+  "Q14-k75": {
+   "position": 304,
+   "reason": "Shows that reach and rate move in opposite directions across account types, useful framing but not size tiers.",
+   "score": 1
+  },
+  "Q14-k76": {
+   "position": 339,
+   "reason": "Describes Favikon's quartile band structure without giving any rates.",
+   "score": 0
+  },
+  "Q14-k77": {
+   "position": 73,
+   "reason": "Percentiles for macro accounts (100K-500K) are specific and fill a size bracket.",
+   "score": 2
+  },
+  "Q14-k78": {
+   "position": 272,
+   "reason": "A platform-level comparison without a size breakdown or a stated method.",
+   "score": 1
+  },
+  "Q14-k8": {
+   "position": 32,
+   "reason": "A measured reconciliation between impression-based and follower-based rates that lets readers convert between benchmarks.",
+   "score": 3
+  },
+  "Q14-k80": {
+   "position": 240,
+   "reason": "Format-level averages with no account-size breakdown.",
+   "score": 1
+  },
+  "Q14-k81": {
+   "position": 246,
+   "reason": "A complete size-tiered set of impression-based medians for personal profiles from a named large analysis, directly answering the question.",
+   "score": 3
+  },
+  "Q14-k82": {
+   "position": 284,
+   "reason": "A format-level average rather than a size breakdown.",
+   "score": 1
+  },
+  "Q14-k83": {
+   "position": 6,
+   "reason": "Shows that engagement rate falls as follower count grows and gives a concrete tier-adjustment example, which matters for normalizing targets.",
+   "score": 2
+  },
+  "Q14-k85": {
+   "position": 303,
+   "reason": "This is a format-level rate with no account-size dimension.",
+   "score": 0
+  },
+  "Q14-k86": {
+   "position": 238,
+   "reason": "Gives impression-based medians by follower band for personal profiles, but k47 covers it more completely.",
+   "score": 1
+  },
+  "Q14-k87": {
+   "position": 8,
+   "reason": "A worked example showing that the denominator changes the rate threefold is critical for comparing benchmarks and for designing metric pipelines.",
+   "score": 3
+  },
+  "Q14-k88": {
+   "position": 282,
+   "reason": "A full tier table by follower count, though attributing it to 'LinkedIn' is dubious and the rates are thresholds rather than measured medians.",
+   "score": 2
+  },
+  "Q14-k89": {
+   "position": 5,
+   "reason": "Engagement rates by format are not broken down by account size.",
+   "score": 1
+  },
+  "Q14-k9": {
+   "position": 200,
+   "reason": "Gives a specific size-tiered LinkedIn rate band (4–8% for 1K–5K followers) attributed to named sources, but it overlaps heavily with k6 and lacks sample details.",
+   "score": 2
+  },
+  "Q14-k90": {
+   "position": 82,
+   "reason": "It shows medians flat across bands up to 10K while absolute engagements rise, a useful finding that challenges the size-decline assumption.",
+   "score": 3
+  },
+  "Q14-k91": {
+   "position": 149,
+   "reason": "Recent format breakdown of page engagement, useful but not by size.",
+   "score": 2
+  },
+  "Q14-k92": {
+   "position": 342,
+   "reason": "Gives large-sample company-page rates under both follower and impression denominators, which shows a roughly tenfold denominator effect that is critical for comparing benchmarks.",
+   "score": 2
+  },
+  "Q14-k93": {
+   "position": 218,
+   "reason": "A large-sample overall median with no size breakdown.",
+   "score": 1
+  },
+  "Q14-k94": {
+   "position": 117,
+   "reason": "Generic LinkedIn average bands with no sample or size breakdown.",
+   "score": 1
+  },
+  "Q14-k96": {
+   "position": 156,
+   "reason": "This is a format trend over time, not a size breakdown.",
+   "score": 0
+  },
+  "Q14-k97": {
+   "position": 138,
+   "reason": "Scope note about a source's coverage gap is of minor value.",
+   "score": 0
+  },
+  "Q14-k98": {
+   "position": 351,
+   "reason": "Defines the impressions-based engagement formula, which helps interpret benchmarks but is not itself a size-based result.",
+   "score": 1
+  },
+  "Q14-k99": {
+   "position": 231,
+   "reason": "Reports follower growth, not engagement rates.",
+   "score": 1
+  }
+ }
+}

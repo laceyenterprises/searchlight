@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "c8d27544d4494fea",
+ "resolved_url": "https://contentin.io/blog/linkedin-algorithm-2025-the-complete-content-format-strategy-guide/",
+ "url": "https://contentin.io/blog/linkedin-algorithm-2025-the-complete-content-format-strategy-guide/",
+ "verdicts": {
+  "Across the two datasets, documents performed best and text-only worst on both measures, while polls were shown widely but engaged with least.": 1,
+  "AuthoredUp's analysis of 621,833 posts found average reach down 34% and reach down for 98% of users versus the previous year.": 1,
+  "AuthoredUp's dataset of personal profiles, measuring reach rather than engagement, found reach multipliers of 1.64x for polls, 1.45x for documents, 1.18x for images, 1.10x for video and 0.88x for text-only.": 1,
+  "In the Social Insider dataset of LinkedIn business pages, engagement rates by format were: multi-image 6.45%, video 6.00%, single image 5.30%, text-only 4.50%, polls 4.20%, against a platform average of 5.20%.": 1,
+  "Social Insider recorded a 36% year-over-year decline in video views on LinkedIn pages, with larger pages (100K–1M followers) falling from about 2,430 to 1,380 views per video, even though video engagement rate was 6.00% and rising.": 1,
+  "Social Insider's analysis of 1.3 million posts from 16,645 LinkedIn business pages (Jan 2024–Dec 2025) found native documents (carousels) had the highest engagement rate of any format at 7.00%.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,454 @@
+{
+ "arm_id": "tavily.search.raw",
+ "cell_sha": "bed9e848208fbee8",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A quiet blog is not necessarily a dead one, and a loud blog is not necessarily a healthy one",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Hexbrief post says a quiet engineering blog is not necessarily a dead one and a loud blog is not necessarily a healthy one, because publishing cadence and engineering quality are only loosely correlated.",
+   "url": "https://www.hexbrief.com/blog/why-company-blogs-go-quiet-after-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "monthly during the 2013-2015 period dropped to fewer than four posts per year by 2018, with a shift from named technical authorship to anonymous corporate updates",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source describes the Heroku blog's cadence falling from monthly posts in 2013-2015 to fewer than four posts per year by 2018, with a shift from named technical authorship to anonymous corporate updates. It reports no readership data.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "teams that recover traffic often shift from 90/10 (almost all new) toward 60/40 or 50/50 for a few quarters.",
+   "quote_found": true,
+   "resolved_url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing/",
+   "source_index": 3,
+   "text": "The source reports that teams that recovered blog traffic often shifted their mix of new versus maintenance content from about 90/10 toward 60/40 or 50/50 for a few quarters.",
+   "url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "(4) publish consistently (2-4 posts/week)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source has no reported readership results from engineering blog teams changing publishing cadence; it only recommends publishing 2-4 posts/week as a step for starting a tech blog.",
+   "url": "https://www.misar.blog/@misar-blog/articles/how-to-start-tech-blog-that-gets-read-2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "companies publishing 11 or more posts per month received roughly 3.5x more organic traffic than those publishing once per month",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Across 12 studies covering 13,500+ blogs, companies publishing 11 or more posts per month received roughly 3.5x more organic traffic than those publishing once per month (general blogs, not specifically engineering blogs).",
+   "url": "https://ranksector.com/blog/how-blog-publishing-frequency-affects-rankings",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your Substack open rate can fall while your audience grows because the recipient count is increasing faster than the number of people who open.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Narrareach blog post states that a Substack open rate can fall while the audience grows because the recipient count is increasing faster than the number of people who open.",
+   "url": "https://www.narrareach.com/blog/substack-open-rate-falling-audience-growing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A recent post doesn’t prove a weekly cadence.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads/",
+   "source_index": 8,
+   "text": "The daily.dev source page does not report any readership changes after publishing cadence changes; it advises checking a source's archive before relying on a stated schedule, since a recent post doesn't prove a weekly cadence.",
+   "url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "63% of content teams reported moderate to severe burnout within 12 months of implementing a high-frequency publishing schedule.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A 2025 Content Marketing Institute survey found 63% of content teams reported moderate to severe burnout within 12 months of adopting a high-frequency publishing schedule.",
+   "url": "https://www.thesharpdigital.com/blog/sustainable-publishing-cadence-the-complete-2026-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "consistent publishing always trumps sporadic bursts. Firing off 15 posts one month, then ghosting the next, won’t build your search authority or cultivate loyal visitors.",
+   "quote_found": true,
+   "resolved_url": "https://whitewolfmarketing.com/blog-publishing-frequency/",
+   "source_index": 10,
+   "text": "The source reports that The SEO Engine's 2026 review of 14,000 posts found consistent publishing beats sporadic bursts, and that posting 15 posts in one month then none the next does not build search authority or loyal visitors; it is general blogs, not engineering blogs specifically.",
+   "url": "https://whitewolfmarketing.com/blog-publishing-frequency",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A blog's output says as much about staffing as it does about engineering quality.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Hexbrief says a company engineering blog's cadence drops immediately when the one or two engineers who champion it change teams, get pulled onto other priorities, or leave, so output reflects staffing as much as engineering quality.",
+   "url": "https://www.hexbrief.com/blog/why-company-blogs-go-quiet-after-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The mechanism is attention, not subterfuge. Engineering leaders whose calendars have absorbed deal demands stop having writing time, and the writers underneath them notice.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source attributes slowing blog cadence to engineering leaders' attention being absorbed by deal demands, not to deliberate concealment. It offers no readership figures.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "the cause is almost always quality, decay, intent mismatch, or distribution, not output volume.",
+   "quote_found": true,
+   "resolved_url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing/",
+   "source_index": 3,
+   "text": "The source says that when blog traffic drops despite regular publishing, the cause is almost always quality, decay, intent mismatch, or distribution rather than output volume.",
+   "url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The cadence table represents general benchmarks, not a mandate",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source describes its cadence table as general benchmarks rather than a mandate, not as outcomes reported by blog teams.",
+   "url": "https://www.misar.blog/@misar-blog/articles/how-to-start-tech-blog-that-gets-read-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That figure reflects the compound effect of all four mechanisms working together, not frequency as a standalone cause.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source says the 3.5x traffic difference reflects the compound effect of several mechanisms together, not publishing frequency as a standalone cause.",
+   "url": "https://ranksector.com/blog/how-blog-publishing-frequency-affects-rankings",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In February 2026, Substack changed its delivery- and open-rate calculations to reflect app inbox receipt and app views more completely.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Narrareach blog post says Substack changed its delivery- and open-rate calculations in February 2026 to reflect app inbox receipt and app views more completely, so publishers may see increases on new and historical posts.",
+   "url": "https://www.narrareach.com/blog/substack-open-rate-falling-audience-growing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before subscribing, require a dated 2026 issue or post, plus first-party proof of publishing frequency from a subscription page or archive.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads/",
+   "source_index": 8,
+   "text": "The daily.dev article advises requiring a dated 2026 issue plus first-party proof of publishing frequency before subscribing, and says recent activity alone doesn't prove a schedule.",
+   "url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Solo creators who published more than 2 posts per week for 6 months reported a 40% decline in content quality scores according to a 2025 Orbit Media study.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A 2025 Orbit Media study found solo creators who published more than 2 posts per week for 6 months reported a 40% decline in content quality scores.",
+   "url": "https://www.thesharpdigital.com/blog/sustainable-publishing-cadence-the-complete-2026-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Inblog’s research in 2026 points to a minimum blog publishing frequency of **two to four posts per month**",
+   "quote_found": true,
+   "resolved_url": "https://whitewolfmarketing.com/blog-publishing-frequency/",
+   "source_index": 10,
+   "text": "Inblog's 2026 research, as cited by White Wolf Marketing, recommends a minimum publishing frequency of two to four posts per month for SEO.",
+   "url": "https://whitewolfmarketing.com/blog-publishing-frequency",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Silence after a strong post is a weak signal about engineering health and a much stronger signal about publishing incentives.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Hexbrief says silence after a strong post is a weak signal about engineering health and a much stronger signal about publishing incentives.",
+   "url": "https://www.hexbrief.com/blog/why-company-blogs-go-quiet-after-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "then visibly slowing or stopping in the trailing 6 to 12 months, exhibit a pattern that recurs across targets in a deal process",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source says engineering blogs that publish quarterly or more often for years and then visibly slow or stop in the trailing 6 to 12 months show a pattern recurring across targets in a deal process. This is a diagnostic signal, not a readership finding.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "no editorial cadence change will reverse the trend until you refresh or consolidate those pages.",
+   "quote_found": true,
+   "resolved_url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing/",
+   "source_index": 3,
+   "text": "The source says that if a blog's top ten URLs by impressions all show falling clicks over 90 days, changing editorial cadence will not reverse the trend until those pages are refreshed or consolidated.",
+   "url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It's normal — expected, even — to see minimal traffic during this month, since new domains take time to be crawled, indexed, and trusted by search engines.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source says minimal traffic in the first month of a new blog is normal and expected because new domains take time to be crawled, indexed, and trusted, which is not a cadence-change finding.",
+   "url": "https://www.misar.blog/@misar-blog/articles/how-to-start-tech-blog-that-gets-read-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Speed to 400 posts is a documented inflection point where compounding traffic effects become visible.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source notes that cumulative library size matters: reaching about 400 posts is described as an inflection point where compounding traffic effects become visible.",
+   "url": "https://ranksector.com/blog/how-blog-publishing-frequency-affects-rankings",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The later open rate is 10 percentage points lower, yet 150 more people opened the issue. Absolute recorded readership grew by 25%.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Narrareach blog post gives an example in which an open rate 10 percentage points lower coincided with 150 more openers, a 25% rise in absolute recorded readership, rather than a collapse.",
+   "url": "https://www.narrareach.com/blog/substack-open-rate-falling-audience-growing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| [The Engineering Manager](https://theengineeringmanager.com/) | New and experienced managers | Day-to-day management | Monthly deep dives | Monthly |",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads/",
+   "source_index": 8,
+   "text": "The Engineering Manager is listed with a monthly confirmed schedule (monthly deep dives), but no readership outcomes are given.",
+   "url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Teams that allocate 20% of capacity to existing content maintenance sustain quality scores 30% higher than teams that only publish new content",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A 2025 Conductor study found teams that allocate 20% of capacity to maintaining existing content sustain quality scores 30% higher than teams that only publish new content.",
+   "url": "https://www.thesharpdigital.com/blog/sustainable-publishing-cadence-the-complete-2026-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting weekly lands right in the Goldilocks zone – about four to five times monthly. Digital By Marketing solidifies this as the *ideal pace* for most businesses.",
+   "quote_found": true,
+   "resolved_url": "https://whitewolfmarketing.com/blog-publishing-frequency/",
+   "source_index": 10,
+   "text": "White Wolf Marketing says weekly publishing (about four to five posts per month) is the ideal pace for most businesses, citing Digital By Marketing.",
+   "url": "https://whitewolfmarketing.com/blog-publishing-frequency",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "diversify sources rather than over-index on any single blog's publishing schedule, and to revisit blogs that went quiet every few months",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Hexbrief recommends that readers diversify sources and revisit blogs that went quiet every few months instead of writing them off permanently.",
+   "url": "https://www.hexbrief.com/blog/why-company-blogs-go-quiet-after-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When the founder of a 40-engineer SaaS company who wrote 18 of 20 trailing posts leaves post-close, the blog goes quiet.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source says that when a 40-engineer SaaS founder who wrote 18 of 20 trailing posts leaves after close, the blog goes quiet. It gives no readership impact.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Many B2B teams do well at two to four quality pieces per month plus one maintenance slot.",
+   "quote_found": true,
+   "resolved_url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing/",
+   "source_index": 3,
+   "text": "The source says many B2B teams do well publishing two to four quality pieces per month plus one maintenance slot, and that there is no magic frequency.",
+   "url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "often benefits from a more consistent, systematic publishing cadence than a solo hobbyist blog",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source says an agency or consultancy writer often benefits from a more consistent, systematic publishing cadence than a solo hobbyist blog, because the content serves business development.",
+   "url": "https://www.misar.blog/@misar-blog/articles/how-to-start-tech-blog-that-gets-read-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pages sit in “Discovered — currently not indexed” for weeks or months",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Publishing spikes can outpace Googlebot's crawl capacity, leaving pages in 'Discovered — currently not indexed' for weeks or months.",
+   "url": "https://ranksector.com/blog/how-blog-publishing-frequency-affects-rankings",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Now change the later issue to 1,500 recipients and 450 openers. The open rate becomes 30%, and absolute opens fall by 150.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Narrareach blog post says that with 1,500 recipients and 450 openers the open rate is 30% and absolute opens fall by 150, which indicates a real loss of attention rather than dilution.",
+   "url": "https://www.narrareach.com/blog/substack-open-rate-falling-audience-growing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it’s a feed, not a newsletter, so it updates continuously rather than on a fixed schedule.",
+   "quote_found": true,
+   "resolved_url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads/",
+   "source_index": 8,
+   "text": "The daily.dev personalized feed updates continuously rather than on a fixed schedule, with no readership data reported.",
+   "url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Teams without dedicated editors hit quality ceilings at 3 posts per week.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The guide reports that teams without dedicated editors hit quality ceilings at 3 posts per week.",
+   "url": "https://www.thesharpdigital.com/blog/sustainable-publishing-cadence-the-complete-2026-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "giving older, high-traffic posts some TLC pays off even more than blitzing out nonstop new content.",
+   "quote_found": true,
+   "resolved_url": "https://whitewolfmarketing.com/blog-publishing-frequency/",
+   "source_index": 10,
+   "text": "White Wolf Marketing states that updating older, high-traffic posts pays off more than nonstop new content once a blog passes about 50 posts.",
+   "url": "https://whitewolfmarketing.com/blog-publishing-frequency",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A blog's archive retains its value long after the posting stops",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Hexbrief says a blog's archive retains its value after posting stops, since old posts do not become less true when the feed goes quiet.",
+   "url": "https://www.hexbrief.com/blog/why-company-blogs-go-quiet-after-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stripe’s blog rotates across roughly 30 distinct authors per year. Netflix Tech Blog rotates across 40-plus.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source says healthy engineering blogs at targets above 100 engineers show many authors, citing Stripe at roughly 30 distinct authors per year and Netflix Tech Blog at 40-plus.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "it wins traffic back faster than publishing post number 847 on a fringe keyword.",
+   "quote_found": true,
+   "resolved_url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing/",
+   "source_index": 3,
+   "text": "The source states that refreshing decayed pages wins traffic back faster than publishing additional net-new posts on fringe keywords.",
+   "url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "organic traffic plateaus and eventually declines without fresh fuel or systematic refreshes.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source says that if publishing stops, organic traffic plateaus and eventually declines without new content or systematic refreshes, though it does not drop immediately.",
+   "url": "https://ranksector.com/blog/how-blog-publishing-frequency-affects-rankings",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Compare the same type of issue over the same age.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Narrareach blog post advises comparing the same type of issue at the same age, because a recently sent post has had less time to accumulate app and email views.",
+   "url": "https://www.narrareach.com/blog/substack-open-rate-falling-audience-growing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "The pressure to maintain velocity drives turnover, quality drops, and ultimately ranking declines.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The guide says high-frequency publishing pressure leads to turnover, quality drops, and ultimately ranking declines.",
+   "url": "https://www.thesharpdigital.com/blog/sustainable-publishing-cadence-the-complete-2026-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "teams with muscle might lean into two or even three posts per week, just as long as the quality never slips.",
+   "quote_found": true,
+   "resolved_url": "https://whitewolfmarketing.com/blog-publishing-frequency/",
+   "source_index": 10,
+   "text": "JumpFly's 2026 guide, as cited, suggests well-resourced teams in fast-paced, content-heavy verticals may publish two or three posts per week if quality holds.",
+   "url": "https://whitewolfmarketing.com/blog-publishing-frequency",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track indexation rate at 30 days, impressions at 60 days, and clicks and position at 90 days",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source advises measuring a cadence change at 30/60/90 days, because checking rankings after about three weeks is the wrong timeline and misleads teams into concluding it did not work.",
+   "url": "https://ranksector.com/blog/how-blog-publishing-frequency-affects-rankings",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recipient growth can dilute the rate when new subscribers open less often than established readers.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Narrareach blog post notes that new subscribers who open less often can dilute the open rate without being fake or worthless.",
+   "url": "https://www.narrareach.com/blog/substack-open-rate-falling-audience-growing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If posting more isn’t helping, pull back and focus on quality instead.",
+   "quote_found": true,
+   "resolved_url": "https://whitewolfmarketing.com/blog-publishing-frequency/",
+   "source_index": 10,
+   "text": "White Wolf Marketing advises that if posting more does not improve traffic and rankings, teams should reduce volume and focus on quality.",
+   "url": "https://whitewolfmarketing.com/blog-publishing-frequency",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2–4 new posts per month is often sufficient if paired with systematic content refreshes.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "For established sites (3+ years), the source reports that 2–4 new posts per month can be sufficient when paired with systematic refreshes, and refreshing page-2 posts often yields faster results than new posts.",
+   "url": "https://ranksector.com/blog/how-blog-publishing-frequency-affects-rankings",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a cluster of weak posts can drag down rankings for your best content.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source warns that scaling cadence without quality causes quality dilution, since thin posts can lower the domain's average quality signal and drag down rankings for the best content.",
+   "url": "https://ranksector.com/blog/how-blog-publishing-frequency-affects-rankings",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06"
+}

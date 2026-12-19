@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "89cedb28178270f9",
+ "resolved_url": "https://www.tfsfventures.com/blog/best-peer-comparison-frameworks-for-validating-agent-roi-claims",
+ "url": "https://www.tfsfventures.com/blog/best-peer-comparison-frameworks-for-validating-agent-roi-claims",
+ "verdicts": {
+  "Commissioned TEI studies are vendor-funded and customer selection means poor-outcome deployments are unlikely to be included, so finance teams should treat TEI as a floor estimate and request the underlying interview data.": 1,
+  "Forrester TEI studies build a composite organization from the characteristics of typically three to five vendor-selected customer deployments, which serves as the peer comparison group.": 1,
+  "Gartner Peer Insights can be used for validation by filtering reviews by industry vertical and company size and then finding reviewers who deployed agent products for the same functional area as the vendor's ROI claim.": 1,
+  "Gartner Peer Insights provides buyer reviews with detailed accounts of implementation friction, integration challenges and post-go-live performance drift, but small sample sizes in niche verticals make statistical inference unreliable.": 1,
+  "TEI projections need manual re-weighting when a buyer's industry, integration complexity, or transaction volume differs substantially from the Forrester composite.": 1,
+  "TFSF Ventures' 19-question assessment benchmarks a client's operational profile against HBR and BLS data across 21 verticals to produce ROI projections, offered as an alternative to vendor-selected case studies (a vendor's own claim).": 1,
+  "The McKinsey automation potential framework estimates potential rather than realized outcomes and omits deployment execution risk, integration complexity and post-go-live drift, so it should be paired with deployment-level evidence such as Gartner Peer Insights or TEI.": 1
+ },
+ "version": "insight-verify-v4"
+}

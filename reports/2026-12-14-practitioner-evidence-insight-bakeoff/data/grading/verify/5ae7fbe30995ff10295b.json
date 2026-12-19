@@ -1,0 +1,14 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "706619d2f9814a6e",
+ "resolved_url": "https://matomo.org/blog/2026/08/how-to-check-website-traffic-a-complete-guide/",
+ "url": "https://matomo.org/blog/2026/08/how-to-check-website-traffic-a-complete-guide",
+ "verdicts": {
+  "GA4's Traffic acquisition report shows where website and app visitors come from.": null,
+  "Google Analytics can split website traffic by acquisition channel such as organic, social media and direct, as well as by country, device or demographic.": null,
+  "Similarweb estimates total traffic, not just search engine traffic, and breaks traffic down by channel.": null,
+  "The Matomo guide says AI assistants such as ChatGPT, Gemini and Perplexity have become a new discovery channel whose referral traffic should be tracked.": null,
+  "Traffic tools that estimate traffic without code on the website give only estimates and lack the accuracy of analytics platforms like Matomo and Google Analytics, so channel figures differ between tools.": null
+ },
+ "version": "insight-verify-v4"
+}

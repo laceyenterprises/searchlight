@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "e7d5d1c8704261f9",
+ "resolved_url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+ "url": "https://link.springer.com/article/10.1007/s42979-026-05134-x",
+ "verdicts": {
+  "High context relevance in RAG reduces the risk that irrelevant retrieved passages distract the generator.": 1,
+  "In RAG prompt construction, extraneous retrieved data can dilute coherence and clarity, which is why focusing on the most pertinent information matters.": 1,
+  "Overly long or loosely related retrieved contexts may bury crucial evidence and degrade answer quality, creating a trade-off between coverage and focus.": 1,
+  "The review found that most reviewed RAG evaluation studies emphasize generation-focused dimensions (especially faithfulness), while retrieval-focused evaluation is addressed less frequently.": 1,
+  "The review notes that strong generation metrics can mask retrieval performance bottlenecks if retrieval quality is not measured explicitly.": 1
+ },
+ "version": "insight-verify-v4"
+}

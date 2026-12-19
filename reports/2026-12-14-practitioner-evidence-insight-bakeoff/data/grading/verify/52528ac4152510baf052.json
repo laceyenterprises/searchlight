@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "c2ecdb5b3abe3957",
+ "resolved_url": "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks",
+ "url": "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks",
+ "verdicts": {
+  "Favikon reports lower engagement percentage thresholds for larger follower tiers, though this does not prove that growth causes an individual account's engagement to fall.": 0,
+  "Favikon's January 2026 analysis identifies 1.1% as the median engagement rate for nano-tier LinkedIn creators.": 1,
+  "Favikon's January 2026 report gives four quartile bands (Q1-Q4) for each creator tier, where Q2 is the middle-lower band and the median is the Q2/Q3 boundary.": 1,
+  "Favikon's January 2026 report gives personal-profile engagement benchmarks as creator quartiles by follower count, but its formula and observation window are unstated.": 1,
+  "Favikon's January 2026 report puts the top-quartile threshold for nano-tier LinkedIn creator profiles at 2.4% or higher engagement.": 1,
+  "For company Pages, the 4–6% 'good' and 6–10% 'excellent' engagement bands are planning bands, not measured percentiles.": 1,
+  "Imagine AI reports a typical founder or executive post gets 38 reactions versus 23 for a company Page (reaction counts, not an engagement-rate percentage).": 1,
+  "Imagine AI's comparison covers 1,611 founder/executive accounts and 599 company Pages.": 1,
+  "LinkedIn's Page analytics defines engagement rate as (clicks + reactions + comments + shares) divided by impressions, times 100.": 1,
+  "Socialinsider's Q2 2026 organic LinkedIn Page engagement by impressions varies by format: multi-image 6.90%, document 6.60%, video 5.90%, single image 5.20%, poll 4.50%, text 3.95%, link 3.30%.": 1,
+  "Socialinsider's annual 2026 report, using 2025 observations, reports a 5.20% average engagement rate by impressions for LinkedIn business Pages, based on 1.3 million posts from 16,645 Pages.": 1,
+  "Socialinsider's annual benchmark reports a 5.20% overall average engagement rate for LinkedIn company Pages, based on 2025 observations and measured by impressions.": 1
+ },
+ "version": "insight-verify-v4"
+}

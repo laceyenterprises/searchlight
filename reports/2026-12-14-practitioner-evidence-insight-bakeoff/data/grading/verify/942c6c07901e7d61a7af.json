@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "9c9d68bf87bad011",
+ "resolved_url": "https://hackernoon.com/why-better-search-recall-did-not-mean-better-rag-answers",
+ "url": "https://hackernoon.com/why-better-search-recall-did-not-mean-better-rag-answers",
+ "verdicts": {
+  "In a 230-question BrowseComp-Plus comparison, the project's search/read interface over BM25 answered 217 questions correctly (94.35%) versus 194 (84.35%) for a standard search-only interface.": 1,
+  "Search-only reference-document recall was higher for the standard interface (89.71%) than for the project interface (86.12%), even though the project interface answered more questions correctly.": 1,
+  "The author cautions the result is not an isolated read-tool ablation: returned text, available controls, and prompts changed together, so the gain cannot be allocated among them.": 1,
+  "The paired comparison on 230 questions had 28 wins, five losses and 197 ties for the project interface, with a paired-bootstrap 95% interval of +5.22 to +14.78 points for the ten-point accuracy difference.": 1,
+  "The project interface used fewer search calls on average (12.16 versus 19.84) and averaged 3.33 read calls, while the standard interface had no read tool.": 1,
+  "The standard interface returned five results per query, each only the beginning of a document capped at 512 tokens, with no separate read tool; the project interface returned 2,000-character excerpts and allowed reads from an offset.": 1
+ },
+ "version": "insight-verify-v4"
+}

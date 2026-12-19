@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "f46136fe833b39e1",
+ "resolved_url": "https://www.reddit.com/r/programming/comments/1mdyy9x/stack_overflow_survey_2025_84_of_devs_use_ai_but/",
+ "url": "https://www.reddit.com/r/programming/comments/1mdyy9x/stack_overflow_survey_2025_84_of_devs_use_ai_but/",
+ "verdicts": {
+  "In the Stack Overflow Developer Survey 2025, 46% of developers said they don't trust the accuracy of AI output.": null,
+  "The Stack Overflow Developer Survey 2025 found that 46% of developers say they don't trust the accuracy of AI output.": null,
+  "The Stack Overflow Developer Survey 2025 found that 84% of developers are using AI tools.": null
+ },
+ "version": "insight-verify-v4"
+}

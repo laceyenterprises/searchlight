@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "a51817d2893eda95",
+ "resolved_url": "https://www.intercom.com/help/en/articles/9929230-the-fin-ai-engine",
+ "url": "https://www.intercom.com/help/en/articles/9929230-the-fin-ai-engine",
+ "verdicts": {
+  "Intercom's Fin checks whether an answer is grounded in approved support material before sending it.": 1
+ },
+ "version": "insight-verify-v4"
+}

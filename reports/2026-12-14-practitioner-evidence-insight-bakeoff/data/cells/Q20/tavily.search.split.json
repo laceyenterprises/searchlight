@@ -1,0 +1,404 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:58:13.634430Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1915,
+   "chars_kept": 1932,
+   "clip": false,
+   "page_chars_delivered": 2100,
+   "page_chars_kept": 2074,
+   "page_clip": true,
+   "page_sha256_kept": "ff9aa0ba62c7614a33c641899d70ba0523826e4f79b910b3419a21edc413d372",
+   "post_step": "fetched",
+   "published": "2026-04-03",
+   "sha256": null,
+   "sha256_kept": "daed0062d43c1c6d4b204b0b7622552fd0c89d0e6090c04e849a3e5a148dc4c6",
+   "title": "7 AI Agent Tools for Knowledge Management (Ranked) + Governance Checklist & KPI Framework",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools"
+  },
+  {
+   "chars_delivered": 1326,
+   "chars_kept": 1349,
+   "clip": false,
+   "page_chars_delivered": 2315,
+   "page_chars_kept": 2298,
+   "page_clip": true,
+   "page_sha256_kept": "6f0522230b2934643a37ce27c5f83912d137dbb10cd5d00ae747a3cc7b83c364",
+   "post_step": "fetched",
+   "published": "2026-10-08",
+   "sha256": null,
+   "sha256_kept": "dfea8388d1e3d4b6af5844b0921b42c536d7df21d32a9df1b241876a18e3d9e5",
+   "title": "Groundedness Scoring Explained: Methods and Thresholds",
+   "url": "https://www.lyzr.ai/blog/groundness-scoring"
+  },
+  {
+   "chars_delivered": 1950,
+   "chars_kept": 1969,
+   "clip": false,
+   "page_chars_delivered": 1899,
+   "page_chars_kept": 1892,
+   "page_clip": true,
+   "page_sha256_kept": "52c885773fd4219dc746332670fa4b68f003ea4aa4c45f81ffac5c8150b70b10",
+   "post_step": "fetched",
+   "published": "2026-04-13",
+   "sha256": null,
+   "sha256_kept": "a9e013eb241f01682e866a838ed7bfeb2eb5456d5576cfca25f3a9e1183487d2",
+   "title": "Human–AI Collaboration for Scaling Agile Regression Testing: An Agentic-AI Teammate from Manual to Automated Testing",
+   "url": "https://arxiv.org/html/2603.08190v2"
+  },
+  {
+   "chars_delivered": 1137,
+   "chars_kept": 1158,
+   "clip": false,
+   "page_chars_delivered": 2021,
+   "page_chars_kept": 2016,
+   "page_clip": true,
+   "page_sha256_kept": "c0080970a45f6edc457d5c13b52ada97235502f00c01704c45cdb0f3375fce92",
+   "post_step": "fetched",
+   "published": "2026-10-31",
+   "sha256": null,
+   "sha256_kept": "e807fd48500d824c99ef37cdb3b0e5dbd374446c8bc1b24259b6984a78038413",
+   "title": "Chatbot Knowledge Base: How AI Agents Answer Questions",
+   "url": "https://www.intercom.com/learning-center/chatbot-knowledge-base"
+  },
+  {
+   "chars_delivered": 2151,
+   "chars_kept": 2171,
+   "clip": false,
+   "page_chars_delivered": 1887,
+   "page_chars_kept": 1695,
+   "page_clip": true,
+   "page_sha256_kept": "4fd5eafc39f16373e232252f3c1d4c8de53972a3883608c1a92da364245e8490",
+   "post_step": "fetched",
+   "published": "2026-04-21",
+   "sha256": null,
+   "sha256_kept": "f95deaeae6794dbf4202835279542d11e517942858edc00201f651fd44d669f1",
+   "title": "Evaluating LLM Citation & Attribution (2026)",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026"
+  },
+  {
+   "chars_delivered": 1925,
+   "chars_kept": 1937,
+   "clip": false,
+   "page_chars_delivered": 2209,
+   "page_chars_kept": 2189,
+   "page_clip": true,
+   "page_sha256_kept": "457b902542c78f90d7cd52202fcd9ff8a8915e4bba94bcf4e2509600982f3371",
+   "post_step": "fetched",
+   "published": "2026-06-29",
+   "sha256": null,
+   "sha256_kept": "a98923065f34239e06d6b0bd40a1b9d9c6fdad98d22af60e70b67d9a9400f102",
+   "title": "Automated Regression Tests for RAG Applications — Agent Engineering Digest",
+   "url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications"
+  },
+  {
+   "chars_delivered": 2173,
+   "chars_kept": 2182,
+   "clip": false,
+   "page_chars_delivered": 1741,
+   "page_chars_kept": 1732,
+   "page_clip": true,
+   "page_sha256_kept": "a00fccd720c074b841930c5e0a0d046cff31ccb6526bea4c6b5cb31745274ff1",
+   "post_step": "fetched",
+   "published": "2026-11-01",
+   "sha256": null,
+   "sha256_kept": "5976821e9291d8f3d26a25da694e88f00d839aa4999e78c7a49443e43c1689a4",
+   "title": "Medium",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f"
+  },
+  {
+   "chars_delivered": 2312,
+   "chars_kept": 2332,
+   "clip": false,
+   "page_chars_delivered": 2362,
+   "page_chars_kept": 2362,
+   "page_clip": false,
+   "page_sha256_kept": "6885678124690ab156e578866201f88b894cc0797905e8f16eebf2a2902af42e",
+   "post_step": "fetched",
+   "published": "2026-11-05",
+   "sha256": null,
+   "sha256_kept": "76a613555642b0f76ba42cff4f26303264530d82ab13b50f7c2ae65ce7534ee0",
+   "title": "L-MARS: Legal Multi-Agent System with Agentic Search and Citation-Faithfulness Audit",
+   "url": "https://arxiv.org/html/2509.00761v5"
+  },
+  {
+   "chars_delivered": 4282,
+   "chars_kept": 2158,
+   "clip": true,
+   "page_chars_delivered": 1918,
+   "page_chars_kept": 1906,
+   "page_clip": true,
+   "page_sha256_kept": "27deb2a491593955cec8440866cf89f414d8920d48d94b630ea5256833331abd",
+   "post_step": "fetched",
+   "published": "2026-05-10",
+   "sha256": null,
+   "sha256_kept": "9e15d5025180a689c94fe85ab8a1923e1bdf9144568ac6a56fba90493d2a6114",
+   "title": "Medium",
+   "url": "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52"
+  },
+  {
+   "chars_delivered": 1494,
+   "chars_kept": 1508,
+   "clip": false,
+   "page_chars_delivered": 2248,
+   "page_chars_kept": 2238,
+   "page_clip": true,
+   "page_sha256_kept": "40d82efe4ba71dc01808971171606949381daa48771c94f586c6fe8f254552f8",
+   "post_step": "fetched",
+   "published": "2026-07-20",
+   "sha256": null,
+   "sha256_kept": "b4f43edda2e3fa7dc2d2c7f20a3495bd3f8fc4fdbfa7895e70c0fe22a0fde39b",
+   "title": "How to Build a Knowledge Base for AI Agents: 2026 Guide",
+   "url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 7274.0,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q20",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What metrics and methods do teams use to measure whether an agent's cited knowledge-base pages support its answers?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q20-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "e12cdb9d3a6f4a5d9cabe493a21da5b1",
+ "response": {
+  "chars": 61755,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What metrics and methods do teams use to measure whether an agent's cited knowledge-base pages support its answers?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What metrics and methods do teams use to measure whether an agent's cited knowledge-base pages support its answers?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q20-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+     "https://www.intercom.com/learning-center/chatbot-knowledge-base",
+     "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+     "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents",
+     "https://affine.pro/blog/knowledge-base-metrics",
+     "https://www.mindstudio.ai/blog/ai-agent-success-metrics",
+     "https://arize.com/ai-agents/agent-evaluation-metrics",
+     "https://discuss.huggingface.co/t/looking-for-simple-ways-to-evaluate-an-ai-agent/175062",
+     "https://www.helpdocs.io/research/state-of-knowledge-base-traffic",
+     "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do teams use LLM-as-judge or entailment models to verify agent claims against cited knowledge-base sources?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do teams use LLM-as-judge or entailment models to verify agent claims against cited knowledge-base sources?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q20-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.lyzr.ai/blog/groundness-scoring",
+     "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026",
+     "https://arxiv.org/html/2509.00761v5",
+     "https://www.openlayer.com/blog/llm-as-judge-evaluation-guide",
+     "https://kanerika.com/blogs/llm-as-a-judge",
+     "https://www.braintrust.dev/articles/what-is-llm-as-a-judge",
+     "https://ceur-ws.org/Vol-4192/QuaLLM_KG-paper3.pdf",
+     "https://www.linkedin.com/pulse/llm-judge-how-build-validate-one-kanerika-3qaef",
+     "https://kerno.io/blog/llm-as-a-judge-evaluating-output-without-a-ground-truth",
+     "https://www.geeksforgeeks.org/artificial-intelligence/llm-as-a-judge"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What case studies describe agent teams building regression test suites or human review for citation accuracy against knowledge-base pages?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What case studies describe agent teams building regression test suites or human review for citation accuracy against knowledge-base pages?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q20-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://arxiv.org/html/2603.08190v2",
+     "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications",
+     "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+     "https://www.robylon.ai/blog/regression-testing-ai-email-agent",
+     "https://arize.com/glossary/citation-accuracy",
+     "https://himanshuai.substack.com/p/generative-ai-test-automation",
+     "https://zylos.ai/research/2026-07-15-agent-testing-evaluation-frameworks",
+     "https://www.comet.com/site/blog/ai-agent-regression-testing",
+     "https://www.confident-ai.com/knowledge-base/best-ai-evaluation-tools-2026"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:58:06.360422Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

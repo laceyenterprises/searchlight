@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "9fdf1260f9a1985e",
+ "resolved_url": "https://builder.aws.com/content/3MH9xiK6RZiVAzI4W6bWX7by0W6/bedrock-knowledge-base-on-s3-vectors-for-a-480-file-team-knowledge-repo-what-it-cost-what-it-found-what-it-did-not",
+ "url": "https://builder.aws.com/content/3MH9xiK6RZiVAzI4W6bWX7by0W6/bedrock-knowledge-base-on-s3-vectors-for-a-480-file-team-knowledge-repo-what-it-cost-what-it-found-what-it-did-not",
+ "verdicts": {
+  "After an audit confirmed only 6 of 10 findings, every entry was made to state whether it was verified and until when.": 1,
+  "Finding entries use strict frontmatter including an `agent` field naming the writing agent (e.g. antigravity) and an `expires` date, and CI rejects entries with missing fields or disallowed values.": 1,
+  "Findings can carry dated audit notes in the free text recording verification status, such as an audit stating which part is live and which remains open.": 1,
+  "Retrieve results from the Bedrock Knowledge Base return the metadata (including status and confidence) alongside score, S3 location and text, and the CLI maps the location to the reviewed git file rather than the indexed copy.": 1,
+  "The `confidence` and `expires` fields tell an agent how far to trust a knowledge-base entry.": 1,
+  "The metadata attached to indexed entries in S3 includes type, status, confidence (e.g. \"verified\"), systems and the repo path.": 1,
+  "The team's knowledge-base records (findings, decisions, incidents, system pages) each carry an author, the agent that wrote it, a confidence level and an expiry date.": 1
+ },
+ "version": "insight-verify-v4"
+}

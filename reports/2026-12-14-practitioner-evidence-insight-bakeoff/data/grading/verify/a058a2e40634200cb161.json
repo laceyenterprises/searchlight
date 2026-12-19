@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "ecd43de656f42a2f",
+ "resolved_url": "https://arxiv.org/html/2607.20827",
+ "url": "https://arxiv.org/html/2607.20827",
+ "verdicts": {
+  "A controlled study of 450 next-action tasks found that swapping TRUSTED_CURRENT and UNTRUSTED_EXTERNAL markers changed generated actions in 5.4% of competing cases and 1.7% of supporting cases.": 1
+ },
+ "version": "insight-verify-v4"
+}

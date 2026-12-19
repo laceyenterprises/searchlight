@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "e3959d10a94f8184",
+ "resolved_url": "https://www.monsterinsights.com/the-definitive-guide-to-google-analytics-for-publishers/",
+ "url": "https://www.monsterinsights.com/the-definitive-guide-to-google-analytics-for-publishers/",
+ "verdicts": {
+  "The MonsterInsights guide advises publishers to judge channels by engaged traffic (longest average engagement time, most sessions per user) rather than by volume alone.": 1,
+  "The MonsterInsights guide lists organic search, social media, email, direct, and referral as the channels in GA4's traffic acquisition report showing where publishers' readers come from.": 1,
+  "The MonsterInsights guide says organic search traffic often wins on engagement even when social media drives more volume.": 1,
+  "The MonsterInsights publisher guide says organic search traffic often wins on engagement (e.g., engagement time, sessions per user) even when social media drives more volume.": 1,
+  "The guide advises publishers to judge channels by engaged traffic (longest average engagement time, most sessions per user), not just by which channel sends the most visitors.": 1,
+  "The guide is a general publisher/blogger guide to Google Analytics and does not present public traffic breakdowns from specific developer blogs.": 1,
+  "The guide lists organic search, social media, email, direct, and referral as the channels shown in GA4's traffic acquisition report for publishers.": 1,
+  "The guide states that a reader arriving from organic search who reads three articles and subscribes is worth far more than a social-post visitor who bounces after five seconds.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,560 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "737d0d6d66f074a0",
+ "claims": [
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Customer or client",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "78% of B2B decision-makers in the 2026 Edelman-LinkedIn survey say thought leadership becomes much more credible when a customer or client with firsthand experience helps develop it.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "86% of respondents say they are more likely to trust a vendor’s thought leadership position and claims if they are backed up by objective, third-party content or data.",
+   "quote_found": false,
+   "resolved_url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content/",
+   "source_index": 2,
+   "text": "In Forrester's 2023 survey, 86% of respondents said they are more likely to trust a vendor's thought leadership claims if backed by objective, third-party content or data.",
+   "url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Original research (70%)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In Redpoint Insights' 2025 survey, 70% of B2B buyers named original research as a content element most important for establishing trust, ranking it first.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2024/09/Content-That-Converts_2025-B2B-Buyer-Insights-FINAL_9-17-25.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Here are the top three content types buyers are likely to share:",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Redpoint 2025 B2B buyer report says customer case studies are among the top three content types buyers are likely to share with their buying committee, at 52%.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2025/09/B2B-Buyers-Content-that-Converts-Report-2025.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "strong research and data (55%), help understanding their own challenges (44%) and concrete guidance and case studies (43%)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Edelman and LinkedIn's 2024 survey, buyers said the best thought leadership is set apart by strong research and data (55%), help understanding their own challenges (44%), and concrete guidance and case studies (43%).",
+   "url": "https://www.empact.partners/empact-zone/b2b-thought-leadership-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Executives preferred _strong research data_ and _communicated by recognized industry experts._",
+   "quote_found": true,
+   "resolved_url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing/",
+   "source_index": 6,
+   "text": "In the RH Blake survey of 300 manufacturing buyers, C-level executives preferred strong research data and recognized industry experts as the traits of effective thought leadership.",
+   "url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "## **1 89%**",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the iResearch Services survey of 1,000 thought leadership producers and purchasers, 89% rated good writing as important or very important in defining high-quality thought leadership, making it the top-ranked factor.",
+   "url": "https://iresearchservices.com/wp-content/uploads/2026/02/Thought_Leadership_in_Practice_The_2025_Report.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Seventy-three percent cited useful data, research or evidence, while 57% pointed to its relevance to a decision or discussion already underway.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the 2026 Edelman-LinkedIn B2B Thought Leadership Impact Report, 73% of B2B decision-makers who shared thought leadership cited useful data, research or evidence as what made it worth sharing.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**that thought leadership is more effective than conventional marketing or sales materials at demonstrating a vendor’s potential value.**",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Edelman-LinkedIn 2025 study found that 71% of hidden decision-makers agree thought leadership is more effective than conventional marketing or sales materials at demonstrating a vendor's potential value, compared with 73% of target decision-makers.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf?download=1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reliable content that has well-reasoned arguments backed up with evidence.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Source Global Research defines a 'Trusted' thought leadership impact descriptor as reliable content with well-reasoned arguments backed up with evidence.",
+   "url": "https://reports.sourceglobalresearch.com/report/download/9499/extract/Client+Perceptions+of+Thought+Leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Independent B2B content creator with relevant expertise",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "74% of B2B decision-makers say thought leadership becomes much more credible when an independent B2B content creator with relevant expertise helps develop it.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "“data-backed”, “original”, and “unbiased” were the top three responses.",
+   "quote_found": true,
+   "resolved_url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content/",
+   "source_index": 2,
+   "text": "When asked for the defining characteristics of thought leadership, Forrester survey respondents ranked \"data-backed\", \"original\", and \"unbiased\" as the top three.",
+   "url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. Expert opinions (64%)\n3. Peer insights or opinions (62%)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Redpoint's survey found buyers ranked expert opinions (64%) and peer insights or opinions (62%) as the second and third most important trust-establishing content elements.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2024/09/Content-That-Converts_2025-B2B-Buyer-Insights-FINAL_9-17-25.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sales meetings, thought leadership articles, and how-to or educational content were at the bottom of the list when it comes to sharing content.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Redpoint 2025 B2B buyer report says thought leadership articles were at the bottom of the list of content types buyers share with others.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2025/09/B2B-Buyers-Content-that-Converts-Report-2025.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**57%** said it should provide original research, data or perspectives they can’t find elsewhere",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Edelman and LinkedIn's 2026 survey, 57% of decision-makers said thought leadership should provide original research, data or perspectives they can't find elsewhere.",
+   "url": "https://www.empact.partners/empact-zone/b2b-thought-leadership-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "_Thought leadership based on real-world experience_ was the top choice.",
+   "quote_found": true,
+   "resolved_url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing/",
+   "source_index": 6,
+   "text": "Across all respondents in the RH Blake manufacturing survey, thought leadership based on real-world experience was the top-rated trait of effective thought leadership.",
+   "url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Data-driven insights**\n## **7 81%**",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Data-driven insights were rated important or very important by 82% of respondents in the iResearch Services survey as a factor defining high-quality thought leadership.",
+   "url": "https://iresearchservices.com/wp-content/uploads/2026/02/Thought_Leadership_in_Practice_The_2025_Report.pdf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "56% of B2B decision-makers said demonstrating a clear understanding of their challenges, priorities and constraints, compared with 14% who said demonstrating the strength of its products or services.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "56% of B2B decision-makers said demonstrating a clear understanding of their challenges, priorities and constraints does the most to increase their trust in a company, versus 14% who said demonstrating product or service strength.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "trust **thought leadership content more than marketing materials and product sheets when assessing capabilities and competencies.**",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the Edelman-LinkedIn 2025 survey, 64% of hidden decision-makers trust thought leadership content more than marketing materials and product sheets when assessing a vendor's capabilities and competencies, versus 65% of target decision-makers.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf?download=1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it is backed by evidence, prompts action, and makes a case for change.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Source's definition of 'high quality' thought leadership includes being backed by evidence, alongside being targeted, differentiated, appealing, and action-prompting.",
+   "url": "https://reports.sourceglobalresearch.com/report/download/9499/extract/Client+Perceptions+of+Thought+Leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Independent expert, academic, or researcher",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "72% of B2B decision-makers say thought leadership becomes much more credible when an independent expert, academic, or researcher helps develop it.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They need to know that the data they are using for this is credible, accurate, and current.",
+   "quote_found": true,
+   "resolved_url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content/",
+   "source_index": 2,
+   "text": "Forrester's survey found B2B buyers need thought leadership to be objective, data-based, credible, accurate, and current to use it for decisions.",
+   "url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "4. Customer testimonials (55%)\n5. Case studies (54%)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Customer testimonials (55%) and case studies (54%) were also among the top five trust-building elements in the Redpoint survey of B2B buyers.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2024/09/Content-That-Converts_2025-B2B-Buyer-Insights-FINAL_9-17-25.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These formats serve as proof points buyers can share to persuade others on their team.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Redpoint report describes shareable formats (case studies, demos or technical documentation, survey-based research or benchmark reports) as proof points buyers use to persuade others on their team.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2025/09/B2B-Buyers-Content-that-Converts-Report-2025.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**56%** name a clear grasp of their challenges, priorities and constraints",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In 2026, 56% of decision-makers said a clear grasp of their challenges, priorities and constraints does most to raise their trust in a company's thought leadership, versus 14% who named showing product strength.",
+   "url": "https://www.empact.partners/empact-zone/b2b-thought-leadership-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Executives seem less moved by use cases (they aren’t likely eventual users), but still seek to verify thought leadership claims (who said it, what research was used).",
+   "quote_found": true,
+   "resolved_url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing/",
+   "source_index": 6,
+   "text": "Executives are less moved by use cases but still want to verify thought leadership claims by checking who said it and what research was used.",
+   "url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Great thought leadership is evidence-based, not just opinion-based.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A Director of The B2B Institute at LinkedIn says exceptional thought leadership rests on a rigorous research foundation that generates data-backed insights, and that it is evidence-based rather than opinion-based.",
+   "url": "https://iresearchservices.com/wp-content/uploads/2026/02/Thought_Leadership_in_Practice_The_2025_Report.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Buyers value original research, data, and perspectives they can’t find elsewhere, along with the context, nuance, and human judgment that AI-generated answers may lack.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Edelman states that buyers value original research, data, and perspectives they cannot find elsewhere, along with context, nuance and human judgment that AI-generated answers may lack.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "high-quality thought leadership is more effective than traditional marketing or product information in conveying a supplier’s capabilities, thinking, and value.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Edelman-LinkedIn report states that both hidden and target buyers consider high-quality thought leadership more effective than traditional marketing or product information at conveying a supplier's capabilities, thinking, and value.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf?download=1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "differentiated, appealing, evidence-based, and action-oriented",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the Source survey, buyers rated each firm's thought leadership on four quality dimensions, one of which was being evidence-based.",
+   "url": "https://reports.sourceglobalresearch.com/report/download/9499/extract/Client+Perceptions+of+Thought+Leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Customers and independent creators also strengthen credibility of thought leadership when they share or mention it after publication.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Edelman-LinkedIn found that customers and independent creators also strengthen the credibility of thought leadership when they share or mention it after publication.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They do not want to share information that may be wrong with others, and they do not want to make decisions on information that may be biased.",
+   "quote_found": true,
+   "resolved_url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content/",
+   "source_index": 2,
+   "text": "Buyers distrust content that may be wrong or biased because they do not want to share incorrect information with others or base decisions on it.",
+   "url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "What generated trust less than half the time for buyers, though, were things like third-party endorsements (42%) and authorship or byline (22%).",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Third-party endorsements (42%) and authorship or byline (22%) generated trust less than half the time for buyers, according to Redpoint.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2024/09/Content-That-Converts_2025-B2B-Buyer-Insights-FINAL_9-17-25.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Survey-based research or benchmark reports",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Survey-based research or benchmark reports are one of the top three content types buyers are likely to share, per Redpoint's 2025 B2B buyer insights.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2025/09/B2B-Buyers-Content-that-Converts-Report-2025.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**81%** said trusted outside voices amplifying it raise a company’s credibility",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Edelman and LinkedIn's 2026 survey, 81% of decision-makers said trusted outside voices amplifying thought leadership raise a company's credibility.",
+   "url": "https://www.empact.partners/empact-zone/b2b-thought-leadership-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your thought leadership ingredients should include real-world experience, strong research data, and inputs or bylines from recognized industry experts.",
+   "quote_found": true,
+   "resolved_url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing/",
+   "source_index": 6,
+   "text": "RH Blake's recommended credibility ingredients for thought leadership are real-world experience, strong research data, and bylines or inputs from recognized industry experts.",
+   "url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "research is what transforms opinion into insight",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The iResearch Services report states that research, such as proprietary surveys, expert interviews, or market analysis, is what transforms opinion into insight in thought leadership.",
+   "url": "https://iresearchservices.com/wp-content/uploads/2026/02/Thought_Leadership_in_Practice_The_2025_Report.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "57% pointed to its relevance to a decision or discussion already underway.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "57% of B2B decision-makers who shared thought leadership cited its relevance to a decision or discussion already underway as a reason it was worth sharing.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "C-suite endorsement creates top-down momentum with the buyer group.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The report identifies C-suite endorsement as a credibility driver: it asked whether a C-level executive had encouraged buyers to consider a vendor after engaging with that vendor's thought leadership, and says such endorsement creates top-down momentum within the buyer group.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf?download=1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content that acts as a guide or reference point for the reader to help them solve their challenges or aid thinking",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Source's definition of 'Useful' thought leadership is content that serves as a guide or reference point to help readers solve challenges, aiding thinking and prompting action.",
+   "url": "https://reports.sourceglobalresearch.com/report/download/9499/extract/Client+Perceptions+of+Thought+Leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "say it increases the company’s credibility a lot or a great deal.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "66% of B2B decision-makers say that when a trusted outside voice shares, recommends, references, or builds on a company's thinking, it increases the company's credibility a lot or a great deal.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buyers see valuable thought leadership as content that is data-backed, original, unbiased, authoritative and timely",
+   "quote_found": true,
+   "resolved_url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content/",
+   "source_index": 2,
+   "text": "Buyers describe valuable thought leadership as data-backed, original, unbiased, authoritative and timely.",
+   "url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The author clearly discloses data sources and methodology",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Buyers said the most trust-increasing features of vendor-created content relate to how data is used, including clear disclosure of data sources and methodology and visual storytelling of data.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2024/09/Content-That-Converts_2025-B2B-Buyer-Insights-FINAL_9-17-25.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**77%** would rather hear from deep subject matter experts on specialized topics than from senior executives on high-level issues",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Edelman and LinkedIn's 2021 study, 77% of management-level professionals preferred hearing from deep subject matter experts on specialized topics over senior executives on high-level issues.",
+   "url": "https://www.empact.partners/empact-zone/b2b-thought-leadership-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Least important were _unique perspectives or insights_ , and _innovative thinking_",
+   "quote_found": true,
+   "resolved_url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing/",
+   "source_index": 6,
+   "text": "Unique perspectives or insights and innovative thinking were least important to C-level respondents, and a decisive viewpoint was deemed least important among all respondents.",
+   "url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One in five organizations producing thought leadership (22%) do so without any proprietary research.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "22% of organizations producing thought leadership do so without any proprietary research, while 78% conduct proprietary research.",
+   "url": "https://iresearchservices.com/wp-content/uploads/2026/02/Thought_Leadership_in_Practice_The_2025_Report.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "needs to contribute an original perspective, supported by evidence buyers can use to evaluate potential vendors and make recommendations to colleagues.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Edelman concludes thought leadership should offer an original perspective supported by evidence buyers can use to evaluate vendors and make recommendations to colleagues.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "They value original insights, are deeply engaged with thought leadership content",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The report says hidden buyers value original insights and are deeply engaged with thought leadership content.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf?download=1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "delivered in an authoritative tone which makes a case for change or promotes action within its target audience.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Source's definition of 'Influential' thought leadership involves a thought-provoking argument delivered in an authoritative tone that makes a case for change.",
+   "url": "https://reports.sourceglobalresearch.com/report/download/9499/extract/Client+Perceptions+of+Thought+Leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "say an important role for thought leadership is to provide original research, data, or perspectives that can’t be found elsewhere.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "57% of B2B decision-makers say an important role for thought leadership is to provide original research, data, or perspectives that can't be found elsewhere.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a third party can imbue your thought leadership with the credibility and authority that customers value highly.",
+   "quote_found": true,
+   "resolved_url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content/",
+   "source_index": 2,
+   "text": "Forrester says third parties can lend credibility and authority to vendor thought leadership, given buyers' wariness about biased content.",
+   "url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "93% of buyers said brands that invest in original research earn more of their trust",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "93% of buyers in Redpoint's prior-year survey said brands that invest in original research earn more of their trust.",
+   "url": "https://redpointinsights.com/wp-content/uploads/2024/09/Content-That-Converts_2025-B2B-Buyer-Insights-FINAL_9-17-25.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**67%** prefer thought leadership that features an identifiable author to content from a faceless brand",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Edelman and LinkedIn's 2021 study, 67% of respondents preferred thought leadership featuring an identifiable author over content from a faceless brand.",
+   "url": "https://www.empact.partners/empact-zone/b2b-thought-leadership-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "89.7% of respondents agree that thought leadership increases their trust in an existing or potential supplier",
+   "quote_found": true,
+   "resolved_url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing/",
+   "source_index": 6,
+   "text": "89.7% of respondents in the RH Blake survey agree that thought leadership increases their trust in an existing or potential supplier.",
+   "url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A remarkable 87% of those respondents report being satisfied or very satisfied with how research is used in their thought leadership output.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Among organizations that conduct proprietary research, 87% are satisfied or very satisfied with how research is used in their thought leadership output.",
+   "url": "https://iresearchservices.com/wp-content/uploads/2026/02/Thought_Leadership_in_Practice_The_2025_Report.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Seventy-six percent of B2B decision-makers say thought leadership shared or discussed within their buying group helped assess whether a vendor understood their organization's needs and priorities.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "76% of B2B decision-makers say thought leadership shared within their buying group helped assess whether a vendor understood their organization's needs and priorities.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "the right thought leadership can transform initial skepticism into advocacy, creating champions for lesser-known brands.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For hidden buyers, the right thought leadership can turn initial skepticism into advocacy, creating champions for lesser-known brands.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf?download=1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We surveyed 3,872 senior buyers of consulting services in November and December 2023",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Source survey covered 3,872 senior buyers of consulting services, surveyed in November and December 2023, across major markets.",
+   "url": "https://reports.sourceglobalresearch.com/report/download/9499/extract/Client+Perceptions+of+Thought+Leadership",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Demonstrates a clear understanding of my challenges, priorities, and constraints.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "56% of B2B decision-makers say demonstrating a clear understanding of their challenges, priorities, and constraints does the most to increase trust in a company, versus 14% for product strength and 11% for market leadership.",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Much of the material vendors share with me is biased toward the vendor: It's not objective or balanced.",
+   "quote_found": true,
+   "resolved_url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content/",
+   "source_index": 2,
+   "text": "Many buyers see vendor content as biased and product-focused rather than reflecting buyer needs, which undermines trust in it.",
+   "url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q13"
+}

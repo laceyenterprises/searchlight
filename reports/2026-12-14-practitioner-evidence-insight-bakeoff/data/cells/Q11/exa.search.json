@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:18:06.522654Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6248,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-05-16",
+   "sha256": null,
+   "sha256_kept": "3cb4e0bae6fcf364ea2b2aaa5566a1540e05a6a95cfe6f61509ad51c854ec6df",
+   "title": "What Predicts Engagement on LinkedIn? Engagement-Boosting Strategies for Professionals - Daniel Usera, Natalie Durham, 2025",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710"
+  },
+  {
+   "chars_delivered": 8244,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-22",
+   "sha256": null,
+   "sha256_kept": "e31de78fdcf2eff7d5d1f5f08c313809c450f41ae8f260d50ea692663be81db8",
+   "title": "Liderazgo de opinión: Estrategias de contenido y participación en Linkedin",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476"
+  },
+  {
+   "chars_delivered": 6248,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2025-08-03",
+   "sha256": null,
+   "sha256_kept": "6e28c5939b878a76e2b8eb4835dde76937cf3b84d775845a983b96f8d2002c49",
+   "title": "Information Cascades in Professional Networks: A Graph-Based Study of LinkedIn Post Engagement",
+   "url": "https://doi.org/10.30871/jaic.v9i4.10212"
+  },
+  {
+   "chars_delivered": 12419,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-08-01",
+   "sha256": null,
+   "sha256_kept": "a736f4984e5e329893674eaa66ed0ab71109b17d3d0902723437924fb6dd9881",
+   "title": "How Often to Post to LinkedIn – Data Blog",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html"
+  },
+  {
+   "chars_delivered": 6241,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-08-28",
+   "sha256": null,
+   "sha256_kept": "a5f844b589e24a685c272b6d716fa5b52d6b4dd3d35a165e9114c9fdafecc015",
+   "title": "How Often Should You Post on LinkedIn in 2026? Data From 2 Million+ Posts",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/"
+  },
+  {
+   "chars_delivered": 5217,
+   "chars_kept": 3577,
+   "clip": true,
+   "published": "2026-03-16",
+   "sha256": null,
+   "sha256_kept": "5dc79494eed7b485dbbe8aac7be462a05ef59c59153da7c12a570444a95abada",
+   "title": "What analysing 43,738 posts taught us about consistency on LinkedIn. — Willow Blog",
+   "url": "https://willow.co/blog-linkedin-consistency-report"
+  },
+  {
+   "chars_delivered": 6245,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-10-09",
+   "sha256": null,
+   "sha256_kept": "35c71ffd5777b47eca7f2847d1a35ebee7899ed3c1c6216534004d7b8d1b90bb",
+   "title": "Multiple engagement by an individual on a social media post is rare",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X"
+  },
+  {
+   "chars_delivered": 6254,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-05",
+   "sha256": null,
+   "sha256_kept": "65e692c5542602d79c07021a3408cc804661a522dc631e9279a3cf8f799d0b02",
+   "title": "How to Get More Followers on LinkedIn — Exactly What I Did to Get to 25K",
+   "url": "https://buffer.com/resources/how-to-increase-linkedin-followers/"
+  },
+  {
+   "chars_delivered": 6255,
+   "chars_kept": 5938,
+   "clip": true,
+   "published": "2026-10-14",
+   "sha256": null,
+   "sha256_kept": "547a6869d457dab597cbbf15a1feb21f83d419102e143d925bea86e330dcec28",
+   "title": "What actually works on LinkedIn? Numbers behind real reach, September 2026 | Haamu.io",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-september-2026"
+  },
+  {
+   "chars_delivered": 6247,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "f278e3286225b7ec87d5fea2a2c8cebb6926a9f7342ca087345b8799b34082a0",
+   "title": "What actually works on LinkedIn? Numbers behind real reach, June 2026 | Haamu.io",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-june-2026"
+  }
+ ],
+ "latency_ms": 1524.5,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q11",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What do published analyses of professional social networks show about the relationship between posting frequency and engagement per post?",
+   "startPublishedDate": "2024-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "74808dcd80cc406199b909e09b9f71ab",
+ "response": {
+  "chars": 82658,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:18:04.998104Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

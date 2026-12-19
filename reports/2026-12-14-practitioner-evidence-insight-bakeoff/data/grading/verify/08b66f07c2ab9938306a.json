@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "dcae1698cbed6008",
+ "resolved_url": "https://qatronic.com/blog/ai-citation-grounding-testing-for-rag-and-llm-apps",
+ "url": "https://qatronic.com/blog/ai-citation-grounding-testing-for-rag-and-llm-apps",
+ "verdicts": {
+  "A financial services compliance team's internal policy assistant test suite checked only that citations resolved to real documents and followed the required format, not whether the cited passage supported the claim.": 1,
+  "Microsoft's Azure AI Search RAG quickstart relies on instruction-based grounding and does not include a step verifying that the generated answer stayed within the retrieved sources.": 1,
+  "Most teams shipping AI products with citations test citation presence and format, and few test citation support.": 1,
+  "The financial services team never included a check of whether the cited passage supported the adjacent claim, because no one had defined a way to measure or automate it.": 1,
+  "The qatronic article argues that citation grounding testing should check whether the generated sentence is supported by the specific passage it cites, not merely whether the source exists or the link resolves.": 1,
+  "The qatronic article proposes a scored verification framework where the top score (3) requires the source to exist, resolve via a machine-checkable reference, and have exactly matching metadata.": 1
+ },
+ "version": "insight-verify-v4"
+}

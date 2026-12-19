@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "ef081a6f634d56f4",
+ "resolved_url": "https://blog.cloudflare.com/cloudflare-blog-uses-emdash/",
+ "url": "https://blog.cloudflare.com/cloudflare-blog-uses-emdash/",
+ "verdicts": {
+  "Cloudflare reported nearly 3 million pageviews for 28 Agents Week posts published over nine days, a combined count rather than per-post.": 1,
+  "The Cloudflare Blog's Agents Week launched 28 new posts over 9 days, which drew close to 3 million pageviews.": 1,
+  "The Cloudflare Blog's normal load is around 75 requests per second, with spikes above 5,000 RPS, some of which line up with publishing times of new posts that went viral.": 1
+ },
+ "version": "insight-verify-v4"
+}

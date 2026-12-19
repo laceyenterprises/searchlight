@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "edf236c388cc1416",
+ "resolved_url": "https://metricool.com/wp-content/uploads/Linkedin-Study-2026-EN.pdf",
+ "url": "https://metricool.com/wp-content/uploads/Linkedin-Study-2026-EN.pdf?ct=YTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6NDg1Mjt9czo1OiJlbWFpbCI7aTo0ODUyO3M6NDoic3RhdCI7czoyMjoiNjlkZTU4YzBlYTIwYjgwMDU5OTc5OSI7czo0OiJsZWFkIjtzOjc6IjcwODU2MTQiO3M6NzoiY2hhbm5lbCI7YToxOntzOjU6ImVtYWlsIjtpOjQ4NTI7fX0%3D",
+ "verdicts": {
+  "Metricool reports average impression-based rates for company pages (including clicks) of 15.09% under 2K followers, 15.42% at 2K–10K, 13.90% at 10K–100K, 12.05% at 100K–1M, and 16.86% over 1M.": 1,
+  "Metricool reports average impression-based rates for personal profiles (excluding clicks) of 2.61% under 2K, 1.81% at 2K–10K, 1.42% at 10K–100K, and 1.76% at 100K–1M.": 1,
+  "Metricool's study covers 673,658 posts and 63,108 accounts and excludes posts with zero impressions or zero interactions.": 1
+ },
+ "version": "insight-verify-v4"
+}

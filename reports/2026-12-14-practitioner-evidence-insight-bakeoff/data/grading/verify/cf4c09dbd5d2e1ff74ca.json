@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "a7c1e2665f0dd17b",
+ "resolved_url": "https://markup.ai/blog/turning-ai-drafts-into-publication-ready-content/",
+ "url": "https://markup.ai/blog/turning-ai-drafts-into-publication-ready-content/",
+ "verdicts": {
+  "In Markup AI's workflow, SME/editor review is scoped to strategy, roadmap alignment, messaging clarity, audience-appropriateness and robotic tone, because automated scans have already caught compliance and brand issues.": 1,
+  "In Markup AI's workflow, editor and SME review comes after automated scans have caught compliance and brand issues, so reviewers can focus on higher-level concerns.": 1,
+  "Markup AI argues manual review becomes a bottleneck when enterprises generate hundreds of AI-assisted drafts weekly across several functions.": 1,
+  "Markup AI describes the conventional approach as routing AI drafts through existing editorial review, with a writer submitting to an editor and revising on feedback, and argues it is insufficient at scale.": 1,
+  "Markup AI notes that regulated industries require specialized reviewers for particular content types, such as compliance officers for financial services, clinical validators for healthcare, and attorneys for legal disclaimers.": 1,
+  "Markup AI says that automated governance does not replace human editors; it handles systematic validation so editors can focus on strategic improvements and messaging.": 1,
+  "Markup AI states healthcare content requires clinical accuracy validation, and legal disclaimers need attorney review.": 1,
+  "Markup AI's SME review checklist asks whether messaging is compelling and clear, and whether examples and explanations suit the audience.": 1,
+  "Markup AI's SME review checklist includes whether the piece aligns with the overall content strategy and the current product roadmap.": 1,
+  "Markup AI's described workflow assigns editors and subject matter experts (SMEs) to review AI-assisted drafts after an automated compliance scan, as step 3 of a six-step process.": 1,
+  "Markup AI's playbook assigns editors and subject matter experts (SMEs) to review AI-generated drafts for accuracy, messaging effectiveness, and strategic alignment as a distinct human refinement step.": 1,
+  "Markup AI's reviewers are asked to check whether the draft sounds like a robot wrote it.": 1,
+  "Markup AI's workflow adds a second automated QA scan after human edits, because reviewer revisions can introduce new compliance issues such as removed disclaimers.": 1,
+  "Markup AI's workflow places the human SME review after an automated compliance and brand scan, which runs before any human reviews the draft.": 1
+ },
+ "version": "insight-verify-v4"
+}

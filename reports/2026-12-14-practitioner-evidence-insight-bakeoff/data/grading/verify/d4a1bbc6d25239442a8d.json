@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "f6dfe49e0cb45aeb",
+ "resolved_url": "https://news.ycombinator.com/item",
+ "url": "https://news.ycombinator.com/item?id=46307306",
+ "verdicts": {
+  "A commenter (csomar) reported that Hacker News and Reddit sent tens of thousands of visitors to their site but produced zero conversions.": 1,
+  "The commenter described both Hacker News and Reddit as having the worst traffic quality for a startup, though they noted results may vary.": 1,
+  "The same commenter reported that Google and other sources send a few hundred visitors a month with a conversion rate of roughly 20-25%, far better than HN/Reddit traffic.": 1
+ },
+ "version": "insight-verify-v4"
+}

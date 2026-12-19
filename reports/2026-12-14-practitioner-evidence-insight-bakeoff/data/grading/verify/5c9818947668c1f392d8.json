@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "092e18606e50c0a8",
+ "resolved_url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+ "url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+ "verdicts": {
+  "AuthoredUp analyzed 372,812 personal-profile posts published September 2025 through February 2026, with an overall median of 2.50%.": 1,
+  "AuthoredUp reported a median engagement rate of 1.53% for personal-profile accounts with 100,001+ followers.": 1,
+  "AuthoredUp reported a median engagement rate of 1.78% for personal-profile accounts with 50,001–100,000 followers.": 1,
+  "AuthoredUp reported a median engagement rate of 2.56% for personal-profile accounts with 0–1,000 followers.": 1,
+  "AuthoredUp reported a median engagement rate of 2.68% for personal-profile accounts with 1,001–5,000 followers.": 1,
+  "AuthoredUp reports a median impression-based rate of 1.53% for LinkedIn personal profiles with 100,001+ followers, versus 2.50% across all profiles.": 1,
+  "AuthoredUp's analysis of 372,812 personal-profile LinkedIn posts (Sep 2025–Feb 2026) found a median impression-based engagement rate of 2.68% for accounts with 1,001–5,000 followers, the peak band.": 1,
+  "AuthoredUp's company-page analysis (189,909 posts) found an overall median impression-based rate of 2.59%, falling from 3.15% for posts reaching 100–500 people to 1.47% for posts reaching 5,001+.": 1
+ },
+ "version": "insight-verify-v4"
+}

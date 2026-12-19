@@ -1,0 +1,98 @@
+{
+ "arm_id": "grok-native.research",
+ "attempted": true,
+ "auth": "subscription",
+ "auth_source": "account",
+ "budget": {
+  "max_fetches": 20,
+  "max_searches": 15,
+  "max_turns": 24,
+  "timeout_s": 1200.0
+ },
+ "budget_enforcement": {
+  "max_fetches": "advisory",
+  "max_searches": "advisory",
+  "max_turns": "enforced",
+  "timeout_s": "enforced"
+ },
+ "cited_urls": [
+  "https://blog.dataopslabs.com/knowledge-fabric-aidlc",
+  "https://help.getguru.com/articles/7315299671-how-content-is-verified-in-guru",
+  "https://www.getguru.com/blog/what-is-an-agentic-knowledge-base",
+  "https://www.getguru.com/blog/guru-leader-forrester-wave-knowledge-management-2026",
+  "https://stackoverflow.blog/2026/10/15/your-team-shouldnt-build-an-ai-context-layer/",
+  "https://builder.aws.com/content/3GrjpMvI1r7AEWTR1KZ4Q27LzYp",
+  "https://www.itechguides.com/anatomy-of-an-ai-agent-knowledge-base-architecture-retrieval-memory-and-governance/",
+  "https://www.nimbleway.com/blog/trustworthy-web-search-for-ai-agents-sources-grounding-and-confidence",
+  "https://blog.redhub.ai/rag-metadata/",
+  "https://knowledge-base.software/guides/knowledge-base-metadata-ai-search/",
+  "https://ones.com/blog/engineering-rag-knowledge-base-source-review-and-ownership-template-what-to-include/",
+  "https://github.com/mondegreenai/KnowledgeCard",
+  "https://arxiv.org/html/2608.26176v1",
+  "https://www.intercom.com/help/en/articles/11961921-sync-content-from-salesforce-knowledge",
+  "https://www.intercom.com/help/en/articles/18245601-releases-faqs",
+  "https://developers.intercom.com/docs/references/changelog",
+  "https://myaskai.com/build-ai-support-agent/ai-agent-knowledge-base-sync",
+  "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/confidence-aware-rag-teaching-your-ai-pipeline-to-acknowledge-uncertainty/4515061",
+  "https://ipto.ai/articles/data-provenance-ai-agents/",
+  "https://stackoverflow.blog/2026/10/08/production-grade-llms-and-agents-a-field-guide/"
+ ],
+ "cost": {
+  "basis": "subscription",
+  "credits": 0.0,
+  "usd": 0.0
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T18:29:17.141487Z",
+ "error_class": null,
+ "harness_meta_calls": {
+  "search_tool": 1
+ },
+ "items": [],
+ "kind": "answer",
+ "latency_ms": 116785.5,
+ "model": "grok-4.6",
+ "profile_sha256": "da72df36b3f7d042696f361aee4e851bd721c009949a2321ea95cf74bc4b3425",
+ "question_id": "Q17",
+ "reported_models": [
+  "grok-4.6"
+ ],
+ "request": {
+  "body": {
+   "brief": "Research question: What tags have teams used to show the source or confidence level of knowledge-base entries supplied to AI agents?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.\n\nOnly use sources published on or after 2025-12-14.\n\nUse at most 24 turns, 15 web searches and 20 page fetches. Return the cited answer within 1200 seconds.",
+   "max_fetches": 20,
+   "max_searches": 15,
+   "max_turns": 24,
+   "model": "grok-4.6"
+  },
+  "headers": {},
+  "method": "CLI",
+  "url": "grok"
+ },
+ "reservation_id": "de29267b320c424e9d5d6db040165320",
+ "response": {
+  "chars": 14303,
+  "local_only": true
+ },
+ "started_at": "2026-12-14T18:27:20.355052Z",
+ "status": "ok",
+ "stop_reason": "end_turn",
+ "subagents_enabled": false,
+ "timeout_s": 1200.0,
+ "tool_counts": {
+  "fetches": 20,
+  "searches": 15,
+  "turns": 4
+ },
+ "tools_enabled": [
+  "web_search",
+  "web_fetch"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 627200,
+  "input_tokens": 180904,
+  "output_tokens": 10236
+ },
+ "version": "insight-run-v6"
+}

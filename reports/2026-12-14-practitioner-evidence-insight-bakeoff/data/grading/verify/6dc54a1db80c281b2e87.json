@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b91310aa379889d7",
+ "resolved_url": "https://arxiv.org/html/2603.29559v1",
+ "url": "https://arxiv.org/html/2603.29559v1",
+ "verdicts": {
+  "Confidence scores in the study were concentrated at high values, creating practical confidence floors, so review thresholds should be set relative to each model/method's observed score distribution rather than at an intuitive midpoint.": 1,
+  "The highest Coverage@5%Risk observed was 19.5%, for Llama-3.3-70B-Instruct with self-reported confidence on SciEntsBank.": 1,
+  "The paper compared three confidence estimation methods for deciding which LLM grader outputs to route to humans: self-reported confidence, self-consistency voting, and token probability.": 1,
+  "The paper reports that self-reported confidence gave the best calibration across the settings tested, so asking the LLM to report its confidence is a practical way to identify reliable grading predictions.": 1,
+  "The study proposes selective automation for LLM grading, in which high-confidence predictions are processed automatically and uncertain cases are flagged for human review.": 1,
+  "With GPT-OSS-120B on SciEntsBank, about 20% of predictions qualified at 10% risk and 11.5% at 5% risk under confidence-based selection.": 1
+ },
+ "version": "insight-verify-v4"
+}

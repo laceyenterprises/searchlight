@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:54:09.947914Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 7286,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-25",
+   "sha256": null,
+   "sha256_kept": "2c0a76a6afdea0740ae72006dcb76dd51f2acbb0bb541b406b3eed2a3d05927c",
+   "title": "How Teams Can Validate Cited Sources in AI Knowledge Agent Answers",
+   "url": "https://ones.com/blog/how-teams-can-validate-cited-sources-in-ai-knowledge-agent-answers/"
+  },
+  {
+   "chars_delivered": 5033,
+   "chars_kept": 5047,
+   "clip": false,
+   "published": "2026-12-05",
+   "sha256": null,
+   "sha256_kept": "357ac22f31200102113c30b6f62b5f988d69b35719fff413b0efdfa25f4302bc",
+   "title": "AI Knowledge Base for Your Team: How It Finds Answers and How to Prepare Your Content So They Are Right | It's a Plan",
+   "url": "https://itsaplan.dev/blog/ai-knowledge-base"
+  },
+  {
+   "chars_delivered": 2548,
+   "chars_kept": 2563,
+   "clip": false,
+   "published": "2026-12-07",
+   "sha256": null,
+   "sha256_kept": "4202a4e14deb8392e98c14150739719818bd6b25281151a5c6be46024d95eb99",
+   "title": "AI Agent Grounding: Keep Answers Tied to Approved Sources | Alignbase Blog",
+   "url": "https://alignbase.com/blogs/ai-agent-grounding/"
+  },
+  {
+   "chars_delivered": 4648,
+   "chars_kept": 4661,
+   "clip": false,
+   "published": "2026-10-03",
+   "sha256": null,
+   "sha256_kept": "3ac6fa2ed114407a9bf9aaa1e71db4f621636b307e994d7ccb0505ea5f3355bb",
+   "title": "Cross-Check: An Agent That Catches Outdated Website Content Before AI Assistants Repeat It to Buyers — wpnews",
+   "url": "https://wpnews.pro/news/cross-check-an-agent-that-catches-outdated-website-content-before-ai-assistants"
+  },
+  {
+   "chars_delivered": 3178,
+   "chars_kept": 3194,
+   "clip": false,
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "9f8d6385f2cbdfd2dd7e3cce8db69285ff9417273722a5c9981efcf3d25fcb88",
+   "title": "AI Knowledge Management: Keep Enterprise AI Agents Accurate",
+   "url": "https://claas2saas.com/blog/ent/knowledge-management-for-accurate-ai-agents/"
+  },
+  {
+   "chars_delivered": 17081,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-03",
+   "sha256": null,
+   "sha256_kept": "1f59634d02a914fa8703e7d0269c74184f8315324d986054731aa0ded28785aa",
+   "title": "AI Agent Evaluation: A Practical Guide with a Working Application — wpnews",
+   "url": "https://wpnews.pro/news/ai-agent-evaluation-a-practical-guide-with-a-working-application"
+  },
+  {
+   "chars_delivered": 5816,
+   "chars_kept": 5826,
+   "clip": false,
+   "published": "2026-12-10",
+   "sha256": null,
+   "sha256_kept": "9beee11adcefcc5116309abd377ccd525b7a7df4c2317de1cb9ab15e37706ad3",
+   "title": "How to build evidence-grounded agent memory with OpenWiki and Graphs | AI News Hub",
+   "url": "https://news.chathome.org/news/how-to-build-evidence-grounded-agent-memory-with-openwiki-and-graphs-VUA0xF6t?locale=en"
+  },
+  {
+   "chars_delivered": 7177,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-13",
+   "sha256": null,
+   "sha256_kept": "49480655880ce9b82c5118e264c030c6d2706ebe7f337cc79a00d9df5d1de3c3",
+   "title": "Why Your AI Agent Answers Wrong: a KB Coverage Audit",
+   "url": "https://www.getmacha.com/blog/knowledge-base-coverage-audit-ai-agent"
+  },
+  {
+   "chars_delivered": 12144,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-15",
+   "sha256": null,
+   "sha256_kept": "6f02b5eaf7d85953cc00f5ff544e27f9db99005605c1ef1ea508fbc401cc87ff",
+   "title": "How to Test Whether an AI Agent Checks Sources Instead of Guessing",
+   "url": "https://techyorker.com/a-practical-source-checking-test-for-ai-agents-claims-citations-and-abstention/"
+  },
+  {
+   "chars_delivered": 12483,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-15",
+   "sha256": null,
+   "sha256_kept": "d9f9b05998aac984918ed654e84833f880719fec9906d3770ff4456a0a625533",
+   "title": "How to Test Whether an AI Agent Checks Sources",
+   "url": "https://www.itechguides.com/how-to-test-whether-an-ai-agent-really-checks-its-sources/"
+  }
+ ],
+ "latency_ms": 896.9,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q20",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "How have teams tested whether answers from their agents are supported by the knowledge-base pages they cite?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "f44ee7343aaf4e8f8245b508a1c2dbb3",
+ "response": {
+  "chars": 85662,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:54:09.050926Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

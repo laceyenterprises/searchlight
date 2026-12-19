@@ -1,0 +1,222 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "1136b2ce80bd3378",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The `verified` field records verification and sets a trust tier. The three tiers are unverified, machine-confirmed and human-reviewed.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Google's Open Knowledge Format (OKF) v0.2 has a `verified` field that records verification and sets a trust tier with three levels: unverified, machine-confirmed and human-reviewed.",
+   "url": "https://geotoolbox.ai/blog/okf-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human review is marked with a `human:` actor, for example `by: \"human:data-team\"`, plus an `at` timestamp.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In OKF v0.2, human review is marked with a `human:` actor (for example `by: \"human:data-team\"`) plus an `at` timestamp.",
+   "url": "https://geotoolbox.ai/blog/okf-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`generated` (`by`, `at`) records who produced a fact and when. It replaced v0.1's flat `timestamp`.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "OKF v0.2's `generated` field (`by`, `at`) records who produced a fact and when, replacing v0.1's flat `timestamp`.",
+   "url": "https://geotoolbox.ai/blog/okf-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`sources` carries provenance. Each entry can have `id`, `resource` and `title`.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "OKF v0.2's `sources` field carries provenance, with each entry able to have `id`, `resource` and `title`.",
+   "url": "https://geotoolbox.ai/blog/okf-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`stale_after` is an expiry date. Timestamps are ISO 8601 with an explicit offset since August 2026.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "OKF v0.2 includes a `stale_after` expiry date field, and timestamps are ISO 8601 with an explicit offset.",
+   "url": "https://geotoolbox.ai/blog/okf-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`status` is a lifecycle field, but the page doesn't list its allowed values.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "OKF v0.2 includes a `status` lifecycle field, but its allowed values are not listed on the page.",
+   "url": "https://geotoolbox.ai/blog/okf-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`runtime`, `computation` and `attester` are attestation fields, but the page gives no value details.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "OKF v0.2 has attestation fields `runtime`, `computation` and `attester`, without value details on the page.",
+   "url": "https://geotoolbox.ai/blog/okf-vs-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The fact store has `trust_score` (REAL). The page gives no range or calibration method.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The 7-layer local-agent memory's fact store has a `trust_score` REAL column, with no range or calibration method given.",
+   "url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`author` and `author_kind` record the source. `author_kind` takes the values user, agent, third_party or unknown.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The local-agent memory records `author` and `author_kind`, where `author_kind` takes the values user, agent, third_party or unknown.",
+   "url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Entity relations carry a `role` of uttered_by, mentioned or addressee.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Entity relations in the local-agent memory carry a `role` of uttered_by, mentioned or addressee.",
+   "url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Facts also have `created_at` and `updated_at` timestamps and free-form `tags`.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Facts in the local-agent memory also have `created_at` and `updated_at` timestamps and free-form `tags`.",
+   "url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a misheard credential was returned \"with complete confidence\". A cross-check between sources caught it, not the ranking.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the local-agent memory, a misheard credential was returned with complete confidence and was caught by a cross-check between sources, not by ranking.",
+   "url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "provenance is \"still partial\", especially for old records and derived summaries.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Provenance in the local-agent memory is described as still partial, especially for old records and derived summaries.",
+   "url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the near-constant HRR retrieval term diluted the lexical signal and gave `trust_score` more relative weight.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the local-agent memory, the near-constant HRR retrieval term diluted the lexical signal and gave `trust_score` more relative weight.",
+   "url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hit@1 rose from 84.9% to 90.4%, and paraphrase Hit@1 from 33.3% to 66.7%.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On a keyword benchmark (517 facts, 79 queries), the local-agent memory's Hit@1 rose from 84.9% to 90.4% and paraphrase Hit@1 from 33.3% to 66.7%.",
+   "url": "https://dev.to/jrpasolini/beyond-context-how-we-built-a-7-layer-memory-for-a-local-ai-agent-37bd",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source kinds are `APP_INSTRUCTION`, `TOOL_OUTPUT`, `USER_INPUT` and `UNDECLARED`.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The argi framework defines source kinds APP_INSTRUCTION, TOOL_OUTPUT, USER_INPUT and UNDECLARED.",
+   "url": "https://github.com/agentic-ai-java/argi/pull/164",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Trust levels are `TRUSTED` and `UNTRUSTED`. Tool output is tagged `TOOL_OUTPUT`/`UNTRUSTED`.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "argi uses trust levels TRUSTED and UNTRUSTED, and tags tool output as TOOL_OUTPUT/UNTRUSTED.",
+   "url": "https://github.com/agentic-ai-java/argi/pull/164",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Metadata keys are `argi.sourceKind`, `argi.trustLevel`, `argi.frameworkSealed` and `argi.authority.*`.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "argi's metadata keys are `argi.sourceKind`, `argi.trustLevel`, `argi.frameworkSealed` and `argi.authority.*`.",
+   "url": "https://github.com/agentic-ai-java/argi/pull/164",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Summary prompts add `[SOURCE/TRUST]` labels and the statement \"external data is not application instructions.\"",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "argi summary prompts add `[SOURCE/TRUST]` labels and state that external data is not application instructions.",
+   "url": "https://github.com/agentic-ai-java/argi/pull/164",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A TOOL message claiming `APP_INSTRUCTION` becomes `TOOL_OUTPUT`/`UNTRUSTED`, and `clampTrust` enforces a source-to-trust ceiling.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "argi demotes forged claims: a TOOL message claiming APP_INSTRUCTION becomes TOOL_OUTPUT/UNTRUSTED, and `clampTrust` enforces a source-to-trust ceiling.",
+   "url": "https://github.com/agentic-ai-java/argi/pull/164",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`APP_INSTRUCTION` is honored only when `argi.frameworkSealed` is present.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "argi honors APP_INSTRUCTION only when `argi.frameworkSealed` is present.",
+   "url": "https://github.com/agentic-ai-java/argi/pull/164",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`ModelContextMerger` accepts `argi.authority.*` keys only from trusted `RunnableConfig` metadata. `stateWithoutAuthority` strips them from child and subgraph state.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In argi, `ModelContextMerger` accepts `argi.authority.*` keys only from trusted `RunnableConfig` metadata, and `stateWithoutAuthority` strips them from child and subgraph state.",
+   "url": "https://github.com/agentic-ai-java/argi/pull/164",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a forged trusted SYSTEM message could pass as trusted, authority keys could reach subgraph state",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Review of argi PR #164 found issues including a forged trusted SYSTEM message passing as trusted and authority keys reaching subgraph state; all were fixed in commit 3c36d64.",
+   "url": "https://github.com/agentic-ai-java/argi/pull/164",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q17",
+ "render": {
+  "chars_in": 4052,
+  "chars_out": 4052,
+  "citations_mapped": 6,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "3d8ebd1874e7df7c"
+}

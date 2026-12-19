@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3195a1ae8516e519",
+ "resolved_url": "https://www.editage.com/blog/how-to-use-ai-to-write-a-case-report-prompts-examples-and-tips-to-avoid-hallucinations/",
+ "url": "https://www.editage.com/blog/how-to-use-ai-to-write-a-case-report-prompts-examples-and-tips-to-avoid-hallucinations/",
+ "verdicts": {
+  "Editage advises confirming authorship rules with co-authors and journals, noting that AI cannot be listed as an author under ICMJE criteria.": 1,
+  "Editage assigns judgment on reasoning, terminology precision, novelty and teaching value to human reviewers because LLMs cannot assess whether the reasoning holds up or whether the case is worth publishing.": 1,
+  "Editage recommends a workflow in which AI generates a first draft, the clinician verifies the accuracy of the AI output, and the manuscript is then checked by a subject-matter expert.": 1,
+  "Editage states that pairing an AI draft with the author's own accuracy check and a final human review by a subject-matter expert is the combination most likely to yield a publishable case report.": 1,
+  "Editage's checklist keeps the researcher, not the AI tool, responsible for clinical accuracy and reasoning, with the AI's role defined and a fact-checking process planned in advance.": 1,
+  "Editage's prompt guidance keeps clinical judgment with the researcher by using AI only to check consistency and suggest differential diagnoses that prompt the researcher's own literature review.": 1
+ },
+ "version": "insight-verify-v4"
+}

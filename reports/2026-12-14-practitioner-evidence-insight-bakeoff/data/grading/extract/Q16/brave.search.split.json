@@ -1,0 +1,553 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "978066758c0981ee",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "| Heading-aware | Markdown or plain-text headings, then a size limit | Each chunk keeps its section context | Plain text has no headings | Headings are reliable |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article's table describes heading-aware chunking as cutting at Markdown or plain-text headings and then applying a size limit, so each chunk keeps its section context.",
+   "url": "https://apprun.yunusemrevurgun.com/guides/rag-chunking-strategies-compared/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "36 segmentation methods spanning fixed-size, semantic, structure-aware, hierarchical, adaptive, and LLM-assisted approaches are benchmarked across six diverse knowledge domains using five different em",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The study benchmarked 36 chunking strategies, including structure-aware methods that use headings and sections, across six domains and five embedding models (1,080 configurations).",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This method splits a document into meaningful sections based on natural boundaries like paragraphs, subheadings, or sentence breaks.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Section-based chunking splits a document into sections along natural boundaries such as paragraphs, subheadings, or sentence breaks, which helps maintain context within each chunk.",
+   "url": "https://developer.ibm.com/articles/awb-enhancing-rag-performance-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "splitting at headings first, then packing paragraphs, raised hit@1 from 0.39 to 0.71.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the FastAPI docs benchmark, splitting at headings first and then packing paragraphs raised BM25 hit@1 from 0.39 to 0.71.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This is the best default for knowledge bases, documentation, and wikis, because humans already organized the content into answer-sized units.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The article reports no measured retrieval accuracy figure for splitting knowledge-base articles by section heading; it only recommends structure-based splitting as the best default for knowledge bases, documentation, and wikis.",
+   "url": "https://dev.to/veduis/rag-chunking-strategies-that-actually-move-quality-22j8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documents with natural structure** (headings, sections, lists). You’re ignoring free semantic boundaries.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source does not report a measured effect of splitting knowledge-base articles by section heading; it only says documents with natural structure such as headings and sections are poorly served by fixed-size chunking, which ignores those free semantic boundaries.",
+   "url": "https://denser.ai/blog/rag-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size chunks found the correct passage in the top five results **93% of the time**, compared to **88%** for properly handled full articles.",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 7,
+   "text": "In Chad Wyatt's experiment, fixed-size chunking reached Passage-hit@5 of 0.930, versus 0.882 for a properly handled full article, so the correct passage was found in the top five 93% of the time versus 88%.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structure-aware methods leverage layout cues such as headings, sections, and metadata to preserve logical boundaries [38].",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The study found no direct measurement of splitting by section heading; it describes structure-aware methods as leveraging headings, sections, and metadata to preserve logical boundaries.",
+   "url": "https://arxiv.org/html/2603.06976",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "36 segmentation methods spanning fixed-size, semantic, structure-aware, hierarchical, adaptive, and LLM-assisted approaches are benchmarked across six diverse knowledge domains",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The study found no direct measurement of splitting by section heading specifically; it benchmarked 36 segmentation methods including structure-aware approaches across six domains and five embedding models.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structure-aligned chunks with real heading paths beat contextualized fixed windows (+0.022 / +0.012 cov-nDCG@10)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the arXiv ablation study, structure-aligned chunks with real heading paths outperformed contextualized fixed windows by +0.022 cov-nDCG@10 on Wikipedia and +0.012 on QASPER.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Plain text has no headings | Headings are reliable |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article gives heading-aware chunking the failure mode that plain text has no headings, and says to test it when headings are reliable.",
+   "url": "https://apprun.yunusemrevurgun.com/guides/rag-chunking-strategies-compared/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structure-aware methods leverage layout cues such as headings, sections, and metadata to preserve logical boundaries [38].",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Structure-aware chunking methods leverage layout cues such as headings, sections, and metadata to preserve logical boundaries.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Section-based chunking relies on clear delimiters like headers and subheadings, which may not be present in unstructured data (e.g., conversational logs, voice transcripts).",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Section-based chunking depends on clear delimiters such as headers and subheadings, which may be absent in unstructured data like conversational logs and voice transcripts.",
+   "url": "https://developer.ibm.com/articles/awb-enhancing-rag-performance-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adding the heading path to each chunk raised it again to 0.79.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Prepending the heading path (Page title > Section > Subsection) to heading-aware chunks raised hit@1 further to 0.79.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A markdown splitter keeps each section intact, splits oversized sections recursively, and records the heading path as it goes.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Structure-based (heading) splitting keeps each markdown section intact, recursively splits oversized sections, and records the heading path.",
+   "url": "https://dev.to/veduis/rag-chunking-strategies-that-actually-move-quality-22j8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the wrong chunking approach can open a gap of up to 9% in recall",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Weaviate's 2025 benchmark found the choice of chunking approach can open a recall gap of up to 9% between the best and worst methods on the same corpus, retriever and embedding model.",
+   "url": "https://denser.ai/blog/rag-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size chunks: **0.862**",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 7,
+   "text": "Fixed-size chunks scored MRR@5 of 0.862, higher than 0.724 for the properly handled full article and 0.506 for the naive full article, so the correct passage ranked higher once retrieved.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The top-performing strategy, Paragraph Group Chunking, achieved the highest overall accuracy (mean nDCG@5 ≈ 0.459) and substantially better top-rank hit rates (Precision@1 ≈ 24%, Hit@5 ≈ 59%).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Paragraph Group Chunking was the top-performing strategy, with mean nDCG@5 of about 0.459, Precision@1 of about 24% and Hit@5 of about 59%.",
+   "url": "https://arxiv.org/html/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Content-aware chunking significantly improved retrieval effectiveness over naive fixed-length splitting in the study.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the cause is content, not tokens: structure-aligned chunks with real heading paths beat contextualized fixed windows (+0.022 / +0.012 cov-nDCG@10) and the placebo (+0.010 / +0.016)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Structure-aligned chunks with real heading paths also beat a semantically null placebo (shuffled heading paths) by +0.010 on Wikipedia and +0.016 on QASPER, indicating the gain comes from content rather than added tokens.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Chroma's July 2024 report, \"Evaluating Chunking Strategies for Retrieval,\" tested several chunkers on five corpora with 472 generated queries.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article reports no measured retrieval-accuracy effect for heading-aware chunking. Its quantitative results cover recursive, semantic, LLM-based, fixed-size and page-level chunkers, not heading-based splitting.",
+   "url": "https://apprun.yunusemrevurgun.com/guides/rag-chunking-strategies-compared/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paragraph Group Chunking, achieved the highest overall accuracy (mean nDCG@5 ≈ 0.459) and substantially better top-rank hit rates (Precision@1 ≈ 24%, Hit@5 ≈ 59%).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Paragraph Group Chunking was the top-performing strategy, with mean nDCG@5 of about 0.459, Precision@1 of about 24%, and Hit@5 of about 59%.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Section-based chunking may produce chunks that are too large or too small, leading to incomplete or imbalanced context.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Section-based chunking can produce chunks that are too large or too small, leading to incomplete or imbalanced context.",
+   "url": "https://developer.ibm.com/articles/awb-enhancing-rag-performance-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Heading-aware | 2,713 | 534 | 0.0% | 2.1% | 0.712 | 0.933 | 0.804 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Heading-aware chunking reached hit@5 of 0.933 and MRR of 0.804, versus 0.611 hit@5 and 0.477 MRR for fixed 800/100 chunks.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This one change fixed a client system where 40 percent of failed lookups were orphan chunks.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Prepending the heading path to chunk text before embedding fixed a client system where 40 percent of failed lookups were orphan chunks.",
+   "url": "https://dev.to/veduis/rag-chunking-strategies-that-actually-move-quality-22j8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Recursive splitting (512 tokens) | 69% | 88% |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the Vecta/FloTorch benchmark, recursive splitting at 512 tokens reached 69% end-to-end accuracy and 88% retrieval recall.",
+   "url": "https://denser.ai/blog/rag-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The naive full article result underperformed because it was effectively only indexing the start of each page.",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 7,
+   "text": "The naive full-article condition scored Passage-hit@5 of 0.654, well below chunked and properly handled full-article indexing, because only the start of each page was effectively indexed.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "simple fixed-size character chunking as baselines performed poorly (nDCG@5 < 0.244, Precision@1 ≈ 2-3%).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fixed-size character chunking performed poorly as a baseline, with nDCG@5 below 0.244 and Precision@1 of about 2-3%.",
+   "url": "https://arxiv.org/html/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The top-performing strategy, Paragraph Group Chunking, achieved the highest overall accuracy (mean nDCG@5~0.459)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Paragraph Group Chunking was the top-performing strategy, with mean nDCG@5 of about 0.459.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Effects are small ($dz$ 0.06-0.11) but Holm-significant and consistent across corpora.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The measured effects of document-structure treatments are small (dz 0.06-0.11) but Holm-significant and consistent across the two corpora.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No strategy wins everywhere. NVIDIA's page-level chunks, which need page boundaries, had the highest average accuracy (0.648)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article says no chunking strategy wins everywhere. NVIDIA's page-level chunking had the highest average accuracy (0.648) but was not always best on every dataset.",
+   "url": "https://apprun.yunusemrevurgun.com/guides/rag-chunking-strategies-compared/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "simple fixed-size character chunking as baselines performed poorly (nDCG@5 < 0.244, Precision@1 ≈ 2-3%).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Simple fixed-size character chunking baselines performed poorly, with nDCG@5 below 0.244 and Precision@1 around 2-3%.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sections are often based on document structure (e.g., headings, paragraphs), which may not always align with true semantic boundaries.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Section boundaries based on document structure such as headings and paragraphs may not always align with true semantic boundaries.",
+   "url": "https://developer.ibm.com/articles/awb-enhancing-rag-performance-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "heading-aware chunks of the *same* average size scored 0.93. The remaining gap comes from respecting section boundaries.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Heading-aware chunks of the same average size as a size-matched fixed-size control scored hit@5 of 0.93, versus 0.77 for the control, so the gain is not just from smaller chunks.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "retrieves far better than the bare sentence, because the embedding now encodes what the text is about, not just what it says.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Heading-path prefixes improve retrieval because the embedding encodes what the text is about, not just what it says.",
+   "url": "https://dev.to/veduis/rag-chunking-strategies-that-actually-move-quality-22j8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Fixed-size (512 tokens) | 58% | 76% |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the Vecta/FloTorch benchmark, fixed-size chunking at 512 tokens reached 58% end-to-end accuracy and 76% retrieval recall.",
+   "url": "https://denser.ai/blog/rag-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structure-aware chunks: **0.654**",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 7,
+   "text": "Structure-aware (paragraph-aligned) chunks scored Passage-hit@5 of 0.654 and MRR@5 of 0.506, identical to the naive full article and below fixed-size chunks.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "outperforming the next-best Dynamic Token Size Chunking (DFC; 0.441).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Dynamic Token Size Chunking was the next-best strategy after Paragraph Group Chunking, with mean nDCG@5 of 0.441.",
+   "url": "https://arxiv.org/html/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "substantially better top-rank hit rates (Precision@1~24%, Hit@5~59%)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Paragraph Group Chunking reached Precision@1 of about 24% and Hit@5 of about 59%.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Naive two-stage hierarchical retrieval hurts (-0.033 / -0.015), traceable to first-stage section recall.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Naive two-stage hierarchical retrieval hurt retrieval performance (-0.033 on Wikipedia, -0.015 on QASPER), attributed to first-stage section recall.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1,024 tokens for FinanceBench (0.579, against 0.506 at 2,048) and 512 for Earnings (0.681, against 0.663 at 1,024).",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article says the best chunk size varied by dataset in NVIDIA's tests: 1,024 tokens for FinanceBench (0.579 vs 0.506 at 2,048) and 512 for Earnings (0.681 vs 0.663 at 1,024).",
+   "url": "https://apprun.yunusemrevurgun.com/guides/rag-chunking-strategies-compared/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with Normalised DCG@5 as the primary metric (complemented by Hit@5 and MRR).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Retrieval was evaluated using nDCG@5 as the primary metric, complemented by Hit@5 and MRR, with graded relevance from an LLM judge.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Smaller, more precise chunks might not be achievable, making retrieval less effective for fine-grained queries.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Section-based chunking may not achieve smaller, more precise chunks, making retrieval less effective for fine-grained queries.",
+   "url": "https://developer.ibm.com/articles/awb-enhancing-rag-performance-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**More than half of fixed-size chunks straddle two sections.**",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "More than half of fixed-size 800/100 chunks (58.8%) straddle two sections, while heading-aware chunks cross 0%, which lowers retrieval scores for the fixed-size chunks.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "PDFs converted to markdown where every line became a heading, OCR output with no structure at all",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Heading-based splitting breaks down on documents with fake structure, such as PDFs converted to markdown where every line became a heading, OCR output, and div-heavy web pages.",
+   "url": "https://dev.to/veduis/rag-chunking-strategies-that-actually-move-quality-22j8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Semantic chunking | 54% | 92% |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the Vecta/FloTorch benchmark, semantic chunking had 54% end-to-end accuracy and 92% retrieval recall.",
+   "url": "https://denser.ai/blog/rag-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structured articles were retrieved correctly 80% of the time, compared to 68% for dense prose.",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 7,
+   "text": "With needle queries, structured content (headings and paragraphs preserved) reached Passage-hit@5 of 0.80, versus 0.68 for dense prose with headings removed.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our experiments show that content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting, across 36 methods, six domains and five embedding models.",
+   "url": "https://arxiv.org/html/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "simple fixed-size character chunking as baselines performed poorly (nDCG@5 < 0.244, Precision@1~2-3%)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Simple fixed-size character chunking baselines performed poorly, with nDCG@5 below 0.244 and Precision@1 of about 2-3%.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "200 Wikipedia Featured Articles (951 queries) and 1,585 QASPER papers (4,303 questions)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The study evaluated treatments on 200 Wikipedia Featured Articles (951 queries) and 1,585 QASPER papers (4,303 questions) using coverage-aware nDCG with document-clustered bootstrap and Holm correction.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No sparse retrieval, re-ranking, fusion, or generation-based refinement is applied.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The evaluation covered retrieval only, with no sparse retrieval, re-ranking, fusion, or generation; the provided excerpt does not report a specific result for section-heading splitting.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "uneven chunk sizes can lead to biases, where smaller chunks may dominate retrieval, even if they are less semantically relevant.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The article gives no measured retrieval-accuracy figure for section-heading chunking; it describes only qualitative effects, noting that uneven chunk sizes can cause smaller chunks to be over-prioritized in retrieval.",
+   "url": "https://developer.ibm.com/articles/awb-enhancing-rag-performance-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Heading-aware + heading path | 2,713 | 534 | 0.0% | 2.1% | 0.785 | 0.966 | 0.859 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Heading-aware plus heading path reached hit@1 0.785, hit@5 0.966 and MRR 0.859, the best of the five strategies tested.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hierarchical chunking preserves that structure better.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Hierarchical chunking is said to preserve the structure of documents with strong hierarchical structure, such as legal contracts and technical docs with numbered sections, better than recursive splitting, though no measurement is given.",
+   "url": "https://denser.ai/blog/rag-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structured content: **0.704**",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 7,
+   "text": "Structured content achieved MRR@5 of 0.704 versus 0.531 for dense prose, so it ranked the correct passage much higher.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In contrast, the strongest methods achieve 10.4 times higher Precision@1 and markedly higher recall.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The strongest methods achieve 10.4 times higher Precision@1 than fixed-length character chunking.",
+   "url": "https://arxiv.org/html/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "dynamic token sizing is strongest in biology, physics and health, while paragraph grouping is strongest in legal and maths.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Best chunking strategy varied by domain: dynamic token sizing was strongest in biology, physics and health, while paragraph grouping was strongest in legal and maths.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gold structure beats LLM-induced structure on Wikipedia but not on QASPER.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Gold structure outperformed LLM-induced structure on Wikipedia but not on QASPER.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That gave **773 queries**, such as \"Declare request example data\"",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The benchmark used 773 queries drawn from h2/h3 headings of the English FastAPI docs, with BM25 as the retriever.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "adding context to chunks before embedding reduces retrieval failures by 49%, and by 67% when combined with reranking",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Anthropic's contextual retrieval research found that adding context to chunks before embedding reduces retrieval failures by 49%, and by 67% when combined with reranking.",
+   "url": "https://denser.ai/blog/rag-chunking-strategies/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q16"
+}

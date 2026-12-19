@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "cd8face455ffcfe3",
+ "resolved_url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/",
+ "url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/",
+ "verdicts": {
+  "The source advises a weekly five-minute glance at analytics as the right level of interaction for a blog.": 1,
+  "The source advises tracking pageviews and referrers rather than click events on a blog, adding custom events only for specific questions.": 1,
+  "The source notes that inflated pageview counts can come from bot traffic or the author's own repeat visits, and that most tools filter known bots automatically.": 1,
+  "The source notes that local development pageviews can pollute production stats if the analytics snippet is unconditionally in the layout, and suggests gating it behind site.analytics.enabled.": 1,
+  "The source recommends a weekly five-minute glance at analytics as the right level of interaction for an engineering blog.": 1,
+  "The source recommends that an engineering blog track only a short set of metrics: top pages this month, referrers, and rough visit count.": 1,
+  "The source recommends that an engineering blog track top pages this month, referrers, and rough visit count as its useful readership metrics.": 1,
+  "The source reports that inflated pageview counts can come from bot traffic or the owner's own repeat visits, and that most tools filter known bots automatically.": 1,
+  "The source says conversion funnels and bounce rate are not meaningful for a blog whose goal is that someone reads a post.": 1,
+  "The source says conversion funnels and bounce rate are not meaningful for an engineering blog whose goal is that someone reads a post.": 1,
+  "The source says time-on-page is unreliable for blog readership because RSS readers and reading-list apps skew it.": 1,
+  "The source says time-on-page is unreliable for blogs because RSS readers and reading-list apps skew it.": 1
+ },
+ "version": "insight-verify-v4"
+}

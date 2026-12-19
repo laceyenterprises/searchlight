@@ -1,0 +1,190 @@
+{
+ "arm_id": "codex-native.research",
+ "cell_sha": "ae7696b5b38f0545",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The clearest short-term comparison came from SHIFT Group, which reported about **10,000 additional pageviews** in an Advent Calendar month.",
+   "quote_found": false,
+   "resolved_url": "https://note.shiftinc.jp/n/n646d0c19a2d0",
+   "source_index": 1,
+   "text": "SHIFT Group reported about 10,000 additional pageviews in its December 2023 Advent Calendar month compared with months without the event.",
+   "url": "https://note.shiftinc.jp/n/n646d0c19a2d0?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "drew about 10,000 more pageviews and 1.4 times as many likes as months without the event.",
+   "quote_found": false,
+   "resolved_url": "https://note.shiftinc.jp/n/n646d0c19a2d0",
+   "source_index": 1,
+   "text": "SHIFT Group's December 2023 Advent Calendar drew about 10,000 more pageviews and 1.4 times as many likes as months without the event.",
+   "url": "https://note.shiftinc.jp/n/n646d0c19a2d0?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In December 2024, SHIFT expanded to two calendars and published a record 92 articles across the blog",
+   "quote_found": false,
+   "resolved_url": "https://note.shiftinc.jp/n/n646d0c19a2d0",
+   "source_index": 1,
+   "text": "In December 2024 SHIFT Group expanded to two Advent Calendars and published a record 92 articles across the blog.",
+   "url": "https://note.shiftinc.jp/n/n646d0c19a2d0?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The first calendar in 2022 had delayed some regular posts and required fixes after publication.",
+   "quote_found": false,
+   "resolved_url": "https://note.shiftinc.jp/n/n646d0c19a2d0",
+   "source_index": 1,
+   "text": "SHIFT Group's first Advent Calendar in 2022 delayed some regular posts and required fixes after publication.",
+   "url": "https://note.shiftinc.jp/n/n646d0c19a2d0?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nealle reported more traffic and a tendency toward more Hatena Bookmarks during its December 2024 calendar.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Nealle Developer's Blog reported more traffic and a tendency toward more Hatena Bookmarks during its December 2024 Advent Calendar.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The December event produced 29 posts, with weekends left free to ease review.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Nealle's December event produced 29 posts, with weekends left free to ease review.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its initial weekly schedule had broken after two months, and it published just one post in each of September and October.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Nealle's initial weekly schedule broke after two months, with just one post in each of September and October.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The blog recorded about 60,000 pageviews and 2,401 Hatena Bookmarks across 54 posts in its first year",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Nealle's blog recorded about 60,000 pageviews and 2,401 Hatena Bookmarks across 54 posts in its first year.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "sitewide pageviews on publication day and the following day were **26–33% above** the preceding week’s level, then returned to baseline within a few days.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "ABEJA's sitewide pageviews on publication day and the following day were 26–33% above the preceding week's level, then returned to baseline within a few days.",
+   "url": "https://tech-blog.abeja.asia/entry/advent-2026-day1-1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of the observed Hatena Bookmarks, 56% arrived within 24 hours and 81% within three days.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "ABEJA found 56% of observed Hatena Bookmarks arrived within 24 hours and 81% within three days.",
+   "url": "https://tech-blog.abeja.asia/entry/advent-2026-day1-1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The team credited older articles found through search with sustaining traffic.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "ABEJA credited older articles found through search with sustaining traffic.",
+   "url": "https://tech-blog.abeja.asia/entry/advent-2026-day1-1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "December calendars contributing 25–35 posts each year and annual output reaching 92 posts in 2025.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "ABEJA's output rose from 2022 onward, with December calendars contributing 25–35 posts each year and annual output reaching 92 posts in 2025.",
+   "url": "https://tech-blog.abeja.asia/entry/advent-2026-day1-1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It published 46 posts in fiscal 2024 and 112 in fiscal 2025 by February 2026.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Next Inc. published 46 posts in fiscal 2024 and 112 in fiscal 2025 by February 2026.",
+   "url": "https://www.next.inc/articles/2026/tech-blog-300-posts-milestone.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "rose from 139 average daily active users in 2024 to 208 in 2025 and 323 in early 2026 through February 19.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Next Inc.'s average daily active users rose from 139 in 2024 to 208 in 2025 and 323 in early 2026 through February 19.",
+   "url": "https://www.next.inc/articles/2026/tech-blog-300-posts-milestone.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It flagged reliance on a few prolific authors as an operating problem.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Next Inc. flagged reliance on a few prolific authors as an operating problem.",
+   "url": "https://www.next.inc/articles/2026/tech-blog-300-posts-milestone.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It recorded over 30,000 GA4 views from January 1 to December 14, 2025, and reported about 23,000 more views than the prior year.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "SpiderPlus recorded over 30,000 GA4 views from January 1 to December 14, 2025, about 23,000 more than the prior year.",
+   "url": "https://techblog.spiderplus.co.jp/entry/2025/12/26/083000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The team used rotating editors, a shared topic backlog, and separate writing, design, and PR roles to keep posts moving.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "SpiderPlus used rotating editors, a shared topic backlog, and separate writing, design, and PR roles to keep posts moving.",
+   "url": "https://techblog.spiderplus.co.jp/entry/2025/12/26/083000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tuesday around 11 a.m. became a common slot, and about one-third of posts went out during the 11 a.m. hour.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "M3 Tech Blog made Tuesday around 11 a.m. a common publishing slot, with about one-third of posts going out during the 11 a.m. hour.",
+   "url": "https://www.m3tech.blog/entry/1000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The team observed pageviews picking up roughly an hour after release, especially during lunch.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "M3 observed pageviews picking up roughly an hour after release, especially during lunch.",
+   "url": "https://www.m3tech.blog/entry/1000",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06",
+ "render": {
+  "chars_in": 4243,
+  "chars_out": 4243,
+  "citations_mapped": 8,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "901b15fc50089503"
+}

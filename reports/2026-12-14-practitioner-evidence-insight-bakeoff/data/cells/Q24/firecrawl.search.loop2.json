@@ -1,0 +1,414 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 71.0,
+  "usd": 0.058929999999999996
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.4,
+ "duplicates_merged": 1,
+ "ended_at": "2026-12-14T12:15:15.064445Z",
+ "error_class": null,
+ "gap_call": {
+  "cost": {
+   "basis": "subscription",
+   "usd": 0.0
+  },
+  "model": "claude-sonnet-5-5",
+  "model_calls": 1,
+  "queries": [
+   "randomized controlled trial or holdout group measuring business impact of AI agents deployed in production customer support or coding",
+   "difference-in-differences staggered rollout AI agent adoption adopting vs non-adopting teams productivity outcomes"
+  ],
+  "status": "ok",
+  "usage": {
+   "cache_write": 4618,
+   "cache_write_1h": 0,
+   "cache_write_5m": 4618,
+   "cached_input": 649,
+   "input": 4620,
+   "output": 86,
+   "reasoning": 0,
+   "total_billable": 5355
+  }
+ },
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 21479,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c1c56074efb4c051e5f74a5af9dc0e673a8945357a63a0f0f8d7a732470bc55a",
+   "title": "Agentic AI, explained",
+   "url": "https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained"
+  },
+  {
+   "chars_delivered": 14645,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-02-26",
+   "sha256": null,
+   "sha256_kept": "9f6ddda96c4fe7232faac81811893d94bdc73599bcc4dcbd172c475c2432317c",
+   "title": "The KPIs that actually matter for production AI agents",
+   "url": "https://cloud.google.com/transform/the-kpis-that-actually-matter-for-production-ai-agents"
+  },
+  {
+   "chars_delivered": 22007,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "3fa3bae35976287e78533311c4ecb72227dfa9ad253ddc32493716fbed9bae9d",
+   "title": "Measuring Production Agent Performance: A Deep Dive Into How ...",
+   "url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html"
+  },
+  {
+   "chars_delivered": 19098,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-10",
+   "sha256": null,
+   "sha256_kept": "e1509cf1cbdd7864104b71ebb98217fb69bf466597653e8ea1d1d60731edad0d",
+   "title": "Companies Are Adopting AI Agents Faster Than They Can Govern Them",
+   "url": "https://www.liferay.com/resource-hub/blogs/companies-are-adopting-ai-agents-faster-than-they-can-govern-them"
+  },
+  {
+   "chars_delivered": 27276,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-04",
+   "sha256": null,
+   "sha256_kept": "5615f2328c19810f97637a33636e3709cbdabfed35f18f9839470142db1ad728",
+   "title": "15 Chatbot vs AI Agent Performance Statistics for 2026",
+   "url": "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics"
+  },
+  {
+   "chars_delivered": 18701,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "fe92b25eba3c16fc48750717c3a2bb70e0661a78f4804c2e7b9f3b909fbfe52e",
+   "title": "AI Agent KPIs: A Framework for Measuring What Matters",
+   "url": "https://www.domo.com/glossary/ai-agent-kpis"
+  },
+  {
+   "chars_delivered": 29213,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "27b20352d4311d07eb75d17fa35c3e51b1fadbf4611ba7bdc307bf87efa8467f",
+   "title": "Operational standards for AI agents - Cloud Adoption Framework",
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards"
+  },
+  {
+   "chars_delivered": 28207,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1fa8ddc693de27012d55a8e31ce30831a4066800272f8cfb0fa5e812c1ed39e2",
+   "title": "AI Agents and Higher-Order Work",
+   "url": "https://suproteem.is/assets/files/agents.pdf"
+  },
+  {
+   "chars_delivered": 26622,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-26",
+   "sha256": null,
+   "sha256_kept": "d371cb25a20d4fcf5e67cdd365990ade661b761bf2c28a1c5a459050bd778ea0",
+   "title": "When Do AI Agents Help Teams Deploy Software Changes Faster?",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/"
+  },
+  {
+   "chars_delivered": 37026,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "9e3c233aab0b015d249614fe8146e8f8f12a9f5e735013d79ee97f93f9360a70",
+   "title": "AI Agent Examples Shaping The Business Landscape",
+   "url": "https://www.databricks.com/blog/ai-agent-examples-shaping-business-landscape"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 19533.9,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "15f8aa1cf894c300cdd1d16e7b903d204aa07d66565600cbd8904c5604a26a5b",
+ "question_id": "Q24",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What comparison groups have teams used to estimate the business impact of AI agents deployed in production?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "e8962a4716cb4eb082f774ca868f062d",
+ "response": {
+  "chars": 1239992,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 21.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 21
+       }
+      }
+     ],
+     "usd": 0.01743
+    },
+    "error_class": null,
+    "query": "What comparison groups have teams used to estimate the business impact of AI agents deployed in production?",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "What comparison groups have teams used to estimate the business impact of AI agents deployed in production?",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained",
+     "https://cloud.google.com/transform/the-kpis-that-actually-matter-for-production-ai-agents",
+     "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+     "https://www.liferay.com/resource-hub/blogs/companies-are-adopting-ai-agents-faster-than-they-can-govern-them",
+     "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics",
+     "https://www.domo.com/glossary/ai-agent-kpis",
+     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards",
+     "https://suproteem.is/assets/files/agents.pdf",
+     "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+     "https://www.databricks.com/blog/ai-agent-examples-shaping-business-landscape"
+    ],
+    "status": "ok"
+   }
+  ],
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 38.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 38
+       }
+      }
+     ],
+     "usd": 0.03154
+    },
+    "error_class": null,
+    "query": "randomized controlled trial or holdout group measuring business impact of AI agents deployed in production customer support or coding",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "randomized controlled trial or holdout group measuring business impact of AI agents deployed in production customer support or coding",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://dotwork.com/post/measuring-ai-coding-tools-delivery",
+     "https://sage.cs.princeton.edu/trends/emerging-trends-paper.pdf",
+     "https://arxiv.org/html/2503.18238v3",
+     "https://www.redwood.com/resource/ai-and-agentic-orchestration-benchmarks/",
+     "https://neo4j.com/blog/knowledge-graph/mit-agentic-ai-production-leaders/",
+     "https://medium.com/data-science-collective/only-11-of-ai-agents-make-it-to-production-dddde4c684d6",
+     "https://www.zdnet.com/article/agentic-ai-in-customer-service/",
+     "https://sms.onlinelibrary.wiley.com/doi/10.1002/smj.70112",
+     "https://www.researchsquare.com/article/rs-11195857/v1.pdf",
+     "https://fion.ac/jellyfish.pdf"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 12.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 12
+       }
+      }
+     ],
+     "usd": 0.00996
+    },
+    "error_class": null,
+    "query": "difference-in-differences staggered rollout AI agent adoption adopting vs non-adopting teams productivity outcomes",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "difference-in-differences staggered rollout AI agent adoption adopting vs non-adopting teams productivity outcomes",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+     "https://writer.com/blog/enterprise-ai-adoption-2026/",
+     "https://arxiv.org/html/2607.08920v1",
+     "https://www.anthropic.com/research/working-with-ai",
+     "https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained",
+     "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+     "https://www.library.hbs.edu/working-knowledge/whos-adopting-ai-agents-and-what-theyre-actually-doing-with-them",
+     "https://learn.microsoft.com/en-us/agents/adopt-overview",
+     "https://www.augmentcode.com/guides/why-ai-agent-metrics-lie",
+     "https://www.digitalapplied.com/blog/ai-agent-adoption-2026-enterprise-data-points"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T12:14:55.530467Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

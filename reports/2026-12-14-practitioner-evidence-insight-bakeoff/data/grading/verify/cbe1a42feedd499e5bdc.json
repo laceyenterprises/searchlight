@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "d83e67c30921a8ed",
+ "resolved_url": "https://dev.to/suraj_khaitan_f893c243958/retrieval-augmented-generation-rag-agents-how-to-build-grounded-tool-using-genai-systems-fhf",
+ "url": "https://dev.to/suraj_khaitan_f893c243958/retrieval-augmented-generation-rag-agents-how-to-build-grounded-tool-using-genai-systems-fhf",
+ "verdicts": {
+  "The RAG agents article recommends measuring citation coverage, defined as the percentage of answers with at least one citation, as a starter metric.": 1,
+  "The RAG agents article recommends measuring groundedness using an evaluator score or a \"supported claims ratio\" as a starter metric.": 1,
+  "The RAG agents article recommends measuring retrieval precision, i.e. whether the top citations are actually relevant, as a starter metric.": 1,
+  "The RAG agents article suggests building a small offline evaluation set of even 50–200 questions to test grounding.": 0,
+  "The article advises a verification rule for the agent: if it cannot cite a source for a statement, it must label it as uncertainty or ask a follow-up.": 1,
+  "The article advises iterating on retrieval first, then prompting, and adding verification under the rule \"no citation → no claim\".": 1,
+  "The article recommends a verification rule where an agent that cannot cite a source for a statement must label it as uncertainty or ask a follow-up.": 1,
+  "The article recommends building an offline evaluation set of roughly 50–200 questions to test agents.": 1,
+  "The article recommends iterating on retrieval first, then prompting, when improving evaluation results.": 1,
+  "The article suggests measuring groundedness with an evaluator score or a \"supported claims ratio\" to test whether answers are backed by cited sources.": 1,
+  "The article suggests measuring retrieval precision by checking whether the top citations are actually relevant.": 1,
+  "The article suggests tracking citation coverage, the percentage of answers that include at least one citation.": 1,
+  "The article's offline eval set also includes expected follow-up questions and red-team prompts for injection.": 1,
+  "The article's offline eval set includes expected source documents and disallowed sources for each question, allowing checks of whether cited pages are the right ones.": 1,
+  "The evaluation set should include red-team prompts for injection and expected follow-up questions.": 1,
+  "The offline evaluation set should specify expected source documents and disallowed sources, so cited sources can be checked against them.": 1
+ },
+ "version": "insight-verify-v4"
+}

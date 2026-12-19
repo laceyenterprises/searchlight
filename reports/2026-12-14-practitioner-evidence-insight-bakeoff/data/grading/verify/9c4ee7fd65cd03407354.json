@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "2b803f086e41d62b",
+ "resolved_url": "https://adevinta.com/techblog/a-pragmatic-evaluation-of-software-engineering-ai-tooling/",
+ "url": "https://adevinta.com/techblog/a-pragmatic-evaluation-of-software-engineering-ai-tooling/",
+ "verdicts": {
+  "Adevinta assigned teams to GitHub Copilot, Cursor, or Claude Code, using Copilot (already deployed to 62.9% of surveyed engineers) as the practical control, without individual-level randomization.": 1,
+  "Adevinta found Copilot gave roughly 1% productivity gain and a 44% completion rate, with authors warning the study was small, short, and vulnerable to estimation bias.": 1
+ },
+ "version": "insight-verify-v4"
+}

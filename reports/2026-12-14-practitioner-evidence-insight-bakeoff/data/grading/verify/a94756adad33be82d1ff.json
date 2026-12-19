@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "c2ef7940debcc01d",
+ "resolved_url": "https://writebros.ai/case-studies/from-90-minutes-of-editing-to-25-minutes-per-article",
+ "url": "https://writebros.ai/case-studies/from-90-minutes-of-editing-to-25-minutes-per-article",
+ "verdicts": {
+  "A 1,400-word reverse-osmosis pretreatment article could take almost as long to clean up as the team needed to assemble its source material, making editorial cleanup the slowest stage of the publishing workflow.": 1,
+  "An industrial water treatment supplier's three-person content team used WriteBros.ai to rework 42 technical articles, cutting average editing time from 90 to 25 minutes per article and recovering 45.5 hours.": 1,
+  "Before adopting WriteBros.ai, every AI-assisted draft at the water treatment supplier required roughly 90 minutes of editor attention before it was technically clear and publishable.": 1,
+  "In 31 of 42 audited articles (74%), AI drafts spent multiple paragraphs on concepts the audience already understood, making this the most common cleanup problem.": 1,
+  "Sentence-level cleanup rather than technical correction accounted for most of the revision workload; only a minority of edits changed specifications, process details, or maintenance recommendations.": 1,
+  "The audit covered all 42 technical articles produced during a six-week revision window, comparing original AI-assisted drafts with editor-approved versions.": 1,
+  "Twenty-seven of the 42 articles (64%) had passages where different treatment methods were described with nearly interchangeable language, blurring technical distinctions that editors had to restore.": 1
+ },
+ "version": "insight-verify-v4"
+}

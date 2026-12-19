@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "7a2de237ee54da5a",
+ "resolved_url": "https://reutersinstitute.politics.ox.ac.uk/journalism-media-and-technology-trends-and-predictions-2026",
+ "url": "https://reutersinstitute.politics.ox.ac.uk/journalism-media-and-technology-trends-and-predictions-2026",
+ "verdicts": {
+  "In the Reuters Institute's survey of 280 digital news leaders, 44% said AI initiatives showed promising results while 42% called them limited; 67% said AI efficiencies had not saved any jobs.": 1,
+  "Newsquest had more than 30 AI-assisted reporters using News Creator, with reported capacity of up to 30 stories per reporter per day.": 1,
+  "The Newsquest report gives no pre-adoption output baseline or realised average output.": 0,
+  "The Reuters Institute reported that more than 30 specialist AI-assisted reporters at Newsquest used News Creator to draft up to 30 stories per day.": 0
+ },
+ "version": "insight-verify-v4"
+}

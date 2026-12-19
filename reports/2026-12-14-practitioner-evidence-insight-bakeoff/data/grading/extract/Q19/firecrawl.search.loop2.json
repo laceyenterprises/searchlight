@@ -1,0 +1,232 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "11b1a115448f7083",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "avoid adding irrelevant text. Models are sensitive to distraction, especially with large inputs.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source does not report accuracy differences between retrieval and in-prompt reference material; it only advises that models are sensitive to distraction from irrelevant text in large inputs.",
+   "url": "https://hamel.dev/blog/posts/evals-faq/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG is a static approach: _the model retrieves all necessary information for answering a question and adds this information to the context window before attempting to answer the question_.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source contrasts RAG with agents: RAG is a static approach in which the model retrieves all necessary information and adds it to the context window before answering.",
+   "url": "https://cameronrwolfe.substack.com/p/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the retrieval layer may surface the wrong document, the prompt template may truncate important context, or a tool call may just time out.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source does not report any evaluation comparing answer accuracy between retrieving reference material and placing it directly in an agent's prompt. It only notes that retrieval-layer failures, such as surfacing the wrong document, can degrade system quality even when the model performs well on benchmarks.",
+   "url": "https://launchdarkly.com/blog/llm-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retrieval returns irrelevant results because query formulation / retrieval strategy was never defined (or poorly defined).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Orq.ai guide says retrieval can fail when query formulation or retrieval strategy is poorly defined, producing irrelevant results, a failure mode distinct from putting material directly in the prompt. It reports no accuracy comparison between the two approaches.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG evaluation metrics assess both **what information was retrieved** and **what the model did with it**.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Mercor guide does not report any accuracy comparison between retrieving reference material (RAG) and placing it directly in an agent's prompt; it only describes how RAG is evaluated.",
+   "url": "https://www.mercor.com/resources/apex/llm-evaluation-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The middle parts of a long input might be under-attended.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The FAQ notes that the middle parts of a long input might be under-attended by models, which is a risk of placing large amounts of material directly in the prompt.",
+   "url": "https://hamel.dev/blog/posts/evals-faq/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instead of pre-loading all relevant context, the agent explores and dynamically decides when new context is necessary.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Agents use a more dynamic, progressive-disclosure approach to context, exploring and deciding when new context is needed instead of pre-loading all relevant context.",
+   "url": "https://cameronrwolfe.substack.com/p/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An LLM judge could then assess whether the response is accurate, grounded in the source material, relevant to the question, and clear enough for the customer to act on.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A support assistant that answers using help docs as a reference can be judged by an LLM judge on whether its response is accurate, grounded in the source material, relevant, and clear. This is an example of a grounding evaluation, not a retrieval-versus-in-prompt comparison.",
+   "url": "https://launchdarkly.com/blog/llm-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retrieval works for most queries but fails consistently on ambiguous or multi-part questions.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Orq.ai guide says retrieval can work for most queries yet fail consistently on ambiguous or multi-part questions, so retrieval accuracy varies by query type.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retrieval precision** measures how much of the retrieved material is relevant, while context recall assesses whether the system retrieved the required information against a reference.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Retrieval precision measures how much of the retrieved material is relevant, while context recall measures whether the required information was retrieved against a reference.",
+   "url": "https://www.mercor.com/resources/apex/llm-evaluation-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use the largest chunk (with caveats) that likely contains the answer. This reduces the number of queries and avoids context fragmentation.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The FAQ recommends using the largest chunk likely to contain the answer, which reduces the number of queries and avoids context fragmentation.",
+   "url": "https://hamel.dev/blog/posts/evals-faq/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "As the number of tokens in an agent’s context grows, models are less capable of accurately recalling information.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Model recall accuracy degrades as the number of tokens in an agent's context grows (context rot), even with long-context models, so context must be actively refined.",
+   "url": "https://cameronrwolfe.substack.com/p/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a strong judge flipped roughly 15% of its verdicts when the two answers were shown in reverse order.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "LLM judges used to score answer quality are unreliable. A strong judge flipped roughly 15% of its verdicts when the order of two answers was reversed.",
+   "url": "https://launchdarkly.com/blog/llm-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent answers from prior world knowledge because the prompt never explicitly requires grounding in retrieved sources.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Orq.ai guide says an agent may answer from prior world knowledge when its prompt does not explicitly require grounding in retrieved sources, which affects answer accuracy.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A system might miss an important contract clause during retrieval or retrieve it but generate a claim the source doesn't support.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "RAG evaluation can separate retrieval failures (missing a contract clause) from generation failures (making a claim the source does not support).",
+   "url": "https://www.mercor.com/resources/apex/llm-evaluation-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you should consider preprocessing or filtering the document (via keyword search or a lightweight retriever) to isolate relevant sections before feeding a huge chunk.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "When cost and latency are bottlenecks, the FAQ suggests filtering the document with keyword search or a lightweight retriever before feeding a huge chunk to the model.",
+   "url": "https://hamel.dev/blog/posts/evals-faq/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tested four frontier judges across four benchmarks and found none were uniformly reliable.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A RAND study of four frontier judges across four benchmarks found none uniformly reliable. On a paraphrase test the weakest judge matched the expected score only 40% of the time.",
+   "url": "https://launchdarkly.com/blog/llm-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retrieval returns relevant documents, but the agent uses information from the wrong section or document",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Orq.ai guide lists a failure mode in which retrieval returns relevant documents but the agent uses information from the wrong section or document.",
+   "url": "https://orq.ai/reports/evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ragas's faithfulness metric uses retrieved context without requiring a reference answer.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Ragas's faithfulness metric scores answers using retrieved context and does not need a reference answer.",
+   "url": "https://www.mercor.com/resources/apex/llm-evaluation-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "your LLM needs the right context to generate accurate answers. The question isn’t whether to use retrieval, but how to retrieve effectively.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The FAQ states that the core principle of RAG is that the LLM needs the right context to generate accurate answers, and the question is how to retrieve effectively, not whether to.",
+   "url": "https://hamel.dev/blog/posts/evals-faq/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "while still reflecting performance on controlled test cases rather than real user behavior.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "LaunchDarkly offline evaluations compare AI Config variations (models, instructions, parameters) on reusable datasets with judges before production, but they reflect controlled test cases rather than real user behavior.",
+   "url": "https://launchdarkly.com/blog/llm-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ragas's context precision can also account for where relevant results appear in the ranking.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Ragas context precision accounts for where relevant material appears in the retrieved ranking, unlike simple precision@k.",
+   "url": "https://www.mercor.com/resources/apex/llm-evaluation-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Move instructions between prompts and measure which produces better results for your specific task.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The FAQ recommends testing approaches empirically, since models handle system and user prompts differently, and says to measure which placement of instructions works better for a task.",
+   "url": "https://hamel.dev/blog/posts/evals-faq/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A high score doesn't eliminate risk; it reflects performance on the cases and conditions that were tested.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Evaluation scores reflect only the tested cases and conditions, and results vary between attempts, so repeated trials and baselines matter for nondeterministic systems.",
+   "url": "https://www.mercor.com/resources/apex/llm-evaluation-metrics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use consistent datasets, configurations, reference materials, scoring rules, and graders.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Results should be compared under consistent datasets, configurations, reference materials, scoring rules, and graders.",
+   "url": "https://www.mercor.com/resources/apex/llm-evaluation-metrics/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q19"
+}

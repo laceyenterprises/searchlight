@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "479ee8facc4b2de9",
+ "resolved_url": "https://mattias.engineer/blog/2025/year-in-review/",
+ "url": "https://mattias.engineer/blog/2025/year-in-review",
+ "verdicts": {
+  "Mattias Fjellström's 'Terraform Actions: Deep-Dive' post reported 16,266 views in his 2025 year-end review; the post is 3,910 words with an estimated 19-minute reading time.": 1
+ },
+ "version": "insight-verify-v4"
+}

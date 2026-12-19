@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "991e64f76f1e860f",
+ "resolved_url": "https://www.francaise-du-numerique.fr/en/articles/editorial-brief-expert-interview-ai/",
+ "url": "https://www.francaise-du-numerique.fr/en/articles/editorial-brief-expert-interview-ai/",
+ "verdicts": {
+  "For statistics lacking context, Française du Numérique's acceptance record retains the original link, exact table or passage, reference period, unit, and territory.": 1,
+  "Française du Numérique keeps exact quotations, paraphrases, confirmed facts, contextual feedback, and unresolved points distinct.": 1,
+  "Française du Numérique requires a competent person to validate facts and conditions in specified passages, and forbids mixing authorized real examples with fictional simulations.": 1,
+  "Française du Numérique's guide says AI should use only supplied material, and unsupported sections become follow-up questions rather than invented paragraphs.": 1
+ },
+ "version": "insight-verify-v4"
+}

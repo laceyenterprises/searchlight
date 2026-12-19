@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "a811d10e710a29b6",
+ "resolved_url": "https://draft.dev/learn/scaling-developer-content",
+ "url": "https://draft.dev/learn/scaling-developer-content",
+ "verdicts": {
+  "ContainIQ published 225 pieces in 14 months and reached over 200,000 monthly visitors, with milestones of about 10k at 3 months, 50k at 6 months and 150k at 12 months.": 1,
+  "Draft.dev states that successful developer-content companies keep increasing publishing volume as they grow, and that reaching 100,000+ pageviews within 12 months requires 3–5 new high-quality pieces per week.": 1,
+  "Draft.dev's roundup lists higher-volume developer blogs with larger audiences, e.g., DigitalOcean at 10–20 posts/week with over 5,000,000 monthly visitors versus Strapi at 1–2/week with 150,000.": 1,
+  "Draft.dev's table lists developer-tool brands with higher weekly volume alongside higher monthly visitors, e.g. Strapi at 1–2 posts/week with 150,000 visitors and DigitalOcean at 10–20 posts/week with over 5,000,000 (estimated).": 1
+ },
+ "version": "insight-verify-v4"
+}

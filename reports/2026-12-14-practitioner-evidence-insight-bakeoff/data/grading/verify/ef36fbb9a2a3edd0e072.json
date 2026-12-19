@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "5504b43173ae7b67",
+ "resolved_url": "https://iambishal.com/ai-lab/projects/rag-chunking-benchmark",
+ "url": "https://iambishal.com/ai-lab/projects/rag-chunking-benchmark",
+ "verdicts": {
+  "Adding the heading path to structure-aware chunks raised heading-dependent question recall from 0% to 100% and table-row recall from 0% to 78%.": 1,
+  "Adding the heading path to structure-aware chunks raised recall@5 from 25% to 87% in the chunking benchmark.": 1,
+  "Adding the heading path took structure-aware chunks from 0% to 100% on heading-dependent questions and from 0% to 78% on table rows.": 1,
+  "End to end, heading-path chunks scored 88% answer accuracy on both Haiku and Sonnet, while 510-token fixed chunks reached 92% (Haiku) and 96% (Sonnet).": 0,
+  "End to end, plain 510-token chunks with 15% overlap beat heading-path chunks on Sonnet (96% vs 88%), though at 2.5 times the answer cost.": 1,
+  "In the chunking benchmark, structure-aware chunks without the heading path scored 25% recall@5, because the right row came back but never said whose it was.": 1,
+  "Prefixing the heading path to the same structure-aware chunks raised recall@5 to 87%, and to 95% with dense retrieval.": 1,
+  "Splitting by structure without carrying the heading path performed worse than 256-token fixed-size chunks.": 1,
+  "Structure-aware chunks with the heading path (87% recall@5) beat 256-token fixed chunks (79%) and recursive splitting (78%), but only matched 510-token fixed chunks (88%) with hybrid retrieval.": 1,
+  "Structure-aware chunks with the heading path beat 256-token fixed chunks (87% vs 79%) and recursive splitting (78%) on recall@5, but only matched 510-token fixed chunks (88%) with hybrid retrieval.": 1,
+  "Structure-aware chunks with the heading path reached 95% recall@5 with dense retrieval, and 100% on heading-dependent questions.": 1
+ },
+ "version": "insight-verify-v4"
+}

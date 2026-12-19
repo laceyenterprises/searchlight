@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6d01ace783a9ae83",
+ "resolved_url": "https://blogs.cisco.com/cisco-devnet/product-sprints-for-developer-oriented-portals-and-content",
+ "url": "https://blogs.cisco.com/developer/product-sprints-for-developer-oriented-portals-and-content",
+ "verdicts": {
+  "Cisco DevNet's article lists Time to First Hello World (TTFHW), covering a first app, integration, or API call, under 10 minutes as a product-market fit indicator for developer portals.": 1,
+  "The Cisco DevNet article recommends correlating unique documentation page visits and downloads or copies of OpenAPI, SDK, and MCP documentation with increases in API requests.": 1,
+  "The Cisco DevNet article tracks a copy_for_ai event that counts how many times, and on which page, users copy Markdown to continue work in AI agents.": 1,
+  "The Cisco DevNet article tracks download_openapi_doc, download_mcp_doc, and download_sdk_doc events to count full-document downloads for local use or AI-agent workflows.": 1,
+  "The Cisco DevNet article treats Time-to-Completion for educational content as a friction metric, flagging a lab designed for 30 minutes that averages an hour.": 1,
+  "The Cisco DevNet article uses text_select/text_copy events, triggered by interaction with 500+ characters, as a proxy for copying content for AI on pages without an explicit button.": 1
+ },
+ "version": "insight-verify-v4"
+}

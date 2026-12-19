@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b6300166e3f94e26",
+ "resolved_url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
+ "url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
+ "verdicts": {
+  "Arize argues that synthetic LLM-generated test cases tend to be happy-path examples that miss edge cases real users trigger, which is why it uses real traces.": 1,
+  "Arize uses LLM-based evaluators rather than exact output matching, because AI outputs vary in phrasing and exact matching creates brittle tests.": 1,
+  "Arize's approach to testing its Alyx agent is to capture real production traces and use them as test cases.": 1,
+  "Arize's shared dataset lets team members add traces for bugs they find, so everyone tests against the same data.": 1,
+  "Each Arize test case contains the input trace (exact user query and context) plus an expected result written as a natural language description.": 1,
+  "When something breaks in production at Arize, the failing trace becomes a test case, so tests reproduce the exact conditions that caused the problem.": 1
+ },
+ "version": "insight-verify-v4"
+}

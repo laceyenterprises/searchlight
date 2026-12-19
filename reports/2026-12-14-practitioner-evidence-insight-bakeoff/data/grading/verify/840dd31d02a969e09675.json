@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e9633c36d4017e48",
+ "resolved_url": "https://arize.com/blog/anthropic-tips-how-to-build-evals-you-can-trust/",
+ "url": "https://arize.com/blog/ai-agent-evaluation-how-to-build-evals-you-can-trust",
+ "verdicts": {
+  "A smaller, inexpensive model can mine the trace archive by clustering similar trajectories, tagging recurring failure modes, and surfacing unusual tool sequences.": 1,
+  "Arize's guidance describes a five-step eval data pipeline: study a public benchmark, mine production traces, create a small expert-labeled reference set, calibrate a capable model against those labels, and repeat as the system changes.": 1,
+  "Customer complaints capture only failures visible enough to provoke a report, so the larger opportunity lies in the hundreds of thousands or millions of unread agent trajectories.": 1,
+  "Mining traces turns observability data into evaluation data, deciding which behaviors earn a permanent place in the test suite.": 1,
+  "Teams are advised to start with reported incidents and then analyze the larger archive of production transcripts that no human has reviewed.": 1,
+  "The mining model can also identify examples resembling known incidents and find cases where the agent succeeded through a suspicious path.": 1
+ },
+ "version": "insight-verify-v4"
+}

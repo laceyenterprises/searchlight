@@ -1,0 +1,2869 @@
+{
+ "digest": "1a740174604b1612",
+ "text_digests": {
+  "Q06-k1": "871a838911274cc8",
+  "Q06-k100": "57a38c8b62fcc393",
+  "Q06-k101": "f84ed57e5bc67a31",
+  "Q06-k103": "a89392e03243cfb0",
+  "Q06-k105": "c5003beae56c1a1c",
+  "Q06-k106": "9fde2a8dae1df1ef",
+  "Q06-k107": "34b79aa420885bfa",
+  "Q06-k108": "91ab880837e5056d",
+  "Q06-k109": "8f351ca1b8aa0e65",
+  "Q06-k11": "7f7bb77b9d68c983",
+  "Q06-k110": "5f89c68a28982450",
+  "Q06-k111": "740d4f09cf585370",
+  "Q06-k112": "ea9ac03d9f569399",
+  "Q06-k113": "ac3d3f5ac24ee3bb",
+  "Q06-k114": "bd547d653fbd5e9b",
+  "Q06-k115": "b4f6fabcd65c437b",
+  "Q06-k116": "ca413bb4636e4f55",
+  "Q06-k117": "70e82183e56982b5",
+  "Q06-k118": "836fc78f6df48b32",
+  "Q06-k119": "28951fc3e5f8ddc1",
+  "Q06-k12": "339432fb43dc0910",
+  "Q06-k120": "fe3b281bfca95489",
+  "Q06-k121": "fb75eb4e2c04f9fd",
+  "Q06-k122": "80437d7cafce874e",
+  "Q06-k123": "cf0da4dfd4e4334e",
+  "Q06-k124": "2716073ffe375d5c",
+  "Q06-k125": "2819eae4a3557204",
+  "Q06-k126": "0dd327977c1fdce5",
+  "Q06-k127": "d97105026f3a15fa",
+  "Q06-k128": "72c01ba376d8f730",
+  "Q06-k129": "69ad068d81bfa28c",
+  "Q06-k13": "4ffc156b12bd105f",
+  "Q06-k130": "e09c6f429e9552eb",
+  "Q06-k131": "f842b60f2da6b402",
+  "Q06-k132": "28bfb1552af69de0",
+  "Q06-k133": "c95aa06fb7416957",
+  "Q06-k134": "c2a4f3ecb54376a6",
+  "Q06-k135": "7c5882aaf77ca6cd",
+  "Q06-k136": "5df0f050000dece2",
+  "Q06-k137": "594e9a1b5d0fb963",
+  "Q06-k138": "4518801775185161",
+  "Q06-k139": "bc131831c5ba7fc3",
+  "Q06-k14": "51ab74fb89a2bd75",
+  "Q06-k140": "0450380a0a284a7e",
+  "Q06-k141": "da8850672947efa4",
+  "Q06-k142": "abd2bb854a29676a",
+  "Q06-k143": "d0691a0ecd3a024d",
+  "Q06-k144": "f9bd2800acbd641e",
+  "Q06-k145": "bda7061ba83adc50",
+  "Q06-k148": "d2043fd6344fc0e7",
+  "Q06-k149": "62bf426490125faf",
+  "Q06-k15": "f808f4efc4bd14d2",
+  "Q06-k151": "ea2d39494542ca14",
+  "Q06-k152": "7adc7519d8406053",
+  "Q06-k153": "ad7025fdaa62697f",
+  "Q06-k154": "9e97a9eb563eefc1",
+  "Q06-k155": "08365e65f2ab2aad",
+  "Q06-k156": "fa6cd7ca2970ff39",
+  "Q06-k158": "f4d7ada5ec1041dc",
+  "Q06-k159": "55059a7ae72b031b",
+  "Q06-k16": "66b84fa93c6fff0b",
+  "Q06-k160": "0026f212f8a3d00a",
+  "Q06-k161": "8197ad0514618147",
+  "Q06-k162": "032d3b7594751f2b",
+  "Q06-k163": "ef07dc82c639a680",
+  "Q06-k164": "ef3c8e5a0bdb9eb7",
+  "Q06-k165": "6d1846e860b2c782",
+  "Q06-k166": "094660a40f92c19d",
+  "Q06-k167": "917d868be21a1e7b",
+  "Q06-k168": "9052da719a9339b4",
+  "Q06-k169": "26e25ae469786b15",
+  "Q06-k17": "da2fbc9a926be66b",
+  "Q06-k170": "d76dc02690b49469",
+  "Q06-k171": "3d7e6f33793b2da6",
+  "Q06-k172": "f9b9f8832dafba73",
+  "Q06-k173": "a4f893a252f72b7a",
+  "Q06-k174": "0c95e23c6c8fa74a",
+  "Q06-k175": "e350fcd97cf3c2eb",
+  "Q06-k176": "57d108b0a36b940e",
+  "Q06-k178": "06ba4ab5797333b8",
+  "Q06-k179": "5367faba5a047a95",
+  "Q06-k18": "1970e66b00c9486f",
+  "Q06-k180": "90fa46c032df78f2",
+  "Q06-k181": "45f940468144d9d2",
+  "Q06-k183": "f6693af47048e8f7",
+  "Q06-k184": "11992a69bc4aadea",
+  "Q06-k185": "3650c2e10cec03c6",
+  "Q06-k186": "4ad64d99eb03065f",
+  "Q06-k187": "6460161e370c7380",
+  "Q06-k188": "daa89254a1f94a21",
+  "Q06-k189": "22ca1aea6ca77b18",
+  "Q06-k190": "fa607c96d997c2d6",
+  "Q06-k191": "50e98ec5019f44b4",
+  "Q06-k192": "38fccec6304afd5f",
+  "Q06-k193": "333aef398bf6cc2c",
+  "Q06-k194": "62bf23ac663f1833",
+  "Q06-k195": "81019e7ae12f0fca",
+  "Q06-k197": "fefcebc329d3d761",
+  "Q06-k198": "71e1ce645e71d90b",
+  "Q06-k199": "b0ec3e0c0ec86231",
+  "Q06-k2": "ff6c970e50d1b08b",
+  "Q06-k20": "664a28ced0fe9bc7",
+  "Q06-k200": "de769589f6c770d2",
+  "Q06-k201": "4b676a9e5213f8b1",
+  "Q06-k202": "81b2260d8600510b",
+  "Q06-k203": "3109d0f94d4a9bf5",
+  "Q06-k204": "01609e5346c51e29",
+  "Q06-k205": "8618ff0e3bf25870",
+  "Q06-k206": "f08c93793baa0995",
+  "Q06-k207": "2dec38204d494ce1",
+  "Q06-k208": "fe9d8eb716bda2b8",
+  "Q06-k209": "94b45cc462e293ed",
+  "Q06-k21": "bd4eadb921391185",
+  "Q06-k210": "627263d5509c9548",
+  "Q06-k211": "29a8cfaaac482c2b",
+  "Q06-k212": "93ac017b62cb506a",
+  "Q06-k213": "e3e6e05b936aed27",
+  "Q06-k214": "eb5fef54c25d329e",
+  "Q06-k215": "d753f8b9ca611929",
+  "Q06-k216": "e7e6045c2abb7284",
+  "Q06-k217": "33403d2469fdf13c",
+  "Q06-k218": "f25b43840cff8753",
+  "Q06-k219": "a8ed9adfa8dcfb13",
+  "Q06-k22": "4fd15c74bc6ee5e0",
+  "Q06-k220": "0325d7c41c792d83",
+  "Q06-k221": "acf03ea9751bd327",
+  "Q06-k222": "a14e7e00627f96e0",
+  "Q06-k223": "44fb1490408c9be9",
+  "Q06-k224": "ed5d7da0639661d6",
+  "Q06-k225": "d9a5a4c65f2fbcb8",
+  "Q06-k226": "a2668624f42c10df",
+  "Q06-k227": "0bc8faa1f39c57e9",
+  "Q06-k228": "4317ebcdb32e2d2b",
+  "Q06-k229": "62beeef1d7d4ab24",
+  "Q06-k23": "4e744c21f9c84621",
+  "Q06-k230": "9b747c7a5021c073",
+  "Q06-k231": "3e1a8039652d54bb",
+  "Q06-k232": "8a91915003d0a160",
+  "Q06-k233": "3503bde42e7ec895",
+  "Q06-k234": "e6f664cf0e8ab214",
+  "Q06-k235": "f53616e56c0d4735",
+  "Q06-k236": "273b65c54c6c7cd6",
+  "Q06-k237": "eeab44d2a042272a",
+  "Q06-k238": "612c00929054ab26",
+  "Q06-k239": "524d580f46b9b789",
+  "Q06-k24": "477a06d8add40bdc",
+  "Q06-k240": "a1b875c55c5eca6f",
+  "Q06-k241": "b5d2ce08a65cae76",
+  "Q06-k242": "7afb4a7a374dba37",
+  "Q06-k243": "1f2ad4bce2c93af6",
+  "Q06-k244": "9e931c7f1134a1ba",
+  "Q06-k245": "e4adc59b84b91485",
+  "Q06-k246": "adadeed8fb767a9f",
+  "Q06-k247": "0d6765d0a6281d34",
+  "Q06-k248": "0d80ebb4fc84b6a9",
+  "Q06-k249": "a5640fbd468863f2",
+  "Q06-k25": "e0f678928bce5336",
+  "Q06-k250": "9dc440f1bddb86e0",
+  "Q06-k251": "42294482dfd5f643",
+  "Q06-k252": "118a65d363ef7046",
+  "Q06-k253": "f875ccd782202a99",
+  "Q06-k254": "178a0e2b452c4358",
+  "Q06-k255": "bf3f3b8e156083f8",
+  "Q06-k256": "e936f1e725acbb73",
+  "Q06-k257": "d9f27bbe023f9c1a",
+  "Q06-k258": "1edd8d4ee196cf58",
+  "Q06-k259": "95bc2da1161f5732",
+  "Q06-k260": "bd8ab635bac189f5",
+  "Q06-k261": "1361e5861e0283a1",
+  "Q06-k262": "e7603d6831c96c66",
+  "Q06-k263": "f070f31e263439a8",
+  "Q06-k265": "74fde9d6c21394fe",
+  "Q06-k266": "4f35be88dea97714",
+  "Q06-k268": "98d440be1e6536f6",
+  "Q06-k27": "ee44f51a4b4c0888",
+  "Q06-k270": "77d0fc84909c393b",
+  "Q06-k272": "d8e141073df2595a",
+  "Q06-k273": "eaeb0f1f7f64ebc9",
+  "Q06-k274": "ef82e9cbfceb6a59",
+  "Q06-k28": "a7b0131bf38aeeac",
+  "Q06-k280": "d97304fa9f36b447",
+  "Q06-k281": "87bf5b69f4927bf8",
+  "Q06-k282": "abc31c497bd84750",
+  "Q06-k283": "2ebbb8fb36cef30f",
+  "Q06-k284": "0b8445d5dd779b8f",
+  "Q06-k285": "e9aba700dd4a58c8",
+  "Q06-k286": "c1828dfd76d227b7",
+  "Q06-k287": "dd31825d6017e873",
+  "Q06-k288": "016c074deb741052",
+  "Q06-k289": "294376c24a14b858",
+  "Q06-k29": "44832d55f7ef1355",
+  "Q06-k290": "4d977763f03dce6e",
+  "Q06-k291": "eadd4e41c41eab76",
+  "Q06-k292": "f4358af4dc190675",
+  "Q06-k293": "b252acad55580146",
+  "Q06-k294": "479a79327b771788",
+  "Q06-k295": "167336611bc85fe0",
+  "Q06-k296": "a055b39403eaf563",
+  "Q06-k297": "0c4cadbfa6c5a619",
+  "Q06-k298": "63ddaa53932acaec",
+  "Q06-k299": "c3c266db55375796",
+  "Q06-k300": "3cb056e24d8a24a3",
+  "Q06-k301": "889c9a349c2d2fe4",
+  "Q06-k302": "2a09ababaadcca10",
+  "Q06-k303": "26d9451d8cad556e",
+  "Q06-k306": "18b14cbfa18300bc",
+  "Q06-k309": "caddbb6514802ed8",
+  "Q06-k31": "0f87a0dbff43cf3c",
+  "Q06-k310": "537ebe5ab242b553",
+  "Q06-k311": "f8f4c48167f4be3d",
+  "Q06-k312": "631f3fd62828486c",
+  "Q06-k313": "f26b46d18d4b4de3",
+  "Q06-k314": "d40b9981fdeae4bc",
+  "Q06-k315": "ba68ca5ecf384663",
+  "Q06-k316": "92337c054698405f",
+  "Q06-k317": "5ac2e6c93446c282",
+  "Q06-k318": "6887c983f55b9a1a",
+  "Q06-k32": "e6cc6a4df6e12464",
+  "Q06-k320": "25895ecceda67d2e",
+  "Q06-k321": "c93e6ce5c69a2f75",
+  "Q06-k322": "cb2fb29bf0be33d2",
+  "Q06-k323": "10bbfe666aa52181",
+  "Q06-k324": "dafae548ce1a8afb",
+  "Q06-k325": "0776dfe909aa8c31",
+  "Q06-k327": "463b5e585a7bde6f",
+  "Q06-k328": "9cb61baf44b41c2a",
+  "Q06-k329": "27f03abef8bf43ed",
+  "Q06-k33": "67f10c32b7fc2457",
+  "Q06-k330": "86c44871f6ef86e2",
+  "Q06-k331": "7169e05c34479e32",
+  "Q06-k332": "bf5a23ebba9303d7",
+  "Q06-k334": "57ef358c1cda05ae",
+  "Q06-k335": "b7f7abbea97dc73c",
+  "Q06-k336": "37900bd59131b16f",
+  "Q06-k337": "719318c68c85636e",
+  "Q06-k338": "4b780f50b75bd722",
+  "Q06-k339": "ad67bb5dc08551c2",
+  "Q06-k34": "70921f44f63aed7c",
+  "Q06-k341": "5636e49ec154492c",
+  "Q06-k342": "4d6b969023c90aec",
+  "Q06-k343": "4588d12a56fc309a",
+  "Q06-k345": "b04545f471f5d933",
+  "Q06-k346": "63694ec76494b405",
+  "Q06-k348": "cd9fa89d487d5b8d",
+  "Q06-k349": "94a91e1a3c98db33",
+  "Q06-k35": "8de62701af029669",
+  "Q06-k350": "60f0bad8ad292d0e",
+  "Q06-k351": "49cb5e46468181f7",
+  "Q06-k352": "06af3fb9a2f91aab",
+  "Q06-k353": "0ea516ac49450a66",
+  "Q06-k354": "8a6f9286bed41557",
+  "Q06-k355": "e5d59d0ec00da3c2",
+  "Q06-k356": "967384e2c1180b70",
+  "Q06-k357": "df0dd1439bdf52d9",
+  "Q06-k358": "d0fcc17a32b33571",
+  "Q06-k359": "42f0ce35fb57eba3",
+  "Q06-k36": "2bb1882961e6cffd",
+  "Q06-k361": "1e2af70ddaf21a90",
+  "Q06-k362": "52247cb35a0bb2f6",
+  "Q06-k363": "aa738343efbb2014",
+  "Q06-k364": "96b8a1a89a0da93e",
+  "Q06-k365": "5a606c7a1184df37",
+  "Q06-k366": "eb14a492814292d4",
+  "Q06-k367": "ed4d36d3714f8d7b",
+  "Q06-k368": "c041e65ad493bccd",
+  "Q06-k369": "4c1bf7fbc2538e4a",
+  "Q06-k37": "11ed4240cadf014d",
+  "Q06-k370": "9335fbdde264e5b0",
+  "Q06-k371": "1a4481943b8c3e06",
+  "Q06-k372": "71a4598a1680f4aa",
+  "Q06-k374": "6ef053070f58538a",
+  "Q06-k375": "4bb871b80242a187",
+  "Q06-k376": "2a41947559f72798",
+  "Q06-k377": "afed03f2975c3fac",
+  "Q06-k378": "6b53255fb0086f2c",
+  "Q06-k379": "faaf47d060b6fb7b",
+  "Q06-k38": "31c87b131fd543ed",
+  "Q06-k380": "f303c37eb0177762",
+  "Q06-k381": "67513abc004d3c5a",
+  "Q06-k382": "51ccbfc354311d6c",
+  "Q06-k383": "b14a5b159a5f5698",
+  "Q06-k384": "3eeb5c06596cca7f",
+  "Q06-k385": "068f9af286944146",
+  "Q06-k386": "9a31721305de17c4",
+  "Q06-k387": "075f073fc70267bb",
+  "Q06-k388": "a6bf4804e28b2875",
+  "Q06-k389": "7920a5a51a29bfe9",
+  "Q06-k39": "e478ddf8a864d1ce",
+  "Q06-k390": "343b22dac7f0b4a6",
+  "Q06-k391": "b1f4f57743128a75",
+  "Q06-k392": "b5de0fce44bf365e",
+  "Q06-k394": "89e632df08e2eeac",
+  "Q06-k395": "30139e02721d77c6",
+  "Q06-k396": "9a3be1949ee34528",
+  "Q06-k397": "4253e474cd2034ba",
+  "Q06-k398": "2420e29df1100e62",
+  "Q06-k399": "d86449b7f7cc6348",
+  "Q06-k400": "de76c1c14836428b",
+  "Q06-k401": "65efbeb5eac7601c",
+  "Q06-k402": "a4879e8a0456fd3a",
+  "Q06-k404": "539b08dffc516db7",
+  "Q06-k405": "bbc6dd19db3c6525",
+  "Q06-k406": "15b4dc3cf838aff9",
+  "Q06-k407": "c5d5808f54f72b41",
+  "Q06-k408": "48f500d5e3c8dde2",
+  "Q06-k409": "49a4652c026faf63",
+  "Q06-k410": "ed8e093d5c8177e6",
+  "Q06-k411": "fa6ca5aba4bff64d",
+  "Q06-k412": "d81edac56d28e6b1",
+  "Q06-k414": "8412f4ba4ffc023c",
+  "Q06-k415": "9637a68786e53198",
+  "Q06-k416": "acb65cb1b985e4fe",
+  "Q06-k417": "25150ee518c53ee2",
+  "Q06-k418": "be8cffd7ecbfeb9b",
+  "Q06-k419": "e89f56ff3981ceb4",
+  "Q06-k42": "8cda8c3488450699",
+  "Q06-k420": "1d9cd74d62a8995e",
+  "Q06-k421": "af9c5554954c0527",
+  "Q06-k422": "a5f1f01f16ec9bba",
+  "Q06-k424": "b218aa9afc8b3fc9",
+  "Q06-k425": "3d21ce5861b02379",
+  "Q06-k426": "0b59fe40e056ec9e",
+  "Q06-k427": "fb7091ce99f3cf28",
+  "Q06-k428": "56c6d25177209f3c",
+  "Q06-k429": "fe4211565ccaaa97",
+  "Q06-k43": "b4ac351f40842c54",
+  "Q06-k430": "abd2bd0aca59c13c",
+  "Q06-k431": "39de01b37d204002",
+  "Q06-k432": "9e9730f67c3dba14",
+  "Q06-k433": "5cd5ec4510625773",
+  "Q06-k434": "c08c4e09eae94f02",
+  "Q06-k436": "182342ec881669e9",
+  "Q06-k438": "9f68301fa7661cb1",
+  "Q06-k439": "c681225e7759efee",
+  "Q06-k44": "3add669d212783a5",
+  "Q06-k440": "6e7195319ea1399e",
+  "Q06-k441": "c262c635b6b3b9c6",
+  "Q06-k442": "1ed290a1c5f03db5",
+  "Q06-k444": "2ec2a7c805e9a9c8",
+  "Q06-k445": "f2bcefb50afbc76e",
+  "Q06-k446": "32ec305615338f66",
+  "Q06-k447": "8f745d000ad0bbd0",
+  "Q06-k448": "8d5533e7e93be337",
+  "Q06-k449": "78914eb95f093030",
+  "Q06-k45": "303266f8302a0845",
+  "Q06-k450": "b420bff949b62546",
+  "Q06-k452": "ee89bd025b866403",
+  "Q06-k453": "a9d6dc477cb6859e",
+  "Q06-k455": "5e1aeb9111e98dbd",
+  "Q06-k456": "67b41ff35a1d9144",
+  "Q06-k458": "ccacf9c86795b1e9",
+  "Q06-k459": "0d8ec2572acb97fd",
+  "Q06-k46": "91550e5bdf1ad0f9",
+  "Q06-k461": "ccdd3febc6cd96c8",
+  "Q06-k462": "c50f66e1d1decce3",
+  "Q06-k464": "7593af60ce58d01b",
+  "Q06-k465": "cc55878225118b2f",
+  "Q06-k467": "a820cfe11cd1f7e8",
+  "Q06-k468": "94cc2164fd801109",
+  "Q06-k47": "44b4c5ad6de9bb42",
+  "Q06-k471": "924c08d2aeafa49d",
+  "Q06-k472": "88bd0df899699a62",
+  "Q06-k474": "6873540467e7c1b0",
+  "Q06-k475": "606ba037db07652a",
+  "Q06-k477": "d22ea53d754be601",
+  "Q06-k478": "758743742a32467e",
+  "Q06-k48": "6550858c271233d6",
+  "Q06-k480": "47aa91c3a1c3f24f",
+  "Q06-k481": "317fed4c58e203d1",
+  "Q06-k482": "d68495713c12ed18",
+  "Q06-k483": "bceda34940dc4264",
+  "Q06-k485": "20020cb385321a19",
+  "Q06-k486": "6a621e5a77f84a93",
+  "Q06-k488": "696b8f80ea06be5f",
+  "Q06-k49": "3cc9cf222f83e84e",
+  "Q06-k490": "74c0d644c2f7b3dd",
+  "Q06-k491": "eae7481661dd827d",
+  "Q06-k492": "815aa70cc40be924",
+  "Q06-k493": "711c83ad29e96d2a",
+  "Q06-k495": "43856c270d8edc07",
+  "Q06-k496": "f942f091bb004db4",
+  "Q06-k499": "c04881e6f4c7c432",
+  "Q06-k50": "3c0540a985d944ad",
+  "Q06-k501": "e1600289a760eee9",
+  "Q06-k502": "a15fe6b1423449e5",
+  "Q06-k503": "b865d17d3bf469d1",
+  "Q06-k504": "c3422bade7da1eac",
+  "Q06-k507": "01931805af669963",
+  "Q06-k508": "a8cbff7972ec7528",
+  "Q06-k509": "8b51530e80e0d628",
+  "Q06-k511": "e2d2651339bf5328",
+  "Q06-k512": "28b15570c8e13e95",
+  "Q06-k513": "aa8a35b2ccb54ab6",
+  "Q06-k514": "3fd14dcf73ff6730",
+  "Q06-k515": "13dce908b1102e06",
+  "Q06-k516": "e3e344f46693240c",
+  "Q06-k518": "bdb1e738becf88ab",
+  "Q06-k519": "6fcbb75f922c6567",
+  "Q06-k52": "0b91d43dfdf335ba",
+  "Q06-k520": "7cf9a644ccbcb9d4",
+  "Q06-k521": "004e660bae34960a",
+  "Q06-k522": "2888559105c919a1",
+  "Q06-k523": "3936d34a20660840",
+  "Q06-k524": "3d87f436baa86345",
+  "Q06-k525": "f48c9f641e154ba6",
+  "Q06-k527": "068e5b536e343fe1",
+  "Q06-k528": "d70e9a2c8f7db42c",
+  "Q06-k529": "ac6791224ac97238",
+  "Q06-k53": "e275d93a6541f0ff",
+  "Q06-k530": "d9270321f7845478",
+  "Q06-k531": "7de3a86baf809bca",
+  "Q06-k532": "284403860bad2cd6",
+  "Q06-k533": "6861c28d85e5795b",
+  "Q06-k534": "75a960766089b346",
+  "Q06-k536": "50f7f1b863550399",
+  "Q06-k537": "b941ac83f77b91ff",
+  "Q06-k538": "8c06cac3473fb124",
+  "Q06-k539": "2e55400e6b53209c",
+  "Q06-k54": "345d6aad72f497f7",
+  "Q06-k540": "c74995d7c5ae60d7",
+  "Q06-k541": "f696ec6d3103ac50",
+  "Q06-k542": "7829f8492cc11163",
+  "Q06-k544": "660193fdb5f9348f",
+  "Q06-k545": "bdd62fa8efad774b",
+  "Q06-k547": "b74b95a1c6040b01",
+  "Q06-k548": "5d51e6145356d9e8",
+  "Q06-k549": "8ee497a42f14363f",
+  "Q06-k55": "e3b91e65cdaff672",
+  "Q06-k551": "35eb5c3e72bd54df",
+  "Q06-k552": "695d90412fd88c2a",
+  "Q06-k553": "fc015681589ce8f8",
+  "Q06-k554": "db5356ba6c3795d4",
+  "Q06-k56": "a1d222e2c878839a",
+  "Q06-k57": "491f52a9ac567769",
+  "Q06-k58": "d25a157e8f103265",
+  "Q06-k59": "4aa99cb146cf6c32",
+  "Q06-k6": "3996eaaa1395b868",
+  "Q06-k61": "b4996277394b66e5",
+  "Q06-k62": "8c6c6c364f092b98",
+  "Q06-k63": "ae616833d50da78c",
+  "Q06-k64": "8fbdc51f05703d2f",
+  "Q06-k65": "4b719909601d18c8",
+  "Q06-k66": "541d598fc611cb18",
+  "Q06-k67": "4e939a91a2df586b",
+  "Q06-k68": "2dae47784b552e2d",
+  "Q06-k69": "7d079a50ca71c003",
+  "Q06-k7": "b212e06aeb0b3f79",
+  "Q06-k70": "d83ad0aba5f3eccb",
+  "Q06-k71": "2b04fe4d42ff6590",
+  "Q06-k72": "2d574a0118d6cd32",
+  "Q06-k73": "d513dc78c9471f51",
+  "Q06-k74": "d7447db59875e535",
+  "Q06-k75": "8af8622df1ff8df3",
+  "Q06-k76": "56ccdcb9669ac258",
+  "Q06-k77": "d9970c535d6e7bc4",
+  "Q06-k78": "d1c63f68d4dd20fc",
+  "Q06-k79": "c5b231e48c99c2ae",
+  "Q06-k8": "259b8bce93fd3834",
+  "Q06-k80": "2c44ab24bd8f00b8",
+  "Q06-k81": "41e1bfb349c40e26",
+  "Q06-k82": "7c720ae7e9f27ad9",
+  "Q06-k83": "c3837b07f8c63046",
+  "Q06-k84": "c91a8df5d3a6b141",
+  "Q06-k85": "6f61aa0db8fbb2aa",
+  "Q06-k87": "da6fa4c0d1f00065",
+  "Q06-k88": "f60a5bb473415d09",
+  "Q06-k9": "c69e668f052a85b3",
+  "Q06-k90": "9d0d9ea1795f9e47",
+  "Q06-k91": "f4c6694f1d1d158b",
+  "Q06-k92": "61304311a4bc110a",
+  "Q06-k93": "8ee33b633ceacbec",
+  "Q06-k94": "a33c8f54a17845ee",
+  "Q06-k95": "1dd9baf0b3b5316a",
+  "Q06-k96": "b123dca26d5b67d7",
+  "Q06-k97": "00e724a690dc9a29",
+  "Q06-k98": "95a0b91a93dfd0a2",
+  "Q06-k99": "2d52b4ed2ff28065"
+ },
+ "values": {
+  "Q06-k1": {
+   "position": 98,
+   "reason": "This measured case shows near-zero publishing for two years while lifetime pageviews reached 463k, concentrated in five posts, which is strong evidence of archive-driven readership.",
+   "score": 3
+  },
+  "Q06-k100": {
+   "position": 457,
+   "reason": "Specific RSS measurements with bot and unique-IP breakdowns over a year, but the growth is not attributed to a cadence change.",
+   "score": 2
+  },
+  "Q06-k101": {
+   "position": 350,
+   "reason": "A first-hand vendor blog account links continued traffic growth during a publishing gap to a back catalog of 62 posts, which is relevant to cadence effects, but it gives no figures here.",
+   "score": 1
+  },
+  "Q06-k103": {
+   "position": 149,
+   "reason": "A first-hand practice of shifting publish time to avoid posts being buried on HN and Reddit, a specific actionable detail.",
+   "score": 2
+  },
+  "Q06-k105": {
+   "position": 293,
+   "reason": "A monthly traffic fluctuation with no cadence context.",
+   "score": 1
+  },
+  "Q06-k106": {
+   "position": 73,
+   "reason": "This practitioner insight says total traffic masked an organic plateau and that refreshing top posts during a gap is advisable, which is actionable for monitoring.",
+   "score": 2
+  },
+  "Q06-k107": {
+   "position": 324,
+   "reason": "A measured +10,000 PV in the advent-calendar month against months without the event is a specific burst-cadence result.",
+   "score": 2
+  },
+  "Q06-k108": {
+   "position": 218,
+   "reason": "ABEJA's finding that 56% of bookmarks arrive within 24 hours and 81% within three days is a concrete engagement-decay measurement that informs evaluation windows.",
+   "score": 2
+  },
+  "Q06-k109": {
+   "position": 180,
+   "reason": "Corroborates that older search-indexed articles sustain traffic, but gives no numbers.",
+   "score": 1
+  },
+  "Q06-k11": {
+   "position": 459,
+   "reason": "First-hand account in which a team attributed the traffic inflection to a rewrite loop while cadence was held constant, a specific practice that could redirect effort away from volume.",
+   "score": 3
+  },
+  "Q06-k110": {
+   "position": 395,
+   "reason": "Engineering blog output figures, including annual totals and Advent calendar contributions, but no readership data.",
+   "score": 1
+  },
+  "Q06-k111": {
+   "position": 52,
+   "reason": "The output counts show a cadence increase but carry no readership outcome.",
+   "score": 1
+  },
+  "Q06-k112": {
+   "position": 273,
+   "reason": "DAU growth is given without any link to a cadence change.",
+   "score": 1
+  },
+  "Q06-k113": {
+   "position": 328,
+   "reason": "It is a minor operational note about author concentration with no readership data.",
+   "score": 1
+  },
+  "Q06-k114": {
+   "position": 441,
+   "reason": "A target-versus-actual views figure for a tech blog with no cadence linkage.",
+   "score": 1
+  },
+  "Q06-k115": {
+   "position": 346,
+   "reason": "A first-hand editorial workflow (rotating editors, shared backlog, separate roles) for sustaining cadence is a specific design detail.",
+   "score": 2
+  },
+  "Q06-k116": {
+   "position": 443,
+   "reason": "A specific publishing time slot practice at a tech blog, with no readership outcome.",
+   "score": 1
+  },
+  "Q06-k117": {
+   "position": 314,
+   "reason": "Release-time pageview behavior is a minor detail unrelated to cadence change.",
+   "score": 1
+  },
+  "Q06-k118": {
+   "position": 418,
+   "reason": "Documents a burst publishing volume but gives no readership outcome.",
+   "score": 1
+  },
+  "Q06-k119": {
+   "position": 39,
+   "reason": "Minor execution issues are reported with no readership data.",
+   "score": 1
+  },
+  "Q06-k12": {
+   "position": 178,
+   "reason": "A first-hand cadence reduction with a stated rationale, but no measured readership outcome.",
+   "score": 1
+  },
+  "Q06-k120": {
+   "position": 401,
+   "reason": "First-hand company tech blog observation that concentrated advent-calendar posting raised access and bookmarks rather than cannibalizing readership, directly relevant to burst cadence.",
+   "score": 2
+  },
+  "Q06-k121": {
+   "position": 277,
+   "reason": "A minor event-workflow detail with no readership data.",
+   "score": 1
+  },
+  "Q06-k122": {
+   "position": 94,
+   "reason": "It describes a cadence breakdown with no readership outcome.",
+   "score": 0
+  },
+  "Q06-k123": {
+   "position": 162,
+   "reason": "A measured engagement total and per-article average for the first year of a higher-cadence blog, though with no prior baseline.",
+   "score": 2
+  },
+  "Q06-k124": {
+   "position": 20,
+   "reason": "It gives a measured, specific per-publication traffic lift and its short decay against a weekly baseline, directly informing cadence decisions.",
+   "score": 3
+  },
+  "Q06-k125": {
+   "position": 70,
+   "reason": "It reports measured GSC clicks doubling after a sharp volume increase, but over a short period, from a tiny baseline and with a possible vendor angle.",
+   "score": 2
+  },
+  "Q06-k126": {
+   "position": 15,
+   "reason": "This is a specific output reduction with a staffing cause, and it pairs with traffic data elsewhere, but alone it is minor corroboration.",
+   "score": 1
+  },
+  "Q06-k127": {
+   "position": 2,
+   "reason": "This attributes a traffic decline and recovery to search and social distribution, which shows a confounder for cadence effects, but it gives no numbers in the finding.",
+   "score": 1
+  },
+  "Q06-k128": {
+   "position": 451,
+   "reason": "Pageview totals with a bot-share estimate are useful measurement context but are not tied to any cadence change.",
+   "score": 1
+  },
+  "Q06-k129": {
+   "position": 463,
+   "reason": "Notes the absence of a readership estimate, so it adds little beyond flagging missing evidence.",
+   "score": 0
+  },
+  "Q06-k13": {
+   "position": 165,
+   "reason": "A measured practitioner finding of increasing returns to effort per piece, which directly informs the trade-off between depth and frequency.",
+   "score": 3
+  },
+  "Q06-k130": {
+   "position": 404,
+   "reason": "Notes the absence of data in a report, which helps calibrate evidence but adds no result.",
+   "score": 1
+  },
+  "Q06-k131": {
+   "position": 63,
+   "reason": "It gives a measured 30-day GA4 rise of 51% after changing cadence, but cadence was changed together with structure and links, so it is confounded.",
+   "score": 2
+  },
+  "Q06-k132": {
+   "position": 438,
+   "reason": "Per-page growth figures showing gains concentrated in specific tutorials, but the cadence change is unquantified.",
+   "score": 1
+  },
+  "Q06-k133": {
+   "position": 205,
+   "reason": "Groovy Web's 30-day publishing push improved average position from 14.2 to 7.8 and indexed pages to 140+, a specific short-window result tied to higher output.",
+   "score": 2
+  },
+  "Q06-k134": {
+   "position": 48,
+   "reason": "It is a useful attribution caveat about Direct traffic inflation in readership measurement, but it is minor.",
+   "score": 1
+  },
+  "Q06-k135": {
+   "position": 445,
+   "reason": "Notes an evidence gap in Daehnhardt's report, minor calibration value only.",
+   "score": 1
+  },
+  "Q06-k136": {
+   "position": 35,
+   "reason": "It gives specific subscriber growth under an infrequent send cadence over a defined period.",
+   "score": 2
+  },
+  "Q06-k137": {
+   "position": 175,
+   "reason": "A paid-conversion result after launching a weekly cadence, but with no comparison against a prior cadence.",
+   "score": 1
+  },
+  "Q06-k138": {
+   "position": 460,
+   "reason": "Specific first-hand cadence change (adding a second weekly column) paired with a subscriber milestone, though causal attribution is loose.",
+   "score": 2
+  },
+  "Q06-k139": {
+   "position": 14,
+   "reason": "It confirms the absence of a cadence-attributable subscriber figure, which is minor.",
+   "score": 0
+  },
+  "Q06-k14": {
+   "position": 423,
+   "reason": "Measured outcome after months of daily publishing, but from a solo practice and counting inbound conversations rather than readership.",
+   "score": 1
+  },
+  "Q06-k140": {
+   "position": 177,
+   "reason": "A concrete case of an organization without writers whose cadence collapsed, but no readership data is given.",
+   "score": 1
+  },
+  "Q06-k141": {
+   "position": 412,
+   "reason": "Specific production-cost figures (8-16 hours plus 3-4 weeks of review) that constrain feasible cadence for engineering teams.",
+   "score": 2
+  },
+  "Q06-k142": {
+   "position": 34,
+   "reason": "A measured outcome follows a shift away from mandatory blogging, but it concerns recruiting rather than readership and attribution is unclear.",
+   "score": 2
+  },
+  "Q06-k143": {
+   "position": 123,
+   "reason": "Notes missing data and adds nothing.",
+   "score": 0
+  },
+  "Q06-k144": {
+   "position": 450,
+   "reason": "Important confounder context showing that the reported gains coincided with many simultaneous changes, which limits attribution to cadence.",
+   "score": 1
+  },
+  "Q06-k145": {
+   "position": 331,
+   "reason": "A metadata-rewrite CTR result is unrelated to cadence.",
+   "score": 1
+  },
+  "Q06-k148": {
+   "position": 413,
+   "reason": "Specific distribution workflow with measured referral shares, relevant to reach but not to cadence change.",
+   "score": 2
+  },
+  "Q06-k149": {
+   "position": 292,
+   "reason": "A refresh-time efficiency gain from structured content engineering is a specific workflow detail but not about readership.",
+   "score": 2
+  },
+  "Q06-k15": {
+   "position": 357,
+   "reason": "Anecdotal qualitative outcome that the source itself says is not a readership metric.",
+   "score": 0
+  },
+  "Q06-k151": {
+   "position": 275,
+   "reason": "A concrete team practice (a weekly rotating-author system) produced a 25x posting increase, but no readership outcome is stated here.",
+   "score": 2
+  },
+  "Q06-k152": {
+   "position": 270,
+   "reason": "It gives a specific week-by-week account of the lag before SEO views responded to a new weekly cadence, which is useful for setting evaluation windows.",
+   "score": 2
+  },
+  "Q06-k153": {
+   "position": 114,
+   "reason": "A measured article half-life of about five days directly informs spacing between posts.",
+   "score": 2
+  },
+  "Q06-k154": {
+   "position": 50,
+   "reason": "This traffic-source split has no cadence change or readership-after-change comparison attached.",
+   "score": 0
+  },
+  "Q06-k155": {
+   "position": 297,
+   "reason": "An engineering team's traffic tripled in about six months after systematizing its process and targeting four posts a month, which directly answers the question with a team case.",
+   "score": 3
+  },
+  "Q06-k156": {
+   "position": 317,
+   "reason": "A cadence goal and its achievement are reported without readership outcomes.",
+   "score": 1
+  },
+  "Q06-k158": {
+   "position": 306,
+   "reason": "SonicMoov's first-month baseline (1,918 PV from 20 posts), set against k1 (18,288 PV from 10 posts), shows readership growing while post count halved, a useful practitioner comparison despite confounds.",
+   "score": 2
+  },
+  "Q06-k159": {
+   "position": 300,
+   "reason": "A single month's pageview count for SonicMoov carries no cadence change or baseline on its own, though it pairs with k7.",
+   "score": 1
+  },
+  "Q06-k16": {
+   "position": 146,
+   "reason": "A time-on-page engagement metric unrelated to cadence.",
+   "score": 1
+  },
+  "Q06-k160": {
+   "position": 364,
+   "reason": "A single month's pageviews and post count with no before/after cadence comparison.",
+   "score": 1
+  },
+  "Q06-k161": {
+   "position": 3,
+   "reason": "This is a measured pageview doubling against a stated baseline, but it follows a redesign rather than a cadence change.",
+   "score": 1
+  },
+  "Q06-k162": {
+   "position": 467,
+   "reason": "A measured five-month before/after comparison following a weekly publishing rotation, with specific percentage gains in active users, pageviews and events.",
+   "score": 3
+  },
+  "Q06-k163": {
+   "position": 367,
+   "reason": "Specific first-hand workflow detail (a preference-aware schedule plus reminders) replacing ad hoc posting, but with no readership result.",
+   "score": 2
+  },
+  "Q06-k164": {
+   "position": 171,
+   "reason": "A confounder caveat showing that a gain cannot be attributed to scheduling alone.",
+   "score": 1
+  },
+  "Q06-k165": {
+   "position": 182,
+   "reason": "Reports that pageviews rose with more articles, but gives no magnitude or period.",
+   "score": 1
+  },
+  "Q06-k166": {
+   "position": 454,
+   "reason": "Specific first-hand workflow (a six-person committee holding a monthly minimum, with writing treated as work) that is useful for designing a team practice.",
+   "score": 2
+  },
+  "Q06-k167": {
+   "position": 406,
+   "reason": "Notes an evidence gap in MEDLEY's report, minor calibration value only.",
+   "score": 1
+  },
+  "Q06-k168": {
+   "position": 118,
+   "reason": "A measured year-over-year decline on an engineering site, but no cadence change is tied to it.",
+   "score": 1
+  },
+  "Q06-k169": {
+   "position": 81,
+   "reason": "It gives output counts with a pause caveat but no readership data.",
+   "score": 1
+  },
+  "Q06-k17": {
+   "position": 316,
+   "reason": "Visits rose during four months with zero posts, a measured counterexample suggesting cadence pauses need not hurt readership.",
+   "score": 3
+  },
+  "Q06-k170": {
+   "position": 446,
+   "reason": "Estimated 30% traffic impact from AI summaries on a major dev blog, an important confounder for cadence-readership comparisons.",
+   "score": 2
+  },
+  "Q06-k171": {
+   "position": 56,
+   "reason": "This is a useful methodological caveat that a viral outlier confounds before/after readership comparisons.",
+   "score": 2
+  },
+  "Q06-k172": {
+   "position": 110,
+   "reason": "Concrete first-hand sustainability practices, optional reviews and a roughly three-hour writing budget, that can be adopted directly.",
+   "score": 2
+  },
+  "Q06-k173": {
+   "position": 383,
+   "reason": "A specific baseline of 1,000–2,000 monthly page views for a corporate tech blog at a roughly bimonthly cadence, useful context but with no change measured.",
+   "score": 2
+  },
+  "Q06-k174": {
+   "position": 414,
+   "reason": "First-hand tech blog case of raising frequency alongside a topic shift, with resulting monthly page views, though the causes are confounded and there is no before figure.",
+   "score": 2
+  },
+  "Q06-k175": {
+   "position": 142,
+   "reason": "A measured pageview level at about one post per month, useful as a low-cadence data point, though the baseline is not stated here.",
+   "score": 2
+  },
+  "Q06-k176": {
+   "position": 453,
+   "reason": "Measured result of tripling posting frequency over a month, though it is confounded by performance work and lacks a stated baseline.",
+   "score": 2
+  },
+  "Q06-k178": {
+   "position": 359,
+   "reason": "First-hand account that a fixed twice-weekly deadline raised output, but it reports no readership effect.",
+   "score": 1
+  },
+  "Q06-k179": {
+   "position": 87,
+   "reason": "It describes a team-level cadence target with a systematized process followed by significant PV/UU growth, but gives no figures and is confounded by repositioning.",
+   "score": 2
+  },
+  "Q06-k18": {
+   "position": 287,
+   "reason": "It measures cost, output, crawl-budget contraction and a 44% drop in impressions after an AI-driven volume increase, which is highly relevant to deploying AI content agents.",
+   "score": 3
+  },
+  "Q06-k180": {
+   "position": 207,
+   "reason": "Peterman's reader poll favoring quality over arrival timing is a first-hand signal, but it measures preference rather than readership.",
+   "score": 1
+  },
+  "Q06-k181": {
+   "position": 284,
+   "reason": "A first-hand report of an engagement rise after a migration and cadence change, though qualitative.",
+   "score": 1
+  },
+  "Q06-k183": {
+   "position": 130,
+   "reason": "Corroborates the power-law traffic pattern with a rough measure.",
+   "score": 1
+  },
+  "Q06-k184": {
+   "position": 22,
+   "reason": "It gives the specific baseline publishing volume for HubSpot's quality-vs-quantity experiment, useful context, though the outcome is absent here.",
+   "score": 2
+  },
+  "Q06-k185": {
+   "position": 198,
+   "reason": "A first-hand cadence-reduction decision, but no post-change readership is reported.",
+   "score": 1
+  },
+  "Q06-k186": {
+   "position": 311,
+   "reason": "A modest readership change is reported without tying it to any cadence change.",
+   "score": 1
+  },
+  "Q06-k187": {
+   "position": 251,
+   "reason": "Paid-subscriber counts are only loosely tied to publishing cadence.",
+   "score": 1
+  },
+  "Q06-k188": {
+   "position": 60,
+   "reason": "This first-hand account says deep operational query-answering posts performed best but outcomes were unpredictable, which bears on topic selection over frequency.",
+   "score": 2
+  },
+  "Q06-k189": {
+   "position": 217,
+   "reason": "HubSpot measured only new-post effects because old posts drive most traffic, a useful measurement design detail for evaluating cadence experiments.",
+   "score": 2
+  },
+  "Q06-k190": {
+   "position": 235,
+   "reason": "A weekly commitment acting as an accountability mechanism toward 100k subscribers is a first-hand account but loosely quantified.",
+   "score": 1
+  },
+  "Q06-k191": {
+   "position": 475,
+   "reason": "A first-hand note on how hard it was to sustain a weekly cadence, which is minor but relevant to feasibility.",
+   "score": 1
+  },
+  "Q06-k192": {
+   "position": 228,
+   "reason": "enechain's claim of significant PV and UU growth has no numbers and no cadence linkage.",
+   "score": 1
+  },
+  "Q06-k193": {
+   "position": 285,
+   "reason": "An anecdotal belief about quantity improving quality, with no readership data.",
+   "score": 1
+  },
+  "Q06-k194": {
+   "position": 184,
+   "reason": "A first-hand reason for slowing cadence (editing workload), but no readership effect.",
+   "score": 1
+  },
+  "Q06-k195": {
+   "position": 290,
+   "reason": "A first-hand lag of about six months before posts drew traffic on a new domain is useful for setting expectations.",
+   "score": 2
+  },
+  "Q06-k197": {
+   "position": 353,
+   "reason": "Readership trivia that is not tied to any cadence change.",
+   "score": 0
+  },
+  "Q06-k198": {
+   "position": 362,
+   "reason": "Qualitative recruiting benefit that is not tied to cadence and has no figures.",
+   "score": 1
+  },
+  "Q06-k199": {
+   "position": 196,
+   "reason": "A first-hand finding that topic choice mattered more than polish, relevant context but not specifically about cadence.",
+   "score": 1
+  },
+  "Q06-k2": {
+   "position": 80,
+   "reason": "It is a qualitative account of continued growth during a publishing pause, corroborated more specifically by k49.",
+   "score": 1
+  },
+  "Q06-k20": {
+   "position": 389,
+   "reason": "High output enabled by the authors' own engine, with no readership outcome.",
+   "score": 1
+  },
+  "Q06-k200": {
+   "position": 474,
+   "reason": "Output and subscriber counts with no link to a cadence change or a baseline.",
+   "score": 1
+  },
+  "Q06-k201": {
+   "position": 294,
+   "reason": "A time-cost comparison of collaboration vs. repost is a minor workflow detail.",
+   "score": 1
+  },
+  "Q06-k202": {
+   "position": 424,
+   "reason": "First-hand account of which cadence actually survived over ten months, useful for designing a sustainable schedule.",
+   "score": 2
+  },
+  "Q06-k203": {
+   "position": 21,
+   "reason": "This is a specific methodological detail of a cadence experiment that would help in designing similar tests.",
+   "score": 2
+  },
+  "Q06-k204": {
+   "position": 289,
+   "reason": "A first-hand account of moving to a predictable weekly cadence, without quantified readership.",
+   "score": 1
+  },
+  "Q06-k205": {
+   "position": 447,
+   "reason": "Internal practice of sharing PV/UU numbers, with no readership outcome.",
+   "score": 1
+  },
+  "Q06-k206": {
+   "position": 95,
+   "reason": "This subscriber-source breakdown is unrelated to cadence.",
+   "score": 1
+  },
+  "Q06-k207": {
+   "position": 462,
+   "reason": "A traffic confounder (spam vector) that matters for interpreting readership changes but is not about cadence itself.",
+   "score": 1
+  },
+  "Q06-k208": {
+   "position": 100,
+   "reason": "Vague qualitative claim of readership with no cadence change, baseline, or measured figures.",
+   "score": 1
+  },
+  "Q06-k209": {
+   "position": 421,
+   "reason": "First-hand account of a cadence cut made to avoid burnout, relevant to sustainability but with no readership outcome.",
+   "score": 1
+  },
+  "Q06-k21": {
+   "position": 386,
+   "reason": "Vague self-promotional claim about a daily cadence without metrics.",
+   "score": 0
+  },
+  "Q06-k210": {
+   "position": 183,
+   "reason": "A first-hand account that catch-up posting to keep a cadence produced low-quality posts, with no readership data.",
+   "score": 1
+  },
+  "Q06-k211": {
+   "position": 46,
+   "reason": "This is a generic vendor SEO claim without data.",
+   "score": 0
+  },
+  "Q06-k212": {
+   "position": 51,
+   "reason": "It says Moz ran a similar experiment but gives no results, so there is nothing to act on.",
+   "score": 0
+  },
+  "Q06-k213": {
+   "position": 336,
+   "reason": "A first-hand cadence reduction driven by workload is reported, but without readership effects.",
+   "score": 1
+  },
+  "Q06-k214": {
+   "position": 132,
+   "reason": "A first-hand change of blog purpose that lowered the barrier to writing, a practice detail without readership data.",
+   "score": 1
+  },
+  "Q06-k215": {
+   "position": 37,
+   "reason": "It is a first-hand measured outcome that sustained publishing over ten months did not build a returning audience, with specific per-post read levels.",
+   "score": 2
+  },
+  "Q06-k216": {
+   "position": 211,
+   "reason": "HubSpot's tested optimum of four posts a day applies to a marketing blog, not an engineering one, so it transfers poorly.",
+   "score": 1
+  },
+  "Q06-k217": {
+   "position": 249,
+   "reason": "Readership doubling over five months has no cadence linkage or baseline detail.",
+   "score": 1
+  },
+  "Q06-k218": {
+   "position": 262,
+   "reason": "A first-hand measured outcome (a 150% visitor rise vs. the prior month) after switching to daily posting is directly on point, though it comes from an individual blogger.",
+   "score": 2
+  },
+  "Q06-k219": {
+   "position": 396,
+   "reason": "A concrete baseline measurement (105 average daily views over four weeks, with the lowest week at a single post) before a cadence change, useful for before/after context.",
+   "score": 2
+  },
+  "Q06-k22": {
+   "position": 204,
+   "reason": "This measured comparison shows 20-hour pieces bringing about 4x the subscribers of 10-hour pieces, which is strong evidence for depth over volume when allocating effort.",
+   "score": 3
+  },
+  "Q06-k220": {
+   "position": 151,
+   "reason": "A single post's pageview count, with no cadence change or baseline to compare against.",
+   "score": 0
+  },
+  "Q06-k221": {
+   "position": 355,
+   "reason": "First-hand account of a cadence change with a specific workaround (alternating channels), but no readership data.",
+   "score": 1
+  },
+  "Q06-k222": {
+   "position": 1,
+   "reason": "A specific subscriber count after a year is reported, but it is not tied to any change in cadence.",
+   "score": 1
+  },
+  "Q06-k223": {
+   "position": 4,
+   "reason": "A specific first-hand cadence change is described, but no readership outcome is reported.",
+   "score": 1
+  },
+  "Q06-k224": {
+   "position": 179,
+   "reason": "A measured month-over-month rise in visits, page views and time on page after switching to daily posting.",
+   "score": 3
+  },
+  "Q06-k225": {
+   "position": 405,
+   "reason": "Specific day-of-week timing effect (30-40% more views), useful for scheduling but about timing rather than cadence change, with unclear sample.",
+   "score": 1
+  },
+  "Q06-k226": {
+   "position": 321,
+   "reason": "This single-post pageview count is trivia unrelated to cadence.",
+   "score": 0
+  },
+  "Q06-k227": {
+   "position": 189,
+   "reason": "A baseline view count for a typical post, but not tied to any cadence change.",
+   "score": 1
+  },
+  "Q06-k228": {
+   "position": 333,
+   "reason": "A vague observation that recent posts draw larger audiences adds little.",
+   "score": 0
+  },
+  "Q06-k229": {
+   "position": 269,
+   "reason": "It describes the cadence change itself (24 posts in a month vs. 9 prior months) for a first-hand experiment, but the source is an individual, not a team.",
+   "score": 1
+  },
+  "Q06-k23": {
+   "position": 455,
+   "reason": "Notes that gains lagged the cadence change, which corroborates the importance of timing but gives no specific figures.",
+   "score": 1
+  },
+  "Q06-k230": {
+   "position": 420,
+   "reason": "First-hand rationale that a fixed cadence blocked timely commentary, a useful design consideration but with no readership data.",
+   "score": 1
+  },
+  "Q06-k231": {
+   "position": 7,
+   "reason": "The outcome during daily posting is anecdotal and minor, with no measurement.",
+   "score": 1
+  },
+  "Q06-k232": {
+   "position": 260,
+   "reason": "Posting-time performance on one Dev.to account is minor and not about cadence change.",
+   "score": 1
+  },
+  "Q06-k233": {
+   "position": 326,
+   "reason": "This single-post pageview count is trivia.",
+   "score": 0
+  },
+  "Q06-k234": {
+   "position": 379,
+   "reason": "Shows that distribution channel (Reddit) can dominate the views of a single post, a confounder in cadence evaluation, but it reports no cadence effect.",
+   "score": 1
+  },
+  "Q06-k235": {
+   "position": 212,
+   "reason": "Social follower growth from an individual author is not tied to a blog cadence change and has little relevance.",
+   "score": 0
+  },
+  "Q06-k236": {
+   "position": 394,
+   "reason": "A measured +43% weekly views over 30 days after moving to a consistent schedule, from a single blogger with a short window.",
+   "score": 2
+  },
+  "Q06-k237": {
+   "position": 466,
+   "reason": "A specific cadence-reduction decision with numbers, but this finding reports no readership outcome.",
+   "score": 1
+  },
+  "Q06-k238": {
+   "position": 120,
+   "reason": "A measured comparison showing series posts outperform standalone posts by 130% in views, which can shape a content structure decision.",
+   "score": 3
+  },
+  "Q06-k239": {
+   "position": 138,
+   "reason": "A first-hand conclusion of diminishing returns that led to cutting from daily to 2-3 posts per week.",
+   "score": 2
+  },
+  "Q06-k24": {
+   "position": 248,
+   "reason": "The fear that writing would stop, rather than that readers would be lost, is a minor first-hand motivation insight.",
+   "score": 1
+  },
+  "Q06-k240": {
+   "position": 194,
+   "reason": "Specific subscriber and read-rate figures after a year of weekly posting, but with no comparison against another cadence.",
+   "score": 1
+  },
+  "Q06-k241": {
+   "position": 323,
+   "reason": "A first-hand comparison of reach across channels bears on content strategy but not on blog cadence.",
+   "score": 1
+  },
+  "Q06-k242": {
+   "position": 23,
+   "reason": "It describes first-hand costs of daily cadence, but they are not readership outcomes.",
+   "score": 1
+  },
+  "Q06-k243": {
+   "position": 339,
+   "reason": "A small-sample, four-week before/after of consistency against views is weak but relevant.",
+   "score": 1
+  },
+  "Q06-k244": {
+   "position": 242,
+   "reason": "A ByteByteGo collaboration yielding about 2k subscribers at 0.2% conversion is a specific distribution measurement, but it is not about cadence.",
+   "score": 1
+  },
+  "Q06-k245": {
+   "position": 305,
+   "reason": "A first-hand account that daily cadence degraded quality is relevant, but it reports no readership measurement.",
+   "score": 1
+  },
+  "Q06-k246": {
+   "position": 304,
+   "reason": "This subscriber acquisition-source detail does not relate to cadence.",
+   "score": 0
+  },
+  "Q06-k247": {
+   "position": 164,
+   "reason": "A first-hand account that the cost of a weekly cadence drove a format and channel split, but no readership effect is reported.",
+   "score": 1
+  },
+  "Q06-k248": {
+   "position": 246,
+   "reason": "A personal blog calling its daily-posting experiment a success has no metrics and limited relevance.",
+   "score": 1
+  },
+  "Q06-k249": {
+   "position": 127,
+   "reason": "A measured power-law distribution, 3 of 47 posts over 100 views, which suggests volume yields mostly low-view posts.",
+   "score": 2
+  },
+  "Q06-k25": {
+   "position": 272,
+   "reason": "A cumulative traffic figure with no cadence comparison or baseline.",
+   "score": 1
+  },
+  "Q06-k250": {
+   "position": 435,
+   "reason": "Vague correlation between consistency and views, with no defined metric magnitude or sample.",
+   "score": 1
+  },
+  "Q06-k251": {
+   "position": 36,
+   "reason": "It is a first-hand cadence reduction with a stated reason, but it reports no readership outcome.",
+   "score": 1
+  },
+  "Q06-k252": {
+   "position": 369,
+   "reason": "A planned frequency reduction with no readership outcome yet.",
+   "score": 1
+  },
+  "Q06-k253": {
+   "position": 319,
+   "reason": "A cadence increase from 1 to 4–5 posts per week with a 346% visitor rise is specific, but the source is a vendor case study, which lowers confidence.",
+   "score": 2
+  },
+  "Q06-k254": {
+   "position": 136,
+   "reason": "A measured scale-up from about 5 posts per month to 10 per week using system-produced pages, with keyword outcomes, directly relevant to AI-agent content production.",
+   "score": 3
+  },
+  "Q06-k255": {
+   "position": 465,
+   "reason": "First-hand case of cutting cadence from about 20 to about 6 posts per week because of cannibalization, a concrete practice that could change a publishing decision.",
+   "score": 3
+  },
+  "Q06-k256": {
+   "position": 32,
+   "reason": "It notes missing data for a cadence reduction, which is minor.",
+   "score": 0
+  },
+  "Q06-k257": {
+   "position": 428,
+   "reason": "Measured readership growth with a baseline and a conversion rate for a dev-tool engineering blog program, highly relevant though not purely about cadence.",
+   "score": 3
+  },
+  "Q06-k258": {
+   "position": 167,
+   "reason": "Specific traffic figures for articles, but the results are attributed to many factors rather than to cadence.",
+   "score": 1
+  },
+  "Q06-k259": {
+   "position": 173,
+   "reason": "A confounder caveat noting the results were not due to frequency alone.",
+   "score": 1
+  },
+  "Q06-k260": {
+   "position": 71,
+   "reason": "It gives a concrete per-article effort figure, but the traffic counterfactual is an estimate in a vendor case study.",
+   "score": 1
+  },
+  "Q06-k261": {
+   "position": 429,
+   "reason": "Practitioner caveat that traffic does not equal audience, with no conversion tracking in place, useful for choosing measures.",
+   "score": 2
+  },
+  "Q06-k262": {
+   "position": 91,
+   "reason": "These are vendor-style aggregate claims with no engineering blog readership data.",
+   "score": 0
+  },
+  "Q06-k263": {
+   "position": 176,
+   "reason": "A third-party rating, not a readership measurement after a cadence change.",
+   "score": 0
+  },
+  "Q06-k265": {
+   "position": 296,
+   "reason": "A generic diminishing-returns claim.",
+   "score": 0
+  },
+  "Q06-k266": {
+   "position": 382,
+   "reason": "General landscape observation with no readership data.",
+   "score": 0
+  },
+  "Q06-k268": {
+   "position": 340,
+   "reason": "This is generic reader advice.",
+   "score": 0
+  },
+  "Q06-k27": {
+   "position": 320,
+   "reason": "Organic traffic plateaued during the publishing gap and recovered when publishing resumed, a measured cadence effect that complements k17.",
+   "score": 2
+  },
+  "Q06-k270": {
+   "position": 470,
+   "reason": "Explicitly reports no readership effects, so it does not answer the question.",
+   "score": 0
+  },
+  "Q06-k272": {
+   "position": 97,
+   "reason": "The source is off-topic and reports no blog readership results.",
+   "score": 0
+  },
+  "Q06-k273": {
+   "position": 380,
+   "reason": "Vendor marketing statistic with unclear context, not about readership.",
+   "score": 0
+  },
+  "Q06-k274": {
+   "position": 143,
+   "reason": "A quality survey of engineering blogs that is not about readership after cadence changes.",
+   "score": 1
+  },
+  "Q06-k28": {
+   "position": 139,
+   "reason": "Measured poor performance of AI-assisted posts (14 visits per month, $1.10 per visit, 86% bounce rate), which bears directly on AI content-agent decisions.",
+   "score": 3
+  },
+  "Q06-k280": {
+   "position": 172,
+   "reason": "A concrete, first-hand practice at GitHub of dropping fixed calendar slots for variable, need-driven cadence.",
+   "score": 2
+  },
+  "Q06-k281": {
+   "position": 210,
+   "reason": "inblog's figures after 13 posts in a month and its 2–4 posts per month floor are specific but come from a vendor with limited baseline context.",
+   "score": 2
+  },
+  "Q06-k282": {
+   "position": 308,
+   "reason": "A 77-blog cohort with median organic growth by posting-frequency band suggests a moderate-cadence sweet spot, which is independent data that could shape cadence policy.",
+   "score": 3
+  },
+  "Q06-k283": {
+   "position": 225,
+   "reason": "The highest median growth for programmatic 100+ post blogs rests on only n=5 and comes from a vendor cohort.",
+   "score": 1
+  },
+  "Q06-k284": {
+   "position": 376,
+   "reason": "An agency's starting cadence and an opinion, with no measured outcome.",
+   "score": 1
+  },
+  "Q06-k285": {
+   "position": 66,
+   "reason": "It gives a volume figure without readership results, and the source disclaims any frequency guidance.",
+   "score": 1
+  },
+  "Q06-k286": {
+   "position": 410,
+   "reason": "Cross-sectional correlation of posting volume and visitors across dev-tool brands with estimated figures, confounded by company size.",
+   "score": 1
+  },
+  "Q06-k287": {
+   "position": 281,
+   "reason": "It reports GitHub Blog traffic growth with a baseline, but the figure is not explicitly tied to a cadence change.",
+   "score": 1
+  },
+  "Q06-k288": {
+   "position": 8,
+   "reason": "This is independent survey data with a large sample showing an industry-wide drop in high-frequency posting and weak results, useful context for cadence choices.",
+   "score": 2
+  },
+  "Q06-k289": {
+   "position": 222,
+   "reason": "This self-reported survey association between posting frequency and strong results is weak evidence.",
+   "score": 1
+  },
+  "Q06-k29": {
+   "position": 18,
+   "reason": "A measured concentration of pageviews (5 posts ≈ 46%) supports durable articles over schedule, which could shape content strategy.",
+   "score": 3
+  },
+  "Q06-k290": {
+   "position": 252,
+   "reason": "Tracing the oft-cited HubSpot 3.5x claim to dated 2015 data is useful context for not relying on it.",
+   "score": 2
+  },
+  "Q06-k291": {
+   "position": 107,
+   "reason": "A measured outcome from a major engineering blog over a defined period, but cadence is confounded with the redesign and strategy change.",
+   "score": 2
+  },
+  "Q06-k292": {
+   "position": 152,
+   "reason": "Pairs a stated cadence with an annual organic traffic gain, but it comes from an award citation with no before/after cadence comparison.",
+   "score": 1
+  },
+  "Q06-k293": {
+   "position": 288,
+   "reason": "Measured 154% YoY organic growth for the GitHub blog, alongside a quality-over-volume practitioner view, is relevant.",
+   "score": 2
+  },
+  "Q06-k294": {
+   "position": 13,
+   "reason": "It is a first-hand account of failing to sustain a weekly cadence, but it reports no readership effect.",
+   "score": 1
+  },
+  "Q06-k295": {
+   "position": 72,
+   "reason": "It is a measured readership and subscriber outcome at a modest 28 posts per year, though there is no cadence-change comparison.",
+   "score": 2
+  },
+  "Q06-k296": {
+   "position": 121,
+   "reason": "A cadence fact with no readership outcome.",
+   "score": 0
+  },
+  "Q06-k297": {
+   "position": 393,
+   "reason": "A sensible caution against generalizing from one case study, but generic.",
+   "score": 1
+  },
+  "Q06-k298": {
+   "position": 268,
+   "reason": "A practitioner observation on realistic output ceilings is useful for capacity planning but comes with a vendor recommendation and no readership data.",
+   "score": 1
+  },
+  "Q06-k299": {
+   "position": 256,
+   "reason": "A measured volume and traffic trajectory (225 pieces in 14 months, with traffic milestones) is a concrete case of high cadence and growth.",
+   "score": 2
+  },
+  "Q06-k300": {
+   "position": 397,
+   "reason": "A vendor claim about the volume needed for 100k pageviews, specific but self-interested and unmeasured.",
+   "score": 1
+  },
+  "Q06-k301": {
+   "position": 169,
+   "reason": "A first-hand report that a four-month publishing gap caused an organic decline, with a resulting minimum-cadence policy.",
+   "score": 2
+  },
+  "Q06-k302": {
+   "position": 409,
+   "reason": "Practitioner report that high-volume publishing (20-25/month) barely moved organic traffic, a relevant counterexample, though anecdotal and not engineering-specific.",
+   "score": 2
+  },
+  "Q06-k303": {
+   "position": 276,
+   "reason": "Vendor attribution with no data.",
+   "score": 0
+  },
+  "Q06-k306": {
+   "position": 366,
+   "reason": "Concrete measured outcome (8,076 views, 894 likes, 35 articles over about seven months) for an engineering blog on a weekly cadence, though it lacks a baseline.",
+   "score": 2
+  },
+  "Q06-k309": {
+   "position": 375,
+   "reason": "Impressions after a high-volume burst, which the source flags as not measuring readers, with no baseline.",
+   "score": 1
+  },
+  "Q06-k31": {
+   "position": 338,
+   "reason": "A practitioner rewrite-to-new ratio and an efficiency finding offer a specific practice relevant to allocating content effort.",
+   "score": 2
+  },
+  "Q06-k310": {
+   "position": 365,
+   "reason": "Notes the absence of readership data, which only minimally corroborates the scarcity of evidence.",
+   "score": 0
+  },
+  "Q06-k311": {
+   "position": 155,
+   "reason": "A useful caveat that a headline increase in posts rested on a tiny baseline, but it reports no readership outcome.",
+   "score": 1
+  },
+  "Q06-k312": {
+   "position": 65,
+   "reason": "It is a concrete operational practice (a weekly author rotation) used to sustain team output.",
+   "score": 2
+  },
+  "Q06-k313": {
+   "position": 426,
+   "reason": "Company tech blog reports per-article attention stayed roughly unchanged after reducing daily publishing intensity, a direct cadence-change readership result.",
+   "score": 3
+  },
+  "Q06-k314": {
+   "position": 257,
+   "reason": "A specific practice of capping at two posts a day and avoiding low-traffic holidays, based on observed traffic, is useful.",
+   "score": 2
+  },
+  "Q06-k315": {
+   "position": 163,
+   "reason": "A first-hand report that stretching a publishing event over too long a period reduced engagement, which is relevant to burst-versus-sustained cadence.",
+   "score": 2
+  },
+  "Q06-k316": {
+   "position": 425,
+   "reason": "Tech blog's first-year output and variable frequency, providing context but no readership outcome.",
+   "score": 1
+  },
+  "Q06-k317": {
+   "position": 250,
+   "reason": "A single-post traffic spike during an advent event is anecdotal and says little about how cadence affects readership.",
+   "score": 1
+  },
+  "Q06-k318": {
+   "position": 201,
+   "reason": "Endform's roughly 4x search traffic growth in four months is a concrete outcome, but it overlaps k14 and is framed as a vendor case study.",
+   "score": 1
+  },
+  "Q06-k32": {
+   "position": 330,
+   "reason": "A first-hand practice of moving to fewer posts, each distributed across several channels, is a specific workflow but has no figures.",
+   "score": 2
+  },
+  "Q06-k320": {
+   "position": 219,
+   "reason": "Twilio's weekly organic views doubled while conversion halved, a specific engineering-blog measurement showing traffic and conversion can diverge, though over a short window.",
+   "score": 2
+  },
+  "Q06-k321": {
+   "position": 117,
+   "reason": "A first-hand team decision to ignore view counts so writing is less daunting, which is a usable practice.",
+   "score": 1
+  },
+  "Q06-k322": {
+   "position": 261,
+   "reason": "It supplies a concrete measured baseline (page views, period, weekly cadence) for a first-hand cadence experiment.",
+   "score": 2
+  },
+  "Q06-k323": {
+   "position": 103,
+   "reason": "First-hand account of a specific cadence increase via outsourced writing, though no readership outcome is given.",
+   "score": 1
+  },
+  "Q06-k324": {
+   "position": 329,
+   "reason": "It is an execution detail about on-time publishing, not a readership result.",
+   "score": 1
+  },
+  "Q06-k325": {
+   "position": 456,
+   "reason": "A first-hand diagnosis of why cadence was inconsistent (spare-time writing, slow editing), a specific process detail.",
+   "score": 2
+  },
+  "Q06-k327": {
+   "position": 258,
+   "reason": "Roughly 900% organic view growth over 18 months for the Twilio dev blog is a measured team outcome, though it is not explicitly tied to cadence.",
+   "score": 2
+  },
+  "Q06-k328": {
+   "position": 188,
+   "reason": "A concrete cadence KPI design, setting a minimum publishing frequency instead of per-article views, which is a usable practice detail.",
+   "score": 2
+  },
+  "Q06-k329": {
+   "position": 363,
+   "reason": "A small single-period page view count with no baseline comparison makes the measurement weak.",
+   "score": 1
+  },
+  "Q06-k33": {
+   "position": 44,
+   "reason": "This is a deliberate six-month self-test finding that high cadence halved subscriber growth, a direct, decision-relevant measured result.",
+   "score": 3
+  },
+  "Q06-k330": {
+   "position": 310,
+   "reason": "A measured roughly 3x pageview lift after a burst-publishing advent calendar against the prior average is a specific practitioner result.",
+   "score": 2
+  },
+  "Q06-k331": {
+   "position": 82,
+   "reason": "It reports a distribution change that raised engagement, but this is anecdotal, unquantified and not about cadence.",
+   "score": 1
+  },
+  "Q06-k332": {
+   "position": 199,
+   "reason": "A specific workflow (briefs, review, templates) used to support a more consistent cadence, but with no readership outcome.",
+   "score": 1
+  },
+  "Q06-k334": {
+   "position": 221,
+   "reason": "Twilio tracking updated and maintained posts alongside new ones is a concrete reporting design detail for content teams.",
+   "score": 2
+  },
+  "Q06-k335": {
+   "position": 309,
+   "reason": "A first-hand cadence practice (biweekly, moving to weekly when article stock allows) is given without readership data.",
+   "score": 1
+  },
+  "Q06-k336": {
+   "position": 92,
+   "reason": "It reports page views more than doubling in a month under daily publishing, driven by specific hit articles, which is minor and anecdotal.",
+   "score": 1
+  },
+  "Q06-k337": {
+   "position": 213,
+   "reason": "Moving from irregular to consistent posting doubled visitors and nearly quadrupled search traffic in four months, a specific engineering-startup outcome tied to a cadence change.",
+   "score": 2
+  },
+  "Q06-k338": {
+   "position": 25,
+   "reason": "It lists specific process fixes (reserve articles, review, earlier prep) for sustaining a burst cadence, which is a useful design detail.",
+   "score": 2
+  },
+  "Q06-k339": {
+   "position": 437,
+   "reason": "Vague qualitative traction claim.",
+   "score": 0
+  },
+  "Q06-k34": {
+   "position": 119,
+   "reason": "A first-hand outcome where higher volume brought better-qualified prospects, though the figures are qualitative.",
+   "score": 2
+  },
+  "Q06-k341": {
+   "position": 347,
+   "reason": "A concrete content audit that applied a low-performance threshold to prune or rewrite posts is a specific practice, but not about cadence change.",
+   "score": 2
+  },
+  "Q06-k342": {
+   "position": 17,
+   "reason": "This is a first-hand cadence capability claim tied to writer growth, but it has no readership data.",
+   "score": 1
+  },
+  "Q06-k343": {
+   "position": 226,
+   "reason": "A personal blog's 1,139 page views after daily publishing has no baseline and little transferable value.",
+   "score": 1
+  },
+  "Q06-k345": {
+   "position": 157,
+   "reason": "A count of posts during a burst campaign, with no readership result attached.",
+   "score": 1
+  },
+  "Q06-k346": {
+   "position": 10,
+   "reason": "It is a first-hand account of execution problems during a burst-cadence event, but it has no readership data.",
+   "score": 1
+  },
+  "Q06-k348": {
+   "position": 209,
+   "reason": "Twilio's 153% year-over-year rise in signup intents is internal reporting that is not clearly tied to a cadence change.",
+   "score": 1
+  },
+  "Q06-k349": {
+   "position": 469,
+   "reason": "Generic advice to be patient, with no measurement attached.",
+   "score": 1
+  },
+  "Q06-k35": {
+   "position": 381,
+   "reason": "First-hand motivation (burnout) for a cadence change, but with no readership data.",
+   "score": 1
+  },
+  "Q06-k350": {
+   "position": 193,
+   "reason": "A first-hand observation that traffic decay depends on the platform's search indexing, which is relevant to long-tail readership.",
+   "score": 1
+  },
+  "Q06-k351": {
+   "position": 291,
+   "reason": "A measured ~900% page-view increase in a daily-publishing month against a stated baseline directly answers the question, though the base is small and individual.",
+   "score": 2
+  },
+  "Q06-k352": {
+   "position": 471,
+   "reason": "First-hand report that around 20 posts per month left traffic flat, a specific result showing that volume does not guarantee growth.",
+   "score": 3
+  },
+  "Q06-k353": {
+   "position": 388,
+   "reason": "A first-hand engineering blog team finding that regular publishing carries readers over to later articles and raises views, though no numbers are given.",
+   "score": 2
+  },
+  "Q06-k354": {
+   "position": 134,
+   "reason": "A measured year-over-year doubling of monthly visitors (5,300 to 11,200) after a process and promotion change, with a clear baseline.",
+   "score": 3
+  },
+  "Q06-k355": {
+   "position": 125,
+   "reason": "A qualitative note that low pageviews hurt writer motivation, which is minor.",
+   "score": 1
+  },
+  "Q06-k356": {
+   "position": 233,
+   "reason": "Twilio's conclusion to evaluate output and audience outcomes separately, with lag time, is a first-hand practice relevant to designing measurement.",
+   "score": 2
+  },
+  "Q06-k357": {
+   "position": 408,
+   "reason": "Concrete first-year totals and per-article averages for a company tech blog, useful as a baseline but not tied to a cadence change.",
+   "score": 1
+  },
+  "Q06-k358": {
+   "position": 274,
+   "reason": "Cumulative visit counts have no cadence-change comparison.",
+   "score": 1
+  },
+  "Q06-k359": {
+   "position": 53,
+   "reason": "This is a first-hand channel finding (Zenn more readable than the company's own domain), but it concerns platform choice, not cadence.",
+   "score": 1
+  },
+  "Q06-k36": {
+   "position": 449,
+   "reason": "Vendor self-promotion about management time, with no readership data.",
+   "score": 0
+  },
+  "Q06-k361": {
+   "position": 28,
+   "reason": "It gives a specific engagement metric, but not linked to a cadence change.",
+   "score": 1
+  },
+  "Q06-k362": {
+   "position": 307,
+   "reason": "Levtech reports a measured before/after cadence change (0.16 to 15 posts/month) with PV rising from 700 to 27,000, a concrete practitioner result, though the aggregation window is short.",
+   "score": 3
+  },
+  "Q06-k363": {
+   "position": 203,
+   "reason": "A Kakao Pay tech blog measurement of the new-user share rising from 79% to 92% is specific but only loosely tied to a cadence change.",
+   "score": 1
+  },
+  "Q06-k364": {
+   "position": 113,
+   "reason": "A 47.1% event increase lacks context on what changed and the period covered, which limits its use.",
+   "score": 1
+  },
+  "Q06-k365": {
+   "position": 208,
+   "reason": "Levtech is a first-hand engineering-blog case where optional review, a goal of continued output, and a separate blog were followed by much better posts and PV, giving concrete process design details.",
+   "score": 2
+  },
+  "Q06-k366": {
+   "position": 96,
+   "reason": "It is a team practice claim (a multi-role operating system) sustaining output, with little detail.",
+   "score": 1
+  },
+  "Q06-k367": {
+   "position": 159,
+   "reason": "A subjective impression about output volume, with no readership data.",
+   "score": 0
+  },
+  "Q06-k368": {
+   "position": 299,
+   "reason": "A concrete team publishing target and content-mix rule is a specific design detail, without readership outcome.",
+   "score": 2
+  },
+  "Q06-k369": {
+   "position": 458,
+   "reason": "Context explaining why readership gains looked modest relative to article count, useful as a caveat but minor.",
+   "score": 1
+  },
+  "Q06-k37": {
+   "position": 43,
+   "reason": "It gives measured click growth alongside high volume over twelve months, but it is not an engineering blog and has no control.",
+   "score": 2
+  },
+  "Q06-k370": {
+   "position": 231,
+   "reason": "Levtech sustaining 10+ posts a month after launching a Zenn Publication corroborates k9 with an output figure.",
+   "score": 1
+  },
+  "Q06-k371": {
+   "position": 27,
+   "reason": "Topic performance is unrelated to cadence change.",
+   "score": 0
+  },
+  "Q06-k372": {
+   "position": 128,
+   "reason": "An anecdote about off-topic posts performing better than expected, without figures.",
+   "score": 1
+  },
+  "Q06-k374": {
+   "position": 344,
+   "reason": "This experiment design detail lacks outcomes on its own.",
+   "score": 1
+  },
+  "Q06-k375": {
+   "position": 135,
+   "reason": "A first-hand practice of no pageview KPIs and sustaining weekly posting with low burden, which is a useful policy detail.",
+   "score": 2
+  },
+  "Q06-k376": {
+   "position": 124,
+   "reason": "A tool upgrade testimonial without readership figures.",
+   "score": 1
+  },
+  "Q06-k377": {
+   "position": 106,
+   "reason": "A specific workflow design that splits writing from editing, design and PR to keep quality up at higher frequency, relevant to how a pipeline is structured.",
+   "score": 2
+  },
+  "Q06-k378": {
+   "position": 360,
+   "reason": "First-hand recruiting outcome from an engineering blog, but it is not tied to a cadence change and has no metrics.",
+   "score": 1
+  },
+  "Q06-k379": {
+   "position": 472,
+   "reason": "Top-post view counts are trivia that do not relate to any cadence change.",
+   "score": 0
+  },
+  "Q06-k38": {
+   "position": 318,
+   "reason": "A measured visit increase after a publishing burst, with the post mix and timing specified, is a concrete before/after result.",
+   "score": 2
+  },
+  "Q06-k380": {
+   "position": 419,
+   "reason": "Specific cadence figure for a company tech blog that pairs with k9's readership data, but this finding alone is minor.",
+   "score": 1
+  },
+  "Q06-k381": {
+   "position": 158,
+   "reason": "A specific doubling of output after restarting a monthly series, but this finding gives no readership result.",
+   "score": 1
+  },
+  "Q06-k382": {
+   "position": 40,
+   "reason": "It gives specific traffic figures under a weekly cadence, but there is no before/after baseline and the context is vendor-like.",
+   "score": 1
+  },
+  "Q06-k383": {
+   "position": 473,
+   "reason": "Weekly cadence over nearly two years tied to a 55% share of site traffic, but the figure comes from a provider and has no before/after baseline.",
+   "score": 2
+  },
+  "Q06-k384": {
+   "position": 220,
+   "reason": "Adding a second weekly article was followed by subscribers growing from 77k to 165k and paid subscribers from 628 to 1,504 over a year, a specific first-hand cadence-change outcome, though attribution is uncertain.",
+   "score": 3
+  },
+  "Q06-k385": {
+   "position": 67,
+   "reason": "This measured case is a strong cadence data point: fewer posts (12 vs 19) yet views up 64% while subscribers fell 31%.",
+   "score": 3
+  },
+  "Q06-k386": {
+   "position": 116,
+   "reason": "A first-hand, year-by-year measurement linking falling post counts to falling pageviews over three years, the clearest cadence-readership data point here.",
+   "score": 3
+  },
+  "Q06-k387": {
+   "position": 436,
+   "reason": "Generic social-media marketing claim, not about engineering blogs.",
+   "score": 0
+  },
+  "Q06-k388": {
+   "position": 33,
+   "reason": "This is a measured low-cadence, high-readership result, though it is an SEO blog and not engineering, and it is widely known.",
+   "score": 2
+  },
+  "Q06-k389": {
+   "position": 351,
+   "reason": "Generic vendor claim with no organisations or figures.",
+   "score": 0
+  },
+  "Q06-k39": {
+   "position": 181,
+   "reason": "A measured case where high-volume publishing coincided with a 38% fall in pipeline and a sharp rise in cost per demo, a strong signal against volume-first strategies.",
+   "score": 3
+  },
+  "Q06-k390": {
+   "position": 115,
+   "reason": "A generic claim about search engines without data.",
+   "score": 0
+  },
+  "Q06-k391": {
+   "position": 11,
+   "reason": "This is generic advice, explicitly not a reported outcome.",
+   "score": 0
+  },
+  "Q06-k392": {
+   "position": 131,
+   "reason": "An observation that traffic was driven by email and social rather than blog reading, which is relevant to distribution but not to cadence.",
+   "score": 1
+  },
+  "Q06-k394": {
+   "position": 153,
+   "reason": "A generic statistics-page claim with no specific measurement or case behind it.",
+   "score": 0
+  },
+  "Q06-k395": {
+   "position": 434,
+   "reason": "Generic social-media claim about attention fragmentation with no data.",
+   "score": 0
+  },
+  "Q06-k396": {
+   "position": 185,
+   "reason": "A generic agency claim with no data.",
+   "score": 0
+  },
+  "Q06-k397": {
+   "position": 416,
+   "reason": "Generic warning about low-quality content.",
+   "score": 0
+  },
+  "Q06-k398": {
+   "position": 195,
+   "reason": "Reports the absence of results plus a generic cadence recommendation.",
+   "score": 0
+  },
+  "Q06-k399": {
+   "position": 476,
+   "reason": "A generic description of an algorithmic vicious cycle, with no measured data.",
+   "score": 1
+  },
+  "Q06-k400": {
+   "position": 402,
+   "reason": "Generic recommendation of weekly cadence from a copywriting vendor, without data.",
+   "score": 0
+  },
+  "Q06-k401": {
+   "position": 398,
+   "reason": "Generic SEO advice.",
+   "score": 0
+  },
+  "Q06-k402": {
+   "position": 24,
+   "reason": "This is a qualitative conclusion without supporting data in the finding.",
+   "score": 1
+  },
+  "Q06-k404": {
+   "position": 243,
+   "reason": "This is a generic statistics-page conclusion that consistency beats frequency.",
+   "score": 0
+  },
+  "Q06-k405": {
+   "position": 392,
+   "reason": "A generic claim about lower frequency enabling discussion, without data.",
+   "score": 1
+  },
+  "Q06-k406": {
+   "position": 341,
+   "reason": "This is an agency marketing claim with no data.",
+   "score": 0
+  },
+  "Q06-k407": {
+   "position": 266,
+   "reason": "A generic expert recommendation with no data.",
+   "score": 0
+  },
+  "Q06-k408": {
+   "position": 342,
+   "reason": "This is a widely recycled aggregate statistic from a secondary source, correlational and not engineering-specific.",
+   "score": 1
+  },
+  "Q06-k409": {
+   "position": 190,
+   "reason": "An uncited vendor assertion with no data or named case.",
+   "score": 0
+  },
+  "Q06-k410": {
+   "position": 452,
+   "reason": "Generic marketing claim that a blog lets a firm target more keywords.",
+   "score": 0
+  },
+  "Q06-k411": {
+   "position": 111,
+   "reason": "A hypothetical argument with no data behind it.",
+   "score": 0
+  },
+  "Q06-k412": {
+   "position": 216,
+   "reason": "A team cutting from weekly to two posts a month is a first-hand practice, but no readership outcome is reported.",
+   "score": 1
+  },
+  "Q06-k414": {
+   "position": 468,
+   "reason": "A generic statistics-page claim correlating daily publishing with high performance, with no sample detail or causal evidence.",
+   "score": 0
+  },
+  "Q06-k415": {
+   "position": 264,
+   "reason": "This is a generic algorithm claim with no measurement.",
+   "score": 0
+  },
+  "Q06-k416": {
+   "position": 238,
+   "reason": "This is a generic agency claim about engagement benefits, with no data.",
+   "score": 0
+  },
+  "Q06-k417": {
+   "position": 245,
+   "reason": "This is a generic argument about intent-mapped content, without measurement.",
+   "score": 0
+  },
+  "Q06-k418": {
+   "position": 112,
+   "reason": "A first-hand observation that traffic did not translate into engagement, but it is not tied to a cadence change.",
+   "score": 1
+  },
+  "Q06-k419": {
+   "position": 174,
+   "reason": "Illustrative arithmetic only, with no outcome data.",
+   "score": 0
+  },
+  "Q06-k42": {
+   "position": 78,
+   "reason": "This measured first-hand result (3 of 5 rewritten pages moved up within six weeks) supports prioritizing refreshes over new posts.",
+   "score": 2
+  },
+  "Q06-k420": {
+   "position": 237,
+   "reason": "This is a generic, self-promotional claim that more posts mean more leads.",
+   "score": 0
+  },
+  "Q06-k421": {
+   "position": 75,
+   "reason": "This is generic 'post consistently' advice.",
+   "score": 0
+  },
+  "Q06-k422": {
+   "position": 191,
+   "reason": "A plan to repurpose content across channels, with no readership result.",
+   "score": 0
+  },
+  "Q06-k424": {
+   "position": 343,
+   "reason": "This survey trivia on posting frequency has no readership outcome.",
+   "score": 0
+  },
+  "Q06-k425": {
+   "position": 279,
+   "reason": "A competitor's inactivity is trivia.",
+   "score": 0
+  },
+  "Q06-k426": {
+   "position": 373,
+   "reason": "Aggregate statistics trivia that is not about readership after a cadence change.",
+   "score": 0
+  },
+  "Q06-k427": {
+   "position": 444,
+   "reason": "Generic statistics-page claim about an optimal frequency.",
+   "score": 0
+  },
+  "Q06-k428": {
+   "position": 259,
+   "reason": "This is a generic social-media claim and, by its own description, not an engineering blog report.",
+   "score": 0
+  },
+  "Q06-k429": {
+   "position": 267,
+   "reason": "An agency marketing claim with no data.",
+   "score": 0
+  },
+  "Q06-k43": {
+   "position": 229,
+   "reason": "Running a daily cadence for eight months and about 170 posts before changing is a first-hand practice duration, but no readership outcome is stated.",
+   "score": 1
+  },
+  "Q06-k430": {
+   "position": 407,
+   "reason": "Unnamed 'Company A' result with no verifiable context reads as marketing anecdote, though it addresses reducing cadence.",
+   "score": 1
+  },
+  "Q06-k431": {
+   "position": 384,
+   "reason": "An anonymous 'Company A' claim with no verifiable context.",
+   "score": 1
+  },
+  "Q06-k432": {
+   "position": 295,
+   "reason": "It restates outdated frequency data with no new evidence.",
+   "score": 0
+  },
+  "Q06-k433": {
+   "position": 348,
+   "reason": "This is a generic statement that no universal frequency exists.",
+   "score": 0
+  },
+  "Q06-k434": {
+   "position": 166,
+   "reason": "An uncited vendor claim about social content, not blog cadence.",
+   "score": 0
+  },
+  "Q06-k436": {
+   "position": 415,
+   "reason": "Generic agency suggestion for a reduced cadence with no data.",
+   "score": 0
+  },
+  "Q06-k438": {
+   "position": 334,
+   "reason": "These are generic blogging statistics unrelated to cadence change.",
+   "score": 0
+  },
+  "Q06-k439": {
+   "position": 49,
+   "reason": "This is a minor note on measurement gaps.",
+   "score": 1
+  },
+  "Q06-k44": {
+   "position": 283,
+   "reason": "A caveat on small-sample effort-versus-normal posts is minor corroboration.",
+   "score": 1
+  },
+  "Q06-k440": {
+   "position": 59,
+   "reason": "It gives measured multi-year session declines for a named practitioner blog, but the decline is not tied to a cadence change in this finding.",
+   "score": 2
+  },
+  "Q06-k441": {
+   "position": 161,
+   "reason": "A first-hand description of an editorial workflow that slows cadence, but it includes no readership result.",
+   "score": 1
+  },
+  "Q06-k442": {
+   "position": 186,
+   "reason": "A first-hand statement of intent to publish more freely, with no outcome reported.",
+   "score": 1
+  },
+  "Q06-k444": {
+   "position": 234,
+   "reason": "Survey figures on the most common marketer cadence are general context, not readership outcomes.",
+   "score": 1
+  },
+  "Q06-k445": {
+   "position": 108,
+   "reason": "A practitioner's analysis separating reduced output from AI-driven search loss, which is an important confounder when reading cadence results.",
+   "score": 2
+  },
+  "Q06-k446": {
+   "position": 5,
+   "reason": "The GA4 counting change is an important measurement confounder for any before/after readership comparison spanning 2023.",
+   "score": 2
+  },
+  "Q06-k447": {
+   "position": 137,
+   "reason": "A specific finding that AI-answerable pages lost the most traffic, which informs which content an agent should produce.",
+   "score": 3
+  },
+  "Q06-k448": {
+   "position": 64,
+   "reason": "This page-level breakdown is detail supporting k10 and adds little on cadence.",
+   "score": 1
+  },
+  "Q06-k449": {
+   "position": 206,
+   "reason": "A small change in pages per session is trivia without any link to a cadence change.",
+   "score": 0
+  },
+  "Q06-k45": {
+   "position": 230,
+   "reason": "Personal practice posts drove the most conversations rather than the most traffic, a minor first-hand content-type insight not tied to cadence.",
+   "score": 1
+  },
+  "Q06-k450": {
+   "position": 247,
+   "reason": "This is a generic opinion that cadence and engineering quality are loosely correlated.",
+   "score": 0
+  },
+  "Q06-k452": {
+   "position": 19,
+   "reason": "This is an opinion piece with no measured readership.",
+   "score": 0
+  },
+  "Q06-k453": {
+   "position": 325,
+   "reason": "This documents a cadence decline with no readership outcome.",
+   "score": 1
+  },
+  "Q06-k455": {
+   "position": 105,
+   "reason": "Generic guide claim about burnout breaking streaks, with no measured data.",
+   "score": 1
+  },
+  "Q06-k456": {
+   "position": 241,
+   "reason": "This is a generic warning about quality dilution, with no data.",
+   "score": 0
+  },
+  "Q06-k458": {
+   "position": 431,
+   "reason": "Worked example showing that open rate can fall while absolute readers rise, a useful measurement pitfall.",
+   "score": 2
+  },
+  "Q06-k459": {
+   "position": 349,
+   "reason": "It explicitly provides no cadence or readership data.",
+   "score": 0
+  },
+  "Q06-k46": {
+   "position": 29,
+   "reason": "This is vendor self-promotion with no data.",
+   "score": 0
+  },
+  "Q06-k461": {
+   "position": 358,
+   "reason": "Useful design detail that engineering blog cadence depends on one or two champions, a staffing risk relevant to content team practices.",
+   "score": 2
+  },
+  "Q06-k462": {
+   "position": 6,
+   "reason": "It explicitly reports nothing about readership, and the slowdown cause is only tangential.",
+   "score": 0
+  },
+  "Q06-k464": {
+   "position": 335,
+   "reason": "This is generic cadence advice with no data.",
+   "score": 0
+  },
+  "Q06-k465": {
+   "position": 57,
+   "reason": "It gives a specific guideline that 2–4 posts per month plus refreshes suffice for established sites, though it is advice rather than a measured result.",
+   "score": 2
+  },
+  "Q06-k467": {
+   "position": 422,
+   "reason": "A metric-definition change on Substack that could distort before/after readership comparisons, a useful measurement caveat.",
+   "score": 2
+  },
+  "Q06-k468": {
+   "position": 90,
+   "reason": "It is a description of a monthly cadence with no outcome.",
+   "score": 0
+  },
+  "Q06-k47": {
+   "position": 170,
+   "reason": "A measured result tying a high-volume month to a 33% rise in daily visits from a stated baseline, with later ranking gains.",
+   "score": 3
+  },
+  "Q06-k471": {
+   "position": 126,
+   "reason": "Generic reader advice that does not concern teams.",
+   "score": 0
+  },
+  "Q06-k472": {
+   "position": 322,
+   "reason": "This treats cadence slowdown as a due-diligence signal and is explicitly not a readership finding.",
+   "score": 1
+  },
+  "Q06-k474": {
+   "position": 214,
+   "reason": "This is a generic cadence table from a guide with no measured data behind it.",
+   "score": 0
+  },
+  "Q06-k475": {
+   "position": 387,
+   "reason": "A useful diagnostic heuristic separating cadence from quality, but it is vendor advice without data.",
+   "score": 1
+  },
+  "Q06-k477": {
+   "position": 337,
+   "reason": "This is generic newsletter-cadence commentary from a vendor blog.",
+   "score": 0
+  },
+  "Q06-k478": {
+   "position": 354,
+   "reason": "Explicitly reports no readership effects.",
+   "score": 0
+  },
+  "Q06-k48": {
+   "position": 86,
+   "reason": "This first-hand finding from a 170-post daily corpus says daily output alone did not create new readers, which bears on distribution versus cadence.",
+   "score": 2
+  },
+  "Q06-k480": {
+   "position": 38,
+   "reason": "This is generic advice, explicitly not a reported result.",
+   "score": 0
+  },
+  "Q06-k481": {
+   "position": 77,
+   "reason": "This is a generic opinion that archives keep their value.",
+   "score": 0
+  },
+  "Q06-k482": {
+   "position": 377,
+   "reason": "M&A due diligence advice that is irrelevant to readership outcomes.",
+   "score": 0
+  },
+  "Q06-k483": {
+   "position": 282,
+   "reason": "Substack open-rate interpretation advice is generic and off-question.",
+   "score": 0
+  },
+  "Q06-k485": {
+   "position": 45,
+   "reason": "Author-count figures concern blog health, not readership after cadence change.",
+   "score": 1
+  },
+  "Q06-k486": {
+   "position": 12,
+   "reason": "This is a generic measurement recommendation from a vendor, with no data.",
+   "score": 0
+  },
+  "Q06-k488": {
+   "position": 69,
+   "reason": "It is reasonable measurement-window advice but generic and without data.",
+   "score": 1
+  },
+  "Q06-k49": {
+   "position": 140,
+   "reason": "A measured result in which rewriting 60 guides into pillars yielded only a 6.2% click lift against a $108k cost, a strong negative result.",
+   "score": 3
+  },
+  "Q06-k490": {
+   "position": 345,
+   "reason": "It is a generic explanation of open-rate dilution.",
+   "score": 0
+  },
+  "Q06-k491": {
+   "position": 102,
+   "reason": "A directory listing that explicitly reports no readership change from cadence, so it adds little.",
+   "score": 0
+  },
+  "Q06-k492": {
+   "position": 430,
+   "reason": "An important attribution caveat that frequency was not a standalone cause of a 3.5x traffic difference.",
+   "score": 2
+  },
+  "Q06-k493": {
+   "position": 271,
+   "reason": "It reports no readership changes and offers only a generic research tip.",
+   "score": 0
+  },
+  "Q06-k495": {
+   "position": 332,
+   "reason": "This generic note about new-domain traffic is explicitly not a cadence finding.",
+   "score": 0
+  },
+  "Q06-k496": {
+   "position": 62,
+   "reason": "The claim of an inflection point at about 400 posts is specific but unverified as a measurement and sounds generic.",
+   "score": 1
+  },
+  "Q06-k499": {
+   "position": 133,
+   "reason": "A single-author dependency risk is noted, but it gives no readership impact.",
+   "score": 1
+  },
+  "Q06-k50": {
+   "position": 0,
+   "reason": "A first-hand account says the audience survived a publishing pause, which bears on cadence changes, but it gives no measured readership numbers.",
+   "score": 1
+  },
+  "Q06-k501": {
+   "position": 403,
+   "reason": "Generic advice about agency publishing cadence with no measured outcome.",
+   "score": 0
+  },
+  "Q06-k502": {
+   "position": 385,
+   "reason": "A specific technical constraint: publishing spikes can stall indexing for weeks, which is relevant to agent-driven bulk publishing design.",
+   "score": 2
+  },
+  "Q06-k503": {
+   "position": 227,
+   "reason": "This is an illustrative arithmetic example about open rates, not measured data.",
+   "score": 0
+  },
+  "Q06-k504": {
+   "position": 104,
+   "reason": "Describes how a feed aggregator works, with no readership data, so it is not relevant.",
+   "score": 0
+  },
+  "Q06-k507": {
+   "position": 361,
+   "reason": "General claim about traffic decay after publishing stops, without measurement.",
+   "score": 1
+  },
+  "Q06-k508": {
+   "position": 378,
+   "reason": "Useful measurement detail for comparing issues at equal age to avoid recency bias, relevant to evaluating cadence changes.",
+   "score": 2
+  },
+  "Q06-k509": {
+   "position": 298,
+   "reason": "A Substack open-rate dilution note that is off-question.",
+   "score": 0
+  },
+  "Q06-k511": {
+   "position": 215,
+   "reason": "This aggregate across 13,500+ blogs is sizable research on general blogs showing about 3.5x traffic at 11+ posts a month, useful as context but not engineering-specific.",
+   "score": 2
+  },
+  "Q06-k512": {
+   "position": 85,
+   "reason": "This single-author anecdote about weekly posting compounding has no figures.",
+   "score": 1
+  },
+  "Q06-k513": {
+   "position": 253,
+   "reason": "A generic quality-over-quantity recommendation.",
+   "score": 0
+  },
+  "Q06-k514": {
+   "position": 240,
+   "reason": "This is a generic consistency claim without measurement.",
+   "score": 0
+  },
+  "Q06-k515": {
+   "position": 236,
+   "reason": "This is a generic claim that depth beats frequency, with no data.",
+   "score": 0
+  },
+  "Q06-k516": {
+   "position": 265,
+   "reason": "The withdrawal of a frequency curve is a minor signal that old cadence thresholds are unreliable.",
+   "score": 1
+  },
+  "Q06-k518": {
+   "position": 327,
+   "reason": "This is generic testing-design guidance, not readership data.",
+   "score": 1
+  },
+  "Q06-k519": {
+   "position": 315,
+   "reason": "A second-hand survey statistic on updating old content is only tangential to cadence and readership.",
+   "score": 1
+  },
+  "Q06-k52": {
+   "position": 47,
+   "reason": "A specific measured result shows that rewriting one article drove ranking and clicks, supporting updates over new volume.",
+   "score": 2
+  },
+  "Q06-k520": {
+   "position": 254,
+   "reason": "A generic claim that engagement matters more than post count.",
+   "score": 0
+  },
+  "Q06-k521": {
+   "position": 370,
+   "reason": "Generic vendor advice for testing cadence.",
+   "score": 1
+  },
+  "Q06-k522": {
+   "position": 239,
+   "reason": "This is a generic recommendation of 5–10 articles a month from a marketing author.",
+   "score": 0
+  },
+  "Q06-k523": {
+   "position": 313,
+   "reason": "This is a generic author opinion on long versus short posts with no measurement.",
+   "score": 1
+  },
+  "Q06-k524": {
+   "position": 356,
+   "reason": "Generic measurement advice with no reported results.",
+   "score": 0
+  },
+  "Q06-k525": {
+   "position": 31,
+   "reason": "It is a useful methodological caveat about confounders when comparing cadence across sites, but it is general.",
+   "score": 1
+  },
+  "Q06-k527": {
+   "position": 26,
+   "reason": "This is generic one-variable-at-a-time testing advice.",
+   "score": 0
+  },
+  "Q06-k528": {
+   "position": 400,
+   "reason": "Anecdotal ecommerce ranking result about topic clustering, not engineering-blog readership after a cadence change.",
+   "score": 0
+  },
+  "Q06-k529": {
+   "position": 390,
+   "reason": "A specific measurement design (a seven-day window across the last 20 posts) for benchmarking engagement, but it is vendor advice.",
+   "score": 1
+  },
+  "Q06-k53": {
+   "position": 145,
+   "reason": "No readership figures, only a cadence rationale.",
+   "score": 1
+  },
+  "Q06-k530": {
+   "position": 374,
+   "reason": "An opinion that forced high frequency hurts engagement, without data.",
+   "score": 1
+  },
+  "Q06-k531": {
+   "position": 160,
+   "reason": "Generic vendor advice, not a reported outcome.",
+   "score": 0
+  },
+  "Q06-k532": {
+   "position": 141,
+   "reason": "A generic cadence recommendation.",
+   "score": 1
+  },
+  "Q06-k533": {
+   "position": 89,
+   "reason": "This is generic cadence advice from a vendor-style post.",
+   "score": 0
+  },
+  "Q06-k534": {
+   "position": 232,
+   "reason": "This comes from a fictional example, so it carries little evidential value.",
+   "score": 0
+  },
+  "Q06-k536": {
+   "position": 302,
+   "reason": "This is general measurement guidance on outcome metrics and control groups, useful for method but not a readership-after-cadence finding.",
+   "score": 1
+  },
+  "Q06-k537": {
+   "position": 280,
+   "reason": "Generic cadence advice with no measurement.",
+   "score": 0
+  },
+  "Q06-k538": {
+   "position": 223,
+   "reason": "This is a generic claim that refreshing content can substitute for high-velocity publishing.",
+   "score": 1
+  },
+  "Q06-k539": {
+   "position": 154,
+   "reason": "About writing effort per post, not readership after a cadence change.",
+   "score": 0
+  },
+  "Q06-k54": {
+   "position": 41,
+   "reason": "This is a qualitative claim about effort pieces being shared more, without numbers.",
+   "score": 1
+  },
+  "Q06-k540": {
+   "position": 58,
+   "reason": "This is a non-finding stating that the source reports no cadence readership data.",
+   "score": 0
+  },
+  "Q06-k541": {
+   "position": 244,
+   "reason": "One to three operational posts a year for a 200-engineer organization is an opinion-based benchmark with no readership data.",
+   "score": 1
+  },
+  "Q06-k542": {
+   "position": 352,
+   "reason": "Generic process advice with no readership outcome.",
+   "score": 0
+  },
+  "Q06-k544": {
+   "position": 101,
+   "reason": "Generic warning about audience fatigue with no engineering-blog measurement behind it.",
+   "score": 0
+  },
+  "Q06-k545": {
+   "position": 427,
+   "reason": "Generic vendor advice to adjust frequency by conversion.",
+   "score": 0
+  },
+  "Q06-k547": {
+   "position": 399,
+   "reason": "A generic claim that quota-driven content lowers engagement, without data.",
+   "score": 1
+  },
+  "Q06-k548": {
+   "position": 372,
+   "reason": "Sensible but generic evaluation advice.",
+   "score": 1
+  },
+  "Q06-k549": {
+   "position": 144,
+   "reason": "A generic statement that audiences differ.",
+   "score": 0
+  },
+  "Q06-k55": {
+   "position": 197,
+   "reason": "A breakdown of which content categories drove inbound traffic, not linked to cadence.",
+   "score": 1
+  },
+  "Q06-k551": {
+   "position": 54,
+   "reason": "The source itself admits it is off-topic and does not report blog readership.",
+   "score": 0
+  },
+  "Q06-k552": {
+   "position": 109,
+   "reason": "Widely cited independent research on frequency versus traffic with a clear comparison, though the data is not specific to engineering blogs.",
+   "score": 2
+  },
+  "Q06-k553": {
+   "position": 461,
+   "reason": "Diminishing returns on frequency is relevant but stated generically, with no measured data in the finding.",
+   "score": 1
+  },
+  "Q06-k554": {
+   "position": 147,
+   "reason": "Generic Telegram advice that is not from engineering blogs.",
+   "score": 0
+  },
+  "Q06-k56": {
+   "position": 79,
+   "reason": "It gives a specific cadence range tied to an observed blog, though the minimum recommendation is generic.",
+   "score": 2
+  },
+  "Q06-k57": {
+   "position": 448,
+   "reason": "Audit-based conclusion that only net-new original content resisted click decay, relevant to favoring fewer, deeper posts, though the methodology is only loosely described here.",
+   "score": 2
+  },
+  "Q06-k58": {
+   "position": 129,
+   "reason": "A measured concentration, five articles at about 46% of pageviews, with long-lived evergreen value, which informs investing in evergreen content over cadence.",
+   "score": 2
+  },
+  "Q06-k59": {
+   "position": 61,
+   "reason": "This first-hand practitioner reversal favors optimizing each piece over frequent publishing, a directly relevant cadence-versus-quality data point, though it is qualitative.",
+   "score": 2
+  },
+  "Q06-k6": {
+   "position": 263,
+   "reason": "An audit statistic on content-budget losses in a volume war is context, not a readership-after-cadence-change result.",
+   "score": 1
+  },
+  "Q06-k61": {
+   "position": 439,
+   "reason": "Shows a lag of several months before daily publishing had any effect, which is useful context though it comes from a solo non-engineering practice.",
+   "score": 1
+  },
+  "Q06-k62": {
+   "position": 74,
+   "reason": "It describes a cadence change but reports no readership outcome.",
+   "score": 1
+  },
+  "Q06-k63": {
+   "position": 411,
+   "reason": "Measured audit of about 600 posts showing a heavy-tailed traffic distribution, strong evidence that output volume matters less than a few hit posts.",
+   "score": 3
+  },
+  "Q06-k64": {
+   "position": 88,
+   "reason": "It is a specific engagement outcome after reducing cadence, but the source and baseline are thin.",
+   "score": 2
+  },
+  "Q06-k65": {
+   "position": 9,
+   "reason": "This is a generic recommendation with no readership outcome.",
+   "score": 0
+  },
+  "Q06-k66": {
+   "position": 200,
+   "reason": "A first-hand engineering-adjacent measurement: raising cadence from 4 to 10 posts a month over six weeks gave sub-proportional traffic and later consolidation cost, which bears directly on cadence decisions.",
+   "score": 3
+  },
+  "Q06-k67": {
+   "position": 312,
+   "reason": "Consolidating 74 posts into 18, measured against a control group, improved rankings by 6.3 vs 0.8 places, a strong controlled result on reducing volume.",
+   "score": 3
+  },
+  "Q06-k68": {
+   "position": 433,
+   "reason": "Reports a qualitative improvement after a cadence cut but gives no numbers and comes from a vendor.",
+   "score": 1
+  },
+  "Q06-k69": {
+   "position": 148,
+   "reason": "A generic review-cadence recommendation.",
+   "score": 0
+  },
+  "Q06-k7": {
+   "position": 68,
+   "reason": "This measured case shows four months of zero posts while daily visits rose 29%, directly challenging cadence-driven readership assumptions.",
+   "score": 3
+  },
+  "Q06-k70": {
+   "position": 187,
+   "reason": "A measured increase in pages with over 100 monthly sessions, but it followed a topic-strategy change, not a cadence change.",
+   "score": 1
+  },
+  "Q06-k71": {
+   "position": 192,
+   "reason": "A measured result of cutting cadence from five to two posts a week: about 20% fewer impressions in month one and recovery by month three, though on LinkedIn rather than a blog.",
+   "score": 2
+  },
+  "Q06-k72": {
+   "position": 303,
+   "reason": "A first-hand claim that fewer, better-evidenced posts beat higher frequency is relevant, but no figures are given.",
+   "score": 2
+  },
+  "Q06-k73": {
+   "position": 368,
+   "reason": "A measured engagement change, but it comes from a content cluster approach rather than a cadence change at an engineering blog.",
+   "score": 1
+  },
+  "Q06-k74": {
+   "position": 99,
+   "reason": "It is a vague claim of an impressions dip and recovery without measurement detail.",
+   "score": 1
+  },
+  "Q06-k75": {
+   "position": 84,
+   "reason": "This is a useful measurement caveat that lifetime totals bias toward older posts when evaluating cadence changes.",
+   "score": 2
+  },
+  "Q06-k76": {
+   "position": 202,
+   "reason": "This is a first-hand null result showing LinkedIn repurposing had no measurable effect on search traffic, a minor but useful distribution data point.",
+   "score": 1
+  },
+  "Q06-k77": {
+   "position": 440,
+   "reason": "Specific time-normalised measurement design for comparing posts, directly applicable to evaluating cadence changes.",
+   "score": 2
+  },
+  "Q06-k78": {
+   "position": 464,
+   "reason": "A specific observation that inbound discovery shifted toward AI assistants, a new detail that is relevant to content strategy though not quantified.",
+   "score": 2
+  },
+  "Q06-k79": {
+   "position": 83,
+   "reason": "This is a generic quality-over-volume claim without data.",
+   "score": 1
+  },
+  "Q06-k8": {
+   "position": 255,
+   "reason": "It measures a sharp decline in per-article clicks (47 vs. 310) for high-volume portfolios against a two-year-earlier baseline, which strongly informs volume strategy.",
+   "score": 3
+  },
+  "Q06-k80": {
+   "position": 286,
+   "reason": "It is a strong measured result showing proprietary-data articles drive a disproportionate share of signups and AI citations, which bears on content-strategy choices over volume.",
+   "score": 3
+  },
+  "Q06-k81": {
+   "position": 55,
+   "reason": "It notes structure-driven AI citation but has no cadence link and no measured figures here.",
+   "score": 1
+  },
+  "Q06-k82": {
+   "position": 93,
+   "reason": "It gives a general time-to-payoff expectation for content, which is somewhat useful but generic.",
+   "score": 1
+  },
+  "Q06-k83": {
+   "position": 30,
+   "reason": "It is a first-hand account of a specific tactic (lighter formats) that sustained a daily cadence through fatigue, which is a useful design detail.",
+   "score": 2
+  },
+  "Q06-k84": {
+   "position": 278,
+   "reason": "It offers generic advice on review windows and explicitly reports no readership changes.",
+   "score": 0
+  },
+  "Q06-k85": {
+   "position": 432,
+   "reason": "First-hand account of impressions tracking the publishing schedule until external search changes broke the link, relevant to interpreting cadence effects.",
+   "score": 2
+  },
+  "Q06-k87": {
+   "position": 16,
+   "reason": "Output growth figures are given without any accompanying readership outcome.",
+   "score": 1
+  },
+  "Q06-k88": {
+   "position": 301,
+   "reason": "Readership milestones for a personal blog are given without any link to a cadence change.",
+   "score": 0
+  },
+  "Q06-k9": {
+   "position": 150,
+   "reason": "A first-hand account showing that a publishing pause did not halt readership growth, because older posts kept drawing search traffic, which bears directly on cadence decisions.",
+   "score": 2
+  },
+  "Q06-k90": {
+   "position": 391,
+   "reason": "Independent research with a quantified result linking higher monthly volume (9+ posts) to 3.6x organic traffic growth in B2B SaaS.",
+   "score": 3
+  },
+  "Q06-k91": {
+   "position": 122,
+   "reason": "Research indicating frequency alone is insufficient, which corroborates other findings at a moderate level.",
+   "score": 1
+  },
+  "Q06-k92": {
+   "position": 42,
+   "reason": "It is an early traffic baseline that is useful only as context for later growth.",
+   "score": 1
+  },
+  "Q06-k93": {
+   "position": 168,
+   "reason": "A cadence change followed by large growth, but explicitly confounded with other changes.",
+   "score": 1
+  },
+  "Q06-k94": {
+   "position": 371,
+   "reason": "A specific measured result: a 730% YoY readership increase after moving to a fixed biweekly cadence, a strong practitioner data point even though it is older.",
+   "score": 3
+  },
+  "Q06-k95": {
+   "position": 76,
+   "reason": "It gives specific output and HN-hit rates around a cadence reduction, though it does not compare readership before and after.",
+   "score": 2
+  },
+  "Q06-k96": {
+   "position": 224,
+   "reason": "Views peaking at 1.3M during a slower posting period is a first-hand data point suggesting cadence and traffic are decoupled, though it is confounded.",
+   "score": 2
+  },
+  "Q06-k97": {
+   "position": 156,
+   "reason": "Concrete reach and subscriber figures for an individual blog, but not tied to any change in cadence.",
+   "score": 1
+  },
+  "Q06-k98": {
+   "position": 442,
+   "reason": "A large documented cadence increase on a technical blog, which gives context for the readership outcomes in k18 and k33.",
+   "score": 2
+  },
+  "Q06-k99": {
+   "position": 417,
+   "reason": "Total view count that includes bots, with no cadence comparison, so it carries little meaning alone.",
+   "score": 1
+  }
+ }
+}

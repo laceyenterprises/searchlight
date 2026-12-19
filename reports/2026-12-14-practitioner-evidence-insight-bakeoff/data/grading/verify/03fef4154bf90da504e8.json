@@ -1,0 +1,21 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "e366bfb5e1bd7249",
+ "resolved_url": "https://www.worldprogramming.org/posts/why-your-coding-agent-keeps-hallucinating-and-how-okf-fixes-it-wi5b67",
+ "url": "https://www.worldprogramming.org/posts/why-your-coding-agent-keeps-hallucinating-and-how-okf-fixes-it-wi5b67",
+ "verdicts": {
+  "In OKF, the `human-reviewed` tier means a human explicitly reviewed and signed off on the entry, and it overrides training data.": null,
+  "In OKF, the `machine-confirmed` tier means a tool such as a linter, CI, or analyzer verified the entry, and it should be preferred over training data.": null,
+  "In OKF, the `unverified` tier means no one has checked the entry, so the agent should consider it but verify.": null,
+  "In the OKFEntry parser, an entry's trust tier is HUMAN_REVIEWED if any `verified` block has a `by` value starting with \"human:\", MACHINE_CONFIRMED if verified blocks exist otherwise, and UNVERIFIED if there is no `verified` block.": null,
+  "OKF (Open Knowledge Format) defines three trust tiers, derived from the `verified` field, to signal the confidence level of knowledge entries supplied to LLM agents.": null,
+  "OKF (Open Knowledge Format) uses a `verified` field to derive three trust tiers: unverified, machine-confirmed, and human-reviewed.": null,
+  "OKF entries can carry optional frontmatter fields indicating provenance and confidence, including `confidence`, `sources`, `generated`, and `verified`; only `type` is required.": null,
+  "OKF entries carry provenance in YAML frontmatter via `generated` and `verified` fields, recording who wrote the entry, who verified it, and whether it should be trusted.": null,
+  "OKF frontmatter also includes a `status` field (e.g., `stable`), and an entry's `generated` and `verified` fields record the author or verifier (e.g., `human:lead-engineer`) with timestamps.": null,
+  "The OKF `human-reviewed` tier marks knowledge that a human explicitly reviewed and signed off, and it overrides training data.": null,
+  "The OKF `machine-confirmed` tier marks knowledge verified by a tool such as a linter, CI, or analyzer, and is preferred over training data.": null,
+  "The OKF `unverified` tier marks knowledge that no one has checked; the agent should consider it but verify.": null
+ },
+ "version": "insight-verify-v4"
+}

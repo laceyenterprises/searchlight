@@ -1,0 +1,559 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "3e8e334a63f500f9",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A problematic trace caught in production can seed a dataset, and that dataset becomes the ground truth for regression testing, turning production failures into future test coverage.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "LangChain's guidance is that a problematic production trace caught online can seed a dataset, which becomes ground truth for regression testing, turning production failures into future test coverage.",
+   "url": "https://www.langchain.com/resources/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tool calls that returned errors, runs whose step count sits above the 95th percentile, cost outliers, negative feedback, escalations to a human, and low scores from an automated grader are all good fi",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Teams select production traces for the eval set by ranking them by trouble (tool errors, step counts above the 95th percentile, cost outliers, negative feedback, human escalations, low automated-grader scores) rather than sampling randomly.",
+   "url": "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A production failure becomes a trace, the trace becomes a test case, the test case joins a golden dataset, and the golden dataset becomes a release gate in your CI/CD pipeline.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Arthur describes a loop in which a production failure becomes a trace, then a test case, then part of a golden dataset, which serves as a release gate in CI/CD.",
+   "url": "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every diagnosed production failure should leave behind a trace, a label, a dataset row, and a scorer. A repeatable failure belongs in the regression suite.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The blog recommends that every diagnosed production failure leave behind a trace, a label, a dataset row, and a scorer, and that repeatable failures be added to the regression suite.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For a first pull of 300 to 400 traces, something like 40% random, 40% signal and 20% anomaly is a sensible starting mix.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "For a first pull of 300 to 400 production traces, the article suggests a starting mix of about 40% random, 40% signal-driven and 20% anomaly cases, to be shifted toward whichever bucket surfaces the most real bugs.",
+   "url": "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "trace -> label -> cluster -> dedupe -> versioned dataset -> CI gate -> online monitoring",
+   "quote_found": true,
+   "resolved_url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "source_index": 6,
+   "text": "The article describes a production-to-test-suite loop: trace, label, cluster, dedupe, versioned dataset, CI gate, and online monitoring.",
+   "url": "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anthropic's engineering team advises starting with 20 to 50 tasks drawn from real failures.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article says Anthropic's engineering team advises starting an agent eval set with 20 to 50 tasks drawn from real failures, adding a quarter to a third in ordinary successes.",
+   "url": "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "evals score real production traces and feed failures back into the next version, so a trace that exposes a problem becomes a testable example with inputs and pass/fail criteria",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LangChain describes online evals scoring real production traces after deployment and feeding failures back into the next version, so a problematic trace becomes a testable example with inputs and pass/fail criteria rather than a screenshot in a ticket.",
+   "url": "https://www.langchain.com/resources/llm-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with 20 to 50 tasks drawn from real failures and manual checks you already perform during development.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Mastra's article recommends starting an agent eval dataset with 20 to 50 tasks drawn from real failures and manual checks already performed during development.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Filter traces for failed evaluations or problematic behavior.\n2. Select representative examples instead of exporting every failure.\n3. Add the expected outcome or human-reviewed label.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 10,
+   "text": "Arize describes a five-step workflow for turning production traces into a regression dataset: filter traces for failed evaluations or problematic behavior, select representative examples, add the expected outcome or human-reviewed label, save them as a regression dataset, and keep adding new production failures.",
+   "url": "https://arize.com/guides/ai-agent-handbook/agent-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When an online evaluator flags a problematic trace, they can add it to a dataset with a single click. That dataset becomes the ground truth for regression testing.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In LangSmith, when an online evaluator flags a problematic trace, it can be added to a dataset with a single click, and once the bug is fixed the failing scenario stays permanently in the test suite.",
+   "url": "https://www.langchain.com/resources/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Add a random slice of ordinary successes, somewhere between a quarter and a third of the set, so a regression in the common path shows up instead of hiding.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Teams add a random slice of ordinary successes, a quarter to a third of the dataset, so regressions in the common path are detected.",
+   "url": "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a golden dataset: a curated, versioned set of high-signal cases that grows over time. It starts small, expands with every meaningful incident",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The golden dataset is a curated, versioned set of high-signal cases that starts small and grows with every meaningful incident.",
+   "url": "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Offline evals can require goldens: stored cases that pair an input with the outcome, tool invariants, and arguments a correct run must produce.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article describes offline evals as using goldens, stored cases pairing an input with the outcome, tool invariants, and arguments a correct run must produce.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "thumbs-down ratings, sessions where the user rephrased the same request twice, conversations that ended in a handoff to a person, and sessions that were simply abandoned mid-task.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Signal-driven cases for eval sets come from thumbs-down ratings, users rephrasing the same request twice, handoffs to a human, and abandoned sessions.",
+   "url": "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every diagnosed production failure should leave behind a trace, a label, a dataset row, and a scorer. A repeatable failure belongs in the regression suite.",
+   "quote_found": true,
+   "resolved_url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "source_index": 6,
+   "text": "The article says every diagnosed production failure should leave behind a trace, a label, a dataset row, and a scorer, and that repeatable failures belong in the regression suite.",
+   "url": "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "something like 40% random, 40% signal and 20% anomaly is a sensible starting mix.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "For a first pull of 300 to 400 production traces, the article suggests a sampling mix of 40% random, 40% signal-driven and 20% anomaly cases, shifting toward whichever bucket finds the most real bugs.",
+   "url": "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Trace review should end with three outputs: a named failure mode, labeled examples, and the evaluator you will use.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LangChain says trace review should end with three outputs: a named failure mode, labeled examples, and the evaluator to be used.",
+   "url": "https://www.langchain.com/resources/llm-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "What do you verify before each release? What do users report as bugs? Convert those into structured tasks with clear success criteria.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Mastra advises building the initial eval dataset by converting pre-release verifications and user-reported bugs into structured tasks with clear success criteria.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Select representative examples instead of exporting every failure.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 10,
+   "text": "Arize advises selecting representative failure examples rather than exporting every failure when building a regression dataset from traces.",
+   "url": "https://arize.com/guides/ai-agent-handbook/agent-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Automations can trigger this workflow without manual intervention, auto-triggering dataset updates, routing traces to Annotation Queues, and running online evaluations on incoming trace data.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "LangSmith Automations can run the production-to-dataset workflow without manual intervention, by auto-triggering dataset updates, routing traces to Annotation Queues, and running online evaluations on incoming traces.",
+   "url": "https://www.langchain.com/resources/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Snapshot the relevant state with each case, or point the agent at mocked or sandboxed tools seeded with that snapshot.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Each production case needs a snapshot of the relevant state, or mocked/sandboxed tools seeded with it, because replaying against live systems yields different behavior and wrong labels.",
+   "url": "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run it on every prompt change, model swap, retrieval tweak, or tool update, and the same failure can never silently ship twice.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Arthur recommends running the gate on every prompt change, model swap, retrieval tweak, or tool update so the same failure cannot silently ship twice.",
+   "url": "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Online evals should prefer invariants, distributions, and async checks that stay out of the request path.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "For online evaluation of sampled production traces, the article prefers invariants, distributions, and async checks that stay out of the request path.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "traces with unusually many tool calls, tool errors, loops, cost outliers, or latency far above the median.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Anomaly cases are drawn from traces with unusually many tool calls, tool errors, loops, cost outliers, or high latency.",
+   "url": "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent evals need three layers: outcome metrics, trajectory metrics, and component metrics.",
+   "quote_found": true,
+   "resolved_url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "source_index": 6,
+   "text": "The article organizes agent evals into three layers: outcome, trajectory, and component metrics.",
+   "url": "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Langfuse, LangSmith and Braintrust all record this shape of data, and any of them can turn a logged trace into a dataset item with a click.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Teams capture full traces (input, conversation, system prompt version, model settings, tool calls with raw results, output, latency, cost, user signals), and tools like Langfuse, LangSmith and Braintrust can turn a logged trace into a dataset item.",
+   "url": "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "turn production issues into regression coverage by adding them to offline datasets and wiring up online evaluators to catch recurrence.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LangChain recommends production issues become regression coverage by adding them to offline datasets and wiring up online evaluators to catch recurrence.",
+   "url": "https://www.langchain.com/resources/llm-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source tasks from real failures and production edge cases, not synthetic generation alone",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Mastra recommends sourcing benchmark and golden dataset tasks from real failures and production edge cases rather than synthetic generation alone.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with common production requests, high-risk edge cases, and failures collected from traces, evaluator results, or human review.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 10,
+   "text": "Arize recommends starting a fixed evaluation task set from common production requests, high-risk edge cases, and failures gathered from traces, evaluator results, or human review.",
+   "url": "https://arize.com/guides/ai-agent-handbook/agent-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Build a first dataset from 20-50 manually reviewed production traces. Run a first offline eval.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "LangChain recommends building a first dataset from 20-50 manually reviewed production traces and running a first offline eval as part of establishing the foundation.",
+   "url": "https://www.langchain.com/resources/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Label the outcome, not the path.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Teams label the outcome (end state) rather than the path the agent took, so valid alternative routes are not penalized.",
+   "url": "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tool calls, with their inputs, outputs, and latency",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Captured traces for agents should include the full trajectory: conversation history, system prompt version, tool calls with inputs/outputs/latency, RAG retrieval results, intermediate reasoning, final response, and application metadata.",
+   "url": "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Outcome evals** answer whether the task succeeded.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article organizes agent evals into three levels: outcome (task success), trajectory (valid, efficient, policy-compliant path), and component (which tool, retriever, sub-agent or step broke).",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Cap the number of traces any single user can contribute. Collapse near-duplicates, because fifteen copies of the same password-reset failure will make your pass rate swing on one bug.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "When cleaning the pulled set, teams stratify by intent or segment, cap traces per user, and collapse near-duplicates so that one bug or one chatty account doesn't skew the pass rate.",
+   "url": "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use deterministic checks for tool order, arguments, loops, and invariants. Use LLM judges only where the check depends on interpretation",
+   "quote_found": true,
+   "resolved_url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "source_index": 6,
+   "text": "The article recommends deterministic checks for tool order, arguments, loops, and invariants, and LLM judges only for interpretation-dependent checks, shaped with Schema-Guided Reasoning and calibrated against human labels.",
+   "url": "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "thumbs-down ratings, sessions where the user rephrased the same request twice, conversations that ended in a handoff to a person",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Signal-driven cases are drawn from thumbs-down ratings, repeated rephrasing, handoffs to a person, and abandoned sessions, while anomaly cases include many tool calls, tool errors, loops, and cost or latency outliers.",
+   "url": "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Base the label on evidence from messages, tool calls, retrieved context, model inputs, outputs, and user feedback.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LangChain advises that labels be based on evidence from messages, tool calls, retrieved context, model inputs, outputs, and user feedback, which turns a vague score into an actionable failure description.",
+   "url": "https://www.langchain.com/resources/llm-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a reference solution that proves the task is solvable and validates that your graders work correctly.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Mastra states each eval task should include a clear instruction, an environment setup, verifiable success criteria, and a reference solution proving the task is solvable and validating the graders.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the input, relevant context, available tools, expected output or system state, and metadata such as task type or failure category.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 10,
+   "text": "Each regression dataset row should keep what is needed to rerun the task: the input, relevant context, available tools, expected output or system state, and metadata such as task type or failure category.",
+   "url": "https://arize.com/guides/ai-agent-handbook/agent-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start converting production failures into dataset examples using the trace-to-dataset workflow.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the second stage, teams convert production failures into dataset examples via the trace-to-dataset workflow and gate releases on regression tests, comparing outputs before and after every prompt change or model swap.",
+   "url": "https://www.langchain.com/resources/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Let a model draft the label: for each trace, have it propose what a correct outcome would have been and which criteria the run should meet.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A model drafts the expected outcome and criteria for each trace, and a person accepts, edits or rejects the draft, at roughly a minute or two per trace.",
+   "url": "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Strip or swap PII: names, emails, account numbers, medical or financial data",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Before a trace becomes a permanent test case it is sanitized: PII and credentials are stripped, live IDs and URLs are replaced with placeholders, and external state is captured for mocking; overly sensitive cases are rewritten as synthetic equivalents.",
+   "url": "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with deterministic metrics. They repeat for fixed inputs and code, and cost little to run.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article advises starting with deterministic metrics because they repeat for fixed inputs and code and are cheap, while versioning the scorer with the specification it checks.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Swap each real value for a consistent placeholder such as Person_1 or Order_A within a trace, so references still line up.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "De-identification uses Presidio plus custom regexes, replacing sensitive values with consistent placeholders (e.g. Person_1) that preserve data shape, so conversations stay coherent and replays don't break.",
+   "url": "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Online evals should prefer invariants, distributions, and async checks that stay out of the request path.",
+   "quote_found": true,
+   "resolved_url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "source_index": 6,
+   "text": "Offline evals run on fixed, replayable cases before release, while online evals run on sampled production traces after the response; online evals should prefer invariants, distributions, and async checks outside the request path.",
+   "url": "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Collapse near-duplicates, because fifteen copies of the same password-reset failure will make your pass rate swing on one bug.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Pulled traces are cleaned by stratifying by intent or segment, capping per-user contributions, and collapsing near-duplicates so one bug doesn't swing the pass rate.",
+   "url": "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "keep the rubric editable while reviewers work and let the first label pass correct it.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LangChain advises keeping the rubric editable during labeling, because failure modes named before reading real traces are guesses and the first label pass corrects them.",
+   "url": "https://www.langchain.com/resources/llm-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Graduate high-pass-rate capability evals into your regression suite.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Mastra describes graduating high-pass-rate capability evals into a near-100% pass-rate regression suite, treating the eval suite as a living artifact.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Add new production failures as the agent changes.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 10,
+   "text": "Arize says new production failures should be added to the regression dataset as the agent changes.",
+   "url": "https://arize.com/guides/ai-agent-handbook/agent-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a subject matter expert corrects an agent's output in an Annotation Queue, that corrected trace can be added to a dataset for future regression tests.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "When subject matter experts correct an agent's output in an Annotation Queue, the corrected trace can be added to a dataset as ground truth for future regression tests.",
+   "url": "https://www.langchain.com/resources/agent-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A thumbs-down, a user rephrasing the same request within a minute, a handoff to a human, a refund, a ticket reopened the next day. These are free labels",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Logged outcome signals such as thumbs-downs, user rephrasing, human handoffs, refunds and reopened tickets serve as free labels for finding traces worth reviewing.",
+   "url": "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tag each incident with one primary failure mode so you can cluster similar issues, prioritize fixes",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Each incident is tagged with one primary failure mode so incidents can be clustered, prioritized, and the dataset kept balanced rather than dominated by happy paths.",
+   "url": "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pick the checker by the criterion: code when code can check it, a review queue while no calibrated judge exists, a person when the verdict starts a consequential action",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article says to match checker to criterion: code where code can check it, a review queue until a calibrated judge exists, a person when the verdict triggers consequential action, and a calibrated LLM judge otherwise.",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "read a random 50 traces end to end with one question in mind: what did the tool miss?",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "After automated de-identification, leaks most often remain in tool arguments, CRM/database free-text fields, attachments and pasted secrets, so the article recommends reading a random 50 traces end to end to find what the tool missed.",
+   "url": "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "extract the goal from the input and judge whether the trace plus final answer achieved it. This works online because production traffic rarely has golden outputs.",
+   "quote_found": true,
+   "resolved_url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "source_index": 6,
+   "text": "Because production traffic rarely has golden outputs, the article suggests referenceless task-completion judging for online use: extract the goal from the input and judge whether the trace achieved it.",
+   "url": "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Swap each real value for a consistent placeholder such as Person_1 or Order_A within a trace, so references still line up.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "De-identification uses Microsoft's Presidio plus custom regexes, replacing real values with consistent placeholders (e.g. Person_1) and preserving data shape, followed by manual review of 50 random traces for leaks in tool arguments and free-text fields.",
+   "url": "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Called the refund tool before verifying eligibility",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LangChain gives examples of failure modes named in product language, such as rescheduling a tour when no slot existed or calling the refund tool before verifying eligibility.",
+   "url": "https://www.langchain.com/resources/llm-evals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set pass rate thresholds as merge gates so regressions cannot ship without explicit override.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Mastra recommends running the regression eval suite on every pull request that changes agent behavior, with pass-rate thresholds as merge gates.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each reviewed case should preserve the criterion, evidence, final verdict, and rationale so it can become a calibration example or regression test.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 10,
+   "text": "Reviewed cases are preserved with criterion, evidence, final verdict, and rationale so they can become calibration examples or regression tests.",
+   "url": "https://arize.com/guides/ai-agent-handbook/agent-evaluation/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q21"
+}

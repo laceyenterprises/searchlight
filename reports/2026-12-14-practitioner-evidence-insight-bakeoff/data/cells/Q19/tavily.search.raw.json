@@ -1,0 +1,174 @@
+{
+ "arm_id": "tavily.search.raw",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.016
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:54:04.244579Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 18453,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-20",
+   "sha256": null,
+   "sha256_kept": "5d8c947c8cc7a3fce450da8e228f35b0ca1fdae03e53b534f40b98bab3f78331",
+   "title": "Why Retrieval Agents Fail: It's Not Just the Model",
+   "url": "https://www.legionintel.com/blog/taking-rag-beyond-documents-how-legion-empowers-bidirectional-data-flow"
+  },
+  {
+   "chars_delivered": 2784,
+   "chars_kept": 2784,
+   "clip": false,
+   "published": null,
+   "sha256": "a9eda42da4a6289b860c0a150aecb1757bb13dd823990584429cf57b9cbcda5a",
+   "sha256_kept": "a9eda42da4a6289b860c0a150aecb1757bb13dd823990584429cf57b9cbcda5a",
+   "title": "How does the quality (relevance) of retrieved documents impact the final answer accuracy in RAG, and what metrics could highlight this impact?",
+   "url": "https://milvus.io/ai-quick-reference/how-does-the-quality-relevance-of-retrieved-documents-impact-the-final-answer-accuracy-in-rag-and-what-metrics-could-highlight-this-impact"
+  },
+  {
+   "chars_delivered": 25220,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-08",
+   "sha256": null,
+   "sha256_kept": "79ba2bf0bd50874f0a32d9a909219afafcdb55ae0f189365f74e535cc0adf0e6",
+   "title": "RAG Evaluation Methods: Separate Retrieval from Generation",
+   "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems"
+  },
+  {
+   "chars_delivered": 88235,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-24",
+   "sha256": null,
+   "sha256_kept": "c7e23ed94bb6f9e2343ab0a94d2bc7f22fd600667b3beea0d08c5c28a93c02db",
+   "title": "Medical QA dialogue datasets in RAG systems performance evaluation and ChatGPT optimization - PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739145"
+  },
+  {
+   "chars_delivered": 32924,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-26",
+   "sha256": null,
+   "sha256_kept": "9752c01a195d739d9dcbb129ce2ee62fca6a1d3d3516b1a3f570e4831401e968",
+   "title": "Testing AI Agents: Because 'It Works on My Prompt' Is Not a Test Strategy | Mitesh Shah's Blog",
+   "url": "https://mitesh1612.github.io/blog/posts/testing-ai-agents"
+  },
+  {
+   "chars_delivered": 25994,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-25",
+   "sha256": null,
+   "sha256_kept": "86cfa1782bf8aff7729324d9fb9c3a4cf73c925de4529e8b47d820395bf56aaa",
+   "title": "Agent Context Layer vs RAG: Architecture and Key Differences",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-rag"
+  },
+  {
+   "chars_delivered": 102056,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-01",
+   "sha256": null,
+   "sha256_kept": "04ae07f4de363f9f030f572992166f52b4fb1b7a08657ea1d0576f9dc94ab20b",
+   "title": "Medium",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f"
+  },
+  {
+   "chars_delivered": 11675,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-29",
+   "sha256": null,
+   "sha256_kept": "bdc413d8e835da7c7240da9551f14227ae2b3bbf7b968b7fbad3472760e226a5",
+   "title": "Why giving AI agents more data can actually make them less reliable - The New Stack",
+   "url": "https://thenewstack.io/ai-agent-data-reliability"
+  },
+  {
+   "chars_delivered": 14722,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-04",
+   "sha256": null,
+   "sha256_kept": "1ab6c02c4287e4c86be2ad2f972ef4df272b0e1a35659b4b356601fb4a67940d",
+   "title": "Continuous Evaluations for AI Agents | Best Practices Pt. 3 | Arthur",
+   "url": "https://www.arthur.ai/blog/best-practices-for-building-agents-part-3-continuous-evaluations"
+  },
+  {
+   "chars_delivered": 4170,
+   "chars_kept": 3508,
+   "clip": true,
+   "published": "2026-11-19",
+   "sha256": null,
+   "sha256_kept": "1dce5a8f514b843ba643d0fd78ebdec7bb6f4e4e0bfa633fe3d2f229793d6022",
+   "title": "Differences Between RAG and CAG - TestingDocs.com | Education",
+   "url": "https://www.testingdocs.com/questions/differences-between-rag-and-cag"
+  }
+ ],
+ "latency_ms": 4775.1,
+ "notices": null,
+ "profile_sha256": "a676f6ea1b4df4ac6b8e3976dc0b750ae005f85fa5f04505077272673b18cca8",
+ "question_id": "Q19",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": "markdown",
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What differences in answer accuracy have evaluations found between retrieving reference material and putting it directly in an agent's prompt?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.raw-Q19-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "39065d79d90743788244f7d700d095e8",
+ "response": {
+  "chars": 338157,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:53:59.469375Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "40d7a64c60c397ec",
+ "resolved_url": "https://atlan.com/know/knowledge-base-data-preparation-llm/",
+ "url": "https://atlan.com/know/knowledge-base-data-preparation-llm",
+ "verdicts": {
+  "Documents reaching the vector store without `sensitivity_label` or `last_validated_date` are treated as a governance failure.": 1,
+  "For data assets, Atlan suggests adding lineage references and business glossary term links as additional metadata beyond the core tags.": 1,
+  "Lineage is described as provenance, telling the LLM where facts came from and telling governance teams what to recertify when an upstream source changes.": 1,
+  "Sensitivity labels are mapped to access roles and must be assigned before indexing.": 1,
+  "The Atlan guide recommends that every knowledge-base document carry a minimum set of metadata fields, including `source_system` (source) and `last_validated_date` (freshness/confidence signal), plus title, owner, domain and sensitivity_label.": 1,
+  "The `last_validated_date` field powers freshness checks, serving as a currency/confidence indicator for knowledge-base entries.": 1,
+  "The `source_system` and `owner` metadata fields are used to display provenance to end users and to enable filtered retrieval.": 1
+ },
+ "version": "insight-verify-v4"
+}

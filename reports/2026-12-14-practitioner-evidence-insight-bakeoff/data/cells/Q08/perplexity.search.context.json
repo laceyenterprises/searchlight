@@ -1,0 +1,195 @@
+{
+ "arm_id": "perplexity.search.context",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 19
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/context"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": {
+      "cost": {
+       "currency": "USD",
+       "total_cost": 0.003
+      },
+      "fetched_urls": 3
+     }
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:11:59.692816Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2780,
+   "chars_kept": 2786,
+   "clip": false,
+   "page_chars_delivered": 7893,
+   "page_chars_kept": 6966,
+   "page_clip": true,
+   "page_sha256_kept": "6b39026443989865859dafa3b48fa894df14388ea3903c98034409f15e313b7a",
+   "post_step": "fetched",
+   "published": "2026-02-21",
+   "sha256": null,
+   "sha256_kept": "9744c77da4bf99912564391aec26855e914885c48640cca32ec959525056476b",
+   "title": "Decoding Content Growth: Monthly System Logs & Key Metrics",
+   "url": "https://avnishyadav.com/blogs/monthly-growth-retrospective-metrics-analysis"
+  },
+  {
+   "chars_delivered": 2192,
+   "chars_kept": 2179,
+   "clip": true,
+   "page_chars_delivered": 13830,
+   "page_chars_kept": 13715,
+   "page_clip": true,
+   "page_sha256_kept": "a1af4bae1d11b5a9c6dd0fda94e20c5fc5a851c2a976d465e61eb2667d5c9e08",
+   "post_step": "fetched",
+   "published": "2026-08-04",
+   "sha256": null,
+   "sha256_kept": "572b92d23d82fe6cb2a8817c2f9cadbdc0eecd4adbb5c6fa30277171acff95d9",
+   "title": "I Grew an Engineering Blog from 0 to 463000 Pageviews",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj"
+  },
+  {
+   "chars_delivered": 1696,
+   "chars_kept": 1707,
+   "clip": false,
+   "page_chars_delivered": 8168,
+   "page_chars_kept": 7501,
+   "page_clip": true,
+   "page_sha256_kept": "ff77596b506b06ba289d76a6279f592154df29c12a8e2e883f76c43d9bf8619f",
+   "post_step": "fetched",
+   "published": "2026-01-03",
+   "sha256": null,
+   "sha256_kept": "bb7af297739ccf5ee213265333aa7491f5f609aa5c77dfba1fc0ffec7664a239",
+   "title": "2025 was an excellent year for this blog",
+   "url": "https://devblogs.sh/posts/2025-was-an-excellent-year-for-this-blog"
+  },
+  {
+   "chars_delivered": 404,
+   "chars_kept": 423,
+   "clip": false,
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "fc553b24dfe42c4a97d6b99428ac89526800fcebf8f684e202e55f34b2de28ec",
+   "title": "The Compounding Value of Exploration: A Data-Driven Analysis of Engineering Productivity",
+   "url": "https://sitem.co/public/summary/9675/the-compounding-value-of-exploration-a-data-driven-analysis-of-engineering-productivity"
+  },
+  {
+   "chars_delivered": 445,
+   "chars_kept": 468,
+   "clip": false,
+   "published": "2025-06-19",
+   "sha256": null,
+   "sha256_kept": "f51fe615c094c418463799b38bfbb99974893ca675cc731bfb4301629c91fdf3",
+   "title": "100 blog posts, 6 years, 5 million views | Engineered.at",
+   "url": "https://engineered.at/articles/100-blog-posts-6-years-5-million-views"
+  },
+  {
+   "chars_delivered": 414,
+   "chars_kept": 437,
+   "clip": false,
+   "published": "2026-02-01",
+   "sha256": null,
+   "sha256_kept": "d51010fcbb8d89e9e173e302e01eeb95fc9e241ec6e49e47ea979d1596740759",
+   "title": "15 years of blogging | Engineered.at",
+   "url": "https://engineered.at/articles/15-years-of-blogging"
+  },
+  {
+   "chars_delivered": 1146,
+   "chars_kept": 1145,
+   "clip": true,
+   "published": "2025-01-10",
+   "sha256": null,
+   "sha256_kept": "62c2ab293082de80d7c9ff29e7f930e02aa38f0c5f85d758e567c6d4ee3df2a7",
+   "title": "Blog Analytics: Top KPIs and Tools to Measure Reader Engagement",
+   "url": "https://jetpack.com/resources/blog-analytics/"
+  },
+  {
+   "chars_delivered": 393,
+   "chars_kept": 416,
+   "clip": false,
+   "published": "2026-08-11",
+   "sha256": null,
+   "sha256_kept": "ea2390187bfcb027b2066772439b27bb40eb408ce9af24f571a685015f57692a",
+   "title": "Four Years",
+   "url": "https://devblogs.sh/posts/four-years"
+  },
+  {
+   "chars_delivered": 1903,
+   "chars_kept": 1914,
+   "clip": false,
+   "published": "2026-05-24",
+   "sha256": null,
+   "sha256_kept": "fc103617a5e733db5952972e71916f162862680776c8c7a41b96b0282c008af9",
+   "title": "Privacy-friendly analytics (Plausible, Umami, or GoatCounter)",
+   "url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/"
+  },
+  {
+   "chars_delivered": 1012,
+   "chars_kept": 1019,
+   "clip": false,
+   "published": "2025-12-07",
+   "sha256": null,
+   "sha256_kept": "83a8dc12ffcedab3194f9e3ad7b6095c72987b955ca67326e561ec8c1e8d9271",
+   "title": "How to Track Blog Post Performance on WordPress",
+   "url": "https://wp-statistics.com/2025/12/track-blog-post-performance-on-wordpress/"
+  }
+ ],
+ "latency_ms": 6078.9,
+ "notices": null,
+ "profile_sha256": "b0c34be72bbdfb722775f9b67f4f610c0d0c4c02e8a40387b49571b5f141aeee",
+ "question_id": "Q08",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "engineering blog long-form posts readership data",
+    "engineering blog post analytics page views read time",
+    "engineering blog traffic metrics long-form retrospective"
+   ],
+   "search_after_date_filter": "12/14/2024",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "8552c330bd804627922ab5a33351bdc2",
+ "response": {
+  "chars": 24124,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:11:53.613804Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

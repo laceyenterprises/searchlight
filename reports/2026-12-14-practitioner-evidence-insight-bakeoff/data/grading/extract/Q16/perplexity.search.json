@@ -1,0 +1,354 @@
+{
+ "arm_id": "perplexity.search",
+ "cell_sha": "7d8b6bd4b84421a6",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "**Fixed 80:** better, but some answers still fall across a cut.\n- **By heading:** every answer is found, with a short message.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the tutorial's Wi-Fi help-article example, splitting by heading found every answer, whereas fixed-size 80-character chunking still left some answers falling across a cut.",
+   "url": "https://www.devtutorials.ai/learn/rag/document-processing/chunking",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Embedded markup, like HTML or Markdown, have heading syntax that can be used to chunk data by sections.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents",
+   "source_index": 2,
+   "text": "The Azure AI Search chunking documentation says embedded markup such as HTML or Markdown has heading syntax that can be used to chunk data by sections, but the supplied text gives no measured effect on retrieval accuracy.",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structure-aware chunks at 10 percent overlap usually beat fixed-size chunks at 25 percent.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Structure-aware chunking at 10 percent overlap usually outperforms fixed-size chunking at 25 percent overlap in retrieval.",
+   "url": "https://opusjake.ai/blog/how-to-chunk-documents-for-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use document structure (Markdown H1/H2/H3, or other structured headings) to keep headings and their content together.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The KodeKloud chunking guide describes Header/Markdown splitting as using document structure (Markdown H1/H2/H3 or other structured headings) to keep headings and their content together, but it reports no measured retrieval-accuracy effect.",
+   "url": "https://notes.kodekloud.com/docs/Fundamentals-of-RAG/Document-Processing-and-Chunking/Chunking-Strategies-Explained/page",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Chunking splits your documents into smaller, retrievable units before indexing.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "DigitalOcean Knowledge Bases split documents into smaller retrievable units (chunking) before indexing.",
+   "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Where documents have headings, splitting on them usually outperforms size based methods.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Bright Data glossary states that splitting documents on headings usually outperforms size-based chunking methods, but gives no measured retrieval accuracy figure.",
+   "url": "https://brightdata.es/glossary/document-chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "breaking down content into manageable units (documents, pages, sections) that balance granularity with efficiency in indexing and querying.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The IBM RAG cookbook chunking guide recommends breaking content into manageable units (documents, pages, sections) that balance granularity with indexing and querying efficiency, but it reports no measured effect of section-heading splitting on retrieval accuracy.",
+   "url": "https://www.ibm.com/think/architectures/rag-cookbook/chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It improves retrieval recall by 12-18% over naive fixed-size on structured documents and costs almost nothing extra to implement.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Heading-based chunking with a fixed-size fallback improves retrieval recall by 12-18% over naive fixed-size chunking on structured documents.",
+   "url": "https://pdfmux.com/blog/pdf-chunking-strategies-rag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Smaller chunks (k=5) led to higher accuracy (67-69%) by allowing retrieval from multiple specific locations",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the chunking benchmark, smaller chunks retrieved with k=5 reached higher answer accuracy, about 67-69%, because retrieval could draw from multiple specific locations.",
+   "url": "https://www.reddit.com/r/Rag/comments/1r47duk/we_benchmarked_7_chunking_strategies_most_best/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structure-based chunks** split on the document’s own structure: headings, sections, paragraphs or list items.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Structure-based chunking splits documents on their own structure (headings, sections, paragraphs or list items), so chunks follow natural topic boundaries.",
+   "url": "https://datadank.com/rag/chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**By heading:** each piece is one full section with a clear topic.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Splitting by heading makes each chunk one full section with a clear topic, keeping the section heading with it.",
+   "url": "https://www.devtutorials.ai/learn/rag/document-processing/chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Partition your data based end-of-sentence punctuation marks, end-of-line markers, or using features in the Natural Language Processing (NLP) libraries that detect document structure.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents",
+   "source_index": 2,
+   "text": "Azure AI Search describes variable-sized chunking based on content characteristics as partitioning data by end-of-sentence punctuation, end-of-line markers, or NLP-detected document structure, with no accuracy measurements given.",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The header trail costs you 15 to 30 tokens and routinely produces the single biggest jump in retrieval accuracy of anything on this page.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Prepending a header trail to chunks costs 15 to 30 tokens and routinely produces the single biggest retrieval accuracy jump of any technique on the page.",
+   "url": "https://opusjake.ai/blog/how-to-chunk-documents-for-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Excellent for technical docs, API references, and knowledge bases — preserves hierarchy and section context.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The KodeKloud chunking guide qualitatively states that header-based splitting is excellent for technical docs, API references, and knowledge bases because it preserves hierarchy and section context; no numeric accuracy figure is given.",
+   "url": "https://notes.kodekloud.com/docs/Fundamentals-of-RAG/Document-Processing-and-Chunking/Chunking-Strategies-Explained/page",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The chunking strategy you choose affects retrieval accuracy, indexing cost, and how much context your agent receives during inference.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The chunking strategy chosen for a DigitalOcean Knowledge Base affects retrieval accuracy, indexing cost, and how much context an agent receives during inference.",
+   "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Structural|Headings and sections|Semantically coherent units|Requires structured input|",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Structural chunking (splitting on headings and sections) is described as producing semantically coherent units, with the weakness that it requires structured input.",
+   "url": "https://brightdata.es/glossary/document-chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adjust the strategy based on the nature of the content source (e.g., web pages vs. PDFs) and specific requirements of your search application.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The IBM guide advises adjusting the chunking strategy to the content source (e.g., web pages vs. PDFs) and the specific requirements of the search application.",
+   "url": "https://www.ibm.com/think/architectures/rag-cookbook/chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "its 2-point recall gain over heading-based chunking rarely justifies a 6-18x preprocessing slowdown.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Semantic boundary detection yields only about a 2-point recall gain over heading-based chunking while causing a 6-18x preprocessing slowdown.",
+   "url": "https://pdfmux.com/blog/pdf-chunking-strategies-rag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "larger chunks (k=2-3) improved document coverage (0.88 document F1) but often missed the mark on accuracy.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the chunking benchmark, larger chunks retrieved with k=2-3 improved document coverage to 0.88 document F1 but often missed on answer accuracy.",
+   "url": "https://www.reddit.com/r/Rag/comments/1r47duk/we_benchmarked_7_chunking_strategies_most_best/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adding the **title and heading path** to each chunk keeps its context.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Adding the title and heading path to each structure-based chunk keeps its context.",
+   "url": "https://datadank.com/rag/chunking-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Simple lesson:** for help articles with clear headings, cut by heading first.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The tutorial recommends cutting help articles that have clear headings by heading first.",
+   "url": "https://www.devtutorials.ai/learn/rag/document-processing/chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Azure Content Understanding skill or Text Split skill (splitting by sentences).",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents",
+   "source_index": 2,
+   "text": "Azure AI Search lists the Azure Content Understanding skill or the Text Split skill (splitting by sentences) as built-in functionality for variable-sized chunking.",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is usually a bigger accuracy gain than any further chunk size tuning.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The header trail typically yields a larger accuracy gain than further chunk size tuning.",
+   "url": "https://opusjake.ai/blog/how-to-chunk-documents-for-rag",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "prefer header-based splitting first and then apply recursive or sentence-level splitting inside large sections.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The KodeKloud chunking guide recommends that for Markdown knowledge bases, header-based splitting be applied first, followed by recursive or sentence-level splitting inside large sections.",
+   "url": "https://notes.kodekloud.com/docs/Fundamentals-of-RAG/Document-Processing-and-Chunking/Chunking-Strategies-Explained/page",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A heading marks a topic boundary that the author placed deliberately, and the text beneath it is already a coherent unit.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A heading is described as a deliberately placed topic boundary, so the text beneath it is already a coherent unit.",
+   "url": "https://brightdata.es/glossary/document-chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Heading-based chunking with a fixed-size fallback is the right default for PDF-backed RAG.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Heading-based chunking with a fixed-size fallback is recommended as the default approach for PDF-backed RAG.",
+   "url": "https://pdfmux.com/blog/pdf-chunking-strategies-rag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "This method generated an excessive number of small chunks (averaging 43 tokens), resulting in low accuracy (54%) and document-level retrieval (0.42 F1).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Semantic chunking produced an excessive number of small chunks, averaging 43 tokens, and scored low accuracy (54%) and low document-level retrieval (0.42 F1).",
+   "url": "https://www.reddit.com/r/Rag/comments/1r47duk/we_benchmarked_7_chunking_strategies_most_best/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Words and facts are cut in half, so search misses them.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Fixed-size chunking cuts through words and sentences, which the tutorial says causes search to miss facts.",
+   "url": "https://www.devtutorials.ai/learn/rag/document-processing/chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This approach produces chunks that better maintain semantic coherence and can span page boundaries.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents",
+   "source_index": 2,
+   "text": "Azure AI Search says semantic chunking preserves context and semantic relationships and can span page boundaries, but it gives no quantitative retrieval accuracy result.",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Splitting on those seams produces chunks that each cover one coherent topic.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Splitting by document structure, such as headings, produces chunks that each cover one coherent topic.",
+   "url": "https://opusjake.ai/blog/how-to-chunk-documents-for-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Consider hybrid approaches, e.g., header splitting to isolate sections, then recursive or semantic splitting inside each section.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The KodeKloud chunking guide suggests a hybrid approach in which header splitting isolates sections, then recursive or semantic splitting is applied within each section.",
+   "url": "https://notes.kodekloud.com/docs/Fundamentals-of-RAG/Document-Processing-and-Chunking/Chunking-Strategies-Explained/page",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Smaller chunks match queries more exactly, because less unrelated text dilutes the embedding.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Smaller chunks improve retrieval precision because less unrelated text dilutes the embedding.",
+   "url": "https://brightdata.es/glossary/document-chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "(1) using an extractor that preserves heading structure and (2) carrying section context into every sub-chunk you split out.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Heading-based chunking's effectiveness depends on using an extractor that preserves heading structure and carrying section context into every sub-chunk.",
+   "url": "https://pdfmux.com/blog/pdf-chunking-strategies-rag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "We then applied seven distinct chunking methods to each document, assessing the quality of retrieval and the accuracy of the subsequent answers.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The benchmark applied seven distinct chunking methods to each document and assessed both retrieval quality and downstream answer accuracy.",
+   "url": "https://www.reddit.com/r/Rag/comments/1r47duk/we_benchmarked_7_chunking_strategies_most_best/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Long sections are split again at full stops.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Heading-based splitting splits long sections again at full stops.",
+   "url": "https://www.devtutorials.ai/learn/rag/document-processing/chunking",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "allows for some overlap (for example, 10-15% of the content) can produce good chunks as input for embedding vector generators.",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents",
+   "source_index": 2,
+   "text": "Azure AI Search suggests fixed-size chunks (for example 200 words or 600 characters with 10-15% overlap) can produce good chunks for embedding, without reporting measured accuracy.",
+   "url": "https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size splitting ignores all of it and cuts every N characters, which routinely severs a table from its header or a definition from its term.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Fixed-size splitting ignores document structure and can sever a table from its header or a definition from its term.",
+   "url": "https://opusjake.ai/blog/how-to-chunk-documents-for-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Fixed length|Character or token count|Simple, predictable sizes|Cuts mid sentence and mid idea|",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Fixed-length chunking is simple and predictable in size but cuts mid-sentence and mid-idea.",
+   "url": "https://brightdata.es/glossary/document-chunking",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q16"
+}

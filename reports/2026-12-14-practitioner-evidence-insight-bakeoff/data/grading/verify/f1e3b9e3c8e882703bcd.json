@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "930c16d7c86a95f9",
+ "resolved_url": "https://intranetfromthetrenches.substack.com/p/what-my-url-shortener-revealed-about-blog-traffic",
+ "url": "https://intranetfromthetrenches.substack.com/p/what-my-url-shortener-revealed-about-blog-traffic",
+ "verdicts": {
+  "Among identifiable sources over the last 30 days, Mastodon sent the most human traffic to the author's blog, with 24 visits.": 1,
+  "An unknown/unidentified source produced the highest number of human visits to the blog, because referrer data is often lost via copied links, privacy browsers, or apps.": 1,
+  "LinkedIn produced only 10 identifiable human visits in the last month (about 17% of human visits) despite receiving the most promotional effort from the author.": 1,
+  "On the author's blog, 92.8% of nearly 5,000 URL shortener visits since July 17 were identified as bots, leaving only 352 human visits (about 3.3 per day).": 1,
+  "Substack Notes links registered no human visits in the author's tracking data, possibly because Substack rewrites links or because readers did not click them.": 1,
+  "X and Substack each accounted for roughly 22% of human visits to the author's blog in the last 30 days.": 1
+ },
+ "version": "insight-verify-v4"
+}

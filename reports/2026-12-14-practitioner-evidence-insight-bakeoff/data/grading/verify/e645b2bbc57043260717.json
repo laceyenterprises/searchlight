@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "dcb7280c2e48291b",
+ "resolved_url": "https://blogpipeline.com/blog/blog-traffic-growth-case-study/",
+ "url": "https://blogpipeline.com/blog/blog-traffic-growth-case-study/",
+ "verdicts": {
+  "A TeamSmurf.com Dark Carnival article went from position 42 to 6.6 over twelve months after a single 90-minute rewrite at month six, reaching 176 monthly clicks from about zero.": 1,
+  "At month four, TeamSmurf.com rewrote five of eight pages stuck at positions 15–30 before publishing new articles, and three of the five moved to positions 9–15 within six weeks.": 1,
+  "TeamSmurf.com published 15–25 articles per month, and the authors said this high cadence was possible because they were testing their own engine.": 1,
+  "TeamSmurf.com used a ratio of 1 targeted rewrite per 10 new articles, and found rewrites outperformed new content on click impact per hour of work.": 1,
+  "TeamSmurf.com, a Dota 2 site, grew from about 4 clicks per week in month one to about 400 clicks per week in month twelve while publishing 373 posts.": 1,
+  "The TeamSmurf.com team said the traffic inflection between months five and eight came from a rewrite loop rather than from higher publishing cadence, which stayed roughly constant.": 1
+ },
+ "version": "insight-verify-v4"
+}

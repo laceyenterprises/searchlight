@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "1fe627575f3e5208",
+ "resolved_url": "https://blog.moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+ "url": "https://moldstud.com/articles/p-a-complete-overview-of-key-api-specification-formats-every-developer-needs-to-understand",
+ "verdicts": {
+  "The MoldStud article describes OpenAPI as perhaps the most widely adopted API specification format, citing its versatility and tooling support.": 0,
+  "The MoldStud article describes RAML as a more readable format that emphasizes human-friendly documentation.": 0,
+  "The MoldStud article names OpenAPI, RAML, and GraphQL as the most recognized API specification approaches.": 0,
+  "The article cites a study claiming teams with clear documentation faced 25% fewer bugs.": 0,
+  "The article cites a survey claiming organizations with well-documented interfaces report a 50% reduction in integration errors.": 0,
+  "The article states that engineers spend nearly 20% of their time searching for information.": 0
+ },
+ "version": "insight-verify-v4"
+}

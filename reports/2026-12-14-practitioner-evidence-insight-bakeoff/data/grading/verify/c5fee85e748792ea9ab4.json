@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "60f2da7ecb65fa5f",
+ "resolved_url": "https://arxiv.org/pdf/2610.26313",
+ "url": "https://arxiv.org/pdf/2610.26313",
+ "verdicts": {
+  "In the CrPC 2×2 ablation, chunking accounted for 88% of the total Recall@5 gain over Recursive+Dense (0.248 of 0.283).": 1,
+  "Naive fixed-size chunking cannot represent 29.6% of Thai legal sections because their text exceeds the chunk limit, so those queries get HR = 0 regardless of retrieval quality.": 1,
+  "On LegalBench-RAG, StrucChunk (section-boundary-aligned chunking) achieved Char-Recall@8 of 48.18% versus 23.59% for the best same-embedder baseline, a +104% improvement.": 1,
+  "On NitiBench-CCL (3,730 Thai financial law queries), StrucChunk achieved HR@5 of 0.856 versus 0.594 for naive chunking (+44.1%).": 1,
+  "On the CPC corpus, StrucChunk raised Recall@5 from 0.158 to 0.259 (+64.6%).": 1,
+  "On the CrPC corpus (501 queries), StrucChunk raised Recall@5 from 0.557 to 0.804, a +44.4% improvement.": 1
+ },
+ "version": "insight-verify-v4"
+}

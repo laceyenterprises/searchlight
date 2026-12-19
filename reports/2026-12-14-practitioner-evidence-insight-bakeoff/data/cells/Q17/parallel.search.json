@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "advanced",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.4,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:45:26.659697Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4927,
+   "chars_kept": 4804,
+   "clip": true,
+   "page_chars_delivered": 17096,
+   "page_chars_kept": 14480,
+   "page_clip": true,
+   "page_sha256_kept": "efc97ff073c98d764b1f2dcbf0ea0f23a6d4d0913345cb3f865e985faa86a84a",
+   "post_step": "fetched",
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "94df81ca117c1702f99ef8f17917faf81f08579f37af702f0f16d29889f14080",
+   "title": "OKF v0.2 adds trust signals | Google Cloud Blog",
+   "url": "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals?e=0&hl=en"
+  },
+  {
+   "chars_delivered": 1498,
+   "chars_kept": 1423,
+   "clip": true,
+   "page_chars_delivered": 19214,
+   "page_chars_kept": 16253,
+   "page_clip": true,
+   "page_sha256_kept": "8f045a8c3278d3dde7c26f698ab2e335536ae34e03d67c2f4356ecb88023c082",
+   "post_step": "fetched",
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "92abe81159add64fbcc79c2bc4ed51987ba2098893bc8485c2bceb207f73eddb",
+   "title": "OKF v0.2 adds trust signals | Google Cloud Blog",
+   "url": "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals"
+  },
+  {
+   "chars_delivered": 6312,
+   "chars_kept": 6000,
+   "clip": true,
+   "page_chars_delivered": 86365,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "3e29b5ba7c825192c8b528aa9363dae20c5625cff154fa1e525ed90fe915da1d",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "6b9daff804a3a446487cd7fa35f302a2167d9e49d03cd6dae91aa3b331585b19",
+   "title": "History and provenance",
+   "url": "https://loom.clickhouse.com/docs/features/memory/history-and-provenance"
+  },
+  {
+   "chars_delivered": 3602,
+   "chars_kept": 3322,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1f15ca08cf6589c9d0b4b441ab219f65c40af34b4f240ce56323202279233178",
+   "title": "Provenance and traceability | Agent Memory",
+   "url": "https://surrealdb.com/docs/agent-memory/learn/mental-model/provenance-and-traceability"
+  },
+  {
+   "chars_delivered": 5328,
+   "chars_kept": 5251,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1d5a1fbd0103897340a306667b8b193c77f65b666e36c157ce5261c2364493d6",
+   "title": "knowledge-catalog/okf/SPEC.md at main · GoogleCloudPlatform ...",
+   "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md"
+  },
+  {
+   "chars_delivered": 3416,
+   "chars_kept": 3149,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "dab90c3b3f2fe087b3f9b3f161036f8c3e4fdd2a75c8c83471aef2233b63ac68",
+   "title": "Agentic memory",
+   "url": "https://loom.clickhouse.com/docs/concepts/memory"
+  },
+  {
+   "chars_delivered": 6107,
+   "chars_kept": 5913,
+   "clip": true,
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "f08bc6863af3c1128e954e73464c53deac12450cebe1c5ab496d667a5ec9f988",
+   "title": "Use Metadata and Metadata Filtering",
+   "url": "https://docs.oracle.com/en/database/oracle/agent-memory/26.8/guide/int-use-metadata-filtering.html"
+  },
+  {
+   "chars_delivered": 5760,
+   "chars_kept": 5702,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "8cddea7749b91661c1e9a12799760fe5d2a194516893f7203d68f4842e49e425",
+   "title": "GitHub - tier4research/memorant: Open-source agent memory without a vector database. Local-first claim store in one SQLite file — provenance, trust tiers, and atomic fact corrections. · GitHub",
+   "url": "https://github.com/tier4research/memorant"
+  },
+  {
+   "chars_delivered": 4885,
+   "chars_kept": 4537,
+   "clip": true,
+   "published": "2026-05-27",
+   "sha256": null,
+   "sha256_kept": "5b862b39443d94c9aaf8bce2cb9ea0cd92313466b5d7bec20f0e5eae312e36d1",
+   "title": "Develop a RAG Solution on Azure - Chunk Enrichment Phase - Azure Architecture Center | Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-enrichment-phase"
+  },
+  {
+   "chars_delivered": 4944,
+   "chars_kept": 4602,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c74edd80208d3d12f95f43689c8c6b5a0bec1143338e91b3117fa3d52718c1be",
+   "title": "Knowledge settings and tools | protoAgent",
+   "url": "https://protolabsai.github.io/protoAgent/reference/knowledge.html"
+  }
+ ],
+ "latency_ms": 2893.7,
+ "notices": null,
+ "profile_sha256": "88308d01ed23b49ec569daa2ee71d3c899468937cb93d84db6f9d9f9cebfd885",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "advanced",
+   "objective": "Identify what metadata tags, labels, or fields teams have used to indicate the source or confidence level of knowledge-base entries (documents, chunks, memories) supplied to AI agents, such as in RAG pipelines, agent memory stores, and enterprise knowledge bases. Prioritize primary sources and credible reporting: engineering blogs, official documentation (vector databases, agent frameworks, knowledge management tools), technical write-ups, and open-source repositories. Pages should contain concrete tag or field names (e.g., source, provenance, confidence score, verified, trust level, last_reviewed), example schemas or prompts, and how agents use these tags to weigh or cite information.",
+   "search_queries": [
+    "AI agent knowledge base provenance confidence tags",
+    "RAG metadata source confidence level labels",
+    "agent memory entries source trust score metadata"
+   ],
+   "session_id": "sl-parallel.search-Q17-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "00df29ab6cf547a1b06455c78ca8d101",
+ "response": {
+  "chars": 50836,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:45:23.765936Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

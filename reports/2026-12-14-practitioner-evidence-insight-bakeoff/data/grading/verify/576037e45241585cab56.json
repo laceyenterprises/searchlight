@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "e2404409aeda2993",
+ "resolved_url": "https://www.bbc.com/editorialguidelines/guidance/use-of-artificial-intelligence/",
+ "url": "https://www.bbc.com/editorialguidelines/guidance/use-of-artificial-intelligence/",
+ "verdicts": {
+  "The BBC flags the risk that generative AI may adapt trusted web material and present it as original, requiring consideration of plagiarism, mimicry and creator rights.": 1,
+  "The BBC requires active human editorial oversight and a senior editorially accountable person for AI use.": 1
+ },
+ "version": "insight-verify-v4"
+}

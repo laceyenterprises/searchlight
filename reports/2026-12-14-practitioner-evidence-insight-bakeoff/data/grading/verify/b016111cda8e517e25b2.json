@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "a2cab7e32461c74e",
+ "resolved_url": "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/",
+ "url": "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/",
+ "verdicts": {
+  "Branded search lift is cited as a measurable proxy for influence from privately shared thought leadership content.": 0,
+  "Last-click attribution tends to assign value to direct traffic or branded search, creating systematic bias against upper-funnel and peer-sharing channels such as organic social posts shared privately.": 0,
+  "The source describes a typical B2B journey where a prospect reads a LinkedIn post, receives the link in a group message, returns directly, and converts after a sales call, which last-click misattributes.": 0,
+  "The source lists metrics for evaluating content-driven influence, including sales-reported influence rate from private sharing and opportunity creation rate tied to content-assisted accounts.": 0,
+  "The source recommends adding self-reported attribution questions on forms and in SDR qualification calls to validate analytics for dark social influence.": 0,
+  "The source's recommended measurement approach for dark social is a structured omnichannel attribution model that connects anonymous engagement, self-reported intent, and downstream CRM outcomes into one system.": 0
+ },
+ "version": "insight-verify-v4"
+}

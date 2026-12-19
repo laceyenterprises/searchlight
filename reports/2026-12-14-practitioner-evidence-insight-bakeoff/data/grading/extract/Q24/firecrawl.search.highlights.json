@@ -1,0 +1,79 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "1d16e0d7a35c411e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Just 24% of companies have a company-wide AI usage policy",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A Liferay blog reports that only 24% of companies have a company-wide AI usage policy.",
+   "url": "https://www.liferay.com/resource-hub/blogs/companies-are-adopting-ai-agents-faster-than-they-can-govern-them",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 15 statistics below combine independent research from NBER, Gartner, McKinsey, and PwC with published Maven AGI customer results.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Maven AGI article on chatbot vs AI agent performance combines independent research from NBER, Gartner, McKinsey, and PwC with published Maven AGI customer results.",
+   "url": "https://www.mavenagi.com/learn/chatbot-vs-ai-agent-performance-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "This five-tier framework connects technical performance to measurable ROI.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Domo glossary page describes a five-tier framework for AI agent KPIs that connects technical performance to measurable ROI, but the supplied excerpt does not name any comparison groups (e.g., control groups or baselines) used to estimate business impact.",
+   "url": "https://www.domo.com/glossary/ai-agent-kpis",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "“baseline group”).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The paper \"AI Agents and Higher-Order Work\" labels one of its comparison groups a \"baseline group\" when estimating the effects of AI agents.",
+   "url": "https://suproteem.is/assets/files/agents.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It compares two groups of similar changes: 30 prepared using its usual process and 30 prepared with the agent’s help.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "One team estimated the impact of AI agents by comparing two groups of similar changes: 30 prepared with its usual process and 30 prepared with the agent's help.",
+   "url": "https://ttms.com/when-do-ai-agents-help-teams-deploy-software-changes-faster/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only 25% measure AI's impact",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A Liferay blog reports that only 25% of companies measure AI's impact.",
+   "url": "https://www.liferay.com/resource-hub/blogs/companies-are-adopting-ai-agents-faster-than-they-can-govern-them",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "AI agent KPIs track task completion, operational reliability, and business value.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Domo states that AI agent KPIs track three areas: task completion, operational reliability, and business value.",
+   "url": "https://www.domo.com/glossary/ai-agent-kpis",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "## 5. Agents Increase Output\nmetadata from 32 firms.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The paper's section 5 reports that AI agents increase output, and its analysis draws on metadata from 32 firms.",
+   "url": "https://suproteem.is/assets/files/agents.pdf",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q24"
+}

@@ -1,0 +1,91 @@
+{
+ "arm_id": "perplexity.search.context",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 1
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/context"
+    },
+    "response": {
+     "result_count": 1,
+     "usage": {
+      "cost": {
+       "currency": "USD",
+       "total_cost": 0
+      },
+      "fetched_urls": 0
+     }
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:57:56.156784Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 722,
+   "chars_kept": 729,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": "2025-12-28",
+   "sha256": null,
+   "sha256_kept": "649f5f2e4774fef24fc8ae808e9f5b13ae7136502ba0c5ff8071c0562b067a76",
+   "title": "Retrieval-Augmented Generation (RAG) Agents: How to Build Grounded, Tool‑Using GenAI Systems",
+   "url": "https://dev.to/suraj_khaitan_f893c243958/retrieval-augmented-generation-rag-agents-how-to-build-grounded-tool-using-genai-systems-fhf"
+  }
+ ],
+ "latency_ms": 1515.8,
+ "notices": null,
+ "profile_sha256": "b0c34be72bbdfb722775f9b67f4f610c0d0c4c02e8a40387b49571b5f141aeee",
+ "question_id": "Q20",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "agent citation faithfulness evaluation knowledge base",
+    "testing agent answers grounded in cited pages",
+    "agent groundedness citation verification RAG evaluation"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "606c07ffc7424878a7536a43485061a8",
+ "response": {
+  "chars": 1154,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:57:54.640961Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

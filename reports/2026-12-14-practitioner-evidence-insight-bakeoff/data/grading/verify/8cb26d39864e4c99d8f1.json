@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "36ac8fbe9e0861d2",
+ "resolved_url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full",
+ "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full",
+ "verdicts": {
+  "A 2026 systematic review of 47 studies found AI provenance cues were not associated with a consistent \"AI penalty\"; most extractable results showed no difference between AI-attributed and human-attributed news.": 1,
+  "Evidence on disclosure cues was limited to 10 studies and dominated by null or conditional findings.": 1,
+  "For credibility, among 28 extractable contrasts the most common pattern was mixed/conditional (9), then no effect (8), with 6 positive and 5 negative.": 1,
+  "For trust, extractable findings were mostly no effect (6 of 15) or mixed (5), with 4 negative, and no study showed a clearly positive trust effect of AI authorship.": 1,
+  "Lermann Henestrosa and Kimmerle (2024) found no credibility difference when identical GPT-generated text was labeled AI-authored versus human-authored.": 1,
+  "Licenji and Hoxha's systematic review of 47 studies found AI provenance cues were not associated with a consistent AI penalty; most results showed no difference and effects were conditional.": 0,
+  "Only five studies provided an extractable disclosure effect on credibility: two no-effect, two mixed/conditional, one positive, and none showed an unambiguous negative main effect.": 1,
+  "Only three studies provided an extractable disclosure effect on trust: two reported no effect and one reported mixed/conditional effects, with no unambiguous positive or negative main effect.": 1,
+  "Rossner et al. (2024) varied a top-of-article origin label (no label, correct label, misleading label) and found no effect on credibility or trust.": 1,
+  "Scepticism appeared more likely when disclosures implied full automation without accountability or oversight information.": 1,
+  "The Frontiers systematic review of 47 studies found that AI provenance cues were not associated with a consistent \"AI penalty\"; most extractable results showed no difference between AI-attributed and human-attributed news.": 0,
+  "The review found disclosure-cue evidence was limited to 10 studies and dominated by null or conditional findings.": 1,
+  "The review found effects of AI cues were typically conditional on topic, baseline trust, outlet/source cues, and whether human oversight was signalled.": 1,
+  "The review found evidence on AI disclosure cues limited, with only 10 studies, dominated by null or conditional findings.": 1,
+  "The review found scepticism was more likely when disclosures implied full automation without accountability or oversight information.": 1,
+  "The review states message-level credibility can remain stable even when trust in the outlet or production process is more contested.": 1
+ },
+ "version": "insight-verify-v4"
+}

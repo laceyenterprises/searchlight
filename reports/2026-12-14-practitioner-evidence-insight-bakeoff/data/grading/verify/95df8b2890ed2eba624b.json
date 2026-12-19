@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "a84f684bea2411ef",
+ "resolved_url": "https://www.sciencedirect.com/science/article/pii/S8755461526000599",
+ "url": "https://www.sciencedirect.com/science/article/pii/S8755461526000599",
+ "verdicts": {
+  "Editors differed in when they turned to ChatGPT and in how much revision they had already done themselves before using it.": null,
+  "In the study, most evaluation, adaptation, and integration of generated material still took place in Word rather than in ChatGPT, and ChatGPT replaced particular revision activities rather than the whole editing task.": null,
+  "The study examined six professional editors who revised four Dutch business letters with ChatGPT available alongside Word, using Inputlog process data, ChatGPT interactions, interim texts, and interviews.": null,
+  "The study found that professional editors used ChatGPT mainly to generate candidate repairs, ranging from complete rewrites to local reformulations, and sometimes to help identify problems in the source text.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "f01445ae6f2436c4",
+ "resolved_url": "https://linkmagnet.gg/blog/statistiques-engagement-linkedin-2026",
+ "url": "https://linkmagnet.gg/blog/statistiques-engagement-linkedin-2026",
+ "verdicts": {
+  "LinkMagnet cautions that format rankings are a snapshot because the algorithm changes several times a year and engagement is highly skewed.": 1,
+  "LinkMagnet found a \"R.I.P. [thing]\" hook averaged 797 comments versus 48 for a question hook.": 1,
+  "LinkMagnet repeats Socialinsider's 2025 figures (documents about 7.0%, multi-image about 6.5%, video about 6.0%, image about 5.3%, text about 4.5%, poll about 4.2%, link about 3.3%).": 0,
+  "LinkMagnet's own 2026 corpus of 378,947 posts found lead-magnet posts averaged 90 comments against 54 for standard posts.": 1
+ },
+ "version": "insight-verify-v4"
+}

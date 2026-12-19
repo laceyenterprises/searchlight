@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "51a76dcf7aab8507",
+ "resolved_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1992187/full",
+ "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2026.1992187/full",
+ "verdicts": {
+  "AI literacy moderated the label penalty on perceived human involvement: it was β = −0.52 at low literacy and β = −0.32 at high literacy.": 1,
+  "AI literacy moderated the label's effect on perceived human involvement (interaction β = 0.10), and the label's negative effect was stronger for low-literacy readers (conditional β = -0.52 at -1 SD).": 1,
+  "Among 1,024 Chinese readers, a prominent AI-generated news label lowered perceived credibility, with the penalty traveling mainly through perceived human involvement.": 1,
+  "Earlier experiments found AI headline labels reduced perceived accuracy and willingness to share, whether the headlines were true or false and human- or machine-written.": 1,
+  "In a 1,024-person Chinese online-panel experiment, a prominent AI-generated news label lowered perceived credibility (β = −0.31, p < 0.001) relative to no label.": 1,
+  "In a study of Chinese readers, the AI-generated label lowered mean message credibility from 3.43 (unlabeled) to 2.95 (labeled) on a five-point scale, a raw gap of 0.48 points (Cohen's d = 0.65).": 1,
+  "Labeled stories averaged 2.95 credibility versus 3.43 for unlabeled stories on a five-point scale, a raw gap of 0.48 points (Cohen's d = 0.65).": 1,
+  "Perceived human involvement and message credibility were strongly positively correlated (r = 0.51), and the AI label correlated negatively with involvement (r = -0.42) and credibility (r = -0.31).": 1,
+  "Perceived human involvement averaged 3.67 in unlabeled conditions versus 3.07 in labeled conditions among Chinese readers.": 1,
+  "Perceived human involvement mediated the label's effect on credibility, with an indirect effect of β = −0.19, accounting for about three fifths of the total effect.": 1,
+  "Prior preregistered experiments on longer science journalism articles found no credibility or trustworthiness penalty for an AI byline, so findings are not uniform.": 1,
+  "The credibility penalty from the AI label operated mainly through reduced perceived human involvement: the total effect was β = -0.31, the direct effect after accounting for involvement shrank to β = -0.12, and the involvement-to-credibility path was β = 0.46.": 1,
+  "The indirect credibility cost of the label was larger for low-AI-literacy readers (β = −0.24) than for high-literacy readers (β = −0.15).": 1
+ },
+ "version": "insight-verify-v4"
+}

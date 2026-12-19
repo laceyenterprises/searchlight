@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "d338cef9e88be06b",
+ "resolved_url": "https://vrid.ai/blog/organic-search-vs-direct",
+ "url": "https://vrid.ai/blog/organic-search-vs-direct",
+ "verdicts": {
+  "Dark social sharing (email, text, Slack, WhatsApp) shows up as direct traffic in analytics even though it originates from referrals.": 1,
+  "Direct traffic occurs when visitors arrive without an identifiable referring source, such as typing a URL, using bookmarks, or clicking links from apps that don't pass referrer data.": 1,
+  "Mobile app clicks (e.g., from a Twitter app) rarely pass referrer data, so social-originated visits get labeled as direct traffic.": 1,
+  "The top organic Google result captures 27.6% of all clicks, according to the vrid.ai article.": 1,
+  "The vrid.ai article claims up to 60% of traffic labeled \"direct\" in analytics tools is actually misattributed organic traffic.": 1,
+  "The vrid.ai article reports organic search accounts for 53% of total website traffic in 2025, ahead of direct traffic at 25%, referral at 13%, paid search at 5%, and social at 4%.": 1,
+  "When the first Google result is a featured snippet, click-through rate rises to 42.9%, per the vrid.ai article.": 1
+ },
+ "version": "insight-verify-v4"
+}

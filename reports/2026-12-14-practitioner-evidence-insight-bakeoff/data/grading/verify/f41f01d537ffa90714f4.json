@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "8ce4f14a92b51d58",
+ "resolved_url": "https://crownded.com/blog/content-brief-ai-ranking",
+ "url": "https://crownded.com/blog/content-brief-ai-ranking",
+ "verdicts": {
+  "Crownded requires first-hand examples to retain their names, results, time frames, context, and caveats.": 0,
+  "Crownded's brief requires the draft to answer the reader's decision question and substantiate central claims.": 0,
+  "Crownded's workflow has a human review the draft for accuracy, usefulness, and alignment with the approved thesis before publication.": 0
+ },
+ "version": "insight-verify-v4"
+}

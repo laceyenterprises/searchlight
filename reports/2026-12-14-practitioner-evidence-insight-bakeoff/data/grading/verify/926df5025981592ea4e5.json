@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "27a6913d2c6d5821",
+ "resolved_url": "https://datadank.com/rag/chunking-strategies/",
+ "url": "https://datadank.com/rag/chunking-strategies/",
+ "verdicts": {
+  "Adding the title and heading path to each structure-based chunk keeps its context.": 1,
+  "Fixed-size chunking splits text every N tokens or words with overlap so a sentence cut at a boundary appears whole in at least one chunk.": 1,
+  "Structure-based chunking splits documents on their own structure (headings, sections, paragraphs or list items), so chunks follow natural topic boundaries.": 1,
+  "Structure-based chunking splits documents on their own structure such as headings, sections, paragraphs or list items, so chunks follow natural topic boundaries.": 1
+ },
+ "version": "insight-verify-v4"
+}

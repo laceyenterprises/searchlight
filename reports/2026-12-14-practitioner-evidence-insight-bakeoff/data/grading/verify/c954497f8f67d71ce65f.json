@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "ba0a4d0df03d5f9a",
+ "resolved_url": "https://contentmarketinginstitute.com/strategy-planning/award-winning-corporate-blog",
+ "url": "https://contentmarketinginstitute.com/strategy-planning/award-winning-corporate-blog",
+ "verdicts": {
+  "CMI attributed a 35% organic-search increase and 173 million Google impressions (July–December 2024) to GitHub's new strategy plus a semantic-URL redesign.": 1,
+  "CMI reported GitHub Blog average traffic of 2.1 million page views per month, a 17% increase over the previous six-month average.": 1,
+  "GitHub credited a new content strategy plus a redesign with a 35% increase in organic search and 173 million Google impressions between July and December 2024.": 1,
+  "GitHub's blog reported 2.1 million page views per month, a 17% jump over the previous six-month average, after dropping a fixed editorial calendar.": 0,
+  "GitHub's blog team stopped filling fixed calendar slots and might publish three pieces one week and 10 the next, tying content to goals rather than publishing for its own sake.": 1,
+  "GitHub's blog team stopped filling fixed calendar slots; the blog might publish three pieces one week and 10 the next, to avoid publishing for the sake of publishing, per Aaron Winston.": 1,
+  "GitHub's traffic gains were bundled with other changes (audience focus, SEO, redesign, CTAs, video, Engineering Blog Club), and the cadence effect was not isolated.": 0,
+  "The GitHub Blog was reported at 2.1 million pageviews per month in 2025, up 17% from its previous six-month average.": 1
+ },
+ "version": "insight-verify-v4"
+}

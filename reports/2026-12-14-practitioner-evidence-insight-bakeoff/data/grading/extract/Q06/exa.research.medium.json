@@ -1,0 +1,258 @@
+{
+ "arm_id": "exa.research.medium",
+ "cell_sha": "5467f361a1c00584",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "moving from one article in January–June to 25 in July–December, after introducing a weekly author rotation in July",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Leverages Data & AI Blog moved from one article in January–June to 25 in July–December 2024 after introducing a weekly author rotation in July.",
+   "url": "https://analytics.leverages.jp/entry/2024/12/24/180000",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "active users increased **26.6%** and pageviews **56.0%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Leverages reported that, comparing the five months before and after the change, active users increased 26.6% and pageviews increased 56.0%.",
+   "url": "https://analytics.leverages.jp/entry/2024/12/24/180000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The team cautioned that an unusually viral article inflated the earlier baseline.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Leverages cautioned that an unusually viral article inflated the earlier baseline.",
+   "url": "https://analytics.leverages.jp/entry/2024/12/24/180000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it made internal reviews optional and set a guideline of roughly three hours’ writing per article",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Leverages made internal reviews optional and set a guideline of roughly three hours' writing per article to make the schedule sustainable.",
+   "url": "https://analytics.leverages.jp/entry/2024/12/24/180000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "roughly **1,000–2,000 pageviews per month** in the first half of 2024, when it published about once every two months",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "SK Planet Tech Topic had roughly 1,000–2,000 pageviews per month in the first half of 2024, when it published about once every two months.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it published two to three times per month and averaged **5,000–6,000 pageviews per month**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "SK Planet Tech Topic averaged 5,000–6,000 pageviews per month in the second half of 2024 while publishing two to three times per month.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At approximately one post per month in 2025, the average fell to **3,000–5,000**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "SK Planet Tech Topic's average fell to 3,000–5,000 pageviews per month at approximately one post per month in 2025.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In July 2025 it published three posts, roughly a week apart, and exceeded **8,000 pageviews** that month.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "SK Planet published three posts about a week apart in July 2025 and exceeded 8,000 pageviews that month.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The July test also diversified developer-oriented topics and improved speed and readability",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "SK Planet's July test also diversified topics and improved speed and readability, so frequency's effect alone cannot be established.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "homepage and organic views rose together from week four",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "SK Planet observed that search-performing articles showed no clear view effect in the first two to three weeks, but homepage and organic views rose together from week four.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "readership half-life at around **five days**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "SK Planet observed an individual article's readership half-life of around five days.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organic search accounted for approximately **43%** of July traffic and direct traffic **39%**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "At SK Planet, organic search made up about 43% of July traffic and direct traffic 39%.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "traffic had **tripled over the preceding six months**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "enechain reported in January 2025 that Tech Blog traffic tripled over the preceding six months.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It had set a goal of four articles per month, reported achieving that cadence during 2024, and also ran a December Advent calendar.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "enechain set a goal of four articles per month and reported achieving that cadence during 2024, also running a December Advent calendar.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The prior publishing rate and absolute before-and-after traffic figures are not given in the text",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "enechain's text does not give the prior publishing rate or absolute traffic figures, so the cadence effect cannot be quantified separately.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**1,918 pageviews from 20 posts** in December 2024, its first month",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "SonicMoov's development organization recorded 1,918 pageviews from 20 posts in December 2024, its first month.",
+   "url": "https://zenn.dev/sonicmoov/articles/64436b19fe18ac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**18,288 pageviews and 10 posts** in September 2025, excluding September 30",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "SonicMoov recorded 18,288 pageviews from 10 posts in September 2025, excluding September 30.",
+   "url": "https://zenn.dev/sonicmoov/articles/64436b19fe18ac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "February had **19,772 pageviews from 14 posts**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "SonicMoov had 19,772 pageviews from 14 posts in February.",
+   "url": "https://zenn.dev/sonicmoov/articles/64436b19fe18ac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "monthly pageviews were about **twice** the roughly **3,000 per month** seen before its 2022 redesign",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "GMO Internet's Miyazaki Creators Blog reported in December 2025 that monthly pageviews were about twice the roughly 3,000 per month before its 2022 redesign.",
+   "url": "https://developers.gmo.jp/design/76846/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "replaced uneven, individually timed posts with a schedule accounting for members’ preferences and regular reminders",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "GMO's team replaced uneven, individually timed posts with a schedule accounting for members' preferences and regular reminders.",
+   "url": "https://developers.gmo.jp/design/76846/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the same initiative included a redesign, search and navigation improvements, and promotion, including weekly internal posts",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "GMO's initiative also included a redesign, search and navigation improvements, and promotion, so the gain was not isolated to scheduling.",
+   "url": "https://developers.gmo.jp/design/76846/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "pageviews had increased after it increased the number of technical articles",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "MEDLEY's engineering team reported that pageviews increased after it increased the number of technical articles.",
+   "url": "https://developer.medley.jp/entry/2025/02/26/104016/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A six-person committee maintained a minimum cadence of one article per month, with writing treated as work.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "MEDLEY's six-person committee maintained a minimum cadence of one article per month, with writing treated as work.",
+   "url": "https://developer.medley.jp/entry/2025/02/26/104016/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The report does not disclose the size of the pageview increase or the earlier and later numbers of technical articles.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "MEDLEY did not disclose the size of the pageview increase or the earlier and later numbers of technical articles.",
+   "url": "https://developer.medley.jp/entry/2025/02/26/104016/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**20 million unique views in 2025**, down from **26 million in 2024**, a **23%** annual decline",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "CSS-Tricks reported 20 million unique views in 2025, down from 26 million in 2024, a 23% decline.",
+   "url": "https://css-tricks.com/thank-you-2025-edition/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It reported 153 articles in 2024 and expected 261 in 2025.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "CSS-Tricks reported 153 articles in 2024 and expected 261 in 2025, but the site resumed only in late June 2024 after a pause.",
+   "url": "https://css-tricks.com/thank-you-2025-edition/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The editor associated a July 2025 traffic cliff with Google’s AI summaries and estimated the month-over-month impact at about **30%**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The CSS-Tricks editor associated a July 2025 traffic cliff with Google's AI summaries and estimated about a 30% month-over-month impact.",
+   "url": "https://css-tricks.com/thank-you-2025-edition/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06",
+ "render": {
+  "chars_in": 5467,
+  "chars_out": 5467,
+  "citations_mapped": 8,
+  "citations_unmapped": 0,
+  "renderer": "exa-agent"
+ },
+ "render_sha": "c20fb425ac485b22"
+}

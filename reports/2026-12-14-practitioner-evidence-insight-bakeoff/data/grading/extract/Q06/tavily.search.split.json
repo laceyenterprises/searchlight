@@ -1,0 +1,464 @@
+{
+ "arm_id": "tavily.search.split",
+ "cell_sha": "f6b6bc5edc23d110",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "that consistency is what eventually compounded into real traffic, real authority, and real opportunities.",
+   "quote_found": true,
+   "resolved_url": "https://rockstardeveloperuniversity.com/start-developer-blog/",
+   "source_index": 1,
+   "text": "The rockstardeveloperuniversity.com blog author reports that committing to one post per week, every week, compounded over time into real traffic, authority, and opportunities (a single author's personal account, not a team-level readership measurement).",
+   "url": "https://rockstardeveloperuniversity.com/start-developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "monthly during the 2013-2015 period dropped to fewer than four posts per year by 2018, with a shift from named technical authorship to anonymous corporate updates.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The RJP article says the Heroku blog's cadence fell from monthly in 2013-2015 to fewer than four posts per year by 2018, with named technical authorship giving way to anonymous corporate updates; it presents this as a cadence change, not a readership outcome.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When you force two posts daily, writers cut corners: shallow research, generic advice, and repetitive topics. Readers notice, engagement drops, and your team resents the grind.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The BatScout DEV Community post argues that forcing two posts daily leads writers to cut corners, and that readers notice and engagement drops.",
+   "url": "https://dev.to/batscoutdotcom/a-publishing-cadence-that-compounds-instead-of-burning-out-15n6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This guide does not establish a universal monthly publishing quota or a point at which traffic returns flatten.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The digitalapplied.com blogging statistics guide does not report engineering blog teams' readership changes after altering publishing cadence; it states it establishes no universal monthly publishing quota or traffic-flattening point.",
+   "url": "https://www.digitalapplied.com/blog/blogging-statistics-2026-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "moving from 1 post weekly to 2–5 posts weekly was associated with +1,182 impressions per post and a +0.23 percentage-point engagement-rate lift compared with posting once a week",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A LinkedIn-focused analysis (attributed to Buffer) found that moving from 1 post per week to 2–5 posts per week was associated with about +1,182 impressions per post and a +0.23 percentage-point engagement-rate lift. This is LinkedIn account data, not an engineering blog team's report.",
+   "url": "https://redactai.io/blog/what-is-posting-cadence",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A retention message that fails is not always the wrong message. Sometimes it reaches the subscriber too late, or through a channel that does not match the decision",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source does not report engineering blog readership results after publishing cadence changes; it discusses channel and cadence for subscriber retention messaging in lifecycle marketing, so it only loosely relates to the question.",
+   "url": "https://www.subsets.com/blog/channel-and-cadence-for-retention-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "companies that publish 16 or more posts per month receive nearly 3.5 times more traffic than those publishing fewer than four",
+   "quote_found": true,
+   "resolved_url": "https://contentgecko.io/blog/seo-publishing-frequency/",
+   "source_index": 7,
+   "text": "HubSpot research, as cited by ContentGecko, found that companies publishing 16 or more posts per month receive nearly 3.5 times more traffic than those publishing fewer than four (data includes B2B, not specifically engineering blogs).",
+   "url": "https://contentgecko.io/blog/seo-publishing-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reach climbs with frequency up to a point, then extra posts add little.",
+   "quote_found": true,
+   "resolved_url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach/",
+   "source_index": 8,
+   "text": "The imarkinfotech article reports that reach rises with posting frequency up to a point, after which additional posts add little.",
+   "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Smaller niche channels often do better at one to three posts per week, but judge that against your own readings.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Statiko's Telegram engagement guidance says smaller niche channels often do better at one to three posts per week, though this should be judged against a channel's own readings; this is general advice, not a report from engineering blog teams.",
+   "url": "https://statiko.io/blog/telegram-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If your answer is no, it’s best to publish a lower number of posts, but make them your best work.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "HubSpot's source advises that a blog's publishing frequency should depend on expertise: if a team cannot produce value-packed content five times a month, it should publish fewer, higher-quality posts.",
+   "url": "https://blog.hubspot.com/marketing/blogging-frequency-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Publishing one quality post per week for a year will build you a bigger audience than publishing five posts in the first week and then disappearing for three months.",
+   "quote_found": true,
+   "resolved_url": "https://rockstardeveloperuniversity.com/start-developer-blog/",
+   "source_index": 1,
+   "text": "The author claims that publishing one quality post per week for a year builds a bigger audience than publishing five posts in a week and then disappearing for three months.",
+   "url": "https://rockstardeveloperuniversity.com/start-developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The mechanism is attention, not subterfuge.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The RJP article attributes engineering blog slowdowns around acquisitions to leaders' lost writing time, not to deliberate concealment. It reports nothing about readership.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every low-quality post competes with your best work for attention, and search engines increasingly reward depth over frequency.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The BatScout post claims low-quality posts compete with a team's best work for attention, and that search engines increasingly reward depth over frequency.",
+   "url": "https://dev.to/batscoutdotcom/a-publishing-cadence-that-compounds-instead-of-burning-out-15n6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The former frequency curve and its recommended threshold are withdrawn.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The guide withdrew its former publishing-frequency curve and its recommended threshold.",
+   "url": "https://www.digitalapplied.com/blog/blogging-statistics-2026-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "The result doesn't mean every account should immediately publish five times weekly.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The RedactAI article cautions that its LinkedIn frequency result does not mean every account should publish five times weekly; frequency becomes a growth variable only when the extra publishing is useful and repeatable.",
+   "url": "https://redactai.io/blog/what-is-posting-cadence",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A channel test needs multiple arms running against the same behavioral audience at the same time.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Subsets article says cadence tests need concurrent arms against the same audience to avoid distortion from seasonality, audience drift, and channel reachability, which is general testing guidance and not engineering blog readership data.",
+   "url": "https://www.subsets.com/blog/channel-and-cadence-for-retention-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "bloggers who update older content are 2.8 times more likely to see strong results",
+   "quote_found": true,
+   "resolved_url": "https://contentgecko.io/blog/seo-publishing-frequency/",
+   "source_index": 7,
+   "text": "Orbit Media's blogging studies, as cited by ContentGecko, indicate that bloggers who update older content are 2.8 times more likely to report strong results.",
+   "url": "https://contentgecko.io/blog/seo-publishing-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement quality tends to matter more than raw post count past that point.",
+   "quote_found": true,
+   "resolved_url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach/",
+   "source_index": 8,
+   "text": "The article says that past a certain point, engagement quality tends to matter more than raw post count for reach.",
+   "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Audit cadence. Test whether fewer, stronger posts lift your seven-day baseline.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Statiko recommends auditing publishing cadence by testing whether fewer, stronger posts lift a channel's seven-day baseline.",
+   "url": "https://statiko.io/blog/telegram-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if given a good budget and enough resources, I go for a range of 5-10 articles every month, targeting buyers in the middle and bottom of the marketing funnel.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The HubSpot author recommends 5-10 articles per month, aimed at middle- and bottom-of-funnel buyers, only when budget and resources are good.",
+   "url": "https://blog.hubspot.com/marketing/blogging-frequency-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The long guides are what bring in search traffic.",
+   "quote_found": true,
+   "resolved_url": "https://rockstardeveloperuniversity.com/start-developer-blog/",
+   "source_index": 1,
+   "text": "The author states that long in-depth guides (2,000+ words) are what bring in search traffic, while shorter tactical posts keep the writing habit active and give readers quick wins.",
+   "url": "https://rockstardeveloperuniversity.com/start-developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The pre-LOI read should weight the trailing 24 months of cadence rather than the trailing six.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The RJP article advises weighting the trailing 24 months of blog cadence in a pre-LOI read, because the slowdown is more informative as an inflection than as a steady state.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Compounding content shows up in metrics that grow over time: organic traffic, email subscribers, and inbound leads.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The BatScout post recommends measuring compounding content through growth in organic traffic, email subscribers, and inbound leads, and by posts that keep attracting visitors months after publishing.",
+   "url": "https://dev.to/batscoutdotcom/a-publishing-cadence-that-compounds-instead-of-burning-out-15n6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "comparing their traffic does not isolate the effect of cadence.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The guide says comparing traffic between a large archive and a new site cannot isolate the effect of publishing cadence, since the sites differ in demand, authority, distribution and age.",
+   "url": "https://www.digitalapplied.com/blog/blogging-statistics-2026-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "It fails when you treat a weekly number as a quota, publish in bursts, or create more content than you can sustain.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The RedactAI article says cadence fails when a weekly number is treated as a quota, content is published in bursts, or more is produced than can be sustained.",
+   "url": "https://redactai.io/blog/what-is-posting-cadence",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The second rule is to change one delivery variable at a time. Channel and timing interact.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Subsets article recommends changing one delivery variable at a time, because channel and timing interact and testing both at once makes the cause of a lift harder to identify.",
+   "url": "https://www.subsets.com/blog/channel-and-cadence-for-retention-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I have seen category pages move from position 12 to position 3 simply because the store surrounded that category with a dozen specific, helpful blog posts.",
+   "quote_found": true,
+   "resolved_url": "https://contentgecko.io/blog/seo-publishing-frequency/",
+   "source_index": 7,
+   "text": "The ContentGecko author reports seeing ecommerce category pages move from position 12 to position 3 after the store surrounded the category with a dozen specific blog posts (an anecdotal ecommerce SEO result, not readership of engineering blogs).",
+   "url": "https://contentgecko.io/blog/seo-publishing-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An account with fewer, stronger posts often beats one posting daily with weak engagement.",
+   "quote_found": true,
+   "resolved_url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach/",
+   "source_index": 8,
+   "text": "The article says an account posting fewer, stronger posts often outperforms one posting daily with weak engagement.",
+   "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The practical default is a seven-day window across the last 20 posts, assuming the channel publishes enough to fill that sample.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Statiko recommends a seven-day window across the last 20 posts as the practical default for measuring engagement, to avoid a viral item or a single dud defining the benchmark.",
+   "url": "https://statiko.io/blog/telegram-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If it’s a small team with no external/freelance support, then publishing blogs for SEO success will be an uphill battle.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "HubSpot's author says that a small team with no external or freelance support will struggle to succeed with SEO blogging and should focus on expert-backed thought-leadership content.",
+   "url": "https://blog.hubspot.com/marketing/blogging-frequency-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Month 4 and beyond: One to two posts per week, varying lengths.",
+   "quote_found": true,
+   "resolved_url": "https://rockstardeveloperuniversity.com/start-developer-blog/",
+   "source_index": 1,
+   "text": "The author recommends moving from one post per week to one to two posts per week from month 4 onward, mixing short and long posts.",
+   "url": "https://rockstardeveloperuniversity.com/start-developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engineering blogs published quarterly or more frequently for a multi-year window, then visibly slowing or stopping in the trailing 6 to 12 months",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The RJP article says blogs that were quarterly or more frequent for years and then slowed or stopped in the trailing 6 to 12 months show a pattern that recurs across targets in a deal process.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A B2B startup with a small team should aim for one high-quality post per week.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The BatScout post advises a small B2B startup team to publish one high-quality post per week, increasing to two or three per week only once there is a repeatable process and a buffer.",
+   "url": "https://dev.to/batscoutdotcom/a-publishing-cadence-that-compounds-instead-of-burning-out-15n6",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "faster drafting alone does not establish a traffic benefit or a staffing reduction.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The guide says faster drafting alone does not establish a traffic benefit or a staffing reduction (in a fictional capacity example, not reported team data).",
+   "url": "https://www.digitalapplied.com/blog/blogging-statistics-2026-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "More posts can increase total visibility while reducing the attention each individual post receives.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The RedactAI article notes that more posts can raise total visibility while reducing the attention each individual post receives, a trade-off that matters if the goal is authority or lead quality rather than reach.",
+   "url": "https://redactai.io/blog/what-is-posting-cadence",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Opens and clicks show whether the message entered an attentive moment. They do not show whether retention improved.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Subsets article says opens and clicks do not show whether retention improved, and recommends subscriber-level outcome metrics, a control group, and a significance threshold set in advance.",
+   "url": "https://www.subsets.com/blog/channel-and-cadence-for-retention-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An account that posts three times a week, every week, builds stronger habits than one that posts daily for two weeks then vanishes.",
+   "quote_found": true,
+   "resolved_url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach/",
+   "source_index": 8,
+   "text": "The article says a steady cadence (three posts a week, every week) builds stronger habits than posting daily for two weeks and then stopping.",
+   "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "even the best-performing articles sitting on the top of search results for months can dip in rankings and lose their impact.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "HubSpot states that even top-ranking articles can drop in rankings over time, resulting in lost visibility and traffic, so refreshing older content is an alternative to high-velocity publishing.",
+   "url": "https://blog.hubspot.com/marketing/blogging-frequency-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts that used to take four hours now take two.",
+   "quote_found": true,
+   "resolved_url": "https://rockstardeveloperuniversity.com/start-developer-blog/",
+   "source_index": 1,
+   "text": "The author reports that writing gets easier with practice, with posts that once took four hours taking two.",
+   "url": "https://rockstardeveloperuniversity.com/start-developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "say one to three per year for a 200-engineer organization",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The RJP article gives one to three operational pieces per year as a believable publishing rate for a 200-engineer organization, and reads that rate as a sign of internal review discipline.",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A cadence should leave room for corrections and updates.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The guide advises that a publishing cadence should leave room for corrections and updates and be revisited when task mix or review burden changes.",
+   "url": "https://www.digitalapplied.com/blog/blogging-statistics-2026-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Watch for falling engagement quality, weaker comments, lower profile visits, or a growing backlog of rushed drafts.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The RedactAI article advises finding the cadence at which extra publishing still yields useful outcomes, and watching for signs of fatigue such as falling engagement quality, weaker comments, lower profile visits, or rushed drafts.",
+   "url": "https://redactai.io/blog/what-is-posting-cadence",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A feed flooded with content from one account can quietly teach followers to scroll past it faster.",
+   "quote_found": true,
+   "resolved_url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach/",
+   "source_index": 8,
+   "text": "The article flags audience fatigue as a cost of overposting, as a flooded feed can teach followers to scroll past an account faster.",
+   "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if a few blogs are reporting high conversion rates, you can quickly publish more blogs around similar topics to tap into this growing demand.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "HubSpot suggests that companies can use measurable results such as conversion rates to adjust publishing frequency, for example publishing more on topics where a few posts convert well.",
+   "url": "https://blog.hubspot.com/marketing/blogging-frequency-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "linking steadier intervals with consistency, audience anticipation, and more reliable performance tracking",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Research summarized by RedactAI links steadier posting intervals with consistency, audience anticipation, and more reliable performance tracking.",
+   "url": "https://redactai.io/blog/what-is-posting-cadence",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rushed content made just to hit a quota tends to drag average engagement down across a whole account.",
+   "quote_found": true,
+   "resolved_url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach/",
+   "source_index": 8,
+   "text": "The article says rushed content made to hit a posting quota tends to lower average engagement across an account.",
+   "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The focus is less on creating net-new content and more on giving older pieces a facelift to win back those rankings.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The HubSpot author says that when articles have significantly lost rankings or traffic, the focus shifts from net-new content to optimizing older pieces for current search intent.",
+   "url": "https://blog.hubspot.com/marketing/blogging-frequency-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A brief spike or dip, especially from one viral post, says little about whether a cadence is really working.",
+   "quote_found": true,
+   "resolved_url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach/",
+   "source_index": 8,
+   "text": "The article advises giving a new cadence longer than a few days before judging it, since a brief spike (e.g., one viral post) says little about whether it works.",
+   "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A fast moving trend account and a slower, expert focused account often see very different results from the same posting frequency",
+   "quote_found": true,
+   "resolved_url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach/",
+   "source_index": 8,
+   "text": "The article says the same posting frequency can yield different results for a fast-moving trend account versus a slower, expert-focused account because their audiences engage differently.",
+   "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06"
+}

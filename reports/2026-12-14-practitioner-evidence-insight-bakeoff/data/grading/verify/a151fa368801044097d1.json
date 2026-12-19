@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "ada1ac4fb5272421",
+ "resolved_url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+ "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context",
+ "verdicts": {
+  "Chunk boundaries matter when they separate a question from its answer, a claim from its source, a price from its currency, or a table value from its header.": 1,
+  "For internal RAG systems that split critical facts apart, the source recommends heading-aware or semantic chunking and parent-child retrieval, validated by Recall@k / hit rate on a labeled question set; it gives no measured accuracy figure for heading-based splitting.": 1,
+  "For systems an operator controls, the source suggests heading-aware splitting, overlap where helpful, and parent-document references.": 1,
+  "The source says headings are useful structural cues but are not mandatory cutting instructions for every retrieval engine.": 1,
+  "The source states that Anthropic's 2024 Contextual Retrieval research reported a 35% average reduction in top-20 retrieval failures in tested datasets when using contextual embeddings (this is about contextual embeddings, not heading-based splitting).": 1
+ },
+ "version": "insight-verify-v4"
+}

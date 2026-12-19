@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "d0aab56e80ed7196",
+ "resolved_url": "https://www.niemanlab.org/2026/06/the-centre-daily-times-unionizes-after-backlash-to-mcclatchys-ai-tool/",
+ "url": "https://www.niemanlab.org/2026/06/the-centre-daily-times-unionizes-after-backlash-to-mcclatchys-ai-tool/?relatedstory",
+ "verdicts": {
+  "Every CSA-produced story at the Centre Daily Times runs with a generic byline noting AI assistance.": 0,
+  "Every story the Centre Daily Times produced with the CSA ran under a generic byline noting AI assistance.": 0,
+  "McClatchy's Content Scaling Agent is powered by Anthropic's Claude models and outputs an article draft based on the reporter's selections.": 1,
+  "McClatchy's Content Scaling Agent repackages existing articles on McClatchy sites into short-form AI-generated summaries to be published as new articles or used as video scripts.": 1,
+  "McClatchy's Content Scaling Agent repackages existing articles on McClatchy sites into short-form AI-generated summaries, published as new articles or used as video scripts.": 1,
+  "The Centre Daily Times newsroom adopted a policy in January requiring reporters to publish at least one story per week using McClatchy's Content Scaling Agent (CSA), similar to arrangements at other McClatchy newsrooms.": 1,
+  "The Centre Daily Times newsroom adopted a policy requiring reporters to publish at least one story per week using McClatchy's Content Scaling Agent (CSA), similar to arrangements at other McClatchy newsrooms.": 1,
+  "The Content Scaling Agent is powered by Anthropic's Claude models and outputs an article draft based on the reporter's selections.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "187c2b0b74d8e464",
+ "resolved_url": "https://arxiv.org/abs/2610.10170v1",
+ "url": "https://arxiv.org/abs/2610.10170v1",
+ "verdicts": {
+  "Gold structure outperformed LLM-induced structure on Wikipedia but not on QASPER.": 1,
+  "In the arXiv ablation study, structure-aligned chunks with real heading paths outperformed contextualized fixed windows by +0.022 cov-nDCG@10 on Wikipedia and +0.012 on QASPER.": 1,
+  "Naive two-stage hierarchical retrieval hurt retrieval accuracy (-0.033 on Wikipedia, -0.015 on QASPER), attributed to first-stage section recall.": 1,
+  "Naive two-stage hierarchical retrieval hurt retrieval performance (-0.033 on Wikipedia, -0.015 on QASPER), attributed to first-stage section recall.": 1,
+  "On Wikipedia and QASPER, structure-aligned chunks with real heading paths outperformed contextualized fixed windows by +0.022 and +0.012 cov-nDCG@10 respectively.": 1,
+  "Structure-aligned chunks with real heading paths also beat a semantically null placebo (shuffled heading paths) by +0.010 on Wikipedia and +0.016 on QASPER, indicating the gain comes from content rather than added tokens.": 1,
+  "The ablation used matched chunk sizes across conditions and was evaluated with a coverage-aware nDCG using document-clustered bootstrap with Holm correction on 200 Wikipedia Featured Articles (951 queries) and 1,585 QASPER papers (4,303 questions).": 1,
+  "The effects of structure are small (dz 0.06-0.11) but Holm-significant and consistent across the two corpora.": 1,
+  "The measured effects of document-structure treatments are small (dz 0.06-0.11) but Holm-significant and consistent across the two corpora.": 1,
+  "The study evaluated treatments on 200 Wikipedia Featured Articles (951 queries) and 1,585 QASPER papers (4,303 questions) using coverage-aware nDCG with document-clustered bootstrap and Holm correction.": 1,
+  "The study reports that document organization (structure-aligned chunking) helps retrieval.": 1
+ },
+ "version": "insight-verify-v4"
+}

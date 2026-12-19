@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "fa0bf9bc0a1b4c98",
+ "resolved_url": "https://www.thomsonreuters.com/en-us/blog/the-tools-that-keep-reuters-journalists-and-its-customers-ahead-of-the-story/",
+ "url": "https://www.thomsonreuters.com/en-us/blog/the-tools-that-keep-reuters-journalists-and-its-customers-ahead-of-the-story/",
+ "verdicts": {
+  "Reuters AI summaries now cover 94% of major news stories, up from 33% before the tool.": 1,
+  "Reuters bullet summaries covered 94% of major stories, up from 33% before the summarization tool.": 1,
+  "Reuters bullet-point summary coverage rose from 33% to 94% of major news stories with AI summarization and journalist review.": 1,
+  "Reuters' CTO reported earnings coverage expanded to more than 3,600 additional companies a year after launching Super Summaries.": 1,
+  "Reuters' Super Summaries, launched July 2025, extended earnings coverage to more than 3,600 additional companies.": 1,
+  "Reuters' Super Summaries, launched in July 2025, has added more than 3,600 companies to its earnings coverage.": 1
+ },
+ "version": "insight-verify-v4"
+}

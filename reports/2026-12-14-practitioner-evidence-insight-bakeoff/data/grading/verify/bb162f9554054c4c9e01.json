@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "d1ff3f0226e46d43",
+ "resolved_url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+ "url": "https://digitalsanctum.com.au/blog/how-we-use-ai-assistants-in-our-editorial-process/",
+ "verdicts": {
+  "Digital Sanctum assigns editorial review and senior approval to a Managing Editor assistant, Thalia, who records a decision on the same candidate that was reviewed.": 1,
+  "Digital Sanctum assigns independent claims and brand-risk review of AI-assisted drafts to a named AI assistant, Dike, rather than to the drafting assistant.": 1,
+  "Digital Sanctum assigns independent claims and brand-risk review of its AI-assisted article drafts to a named assistant, Dike, separate from the drafting assistant, Calliope.": 1,
+  "Digital Sanctum assigns senior editorial approval as Managing Editor to a separate assistant, Thalia, whose recorded decision on the same candidate evidences completion.": 1,
+  "Digital Sanctum defines reviewer independence as separation from authoring the candidate, not as independent human judgement, accredited review or a guarantee of accuracy.": 1,
+  "Digital Sanctum defines reviewer independence as separation from authoring the candidate, not independent human judgement, accredited review or a guarantee of accuracy.": 1,
+  "Digital Sanctum requires review to be tied to an exact draft version, so an earlier verdict does not cover materially changed text.": 1,
+  "Digital Sanctum requires that a review verdict apply to an exact draft version; a later material change to a claim is not covered by an earlier reviewer's acceptance.": 1,
+  "Digital Sanctum separates the brief, research, draft, claims review, editorial decision and publishing action into distinct stages, each needing evidence appropriate to the claim.": 1,
+  "Digital Sanctum separates the writer's role (explaining) from the claims reviewer's role (challenging whether the explanation is supportable), with the editor handling clarity, fairness, audience fit, disclosure and the publication decision.": 1,
+  "Digital Sanctum treats Thalia's recorded senior approval of the exact reviewed draft as the publication decision.": 1,
+  "In this arrangement Thalia's recorded senior approval of the exact reviewed draft is the publication decision, with no additional human release step, though Digital Sanctum notes its general standard contains human-acceptance and release requirements.": 1
+ },
+ "version": "insight-verify-v4"
+}

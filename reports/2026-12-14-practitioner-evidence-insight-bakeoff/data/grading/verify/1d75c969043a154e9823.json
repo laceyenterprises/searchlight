@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "c12a4bd8470688ed",
+ "resolved_url": "https://theajp.org/how-ai-assisted-translation-helps-newsrooms-reach-new-audiences/",
+ "url": "https://theajp.org/how-ai-assisted-translation-helps-newsrooms-reach-new-audiences/",
+ "verdicts": {
+  "After scaling to eight translated articles per month, Enlace Latino NC's editor estimated ongoing savings of about $2,500 per month.": 1,
+  "Enlace Latino NC estimated its AI-assisted translation workflow saved $6,500 and 150 hours across its first five English-newsletter editions.": 1,
+  "Enlace Latino NC's AI-assisted English newsletter had more than 1,460 subscribers and a higher open rate than its Spanish newsletter.": 1
+ },
+ "version": "insight-verify-v4"
+}

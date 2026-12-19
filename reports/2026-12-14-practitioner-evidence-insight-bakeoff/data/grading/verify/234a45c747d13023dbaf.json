@@ -1,0 +1,17 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "048664f800087caf",
+ "resolved_url": "https://dl.acm.org/doi/10.1145/3772318.3791527",
+ "url": "https://dl.acm.org/doi/10.1145/3772318.3791527",
+ "verdicts": {
+  "A 2026 ACM study used a 2×2 between-subjects experiment (about 180 U.S. participants) plus a baseline control group of 45, manipulating sentiment (neutral vs. extreme) and framing (balanced vs. one-sided) in LLM-transformed news articles, along with disclosure of LLM involvement.": null,
+  "Disclosure of LLM involvement had little effect on perceived credibility or argument balance, which the authors interpret as audiences relying on traditional markers of journalistic quality such as clarity, evidentiary support, and rhetorical fairness.": null,
+  "In a 2×2 between-subjects experiment of about 180 U.S. participants plus a 45-person baseline control, researchers tested how sentiment, framing, and disclosure of LLM involvement in LLM-transformed news affect readers' emotions, perceptions, and credibility judgments.": null,
+  "Participants' evaluations of credibility, bias, and argument balance were highly stable and did not meaningfully change after LLM disclosure.": null,
+  "The study found that disclosing LLM involvement modestly improved perceived trustworthiness of the news article without undermining fairness or credibility.": null,
+  "The study found that disclosing LLM involvement modestly improved the trustworthiness of the news article without undermining fairness or credibility.": null,
+  "The study measured the effects of sentiment, framing, and LLM disclosure on readers' emotions, perceptions, and credibility judgments.": null,
+  "The study reports that LLM disclosure had little effect on perceived credibility or argument balance, suggesting audiences rely on traditional markers of journalistic quality such as clarity, evidentiary support, and rhetorical fairness.": null
+ },
+ "version": "insight-verify-v4"
+}

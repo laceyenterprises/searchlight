@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "dec9b0dc120c9c4c",
+ "resolved_url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios/",
+ "url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios",
+ "verdicts": {
+  "Maxim recommends maintaining separate datasets for different evaluation purposes and creating domain-specific test suites for specialized applications.": 1,
+  "Maxim's simulation platform lets teams simulate multi-turn interactions, evaluate agent trajectories, and re-run simulations from any step to reproduce issues and find root causes.": 1,
+  "Organizations should treat simulations like unit and integration tests, running a sanity set with strict gates on every prompt or model change and the full suite nightly with expanded personas and randomized tool failures.": 1,
+  "Teams curate agent evaluation datasets using human-in-the-loop workflows.": 1,
+  "Teams curating agent evaluation datasets import production traces to capture actual usage patterns.": 1,
+  "Teams supplement production-derived data with synthetic data for edge cases and rare scenarios.": 1
+ },
+ "version": "insight-verify-v4"
+}

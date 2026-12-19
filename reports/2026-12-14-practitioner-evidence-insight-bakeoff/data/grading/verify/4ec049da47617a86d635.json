@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "0f0b65ac8c0361bc",
+ "resolved_url": "https://theconversation.com/the-ai-policy-of-the-conversation-u-s-299032",
+ "url": "https://theconversation.com/the-ai-policy-of-the-conversation-u-s-299032",
+ "verdicts": {
+  "At The Conversation U.S., AI-assisted headline ideas must be reviewed and edited by the editor before publication.": 1,
+  "At The Conversation U.S., all AI-assisted work is subject to editorial approval.": 1,
+  "The Conversation U.S. asks authors to disclose any use of AI tools for research or other support tasks, such as finding links to primary material or brainstorming.": 1,
+  "The Conversation U.S. asks authors to rigorously fact-check the results of AI tools.": 1,
+  "The Conversation U.S. permits editors to use LLMs as support tools for background research, finding experts, data analysis and headline brainstorming, always with human judgment and oversight.": 1,
+  "The Conversation U.S. prohibits authors and editors from using AI to write or edit drafts.": 1
+ },
+ "version": "insight-verify-v4"
+}

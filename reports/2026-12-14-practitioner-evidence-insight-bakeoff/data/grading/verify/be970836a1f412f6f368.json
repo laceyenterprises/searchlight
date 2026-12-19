@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "aad5167f96624137",
+ "resolved_url": "https://case-studies.ai/case-studies/process-automation/PA-226-press-release-news-alerts-reuters/",
+ "url": "https://case-studies.ai/case-studies/process-automation/PA-226-press-release-news-alerts-reuters/",
+ "verdicts": {
+  "About 250–300 Reuters journalists publish around 100,000 business news alerts a month.": 1,
+  "Reuters alert generation time dropped from one minute with GPT-3.5 Turbo to 10 seconds with GPT-4o mini.": 1,
+  "Reuters' Fact Genie could suggest alerts in under five seconds, with the first alert often going out within six seconds against a 30-second target.": 1,
+  "Reuters' Fact Genie reportedly produces a first published alert often within six seconds against a 30-second goal.": 1
+ },
+ "version": "insight-verify-v4"
+}

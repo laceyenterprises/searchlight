@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "7918979153865847",
+ "resolved_url": "https://docs.meetcuria.com/references/memory-schemas",
+ "url": "https://docs.meetcuria.com/references/memory-schemas",
+ "verdicts": {
+  "Curia attaches a temporal metadata block to every node and edge in its knowledge graph, including a numeric confidence field on a 0–1 scale that decays over time.": 1,
+  "Curia defines three decay classes: permanent, slow_decay (~180-day half-life) and fast_decay (~21-day half-life).": 1,
+  "Curia records a source provenance string on each node and edge, identifying the agent, task, and channel that produced it.": 1,
+  "Curia tags each entry with a decayClass that sets how fast its confidence decays.": 1,
+  "Curia's fast_decay class, with a ~21-day half-life, is used for short-lived facts such as coffee preference or current project focus.": 1,
+  "Curia's permanent decay class never lowers confidence and is used for facts such as legal name and date of birth.": 1
+ },
+ "version": "insight-verify-v4"
+}

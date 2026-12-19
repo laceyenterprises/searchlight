@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "01a8d8412e0555ea",
+ "resolved_url": "https://tech.findy.co.jp/entry/2025/03/03/100000",
+ "url": "https://tech.findy.co.jp/entry/2025/03/03/100000",
+ "verdicts": {
+  "After Findy began its tech blog, candidates in casual interviews and screenings often said they had read the blog, and some hires said it made them feel Findy's engineering organization matched them.": 1,
+  "Findy's \"daily life\" series articles on tools and workdesks, not directly tied to work, unexpectedly got many views, and some PV counts greatly exceeded initial expectations.": 1,
+  "Findy's CTO felt the blog output exceeded expectations in its first year.": 1,
+  "Findy's Tech Blog drew 282,223 cumulative visitors in its first year, averaging about 3,500 accesses per article.": 1,
+  "Findy's Tech Blog received 4,622 Hatena Bookmarks in total in its first year, averaging 57 per article.": 1,
+  "Findy's Tech Blog, started in February 2024, released more than 80 articles in its first year, a pace of over 1.5 articles per week on average.": 1
+ },
+ "version": "insight-verify-v4"
+}

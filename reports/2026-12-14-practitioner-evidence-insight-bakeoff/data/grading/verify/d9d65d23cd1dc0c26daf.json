@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "5ac7a2ae528817b7",
+ "resolved_url": "https://grokipedia.com/page/Developer_relations",
+ "url": "https://grokipedia.com/page/Developer_relations",
+ "verdicts": {
+  "Developer relations teams track API usage growth and SDK integrations as adoption-rate metrics showing how developers incorporate tools into their workflows.": 1,
+  "Developer relations teams use GitHub stars and forks on open-source repositories as a proxy for project popularity and community involvement, though they must be contextualized beyond vanity metrics.": 1,
+  "Developer relations teams use content engagement metrics such as views and shares to gauge how well educational materials like tutorials and webinars resonate.": 1,
+  "Developer relations teams use conversion rates to track progression from engagement to adoption.": 1,
+  "Developer relations teams use event attendance as an indicator of reach.": 1,
+  "Google Analytics is commonly used by developer relations teams to evaluate event attendance and content interactions, capturing session duration and bounce rates.": 1
+ },
+ "version": "insight-verify-v4"
+}

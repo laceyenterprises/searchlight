@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "ca2d862a3c6e213e",
+ "resolved_url": "https://www.vectra.ai/topics/ai-agent-inventory",
+ "url": "https://www.vectra.ai/topics/ai-agent-inventory",
+ "verdicts": {
+  "The Vectra AI agent inventory guidance distinguishes approved agents from unresolved discoveries, requiring a clear distinction between those states in the inventory.": 1,
+  "The Vectra AI agent inventory guidance includes a 'Governance' record area with approval state, risk rationale, exceptions, and review deadline.": 1,
+  "The Vectra AI agent inventory guidance says the 'Evidence and freshness' fields support judging whether an inventory record is trustworthy and current.": 1,
+  "The Vectra AI agent inventory template includes an 'Evidence and freshness' record area capturing source, observation time, last successful collection, last activity, confidence, and gaps, which is a field-based way to show the source and confidence of inventory records.": 1,
+  "The Vectra AI agent inventory template includes an 'Evidence and freshness' record area capturing source, observation time, last successful collection, last activity, confidence, and gaps, which lets teams judge whether a record is trustworthy and current.": 1,
+  "Vectra's AI agent inventory guidance lists source, observation time, last successful collection, last activity, confidence and gaps as the evidence and freshness fields to capture for each record.": 1,
+  "Vectra's AI agent inventory guidance says the evidence and freshness fields (including source and confidence) are used to judge whether a record is trustworthy and current.": 1
+ },
+ "version": "insight-verify-v4"
+}

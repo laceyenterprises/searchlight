@@ -1,0 +1,414 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 45.0,
+  "usd": 0.03735
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.6,
+ "duplicates_merged": 5,
+ "ended_at": "2026-12-14T11:33:44.576289Z",
+ "error_class": null,
+ "gap_call": {
+  "cost": {
+   "basis": "subscription",
+   "usd": 0.0
+  },
+  "model": "claude-sonnet-5-5",
+  "model_calls": 1,
+  "queries": [
+   "LinkedIn organic engagement rate benchmark by follower size tier Socialinsider Rival IQ Sprout Social small vs large company pages",
+   "Socialinsider LinkedIn benchmarks 2026 methodology sample size posts accounts time period engagement rate by impressions or followers by post format"
+  ],
+  "status": "ok",
+  "usage": {
+   "cache_write": 5256,
+   "cache_write_1h": 0,
+   "cache_write_5m": 5256,
+   "cached_input": 649,
+   "input": 5258,
+   "output": 109,
+   "reasoning": 0,
+   "total_billable": 6016
+  }
+ },
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 29608,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-21",
+   "sha256": null,
+   "sha256_kept": "a83e30f65f28e815fff9228dd3dfac56735574f715b3fb2e4f5d22afd42abac4",
+   "title": "Social Media Engagement Rate Benchmarks by Industry",
+   "url": "https://www.bigeyeagency.com/insights/social-media-engagement-rate-benchmarks-by-industry"
+  },
+  {
+   "chars_delivered": 33296,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-13",
+   "sha256": null,
+   "sha256_kept": "43da02d7353489d786482d1db643f256b9884392fe4e0e9ac4645128b02ae217",
+   "title": "Average engagement rate benchmarks: 13 industries (2026)",
+   "url": "https://blog.hootsuite.com/average-engagement-rate/"
+  },
+  {
+   "chars_delivered": 19877,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "830e7a37d68a1f4a5c0e99cc9295db09f4c0e5472b33ac673dd04f2aa5c6b51a",
+   "title": "Social media engagement rates guide: Benchmarks for 2025",
+   "url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate"
+  },
+  {
+   "chars_delivered": 26751,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-07-08",
+   "sha256": null,
+   "sha256_kept": "bc8c13f9b7d1f81c2ec7de17eedd986eb38cf5e7e53b411ef0282752d6461eb5",
+   "title": "Social Media Benchmarks 2026: Engagement Rates by Platform",
+   "url": "https://www.clickminded.com/social-media-benchmarks/"
+  },
+  {
+   "chars_delivered": 35922,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-20",
+   "sha256": null,
+   "sha256_kept": "030c522a1853cb38af2a3979a28ddd95eb8f75f8f13e1e6479c77aff449ba013",
+   "title": "2026 Instagram Organic Engagement Benchmarks",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram"
+  },
+  {
+   "chars_delivered": 34443,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-13",
+   "sha256": null,
+   "sha256_kept": "34331ddc4ec63c25667f3d141f31e59493ca9f81dd34ccd703076ce92d3190e5",
+   "title": "Social Media Benchmarks 2026: Engagement Rates by Industry",
+   "url": "https://apaya.com/blog/social-media-benchmarks"
+  },
+  {
+   "chars_delivered": 117332,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "214443a56274329b288e89836e209a6145b055b90d18e25a7e9cc3b7025164f4",
+   "title": "Evaluating the Impact of Instagram Engagement Metrics on Corporate ...",
+   "url": "https://www.mdpi.com/2078-2489/16/4/287"
+  },
+  {
+   "chars_delivered": 38795,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-06",
+   "sha256": null,
+   "sha256_kept": "10c07206bc5d7c2054d90e96016d51e0634053ceffa436ae60d251f8c0b5a0b4",
+   "title": "Instagram Engagement Rate Benchmarks: 15-Niche Table (2026)",
+   "url": "https://creatorflow.so/blog/instagram-engagement-rate-benchmarks/"
+  },
+  {
+   "chars_delivered": 9570,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "585d28e05c7656221d84b529d238c3080c8546b6871d68fef4f031499fbf1ffb",
+   "title": "2025 Nonprofit Website Benchmarks: Traffic & Engagement Trends",
+   "url": "https://wiredimpact.com/nonprofit-website-benchmarks/"
+  },
+  {
+   "chars_delivered": 47172,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "277cae0d0e48e41be7fa9762aba7544ec3d24e4677319a70c0cb8e65d1df01f2",
+   "title": "Social media - statistics & facts",
+   "url": "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E960KCtRAIYk8AFGo67eUDT4mrj3uWMGVoGoEAU2aBll-bJv5ujV9"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 22322.0,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "15f8aa1cf894c300cdd1d16e7b903d204aa07d66565600cbd8904c5604a26a5b",
+ "question_id": "Q14",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What engagement rates do published benchmarks for organic posts on professional social networks report by account size?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "891225f4ff5942fb8bf8464a51cf8d8b",
+ "response": {
+  "chars": 1133303,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 12.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 12
+       }
+      }
+     ],
+     "usd": 0.00996
+    },
+    "error_class": null,
+    "query": "What engagement rates do published benchmarks for organic posts on professional social networks report by account size?",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "What engagement rates do published benchmarks for organic posts on professional social networks report by account size?",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://www.bigeyeagency.com/insights/social-media-engagement-rate-benchmarks-by-industry",
+     "https://blog.hootsuite.com/average-engagement-rate/",
+     "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+     "https://www.clickminded.com/social-media-benchmarks/",
+     "https://www.socialinsider.io/social-media-benchmarks/instagram",
+     "https://apaya.com/blog/social-media-benchmarks",
+     "https://www.mdpi.com/2078-2489/16/4/287",
+     "https://creatorflow.so/blog/instagram-engagement-rate-benchmarks/",
+     "https://wiredimpact.com/nonprofit-website-benchmarks/",
+     "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E960KCtRAIYk8AFGo67eUDT4mrj3uWMGVoGoEAU2aBll-bJv5ujV9"
+    ],
+    "status": "ok"
+   }
+  ],
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 21.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 21
+       }
+      }
+     ],
+     "usd": 0.01743
+    },
+    "error_class": null,
+    "query": "LinkedIn organic engagement rate benchmark by follower size tier Socialinsider Rival IQ Sprout Social small vs large company pages",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "LinkedIn organic engagement rate benchmark by follower size tier Socialinsider Rival IQ Sprout Social small vs large company pages",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+     "https://www.socialinsider.io/social-media-benchmarks",
+     "https://www.clickminded.com/social-media-benchmarks/",
+     "https://blog.hootsuite.com/average-engagement-rate/",
+     "https://www.socialinsider.io/social-media-benchmarks/instagram",
+     "https://apaya.com/blog/social-media-benchmarks-linkedin",
+     "https://get.rivaliq.com/hubfs/eBooks/2025-Social-Media-Industry-Benchmark-Report.pdf",
+     "https://sproutsocial.com/insights/social-media-benchmarks-by-industry/",
+     "https://www.socialinsider.io/compare/socialinsider-vs-sprout-social",
+     "https://influenceflow.io/resources/engagement-rate-metrics-and-benchmarking-the-complete-2026-guide/"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 12.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 12
+       }
+      }
+     ],
+     "usd": 0.00996
+    },
+    "error_class": null,
+    "query": "Socialinsider LinkedIn benchmarks 2026 methodology sample size posts accounts time period engagement rate by impressions or followers by post format",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "Socialinsider LinkedIn benchmarks 2026 methodology sample size posts accounts time period engagement rate by impressions or followers by post format",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+     "https://www.socialinsider.io/social-media-benchmarks",
+     "https://www.socialinsider.io/social-media-benchmarks/instagram",
+     "https://www.clickminded.com/social-media-benchmarks/",
+     "https://apaya.com/blog/social-media-benchmarks-linkedin",
+     "https://www.dreamaspect.co/insights/social-media-engagement-rate-benchmarks-2026",
+     "https://www.linkedin.com/posts/melissarosenthal5_linkedin-wants-you-to-make-more-video-the-activity-7457538368671862784-HTfy",
+     "https://www.socialinsider.io/blog/how-to-calculate-engagement-rate/",
+     "https://www.productgrowth.blog/p/linkedin-marketing-statistics",
+     "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:33:22.254129Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

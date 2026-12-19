@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b84d244e1e143f64",
+ "resolved_url": "https://www.mdpi.com/2078-2489/16/4/287",
+ "url": "https://www.mdpi.com/2078-2489/16/4/287",
+ "verdicts": {
+  "The MDPI study defines interaction rate as the proportion of followers who engaged with posts (likes, comments, shares), as provided by Swonkie.": 1,
+  "The studied Instagram account's interaction rate fell to 2.8% in May 2024 at 1450 followers, much lower than in 2023 at roughly 900-1200 followers.": 0,
+  "The studied Instagram account's interaction rate was 0.2% in August 2024 at 1606 followers, showing lower rates at larger follower counts in this single-account dataset.": 0,
+  "The studied Instagram account's interaction rate was 16.6% in April 2023 when it had 1010 followers, the highest in the listed 2023 months.": 0,
+  "The studied Instagram business account's monthly page interaction rate was 11.6% in January 2023 with 879 followers.": 0,
+  "The study defines virality rate as shares of the content relative to total views.": 1
+ },
+ "version": "insight-verify-v4"
+}

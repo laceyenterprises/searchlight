@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "4c8bbb5f56c23a0f",
+ "resolved_url": "https://aclanthology.org/2026.acl-long.663.pdf",
+ "url": "https://aclanthology.org/2026.acl-long.663.pdf",
+ "verdicts": {
+  "In a manual review of 100 AI-GENERATED and 100 HUMAN-WRITTEN articles, 41% of the articles Pangram labeled AI-generated contained at least one hallucinated claim, versus 5% of those labeled human-written.": 1,
+  "In a sample of 200 AI-flagged articles, 96.5% of authors and 94.0% of publishers did not disclose AI use.": 1,
+  "Roughly 9.1% of the 186K recent_news articles were labeled AI-GENERATED (5.2%) or MIXED (3.9%).": 1,
+  "The ACL paper reports that articles flagged as AI-generated were 8.2 times more likely to contain hallucinated claims than human-labeled news.": 1,
+  "The authors state they did not conduct a large-scale factuality evaluation of AI-generated articles beyond quotation authenticity.": 1,
+  "The hallucination review covered 200 articles in total: 100 predicted AI-GENERATED and 100 predicted HUMAN-WRITTEN.": 1,
+  "The paper measures hallucinations (factual inaccuracies) found by the authors' manual review, not corrections issued by publishers, so it does not report a share of AI-assisted articles that required published factual corrections.": 0,
+  "The typical factual errors found in AI-flagged articles were fabricated quotes, incorrect statistics, and misdated events.": 1
+ },
+ "version": "insight-verify-v4"
+}

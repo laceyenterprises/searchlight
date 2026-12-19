@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "584cb2dae377707f",
+ "resolved_url": "https://amplitude.com/blog/agent-analytics-beta",
+ "url": "https://amplitude.com/blog/agent-analytics-beta",
+ "verdicts": {
+  "Agent conversion to a qualifying valuable action was 29.98% for the Sonnet control group and 30.42% for the Gemini treatment group, essentially flat.": 1,
+  "Amplitude defined conversion as the share of users who messaged Global Agent and then completed a qualifying valuable action on the same day, covering implicit actions (viewed, saved, copied the response) and explicit actions (clicked a link or CTA in the chat).": 1,
+  "Amplitude's Global Agent team ran a controlled experiment on real production traffic comparing a control group on Claude Sonnet 4.6 against a treatment group on Gemini 3 Flash to measure the impact of swapping models.": 1,
+  "Average response latency was 63.8s for the Sonnet 4.6 control group versus 119.7s for the Gemini 3 Flash treatment group, an 87.7% increase.": 1,
+  "In the Amplitude experiment, session cost per active user was $4.88 for the Sonnet 4.6 control group versus $2.33 for the Gemini 3 Flash treatment group, a 52.3% reduction.": 1,
+  "Users in the Gemini 3 Flash treatment group sent 10% fewer messages per user (5.36 vs 5.95) than those in the Sonnet 4.6 control group, which led Amplitude to hold off on the model swap.": 1
+ },
+ "version": "insight-verify-v4"
+}

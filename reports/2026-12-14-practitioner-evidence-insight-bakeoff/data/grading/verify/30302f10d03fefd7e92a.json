@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "461bf604e5701aad",
+ "resolved_url": "https://dev.to/arthur_liao_8a/your-ai-agents-memory-is-lying-to-you-why-confidence-logging-changes-everything-4i17",
+ "url": "https://dev.to/arthur_liao_8a/your-ai-agents-memory-is-lying-to-you-why-confidence-logging-changes-everything-4i17",
+ "verdicts": {
+  "Arthur Liao reports High/Medium/Low confidence fields cut repeated decision errors by about 40–60% in two weeks, self-reported with no method.": 1
+ },
+ "version": "insight-verify-v4"
+}

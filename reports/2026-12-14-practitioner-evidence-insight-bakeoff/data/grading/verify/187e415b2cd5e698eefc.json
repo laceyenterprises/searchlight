@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "2a3c815af1818009",
+ "resolved_url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+ "url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+ "verdicts": {
+  "A commenter argued the negative correlation reflects lower-quality posts from very frequent posters rather than cadence itself.": 0,
+  "A commenter on the Rocksalt author's LinkedIn post noted the line of best fit has a low r^2.": 0,
+  "A commenter reported that data from various sources shows a correlation between posting more (even twice per day) and lower reach per post on LinkedIn.": 0,
+  "In the Rocksalt dataset, higher posting volume did not translate into better results on LinkedIn.": 1,
+  "Rocksalt analyzed 6,700 posts from 31 LinkedIn influencers, controlling for topic and author, to study the relationship between posting frequency and engagement.": 1,
+  "Rocksalt analyzed about 6,700 posts from 31 B2B marketing influencers and reported average engagement per post may decline as frequency rises, suggesting 1–2 posts/week.": 1,
+  "Rocksalt identified 1-2 posts per week as the sweet spot for LinkedIn posting frequency.": 1,
+  "Rocksalt's data suggests average engagement per post on LinkedIn may decline as posting frequency increases.": 1,
+  "The Rocksalt line of best fit has a low r^2, so the conclusion is that increased posting frequency does not appear to correlate with higher engagement, rather than that it strongly reduces it.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "300496374d93815d",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "2024년 상반기까지는 월평균 1천-2천 PV(페이지뷰) 수준의 방문자 통계를 보여주고 있습니다.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "SK Planet's Tech Topic blog had about 1,000-2,000 monthly page views (PV) through the first half of 2024.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tripled the traffic to enechain's Tech Blog in half a year",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "enechain's Tech Blog traffic tripled over six months after the Technology Division systematized its publishing process.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This experiment resulted in 24 posts in one month. More than the previous 9 months combined.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Alex Hsu, an individual blogger and indie developer (not an engineering blog team), published 24 posts in one month of writing every weekday, more than in the previous 9 months combined.",
+   "url": "https://alexhsu.com/en/daily2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "30 days later: consistent schedule → +43% weekly views, 0 manual effort.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A single developer blogger (Jackson Studio) reported that moving to a consistent publishing schedule produced +43% weekly views with no manual effort over 30 days.",
+   "url": "https://dev.to/leejackson/i-built-a-content-calendar-that-runs-itself-heres-what-30-days-of-data-taught-me-2oac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The results were overwhelmingly in favor of not caring when the newsletter arrives as long as the quality is high.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Ryan Peterman's newsletter (The Peterman Post) polled readers about weekly cadence, and results overwhelmingly favored not caring when the newsletter arrives as long as quality is high.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there's been a power law in the readership of posts. Of the 47 posts I've published so far, only three have gotten more than 100 views.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Subtle Software's author reported that readership across their posts followed a power law: only three of 47 published posts received more than 100 views.",
+   "url": "https://www.subtle.so/subtle-v0.2.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Writing a post a week takes a decent amount of energy, and writing two posts amongst everything else I was doing for the business was a bit too much.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Tom Elliott's Friday Deploy newsletter moved from weekly to bi-weekly posting because writing a post every week, alongside Ocuroot business work, took too much energy.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I plan to reduce the publishing frequency of the main newsletter to double down on building, both publicly and privately.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The author of the Machine Learning with a Honk newsletter plans to reduce the main newsletter's publishing frequency, while still promising at least two in-depth posts per month, splitting paper breakdowns between social media and Substack.",
+   "url": "https://mlhonk.substack.com/p/49-machine-learning-with-a-honk-turns",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I published two posts in 2023, none in 2024, and returned with seven posts in 2025.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Sahan Serasinghe's blog published two posts in 2023, none in 2024, and seven in 2025, showing a publishing pause of roughly a year before resuming.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We’ve already doubled JoeWrote readership through the first five months of 2025, so there seems to be a strong appetite for what we’re building.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Joe Wrote (JoeWrote newsletter) reported that readership had doubled through the first five months of 2025.",
+   "url": "https://www.joewrote.com/p/updated-schedule",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "'24년 하반기에는 월평균 5천-6천 PV 수준으로 상승하는 그래프를 보여 주었습니다",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "After shifting toward topics developers prefer (code-level problem solving, tech culture) and raising posting frequency from every other month to 2-3 posts per month, Tech Topic's monthly page views rose to about 5,000-6,000 in the second half of 2024.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we set a goal of publishing four articles a month and systematized the process leading up to publication.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "enechain set a goal of publishing four articles per month and systematized the process leading up to publication, which it credits for the Tech Blog's growth.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "visitor count increased 150%, visits increased 200%, page views increased 500%, and time on page increased 50%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Alex Hsu reported that during the month of daily posting, visitor count rose 150% compared with the month before the experiment.",
+   "url": "https://alexhsu.com/en/daily2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The average across all four weeks was only 105 daily views. Consistency beat volume every time, and I had neither.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Before adopting the calendar, the blogger's irregular publishing (1 to 6 posts per week) averaged only 105 daily views across four weeks, and the week with one post had the lowest views (61 avg daily).",
+   "url": "https://dev.to/leejackson/i-built-a-content-calendar-that-runs-itself-heres-what-30-days-of-data-taught-me-2oac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Moving forward, I’ll stop posting weekly on Fridays and instead invest in less frequent, more interesting posts.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Based on the poll, Peterman decided to stop posting weekly on Fridays and instead publish less frequent, more interesting posts.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "OpenAI, Windsurf, and the future of work (2.7k pageviews)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Subtle Software's most-read post, 'OpenAI, Windsurf, and the future of work', received about 2.7k pageviews.",
+   "url": "https://www.subtle.so/subtle-v0.2.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That’s not to say I wasn’t posting, every other week I post to the Ocuroot blog.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "After the Friday Deploy newsletter went bi-weekly, the author alternated weeks by posting to the Ocuroot blog, so total posting continued; the author gave no readership figures from before or after the cadence change.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In twelve months, 1200 people decided it was not annoying to receive an email every week, while many more read sporadically",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Machine Learning with a Honk reported about 1200 people receiving its weekly email after twelve months, with many more reading sporadically and top articles reaching several times that number of views.",
+   "url": "https://mlhonk.substack.com/p/49-machine-learning-with-a-honk-turns",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While I was not publishing, the existing articles continued answering questions, appearing in search results, and bringing new readers to the site.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "During the publishing pause, the blog's existing articles continued to appear in search results and bring in new readers.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You’ll still get two JoeWrote essays every week, but now they’ll come on varying days when I can fit writing into my increasingly busy schedule.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Joe Wrote changed the JoeWrote publishing schedule from fixed Tuesday and Thursday articles to two essays per week on varying days, keeping the same volume.",
+   "url": "https://www.joewrote.com/p/updated-schedule",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "포스팅 주기는 상반기 격월 1회 → 하반기 월 2-3회 수준으로 진행하였습니다.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Tech Topic's posting cadence went from every other month in H1 2024 to 2-3 posts per month in H2 2024.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Both PV and UU for enechain's Tech Blog have grown significantly over the past year.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Both page views (PV) and unique users (UU) of enechain's Tech Blog grew significantly over the past year.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "visitor count increased 150%, visits increased 200%, page views increased 500%, and time on page increased 50%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Alex Hsu reported that visits rose 200%, page views rose 500%, and time on page rose 50% compared with the month before daily posting.",
+   "url": "https://alexhsu.com/en/daily2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tuesday and Thursday mornings consistently pulled 30-40% more views than other days.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The blogger found Tuesday and Thursday morning posts pulled 30-40% more views than other days.",
+   "url": "https://dev.to/leejackson/i-built-a-content-calendar-that-runs-itself-heres-what-30-days-of-data-taught-me-2oac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Committing to writing weekly was a hell of an accountability mechanism.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Peterman's weekly publishing commitment worked as an accountability mechanism that kept him writing, including late nights, over two years to reach 100,000 subscribers.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The perverse incentive behind Lovable's growth (679 pageviews)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Subtle Software's second most-read post, 'The perverse incentive behind Lovable's growth', received 679 pageviews.",
+   "url": "https://www.subtle.so/subtle-v0.2.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A typical post with minimal promotion (repost on BlueSky and LinkedIn plus SubStack emails) will get about 100 views over the first few days.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A typical Friday Deploy post with minimal promotion gets about 100 views in its first few days.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is also encouraging to see that recent posts consistently attract a larger audience.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Machine Learning with a Honk author reported that recent posts consistently attract a larger audience.",
+   "url": "https://mlhonk.substack.com/p/49-machine-learning-with-a-honk-turns",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The blog kept growing even when publishing had to wait.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The author says the blog kept growing even when publishing paused, and the lifetime total did not come from a forced publishing schedule.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a developing story would break late in the week after I’d written the Thursday article. I couldn’t discuss it until the following Tuesday",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Joe Wrote said the fixed Tuesday-Thursday cadence sometimes prevented timely commentary on late-breaking stories, which motivated the change.",
+   "url": "https://www.joewrote.com/p/updated-schedule",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2025년에는 월 1회 수준으로 운영하였으며 월평균 3천-5천 PV 수준으로 조금 떨어졌는데요.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In 2025, with posting at about once a month, Tech Topic's page views dropped to about 3,000-5,000 per month.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Entering 2024, we have been posting four articles every month, and we also held the enechain Advent Calendar in December.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "enechain has posted four Tech Blog articles every month since entering 2024 and also held an Advent Calendar in December.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I received several reader emails. Having readers proactively reach out feels really good.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Alex Hsu received several reader emails during the daily posting month, which they found rewarding.",
+   "url": "https://alexhsu.com/en/daily2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evening posts across the board underperformed morning posts by about 30%.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Evening posts underperformed morning posts by about 30% on the blogger's Dev.to account.",
+   "url": "https://dev.to/leejackson/i-built-a-content-calendar-that-runs-itself-heres-what-30-days-of-data-taught-me-2oac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even though quality was my number one priority, I believed focusing on quantity was how I’d get there.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Peterman initially theorized that focusing on quantity (weekly publishing) would improve quality, and reported that the quality improved between an old and new post.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A subtle approach to newsletter sponsorships (160 pageviews)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Subtle Software's third top post, 'A subtle approach to newsletter sponsorships', received 160 pageviews.",
+   "url": "https://www.subtle.so/subtle-v0.2.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This post gathered more than double the views of any single posts, and even a few likes for good measure.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Friday Deploy's most popular post, about the GoTH stack, got more than double the views of any other single post, which the author attributes partly to posting it on /r/golang.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "gaining over 10k followers and generating 2.5M organic impressions.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Machine Learning with a Honk author gained over 10k social media followers and 2.5M organic impressions via LinkedIn and X, with growth explosive since around August.",
+   "url": "https://mlhonk.substack.com/p/49-machine-learning-with-a-honk-turns",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The break had not erased the audience.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After resuming in 2025, the author found the break had not erased the audience.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "7월 한 달간 8천+ PV로 증가하였으며",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In a July 2025 experiment that raised posting from 1 to 3 posts and included blog performance improvements, Tech Topic's page views increased to over 8,000 for the month.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some people even said they thought it was a \"good development organization\" after reading the Tech Blog",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Some job candidates in enechain's development recruitment interviews said they considered it a good development organization after reading the Tech Blog, so the blog indirectly contributes to recruitment.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "8 posts a month means nearly 100 per year.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Alex Hsu decided to reduce cadence from near-daily posting (about 6 per week) to twice weekly, around 8 posts a month, or nearly 100 per year.",
+   "url": "https://alexhsu.com/en/daily2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Series posts:        avg 216 views, 9.7 reactions",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Series posts averaged 216 views and 9.7 reactions versus 94 views and 4.2 reactions for standalone posts (+130% views).",
+   "url": "https://dev.to/leejackson/i-built-a-content-calendar-that-runs-itself-heres-what-30-days-of-data-taught-me-2oac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I put the same amount of effort into polishing each post, yet some posts did much better than others.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Peterman found that topic choice mattered more than polish: posts with equal effort performed very differently, e.g., a post on LLM-assisted dev tooling did unusually well.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There are diminishing returns to posting more. By posting a couple of times per week, I'll take bigger swings",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Subtle Software author concluded that posting more often yields diminishing returns in readership, and so reduced cadence from daily to 2-3 posts per week.",
+   "url": "https://www.subtle.so/subtle-v0.2.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I’ve slowly amassed 109 subscribers, who’ve trickled in throughout the year.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Friday Deploy had 109 subscribers after about a year, and posts are typically read by about 50% of them.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "several of my top LinkedIn posts reached hundreds of thousands of people.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Machine Learning with a Honk author reported that a single newsletter article reaches a few thousand people by email, whereas several top LinkedIn posts reached hundreds of thousands, prompting them to question the value of polishing full articles.",
+   "url": "https://mlhonk.substack.com/p/49-machine-learning-with-a-honk-turns",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By 1 August 2026, the blog had accumulated 463,362 recorded pageviews.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The blog reached 463,362 recorded pageviews by 1 August 2026, despite an inconsistent publishing schedule.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "첫 2-3주간은 SEO를 타는 글은 조회수의 영향을 받지 않았으나, 4주차 이후부터는 블로그 메인 및 오가닉 조회수의 동반상승 효과를 보고 있습니다.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the July experiment, Tech Topic published no post in week 1 and then one per week from week 2; for the first 2-3 weeks SEO-driven posts showed no view effect, but from week 4 main-page and organic views rose together.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Numbers such as PV and UU were also shared at every general meeting of the Technology Division, \"Tech Kaigi.\"",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "enechain shared PV and UU numbers at every Technology Division general meeting (Tech Kaigi) to build momentum for strengthening the Tech Blog's reach.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My carefully built morning routine was destroyed.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Alex Hsu cited costs of daily posting: disrupted morning routine and neglect of their app, which went untouched for two months.",
+   "url": "https://alexhsu.com/en/daily2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Week 4:  █████████████░░░  87% consistency, 203 avg views",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "As weekly publishing consistency rose from 38% to 87%, the blogger's average views rose from 89 to 203 per week over four weeks.",
+   "url": "https://dev.to/leejackson/i-built-a-content-calendar-that-runs-itself-heres-what-30-days-of-data-taught-me-2oac",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The only collaboration that was worth it was this one with ByteByteGo which drove ~2k subs (0.2% conversion rate)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Collaboration with ByteByteGo drove about 2k subscribers (0.2% conversion rate), while other guest posts for publications had underwhelming results relative to effort.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Since early March I've been posting daily. That was a helpful forcing function",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Subtle Software's author said that daily posting since early March sometimes resulted in rushed posts or simple aggregation.",
+   "url": "https://www.subtle.so/subtle-v0.2.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of my 109 subscribers, 29 of them came from recommendations from other SubStacks.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Of the Friday Deploy's 109 subscribers, 29 came from recommendations by other Substacks.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "all of this demands a significant time investment!",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Machine Learning with a Honk author said the newsletter's weekly cadence demanded significant time (drafting, proofreading, visuals, research, promotion), motivating a shift to splitting paper breakdowns between social media and the newsletter.",
+   "url": "https://mlhonk.substack.com/p/49-machine-learning-with-a-honk-turns",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just five articles account for roughly 46% of all the pageviews the blog has recorded since launch.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Five articles account for roughly 46% of all of the blog's lifetime pageviews, with older evergreen posts driving most traffic.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "글 하나의 반감기는 차이는 있겠지만 5일 전후로 관찰되고 있습니다.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Each individual post's readership effect on Tech Topic was observed to last roughly five days.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Overall, the experiment was a huge success.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Alex Hsu described the daily-posting experiment as a huge success and plans to continue at a slower rhythm, though it was a personal blog rather than an engineering team blog.",
+   "url": "https://alexhsu.com/en/daily2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Consistency scores above 75% correlated with significantly higher average views.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The blogger reported that consistency scores above 75% correlated with significantly higher average views.",
+   "url": "https://dev.to/leejackson/i-built-a-content-calendar-that-runs-itself-heres-what-30-days-of-data-taught-me-2oac",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06"
+}

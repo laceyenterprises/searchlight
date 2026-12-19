@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "5063bb7fbb08dc91",
+ "resolved_url": "https://arxiv.org/pdf/2607.24781",
+ "url": "https://arxiv.org/pdf/2607.24781",
+ "verdicts": {
+  "20% of citations in the paper's system come from ToC-loaded pages, indicating heading-based retrieval adds evidence that chunk retrieval alone misses.": 1,
+  "Answers were scored by an evaluator model (Claude Opus 4.6) on accuracy, completeness and usefulness (1–5 Likert), with composite quality as their unweighted mean, using paired Wilcoxon tests with FDR correction.": 1,
+  "In the Exp 3 results of the 'Three Sides of Retrieval' paper, table-of-contents (heading-based) page retrieval produced its largest quality gain (+1.50) on the 118-page UN Staff Rules, where relevant content spans multiple chapters.": 1,
+  "The paper claims that fixed-size chunking destroys document structure such as heading hierarchies, section boundaries and cross-references, which can cause chunk retrieval to miss structurally relevant passages.": 1,
+  "The paper reports that coarser, full-page heading-based loading improves rather than degrades answer quality compared with finer-grained retrieval, while preserving cross-paragraph context.": 1,
+  "The paper's heading extraction uses layout analysis per page, scaling linearly with page count at zero LLM cost, whereas LLM-based heading generation would need about 40 LLM calls for the 195-page UNOPS Procurement Manual.": 1
+ },
+ "version": "insight-verify-v4"
+}

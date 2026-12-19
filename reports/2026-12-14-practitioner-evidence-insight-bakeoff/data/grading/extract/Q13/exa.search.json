@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "fff2a91ea67eac1e",
+ "claims": [
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Seventy-three percent cited useful data, research or evidence",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the Edelman-LinkedIn 2026 survey, 73% of B2B decision-makers cited useful data, research or evidence as what makes thought leadership worth sharing.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "73% of B2B decision makers said useful data or evidence is what makes thought leadership worth sharing",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the 2026 Edelman-LinkedIn study, 73% of B2B decision makers said useful data, research or evidence is what makes thought leadership worth sharing.",
+   "url": "https://lowob.com/research/what-thought-leadership-actually-is/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "78% of decision-makers said \"a lot\" or \"a great deal\" for a customer or client with firsthand experience",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the Edelman/LinkedIn 2026 survey, 78% of B2B decision-makers said involvement of a customer or client with firsthand experience increases the credibility of a company's thought leadership a lot or a great deal.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We surveyed 250 U.S.-based B2B decision-makers and asked them: what content elements matter most for building trust?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In a survey of 250 U.S.-based B2B decision-makers, 70% ranked original research as a content element that matters most for building trust, the top-ranked element.",
+   "url": "https://www.linkedin.com/posts/beckylawlor_if-you-want-b2b-buyers-to-trust-your-content-activity-7431726284600385536-pdvY",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While named testimonials are the most trusted (64%), blind but verified testimonials are a close second (60%).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In UserEvidence's 2025 survey, named customer testimonials were the most trusted form of evidence among B2B buyers, at 64%.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Strong market reputation | 42%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In The Trust Advantage 2026 survey, 42% of buyers said strong market reputation most influences which suppliers make their initial shortlist, the top-ranked factor.",
+   "url": "https://emmettandchurchman.com/the-trust-advantage-2026-what-cmos-need-to-know-about-winning-the-shortlist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "buyers rated expertise in their specific application area as the most important factor in assessing technical credibility (4.43 out of 5)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "RH Blake's survey found that buyers rated expertise in their specific application area as the most important factor in assessing a vendor's technical credibility, at 4.43 out of 5.",
+   "url": "https://rhblake.com/what-b2b-manufacturing-buyers-want-from-your-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "73% said data, research or evidence made a piece worth sharing.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the 2026 Edelman-LinkedIn survey, 73% of executives said useful data, research or evidence made a piece of thought leadership worth sharing.",
+   "url": "https://lowob.com/news/edelman-linkedin-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Nearly three-quarters (75%) of decision-makers say thought leadership is a more trustworthy basis for assessing a company’s capabilities than traditional advertising or product marketing.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Edelman's survey found that 75% of decision-makers consider thought leadership a more trustworthy basis for assessing a company's capabilities than traditional advertising or product marketing.",
+   "url": "https://www.edelman.com/uk/insights/impressions-impact-crafting-thought-leadership-drive-sales-and-revenue",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buyers trust peer recommendations (85%) and third-party reviews (78%) above all else",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In Omniscient Digital's September 2025 survey, 85% of B2B buyers said peer recommendations are the proof type that makes them trust vendors most.",
+   "url": "https://beomniscient.com/blog/from-prompt-to-purchase/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "56% of B2B decision-makers said demonstrating a clear understanding of their challenges, priorities and constraints, compared with 14% who said demonstrating the strength of its products or services.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "56% of B2B decision-makers said that demonstrating a clear understanding of their challenges, priorities and constraints does the most to increase their trust in a company through thought leadership, versus 14% who said demonstrating product or service strength.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Said the strongest trust driver is showing clear understanding of their challenges | 56%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the 2026 Edelman-LinkedIn survey, 56% of respondents said the strongest trust driver is showing clear understanding of their challenges, versus 14% who said the strength of the product or service.",
+   "url": "https://lowob.com/research/what-thought-leadership-actually-is/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "74% for an independent B2B content creator with relevant expertise",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "74% of B2B decision-makers said an independent B2B content creator with relevant expertise increases thought leadership credibility a lot or a great deal.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Original research — 70%",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Becky Lawlor's survey of 250 U.S. B2B decision-makers found original research ranked highest for building trust, at 70%.",
+   "url": "https://www.linkedin.com/posts/beckylawlor_if-you-want-b2b-buyers-to-trust-your-content-activity-7431726284600385536-pdvY",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "blind but verified testimonials are a close second (60%)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In UserEvidence's 2025 survey, blind-but-verified testimonials were trusted by 60% of B2B buyers, close behind named testimonials.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Visible expertise | 34%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Trust Advantage 2026 survey found 34% of buyers cite visible expertise as influencing shortlisting.",
+   "url": "https://emmettandchurchman.com/the-trust-advantage-2026-what-cmos-need-to-know-about-winning-the-shortlist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The most effective thought leadership is based on real-world experiences, case studies, and examples, as 93% of decision-makers rate this as important or very important.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "93% of decision-makers rate thought leadership based on real-world experiences, case studies, and examples as important or very important.",
+   "url": "https://rhblake.com/what-b2b-manufacturing-buyers-want-from-your-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "57% pointed to relevance to a decision already underway.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the 2026 Edelman-LinkedIn survey, 57% of executives said relevance to a decision already underway made a piece worth passing on.",
+   "url": "https://lowob.com/news/edelman-linkedin-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "that means genuinely fresh perspectives and new data from subject matter experts.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Edelman describes credible thought leadership as built on genuinely fresh perspectives and new data from subject matter experts, rather than aggregated existing views.",
+   "url": "https://www.edelman.com/uk/insights/impressions-impact-crafting-thought-leadership-drive-sales-and-revenue",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buyers trust peer recommendations (85%) and third-party reviews (78%) above all else",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "78% of surveyed B2B buyers said third-party reviews are among the proof types they trust most.",
+   "url": "https://beomniscient.com/blog/from-prompt-to-purchase/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "57% pointed to its relevance to a decision or discussion already underway",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "57% of B2B decision-makers said relevance to a decision or discussion already underway makes thought leadership worth sharing.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Said thought leadership helped assess whether a vendor understood their needs | 76%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the 2026 Edelman-LinkedIn survey, 76% of respondents said thought leadership helped them assess whether a vendor understood their needs.",
+   "url": "https://lowob.com/research/what-thought-leadership-actually-is/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "72% for an independent expert, academic or researcher.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "72% of decision-makers said involvement of an independent expert, academic or researcher greatly increases the credibility of a company's thought leadership.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Expert opinions — 64%",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Expert opinions were ranked second for building trust by 64% of surveyed B2B decision-makers.",
+   "url": "https://www.linkedin.com/posts/beckylawlor_if-you-want-b2b-buyers-to-trust-your-content-activity-7431726284600385536-pdvY",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blind-but-verified testimonials are proving more persuasive than marquee customer logos",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "UserEvidence reports that blind-but-verified testimonials are as trusted as named testimonials and more persuasive than marquee customer logos.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Relevant case studies | 29%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "29% of buyers in the Trust Advantage 2026 survey cite relevant case studies as influencing shortlisting.",
+   "url": "https://emmettandchurchman.com/the-trust-advantage-2026-what-cmos-need-to-know-about-winning-the-shortlist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The single strongest indicator of a supplier’s credibility is recommendations/references from past customers, outweighing factors like thought leadership presence or awards.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Recommendations and references from past customers are the single strongest indicator of a supplier's credibility for B2B manufacturing buyers, outweighing thought leadership presence or awards.",
+   "url": "https://rhblake.com/what-b2b-manufacturing-buyers-want-from-your-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "56% said showing a clear understanding of their challenges most increases trust; only 14% said product strength.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "56% of surveyed executives said that showing a clear understanding of their challenges most increases trust in a vendor, while only 14% said product strength.",
+   "url": "https://lowob.com/news/edelman-linkedin-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Relevance: grounding insights in primary customer and real-world data; avoiding the ‘everything to everyone’ trap",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Edelman's Thought Leadership Flywheel names relevance, achieved by grounding insights in primary customer and real-world data, as one of six core attributes of effective content.",
+   "url": "https://www.edelman.com/uk/insights/impressions-impact-crafting-thought-leadership-drive-sales-and-revenue",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "65% say case studies build brand trust",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "65% of surveyed B2B buyers said case studies build brand trust, making them the most influential vendor-controlled website proof.",
+   "url": "https://beomniscient.com/blog/from-prompt-to-purchase/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Buyers value original research, data, and perspectives they can’t find elsewhere, along with the context, nuance, and human judgment that AI-generated answers may lack.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "B2B buyers value original research, data, and unique perspectives, along with context, nuance and human judgment that AI-generated answers may lack.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "91% of hidden buyers wanted insights that reveal unseen risks or opportunities",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The 2025 Edelman-LinkedIn edition found 91% of hidden buyers wanted insights that reveal unseen risks or opportunities.",
+   "url": "https://lowob.com/research/what-thought-leadership-actually-is/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customers scored 79%, independent creators 78% and independent experts 75%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Post-publication support (sharing, recommending, referencing) scored slightly higher: customers 79%, independent creators 78%, independent experts 75%.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Peer insights — 62%",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Peer insights were selected by 62% of surveyed B2B decision-makers as a trust-building content element.",
+   "url": "https://www.linkedin.com/posts/beckylawlor_if-you-want-b2b-buyers-to-trust-your-content-activity-7431726284600385536-pdvY",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "of buyers trust third-party review sites more than they did last year.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "UserEvidence's survey found that buyers increasingly trust third-party review sites more than they did the previous year.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Independent validation | 28%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "28% of buyers in the Trust Advantage 2026 survey cite independent validation as influencing shortlisting.",
+   "url": "https://emmettandchurchman.com/the-trust-advantage-2026-what-cmos-need-to-know-about-winning-the-shortlist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A significant majority of buyers (64%) regularly seek independent, objective sources of information that are not sponsored by a vendor or distributor.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "64% of B2B manufacturing buyers regularly seek independent, objective information sources not sponsored by a vendor or distributor.",
+   "url": "https://rhblake.com/what-b2b-manufacturing-buyers-want-from-your-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "76% said shared thought leadership helped them judge whether a vendor understood their needs",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "76% of buying-group members said shared thought leadership helped them judge whether a vendor understood their needs.",
+   "url": "https://lowob.com/news/edelman-linkedin-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "six will pay a premium to work with a company which clearly proves the quality of its thinking and expertise of its people.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Six in ten business leaders will pay a premium to work with a company that clearly proves the quality of its thinking and the expertise of its people.",
+   "url": "https://www.edelman.com/uk/insights/impressions-impact-crafting-thought-leadership-drive-sales-and-revenue",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "43% like to see customer logos or testimonials",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "43% of surveyed buyers like to see customer logos or testimonials.",
+   "url": "https://beomniscient.com/blog/from-prompt-to-purchase/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "contribute an original perspective, supported by evidence buyers can use to evaluate potential vendors and make recommendations to colleagues.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Edelman says credible thought leadership needs an original perspective supported by evidence buyers can use to evaluate vendors and make recommendations to colleagues.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "found 86% favored perspectives that challenge their assumptions",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The 2025 Edelman-LinkedIn edition found 86% of respondents favored perspectives that challenge their assumptions.",
+   "url": "https://lowob.com/research/what-thought-leadership-actually-is/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "56% chose content that \"demonstrates a clear understanding of the challenges, priorities, and constraints faced by organizations like mine.\"",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "56% of decision-makers said content demonstrating a clear understanding of the challenges, priorities and constraints of organizations like theirs does the most to increase trust in a company, versus 14% for product strength and 11% for market leadership.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customer testimonials — 55%\nCase studies — 54%",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Customer testimonials (55%) and case studies (54%) were mid-to-high ranked trust-building content elements among surveyed B2B decision-makers.",
+   "url": "https://www.linkedin.com/posts/beckylawlor_if-you-want-b2b-buyers-to-trust-your-content-activity-7431726284600385536-pdvY",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buyers need to see themselves in your evidence—their industry, their company size, their specific use case.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "UserEvidence reports that evidence relevant to the buyer's industry, company size and use case remains the key factor in making proof credible.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Useful thought leadership | 24%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Useful thought leadership was selected by 24% of buyers as influencing shortlisting, the lowest-ranked of the listed factors.",
+   "url": "https://emmettandchurchman.com/the-trust-advantage-2026-what-cmos-need-to-know-about-winning-the-shortlist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "demonstrable technical and industry-specific expertise is prioritized over general brand recognition, awards, or sponsorships",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Buyers prioritize demonstrable technical and industry-specific expertise over general brand recognition, awards, or sponsorships when assessing vendors.",
+   "url": "https://rhblake.com/what-b2b-manufacturing-buyers-want-from-your-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "52% said it helped pick the vendor.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "52% of surveyed executives said thought leadership helped their buying group pick a vendor.",
+   "url": "https://lowob.com/news/edelman-linkedin-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "86% of respondents more likely to invite companies with high quality content to tender.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "86% of respondents are more likely to invite companies with high quality content to tender.",
+   "url": "https://www.edelman.com/uk/insights/impressions-impact-crafting-thought-leadership-drive-sales-and-revenue",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "39% turn to analyst reports",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "39% of surveyed buyers turn to analyst reports as a trust signal.",
+   "url": "https://beomniscient.com/blog/from-prompt-to-purchase/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Seventy-six percent of B2B decision-makers say thought leadership shared or discussed within their buying group helped assess whether a vendor understood",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "76% of B2B decision-makers say thought leadership shared within their buying group helped assess whether a vendor understood their organization's needs and priorities.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "79% were more likely to champion a vendor in a formal evaluation if it consistently published quality thought leadership",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The 2025 Edelman-LinkedIn edition found 79% of respondents were more likely to champion a vendor in a formal evaluation if it consistently published quality thought leadership.",
+   "url": "https://lowob.com/research/what-thought-leadership-actually-is/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "81% said it increases their perception of the company as credible a lot or a great deal",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "When a trusted outside voice amplifies a company's thinking, 81% of decision-makers said it increases their perception of the company as credible a lot or a great deal.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Third-party endorsements — 42%",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Third-party endorsements ranked low as a trust-building element, at 42% of surveyed B2B decision-makers.",
+   "url": "https://www.linkedin.com/posts/beckylawlor_if-you-want-b2b-buyers-to-trust-your-content-activity-7431726284600385536-pdvY",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gen Z is coming into buying power––and they’re more trusting of peer validation (like influencers) more than ever before.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "UserEvidence reports that Gen Z buyers are more trusting of peer validation, such as influencers, than before.",
+   "url": "https://userevidence.com/report/the-evidence-gap-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Is there real evidence behind the claims: experience, expertise, customer results, independent validation?",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The research frames buyer belief as depending on real evidence behind claims: experience, expertise, customer results and independent validation.",
+   "url": "https://emmettandchurchman.com/the-trust-advantage-2026-what-cmos-need-to-know-about-winning-the-shortlist/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "buyers highly value peer recommendations (45%) and sales/application engineers (44%)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Buyers value peer recommendations (45%) and sales/application engineers (44%) as information sources, alongside vendor websites (85%).",
+   "url": "https://rhblake.com/what-b2b-manufacturing-buyers-want-from-your-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "78% researched the company and 70% read the cited content",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "When AI cites a company, 78% of buyers researched the company and 70% read the cited content.",
+   "url": "https://lowob.com/news/edelman-linkedin-thought-leadership-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "a strong piece of thought leadership prompted them to research a solution they weren’t previously considering.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "75% of respondents say a strong piece of thought leadership prompted them to research a solution they had not previously considered.",
+   "url": "https://www.edelman.com/uk/insights/impressions-impact-crafting-thought-leadership-drive-sales-and-revenue",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "32% browse through through leadership and company content",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "32% of surveyed buyers browse leadership and company content, while only 15% seek out founder or executive leadership content, and 16% check vendor ROI calculators.",
+   "url": "https://beomniscient.com/blog/from-prompt-to-purchase/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q13"
+}

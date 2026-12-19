@@ -1,0 +1,414 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 45.0,
+  "usd": 0.03735
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.1,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:23:51.678926Z",
+ "error_class": null,
+ "gap_call": {
+  "cost": {
+   "basis": "subscription",
+   "usd": 0.0
+  },
+  "model": "claude-sonnet-5-5",
+  "model_calls": 1,
+  "queries": [
+   "LinkedIn organic post engagement rate by format carousel document video text image large dataset analysis",
+   "LinkedIn post format engagement study methodology sample size posts analyzed company pages vs personal profiles"
+  ],
+  "status": "ok",
+  "usage": {
+   "cache_write": 4764,
+   "cache_write_1h": 0,
+   "cache_write_5m": 4764,
+   "cached_input": 649,
+   "input": 4766,
+   "output": 76,
+   "reasoning": 0,
+   "total_billable": 5491
+  }
+ },
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 27557,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "b6d2d2ba4c3520bb644037fbc5124b0f34ac8420bf6b47d4da7d89b304c8b572",
+   "title": "Social Media Analytics: Ultimate Guide to Metrics, Tools, and Strategies",
+   "url": "https://supermetrics.com/blog/social-media-analytics"
+  },
+  {
+   "chars_delivered": 22795,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "22727b0e79ce800f1c3da8d80cdd5f721805f2b39513f7033a21c3c021832c2f",
+   "title": "15 Social Media Engagement Posts That Start Real Conversations",
+   "url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts"
+  },
+  {
+   "chars_delivered": 44996,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "d8afa2a575349ae7e1a31b2f28c815afaf76d52b45132c46ea7efa22ac87d66f",
+   "title": "Create engaging & effective social media content",
+   "url": "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content"
+  },
+  {
+   "chars_delivered": 211086,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "6c4e2140a6ca3c91b309b0232892fec20a8f0b25335119a2e48d86895ef81f22",
+   "title": "The role and forms of social media branded content driving active ...",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/0267257X.2025.2544808"
+  },
+  {
+   "chars_delivered": 3722,
+   "chars_kept": 3696,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "a5db9b88ac727a5891865641b0bb1ad6b296c21b02e68710741c18bc28144ae0",
+   "title": "Controversial opinion and smart post from smart guy. | Tom Noble",
+   "url": "https://www.linkedin.com/posts/thomasnoble1992_controversial-opinion-and-smart-post-from-activity-7391125136323690496-fYwL"
+  },
+  {
+   "chars_delivered": 22928,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "74da84b9566c88cbd847278f74fc7545e12e86e37ce23374cb26d8dff205591b",
+   "title": "Analyze social reports with classic analytics",
+   "url": "https://knowledge.hubspot.com/social/analyze-social-reports"
+  },
+  {
+   "chars_delivered": 94773,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "8cc3ee153697f6efbe831f2bd6d03fb99bedf31bbf47bd772fd48ac7f27bc58b",
+   "title": "(PDF) Social Media Engagement: An Analysis of the Impact ...",
+   "url": "https://www.researchgate.net/publication/381096993_Social_Media_Engagement_An_Analysis_of_the_Impact_of_Social_Media_Campaigns_on_Facebook_Instagram_and_LinkedIn"
+  },
+  {
+   "chars_delivered": 46984,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "7a508cd2a3439b5b99094a0f037b79d850743010abcabdcbd98f6fc67ad14a96",
+   "title": "Social media - statistics & facts",
+   "url": "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E961YTJtDgg_FrK72fjBtmyKvY2Oc9YQIT75yyMBBtdQFqpluLr9H"
+  },
+  {
+   "chars_delivered": 24504,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2025-02-14",
+   "sha256": null,
+   "sha256_kept": "cd14c3fa0a7e36ebb89bf1ef5dc28ced4ac2e2eb436b2825b61018c72f724532",
+   "title": "Global social media statistics research summary 2025 [Feb 2025 update]",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/"
+  },
+  {
+   "chars_delivered": 47990,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "01bd35f8bcb28b5a6dfcf13b801fb8cc1c111815427d264d4f79aa3b6069a18f",
+   "title": "Social Media Engagement: 9 Ways to Boost Yours + Why it Matters",
+   "url": "https://buffer.com/resources/social-media-engagement-guide/"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 14867.4,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "15f8aa1cf894c300cdd1d16e7b903d204aa07d66565600cbd8904c5604a26a5b",
+ "question_id": "Q12",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What do datasets of organic posts on professional social networks show about engagement by post format?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "5d54855ffb1d4ff9836f5fe9c6984573",
+ "response": {
+  "chars": 1186121,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 12.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 12
+       }
+      }
+     ],
+     "usd": 0.00996
+    },
+    "error_class": null,
+    "query": "What do datasets of organic posts on professional social networks show about engagement by post format?",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "What do datasets of organic posts on professional social networks show about engagement by post format?",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://supermetrics.com/blog/social-media-analytics",
+     "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+     "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content",
+     "https://www.tandfonline.com/doi/full/10.1080/0267257X.2025.2544808",
+     "https://www.linkedin.com/posts/thomasnoble1992_controversial-opinion-and-smart-post-from-activity-7391125136323690496-fYwL",
+     "https://knowledge.hubspot.com/social/analyze-social-reports",
+     "https://www.researchgate.net/publication/381096993_Social_Media_Engagement_An_Analysis_of_the_Impact_of_Social_Media_Campaigns_on_Facebook_Instagram_and_LinkedIn",
+     "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E961YTJtDgg_FrK72fjBtmyKvY2Oc9YQIT75yyMBBtdQFqpluLr9H",
+     "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+     "https://buffer.com/resources/social-media-engagement-guide/"
+    ],
+    "status": "ok"
+   }
+  ],
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 12.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 12
+       }
+      }
+     ],
+     "usd": 0.00996
+    },
+    "error_class": null,
+    "query": "LinkedIn organic post engagement rate by format carousel document video text image large dataset analysis",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "LinkedIn organic post engagement rate by format carousel document video text image large dataset analysis",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://meet-lea.com/en/blog/linkedin-carousel-engagement-statistics",
+     "https://socialnexis.com/guides/linkedin-image-post-reach-gap",
+     "https://www.linkedin.com/posts/vulse_new-linkedin-engagement-data-you-need-to-activity-7436897734441193473-AYXX",
+     "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+     "https://postbrander.com/benchmarks",
+     "https://www.exeedin.com/post/linkedin-post-formats-compared",
+     "https://www.linkedin.com/posts/charlie-hills_carousels-get-37x-more-engagement-than-text-activity-7385615718509121537--hzS",
+     "https://meet-lea.com/en/blog/linkedin-content-formats-performance",
+     "https://www.linkedin.com/posts/atomic-digital-marketing-agency-cheshire_linkedin-carousels-are-quietly-the-best-performing-activity-7464967335179792384-MbtH",
+     "https://melaniegoodmanlinkedinconsultant.substack.com/p/3-2m-linkedin-impressions-5-post-formats"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 21.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 21
+       }
+      }
+     ],
+     "usd": 0.01743
+    },
+    "error_class": null,
+    "query": "LinkedIn post format engagement study methodology sample size posts analyzed company pages vs personal profiles",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "LinkedIn post format engagement study methodology sample size posts analyzed company pages vs personal profiles",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks",
+     "https://journals.sagepub.com/doi/full/10.1177/21582440261428891",
+     "https://www.linkedin.com/posts/mischa-collins_i-used-to-spend-3-hours-writing-one-linkedin-activity-7470792073089097728-qzIY",
+     "https://www.digitalapplied.com/blog/linkedin-personal-profiles-vs-company-pages-8x-engagement",
+     "https://traxy.ai/blog/linkedin-people-vs-company-page-engagement",
+     "https://www.linkedin.com/posts/joshejsanders_the-top-1-have-an-unfair-advantage-on-linkedin-activity-7436749849410252800-D6LQ",
+     "https://www.instagram.com/reel/DXJ8iOQtukY/",
+     "https://kiin.co/blog/linkedin-profile",
+     "https://ligosocial.com/blog/linkedin-company-pages-the-complete-guide-for-businesses",
+     "https://meet-lea.com/en/blog/linkedin-engagement-metrics-benchmarks"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:23:36.811436Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

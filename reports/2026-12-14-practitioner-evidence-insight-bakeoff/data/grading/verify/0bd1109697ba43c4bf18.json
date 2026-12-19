@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "1ae51f7692c0a086",
+ "resolved_url": "https://aclanthology.org/2026.acl-long.663/",
+ "url": "http://aclanthology.org/2026.acl-long.663",
+ "verdicts": {
+  "A factuality analysis in the audit found AI-generated articles were 8.2 times more likely to contain hallucinated claims than human-written news; the source does not give the share of AI-assisted articles needing corrections.": 1,
+  "A manual audit of 100 AI-flagged articles found only five disclosures of AI use.": 1,
+  "AI use was unevenly distributed, appearing more often in smaller local outlets, in topics such as weather and technology, and within certain ownership groups.": 1,
+  "Opinion pieces in the Washington Post, New York Times, and Wall Street Journal (45K analyzed) were 6.4 times more likely to contain AI-generated content than news articles from the same publications.": 1,
+  "The ACL 2026 audit of 186K articles from about 1.5K American newspaper online editions (summer 2025) found approximately 9% of newly-published articles were partially or fully AI-generated, per the Pangram detector.": 1
+ },
+ "version": "insight-verify-v4"
+}

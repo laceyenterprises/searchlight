@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "c8841b60cc99dc17",
+ "resolved_url": "https://www.trylyra.ai/blog/ai-content-google-penalty-case-studies/",
+ "url": "https://www.trylyra.ai/blog/ai-content-google-penalty-case-studies/",
+ "verdicts": {
+  "CNET began publishing AI-written personal-finance explainers in November 2022.": 1,
+  "CNET corrected 41 of 77 of its AI-written personal-finance articles, roughly 53%, which is the main correction-rate figure in the source.": 1,
+  "Gannett and G/O Media each pulled their AI tools after factual errors went viral.": 1,
+  "Sports Illustrated published product reviews under invented author personas, an unverified-AI-content failure that led to editorial and reputational consequences rather than a documented Google ranking action.": 1,
+  "The consequences at the four newsrooms were editorial and reputational (corrections, paused programs, fired executives), with no documented Google ranking action blamed on AI authorship.": 1
+ },
+ "version": "insight-verify-v4"
+}

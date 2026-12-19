@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "44900b4ced26484a",
+ "resolved_url": "https://authorsguild.org/resource/ai-best-practices-for-authors/",
+ "url": "https://authorsguild.org/resource/ai-best-practices-for-authors/",
+ "verdicts": {
+  "The Authors Guild advises authors that any AI use in a manuscript must not violate the representations and warranties made to their publisher in their contract.": 1,
+  "The Authors Guild advises authors to fact-check all AI outputs for accuracy and review them for bias (gender, racial, socioeconomic or other) before relying on them.": 1,
+  "The Authors Guild advises authors to publicly disclose any substantial use of AI to generate text.": 1,
+  "The Authors Guild advises authors to use AI for research or as a sounding board as background only, and not to copy AI-generated output into their work, literally or non-literally.": 1,
+  "The Authors Guild advises authors to use written contracts with ghostwriters, co-authors, editors and coaches that prohibit more than de minimis AI-generated text without written approval and require disclosure of AI use.": 1,
+  "The Authors Guild advises that AI-generated text included in a work submitted for copyright registration must be disclosed and disclaimed in the copyright application.": 1,
+  "The Authors Guild advises that when AI is used for research or as a sounding board, it be used as background only and its output not be copied into the work, to avoid plagiarism.": 1,
+  "The Authors Guild asserts that readers who discover a book was fully or partly AI-generated after expecting human authorship feel distrust, harming the writing community; this is an assertion, not measured data.": 1,
+  "The Authors Guild considers generating text and claiming it as one's own without substantial revision, or mimicking another writer's voice or style, generally unethical and possibly plagiarism.": 1,
+  "The Authors Guild recommends publicly disclosing any substantial use of AI to generate text.": 1,
+  "The Authors Guild recommends that contracts with ghostwriters, co-authors, editors and similar collaborators prohibit more than de minimis AI-generated text without written approval and require disclosure of AI use.": 1,
+  "The Authors Guild recommends that writers thoroughly review and fact-check all AI outputs for accuracy and check them for potential biases.": 1,
+  "The Authors Guild says AI-generated text must be disclosed and disclaimed in a copyright application, because it is not original human authorship and so is not copyrightable.": 1,
+  "The Authors Guild states that misrepresenting AI-generated text as human-written damages trust among readers, writers, and publishers.": 1,
+  "The Authors Guild states that readers have a right to know whether books were written by a human, and recommends publicly disclosing substantial AI use to generate text (a normative position, not a measurement of reader trust).": 1,
+  "The Authors Guild warns that knowingly failing to disclose AI-generated text in a copyright application may be treated as fraud on the Copyright Office and invalidate the registration.": 1
+ },
+ "version": "insight-verify-v4"
+}

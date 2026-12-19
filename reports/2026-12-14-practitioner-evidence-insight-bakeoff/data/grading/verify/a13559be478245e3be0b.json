@@ -1,0 +1,18 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "f6d5fe552610f8f0",
+ "resolved_url": "https://dl.acm.org/doi/10.1145/3786609",
+ "url": "https://dl.acm.org/doi/10.1145/3786609",
+ "verdicts": {
+  "At 7 needles in U-NIAH, Rerank RAG led while Hybrid RAG dropped to 6.08, suggesting semantic re-ranking works better as candidate documents grow.": null,
+  "In U-NIAH with 3 needles, Hybrid RAG scored a perfect 10.00 versus 6.42 for the standalone LLM.": null,
+  "In U-NIAH with 7 needles, Rerank RAG led while Hybrid RAG dropped to 6.08, suggesting semantic re-ranking helps more as candidate documents grow.": null,
+  "In U-NIAH, RAG methods consistently outperformed the standalone LLM across task complexities, though relative performance shifted with the number of needles.": null,
+  "In U-NIAH, RAG methods consistently outperformed the standalone LLM across task complexities, though the best RAG method varied with needle count.": null,
+  "In U-NIAH, the standalone LLM (full context in the prompt) consumed 50× more tokens than basic RAG on the single-needle tasks.": null,
+  "In U-NIAH, the standalone LLM (full material in the prompt) consumed 50× more tokens than basic RAG on the single-needle tasks.": null,
+  "In the U-NIAH evaluation, RAG methods achieved higher accuracy than the standalone LLM on the three single-needle tasks (pizza_ingredients, rainbow_potion, starlight_academy_courses).": null,
+  "In the U-NIAH evaluation, RAG methods achieved higher accuracy than the standalone long-context LLM on the three single-needle tasks (pizza_ingredients, rainbow_potion, starlight_academy_courses).": null
+ },
+ "version": "insight-verify-v4"
+}

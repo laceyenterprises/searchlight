@@ -1,0 +1,559 @@
+{
+ "arm_id": "brave.search",
+ "cell_sha": "944f8a9f7a06e0ab",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "| By heading | 6 | 361 | 90% | 80% | 787 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Splitting by heading (6 chunks, avg 361 chars) reached 90% recall at 3 and 80% answerable at 1 in the benchmark.",
+   "url": "https://kodekloud.com/blog/how-to-chunk-documents-for-better-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "splitting at headings first, then packing paragraphs, raised hit@1 from 0.39 to 0.71.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "On the FastAPI docs benchmark, heading-aware chunking (split at headings first, then pack paragraphs) raised hit@1 from 0.39 to 0.71 compared with the fixed-size 800/100 default.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Our experiments show that content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The study found that content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting.",
+   "url": "https://www.researchgate.net/publication/401721135_A_Systematic_Investigation_of_Document_Chunking_Strategies_and_Embedding_Sensitivity",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size chunks found the correct passage in the top five results **93% of the time**, compared to **88%** for properly handled full articles.",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 4,
+   "text": "In the experiment, fixed-size chunks found the correct passage in the top five results (Passage-hit@5) 93% of the time, versus about 88% for properly handled full articles.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structure-aligned chunks with real heading paths beat contextualized fixed windows (+0.022 / +0.012 cov-nDCG@10)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On Wikipedia and QASPER, structure-aligned chunks with real heading paths outperformed contextualized fixed windows by +0.022 and +0.012 cov-nDCG@10 respectively.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The study found that content-aware chunking significantly improves dense retrieval effectiveness over naive fixed-length splitting.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "quality plateaus by a chunk size of 32 tokens, semantic chunking meaningfully outperforms fixed-size chunking at small chunk sizes",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study found that retrieval quality plateaus at a chunk size of 32 tokens, so gains from chunking strategy diminish sharply above that size.",
+   "url": "https://arxiv.org/html/2607.23507v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On QuALITY, hierarchical retrieval beats flat top-k (81.0% vs 70.4%, p=0.0019) and matches the full article (p=0.74).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On QuALITY, hierarchical (chapter/section-structure-based) retrieval scored 81.0% accuracy versus 70.4% for flat top-k retrieval, a statistically significant gain (p=0.0019).",
+   "url": "https://arxiv.org/abs/2611.29966",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content-similarity methods (semantic chunking) achieve the highest MRR (0.517 on full-text) but are structurally blind, always retrieving from a single section (SecCov = 1.0)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Semantic chunking (content-similarity) achieved the highest MRR on full-text articles, 0.517, but retrieved from only a single section (SecCov = 1.0).",
+   "url": "https://arxiv.org/html/2603.22633v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structure-aligned chunks with real heading paths beat contextualized fixed windows (+0.022 / +0.012 cov-nDCG@10)",
+   "quote_found": true,
+   "resolved_url": "https://scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "source_index": 10,
+   "text": "In the ablation study, structure-aligned chunks with real heading paths outperformed contextualized fixed windows by +0.022 cov-nDCG@10 on Wikipedia and +0.012 on QASPER.",
+   "url": "https://mail.scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| By heading, title added | 6 | 391 | 100% | 90% | 844 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Adding the section title to each heading-based chunk raised recall at 3 to 100% and answerable at 1 to 90%.",
+   "url": "https://kodekloud.com/blog/how-to-chunk-documents-for-better-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adding the heading path to each chunk raised it again to 0.79.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Prepending the heading path (Page title > Section > Subsection) to heading-aware chunks raised hit@1 further to 0.79.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Paragraph Group Chunking, achieved the highest overall accuracy (mean nDCG@5~0.459) and substantially better top-rank hit rates (Precision@1~24%, Hit@5~59%).",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Paragraph Group Chunking was the top-performing strategy, with mean nDCG@5 of about 0.459, Precision@1 of about 24%, and Hit@5 of about 59%.",
+   "url": "https://www.researchgate.net/publication/401721135_A_Systematic_Investigation_of_Document_Chunking_Strategies_and_Embedding_Sensitivity",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Full article (proper full): **0.724** - Fixed-size chunks: **0.862**",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 4,
+   "text": "Fixed-size chunks achieved an MRR@5 of 0.862, higher than the 0.724 for properly handled full articles, meaning the correct passage ranked higher when retrieved.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the cause is content, not tokens: structure-aligned chunks with real heading paths beat contextualized fixed windows (+0.022 / +0.012 cov-nDCG@10) and the placebo (+0.010 / +0.016)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Structure-aligned chunks with real heading paths also beat a semantically null placebo (shuffled heading paths) by +0.010 on Wikipedia and +0.016 on QASPER, indicating the gain comes from content rather than added tokens.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The top-performing strategy, Paragraph Group Chunking, achieved the highest overall accuracy (mean nDCG@5~0.459)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Paragraph Group Chunking was the top-performing strategy, with mean nDCG@5 of about 0.459.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "semantic chunking meaningfully outperforms fixed-size chunking at small chunk sizes",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study found that semantic chunking meaningfully outperforms fixed-size chunking at small chunk sizes.",
+   "url": "https://arxiv.org/html/2607.23507v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On NovelQA, hierarchical and flat retrieval are statistically tied (55.7% vs 56.8%, p=0.24)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On NovelQA, hierarchical and flat retrieval were statistically tied in accuracy (55.7% vs 56.8%, p=0.24).",
+   "url": "https://arxiv.org/abs/2611.29966",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structure-aware methods achieve lower MRR but retrieve from up to 15.6× more document sections (SecCov@20 = 15.57).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Structure-aware chunking methods achieved lower MRR than semantic chunking but retrieved from up to 15.6× more document sections (SecCov@20 = 15.57).",
+   "url": "https://arxiv.org/html/2603.22633v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "and the placebo (+0.010 / +0.016)",
+   "quote_found": true,
+   "resolved_url": "https://scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "source_index": 10,
+   "text": "Structure-aligned chunks with real heading paths also beat a semantically null placebo (shuffled heading paths) by +0.010 on Wikipedia and +0.016 on QASPER, indicating the gain comes from content rather than added tokens.",
+   "url": "https://mail.scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adding the section heading to each chunk before embedding raised the top result from 80 to 90 percent for one line of code.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Prepending the section heading to each chunk before embedding raised the top result's answerability from 80 to 90 percent with one line of code.",
+   "url": "https://kodekloud.com/blog/how-to-chunk-documents-for-better-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Heading-aware | 2,713 | 534 | 0.0% | 2.1% | 0.712 | 0.933 | 0.804 |",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Heading-aware chunking reached hit@5 of 0.933 and MRR of 0.804, versus 0.611 hit@5 and 0.477 MRR for fixed 800/100 chunks.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "simple fixed-size character chunking as baselines performed poorly (nDCG@5 < 0.244, Precision@1~2-3%).",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Simple fixed-size character chunking baselines performed poorly, with nDCG@5 below 0.244 and Precision@1 of about 2-3%.",
+   "url": "https://www.researchgate.net/publication/401721135_A_Systematic_Investigation_of_Document_Chunking_Strategies_and_Embedding_Sensitivity",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size chunks: **0.930** - Structure-aware chunks: **0.654**",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 4,
+   "text": "Structure-aware (paragraph-aligned) chunks scored Passage-hit@5 of 0.654, lower than fixed-size chunks (0.930) and the same as the naive full article (0.654).",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organization helps, and the cause is content, not tokens",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The study reports that document organization (structure-aligned chunking) helps retrieval.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "substantially better top-rank hit rates (Precision@1~24%, Hit@5~59%)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Paragraph Group Chunking reached Precision@1 of about 24% and Hit@5 of about 59%.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "quality collapses for every model below roughly 16 tokens per chunk",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Retrieval quality collapses for every model tested below roughly 16 tokens per chunk.",
+   "url": "https://arxiv.org/html/2607.23507v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "hierarchy helps aggregation questions while flat wins on localized facts.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On NovelQA, hierarchy helped aggregation questions while flat retrieval did better on localized-fact questions.",
+   "url": "https://arxiv.org/abs/2611.29966",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the methods that achieve the highest ranking accuracy retrieve from only a single document section, while structure-aware methods that rank lower on MRR surface evidence from up to 15.6× more sections",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The paper reports that the methods with the highest ranking accuracy retrieve from only one document section, while structure-aware methods rank lower on MRR but surface evidence from up to 15.6× more sections.",
+   "url": "https://arxiv.org/html/2603.22633v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organization helps, and the cause is content, not tokens",
+   "quote_found": true,
+   "resolved_url": "https://scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "source_index": 10,
+   "text": "The study concludes that document organization helps retrieval and that the cause is content, not merely prepended tokens.",
+   "url": "https://mail.scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That strategy sends 2,356 characters per question, against 800 for the best real option.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Heading-based chunking sent 787 characters per question, versus 2,356 for the whole-document approach, which scored 100% on both metrics only by sending everything.",
+   "url": "https://kodekloud.com/blog/how-to-chunk-documents-for-better-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Heading-aware + heading path | 2,713 | 534 | 0.0% | 2.1% | 0.785 | 0.966 | 0.859 |",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Heading-aware chunking with the heading path achieved the best results: hit@1 0.785, hit@5 0.966, MRR 0.859.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "structure-aware methods leverage layout cues such as headings, sections, and metadata to pre\u0002serve logical boundaries",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Structure-aware chunking methods use layout cues such as headings and sections to preserve logical boundaries, and have shown consistent gains in domain-specific applications; the excerpt does not give a specific measured effect for splitting by section heading.",
+   "url": "https://www.researchgate.net/publication/401721135_A_Systematic_Investigation_of_Document_Chunking_Strategies_and_Embedding_Sensitivity",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size chunks: **0.862** - Structure-aware chunks: **0.506**",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 4,
+   "text": "Structure-aware chunks had an MRR@5 of 0.506, identical to the naive full-article condition and below fixed-size chunks (0.862).",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Effects are small ($dz$ 0.06-0.11) but Holm-significant and consistent across corpora.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The effects of structure are small (dz 0.06-0.11) but Holm-significant and consistent across the two corpora.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "simple fixed-size character chunking as baselines performed poorly (nDCG@5 < 0.244, Precision@1~2-3%)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Simple fixed-size character chunking baselines performed poorly, with nDCG@5 below 0.244 and Precision@1 of about 2-3%.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "all strategies degrade below roughly 16 tokens, regardless of which method is used.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study reports that all chunking strategies degrade below roughly 16 tokens, regardless of method.",
+   "url": "https://arxiv.org/html/2607.23507v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with section expansion off, hierarchical retrieval returns a higher fraction of chunks from the correct chapter (+3.3pp, Wilcoxon p=0.014)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the in-house evaluation, hierarchical retrieval with section expansion off returned a higher fraction of chunks from the correct chapter (+3.3pp, Wilcoxon p=0.014).",
+   "url": "https://arxiv.org/abs/2611.29966",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "KG-infused retrieval narrows the answer-quality gap to ΔF1 = 0.009 (0.394 vs. 0.403) while maintaining 4.6× section diversity",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "KG-infused retrieval in GraLC-RAG narrowed the generation answer-quality gap to ΔF1 = 0.009 (0.394 vs. 0.403) while keeping 4.6× section diversity.",
+   "url": "https://arxiv.org/html/2603.22633v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Effects are small ($dz$ 0.06-0.11) but Holm-significant and consistent across corpora.",
+   "quote_found": true,
+   "resolved_url": "https://scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "source_index": 10,
+   "text": "The measured effects of structure are small (dz 0.06-0.11) but Holm-significant and consistent across the two corpora.",
+   "url": "https://mail.scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Fixed 400 chars | 6 | 392 | 100% | 90% | 800 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Heading-based chunking with titles (90% answerable at 1) outperformed fixed 800-char chunks (80%) and fixed 400-char with overlap (80%), and matched fixed 400 chars (90%) while sending a similar amount of text.",
+   "url": "https://kodekloud.com/blog/how-to-chunk-documents-for-better-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A chunk that is half \"Install\" and half \"Configuration\" is a mediocre match for both. That shows up directly as lower retrieval scores.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Fixed-size 800/100 chunks crossed a section boundary 58.8% of the time, whereas heading-aware chunks crossed 0%, which is tied to lower retrieval scores.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "dynamic token sizing is strongest in biology, physics and health, while paragraph grouping is strongest in legal and maths.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Best strategy varied by domain: paragraph grouping was strongest in legal and maths, while dynamic token sizing was strongest in biology, physics and health.",
+   "url": "https://www.researchgate.net/publication/401721135_A_Systematic_Investigation_of_Document_Chunking_Strategies_and_Embedding_Sensitivity",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The naive full article result underperformed because it was effectively only indexing the start of each page.",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 4,
+   "text": "The naive full-article approach scored Passage-hit@5 of 0.654 because MiniLM effectively indexed only the start of each page; properly representing the full article raised it to 0.882.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Naive two-stage hierarchical retrieval hurts (-0.033 / -0.015), traceable to first-stage section recall.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Naive two-stage hierarchical retrieval hurt retrieval accuracy (-0.033 on Wikipedia, -0.015 on QASPER), attributed to first-stage section recall.",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "36 segmentation methods spanning fixed-size, semantic, structure-aware, hierarchical, adaptive, and LLM-assisted approaches are benchmarked across six diverse knowledge domains using five different em",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The study benchmarked 36 segmentation methods, including structure-aware approaches, across six domains and five embedding models, evaluated with nDCG@5 as the primary metric.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The choice of chunking strategy has a direct effect on retrieval quality (empirically measured in Section 6.3)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study describes chunking strategy as having a direct effect on retrieval quality and as one of the most consequential design decisions in a retrieval pipeline.",
+   "url": "https://arxiv.org/html/2607.23507v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with expansion on, ranking improves (MRR, p=0.040).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the in-house evaluation, hierarchical retrieval with section expansion on improved ranking (MRR, p=0.040).",
+   "url": "https://arxiv.org/abs/2611.29966",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We evaluate six retrieval strategies on 2,359 IMRaD-filtered PubMed Central articles across a document-length gradient using 2,033 cross-section questions",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The study evaluated six retrieval strategies on 2,359 IMRaD-filtered PubMed Central articles with 2,033 cross-section questions, using ranking metrics (MRR, Recall@k) and structural coverage metrics (SecCov@k, CS Recall).",
+   "url": "https://arxiv.org/html/2603.22633v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Naive two-stage hierarchical retrieval hurts (-0.033 / -0.015), traceable to first-stage section recall.",
+   "quote_found": true,
+   "resolved_url": "https://scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "source_index": 10,
+   "text": "Naive two-stage hierarchical retrieval reduced retrieval accuracy (-0.033 on Wikipedia, -0.015 on QASPER), attributed to first-stage section recall.",
+   "url": "https://mail.scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the gap between the best and worst strategy was 60 percentage points on whether the top result could actually answer.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The gap between the best and worst chunking strategy on the same corpus was 60 percentage points on whether the top result could answer.",
+   "url": "https://kodekloud.com/blog/how-to-chunk-documents-for-better-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "But heading-aware chunks of the *same* average size scored 0.93. The remaining gap comes from respecting section boundaries.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A size-matched fixed-size control (530/100) improved hit@5 from 0.61 to 0.77, but heading-aware chunks of the same average size scored 0.93, so structure contributes beyond chunk size.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Larger embedding models yield higher absolute scores but remain sensitive to suboptimal segmentation",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Larger embedding models gave higher absolute scores but remained sensitive to poor segmentation, so chunking and embedding size provide complementary benefits.",
+   "url": "https://www.researchgate.net/publication/401721135_A_Systematic_Investigation_of_Document_Chunking_Strategies_and_Embedding_Sensitivity",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I used **165 long-form articles** pulled from about **29 domains** within marketing, SaaS, ecommerce, and tech.",
+   "quote_found": true,
+   "resolved_url": "https://chad-wyatt.com/research/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "source_index": 4,
+   "text": "The test used 165 long-form articles from about 29 domains, with a median length of 1,792 words, and measured retrieval with MiniLM embeddings; it did not specifically test splitting by section heading.",
+   "url": "https://chad-wyatt.com/ai/does-content-chunking-improve-ai-retrieval-a-data-experiment/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "200 Wikipedia Featured Articles (951 queries) and 1,585 QASPER papers (4,303 questions)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The ablation used matched chunk sizes across conditions and was evaluated with a coverage-aware nDCG using document-clustered bootstrap with Holm correction on 200 Wikipedia Featured Articles (951 queries) and 1,585 QASPER papers (4,303 questions).",
+   "url": "https://arxiv.org/abs/2610.10170v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "dynamic token sizing is strongest in biology, physics and health, while paragraph grouping is strongest in legal and maths.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The best chunking strategy varies by domain: paragraph grouping is strongest in legal and maths, while dynamic token sizing is strongest in biology, physics and health.",
+   "url": "https://arxiv.org/abs/2603.06976",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accuracy differences are not significant.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the in-house evaluation, accuracy differences between hierarchical and flat retrieval were not significant.",
+   "url": "https://arxiv.org/abs/2611.29966",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it rewards retrieval *precision* while ignoring retrieval *breadth*—the ability to surface evidence from across a document’s structural sections.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The authors argue that MRR-based evaluation rewards retrieval precision while ignoring retrieval breadth across document sections.",
+   "url": "https://arxiv.org/html/2603.22633v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gold structure beats LLM-induced structure on Wikipedia but not on QASPER.",
+   "quote_found": true,
+   "resolved_url": "https://scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "source_index": 10,
+   "text": "Gold structure beat LLM-induced structure on Wikipedia but not on QASPER.",
+   "url": "https://mail.scholarbro.com/p/258833-does-document-structure-help-dense-retrieval-a-placebo-controlled-abl",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Paragraph packing alone didn't help.** It halves the number of broken code blocks, which is nice for answer quality, but its chunks cross sections just as often as fixed windows do.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Paragraph packing alone did not improve retrieval (hit@1 0.375 vs 0.389 for fixed 800/100) because its chunks crossed sections about as often as fixed windows.",
+   "url": "https://dev.to/recallrundev/rag-chunking-measured-heading-aware-chunks-doubled-hit1-on-the-fastapi-docs-5hh7",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q16"
+}

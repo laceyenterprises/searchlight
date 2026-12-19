@@ -1,0 +1,553 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "7b0a2d234c1c8317",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "analyzed more than 2 million LinkedIn posts from 94,000+ accounts to understand how posting frequency really impacts performance.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's analysis of LinkedIn posting frequency covered more than 2 million posts from 94,000+ accounts and examined per-post metrics (impressions, engagements, engagement rate).",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We analyzed approximately 2 million posts shared in the last year by LinkedIn accounts connected to Buffer.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A Buffer analysis of about 2 million LinkedIn posts from accounts connected to Buffer found that higher posting frequency is associated with higher engagement rates per post.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in weeks with five or more posts, the average post still matched the account's normal engagement.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In traxy's analysis of B2B LinkedIn accounts, engagement per post in weeks with 5 or more posts still matched the account's typical post (1.00×), so posting more often did not lower per-post engagement.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pages posting once a week every week get 250 impressions per post. Pages posting twice a week get 237 per post.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In Willow's analysis of 488 B2B LinkedIn company pages, pages posting twice a week got slightly fewer impressions per post (237) than pages posting once a week every week (250).",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Three of the most exciting patterns we found (\"long posts win big\", \"Sunday is the best day\", \"frequent posters get more per post\") shrank to almost nothing or vanished",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In flypost.io's analysis of 116,000+ posts from 2,400+ B2B LinkedIn creators, the pattern that frequent posters get more engagement per post shrank to almost nothing or vanished once each creator was compared against their own posts.",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "5 to 7 posts -23%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In LigoSocial's analysis of LinkedIn profiles, weeks with 5 to 7 posts saw each post get 23% less engagement than single-post weeks.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Daily (7+/week) | 0.54% | 193 |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In ViralBrain's Q4 2026 LinkedIn dataset, daily posters (7+/week) had the lowest engagement rate, 0.54%.",
+   "url": "https://www.viralbrain.ai/blog/linkedin-intelligence-report-q4-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts that went out 20 to 30 hours after the writer’s previous post earned 13% more reactions and comments than the typical post.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In NBK Social Research's study of 74,119 public LinkedIn posts from 346 writers, posts made 20 to 30 hours after the writer's previous post (the next day) earned 13% more reactions and comments than the typical post.",
+   "url": "https://www.nbksocial.com/journal/linkedin-posting-schedule-one-a-day-the-next-day/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "los años de mayor nivel de publicaciones (2022 y 2023) reciben los menores niveles de engagement, tanto en su valor medio como en la mediana",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 9,
+   "text": "In the Deloitte Insights LinkedIn study (2,799 posts, 2019-2025), the years with the most posts (2022 and 2023) had the lowest mean and median interactions per post.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "our engagement rate analysis of 15.7M posts suggests that reach per post tends to decline at higher frequencies.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer's analysis of 15.7M posts suggests that reach per post tends to decline at higher posting frequencies, even though higher frequency is associated with greater total engagement and follower growth.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "11+ posts per week: the biggest gains (+16,946 impressions per post, +1.40 percentage points, 3x more engagements).",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer found that accounts posting 11+ times per week gained about 16,946 more impressions per post, a 1.40 percentage point higher engagement rate, and 3x more engagements per post.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting_frequency_bin11+ Posts  1.404902   0.112994 12.43343 < 2.2e-16 ***",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Buffer fixed effects model, posting 11+ times per week raised engagement rate per post by about 1.40 points relative to posting once per week, the largest effect among the frequency bins.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a week with 3–4 posts brought 1.10 times an account's typical weekly engagement, and 8 or more brought 1.31 times.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "traxy found weekly engagement rose with posting frequency but with diminishing returns: 1 post/week gave 0.72× the account's typical week, 2 posts gave 0.99×, 3–4 gave 1.10×, and 8+ gave 1.31×.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Impressions per year: 31,135 vs. 49,385 (+59%)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Willow found that posting twice weekly raised yearly impressions from 31,135 to 49,385 (+59%) compared with posting once weekly, despite the small per-post dip.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All three were really measuring who was doing the posting.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The flypost.io study concluded that the apparent advantage of frequent posters per post was really measuring who was doing the posting, not posting frequency itself.",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "In weeks with 2 posts, each post got -9% vs single-post weeks; 3 to 4 posts -16%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "LigoSocial found that on LinkedIn, weeks with 2 posts gave each post 9% less engagement than single-post weeks, and weeks with 3 to 4 posts gave each post 16% less.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Active (3-6/week) | 0.93% | 227 |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Active posters (3-6/week) had a 0.93% engagement rate in the ViralBrain LinkedIn analysis.",
+   "url": "https://www.viralbrain.ai/blog/linkedin-intelligence-report-q4-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts that went out within six hours of the last one earned 20% less.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the NBK study, LinkedIn posts published within six hours of the writer's previous post earned 20% fewer reactions and comments than the typical post.",
+   "url": "https://www.nbksocial.com/journal/linkedin-posting-schedule-one-a-day-the-next-day/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "un mayor número de publicaciones no conlleva un mayor nivel de interacción, sino que, por el contrario, puede contribuir al agotamiento de la audiencia",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 9,
+   "text": "The Deloitte Insights analysis concludes that publishing more posts does not produce more interaction per post and may contribute to audience fatigue.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting more helps you grow in aggregate, but each individual post may reach a smaller share of your audience.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer says posting more helps accounts grow in aggregate, but each individual post may reach a smaller share of the audience.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6 to 10 posts per week: stronger lift (+5,001 impressions per post, +0.76 percentage points).",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer found that posting 6 to 10 times per week yielded about 5,001 more impressions per post and a 0.76 percentage point higher engagement rate.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting_frequency_bin6-10 Posts 0.758123   0.052327 14.48806 < 2.2e-16 ***",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Buffer fixed effects model, posting 6-10 times per week raised engagement rate per post by about 0.76 points relative to posting once per week.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We analyzed 5,694 LinkedIn posts from 204 B2B profiles that traxy tracks, published from August 1 to November 10, 2026",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "traxy's study analyzed 5,694 LinkedIn posts from 204 mostly B2B profiles published August 1 to November 10, 2026, comparing each post to the same account's typical post.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The algorithm splits reach across more posts when you publish more frequently, so the per-post number dips slightly, but the total impact surges.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Willow reports that LinkedIn's algorithm splits reach across more posts when a page publishes more often, so per-post reach dips slightly while total impact rises.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Same person, same audience, same writing ability. That rules out the biggest source of false results: differences between people.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The flypost.io study compared each creator against their own posts (same person, same audience, same writing ability) to remove differences between people as a source of false results.",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Even at 5 to 7 posts a week, total weekly engagement is several times a single post.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Even though per-post engagement falls at 5 to 7 posts a week, LigoSocial found total weekly engagement remains several times that of a single post.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Regular (1-2/week) | 1.13% | 153 |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Regular posters (1-2/week) had a 1.13% engagement rate in the ViralBrain LinkedIn analysis.",
+   "url": "https://www.viralbrain.ai/blog/linkedin-intelligence-report-q4-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posts in the busier weeks earned 0.93 of posts in the quieter weeks, about 7% less. Only 48 of 131 writers did better when they were busier.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "When comparing each writer's busier weeks with their quieter weeks, posts in busier weeks earned about 7% less (0.93), and only 48 of 131 writers did better when busier, suggesting posting more in a week does not lift per-post engagement.",
+   "url": "https://www.nbksocial.com/journal/linkedin-posting-schedule-one-a-day-the-next-day/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "en el que aumenta casi 1 punto porcentual respecto al periodo anterior con cerca de un 45% menos de publicaciones",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 9,
+   "text": "Mean engagement rate for Deloitte Insights on LinkedIn rose by almost 1 percentage point in 2024 while posts fell by about 45%.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "top-performing accounts post more frequently than the median user — and they do it consistently across the year, not just during spikes.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer found that top-performing accounts post more frequently than the median account across platforms, and do so consistently across the year.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2 to 5 posts per week: modest lift in reach (+1,182 impressions per post) and engagement rate (+0.23 percentage points).",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer found that posting 2 to 5 times per week yielded a modest lift of about 1,182 more impressions per post and 0.23 percentage points higher engagement rate.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting_frequency_bin2-5 Posts  0.232717   0.023557  9.87882 < 2.2e-16 ***",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Buffer fixed effects model, posting 2-5 times per week raised engagement rate per post by about 0.23 points relative to posting once per week.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts published less than 24 hours after the account's previous post got 0.98 times its usual engagement, against 1.02 times for posts three to six days apart",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Posts published less than 24 hours after the account's previous post got 0.98× usual engagement versus 1.02× for posts three to six days apart, so back-to-back-day posting cost little.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bursty pages: 138 posts/year (34% more), crammed into just 28.8% of weeks",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Pages that posted about 34% more content (138 posts/year) in bursts, in only 28.8% of weeks, had 6x fewer impressions per post and 9x fewer engagements per post than steady pages (103 posts/year across 88.5% of weeks).",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A person only has one posting frequency, so we could not compare ... The pattern is strong and consistent, but we cannot prove the posting caused it.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "flypost.io rates its evidence on posting frequency as weaker than the rest of its analysis, because each person has only one posting frequency and within-person comparison was not possible; the pattern cannot prove causation.",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Posts made within 24 hours of the author's previous post got -10% vs posts made 2 to 4 days after the last one (95% CI -13% to -7%).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "LigoSocial found that LinkedIn posts made within 24 hours of the author's previous post got 10% less engagement than posts made 2 to 4 days after the last one (95% CI -13% to -7%, 869 authors, high confidence).",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Occasional (<1/week) | 2.16% | 124 |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Occasional posters (<1/week) had the highest engagement rate, 2.16%, in the ViralBrain LinkedIn analysis.",
+   "url": "https://www.viralbrain.ai/blog/linkedin-intelligence-report-q4-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Writers posting six to seven times a week came out highest, with a typical post of 379 reactions and comments.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Among core-group writers (typical post at least 100 reactions and comments), those posting six to seven times a week had the highest typical post (379), versus 139 for under once a week and 283 for eight or more times a week.",
+   "url": "https://www.nbksocial.com/journal/linkedin-posting-schedule-one-a-day-the-next-day/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "destaca que se consiga con un 58% menos de esfuerzo en términos de publicaciones",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 9,
+   "text": "In 2025 Deloitte Insights achieved its highest mean engagement rate (3.28%) with only 152 posts, about 58% fewer than the prior comparison period.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The gap is widest on text-forward platforms: X, LinkedIn, and Threads.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The frequency gap between top performers and median accounts is widest on text-forward platforms including LinkedIn, X, and Threads.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn doesn’t “cap” your reach or punish you for posting often.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer concluded that posting more frequently on LinkedIn did not reduce per-post performance; it found no penalty for posting too much.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts that post just once per week consistently perform worse than their own baseline, showing negative Z-scores for both engagements per post and engagement rates.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Buffer analysis found that LinkedIn accounts posting once per week performed below their own baseline on engagements per post and engagement rate.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Buffer's study of more than 2 million posts, which compared each account's busier and quieter weeks in the same way, also found that posting more often was linked to more impressions per post",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Buffer's study of over 2 million posts, using the same within-account comparison, also linked more frequent posting to more impressions per post.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Impressions per post more than double: 106 to 233",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Moving from posting in some weeks to most weeks more than doubled impressions per post on LinkedIn pages, from 106 to 233.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We tested the most repeated rules against 116,000+ posts from 2,400+ B2B creators, comparing every creator against their own posts, and re-ran everything in October 2026.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The flypost.io analysis covered 116,000+ posts from 2,400+ B2B creators and was run in July 2026 and re-run in October 2026.",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "past about 4 posts a week each post earns noticeably less.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "LigoSocial reports that past about 4 posts a week, each LinkedIn post earns noticeably less engagement.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quality > Quantity: Occasional (<1/week) posters have 4.0x higher engagement rates than",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "ViralBrain found occasional posters (<1/week) have 4.0x higher engagement rates than daily posters, summarized as quality over quantity (the comparison is truncated in the source).",
+   "url": "https://www.viralbrain.ai/blog/linkedin-intelligence-report-q4-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A post made less than 12 hours after the same writer’s previous post earned 0.82 of that writer’s posts made 20 or more hours apart, about 18% less.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Within-writer comparison: a post made less than 12 hours after the previous post earned about 18% less than that writer's posts made 20 or more hours apart, and only 31 of 131 writers did better posting fast.",
+   "url": "https://www.nbksocial.com/journal/linkedin-posting-schedule-one-a-day-the-next-day/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2023 655 40,52671756 28 39,14657789 2024 361 60,50692521 42 69,83819062 2025 152 94,00657895 75,5 66,89514348",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 9,
+   "text": "Mean interactions per post were lowest in 2023 (40.5, with 655 posts) and highest in 2025 (94.0, with 152 posts).",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts that didn't post in a given week consistently underperformed their own baseline growth rates.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer's 'no-post penalty' analysis found that accounts that did not post in a given week underperformed their own baseline follower growth, and even 1–2 posts per week improved on silent weeks.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting more always helps, but the marginal payoff decreases as you climb higher.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer reports diminishing marginal returns: posting more always helped, but gains grow incremental at higher frequencies.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "even though reach per post tends to decline as posting frequency rises, both engagement rate and total reach rise as people post more frequently",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Buffer analysis found that reach per post declines as posting frequency rises, even though engagement rate and total reach rise.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts posting less than once a week had a median of 0.58 engagements per 100 followers, against 0.20–0.27 for accounts posting three or more times a week.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Raw cross-account comparisons make frequent posters look worse (0.58 engagements per 100 followers for under once a week vs 0.20–0.27 for 3+ times a week) because frequent posters are much larger accounts, which is why traxy compares each account with itself.",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagements per post more than double: 2.7 to 5.9",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Moving from posting in some weeks to most weeks more than doubled engagements per post, from 2.7 to 5.9.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Sample 134,522 posts from 1,499 real LinkedIn profiles, January 2023 to September 2026",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "LigoSocial's analysis is based on 134,522 posts from 1,499 LinkedIn profiles between January 2023 and September 2026.",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Comprehensive analysis of 53,352 LinkedIn posts from 1,206 creators.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The ViralBrain analysis covered 53,352 LinkedIn posts from 1,206 creators, so the frequency findings rest on this dataset.",
+   "url": "https://www.viralbrain.ai/blog/linkedin-intelligence-report-q4-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A post made four to eight days after the last one earned 7% less than the typical post. After more than eight days away, it earned 37% less.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Long gaps also reduce per-post engagement: posts made four to eight days after the last one earned 7% less than typical, and after more than eight days earned 37% less.",
+   "url": "https://www.nbksocial.com/journal/linkedin-posting-schedule-one-a-day-the-next-day/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "las diferencias en la media en el engagement rate no experimenta grandes cambios hasta el año 2024",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 9,
+   "text": "The engagement rate averaged roughly 2.2-2.4% from 2019 to 2023 regardless of post volume (309 to 655 posts), before rising in 2024.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts posting 10+ times per week saw the largest gains, averaging 32 additional followers per week compared to silent weeks.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Accounts posting 10+ times per week averaged 32 additional followers per week compared to silent weeks, the largest gains observed.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Post as often as you can — as long as the quality stays high. Low-quality content posted frequently won’t yield great results.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's data scientist cautioned that content quality must stay high for higher posting frequency to pay off.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q11"
+}

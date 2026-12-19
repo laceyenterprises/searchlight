@@ -1,0 +1,165 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:10:39.343406Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1486,
+   "chars_kept": 1497,
+   "clip": false,
+   "published": "2026-01-02",
+   "sha256": null,
+   "sha256_kept": "b359bb5f569886c60a596ac5925340143aa247c2ae73e898d9829f39846f702d",
+   "title": "Agentic AI Case Study: 80% Faster Support Issue Resolution",
+   "url": "https://getsquid.ai/blog/agentic-ai-support-issue-diagnosis-case-study"
+  },
+  {
+   "chars_delivered": 878,
+   "chars_kept": 885,
+   "clip": false,
+   "published": "2026-01-20",
+   "sha256": null,
+   "sha256_kept": "f77de7daa46415adb4da428fc18735a5fa699791c853d72b00c5316795cd4aab",
+   "title": "AI virtual agent for customer support | KeyDelta case study",
+   "url": "https://keydelta.com/case-studies/ai-virtual-agent"
+  },
+  {
+   "chars_delivered": 3106,
+   "chars_kept": 3117,
+   "clip": false,
+   "published": "2026-02-11",
+   "sha256": null,
+   "sha256_kept": "ddb3b15528425de397cff1dce1852c6af16424aebe1dfc9775f2f4b0b331eb87",
+   "title": "Air India: Virtual customer support agent",
+   "url": "https://www.contextwindows.ai/case-study/air-india-virtual-customer-support-agent"
+  },
+  {
+   "chars_delivered": 876,
+   "chars_kept": 883,
+   "clip": false,
+   "published": "2026-03-10",
+   "sha256": null,
+   "sha256_kept": "16464a9d38bc5af2451f07de5084a0ac05de724cc159e21da0f62609f083f8bd",
+   "title": "Case Study: AI Agent Deployment for a SaaS Company",
+   "url": "https://www.braincuber.com/blog/case-study-ai-agent-deployment-saas-company"
+  },
+  {
+   "chars_delivered": 705,
+   "chars_kept": 720,
+   "clip": false,
+   "published": "2026-03-08",
+   "sha256": null,
+   "sha256_kept": "47d2564d15aaff1f1d7a761690a380e5019bb098064124e0c6f0773a2b188d28",
+   "title": "AI support agents: why removing humans increased CSAT by 20%",
+   "url": "https://www.ability.ai/blog/ai-support-agents-csat-case-study"
+  },
+  {
+   "chars_delivered": 796,
+   "chars_kept": 799,
+   "clip": false,
+   "published": "2026-03-17",
+   "sha256": null,
+   "sha256_kept": "9e6ec8b88cca88b981bba2f9139c22bc7c06b740c077f1d847e3d567bcee922c",
+   "title": "Agentic AI Powers CX Transformation, Reducing AHT by 60% for a Leading Fintech",
+   "url": "https://www.sutherlandglobal.com/insights/case-study/agentic-ai-reduces-aht-fintech-cx-transformation"
+  },
+  {
+   "chars_delivered": 633,
+   "chars_kept": 636,
+   "clip": false,
+   "published": "2026-05-12",
+   "sha256": null,
+   "sha256_kept": "30b44b72f09a2a1c25f53b434493f231207b7bd29bcca2f5f45c8fb57075459c",
+   "title": "AI Customer Support Agent — 75% Tier-1 Ticket Deflection for Fortune 500 SaaS",
+   "url": "https://www.dreamztech.com/ai-customer-support-agent-case-study/"
+  },
+  {
+   "chars_delivered": 615,
+   "chars_kept": 626,
+   "clip": false,
+   "published": "2026-03-12",
+   "sha256": null,
+   "sha256_kept": "f645a99f2e9eecfa223cc0ef40c090f817643b170c41ea90447489ac58a38feb",
+   "title": "How Much Does AI Reduce Customer Service Agent Workload in 2026?",
+   "url": "https://www.comm100.com/blog/ai-reduce-customer-service-agent-workload/"
+  },
+  {
+   "chars_delivered": 1112,
+   "chars_kept": 1115,
+   "clip": false,
+   "published": "2026-02-14",
+   "sha256": null,
+   "sha256_kept": "eddf4293d12bf0928d8925972bdd7105a28e852e06446cbe4011f73f3251b1b3",
+   "title": "E-Commerce Brand Cuts Customer Service Costs 62% with Multi-Agent AI",
+   "url": "https://affixed.ai/case-studies/ecommerce-customer-service-ai-automation"
+  },
+  {
+   "chars_delivered": 700,
+   "chars_kept": 711,
+   "clip": false,
+   "published": "2026-02-16",
+   "sha256": null,
+   "sha256_kept": "2c2bb8584b0775d97e509181a2fab56344e137faf72a29290e1641d415da3092",
+   "title": "AI Agents for Customer Support Ticketing: 2026 Guide",
+   "url": "https://aiagentskit.com/blog/ai-agents-customer-support-ticketing/"
+  }
+ ],
+ "latency_ms": 407.0,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q23",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "AI agents support queue resolution time",
+    "AI customer service average handle time reduction",
+    "AI support agent deployment resolution time case study"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "a922410cb2124dc0a5fbfc495757589d",
+ "response": {
+  "chars": 13469,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:10:38.936330Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

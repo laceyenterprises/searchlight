@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "0b8275b734e8fc87",
+ "resolved_url": "https://www.evalshift.dev/blog/build-a-golden-suite-from-production-traffic",
+ "url": "https://www.evalshift.dev/blog/build-a-golden-suite-from-production-traffic",
+ "verdicts": {
+  "A golden case in the post's schema holds the input, history, tools offered, expected tool calls, tool results, expected reply and tags, each taken from a specific part of the recorded run.": 1,
+  "The EvalShift post recommends building a golden suite by recording real agent runs with every model call, tool call and tool result, redacting them in process, converting each recorded turn into a test case, dropping duplicates and broken runs, tagging cases, and freezing the file before comparing models.": 1,
+  "The post advises recording the tool calls the model requested rather than only those the app executed, because executed calls reflect app retries, filtering and reordering.": 1,
+  "The post argues that suites written from memory only cover cases the team already handles, whereas the cases that break a model change mostly exist only in production traffic.": 1,
+  "The post says redaction must occur inside the capture path before serialization, since masking files after writing means raw personal data already sat on disk.": 1,
+  "To avoid risking production, the post recommends a fail-open recorder that can be toggled at runtime, where recorder failures become dropped recordings rather than request-path exceptions.": 1
+ },
+ "version": "insight-verify-v4"
+}

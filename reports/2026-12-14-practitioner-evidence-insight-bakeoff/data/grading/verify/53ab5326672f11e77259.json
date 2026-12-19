@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "5d8d66716e0c1abd",
+ "resolved_url": "https://www.digitalapplied.com/blog/ai-content-quality-rubric-12-point-scoring-system",
+ "url": "https://www.digitalapplied.com/blog/ai-content-quality-rubric-12-point-scoring-system",
+ "verdicts": {
+  "A Digital Applied 12-criterion rubric scored 0–10 per criterion has a publish threshold of 84 or higher out of 120, with a hold band allowing one revision pass.": 1,
+  "Digital Applied issued a 17 November 2026 correction removing figures and examples that had no record behind them.": 0,
+  "Digital Applied's rubric scores drafts on twelve 0–10 criteria (0–120 total): publish at 84 or above, hold 60–83 for one revision, and redraft below 60.": 1,
+  "Digital Applied's rubric sets thresholds of at least 6 attributable claims per 1,000 words for thought-leadership and at least 10 for data-led content.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "65baa8f105ace758",
+ "resolved_url": "https://trydock.ai/blog/business-agents",
+ "url": "https://trydock.ai/blog/six-weeks-of-building-in-public",
+ "verdicts": {
+  "Dock dropped cross-posting blog content as Twitter/LinkedIn threads because the threads got engagement but did not drive traffic back to the blog.": 0,
+  "Dock published 41 blog posts in six weeks because posts were a byproduct of workspace activity rather than standalone marketing efforts.": 0,
+  "Dock reported that publishing several changelog entries per week made readers return, so the cadence itself created the readership.": 0,
+  "Dock's public build-in-public effort produced 22 unsolicited inbound conversations from the changelog and blog, about a third of which became design partners.": 0,
+  "Dock's public changelog drew more than 6,000 readers over six weeks of shipping publicly and frequently.": 0,
+  "Dock's thread about a six-hour outage had more engagement than any of its launch posts, and readers said watching the recovery built trust.": 0
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,228 @@
+{
+ "arm_id": "tavily.research.mini",
+ "cell_sha": "e3a49c92a3982fee",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "the median at 2.56% for accounts under 1,000 followers, peaking at 2.68% in the 1,001–5,000 band, and falling to 1.53% above 100,000 followers",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "AuthoredUp's analysis of 372,812 personal-profile posts reports a median engagement rate of 2.56% per impression for accounts with 0–1,000 followers.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the 1,001–5,000 bracket has both the highest median and the widest interquartile range (1.56% to 4.29%)",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "AuthoredUp reports a median per-impression engagement rate of 2.68% for personal profiles with 1,001–5,000 followers, the highest band, with an interquartile range of 1.56% to 4.29%.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "falling to 1.53% above 100,000 followers",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "AuthoredUp reports a median per-impression engagement rate of 1.53% for personal profiles above 100,000 followers.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "engagement holds roughly steady from zero to 20,000 followers (2.53–2.68%), then drops at 50,000+ (1.78%)",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "AuthoredUp says engagement holds roughly steady at 2.53–2.68% from zero to 20,000 followers, then drops to 1.78% at 50,000+.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "states that a 1.5–2% rate for a 50,000+ account is normal rather than underperformance",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "AuthoredUp attributes the decline in engagement at larger accounts to wider default distribution reaching distant connections who are less likely to engage, and says 1.5–2% is normal for a 50,000+ account.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a peak in the 2,500–4,999 band (2.42%) and a fall only at 10,000+ (1.77%)",
+   "quote_found": false,
+   "resolved_url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "source_index": 8,
+   "text": "contentin.io's 100,000-post dataset reports median engagement of 2.42% for accounts with 2,500–4,999 followers and 1.77% for accounts with 10,000+ followers.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5, 7, 9, 10 and 13 engagements per post across its five bands",
+   "quote_found": false,
+   "resolved_url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "source_index": 8,
+   "text": "contentin.io reports raw median engagements per post rising with audience size: 5, 7, 9, 10 and 13 across its five follower bands.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2.86% for accounts under 1,000 followers against 1.33% for accounts over 50,000",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "tryordinal reports engagement of 2.86% for accounts under 1,000 followers versus 1.33% for accounts over 50,000.",
+   "url": "https://www.tryordinal.com/blog/linkedin-engagement-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a post-level median of roughly 1.90% across account sizes, against the 5.20% impression-based organic average from SocialInsider",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "tryordinal cites a post-level median of roughly 1.90% across account sizes, versus a 5.20% SocialInsider average it characterises as skewed by viral outliers.",
+   "url": "https://www.tryordinal.com/blog/linkedin-engagement-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Typical engagement rate falls from 0.96% under 1,000 followers to 0.43% at 1,000–3,000, 0.31% at 3,000–6,000, 0.18% at 6,000–10,000 and 0.12% at 10,000+",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "LigoSocial's per-follower dataset of 134,522 posts reports typical engagement rate falling from 0.96% under 1,000 followers to 0.12% at 10,000+.",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "typical engagement counts per post are 4 (under 1,000), 7.5 (1,000–3,000), 13 (3,000–6,000), 15 (6,000–10,000) and 20 (10,000+)",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "LigoSocial reports typical engagements per post of 4 (under 1,000 followers) rising to 20 (10,000+ followers).",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The typical post earns 10 engagements and a 0.32% rate, the top quarter of authors reach 0.83% or more",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "LigoSocial reports a typical post rate of 0.32% and a top-quarter author rate of 0.83% or more.",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "nano accounts of 1,000–5,000 followers, which average 5.42%, while accounts above 500,000 followers average just 1.08%",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Socialinsider's analysis of 1.3 million posts from 16,645 business pages reports a 5.20% average per-impression rate, with nano accounts (1,000–5,000 followers) at 5.42% and accounts above 500,000 followers at 1.08%.",
+   "url": "https://socialnexis.com/guides/linkedin-engagement-rate-b2b-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn's median engagement at 6.2% of reach in 2025",
+   "quote_found": false,
+   "resolved_url": "https://www.milan-novotny.com/statistics/b2b-social-media-statistics/",
+   "source_index": 4,
+   "text": "Buffer's analysis of over 52 million posts reports LinkedIn median engagement of 6.2% of reach in 2025.",
+   "url": "https://www.milan-novotny.com/statistics/b2b-social-media-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "median engagement rate of 5.10% (p75 8.61%, p90 21.63%)",
+   "quote_found": false,
+   "resolved_url": "https://www.oktopost.com/linkedin-benchmark-report/",
+   "source_index": 12,
+   "text": "Oktopost's Q1 2026 benchmark reports a median engagement rate of 5.10% for B2B LinkedIn company pages (p75 8.61%, p90 21.63%).",
+   "url": "https://oktopost.com/linkedin-benchmark-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6.64% for 11–50 employees, 5.75% for 51–200, 5.64% for 201–500, 5.12% for 501–1,000, 5.22% for 1,001–5,000 and 4.91% for 10,000+",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Oktopost's company-size gradient runs 6.64% for 11–50 employees down to 4.91% for 10,000+, with 5.75% for 51–200, 5.64% for 201–500, 5.12% for 501–1,000 and 5.22% for 1,001–5,000.",
+   "url": "https://www.oktopost.com/wp-content/uploads/2026/06/oktopost-linkedin-benchmark-report-q1-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the 5,001–10,000 band is shown as a suppressed slot because it had zero publishable cells in March and in every Q1 month",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Oktopost's 5,001–10,000 employee band is suppressed because it had no publishable cells in any Q1 month.",
+   "url": "https://www.oktopost.com/wp-content/uploads/2026/06/oktopost-linkedin-benchmark-report-q1-2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "pages with 1,000 to 5,000 followers often achieve 4% to 8%, while pages with over 50,000 followers generally see around 1% to 3%",
+   "quote_found": false,
+   "resolved_url": "https://blog.closelyhq.com/linkedin-engagement-rate-benchmarks-by-industry/",
+   "source_index": 1,
+   "text": "CloselyHQ says pages with 1,000–5,000 followers often achieve 4–8% engagement, while pages over 50,000 followers generally see about 1–3%, on organic content.",
+   "url": "http://blog.closelyhq.com/linkedin-engagement-rate-benchmarks-by-industry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2.59% against 2.36% — while a median personal post got about 1.5x the impressions (1,006 against 659)",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "AuthoredUp found company pages had a slightly higher median engagement rate than personal profiles (2.59% vs 2.36%), while personal posts got about 1.5x the impressions (1,006 vs 659).",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "personal profiles achieve engagement rates approximately 63% higher than company pages on average",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "SocialNexis reports personal profiles achieve engagement rates approximately 63% higher than company pages on average.",
+   "url": "https://socialnexis.com/guides/linkedin-engagement-rate-b2b-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "personal profiles at around 4.7% median engagement against 1 to 2% for company pages",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Sprout Social's Q1 2026 index puts personal profiles at around 4.7% median engagement versus 1 to 2% for company pages.",
+   "url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-analytics-kpis-measurement/good-engagement-rate-social-media-benchmarks-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a median post's impressions equal 45% of followers under 500 followers but only 3% above 250,000 followers",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The Shield Index (2026), as cited by TheGrowthSyndicate, found median post impressions equal 45% of followers under 500 followers but only 3% above 250,000 followers.",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a median engagement per post of 3.6% (Buffer, February 2025, on 2024 data from 10.2 million posts) and an engagement-per-follower figure of 0.12%",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "For X, Buffer reported a median engagement per post of 3.6% and Socialinsider an engagement-per-follower figure of 0.12%, with no breakdown by follower band.",
+   "url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-analytics-kpis-measurement/good-engagement-rate-social-media-benchmarks-2026",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q14",
+ "render": {
+  "chars_in": 13880,
+  "chars_out": 13880,
+  "citations_from_list": 60,
+  "citations_mapped": 73,
+  "citations_unmapped": 0,
+  "renderer": "tavily-research"
+ },
+ "render_sha": "031b6f01cc53fe5b"
+}

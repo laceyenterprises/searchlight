@@ -1,0 +1,549 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "4a62c1d437f4d437",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Peec AI's analysis of 30 million sources found that Reddit ranks first across ChatGPT, Google AI Overviews, Gemini, and Perplexity combined for AI citations.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/technical-content/technical-content-marketing/",
+   "source_index": 1,
+   "text": "Peec AI's analysis of 30 million sources found Reddit ranks first among cited domains across ChatGPT, Google AI Overviews, Gemini, and Perplexity combined.",
+   "url": "https://hackmamba.io/technical-content/technical-content-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "4,000+ views per post\nAchievable within 30 days for polished technical content with strong engagement.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DEV Community is described as delivering 4,000+ views per post, achievable within 30 days for polished technical content with strong engagement.",
+   "url": "https://www.digitalapplied.com/blog/content-amplification-strategy-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The thread stays visible in Google and keeps bringing visitors over time (see image below) The reddit thread ranks on google bringing in 100s of visitors.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-channels/",
+   "source_index": 3,
+   "text": "A Reddit thread on a developer-marketing topic ranks on Google and brings in hundreds of visitors, showing Reddit threads can send sustained search-driven traffic.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-channels",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Because HackerNoon has strong domain authority, articles often rank in search engines and continue generating traffic long after publication.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HackerNoon articles often rank in search engines and keep generating traffic long after publication because of the site's strong domain authority, making search a traffic source for them.",
+   "url": "https://www.infrasity.com/blog/top-developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dev.to | Engagement & Feedback | 1,500–5,000 views for tagged tutorials",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 5,
+   "text": "Dev.to tagged tutorials typically get about 1,500–5,000 views when syndicated there, per the daily.dev guide.",
+   "url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dev.to | Engagement & Feedback | 1,500–5,000 views for tagged tutorials | RSS-to-Draft automation",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 6,
+   "text": "Dev.to tagged tutorials typically reach about 1,500–5,000 views, and Dev.to's primary role as a syndication channel is engagement and feedback.",
+   "url": "https://business.daily.dev/resources/content-syndication-developers-where-how-to-distribute-technical-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "You stop spamming Reddit and start engaging on Mastodon and Lobsters. You break the 2,000 monthly reader tier.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The NixCoders.org blog guide says that by months 6-8 a developer blog owner should stop spamming Reddit and engage on Mastodon and Lobsters instead, which is when they reach about 2,000 monthly readers.",
+   "url": "https://www.marketingmedian.com?p=15182",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reach on DEV can come quickly when a topic aligns with current interests, but feed-based discovery can also be short-lived.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The DEV Community article states that DEV Community offers tag-based discovery and an active community, and that reach there can come quickly when a topic aligns with current interests.",
+   "url": "https://dev.to/oliver_bloom_6d9e70fc5718/best-developer-blogging-platforms-for-reach-4ao5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "83% of businesses with blogs distribute content through social media, while 47% use email newsletters and 36% use organic search.",
+   "quote_found": true,
+   "resolved_url": "https://www.vdiversify.com/how-to-grow-blog-traffic-without-social-media/",
+   "source_index": 9,
+   "text": "HubSpot's 2025 blogging research found that 83% of businesses with blogs distribute their content through social media.",
+   "url": "https://www.vdiversify.com/how-to-grow-blog-traffic-without-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Search (SEO) | 10+ posts | 2 to 6 months | Very high | Yes |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Distribb guide says search (SEO) works from about 10+ posts, takes 2 to 6 months to a first visitor, has a very high ceiling, and compounds.",
+   "url": "https://distribb.io/blog/how-to-get-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "distribution is included on every post we publish, across Reddit, Hacker News, DEV.to, Hashnode, LinkedIn, our developer Discord, and newsletters.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/technical-content/technical-content-marketing/",
+   "source_index": 1,
+   "text": "Hackmamba lists Reddit, Hacker News, DEV.to, Hashnode, LinkedIn, a developer Discord, and newsletters as the distribution channels it uses for every post it publishes.",
+   "url": "https://hackmamba.io/technical-content/technical-content-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "700,000+ developers in an engaged technical community. Platform-native blog publishing with built-in canonical URL support enables direct syndication while maintaining SEO integrity.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DEV Community is described as having 700,000+ developers and built-in canonical URL support that allows syndication while maintaining SEO integrity.",
+   "url": "https://www.digitalapplied.com/blog/content-amplification-strategy-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The thread pulled in 43 upvotes and 64 comments.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-channels/",
+   "source_index": 3,
+   "text": "WarpStream's founders hosted an AMA in r/apachekafka that drew 43 upvotes and 64 comments, and linked to blog posts in answers, using Reddit to send readers to their content.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Articles are edited, promoted, and distributed through newsletters and social channels.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HackerNoon articles are distributed through newsletters and social channels, which are routes by which readers reach them.",
+   "url": "https://www.infrasity.com/blog/top-developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your blog alone reaches only about 10% of your potential developer audience. To expand your reach by 300–500%, syndicating content across platforms",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 5,
+   "text": "The daily.dev guide claims a developer's own blog alone reaches only about 10% of its potential developer audience, and that syndication can expand reach by 300–500%.",
+   "url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your blog alone reaches only about 10% of your potential developer audience. To expand your reach by 300–500%, syndicating content across platforms where developers are already active is key.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 6,
+   "text": "The daily.dev article claims a developer's own blog reaches only about 10% of the potential developer audience, and that syndicating across platforms can expand reach by 300–500%.",
+   "url": "https://business.daily.dev/resources/content-syndication-developers-where-how-to-distribute-technical-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "generic Linux tutorials do not rank, but highly specific bug-fix teardowns do. Traffic hits the 500-user mark.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The guide says that in months 3-5, highly specific bug-fix teardowns rank in search while generic Linux tutorials do not, bringing traffic to about 500 users.",
+   "url": "https://www.marketingmedian.com?p=15182",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GitHub Pages gives control, not distribution. Writers need to bring their own traffic through search, sharing, community participation, and reputation.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article says GitHub Pages gives authors control but not distribution, so writers must bring their own traffic through search, sharing, community participation, and reputation.",
+   "url": "https://dev.to/oliver_bloom_6d9e70fc5718/best-developer-blogging-platforms-for-reach-4ao5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "47% use email newsletters and 36% use organic search",
+   "quote_found": true,
+   "resolved_url": "https://www.vdiversify.com/how-to-grow-blog-traffic-without-social-media/",
+   "source_index": 9,
+   "text": "HubSpot's 2025 blogging research found that 47% of businesses with blogs distribute content through email newsletters.",
+   "url": "https://www.vdiversify.com/how-to-grow-blog-traffic-without-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Communities | Any | Days | Low to medium | No |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Distribb guide says community channels (forums, subreddits, Discord, Slack, Facebook groups) deliver first visitors within days but have a low-to-medium ceiling and do not compound.",
+   "url": "https://distribb.io/blog/how-to-get-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Front-page traction reaches a concentrated group of technical decision-makers and early adopters.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/technical-content/technical-content-marketing/",
+   "source_index": 1,
+   "text": "Hacker News front-page traction reaches a concentrated group of technical decision-makers and early adopters, though it is described as the hardest developer community to reach.",
+   "url": "https://hackmamba.io/technical-content/technical-content-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "150 million users with massive developer-focused servers like Reactiflux (220k+ members) and Python (170k+ members).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Discord is described as having 150 million users, with large developer servers such as Reactiflux (220k+ members) and Python (170k+ members).",
+   "url": "https://www.digitalapplied.com/blog/content-amplification-strategy-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When questions touched on deeper topics, they linked to blog posts, making the AMA more useful beyond Reddit",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-channels/",
+   "source_index": 3,
+   "text": "WarpStream's team linked to blog posts when questions touched on deeper topics, distributing their blogs through Reddit.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a post reaches the front page, it can generate massive visibility within the developer ecosystem.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A Hacker News post that reaches the front page through community voting can generate massive visibility in the developer ecosystem, and many early-stage devtools startups have used Hacker News launches to gain early traction.",
+   "url": "https://www.infrasity.com/blog/top-developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reddit is best for link promotion, not full-text syndication . Share only the link to your original article",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 5,
+   "text": "Reddit is described as best suited to link promotion to the original article in relevant subreddits, not full-text syndication.",
+   "url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reddit is best for link promotion, not full-text syndication . Share only the link to your original article, targeting relevant subreddits for your content.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 6,
+   "text": "Reddit is best used for sharing links to the original article rather than full-text syndication, targeting relevant developer subreddits.",
+   "url": "https://business.daily.dev/resources/content-syndication-developers-where-how-to-distribute-technical-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Months 6-8: You figure out your distribution channels.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The guide says that in months 6-8 a blogger works out their distribution channels, indicating that distribution is a key traffic driver. It gives no channel-by-channel traffic breakdown.",
+   "url": "https://www.marketingmedian.com?p=15182",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Substack is strongest when the writer wants direct audience ownership through email subscriptions.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article says Substack is strongest for direct audience ownership through email subscriptions.",
+   "url": "https://dev.to/oliver_bloom_6d9e70fc5718/best-developer-blogging-platforms-for-reach-4ao5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "while 47% use email newsletters and 36% use organic search.",
+   "quote_found": true,
+   "resolved_url": "https://www.vdiversify.com/how-to-grow-blog-traffic-without-social-media/",
+   "source_index": 9,
+   "text": "HubSpot's 2025 blogging research found that 36% of businesses with blogs use organic search as a distribution channel.",
+   "url": "https://www.vdiversify.com/how-to-grow-blog-traffic-without-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It will not build a blog on its own. It will get your first hundred readers",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Distribb guide says community promotion alone will not build a blog, but can bring roughly the first hundred readers and reveal which posts people care about.",
+   "url": "https://distribb.io/blog/how-to-get-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| AI referral sessions | Traffic from ChatGPT, Perplexity, Claude, Gemini, Copilot | GA4 channel grouping for AI referrers |",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/technical-content/technical-content-marketing/",
+   "source_index": 1,
+   "text": "The guide recommends tracking AI referral sessions from ChatGPT, Perplexity, Claude, Gemini, and Copilot as a distinct traffic source via GA4 channel grouping.",
+   "url": "https://hackmamba.io/technical-content/technical-content-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hashnode pairs a developer-native audience with SEO-safe syndication tools, enabling you to ship technical stories fast while protecting primary domain authority.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Hashnode is described as pairing a developer-native audience with SEO-safe syndication tools that protect the primary domain's authority.",
+   "url": "https://www.digitalapplied.com/blog/content-amplification-strategy-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Referral traffic from GitHub to documentation or product site.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-channels/",
+   "source_index": 3,
+   "text": "GitHub referral traffic to documentation or product sites is a KPI for the GitHub channel.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Click-through traffic from Stack Overflow to your documentation or site.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "For Stack Overflow, the suggested KPIs include click-through traffic from Stack Overflow to a product's documentation or site, and mentions or links from Stack Overflow appearing in search results.",
+   "url": "https://www.infrasity.com/blog/top-developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Medium’s algorithm prioritizes content that keeps readers on the platform, so while click-through rates to your blog may be lower",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 5,
+   "text": "Medium's algorithm favors keeping readers on the platform, so click-through to the author's own blog may be lower, though it gives exposure to a broader audience including non-developers.",
+   "url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Medium’s algorithm prioritizes content that keeps readers on the platform, so while click-through rates to your blog may be lower, you gain exposure to a broader audience",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 6,
+   "text": "Medium offers very high broad reach (100M+ monthly readers), but its algorithm favors keeping readers on-platform, so click-through to the original blog may be lower.",
+   "url": "https://business.daily.dev/resources/content-syndication-developers-where-how-to-distribute-technical-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Easy sharing across search, AI tools, and social channels",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article lists channels that matter for developer blog reach: search, AI tools, and social channels for sharing, plus built-in audience or publication networks and search visibility for long-tail technical topics.",
+   "url": "https://dev.to/oliver_bloom_6d9e70fc5718/best-developer-blogging-platforms-for-reach-4ao5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The research also found that 38% of businesses with blogs said they sourced most traffic organically.",
+   "quote_found": true,
+   "resolved_url": "https://www.vdiversify.com/how-to-grow-blog-traffic-without-social-media/",
+   "source_index": 9,
+   "text": "HubSpot's 2025 blogging research found that 38% of businesses with blogs said they sourced most of their traffic organically.",
+   "url": "https://www.vdiversify.com/how-to-grow-blog-traffic-without-social-media",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Weeks one to eight, you get traffic only from channels where you borrow someone else's audience.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Distribb guide says that in weeks one to eight a new blog gets traffic only from borrowed-audience channels such as guest posts, communities and LinkedIn, in the tens of visitors rather than hundreds.",
+   "url": "https://distribb.io/blog/how-to-get-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| GitHub referral traffic | Whether content is linked from repositories and READMEs | GA4 referral report |",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/technical-content/technical-content-marketing/",
+   "source_index": 1,
+   "text": "The guide recommends measuring GitHub referral traffic to see whether content is linked from repositories and READMEs.",
+   "url": "https://hackmamba.io/technical-content/technical-content-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Monday: Syndicate 2–3 posts to Medium, DEV Community, Hashnode (canonicalized).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide's suggested weekly cadence includes syndicating 2-3 posts to Medium, DEV Community and Hashnode with canonical URLs on Monday.",
+   "url": "https://www.digitalapplied.com/blog/content-amplification-strategy-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TLDR Newsletter, which reaches more than 1.25 million readers",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-channels/",
+   "source_index": 3,
+   "text": "Developer newsletters such as TLDR reach over 1.25 million readers and are a channel for placing technical content in front of developers.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Strong discovery through tags and trending feeds",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "For Dev.to, discovery happens through tags and trending feeds, and suggested KPIs include traffic to product documentation.",
+   "url": "https://www.infrasity.com/blog/top-developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Medium | Broad Exposure | Very High (100M+ monthly readers)",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 5,
+   "text": "Medium is characterized as having very high reach (100M+ monthly readers) and Hacker News/Lobste.rs as high-reach, quality-focused channels.",
+   "url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hacker News/Lobste.rs | Thought Leadership | High (quality-focused) | Community-driven curation",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 6,
+   "text": "Hacker News and Lobste.rs are described as thought-leadership channels with high, quality-focused reach driven by community curation.",
+   "url": "https://business.daily.dev/resources/content-syndication-developers-where-how-to-distribute-technical-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Months three to six, long-tail search starts returning something on a site with twenty or more posts on a coherent topic.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Distribb guide says long-tail search typically begins returning a trickle in months three to six on a site with twenty or more posts on a coherent topic.",
+   "url": "https://distribb.io/blog/how-to-get-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Republish tutorials there with a canonical tag pointing to the original post",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/technical-content/technical-content-marketing/",
+   "source_index": 1,
+   "text": "DEV.to and Hashnode are developer-native publishing platforms where tutorials are republished with a canonical tag pointing to the original post.",
+   "url": "https://hackmamba.io/technical-content/technical-content-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "r/webdev\nEngineering-heavy build narratives.\n* r/entrepreneur\nGrowth stories, playbooks, lessons learned.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide recommends Reddit communities such as r/webdev, r/entrepreneur and r/marketing for distributing developer and growth content.",
+   "url": "https://www.digitalapplied.com/blog/content-amplification-strategy-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Compound-first channels should come before paid amplification.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-channels/",
+   "source_index": 3,
+   "text": "The source recommends compound-first channels (GitHub, Stack Overflow, Reddit) before paid amplification channels such as newsletters, workshops and creator partnerships.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-channels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Metrics to Track: Referral traffic, backlinks, engagement (e.g., comments, reactions), and Cost Per Lead (CPL) for paid efforts.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 5,
+   "text": "The guide recommends tracking referral traffic, backlinks, engagement and cost per lead as metrics for syndication channels.",
+   "url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Metrics to Track: Referral traffic, backlinks, engagement (e.g., comments, reactions), and Cost Per Lead (CPL) for paid efforts.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 6,
+   "text": "Recommended referral metrics to track for syndicated developer content include referral traffic, backlinks, engagement and, for paid efforts, Cost Per Lead.",
+   "url": "https://business.daily.dev/resources/content-syndication-developers-where-how-to-distribute-technical-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| YouTube | Any | 1 to 4 months | Very high | Yes |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Distribb guide rates YouTube as working from any post count, taking 1 to 4 months to a first visitor, with a very high ceiling and compounding.",
+   "url": "https://distribb.io/blog/how-to-get-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track channel-level traffic, conversions, and assisted conversions.\n* Identify the top 3–5 ROI platforms and reallocate effort accordingly.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide recommends monthly review of channel-level traffic and conversions to identify the top 3-5 ROI platforms and reallocate effort.",
+   "url": "https://www.digitalapplied.com/blog/content-amplification-strategy-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paid Options: daily.dev ads (targeting developers by skill), newsletters (e.g., TLDR, Bytes), sponsored posts.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+   "source_index": 6,
+   "text": "Paid channels that send developer readers include daily.dev ads targeted by skill, newsletters such as TLDR and Bytes, and sponsored posts.",
+   "url": "https://business.daily.dev/resources/content-syndication-developers-where-how-to-distribute-technical-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Internal linking | 20+ posts | 3 to 6 weeks | Medium | Yes |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Distribb guide says internal linking to your own archive needs 20+ posts and takes 3 to 6 weeks to show results, and it compounds.",
+   "url": "https://distribb.io/blog/how-to-get-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Built-in subscription discovery features with cross-posting capabilities to other newsletters. Email-first distribution model provides owned audience building",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Substack is described as offering built-in subscription discovery and cross-posting to other newsletters, with email-first distribution for building an owned audience.",
+   "url": "https://www.digitalapplied.com/blog/content-amplification-strategy-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Guest posting | Any | 2 to 6 weeks | Medium | Partly |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Distribb guide says guest posting works at any post count, takes 2 to 6 weeks to a first visitor, and compounds only partly.",
+   "url": "https://distribb.io/blog/how-to-get-blog-traffic",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q09"
+}

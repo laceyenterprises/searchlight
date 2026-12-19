@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "385d6f6f2c07d35c",
+ "resolved_url": "https://business.daily.dev/resources/developer-content-syndication-distribute-technical-articles-beyond-blog/",
+ "url": "https://business.daily.dev/resources/content-syndication-developers-where-how-to-distribute-technical-content",
+ "verdicts": {
+  "Dev.to tagged tutorials typically reach about 1,500–5,000 views, and Dev.to's primary role as a syndication channel is engagement and feedback.": 1,
+  "Hacker News and Lobste.rs are described as thought-leadership channels with high, quality-focused reach driven by community curation.": 1,
+  "Medium offers very high broad reach (100M+ monthly readers), but its algorithm favors keeping readers on-platform, so click-through to the original blog may be lower.": 1,
+  "Paid channels that send developer readers include daily.dev ads targeted by skill, newsletters such as TLDR and Bytes, and sponsored posts.": 1,
+  "Recommended referral metrics to track for syndicated developer content include referral traffic, backlinks, engagement and, for paid efforts, Cost Per Lead.": 1,
+  "Reddit is best used for sharing links to the original article rather than full-text syndication, targeting relevant developer subreddits.": 1,
+  "The daily.dev article claims a developer's own blog reaches only about 10% of the potential developer audience, and that syndicating across platforms can expand reach by 300–500%.": 1
+ },
+ "version": "insight-verify-v4"
+}

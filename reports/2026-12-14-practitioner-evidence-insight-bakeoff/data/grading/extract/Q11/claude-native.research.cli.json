@@ -1,0 +1,209 @@
+{
+ "arm_id": "claude-native.research.cli",
+ "cell_sha": "fa00c213474e2c9a",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Each account's higher-frequency weeks were compared with its own quieter weeks, using z-scores and fixed-effects regression.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Buffer's analysis of more than 2 million LinkedIn posts from 94,000+ accounts compared each account's higher-frequency weeks with its own quieter weeks, using z-scores and fixed-effects regression.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2–5 | +1,182 | +0.23 percentage points",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Buffer's analysis, accounts posting 2–5 times a week gained 1,182 impressions per post and 0.23 percentage points of engagement rate compared with posting once a week.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6–10 | +5,001 | +0.76 percentage points",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Buffer's analysis, accounts posting 6–10 times a week gained 5,001 impressions per post and 0.76 percentage points of engagement rate compared with once a week.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "11+ | +16,946 | +1.40 percentage points, about 3x the engagements",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Buffer's analysis, accounts posting 11+ times a week gained 16,946 impressions per post and 1.40 percentage points of engagement rate, about 3x the engagements, compared with once a week.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The raw, unadjusted data shows higher engagement rates at 1 post/week, which Buffer calls misleading because engagement is spread across more posts.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Buffer says the raw, unadjusted data shows higher engagement rates at 1 post/week, which it calls misleading because engagement is spread across more posts.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average engagements per post: 47 at once a week, 65 at 2–3 times a week, 74 at 4 times a week.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Executive Presence's analysis of 8,000+ C-level executive posts found average engagements per post of 47 at once a week, 65 at 2–3 times a week, and 74 at 4 times a week.",
+   "url": "https://executivepresence.beehiiv.com/p/ep-063-why-posting-4x-per-week-actually-boosts-individual-post-performance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "executives posting 15+ times a month were 13% of the group but got 47% of all impressions",
+   "quote_found": false,
+   "resolved_url": "https://www.martechcube.com/executive-presence-unveils-2026-linkedin-report-for-ceos/",
+   "source_index": 5,
+   "text": "Executive Presence's 2026 report found that executives posting 15+ times a month were 13% of the group but received 47% of all impressions.",
+   "url": "https://www.martechcube.com/?p=317122",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Less than 2/month | 29 | 11 | 1–2/week | 18 | 35 | 2–4/week | 15 | 58 | About daily | 13 | 87 | More than daily | 8 | 114",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "MagicPost's analysis of 26,428 creators with 1k–10k followers found median likes per post fell from 29 (under 2 posts a month) to 13 (about daily) and 8 (more than daily).",
+   "url": "https://magicpost.in/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Weekly totals rose at every frequency step in every follower band.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "In MagicPost's data, median weekly likes for 1k–10k follower creators rose with frequency, from 11 a week at under 2 posts a month to 114 a week at more than daily.",
+   "url": "https://magicpost.in/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts with 50k+ followers went from 161 likes a week at under 2 posts a month to 1,156 a week at about daily",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "In MagicPost's data, accounts with 50k+ followers went from 161 likes a week at under 2 posts a month to 1,156 a week at about daily.",
+   "url": "https://magicpost.in/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median LinkedIn engagement rate was about 6.2% in 2025, down from about 6.4–6.5% in 2024.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Buffer's 2026 cross-platform report found median LinkedIn engagement rate was about 6.2% in 2025, down from about 6.4–6.5% in 2024.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reach per post tends to fall at higher posting frequencies. This isn't broken out for LinkedIn.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Buffer's 2026 report found reach per post tends to fall at higher posting frequencies, though not broken out for LinkedIn, and describes these as associations, not causes.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reach for active creators is down about 60% over two years, while engagement fell only about 20–25%.",
+   "quote_found": false,
+   "resolved_url": "https://pod.wave.co/podcast/creator-science/307-richard-van-der-blom-the-state-of-linkedin-in-2026-based-on-data-from-13-million-posts",
+   "source_index": 8,
+   "text": "Richard van der Blom's 2026 data reports reach for active creators down about 60% over two years while engagement fell only about 20–25%.",
+   "url": "https://pod.wave.co/podcast/creator-science-dc8ffac2-9d4b-4034-a53c-bc78b533d35a/307-richard-van-der-blom-the-state-of-linkedin-in-2026-based-on-data-from-13-million-posts",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Creators who post irregularly saw reach rise about 10–15%.",
+   "quote_found": false,
+   "resolved_url": "https://pod.wave.co/podcast/creator-science/307-richard-van-der-blom-the-state-of-linkedin-in-2026-based-on-data-from-13-million-posts",
+   "source_index": 8,
+   "text": "Van der Blom's data shows creators who post irregularly saw reach rise about 10–15%, and he says reach is being taken from the most active posters.",
+   "url": "https://pod.wave.co/podcast/creator-science-dc8ffac2-9d4b-4034-a53c-bc78b533d35a/307-richard-van-der-blom-the-state-of-linkedin-in-2026-based-on-data-from-13-million-posts",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the optimal frequency dropped from 5–6 posts a week to 2–4.",
+   "quote_found": false,
+   "resolved_url": "https://pod.wave.co/podcast/creator-science/307-richard-van-der-blom-the-state-of-linkedin-in-2026-based-on-data-from-13-million-posts",
+   "source_index": 8,
+   "text": "The van der Blom episode notes say optimal posting frequency dropped from 5–6 posts a week to 2–4.",
+   "url": "https://pod.wave.co/podcast/creator-science-dc8ffac2-9d4b-4034-a53c-bc78b533d35a/307-richard-van-der-blom-the-state-of-linkedin-in-2026-based-on-data-from-13-million-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "daily posting cuts average reach per post by 26%",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "A consultant's Substack claims daily posting cuts average reach per post by 26%, but ties the figure to no named dataset.",
+   "url": "https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts within 12 hours of each other get 17% lower engagement",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Ordinal's internal data shows personal-profile engagement rate roughly flat from 1 to 6 posts a week (1.81% to 1.88% median), and posts within 12 hours of each other get 17% lower engagement.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Businesses averaged 5.5 LinkedIn posts a week in Q1 2025, from 6.5 in technology down to 2.9 in utilities and energy.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Hootsuite reported businesses averaged 5.5 LinkedIn posts a week in Q1 2025, ranging from 6.5 in technology to 2.9 in utilities and energy.",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average of 12.24 posts a month.",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "Metricool's 2025 study of 577,180 posts found an average of 12.24 LinkedIn posts a month.",
+   "url": "https://metricool.com/linkedin-trends-study-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Benchmark of 1 post a day for LinkedIn company pages, with no per-post data.",
+   "quote_found": false,
+   "resolved_url": "https://sproutsocial.com/insights/how-often-to-post-on-social-media/",
+   "source_index": 13,
+   "text": "Sprout Social's benchmark for LinkedIn company pages is one post a day, with no per-post data.",
+   "url": "https://sproutsocial.com/insights/data/social-media-posting-frequency/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It says \"this isn't about limiting reach.\"",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "LinkedIn's March 2026 feed update says it is cutting back on repetitive, low-substance, recycled and engagement-bait posts, and says it isn't about limiting reach, with no frequency guidance published.",
+   "url": "https://news.linkedin.com/2026/ImprovingTheFeed",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q11",
+ "render": {
+  "chars_in": 7298,
+  "chars_out": 7298,
+  "citations_mapped": 15,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "170b3571e953b363"
+}

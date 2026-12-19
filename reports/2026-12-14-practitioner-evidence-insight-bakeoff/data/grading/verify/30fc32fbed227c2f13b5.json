@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "524f106c25be48ca",
+ "resolved_url": "https://gizmodo.com/cnet-ai-chatgpt-news-robot-1849996151",
+ "url": "https://gizmodo.com/cnet-ai-chatgpt-news-robot-1849996151",
+ "verdicts": {
+  "A single CNET AI-written explainer on compounding interest contained at least five significant inaccuracies, which were subsequently amended.": 1,
+  "CNET was forced to issue multiple, major corrections to an AI-generated article it published.": 1
+ },
+ "version": "insight-verify-v4"
+}

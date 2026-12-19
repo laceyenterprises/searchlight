@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "c4b63418928a2443",
+ "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-channels/",
+ "url": "https://hackmamba.io/developer-marketing/developer-marketing-channels/",
+ "verdicts": {
+  "A Postman Stack Overflow question about getting request parameters has received over 120k views and remains active years after posting.": 1,
+  "According to the Stack Overflow 2025 Developer Survey, 82% of developers visit Stack Overflow at least a few times per month and 25% visit daily.": 0,
+  "Prisma's prisma-examples repo (over 6.5k stars) consistently ranks in GitHub search for terms like \"Prisma examples\" or \"Prisma migration\", making GitHub a primary distribution channel.": 1,
+  "Reddit is the second most-cited domain in Google AI Overviews, behind Quora, according to a Semrush study cited by Hackmamba.": 1,
+  "Since Reddit's early 2024 licensing agreement with Google, Reddit threads increasingly rank at the top of Google search results for technical keywords.": 1,
+  "Stack Overflow threads about SendGrid rank in Google for problem-driven queries like \"SendGrid analytics API\" and drive hundreds of visitors, with accepted answers linking to SendGrid's official docs.": 0
+ },
+ "version": "insight-verify-v4"
+}

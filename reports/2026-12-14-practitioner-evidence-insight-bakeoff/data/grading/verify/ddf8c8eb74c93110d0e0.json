@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: http_503",
+ "digest": "ae8eaf9f8f277078",
+ "resolved_url": "https://developers.mews.com/2024-at-mews/",
+ "url": "https://developers.mews.com/2024-at-mews/",
+ "verdicts": {
+  "Mews R&D published 25 posts by 18 authors in 2024 and named a most-read post of the year and an all-time leader, without view totals.": null
+ },
+ "version": "insight-verify-v4"
+}

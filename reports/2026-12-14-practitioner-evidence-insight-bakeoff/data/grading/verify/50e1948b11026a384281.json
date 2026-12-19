@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "de5b523c9630e903",
+ "resolved_url": "https://brenzuri.com/blog/ai-errors-in-journalism-three-publishers",
+ "url": "https://brenzuri.com/blog/ai-errors-in-journalism-three-publishers",
+ "verdicts": {
+  "CNET editor-in-chief Connie Guglielmo put the total number of AI-generated articles at 77, while other counts give about 75 or 78.": 1,
+  "CNET issued corrections on 41 of its 77 AI-generated articles, about 53%, a mix of substantial and minor fixes.": 1,
+  "CNET paused its practice of publishing AI-written articles in late January 2023.": 1,
+  "CNET's AI pieces on car-loan interest and certificates of deposit also contained errors, and articles were reported to include plagiarism.": 1,
+  "One CNET AI-written article wrongly stated that a $10,000 deposit at 3% interest compounding annually would earn $10,300 in the first year, when the actual earnings are $300.": 1,
+  "The Chicago Sun-Times summer reading list contained 15 books, of which 10 do not exist.": 1
+ },
+ "version": "insight-verify-v4"
+}

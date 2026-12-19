@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "910507b791d19278",
+ "resolved_url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure",
+ "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure",
+ "verdicts": {
+  "Across nine countries, 53% of people expect AI to make news cheaper to produce, per the Reuters Institute 2026 report.": 1,
+  "Reuters Institute found 12% were comfortable with news made entirely by AI, rising to 19% with some human oversight.": 1,
+  "Reuters Institute found people were more comfortable with AI for translation and spelling/grammar editing, and more uncomfortable with it for commentary or opinion.": 1,
+  "Reuters Institute found pessimism about newsroom AI use is driven more by perceived dishonesty about AI use than by perceived competence or bad intentions.": 1,
+  "Reuters Institute respondents expected AI to make news less trustworthy (−17pp) and less transparent (−10pp).": 1,
+  "The Reuters Institute 2026 survey found 24% across nine countries had seen a label saying content was made with AI on a news site or app in the last week.": 1
+ },
+ "version": "insight-verify-v4"
+}

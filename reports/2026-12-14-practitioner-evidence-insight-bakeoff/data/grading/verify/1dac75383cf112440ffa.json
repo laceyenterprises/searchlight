@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "561a70bdf371541a",
+ "resolved_url": "https://proceedings.mlr.press/v267/li25dv.html",
+ "url": "https://proceedings.mlr.press/v267/li25dv.html",
+ "verdicts": {
+  "LaRA's authors say earlier RAG vs. long-context comparisons were often inconclusive because of benchmark limitations.": 1,
+  "LaRA's evaluation of eleven LLMs found that whether RAG or long-context prompting is better depends on several interacting factors (model capability, context length, task type, retrieval characteristics) rather than one approach being consistently more accurate.": 1,
+  "The LaRA authors state that earlier comparisons of RAG versus long-context LLMs were often inconclusive because of limitations in the benchmarks used.": 1,
+  "The LaRA benchmark (ICML 2025) was introduced to compare RAG and long-context LLMs, containing 2326 test cases across four QA tasks and three long context types.": 1,
+  "The LaRA benchmark contains 2326 test cases spanning four QA tasks and three long-context types, built to compare RAG with long-context LLMs more rigorously.": 1,
+  "The LaRA evaluation of eleven LLMs found that whether RAG or long-context prompting is better depends on several interacting factors: model capabilities, context length, task type, and retrieval characteristics, so neither approach is uniformly more accurate.": 1,
+  "The LaRA paper's title concludes there is no single best option for routing between long-context and RAG approaches.": 1,
+  "The LaRA paper's title states there is no silver bullet for routing between long-context and RAG, meaning neither consistently wins on accuracy.": 1
+ },
+ "version": "insight-verify-v4"
+}

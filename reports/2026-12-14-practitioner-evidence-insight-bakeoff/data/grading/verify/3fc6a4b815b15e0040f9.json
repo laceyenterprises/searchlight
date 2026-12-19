@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "9ba1e521777a8a52",
+ "resolved_url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-fundamentals-strategy/organic-reach-social-media-benchmarks",
+ "url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-fundamentals-strategy/organic-reach-social-media-benchmarks",
+ "verdicts": {
+  "Benchmarks report LinkedIn engagement by profile type (personal profile vs. company page) rather than by follower-count account size; no source in the evidence breaks engagement down by account size.": 0,
+  "Blueberry Media, citing Sprout Social data from Q1 2026, reports median LinkedIn engagement of around 4.7% for personal profiles versus 1 to 2% for company pages.": 1,
+  "Blueberry Media, citing Sprout Social data from Q1 2026, reports median engagement of 1 to 2% for LinkedIn company pages.": 1,
+  "Blueberry Media, citing Sprout Social data from Q1 2026, reports median engagement of around 4.7% for LinkedIn personal profiles.": 1,
+  "LinkedIn organic reach fell almost 50%, based on over 1.8 million analyzed posts (Richard van der Blom, LinkedIn Algorithm Insights Report 2025).": 1,
+  "LinkedIn personal profiles hold roughly 65% of feed share versus roughly 5% for company pages, and organic page reach fell 60 to 66% between 2024 and early 2026.": 1,
+  "LinkedIn personal profiles hold roughly 65% of feed share versus roughly 5% for company pages, and organic page reach fell 60 to 66% from 2024 to early 2026.": 1,
+  "LinkedIn views fell 50%, engagement fell 25% and follower growth fell 59%.": 1,
+  "Richard van der Blom's LinkedIn Algorithm Insights Report 2025, based on over 1.8 million posts, found organic reach on LinkedIn fell by almost 50%.": 1,
+  "The LinkedIn benchmark table lists personal profile engagement as growing relative to pages, at a median of around 4.7%.": 1,
+  "The same LinkedIn report found views down 50%, engagement down 25% and follower growth down 59%.": 1
+ },
+ "version": "insight-verify-v4"
+}

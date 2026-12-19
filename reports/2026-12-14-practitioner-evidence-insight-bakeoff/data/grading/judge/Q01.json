@@ -1,0 +1,2881 @@
+{
+ "digest": "11cfda3266124aeb",
+ "text_digests": {
+  "Q01-k1": "7aeb4674c51729fc",
+  "Q01-k10": "dd50d25ac84fa2d6",
+  "Q01-k100": "50e9c9c88a7fce22",
+  "Q01-k101": "7e40a4a98861276e",
+  "Q01-k102": "02c4bb39e500c7ae",
+  "Q01-k103": "94e8ec8b15418f91",
+  "Q01-k104": "e1a2694c6f582b27",
+  "Q01-k105": "2348a7fb23f2581d",
+  "Q01-k106": "1d31404ebc3136fd",
+  "Q01-k107": "1376c9fdfbc9ccfb",
+  "Q01-k108": "92eddd795238c7c7",
+  "Q01-k11": "aed4c3d511c945c5",
+  "Q01-k110": "d850db96d51900af",
+  "Q01-k111": "0fbe18049b29bef7",
+  "Q01-k112": "35c0204698117952",
+  "Q01-k113": "24ba9662c7bf2e3d",
+  "Q01-k114": "53ef0846e5ffca1c",
+  "Q01-k115": "9a66212ee17b8a30",
+  "Q01-k116": "58171076b5ce6c4c",
+  "Q01-k117": "2860c18d4296342e",
+  "Q01-k118": "f9ef082be8a4adb7",
+  "Q01-k119": "cecb4cf5bbb5b5e9",
+  "Q01-k12": "4312297c532874b0",
+  "Q01-k120": "83b4839a00693cf3",
+  "Q01-k121": "132352fc1de9c202",
+  "Q01-k122": "a4e54d3875b3e11d",
+  "Q01-k123": "342fbf33ce9acc67",
+  "Q01-k124": "0f259089a47c0680",
+  "Q01-k125": "8416e3df93253d07",
+  "Q01-k126": "63483eb060bd7f5a",
+  "Q01-k127": "5f7bd67cf47e2156",
+  "Q01-k128": "5d56703c0899ce56",
+  "Q01-k129": "3f5f325705976560",
+  "Q01-k13": "e2cb078499cbb346",
+  "Q01-k130": "54ab5c0150121394",
+  "Q01-k131": "941eba49d93a0052",
+  "Q01-k132": "709ea6c3725c78c7",
+  "Q01-k133": "73f3a0be3de18a4a",
+  "Q01-k134": "93cd2c469997c81d",
+  "Q01-k135": "bd70ef372578a135",
+  "Q01-k136": "0f1dbd445c909c35",
+  "Q01-k137": "493b56c416d844cf",
+  "Q01-k138": "c994831a9f8595f0",
+  "Q01-k14": "5406f4838d5c5868",
+  "Q01-k140": "6e4cc4d6b22efb1b",
+  "Q01-k142": "b1670da4747c6f85",
+  "Q01-k143": "a5a30686f25f0272",
+  "Q01-k144": "46c4736c79aad6a3",
+  "Q01-k145": "46aef7b25319cdef",
+  "Q01-k146": "f317e221d9157b59",
+  "Q01-k15": "6f038f05a58920be",
+  "Q01-k150": "340915d7e5240bbe",
+  "Q01-k151": "d3966a691b438f23",
+  "Q01-k152": "3af0dfd49c1b167b",
+  "Q01-k153": "1bd6c3de698677f2",
+  "Q01-k154": "ab9f524491aeadfb",
+  "Q01-k155": "a93d53e6636538d2",
+  "Q01-k156": "fead820d0e198973",
+  "Q01-k157": "c908c9616f6d7ca2",
+  "Q01-k159": "b65c0cda49469be9",
+  "Q01-k16": "627c62318a4c5941",
+  "Q01-k162": "9e9f2e82fa6b974b",
+  "Q01-k163": "4832f9db8c3a97f7",
+  "Q01-k167": "c33fe40b903869d8",
+  "Q01-k168": "4b8ebd7086870b4b",
+  "Q01-k169": "bdeaedad397daca9",
+  "Q01-k17": "19b9c989075fad88",
+  "Q01-k170": "488129d60558b310",
+  "Q01-k171": "1b2c9618c3d60847",
+  "Q01-k172": "29bc9e85bf5fe2d9",
+  "Q01-k173": "9eae730704f5902f",
+  "Q01-k174": "7cd99c88b70a5c6a",
+  "Q01-k175": "b93969e6439a92a3",
+  "Q01-k177": "5ffb0d73b53de80d",
+  "Q01-k178": "8c853038ae0baf98",
+  "Q01-k179": "d1bccf0cb54a53ee",
+  "Q01-k18": "d743faf58d6097b9",
+  "Q01-k182": "115405e3e5b1bb48",
+  "Q01-k183": "07388a68c4e51a5b",
+  "Q01-k184": "9f0e03e2d687ccbd",
+  "Q01-k187": "2411800829e7c2f3",
+  "Q01-k190": "17c46b942104bc62",
+  "Q01-k192": "6a3e1be788bdce1b",
+  "Q01-k193": "06ccd2adeee7e012",
+  "Q01-k194": "b14a68ce602f204c",
+  "Q01-k196": "e2505384cb047733",
+  "Q01-k198": "946b1798bdf911de",
+  "Q01-k199": "14eb4e278846c806",
+  "Q01-k2": "9c027a3d47ef2caa",
+  "Q01-k200": "682a771c3e452aaa",
+  "Q01-k202": "5dbd1a297e0b64eb",
+  "Q01-k204": "28d45707c74d6151",
+  "Q01-k205": "0f9bfadff28470cd",
+  "Q01-k206": "ee3807325825c625",
+  "Q01-k207": "a8bcaec780760925",
+  "Q01-k208": "e84d0373e8693131",
+  "Q01-k21": "b11a48ce76f96e43",
+  "Q01-k210": "9e8ce1b985454561",
+  "Q01-k212": "d32a80de692bf598",
+  "Q01-k213": "0ce9cff81bcaff92",
+  "Q01-k214": "a8160f0db95d4bdd",
+  "Q01-k215": "4085b02969b93b74",
+  "Q01-k216": "ca15e7d8913f01bd",
+  "Q01-k217": "1cf5e05e83ad8f14",
+  "Q01-k219": "700d175148e28817",
+  "Q01-k22": "7701c23a81b675da",
+  "Q01-k220": "38fbb6268291b115",
+  "Q01-k221": "dfedf08cb1b2749b",
+  "Q01-k222": "18eac7236ba0220d",
+  "Q01-k223": "a2d90ef0c7a6544c",
+  "Q01-k224": "acc2cb51e2ab0cb2",
+  "Q01-k226": "06695d659d35a594",
+  "Q01-k227": "74cff5adab9e324e",
+  "Q01-k229": "f8e33c0cab46d0f6",
+  "Q01-k23": "dc0e0169368a74a5",
+  "Q01-k230": "feda194b39a32457",
+  "Q01-k231": "d633243932e605f6",
+  "Q01-k232": "ab36cb82f3b30717",
+  "Q01-k233": "b262422b612e2081",
+  "Q01-k234": "9857e9d161437ead",
+  "Q01-k235": "c33f3a222bcb16be",
+  "Q01-k236": "0150a86fa678feb1",
+  "Q01-k237": "11a1292b4f65a972",
+  "Q01-k238": "bc40373d87e86f7c",
+  "Q01-k239": "3149685b53ae1a68",
+  "Q01-k24": "311d04537f83a6ae",
+  "Q01-k240": "82904f78e55c1918",
+  "Q01-k241": "8e92558b60eb1687",
+  "Q01-k242": "f7999160de14f60d",
+  "Q01-k243": "a8f17d267f223cc6",
+  "Q01-k244": "12456e41186a23a4",
+  "Q01-k245": "084d05e3768d1879",
+  "Q01-k246": "3fde1a07b718a3d4",
+  "Q01-k247": "84e709b914f51d25",
+  "Q01-k248": "6f4013ecf0749f0b",
+  "Q01-k249": "ba3e440ae3545d5e",
+  "Q01-k250": "ea9834dda12486a0",
+  "Q01-k251": "38b5356ea1915dc2",
+  "Q01-k252": "f37f98abdd356179",
+  "Q01-k253": "1a60270d17b3cf22",
+  "Q01-k254": "bf3c9176f1f78d8a",
+  "Q01-k255": "fdd5080a7438be3b",
+  "Q01-k256": "9abbaeb6184f0f37",
+  "Q01-k257": "c9625a24d4c84bbb",
+  "Q01-k258": "4e94168f251583fe",
+  "Q01-k26": "953cc2aca7edf6cf",
+  "Q01-k260": "c1da71bbe340ea5a",
+  "Q01-k261": "d46163245c03a38a",
+  "Q01-k262": "5b5f87451149ea12",
+  "Q01-k263": "4a6f64dbea181c4f",
+  "Q01-k264": "9abfabd0e8ec5903",
+  "Q01-k265": "e90ee101286942c5",
+  "Q01-k266": "cc49624f5ccdfcaf",
+  "Q01-k269": "335c0f6bc2736e3d",
+  "Q01-k27": "51c00c60ea85452f",
+  "Q01-k270": "14738b7a405e8e4b",
+  "Q01-k271": "e93a35284cfd9432",
+  "Q01-k273": "dcc5529825a1327b",
+  "Q01-k274": "3ee5672bf9a1aa85",
+  "Q01-k275": "6dcdc4bf72e0e27f",
+  "Q01-k276": "bf611e81773876aa",
+  "Q01-k277": "eb7153303063c8d5",
+  "Q01-k278": "a755795d533267c4",
+  "Q01-k279": "7a87e6d90b47b394",
+  "Q01-k28": "25ac7dfe18d01bc7",
+  "Q01-k280": "e1c86e4cd05b56c7",
+  "Q01-k282": "936cb5137ccbec78",
+  "Q01-k284": "0db89226d097f679",
+  "Q01-k285": "a8371a3822feea2b",
+  "Q01-k286": "4329b3af2e2dec1a",
+  "Q01-k287": "3f050a942adcd723",
+  "Q01-k288": "ece5ffed676143a2",
+  "Q01-k290": "16029e099ae85e2f",
+  "Q01-k291": "e341c8b2a0eac632",
+  "Q01-k293": "c6fad5137a94798b",
+  "Q01-k294": "8e4645594d0efa8e",
+  "Q01-k295": "5ff5c3aa136fd0ef",
+  "Q01-k296": "96c98588e8080122",
+  "Q01-k297": "b5cf02de1f798ed0",
+  "Q01-k298": "e7152ef39a1b0a99",
+  "Q01-k299": "2cb0ceb9e794c05f",
+  "Q01-k3": "78afad9bc00d5e0a",
+  "Q01-k30": "85644e44ff52f07d",
+  "Q01-k300": "7b7841e6fbe11e6f",
+  "Q01-k302": "4a004ca0a63cf4a4",
+  "Q01-k303": "90f3d62d6f20a032",
+  "Q01-k304": "2485805117d7e499",
+  "Q01-k305": "f9436f40f851075c",
+  "Q01-k306": "0d0e63e5c01cccb0",
+  "Q01-k307": "db813dae03f140df",
+  "Q01-k309": "f5cb902224c661fc",
+  "Q01-k31": "0e11e66e8c9573a7",
+  "Q01-k310": "4737ace2755e05ef",
+  "Q01-k312": "ab52469bb419ff28",
+  "Q01-k313": "471b2f98dc58046d",
+  "Q01-k314": "8b584c38721de1b0",
+  "Q01-k316": "ad968d43e044c382",
+  "Q01-k317": "f3ec819800fd847b",
+  "Q01-k319": "10b75fe21f196329",
+  "Q01-k32": "64bedf11c8207c54",
+  "Q01-k320": "319901df10eae10f",
+  "Q01-k324": "cc322b963ea8e822",
+  "Q01-k325": "474fc0b9edf108b6",
+  "Q01-k326": "5cd8ef9a9a0f7e27",
+  "Q01-k33": "77d544a580094c4e",
+  "Q01-k330": "489dc066ff9f7008",
+  "Q01-k331": "27d465407f555204",
+  "Q01-k332": "7ebb1bda57873593",
+  "Q01-k333": "2b6f75e90db97116",
+  "Q01-k334": "b082659f25feb8a9",
+  "Q01-k335": "25a73f06a6fcbff7",
+  "Q01-k337": "1316650468428fad",
+  "Q01-k338": "a2958ca788de16f8",
+  "Q01-k339": "1a5803a9bd43c7ee",
+  "Q01-k34": "15f0f839da02ec94",
+  "Q01-k340": "1782169c12bc4a15",
+  "Q01-k341": "0b0d127ae93bcbe7",
+  "Q01-k342": "7ba08d306f3adb30",
+  "Q01-k343": "05e3e3eddc8dc0c7",
+  "Q01-k344": "d3e3933e462c918a",
+  "Q01-k345": "f85005cec3275658",
+  "Q01-k346": "55bae6a60dd50eb7",
+  "Q01-k347": "483f9df1ee7b1090",
+  "Q01-k348": "8affb0b3c4090a64",
+  "Q01-k349": "ac38c05699dcc06b",
+  "Q01-k350": "d26daabe2ef1e528",
+  "Q01-k351": "ef0c7939fea92d32",
+  "Q01-k352": "5a00b036b4b18c3d",
+  "Q01-k353": "80b702bb0442015e",
+  "Q01-k354": "2d9f9fce83e01332",
+  "Q01-k355": "432c6a309b74d139",
+  "Q01-k356": "2b5b4eccdb4e03a2",
+  "Q01-k357": "2aef43c7f0b0abf7",
+  "Q01-k358": "a57251186eb7b527",
+  "Q01-k359": "b6e166297b2354b8",
+  "Q01-k36": "395b1af5a58b9042",
+  "Q01-k360": "abfee1ea5797922e",
+  "Q01-k361": "550e3db4adbedd65",
+  "Q01-k362": "342dc99925725be0",
+  "Q01-k365": "24794bafd429afe3",
+  "Q01-k366": "43a35504f20d2505",
+  "Q01-k367": "c9f19b9cdd3bf939",
+  "Q01-k368": "7b9f321646da1bc0",
+  "Q01-k369": "38c8c5cecd0dbef4",
+  "Q01-k37": "20dc54fd8dc77fcd",
+  "Q01-k371": "b64a5d9e9480faa8",
+  "Q01-k372": "6c27077a95619e9a",
+  "Q01-k373": "4d976ad07f73cf99",
+  "Q01-k374": "6f30c1854b1877c6",
+  "Q01-k376": "5a765a64e684f375",
+  "Q01-k377": "0eea2619f1eb39c6",
+  "Q01-k378": "2010c07b02ff2db6",
+  "Q01-k379": "ec5b7d5861d8d03a",
+  "Q01-k38": "80f4d4e84805360c",
+  "Q01-k381": "0b2f60faabc45515",
+  "Q01-k382": "1bf307108b493b4d",
+  "Q01-k383": "ed4b2404e8ed0a9b",
+  "Q01-k384": "4de4bc903840d6cb",
+  "Q01-k387": "292403b5e64017d0",
+  "Q01-k388": "93fe694125f31b31",
+  "Q01-k389": "2daf1880cc34dfe4",
+  "Q01-k390": "9df83395bd5b76f5",
+  "Q01-k391": "25ba0185bfb397d7",
+  "Q01-k392": "f7fc0ae8dea87438",
+  "Q01-k393": "5091473dde4709d3",
+  "Q01-k394": "7e9a6062dfd6aff1",
+  "Q01-k395": "e528df3a05bdd615",
+  "Q01-k396": "ac885a47cb1629d5",
+  "Q01-k397": "ef3c4dc7acecb269",
+  "Q01-k398": "4415c8d07c563c84",
+  "Q01-k399": "e19a70394ac11cfd",
+  "Q01-k40": "3c51ed9ba06cda4e",
+  "Q01-k400": "82e8f794d4bab6e1",
+  "Q01-k401": "349fce80d7036f0b",
+  "Q01-k402": "7c893cbe164a3a89",
+  "Q01-k403": "71df00a92e7c7345",
+  "Q01-k404": "408d9200bf6592a0",
+  "Q01-k405": "b65504fe17ab7121",
+  "Q01-k406": "efd02d33738b4666",
+  "Q01-k407": "49ebd1685a3e5525",
+  "Q01-k408": "99af7b14a288b3b6",
+  "Q01-k409": "a59c12b813bea19f",
+  "Q01-k41": "e7df6afb4062764b",
+  "Q01-k410": "02ef39e936b16c9b",
+  "Q01-k411": "0ebc3945002e13ec",
+  "Q01-k412": "1298fd1230ee8d5b",
+  "Q01-k413": "6d971ce5e8cb387c",
+  "Q01-k415": "cc213e01615ac19f",
+  "Q01-k416": "a03b7f953be9ea08",
+  "Q01-k418": "95213d59d79ba2f5",
+  "Q01-k419": "c883bd60ef000917",
+  "Q01-k42": "a9705ab4065bd93c",
+  "Q01-k420": "1d18a4abe76f0550",
+  "Q01-k421": "9804b94a1ee11712",
+  "Q01-k422": "09fd55db0c4d94d6",
+  "Q01-k423": "e1bcdf63b37f4f46",
+  "Q01-k424": "d2f0debc69c0dab4",
+  "Q01-k426": "ed0be0864f2db8d2",
+  "Q01-k427": "4d5f8ebd170406aa",
+  "Q01-k428": "5c0dff3493bee5db",
+  "Q01-k429": "5a9cf4ffbf680976",
+  "Q01-k43": "200817520d97cb9b",
+  "Q01-k430": "79928780d8fd02a1",
+  "Q01-k431": "2757776304d5f542",
+  "Q01-k432": "a39b8b33e4ab57fb",
+  "Q01-k433": "04e05e4bb92673de",
+  "Q01-k434": "69b8c5907a702645",
+  "Q01-k435": "639ffb6a44d4ecd8",
+  "Q01-k437": "f740dec5b3e972df",
+  "Q01-k438": "0fbc2f0b2b7dd71e",
+  "Q01-k439": "193f434efe1b78b3",
+  "Q01-k44": "0d3ac7a12543aa6f",
+  "Q01-k440": "04e1c927ab2c09c3",
+  "Q01-k442": "cb73eae4dbb78019",
+  "Q01-k443": "88f008ab72bc1da1",
+  "Q01-k444": "9f06384169455a12",
+  "Q01-k445": "83565b467e0d2311",
+  "Q01-k446": "d473e593f74e5c48",
+  "Q01-k448": "21577fcc84a88411",
+  "Q01-k449": "3170c389d985409e",
+  "Q01-k451": "b8aea2230390c32e",
+  "Q01-k452": "bf4daa28165789b9",
+  "Q01-k453": "f69d7774ec6c6796",
+  "Q01-k455": "93328689b5f46f12",
+  "Q01-k456": "e18f3497d7d3d272",
+  "Q01-k457": "aa3165bdc199a02e",
+  "Q01-k458": "690150fb92acc9de",
+  "Q01-k459": "465126d3f40b5d10",
+  "Q01-k46": "e9d75ea38f9968c5",
+  "Q01-k460": "3817be47202fd9fa",
+  "Q01-k461": "4829614bf90e4a10",
+  "Q01-k462": "c5e0ea95477e7f45",
+  "Q01-k463": "bf99867906a49163",
+  "Q01-k464": "1f2a5ab1cc112828",
+  "Q01-k465": "6f7a7bc9b39c4121",
+  "Q01-k466": "a273f24e3cc4f30e",
+  "Q01-k467": "fd0ad00722be18d5",
+  "Q01-k468": "f696a697da516076",
+  "Q01-k469": "1513bcb90593378b",
+  "Q01-k47": "c2a8c50a75119c00",
+  "Q01-k470": "623055a84fa7cd57",
+  "Q01-k471": "10db7545525e2880",
+  "Q01-k472": "1f5a42c59f4947dd",
+  "Q01-k474": "9160e0b16a9d5258",
+  "Q01-k475": "9c38e1169eed4b20",
+  "Q01-k476": "066686a20eadd289",
+  "Q01-k477": "2db68a9756d3c91e",
+  "Q01-k478": "33765ac2a08e6033",
+  "Q01-k48": "0e030f0c6ef5c134",
+  "Q01-k480": "1fbf7d2343e1cdd4",
+  "Q01-k482": "421c23ecf16e6501",
+  "Q01-k483": "aa0d08d684bbe2e6",
+  "Q01-k484": "787d1c0a0915be2d",
+  "Q01-k485": "a632cf5dace6cfc2",
+  "Q01-k486": "d277044eb39cd6ae",
+  "Q01-k488": "521db6830f8fde66",
+  "Q01-k489": "6a8d4481938348ea",
+  "Q01-k490": "86578bee7a818ab0",
+  "Q01-k491": "bb39428971dcc920",
+  "Q01-k492": "fdd4d9c58891376d",
+  "Q01-k493": "d9a8617e6feb62dd",
+  "Q01-k494": "29f65f27fc1455f8",
+  "Q01-k496": "c59ebb690ca43696",
+  "Q01-k497": "3613e841f4534a82",
+  "Q01-k498": "1d1ba1042252469a",
+  "Q01-k499": "2d7a0d50fbdf6fd4",
+  "Q01-k5": "4cc7d098f8b5175e",
+  "Q01-k500": "f519cedb30890738",
+  "Q01-k501": "94a97d26b19bfdeb",
+  "Q01-k502": "baaf1c1b275b265e",
+  "Q01-k503": "e2e32c0ed1196c0e",
+  "Q01-k505": "cce4352a890170cc",
+  "Q01-k507": "6ac885097514e26d",
+  "Q01-k508": "01e23534b4b761ce",
+  "Q01-k509": "4cbe2f868c0b808e",
+  "Q01-k51": "203ede83ef9d630a",
+  "Q01-k510": "72f2c61f228235dd",
+  "Q01-k511": "a22a862ebe1f2be0",
+  "Q01-k512": "694de0128c5fc38b",
+  "Q01-k513": "7472b06d7d88190e",
+  "Q01-k514": "9851f78d15c3e27c",
+  "Q01-k515": "833c5994a1d202c4",
+  "Q01-k516": "0661479a9cef0dbd",
+  "Q01-k517": "e0611b2e1fbfdaaf",
+  "Q01-k518": "d51239ad136bc19c",
+  "Q01-k519": "73cdffeafc0866a9",
+  "Q01-k52": "dbb68ecf8877bdcb",
+  "Q01-k520": "2c869ee3935f84e0",
+  "Q01-k521": "2850d96f8ea47188",
+  "Q01-k522": "c1a12193de709225",
+  "Q01-k523": "a3e1c338bce3b559",
+  "Q01-k524": "ac77d67da6d4d1a2",
+  "Q01-k525": "fd6716a4a2219ce9",
+  "Q01-k526": "5ce0dfb55c4fa8a3",
+  "Q01-k527": "8f1e845ecc570b13",
+  "Q01-k528": "7b36cccd55263101",
+  "Q01-k529": "7f6a2ced0987ee38",
+  "Q01-k53": "3a3ad56c909f94fc",
+  "Q01-k530": "df1db1acb7e67a63",
+  "Q01-k531": "bbfc918661e3e08e",
+  "Q01-k532": "d0509e65e59af2a9",
+  "Q01-k533": "0e8df8990dde9756",
+  "Q01-k534": "da8301a48509cef6",
+  "Q01-k535": "6ea8b81bc08ebc26",
+  "Q01-k536": "2cea1c3bd87f0dd1",
+  "Q01-k537": "189afb5a76a57539",
+  "Q01-k538": "47f558ee76483714",
+  "Q01-k539": "e9500c9ee642a945",
+  "Q01-k54": "cac631dae084db9d",
+  "Q01-k540": "85749ce583b13b8b",
+  "Q01-k541": "3aaaf0796d9e68c6",
+  "Q01-k543": "56e172d89d74695f",
+  "Q01-k544": "54f0f38ce17118fa",
+  "Q01-k545": "b7922c768621fc73",
+  "Q01-k546": "be622e90f548ecb1",
+  "Q01-k547": "a49649c0e449b1e1",
+  "Q01-k548": "a3e01cb63a5870aa",
+  "Q01-k549": "1cda05f4f9f95743",
+  "Q01-k55": "f31b25e8dd7da832",
+  "Q01-k550": "fd00f5407b51eb7e",
+  "Q01-k552": "86febeef7fd012cd",
+  "Q01-k554": "5b831740a49e2106",
+  "Q01-k555": "47d7cf27c8f3bc81",
+  "Q01-k556": "6db2bcdf6a868566",
+  "Q01-k558": "c3d7d54a376e30c4",
+  "Q01-k560": "1d982e46169be848",
+  "Q01-k561": "e84e0b970e900de9",
+  "Q01-k562": "a8a7854a087ee381",
+  "Q01-k565": "2811bbcecb10311c",
+  "Q01-k567": "f9c8339604bf78ba",
+  "Q01-k568": "2390c3faae790da8",
+  "Q01-k569": "2574b3d1238b92f5",
+  "Q01-k57": "e22923df291e13c2",
+  "Q01-k570": "257222640fd59ebe",
+  "Q01-k572": "9a85280cc183d415",
+  "Q01-k574": "35f90e31ff03c23e",
+  "Q01-k575": "73a4d48463f463a8",
+  "Q01-k576": "b7ac4a1546299d8b",
+  "Q01-k578": "7afc6cf6bcc02b37",
+  "Q01-k579": "d2dac148369231fa",
+  "Q01-k58": "1bc4c2294bdee348",
+  "Q01-k583": "47d39bc664f373eb",
+  "Q01-k584": "82ad9f24981e1429",
+  "Q01-k585": "8f9956bdf0998a94",
+  "Q01-k59": "efd4a2c9dc0c1817",
+  "Q01-k6": "3d6688551c830787",
+  "Q01-k61": "103f54afc58dae66",
+  "Q01-k62": "26ec84745e7ab81f",
+  "Q01-k64": "4d2f8af78b267ae8",
+  "Q01-k66": "1298dcf7bcf937ce",
+  "Q01-k68": "c14b3b47ef0f522b",
+  "Q01-k69": "3e0835394012f9ea",
+  "Q01-k7": "6f23e5c836c8c017",
+  "Q01-k70": "eb464618093eb467",
+  "Q01-k71": "d9bed6c02fd5c683",
+  "Q01-k73": "18ba99ecd63f9057",
+  "Q01-k74": "9aaa6c2b483a17da",
+  "Q01-k76": "6e85655ce2864f6d",
+  "Q01-k77": "ae4295bd321c689b",
+  "Q01-k78": "7df81d22ae423ab3",
+  "Q01-k79": "dc6509db6fe65bab",
+  "Q01-k8": "c5ed2b0c59b6e6f5",
+  "Q01-k82": "aa684b8e64d5a0dc",
+  "Q01-k83": "55ec267081c585d4",
+  "Q01-k84": "592a37ad9a7deacd",
+  "Q01-k85": "0d45a2a8fe1120be",
+  "Q01-k86": "0552ed5fb0a8ff4d",
+  "Q01-k87": "43e1748004942510",
+  "Q01-k89": "1edc3766a6fe6f79",
+  "Q01-k90": "67b50eadea1816c7",
+  "Q01-k91": "08de50f1a390cd92",
+  "Q01-k92": "93fcd6351e093ac3",
+  "Q01-k93": "b74f6044dec8d058",
+  "Q01-k94": "c9a099de18f018a0",
+  "Q01-k95": "5ba13f477c953e82",
+  "Q01-k96": "4fe89e47da50ac78",
+  "Q01-k97": "448f5c49b013e05f",
+  "Q01-k98": "5330a10afcc6c801",
+  "Q01-k99": "462d5f3fdc669aa8"
+ },
+ "values": {
+  "Q01-k1": {
+   "position": 73,
+   "reason": "A vendor's own team output figure (4 to 7/week) that is self-promotional but specific.",
+   "score": 1
+  },
+  "Q01-k10": {
+   "position": 308,
+   "reason": "Secondhand 42% figure from a marketing-oriented source with unclear methodology.",
+   "score": 1
+  },
+  "Q01-k100": {
+   "position": 14,
+   "reason": "Describes study methodology on editing rates rather than a throughput result.",
+   "score": 1
+  },
+  "Q01-k101": {
+   "position": 402,
+   "reason": "It is a specific finding about what revision work actually consists of, which could shape where an agent's drafting effort goes, though it is not a throughput figure.",
+   "score": 2
+  },
+  "Q01-k102": {
+   "position": 455,
+   "reason": "This is a first-hand practice at a major newsroom that compresses the research step from hours to minutes, a specific design detail about where AI saves time outside drafting.",
+   "score": 2
+  },
+  "Q01-k103": {
+   "position": 30,
+   "reason": "Vendor-report ROI figure, marketing-oriented and not a throughput measurement.",
+   "score": 0
+  },
+  "Q01-k104": {
+   "position": 391,
+   "reason": "A first-hand outcome (a new newsletter) but not a throughput measurement.",
+   "score": 1
+  },
+  "Q01-k105": {
+   "position": 257,
+   "reason": "This describes an audit's sample and method but gives no throughput result.",
+   "score": 1
+  },
+  "Q01-k106": {
+   "position": 176,
+   "reason": "An important caveat that savings vary by content type, smaller for research-heavy content and larger for recurring formats, which informs where to apply AI.",
+   "score": 2
+  },
+  "Q01-k107": {
+   "position": 398,
+   "reason": "Describes an RCT design but gives no throughput result.",
+   "score": 1
+  },
+  "Q01-k108": {
+   "position": 431,
+   "reason": "It gives a concrete before-and-after output figure at a named outlet, more than 15 translated articles a day against a handful, though translation is not drafting.",
+   "score": 3
+  },
+  "Q01-k11": {
+   "position": 373,
+   "reason": "A doubling-of-throughput claim attributed to a broad report, without detail on what was counted.",
+   "score": 1
+  },
+  "Q01-k110": {
+   "position": 432,
+   "reason": "This is a precise measured pilot with a daily rate trend, a total over a defined period, and a peak, which gives strong throughput evidence.",
+   "score": 3
+  },
+  "Q01-k111": {
+   "position": 260,
+   "reason": "A concrete scale figure for AI-assisted reporters' monthly output, though it gives no before/after baseline.",
+   "score": 2
+  },
+  "Q01-k112": {
+   "position": 141,
+   "reason": "Specific reported reduction in breaking-news publishing time (9 minutes to 90 seconds), relevant to pipeline latency decisions.",
+   "score": 2
+  },
+  "Q01-k113": {
+   "position": 449,
+   "reason": "It is a notable strategic shift away from volume driven by falling traffic, which is relevant context for throughput goals but not an AI measurement.",
+   "score": 2
+  },
+  "Q01-k114": {
+   "position": 185,
+   "reason": "A measured coverage increase from 33% to 94% at Reuters using AI with journalist review, which is a concrete throughput-style result.",
+   "score": 3
+  },
+  "Q01-k115": {
+   "position": 266,
+   "reason": "A measured coverage expansion of 3,600 more companies a year from an AI summarization tool at a major newsroom is a strong throughput result.",
+   "score": 3
+  },
+  "Q01-k116": {
+   "position": 103,
+   "reason": "Specific measured yield (20–30 of ~100 daily drafts pass automated quality gates) that directly informs pipeline and gating design.",
+   "score": 3
+  },
+  "Q01-k117": {
+   "position": 222,
+   "reason": "A specific time-to-publish measurement for a first-version story, though it is a single anecdote.",
+   "score": 2
+  },
+  "Q01-k118": {
+   "position": 55,
+   "reason": "It gives a specific before/after figure (75 to 9 minutes), but it is company-reported and covers only first-draft time, not publication throughput.",
+   "score": 2
+  },
+  "Q01-k119": {
+   "position": 443,
+   "reason": "Leaders' expectations about future output are not measured results.",
+   "score": 1
+  },
+  "Q01-k12": {
+   "position": 100,
+   "reason": "Generic adoption statistic about workflow redesign, not a measured throughput change in editorial teams.",
+   "score": 0
+  },
+  "Q01-k120": {
+   "position": 329,
+   "reason": "Opinion survey on headcount, not throughput.",
+   "score": 0
+  },
+  "Q01-k121": {
+   "position": 331,
+   "reason": "Precise practitioner measurement of drafts per day before and after automated triggering with a team-size change, highly decision-relevant.",
+   "score": 3
+  },
+  "Q01-k122": {
+   "position": 414,
+   "reason": "Public expectations about the cost of news are not measured editorial throughput.",
+   "score": 0
+  },
+  "Q01-k123": {
+   "position": 250,
+   "reason": "A measured practitioner result (20 to 13 minutes, release to draft) from a named newsroom using automated drafting directly answers the throughput question.",
+   "score": 3
+  },
+  "Q01-k124": {
+   "position": 282,
+   "reason": "Audience views for AI-drafted stories show reach rather than throughput change.",
+   "score": 1
+  },
+  "Q01-k125": {
+   "position": 21,
+   "reason": "Shift in contributor distribution is interesting but not a direct throughput measurement.",
+   "score": 1
+  },
+  "Q01-k126": {
+   "position": 101,
+   "reason": "Concrete pilot result showing pipeline latency (~4 min per run) made AI slower than a human in breaking news, relevant to agent pipeline design.",
+   "score": 3
+  },
+  "Q01-k127": {
+   "position": 463,
+   "reason": "It is a specific first-hand failure mode, a pipeline without memory that treats updates as new events, which directly informs agent architecture around state and fixing whole classes of errors.",
+   "score": 3
+  },
+  "Q01-k128": {
+   "position": 209,
+   "reason": "An executive claim of 6x productivity with no denominator, definition or audit is effectively unverifiable.",
+   "score": 1
+  },
+  "Q01-k129": {
+   "position": 61,
+   "reason": "An investigated, specific measure of extreme AI-era byline output (52 articles in a day), relevant as a throughput outlier and risk signal.",
+   "score": 2
+  },
+  "Q01-k13": {
+   "position": 59,
+   "reason": "A vendor-reported 26% output figure with an unclear sample, though it links gains to defined editing workflows.",
+   "score": 1
+  },
+  "Q01-k130": {
+   "position": 118,
+   "reason": "Notes workload relief from transcription but explicitly gives no numeric savings.",
+   "score": 1
+  },
+  "Q01-k131": {
+   "position": 459,
+   "reason": "This is an audience-reach outcome for a single video, not a measure of publication throughput.",
+   "score": 1
+  },
+  "Q01-k132": {
+   "position": 39,
+   "reason": "Trial of an agentic prioritization tool with no results.",
+   "score": 1
+  },
+  "Q01-k133": {
+   "position": 287,
+   "reason": "A first-hand practice (a shared prompt library) aiding adoption, but with no throughput measure.",
+   "score": 1
+  },
+  "Q01-k134": {
+   "position": 413,
+   "reason": "The statement that a human is involved throughout is generic and has no measurement.",
+   "score": 0
+  },
+  "Q01-k135": {
+   "position": 280,
+   "reason": "This notes the absence of data and contributes nothing measurable.",
+   "score": 0
+  },
+  "Q01-k136": {
+   "position": 396,
+   "reason": "A first-hand finding of capability limits for meeting coverage, useful for scoping agent tasks.",
+   "score": 2
+  },
+  "Q01-k137": {
+   "position": 323,
+   "reason": "Anecdote about generic model limits with no throughput relevance.",
+   "score": 0
+  },
+  "Q01-k138": {
+   "position": 317,
+   "reason": "A null statement that adds nothing.",
+   "score": 0
+  },
+  "Q01-k14": {
+   "position": 366,
+   "reason": "An independent measured 42% rise in journal submissions shows downstream review load from AI-era output, which is relevant to capacity planning.",
+   "score": 2
+  },
+  "Q01-k140": {
+   "position": 238,
+   "reason": "A generic stance on editorial control.",
+   "score": 0
+  },
+  "Q01-k142": {
+   "position": 434,
+   "reason": "This is a generic list of risks.",
+   "score": 0
+  },
+  "Q01-k143": {
+   "position": 133,
+   "reason": "Practitioner-reported doubling of in-depth articles per week for feature writers, which is specific but anecdotal ('sometimes').",
+   "score": 2
+  },
+  "Q01-k144": {
+   "position": 31,
+   "reason": "Quote asserting measurable output increase without the figure itself.",
+   "score": 1
+  },
+  "Q01-k145": {
+   "position": 130,
+   "reason": "Specific tripling of output with automated quality gates and flat headcount, but the source appears to be a promotional case study of uncertain independence.",
+   "score": 2
+  },
+  "Q01-k146": {
+   "position": 388,
+   "reason": "A specific reported output figure (about 300 articles per reporter per month) at a named publisher, but it lacks a baseline.",
+   "score": 2
+  },
+  "Q01-k15": {
+   "position": 204,
+   "reason": "First-hand account that the bottleneck shifted to human review and visuals, which is relevant to pipeline design though unquantified.",
+   "score": 2
+  },
+  "Q01-k150": {
+   "position": 123,
+   "reason": "Specific measured publish rate (10.7% of AI rewrites) that informs expectations for draft yield and filtering.",
+   "score": 3
+  },
+  "Q01-k151": {
+   "position": 306,
+   "reason": "Detailed pipeline funnel counts over a defined period show how few AI rewrites reach publication, useful for designing an agent pipeline.",
+   "score": 3
+  },
+  "Q01-k152": {
+   "position": 375,
+   "reason": "Specific measured ingestion-to-publish latency over 383 articles, which is concrete pipeline throughput data.",
+   "score": 2
+  },
+  "Q01-k153": {
+   "position": 451,
+   "reason": "The vendor reports a volume figure for an unnamed site with no baseline or before/after comparison, so it says little about any change in throughput.",
+   "score": 1
+  },
+  "Q01-k154": {
+   "position": 325,
+   "reason": "Specific measured draft-time reduction plus a first-pass acceptance rate offers useful context, though it is likely vendor-reported.",
+   "score": 2
+  },
+  "Q01-k155": {
+   "position": 259,
+   "reason": "A sustained draft volume with no pre-AI baseline adds little.",
+   "score": 1
+  },
+  "Q01-k156": {
+   "position": 91,
+   "reason": "A specific pipeline completion count over 17 months, though without a pre-AI baseline.",
+   "score": 2
+  },
+  "Q01-k157": {
+   "position": 310,
+   "reason": "Practitioner account of time reallocated to field reporting, but it does not measure publication throughput.",
+   "score": 1
+  },
+  "Q01-k159": {
+   "position": 314,
+   "reason": "Output count over five months but no pre-AI baseline.",
+   "score": 1
+  },
+  "Q01-k16": {
+   "position": 252,
+   "reason": "This gives a measured time-to-publish change over three months, though the baseline compares a different content type (breaking analysis), which weakens it.",
+   "score": 2
+  },
+  "Q01-k162": {
+   "position": 477,
+   "reason": "This is a specific first-pass acceptance rate for AI-assisted drafts, useful for estimating review cycles, though the source's sample is unclear.",
+   "score": 2
+  },
+  "Q01-k163": {
+   "position": 344,
+   "reason": "A rollout schedule detail of minor value.",
+   "score": 1
+  },
+  "Q01-k167": {
+   "position": 419,
+   "reason": "It is a concrete year-over-year output figure, but the finding does not tie the rise to AI drafting.",
+   "score": 1
+  },
+  "Q01-k168": {
+   "position": 109,
+   "reason": "Specific practitioner setup (30 AI-assisted reporters, up to 30 drafts daily, human verification of each) describing a human-in-the-loop production design.",
+   "score": 2
+  },
+  "Q01-k169": {
+   "position": 33,
+   "reason": "Specific named-newsroom production time reduction with clear baseline for a defined feature type.",
+   "score": 2
+  },
+  "Q01-k17": {
+   "position": 347,
+   "reason": "Specific measured per-article drafting time drop from 3-4h to 0.5-1h in a client project with a clear baseline.",
+   "score": 3
+  },
+  "Q01-k170": {
+   "position": 199,
+   "reason": "A measured alert latency from Reuters' tool, a specific speed result for the automated alerting pipeline.",
+   "score": 2
+  },
+  "Q01-k171": {
+   "position": 34,
+   "reason": "Model latency change is a technical detail rather than editorial throughput, though concrete.",
+   "score": 1
+  },
+  "Q01-k172": {
+   "position": 42,
+   "reason": "Named-newsroom daily output roughly doubling after an editorial review GPT, a concrete before/after throughput measurement tied to a specific practice.",
+   "score": 3
+  },
+  "Q01-k173": {
+   "position": 386,
+   "reason": "A vendor case study claiming tripled output, of low reliability.",
+   "score": 1
+  },
+  "Q01-k174": {
+   "position": 120,
+   "reason": "Practitioner-reported null result (same stories per week after the AI rewrite desk) is a key counterpoint to throughput claims.",
+   "score": 3
+  },
+  "Q01-k175": {
+   "position": 429,
+   "reason": "It is a first-hand note that quotes are especially error-prone and that no errors reached publication, which tells a team where to place verification.",
+   "score": 2
+  },
+  "Q01-k177": {
+   "position": 466,
+   "reason": "This is a specific practitioner measurement of daily users and monthly AI-assisted output as a share of business articles, giving a real-world adoption scale.",
+   "score": 3
+  },
+  "Q01-k178": {
+   "position": 64,
+   "reason": "Pre-adoption coverage baseline context for Nikkei SCOPE, with no after measurement given.",
+   "score": 1
+  },
+  "Q01-k179": {
+   "position": 221,
+   "reason": "A subscriber acquisition figure, not publication throughput.",
+   "score": 1
+  },
+  "Q01-k18": {
+   "position": 319,
+   "reason": "Claim that the verification share of time rises after AI adoption is relevant to bottleneck design, though it is not quantified.",
+   "score": 1
+  },
+  "Q01-k182": {
+   "position": 77,
+   "reason": "A pageview outcome, not throughput, though it comes from a named outlet over six months.",
+   "score": 1
+  },
+  "Q01-k183": {
+   "position": 248,
+   "reason": "A specific breaking-news time-to-publish example, but from a vendor-style source.",
+   "score": 1
+  },
+  "Q01-k184": {
+   "position": 355,
+   "reason": "A correction count for a no-human-review outlet is relevant to quality risk, but it lacks a volume denominator and is not a throughput measure.",
+   "score": 1
+  },
+  "Q01-k187": {
+   "position": 439,
+   "reason": "It is a measured first-hand check rate, with about one in ten summaries needing a fix and checks taking seconds to minutes, which informs how review is staffed.",
+   "score": 3
+  },
+  "Q01-k190": {
+   "position": 299,
+   "reason": "This clarifies that Briefly News gains came from AI editing rather than drafting, which matters for correctly attributing throughput results.",
+   "score": 2
+  },
+  "Q01-k192": {
+   "position": 406,
+   "reason": "It is a measured first-hand cut in filed-to-live time, from 1.5–2 hours to about 40 minutes, at a named newsroom with a clear baseline.",
+   "score": 3
+  },
+  "Q01-k193": {
+   "position": 12,
+   "reason": "Meta-note that a source reports only cycle time, minor in value.",
+   "score": 0
+  },
+  "Q01-k194": {
+   "position": 121,
+   "reason": "Measured before/after correction time per 1,000 words (60 to 36 minutes, a 40% reduction) with named tools, a concrete practitioner result.",
+   "score": 3
+  },
+  "Q01-k196": {
+   "position": 352,
+   "reason": "A specific practitioner measurement (2 to 3 projects per corrector per month) with a clear baseline, though for correction rather than drafting.",
+   "score": 2
+  },
+  "Q01-k198": {
+   "position": 2,
+   "reason": "Concrete before/after cycle-time measurement for first drafts at a named organization, though it measures drafting not publication throughput.",
+   "score": 2
+  },
+  "Q01-k199": {
+   "position": 212,
+   "reason": "A specific cycle-time reduction from brief to publish, though unverified (see k50).",
+   "score": 2
+  },
+  "Q01-k2": {
+   "position": 208,
+   "reason": "Vendor benchmark of hours saved without method or a publication-throughput metric.",
+   "score": 1
+  },
+  "Q01-k200": {
+   "position": 154,
+   "reason": "A specific desk-level quarter-over-quarter outcome attributed to AI capacity, though it measures pageviews rather than publication counts and the attribution is the author's own.",
+   "score": 2
+  },
+  "Q01-k202": {
+   "position": 362,
+   "reason": "A measured quality metric (85% to 95% error detection) that is relevant to AI-assisted review design, though not throughput.",
+   "score": 2
+  },
+  "Q01-k204": {
+   "position": 160,
+   "reason": "A qualitative attribution of an output increase with no numbers.",
+   "score": 1
+  },
+  "Q01-k205": {
+   "position": 446,
+   "reason": "It is a specific workflow detail, auto-generating the formatted, SEO-ready submission form, that drove editor adoption at a newsroom with measured results.",
+   "score": 2
+  },
+  "Q01-k206": {
+   "position": 78,
+   "reason": "A named-organization error reduction in drafts, which is quality not throughput and comes from a non-editorial domain.",
+   "score": 1
+  },
+  "Q01-k207": {
+   "position": 288,
+   "reason": "An engagement metric rather than throughput, with limited context.",
+   "score": 1
+  },
+  "Q01-k208": {
+   "position": 66,
+   "reason": "A specific per-article processing time reduction (60 to 20-30 min), with limited context.",
+   "score": 2
+  },
+  "Q01-k21": {
+   "position": 433,
+   "reason": "It measures AI involvement in journal submissions, not editorial team throughput.",
+   "score": 1
+  },
+  "Q01-k210": {
+   "position": 334,
+   "reason": "Describes a comparative study design without stating its results.",
+   "score": 1
+  },
+  "Q01-k212": {
+   "position": 189,
+   "reason": "A specific in-use workflow detail of using a custom GPT in the first edit, but not a throughput result.",
+   "score": 1
+  },
+  "Q01-k213": {
+   "position": 171,
+   "reason": "A caveat that the figures are company-reported, with no throughput figure in the finding itself.",
+   "score": 1
+  },
+  "Q01-k214": {
+   "position": 249,
+   "reason": "A verification caveat that lowers confidence in k13's figures.",
+   "score": 1
+  },
+  "Q01-k215": {
+   "position": 29,
+   "reason": "Vague claim of more capacity and traffic opportunity without figures.",
+   "score": 1
+  },
+  "Q01-k216": {
+   "position": 144,
+   "reason": "Describes how the tools were used, minor supporting detail.",
+   "score": 1
+  },
+  "Q01-k217": {
+   "position": 7,
+   "reason": "Cost-avoidance claim from a likely promotional case without clear measurement method or baseline detail.",
+   "score": 1
+  },
+  "Q01-k219": {
+   "position": 302,
+   "reason": "This is a policy detail and contains no throughput measurement.",
+   "score": 0
+  },
+  "Q01-k22": {
+   "position": 437,
+   "reason": "It gives a specific per-1,000-word time saving, but it is attributed only to unnamed 'teams' with no sample.",
+   "score": 1
+  },
+  "Q01-k220": {
+   "position": 146,
+   "reason": "Adoption anecdote without throughput data.",
+   "score": 1
+  },
+  "Q01-k221": {
+   "position": 367,
+   "reason": "A design detail (LLM first draft followed by qualified writer review) supporting the Merck measurement; corroborating.",
+   "score": 1
+  },
+  "Q01-k222": {
+   "position": 467,
+   "reason": "This is a methodological caveat about a vendor case study, useful for discounting it but adding no result of its own.",
+   "score": 1
+  },
+  "Q01-k223": {
+   "position": 247,
+   "reason": "Describes tool functions with verification retained, with no measurement.",
+   "score": 1
+  },
+  "Q01-k224": {
+   "position": 407,
+   "reason": "Saying human supervision stays indispensable is a generic conclusion with no throughput data.",
+   "score": 0
+  },
+  "Q01-k226": {
+   "position": 98,
+   "reason": "A named outlet's quality and time-reallocation outcome, though unquantified.",
+   "score": 1
+  },
+  "Q01-k227": {
+   "position": 422,
+   "reason": "This first-hand qualitative account that the work felt like editing rather than rewriting is corroborating only.",
+   "score": 1
+  },
+  "Q01-k229": {
+   "position": 361,
+   "reason": "A measured, multi-study reduction (180 to 80 hours) to a fully human-reviewed draft, with a clear baseline including review time; highly decision-relevant.",
+   "score": 3
+  },
+  "Q01-k23": {
+   "position": 292,
+   "reason": "A first-hand account that drafting time collapsed while downstream review and design became the backlog is a key bottleneck insight.",
+   "score": 2
+  },
+  "Q01-k230": {
+   "position": 348,
+   "reason": "A 3x volume claim within 90 days with no added staff, but it is from a confidential agency client that may be self-promotional.",
+   "score": 2
+  },
+  "Q01-k231": {
+   "position": 295,
+   "reason": "A concrete per-journalist daily output target rising from 6 to 10 after a custom AI tool directly measures the expected throughput change.",
+   "score": 3
+  },
+  "Q01-k232": {
+   "position": 48,
+   "reason": "Attribution of increased production without quantification.",
+   "score": 1
+  },
+  "Q01-k233": {
+   "position": 395,
+   "reason": "A measured per-release processing time reduction (60 to 20 minutes) in a named newsroom workflow.",
+   "score": 2
+  },
+  "Q01-k234": {
+   "position": 134,
+   "reason": "Specific per-item time for drafting plus fact-checking of short briefs in an experiment, informing which content types suit AI.",
+   "score": 2
+  },
+  "Q01-k235": {
+   "position": 93,
+   "reason": "A named news agency's measured production increase of 23.06% against a project goal.",
+   "score": 3
+  },
+  "Q01-k236": {
+   "position": 113,
+   "reason": "Measures audience engagement rather than publication throughput, so it is only tangentially relevant.",
+   "score": 1
+  },
+  "Q01-k237": {
+   "position": 132,
+   "reason": "Automation share of social posts that does not address drafting throughput.",
+   "score": 1
+  },
+  "Q01-k238": {
+   "position": 445,
+   "reason": "It is a first-hand goal statement that largely duplicates k39.",
+   "score": 1
+  },
+  "Q01-k239": {
+   "position": 190,
+   "reason": "A specific per-brief verification time of about 10 minutes for technical claims, useful for capacity planning.",
+   "score": 2
+  },
+  "Q01-k24": {
+   "position": 290,
+   "reason": "A measured 60% cut in corrective edits from formal verification steps is a concrete practice-plus-outcome result relevant to workflow design.",
+   "score": 2
+  },
+  "Q01-k240": {
+   "position": 454,
+   "reason": "A first-hand newsroom reports cutting production time by more than half, a concrete outcome from a lean newsroom, though the precise baseline is not given.",
+   "score": 2
+  },
+  "Q01-k241": {
+   "position": 357,
+   "reason": "A first-hand but qualitative efficiency claim without numbers.",
+   "score": 1
+  },
+  "Q01-k242": {
+   "position": 300,
+   "reason": "Audience growth metrics, not publication throughput, and no link to AI drafting given.",
+   "score": 0
+  },
+  "Q01-k243": {
+   "position": 304,
+   "reason": "First-hand account that output rose more than expected alongside a surprising increase in typing time, a useful nuance though unquantified.",
+   "score": 1
+  },
+  "Q01-k244": {
+   "position": 379,
+   "reason": "A specific polish-time detail by content type (10+ minutes for politics and legal), useful for routing review effort.",
+   "score": 2
+  },
+  "Q01-k245": {
+   "position": 360,
+   "reason": "Adoption counts rather than throughput change; minor.",
+   "score": 1
+  },
+  "Q01-k246": {
+   "position": 1,
+   "reason": "Specific practitioner measurement of per-press-release processing time with a stated baseline, though narrow in scope and sample.",
+   "score": 2
+  },
+  "Q01-k247": {
+   "position": 365,
+   "reason": "Database coverage growth is tangential to editorial publication throughput.",
+   "score": 1
+  },
+  "Q01-k248": {
+   "position": 99,
+   "reason": "A specific documented case of hallucination-cleanup time, relevant to review cost in AI drafting.",
+   "score": 2
+  },
+  "Q01-k249": {
+   "position": 301,
+   "reason": "Practitioner-reported 40% productivity gain over 12 months is relevant, but 'productivity' is not clearly defined as throughput.",
+   "score": 1
+  },
+  "Q01-k250": {
+   "position": 200,
+   "reason": "Qualitative first-hand benefit (more coaching time) with no throughput measurement.",
+   "score": 1
+  },
+  "Q01-k251": {
+   "position": 358,
+   "reason": "A specific workflow detail (50–100 releases per day, automated fit check plus a draft that journalists validate) useful for agent design.",
+   "score": 2
+  },
+  "Q01-k252": {
+   "position": 169,
+   "reason": "Experiment logistics showing the briefs were never published, minor context only.",
+   "score": 1
+  },
+  "Q01-k253": {
+   "position": 225,
+   "reason": "A practitioner account of a specific single-source story workflow, with qualitative gains only.",
+   "score": 1
+  },
+  "Q01-k254": {
+   "position": 69,
+   "reason": "A first-hand outlet report of more output and reallocation to value-added articles, but unquantified.",
+   "score": 1
+  },
+  "Q01-k255": {
+   "position": 11,
+   "reason": "Specific workflow design detail (short Bedrock draft, editor verification before publication) but no throughput measurement.",
+   "score": 2
+  },
+  "Q01-k256": {
+   "position": 340,
+   "reason": "Content-type-specific success split (over half usable, the rest needing strict review) informs routing design.",
+   "score": 2
+  },
+  "Q01-k257": {
+   "position": 135,
+   "reason": "Baseline time allocation from the same case study, which is minor context.",
+   "score": 1
+  },
+  "Q01-k258": {
+   "position": 205,
+   "reason": "A practitioner experiment finding little or no time saved because of verification needs is a negative result that could change drafting-agent decisions.",
+   "score": 3
+  },
+  "Q01-k26": {
+   "position": 447,
+   "reason": "This is a concrete per-article research-time measurement from a client project, though it comes from an agency.",
+   "score": 2
+  },
+  "Q01-k260": {
+   "position": 151,
+   "reason": "Describes a tool's capability and multi-site re-versioning but reports no throughput change.",
+   "score": 1
+  },
+  "Q01-k261": {
+   "position": 286,
+   "reason": "This states the absence of a before/after figure, so it has little value.",
+   "score": 0
+  },
+  "Q01-k262": {
+   "position": 206,
+   "reason": "A specific practitioner cost saving tied to a stated volume (eight articles per month), useful context for translation workflows.",
+   "score": 2
+  },
+  "Q01-k263": {
+   "position": 128,
+   "reason": "Audience metrics for a newsletter rather than a throughput change.",
+   "score": 1
+  },
+  "Q01-k264": {
+   "position": 152,
+   "reason": "A self-reported vendor satisfaction metric that says nothing about throughput.",
+   "score": 0
+  },
+  "Q01-k265": {
+   "position": 84,
+   "reason": "Independent survey of 280 news leaders showing mixed results and no job savings, which is strong context for expected gains.",
+   "score": 3
+  },
+  "Q01-k266": {
+   "position": 213,
+   "reason": "Independent survey data showing how newsrooms measure AI, with volume rarely the KPI, useful for metric design.",
+   "score": 2
+  },
+  "Q01-k269": {
+   "position": 423,
+   "reason": "It is a first-hand practitioner account with a specific readiness estimate and parallel meeting coverage, though the ~90% figure is self-estimated.",
+   "score": 2
+  },
+  "Q01-k27": {
+   "position": 363,
+   "reason": "A hypothetical illustration of verification load scaling; conceptual only.",
+   "score": 1
+  },
+  "Q01-k270": {
+   "position": 359,
+   "reason": "A projected rather than measured output claim from an editor.",
+   "score": 1
+  },
+  "Q01-k271": {
+   "position": 148,
+   "reason": "Concerns software delivery rather than editorial throughput, though the throughput/instability tradeoff is loosely analogous.",
+   "score": 1
+  },
+  "Q01-k273": {
+   "position": 0,
+   "reason": "Independent qualitative research showing drafting time savings are reabsorbed by verification, directly relevant to whether throughput gains survive end-to-end.",
+   "score": 2
+  },
+  "Q01-k274": {
+   "position": 158,
+   "reason": "A vague 'dramatically reduce' claim about copy editing with no figures.",
+   "score": 0
+  },
+  "Q01-k275": {
+   "position": 179,
+   "reason": "Describes the review-backlog failure mode, which is relevant to capacity planning but not measured.",
+   "score": 2
+  },
+  "Q01-k276": {
+   "position": 229,
+   "reason": "First-hand finding that drafting time saved was absorbed by competitive quality work, which is key for throughput expectations.",
+   "score": 3
+  },
+  "Q01-k277": {
+   "position": 283,
+   "reason": "A generic caveat that faster generation is not equal to productivity.",
+   "score": 0
+  },
+  "Q01-k278": {
+   "position": 194,
+   "reason": "Describes the sample of an academic peer-review analysis but gives no editorial throughput result.",
+   "score": 0
+  },
+  "Q01-k279": {
+   "position": 126,
+   "reason": "Useful measurement design caution about draft time versus end-to-end cycle time, though it comes from a guide rather than measured data.",
+   "score": 2
+  },
+  "Q01-k28": {
+   "position": 235,
+   "reason": "Research measurement of a throughput gain, but generic across roles rather than editorial.",
+   "score": 1
+  },
+  "Q01-k280": {
+   "position": 58,
+   "reason": "Editing-prevalence stats among marketers that only indirectly bear on throughput.",
+   "score": 1
+  },
+  "Q01-k282": {
+   "position": 425,
+   "reason": "This is a generic aggregate claim with no numbers.",
+   "score": 0
+  },
+  "Q01-k284": {
+   "position": 405,
+   "reason": "Self-reported adoption and perceived productivity in software development does not measure editorial throughput.",
+   "score": 0
+  },
+  "Q01-k285": {
+   "position": 52,
+   "reason": "A generic tendency statement with no measured data.",
+   "score": 0
+  },
+  "Q01-k286": {
+   "position": 192,
+   "reason": "A hypothetical illustration of the gap between headline output and real output, not measured.",
+   "score": 1
+  },
+  "Q01-k287": {
+   "position": 107,
+   "reason": "First-hand account that fact-checking hallucinations made AI drafting sometimes slower than manual, important for deciding verification architecture.",
+   "score": 2
+  },
+  "Q01-k288": {
+   "position": 193,
+   "reason": "A hypothetical warning that articles per month is a poor metric, a minor metric-design point.",
+   "score": 1
+  },
+  "Q01-k290": {
+   "position": 390,
+   "reason": "A claim that cycle time can worsen as effort shifts to checking; relevant, but unmeasured.",
+   "score": 1
+  },
+  "Q01-k291": {
+   "position": 462,
+   "reason": "This is a second-hand marketing statistic about ROI that is unrelated to editorial throughput.",
+   "score": 0
+  },
+  "Q01-k293": {
+   "position": 436,
+   "reason": "Developer trust in AI-generated code does not bear on editorial throughput.",
+   "score": 0
+  },
+  "Q01-k294": {
+   "position": 105,
+   "reason": "Claims automation of metadata with equivalent quality and significant savings but gives no measured numbers.",
+   "score": 1
+  },
+  "Q01-k295": {
+   "position": 155,
+   "reason": "Identifies verification as the dominant time block and the step most often skipped, which bears on where to place review capacity, but it is an assertion rather than a measurement.",
+   "score": 2
+  },
+  "Q01-k296": {
+   "position": 210,
+   "reason": "First-hand account that verification overhead sometimes made AI drafting slower, which matters for workflow design.",
+   "score": 2
+  },
+  "Q01-k297": {
+   "position": 370,
+   "reason": "A generic statement that review capacity matters.",
+   "score": 0
+  },
+  "Q01-k298": {
+   "position": 145,
+   "reason": "Quality decline in peer reviews is tangential to editorial publication throughput.",
+   "score": 1
+  },
+  "Q01-k299": {
+   "position": 85,
+   "reason": "A generic claim without measurement.",
+   "score": 0
+  },
+  "Q01-k3": {
+   "position": 309,
+   "reason": "Specific breakdown showing that accuracy checking dominates review time informs where to invest in agent verification.",
+   "score": 2
+  },
+  "Q01-k30": {
+   "position": 376,
+   "reason": "A first-hand account that drafting outpaces review, so review becomes the bottleneck; architecturally important, though unquantified.",
+   "score": 2
+  },
+  "Q01-k300": {
+   "position": 202,
+   "reason": "Generic claim about prompting limits with no measurement.",
+   "score": 1
+  },
+  "Q01-k302": {
+   "position": 47,
+   "reason": "First-hand finding that AI adoption did not increase post count but increased depth, a notable counterpoint to throughput assumptions.",
+   "score": 2
+  },
+  "Q01-k303": {
+   "position": 269,
+   "reason": "A single anecdotal survey quote about coding, not editorial throughput.",
+   "score": 0
+  },
+  "Q01-k304": {
+   "position": 242,
+   "reason": "A general claim that production workflows yield clearer ROI than drafting, which may guide where to automate but is unquantified.",
+   "score": 1
+  },
+  "Q01-k305": {
+   "position": 368,
+   "reason": "A generic recommendation to track brief-to-publish time.",
+   "score": 1
+  },
+  "Q01-k306": {
+   "position": 96,
+   "reason": "A first-hand account that QA scope grew with AI, a specific workflow detail affecting net throughput.",
+   "score": 2
+  },
+  "Q01-k307": {
+   "position": 289,
+   "reason": "Generic guidance on measuring net effect.",
+   "score": 0
+  },
+  "Q01-k309": {
+   "position": 157,
+   "reason": "A concrete stage-by-stage cycle-time framework that tells the reader how to measure throughput and where AI gains concentrate.",
+   "score": 2
+  },
+  "Q01-k31": {
+   "position": 214,
+   "reason": "Concerns academic paper outcomes, not editorial throughput.",
+   "score": 1
+  },
+  "Q01-k310": {
+   "position": 277,
+   "reason": "A secondhand executive survey claim with no specific editorial measure.",
+   "score": 0
+  },
+  "Q01-k312": {
+   "position": 44,
+   "reason": "Generic capability assessment without measurement.",
+   "score": 1
+  },
+  "Q01-k313": {
+   "position": 62,
+   "reason": "A minor process detail about brief-building time.",
+   "score": 1
+  },
+  "Q01-k314": {
+   "position": 129,
+   "reason": "Baseline context for pre-AI drafting time at HubSpot, which is minor without post-AI numbers.",
+   "score": 1
+  },
+  "Q01-k316": {
+   "position": 19,
+   "reason": "Specific measurement dashboard design (throughput, rework tax, quality vs control and baseline) useful for setting up evaluation practices.",
+   "score": 2
+  },
+  "Q01-k317": {
+   "position": 408,
+   "reason": "A survey of marketers' intentions is about adoption, not measured throughput.",
+   "score": 0
+  },
+  "Q01-k319": {
+   "position": 23,
+   "reason": "Generic statement with no measurement.",
+   "score": 0
+  },
+  "Q01-k32": {
+   "position": 404,
+   "reason": "This is an unsourced average with no sample or baseline, so it is weak as a measurement.",
+   "score": 1
+  },
+  "Q01-k320": {
+   "position": 5,
+   "reason": "Baseline context for HubSpot's adoption but no post-adoption throughput figure on its own.",
+   "score": 1
+  },
+  "Q01-k324": {
+   "position": 393,
+   "reason": "Explicitly an illustrative example, not data.",
+   "score": 0
+  },
+  "Q01-k325": {
+   "position": 71,
+   "reason": "A secondhand survey average of hours saved, not publication throughput.",
+   "score": 1
+  },
+  "Q01-k326": {
+   "position": 53,
+   "reason": "It describes a publishing gate, not a measured throughput change, so its value is minor.",
+   "score": 1
+  },
+  "Q01-k33": {
+   "position": 240,
+   "reason": "First-hand account of the bottleneck shifting to the visual team, useful for pipeline capacity planning.",
+   "score": 2
+  },
+  "Q01-k330": {
+   "position": 25,
+   "reason": "Sample detail for the DORA study, supporting k1 but minor alone.",
+   "score": 1
+  },
+  "Q01-k331": {
+   "position": 448,
+   "reason": "These are generic metric recommendations.",
+   "score": 0
+  },
+  "Q01-k332": {
+   "position": 460,
+   "reason": "This is a generic claim of significant savings with no measurement and an off-topic domain.",
+   "score": 0
+  },
+  "Q01-k333": {
+   "position": 313,
+   "reason": "Concrete multi-agent workflow design with a human-final review, a useful architecture detail.",
+   "score": 2
+  },
+  "Q01-k334": {
+   "position": 291,
+   "reason": "A scale figure for Reuters alerts, with no AI before/after attribution.",
+   "score": 1
+  },
+  "Q01-k335": {
+   "position": 28,
+   "reason": "Specific per-task time reduction at stated daily volume at Reuters, a credible practitioner measurement.",
+   "score": 2
+  },
+  "Q01-k337": {
+   "position": 111,
+   "reason": "Specific share of daily output involving AI at a small newsroom, but it measures involvement rather than a throughput change.",
+   "score": 1
+  },
+  "Q01-k338": {
+   "position": 338,
+   "reason": "Notes the absence of measured checking-cost data, which is a minor but honest caveat.",
+   "score": 1
+  },
+  "Q01-k339": {
+   "position": 232,
+   "reason": "Describes fully automated updating without metrics.",
+   "score": 1
+  },
+  "Q01-k34": {
+   "position": 318,
+   "reason": "Vague 'many organizations' 2-4x claim without sourcing or sample.",
+   "score": 1
+  },
+  "Q01-k340": {
+   "position": 441,
+   "reason": "It is a vendor case study with specific figures, editing time from 90 to 25 minutes and 58% more throughput, but it is self-promotional and unverified.",
+   "score": 1
+  },
+  "Q01-k341": {
+   "position": 170,
+   "reason": "A vendor claim of three to five times more output from an unnamed case, i.e. marketing.",
+   "score": 0
+  },
+  "Q01-k342": {
+   "position": 122,
+   "reason": "Independent difference-in-differences estimate of a ~72% output increase is a strong measured result, though it is at the author level rather than for editorial teams.",
+   "score": 3
+  },
+  "Q01-k343": {
+   "position": 95,
+   "reason": "A staffing/strategy statement with no throughput measure.",
+   "score": 1
+  },
+  "Q01-k344": {
+   "position": 377,
+   "reason": "A mandate and discipline policy, not a throughput measurement.",
+   "score": 1
+  },
+  "Q01-k345": {
+   "position": 22,
+   "reason": "Named-newsroom measurement that an AI review-assist tool doubled editor review capacity, addressing the review bottleneck directly.",
+   "score": 3
+  },
+  "Q01-k346": {
+   "position": 253,
+   "reason": "A concrete measured cost of an AI editing step per article, showing added deadline time that could change workflow design.",
+   "score": 2
+  },
+  "Q01-k347": {
+   "position": 456,
+   "reason": "It gives a stage-level labor breakdown showing that drafting shrinks sharply while total time falls only to about 2 hours, which informs where review effort concentrates, though the source context is limited.",
+   "score": 2
+  },
+  "Q01-k348": {
+   "position": 392,
+   "reason": "A specific claim that verification time roughly doubles under AI drafting, important for capacity planning.",
+   "score": 2
+  },
+  "Q01-k349": {
+   "position": 136,
+   "reason": "Vendor claim about CMS scaling limits without evidence.",
+   "score": 0
+  },
+  "Q01-k350": {
+   "position": 143,
+   "reason": "Specific desk size and daily/monthly output after tool adoption, but there is no pre-adoption baseline.",
+   "score": 2
+  },
+  "Q01-k351": {
+   "position": 327,
+   "reason": "Shows multi-person review caps AI output at 10-20% of articles, a concrete constraint that could shape review architecture.",
+   "score": 3
+  },
+  "Q01-k352": {
+   "position": 37,
+   "reason": "First-hand small-team volume and workflow with checking identified as bottleneck, useful practitioner detail.",
+   "score": 2
+  },
+  "Q01-k353": {
+   "position": 174,
+   "reason": "Specific drafting-time reductions at a named brand studio, though for marketing copy and draft time only, not publication throughput.",
+   "score": 2
+  },
+  "Q01-k354": {
+   "position": 50,
+   "reason": "A first-hand editor-in-chief account that man-hours do not fall because staff hand-edit for personality is a practitioner signal against assuming throughput gains.",
+   "score": 2
+  },
+  "Q01-k355": {
+   "position": 86,
+   "reason": "A vendor hypothetical typical-client scenario that is marketing.",
+   "score": 0
+  },
+  "Q01-k356": {
+   "position": 411,
+   "reason": "This independent survey of 125 executives shows that AI value is hard to measure, which is useful context but not a throughput result.",
+   "score": 1
+  },
+  "Q01-k357": {
+   "position": 409,
+   "reason": "Noting that Nikkei published no figures is a minor caveat about missing data.",
+   "score": 1
+  },
+  "Q01-k358": {
+   "position": 119,
+   "reason": "Survey of how success is judged, which does not quantify throughput or time saved.",
+   "score": 1
+  },
+  "Q01-k359": {
+   "position": 469,
+   "reason": "This is supplier-reported print automation savings that is explicitly not AI drafting, so it is only tangential.",
+   "score": 1
+  },
+  "Q01-k36": {
+   "position": 285,
+   "reason": "A measured increase in per-article editing time from AI errors in a client project is a key counterweight that could change review staffing design.",
+   "score": 3
+  },
+  "Q01-k360": {
+   "position": 81,
+   "reason": "A named outlet's review policy, with no throughput data.",
+   "score": 1
+  },
+  "Q01-k361": {
+   "position": 140,
+   "reason": "Vendor estimate of mechanical work share without supporting data.",
+   "score": 0
+  },
+  "Q01-k362": {
+   "position": 70,
+   "reason": "An unnamed publisher cost figure cited by a third party, which is weak evidence.",
+   "score": 1
+  },
+  "Q01-k365": {
+   "position": 224,
+   "reason": "A large output increase over a stated 18-month period, but from an anonymous, unverified case study.",
+   "score": 2
+  },
+  "Q01-k366": {
+   "position": 298,
+   "reason": "A reported assignment-to-publication time drop from 48 to 12 hours, though it comes from a less clearly independent case study.",
+   "score": 2
+  },
+  "Q01-k367": {
+   "position": 401,
+   "reason": "A vendor case study about an anonymous company with no baseline or method is closer to marketing than to evidence.",
+   "score": 0
+  },
+  "Q01-k368": {
+   "position": 438,
+   "reason": "It is a first-hand statement that Cleveland aims at reporting time rather than story count, which is relevant to choosing metrics.",
+   "score": 1
+  },
+  "Q01-k369": {
+   "position": 336,
+   "reason": "Newsroom-reported 40% reduction in time-to-publish for deep explainers is a specific practitioner measurement.",
+   "score": 2
+  },
+  "Q01-k37": {
+   "position": 381,
+   "reason": "An unmeasured assertion.",
+   "score": 0
+  },
+  "Q01-k371": {
+   "position": 87,
+   "reason": "A minor output level with no baseline.",
+   "score": 1
+  },
+  "Q01-k372": {
+   "position": 80,
+   "reason": "A single-writer performance anecdote with an ambiguous metric.",
+   "score": 1
+  },
+  "Q01-k373": {
+   "position": 20,
+   "reason": "Concrete per-article production time reduction with baseline, though the organization is unnamed and likely a vendor case.",
+   "score": 2
+  },
+  "Q01-k374": {
+   "position": 397,
+   "reason": "A self-reported change in multimedia formats, not throughput; minor.",
+   "score": 1
+  },
+  "Q01-k376": {
+   "position": 26,
+   "reason": "Social follower growth is not publication throughput.",
+   "score": 0
+  },
+  "Q01-k377": {
+   "position": 43,
+   "reason": "Specific staffing ratio explaining the copy-edit bottleneck, important context for interpreting the throughput gains and agent design.",
+   "score": 2
+  },
+  "Q01-k378": {
+   "position": 233,
+   "reason": "A specific before/after monthly output count in a practitioner case.",
+   "score": 2
+  },
+  "Q01-k379": {
+   "position": 263,
+   "reason": "A product feature description with no measured outcome.",
+   "score": 0
+  },
+  "Q01-k38": {
+   "position": 217,
+   "reason": "Independent randomized evidence of 40% time reduction on writing tasks, though not specific to editorial teams.",
+   "score": 2
+  },
+  "Q01-k381": {
+   "position": 177,
+   "reason": "Social follower growth that is unrelated to publication throughput.",
+   "score": 0
+  },
+  "Q01-k382": {
+   "position": 38,
+   "reason": "Interesting internal analytics tool but not a throughput measurement.",
+   "score": 1
+  },
+  "Q01-k383": {
+   "position": 394,
+   "reason": "A measured roughly 70% reduction in editor correction effort tied to a specific design choice (fact extraction preserving quotes plus built-in style rules); highly actionable.",
+   "score": 3
+  },
+  "Q01-k384": {
+   "position": 218,
+   "reason": "Concerns SEO and traffic outcomes, not drafting throughput.",
+   "score": 1
+  },
+  "Q01-k387": {
+   "position": 162,
+   "reason": "A first-hand account of a tool silently dying because no one owned or monitored it, a useful operational lesson for maintaining AI tools, though not a throughput result.",
+   "score": 2
+  },
+  "Q01-k388": {
+   "position": 324,
+   "reason": "A qualitative account of time reallocation with no measured throughput.",
+   "score": 1
+  },
+  "Q01-k389": {
+   "position": 364,
+   "reason": "An adoption-rate change, not a throughput measure, and of unclear provenance.",
+   "score": 1
+  },
+  "Q01-k390": {
+   "position": 427,
+   "reason": "It is a corporate claim of greater quantity with no figures.",
+   "score": 1
+  },
+  "Q01-k391": {
+   "position": 374,
+   "reason": "A specific four-stage pipeline design (fact extraction, outline, tone draft, notation and fact check) useful for agent architecture.",
+   "score": 2
+  },
+  "Q01-k392": {
+   "position": 244,
+   "reason": "A specific measured halving of per-article time for a templated article type.",
+   "score": 2
+  },
+  "Q01-k393": {
+   "position": 94,
+   "reason": "An engagement outcome from a named publisher, not throughput, and vaguely quantified.",
+   "score": 1
+  },
+  "Q01-k394": {
+   "position": 82,
+   "reason": "A survey figure showing few publishers saw faster breaking-news response, a useful tempering data point.",
+   "score": 2
+  },
+  "Q01-k395": {
+   "position": 127,
+   "reason": "Specific measured workload comparison (about 3 hours versus 13 hours per campaign) from a practitioner program.",
+   "score": 2
+  },
+  "Q01-k396": {
+   "position": 270,
+   "reason": "A survey claim of reduced repetitive-task time, with no throughput measure or clear sample.",
+   "score": 1
+  },
+  "Q01-k397": {
+   "position": 412,
+   "reason": "It measures conversion rates for campaigns, not publication throughput, so it is off-question.",
+   "score": 1
+  },
+  "Q01-k398": {
+   "position": 219,
+   "reason": "Anecdotal quality praise with no throughput data.",
+   "score": 1
+  },
+  "Q01-k399": {
+   "position": 183,
+   "reason": "A survey figure that only 4% of publishers saw expanded coverage, a useful reality check on throughput claims.",
+   "score": 2
+  },
+  "Q01-k40": {
+   "position": 142,
+   "reason": "Research finding that heavier AI writing raised rejection rates with a threshold near 30%, informing limits on AI share in output.",
+   "score": 2
+  },
+  "Q01-k400": {
+   "position": 195,
+   "reason": "A measured subscription gain from an AI-assisted campaign, which is outcome data but not publication throughput.",
+   "score": 1
+  },
+  "Q01-k401": {
+   "position": 147,
+   "reason": "Vendor's stated focus, which is marketing with no data.",
+   "score": 0
+  },
+  "Q01-k402": {
+   "position": 102,
+   "reason": "Qualitative audience-response claim without throughput measurement; minor corroboration of time saved.",
+   "score": 1
+  },
+  "Q01-k403": {
+   "position": 430,
+   "reason": "This is a specific failure mode, false-positive error flags, that cost writers time and is relevant when designing review agents.",
+   "score": 2
+  },
+  "Q01-k404": {
+   "position": 320,
+   "reason": "Search performance is not throughput.",
+   "score": 0
+  },
+  "Q01-k405": {
+   "position": 124,
+   "reason": "Self-reported efficiency survey figure without throughput specifics.",
+   "score": 1
+  },
+  "Q01-k406": {
+   "position": 40,
+   "reason": "Anecdotal claim of a head start without data.",
+   "score": 0
+  },
+  "Q01-k407": {
+   "position": 465,
+   "reason": "It is a concrete integration friction showing that switching between tabs and the CMS slows deadline work, which argues for in-CMS tooling.",
+   "score": 2
+  },
+  "Q01-k408": {
+   "position": 17,
+   "reason": "Generic benefit statement without data.",
+   "score": 0
+  },
+  "Q01-k409": {
+   "position": 138,
+   "reason": "Quality claim about the error rate with human checks, corroborating a review design but not measuring throughput.",
+   "score": 1
+  },
+  "Q01-k41": {
+   "position": 15,
+   "reason": "Generic claim about faster approvals without measurement.",
+   "score": 0
+  },
+  "Q01-k410": {
+   "position": 191,
+   "reason": "A survey stat that only 1% have fully scaled AI, useful context on adoption maturity.",
+   "score": 1
+  },
+  "Q01-k411": {
+   "position": 245,
+   "reason": "A survey of self-reported faster creation, giving only weak corroboration.",
+   "score": 1
+  },
+  "Q01-k412": {
+   "position": 307,
+   "reason": "Time saved on fundraising campaigns is tangential to editorial publication throughput.",
+   "score": 1
+  },
+  "Q01-k413": {
+   "position": 186,
+   "reason": "A specific measured volume, from zero to more than 500 AI-assisted articles a month within a year, at a named newsroom.",
+   "score": 3
+  },
+  "Q01-k415": {
+   "position": 296,
+   "reason": "A vendor-reported volume and effort claim with weak verification.",
+   "score": 1
+  },
+  "Q01-k416": {
+   "position": 444,
+   "reason": "These are specific numbers from the system builder's own self-report, which limits how much weight they can carry.",
+   "score": 1
+  },
+  "Q01-k418": {
+   "position": 181,
+   "reason": "A concrete measured outcome, 41 of 77 AI explainers corrected and the tool paused, that strongly informs review-gate decisions.",
+   "score": 3
+  },
+  "Q01-k419": {
+   "position": 255,
+   "reason": "A measured year-over-year comparison shows flat total volume but a 129% rise in higher-value stories, which shows AI shifting the content mix rather than raw throughput.",
+   "score": 3
+  },
+  "Q01-k42": {
+   "position": 468,
+   "reason": "This is an adoption-rate survey statistic that says nothing about throughput.",
+   "score": 0
+  },
+  "Q01-k420": {
+   "position": 97,
+   "reason": "A named publisher's measured 10% output rise over 12 months at scale, with a trained-user count, which is highly decision-relevant.",
+   "score": 3
+  },
+  "Q01-k421": {
+   "position": 163,
+   "reason": "Describes the method of a large independent study of preprint authors, not editorial teams, and states no result here.",
+   "score": 1
+  },
+  "Q01-k422": {
+   "position": 197,
+   "reason": "A first-hand policy mandating a weekly AI-assisted story quota, a concrete practice in use.",
+   "score": 2
+  },
+  "Q01-k423": {
+   "position": 198,
+   "reason": "Independent research showing a 59.8% output increase, but for preprint authors rather than editorial teams.",
+   "score": 2
+  },
+  "Q01-k424": {
+   "position": 315,
+   "reason": "A vendor claim about research time, not a measured result on publication throughput.",
+   "score": 1
+  },
+  "Q01-k426": {
+   "position": 254,
+   "reason": "Hours saved per team per week is a time-savings figure with an unclear sample and source, and it says nothing about published volume.",
+   "score": 1
+  },
+  "Q01-k427": {
+   "position": 276,
+   "reason": "An overreliance intervention finding that is tangential to throughput, though it could inform review design.",
+   "score": 1
+  },
+  "Q01-k428": {
+   "position": 56,
+   "reason": "Independent research on quality alongside speed, but it concerns writing tasks rather than editorial throughput, so it is corroborating.",
+   "score": 1
+  },
+  "Q01-k429": {
+   "position": 117,
+   "reason": "Vendor blog claim about hybrid workflows without data.",
+   "score": 0
+  },
+  "Q01-k43": {
+   "position": 180,
+   "reason": "A first-hand account that mandatory human review becomes the bottleneck when AI generation outpaces it.",
+   "score": 2
+  },
+  "Q01-k430": {
+   "position": 27,
+   "reason": "Describes a repackaging agent design without throughput numbers.",
+   "score": 1
+  },
+  "Q01-k431": {
+   "position": 341,
+   "reason": "Research publication output among scientists, not editorial teams, and it is tangential.",
+   "score": 1
+  },
+  "Q01-k432": {
+   "position": 108,
+   "reason": "Robustness range (52–88%) for the output increase from independent research, a useful detail for the reliability of the headline estimate.",
+   "score": 2
+  },
+  "Q01-k433": {
+   "position": 271,
+   "reason": "A vendor's claim about draft generation time, without independent measurement.",
+   "score": 0
+  },
+  "Q01-k434": {
+   "position": 461,
+   "reason": "This is a user-perception finding about an interface feature and is tangential to throughput.",
+   "score": 1
+  },
+  "Q01-k435": {
+   "position": 335,
+   "reason": "Generic claim explicitly not measured.",
+   "score": 0
+  },
+  "Q01-k437": {
+   "position": 258,
+   "reason": "Research output gains from LLM use are tangential to editorial team throughput, with no context on the sample.",
+   "score": 1
+  },
+  "Q01-k438": {
+   "position": 9,
+   "reason": "Rough unsourced estimate of time share affected by AI, generic and not a measured result.",
+   "score": 1
+  },
+  "Q01-k439": {
+   "position": 268,
+   "reason": "A methodology description of how AI-assisted authors were identified, with no throughput result itself.",
+   "score": 1
+  },
+  "Q01-k44": {
+   "position": 178,
+   "reason": "A specific architecture of a newsroom AI stack, including a claim-extraction pipeline feeding a fact-check queue, which is a useful design detail.",
+   "score": 2
+  },
+  "Q01-k440": {
+   "position": 92,
+   "reason": "A vendor claim on outlining time, a minor subtask.",
+   "score": 1
+  },
+  "Q01-k442": {
+   "position": 165,
+   "reason": "A generic productivity and overreliance claim that explicitly lacks throughput data.",
+   "score": 0
+  },
+  "Q01-k443": {
+   "position": 369,
+   "reason": "A tool description without throughput data.",
+   "score": 0
+  },
+  "Q01-k444": {
+   "position": 72,
+   "reason": "A vague, unattributed output increase with no context.",
+   "score": 0
+  },
+  "Q01-k445": {
+   "position": 125,
+   "reason": "Clarifies the study's sample and unit of analysis, important context for interpreting the output estimates.",
+   "score": 2
+  },
+  "Q01-k446": {
+   "position": 188,
+   "reason": "A claim that editing AI drafts takes longer, offsetting drafting savings, which is relevant but unquantified.",
+   "score": 1
+  },
+  "Q01-k448": {
+   "position": 63,
+   "reason": "Independent peer-reviewed research linking LLM adoption to higher output, though for scientists rather than editorial teams.",
+   "score": 2
+  },
+  "Q01-k449": {
+   "position": 115,
+   "reason": "Authors' interpretive framing of association versus causation, which adds little beyond the measured results.",
+   "score": 1
+  },
+  "Q01-k451": {
+   "position": 112,
+   "reason": "Describes the conditions of an experiment design without any throughput results.",
+   "score": 0
+  },
+  "Q01-k452": {
+   "position": 475,
+   "reason": "This is independent controlled research showing roughly 40% faster task completion, relevant but explicitly not a measure of publication throughput.",
+   "score": 2
+  },
+  "Q01-k453": {
+   "position": 452,
+   "reason": "This is a generic qualitative claim about AI screening that includes no measurement.",
+   "score": 0
+  },
+  "Q01-k455": {
+   "position": 104,
+   "reason": "Independent research detail showing quality (journal placement) barely improved alongside output gains, a useful nuance but secondary.",
+   "score": 2
+  },
+  "Q01-k456": {
+   "position": 272,
+   "reason": "An independent research finding on quality distribution as output rises, with nuance about volume controls, is relevant to quality–throughput tradeoffs.",
+   "score": 2
+  },
+  "Q01-k457": {
+   "position": 333,
+   "reason": "Academic collaboration detail that is tangential to editorial throughput.",
+   "score": 0
+  },
+  "Q01-k458": {
+   "position": 424,
+   "reason": "A 40–60% time-saving claim from a vendor without methodology is marketing.",
+   "score": 0
+  },
+  "Q01-k459": {
+   "position": 435,
+   "reason": "The independent finding that complex AI writing is linked to lower quality is a relevant caution that throughput gains may hide quality loss.",
+   "score": 1
+  },
+  "Q01-k46": {
+   "position": 328,
+   "reason": "Shows the approval stage unchanged while drafting shrank, locating the post-AI bottleneck, though it is minor alone.",
+   "score": 2
+  },
+  "Q01-k460": {
+   "position": 294,
+   "reason": "An independent research finding on who benefits most, which is a useful but secondary detail.",
+   "score": 1
+  },
+  "Q01-k461": {
+   "position": 68,
+   "reason": "A vendor claim of a small per-piece formatting time saving.",
+   "score": 1
+  },
+  "Q01-k462": {
+   "position": 243,
+   "reason": "A methodological caveat on an academic dataset, of limited relevance.",
+   "score": 1
+  },
+  "Q01-k463": {
+   "position": 172,
+   "reason": "An arXiv submission-policy change with an implausible date, tangential to editorial throughput.",
+   "score": 0
+  },
+  "Q01-k464": {
+   "position": 231,
+   "reason": "Concerns peer-review policy enforcement, irrelevant to editorial throughput.",
+   "score": 0
+  },
+  "Q01-k465": {
+   "position": 458,
+   "reason": "This is a volume figure with no counterfactual, so it cannot show a change in throughput.",
+   "score": 1
+  },
+  "Q01-k466": {
+   "position": 474,
+   "reason": "It clarifies that no publisher has published a per-story saving and that the 8–20 minute figure is modeled, which usefully tempers throughput assumptions and argues for pilot measurement.",
+   "score": 2
+  },
+  "Q01-k467": {
+   "position": 418,
+   "reason": "This is independent randomized research, but it concerns research-reproduction tasks rather than editorial publishing throughput.",
+   "score": 1
+  },
+  "Q01-k468": {
+   "position": 13,
+   "reason": "Concerns journal submission volume attributed to AI, tangential to editorial team throughput.",
+   "score": 1
+  },
+  "Q01-k469": {
+   "position": 106,
+   "reason": "Aggregate submission-versus-publication trend, indirectly relevant and lacking specific measurement for editorial teams.",
+   "score": 1
+  },
+  "Q01-k47": {
+   "position": 356,
+   "reason": "A qualitative assertion without measured figures.",
+   "score": 0
+  },
+  "Q01-k470": {
+   "position": 227,
+   "reason": "A large independent quasi-experimental study finding no significant aggregate output effect, strong evidence even though the domain is academic.",
+   "score": 2
+  },
+  "Q01-k471": {
+   "position": 267,
+   "reason": "Growth in arXiv submissions is ecosystem-level and not attributable to a specific editorial team's adoption.",
+   "score": 1
+  },
+  "Q01-k472": {
+   "position": 90,
+   "reason": "A scenario noting unchanged cadence after adoption, a mildly informative counterpoint.",
+   "score": 1
+  },
+  "Q01-k474": {
+   "position": 350,
+   "reason": "A scenario-level claim of substantial drafting-time reduction with no measured figures or baseline offers little decision value.",
+   "score": 1
+  },
+  "Q01-k475": {
+   "position": 426,
+   "reason": "The caution to separate AI's effect from better planning is a useful measurement point but generic guidance.",
+   "score": 1
+  },
+  "Q01-k476": {
+   "position": 339,
+   "reason": "A generic executive perception survey.",
+   "score": 0
+  },
+  "Q01-k477": {
+   "position": 159,
+   "reason": "Says gains concentrate in drafting while review and approval stay flat, an important bottleneck insight, but it is unquantified and overlaps k8.",
+   "score": 2
+  },
+  "Q01-k478": {
+   "position": 226,
+   "reason": "First-hand claim that AI creates more work for thought-leadership writing, a modest counterpoint.",
+   "score": 1
+  },
+  "Q01-k48": {
+   "position": 256,
+   "reason": "A consulting field trial on general tasks only indirectly corroborates editorial drafting gains.",
+   "score": 1
+  },
+  "Q01-k480": {
+   "position": 343,
+   "reason": "A null finding with no measurement.",
+   "score": 0
+  },
+  "Q01-k482": {
+   "position": 330,
+   "reason": "A metric recommendation that explicitly contains no measured change.",
+   "score": 1
+  },
+  "Q01-k483": {
+   "position": 173,
+   "reason": "A generic claim about time savings that admits no quantification.",
+   "score": 0
+  },
+  "Q01-k484": {
+   "position": 76,
+   "reason": "A scenario baseline only (one article per week), with no measured after state.",
+   "score": 1
+  },
+  "Q01-k485": {
+   "position": 246,
+   "reason": "Generic warning about work shifting rather than disappearing.",
+   "score": 1
+  },
+  "Q01-k486": {
+   "position": 464,
+   "reason": "It is a first-hand account that AI can increase workload by surfacing more material, a counterintuitive throughput effect worth designing around.",
+   "score": 2
+  },
+  "Q01-k488": {
+   "position": 36,
+   "reason": "Proposed future work without measured outcomes.",
+   "score": 0
+  },
+  "Q01-k489": {
+   "position": 415,
+   "reason": "The finding itself says these are audience metrics rather than throughput measures.",
+   "score": 0
+  },
+  "Q01-k490": {
+   "position": 153,
+   "reason": "A generic vendor-guide claim of hours versus days with no measurement.",
+   "score": 0
+  },
+  "Q01-k491": {
+   "position": 149,
+   "reason": "First-hand account that review layers did not shrink and became more rigorous, explaining why throughput gains may be limited.",
+   "score": 2
+  },
+  "Q01-k492": {
+   "position": 74,
+   "reason": "A generic monitoring recommendation, not a measurement.",
+   "score": 1
+  },
+  "Q01-k493": {
+   "position": 316,
+   "reason": "Generic description of the rework tax without measurement.",
+   "score": 1
+  },
+  "Q01-k494": {
+   "position": 10,
+   "reason": "Anecdotal single-author account of fewer revision rounds, minor corroboration.",
+   "score": 1
+  },
+  "Q01-k496": {
+   "position": 265,
+   "reason": "A generic policy statement about keeping humans in charge.",
+   "score": 0
+  },
+  "Q01-k497": {
+   "position": 428,
+   "reason": "The idea that human effort shifts rather than shrinks is a generic framing with no data.",
+   "score": 0
+  },
+  "Q01-k498": {
+   "position": 297,
+   "reason": "Generic baseline-measurement advice from a guide.",
+   "score": 0
+  },
+  "Q01-k499": {
+   "position": 114,
+   "reason": "Generic recommendation from a guide, with no measured data.",
+   "score": 0
+  },
+  "Q01-k5": {
+   "position": 230,
+   "reason": "A specific drafting time reduction, but from a vendor about its own team.",
+   "score": 1
+  },
+  "Q01-k500": {
+   "position": 234,
+   "reason": "An opinion on the best use of AI with no measurement.",
+   "score": 0
+  },
+  "Q01-k501": {
+   "position": 389,
+   "reason": "A useful measurement-methodology caution about the novelty effect, though generic.",
+   "score": 1
+  },
+  "Q01-k502": {
+   "position": 220,
+   "reason": "A specific metric recommendation (cost per published asset at constant quality) that is useful for evaluation design.",
+   "score": 2
+  },
+  "Q01-k503": {
+   "position": 79,
+   "reason": "A first-hand practitioner account that savings were only a few hours and concentrated in specific subtasks, a useful counterweight.",
+   "score": 2
+  },
+  "Q01-k505": {
+   "position": 6,
+   "reason": "Policy restriction on AI drafting is context rather than a throughput measurement.",
+   "score": 1
+  },
+  "Q01-k507": {
+   "position": 65,
+   "reason": "A specific weekly before/after (2 to 5 articles), but the team and source are unidentified.",
+   "score": 2
+  },
+  "Q01-k508": {
+   "position": 387,
+   "reason": "A generic qualitative statement with no figures.",
+   "score": 0
+  },
+  "Q01-k509": {
+   "position": 89,
+   "reason": "Expectations rather than measured results.",
+   "score": 0
+  },
+  "Q01-k51": {
+   "position": 251,
+   "reason": "Editorial staffing growth at a journal in response to submission load is about review capacity, not throughput after AI drafting adoption.",
+   "score": 0
+  },
+  "Q01-k510": {
+   "position": 241,
+   "reason": "Self-reported quality perceptions, not measured throughput.",
+   "score": 1
+  },
+  "Q01-k511": {
+   "position": 182,
+   "reason": "A vendor-reported range of 30–50% with no methodology.",
+   "score": 1
+  },
+  "Q01-k512": {
+   "position": 420,
+   "reason": "A qualitative vendor claim about faster iteration has no measurement behind it.",
+   "score": 0
+  },
+  "Q01-k513": {
+   "position": 16,
+   "reason": "Hypothetical illustration of net savings, useful framing but not a measured result.",
+   "score": 1
+  },
+  "Q01-k514": {
+   "position": 168,
+   "reason": "Only notes that no measured data exists in the article.",
+   "score": 0
+  },
+  "Q01-k515": {
+   "position": 399,
+   "reason": "A qualitative speed claim with no measurement.",
+   "score": 0
+  },
+  "Q01-k516": {
+   "position": 281,
+   "reason": "A suggested evaluation weighting rather than a measured result.",
+   "score": 0
+  },
+  "Q01-k517": {
+   "position": 261,
+   "reason": "A vague claim of doubled output, without measurement detail, reads like marketing.",
+   "score": 0
+  },
+  "Q01-k518": {
+   "position": 385,
+   "reason": "A specific per-piece editing cost (45 minutes) that quantifies the rework offsetting drafting gains.",
+   "score": 2
+  },
+  "Q01-k519": {
+   "position": 351,
+   "reason": "Explicitly fictional model, but it illustrates the key architectural insight that editor capacity, not drafting, caps publication throughput.",
+   "score": 1
+  },
+  "Q01-k52": {
+   "position": 166,
+   "reason": "A vague claim of faster approvals with no figures or context.",
+   "score": 0
+  },
+  "Q01-k520": {
+   "position": 131,
+   "reason": "Hypothetical vendor example, not a measurement.",
+   "score": 0
+  },
+  "Q01-k521": {
+   "position": 400,
+   "reason": "This is a qualitative vendor claim with no measurement, so it says nothing concrete about throughput.",
+   "score": 0
+  },
+  "Q01-k522": {
+   "position": 137,
+   "reason": "Forecast probability about future publication of evidence, not a measurement.",
+   "score": 0
+  },
+  "Q01-k523": {
+   "position": 345,
+   "reason": "Generic caution against counting articles.",
+   "score": 1
+  },
+  "Q01-k524": {
+   "position": 67,
+   "reason": "Explicitly provides no measured results.",
+   "score": 0
+  },
+  "Q01-k525": {
+   "position": 421,
+   "reason": "A no-AI baseline with no AI comparison and an unclear source is close to trivia.",
+   "score": 0
+  },
+  "Q01-k526": {
+   "position": 383,
+   "reason": "Survey data showing 48% increased frequency, but with no magnitude; minor.",
+   "score": 1
+  },
+  "Q01-k527": {
+   "position": 378,
+   "reason": "Points to the important measurement pitfall that gains collapse once rework is counted, but it is a general claim without data.",
+   "score": 1
+  },
+  "Q01-k528": {
+   "position": 150,
+   "reason": "A fictional sensitivity example that shows editing hours as the binding constraint, with no measured data behind it.",
+   "score": 1
+  },
+  "Q01-k529": {
+   "position": 312,
+   "reason": "Vendor generic ROI claim without throughput data.",
+   "score": 0
+  },
+  "Q01-k53": {
+   "position": 216,
+   "reason": "Shows a downstream penalty for scaled unedited output, a significant risk constraint on throughput-maximizing agents.",
+   "score": 2
+  },
+  "Q01-k530": {
+   "position": 75,
+   "reason": "Generic metric recommendations with no results.",
+   "score": 0
+  },
+  "Q01-k531": {
+   "position": 372,
+   "reason": "A useful caveat that the claims are unaudited supplier statements, but it provides no measurement itself.",
+   "score": 1
+  },
+  "Q01-k532": {
+   "position": 417,
+   "reason": "Weighing error cost against speed is a reasonable but generic argument with no data.",
+   "score": 1
+  },
+  "Q01-k533": {
+   "position": 311,
+   "reason": "This is a baseline figure only, with no post-AI comparison given.",
+   "score": 0
+  },
+  "Q01-k534": {
+   "position": 8,
+   "reason": "Survey-style statistic on first-pass publish-readiness supports the shift to correction work, but sample and source quality are unspecified.",
+   "score": 2
+  },
+  "Q01-k535": {
+   "position": 322,
+   "reason": "Survey maturity stat that explicitly does not address throughput.",
+   "score": 0
+  },
+  "Q01-k536": {
+   "position": 237,
+   "reason": "An adoption statistic, not a throughput change.",
+   "score": 0
+  },
+  "Q01-k537": {
+   "position": 453,
+   "reason": "This is an agency assertion about minimal effort for adaptation, with no data behind it.",
+   "score": 0
+  },
+  "Q01-k538": {
+   "position": 236,
+   "reason": "A methodological detail (four weeks, drafts vs. published counted separately) that adds context to a comparison.",
+   "score": 1
+  },
+  "Q01-k539": {
+   "position": 326,
+   "reason": "Generic cautionary recommendation.",
+   "score": 1
+  },
+  "Q01-k54": {
+   "position": 45,
+   "reason": "Vendor claim of falling review time without figures.",
+   "score": 0
+  },
+  "Q01-k540": {
+   "position": 275,
+   "reason": "The source explicitly provides only illustrative figures and no measured change.",
+   "score": 0
+  },
+  "Q01-k541": {
+   "position": 203,
+   "reason": "A forecasting probability about future policy, not a measured throughput change.",
+   "score": 0
+  },
+  "Q01-k543": {
+   "position": 262,
+   "reason": "Publish-ready rates tied to specific governance practices are useful design detail, though the benchmark source is unclear.",
+   "score": 2
+  },
+  "Q01-k544": {
+   "position": 4,
+   "reason": "Generic methodological advice to measure corrections and reviewer time, with no data.",
+   "score": 1
+  },
+  "Q01-k545": {
+   "position": 116,
+   "reason": "Meta-observation about missing public evidence, not a measurement.",
+   "score": 0
+  },
+  "Q01-k546": {
+   "position": 410,
+   "reason": "A vague claim of higher weekly frequency with no numbers or source context has little value.",
+   "score": 0
+  },
+  "Q01-k547": {
+   "position": 305,
+   "reason": "Generic adoption survey stat, not a throughput change.",
+   "score": 0
+  },
+  "Q01-k548": {
+   "position": 442,
+   "reason": "This is vendor marketing with a broad range and no data.",
+   "score": 0
+  },
+  "Q01-k549": {
+   "position": 303,
+   "reason": "Qualitative adoption claim with explicitly no throughput figures.",
+   "score": 0
+  },
+  "Q01-k55": {
+   "position": 46,
+   "reason": "Generic claim of acceleration without numbers.",
+   "score": 1
+  },
+  "Q01-k550": {
+   "position": 273,
+   "reason": "Generic measurement advice that explicitly reports no throughput data.",
+   "score": 0
+  },
+  "Q01-k552": {
+   "position": 471,
+   "reason": "This is a vendor claim with no data.",
+   "score": 0
+  },
+  "Q01-k554": {
+   "position": 354,
+   "reason": "A specific first-hand measurement (45 minutes vs weeks per summary) from a named newsroom, relevant to drafting throughput.",
+   "score": 2
+  },
+  "Q01-k555": {
+   "position": 450,
+   "reason": "This is an illustrative estimate rather than a measurement, and it shows only a marginal 30-second saving on a tiny content unit.",
+   "score": 1
+  },
+  "Q01-k556": {
+   "position": 239,
+   "reason": "A generic caution with no data.",
+   "score": 0
+  },
+  "Q01-k558": {
+   "position": 54,
+   "reason": "A vague report of faster cycles with no figures or baseline.",
+   "score": 0
+  },
+  "Q01-k560": {
+   "position": 24,
+   "reason": "Describes an AI summarization project but gives no throughput change.",
+   "score": 1
+  },
+  "Q01-k561": {
+   "position": 472,
+   "reason": "This is an illustrative per-stage time estimate rather than a measurement, but it gives a concrete workflow breakdown.",
+   "score": 1
+  },
+  "Q01-k562": {
+   "position": 187,
+   "reason": "A generic claim about task transformation.",
+   "score": 0
+  },
+  "Q01-k565": {
+   "position": 167,
+   "reason": "An unquantified claim of production-time reductions.",
+   "score": 0
+  },
+  "Q01-k567": {
+   "position": 440,
+   "reason": "It is a specific verification practice requiring at least four people per output, which is a concrete design detail.",
+   "score": 2
+  },
+  "Q01-k568": {
+   "position": 274,
+   "reason": "An individual's estimate for tweet drafting time, not a measured team result.",
+   "score": 0
+  },
+  "Q01-k569": {
+   "position": 35,
+   "reason": "Speculative commentary on role reorganization, generic.",
+   "score": 0
+  },
+  "Q01-k57": {
+   "position": 371,
+   "reason": "A measured per-article turnaround reduction (6.5–8.5h to 3.5–5h) counting total time, not just drafting, from a client project; decision-relevant.",
+   "score": 3
+  },
+  "Q01-k570": {
+   "position": 476,
+   "reason": "This is a vendor claim with no measurement.",
+   "score": 0
+  },
+  "Q01-k572": {
+   "position": 228,
+   "reason": "A well-known general fact about AP automation with no throughput figures.",
+   "score": 1
+  },
+  "Q01-k574": {
+   "position": 321,
+   "reason": "Generic claim that AI cuts production time, not a measurement.",
+   "score": 1
+  },
+  "Q01-k575": {
+   "position": 88,
+   "reason": "A practitioner observation that voice-editing consumes drafting savings, a decision-relevant caution though unquantified.",
+   "score": 2
+  },
+  "Q01-k576": {
+   "position": 223,
+   "reason": "Useful but generic measurement advice to separate drafting savings from correction time.",
+   "score": 1
+  },
+  "Q01-k578": {
+   "position": 353,
+   "reason": "A vague 'reportedly' claim with no data is generic.",
+   "score": 0
+  },
+  "Q01-k579": {
+   "position": 215,
+   "reason": "Describes a concrete human-in-the-loop translation workflow with reduced time and cost, but gives no numbers.",
+   "score": 1
+  },
+  "Q01-k58": {
+   "position": 332,
+   "reason": "A useful metric definition (verified throughput) for evaluating agent pipelines, though it is not a measurement.",
+   "score": 2
+  },
+  "Q01-k583": {
+   "position": 201,
+   "reason": "Vendor-reported 'up to' figure without method or baseline is marketing.",
+   "score": 0
+  },
+  "Q01-k584": {
+   "position": 207,
+   "reason": "An illustrative estimate, not a measurement, though it suggests modest savings.",
+   "score": 1
+  },
+  "Q01-k585": {
+   "position": 211,
+   "reason": "Generic statement with no measured figures.",
+   "score": 0
+  },
+  "Q01-k59": {
+   "position": 478,
+   "reason": "This is measured data showing that 92% of AI drafts are human-edited before publication, which supports keeping a mandatory human review step in the pipeline.",
+   "score": 2
+  },
+  "Q01-k6": {
+   "position": 457,
+   "reason": "This is a specific cost-per-article change, but it is self-reported and lacks context on volume or period.",
+   "score": 1
+  },
+  "Q01-k61": {
+   "position": 139,
+   "reason": "Research detail on where submission growth concentrated, tangential to editorial team throughput.",
+   "score": 1
+  },
+  "Q01-k62": {
+   "position": 346,
+   "reason": "Argument that the constraint moved to verification is a relevant design insight, but it is not measured.",
+   "score": 2
+  },
+  "Q01-k64": {
+   "position": 49,
+   "reason": "Named-newsroom measurement of about 40% more stories per day after AI draft assistance, a direct throughput result.",
+   "score": 2
+  },
+  "Q01-k66": {
+   "position": 384,
+   "reason": "A first-hand per-journalist output rise (6 to about 10 articles per day) with a clear baseline.",
+   "score": 2
+  },
+  "Q01-k68": {
+   "position": 337,
+   "reason": "Concrete time and cost savings for an AI translation workflow over a defined five-edition period.",
+   "score": 2
+  },
+  "Q01-k69": {
+   "position": 32,
+   "reason": "Research finding on editing behavior relative to AI vs human abstracts, tangential to throughput.",
+   "score": 1
+  },
+  "Q01-k7": {
+   "position": 403,
+   "reason": "It gives a concrete end-to-end gain of about 40% and attributes the limit to human fact-checking and tone review, which bears on pipeline design.",
+   "score": 2
+  },
+  "Q01-k70": {
+   "position": 382,
+   "reason": "A specific measured time reduction (2h to 15 minutes) for data graphics at a named newsroom.",
+   "score": 2
+  },
+  "Q01-k71": {
+   "position": 83,
+   "reason": "A specific case with sample size and before/after editing times, though vendor-reported.",
+   "score": 2
+  },
+  "Q01-k73": {
+   "position": 264,
+   "reason": "An engagement metric, not publication throughput.",
+   "score": 0
+  },
+  "Q01-k74": {
+   "position": 41,
+   "reason": "Vague claim of faster routine steps without figures.",
+   "score": 1
+  },
+  "Q01-k76": {
+   "position": 293,
+   "reason": "A revenue outcome with multiple confounding factors, only indirectly related to throughput.",
+   "score": 1
+  },
+  "Q01-k77": {
+   "position": 196,
+   "reason": "An experimental finding about how disclosure affects edit volume, tangential to throughput.",
+   "score": 1
+  },
+  "Q01-k78": {
+   "position": 3,
+   "reason": "Specific volume figure with a described hybrid workflow of AI summary plus mandatory journalist review, useful as a practice design detail.",
+   "score": 2
+  },
+  "Q01-k79": {
+   "position": 279,
+   "reason": "A first-hand account showing editorial cleanup became the bottleneck, which is a relevant design detail about where AI gains are lost.",
+   "score": 2
+  },
+  "Q01-k8": {
+   "position": 184,
+   "reason": "Specific output growth from 12 to 30 posts per client per month alongside added audit practices, from an agency.",
+   "score": 2
+  },
+  "Q01-k82": {
+   "position": 60,
+   "reason": "An unattributed industry estimate range with no measured baseline.",
+   "score": 0
+  },
+  "Q01-k83": {
+   "position": 342,
+   "reason": "Lists agent tasks without any throughput data.",
+   "score": 1
+  },
+  "Q01-k84": {
+   "position": 175,
+   "reason": "A first-hand practitioner account of a faster fundraising pace with no figures and outside editorial output.",
+   "score": 1
+  },
+  "Q01-k85": {
+   "position": 278,
+   "reason": "A research finding that edit count, not AI source, drove reviewer decisions is a minor input to review-workflow design.",
+   "score": 1
+  },
+  "Q01-k86": {
+   "position": 349,
+   "reason": "A well-known general fact about automated templated reports, not AI-assisted drafting throughput change.",
+   "score": 1
+  },
+  "Q01-k87": {
+   "position": 380,
+   "reason": "A measured audit (31 of 42 articles) identifying the most common cleanup problem, an actionable prompt-design insight.",
+   "score": 2
+  },
+  "Q01-k89": {
+   "position": 51,
+   "reason": "A generic claim that outlets keep human review, with no throughput measurement.",
+   "score": 1
+  },
+  "Q01-k90": {
+   "position": 156,
+   "reason": "A self-reported cohort time saving of 30–50% on drafting, but for revenue campaign copy rather than editorial publication.",
+   "score": 1
+  },
+  "Q01-k91": {
+   "position": 164,
+   "reason": "A generic statement that advanced newsrooms use AI with human judgement.",
+   "score": 0
+  },
+  "Q01-k92": {
+   "position": 161,
+   "reason": "A specific single-publisher anecdote of a pillar cycle going from about three weeks to five days.",
+   "score": 2
+  },
+  "Q01-k93": {
+   "position": 284,
+   "reason": "A qualitative account of reduced fundraising email drafting time, with no quantified throughput.",
+   "score": 1
+  },
+  "Q01-k94": {
+   "position": 110,
+   "reason": "Research on acceptability and editing behavior of AI abstracts, tangential to throughput measurement.",
+   "score": 1
+  },
+  "Q01-k95": {
+   "position": 416,
+   "reason": "It describes a specific workflow in use at Le Parisien, where an agent generates three social versions and humans adapt them, which is a concrete design detail.",
+   "score": 2
+  },
+  "Q01-k96": {
+   "position": 470,
+   "reason": "This is a measured quality issue across a defined sample (64% of 42 articles) that requires editor restoration, which informs how much review a drafting pipeline needs.",
+   "score": 3
+  },
+  "Q01-k97": {
+   "position": 57,
+   "reason": "Adoption statistics about task types, not throughput changes.",
+   "score": 1
+  },
+  "Q01-k98": {
+   "position": 18,
+   "reason": "Survey of AI use cases in newsrooms, not throughput changes.",
+   "score": 1
+  },
+  "Q01-k99": {
+   "position": 473,
+   "reason": "This is a rigorous measurement design, eight weeks of parallel old and new workflows at one client, which is useful context for weighing that result even though it is a single small-team sample.",
+   "score": 2
+  }
+ }
+}

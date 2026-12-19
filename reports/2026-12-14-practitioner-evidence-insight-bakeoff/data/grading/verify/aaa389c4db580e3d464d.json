@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "2030d77d7161838c",
+ "resolved_url": "https://trustingnews.org/trustkits/ai/",
+ "url": "https://trustingnews.org/trustkits/ai/",
+ "verdicts": {
+  "In a Trusting News cohort, 87.2% wanted to know why AI was used, 94.2% wanted to know how accuracy and ethics were protected, and 91.5% rated human involvement and review very important.": null,
+  "Trusting News found 47% reacted positively to the information in the labels, and in one cohort 93.8% wanted AI use disclosed.": null,
+  "Trusting News reports 74% noticeability for immediately visible labels versus under 50% on average for hover-only labels, with one hover treatment at 26%.": null,
+  "Trusting News reports readers often gave lower trust ratings after seeing disclosures, and explaining why AI was used and human involvement did not fully offset the penalty.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What benchmark results compare retrieval-augmented generation accuracy against long-context prompting with full documents in the prompt for LLM agents?",
+  "How does retrieval-augmented generation accuracy change versus in-prompt reference material as document length or context size grows?",
+  "In which tasks does retrieval-augmented generation outperform or underperform placing reference material directly in an agent's prompt?",
+  "What do studies report about retrieval-augmented generation versus full-context prompting regarding the lost-in-the-middle effect, cost, and latency?"
+ ],
+ "keyword_queries": [
+  "RAG versus long context prompt accuracy",
+  "retrieval augmented generation vs in-context documents agent evaluation",
+  "long context vs RAG benchmark comparison results"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Find evaluations comparing answer accuracy of retrieval-augmented generation (retrieving reference material on demand) versus placing reference documents directly in an LLM agent's prompt (long-context or in-context stuffing). Prioritize primary sources such as arXiv papers, benchmark reports, and lab or vendor technical blogs, plus credible reporting. Pages should include named benchmarks, models tested, context lengths, retrieval setup, quantitative accuracy results for each approach, and conclusions about when RAG beats or loses to full-context prompting, including cost and latency tradeoffs.",
+ "question_id": "Q19",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

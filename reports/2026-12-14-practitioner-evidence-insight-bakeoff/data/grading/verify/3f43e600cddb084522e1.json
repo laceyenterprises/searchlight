@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "5ddabef38dcec543",
+ "resolved_url": "https://www.editorandpublisher.com/stories/ap-updates-newsroom-standards-for-artificial-intelligence,262741",
+ "url": "https://www.editorandpublisher.com/stories/ap-updates-newsroom-standards-for-artificial-intelligence,262741",
+ "verdicts": {
+  "AP prohibits generative AI from creating, altering or enhancing news photos, and AI-generated material in AP coverage must be clearly identified.": 1,
+  "AP requires journalists to review and edit all AI output before publication, with reporting, sourcing, editorial judgment and verification remaining with people.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "940be93132863f31",
+ "resolved_url": "https://www.netimes.com.au/ai-usage-information/",
+ "url": "https://www.netimes.com.au/ai-usage-information/",
+ "verdicts": {
+  "For both localised versions of a story (e.g. New England Times and North Coast Times), New England Times has its journalists and editors review the AI-produced versions before publication.": 1,
+  "New England Times assigns verification of AI-derived information from large data sets and documents to the journalist and the editorial team before publication, and discloses the AI use.": 1,
+  "New England Times leaves the final decision on including quotes suggested by AI transcription tools to a human journalist or editor.": 1,
+  "New England Times prohibits using AI to fabricate quotes or sources, or to create content designed to mislead.": 1,
+  "New England Times requires a disclosure note at the foot of any story where AI substantively generated content, but not where AI was used solely for editing assistance.": 1,
+  "New England Times requires localised versions of a story produced with AI to be reviewed by journalists and editors before publication.": 1,
+  "New England Times requires that every story published under its masthead, regardless of how it was produced, be reviewed, edited and approved by a member of its editorial team before publication.": 1,
+  "New England Times requires that information AI finds in large datasets or documents be verified by the journalist and editorial team before publication, and that the AI use be disclosed.": 1,
+  "New England Times requires that the final decision to include any quote suggested by AI transcription tools be made by a human journalist or editor.": 1,
+  "New England Times states that every story under its masthead, however produced, is reviewed, edited and approved by a member of its editorial team before publication.": 1,
+  "New England Times states that its journalists and editors are responsible for everything it publishes, and it describes AI as a tool rather than a journalist. The policy does not name specialist subject-matter reviewers.": 1,
+  "New England Times treats AI-generated content as an unverified source that its journalists fact-check before publishing, and it publishes a disclosure note on stories where AI generated content.": 1,
+  "New England Times treats AI-generated content as unverified until journalists have checked it, and does not publish on the basis of AI output alone.": 1,
+  "New England Times uses AI internally for legal, plagiarism and fact-check screening, which makes no changes to stories and only flags potential issues for human editor review.": 1
+ },
+ "version": "insight-verify-v4"
+}

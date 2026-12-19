@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "e2b14f724281f27b",
+ "resolved_url": "https://ipi.media/how-kosovapress-made-ai-actually-work-for-their-newsroom/",
+ "url": "https://ipi.media/how-kosovapress-made-ai-actually-work-for-their-newsroom/",
+ "verdicts": {
+  "KosovaPress attributed its news production increase to faster research, drafting support, and transcription enabled by AI.": 1,
+  "KosovaPress editors found AI use in editorial work such as headlines and text content brought higher efficiency in a shorter time, though adoption was initially more challenging than for transcription.": 1,
+  "KosovaPress integrated 6 AI tools and features and trained 30 staff members who actively use AI in daily work.": 1,
+  "KosovaPress's audience engagement rose 20%, meeting the project target, through stronger SEO, text to speech, and AI-supported social media management.": 1,
+  "KosovaPress's news production increased by 23.06% after adopting AI tools, more than double the project's initial goal.": 1
+ },
+ "version": "insight-verify-v4"
+}

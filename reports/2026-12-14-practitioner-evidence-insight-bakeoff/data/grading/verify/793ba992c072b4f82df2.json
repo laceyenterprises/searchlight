@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "096ffc99ba26aeb5",
+ "resolved_url": "https://newspack.com/haitian-times-built-custom-gpt-editor/",
+ "url": "https://newspack.com/haitian-times-built-custom-gpt-editor",
+ "verdicts": {
+  "All Haitian Times editors now use the custom GPT as a standard part of their workflow without prompting from the publisher.": 1,
+  "Haitian Times editors use the custom GPT in the first edit to flag data visualization opportunities in number-dense paragraphs.": 1,
+  "The Haitian Times described its time reduction as more than half, a significant gain for a lean, under-resourced newsroom covering fast-moving news.": 0,
+  "The Haitian Times reduced the time from filed copy to a live story from roughly 1.5 to 2 hours down to about 40 minutes.": 1,
+  "The Haitian Times' custom GPT editor cut its story production time from nearly two hours to about 40 minutes.": 1,
+  "The Haitian Times' custom GPT editor cut story production time from nearly two hours to 40 minutes.": 1,
+  "The Haitian Times' custom GPT generates the complete submission form (headlines, subheadings, categories) during the second edit, a step that contributes to faster production.": 0,
+  "The Haitian Times' custom GPT generates the submission form (correct format, SEO-optimized, taxonomy categories populated) from a pasted draft, which contributed to editor adoption.": 1,
+  "The Haitian Times' time from filed copy to a live story fell from roughly 1.5–2 hours to about 40 minutes, a reduction of more than half.": 1
+ },
+ "version": "insight-verify-v4"
+}

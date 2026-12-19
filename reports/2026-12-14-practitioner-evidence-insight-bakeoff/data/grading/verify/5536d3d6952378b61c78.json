@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "41cf7c75092794cf",
+ "resolved_url": "https://www.catio.tech/blog/how-to-measure-developer-productivity",
+ "url": "https://www.catio.tech/blog/how-to-measure-developer-productivity",
+ "verdicts": {
+  "Goodhart's Law, as the article cites it, warns that once a measure becomes a target it stops being a good measure.": 1,
+  "Martin Fowler is cited as arguing that false measures are worse than no measures because teams optimize for them.": 1,
+  "The Catio article says lines of code, commit counts, and story points measure activity rather than value, which makes developer productivity hard to measure.": 1,
+  "The Catio article states that story points measure estimation rather than output.": 1,
+  "The article warns that when a measure becomes a target it stops being a good measure (Goodhart's Law), which is a general caution for any metric used as a target.": 1,
+  "The catio.tech article says lines of code, commit counts, and story points measure activity rather than value, which suggests activity counts are poor proxies for impact (a caution that could apply to article engagement metrics).": 1,
+  "The source article is about developer productivity metrics and does not address developer relations metrics for whether readers act on technical articles; its closest relevant point is that activity measures like lines of code, commit counts and story points capture activity rather than value.": 1,
+  "The source does not address developer relations or reader action on technical articles; its closest relevant content is that Martin Fowler argues productivity cannot be measured because output cannot be measured, and false measures are worse than none because teams optimize for them.": 1
+ },
+ "version": "insight-verify-v4"
+}

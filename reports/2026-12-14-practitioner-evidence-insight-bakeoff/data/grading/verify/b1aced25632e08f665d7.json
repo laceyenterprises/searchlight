@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "c5f8e605622e3083",
+ "resolved_url": "https://www.support.uncountable.com/knowledge-base/analyze-with-ai/",
+ "url": "https://www.support.uncountable.com/knowledge-base/analyze-with-ai",
+ "verdicts": {
+  "In Uncountable's Analyze with AI, a Green prediction indicates high confidence with low error.": 1,
+  "In Uncountable's Analyze with AI, a Red prediction indicates low confidence and should not be trusted.": 1,
+  "In Uncountable's Analyze with AI, a Yellow prediction indicates moderate confidence.": 1,
+  "Uncountable lets users mark experiments as outliers by tagging them with 'Tag as Outlier' to exclude them from model training data.": 1,
+  "Uncountable says low-confidence (Red) predictions can result from inputs outside the data's range, low accuracy for the measurement, or insufficient data.": 1,
+  "Uncountable's Analyze with AI tool labels predictions with three confidence levels: Green, Yellow, and Red.": 1
+ },
+ "version": "insight-verify-v4"
+}

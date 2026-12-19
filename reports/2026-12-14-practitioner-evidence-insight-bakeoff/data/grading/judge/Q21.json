@@ -1,0 +1,3337 @@
+{
+ "digest": "b40b6a0d3e557fe5",
+ "text_digests": {
+  "Q21-k1": "dc7bf635d0795a59",
+  "Q21-k100": "4c44e00862597d2e",
+  "Q21-k101": "ebc2082dbc8010e4",
+  "Q21-k102": "d07f1127fe3029ad",
+  "Q21-k103": "c3aba4a8448edc2b",
+  "Q21-k104": "bd437be178b2c289",
+  "Q21-k105": "a162cc105cf99c2a",
+  "Q21-k106": "7bab80b5c653383a",
+  "Q21-k107": "ae24697037037545",
+  "Q21-k108": "a2c4604d178bcebb",
+  "Q21-k109": "66a9fb48b5a7d466",
+  "Q21-k11": "50842ee65f9c1a37",
+  "Q21-k113": "5b9856af91f5c829",
+  "Q21-k114": "8392d30e41430cd9",
+  "Q21-k115": "6f7b856b229102c0",
+  "Q21-k116": "3528169c64b6530b",
+  "Q21-k117": "57adcb9bbdb6fc04",
+  "Q21-k118": "533dc3d5ebfa0daf",
+  "Q21-k119": "6203d3abad32eff0",
+  "Q21-k12": "54a260cb18a600e5",
+  "Q21-k120": "f34120c467d30264",
+  "Q21-k121": "9cfe40cd406749b6",
+  "Q21-k122": "780c6f1007d842d8",
+  "Q21-k123": "8cbdb116425a9ec5",
+  "Q21-k124": "e892cc02a9562595",
+  "Q21-k125": "8209e8efb91a7618",
+  "Q21-k126": "cccae7f2f3478173",
+  "Q21-k127": "f0bb1647eb80efb6",
+  "Q21-k128": "b49ee220f32cbb5f",
+  "Q21-k129": "e1ef66da7db911e1",
+  "Q21-k13": "69aa65e9aff296b2",
+  "Q21-k130": "4e628ca9933d24cc",
+  "Q21-k131": "6b94dec6401bd8e1",
+  "Q21-k133": "33ed4291f0fda007",
+  "Q21-k134": "c9c72c989b54b41a",
+  "Q21-k135": "1a067aa616d8d909",
+  "Q21-k136": "27f6cede41de821b",
+  "Q21-k137": "c0e9fd786d92b96c",
+  "Q21-k138": "3bbf9191a7d22477",
+  "Q21-k139": "5684504e1027074e",
+  "Q21-k14": "33574c8db356d2e4",
+  "Q21-k140": "f1ebb47894fbdfc7",
+  "Q21-k141": "8c69d3908668462c",
+  "Q21-k142": "481b36b55915c6ff",
+  "Q21-k143": "94dcb9937fc709b1",
+  "Q21-k144": "20975a54562147d1",
+  "Q21-k145": "6c2a1229720e8444",
+  "Q21-k146": "14344cbd4de05b5f",
+  "Q21-k147": "227efa0eaff96585",
+  "Q21-k148": "b294da98218fe2c8",
+  "Q21-k149": "b673b9e59e782f05",
+  "Q21-k15": "9845115e3000181c",
+  "Q21-k150": "efd4a8616887d2d1",
+  "Q21-k151": "f75264289762cd7c",
+  "Q21-k152": "1f8d490ae4c3b340",
+  "Q21-k153": "a62f080e2278df44",
+  "Q21-k154": "4e5dff0087a6046b",
+  "Q21-k155": "66f2274b6602a91c",
+  "Q21-k156": "45d505cece9a84b1",
+  "Q21-k158": "704bca6d8e39f985",
+  "Q21-k159": "7dbbc5e79267495b",
+  "Q21-k16": "8a0cc3429f7e6dd5",
+  "Q21-k161": "507bbd43b06380db",
+  "Q21-k162": "77a74177fa075ca8",
+  "Q21-k163": "a96ca835f01d58b5",
+  "Q21-k164": "6f8a1fde02b1fbe9",
+  "Q21-k165": "e9312d56c79882c4",
+  "Q21-k166": "0726cef9ce21647b",
+  "Q21-k167": "853e9d7589ac19d5",
+  "Q21-k168": "7c56ee6d509b59d8",
+  "Q21-k17": "f0caf78c5ea6e3ef",
+  "Q21-k170": "40d3f3b13f6c7cb3",
+  "Q21-k171": "60ffa2e6afd3bebc",
+  "Q21-k172": "2f0245199884f312",
+  "Q21-k173": "e0327e837dff1beb",
+  "Q21-k174": "9563669a8b047a82",
+  "Q21-k175": "07557495fbf29837",
+  "Q21-k176": "fd174284028e4ea9",
+  "Q21-k178": "192907ea46d888c5",
+  "Q21-k18": "4fcd1059171b7a7e",
+  "Q21-k180": "96a0af687f818e58",
+  "Q21-k181": "fbd6a9993b811a53",
+  "Q21-k182": "2074911279d7c79c",
+  "Q21-k183": "3decd2a03323556c",
+  "Q21-k184": "5f9938dbccd23f43",
+  "Q21-k185": "20f72d42b0f87d74",
+  "Q21-k186": "3f29f1837d68f26a",
+  "Q21-k187": "7645cd625e174ab0",
+  "Q21-k188": "a052a6546c4d45c7",
+  "Q21-k19": "f86480fcba317eba",
+  "Q21-k190": "595164f3c12f3987",
+  "Q21-k191": "ca23ef76c60f851d",
+  "Q21-k192": "3cd14c01f193b382",
+  "Q21-k193": "19cd45035594bdbf",
+  "Q21-k194": "8458c0f5e3490ba1",
+  "Q21-k195": "5c144be6a8fd9119",
+  "Q21-k196": "7a59d9f53b9d234e",
+  "Q21-k197": "8458ce1378c5a112",
+  "Q21-k199": "6497472d7008b5c6",
+  "Q21-k20": "c25b6476c24b4c85",
+  "Q21-k200": "e8ffc42f0e5df6ae",
+  "Q21-k201": "ff3814369a0887ca",
+  "Q21-k202": "decb582756f099e6",
+  "Q21-k203": "cd3f34fa7b79dfc8",
+  "Q21-k204": "beb0bf5a3e14b2bd",
+  "Q21-k205": "eb5005067f018e4b",
+  "Q21-k206": "13752e166f512161",
+  "Q21-k207": "2214fdd39484c527",
+  "Q21-k209": "f3c9d4443d649704",
+  "Q21-k21": "8de1666e3fbaa541",
+  "Q21-k210": "0bccab255a436dd7",
+  "Q21-k211": "837d4b39ac048c8b",
+  "Q21-k212": "3c5324793cae2a60",
+  "Q21-k213": "a277bd9c4a595071",
+  "Q21-k214": "2579a639719753ee",
+  "Q21-k215": "21ed9fcf780e395e",
+  "Q21-k216": "78a751eb6235506c",
+  "Q21-k217": "9ae4b45ff244b5fb",
+  "Q21-k219": "b00179e45c87bb8b",
+  "Q21-k22": "6f02bcddca181c2a",
+  "Q21-k220": "d0b7eac5f095de14",
+  "Q21-k221": "13fb52b37d560a6e",
+  "Q21-k222": "3f447cc248e2e334",
+  "Q21-k223": "7359ac526b17114f",
+  "Q21-k224": "058aee838472f7b6",
+  "Q21-k225": "2a407ca60662c0d0",
+  "Q21-k226": "b6382a6d525d00ae",
+  "Q21-k228": "aa06be2700beb40a",
+  "Q21-k229": "aa47729ab2c55c16",
+  "Q21-k23": "f9101ae6bb2a492e",
+  "Q21-k231": "88170b8ce2bc4eda",
+  "Q21-k232": "3ed9d53560c02b92",
+  "Q21-k233": "7d683ddda1adecfa",
+  "Q21-k234": "bbf0b1a4953fba5a",
+  "Q21-k235": "24739c8bed80b434",
+  "Q21-k236": "4c4475c03a038916",
+  "Q21-k237": "8d963f58a500ab03",
+  "Q21-k239": "d3ff93920ebe9ddd",
+  "Q21-k240": "d56c8f93d964bf9e",
+  "Q21-k242": "14b912d2cf6d8e4b",
+  "Q21-k243": "995408bb72afe151",
+  "Q21-k244": "24f9c3398d0d2d67",
+  "Q21-k245": "96aef66da7a02af6",
+  "Q21-k246": "d5e0e6eb27b2483a",
+  "Q21-k247": "01acd98558f3812e",
+  "Q21-k248": "e2f76390a7c30c7c",
+  "Q21-k25": "8d9ea68d4bf046f3",
+  "Q21-k250": "612e68f19a73ae1f",
+  "Q21-k251": "7dafdfc2799a84c0",
+  "Q21-k253": "314329ccb0ff79af",
+  "Q21-k254": "fccaeeebae64a0d1",
+  "Q21-k255": "df8aee0b0ac40010",
+  "Q21-k256": "35d71f8a830fa7f9",
+  "Q21-k257": "121362998208d4f0",
+  "Q21-k258": "de366ca90a47d805",
+  "Q21-k259": "6dd1c53852782b2f",
+  "Q21-k26": "ea1f749387339706",
+  "Q21-k261": "e0b7e5410fe313db",
+  "Q21-k262": "51d2ae7ceadd23c1",
+  "Q21-k264": "08f6cd307f89d05a",
+  "Q21-k266": "ee5302db3556712b",
+  "Q21-k267": "10ea1f80fb8808df",
+  "Q21-k268": "947da0dac352c914",
+  "Q21-k269": "5350059a9310e661",
+  "Q21-k27": "71d6657a43c84afe",
+  "Q21-k271": "fa0a659c5349b297",
+  "Q21-k272": "b805d38004a8f33d",
+  "Q21-k274": "627ba8892793b4e5",
+  "Q21-k275": "844f2139ef9885dd",
+  "Q21-k276": "4aaff7cf3528b0a6",
+  "Q21-k277": "64b0119820a8873d",
+  "Q21-k279": "86a85ed692a9d33b",
+  "Q21-k28": "b1bf44f855f2b258",
+  "Q21-k280": "72987969d53078e0",
+  "Q21-k281": "859e2e572317eac8",
+  "Q21-k282": "ae0aa386ee5c259c",
+  "Q21-k283": "bfd71e01a25c3d2d",
+  "Q21-k284": "bd40d84fb2f20a5c",
+  "Q21-k285": "ad2754638de33b34",
+  "Q21-k286": "48f07d4331494256",
+  "Q21-k287": "50f9f3d65f1f618c",
+  "Q21-k288": "87d519665f3f7981",
+  "Q21-k289": "56fe78f356454d73",
+  "Q21-k29": "b208937cc22bea79",
+  "Q21-k290": "31cfb9c34aa72a6c",
+  "Q21-k291": "affd47b0f7c9a74a",
+  "Q21-k292": "7b0c3fe9ebf360b1",
+  "Q21-k293": "3ab39b8c73886734",
+  "Q21-k294": "8f36fe36eb6f173a",
+  "Q21-k295": "8bb346693a1e278f",
+  "Q21-k296": "516f7fbcb1b70ae0",
+  "Q21-k297": "6da7e403c489d76f",
+  "Q21-k298": "aababbfd92c5c1c3",
+  "Q21-k299": "39cadcac4c7d4bb4",
+  "Q21-k3": "ea77b7ca956911ac",
+  "Q21-k30": "67b3959748cf26c8",
+  "Q21-k300": "8afbafa1e5a22e7b",
+  "Q21-k301": "e459bac36663b615",
+  "Q21-k302": "c1ced4b22ff2714c",
+  "Q21-k303": "cb7a42708f3d3e77",
+  "Q21-k304": "8e79f768fa9e4512",
+  "Q21-k306": "3859e0a8b09f14f5",
+  "Q21-k307": "c72eddd43c7de5ed",
+  "Q21-k308": "c5212db62496e702",
+  "Q21-k309": "fce04f7bc7e2bafa",
+  "Q21-k310": "61e6383783076f3c",
+  "Q21-k311": "b74828244d3e77a2",
+  "Q21-k312": "98ff28a18100e455",
+  "Q21-k313": "e4bf4aef80ec513d",
+  "Q21-k314": "b11dd618e4f18bcd",
+  "Q21-k315": "d00abb1dbfbca733",
+  "Q21-k316": "f8544a2a58a42910",
+  "Q21-k317": "80816fc66f2b967f",
+  "Q21-k318": "fe0bd552ea94df67",
+  "Q21-k319": "19c9675f36cb98fa",
+  "Q21-k32": "f44f91885cf09e4f",
+  "Q21-k320": "520b774251dba16a",
+  "Q21-k321": "817ff7a3e356d7f7",
+  "Q21-k322": "5c98b6325e39114d",
+  "Q21-k323": "68aa0712fda297d7",
+  "Q21-k324": "f2fbf6d9d01181ba",
+  "Q21-k325": "10ec7601851ebe1b",
+  "Q21-k326": "6b9d09c3c702a059",
+  "Q21-k327": "d50b1e4d73ded3e4",
+  "Q21-k328": "177604d7e4636fb8",
+  "Q21-k329": "2acdff9711b85cdc",
+  "Q21-k33": "4f53d7eed8f23d79",
+  "Q21-k330": "6c94777e9169a186",
+  "Q21-k331": "798406b08f7ece4d",
+  "Q21-k332": "6a569f32c0e8d127",
+  "Q21-k333": "afe835575de6cfbd",
+  "Q21-k334": "7b0acde67d9ddf92",
+  "Q21-k335": "87f5192e44ec8450",
+  "Q21-k336": "350d7fde5a58e1c9",
+  "Q21-k337": "bf7877256df3c40d",
+  "Q21-k339": "0af73f9423b68f94",
+  "Q21-k340": "76523d0e30873ac3",
+  "Q21-k341": "3545cc07ee10d0e7",
+  "Q21-k342": "1abf1cde08a2ac54",
+  "Q21-k343": "399d2c950122b3a5",
+  "Q21-k344": "b647e8f13d12eae8",
+  "Q21-k345": "5f3a580d1229e819",
+  "Q21-k346": "333ccc582a573d37",
+  "Q21-k347": "04147219f798ebe7",
+  "Q21-k348": "10f9ca0b3582567b",
+  "Q21-k349": "b5e9daa726dbf315",
+  "Q21-k35": "32904717ec5b35db",
+  "Q21-k350": "dcf96b3237a96935",
+  "Q21-k351": "0d0f382a439b8dbf",
+  "Q21-k352": "c96b2481eaaaf42d",
+  "Q21-k353": "48fd161995d31269",
+  "Q21-k354": "fcf251fcf9c5e272",
+  "Q21-k355": "f4cc45ac04c4aa96",
+  "Q21-k356": "0950975e1d309ccf",
+  "Q21-k357": "b02e4223e554f4da",
+  "Q21-k358": "8f81c6ab03759d08",
+  "Q21-k359": "ae1692d79e1742e7",
+  "Q21-k36": "de51921771aa73a0",
+  "Q21-k360": "c8744cd0d7eb54b5",
+  "Q21-k361": "a3d7f152508d2002",
+  "Q21-k362": "d20d02122bc1a294",
+  "Q21-k363": "6828f013f5ddca96",
+  "Q21-k364": "4a34a56276fc3f3a",
+  "Q21-k366": "51fc7825d9649200",
+  "Q21-k367": "8390ec0dc4e231f0",
+  "Q21-k368": "85f0314de30e3159",
+  "Q21-k369": "abf5430431ce0ed9",
+  "Q21-k37": "867adc7228cd8c06",
+  "Q21-k370": "eccd6ced4bf8067e",
+  "Q21-k371": "a7c9707ca887d735",
+  "Q21-k372": "a7927f459726c7b5",
+  "Q21-k373": "df5672638398bd33",
+  "Q21-k374": "1260aa7bed5f0625",
+  "Q21-k375": "bdd936f7eac7a2be",
+  "Q21-k376": "3067649c222290f4",
+  "Q21-k377": "b15f0129cc3d47d3",
+  "Q21-k378": "4d2626e9404e7673",
+  "Q21-k379": "3c6a826158474d32",
+  "Q21-k38": "2101a19e62fe552f",
+  "Q21-k380": "daa0bfd406154654",
+  "Q21-k381": "a10dd0852a0ef7fa",
+  "Q21-k382": "d60d6e891a043263",
+  "Q21-k384": "24ec2124e7da9c77",
+  "Q21-k385": "47d06c815e4abfc0",
+  "Q21-k386": "9c469ad30d4e68a1",
+  "Q21-k387": "4d8c4c3b0f2cc2ff",
+  "Q21-k389": "8cb9440d74480cb3",
+  "Q21-k39": "3d8bdc07866cef97",
+  "Q21-k391": "60533ff32442c06d",
+  "Q21-k393": "56c435baa92bd3ad",
+  "Q21-k394": "3be8bfa6618c2b1b",
+  "Q21-k395": "a336f1544aa4ec2a",
+  "Q21-k397": "b96916d58325180e",
+  "Q21-k398": "d36dd39289a2a156",
+  "Q21-k399": "2a00c2bc710d23f7",
+  "Q21-k4": "b2bacb2392cb5d94",
+  "Q21-k40": "3a9681b600f9387f",
+  "Q21-k401": "ea946b3b5d715c0a",
+  "Q21-k402": "9a3e79db0f7ad094",
+  "Q21-k403": "b693016092b51c62",
+  "Q21-k405": "eb7c6a6a3894c361",
+  "Q21-k406": "4c941d41e8ba285e",
+  "Q21-k408": "6538d12c09dc21f9",
+  "Q21-k409": "1df2f2249c6c5521",
+  "Q21-k41": "241086565c53c4e5",
+  "Q21-k410": "7a77bcdb67a3fac7",
+  "Q21-k411": "9402c8ad98ec6815",
+  "Q21-k412": "9c0e4de224b42622",
+  "Q21-k414": "332b9cf3c3df7fc1",
+  "Q21-k416": "c6370fb2ab12c86e",
+  "Q21-k417": "b8c7a6e97610aa42",
+  "Q21-k418": "22ac11cbec25140e",
+  "Q21-k419": "389915e53fea8f80",
+  "Q21-k42": "758dd325b8600297",
+  "Q21-k420": "91e326c4bdab56b0",
+  "Q21-k421": "2166d0edb03c409a",
+  "Q21-k423": "c209e5ce401bba4e",
+  "Q21-k424": "00c526c27464817d",
+  "Q21-k425": "a4bab5e130292e1c",
+  "Q21-k426": "5351f84b63a8bea6",
+  "Q21-k427": "885d200365ade0b3",
+  "Q21-k428": "aabcda9a854af11c",
+  "Q21-k429": "3be570fb1fd9f282",
+  "Q21-k43": "2e39687987695c7e",
+  "Q21-k430": "d5a49da9c01edde3",
+  "Q21-k431": "9a25808e91160cb8",
+  "Q21-k432": "ec0962550705737e",
+  "Q21-k433": "1fbafe9b94002636",
+  "Q21-k434": "7d4e58400b5585cd",
+  "Q21-k435": "571775b7d4b7ef53",
+  "Q21-k436": "7aad17300b7845ec",
+  "Q21-k437": "45d6ee7ad6da0f2b",
+  "Q21-k438": "cdad69d9909e2e14",
+  "Q21-k439": "d8583ef4d72b6a9f",
+  "Q21-k44": "a982706ecf073312",
+  "Q21-k440": "8aa29c9e260b6239",
+  "Q21-k441": "fefbcb34de256017",
+  "Q21-k442": "339cb537433e59ef",
+  "Q21-k443": "a9babf9b67d39b8d",
+  "Q21-k444": "c6c0e7323824e268",
+  "Q21-k445": "89a778afb7f9653e",
+  "Q21-k446": "49ac69d798920ee1",
+  "Q21-k447": "d32c8ff7e6d214f2",
+  "Q21-k448": "b7e7588c72b41083",
+  "Q21-k449": "ffd19531f34ee407",
+  "Q21-k451": "20ac6fdb2e33fa07",
+  "Q21-k452": "8297fd577d08b914",
+  "Q21-k453": "38459f89782585af",
+  "Q21-k454": "d133c33972044062",
+  "Q21-k455": "ecb6e69dd55dcbf6",
+  "Q21-k456": "759509931c472eef",
+  "Q21-k458": "4523d85c9c2d0db9",
+  "Q21-k459": "6f44dd93de3ffc8f",
+  "Q21-k46": "7ae605e038b58883",
+  "Q21-k460": "b1f341f074f12c1a",
+  "Q21-k461": "226193899c3c267c",
+  "Q21-k462": "601140aeb6b32bc2",
+  "Q21-k463": "8445dd330ea0d1c1",
+  "Q21-k465": "b32e7d7cd4c6f592",
+  "Q21-k466": "396d5382e17c20ec",
+  "Q21-k467": "e3c26a6979381d7b",
+  "Q21-k468": "b1b974c0ac621c90",
+  "Q21-k469": "d8b17635854b4ead",
+  "Q21-k47": "e8a7d1750c53bd32",
+  "Q21-k470": "f3804eba3a9c1a6b",
+  "Q21-k471": "1baf55f795aba44f",
+  "Q21-k472": "2ad7054a74e5ac7a",
+  "Q21-k473": "91541edc2dcfcf49",
+  "Q21-k474": "32b95b18a8cb1298",
+  "Q21-k475": "1f7d67d1211bdd3c",
+  "Q21-k477": "5138bbe081566d5e",
+  "Q21-k478": "d0976ee79bda8a1e",
+  "Q21-k479": "ae4e79211a5ee530",
+  "Q21-k48": "074dbe8237c3b723",
+  "Q21-k480": "78b744bcf6a9c46e",
+  "Q21-k481": "11a65ebd8944d52b",
+  "Q21-k482": "3c81d8e6726e6b31",
+  "Q21-k483": "aa04921f5655d195",
+  "Q21-k484": "e837b1a7cefb89e6",
+  "Q21-k485": "f5f9f09a7394d2fb",
+  "Q21-k486": "8bd8b3810bbe283c",
+  "Q21-k487": "0017bd06c4fa7888",
+  "Q21-k488": "5c9c258c8a188bed",
+  "Q21-k489": "787c3c9d8123f220",
+  "Q21-k49": "f54dbd44270529b4",
+  "Q21-k490": "2dee6400f4edbbc4",
+  "Q21-k491": "e739a161f4162a89",
+  "Q21-k492": "f92700572af1b9af",
+  "Q21-k493": "a1f4c114bd2e7127",
+  "Q21-k494": "46df7e325ffb0466",
+  "Q21-k495": "b4f5f2847f20d4e1",
+  "Q21-k496": "83bd4f3fe1add3fd",
+  "Q21-k497": "ed05e0923073d73e",
+  "Q21-k498": "b1df1ef17e3564dd",
+  "Q21-k499": "934e5ea7b1fd1b95",
+  "Q21-k5": "f9e35184a437b12e",
+  "Q21-k50": "a0eab47b31164b99",
+  "Q21-k500": "213c26d7ba0593ac",
+  "Q21-k502": "908b961afd0d9337",
+  "Q21-k503": "a45fb27c6f78d6b0",
+  "Q21-k504": "e9446e0490f571d5",
+  "Q21-k505": "8768928c8a6ea915",
+  "Q21-k506": "0f92dc7c842642cc",
+  "Q21-k507": "ae69657eb3c5baa7",
+  "Q21-k508": "92a5d4d49267aa9d",
+  "Q21-k509": "b52b5ef566d972dd",
+  "Q21-k51": "e1e881b900f87226",
+  "Q21-k510": "513cd5f9a38a421b",
+  "Q21-k511": "835f1125b1b59edd",
+  "Q21-k512": "3804fc2b841fe26d",
+  "Q21-k513": "f5432b88a1888b4b",
+  "Q21-k515": "418e1d297d94322c",
+  "Q21-k516": "18d7b929bcc9d6f6",
+  "Q21-k517": "a73db36116a5c467",
+  "Q21-k518": "83392c4255160507",
+  "Q21-k519": "35af70fae6785077",
+  "Q21-k52": "1976500a4eb92d9e",
+  "Q21-k520": "e83cad58ac5c3c0c",
+  "Q21-k521": "c5348d3eea8043ec",
+  "Q21-k522": "f951c083d842e87c",
+  "Q21-k523": "7c57731e486099a2",
+  "Q21-k525": "dd4ae6861e5faa72",
+  "Q21-k526": "2656d65d2910542d",
+  "Q21-k527": "bb6dfa4e8c0d5f10",
+  "Q21-k528": "0b655ee74a77bcae",
+  "Q21-k529": "99cc99cb5f34510b",
+  "Q21-k530": "bbda634ed76263f7",
+  "Q21-k531": "1d2696fd51045dec",
+  "Q21-k532": "5097cb34eed11942",
+  "Q21-k534": "4f98fb928299b1fd",
+  "Q21-k535": "259cd9356a1aa3ba",
+  "Q21-k536": "01019beac20afe1a",
+  "Q21-k537": "52ea7bbd5c40c101",
+  "Q21-k538": "e27f874934f1bbf6",
+  "Q21-k539": "a1e6c8c075ceb68b",
+  "Q21-k54": "cde26b5930cb86f3",
+  "Q21-k540": "33cbc22bb669c601",
+  "Q21-k541": "7cb784fda03880eb",
+  "Q21-k543": "a397b31acb552077",
+  "Q21-k544": "104171b3276c860c",
+  "Q21-k545": "578293717964544f",
+  "Q21-k546": "2a8df15bcbaffd8a",
+  "Q21-k547": "13b766a98f869845",
+  "Q21-k548": "c19c8811351cf5fe",
+  "Q21-k55": "4a7b6585db54ea0b",
+  "Q21-k550": "74bdaeac027d52e5",
+  "Q21-k551": "5101a5449b6a2b96",
+  "Q21-k552": "f302b673048bfdc5",
+  "Q21-k553": "4ff31a28d866a877",
+  "Q21-k554": "363f06a24e4ff27d",
+  "Q21-k556": "c99017b1da4bf21e",
+  "Q21-k558": "fa2ac42b08ef12c2",
+  "Q21-k559": "ed18398f0e328ee0",
+  "Q21-k560": "a1ec89de7299c8eb",
+  "Q21-k561": "fcaec231218af52e",
+  "Q21-k563": "f8074a221d588df6",
+  "Q21-k564": "49a5fdd9f5395948",
+  "Q21-k565": "8cb6c937bd5336e4",
+  "Q21-k566": "f7d5667e57499067",
+  "Q21-k567": "9ba40834afbf333c",
+  "Q21-k569": "afa55db5fa99c9c4",
+  "Q21-k57": "52192233e94398b5",
+  "Q21-k570": "18ab11c7298d51b0",
+  "Q21-k571": "b38237b0a77b88c1",
+  "Q21-k572": "d84ab43fb58f7b0e",
+  "Q21-k574": "e67b9c79a221daf6",
+  "Q21-k575": "173e0606674f70b9",
+  "Q21-k576": "a7a074d626a763c4",
+  "Q21-k577": "171dfbbf87adbba5",
+  "Q21-k578": "562d19f55674300f",
+  "Q21-k579": "df56af62f0591a83",
+  "Q21-k58": "6efe7aa9b57928c3",
+  "Q21-k580": "efc2152870403777",
+  "Q21-k582": "dc13687c96b80845",
+  "Q21-k583": "17cce00a8284d2c8",
+  "Q21-k584": "bce326323619c8d8",
+  "Q21-k585": "0d42f1bbaf61b8d4",
+  "Q21-k586": "cbfac2b13cac17a5",
+  "Q21-k587": "2d63c48d9d5ca101",
+  "Q21-k588": "948a0ff5823c2dc9",
+  "Q21-k589": "ebe0b364f7118eb1",
+  "Q21-k59": "1385efad0f798f6b",
+  "Q21-k590": "88c1502d405d634b",
+  "Q21-k591": "ba8a9b966b49e843",
+  "Q21-k592": "4a9199c261daf4ea",
+  "Q21-k593": "716d4acd240cb18c",
+  "Q21-k595": "6c231825868a7cea",
+  "Q21-k597": "ab50e94ec507453b",
+  "Q21-k598": "073d266bd06842be",
+  "Q21-k599": "ecdd23fbeb227182",
+  "Q21-k6": "55e391095e0f4475",
+  "Q21-k60": "31208b0700b32ccd",
+  "Q21-k600": "dbff08b7de541ad3",
+  "Q21-k602": "eea0179066522b99",
+  "Q21-k604": "05ebb6a21578e164",
+  "Q21-k605": "afd54343ee38a402",
+  "Q21-k606": "90f09240d6e2d009",
+  "Q21-k607": "5e2c93d587b7082a",
+  "Q21-k608": "452fb0c6e15572e5",
+  "Q21-k61": "d1356dd3cc99c628",
+  "Q21-k610": "1b658e688af068ea",
+  "Q21-k611": "51d4959321e68770",
+  "Q21-k613": "b7372faa30458a30",
+  "Q21-k614": "80bc8095551c07a0",
+  "Q21-k615": "68bcf99efbcb136a",
+  "Q21-k617": "74da4b7e9892f4da",
+  "Q21-k618": "41b51e13ee196518",
+  "Q21-k619": "c50dcae859074383",
+  "Q21-k62": "811b759fdf46e943",
+  "Q21-k620": "f1ab5cb631199e01",
+  "Q21-k621": "a6b8592b8ebb0df4",
+  "Q21-k622": "098dd3051cad50ac",
+  "Q21-k624": "ff5edaccb94c9117",
+  "Q21-k626": "fe4a1e2f6935ea02",
+  "Q21-k627": "dd68f803be1e3913",
+  "Q21-k63": "5ee9885149679599",
+  "Q21-k64": "c994e3c3e9f78d6e",
+  "Q21-k65": "c8481ce8a80cfc46",
+  "Q21-k66": "350aae58b9f39b66",
+  "Q21-k67": "310187a3fc770627",
+  "Q21-k68": "4e519a306378b1b1",
+  "Q21-k69": "38df5bcefc5b81c6",
+  "Q21-k7": "f4c2832b0c2add5f",
+  "Q21-k70": "f576886625b4153d",
+  "Q21-k71": "8c7827200ab0691f",
+  "Q21-k72": "abf4445083f56e65",
+  "Q21-k73": "4b6b1ded2105b698",
+  "Q21-k74": "0217d0ba52c87cbe",
+  "Q21-k75": "ac74a83adf593e86",
+  "Q21-k76": "c152bebc59d641ba",
+  "Q21-k77": "1658a8260983644a",
+  "Q21-k78": "0b32842e46287700",
+  "Q21-k79": "95eb230966589a4b",
+  "Q21-k8": "2eef802223f090a9",
+  "Q21-k80": "d638da9e811ac191",
+  "Q21-k81": "473bd5599cb8d74b",
+  "Q21-k82": "8025b790e3cd850e",
+  "Q21-k83": "f0e8106c3aa29d64",
+  "Q21-k84": "37da032a1f0eca38",
+  "Q21-k85": "dfe8ea1abcd37427",
+  "Q21-k86": "0d7e15a5a163dc27",
+  "Q21-k87": "6d7fc23c5c4d0603",
+  "Q21-k88": "abdf40487b7c753a",
+  "Q21-k89": "4520650295f612ab",
+  "Q21-k9": "d954fa60fcd1fc3e",
+  "Q21-k90": "caafffbfca579049",
+  "Q21-k91": "3920c51b5db9fd30",
+  "Q21-k92": "13737cf84b3df617",
+  "Q21-k93": "487414ba897a804b",
+  "Q21-k94": "1b00cb17228f6d51",
+  "Q21-k95": "b9293395f9932bbe",
+  "Q21-k96": "34a537d1ca3db57a",
+  "Q21-k97": "29e9c77699f1f470",
+  "Q21-k98": "b8405740758c183e",
+  "Q21-k99": "0375ef0ade25e58d"
+ },
+ "values": {
+  "Q21-k1": {
+   "position": 348,
+   "reason": "HOAi's replay of 1,000+ production scenarios with an LLM judge and per-workflow model comparison is a concrete first-hand framework.",
+   "score": 2
+  },
+  "Q21-k100": {
+   "position": 265,
+   "reason": "Naming failure modes in product language with concrete examples is a small but useful design detail for taxonomy.",
+   "score": 1
+  },
+  "Q21-k101": {
+   "position": 21,
+   "reason": "PR merge gates with pass-rate thresholds are a vendor recommendation and fairly generic.",
+   "score": 1
+  },
+  "Q21-k102": {
+   "position": 257,
+   "reason": "Lays out a full flywheel sequence including grouping, versioning, CI, and online scoring, giving a useful but largely synthesized design outline.",
+   "score": 2
+  },
+  "Q21-k103": {
+   "position": 283,
+   "reason": "Preserving criterion, evidence, verdict, and rationale for reviewed cases is a specific data schema detail useful for reuse as calibration or regression examples.",
+   "score": 2
+  },
+  "Q21-k104": {
+   "position": 237,
+   "reason": "Mostly a restatement of the online-to-offline feedback loop.",
+   "score": 1
+  },
+  "Q21-k105": {
+   "position": 63,
+   "reason": "This is a synthetic demo result on ten tasks, so it carries little evidential weight about production.",
+   "score": 1
+  },
+  "Q21-k106": {
+   "position": 433,
+   "reason": "Survey figures (37.3% run online evals, 52.4% run offline) provide a useful baseline of adoption, though they are cited secondhand.",
+   "score": 2
+  },
+  "Q21-k107": {
+   "position": 513,
+   "reason": "A specific tooling detail (MinHash dedup sampling, default redaction) relevant to building datasets from traces.",
+   "score": 2
+  },
+  "Q21-k108": {
+   "position": 35,
+   "reason": "Keeping the original response as the historical record next to reviewed ground truth, with tool doubles and a resettable ledger, is a specific design detail.",
+   "score": 2
+  },
+  "Q21-k109": {
+   "position": 37,
+   "reason": "Holding the regression suite out of the optimizer's reach and keeping one incident's requests in one split prevents leakage, an architecture-relevant detail.",
+   "score": 3
+  },
+  "Q21-k11": {
+   "position": 397,
+   "reason": "N-1 replay of real conversation prefixes is a specific technique for turning production conversations into tests.",
+   "score": 2
+  },
+  "Q21-k113": {
+   "position": 532,
+   "reason": "Useful concrete advice to snapshot the exact evidence seen at failure time, illustrated with an example.",
+   "score": 2
+  },
+  "Q21-k114": {
+   "position": 104,
+   "reason": "Concrete case schema fields including failure_type and split offer a specific, reusable design detail, though from a blog post.",
+   "score": 2
+  },
+  "Q21-k115": {
+   "position": 142,
+   "reason": "Fixtures that fail loudly on unrecognized operations and log them as infrastructure errors is a specific, useful design detail.",
+   "score": 2
+  },
+  "Q21-k116": {
+   "position": 320,
+   "reason": "A specific four-bucket replay design including healthy controls, useful though from a blog post rather than a measured result.",
+   "score": 2
+  },
+  "Q21-k117": {
+   "position": 8,
+   "reason": "Holding back variant cases so overfitted prompt fixes are caught is a specific, non-obvious design detail.",
+   "score": 2
+  },
+  "Q21-k118": {
+   "position": 427,
+   "reason": "This is provenance trivia that indicates the source has no results.",
+   "score": 0
+  },
+  "Q21-k119": {
+   "position": 455,
+   "reason": "Enumerating the fields a regression case should contain is a specific, usable design detail.",
+   "score": 2
+  },
+  "Q21-k12": {
+   "position": 313,
+   "reason": "A common recommendation to convert incidents and escalations into tests, without a measured outcome.",
+   "score": 1
+  },
+  "Q21-k120": {
+   "position": 268,
+   "reason": "Notes a single anecdotal example with no quantitative results, offering little value.",
+   "score": 0
+  },
+  "Q21-k121": {
+   "position": 349,
+   "reason": "Independent research identifying reference-instance divergence as a judge failure mode is a specific pitfall for reference-based grading of production cases.",
+   "score": 2
+  },
+  "Q21-k122": {
+   "position": 288,
+   "reason": "Hamel's error-analysis workflow (open notes, taxonomy, labeling, tests for largest clusters) is a specific, widely practiced method for building evals from traces.",
+   "score": 2
+  },
+  "Q21-k123": {
+   "position": 355,
+   "reason": "A measured result (100% vs 0/50 false penalties) shows that reference-based judges fail on valid variant answers, which could change how the judge is designed.",
+   "score": 3
+  },
+  "Q21-k124": {
+   "position": 319,
+   "reason": "Independent research showing judge models recall procedural corruption only 20% of the time across 7,872 judgments, which bears directly on reliance on LLM judges.",
+   "score": 3
+  },
+  "Q21-k125": {
+   "position": 44,
+   "reason": "One golden per failure cluster plus variants, with cluster recurrence as a signal that a fix did not generalize, is a specific, actionable design.",
+   "score": 2
+  },
+  "Q21-k126": {
+   "position": 66,
+   "reason": "It gives concrete split hygiene: separate purposes and group sessions, users and tasks before splitting to prevent leakage.",
+   "score": 2
+  },
+  "Q21-k127": {
+   "position": 207,
+   "reason": "An important methodological caution that mined failure suites do not estimate production success and that cases used for tuning become contaminated, which affects how results should be read.",
+   "score": 3
+  },
+  "Q21-k128": {
+   "position": 25,
+   "reason": "Tagging synthetic cold-start cases with source: synthetic and requiring reviewer approval is a specific, practical design detail.",
+   "score": 2
+  },
+  "Q21-k129": {
+   "position": 545,
+   "reason": "A specific CI design choice: rerun on the golden input with a restored fixture rather than replaying the trace, plus failure gating criteria.",
+   "score": 2
+  },
+  "Q21-k13": {
+   "position": 547,
+   "reason": "A generic definition of trace-based regression testing.",
+   "score": 1
+  },
+  "Q21-k130": {
+   "position": 231,
+   "reason": "Specific judge-calibration requirements (kappa, confusion matrix, false-pass and false-fail rates) before any gating, which is actionable.",
+   "score": 2
+  },
+  "Q21-k131": {
+   "position": 497,
+   "reason": "Datadog labels that pair a ground-truth root cause with a world-snapshot of available signals is a specific case-format design.",
+   "score": 2
+  },
+  "Q21-k133": {
+   "position": 175,
+   "reason": "Specific Zalando audit findings (missing judge evidence, temperature not passed through, wrong variance source) that show concrete eval-pipeline failure modes worth checking.",
+   "score": 2
+  },
+  "Q21-k134": {
+   "position": 360,
+   "reason": "Nubank's first-hand labeling protocol (pseudonymized real conversations, three analysts, majority vote, rationales feeding judge optimization) is concrete.",
+   "score": 2
+  },
+  "Q21-k135": {
+   "position": 81,
+   "reason": "It gives measured judge-optimization gains on a held-out split, which is relevant to calibrating judges for production-derived evals.",
+   "score": 2
+  },
+  "Q21-k136": {
+   "position": 32,
+   "reason": "It is a measured result (20–25pp fewer offline failures, +37 tNPS) from a practitioner, but it lacks detail linking it to production-derived evals.",
+   "score": 2
+  },
+  "Q21-k137": {
+   "position": 7,
+   "reason": "Cursor's first-hand method links committed code to the real agent request to get ground-truth patches, a specific new way to build cases.",
+   "score": 2
+  },
+  "Q21-k138": {
+   "position": 145,
+   "reason": "Cursor's refresh cadence and multi-dimension agentic grading are specific details of a production-derived benchmark in use.",
+   "score": 2
+  },
+  "Q21-k139": {
+   "position": 113,
+   "reason": "Cursor's reported comparison that an internal production-derived benchmark tracks live outcomes better than public benchmarks, while live tests still caught missed regressions, informs offline-vs-online investment decisions.",
+   "score": 3
+  },
+  "Q21-k14": {
+   "position": 493,
+   "reason": "Generating a test case for each decision branch of an operating procedure is a specific coverage technique.",
+   "score": 2
+  },
+  "Q21-k140": {
+   "position": 394,
+   "reason": "Cursor's concrete figures (6,122 labeled rows from about 12 hours of sessions, plus synthetic rare cases) show the yield and how to mix in synthetic data.",
+   "score": 3
+  },
+  "Q21-k141": {
+   "position": 266,
+   "reason": "First-hand finding that repeated allow/block flips in a production classifier eval revealed underspecified policy is a specific, useful diagnostic insight.",
+   "score": 2
+  },
+  "Q21-k142": {
+   "position": 401,
+   "reason": "This is a measured first-hand result (about 10x more labels and over 95% less validation time) from AI-assisted labeling of production feedback with human validation, which could shape how a team scales label creation.",
+   "score": 3
+  },
+  "Q21-k143": {
+   "position": 253,
+   "reason": "A first-hand, specific pipeline (consent sampling, de-identification with synthetic substitutes, regenerating the final response from the prefix) that offers a concrete design for turning real conversations into evals.",
+   "score": 3
+  },
+  "Q21-k144": {
+   "position": 109,
+   "reason": "OpenAI's tiered approach of broad monitors for discovery, targeted monitors for incidence, and a retained suite of eliciting contexts is a specific, architecture-relevant practice.",
+   "score": 2
+  },
+  "Q21-k145": {
+   "position": 200,
+   "reason": "A concrete first-hand case where replaying real conversation prefixes caught a specific deceptive failure before deployment, which supports using production prefixes as eval inputs.",
+   "score": 3
+  },
+  "Q21-k146": {
+   "position": 148,
+   "reason": "OpenAI's measured eval-awareness rates (10% and 4%) close to live traffic quantify how production-like the evals are, a relevant measured result.",
+   "score": 2
+  },
+  "Q21-k147": {
+   "position": 19,
+   "reason": "AWS's first-hand case versions real queries plus regressions and adds six custom checks derived from production errors, a concrete practice.",
+   "score": 2
+  },
+  "Q21-k148": {
+   "position": 318,
+   "reason": "AWS's concrete release gate (frozen verified tool responses, 200 held-out questions, reject if no improvement over production) is a specific, adoptable architecture.",
+   "score": 3
+  },
+  "Q21-k149": {
+   "position": 425,
+   "reason": "A concrete sampling rate (10% of live traffic) with low scorers promoted to permanent cases is a specific design detail.",
+   "score": 2
+  },
+  "Q21-k15": {
+   "position": 276,
+   "reason": "Freezing each incident as a test replayed against recorded tool responses with outcome and trajectory assertions is a concrete, architecture-relevant design.",
+   "score": 2
+  },
+  "Q21-k150": {
+   "position": 323,
+   "reason": "A measured AWS result over three months (pass rate 93% to 96%, hallucinations from 138 to under 52 per 10,000 responses) supports investing in a scorecard-based gate.",
+   "score": 3
+  },
+  "Q21-k151": {
+   "position": 330,
+   "reason": "A first-hand WaveMaker case pairing 50 real queries from traces with expected outcomes is a concrete, small-scale workflow.",
+   "score": 2
+  },
+  "Q21-k152": {
+   "position": 3,
+   "reason": "It is a first-hand CI gating practice whose outcome (replacing an afternoon of manual review) is modest and only qualitative.",
+   "score": 2
+  },
+  "Q21-k153": {
+   "position": 498,
+   "reason": "Datadog's move to offline replay because live reruns became unreproducible as telemetry expired is a first-hand lesson that bears directly on architecture.",
+   "score": 3
+  },
+  "Q21-k154": {
+   "position": 83,
+   "reason": "This is a concrete practice with a defined sample (136 conversations, 533 actions) using a multi-vendor majority-vote judge without labels, but no accuracy result.",
+   "score": 2
+  },
+  "Q21-k155": {
+   "position": 464,
+   "reason": "A verbatim replay of 136 conversations across three configurations on cost, latency, grounding and recovery is a concrete practitioner experiment, though no results are stated.",
+   "score": 2
+  },
+  "Q21-k156": {
+   "position": 162,
+   "reason": "A specific replay-revealed bug (replies sent to the test identity) that illustrates a replay pitfall but is minor.",
+   "score": 1
+  },
+  "Q21-k158": {
+   "position": 507,
+   "reason": "A first-hand account with a concrete number (119 analyst-authored questions) showing that a production feedback loop was still immature, which is informative about real practice.",
+   "score": 2
+  },
+  "Q21-k159": {
+   "position": 303,
+   "reason": "Grab's analyst review against answer leakage and defective-test triage are concrete curation-governance details.",
+   "score": 2
+  },
+  "Q21-k16": {
+   "position": 256,
+   "reason": "A concrete starting size of 20-50 tasks drawn from real failures is a specific, decision-relevant recommendation from a major lab.",
+   "score": 2
+  },
+  "Q21-k161": {
+   "position": 416,
+   "reason": "Datadog measured that broadening narrow labels cut the pass rate by about 11% and the label count by 35%, plus snapshotting context because telemetry expires; this could change how teams preserve cases.",
+   "score": 3
+  },
+  "Q21-k162": {
+   "position": 347,
+   "reason": "Datadog's label segmentation and weekly full-set runs, which caught a regression a small subset missed, is first-hand evidence on eval coverage and cadence.",
+   "score": 3
+  },
+  "Q21-k163": {
+   "position": 163,
+   "reason": "First-hand Zalando practice of building behavior-specific cohorts from reported issues plus daily sampled assessments, preserving pseudonymized messages, context and products shown.",
+   "score": 2
+  },
+  "Q21-k164": {
+   "position": 310,
+   "reason": "Zalando's finding that embeddings clustered by vocabulary rather than intent, which led to an explicit intent taxonomy, is a measured insight that could change how production cases are clustered.",
+   "score": 3
+  },
+  "Q21-k165": {
+   "position": 203,
+   "reason": "A specific design for replaying multi-turn conversations: seed with the recorded first message, then simulate later turns against the candidate agent.",
+   "score": 2
+  },
+  "Q21-k166": {
+   "position": 111,
+   "reason": "Zalando's measured protocol of at least three runs per version and 2,000 paired bootstrap resamples is a specific statistical practice that could change release-gating architecture.",
+   "score": 3
+  },
+  "Q21-k167": {
+   "position": 149,
+   "reason": "Independent research noting five teams build custom benchmarks corroborates the practice, but with little detail.",
+   "score": 1
+  },
+  "Q21-k168": {
+   "position": 407,
+   "reason": "A single anecdote that one team built from scratch with expert labels is minor and lacks context.",
+   "score": 1
+  },
+  "Q21-k17": {
+   "position": 154,
+   "reason": "Only states that LangSmith traces tool calls and decisions, which is a generic observability prerequisite.",
+   "score": 1
+  },
+  "Q21-k170": {
+   "position": 245,
+   "reason": "Concrete first-hand method for converting incident reports into a prompt plus grading criteria.",
+   "score": 2
+  },
+  "Q21-k171": {
+   "position": 429,
+   "reason": "Datadog's first-hand workflow turning customer feedback plus investigation data into labels with a ground-truth RCA and snapshot queries is a specific design detail.",
+   "score": 2
+  },
+  "Q21-k172": {
+   "position": 379,
+   "reason": "Robinhood using a sub-agent to cluster trajectories and synthesize representative tests is a specific first-hand design.",
+   "score": 2
+  },
+  "Q21-k173": {
+   "position": 522,
+   "reason": "An argument without data that hand-written suites miss production cases; corroborating.",
+   "score": 1
+  },
+  "Q21-k174": {
+   "position": 47,
+   "reason": "Grafana's first-hand use of human-verified root causes as ground truth for an LLM judge is a concrete practice.",
+   "score": 2
+  },
+  "Q21-k175": {
+   "position": 192,
+   "reason": "Specific stratification percentages, but it is a vendor recommendation without measured support.",
+   "score": 1
+  },
+  "Q21-k176": {
+   "position": 386,
+   "reason": "Expedia's first-hand dev/held-out split to avoid tuning on the test set is a standard but sound practice.",
+   "score": 1
+  },
+  "Q21-k178": {
+   "position": 55,
+   "reason": "This independent multi-team observation, that four of five teams built benchmarks from production artifacts, corroborates the practice with a small sample.",
+   "score": 2
+  },
+  "Q21-k18": {
+   "position": 97,
+   "reason": "It gives a generic description of human review sampling.",
+   "score": 1
+  },
+  "Q21-k180": {
+   "position": 190,
+   "reason": "Specific Grafana design of using the incident report as ground truth with postmortem-dimension grading criteria.",
+   "score": 2
+  },
+  "Q21-k181": {
+   "position": 502,
+   "reason": "A measured practitioner result (order-of-magnitude rise in label creation) that supports embedding labeling in the product, which could shape architecture.",
+   "score": 3
+  },
+  "Q21-k182": {
+   "position": 274,
+   "reason": "Robinhood's first-hand use of log-synthesized test cases to address cold start weeks before production data is a specific, practical approach.",
+   "score": 2
+  },
+  "Q21-k183": {
+   "position": 406,
+   "reason": "A concrete golden-case schema that maps each field to a part of the recorded run is a specific design detail.",
+   "score": 2
+  },
+  "Q21-k184": {
+   "position": 421,
+   "reason": "Grafana's first-hand account that the demo environment was too easy and V1 had plateaued, forcing a move to production cases, is strong motivating evidence.",
+   "score": 2
+  },
+  "Q21-k185": {
+   "position": 87,
+   "reason": "It makes a specific point that resolved tickets give free labels, with an important caveat about correctness.",
+   "score": 2
+  },
+  "Q21-k186": {
+   "position": 554,
+   "reason": "Expedia's first-hand practice of mapping each agent failure mode from product requirements into a metric is a named practitioner workflow, but it describes requirements-driven suites rather than mining production cases and has no reported outcome.",
+   "score": 2
+  },
+  "Q21-k187": {
+   "position": 84,
+   "reason": "It is a first-hand case of benchmarking against real resolved incidents with production backends.",
+   "score": 2
+  },
+  "Q21-k188": {
+   "position": 317,
+   "reason": "A definitional statement offering no practice insight.",
+   "score": 0
+  },
+  "Q21-k19": {
+   "position": 102,
+   "reason": "Specific design detail that pairing thumbs-down feedback with a 'what would fix it' answer yields both a case and its rubric.",
+   "score": 2
+  },
+  "Q21-k190": {
+   "position": 435,
+   "reason": "Applying a time cutoff at incident start to prevent answer leakage is a specific, decision-relevant design detail for production-derived cases.",
+   "score": 3
+  },
+  "Q21-k191": {
+   "position": 447,
+   "reason": "Preserving telemetry queries rather than raw data in world snapshots is a specific, architecture-relevant design detail.",
+   "score": 3
+  },
+  "Q21-k192": {
+   "position": 71,
+   "reason": "This is a tool feature that suggests criteria from span traces, a minor vendor detail.",
+   "score": 1
+  },
+  "Q21-k193": {
+   "position": 235,
+   "reason": "A specific, non-obvious capture detail: record the tool calls the model requested, not only those the app executed.",
+   "score": 2
+  },
+  "Q21-k194": {
+   "position": 143,
+   "reason": "Grafana's time-window restriction to prevent leakage of the fix from past incidents is a specific, important design detail for incident-based cases.",
+   "score": 2
+  },
+  "Q21-k195": {
+   "position": 479,
+   "reason": "A 10–25% discard rate for historical tickets with wrong or unverifiable resolutions is a specific figure that affects how much curation to budget for.",
+   "score": 3
+  },
+  "Q21-k196": {
+   "position": 240,
+   "reason": "High-level loop description that corroborates others without specifics.",
+   "score": 1
+  },
+  "Q21-k197": {
+   "position": 415,
+   "reason": "An independent survey of 306 practitioners shows 74% rely mainly on human review and three-quarters skip formal benchmarks, a useful measured baseline of current practice.",
+   "score": 3
+  },
+  "Q21-k199": {
+   "position": 536,
+   "reason": "A specific first-hand grading scheme at the claim level, though it concerns scoring more than case sourcing.",
+   "score": 2
+  },
+  "Q21-k20": {
+   "position": 194,
+   "reason": "Common starting-size advice.",
+   "score": 1
+  },
+  "Q21-k200": {
+   "position": 301,
+   "reason": "A first-hand Datadog detail: the agent itself pre-validates and disambiguates labels before human review, a concrete curation design.",
+   "score": 2
+  },
+  "Q21-k201": {
+   "position": 300,
+   "reason": "Clearly frames the cold-start problem from a practitioner, but it describes the problem and offers no practice or result.",
+   "score": 1
+  },
+  "Q21-k202": {
+   "position": 212,
+   "reason": "A specific design detail on where redaction must happen in the capture path, which matters for privacy architecture.",
+   "score": 2
+  },
+  "Q21-k203": {
+   "position": 215,
+   "reason": "First-hand use of an extra agent to audit rule compliance after the fact, a specific design detail.",
+   "score": 2
+  },
+  "Q21-k204": {
+   "position": 403,
+   "reason": "Clustering tickets by intent before sampling, because helpdesk categories are built for routing, is a specific and useful sampling design detail.",
+   "score": 2
+  },
+  "Q21-k205": {
+   "position": 213,
+   "reason": "First-hand practice of writing evaluators once and reusing them across local runs, CI and production sampling, which is an actionable architecture choice.",
+   "score": 2
+  },
+  "Q21-k206": {
+   "position": 42,
+   "reason": "Robinhood's first-hand case of ingesting heterogeneous trace formats into evals is a specific practice detail.",
+   "score": 2
+  },
+  "Q21-k207": {
+   "position": 172,
+   "reason": "Concrete practice of 1,000+ generated scenarios tagged across workflow dimensions for granular root-causing, but it is mostly synthetic and lacks outcome data.",
+   "score": 2
+  },
+  "Q21-k209": {
+   "position": 144,
+   "reason": "Grafana's explicit decision to score only quality and use cost and latency purely as tie-breakers is a concrete policy that could shape evaluation design.",
+   "score": 2
+  },
+  "Q21-k21": {
+   "position": 76,
+   "reason": "It gives a concrete test-case definition with an expected outcome stated as world state that two experts would agree on.",
+   "score": 2
+  },
+  "Q21-k210": {
+   "position": 445,
+   "reason": "Datadog validating agent-derived labels with human-judge alignment studies is a first-hand quality-control practice.",
+   "score": 2
+  },
+  "Q21-k211": {
+   "position": 236,
+   "reason": "Design detail of atomic binary criteria to stabilize grading, though without data.",
+   "score": 2
+  },
+  "Q21-k212": {
+   "position": 549,
+   "reason": "A specific operational design detail for a safe production recorder.",
+   "score": 2
+  },
+  "Q21-k213": {
+   "position": 140,
+   "reason": "Comparing whole harness configurations, not just models, is a specific design detail from Grafana's practice.",
+   "score": 2
+  },
+  "Q21-k214": {
+   "position": 324,
+   "reason": "A sensible point about including refusal and escalation cases, but it is a generic recommendation.",
+   "score": 1
+  },
+  "Q21-k215": {
+   "position": 494,
+   "reason": "Expedia keeping evals as code in team repos with PR review and CI is a first-hand practice that could shape architecture.",
+   "score": 2
+  },
+  "Q21-k216": {
+   "position": 208,
+   "reason": "A concrete count of production-derived test cases for one workflow, though it lacks outcome data.",
+   "score": 2
+  },
+  "Q21-k217": {
+   "position": 499,
+   "reason": "A detailed recipe for recording, redacting, deduplicating, tagging and freezing a golden suite is a specific, actionable workflow.",
+   "score": 2
+  },
+  "Q21-k219": {
+   "position": 396,
+   "reason": "Grafana's arena of competing agents on real internal incidents is a notable first-hand practice.",
+   "score": 2
+  },
+  "Q21-k22": {
+   "position": 34,
+   "reason": "This lists monday.com's coverage areas, corroborating but with little new detail.",
+   "score": 1
+  },
+  "Q21-k220": {
+   "position": 508,
+   "reason": "Specific sampling recipe (12 months, 150-400 stratified cases, frozen), but it comes from a vendor recommendation, not measured practice.",
+   "score": 2
+  },
+  "Q21-k221": {
+   "position": 356,
+   "reason": "Expedia's first-hand practice of one small dataset per failure mode, grouped into four categories, is a specific design detail.",
+   "score": 2
+  },
+  "Q21-k222": {
+   "position": 465,
+   "reason": "A complete six-step method that includes PII removal and full re-runs is a specific, coherent workflow.",
+   "score": 2
+  },
+  "Q21-k223": {
+   "position": 505,
+   "reason": "Vendor blog describing a continuous trace-to-dataset loop; a common idea that only corroborates.",
+   "score": 1
+  },
+  "Q21-k224": {
+   "position": 295,
+   "reason": "Rox's practice of tuning synthetic data until replay matches the production trace before freezing the eval is a novel, specific first-hand technique.",
+   "score": 2
+  },
+  "Q21-k225": {
+   "position": 451,
+   "reason": "Specific design framing where the same judges serve as offline tests and production monitors is a useful architectural detail.",
+   "score": 2
+  },
+  "Q21-k226": {
+   "position": 5,
+   "reason": "This is a vendor rationale for real traces over synthetic data with no supporting measurement.",
+   "score": 1
+  },
+  "Q21-k228": {
+   "position": 485,
+   "reason": "Freezing evidence at the responder's last action to prevent leakage and hindsight bias is a specific, important design detail for case construction.",
+   "score": 3
+  },
+  "Q21-k229": {
+   "position": 198,
+   "reason": "Specific design of generating a custom failure-targeted rubric from a production log to complement existing rubrics, though vendor-described.",
+   "score": 2
+  },
+  "Q21-k23": {
+   "position": 428,
+   "reason": "Keeping bad answers as eval cases is a generic statement of the loop.",
+   "score": 1
+  },
+  "Q21-k231": {
+   "position": 100,
+   "reason": "A generic vendor workflow listing steps without specific practice evidence or outcomes.",
+   "score": 1
+  },
+  "Q21-k232": {
+   "position": 510,
+   "reason": "A specific first-hand workflow for converting traces into evals with synthetic data, a preview environment, and reproduction checks.",
+   "score": 2
+  },
+  "Q21-k233": {
+   "position": 528,
+   "reason": "Generic, and arguably confused, claim about hand-built suites.",
+   "score": 0
+  },
+  "Q21-k234": {
+   "position": 363,
+   "reason": "Requiring human confirmation of the failure plus a written expected outcome is a useful but general principle.",
+   "score": 1
+  },
+  "Q21-k235": {
+   "position": 305,
+   "reason": "A first-hand architecture shift at Rox from mocked snapshot replay to isolated full preview environments, which could inform environment design.",
+   "score": 2
+  },
+  "Q21-k236": {
+   "position": 20,
+   "reason": "Running the same tests in production and CI to catch regressions in dependent infrastructure is a specific design detail.",
+   "score": 2
+  },
+  "Q21-k237": {
+   "position": 382,
+   "reason": "A vendor repeats the standard failing-trace-to-test practice.",
+   "score": 1
+  },
+  "Q21-k239": {
+   "position": 438,
+   "reason": "Strict zero-scoring for missing outputs or unsupported numbers, plus isolating the agent from the answer key, is a specific grading design detail.",
+   "score": 2
+  },
+  "Q21-k240": {
+   "position": 329,
+   "reason": "Expanding one production log into 30 variant scenarios is a specific augmentation technique.",
+   "score": 2
+  },
+  "Q21-k242": {
+   "position": 529,
+   "reason": "Vendor feature description of LLM detectors for silent failures; a minor design idea.",
+   "score": 1
+  },
+  "Q21-k243": {
+   "position": 135,
+   "reason": "Databricks running the same judges online and using pass-rate drift as early warning for model upgrades or prompt shifts is a specific, architecture-relevant practice.",
+   "score": 2
+  },
+  "Q21-k244": {
+   "position": 293,
+   "reason": "Curating from low-scoring traces with failures concentrated in the bottom decile is a specific sampling heuristic, though without stated measurement context.",
+   "score": 2
+  },
+  "Q21-k245": {
+   "position": 53,
+   "reason": "This is a terminology definition and does not explain how production cases become evals.",
+   "score": 0
+  },
+  "Q21-k246": {
+   "position": 220,
+   "reason": "First-hand rule for when to grade with code versus an LLM judge, based on whether the request has side effects.",
+   "score": 2
+  },
+  "Q21-k247": {
+   "position": 168,
+   "reason": "Definition of a scenario as initial state, prompt and expected outcomes is a mildly useful fixture framing.",
+   "score": 1
+  },
+  "Q21-k248": {
+   "position": 226,
+   "reason": "Vendor feature with a generic collaboration benefit.",
+   "score": 0
+  },
+  "Q21-k25": {
+   "position": 452,
+   "reason": "Clustering real runs by behavior and cross-referencing them with procedure-derived cases is a specific, new design detail for closing coverage gaps.",
+   "score": 2
+  },
+  "Q21-k250": {
+   "position": 216,
+   "reason": "Concrete grader design: deterministic checks first, and graders validated against known answers before a task enters the suite.",
+   "score": 2
+  },
+  "Q21-k251": {
+   "position": 336,
+   "reason": "A specific validation split (20 derived scenarios plus 20 diverse ones) for regression checking, though vendor-reported.",
+   "score": 2
+  },
+  "Q21-k253": {
+   "position": 239,
+   "reason": "Vendor templates for finding failures, which is mostly product promotion.",
+   "score": 1
+  },
+  "Q21-k254": {
+   "position": 524,
+   "reason": "A first-hand but generic statement that traces are used as test cases.",
+   "score": 1
+  },
+  "Q21-k255": {
+   "position": 38,
+   "reason": "Using escalations as a curation signal is a useful but minor selection criterion.",
+   "score": 1
+  },
+  "Q21-k256": {
+   "position": 246,
+   "reason": "Specific privacy practice of replacing personal data with same-shape synthetic values before a trace becomes a case.",
+   "score": 2
+  },
+  "Q21-k257": {
+   "position": 523,
+   "reason": "Concrete first-hand practice: a four-label behavior taxonomy, ~350 weekly sampled conversations, and at least one eval per behavior, which is actionable for design.",
+   "score": 3
+  },
+  "Q21-k258": {
+   "position": 294,
+   "reason": "coSTAR's two coupled loops for judge alignment and agent refinement is a specific research design relevant to trustworthy automated evaluation.",
+   "score": 2
+  },
+  "Q21-k259": {
+   "position": 157,
+   "reason": "Test-case structure of input trace plus a natural-language expected result is a minor, common design detail.",
+   "score": 1
+  },
+  "Q21-k26": {
+   "position": 86,
+   "reason": "It gives a useful two-level assertion design covering outcomes and process invariants.",
+   "score": 2
+  },
+  "Q21-k261": {
+   "position": 381,
+   "reason": "Concrete sample details (five incidents spanning Sev 1 to Sev 4, results treated as directional) give an honest read on what a small suite can tell you.",
+   "score": 2
+  },
+  "Q21-k262": {
+   "position": 322,
+   "reason": "Veris' pipeline of scoring simulation traces to drive automated prompt optimization is a specific design, but it is vendor-described.",
+   "score": 2
+  },
+  "Q21-k264": {
+   "position": 95,
+   "reason": "It is a specific, practical tip that errored traces are the cheapest candidate signal.",
+   "score": 2
+  },
+  "Q21-k266": {
+   "position": 9,
+   "reason": "Curating conversations with tool errors is a reasonable selection criterion but a minor one.",
+   "score": 1
+  },
+  "Q21-k267": {
+   "position": 61,
+   "reason": "This is a measured result: an auto-mined suite covered 72% of unseen conversations versus 43–57% for 142 hand-written evals over two weeks, which could change how a suite is built.",
+   "score": 3
+  },
+  "Q21-k268": {
+   "position": 481,
+   "reason": "Aligning judges to expert scores over shared scenarios is a moderately specific design detail.",
+   "score": 2
+  },
+  "Q21-k269": {
+   "position": 184,
+   "reason": "Common rationale for LLM judges over exact matching, so minor.",
+   "score": 1
+  },
+  "Q21-k27": {
+   "position": 389,
+   "reason": "Including negative cases where no tool call or a confirmation is required is a specific coverage detail, though common.",
+   "score": 1
+  },
+  "Q21-k271": {
+   "position": 392,
+   "reason": "Freezing tasks to attribute differences to agent changes is a clear first-hand design rationale.",
+   "score": 2
+  },
+  "Q21-k272": {
+   "position": 96,
+   "reason": "This is a vendor-reported improvement without numbers and only loosely tied to production cases.",
+   "score": 1
+  },
+  "Q21-k274": {
+   "position": 16,
+   "reason": "Storing ordered tool calls with arguments and results, so intermediate-step bugs get caught, is a specific schema decision affecting architecture.",
+   "score": 2
+  },
+  "Q21-k275": {
+   "position": 376,
+   "reason": "Mercor's first-hand practice of building each eval task from a closed incident with a written RCA is a specific sourcing design.",
+   "score": 2
+  },
+  "Q21-k276": {
+   "position": 304,
+   "reason": "A specific rare-path selection threshold (fewer than five occurrences) for promoting conversations into the dataset, though the source is unattributed.",
+   "score": 2
+  },
+  "Q21-k277": {
+   "position": 467,
+   "reason": "An automated pipeline from observability flags into a simulation platform is vendor workflow description with modest detail.",
+   "score": 1
+  },
+  "Q21-k279": {
+   "position": 101,
+   "reason": "Describes a sensible but vendor-framed general approach to selecting failures and labeling expected behavior, without data.",
+   "score": 1
+  },
+  "Q21-k28": {
+   "position": 489,
+   "reason": "The observation that tracing-level capture mixes tool errors with constraint violations and needs manual curation is a practical first-hand pitfall.",
+   "score": 2
+  },
+  "Q21-k280": {
+   "position": 56,
+   "reason": "It gives a specific maintenance cadence: quarterly adds from production failures, and retiring tasks that have been at 100% for multiple months.",
+   "score": 2
+  },
+  "Q21-k281": {
+   "position": 482,
+   "reason": "Uber's default of annotators promoting production failures into the offline set is a first-hand practice at a named company.",
+   "score": 2
+  },
+  "Q21-k282": {
+   "position": 484,
+   "reason": "Keeping a miss log linked to the golden set is a minor practice tip.",
+   "score": 1
+  },
+  "Q21-k283": {
+   "position": 18,
+   "reason": "Outcome-plus-state checks are a useful design detail, though the source is a generic post.",
+   "score": 2
+  },
+  "Q21-k284": {
+   "position": 282,
+   "reason": "Vendor description of what offline evaluation suits is generic.",
+   "score": 0
+  },
+  "Q21-k285": {
+   "position": 517,
+   "reason": "Vendor advice to use stratified or clustered sampling, a modest design detail.",
+   "score": 1
+  },
+  "Q21-k286": {
+   "position": 487,
+   "reason": "Building a custom regression suite from incidents is generic corroboration.",
+   "score": 1
+  },
+  "Q21-k287": {
+   "position": 79,
+   "reason": "It restates the common iteration loop without new detail.",
+   "score": 1
+  },
+  "Q21-k288": {
+   "position": 531,
+   "reason": "A first-hand practice of grounding multi-turn simulations in production traces, a specific design detail.",
+   "score": 2
+  },
+  "Q21-k289": {
+   "position": 289,
+   "reason": "Tracking escaped issues back to missing coverage is a useful but generic process recommendation.",
+   "score": 1
+  },
+  "Q21-k29": {
+   "position": 367,
+   "reason": "Growing the golden set with surprising cases is generic advice.",
+   "score": 0
+  },
+  "Q21-k290": {
+   "position": 398,
+   "reason": "Trajectory checks are generic advice not tied to production cases.",
+   "score": 1
+  },
+  "Q21-k291": {
+   "position": 234,
+   "reason": "Generic description of a framework's structure.",
+   "score": 0
+  },
+  "Q21-k292": {
+   "position": 327,
+   "reason": "The principle of sampling for scenario diversity rather than traffic volume is a useful design point, though from a vendor.",
+   "score": 2
+  },
+  "Q21-k293": {
+   "position": 375,
+   "reason": "Combining custom evals with public benchmarks is generic advice.",
+   "score": 0
+  },
+  "Q21-k294": {
+   "position": 156,
+   "reason": "Useful but generic seeding advice, and it is about development checks rather than production cases.",
+   "score": 1
+  },
+  "Q21-k295": {
+   "position": 546,
+   "reason": "A design detail about reusing the same scorers across stages, mildly useful.",
+   "score": 1
+  },
+  "Q21-k296": {
+   "position": 171,
+   "reason": "First-hand Uber feedback loop with human review before adding weaknesses to the dataset, though at a high level.",
+   "score": 1
+  },
+  "Q21-k297": {
+   "position": 380,
+   "reason": "This is an anecdotal opinion about which step teams skip, with no data.",
+   "score": 1
+  },
+  "Q21-k298": {
+   "position": 423,
+   "reason": "Running critical paths multiple times and tracking success rate is a sound but common recommendation.",
+   "score": 1
+  },
+  "Q21-k299": {
+   "position": 420,
+   "reason": "Uber's default of building the initial dataset from production failures is a practitioner recommendation, but it lacks data.",
+   "score": 2
+  },
+  "Q21-k3": {
+   "position": 533,
+   "reason": "A first-hand account of mining scenarios both top-down from the procedure and bottom-up from runs, a specific design detail.",
+   "score": 2
+  },
+  "Q21-k30": {
+   "position": 242,
+   "reason": "Vendor feature description of online evaluation.",
+   "score": 1
+  },
+  "Q21-k300": {
+   "position": 178,
+   "reason": "Generic recommendation to periodically evaluate on real interactions.",
+   "score": 1
+  },
+  "Q21-k301": {
+   "position": 391,
+   "reason": "A vendor gives generic advice on evaluating failure clusters.",
+   "score": 1
+  },
+  "Q21-k302": {
+   "position": 0,
+   "reason": "This is a generic recommendation about what custom suites should check, with no practitioner evidence behind it.",
+   "score": 1
+  },
+  "Q21-k303": {
+   "position": 490,
+   "reason": "Bolt built a multi-grader system within 3 months after launch, a first-hand account with a timeline and specific grader types.",
+   "score": 2
+  },
+  "Q21-k304": {
+   "position": 359,
+   "reason": "A vendor states a generic benefit of online evaluation.",
+   "score": 1
+  },
+  "Q21-k306": {
+   "position": 306,
+   "reason": "A generic recommendation about golden dataset composition.",
+   "score": 0
+  },
+  "Q21-k307": {
+   "position": 210,
+   "reason": "Generic advice to use sandboxes, with little bearing on how production cases become evals.",
+   "score": 0
+  },
+  "Q21-k308": {
+   "position": 414,
+   "reason": "Generic advice to combine online and offline evaluation.",
+   "score": 1
+  },
+  "Q21-k309": {
+   "position": 371,
+   "reason": "A vendor suggests per-scenario hallucination evaluators, which is minor.",
+   "score": 1
+  },
+  "Q21-k310": {
+   "position": 161,
+   "reason": "Commenter's slogan-level restatement of incidents as unwritten tests, with no detail.",
+   "score": 0
+  },
+  "Q21-k311": {
+   "position": 224,
+   "reason": "A specific taxonomy that maps each failure category to observable evals.",
+   "score": 2
+  },
+  "Q21-k312": {
+   "position": 138,
+   "reason": "First-hand Descript account with specific grading dimensions, a move to calibrated LLM graders, and separate quality and regression suites is a concrete practice in use.",
+   "score": 2
+  },
+  "Q21-k313": {
+   "position": 136,
+   "reason": "Generic statement that traces aid diagnosis.",
+   "score": 0
+  },
+  "Q21-k314": {
+   "position": 188,
+   "reason": "Specific first-hand Uber incident (a pizza comment) showing how an offline-eval gap was found via traces and led to an agent behavior change.",
+   "score": 2
+  },
+  "Q21-k315": {
+   "position": 430,
+   "reason": "A commenter's suggestion to assert on the execution trace is minor and corroborating.",
+   "score": 1
+  },
+  "Q21-k316": {
+   "position": 483,
+   "reason": "Survey figures on adoption are context only and do not inform the practice itself.",
+   "score": 1
+  },
+  "Q21-k317": {
+   "position": 458,
+   "reason": "A tool's terminology for bundling cases and evaluators is minor and largely descriptive.",
+   "score": 1
+  },
+  "Q21-k318": {
+   "position": 115,
+   "reason": "Vendor suggestion to separate long-horizon tasks with progression evaluators is somewhat specific but unsupported by data.",
+   "score": 1
+  },
+  "Q21-k319": {
+   "position": 182,
+   "reason": "Illustrative hypothetical motivating trajectory evals, with no real case or data.",
+   "score": 1
+  },
+  "Q21-k32": {
+   "position": 167,
+   "reason": "Generic claim that online evaluation catches unanticipated issues.",
+   "score": 0
+  },
+  "Q21-k320": {
+   "position": 46,
+   "reason": "This feedback loop is generic advocacy.",
+   "score": 0
+  },
+  "Q21-k321": {
+   "position": 440,
+   "reason": "A secondhand statistic from a LinkedIn post about teams lacking testing methods is weak, minor context.",
+   "score": 1
+  },
+  "Q21-k322": {
+   "position": 369,
+   "reason": "Uber's platform team's first-hand conclusion ties eval reliability to tracing, agent context, reviewed failures and customer-close people, which is architecture-relevant.",
+   "score": 2
+  },
+  "Q21-k323": {
+   "position": 134,
+   "reason": "A comment making the useful point that unverifiable tool-side claims should not count as passes, but it is minor and from a comment.",
+   "score": 1
+  },
+  "Q21-k324": {
+   "position": 126,
+   "reason": "Score-threshold CI gating is a common, generic vendor feature description.",
+   "score": 1
+  },
+  "Q21-k325": {
+   "position": 165,
+   "reason": "Generic explanation of quality drift causes from a vendor, with no data.",
+   "score": 0
+  },
+  "Q21-k326": {
+   "position": 334,
+   "reason": "A generic recommendation for scheduled drift runs.",
+   "score": 1
+  },
+  "Q21-k327": {
+   "position": 52,
+   "reason": "It is a generic statement that monitoring and transcript sampling complement evals.",
+   "score": 1
+  },
+  "Q21-k328": {
+   "position": 281,
+   "reason": "Uber's eval copilot drawing on configs, docs, traces, and past results is a specific first-hand design in progress, though without results.",
+   "score": 2
+  },
+  "Q21-k329": {
+   "position": 173,
+   "reason": "Secondhand survey stat (37% with no systematic evaluation) without sample or source detail, which is context rather than a practice.",
+   "score": 1
+  },
+  "Q21-k33": {
+   "position": 492,
+   "reason": "Madrigal's capture of LangSmith errors into a dataset is a first-hand workflow but corroborates a common pattern.",
+   "score": 1
+  },
+  "Q21-k330": {
+   "position": 419,
+   "reason": "Offline evaluation that parses recorded traces instead of invoking the agent is a specific architectural detail of the framework.",
+   "score": 2
+  },
+  "Q21-k331": {
+   "position": 461,
+   "reason": "Sampling production logs as the preferred source is a generic vendor recommendation.",
+   "score": 1
+  },
+  "Q21-k332": {
+   "position": 500,
+   "reason": "Generic vendor guidance to convert incidents into regression tests, without first-hand data or specifics.",
+   "score": 1
+  },
+  "Q21-k333": {
+   "position": 287,
+   "reason": "Vendor-report framing claim without data or practice detail.",
+   "score": 0
+  },
+  "Q21-k334": {
+   "position": 15,
+   "reason": "Advice to start evals early is generic and does not concern production cases.",
+   "score": 0
+  },
+  "Q21-k335": {
+   "position": 128,
+   "reason": "The eval-saturation warning that 100% suites still guard regressions but give no improvement signal is a useful, specific design consideration.",
+   "score": 2
+  },
+  "Q21-k336": {
+   "position": 284,
+   "reason": "A measured production signal (~30% tool-output contradiction rate) at Uber shows actionable judge-based monitoring, though sample and period are unstated.",
+   "score": 2
+  },
+  "Q21-k337": {
+   "position": 197,
+   "reason": "API object-structure trivia.",
+   "score": 0
+  },
+  "Q21-k339": {
+   "position": 98,
+   "reason": "It is a generic recommendation to test balanced positive and negative cases.",
+   "score": 1
+  },
+  "Q21-k340": {
+   "position": 342,
+   "reason": "Uber's account that automating trace-to-eval generation solved cold-start for teams without eval experience is a first-hand outcome, though unquantified.",
+   "score": 2
+  },
+  "Q21-k341": {
+   "position": 64,
+   "reason": "This is a tool feature for simulating users that is not about using production cases.",
+   "score": 0
+  },
+  "Q21-k342": {
+   "position": 290,
+   "reason": "Vendor marketing framing with no specifics.",
+   "score": 0
+  },
+  "Q21-k343": {
+   "position": 286,
+   "reason": "Generic advice to combine automated evals, monitoring, and human review.",
+   "score": 0
+  },
+  "Q21-k344": {
+   "position": 278,
+   "reason": "Practitioner observation that few teams systematically turn production behavior into tests is a framing point without specific practice.",
+   "score": 1
+  },
+  "Q21-k345": {
+   "position": 446,
+   "reason": "A generic statement with no specifics.",
+   "score": 0
+  },
+  "Q21-k346": {
+   "position": 89,
+   "reason": "It is a framing about eval quality that gives no concrete method or data.",
+   "score": 1
+  },
+  "Q21-k347": {
+   "position": 244,
+   "reason": "A first-hand organizational finding that led Uber to make tracing automatic at deployment, which could change platform architecture.",
+   "score": 3
+  },
+  "Q21-k348": {
+   "position": 466,
+   "reason": "The claim that agents fail unpredictably after deployment is generic motivation without data.",
+   "score": 0
+  },
+  "Q21-k349": {
+   "position": 31,
+   "reason": "This is a generic vendor recommendation about golden datasets.",
+   "score": 0
+  },
+  "Q21-k35": {
+   "position": 509,
+   "reason": "A first-hand replay design detail: a fresh session with identical context, tool schemas, and procedure for the candidate model.",
+   "score": 2
+  },
+  "Q21-k350": {
+   "position": 351,
+   "reason": "Writing success and failure criteria before generating tests is a generic recommendation.",
+   "score": 1
+  },
+  "Q21-k351": {
+   "position": 24,
+   "reason": "It says the source does not address the question and lists generic test layers.",
+   "score": 0
+  },
+  "Q21-k352": {
+   "position": 354,
+   "reason": "Uber's concrete 5/80/15 composition of its eval suite is a specific design detail from practice.",
+   "score": 2
+  },
+  "Q21-k353": {
+   "position": 150,
+   "reason": "Specific detail from OpenAI that incident-agent grading should score onset, size, affected requests and causal ranking separately, since timing can be right while attribution is wrong.",
+   "score": 2
+  },
+  "Q21-k354": {
+   "position": 99,
+   "reason": "It identifies specific pitfalls of historical incident tests: expiring metrics and traces, and post-recovery evidence leaking the cause.",
+   "score": 2
+  },
+  "Q21-k355": {
+   "position": 261,
+   "reason": "A first-hand account of mining the gap between agent-proposed PRs and merged changes as an eval source is a novel, specific practice.",
+   "score": 2
+  },
+  "Q21-k356": {
+   "position": 504,
+   "reason": "A concrete measurement (70% of 100 root-cause suggestions graded accurate) that is useful context, though only loosely tied to building suites from production cases.",
+   "score": 2
+  },
+  "Q21-k357": {
+   "position": 285,
+   "reason": "AWS's golden set composition from low-scoring live sessions, failure regressions, and synthetic edge cases with version control is a concrete first-hand design.",
+   "score": 2
+  },
+  "Q21-k358": {
+   "position": 110,
+   "reason": "AWS's concrete sentinel size (15 cases), run cadence, and immediate promotion of escaped regressions into permanent cases could directly shape a CI design.",
+   "score": 3
+  },
+  "Q21-k359": {
+   "position": 450,
+   "reason": "Concrete operational parameters (30-minute windows, round-robin golden slice, three-consecutive-breach paging) from a named practitioner could directly shape monitoring design.",
+   "score": 3
+  },
+  "Q21-k36": {
+   "position": 43,
+   "reason": "This golden-dataset composition advice is generic.",
+   "score": 0
+  },
+  "Q21-k360": {
+   "position": 390,
+   "reason": "Uber's ablations on real prompts with a blind judge and per-skill noise bands are a specific first-hand evaluation design.",
+   "score": 2
+  },
+  "Q21-k361": {
+   "position": 233,
+   "reason": "First-hand elicitation technique ('This response should have...') with a split between universal rubrics and task-specific criteria.",
+   "score": 2
+  },
+  "Q21-k362": {
+   "position": 139,
+   "reason": "Vendor loop description of growing the dataset where the agent is weakest is general.",
+   "score": 1
+  },
+  "Q21-k363": {
+   "position": 486,
+   "reason": "Changing one lever at a time against a fixed set is sound but common experimental practice.",
+   "score": 1
+  },
+  "Q21-k364": {
+   "position": 88,
+   "reason": "It is a first-hand case of keeping the eval set and graders stable across an architecture migration, with modest detail.",
+   "score": 1
+  },
+  "Q21-k366": {
+   "position": 411,
+   "reason": "Holding out a set and measuring baseline noise so that gains must clear it is a specific, valuable methodological detail.",
+   "score": 2
+  },
+  "Q21-k367": {
+   "position": 241,
+   "reason": "Statement of future plans with no result.",
+   "score": 0
+  },
+  "Q21-k368": {
+   "position": 410,
+   "reason": "A named six-step loop that adds error traces to the golden set adds little beyond common practice.",
+   "score": 1
+  },
+  "Q21-k369": {
+   "position": 383,
+   "reason": "Quantified sample sizes for detecting given failure rates could directly shape how big the suite needs to be.",
+   "score": 3
+  },
+  "Q21-k37": {
+   "position": 291,
+   "reason": "Running offline scorers online with sampling and filters across named tools corroborates a common pattern.",
+   "score": 1
+  },
+  "Q21-k370": {
+   "position": 243,
+   "reason": "A specific ingestion pipeline that includes minimal reproduction and human validation steps.",
+   "score": 2
+  },
+  "Q21-k371": {
+   "position": 530,
+   "reason": "A measured ablation result, but about skill usefulness rather than building evals from production cases.",
+   "score": 1
+  },
+  "Q21-k372": {
+   "position": 152,
+   "reason": "Specific design guidance to strip unrelated state, redact customer data, and freeze only the needed environment when converting traces.",
+   "score": 2
+  },
+  "Q21-k373": {
+   "position": 366,
+   "reason": "The checklist for whether a production failure makes a good eval (solvability, reproducibility, multiple valid solutions) is a specific, useful filter.",
+   "score": 2
+  },
+  "Q21-k374": {
+   "position": 65,
+   "reason": "It gives a specific, non-obvious design point: version the suite itself, because adding production failures shifts scores independently of the agent.",
+   "score": 2
+  },
+  "Q21-k375": {
+   "position": 77,
+   "reason": "This is a vendor product pipeline with a specific 15-minute idle batching and a CI gate, but no results.",
+   "score": 1
+  },
+  "Q21-k376": {
+   "position": 1,
+   "reason": "It is a first-hand practice from Uber in which each real failure trace becomes a test case, a concrete workflow but one that matches common practice.",
+   "score": 2
+  },
+  "Q21-k377": {
+   "position": 341,
+   "reason": "Uber's always-on bug-filing skill produced thousands of reports in three months, with hundreds fixed, a measured first-hand feedback-loop outcome.",
+   "score": 3
+  },
+  "Q21-k378": {
+   "position": 307,
+   "reason": "Uber's practice of turning blocked agent-opened PRs into eval cases is a concrete production-to-eval feedback loop.",
+   "score": 2
+  },
+  "Q21-k379": {
+   "position": 249,
+   "reason": "A practitioner insight on target pass rates that could change how suites are calibrated, though not tied to a measured sample.",
+   "score": 2
+  },
+  "Q21-k38": {
+   "position": 512,
+   "reason": "Vendor product description with no data, though it is a minor idea about using rejections as failure cases.",
+   "score": 1
+  },
+  "Q21-k380": {
+   "position": 299,
+   "reason": "OpenAI's first-hand backtesting of a skill against past production incidents, rerun on skill or model changes, is a specific in-use practice.",
+   "score": 2
+  },
+  "Q21-k381": {
+   "position": 29,
+   "reason": "OpenAI's first-hand method strips answer-revealing details and isolates the agent from memories and prior runs, a specific anti-leakage design for incident replays.",
+   "score": 3
+  },
+  "Q21-k382": {
+   "position": 158,
+   "reason": "First-hand account of Rox using a coding agent to turn weekly Braintrust traces into evals delivered as reviewed PRs, a concrete alternative to hand-writing evals.",
+   "score": 2
+  },
+  "Q21-k384": {
+   "position": 123,
+   "reason": "Specific vendor sampling detail of filtering low-intent traces, minor but concrete.",
+   "score": 1
+  },
+  "Q21-k385": {
+   "position": 338,
+   "reason": "Mercor's decomposition into frozen world, task, and grader with a human-confirmed answer key is a clear design pattern.",
+   "score": 2
+  },
+  "Q21-k386": {
+   "position": 534,
+   "reason": "Minor detail on ticket categories.",
+   "score": 1
+  },
+  "Q21-k387": {
+   "position": 49,
+   "reason": "Sampling traces into a versioned dataset is a vendor feature description.",
+   "score": 1
+  },
+  "Q21-k389": {
+   "position": 365,
+   "reason": "Pinning a version and redacting by default are product feature details of moderate design relevance.",
+   "score": 1
+  },
+  "Q21-k39": {
+   "position": 449,
+   "reason": "Generic consultancy advice for a staged rollout of a golden set.",
+   "score": 1
+  },
+  "Q21-k391": {
+   "position": 206,
+   "reason": "First-hand detail on judging against resolved-ticket references, which shows a concrete dataset source and grader choice.",
+   "score": 2
+  },
+  "Q21-k393": {
+   "position": 312,
+   "reason": "A product configuration detail for trace sampling in Foundry, minor for practice choice.",
+   "score": 1
+  },
+  "Q21-k394": {
+   "position": 350,
+   "reason": "This is a concrete worked example of failure patterns found in production traces, but it is illustrative and has no measurement.",
+   "score": 1
+  },
+  "Q21-k395": {
+   "position": 153,
+   "reason": "First-hand Mercor workflow detail: the on-call engineer's thread reply with incident number, root cause, post-mortem and mitigations triggers a six-step automated task build.",
+   "score": 2
+  },
+  "Q21-k397": {
+   "position": 223,
+   "reason": "Concrete list of deterministic smoke checks from a first-hand suite.",
+   "score": 2
+  },
+  "Q21-k398": {
+   "position": 417,
+   "reason": "A first-hand account of expanding into behavior-specific datasets (memory, retrieval, grounding, guardrails) after a baseline is a specific design detail.",
+   "score": 2
+  },
+  "Q21-k399": {
+   "position": 344,
+   "reason": "A high-level description of Datadog's label set plus orchestration platform, corroborating.",
+   "score": 1
+  },
+  "Q21-k4": {
+   "position": 40,
+   "reason": "Replay with frozen tool responses is an important architecture decision for deterministic re-runs, though it is unattributed.",
+   "score": 2
+  },
+  "Q21-k40": {
+   "position": 124,
+   "reason": "Advice to derive synthetic cases from real traffic shapes is reasonable but general, pointing to cookbooks.",
+   "score": 1
+  },
+  "Q21-k401": {
+   "position": 339,
+   "reason": "Default redaction of private content when generating datasets from traces is a relevant privacy design detail.",
+   "score": 2
+  },
+  "Q21-k402": {
+   "position": 67,
+   "reason": "It describes a specific practice of confidence-scoring generated labels and sending low scores to human review.",
+   "score": 2
+  },
+  "Q21-k403": {
+   "position": 470,
+   "reason": "Mercor's multi-artifact outputs and averaging of only the establishable checks is a specific grading-design detail.",
+   "score": 2
+  },
+  "Q21-k405": {
+   "position": 108,
+   "reason": "First-hand monday Service detail mapping CI runs to experiments and test suites to datasets is a concrete workflow choice.",
+   "score": 2
+  },
+  "Q21-k406": {
+   "position": 180,
+   "reason": "First-hand Mercor outcome that every closed incident automatically becomes an offline eval task for its incident agent.",
+   "score": 2
+  },
+  "Q21-k408": {
+   "position": 181,
+   "reason": "Measured result: exact-match grouping gave 1,214 groups from 1,337 conversations, while a four-label scheme converged to 132 behaviors, which directly informs how to cluster traces.",
+   "score": 3
+  },
+  "Q21-k409": {
+   "position": 473,
+   "reason": "Pinning agent_version to avoid mixing spans from stale versions is a concrete pitfall that could affect pipeline design.",
+   "score": 2
+  },
+  "Q21-k41": {
+   "position": 186,
+   "reason": "Product feature description for selecting CloudWatch spans, which is vendor-specific and minor.",
+   "score": 1
+  },
+  "Q21-k410": {
+   "position": 495,
+   "reason": "Binding cases to tool doubles and resettable ledger snapshots for sandboxed reruns is a concrete architecture decision.",
+   "score": 3
+  },
+  "Q21-k411": {
+   "position": 434,
+   "reason": "A measured roughly 30% improvement in root-cause quality of generated labels, judged by a 5 Whys standard, is a meaningful practitioner result.",
+   "score": 3
+  },
+  "Q21-k412": {
+   "position": 271,
+   "reason": "Explains why small eval sets suffice early and larger, harder sets are needed later, a reasoned guideline that informs sizing decisions.",
+   "score": 2
+  },
+  "Q21-k414": {
+   "position": 426,
+   "reason": "A first-hand account of adding trajectory checks such as KB usage timing and guardrail ordering is a specific design detail.",
+   "score": 2
+  },
+  "Q21-k416": {
+   "position": 542,
+   "reason": "A first-hand account with a concrete size (~30 sanitized resolved tickets) showing how small a practical starting set can be.",
+   "score": 2
+  },
+  "Q21-k417": {
+   "position": 50,
+   "reason": "Gives a concrete five-step pipeline from a vendor, useful as structure but largely a generic recommendation.",
+   "score": 1
+  },
+  "Q21-k418": {
+   "position": 221,
+   "reason": "Anecdotal dogfooding practice that offers little that is specific.",
+   "score": 1
+  },
+  "Q21-k419": {
+   "position": 36,
+   "reason": "PagerDuty's first-hand use of human feedback on traces to grow datasets is corroborating but lacks specifics.",
+   "score": 1
+  },
+  "Q21-k42": {
+   "position": 297,
+   "reason": "Motorway's first-hand practice of adding monitored issues to the suite corroborates the pattern without added detail.",
+   "score": 1
+  },
+  "Q21-k420": {
+   "position": 370,
+   "reason": "Starting with incidents and then mining unreviewed transcripts is a sensible but generic sequencing.",
+   "score": 1
+  },
+  "Q21-k421": {
+   "position": 10,
+   "reason": "This only states the purpose of offline evals, which is generic.",
+   "score": 0
+  },
+  "Q21-k423": {
+   "position": 548,
+   "reason": "A first-hand practice of regenerating ground truth from live data during each evaluation, a specific detail that could change design for time-varying answers.",
+   "score": 2
+  },
+  "Q21-k424": {
+   "position": 424,
+   "reason": "The point that complaints capture only visible failures is a useful framing but not a measured result.",
+   "score": 1
+  },
+  "Q21-k425": {
+   "position": 520,
+   "reason": "Vague conclusion that a dual-layered approach is needed, without specifics.",
+   "score": 1
+  },
+  "Q21-k426": {
+   "position": 80,
+   "reason": "This is a minor first-hand practice of a shared trace project for eval runs.",
+   "score": 1
+  },
+  "Q21-k427": {
+   "position": 506,
+   "reason": "A first-hand practitioner detail that time-relative ground truth forces a living eval set, a specific and useful design consideration.",
+   "score": 2
+  },
+  "Q21-k428": {
+   "position": 418,
+   "reason": "Specific curation guidance (confirm, dedupe, scrub, reduce to minimal reproducible state) is a useful design detail.",
+   "score": 2
+  },
+  "Q21-k429": {
+   "position": 17,
+   "reason": "Describing offline evals as a unit-test-like safety net is generic framing.",
+   "score": 1
+  },
+  "Q21-k43": {
+   "position": 552,
+   "reason": "A concrete 10% sampling rate, with LLM-judge checks gated on deterministic signals, is a specific cost-control design detail, though it is a vendor recommendation with no measured outcome.",
+   "score": 2
+  },
+  "Q21-k430": {
+   "position": 6,
+   "reason": "Using a cheap model to cluster and tag the trace archive is a specific, reusable design detail for mining failures.",
+   "score": 2
+  },
+  "Q21-k431": {
+   "position": 103,
+   "reason": "First-hand Datadog practice of injecting related-but-uninvolved components as red herrings is a concrete design detail for realistic replay environments.",
+   "score": 2
+  },
+  "Q21-k432": {
+   "position": 229,
+   "reason": "Minor anecdote that diverse usage surfaces mistakes.",
+   "score": 1
+  },
+  "Q21-k433": {
+   "position": 107,
+   "reason": "First-hand PagerDuty account of judging individual journey parts (tool selection, parameters, relevance) is a specific practice in use.",
+   "score": 2
+  },
+  "Q21-k434": {
+   "position": 456,
+   "reason": "The trace-to-deployment pipeline stages corroborate a common pattern and add little detail.",
+   "score": 1
+  },
+  "Q21-k435": {
+   "position": 496,
+   "reason": "Flagging successes reached through suspicious paths is a novel but briefly stated mining capability.",
+   "score": 2
+  },
+  "Q21-k436": {
+   "position": 62,
+   "reason": "It is a first-hand account of tracing turning real bug-fix mistakes into evals, but gives no metrics.",
+   "score": 1
+  },
+  "Q21-k437": {
+   "position": 26,
+   "reason": "The measured speedup (8.7x on 20 tickets) is concrete, but the sample is tiny and it concerns run speed rather than how cases are built.",
+   "score": 2
+  },
+  "Q21-k438": {
+   "position": 279,
+   "reason": "First-hand listing of LangChain's eval sources including dogfooding and adapted benchmarks is a modestly specific account.",
+   "score": 1
+  },
+  "Q21-k439": {
+   "position": 337,
+   "reason": "PagerDuty's step-level trace assessment is a first-hand account, but it is thin and vendor-framed.",
+   "score": 1
+  },
+  "Q21-k44": {
+   "position": 503,
+   "reason": "Generic consultancy definition of golden sets drawn from production, with nothing new.",
+   "score": 1
+  },
+  "Q21-k440": {
+   "position": 436,
+   "reason": "Clear promotion criteria for regression cases and a pre-merge run is a useful process detail.",
+   "score": 2
+  },
+  "Q21-k441": {
+   "position": 480,
+   "reason": "The statement that mining traces turns observability into eval data is generic framing.",
+   "score": 0
+  },
+  "Q21-k442": {
+   "position": 462,
+   "reason": "A first-hand account of a named team scoring whole threads with an inactivity window and sampling rate is a specific workflow detail.",
+   "score": 2
+  },
+  "Q21-k443": {
+   "position": 205,
+   "reason": "First-hand account of tying user Slack feedback to span IDs, a concrete mechanism for tracing feedback back to the exact case.",
+   "score": 2
+  },
+  "Q21-k444": {
+   "position": 478,
+   "reason": "Turning reviewed failures and known-good examples into golden datasets corroborates other findings.",
+   "score": 1
+  },
+  "Q21-k445": {
+   "position": 258,
+   "reason": "Describes what traces contain, which is generic background rather than a practice for building evals.",
+   "score": 0
+  },
+  "Q21-k446": {
+   "position": 538,
+   "reason": "A tooling detail about keeping feedback on traces; minor.",
+   "score": 1
+  },
+  "Q21-k447": {
+   "position": 441,
+   "reason": "A generic vendor statement that traces become the dataset.",
+   "score": 1
+  },
+  "Q21-k448": {
+   "position": 263,
+   "reason": "Output formats of a vendor tool are product trivia.",
+   "score": 0
+  },
+  "Q21-k449": {
+   "position": 94,
+   "reason": "It is a generic explanation of why tracing enables reproducible cases.",
+   "score": 1
+  },
+  "Q21-k451": {
+   "position": 340,
+   "reason": "A product feature description of Foundry's dataset generation; somewhat specific but vendor tooling.",
+   "score": 1
+  },
+  "Q21-k452": {
+   "position": 185,
+   "reason": "Generic recommendation duplicating other findings.",
+   "score": 0
+  },
+  "Q21-k453": {
+   "position": 409,
+   "reason": "This describes a product feature (trace-to-dataset in the portal) with no outcome data.",
+   "score": 1
+  },
+  "Q21-k454": {
+   "position": 232,
+   "reason": "Generic argument that repeats the core premise.",
+   "score": 0
+  },
+  "Q21-k455": {
+   "position": 267,
+   "reason": "Vendor capability for auto-labeling production traces fills feedback gaps but lacks evidence of effectiveness.",
+   "score": 1
+  },
+  "Q21-k456": {
+   "position": 264,
+   "reason": "Generic statement that offline evals on production-derived cases precede shipping.",
+   "score": 0
+  },
+  "Q21-k458": {
+   "position": 331,
+   "reason": "A product guidance description of trace filtering for scenario selection, largely generic.",
+   "score": 1
+  },
+  "Q21-k459": {
+   "position": 269,
+   "reason": "Trajectory-based scoring of tool calls and arguments is a relevant but fairly standard design point.",
+   "score": 1
+  },
+  "Q21-k46": {
+   "position": 75,
+   "reason": "It specifies replay fidelity: the full loop with real tool schemas and the production middleware, which matters for reproducibility.",
+   "score": 2
+  },
+  "Q21-k460": {
+   "position": 57,
+   "reason": "This is a vendor operator description with no outcome data.",
+   "score": 1
+  },
+  "Q21-k461": {
+   "position": 372,
+   "reason": "Extracting the exact state at the failure point to build the test is a concrete workflow detail.",
+   "score": 2
+  },
+  "Q21-k462": {
+   "position": 130,
+   "reason": "Generic vendor claim that traces automatically become datasets.",
+   "score": 0
+  },
+  "Q21-k463": {
+   "position": 357,
+   "reason": "This describes a vendor feature with no data.",
+   "score": 0
+  },
+  "Q21-k465": {
+   "position": 78,
+   "reason": "It is a generic suggestion for session-level judges.",
+   "score": 1
+  },
+  "Q21-k466": {
+   "position": 328,
+   "reason": "Converting enriched traces into offline cases, with recurring failures becoming evaluators, is a moderately specific vendor-described workflow.",
+   "score": 1
+  },
+  "Q21-k467": {
+   "position": 527,
+   "reason": "Vendor tool mention with no data or workflow detail.",
+   "score": 0
+  },
+  "Q21-k468": {
+   "position": 443,
+   "reason": "Generic advice to write a scorer after curating the dataset.",
+   "score": 1
+  },
+  "Q21-k469": {
+   "position": 39,
+   "reason": "Manually adding traces to a dataset is a basic tool feature.",
+   "score": 0
+  },
+  "Q21-k47": {
+   "position": 431,
+   "reason": "Preferring 20-50 real cases over a thousand synthetic ones is a recommendation without measurement.",
+   "score": 1
+  },
+  "Q21-k470": {
+   "position": 179,
+   "reason": "Vendor framing that observability traces power evals, which is generic.",
+   "score": 0
+  },
+  "Q21-k471": {
+   "position": 13,
+   "reason": "Datadog's first-hand case shows trace-to-eval revealing an unsupported query class (multi-project), a concrete outcome.",
+   "score": 2
+  },
+  "Q21-k472": {
+   "position": 476,
+   "reason": "Building golden sets from successful runs is a brief, generic statement.",
+   "score": 1
+  },
+  "Q21-k473": {
+   "position": 511,
+   "reason": "A generic statement that failure modes become evaluators and inputs become datasets.",
+   "score": 1
+  },
+  "Q21-k474": {
+   "position": 444,
+   "reason": "Running the same scorers on live traffic to close the loop is a modest but useful design point.",
+   "score": 1
+  },
+  "Q21-k475": {
+   "position": 543,
+   "reason": "SDK configuration details largely overlapping with k14.",
+   "score": 1
+  },
+  "Q21-k477": {
+   "position": 151,
+   "reason": "Concrete step-by-step workflow (find trace, add to dataset, anonymize, write expected behavior) from a practitioner tool vendor, useful but fairly standard.",
+   "score": 2
+  },
+  "Q21-k478": {
+   "position": 474,
+   "reason": "Coding agents using installed skills to build datasets is a vendor feature with little evidence attached.",
+   "score": 1
+  },
+  "Q21-k479": {
+   "position": 193,
+   "reason": "Product feature announcement for clustering failures and generating evals, with no data.",
+   "score": 1
+  },
+  "Q21-k48": {
+   "position": 228,
+   "reason": "Generic statement about traces as a shared foundation.",
+   "score": 1
+  },
+  "Q21-k480": {
+   "position": 132,
+   "reason": "Vendor framing of the improvement loop with no specific detail.",
+   "score": 0
+  },
+  "Q21-k481": {
+   "position": 277,
+   "reason": "Generic claim that production traces reveal unexpected failures.",
+   "score": 0
+  },
+  "Q21-k482": {
+   "position": 311,
+   "reason": "An installation detail unrelated to building eval suites.",
+   "score": 0
+  },
+  "Q21-k483": {
+   "position": 14,
+   "reason": "This is a tool-feature statement that adds little beyond corroboration.",
+   "score": 1
+  },
+  "Q21-k484": {
+   "position": 247,
+   "reason": "Trivial product configuration detail.",
+   "score": 0
+  },
+  "Q21-k485": {
+   "position": 345,
+   "reason": "A generic statement that teams import production traces.",
+   "score": 0
+  },
+  "Q21-k486": {
+   "position": 519,
+   "reason": "Generic description of online reference-free evaluations.",
+   "score": 1
+  },
+  "Q21-k487": {
+   "position": 69,
+   "reason": "This is a vendor feature description without outcome data.",
+   "score": 1
+  },
+  "Q21-k488": {
+   "position": 202,
+   "reason": "Vendor guidance on scoring sampled traces offline without re-running the agent is a useful but standard design detail.",
+   "score": 1
+  },
+  "Q21-k489": {
+   "position": 117,
+   "reason": "Vendor description of failures becoming test cases is generic and corroborating.",
+   "score": 1
+  },
+  "Q21-k49": {
+   "position": 155,
+   "reason": "Specific design detail of running deterministic rules before an AI judge so obvious failures do not pollute the eval dataset.",
+   "score": 2
+  },
+  "Q21-k490": {
+   "position": 459,
+   "reason": "Human review of failing traces before curation is a generic step that corroborates other findings.",
+   "score": 1
+  },
+  "Q21-k491": {
+   "position": 166,
+   "reason": "Framing statement that production informs what to test, which is generic.",
+   "score": 1
+  },
+  "Q21-k492": {
+   "position": 191,
+   "reason": "Useful technical point that single-step tests need the exact pre-step agent state, so detailed run capture is a prerequisite.",
+   "score": 2
+  },
+  "Q21-k493": {
+   "position": 262,
+   "reason": "Using single-step tests for known production failure modes is a minor generic observation without data.",
+   "score": 1
+  },
+  "Q21-k494": {
+   "position": 90,
+   "reason": "This is a vendor preview feature detail.",
+   "score": 1
+  },
+  "Q21-k495": {
+   "position": 23,
+   "reason": "Reusing datasets and rubrics is a generic vendor statement.",
+   "score": 0
+  },
+  "Q21-k496": {
+   "position": 471,
+   "reason": "Automatic conversion of traces into tests is vendor feature description without data.",
+   "score": 1
+  },
+  "Q21-k497": {
+   "position": 259,
+   "reason": "Vendor product definition of an evaluation suite with no connection to production-case sourcing.",
+   "score": 0
+  },
+  "Q21-k498": {
+   "position": 201,
+   "reason": "Vendor framing of the trace-to-test idea with no data behind it, so it is mostly generic.",
+   "score": 1
+  },
+  "Q21-k499": {
+   "position": 22,
+   "reason": "This closed-loop description is generic.",
+   "score": 0
+  },
+  "Q21-k5": {
+   "position": 159,
+   "reason": "Describes the regression-suite pattern with a near-100% pass target and graduation from capability evals, a useful but widely stated practice.",
+   "score": 1
+  },
+  "Q21-k50": {
+   "position": 468,
+   "reason": "Defining a regression as a previously passing case that now fails is standard and generic.",
+   "score": 0
+  },
+  "Q21-k500": {
+   "position": 373,
+   "reason": "Assigning an owner and a weekly cadence for failure-cluster review is a practical process detail, though generic.",
+   "score": 1
+  },
+  "Q21-k502": {
+   "position": 160,
+   "reason": "Generic statement that synthetic data supplements production data.",
+   "score": 0
+  },
+  "Q21-k503": {
+   "position": 74,
+   "reason": "It is a reasonable point about converting internal tester reports into cases, but generic.",
+   "score": 1
+  },
+  "Q21-k504": {
+   "position": 176,
+   "reason": "Generic restatement of the capture-trace-to-regression-test practice.",
+   "score": 1
+  },
+  "Q21-k505": {
+   "position": 309,
+   "reason": "Vendor marketing claim without detail or data.",
+   "score": 0
+  },
+  "Q21-k506": {
+   "position": 413,
+   "reason": "This is a vendor feature for auto-generating suites with no outcome data.",
+   "score": 0
+  },
+  "Q21-k507": {
+   "position": 183,
+   "reason": "Assertion that trace-to-test pipelines fix happy-path bias, with no evidence.",
+   "score": 1
+  },
+  "Q21-k508": {
+   "position": 33,
+   "reason": "Continuous monitoring for decay is generic.",
+   "score": 0
+  },
+  "Q21-k509": {
+   "position": 448,
+   "reason": "Starting with about 20 scenarios and growing from real inputs is generic advice.",
+   "score": 1
+  },
+  "Q21-k51": {
+   "position": 12,
+   "reason": "Expanding one bug into an adversarial family via model generation is a specific design technique.",
+   "score": 2
+  },
+  "Q21-k510": {
+   "position": 129,
+   "reason": "Generic definition of regression suites.",
+   "score": 0
+  },
+  "Q21-k511": {
+   "position": 199,
+   "reason": "Generic statement about human-in-the-loop curation.",
+   "score": 0
+  },
+  "Q21-k512": {
+   "position": 273,
+   "reason": "Observation that initial evals are theoretical and must iterate corroborates the production-sourcing rationale without new detail.",
+   "score": 1
+  },
+  "Q21-k513": {
+   "position": 343,
+   "reason": "A product workflow description for capturing and promoting interactions, minor.",
+   "score": 1
+  },
+  "Q21-k515": {
+   "position": 501,
+   "reason": "Trivial statement that suites can be built by hand, with no useful detail.",
+   "score": 0
+  },
+  "Q21-k516": {
+   "position": 315,
+   "reason": "A vendor feature description of CI gating without data.",
+   "score": 0
+  },
+  "Q21-k517": {
+   "position": 125,
+   "reason": "Anthropic's tasks/trials/graders/transcripts structure is a useful framing but mostly vocabulary rather than a production-case practice.",
+   "score": 1
+  },
+  "Q21-k518": {
+   "position": 92,
+   "reason": "It is a rhetorical point with no actionable detail.",
+   "score": 1
+  },
+  "Q21-k519": {
+   "position": 127,
+   "reason": "Generic recommendation to instrument replayable traces and watch for drift.",
+   "score": 1
+  },
+  "Q21-k52": {
+   "position": 189,
+   "reason": "Integration plumbing detail with no bearing on practice choice.",
+   "score": 0
+  },
+  "Q21-k520": {
+   "position": 51,
+   "reason": "This is a standard coverage guideline for golden datasets and adds little new.",
+   "score": 1
+  },
+  "Q21-k521": {
+   "position": 270,
+   "reason": "Separate datasets per purpose is generic vendor advice.",
+   "score": 0
+  },
+  "Q21-k522": {
+   "position": 116,
+   "reason": "Notes hill-climb evals graduating into regression evals, a useful but general lifecycle observation.",
+   "score": 1
+  },
+  "Q21-k523": {
+   "position": 393,
+   "reason": "A vendor's silver-to-gold review pipeline is a modest design detail.",
+   "score": 1
+  },
+  "Q21-k525": {
+   "position": 353,
+   "reason": "Turning each production failure into a test is a common recommendation and is corroborating.",
+   "score": 1
+  },
+  "Q21-k526": {
+   "position": 539,
+   "reason": "Vendor product feature with no data.",
+   "score": 0
+  },
+  "Q21-k527": {
+   "position": 164,
+   "reason": "Customer-logo list, i.e. marketing trivia.",
+   "score": 0
+  },
+  "Q21-k528": {
+   "position": 254,
+   "reason": "Running each test 3-5 times to catch nondeterminism is a specific, actionable design detail, though it is generic advice.",
+   "score": 2
+  },
+  "Q21-k529": {
+   "position": 551,
+   "reason": "Feeding human judgments on ambiguous failures back into rubrics or a calibration set is a specific mechanism for turning production cases into evaluation assets, but it comes from a vendor commentary rather than a measured or first-hand account.",
+   "score": 2
+  },
+  "Q21-k530": {
+   "position": 147,
+   "reason": "Generic claim about historical data distinguishing broad vs. local regressions.",
+   "score": 1
+  },
+  "Q21-k531": {
+   "position": 346,
+   "reason": "Vendor feature marketing without data.",
+   "score": 0
+  },
+  "Q21-k532": {
+   "position": 332,
+   "reason": "A taxonomy mention deferred to later work, with no substance.",
+   "score": 0
+  },
+  "Q21-k534": {
+   "position": 316,
+   "reason": "A vendor's generic statement that production traces feed the golden dataset.",
+   "score": 0
+  },
+  "Q21-k535": {
+   "position": 374,
+   "reason": "This is vendor product marketing about pre-launch coverage, not production cases.",
+   "score": 0
+  },
+  "Q21-k536": {
+   "position": 308,
+   "reason": "A generic chaos-testing suggestion unrelated to production cases.",
+   "score": 0
+  },
+  "Q21-k537": {
+   "position": 296,
+   "reason": "A tiered suite of critical-path, synthetic-breadth, and adversarial production-failure sets is a specific structural design, though advisory.",
+   "score": 2
+  },
+  "Q21-k538": {
+   "position": 204,
+   "reason": "Generic summary of a common pattern from a consultancy, with no measurement behind it.",
+   "score": 1
+  },
+  "Q21-k539": {
+   "position": 106,
+   "reason": "Generic claim that new failures improve release decisions, with no specific practice or data.",
+   "score": 0
+  },
+  "Q21-k54": {
+   "position": 302,
+   "reason": "A generic definition of offline evals and regression testing with no specific practice.",
+   "score": 0
+  },
+  "Q21-k540": {
+   "position": 362,
+   "reason": "This is generic CI cadence advice about simulations rather than about production cases.",
+   "score": 1
+  },
+  "Q21-k541": {
+   "position": 219,
+   "reason": "A specific annotation design that uses criteria rather than only expected outputs.",
+   "score": 2
+  },
+  "Q21-k543": {
+   "position": 412,
+   "reason": "This is a vendor product description with no data.",
+   "score": 0
+  },
+  "Q21-k544": {
+   "position": 131,
+   "reason": "Standard description of shadow deployment without specific results.",
+   "score": 1
+  },
+  "Q21-k545": {
+   "position": 377,
+   "reason": "That user complaints surface new test cases is corroborating.",
+   "score": 1
+  },
+  "Q21-k546": {
+   "position": 2,
+   "reason": "Seeding goldens from correct production runs that humans have reviewed is a useful design detail, but it comes from a research-blog summary rather than a first-hand account.",
+   "score": 1
+  },
+  "Q21-k547": {
+   "position": 209,
+   "reason": "Generic description of the development loop.",
+   "score": 0
+  },
+  "Q21-k548": {
+   "position": 298,
+   "reason": "Generic advice to start with realistic tasks reflecting production traffic.",
+   "score": 0
+  },
+  "Q21-k55": {
+   "position": 4,
+   "reason": "Converting incidents into permanent cases, prioritised by user impact, is a common recommendation without attribution or data.",
+   "score": 1
+  },
+  "Q21-k550": {
+   "position": 537,
+   "reason": "A useful provenance-linking detail across tools, mostly corroborating.",
+   "score": 1
+  },
+  "Q21-k551": {
+   "position": 28,
+   "reason": "Threshold-based deployment blocking is a generic recommendation.",
+   "score": 1
+  },
+  "Q21-k552": {
+   "position": 91,
+   "reason": "It gives a specific workflow: read traces before summarizing them with a model, plus an explicit schema for seed cases.",
+   "score": 2
+  },
+  "Q21-k553": {
+   "position": 252,
+   "reason": "Research dataset built from real coding-agent sessions is relevant independent work but the finding gives no specific method or result.",
+   "score": 1
+  },
+  "Q21-k554": {
+   "position": 384,
+   "reason": "Saying each test needs an expected outcome or rubric is generic.",
+   "score": 0
+  },
+  "Q21-k556": {
+   "position": 518,
+   "reason": "Minor procedural advice to read traces before summarizing them.",
+   "score": 1
+  },
+  "Q21-k558": {
+   "position": 54,
+   "reason": "It restates the core premise generically without any specifics.",
+   "score": 0
+  },
+  "Q21-k559": {
+   "position": 70,
+   "reason": "It is a vendor marketing claim with no specifics.",
+   "score": 0
+  },
+  "Q21-k560": {
+   "position": 521,
+   "reason": "Trivia that a public benchmark uses real logs; not about team practice.",
+   "score": 0
+  },
+  "Q21-k561": {
+   "position": 333,
+   "reason": "Generic advice to version-control the test suite.",
+   "score": 0
+  },
+  "Q21-k563": {
+   "position": 85,
+   "reason": "It is a generic statement of the core practice.",
+   "score": 0
+  },
+  "Q21-k564": {
+   "position": 454,
+   "reason": "Emphasizing traceability is generic vendor framing without specifics.",
+   "score": 0
+  },
+  "Q21-k565": {
+   "position": 314,
+   "reason": "A useful checklist of trace fields to capture before promotion, but it is generic advice.",
+   "score": 1
+  },
+  "Q21-k566": {
+   "position": 119,
+   "reason": "Bare claim about a benchmark without detail on method or relevance to production-derived evals.",
+   "score": 0
+  },
+  "Q21-k567": {
+   "position": 553,
+   "reason": "Running evals on every meaningful change and on a schedule against live or shadow traffic is a widely stated generic practice that adds little new.",
+   "score": 1
+  },
+  "Q21-k569": {
+   "position": 399,
+   "reason": "This is vendor marketing about multi-LLM comparison and is irrelevant to the question.",
+   "score": 0
+  },
+  "Q21-k57": {
+   "position": 251,
+   "reason": "Describes the generic trace-to-dataset feedback loop concept from a vendor, which corroborates but adds little new.",
+   "score": 1
+  },
+  "Q21-k570": {
+   "position": 272,
+   "reason": "Vendor feature statement about converting traces to datasets with no detail.",
+   "score": 0
+  },
+  "Q21-k571": {
+   "position": 174,
+   "reason": "Generic trend statement.",
+   "score": 0
+  },
+  "Q21-k572": {
+   "position": 238,
+   "reason": "Generic mention of a frozen golden set.",
+   "score": 0
+  },
+  "Q21-k574": {
+   "position": 378,
+   "reason": "The four artifacts per diagnosed failure (trace, label, dataset row, scorer) are a concrete output definition.",
+   "score": 2
+  },
+  "Q21-k575": {
+   "position": 141,
+   "reason": "Reusing offline evaluators on production traces is a vendor claim that corroborates other findings.",
+   "score": 1
+  },
+  "Q21-k576": {
+   "position": 72,
+   "reason": "It is generic advice that is only loosely tied to production cases.",
+   "score": 0
+  },
+  "Q21-k577": {
+   "position": 214,
+   "reason": "Useful portability detail about pinning convention versions, but it is minor.",
+   "score": 1
+  },
+  "Q21-k578": {
+   "position": 217,
+   "reason": "Generic claim about ecological validity.",
+   "score": 0
+  },
+  "Q21-k579": {
+   "position": 404,
+   "reason": "Combining LLM judges with deterministic checks and human review is fairly standard advice.",
+   "score": 1
+  },
+  "Q21-k58": {
+   "position": 211,
+   "reason": "Vendor-described generic workflow that adds little beyond the standard loop.",
+   "score": 1
+  },
+  "Q21-k580": {
+   "position": 275,
+   "reason": "Generic recommendation of 50-200 labeled real tasks from a minor source.",
+   "score": 1
+  },
+  "Q21-k582": {
+   "position": 488,
+   "reason": "A concrete example of why trajectory evals are needed (skipping verify_identity before a refund) is a useful design point.",
+   "score": 2
+  },
+  "Q21-k583": {
+   "position": 112,
+   "reason": "Generic vendor-selection advice from a listicle source with little practitioner value.",
+   "score": 0
+  },
+  "Q21-k584": {
+   "position": 118,
+   "reason": "Aggregate usage studies are tangential to building agent eval suites from production cases.",
+   "score": 0
+  },
+  "Q21-k585": {
+   "position": 321,
+   "reason": "Generic advice on release gates and observability.",
+   "score": 1
+  },
+  "Q21-k586": {
+   "position": 27,
+   "reason": "Pinning a dataset version in CI is a useful but minor tool feature.",
+   "score": 1
+  },
+  "Q21-k587": {
+   "position": 120,
+   "reason": "Generic recommendation to sample traffic and monitor high-impact workflows more.",
+   "score": 0
+  },
+  "Q21-k588": {
+   "position": 439,
+   "reason": "This is a vendor feature list with no data.",
+   "score": 0
+  },
+  "Q21-k589": {
+   "position": 457,
+   "reason": "Using production traffic to reduce evaluation awareness is a distinctive rationale from a major lab and is worth noting.",
+   "score": 2
+  },
+  "Q21-k59": {
+   "position": 472,
+   "reason": "One-click addition of flagged traces to a dataset is a minor product feature.",
+   "score": 1
+  },
+  "Q21-k590": {
+   "position": 41,
+   "reason": "The coverage-category advice is generic.",
+   "score": 0
+  },
+  "Q21-k591": {
+   "position": 45,
+   "reason": "Stratified sampling of 50–100 interactions by outcome type is a concrete sizing heuristic, but it comes from vendor guidance without measured evidence.",
+   "score": 1
+  },
+  "Q21-k592": {
+   "position": 177,
+   "reason": "Concrete audit procedure (pull traces, stratified sample, label, rerun existing evaluators) for validating evaluators on real data.",
+   "score": 2
+  },
+  "Q21-k593": {
+   "position": 453,
+   "reason": "Listing failed production conversations as a dataset source is a generic recommendation.",
+   "score": 1
+  },
+  "Q21-k595": {
+   "position": 248,
+   "reason": "Generic restatement of the regression-feedback loop.",
+   "score": 0
+  },
+  "Q21-k597": {
+   "position": 364,
+   "reason": "It gives a reasoned rationale (large effect sizes in early agents) for seeding small datasets from production failures, but without data.",
+   "score": 1
+  },
+  "Q21-k598": {
+   "position": 133,
+   "reason": "Specific detail that trace replay pins inputs, tool outputs, and model responses in recorded order is a useful design element for deterministic regression tests.",
+   "score": 2
+  },
+  "Q21-k599": {
+   "position": 30,
+   "reason": "The feedback loop it describes is generic.",
+   "score": 0
+  },
+  "Q21-k6": {
+   "position": 395,
+   "reason": "Mirroring judge criteria on real business feedback forms is a specific first-hand design detail.",
+   "score": 2
+  },
+  "Q21-k60": {
+   "position": 477,
+   "reason": "A small, versioned golden set that grows with incidents is a generic recommendation.",
+   "score": 1
+  },
+  "Q21-k600": {
+   "position": 325,
+   "reason": "Using complaints traced back to their conversations as a dataset source is a common practice, given here without specifics.",
+   "score": 1
+  },
+  "Q21-k602": {
+   "position": 368,
+   "reason": "This is a vendor's one-click feature claim with no data.",
+   "score": 0
+  },
+  "Q21-k604": {
+   "position": 59,
+   "reason": "It specifies the size of CI datasets (100+ examples) and that they run on every commit, a useful design parameter.",
+   "score": 2
+  },
+  "Q21-k605": {
+   "position": 525,
+   "reason": "A common CI gating practice, stated without specifics.",
+   "score": 1
+  },
+  "Q21-k606": {
+   "position": 218,
+   "reason": "A vendor claim that would matter for dataset strategy, but no methodology or measurement details are given.",
+   "score": 1
+  },
+  "Q21-k607": {
+   "position": 114,
+   "reason": "Specific labeling design of outcome-based expectations (end state, facts, tools, policy) rather than exact wording is a useful detail.",
+   "score": 2
+  },
+  "Q21-k608": {
+   "position": 442,
+   "reason": "Vendor self-promotion about surfacing low-scoring traces with no data.",
+   "score": 0
+  },
+  "Q21-k61": {
+   "position": 526,
+   "reason": "A moderately specific definition of goldens that includes tool invariants and arguments.",
+   "score": 2
+  },
+  "Q21-k610": {
+   "position": 550,
+   "reason": "Sampling live traces asynchronously and using reference-free evaluators is a sound but generic design pattern, and it does not describe how production cases become eval suites.",
+   "score": 1
+  },
+  "Q21-k611": {
+   "position": 335,
+   "reason": "Hermetic replay with recorded responses for deterministic, zero-cost CI is a specific design detail with clear tradeoffs.",
+   "score": 2
+  },
+  "Q21-k613": {
+   "position": 352,
+   "reason": "It explains well why curated datasets miss production failures, but it is a general observation without data.",
+   "score": 1
+  },
+  "Q21-k614": {
+   "position": 437,
+   "reason": "Boundary cases just inside and outside each policy rule, plus happy-path checks, is a specific test-design detail.",
+   "score": 2
+  },
+  "Q21-k615": {
+   "position": 326,
+   "reason": "Cost-tiered eval scheduling is useful but common vendor guidance.",
+   "score": 1
+  },
+  "Q21-k617": {
+   "position": 225,
+   "reason": "Vendor product feature description.",
+   "score": 1
+  },
+  "Q21-k618": {
+   "position": 260,
+   "reason": "Reusing identical scorers in CI and production is a specific design detail, though it comes from vendor product description.",
+   "score": 1
+  },
+  "Q21-k619": {
+   "position": 137,
+   "reason": "Summarizes a sensible loop including judge calibration against humans, but it is general.",
+   "score": 1
+  },
+  "Q21-k62": {
+   "position": 60,
+   "reason": "It lists concrete implicit signals for mining cases, such as rephrasing, human handoff and abandonment.",
+   "score": 2
+  },
+  "Q21-k620": {
+   "position": 169,
+   "reason": "Specific fail-to-pass contract (bundled fixtures, trusted only if the case fails on old code and passes on the fix) that could shape the trace-promotion architecture.",
+   "score": 3
+  },
+  "Q21-k621": {
+   "position": 93,
+   "reason": "It is a concrete, cheap diagnostic: compare 50 recent production transcripts against the eval examples.",
+   "score": 1
+  },
+  "Q21-k622": {
+   "position": 405,
+   "reason": "The split between capability and regression sets, with fixed failures promoted to regression, is a concrete design pattern, but it is widely repeated.",
+   "score": 2
+  },
+  "Q21-k624": {
+   "position": 195,
+   "reason": "Useful design rule that only clearly defined failures are auto-collected while ambiguous or high-risk ones get human review before joining the permanent set.",
+   "score": 2
+  },
+  "Q21-k626": {
+   "position": 432,
+   "reason": "Hand-building dimension tuples and then scaling with LLM variations is a specific construction technique, though it is synthetic rather than production-derived.",
+   "score": 1
+  },
+  "Q21-k627": {
+   "position": 146,
+   "reason": "Product feature listing amounting to vendor self-promotion without data.",
+   "score": 0
+  },
+  "Q21-k63": {
+   "position": 516,
+   "reason": "A blog recommendation for failure artifacts; somewhat specific but generic.",
+   "score": 1
+  },
+  "Q21-k64": {
+   "position": 463,
+   "reason": "A concrete 40/40/20 sampling mix for a first pull of 300–400 traces is actionable guidance that could shape dataset construction.",
+   "score": 2
+  },
+  "Q21-k65": {
+   "position": 541,
+   "reason": "A specific prescribed set of outputs from trace review, moderately useful.",
+   "score": 2
+  },
+  "Q21-k66": {
+   "position": 227,
+   "reason": "Generic vendor advice on seeding the dataset.",
+   "score": 1
+  },
+  "Q21-k67": {
+   "position": 388,
+   "reason": "Ranking traces by concrete trouble signals instead of random sampling is a specific selection design.",
+   "score": 2
+  },
+  "Q21-k68": {
+   "position": 250,
+   "reason": "Vendor advice to pick representative failures rather than export all is a modest but specific curation detail without supporting data.",
+   "score": 1
+  },
+  "Q21-k69": {
+   "position": 48,
+   "reason": "This describes vendor automation features without data.",
+   "score": 1
+  },
+  "Q21-k7": {
+   "position": 422,
+   "reason": "Feeding reviewer-tagged sessions back into the golden set is generic consultancy advice.",
+   "score": 1
+  },
+  "Q21-k70": {
+   "position": 535,
+   "reason": "An important specific design detail: replaying against live systems corrupts labels, so state snapshots or sandboxes are required.",
+   "score": 2
+  },
+  "Q21-k71": {
+   "position": 400,
+   "reason": "Generic advice to run the gate on every change, with no data or specific workflow behind it.",
+   "score": 1
+  },
+  "Q21-k72": {
+   "position": 170,
+   "reason": "Useful design distinction that online evals should prefer invariants, distributions and async checks outside the request path.",
+   "score": 2
+  },
+  "Q21-k73": {
+   "position": 515,
+   "reason": "A useful, concrete taxonomy of signals and anomalies for mining production cases, though it is not measured.",
+   "score": 2
+  },
+  "Q21-k74": {
+   "position": 105,
+   "reason": "Common outcome/trajectory/component taxonomy that is widely stated and generic.",
+   "score": 1
+  },
+  "Q21-k75": {
+   "position": 230,
+   "reason": "A useful checklist of trace fields to capture, though the tool mentions are generic.",
+   "score": 2
+  },
+  "Q21-k76": {
+   "position": 292,
+   "reason": "Pairing offline dataset additions with online evaluators for recurrence is a modest design detail from a vendor.",
+   "score": 1
+  },
+  "Q21-k77": {
+   "position": 408,
+   "reason": "Generic vendor advice to source cases from real failures restates the premise of the question.",
+   "score": 1
+  },
+  "Q21-k78": {
+   "position": 540,
+   "reason": "A generic loop description from a vendor.",
+   "score": 1
+  },
+  "Q21-k79": {
+   "position": 187,
+   "reason": "Generic seeding mix recommendation.",
+   "score": 1
+  },
+  "Q21-k8": {
+   "position": 68,
+   "reason": "It is a reasonable recommendation to mine bug trackers and support queues prioritized by impact, but generic.",
+   "score": 1
+  },
+  "Q21-k80": {
+   "position": 121,
+   "reason": "Concrete starting size of 20-50 manually reviewed traces gives a specific, actionable bootstrapping guideline.",
+   "score": 2
+  },
+  "Q21-k81": {
+   "position": 222,
+   "reason": "Grading outcomes rather than paths is a useful design detail but fairly well known.",
+   "score": 1
+  },
+  "Q21-k82": {
+   "position": 361,
+   "reason": "Stratifying, capping traces per user, and deduplicating are specific cleaning steps that keep pass rates from being skewed.",
+   "score": 2
+  },
+  "Q21-k83": {
+   "position": 73,
+   "reason": "It gives a specific grading design: deterministic checks for tool and process invariants, with calibrated LLM judges only for interpretation.",
+   "score": 2
+  },
+  "Q21-k84": {
+   "position": 514,
+   "reason": "Generic advice to base labels on evidence.",
+   "score": 1
+  },
+  "Q21-k85": {
+   "position": 491,
+   "reason": "Requiring a reference solution to prove each task is solvable and to validate graders is a specific, valuable design detail.",
+   "score": 2
+  },
+  "Q21-k86": {
+   "position": 82,
+   "reason": "It specifies the fields a regression row needs to be rerunnable.",
+   "score": 2
+  },
+  "Q21-k87": {
+   "position": 255,
+   "reason": "Gating releases on regression tests before prompt or model swaps is a common, generic practice restated.",
+   "score": 1
+  },
+  "Q21-k88": {
+   "position": 385,
+   "reason": "Model-drafted criteria with human accept, edit or reject at about 1–2 minutes per trace is a specific workflow with a cost estimate.",
+   "score": 2
+  },
+  "Q21-k89": {
+   "position": 11,
+   "reason": "The sanitization pipeline (strip PII, add placeholders, capture state for mocking, rewrite as synthetic) is a concrete design step that matters for production traces.",
+   "score": 2
+  },
+  "Q21-k9": {
+   "position": 387,
+   "reason": "Motorway's first-hand growth from 50 to 150 real-behavior cases in three months is a useful scale benchmark.",
+   "score": 2
+  },
+  "Q21-k90": {
+   "position": 460,
+   "reason": "Advising deterministic metrics first, with scorers versioned alongside the spec they check, is a useful but fairly common recommendation.",
+   "score": 1
+  },
+  "Q21-k91": {
+   "position": 58,
+   "reason": "It details a concrete de-identification workflow: Presidio plus regexes, consistent placeholders, and manual review of 50 traces for leaks in tool arguments.",
+   "score": 2
+  },
+  "Q21-k92": {
+   "position": 122,
+   "reason": "Specific practice of keeping the rubric editable during the first labeling pass because pre-named failure modes are guesses.",
+   "score": 2
+  },
+  "Q21-k93": {
+   "position": 402,
+   "reason": "It gives a specific design detail: capability evals graduate into a near-100% regression suite, though the source is vendor guidance rather than measured practice.",
+   "score": 2
+  },
+  "Q21-k94": {
+   "position": 475,
+   "reason": "Using expert corrections from annotation queues as ground truth is a useful but minor workflow detail.",
+   "score": 1
+  },
+  "Q21-k95": {
+   "position": 280,
+   "reason": "Using implicit outcome signals like rephrasing, handoffs, refunds, and reopened tickets as free labels for trace triage is a specific, actionable design detail.",
+   "score": 2
+  },
+  "Q21-k96": {
+   "position": 196,
+   "reason": "Specific practice of tagging each incident with one primary failure mode for clustering, prioritizing and balancing.",
+   "score": 2
+  },
+  "Q21-k97": {
+   "position": 469,
+   "reason": "A decision rule for matching checker type to criterion, including human review for consequential actions, is a specific and useful design heuristic.",
+   "score": 2
+  },
+  "Q21-k98": {
+   "position": 358,
+   "reason": "It names the specific places PII leaks after de-identification and gives a concrete 50-trace manual read check.",
+   "score": 2
+  },
+  "Q21-k99": {
+   "position": 544,
+   "reason": "A specific technique for judging reference-free task completion online, a useful design detail.",
+   "score": 2
+  }
+ }
+}

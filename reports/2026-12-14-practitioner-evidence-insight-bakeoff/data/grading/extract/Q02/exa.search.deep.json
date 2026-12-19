@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "26d738cef40f78a3",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Give the writer and model a target question, reader, angle, mandatory claims, source requirements, internal pages to consider, exclusions, and a definition of success.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Videntic describes a constrained brief for AI-assisted articles as specifying a target question, reader, angle, mandatory claims, source requirements, internal pages to consider, exclusions, and a definition of success.",
+   "url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Acceptance criteria should include scope, factual boundaries, required citations, tone, reading level, prohibited claims, and formatting requirements.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Editorial teams' acceptance criteria for AI-assisted drafts should cover scope, factual boundaries, required citations, tone, reading level, prohibited claims, and formatting requirements.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each field includes the instruction, evidence expected before drafting, and an observable acceptance test.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's brief template requires each of its 14 fields to carry an observable acceptance test, alongside the instruction and the evidence expected before drafting.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Can the intended reader act on the explanation?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template sets an acceptance test for the reader and task item: whether the intended reader can act on the explanation.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI assistance is permitted within the commissioned information boundary and must be disclosed where substantive.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Digital Sanctum's SOP-154 permits AI assistance within the commissioned information boundary and requires disclosure of AI use where it is substantive.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An editor runs eight checks before an AI-assisted story is published. If any check cannot be completed, the story does not run.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "3News requires an editor to run eight checks before an AI-assisted story is published, and if any check cannot be completed the story does not run.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "el editor o periodista responsable deberá confirmar los datos clave: nombres, fechas, lugares, cifras, cargos, citas, contexto legal y atribuciones.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "La Campesina Radio requires that any AI-assisted content be verified by a person before publication, with the responsible editor or journalist confirming key data (names, dates, places, figures, titles, quotes, legal context, attributions).",
+   "url": "https://campesina.com/politica-de-uso-de-inteligencia-artificial-la-campesina-radio/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "[ ] Every customer quote traces to a named person who said it",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Proofmap's editorial review standard includes a pre-publication ship gate checklist that requires every customer quote to trace to a named person who said it.",
+   "url": "https://proofmap.com/insights/toolkit/ai-use-policy-editorial-review-standard",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No content is published without editor review and explicit sign-off by a named editor. This applies to every piece on every Site, at every level from 0 to 4.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Biotech Times requires that no content be published without review and explicit sign-off by a named editor, at every AI level from 0 to 4.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every AI-assisted version derived from it - for example an audio script, FAQ piece or summary - must be editorially reviewed and factually verified by a journalist before publication.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "dpa requires that every AI-assisted version derived from an original journalist-created contribution (e.g. audio script, FAQ piece, summary) be editorially reviewed and factually verified by a journalist before publication.",
+   "url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Brief template: converts the opportunity into instructions that define scope, claims, exclusions, sources, and acceptance criteria.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Videntic's brief template converts an opportunity into instructions defining scope, claims, exclusions, sources, and acceptance criteria.",
+   "url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an editorial AI prompt for a product explainer might require neutral language, no pricing claims unless verified, and a section on limitations or trade-offs.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "An example acceptance criteria set for an AI-drafted product explainer requires neutral language, no pricing claims unless verified, and a section on limitations or trade-offs.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verify observable completion, not intent.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's template has reviewers verify observable completion of REQUIRED items rather than the writer's intent.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Does the asset add something beyond a generic overview?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template requires the distinct contribution to be tested by whether the asset adds something beyond a generic overview.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI reviews are advisory and cannot satisfy required human acceptance or an owner decision; identify them honestly without implying human or accredited review.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Under SOP-154, AI reviews are advisory only and cannot satisfy required human acceptance or an owner decision; they must be identified honestly without implying human or accredited review.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Read the source in full. The statement, filing, data or recording itself, not an AI summary of it.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "3News's editor checks require reading the source itself in full (statement, filing, data or recording), not an AI summary of it.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ningún contenido generado o editado con IA podrá publicarse sin revisión humana.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "La Campesina Radio's policy states that no AI-generated or AI-edited content may be published without human review.",
+   "url": "https://campesina.com/politica-de-uso-de-inteligencia-artificial-la-campesina-radio/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "[ ] Each external citation opened and confirmed to say what we claim",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Proofmap's checklist requires each external citation to be opened and confirmed to say what the content claims.",
+   "url": "https://proofmap.com/insights/toolkit/ai-use-policy-editorial-review-standard",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI produced the first draft from source material an editor chose. A named editor fact-checked it, edited it as needed and signed off.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For Level 2 AI-drafted news (the Biotech Times standard), the AI draft must come from source material an editor chose, and a named editor must fact-check it, edit as needed and sign off.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "dpa reporting must not be generated solely by AI and must always be subject to final human review.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "dpa requires that its reporting never be generated solely by AI and always be subject to final human review.",
+   "url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "give each action an owner, an evidence standard, and a measurement plan before production starts.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Videntic says each editorial action should have an owner, an evidence standard, and a measurement plan defined before production starts.",
+   "url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before anyone asks the model to generate content, define what “good” looks like.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Acceptance criteria should be defined before anyone asks the model to generate content.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reject any assumption presented as established fact.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's template says a reviewer should reject any audience, intent, query, product, or structural assumption that is presented as established fact.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Can consequential factual statements be checked?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template sets the evidence acceptance test as whether consequential factual statements can be checked, using approved sources, owners, dates and claim boundaries.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The editor checks genre/angle, fairness, clarity, citations, rights/privacy, conflicts and AI-use disclosure, brand and accessibility.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SOP-154 has the editor check AI-use disclosure, along with genre/angle, fairness, clarity, citations, rights/privacy, conflicts, brand and accessibility.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check the hard facts. Every name, title, age, number, date and place, against the source.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "3News requires editors to verify every name, title, age, number, date and place against the source.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "La IA no será considerada fuente primaria.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "La Campesina Radio does not treat AI as a primary source; AI answers cannot replace consulting official documents, interviews, public data or verified human sources.",
+   "url": "https://campesina.com/politica-de-uso-de-inteligencia-artificial-la-campesina-radio/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "[ ] Statistics traced to primary source, not to an article citing it",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Proofmap's checklist requires statistics to be traced to the primary source rather than to an article citing it.",
+   "url": "https://proofmap.com/insights/toolkit/ai-use-policy-editorial-review-standard",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI produced the draft. A named editor fact-checked it and signed off with little or no editing.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For Level 3 articles, a named editor must fact-check the AI draft and sign off, with little or no editing.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every AI-assisted contribution begins with a dpa journalist who creates, checks and verifies an original contribution.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "dpa requires that every AI-assisted contribution begin with a dpa journalist who creates, checks and verifies an original contribution.",
+   "url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI can summarize a source, but a person should verify the original passage and keep the URL with the claim it supports.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Videntic's workflow requires that a person verify the original passage of a source and keep the URL with the claim it supports.",
+   "url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every AI-assisted draft might need to satisfy: no unsupported factual claims, no fabricated quotes, no missing attribution, no brand-voice violations,",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A standard checklist applied across all prompt templates can include no unsupported factual claims, no fabricated quotes, no missing attribution, and no brand-voice violations, with use-case-specific criteria added on top.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check provenance, recency, context, and implied meaning.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's template says a reviewer should check provenance, recency, context, and implied meaning for verified evidence.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Does the draft avoid promises outside current scope?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template sets the offer limits acceptance test as whether the draft avoids promises outside current scope.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Neither accepting reviewer may have authored or materially co-authored the candidate. Record role combinations and conflicts.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SOP-154 requires that neither accepting reviewer may have authored or materially co-authored the candidate article, and that role combinations and conflicts be recorded.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check every quote word for word. Against the recording or the document it came from.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "3News requires every quote in an AI-assisted story to be checked word for word against the recording or document it came from.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verificación factual: confirmar nombres, fechas, cifras, lugares, cargos y datos clave.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "La Campesina Radio's pre-publication checklist for AI-assisted content includes factual verification of names, dates, figures, places, titles and key data.",
+   "url": "https://campesina.com/politica-de-uso-de-inteligencia-artificial-la-campesina-radio/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "[ ] No source that cannot be linked",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Proofmap's checklist prohibits sources that cannot be linked.",
+   "url": "https://proofmap.com/insights/toolkit/ai-use-policy-editorial-review-standard",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We do not invent facts, statistics, named people or quotes.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "At Levels 1 to 4, the policy prohibits inventing facts, statistics, named people or quotes.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At present, AI tools are not suitable for the final verification of facts.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "dpa states that AI tools are not currently suitable for final fact verification and that human judgment remains decisive.",
+   "url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Research ledger: pairs every factual claim with its original source, publication date, reviewer, and verification status.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Videntic's research ledger pairs every factual claim with its original source, publication date, reviewer, and verification status.",
+   "url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use a standard checklist across all prompt templates, then add use-case-specific criteria.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide recommends using one standard checklist across all prompt templates and then adding use-case-specific criteria.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check prompts, drafts, visuals, metadata, schema, and final output.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's template says prohibited or held material must be checked for across prompts, drafts, visuals, metadata, schema, and final output.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are words and visuals suitable for this use?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template tests expression and assets by asking whether words and visuals are suitable for the intended use, including licensed or authorised media.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gate: an accepted brief identifies the audience, question, genre, destination and evidence needed.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SOP-154's brief gate requires an accepted brief to identify the audience, question, genre, destination and evidence needed.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check the story says no more than the source. No added motives, background claims or adjectives that the source does not support.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "3News requires that an AI-assisted story say no more than its source, with no unsupported added motives, background claims or adjectives.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Revisión de fuentes: comprobar que la información proviene de fuentes confiables y no únicamente de la IA.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The checklist requires source review: confirming information comes from reliable sources and not solely from AI.",
+   "url": "https://campesina.com/politica-de-uso-de-inteligencia-artificial-la-campesina-radio/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "[ ] Every derived figure (a multiple, a difference, a percentage-point gap)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Proofmap's checklist requires every derived figure (multiple, difference, percentage-point gap) to be checked, and treats restatement surfaces such as headline, meta description, summary and social copy as places where governed claims go wrong.",
+   "url": "https://proofmap.com/insights/toolkit/ai-use-policy-editorial-review-standard",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI does not run open-ended searches, scrape unverified material or choose sources of its own initiative.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "AI must only be pointed at specific trusted sources chosen by an editor; it may not run open-ended searches, scrape unverified material or pick its own sources.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "neither photos nor videos may be generated or manipulated using AI and distributed via dpa services.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "dpa prohibits generating or manipulating photos and videos with AI for distribution via its services; supplier content is reviewed by journalistic criteria.",
+   "url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Confirm the final title, URL, metadata, links, media rights, approvals, publication date, and owner.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Videntic's publication handoff criteria include confirming the final title, URL, metadata, links, media rights, approvals, publication date, and owner.",
+   "url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evaluate usefulness and coherence, not template conformity.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For optional or writer-choice items, OpenMax's template has reviewers evaluate usefulness and coherence rather than conformity to the template.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Who accepts the version and maintains it?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template sets the review and upkeep acceptance test as identifying who accepts the version and maintains it.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For each material claim, record proposed wording, evidence, confidence, factual/interpretive/commercial classification, uncertainty, reviewer and disposition.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SOP-154 requires each material claim to be logged with proposed wording, evidence, confidence, classification, uncertainty, reviewer and disposition, and contested claims to be independently corroborated where possible.",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anyone accused is described by the stage their case has reached. Where we asked for a response, the story says so.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "3News requires a fairness check: accused people are described by the stage their case has reached, and requests for response are stated in the story.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Protección de datos: asegurar que no se incluyó información sensible o identificable sin",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The checklist includes data protection: ensuring no sensitive or identifiable information was included.",
+   "url": "https://campesina.com/politica-de-uso-de-inteligencia-artificial-la-campesina-radio/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "edit after sign-off sends the asset back through review.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Under Proofmap's standard, any edit after sign-off sends the asset back through review, and the review ends in a recorded decision of approved, returned for changes or rejected.",
+   "url": "https://proofmap.com/insights/toolkit/ai-use-policy-editorial-review-standard",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI is used only to edit it, so these pieces are Level 1, never AI-drafted, and the contributor is named in the piece.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Contributed opinion pieces must carry the contributor's own words and argument, be Level 1 with AI used only for editing, and name the contributor; AI-drafted opinion arguments are not accepted.",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "dpa does not distribute editorial content from its own completely AI-generated production.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "dpa does not distribute editorial content from completely AI-generated production; external AI-generated content that is itself the subject of reporting may be distributed with an appropriate disclaimer and legal compliance.",
+   "url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review generated copy for generic phrasing, unsupported certainty, repeated structures",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Videntic recommends reviewing generated copy for generic phrasing, unsupported certainty, and repeated structures, with originality coming from a distinct editorial point of view.",
+   "url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02"
+}

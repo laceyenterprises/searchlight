@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:23:19.519219Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 8144,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-09",
+   "sha256": null,
+   "sha256_kept": "2f4f81a042186e5be59bac3a7b93a8399cd15b7e67f85b96b18038bdbde04d4f",
+   "title": "What Works on LinkedIn: 74,119 posts measured | NBK Social Research",
+   "url": "https://www.nbksocial.com/research/what-works-on-linkedin/"
+  },
+  {
+   "chars_delivered": 6248,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-16",
+   "sha256": null,
+   "sha256_kept": "8d035d30ed4e1ca9d53fb3acaf43bae3ad9794dc07b2a3d3c0baef5873d66f75",
+   "title": "LinkedIn post format performance: text-only vs image vs carousel - Creator",
+   "url": "https://www.getcreator.io/data/linkedin-post-format-performance"
+  },
+  {
+   "chars_delivered": 6469,
+   "chars_kept": 5945,
+   "clip": true,
+   "published": "2025-11-17",
+   "sha256": null,
+   "sha256_kept": "8d7ccf6a8217f140eecc8958cc5aadeb01faa069fdb7d39f03dd8ddf189b6047",
+   "title": "Best LinkedIn post format: data from 40,000+ posts",
+   "url": "https://fyden.co/best-linkedin-post-format"
+  },
+  {
+   "chars_delivered": 8821,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "8ad310bbee13e38261bd062f8e1e80dfc96d5c94fcf97fd3dc38462253284cde",
+   "title": "State of LinkedIn 2026: 134k Posts From Real Profiles",
+   "url": "https://ligosocial.com/research/state-of-linkedin-2026"
+  },
+  {
+   "chars_delivered": 6859,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-08-18",
+   "sha256": null,
+   "sha256_kept": "098954e6f4845bfc57f2abd64682d0af5d81706a5ac55d7b28a2dc05091463d7",
+   "title": "How Content Composition Drives Social Media Engagement for ...",
+   "url": "https://journals.sagepub.com/doi/10.1177/00222437251373042"
+  },
+  {
+   "chars_delivered": 6829,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-09",
+   "sha256": null,
+   "sha256_kept": "0c1de5a689a584a2b983e034a818d4f35ddab2b79aa6734d01e86aabc235964c",
+   "title": "LinkedIn Engagement by Post Type 2026: Measured Medians - Creator",
+   "url": "https://www.getcreator.io/stats/linkedin-engagement-by-post-type"
+  },
+  {
+   "chars_delivered": 9870,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-22",
+   "sha256": null,
+   "sha256_kept": "2897d6e13ac25fc6bb72f191b607ae4e7bbef23291c8175afb94f9e30c1c00c6",
+   "title": "LinkedIn Engagement Statistics 2026: 62,820 Posts Analyzed | Postiv AI Blog",
+   "url": "https://postiv.ai/blog/linkedin-post-study-2026"
+  },
+  {
+   "chars_delivered": 6251,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-06",
+   "sha256": null,
+   "sha256_kept": "44fd064970ce527095df785936c7e98e4746092fc89f5f94c48e03b16bf3750e",
+   "title": "The State of LinkedIn 2026: 66,221 posts analyzed | Creator",
+   "url": "https://www.getcreator.io/learn/state-of-linkedin-2026"
+  },
+  {
+   "chars_delivered": 6253,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-02",
+   "sha256": null,
+   "sha256_kept": "16d5c8be892cedb8c0c989a6fc00050b2022024bcbe4f5eb2ed2eeac8e66add3",
+   "title": "How to Go Viral on LinkedIn: The Odds, From 12,988 Posts",
+   "url": "https://www.growtempo.com/blog/how-to-go-viral-on-linkedin"
+  },
+  {
+   "chars_delivered": 6253,
+   "chars_kept": 5989,
+   "clip": true,
+   "published": "2026-10-07",
+   "sha256": null,
+   "sha256_kept": "e0f75cafb8886592791ba7705613f30ae8046b95f03a845ba3ac74d68037d36a",
+   "title": "LinkedIn Statistics, Measured on 134,522 Real Posts",
+   "url": "https://ligosocial.com/research/linkedin-statistics"
+  }
+ ],
+ "latency_ms": 1259.6,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q12",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What do datasets of organic posts on professional social networks show about engagement by post format?",
+   "startPublishedDate": "2024-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "d0f1c2a54a724bc0b83bc57e07440579",
+ "response": {
+  "chars": 79515,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:23:18.259559Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

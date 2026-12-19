@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "e7afbc59515c92cd",
+ "resolved_url": "https://loom.clickhouse.com/docs/features/memory/history-and-provenance",
+ "url": "https://loom.clickhouse.com/docs/features/memory/history-and-provenance",
+ "verdicts": {
+  "A Loom write request may only downgrade its `source_class` to `external`, `imported` or `derived`.": 1,
+  "A `process` verification value in Loom means a service account attested the content and it has not changed since.": 1,
+  "A `verification` of `stale` in Loom means someone attested the memory but its content has changed since.": 1,
+  "Loom derives a `source_kind` label (e.g. conversation, extracted, observed, consolidated, document, manual) from a row's `source_trace`.": 1,
+  "Loom evidence links are tagged with a `scope` (`cited`, `lexical`, `window`, `derived`) that shows how confidently a fact is tied to its source turn.": 1,
+  "Loom search hits carry `source_class` and `verified` fields, which an optional trust term (`LOOM_MEMORY_SEARCH_TRUST_WEIGHT`) can use in ranking.": 1,
+  "Loom search hits carry `source_class` and `verified` fields, which an optional trust weighting term reads.": 1,
+  "Loom stamps every memory row with a `source_class` value and an `actor` (human or process), which indicate where knowledge came from; requests may only downgrade the class to `external`, `imported` or `derived`.": 1,
+  "Loom stamps every memory row with an `actor` (`human:<subject>` or `process:<subject>`) and a `source_class`, derived from the token and the operation, to show who wrote it.": 1,
+  "Loom's `memory.get` and `memory.get_by_id` return a `verification` tag with values `human`, `process`, `stale` or `none`, indicating whether and by whom the current content was attested.": 1,
+  "Loom's `memory.provenance` derives a `source_kind` from `source_trace`, with values conversation, extracted, observed, consolidated, app, manual and other.": 0,
+  "Loom's `memory.verify` records a `verification` tag of `human`, `process`, `stale` or `none`, showing who attested a memory's content and whether it has changed since.": 0,
+  "Loom's `use_guidance.next_step` tags retrieved results with actions such as `inspect_only`, `clarify_dispute`, `recheck_source`, `obtain_review`, `validate_lead` and `follow_if_applicable`, based on source class, review and freshness.": 1
+ },
+ "version": "insight-verify-v4"
+}

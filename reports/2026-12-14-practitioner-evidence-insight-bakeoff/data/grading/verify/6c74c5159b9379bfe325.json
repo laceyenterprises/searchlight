@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "a73136dcca0f6e7f",
+ "resolved_url": "https://keirolabs.cloud/blog/chunking-strategies-rag",
+ "url": "https://keirolabs.cloud/blog/chunking-strategies-rag",
+ "verdicts": {
+  "In Keiro Labs' 12-question BM25 test, heading-aligned chunks with the path scored 11/12 using about 1,446 retrieved tokens versus 1,875 for the matching fixed-window score, a 23% reduction.": 1
+ },
+ "version": "insight-verify-v4"
+}

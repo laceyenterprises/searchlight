@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "9eb2880089fe5422",
+ "resolved_url": "https://dam.nttdata.com/api/public/content/4499149895_Italiaonline-Agentforce-case-study",
+ "url": "https://dam.nttdata.com/api/public/content/4499149895_Italiaonline-Agentforce-case-study?v=93d9367a#page=3",
+ "verdicts": {
+  "Italiaonline's average post-sales case resolution time fell from 2.28 days to 1.76 days after the live Salesforce email-triage rollout.": 1,
+  "Within a few months at Italiaonline, about 70% of cases were correctly assigned and 14% were answered and closed automatically.": 1
+ },
+ "version": "insight-verify-v4"
+}

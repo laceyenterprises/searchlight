@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "6da4594d885641f4",
+ "resolved_url": "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/",
+ "url": "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/",
+ "verdicts": {
+  "A version pin fixes the instruction but not the exact wording of each answer.": 1,
+  "Amazon Bedrock answer policies are best effort: even with a policy like \"Never share restricted engineering notes\", an answer can still name the mechanism or record ID if the notes are retrieved.": 1,
+  "Amazon Bedrock answer policies in retrieval instructions are best effort: even with a policy against sharing restricted notes, retrieved notes can still leak a mechanism or record ID into an answer, so restricted content should be excluded with a metadata filter.": 1,
+  "Amazon Bedrock does not route traffic between instruction versions; teams keep a per-tenant release configuration and pin the version on each request, canarying, promoting or rolling back by changing the pin.": 1,
+  "In the AnyCompany Smart Home example, two restricted engineering notes belong to no tenant, so no tenant's metadata filter should return them, which is a check on retrieval isolation.": 1,
+  "In the AnyCompany example, restricted content is kept out of answers by excluding it with a metadata filter rather than relying on the answer policy.": 1,
+  "In the example setup, two restricted engineering notes belong to no tenant, so no tenant's filter should return them, which is the expectation to check against.": 1,
+  "Pinning an instruction version fixes the instruction but not the exact wording of each answer.": 1,
+  "Retrieval instructions are not an authorization or data-isolation boundary; metadata filters or separate knowledge bases control what each tenant can retrieve.": 1,
+  "The Amazon Bedrock Managed Knowledge Base tenant-customization post states that the trace confirms which instruction version served each request, but not whether the new version answers better, so promotions should be gated on the team's own checks.": 1,
+  "The example corpus used to test per-tenant answers is 32 short fictitious AnyCompany Smart Home documents, each with region, audience_team, and sensitivity metadata, and each of six tenants has its instruction pinned to version 1.": 1,
+  "The trace in Amazon Bedrock managed knowledge base retrieval confirms which instruction version served each request, but not whether the new version answers better, so teams must gate promotions on their own checks.": 1
+ },
+ "version": "insight-verify-v4"
+}

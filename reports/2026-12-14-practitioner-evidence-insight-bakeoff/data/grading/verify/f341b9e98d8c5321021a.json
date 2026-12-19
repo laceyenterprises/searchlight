@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "1712dd663be4d0b1",
+ "resolved_url": "https://analytics.leverages.jp/entry/2024/12/24/180000",
+ "url": "https://analytics.leverages.jp/entry/2024/12/24/180000",
+ "verdicts": {
+  "Comparing the 5 months before and after the new system started in July 2024, Leverages' Data Strategy Office blog saw active users up 26.6%.": 1,
+  "In the same before/after comparison, the Data Strategy Office blog's event count rose 47.1%.": 1,
+  "In the same before/after comparison, the Data Strategy Office blog's page views rose 56.0%.": 1,
+  "Leverages Data & AI Blog moved from one article in January–June to 25 in July–December 2024 after introducing a weekly author rotation in July.": 0,
+  "Leverages cautioned that an unusually viral article inflated the earlier baseline.": 1,
+  "Leverages did not set KPIs such as page views for the blog; its main goal is sustaining weekly posting with low burden on members, and it shares reader reactions on Slack rather than tracking targets.": 1,
+  "Leverages made internal reviews optional and set a guideline of roughly three hours' writing per article to make the schedule sustainable.": 1,
+  "Leverages replaced ad hoc requests to busy employees with a weekly author rotation to sustain output.": 1,
+  "Leverages reported that, comparing the five months before and after the change, active users increased 26.6% and pageviews increased 56.0%.": 1,
+  "Leverages' Data Strategy Office reported that its tech blog went from 1 article in Jan–Jun 2024 to 25 articles in Jul–Dec 2024, a 25x increase in posting frequency after it introduced a weekly rotating-author system.": 1,
+  "Leverages' Data Strategy Office reported that, in a five-month before/after comparison following its weekly publishing rotation, active users rose 26.6%, pageviews 56.0% and events 47.1%.": 1,
+  "Leverages' earlier comparison period included a viral article, which complicates the before/after readership comparison.": 1,
+  "Leverages' team cautioned that its \"25 times\" increase in posts reflected a very small starting denominator.": 1,
+  "The author says the readership gains look modest relative to the jump in article count because articles published in the first half of 2024 went viral; they still view the results positively.": 1
+ },
+ "version": "insight-verify-v4"
+}

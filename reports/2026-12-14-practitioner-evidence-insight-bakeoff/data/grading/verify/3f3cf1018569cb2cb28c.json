@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "2379dfbad6afbd6b",
+ "resolved_url": "https://www.servicenow.com/community/knowledge-management-forum/are-your-valid-to-timeframes-decreasing-due-to-ai/m-p/3511101",
+ "url": "https://www.servicenow.com/community/knowledge-management-forum/are-your-valid-to-timeframes-decreasing-due-to-ai/m-p/3511101",
+ "verdicts": {
+  "A ServiceNow Community post recommends that how-to/procedural knowledge articles be refreshed via signal-based triggers such as flagged AI interactions, low feedback scores, Article Quality Index alerts, or post-incident review.": null,
+  "A commenter (owenbarber) says feedback from AI interactions will force authors/owners to update content to fill gaps much sooner than a mandated 365-day check, nearly negating Valid To except for policy-type content.": null,
+  "For policy/compliance articles, the post recommends keeping a structured review cadence of 90–180 days tied to change management.": null,
+  "Now Assist in AI Search surfaces Q&A gap data (articles retrieved but not satisfying the query), which the post recommends routing to knowledge owners as review triggers rather than waiting for the calendar.": null,
+  "The ServiceNow Community post recommends reviewing FAQ/reference articles based on consumption signals: declining views, low helpfulness ratings, or Now Assist hallucination flags.": null,
+  "The post advises moving from time-based review to signal-based review, since a flat 365-day cycle treats all article types the same.": null
+ },
+ "version": "insight-verify-v4"
+}

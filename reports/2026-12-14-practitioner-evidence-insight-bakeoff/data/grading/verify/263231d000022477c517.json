@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "91abaf7292420447",
+ "resolved_url": "https://datasemantics.co/human-in-the-loop-ai/",
+ "url": "https://datasemantics.co/human-in-the-loop-ai/",
+ "verdicts": {
+  "Data Semantics recommends stratified sampling and over-representing low-confidence outputs to counter sample blindness.": 1,
+  "Data Semantics reports three enterprise patterns: pre-action approval for irreversible work, sampled review, and exception-only override, each with a named failure mode (approval fatigue, sample blindness, silent failures).": 1
+ },
+ "version": "insight-verify-v4"
+}

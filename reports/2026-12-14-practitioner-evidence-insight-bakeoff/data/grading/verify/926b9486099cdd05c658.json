@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "f0c4406c3d69af96",
+ "resolved_url": "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/",
+ "url": "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/",
+ "verdicts": {
+  "De-identification uses Microsoft's Presidio plus custom regexes, replacing real values with consistent placeholders (e.g. Person_1) and preserving data shape, followed by manual review of 50 random traces for leaks in tool arguments and free-text fields.": 1,
+  "For a first pull of 300 to 400 production traces, the article suggests a sampling mix of 40% random, 40% signal-driven and 20% anomaly cases, shifting toward whichever bucket finds the most real bugs.": 1,
+  "Pulled traces are cleaned by stratifying by intent or segment, capping per-user contributions, and collapsing near-duplicates so one bug doesn't swing the pass rate.": 1,
+  "Signal-driven cases are drawn from thumbs-down ratings, repeated rephrasing, handoffs to a person, and abandoned sessions, while anomaly cases include many tool calls, tool errors, loops, and cost or latency outliers.": 1,
+  "Teams capture full traces (input, conversation, system prompt version, model settings, tool calls with raw results, output, latency, cost, user signals), and tools like Langfuse, LangSmith and Braintrust can turn a logged trace into a dataset item.": 1,
+  "The article says Anthropic's engineering team advises starting an agent eval set with 20 to 50 tasks drawn from real failures, adding a quarter to a third in ordinary successes.": 0
+ },
+ "version": "insight-verify-v4"
+}

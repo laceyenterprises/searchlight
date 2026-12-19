@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "2d3315b2c370b5dd",
+ "resolved_url": "https://hackmamba.io/technical-content/technical-content-marketing/",
+ "url": "https://hackmamba.io/technical-content/technical-content-marketing",
+ "verdicts": {
+  "DEV.to and Hashnode are developer-native publishing platforms where tutorials are republished with a canonical tag pointing to the original post.": 1,
+  "Hacker News front-page traction reaches a concentrated group of technical decision-makers and early adopters, though it is described as the hardest developer community to reach.": 1,
+  "Hackmamba lists Reddit, Hacker News, DEV.to, Hashnode, LinkedIn, a developer Discord, and newsletters as the distribution channels it uses for every post it publishes.": 1,
+  "Peec AI's analysis of 30 million sources found Reddit ranks first among cited domains across ChatGPT, Google AI Overviews, Gemini, and Perplexity combined.": 1,
+  "The guide recommends measuring GitHub referral traffic to see whether content is linked from repositories and READMEs.": 1,
+  "The guide recommends tracking AI referral sessions from ChatGPT, Perplexity, Claude, Gemini, and Copilot as a distinct traffic source via GA4 channel grouping.": 1
+ },
+ "version": "insight-verify-v4"
+}

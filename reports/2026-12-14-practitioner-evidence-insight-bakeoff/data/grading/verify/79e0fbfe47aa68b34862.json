@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "1e89d9f53b38414f",
+ "resolved_url": "https://dev.to/ziikly/knowledge-base-for-ai-agents-what-it-must-do-2bmd",
+ "url": "https://dev.to/ziikly/knowledge-base-for-ai-agents-what-it-must-do-2bmd",
+ "verdicts": {
+  "The article argues staleness costs rise sharply once agents read documents, because an agent quotes a superseded policy with the same confidence as a current one.": 1,
+  "The article describes a lookup that returns nothing as a timestamped signal of a specific gap that someone needed filled, which prompts writing a missing page.": 1,
+  "The article proposes a validation test that includes questions whose answers are not documented, to check whether the knowledge base declines cleanly.": 1,
+  "The article recommends showing each document's last-updated date and owner alongside the agent's answer as a built-in, cheap mitigation for stale content.": 1,
+  "The article recommends treating unanswered questions (lookups returning nothing) as a backlog, since each signals a specific content gap that needs a page written.": 1,
+  "The article requires live retrieval rather than an exported copy, because an export is stale as soon as it finishes and someone must own the refresh job.": 1
+ },
+ "version": "insight-verify-v4"
+}

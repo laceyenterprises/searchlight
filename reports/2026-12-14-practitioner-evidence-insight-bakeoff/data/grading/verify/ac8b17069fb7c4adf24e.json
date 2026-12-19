@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "b30dce4fde5349cf",
+ "resolved_url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+ "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+ "verdicts": {
+  "Consumers can filter OKF concepts by whether they are unverified, machine-confirmed, or human-reviewed using the verification information.": 1,
+  "Google's Open Knowledge Format (OKF) v0.2 adds a 'sources' field that records where a concept's information came from (provenance).": 1,
+  "OKF deliberately records credibility signals instead of a score, leaving consumers to infer credibility themselves.": 1,
+  "OKF source entries can carry objective credibility signals such as author, usage_count, and last_modified rather than a credibility score.": 1,
+  "OKF uses 'generated' and 'verified' fields to record who created a concept and who independently confirmed it, supporting trust filtering.": 1,
+  "The OKF 'stale_after' field gives the date after which a concept should be re-verified before use (freshness).": 1,
+  "The OKF 'status' field marks a concept's lifecycle stage as draft, stable, or deprecated.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "37b980c0b6eed48b",
+ "resolved_url": "https://arxiv.org/html/2610.10170v1",
+ "url": "https://arxiv.org/html/2610.10170v1",
+ "verdicts": {
+  "In the Wikipedia/QASPER ablation, adding the real heading path to section chunks added about +0.011 / +0.009.": 1,
+  "On Wikipedia Featured Articles, cutting at induced section boundaries with size-matched fixed windows increased coverage-aware nDCG@10 by +0.041, and by +0.019 on QASPER.": 1,
+  "Routing to sections before ranking chunks lost 0.0326 on Wikipedia and 0.0147 on QASPER, because the first stage retained an evidence-bearing section only 60–68% (Wikipedia) and 17–20% (QASPER) of the time.": 1
+ },
+ "version": "insight-verify-v4"
+}

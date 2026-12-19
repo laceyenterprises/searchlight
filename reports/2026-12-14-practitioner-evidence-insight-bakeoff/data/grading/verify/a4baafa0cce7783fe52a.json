@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "c2f4d58036d63a6e",
+ "resolved_url": "https://github.com/luminati-io/Social-media-dataset-samples",
+ "url": "https://github.com/luminati-io/Social-media-dataset-samples",
+ "verdicts": {
+  "The dataset includes a video_length field for video content, allowing analysis of video posts, but no results are presented.": 1,
+  "The dataset samples record post format via type, subtype, photos and videos fields, so engagement could be compared by format, but no such comparison is given.": 1,
+  "The luminati-io Social-media-dataset-samples repository lists post-level engagement fields (likes, num_comments) for social media posts, but the supplied text reports no engagement findings by post format.": 1,
+  "The samples cover Facebook, Instagram, Twitter and TikTok datasets; professional networks like LinkedIn are not mentioned in the supplied text.": 1
+ },
+ "version": "insight-verify-v4"
+}

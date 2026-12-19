@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "f7c430a47cf23259",
+ "resolved_url": "https://arxiv.org/pdf/2601.07711",
+ "url": "https://arxiv.org/pdf/2601.07711",
+ "verdicts": {
+  "In the Agentic RAG system the agent decides whether to use the retrieval node or answer directly, with gpt-4o as the underlying LLM.": 0,
+  "One evaluated dimension is how well systems discriminate between queries that do or do not need external knowledge.": 1,
+  "The paper \"Is Agentic RAG worth it?\" experimentally compares Enhanced RAG and Agentic RAG, rather than comparing retrieval against placing reference material directly in the prompt, so it does not directly answer the question.": 0,
+  "The source text provided states no accuracy figures, and the authors say it was unclear what the performance differences between Enhanced and Agentic RAG are.": 0,
+  "The study evaluates both systems on four dimensions, including how robust they are to changes in the capability of the underlying LLM.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,316 @@
+{
+ "arm_id": "brave.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "estimate",
+  "credits": 0.0,
+  "usd": 0.015
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 3,
+ "ended_at": "2026-12-14T11:11:34.671651Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 8894,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-30",
+   "sha256": null,
+   "sha256_kept": "0d46e0c34d4e45ba6ebe5ea8c3767e0af7f30eca568f2460d323de70aa93a608",
+   "title": "DevRel metrics: how to measure developer relations ROI",
+   "url": "https://hackmamba.io/devrel/devrel-metrics/"
+  },
+  {
+   "chars_delivered": 11254,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-19",
+   "sha256": null,
+   "sha256_kept": "59a02cadee52bbcfa65ddf66356da047450e19bfa72448304278e2b394cca237",
+   "title": "Developer Marketing Analytics: Building a Measurement Stack That Works | daily.dev Ads",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/"
+  },
+  {
+   "chars_delivered": 16962,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-04-25",
+   "sha256": null,
+   "sha256_kept": "3b8493ecea2047e96d3b3837fbde1dd282e5fba8178c189dafd93bcbc734bdc6",
+   "title": "Marketing Attribution for Developer Products: What Actually Works | daily.dev Ads",
+   "url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/"
+  },
+  {
+   "chars_delivered": 6358,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-20",
+   "sha256": null,
+   "sha256_kept": "101c06079944e76a8778d6fec2effe5efd3c1b251d516d9a85401ae2e3c63693",
+   "title": "Developer Onboarding: Getting to the First Successful API Call (2026 Guide)",
+   "url": "https://kompassify.com/blog/developer-onboarding-guide"
+  },
+  {
+   "chars_delivered": 13435,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-07",
+   "sha256": null,
+   "sha256_kept": "340ed31e0ca6923b6ae4939e793a3aa329fcba62ca04972b58c85936ad2e45b9",
+   "title": "Developer Marketing Analytics Stack: Tools and Dashboards for Measuring What Matters | daily.dev Ads",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/"
+  },
+  {
+   "chars_delivered": 14244,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-27",
+   "sha256": null,
+   "sha256_kept": "7ae46fff6de7f966d7cbb86bc5ccf98f5849a9657974ca82ee0399c2a5a2e361",
+   "title": "Marketing Attribution for Developer Products: What...",
+   "url": "https://business.daily.dev/resources/marketing-attribution-developer-products-what-works/"
+  },
+  {
+   "chars_delivered": 7489,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-04",
+   "sha256": null,
+   "sha256_kept": "dc913d6f1951a2780183aba070b40f9e6321e5cbe3c5b7058d5e832b7cfde9dc",
+   "title": "Time to First Call Now Measures an Agent, Not a Developer",
+   "url": "https://lukeocodes.dev/time-to-first-call-agents"
+  },
+  {
+   "chars_delivered": 8810,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-27",
+   "sha256": null,
+   "sha256_kept": "cfcb9798e1d36559f3440e31bafda6e8fc7abb3cb5031d869f55a76b7d674445",
+   "title": "Content Engagement Metrics: Signals That Prove Visitors Read Your Content",
+   "url": "https://clickport.io/blog/content-engagement-metrics"
+  },
+  {
+   "chars_delivered": 6352,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-27",
+   "sha256": null,
+   "sha256_kept": "2c645e59d2dd5f77f01cc443bf5721a6b74447451209dd553fe977ad0500fddb",
+   "title": "What Is Developer Relations? A Complete Guide to DevRel in 2026 | Moesif Blog",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/"
+  },
+  {
+   "chars_delivered": 8031,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-13",
+   "sha256": null,
+   "sha256_kept": "7ae3253d2deabf82804e0997b3fda1dc2c20cd19e34fac5b24aee11da7e2e7ea",
+   "title": "The developer marketing metrics you should track (funnel-wise)",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 975.4,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "07878d4d77e217b3e744306c73c6b0b9b21a35d917c12faf3af05acb84b76b2f",
+ "question_id": "Q10",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "Which conversion metrics (sign-ups, API key creation, first API call) do developer relations teams attribute to technical articles?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "41d74125e64b46079203f1d89a4065f1",
+ "response": {
+  "chars": 245612,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "Which conversion metrics (sign-ups, API key creation, first API call) do developer relations teams attribute to technical articles?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "Which conversion metrics (sign-ups, API key creation, first API call) do developer relations teams attribute to technical articles?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://hackmamba.io/devrel/devrel-metrics/",
+     "https://kompassify.com/blog/developer-onboarding-guide",
+     "https://lukeocodes.dev/time-to-first-call-agents",
+     "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+     "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+     "https://www.uladshauchenka.com/p/product-management-for-apis-designing",
+     "https://www.moesif.com/blog/api-strategy/what-is-a-developer-portal/",
+     "https://business.daily.dev/resources/developer-marketing-roi-measure-report-impact-to-leadership/",
+     "https://www.goosewin.com/insights/measuring-devrel",
+     "https://www.reo.dev/devgtm-ecosystem/how-to-build-devrel-that-impacts-revenue-in-90-days"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "How do developer relations teams track engagement beyond pageviews, such as scroll depth, code copy, or tutorial completion?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "How do developer relations teams track engagement beyond pageviews, such as scroll depth, code copy, or tutorial completion?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+     "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+     "https://clickport.io/blog/content-engagement-metrics",
+     "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+     "https://business.daily.dev/resources/b2b-developer-marketing-strategy-channels-metrics-technical-audiences/",
+     "https://maximize.partners/resources/beyond-signups-measuring-true-engagement-in-plg-developer-strategies",
+     "https://bekahhw.com/developer-content-metrics",
+     "https://www.harness.io/harness-devops-academy/interactions",
+     "https://slicedbrand.com/insights/posts/developer-relations-performance-what-devrel-teams-must-get-right-now",
+     "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What attribution methods, like UTM links or surveys, do developer relations teams use to tie technical articles to developer activation?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What attribution methods, like UTM links or surveys, do developer relations teams use to tie technical articles to developer activation?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+     "https://business.daily.dev/resources/marketing-attribution-developer-products-what-works/",
+     "https://hackmamba.io/devrel/devrel-metrics/",
+     "https://saasdash.ai/blog/measuring-devrel-roi-without-vanity-metrics",
+     "https://www.stateshift.com/blog/how-to-measure-go-to-market-success-for-developer-audiences",
+     "https://business.daily.dev/resources/developer-event-marketing-maximizing-roi-from-conferences-and-meetups/",
+     "https://parallelcontent.ai/blog/developer-marketing-channels",
+     "https://business.daily.dev/resources/developer-lead-generation-awareness-to-pipeline-without-spamming-engineers/",
+     "https://business.daily.dev/resources/developer-marketing-analytics-building-measurement-stack-that-works/",
+     "https://dev.to/alisa_hester_1/which-developer-marketing-metrics-show-real-adoption-104p"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:11:33.696229Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

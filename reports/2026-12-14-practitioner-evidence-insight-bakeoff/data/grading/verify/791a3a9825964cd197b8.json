@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "d19ac31adb1abf30",
+ "resolved_url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+ "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/",
+ "verdicts": {
+  "A Buffer analysis of LinkedIn found that posting 2-5 times per week is probably the sweet spot for most people.": 1,
+  "Buffer found that accounts posting 6-10 and 11+ times per week achieve progressively higher engagement rates per post but significantly lower reach per post.": 1,
+  "Buffer's analysis found engagement rate rose with posting frequency in fixed-effects results (+0.233pp at 2-5 posts, +0.758 at 6-10, +1.405 at 11+).": 1,
+  "Buffer's fixed-effects analysis of about 2 million LinkedIn posts found reach per post fell with weekly frequency (-41.6 at 2-5 posts, -184.0 at 6-10, -650.2 at 11+) relative to 1-post weeks.": 1,
+  "Buffer's linked technical model estimates declining reach per post at higher frequencies (−41.6, −184.0, −650.2), conflicting with the public summary.": 0,
+  "Buffer's published SQL counts only posts that had already received more than five engagements, so a one-post week may contain additional lower-engagement posts.": 0,
+  "Buffer's regression covered 94,485 LinkedIn accounts connected to Buffer over the preceding year (August 2025 analysis).": 0,
+  "Buffer's regression found that, compared with a one-post week for the same account, estimated engagement rate per post rose by 0.23 percentage points at 2–5 posts, 0.76 at 6–10, and 1.40 at 11+.": 1,
+  "Buffer's technical analysis found account-fixed-effects engagement-rate increases of 0.233, 0.758 and 1.405 percentage points at 2–5, 6–10 and 11+ posts/week relative to one-post weeks.": 1,
+  "Buffer's technical extraction filters out posts with five or fewer engagements before counting weekly posts, which may bias frequency bins.": 0,
+  "In Buffer's LinkedIn analysis, accounts posting once per week underperformed their own baseline on engagement metrics, and moving to 2-5 posts per week substantially raised engagement rates with minimal reach-per-post decline.": 1,
+  "The Buffer analysis covered about 2 million LinkedIn posts from the past year from Buffer-connected accounts, using Z-scores and fixed effects regression to compare each account to its own baseline.": 1,
+  "The fixed effects model showed engagement rate rising with posting frequency relative to the baseline bin (coefficients 0.23 for 2-5, 0.76 for 6-10, 1.40 for 11+ posts per week), all highly significant.": 1,
+  "The reach-per-post fixed effects model estimated declines of about 42 (2-5 posts, marginally significant), 184 (6-10 posts) and 650 (11+ posts) relative to the baseline bin.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "cdb6c60e9ff3de27",
+ "resolved_url": "https://www.dawn.com/ai-policy/",
+ "url": "https://www.dawn.com/ai-policy",
+ "verdicts": {
+  "DAWN editors may ask contributors about AI usage, request original unedited drafts, and make the final decision on whether AI-assisted content is acceptable.": 1,
+  "DAWN encourages staff to consider how AI results will be fact-checked and whether prompts contain sensitive or private information, such as the identities of anonymous sources.": 1,
+  "DAWN includes an editor's note or label when substantial AI assistance is used in creating content.": 1,
+  "DAWN requires contributors to disclose any use of AI tools in their content creation process.": 1,
+  "DAWN requires that AI-generated images used as illustrations be clearly labelled as AI-generated.": 1,
+  "DAWN's AI policy prohibits using AI to generate or edit news stories.": 1,
+  "DAWN's AI policy requires that every piece of AI-assisted content go through careful human review before publication.": 1
+ },
+ "version": "insight-verify-v4"
+}

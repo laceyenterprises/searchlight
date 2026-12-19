@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "36fd1df1d1f81f41",
+ "resolved_url": "https://www.nature.com/articles/s41591-026-04609-x",
+ "url": "https://www.nature.com/articles/s41591-026-04609-x",
+ "verdicts": {
+  "A Nature Medicine clinical-agent study routed cases by behavioral-consistency confidence: at threshold 0.90, 49.4% of cases were handled autonomously at 98.9% accuracy and the rest deferred to human review.": 1,
+  "In the clinical study, behavioral consistency discriminated correctness better than internal likelihood as a routing signal.": 1
+ },
+ "version": "insight-verify-v4"
+}

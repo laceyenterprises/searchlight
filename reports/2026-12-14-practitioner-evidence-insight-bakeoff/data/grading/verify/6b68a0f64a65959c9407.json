@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "276d91afaac53468",
+ "resolved_url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+ "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+ "verdicts": {
+  "The Newsbolts checklist for AI article briefs requires that the story angle be clearly stated and the target audience be defined.": 1,
+  "The Newsbolts checklist requires AI article briefs to flag important dates and numbers for verification.": 1,
+  "The Newsbolts checklist requires AI article briefs to identify the biggest information gaps and to state reporting questions specific enough to investigate.": 1,
+  "The Newsbolts checklist requires AI article briefs to include alternative explanations and to identify potentially affected voices.": 1,
+  "The Newsbolts checklist requires AI article briefs to prioritize primary sources.": 1,
+  "The Newsbolts checklist requires AI article briefs to separate known facts from assumptions and to clearly mark unverified claims.": 1,
+  "The Newsbolts checklist requires that major claims in an AI article brief be linked to source material.": 1,
+  "The Newsbolts checklist requires that search and audience questions be included in AI article briefs without driving the editorial angle.": 1,
+  "The checklist requires that a brief state what original reporting is still needed.": 1,
+  "The checklist requires that a journalist can understand the assignment without reading an AI transcript.": 1,
+  "The checklist requires that human editorial responsibility be clear in the brief.": 1,
+  "The checklist requires that important dates and numbers be flagged for verification.": 1,
+  "The checklist requires that major claims be linked to source material.": 1,
+  "The checklist requires that unverified claims be clearly marked in the brief.": 1,
+  "The newsbolts checklist for AI article briefs requires that known facts be separated from assumptions.": 1
+ },
+ "version": "insight-verify-v4"
+}

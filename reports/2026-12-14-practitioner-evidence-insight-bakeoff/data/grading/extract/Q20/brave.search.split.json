@@ -1,0 +1,558 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "94386f3ecc3ec39f",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Citation accuracy**: when agents cite sources, how often does the cited document actually support the claim? This catches hallucinated citations, a common failure mode.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Citation accuracy is a tracked metric that checks how often a document an agent cites actually supports the claim it is cited for, which catches hallucinated citations.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Judge LLMs provided an affordable inline check — verify that the generated answer is entailed by the source documents — that rule-based approaches couldn't match on coverage.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Teams have used a judge LLM as an inline check to verify that a generated answer is entailed by the source documents, a coverage that rule-based approaches couldn't match.",
+   "url": "https://zylos.ai/zh/research/2026-04-10-llm-as-judge-production-agent-verification-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the reference table was built from the source material list, not from what the text actually cited.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A team ran a blind review of 150 generated reports using two independent agents (an implementation agent and an audit agent from a different harness) and found citation mismatch, where the reference table was built from the source material list rather than the cited text.",
+   "url": "https://dev.to/janzong/from-shadow-to-gate-how-we-fixed-agent-citation-fraud-in-one-production-batch-1lji",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It used 12 invented documents—6 public, 4 agent-only, and 2 admin-only—and 24 invented queries across public, agent, and admin roles.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The synthetic lab compared an unfiltered baseline with a guarded retrieval flow on 24 invented queries over 12 invented documents (6 public, 4 agent-only, 2 admin-only), run on July 31, 2026.",
+   "url": "https://knowledge-base.software/guides/agent-assist-knowledge-base/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structural: did the model emit a citation token in the right schema. Resolvability: does the citation point at a real, fetchable source. Semantic: does the cited source actually contain the claim atta",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "The evaluation approach splits citation checking into three layers: structural (schema), resolvability (real, fetchable source), and semantic (cited source actually contains the claim).",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each case defines not a full expected answer, but a set of short, independently verifiable statements.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Grid Dynamics evaluates its knowledge assistant with regression cases made of short, independently verifiable expected statements rather than full expected answers.",
+   "url": "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "NIST’s evaluation probes for agentic AI examine three useful questions: faithfulness, completeness, and sufficiency. A practical review can use the same questions:",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Alignbase recommends reviewing cited passages for faithfulness, completeness, and sufficiency, the same three questions used in NIST's agentic AI evaluation probes.",
+   "url": "https://alignbase.com/blogs/ai-agent-grounding/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In retrieval-augmented generation (RAG) applications, the judge compares the answer with retrieved documents to assess whether the sources support its claims.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In RAG applications, teams use an LLM judge that compares the agent's answer with the retrieved documents to assess whether the sources support its claims.",
+   "url": "https://www.langchain.com/resources/llm-as-a-judge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a two-stage citation audit applied to every in-text claim, with human author oversight and sign-off at every stage.",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2227-9709/13/10/160",
+   "source_index": 9,
+   "text": "The review team applied a two-stage citation audit to every in-text claim in their agentic literature review pipeline, with human author oversight and sign-off at each stage.",
+   "url": "https://doi.org/10.3390/informatics13100160",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On identical agent outputs the measured unsupported-citation rate ranges from about 3% to about 18% depending only on the verifier’s strictness",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The paper finds that the measured unsupported-citation rate on identical agent outputs ranges from about 3% to about 18% depending only on the verifier's strictness.",
+   "url": "https://arxiv.org/html/2607.20527v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Answer accuracy**: percentage of agent responses that are factually correct based on the KB content. Measure through periodic spot checks.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Answer accuracy is measured through periodic spot checks of whether agent responses are factually correct based on KB content.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A specialized judge (Patronus Lynx, MiniCheck, NLI classifier) verifies that each claim in the generated output is entailed by the source documents.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Specialized judges such as Patronus Lynx, MiniCheck, or an NLI classifier are used to verify that each claim in a generated output is entailed by the source documents.",
+   "url": "https://zylos.ai/zh/research/2026-04-10-llm-as-judge-production-agent-verification-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "inbound rate: what fraction of in-text citations appear in the reference table?",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The team ran a shadow audit before each report was saved, computing an inbound rate (fraction of in-text citations present in the reference table) and a dirty-entry count, logged to JSONL without blocking anything.",
+   "url": "https://dev.to/janzong/from-shadow-to-gate-how-we-fixed-agent-citation-fraud-in-one-production-batch-1lji",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This was not a test of a SaaS product or a generative model.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The lab was a controlled synthetic test, not an evaluation of a SaaS product or a generative model.",
+   "url": "https://knowledge-base.software/guides/agent-assist-knowledge-base/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Split the answer into one-fact-per-claim units, then score each (claim, cited_passage) pair against a calibrated judge.",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "Atomic-claim decomposition is the unit of evaluation: answers are split into one-fact-per-claim units and each (claim, cited_passage) pair is scored by a calibrated judge.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Atomic statements evaluated by an LLM judge are more durable and survive prompt and model changes that preserve meaning but alter wording.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Grid Dynamics uses an LLM judge to check each expected statement against the agent's response, instead of exact-match comparison, because exact match is too brittle for free-text answers.",
+   "url": "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Does the passage say what the answer claims?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The faithfulness check asks whether the cited passage actually says what the agent's answer claims.",
+   "url": "https://alignbase.com/blogs/ai-agent-grounding/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The judge compares the output against source documents or ground truth | RAG evaluations, detecting hallucinations, correctness checks",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Reference-based evaluation, where the judge compares output against source documents or ground truth, is used for RAG evaluations and detecting hallucinations.",
+   "url": "https://www.langchain.com/resources/llm-as-a-judge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "retrieval-augmented synthesis grounded exclusively in an uploaded paper corpus",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2227-9709/13/10/160",
+   "source_index": 9,
+   "text": "The review's synthesis was grounded exclusively in an uploaded paper corpus via retrieval-augmented generation, which constrains answers to the cited source papers.",
+   "url": "https://doi.org/10.3390/informatics13100160",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "verifiers agree on which citations are *supported*, they disagree on which to *flag* (negative-specific agreement 0.27 to 0.30)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Verifiers agree on which citations are supported but disagree on which to flag, with negative-specific agreement of 0.27 to 0.30, so cross-paper comparison requires a named verifier and protocol.",
+   "url": "https://arxiv.org/html/2607.20527v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pick 5-10 real agent queries from the past week and trace them back to the retrieved documents.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Teams review 5-10 real agent queries from the past week, tracing each back to the retrieved documents to check relevance, outdated content, missed documents and contradictions.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "MiniCheck (Flan-T5-based binary classifier) provides sentence-level entailment checking at very low cost.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "MiniCheck, a Flan-T5-based binary classifier, provides sentence-level entailment checking at very low cost.",
+   "url": "https://zylos.ai/zh/research/2026-04-10-llm-as-judge-production-agent-verification-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the inbound rate median was 0.32 — roughly one in three citations was broken.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "On the existing 148-report batch, the shadow audit showed a median inbound rate of 0.32, meaning roughly one in three citations was broken.",
+   "url": "https://dev.to/janzong/from-shadow-to-gate-how-we-fixed-agent-citation-fraud-in-one-production-batch-1lji",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It answered only when the best document shared at least two meaningful tokens with the query and attached that document ID as the citation.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The guarded variant filtered out documents above the caller's authorization level, ranked the rest by token overlap, answered only with at least two shared meaningful tokens, and attached the document ID as citation.",
+   "url": "https://knowledge-base.software/guides/agent-assist-knowledge-base/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every source_id in the citation list must appear in the upstream retriever.documents log on the same trace.",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "Teams join each cited source_id against the retriever's retrieval log on the same trace, catching citations to documents the agent never retrieved; this is a cheap set-membership check that most stacks skip.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The judge runs once per statement, so a case with three expected statements produces three independent verdicts.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The judge in Grid Dynamics' regression suite runs once per expected statement, so a case with three statements yields three independent verdicts.",
+   "url": "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. Did the answer omit a condition or exception that changes its meaning?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The completeness check asks whether the answer omitted a condition or exception that changes the meaning of the cited passage.",
+   "url": "https://alignbase.com/blogs/ai-agent-grounding/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A response needs to be checked against supplied evidence, such as retrieved documents or a policy, and a variety of wordings could be correct",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LLM-as-a-judge is suited to checking a response against supplied evidence such as retrieved documents or a policy, where many wordings could be correct.",
+   "url": "https://www.langchain.com/resources/llm-as-a-judge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google NotebookLM served as a constrained retrieval-augmented generation (RAG) environment; the 122 included papers were partitioned across six thematic notebooks",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2227-9709/13/10/160",
+   "source_index": 9,
+   "text": "Google NotebookLM served as a constrained RAG environment, with the 122 included papers partitioned across six thematic notebooks queried using APA 7 citation-preamble prompts.",
+   "url": "https://doi.org/10.3390/informatics13100160",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we score identical agent outputs with a panel of gold-validated verifiers spanning the frontier, from high-recall AttrScore to a high-specificity natural-language-inference (NLI) judge",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The paper tests citation support by scoring identical agent outputs with a panel of gold-validated verifiers ranging from high-recall AttrScore to a high-specificity NLI judge, with RAGAS and a frontier judge in between.",
+   "url": "https://arxiv.org/html/2607.20527v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "percentage of retrieved documents rated as relevant by human reviewers or an LLM judge. Target above 80%.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Relevance of retrieved documents is rated by human reviewers or an LLM judge, with a target above 80%.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Lynx-8B provides chain-of-thought reasoning about hallucination types, at a higher but still affordable cost.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Lynx-8B checks grounding by reasoning in chain-of-thought about hallucination types, at a higher but still affordable cost.",
+   "url": "https://zylos.ai/zh/research/2026-04-10-llm-as-judge-production-agent-verification-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the system now rebuilds the reference table from the citations that actually appear in the body, resolving each through the knowledge base for a canonical title.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The team fixed the root cause by rebuilding the reference table at finalize time from the citations actually in the report body, resolving each through the knowledge base for a canonical title.",
+   "url": "https://dev.to/janzong/from-shadow-to-gate-how-we-fixed-agent-citation-fraud-in-one-production-batch-1lji",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before running the test, we assigned each query an expected document or an expected refusal.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Expected documents or refusals were assigned to each query before the test ran, and the baseline emitted no citations.",
+   "url": "https://knowledge-base.software/guides/agent-assist-knowledge-base/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The model cites a real CMS guideline for a recommendation it does not contain.",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "A semantic failure mode is citing a real document that does not contain the claim; resolvability passes (URL live, document in retrieval log) but the semantic check catches it.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the response either satisfies the statement or it does not.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Each expected statement gets a binary verdict from the LLM judge: the response either satisfies it or it does not.",
+   "url": "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3. Is this source enough to support the action or recommendation?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The sufficiency check asks whether the source is enough to support the action or recommendation.",
+   "url": "https://alignbase.com/blogs/ai-agent-grounding/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a pairwise evaluator might compare answers from two prompt versions against the same retrieved documents.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A pairwise evaluator can compare answers from two prompt versions against the same retrieved documents.",
+   "url": "https://www.langchain.com/resources/llm-as-a-judge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "any discrepancy flagged by the agent was resolved through direct inspection of the source paper.",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2227-9709/13/10/160",
+   "source_index": 9,
+   "text": "Extracted fields from each paper were reviewed and approved by humans, and any discrepancy flagged by the agent was resolved by directly inspecting the source paper.",
+   "url": "https://doi.org/10.3390/informatics13100160",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "adopt the attribution-tuned 3B model AttrScore (Yue et al., 2023) on cost because it runs locally",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The paper adopts the attribution-tuned 3B model AttrScore as its verifier, chosen on cost because it runs locally, after finding gold-validated verifiers comparable in separation at a matched catch rate.",
+   "url": "https://arxiv.org/html/2607.20527v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Were any retrieved documents outdated?",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The weekly trace review asks whether retrieved documents were outdated and whether retrieved documents contradicted each other, which helps check whether answers rest on sound sources.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For outputs that cite specific sources, verify that cited sources actually say what the output claims.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "For outputs that cite specific sources, teams verify that the cited sources actually say what the output claims.",
+   "url": "https://zylos.ai/zh/research/2026-04-10-llm-as-judge-production-agent-verification-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "dirty entries 120/326 → 8/326",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Replaying the 148 reports after the fix raised the median inbound rate from 0.32 to 1.00 and cut dirty entries from 120/326 to 8/326.",
+   "url": "https://dev.to/janzong/from-shadow-to-gate-how-we-fixed-agent-citation-fraud-in-one-production-batch-1lji",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the guarded flow cited every one of its 16 answers and refused all six unsupported queries.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the lab, guarded retrieval cited all 16 of its answers and refused all six unsupported queries, while role filtering removed two baseline permission leaks.",
+   "url": "https://knowledge-base.software/guides/agent-assist-knowledge-base/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Score 0.5 if the passage is topically relevant but does not entail the specific claim.",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "The claim-entailment LLM judge uses a three-level rubric: 1.0 if the passage entails the claim, 0.5 if topically relevant but not entailing, 0.0 if unsupported.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Statement pass rate: the percentage of expected statements satisfied",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Grid Dynamics tracks two scores per case: statement pass rate (share of expected statements satisfied) and case pass rate (whether all are satisfied).",
+   "url": "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a valid answer, an expired policy, two conflicting sources, a source outside the requester’s access, a missing source, and a passage that tries to instruct the agent.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Alignbase suggests a test set with one case each for a valid answer, an expired policy, conflicting sources, an inaccessible source, a missing source, and a passage that tries to instruct the agent.",
+   "url": "https://alignbase.com/blogs/ai-agent-grounding/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An LLM judge needs three things: output to evaluate, evidence to evaluate against, and a rubric that defines how to score the response.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "An LLM judge requires the output to evaluate, evidence to evaluate against, and a rubric defining how to score.",
+   "url": "https://www.langchain.com/resources/llm-as-a-judge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "queried each paper’s dedicated NotebookLM notebook (T1–T6; Section 2.4) using a pre-agreed query plan",
+   "quote_found": true,
+   "resolved_url": "https://www.mdpi.com/2227-9709/13/10/160",
+   "source_index": 9,
+   "text": "Data extraction used Claude via MCP querying each paper's dedicated NotebookLM notebook with a pre-agreed query plan.",
+   "url": "https://doi.org/10.3390/informatics13100160",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if unsupported, it attempts to *re-attribute* the claim to another provided passage that supports it, keeping the claim and fixing only the pointer; what cannot be repaired it *flags* rather than dele",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The guard verifies each claim against its cited passage, re-attributes unsupported claims to another provided supporting passage, and flags rather than deletes what cannot be repaired.",
+   "url": "https://arxiv.org/html/2607.20527v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "when an agent gives a wrong answer, you need to trace it back to the source document and understand which version was retrieved.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Traceability from a wrong answer back to the source document and retrieved version is needed for debugging bad answers.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This is the pattern Amazon Prime Video uses (independent LLM evaluates outputs from the analysis agent before returning to users) and what Microsoft Bing implements",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Amazon Prime Video uses a synchronous pattern where an independent LLM evaluates the analysis agent's outputs before they are returned to users, and Microsoft Bing verifies search-grounded responses against retrieved web content.",
+   "url": "https://zylos.ai/zh/research/2026-04-10-llm-as-judge-production-agent-verification-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A failed citation check blocks the report from entering the knowledge base.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The team gated knowledge-base ingestion on the citation check with a 0.5 threshold, set below the 10th percentile (0.857) of the repaired batch; a failed check blocks ingestion but not delivery to the requester.",
+   "url": "https://dev.to/janzong/from-shadow-to-gate-how-we-fixed-agent-citation-fraud-in-one-production-batch-1lji",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Citation coverage among answered queries | 0% | 16/16 (100%) |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Citation coverage was 0% for the baseline versus 16/16 for guarded retrieval, while top-1 or correct-refusal accuracy was identical (22/24, 91.7%) for both.",
+   "url": "https://knowledge-base.software/guides/agent-assist-knowledge-base/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pin a 50-sample set with senior-domain-reviewer labels (lawyer, clinician, editor).",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "The judge is calibrated against a 50-sample human-labelled hold-out from senior domain reviewers, with alarms when judge-vs-human disagreement exceeds inter-rater baseline.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Factual questions with verifiable answer content",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Grid Dynamics' initial regression cases for its knowledge assistant include factual questions with verifiable answer content, as well as ambiguous and out-of-scope questions.",
+   "url": "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check both the answer and the actual retrieved records. A good answer from an unauthorized record still fails the access test.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Testing should inspect the actual retrieved records as well as the answer, because a correct answer drawn from an unauthorized record still fails the access test.",
+   "url": "https://alignbase.com/blogs/ai-agent-grounding/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Calibration typically requires comparing the judge’s scores with human judgments, then adjusting it to address disagreements.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Teams validate the judge by comparing its scores with human judgments, with reviewers correcting scores and explaining their reasoning in annotation queues.",
+   "url": "https://www.langchain.com/resources/llm-as-a-judge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Flagging every citation with s(c,p)≤τ then catches at least 1-α of the truly unsupported citations",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The paper calibrates the flag threshold on a held-out gold human-annotated set using a conformal, finite-sample-corrected quantile of unsupported-class scores, guaranteeing at least a 1-α catch rate of truly unsupported citations.",
+   "url": "https://arxiv.org/html/2607.20527v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Audit trails let you see which agents accessed which documents and when, which is critical for debugging bad answers and for compliance reviews.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Audit trails record which agents accessed which documents and when, supporting debugging of bad answers and compliance reviews.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q20"
+}

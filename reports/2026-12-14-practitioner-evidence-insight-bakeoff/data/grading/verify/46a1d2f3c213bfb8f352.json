@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "78525ebd97d04b66",
+ "resolved_url": "https://exabase.io/blog/how-to-measure-knowledge-base-staleness",
+ "url": "https://exabase.io/blog/how-to-measure-knowledge-base-staleness",
+ "verdicts": {
+  "Exabase documents that a high source change rate triggers shortening that folder's refresh cycle or adding a Worker to watch it.": 1,
+  "Exabase documents that a rising 90th percentile age of retrieved content in one folder triggers a review of the most-cited old documents in that folder.": 1,
+  "Exabase maps each staleness metric to an action: reviewing the most-cited old documents, shortening a refresh cycle, archiving superseded documents, or fixing the ingestion path.": 1,
+  "Exabase maps staleness metrics to maintenance actions: reviewing the most-cited old documents, shortening a refresh cycle, archiving superseded documents, or fixing the ingestion path.": 1,
+  "Exabase recommends tracking retrieved content age, source change rate, contradiction rate and answer drift on one dashboard to catch a stale knowledge base before customers do.": 1,
+  "Exabase says a high source change rate should trigger a shorter refresh cycle for that folder or the addition of a Worker to watch it.": 1,
+  "Exabase says a rising 90th percentile content age in one folder should trigger a review of the most-cited old documents in that folder.": 1,
+  "Exabase states that each staleness metric should be connected to a response, so that measurement triggers action.": 1,
+  "Exabase states that metrics only help if they trigger action, so each metric should be connected to a response.": 1,
+  "Exabase suggests that a scheduled agent could continuously watch the same staleness signals and flag problems as they appear.": 1,
+  "Exabase suggests that once staleness is measurable, a scheduled agent can continuously watch the same signals and flag problems as they appear.": 1
+ },
+ "version": "insight-verify-v4"
+}

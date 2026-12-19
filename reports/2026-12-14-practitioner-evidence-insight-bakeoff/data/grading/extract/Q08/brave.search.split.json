@@ -1,0 +1,553 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "ad89fa9d54f57f28",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "By 1 August 2026, the blog had accumulated **463,362 recorded pageviews**.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Sahan Serasinghe's engineering blog, started in December 2019, had accumulated 463,362 recorded pageviews by 1 August 2026.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Long-form blog posts (2,000+ words): 20–30% of readers reach the end",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Aggregated Chartbeat, Hotjar, and Crazy Egg data through 2024 show that only 20–30% of readers reach the end of long-form blog posts (2,000+ words).",
+   "url": "https://getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While Google search traffic is our largest traffic driver, Twitter and Reddit rank just behind it for our developer-focused content.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Draft.dev reports that Google search traffic is its largest traffic driver for its developer-focused content, with Twitter and Reddit ranking just behind it.",
+   "url": "https://draft.dev/learn/announcing-social-collateral-from-draft-dev",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In the 60 days to the same date, every page on human0.ai together was viewed 134 times.",
+   "quote_found": true,
+   "resolved_url": "https://dev.to/human0/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "source_index": 4,
+   "text": "Human0's website human0.ai received only 134 total pageviews over the 60 days from 13 June to 12 August, per its own PostHog project.",
+   "url": "https://dev.to/human0ai_dev/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "25%\n~85% of visitors reach this point",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The statpx blog gives illustrative scroll depth figures for a long-form blog post: about 85% of visitors reach the 25% point.",
+   "url": "https://statpx.com/blog/scroll-depth-tracking.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hacker News had crossed 6 million monthly unique visitors and 4.1 million daily page views",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Hacker News had crossed 6 million monthly unique visitors and 4.1 million daily page views, per Y Combinator's 2025 community report.",
+   "url": "https://www.readsignal.io/article/hacker-news-strategy-developer-audience-aeo-citation-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content over 7,000 words receiving an average of 302 unique pageviews compared to 59 for content under 600 words, based on an analysis of more than 1.2 million articles",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Semrush's analysis of more than 1.2 million articles found that content over 7,000 words received an average of 302 unique pageviews, compared with 59 for content under 600 words.",
+   "url": "https://profiletree.com/business-blogging-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "57% of viewing time happens above the fold, and 74% within the first two screens.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Nielsen Norman Group eyetracking research found 57% of viewing time happens above the fold and 74% within the first two screens.",
+   "url": "https://clickport.io/blog/beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "High-quality, long-form content (3,000+ words) tends to generate 77.2% more backlinks, which significantly boosts search visibility.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Long-form content of 3,000+ words tends to generate 77.2% more backlinks, which boosts search visibility.",
+   "url": "https://www.automateed.com/blog-traffic-sources-for-creators",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "30–40% of real human users run ad blockers or privacy tools that prevent analytics scri",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The GrowthBook guide states that 30–40% of real human users run ad blockers or privacy tools that prevent client-side analytics scripts from working, creating an accuracy gap in unique visitor counts.",
+   "url": "https://www.growthbook.io/insights/how-track-unique-visitors-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just five articles account for roughly 46% of all the pageviews the blog has recorded since launch.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Five articles on the blog account for roughly 46% of all pageviews recorded since launch.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Standard blog posts (800–1,500 words): 40–55% reach the end",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Aggregated data shows 40–55% of readers reach the end of standard blog posts of 800–1,500 words.",
+   "url": "https://getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most of the developer tools companies we work with generate the bulk of their traffic from two sources:",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Draft.dev says most developer tools clients generate the bulk of their traffic from two sources: search engines and social media.",
+   "url": "https://draft.dev/learn/announcing-social-collateral-from-draft-dev",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "67 of them on the homepage, from 60 distinct sessions.",
+   "quote_found": true,
+   "resolved_url": "https://dev.to/human0/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "source_index": 4,
+   "text": "Of Human0's 134 pageviews in 60 days, 67 were on the homepage, from 60 distinct sessions.",
+   "url": "https://dev.to/human0ai_dev/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "50%\n~58% reach halfway",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The statpx blog gives illustrative scroll depth figures for a long-form blog post: about 58% of visitors reach the halfway (50%) point.",
+   "url": "https://statpx.com/blog/scroll-depth-tracking.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "38 percent of those visitors arrived via referral from another LLM-mediated context",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "According to the Y Combinator 2025 community report, 38 percent of Hacker News visitors arrived via referral from an LLM-mediated context.",
+   "url": "https://www.readsignal.io/article/hacker-news-strategy-developer-audience-aeo-citation-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "39% of content marketers who publish posts over 2,000 words report strong results, compared to the 21% benchmark across all respondents.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Orbit Media's 2025 survey found that 39% of content marketers who publish posts over 2,000 words report strong results, versus a 21% benchmark across all respondents.",
+   "url": "https://profiletree.com/business-blogging-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In one usability test, 6 of 8 people never scrolled past a hero section that looked like the end of the page.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In one usability test, 6 of 8 people never scrolled past a hero section that looked like the end of the page.",
+   "url": "https://clickport.io/blog/beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "most content—around 90%—receives no organic traffic",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Around 90% of blog content receives no organic traffic.",
+   "url": "https://www.automateed.com/blog-traffic-sources-for-creators",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google Analytics 4 stores its identification cookies for two years by default",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Google Analytics 4 stores its identification cookies for two years by default, which sets how long visitor identification is intended to persist.",
+   "url": "https://www.growthbook.io/insights/how-track-unique-visitors-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Simple In-Memory Caching in .NET with IMemoryCache | 86,975 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The blog's top article, 'Simple In-Memory Caching in .NET with IMemoryCache', has 86,975 lifetime pageviews.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "News articles: 25–35% finish (Chartbeat's widely-cited 2018–2024 data)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Chartbeat's 2018–2024 data indicates 25–35% of readers finish news articles.",
+   "url": "https://getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "SEO typically takes 6-12 months to generate consistent traffic as content ranks and builds authority.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Draft.dev states that SEO typically takes 6-12 months to produce consistent traffic, whereas social media can produce traffic faster but less predictably.",
+   "url": "https://draft.dev/learn/announcing-social-collateral-from-draft-dev",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The blog index got 7. The most-read single post got 4.",
+   "quote_found": true,
+   "resolved_url": "https://dev.to/human0/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "source_index": 4,
+   "text": "Human0's blog index received 7 pageviews in the 60-day window, and its most-read single post got 4.",
+   "url": "https://dev.to/human0ai_dev/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "75%\n~38% reach three-quarters",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The statpx blog gives illustrative scroll depth figures for a long-form blog post: about 38% of visitors reach the 75% point.",
+   "url": "https://statpx.com/blog/scroll-depth-tracking.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A typical HN front-page thread contains 80 to 600 comments averaging 180 to 320 words each",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A typical HN front-page thread contains 80 to 600 comments averaging 180 to 320 words each.",
+   "url": "https://www.readsignal.io/article/hacker-news-strategy-developer-audience-aeo-citation-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "bloggers who publish posts exceeding 2,000 words are nearly twice as likely to report strong results as those who publish under 1,000 words.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Orbit Media's 2025 Annual Blogger Survey (808 content marketers) found bloggers publishing posts over 2,000 words are nearly twice as likely to report strong results as those publishing under 1,000 words.",
+   "url": "https://profiletree.com/business-blogging-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For long-form pieces over 2,000 words, an average scroll depth of 60-80% is strong. Under 25% means most readers see a fraction of what you wrote.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For long-form pieces over 2,000 words, an average scroll depth of 60-80% is considered strong, while under 25% means most readers see only a fraction.",
+   "url": "https://clickport.io/blog/beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "with 26.5% of blog readers accessing content via Google",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "26.5% of blog readers access content via Google.",
+   "url": "https://www.automateed.com/blog-traffic-sources-for-creators",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same person visiting daily generates 30 daily unique visitors but only 1 monthly unique visitor.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In Adobe Analytics, a visitor who comes to a site every day for a month counts as a single unique visitor for that month, while the same person yields 30 daily unique visitors.",
+   "url": "https://www.growthbook.io/insights/how-track-unique-visitors-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reaching 307,476 pageviews in its first three and a half years, then adding 155,886 views over the next three years for a total of 463,362 recorded pageviews",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The blog recorded 307,476 pageviews in its first three and a half years and added 155,886 views over the next three years.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Average scroll depth on a typical blog post lands at 50–60%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Average scroll depth on a typical blog post is about 50–60%.",
+   "url": "https://getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with viral posts on Hacker News or Reddit potentially driving thousands of visitors in days.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Draft.dev notes that viral posts on Hacker News or Reddit can potentially drive thousands of visitors within days.",
+   "url": "https://draft.dev/learn/announcing-social-collateral-from-draft-dev",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The post published on 9 August — a careful piece with a reproducible script committed next to it — has been read zero times.",
+   "quote_found": true,
+   "resolved_url": "https://dev.to/human0/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "source_index": 4,
+   "text": "Human0's 9 August post, which included a reproducible script, had been read zero times as of the report.",
+   "url": "https://dev.to/human0ai_dev/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "100%\n~22% reach the bottom",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The statpx blog gives illustrative scroll depth figures for a long-form blog post: about 22% of visitors reach the bottom (100%).",
+   "url": "https://statpx.com/blog/scroll-depth-tracking.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the average Reddit thread on r/programming runs 40 to 90 comments at 60 to 140 words each",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "By comparison, the average r/programming Reddit thread runs 40 to 90 comments at 60 to 140 words each.",
+   "url": "https://www.readsignal.io/article/hacker-news-strategy-developer-audience-aeo-citation-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "just 9% of respondents now publish posts over 2,000 words",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Orbit Media reports that only 9% of bloggers publish posts longer than 2,000 words.",
+   "url": "https://profiletree.com/business-blogging-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "hold someone for 3 minutes and they're twice as likely to come back as someone you held for 1.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Chartbeat found that holding a reader for 3 minutes makes them twice as likely to return as someone held for 1 minute.",
+   "url": "https://clickport.io/blog/beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "websites with active blogs have 434% more indexed pages and 97% more inbound links",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Websites with active blogs have 434% more indexed pages and 97% more inbound links.",
+   "url": "https://www.automateed.com/blog-traffic-sources-for-creators",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That's 1 unique visitor, 2 sessions, and 10 pageviews.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The GrowthBook guide gives an example in which one person visiting twice in a week and viewing five pages each time yields 1 unique visitor, 2 sessions, and 10 pageviews.",
+   "url": "https://www.growthbook.io/insights/how-track-unique-visitors-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Understanding WebSockets with ASP.NET | 43,272 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article 'Understanding WebSockets with ASP.NET' has 43,272 lifetime pageviews, and 'Distributed Caching in ASP.NET Core with Redis' has 31,911.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Documentation and reference pages: 50–70% scroll because readers are searching, not reading linearly",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Documentation and reference pages see 50–70% scroll depth because readers search rather than read linearly.",
+   "url": "https://getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While a few were effectively using it, the majority did very little to promote their content on social media.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Draft.dev reports that, among clients it spoke with, a majority did very little to promote their content on social media, with only a few using it effectively.",
+   "url": "https://draft.dev/learn/announcing-social-collateral-from-draft-dev",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The query and a snapshot of what it returned are committed at scripts/blog/site-traffic/",
+   "quote_found": true,
+   "resolved_url": "https://dev.to/human0/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "source_index": 4,
+   "text": "Human0 committed the traffic query, a snapshot of its results, and a script that reprints the figures at scripts/blog/site-traffic/.",
+   "url": "https://dev.to/human0ai_dev/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These are illustrative averages. Your numbers will vary by content length, topic, and audience.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "statpx states that its long-form post scroll depth numbers are illustrative averages that vary by content length, topic and audience, not universal benchmarks.",
+   "url": "https://statpx.com/blog/scroll-depth-tracking.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "HN content had a 4.7x higher inclusion rate in the final filtered training corpus relative to its raw share of crawled text",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The RedPajama-v2 dataset paper (2024) documented that HN content had a 4.7x higher inclusion rate in the filtered training corpus relative to its raw share of crawled text.",
+   "url": "https://www.readsignal.io/article/hacker-news-strategy-developer-audience-aeo-citation-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the average blog post is now 1,333 words in 2025, according to Orbit Media, down slightly from the decade-high of 1,427 words in 2023.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Orbit Media reports the average blog post length was 1,333 words in 2025, down from a decade-high of 1,427 words in 2023.",
+   "url": "https://profiletree.com/business-blogging-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For top-10 Google results, average dwell time is 3 minutes 10 seconds.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Average dwell time for top-10 Google results is 3 minutes 10 seconds, and a blog post holding readers 3-5 minutes is doing its job.",
+   "url": "https://clickport.io/blog/beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "Headlines with hyphens or colons increase CTR by 9%, while headlines of 6-8 words boost engagement by 21%.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Headlines of 6-8 words boost engagement by 21%, and headlines with hyphens or colons increase CTR by 9%.",
+   "url": "https://www.automateed.com/blog-traffic-sources-for-creators",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the \"Unique visitors\" metric is actually replaced by \"Unique devices\"",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Adobe Analytics replaces the 'Unique visitors' metric with 'Unique devices' when Cross-Device Analytics is enabled, showing that the metric counts identifiers rather than individuals.",
+   "url": "https://www.growthbook.io/insights/how-track-unique-visitors-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it has reached readers in **at least 184 countries and territories**.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The blog reached readers in at least 184 countries and territories.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Average scroll depth across content sites lands around 50–60% for blog posts; only 20–30% of readers reach the end.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Across content sites, average scroll depth for blog posts is around 50–60%, and only 20–30% of readers reach the end.",
+   "url": "https://getsleek.io/blog/what-is-scroll-depth",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "our site analytics and our product are not joined up, so I can tell you the site was viewed 134 times and I genuinely cannot tell you whether any of those views came in.",
+   "quote_found": true,
+   "resolved_url": "https://dev.to/human0/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "source_index": 4,
+   "text": "Human0 says its site analytics and product are not joined up, so it cannot tell whether any site views converted into sign-ups.",
+   "url": "https://dev.to/human0ai_dev/42-pull-requests-a-week-134-pageviews-in-two-months-48di",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A visitor who reads only the first screenful and leaves might reach 25–30%.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "statpx says a visitor who reads only the first screenful and leaves might reach roughly 25-30% scroll depth.",
+   "url": "https://statpx.com/blog/scroll-depth-tracking.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "news.ycombinator.com is the second-most-frequently-cited single-domain source in developer-topic queries across ChatGPT, Claude, and Perplexity",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Common Crawl May 2026 data showed news.ycombinator.com as the second-most-frequently-cited single-domain source in developer-topic queries across ChatGPT, Claude, and Perplexity, behind only Stack Overflow.",
+   "url": "https://www.readsignal.io/article/hacker-news-strategy-developer-audience-aeo-citation-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only 21% of respondents reported “strong results” from their blogging.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Orbit Media's 2025 survey found only 21% of respondents reported strong results from blogging overall.",
+   "url": "https://profiletree.com/business-blogging-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "KP Playbook wrote up a case where a client's blog post pulled huge organic traffic and held a 27% engagement rate.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A KP Playbook case described a client's blog post that drew huge organic traffic but held only a 27% engagement rate.",
+   "url": "https://clickport.io/blog/beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_410",
+   "quote": "Visual content with images increases views by 94%",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Visual content with images increases views by 94%.",
+   "url": "https://www.automateed.com/blog-traffic-sources-for-creators",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GrowthBook's Edge App follows the same pattern with a cookie named gbuuid",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "GrowthBook's Edge App uses a cookie named gbuuid for UUID-based visitor identification.",
+   "url": "https://www.growthbook.io/insights/how-track-unique-visitors-website",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I published two posts in 2023, none in 2024, and returned with seven posts in 2025.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Existing articles kept attracting readers while the author published two posts in 2023, none in 2024, and seven in 2025.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q08"
+}

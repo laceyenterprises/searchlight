@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "cb53243b4bcc4369",
+ "resolved_url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf",
+ "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=16",
+ "verdicts": {
+  "57% selected original research, data, or perspectives unavailable elsewhere as an important role for thought leadership, and 51% selected context, nuance, and human judgment.": null,
+  "82% said thought leadership was becoming more valuable as AI became a common source of business answers.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "73786a89fc12f7fe",
+ "resolved_url": "https://fashionmember.com/fashionmember-editorial-ai-verification-checklist/",
+ "url": "https://fashionmember.com/fashionmember-editorial-ai-verification-checklist/",
+ "verdicts": {
+  "FashionMember requires that the final AI-assisted article add reporting, analysis, tests, data, or tools that serve the reader, and that a responsible human author or editorial team be named in the byline.": 1,
+  "FashionMember's checklist prohibits entering confidential, personal, licensed, embargoed, or source-protected data into AI tools without authorization and approved controls.": 1,
+  "FashionMember's checklist requires a plain-language disclosure of material AI use when readers would reasonably want that context.": 1,
+  "FashionMember's checklist requires that AI citations be opened and verified, and that invented, mismatched, or circular citations be removed.": 1,
+  "FashionMember's checklist requires that every AI-produced factual statement be checked against an inspectable source.": 1,
+  "FashionMember's checklist requires the editor to record which tasks used AI, such as brainstorming, transcription, drafting, or image work.": 1
+ },
+ "version": "insight-verify-v4"
+}

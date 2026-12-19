@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "abe2b513a6c46efb",
+ "resolved_url": "https://usewire.io/blog/memory-as-tools-2026-agent-memory-pattern/",
+ "url": "https://usewire.io/blog/memory-as-tools-2026-agent-memory-pattern/",
+ "verdicts": {
+  "In Wire's 64-question test, a tool-calling agent scored 4.78 on correctness versus 2.98 for single-shot RAG.": 1,
+  "In Wire's test the agent answered 62 of 64 questions versus 41 of 64 for RAG.": 1,
+  "On LOCOMO (per a vendor blog citing Mem0), full context scored 72.9% accuracy versus 66.9% for Mem0 vector, 68.4% for Mem0 graph and 61.0% for classic RAG.": 1,
+  "On LOCOMO, full context used about 26,000 tokens per conversation versus about 1,800 for Mem0 memory approaches, and P95 latency was 17.12 s versus 1.44 s for Mem0 vector.": 1,
+  "On cross-document questions, Wire's RAG scored 1.40 versus 4.40 for the tool-calling agent.": 1
+ },
+ "version": "insight-verify-v4"
+}

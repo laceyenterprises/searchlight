@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "0b6b7a0fefb41177",
+ "resolved_url": "https://cosupport.ai/articles/autonomous-ai-agents-customer-support-test-results",
+ "url": "https://cosupport.ai/articles/autonomous-ai-agents-customer-support-test-results",
+ "verdicts": {
+  "Before the AI deployment, the SaaS company's peak-hour first response times exceeded one minute, with resolution costs of $3 to $7 per ticket.": 0,
+  "In a 90-day test with a SaaS company handling about 5,000 tickets monthly, autonomous AI agents cut first response time from 1 minute (baseline 1m 12s) to 4 seconds.": 0,
+  "In month two, the SaaS company's AI resolution rate jumped to 65% as it began handling more complex tasks such as order status updates.": 0,
+  "Month three of the SaaS company's AI deployment reached an 80% resolution rate with response times averaging 4 seconds.": 0,
+  "The SaaS company's AI resolution rate rose from 45% in month one to 65% in month two and 80% in month three.": 0,
+  "The SaaS company's pre-test baseline first response time was 1m 12s, with a target of 4 seconds.": 0
+ },
+ "version": "insight-verify-v4"
+}

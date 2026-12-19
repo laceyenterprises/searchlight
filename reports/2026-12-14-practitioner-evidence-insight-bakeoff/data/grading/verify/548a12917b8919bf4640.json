@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "92ce2e213d508110",
+ "resolved_url": "https://playersells.com/learn/linkedin-company-page-benchmarks-what-29742-pages-reveal",
+ "url": "https://playersells.com/learn/linkedin-company-page-benchmarks-what-29742-pages-reveal",
+ "verdicts": {
+  "PlayerSells measured 21,428 company pages on August 27, 2026, using average reactions per post divided by followers and excluding comments and reposts.": 0,
+  "PlayerSells reported a median page reaction rate of 0.0138% for company pages with 500,000+ followers.": 1,
+  "PlayerSells reported a median page reaction rate of 0.7884% for company pages with 1,000–4,999 followers.": 1,
+  "PlayerSells reported a median page reaction rate of 2.3677% for company pages under 1,000 followers.": 1,
+  "PlayerSells reports a median company-page engagement rate of 0.0138% for pages with 500,000+ followers.": 1,
+  "PlayerSells reports a median company-page engagement rate of 0.039% for pages with 100,000–499,999 followers.": 1,
+  "PlayerSells reports a median company-page engagement rate of 0.083% for pages with 50,000–99,999 followers.": 1,
+  "PlayerSells reports a median company-page engagement rate of 0.172% for pages with 10,000–49,999 followers.": 1,
+  "PlayerSells reports a median company-page engagement rate of 0.38% for pages with 5,000–9,999 followers.": 1,
+  "PlayerSells reports a median company-page engagement rate of 0.79% for pages with 1,000–4,999 followers.": 1,
+  "PlayerSells reports a median follower-based company-page engagement rate of 2.37% for pages under 1,000 followers (75th percentile 5.02%).": 1,
+  "PlayerSells says rates should only be compared within a follower band.": 1,
+  "PlayerSells' metric is average reactions per post divided by followers, covering 21,428 pages, and 7.12% of all pages reach 2% or higher.": 1
+ },
+ "version": "insight-verify-v4"
+}

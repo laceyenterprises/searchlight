@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "3aa64dbdaf21e484",
+ "resolved_url": "https://www.falkordb.com/blog/agent-code-review/",
+ "url": "https://www.falkordb.com/blog/agent-code-review/",
+ "verdicts": {
+  "Falkordb describes teams using low/medium/high risk scores to decide whether a change requires human review, auto-approving low-risk items.": 1
+ },
+ "version": "insight-verify-v4"
+}

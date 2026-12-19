@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "44f0746501a2f04f",
+ "resolved_url": "https://scrimba.com/articles/how-web-developers-can-use-ai/",
+ "url": "https://scrimba.com/articles/how-web-developers-can-use-ai",
+ "verdicts": {
+  "In the 2025 Stack Overflow Developer Survey, 84% of developers said they use or plan to use AI tools in their work.": 1,
+  "Only about 32.7% of developers trust the accuracy of AI tools, according to the 2025 Stack Overflow survey.": 1,
+  "The 2025 Stack Overflow Developer Survey found that writing code and debugging are the two most common reported uses of AI among developers, though it does not break out written formats used to learn new tools.": 1,
+  "The article lists learning new tools as one of the main ways web developers use AI, but the source gives no survey data on which written formats (docs, tutorials, blogs) developers use to learn a new tool.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,29 @@
+{
+ "capture": "captured",
+ "digest": "0b1e678858a62083",
+ "resolved_url": "https://www.tommasomariaricci.com/blog/ai-for-customer-service-guide-2026",
+ "url": "https://www.tommasomariaricci.com/blog/ai-for-customer-service-guide-2026",
+ "verdicts": {
+  "A study of more than 5,000 customer support agents (Brynjolfsson, Li and Raymond, QJE May 2025) found that access to a generative AI assistant raised issues resolved per hour by 15% on average.": 1,
+  "A study of more than 5,000 customer support agents found that access to a generative AI assistant raised issues resolved per hour by 15% on average.": 1,
+  "An e-commerce company that deployed an AI agent integrated with order management, the returns platform, and shipping carriers saw 71% of contacts resolved automatically with response times under 4 minutes.": 0,
+  "Before AI deployment, the e-commerce company's average email response time during peak season was 3 to 4 business days.": 0,
+  "In an e-commerce example, average email response time was 3 to 4 business days during peak season before AI deployment, with response speed the top complaint.": 1,
+  "In an e-commerce scenario, an AI agent integrated with order management, the returns platform, and shipping carriers resolved 71% of contacts automatically with response times under 4 minutes.": 1,
+  "In an illustrative e-commerce scenario, an AI agent integrated with order management, the returns platform, and shipping carriers automatically resolved 71% of contacts.": 1,
+  "In the Brynjolfsson, Li and Raymond study of support agents, the productivity improvement was 34% for novice and low-skilled workers but minimal for experienced and highly skilled workers.": 1,
+  "In the e-commerce scenario, a team of 12 agents absorbed 40% more total contact volume without adding headcount after AI deployment.": 1,
+  "In the e-commerce scenario, satisfaction scores improved by 18 points in the first quarter after deployment.": 1,
+  "In the same e-commerce scenario, response times after AI agent deployment were under 4 minutes, versus 4 days before (per the section heading 'From 4 Days to 4 Minutes').": 1,
+  "Salesforce research found 70% of teams adopting AI agents saw measurable value within 60 days of deployment.": 1,
+  "Salesforce research found 70% of teams deploying AI agents saw measurable value within 60 days of deployment.": 1,
+  "The Brynjolfsson, Li and Raymond study found a 34% improvement for novice and low-skilled workers, with minimal impact on experienced and highly skilled workers.": 1,
+  "The article's planning guidance expects first deflection gains in weeks 6 to 10, with a well-scoped initial deployment taking 10 to 14 weeks.": 1,
+  "The article's year-one target for assisted average handle time is a 20% to 30% reduction in human handle time with AI assist.": 1,
+  "The e-commerce scenario's headline describes a drop in response time from 4 days to 4 minutes after AI agent deployment.": 1,
+  "The same study found a 34% improvement for novice and low-skilled workers, with minimal impact on experienced and highly skilled workers.": 1,
+  "The source's planning range expects first deflection gains in weeks 6 to 10 after deployment.": 1,
+  "The source's year-one target for human average handle time with AI assist is a 20% to 30% reduction (a planning target, not a measured result).": 1
+ },
+ "version": "insight-verify-v4"
+}

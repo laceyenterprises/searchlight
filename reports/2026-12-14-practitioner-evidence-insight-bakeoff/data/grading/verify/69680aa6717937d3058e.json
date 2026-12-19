@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8d7bfe2d5ea1f429",
+ "resolved_url": "https://arxiv.org/html/2601.13597",
+ "url": "https://arxiv.org/html/2601.13597",
+ "verdicts": {
+  "After filtering, the agent-first group had 401 repositories matched to 606 controls and the IDE-first group had 117 repositories matched to 73 controls.": 1,
+  "Agent-first repositories saw large velocity gains versus controls (+36.3% commits, +76.6% lines added), while IDE-first repositories saw minimal changes (+3.1%, -6.3%).": 1,
+  "Propensity models used repository age, six monthly covariate lags, and cumulative historical covariates, and achieved AUC of 0.92–0.99.": 1,
+  "The study split treated repositories into agent-first (no traces of AI IDEs) and IDE-first (IDE activity before agent adoption) groups, with matched controls mirroring each group's status.": 1,
+  "The study used a staggered difference-in-differences design in which later adopters serve as controls for earlier adopters before adoption, and never-adopters provide additional counterfactuals.": 1,
+  "Treated repositories that adopted coding agents were matched via propensity scores to at most three control repositories with similar propensity and the same primary language.": 1
+ },
+ "version": "insight-verify-v4"
+}

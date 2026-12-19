@@ -1,0 +1,123 @@
+{
+ "arm_id": "firecrawl.research.structured",
+ "cell_sha": "0f3cd6313f9ec6d7",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "moved from publishing 1 technical article per week in-house to 4–5 articles per week with Draft.dev",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Earthly reported moving from 1 technical article per week in-house to 4–5 per week with Draft.dev, which the case study says produced a 346% increase in monthly blog visitors within six months.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "from about 20 daily visitors before the program to about 1,500 visitors per workday afterward",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Earthly's blog readership went from about 20 daily visitors before the program to about 1,500 visitors per workday afterward, with a 6% visitor-to-main-site exploration conversion rate.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a Makefile article series generated 5,000 visits in 28 days",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Earthly reported that its Makefile article series generated 5,000 visits in 28 days and its Docker Networking article about 100 visitors per day.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it does not establish publishing frequency as the sole causal factor",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Earthly's case study attributes its results to a combination of higher output, keyword research, subject-matter-expert writers, technical depth and a consistent schedule, not publishing frequency alone.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "could not scale beyond roughly one article per week",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Earthly's internal team spent 1–2 full workdays per article and could not scale beyond roughly one article per week; it estimated it would have had half as much traffic or less without Draft.dev.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "two posts in 2023, none in 2024, and seven in 2025",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sahan Sera's blog had an irregular cadence (two posts in 2023, none in 2024, seven in 2025), and existing articles continued bringing in search readers during the 2024 pause.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "463,362 recorded pageviews by 1 August 2026",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sera's blog recorded 463,362 pageviews by 1 August 2026, with readers in at least 184 countries or territories, despite no constant publishing schedule.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "five practical engineering articles accounted for roughly 46% of the blog's lifetime pageviews",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Five practical engineering articles accounted for roughly 46% of Sera's blog lifetime pageviews, and the top in-memory-caching article had 86,975 lifetime pageviews.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "traffic is not necessarily an audience",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sera cautioned that traffic is not necessarily an audience, since search readers often solve a problem and leave, and the blog had no configured conversion events.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "18 of its top-20 traffic keywords were on pages produced by the system",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Claimlane grew from about five manually written posts per month to a peak of 10 articles per week and 77 articles in May 2026, publishing about 355 posts during the year; 18 of its top-20 traffic keywords were on system-produced pages.",
+   "url": "https://danielsfita.com/claimlane",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reduced its publishing pace from around 20 articles per week to roughly six",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Claimlane reduced its publishing pace from around 20 articles per week to roughly six because publishing more was not necessarily helping, with some pages competing for the same searches (cannibalization).",
+   "url": "https://danielsfita.com/claimlane",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "does not publicly disclose a before-versus-after readership or pageview figure",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Claimlane does not publicly disclose a before-versus-after readership or pageview figure for its reduction from about 20 to six articles per week.",
+   "url": "https://danielsfita.com/claimlane",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06",
+ "render": {
+  "chars_in": 3136,
+  "chars_out": 3136,
+  "citations_mapped": 12,
+  "citations_unmapped": 0,
+  "renderer": "firecrawl-agent"
+ },
+ "render_sha": "3c4ce3ba88a04d7f"
+}

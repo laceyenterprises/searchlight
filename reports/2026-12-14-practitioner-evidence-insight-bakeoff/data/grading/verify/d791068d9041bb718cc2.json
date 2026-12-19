@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "8d297459be4c64d7",
+ "resolved_url": "https://arxiv.org/html/2509.00761v5",
+ "url": "https://arxiv.org/html/2509.00761v5",
+ "verdicts": {
+  "L-MARS computes strict-ALCE precision as S/(S+P+U+X) and recall as S/T, with F1 as their harmonic mean, where unreachable citations count as failures.": 1,
+  "L-MARS scored unreachable URLs as failures rather than abstentions, so that fabricated citations cannot game the metric.": 1,
+  "L-MARS's citation audit uses three model families: gpt-5.4-mini as answerer, gemini-2.5-flash as verifier, and claude-haiku-4-5 as third-family cross-evaluator.": 1,
+  "The L-MARS audit labels each atomic claim with a six-class taxonomy and scores it with strict-ALCE under cross-provider judging, where the answerer and verifier come from different model families.": 1,
+  "The L-MARS audit ran a citation verifier that labels each atomic claim in an answer with one of six labels: supported, partially_supported, unsupported, citation_unreachable, no_citation, verifier_error.": 1,
+  "The L-MARS audit ran four conditions (zero-shot, naive RAG, L-MARS-MT, L-MARS-FS) on a stratified n=100 Bar Exam subset.": 1,
+  "The L-MARS audit was run on a stratified 100-question Bar Exam set, where retrieval barely changed accuracy but the multi-turn judge loop raised strict citation support over naive RAG.": 1,
+  "The L-MARS authors argue that evaluation should happen at the claim level, checking whether each answer claim is backed by a reachable source that actually supports it.": 1,
+  "The L-MARS verifier is a different model family (gemini-2.5-flash) from the answering model (gpt-5.4-mini), and it checks each claim only against its cited source, not the wider retrieved pool.": 1,
+  "The audit found that the multi-agent search loop roughly doubles how often the cited source supports the claim, though absolute citation support remains modest.": 1,
+  "The multi-turn judge loop (L-MARS-MT) raised strict citation F1 from 0.131 (naive RAG) to 0.254, a paired improvement of +0.123 with a bootstrap CI excluding zero.": 1,
+  "To check the LLM verifier, the authors re-labelled a stratified slice of claims whose cited source was found in the retrieved set (so an NLI call was issued) using claude-haiku-4-5 as a third-family judge.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "5247e681b15a0218",
+ "resolved_url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents/",
+ "url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents",
+ "verdicts": {
+  "The guide documents event-driven updates as a trigger, in which webhooks or message queues cause the knowledge base to be updated in real time when the source data changes.": 1,
+  "The guide names data staleness as a primary challenge: keeping the knowledge base in sync with its source systems in a timely and efficient manner.": 1,
+  "The guide notes that periodic full re-indexing is simple but can be inefficient.": 1,
+  "The guide proposes self-improving knowledge bases, in which an agent identifies conflicting information and validates new facts from user interactions, then proposes updates for human review or autonomous application.": 1,
+  "The scaler.com knowledge-base guide documents a scheduled trigger for refreshing agent knowledge bases: a daily or weekly cron job that completely rebuilds the index from the source data.": 1
+ },
+ "version": "insight-verify-v4"
+}

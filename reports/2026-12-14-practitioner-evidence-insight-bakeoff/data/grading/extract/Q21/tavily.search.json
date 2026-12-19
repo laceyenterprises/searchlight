@@ -1,0 +1,577 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "178085803eb9bb17",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Braintrust's trace-to-test flow captures production traces—real user interactions with the agent—and automatically converts them into evaluation test cases.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust's trace-to-test flow captures production traces of real user interactions with the agent and automatically converts them into evaluation test cases.",
+   "url": "https://agentmarketcap.ai/blog/2026/04/12/continuous-agent-evaluation-infrastructure-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Platforms like Galileo AI and Arize now offer integrated observability that feeds production data back into development evaluation loops.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Platforms like Galileo AI and Arize offer integrated observability that feeds production data back into development evaluation loops.",
+   "url": "https://insights.reinventing.ai/articles/ai-agents-evaluation-reliability-2026-03-23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with twenty to fifty hand-written cases drawn from real failures. That is Anthropic’s number",
+   "quote_found": true,
+   "resolved_url": "https://winder.ai/ai-agent-evaluation-testing-guide/",
+   "source_index": 3,
+   "text": "The article recommends that teams start with twenty to fifty hand-written eval cases drawn from real failures, citing Anthropic's guidance.",
+   "url": "https://winder.ai/ai-agent-evaluation-testing-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every production failure becomes a new test case, and every borderline human review sharpens a rubric.",
+   "quote_found": true,
+   "resolved_url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks/",
+   "source_index": 4,
+   "text": "HatchWorks recommends every production failure be turned into a new test case, and every borderline human review be used to sharpen a rubric, as the way to feed production learnings back into the agent test suite.",
+   "url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Traces and production samples can then feed new cases back into the golden dataset, which lets the harness mature alongside the system.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production/",
+   "source_index": 5,
+   "text": "Arize says traces and production samples can feed new cases back into the golden dataset, so the harness matures alongside the system.",
+   "url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Import production traces to capture actual usage patterns",
+   "quote_found": true,
+   "resolved_url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios/",
+   "source_index": 6,
+   "text": "Teams curating agent evaluation datasets import production traces to capture actual usage patterns.",
+   "url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the cases that best represent real usage come from users. Their complaints and feedback surface behaviors that land outside the initial eval set",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Helena Tan's article says that user complaints and feedback surface agent behaviors outside the initial eval set, so real usage cases come from users and are converted into new test cases.",
+   "url": "https://www.linkedin.com/pulse/what-i-learned-running-evals-ai-agents-helena-tan-pkekc",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Seed from production: Capture real interactions where the agent performed correctly. Human-reviewed production traces become the most ecologically valid test cases.",
+   "quote_found": true,
+   "resolved_url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression/",
+   "source_index": 8,
+   "text": "Zylos Research describes seeding golden regression datasets from production by capturing real interactions where the agent performed correctly, with human-reviewed production traces serving as the most ecologically valid test cases.",
+   "url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "Refine. Convert production cases into new test items and iterate.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article describes a cyclical agent development loop (build, test, deploy, observe, refine) in which production cases are converted into new test items.",
+   "url": "https://medium.com@medium.com/@online-inference/evaluating-ai-agents-tools-for-smarter-performance-analysis-065481be85c1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An evaluation suite on the Kore.ai Agent Platform is a set of scenarios, personas, evaluators, and run settings that defines how an agent is tested.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On the Kore.ai Agent Platform, an evaluation suite is a set of scenarios, personas, evaluators, and run settings that defines how an agent is tested.",
+   "url": "https://www.kore.ai/blog/ai-agents-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "instead of crafting hypothetical test inputs by hand, the evaluation suite continuously incorporates actual edge cases surfaced by production traffic.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust's trace-to-test approach closes the synthetic-vs-real-world gap by continuously adding actual production edge cases to the evaluation suite instead of hand-crafted hypothetical inputs.",
+   "url": "https://agentmarketcap.ai/blog/2026/04/12/continuous-agent-evaluation-infrastructure-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "capture production issues, add representative cases to eval suites, verify fixes don't introduce regressions, and monitor for similar failures in deployment.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The closed-loop approach to turning production cases into evals: capture production issues, add representative cases to eval suites, verify fixes don't cause regressions, and monitor deployment for similar failures.",
+   "url": "https://insights.reinventing.ai/articles/ai-agents-evaluation-reliability-2026-03-23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every production incident becomes a permanent case, prioritised by user impact.",
+   "quote_found": true,
+   "resolved_url": "https://winder.ai/ai-agent-evaluation-testing-guide/",
+   "source_index": 3,
+   "text": "Every production incident is converted into a permanent eval case, prioritised by user impact, so the suite keeps growing.",
+   "url": "https://winder.ai/ai-agent-evaluation-testing-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Give this loop an owner and a regular cadence, such as a weekly review of new failure clusters.",
+   "quote_found": true,
+   "resolved_url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks/",
+   "source_index": 4,
+   "text": "HatchWorks suggests giving the production-to-test-suite feedback loop an owner and a regular cadence, such as a weekly review of new failure clusters, to keep the suite from drifting away from real user behavior.",
+   "url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Establish release thresholds, production monitors, and a process for adding newly discovered failures to the harness.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production/",
+   "source_index": 5,
+   "text": "Arize's recommended process includes establishing release thresholds, production monitors, and a process for adding newly discovered failures to the harness.",
+   "url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generate synthetic data for edge cases and rare scenarios",
+   "quote_found": true,
+   "resolved_url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios/",
+   "source_index": 6,
+   "text": "Teams supplement production-derived data with synthetic data for edge cases and rare scenarios.",
+   "url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Internal testers play the same role before launch. Every report that gets converted into a test case sharpens the set",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article says internal testers play the same role as users before launch, and each report converted into a test case sharpens the eval set while unconverted reports waste real-world signal.",
+   "url": "https://www.linkedin.com/pulse/what-i-learned-running-evals-ai-agents-helena-tan-pkekc",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When an agent fails in production, the first action is to capture the full trace and convert it into a regression test.",
+   "quote_found": true,
+   "resolved_url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression/",
+   "source_index": 8,
+   "text": "Teams treat every production failure as a test case: the full trace is captured first and converted into a regression test, so the failure cannot silently recur after a model or prompt update.",
+   "url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "Every significant production incident should yield at least one new test case.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article recommends that every significant production incident yield at least one new test case in the evaluation suite.",
+   "url": "https://medium.com@medium.com/@online-inference/evaluating-ai-agents-tools-for-smarter-performance-analysis-065481be85c1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams can let Arch AI, the platform's AI solution architect, generate a suite from the project, then review and edit it before running.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Kore.ai's Arch AI, the platform's AI solution architect, can generate an evaluation suite from the project, which teams then review and edit before running.",
+   "url": "https://www.kore.ai/blog/ai-agents-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The trace-to-test pipeline—automatically converting production traces into evaluation cases—is the most reliable fix for this bias.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The trace-to-test pipeline that converts production traces into evaluation cases is described as the most reliable fix for evaluation suites biased toward happy paths built from demos and internal use cases.",
+   "url": "https://agentmarketcap.ai/blog/2026/04/12/continuous-agent-evaluation-infrastructure-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "evaluation doesn't end at deployment. Continuous monitoring in production environments detects agent decay as real-world conditions evolve.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Continuous production monitoring is used to detect agent decay as real-world conditions evolve, so evaluation continues after deployment.",
+   "url": "https://insights.reinventing.ai/articles/ai-agents-evaluation-reliability-2026-03-23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "converting user-reported failures into test cases is what keeps the suite pointed at real usage.",
+   "quote_found": true,
+   "resolved_url": "https://winder.ai/ai-agent-evaluation-testing-guide/",
+   "source_index": 3,
+   "text": "Anthropic is cited as saying that converting user-reported failures into test cases keeps the eval suite pointed at real usage.",
+   "url": "https://winder.ai/ai-agent-evaluation-testing-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We'd start with around 20 well-chosen scenarios, then grow the suite from real inputs once you have traffic.",
+   "quote_found": true,
+   "resolved_url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks/",
+   "source_index": 4,
+   "text": "HatchWorks advises starting with about 20 well-chosen scenarios and then growing the evaluation suite from real inputs once the team has production traffic.",
+   "url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Regression suites then preserve those lessons by rerunning the cases whenever the agent or its surrounding system changes.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production/",
+   "source_index": 5,
+   "text": "Regression suites preserve lessons from golden datasets by rerunning the cases whenever the agent or its surrounding system changes.",
+   "url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Curate datasets with human-in-the-loop workflows",
+   "quote_found": true,
+   "resolved_url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios/",
+   "source_index": 6,
+   "text": "Teams curate agent evaluation datasets using human-in-the-loop workflows.",
+   "url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the first cases are the most theoretical ones: coverage of what I imagined the agent would face, not always what it actually faces.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article says initial eval cases are theoretical, reflecting what the author imagined the agent would face rather than what it actually faces, so eval writing is iterative and not one-and-done.",
+   "url": "https://www.linkedin.com/pulse/what-i-learned-running-evals-ai-agents-helena-tan-pkekc",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "capture real interactions via the Web UI, review and annotate them, then promote to the golden dataset.",
+   "quote_found": true,
+   "resolved_url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression/",
+   "source_index": 8,
+   "text": "Google ADK's evaluation framework supports an interactive workflow of capturing real interactions in the Web UI, reviewing and annotating them, then promoting them to the golden dataset.",
+   "url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "Observe. Collect traces, failures, and user feedback.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the described approach, observing production means collecting traces, failures, and user feedback, which serve as the source of new test cases.",
+   "url": "https://medium.com@medium.com/@online-inference/evaluating-ai-agents-tools-for-smarter-performance-analysis-065481be85c1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams can also build suites by hand.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Kore.ai teams can also build evaluation suites by hand.",
+   "url": "https://www.kore.ai/blog/ai-agents-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "native GitHub Actions integration allows teams to run evaluation suites on every pull request, with automatic deployment blocking when quality scores fall below configured thresholds.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust integrates natively with GitHub Actions to run evaluation suites on every pull request and block deployment when quality scores fall below configured thresholds.",
+   "url": "https://agentmarketcap.ai/blog/2026/04/12/continuous-agent-evaluation-infrastructure-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tasks (test cases with defined success criteria), trials (repeated runs to account for model variability), graders (scoring logic with multiple assertions), and transcripts",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Anthropic's engineering team structures agent evaluations around tasks, trials, graders, and transcripts (full execution records including tool calls and reasoning steps).",
+   "url": "https://insights.reinventing.ai/articles/ai-agents-evaluation-reliability-2026-03-23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is also the only part of the suite guaranteed to be about something that really happened.",
+   "quote_found": true,
+   "resolved_url": "https://winder.ai/ai-agent-evaluation-testing-guide/",
+   "source_index": 3,
+   "text": "Production incident cases are the only part of the suite guaranteed to be about something that really happened.",
+   "url": "https://winder.ai/ai-agent-evaluation-testing-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instrument traces so you can replay any run, then watch for drift and new failure patterns.",
+   "quote_found": true,
+   "resolved_url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks/",
+   "source_index": 4,
+   "text": "HatchWorks says production monitoring should instrument traces so any run can be replayed, and teams should watch for drift and new failure patterns, which are the source of new test cases.",
+   "url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Golden datasets encode the cases that matter, including expected behavior, known edge cases, and failures that would make a release unacceptable.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production/",
+   "source_index": 5,
+   "text": "Golden datasets encode expected behavior, known edge cases, and failures that would make a release unacceptable.",
+   "url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Maintain separate datasets for different evaluation purposes",
+   "quote_found": true,
+   "resolved_url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios/",
+   "source_index": 6,
+   "text": "Maxim recommends maintaining separate datasets for different evaluation purposes and creating domain-specific test suites for specialized applications.",
+   "url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hill-climb evals from one feature launch usually graduate into regression evals for future launches.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article says hill-climb evals written for one feature launch usually graduate into regression evals for future launches, so test cases compound into permanent guards against regressions.",
+   "url": "https://www.linkedin.com/pulse/what-i-learned-running-evals-ai-agents-helena-tan-pkekc",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LangWatch supports a \"silver-to-gold\" pipeline where simulation outputs are human-reviewed before joining the golden set.",
+   "quote_found": true,
+   "resolved_url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression/",
+   "source_index": 8,
+   "text": "LangWatch supports a \"silver-to-gold\" pipeline in which simulation outputs are human-reviewed before joining the golden set.",
+   "url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "Monitor production behavior and feed realworld cases back into curated test sets, closing the build–test–deploy–observe–refine loop.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Weights & Biases Weave supports monitoring production behavior and feeding real-world cases back into curated test sets, closing the build-test-deploy-observe-refine loop.",
+   "url": "https://medium.com@medium.com/@online-inference/evaluating-ai-agents-tools-for-smarter-performance-analysis-065481be85c1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reusable scenarios, personas, and evaluators live in a shared Eval Library within each project.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Reusable scenarios, personas, and evaluators are stored in a shared Eval Library within each Kore.ai project.",
+   "url": "https://www.kore.ai/blog/ai-agents-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Major engineering organizations including Notion, Zapier, Stripe, and Vercel use Braintrust in production",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Notion, Zapier, Stripe, and Vercel are named as organizations using Braintrust in production.",
+   "url": "https://agentmarketcap.ai/blog/2026/04/12/continuous-agent-evaluation-infrastructure-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Task libraries: Create reusable test cases covering your agent's core workflows\n- Multiple trials: Run each test 3-5 times to catch inconsistent behaviors",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Small teams are advised to build reusable task libraries covering an agent's core workflows and to run each test 3-5 times to catch inconsistent behavior.",
+   "url": "https://insights.reinventing.ai/articles/ai-agents-evaluation-reliability-2026-03-23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A thumbs-down plus an answer to “what would have made this a thumbs up?” is an eval case and its rubric in one",
+   "quote_found": true,
+   "resolved_url": "https://winder.ai/ai-agent-evaluation-testing-guide/",
+   "source_index": 3,
+   "text": "User feedback becomes an eval case with a rubric when a thumbs-down is paired with an answer to what would have made it a thumbs up.",
+   "url": "https://winder.ai/ai-agent-evaluation-testing-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every human judgment can sharpen a rubric or join the calibration set, so your automated graders improve over time.",
+   "quote_found": true,
+   "resolved_url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks/",
+   "source_index": 4,
+   "text": "HatchWorks notes that human judgments on ambiguous failures can be fed back into rubrics or a calibration set, so automated graders improve over time.",
+   "url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "separate a broad regression from a localized failure, such as a tool-call issue, a newly ambiguous user request, or a data-quality problem in one source",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production/",
+   "source_index": 5,
+   "text": "Historical evaluation data lets developers separate a broad regression from a localized failure such as a tool-call issue, an ambiguous user request, or a data-quality problem in one source.",
+   "url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "re-run simulations from any step to reproduce issues and identify root causes.",
+   "quote_found": true,
+   "resolved_url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios/",
+   "source_index": 6,
+   "text": "Maxim's simulation platform lets teams simulate multi-turn interactions, evaluate agent trajectories, and re-run simulations from any step to reproduce issues and find root causes.",
+   "url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "online evals (running graders against sampled production traffic)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article lists online evals, which run graders against sampled production traffic, as a separate category of evals for production agents that it defers to a later deep dive.",
+   "url": "https://www.linkedin.com/pulse/what-i-learned-running-evals-ai-agents-helena-tan-pkekc",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "covers common cases (happy path), edge cases (missing data, ambiguous inputs), and known failure modes discovered in production.",
+   "quote_found": true,
+   "resolved_url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression/",
+   "source_index": 8,
+   "text": "Golden datasets are curated for coverage of happy-path cases, edge cases such as missing data or ambiguous inputs, and known failure modes discovered in production.",
+   "url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "Add labels and metadata: agent level, required tools, expected outcomes, allowed variations, and severity.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article suggests test cases carry labels and metadata (agent level, required tools, expected outcomes, allowed variations, severity) and that agents and datasets be versioned to support regression and A/B testing.",
+   "url": "https://medium.com@medium.com/@online-inference/evaluating-ai-agents-tools-for-smarter-performance-analysis-065481be85c1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before launch, Autoloop builds the agent and its test coverage from the enterprise's own operating procedures.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Before launch, Kore.ai Autoloop builds the agent and its test coverage from the enterprise's own operating procedures.",
+   "url": "https://www.kore.ai/blog/ai-agents-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "As agents mature and capability tasks are mastered, they graduate into the regression suite, raising the baseline floor progressively.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Effective teams keep a regression suite of historically well-handled tasks that must maintain a near-100% pass rate, and tasks graduate into it from capability evals as they are mastered.",
+   "url": "https://agentmarketcap.ai/blog/2026/04/12/continuous-agent-evaluation-infrastructure-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "inject random failures, timeout errors, or malformed responses, then verify the agent handles them gracefully rather than silently proceeding or exposing raw errors to users.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Small teams can add chaos testing to eval suites by injecting random failures, timeouts, or malformed responses and verifying the agent handles them gracefully.",
+   "url": "https://insights.reinventing.ai/articles/ai-agents-evaluation-reliability-2026-03-23",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a larger synthetic set generated from real traffic shapes to cover breadth, and a small adversarial set built from actual production failures.",
+   "quote_found": true,
+   "resolved_url": "https://winder.ai/ai-agent-evaluation-testing-guide/",
+   "source_index": 3,
+   "text": "The recommended suite is graded: hand-written critical-path cases, a larger synthetic set from real traffic shapes for breadth, and a small adversarial set built from actual production failures.",
+   "url": "https://winder.ai/ai-agent-evaluation-testing-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most production teams end up combining an offline framework that runs test suites in CI and a tracing layer that scores real traffic in production.",
+   "quote_found": true,
+   "resolved_url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks/",
+   "source_index": 4,
+   "text": "HatchWorks reports that production teams typically combine an offline framework running test suites in CI with a tracing layer that scores real production traffic.",
+   "url": "https://hatchworks.com/blog/ai-agents/ai-agent-evaluation-frameworks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each newly observed failure sharpens the next release decision",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production/",
+   "source_index": 5,
+   "text": "Each newly observed production failure sharpens the next release decision, because the harness shows what the agent does under conditions the original test set did not anticipate.",
+   "url": "https://arize.com/blog/evaluation-driven-development-ai-agents-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "running a sanity set of simulations with strict gates on every prompt or model change, executing the full suite nightly with expanded personas and randomized tool failures",
+   "quote_found": true,
+   "resolved_url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios/",
+   "source_index": 6,
+   "text": "Organizations should treat simulations like unit and integration tests, running a sanity set with strict gates on every prompt or model change and the full suite nightly with expanded personas and randomized tool failures.",
+   "url": "https://www.getmaxim.ai/articles/exploring-effective-testing-frameworks-for-ai-agents-in-real-world-scenarios",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "key facts preserved, required tool calls made, prohibited actions avoided",
+   "quote_found": true,
+   "resolved_url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression/",
+   "source_index": 8,
+   "text": "Each golden case is annotated with evaluation criteria rather than only an expected output, such as key facts preserved, required tool calls made, and prohibited actions avoided.",
+   "url": "https://zylos.ai/research/2026-04-20-ai-agent-testing-strategies-simulation-regression",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: capture_worker_failed",
+   "quote": "Inspect entire trajectories, including tool calls and parameters, to diagnose root causes.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Weave lets teams inspect full agent trajectories, including tool calls and parameters, to diagnose root causes of production failures.",
+   "url": "https://medium.com@medium.com/@online-inference/evaluating-ai-agents-tools-for-smarter-performance-analysis-065481be85c1",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Autoloop runs evaluation suites that simulate conversations and score the agent against every goal.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Kore.ai Autoloop runs evaluation suites that simulate conversations and score the agent against every goal.",
+   "url": "https://www.kore.ai/blog/ai-agents-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The candidate agent receives real production traffic but does not respond to users.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Shadow deployment sends real production traffic to a candidate agent without it responding to users, and its outputs and traces are compared against the live baseline.",
+   "url": "https://agentmarketcap.ai/blog/2026/04/12/continuous-agent-evaluation-infrastructure-2026",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q21"
+}

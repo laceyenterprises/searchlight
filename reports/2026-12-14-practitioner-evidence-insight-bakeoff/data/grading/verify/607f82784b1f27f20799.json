@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "c8d224720f6ba993",
+ "resolved_url": "https://arxiv.org/html/2510.12049v5",
+ "url": "https://arxiv.org/html/2510.12049v5",
+ "verdicts": {
+  "Fang et al. ran seven field experiments on a cross-border e-commerce platform from Sept 2023 to June 2024, six randomizing consumers and one randomizing products.": 1,
+  "In Fang et al.'s cross-border e-commerce field experiments, the pre-sale chatbot control group saw an auto-reply saying no service was available; sales rose 16.3% and conversion 21.7% among 44,614 consumers.": 0,
+  "The chargeback-defense and live-chat translation results in Fang et al. came only from the platform's internal analysis without significance tests.": 0
+ },
+ "version": "insight-verify-v4"
+}

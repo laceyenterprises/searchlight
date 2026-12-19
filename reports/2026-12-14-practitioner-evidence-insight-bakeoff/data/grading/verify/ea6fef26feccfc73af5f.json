@@ -1,0 +1,16 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "c73d698b07ffcd4d",
+ "resolved_url": "https://docs.origintrail.io/build-a-dkg-node-ai-agent/evaluating-agent-responses",
+ "url": "https://docs.origintrail.io/build-a-dkg-node-ai-agent/evaluating-agent-responses",
+ "verdicts": {
+  "For the answers field in the DKG Node RAGAS dataset, users must manually add the actual response from their DKG Node, by asking the question directly and copying the response or running a test session.": null,
+  "RAGAS includes context recall, which checks whether the agent found all the relevant information available.": null,
+  "RAGAS includes context relevance, which checks whether the retrieved information is useful for the question.": null,
+  "RAGAS measures whether the agent stays truthful to the source material without making things up, which addresses whether answers are supported by retrieved knowledge.": null,
+  "RAGAS retrieval metrics for the DKG Node include context precision, which checks whether the agent pulls the right information from the knowledge base.": null,
+  "The DKG Node RAGAS test dataset is a JSON array of test cases, each containing questions, answers, ground_truth, and context.": null,
+  "The DKG Node ships with RAGAS (Retrieval Augmented Generation Assessment), an AI agent RAG evaluation framework, which teams can use to evaluate how well their agent responds.": null
+ },
+ "version": "insight-verify-v4"
+}

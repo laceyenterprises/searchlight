@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "485afe4d8887c29a",
+ "resolved_url": "https://elrootlabs.com/blog/rag-chunking-strategies",
+ "url": "https://elrootlabs.com/blog/rag-chunking-strategies",
+ "verdicts": {
+  "Adding the post title and section heading as a prefix to chunks improved retrieval more than changing chunk size; for whole H2 sections it raised top-3 hits from 14 to 16 of 24.": 1,
+  "Splitting the elrootlabs test posts into whole H2 sections yielded 10 of 24 first-place hits without a title/heading prefix, and 11 of 24 with the prefix.": 1,
+  "The authors expected heading-based sections to work well because their headings state each section's claim, but results were only middling.": 1,
+  "Whole H2 section chunking put the right section in the top three for 14 of 24 questions without a prefix and 16 of 24 with title+heading prefix, sending 488 and 522 words per question respectively.": 1,
+  "Whole H2 section chunks averaged 170 words and often covered two or three related points, which diluted the keyword match for any single point.": 1,
+  "Whole-section chunking was outperformed on first-place hits by plain paragraph splitting with a title and heading prefix (14/24), which sent about 160 words per question.": 1
+ },
+ "version": "insight-verify-v4"
+}

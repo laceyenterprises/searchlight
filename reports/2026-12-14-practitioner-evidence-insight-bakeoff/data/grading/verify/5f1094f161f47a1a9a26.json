@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "3774706fcfebe8e7",
+ "resolved_url": "https://www.elastic.co/search-labs/blog/rag-vs-long-context-model-llm",
+ "url": "https://www.elastic.co/search-labs/blog/rag-vs-long-context-model-llm",
+ "verdicts": {
+  "Elastic attributes the full-context failure to similar information across multiple articles making it hard for the LLM to pinpoint the exact text.": 1,
+  "Elastic concludes that sending unfiltered data to a massive-context model is inferior to RAG in price, latency and precision, and that models often lose attention over large contexts.": 1,
+  "Elastic notes that long-context LLMs remain valuable when pre-filtering isn't feasible or answers require drawing on extensive data.": 1,
+  "Elastic reports that RAG produced accurate responses across all iterations, whereas the full-context approach led to inaccuracies.": 1,
+  "In Elastic's textual-query test, RAG with match phrase search correctly identified the source article \"Elasticsearch in JavaScript the proper way, part II\".": 1,
+  "In Elasticsearch Labs' test with gemini-2.0-flash, the RAG system produced accurate responses across all iterations, while the full-context approach led to inaccuracies.": 1,
+  "In the semantic (non-textual) test, the full-context approach returned multiple similar articles rather than the single correct one, while semantic RAG returned the single correct article.": 1,
+  "In the textual-query test, the full-context gemini-2.0-flash approach (about 1M tokens, 303 articles) gave the wrong article, \"Testing your Java code with mocks and real Elasticsearch\".": 1,
+  "Large-context LLMs remain useful when pre-filtering isn't feasible or when answers require drawing from extensive datasets.": 1,
+  "On the semantic query, the full-context LLM returned a list of four articles, while the RAG approach returned a single article, \"Elasticsearch in JavaScript the proper way, part II\".": 1,
+  "On the textual query, the full-context LLM (about 1M tokens) gave a different article title than the RAG answer, \"Testing your Java code with mocks and real Elasticsearch\", whereas RAG returned \"Elasticsearch in JavaScript the proper way, part II\".": 1,
+  "Sending excessive tokens to an LLM can lower response quality, so filtering data before sending it is recommended.": 1,
+  "The Elasticsearch Labs authors concluded that sending unfiltered data to massive-context models is inferior to RAG in price, latency, and precision, noting models often lose attention with large context.": 1
+ },
+ "version": "insight-verify-v4"
+}

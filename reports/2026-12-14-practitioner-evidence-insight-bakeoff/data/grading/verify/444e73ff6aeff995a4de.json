@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "63fff3065ac3cc5e",
+ "resolved_url": "https://thedataconduit.com/posts/index-freshness-strategies-for-live-web-rag",
+ "url": "https://thedataconduit.com/posts/index-freshness-strategies-for-live-web-rag",
+ "verdicts": {
+  "Change Data Capture (CDC) on internal content stores is a trigger in which a CDC connector fires re-embedding the instant a database row changes, and it is described as the cleanest option when a team controls the database.": 1,
+  "Diff polling remains the realistic trigger for third-party external web pages because most do not send webhooks, while CDC is limited to sources a team controls.": 1,
+  "Diff-based polling is a fallback trigger: a watched URL is fetched on a short interval and re-embedding is triggered only when the content hash changes.": 1,
+  "Query-time live retrieval is a documented approach in which the current page is fetched at the moment of the question, cleaned, and injected directly into the prompt.": 1,
+  "Selective re-crawling assigns crawl priority per page, using change history as the most important signal: recently changed pages are crawled more often and pages unchanged for months are crawled less often.": 1,
+  "Webhook or feed-based updates (RSS, Atom, or proprietary webhooks) are a documented refresh trigger, where the publisher notifies the system of changes; latency is low but it only works when the source cooperates.": 1
+ },
+ "version": "insight-verify-v4"
+}

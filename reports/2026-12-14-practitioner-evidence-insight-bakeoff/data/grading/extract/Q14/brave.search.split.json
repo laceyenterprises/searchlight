@@ -1,0 +1,547 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "833100242d524019",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "| Under 1,000 | 7,710 | 197 | 5 | 2.17% |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "ContentIn's benchmark found the median engagement rate for LinkedIn personal-profile posts with fewer than 1,000 followers was 2.17%.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its nano top quartile starts at **2.4%+**, but that is a threshold in Favikon's dataset",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Favikon's January 2026 report puts the top-quartile threshold for nano-tier LinkedIn creator profiles at 2.4% or higher engagement.",
+   "url": "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Personal profiles with 1,001-5,000 followers earn a median 2.68% by impressions, and profiles above 100,000 earn 1.53%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "AuthoredUp's personal LinkedIn profiles with 1,001-5,000 followers earn a median engagement rate of 2.68% by impressions, while profiles above 100,000 followers earn 1.53% (372,812 posts, Sep 2025-Feb 2026).",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Nano | 1K–5K | 5.42% | 3.21% | 8.14% |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SociaVault reports the median LinkedIn engagement rate for nano accounts (1K–5K connections/followers) is 5.42%, with a 25th–75th percentile range of 3.21%–8.14%.",
+   "url": "https://sociavault.com/blog/good-engagement-rate-linkedin-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "under 1k → 5%+, 1k–10k → 3.5%+, 10k–50k → 2.8%+, 50k–250k → 2.2%+, 250k–1M → 1.6%+, 1M+ → 1.2%+.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LinkedIn's tier benchmarks for engagement rate by follower count are: under 1k 5%+, 1k–10k 3.5%+, 10k–50k 2.8%+, 50k–250k 2.2%+, 250k–1M 1.6%+, and 1M+ 1.2%+.",
+   "url": "https://www.revenuelab.fyi/linkedin-engagement-rate-calculator",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the ratio of interactions per impressions on your post. Interactions include clicks, reactions, comments, and shares.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "LinkedIn's own Page analytics definition of engagement rate is the ratio of interactions (clicks, reactions, comments, shares) to impressions on a post.",
+   "url": "https://ligosocial.com/blog/how-to-calculate-linkedin-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The average LinkedIn engagement rate by impressions was 5.20% in 2025, with native documents leading at 7.00%",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Socialinsider reports the average LinkedIn engagement rate by impressions for company pages was 5.20% in 2025, with native documents leading at 7.00%.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 0-1,000 | 17,238 | 2.56% | 3.10% | 1.48% | 4.03% |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "AuthoredUp found a median LinkedIn engagement rate of 2.56% for personal-profile creators with 0-1,000 followers (mean 3.10%).",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Socialinsider’s 2026 LinkedIn benchmark puts the average company page engagement rate at 5.20%, up 8% year on year, across 1.3 million posts from 16,645 business pages",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Socialinsider's 2026 LinkedIn benchmark reports an average company page engagement rate of 5.20%, up 8% year on year, across 1.3 million posts from 16,645 business pages.",
+   "url": "https://www.bulkpublish.com/blog/linkedin-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All formats combined (company pages, 2024) | \\~3.85% | 44% YoY increase vs. prior-year period; denominator is impressions",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "SocialInsider's 2024 benchmark of LinkedIn company pages (1M posts, 9,000 pages) reports an average engagement rate of about 3.85% across all formats, calculated as interactions divided by impressions.",
+   "url": "https://statisticsfundamentals.com/blog/marketing/linkedin-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 1,000 to 2,499 | 11,723 | 245 | 7 | 2.19% |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "ContentIn's benchmark found the median engagement rate for LinkedIn accounts with 1,000 to 2,499 followers was 2.19%.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Favikon explicitly identifies **1.1%** as the nano median.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Favikon's January 2026 analysis identifies 1.1% as the median engagement rate for nano-tier LinkedIn creators.",
+   "url": "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a median 2.34% at 1,000-5,000 followers and 1.66% above 50,000.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Taplio's March 2026 benchmark of 219,456 LinkedIn posts reports a median engagement rate of 2.34% at 1,000-5,000 followers and 1.66% above 50,000 followers, using likes plus comments over views.",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Micro | 5K–25K | 3.87% | 2.54% | 5.63% |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SociaVault reports the median LinkedIn engagement rate for micro accounts (5K–25K) is 3.87%, with a 25th–75th percentile range of 2.54%–5.63%.",
+   "url": "https://sociavault.com/blog/good-engagement-rate-linkedin-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts under 1,000 followers regularly hit 5–8% ER because nearly every follower sees every post.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LinkedIn accounts with under 1,000 followers regularly reach 5–8% engagement rate because nearly every follower sees every post.",
+   "url": "https://www.revenuelab.fyi/linkedin-engagement-rate-calculator",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Then 399 divided by 8,400 = 0.0475, so **4.75 percent**.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the worked example, an 8,400-impression post yields a 4.75% engagement rate under LinkedIn's own formula (all interactions including clicks, over impressions).",
+   "url": "https://ligosocial.com/blog/how-to-calculate-linkedin-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "total engagement of a post (the sum of reactions, comments, and shares) divided by the number of impressions the post received, multiplied by 100",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Socialinsider defines LinkedIn engagement rate as reactions, comments and shares divided by impressions, multiplied by 100, per post.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 1,001-5,000 | 132,021 | 2.68% | 3.30% | 1.56% | 4.29% |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "AuthoredUp found a median LinkedIn engagement rate of 2.68% for creators with 1,001-5,000 followers (mean 3.30%).",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Native document (carousel PDF) | 7.00% | +14% | 2 |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "LinkedIn native document (carousel PDF) posts have the highest engagement rate by format at 7.00% (by impressions), up 14% year on year.",
+   "url": "https://www.bulkpublish.com/blog/linkedin-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "company pages averaging a 1.56% engagement rate and personal profiles 0.91%",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Ordinal's analysis of 248,268 posts across 3,712 accounts found LinkedIn company pages averaging a 1.56% engagement rate and personal profiles 0.91%.",
+   "url": "https://statisticsfundamentals.com/blog/marketing/linkedin-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 2,500 to 4,999 | 8,933 | 160 | 9 | 2.42% |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "ContentIn's benchmark found the median engagement rate for LinkedIn accounts with 2,500 to 4,999 followers was 2.42%, the highest of any follower band.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Favikon reports lower percentage thresholds for larger follower tiers.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Favikon reports lower engagement percentage thresholds for larger follower tiers, though this does not prove that growth causes an individual account's engagement to fall.",
+   "url": "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "puts the median at 0.93% for 1,000-10,000 followers and 0.05% for 100,000-500,000.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Favikon's September 2026 sample of 499 creator profiles reports a median engagement rate of 0.93% for 1,000-10,000 followers and 0.05% for 100,000-500,000 followers.",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Mid | 25K–100K | 2.74% | 1.83% | 4.02% |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SociaVault reports the median LinkedIn engagement rate for mid-tier accounts (25K–100K) is 2.74%, with a 25th–75th percentile range of 1.83%–4.02%.",
+   "url": "https://sociavault.com/blog/good-engagement-rate-linkedin-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts over 1M followers struggle to clear 1.5% because the algorithm caps organic reach.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LinkedIn accounts with over 1M followers struggle to clear a 1.5% engagement rate because the algorithm caps organic reach.",
+   "url": "https://www.revenuelab.fyi/linkedin-engagement-rate-calculator",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "189 divided by 8,400 = 0.0225, so **2.25 percent**.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the same example, the common calculator formula (reactions, comments, reposts over impressions) gives 2.25%, showing that including clicks can roughly double the result.",
+   "url": "https://ligosocial.com/blog/how-to-calculate-linkedin-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Native document | 6.10% | 7.00% |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Socialinsider's 2025 LinkedIn engagement rates by format were: native document 7.00%, multi image 6.45%, video 6.00%, image 5.30%, text 4.50%, poll 4.20%, link 3.25%.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 5,001-20,000 | 153,945 | 2.53% | 3.24% | 1.43% | 4.23% |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "AuthoredUp found a median LinkedIn engagement rate of 2.53% for creators with 5,001-20,000 followers (mean 3.24%).",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn’s 5.20% is calculated against impressions, not followers. The same study’s Instagram figure of 0.48% is calculated against followers.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "LinkedIn's 5.20% average is calculated against impressions, not followers, whereas the same study's Instagram figure of 0.48% is calculated against followers.",
+   "url": "https://www.bulkpublish.com/blog/linkedin-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "personal profiles generated 1.22 billion impressions compared to 162.5 million for company pages",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the same Ordinal analysis, personal profiles generated 1.22 billion impressions versus 162.5 million for company pages, so reach volume and engagement rate move in opposite directions across account types.",
+   "url": "https://statisticsfundamentals.com/blog/marketing/linkedin-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 5,000 to 9,999 | 10,090 | 128 | 10 | 2.24% |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "ContentIn's benchmark found the median engagement rate for LinkedIn accounts with 5,000 to 9,999 followers was 2.24%.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Favikon's January 2026 analysis reports four quartile bands for each creator tier.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Favikon's January 2026 report gives four quartile bands (Q1-Q4) for each creator tier, where Q2 is the middle-lower band and the median is the Q2/Q3 boundary.",
+   "url": "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rival IQ's 2023 company pages ran from 0.87% under 5,000 followers to 0.11% above 100,000.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Rival IQ's 2023 company-page benchmark ranged from 0.87% engagement for pages under 5,000 followers to 0.11% for pages above 100,000 followers.",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Macro | 100K–500K | 1.89% | 1.14% | 2.94% |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SociaVault reports the median LinkedIn engagement rate for macro accounts (100K–500K) is 1.89%, with a 25th–75th percentile range of 1.14%–2.94%.",
+   "url": "https://sociavault.com/blog/good-engagement-rate-linkedin-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn's overall platform-wide engagement rate sits around 2–3% in 2026 — significantly higher than Instagram (0.5–1%), Facebook (0.3–0.6%), or X/Twitter (0.05%).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LinkedIn's platform-wide engagement rate is around 2–3% in 2026, higher than Instagram (0.5–1%), Facebook (0.3–0.6%), and X/Twitter (0.05%).",
+   "url": "https://www.revenuelab.fyi/linkedin-engagement-rate-calculator",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "189 divided by 5,900 = 0.0320, so **3.20 percent**.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the example, engagement by members reached (excluding clicks) is 3.20%, and by followers (excluding clicks) is 5.91%.",
+   "url": "https://ligosocial.com/blog/how-to-calculate-linkedin-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Native documents and multi-image posts were LinkedIn's most engaging formats in Q3 2026, both averaging a 6.40% engagement rate by impressions",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Q3 2026, native documents and multi-image posts were LinkedIn's most engaging formats, both averaging a 6.40% engagement rate by impressions.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 20,001-50,000 | 43,771 | 2.38% | 3.21% | 1.29% | 4.16% |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "AuthoredUp found a median LinkedIn engagement rate of 2.38% for creators with 20,001-50,000 followers (mean 3.21%).",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Video | 6.00% | +7% | 4 |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "By format, LinkedIn company page engagement rates (by impressions) are: multi-image 6.45%, video 6.00%, image 5.30%, text only 4.50%, poll 4.20%, link post 3.25%.",
+   "url": "https://www.bulkpublish.com/blog/linkedin-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Multi-image (carousel) posts | 6.60% | Highest engagement; captions under 19 words drive highest rates",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "SocialInsider reports multi-image (carousel) posts on LinkedIn company pages have the highest average engagement rate at 6.60%.",
+   "url": "https://statisticsfundamentals.com/blog/marketing/linkedin-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The only unambiguous movement is the drop at 10,000+**, where the median rate falls to 1.77%, below every smaller band.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "ContentIn's benchmark found the median engagement rate for LinkedIn accounts with 10,000+ followers fell to 1.77%, below every smaller band.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**5.20% is Socialinsider's reported average in its annual 2026 report, using 2025 observations**.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Socialinsider's annual 2026 report, using 2025 observations, reports a 5.20% average engagement rate by impressions for LinkedIn business Pages, based on 1.3 million posts from 16,645 Pages.",
+   "url": "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Company pages sit at a median 2.59% and personal profiles at 2.36%, counting reactions, comments and reposts but not clicks",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Across AuthoredUp's 894,168 posts (July 2025-June 2026), company pages have a median engagement rate of 2.59% and personal profiles 2.36%, excluding clicks.",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Mega | 500K+ | 1.08% | 0.67% | 1.74% |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SociaVault reports the median LinkedIn engagement rate for mega accounts (500K+) is 1.08%, with a 25th–75th percentile range of 0.67%–1.74%.",
+   "url": "https://sociavault.com/blog/good-engagement-rate-linkedin-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a 5% ER on a 1k account and a 1.5% ER on a 500k account are roughly equivalent performance after adjusting for tier.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Engagement rate on LinkedIn falls as follower count grows; a 5% ER on a 1k account is roughly equivalent to a 1.5% ER on a 500k account after tier adjustment.",
+   "url": "https://www.revenuelab.fyi/linkedin-engagement-rate-calculator",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "399 divided by 3,200 = 0.1247, so **12.47 percent**.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Engagement rate by followers, using LinkedIn's fuller numerator, reaches 12.47% in the example, illustrating how the denominator choice changes results for a 3,200-follower account.",
+   "url": "https://ligosocial.com/blog/how-to-calculate-linkedin-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "averaging an engagement rate of 2.50%, also lower compared to Q2's 3.40% values",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Q3 2026 link posts averaged 2.50% engagement on LinkedIn, down from 3.40% in Q2, making them the lowest-performing format.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 50,001-100,000 | 17,931 | 1.78% | 2.53% | 0.99% | 3.16% |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "AuthoredUp found a median LinkedIn engagement rate of 1.78% for creators with 50,001-100,000 followers (mean 2.53%).",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same post is 6.25% or 2.08% depending on the denominator.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The same LinkedIn post can measure 6.25% by impressions, 8.06% by reach, or 2.08% by followers, so the denominator changes the rate substantially.",
+   "url": "https://www.bulkpublish.com/blog/linkedin-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Native document posts (PDF uploads) | 6.10%",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Native document posts (PDF uploads) average a 6.10% engagement rate and video posts 5.60% on LinkedIn company pages.",
+   "url": "https://statisticsfundamentals.com/blog/marketing/linkedin-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median engagements climb cleanly from 5 to 13 as an audience grows from under 1,000 to over 10,000 followers.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Median engagements per post on LinkedIn rise with audience size, from 5 for accounts under 1,000 followers to 13 for accounts over 10,000, while engagement rate does not rise.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "multi-image 6.90%, native document 6.60%, video 5.90%, single image 5.20%, poll 4.50%, text-only 3.95%, link 3.30%.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Socialinsider's Q2 2026 organic LinkedIn Page engagement by impressions varies by format: multi-image 6.90%, document 6.60%, video 5.90%, single image 5.20%, poll 4.50%, text 3.95%, link 3.30%.",
+   "url": "https://www.goextrovert.com/blog/linkedin-engagement-rate-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it measured 0.41% by followers and 4.73% by impressions.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A 2023 report of over 58,000 company-page posts measured engagement at 0.41% by followers versus 4.73% by impressions, showing the denominator choice drastically changes the rate.",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The median engagement rate on LinkedIn is **3.16%**",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SociaVault's analysis of 40,000+ LinkedIn profiles found an overall median LinkedIn engagement rate of 3.16%.",
+   "url": "https://sociavault.com/blog/good-engagement-rate-linkedin-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2–3% is the platform average. 3–5% is solidly above average.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On LinkedIn, an engagement rate of 3–5% is considered solidly above average, while 2–3% is the platform average.",
+   "url": "https://www.revenuelab.fyi/linkedin-engagement-rate-calculator",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "On a post that runs for several days, impressions routinely land 30 to 60 percent above members reached",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Impressions typically run 30 to 60 percent above members reached on multi-day posts, which is why impression-based and reach-based rates differ.",
+   "url": "https://ligosocial.com/blog/how-to-calculate-linkedin-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "which decreased from 4.50% in Q2 2026 to 3.60% in Q3",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Polls on LinkedIn dropped from 4.50% engagement in Q2 2026 to 3.60% in Q3, the largest decrease among formats.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 100,001+ | 7,906 | 1.53% | 1.99% | 0.92% | 2.53% |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "AuthoredUp found a median LinkedIn engagement rate of 1.53% for creators with over 100,000 followers (mean 1.99%).",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we could not find a comparable large-sample 2026 study of profile engagement with a stated methodology, so this page does not give a number for them.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The benchmark covers business pages only and does not provide a number for personal profiles, as no comparable large-sample 2026 study with a stated methodology was found.",
+   "url": "https://www.bulkpublish.com/blog/linkedin-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1,000\\u20135,000 followers | 40.75% | Fastest-growing segment on the platform",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "The source does not give engagement rates by account size; it gives follower growth rates by size band, with pages of 1,000–5,000 followers growing 40.75% year over year, the fastest-growing segment.",
+   "url": "https://statisticsfundamentals.com/blog/marketing/linkedin-statistics/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q14"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3c2a7bfb79ce9ad9",
+ "resolved_url": "https://www.digitalapplied.com/blog/ai-agent-evaluation-pipeline-2026-testing-methodology",
+ "url": "https://www.digitalapplied.com/blog/ai-agent-evaluation-pipeline-2026-testing-methodology",
+ "verdicts": {
+  "A recommended gold-set construction method is to hand-build about 20 dimension tuples, then scale with LLM-generated variations converted to natural language.": 1,
+  "Anthropic's guidance, as cited by the article, recommends starting with 20–50 evaluation tasks drawn from real production failures rather than waiting for hundreds of curated examples.": 1,
+  "As pipelines mature, CI datasets are purpose-built sets of eventually 100-plus examples covering core features and known regressions, run on every commit.": 1,
+  "Production evaluation samples live traces asynchronously and relies on reference-free evaluators, since most real traffic has no ground-truth answer.": 1,
+  "Teams source the early iteration dataset from actual production failures instead of curated wishlists, because early agents have large per-change effect sizes and a small set gives enough signal.": 1,
+  "The article describes a measurement loop of a golden dataset drawn from real failures, trusted graders, a judge calibrated against human reviewers, and a CI gate that blocks regressions.": 1
+ },
+ "version": "insight-verify-v4"
+}

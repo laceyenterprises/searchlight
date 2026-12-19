@@ -1,0 +1,511 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "f3b7f066df400086",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "review in two passes with a different reader for each and keep push, merge and authorship with a human.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article's flow sends agent-written changes through a three-pass review: an automated pass by a separate agent session, a human pass, and a CI pass.",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Calibrating LLM judges; subjective dimensions automated methods cannot capture; high-confidence edge case audits",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Mastra guide lists human evaluation as suited to high-confidence edge case audits, subjective dimensions automated methods cannot capture, and calibrating LLM judges.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "User feedback and transcript review are ongoing practices to fill the gaps: triage feedback constantly, sample transcripts to read weekly, and dig deeper as needed.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Anthropic recommends teams triage user feedback constantly and sample transcripts to read weekly as ongoing practices for choosing which production agent outputs get human review.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Automated scorers, such as LLM-as-a-judge or deterministic checks, flag traces below a quality threshold and send them to review",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Braintrust describes score-based routing, where automated scorers (LLM-as-a-judge or deterministic checks) flag traces below a quality threshold for human review, typically covering 5-15% of production traces depending on the threshold.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the available evidence cannot support a verdict, send the case for human review.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Arize's guide says that when the available evidence cannot support a verdict in an agent evaluation, the case should be sent for human review.",
+   "url": "https://arize.com/ai-agents/agent-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Critical decisions or high-stakes actions require human approval before the orchestrator proceeds. Publishing customer-facing content, approving budget allocations, or escalating a service incident to",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "monday.com's orchestration guidance says critical decisions or high-stakes actions, such as publishing customer-facing content, approving budget allocations, or escalating a service incident to a client, require human approval before the orchestrator proceeds.",
+   "url": "https://monday.com/blog/ai-agents/ai-orchestration/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent escalates when confidence, policy, or business impact crosses a threshold",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "MetaCTO's operating model has agents escalate to humans when confidence, policy, or business impact crosses a threshold, in semi-autonomous monitoring and routing work.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Data Enrichment: Fully automated processing, with exceptions and low-confidence scores routed to a human queue.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "For data enrichment, the author's pattern is fully automated processing, with exceptions and low-confidence scores routed to a human queue.",
+   "url": "https://medium.com/@fahimulhaq/how-id-build-an-ai-agent-that-actually-survives-production-8d4889f45a65",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use human approval for external communications, client data updates, compliance work, and other high-impact actions.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The LaunchLemonade guide recommends requiring human approval for external communications, client data updates, compliance work, and other high-impact actions.",
+   "url": "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A separate agent session or a dedicated review command in your harness, receives the diff and the issue, not the writing session's conclusions.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The first review pass is automated: a separate agent session or dedicated review command receives only the diff and the issue, not the writing session's conclusions.",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gold-standard quality; calibrating model-based graders",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Human review is used as the gold-standard grader for calibrating model-based (LLM-as-judge) graders, rather than as a primary method at scale.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reserve systematic human studies for calibrating LLM graders or evaluating subjective outputs where human consensus serves as the reference standard.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Systematic human studies are reserved for calibrating LLM graders or evaluating subjective outputs where human consensus is the reference standard.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces that involve financial transactions, data changes, user-facing escalations, or compliance-sensitive actions, regardless of automated scores",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Braintrust recommends high-stakes sampling: reviewing all traces involving financial transactions, data changes, user-facing escalations, or compliance-sensitive actions regardless of automated scores.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with common production requests, high-risk edge cases, and failures collected from traces, evaluator results, or human review.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Arize's guide says that teams build fixed comparison task sets from common production requests, high-risk edge cases, and failures collected from traces, evaluator results, or human review.",
+   "url": "https://arize.com/ai-agents/agent-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The orchestrator routes drafts to a human reviewer for approval, pausing until sign-off.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In monday.com's marketing workflow example, the orchestrator routes content agent drafts to a human reviewer and pauses the workflow until sign-off, after which asset generation proceeds.",
+   "url": "https://monday.com/blog/ai-agents/ai-orchestration/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Low-risk updates can be queued or auto-applied; high-risk updates require approval",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For system updates and write-backs, MetaCTO's model auto-applies or queues low-risk updates, while high-risk updates require human approval.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customer Support Drafts: Agent generates the response template; human reviews and edits before sending.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For customer support drafts, the agent generates a response template and a human reviews and edits it before it is sent, so every output goes to review.",
+   "url": "https://medium.com/@fahimulhaq/how-id-build-an-ai-agent-that-actually-survives-production-8d4889f45a65",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "allow administrators to flag agent actions that need human review before they run.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LaunchLemonade's Team and Enterprise plans let administrators flag specific agent actions that need human review before they run.",
+   "url": "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "find correctness bugs, name the inputs that trigger each one and say what the diff does not test.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The automated reviewer is narrowly briefed to find correctness bugs, name triggering inputs, and say what the diff does not test; its output is treated as findings to verify, not a verdict.",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Expert review with annotation guidelines; inter-annotator agreement measurement",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Human evaluation is done through expert review with annotation guidelines and inter-annotator agreement measurement.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They evolved from manual grading to LLM graders with criteria defined by the product team and periodic human calibration",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Descript moved from manual grading to LLM graders whose criteria are defined by the product team, with periodic human calibration.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review a fixed percentage of production traces to catch drift and failure patterns that automated scorers miss",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Braintrust suggests random production sampling of about 1-5% of total traffic to catch drift and failure patterns that automated scorers miss.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LLM judge calibrated against human-reviewed examples",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Arize's guide recommends calibrating LLM judges for response quality against human-reviewed examples, which are used as labels.",
+   "url": "https://arize.com/ai-agents/agent-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The orchestrator prioritizes flagged interactions and routes them to senior support staff with full context about the customer’s history and current issue.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In monday.com's support workflow example, the orchestrator prioritizes flagged at-risk interactions (negative sentiment) and routes them to senior support staff with full customer context, while a response drafting agent prepares a suggested resolution for the human.",
+   "url": "https://monday.com/blog/ai-agents/ai-orchestration/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human reviews before customer-facing action",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In MetaCTO's model, customer-facing actions in customer or account prep go to a human for review before the action is taken.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is one that recovers predictably, flags its own uncertainties, and escalates to an operator when thresholds are exceeded.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A resilient production agent is described as one that flags its own uncertainties and escalates to an operator when thresholds are exceeded.",
+   "url": "https://medium.com/@fahimulhaq/how-id-build-an-ai-agent-that-actually-survives-production-8d4889f45a65",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Examples include sending a client email, finalising a compliance report, or pushing information into a connected system.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LaunchLemonade gives sending a client email, finalising a compliance report, and pushing information into a connected system as examples of actions flagged for review, where a reviewer can approve or reject before execution.",
+   "url": "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A finding that says \"consider adding error handling\" is noise.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Findings that come with a concrete failing input are worth checking, whereas vague suggestions such as 'consider adding error handling' are treated as noise.",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Non-deterministic; requires calibration against human judgment",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Model-based LLM-as-judge graders need calibration against human judgment, which is a reason to route some outputs to human reviewers.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Once the system is robust, it’s sufficient to use human review only occasionally.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "LLM-as-judge graders should be closely calibrated against human experts, and once the system is robust, human review is needed only occasionally.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces tied to errors, timeouts, or user complaints first so teams can address the most visible problems quickly",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Braintrust recommends failure-first prioritization, reviewing traces tied to errors, timeouts, or user complaints first so teams can address the most visible problems quickly.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an average success rate can hide rare unauthorized actions",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Arize's guide says that reliability thresholds should reflect both failure frequency and operational consequence, because an average success rate can hide rare unauthorized actions.",
+   "url": "https://arize.com/ai-agents/agent-evaluation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A guardrail might prevent a content-generating agent from publishing directly to a customer-facing channel without human review.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "monday.com suggests guardrails as a mechanism to ensure certain outputs, such as a content-generating agent's publication to customer-facing channels, go through human review rather than being published directly.",
+   "url": "https://monday.com/blog/ai-agents/ai-orchestration/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human edits and approves external or sensitive output",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In drafting and communication, MetaCTO's model routes external or sensitive agent output to a human for editing and approval.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The goal of production engineering is not to remove humans entirely; it is to allocate human attention where it creates the highest value.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The author argues human involvement should be allocated to where attention creates the most value, rather than removing humans entirely, and that partially autonomous agents are often more useful than fully autonomous ones.",
+   "url": "https://medium.com/@fahimulhaq/how-id-build-an-ai-agent-that-actually-survives-production-8d4889f45a65",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Approvals | What requires human sign-off? | Final client strategy and actions |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the client briefing example, final client strategy and actions are the outputs that require human sign-off.",
+   "url": "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a fresh agent with no memory of the writing session is a good first reviewer and a cheap one.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The agent should not review its own output with its own context; a fresh agent with no memory of the writing session is recommended as a cheap first reviewer.",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Expensive and slow; not scalable as a primary method",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Human evaluation is expensive and slow, so it is not scalable as a primary method, which limits how many production outputs can be sent to reviewers.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Production monitoring kicks in post-launch to detect distribution drift and unanticipated real-world failures.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Production monitoring is used post-launch to detect distribution drift and unanticipated real-world failures, complementing human transcript review.",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The strongest review workflow combines all four strategies.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Braintrust advises combining all four selection strategies: score-based routing for quality-driven reviews, high-stakes sampling for risk, random sampling for blind spots, and failure-first for urgent problems.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with agents that assist people, suggesting actions, drafting outputs for review, flagging items for attention, and gradually increase agent autonomy as trust and confidence build.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "monday.com recommends starting with agents that assist people by suggesting actions, drafting outputs for review, and flagging items, then increasing autonomy gradually as trust builds.",
+   "url": "https://monday.com/blog/ai-agents/ai-orchestration/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Refund above policy, legal-sensitive language, high-value account response",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In customer support, MetaCTO's model requires human approval for refunds above policy, legal-sensitive language, and high-value account responses.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Review Agent | Checks format, completeness, and policy | Draft and checklist | Issues list or pass result | Approve high-risk content alone |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The guide's Review Agent role is not allowed to approve high-risk content alone, so high-risk content goes to a human.",
+   "url": "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Pass two is human and it is not a line-by-line read.** The human reviewer has three questions:",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Pass two is a human review that is not a line-by-line read; the human reviewer works from three questions.",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewing every production trace is impractical for any agent handling real traffic.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Braintrust states that reviewing every production trace is impractical, so human reviewers should be directed to traces where manual review adds the most value.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if the reviewer rejects the draft, route it back to the content agent with feedback), error recovery (if the scheduling agent encounters a publishing failure, retry or alert a human)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "monday.com describes conditional logic in orchestration where a reviewer's rejection of a draft routes it back to the content agent with feedback, and publishing failures trigger a retry or a human alert.",
+   "url": "https://monday.com/blog/ai-agents/ai-orchestration/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Angry sentiment, missing source data, policy conflict, account risk",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In customer support, MetaCTO's model triggers escalation on angry sentiment, missing source data, policy conflict, or account risk.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scale only after a small pilot produces useful, reviewable results.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The guide advises scaling a multi-agent team only after a small pilot yields useful, reviewable results, starting with a repeatable workflow such as onboarding, reporting, or meeting follow-up.",
+   "url": "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Configure branch protection so that a new push dismisses stale approvals.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Pass three is CI acting as a reviewer: required status checks on the protected branch, coding-standard job, static analysis reporting only new issues, and the full test matrix, with branch protection dismissing stale approvals on new pushes.",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A scalable workflow scores production traffic automatically and reserves human review for flagged traces, high-stakes actions, and a small random sample.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Braintrust advises a scalable workflow that scores production traffic automatically and reserves human review for flagged traces, high-stakes actions, and a small random sample.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Human involvement | Strategic oversight, checkpoint approvals | Minimal once configured |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "monday.com characterizes human involvement in orchestration as strategic oversight and checkpoint approvals, versus minimal involvement for individual agents once configured.",
+   "url": "https://monday.com/blog/ai-agents/ai-orchestration/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Amount above threshold, missing approval, vendor mismatch",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In finance operations, MetaCTO's model requires human approval for payment release, vendor disputes, and accounting policy exceptions, with escalation on amounts above threshold, missing approval, or vendor mismatch.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The drafting agent cannot send information externally. The human reviewer remains responsible for the meeting plan.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the example design, the drafting agent cannot send information externally and the human reviewer remains responsible for the meeting plan.",
+   "url": "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the agent never runs `git push`, never opens or merges a pull request and never posts a comment on someone else's issue.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Humans keep outward actions (push, opening/merging PRs, commenting on others' issues), so review of the agent's work happens before it enters the shared record.",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Daily triage handles score failures and user complaints that need immediate attention. Weekly batch review covers sampled production traces and helps teams spot drift.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Braintrust suggests structuring review cadence in layers: daily triage of score failures and user complaints, weekly batch review of sampled traces to spot drift, and sprint-level analysis of failure tags.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human approves findings used in decisions",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In research and synthesis, MetaCTO's model has a human approve findings that will be used in decisions.",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q22"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "2747cc3296e19b66",
+ "resolved_url": "https://www.revenuelab.fyi/linkedin-engagement-rate-calculator",
+ "url": "https://www.revenuelab.fyi/linkedin-engagement-rate-calculator",
+ "verdicts": {
+  "Engagement rate on LinkedIn falls as follower count grows; a 5% ER on a 1k account is roughly equivalent to a 1.5% ER on a 500k account after tier adjustment.": 1,
+  "LinkedIn accounts with over 1M followers struggle to clear a 1.5% engagement rate because the algorithm caps organic reach.": 1,
+  "LinkedIn accounts with under 1,000 followers regularly reach 5–8% engagement rate because nearly every follower sees every post.": 1,
+  "LinkedIn's platform-wide engagement rate is around 2–3% in 2026, higher than Instagram (0.5–1%), Facebook (0.3–0.6%), and X/Twitter (0.05%).": 1,
+  "LinkedIn's tier benchmarks for engagement rate by follower count are: under 1k 5%+, 1k–10k 3.5%+, 10k–50k 2.8%+, 50k–250k 2.2%+, 250k–1M 1.6%+, and 1M+ 1.2%+.": 1,
+  "On LinkedIn, an engagement rate of 3–5% is considered solidly above average, while 2–3% is the platform average.": 1
+ },
+ "version": "insight-verify-v4"
+}

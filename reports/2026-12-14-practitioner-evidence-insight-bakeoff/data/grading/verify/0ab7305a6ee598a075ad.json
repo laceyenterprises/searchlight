@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "d30f42ab48b56f1c",
+ "resolved_url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/",
+ "url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/",
+ "verdicts": {
+  "After one AI-assisted CNET story was cited for factual errors, the CNET Money editorial team conducted a full audit of the AI-assisted stories.": 1,
+  "CNET Money launched the AI test in November using an internally designed AI engine (not ChatGPT) to help editors create basic explainers on financial services topics.": 1,
+  "CNET issued corrections on 41 of the 77 stories it wrote using its AI tool, roughly 53% of those articles.": 1,
+  "CNET issued corrections on 41 of the 77 stories written with its AI tool, roughly 53% of the AI-assisted articles it published.": 1,
+  "CNET issued corrections on 41 of the 77 stories written with its AI tool, which is about 53%.": 1,
+  "CNET issued corrections on 41 out of 77 stories written with its AI tool, about 53% of the AI-assisted articles audited.": 1,
+  "CNET published 77 AI-assisted finance explainers, corrected 41 after an audit, and paused the tool.": 1,
+  "CNET published 77 short AI-assisted stories, about 1% of the total content published on its site during the same period.": 1,
+  "CNET said only a small number of its AI-assisted articles needed substantial correction, while several others had minor issues such as incomplete company names or transposed numbers.": 1,
+  "CNET said only a small number of its AI-assisted articles needed substantial correction, while several others had minor issues.": 1,
+  "CNET's 77 AI-assisted stories made up about 1% of the total content published on its site during the same period.": 1,
+  "CNET's Money editorial team ran a full audit of its AI-assisted stories after one was cited for factual errors.": 1,
+  "The minor issues in CNET's AI-assisted articles included incomplete company names, transposed numbers and vague language.": 1
+ },
+ "version": "insight-verify-v4"
+}

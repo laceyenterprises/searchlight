@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "2d0d91941a48c46a",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Google:        41,900 views (54%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Google was the largest traffic source for amanhimself.dev in 2025, sending 41,900 views, about 54% of page views.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google is the main source of visits to my blog, at 68% of visitors coming from their its results",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Google search results were the main referrer to the stfn.pl blog in 2025, accounting for 68% of visitors.",
+   "url": "https://stfn.pl/blog/90-2025-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search engines: 60.5%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Search engines accounted for 60.5% of Diverse Tech Geek's blog traffic from late April to late October 2025, making them the largest source.",
+   "url": "https://www.diversetechgeek.com/blog-status-update-october-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Search Engines | 90684 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "On Jamie Tanna's blog in 2025, search engines were the largest referral channel, sending 90,684 visits.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| (direct) | 391 |\n| Google | 382 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On Jake Goldsborough's blog, direct traffic (391 hits) and Google (382 hits) were nearly tied as the top two referrers over the last 90 days.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most of the traffic to the site was \"organic search\" - Google.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Core Lab's Ghost blog author reported that most of the site's traffic came from organic search (Google).",
+   "url": "https://corelab.tech/self-hosted-ghost-blog-metrics-costs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reddit and Hacker News send nearly nine in ten readers; every search engine put together sends under one in twenty.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "On David Álvarez Rosa's blog, Reddit and Hacker News together send nearly nine in ten readers.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Hacker News | 22% |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "On Josh Beckman's blog, Hacker News accounted for 22% of site visits in 2025, making it the largest identified referrer.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Hacker News - 27,623 hits\n2. Unknown - 25,985 hits\n3. TLDR - 4,315 hits\n4. Reddit - 4,077 hits\n5. Google - 1,560 hits",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "On Vale.Rocks, Hacker News was the top identified referrer for 2025 overall, sending 27,623 hits, just ahead of the 'Unknown' category at 25,985 hits.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most of my traffic is marked as \"direct\". Those are probably people like me that block trackers.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On Matthew Brunelle's blog, most traffic is marked as \"direct\", which the author attributes to readers who block trackers.",
+   "url": "https://blog.matthewbrunelle.com/google-decided-to-index-my-blog-again/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Direct:        24,900 views (32%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Direct traffic was the second-largest source for amanhimself.dev in 2025, with 24,900 views (32%).",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with an additional 5% that came from that one time when my blog post was listed in the Discover widget on Android phones",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "An additional 5% of stfn.pl visitors came from a single occasion when a post was featured in Android's Discover widget, which produced about a week's worth of traffic in a few hours.",
+   "url": "https://stfn.pl/blog/90-2025-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Direct entry: 37%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Direct entry was the second-largest source of Diverse Tech Geek's blog traffic at 37% over the six-month period.",
+   "url": "https://www.diversetechgeek.com/blog-status-update-october-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Direct Entry | 84663 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Direct entry was nearly as large as search for Jamie Tanna's blog in 2025, at 84,663 visits.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DuckDuckGo (45) and Kagi (19) combined still trail Google by an order of magnitude.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "DuckDuckGo (45 hits) and Kagi (19 hits) together still trail Google by roughly an order of magnitude as referrers to Goldsborough's blog.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Because the content focuses purely on unique, practical utility, the search spiders picked it up almost immediately.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Core Lab's author said search engines indexed the new site almost immediately, avoiding the feared 'Google Sandbox' delay, which they attributed to unique, practical content.",
+   "url": "https://corelab.tech/self-hosted-ghost-blog-metrics-costs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reddit 69% hacker news 20% search engines<5% others 6%",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "On David Álvarez Rosa's blog, Reddit is the largest referral channel at 69% of traffic.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I think the high proportion of `(unknown)` referrals is coming from internally-shared links to my site.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The largest referrer category on Josh Beckman's blog in 2025 was unknown (31% of visits), which the author attributes to internally-shared links to the site.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Hacker News - 21,376 hits\n2. Unknown - 13,761 hits\n3. TLDR - 2,934 hits\n4. Reddit - 2,281 hits",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In Q1 2025, Hacker News sent 21,376 hits to the Vale.Rocks blog, more than the Unknown category (13,761) and TLDR (2,934).",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the next biggest source of the traffic is Hacker News when other people happen to submit my posts.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On Matthew Brunelle's blog, Hacker News is the next biggest traffic source after direct, driven by other people submitting his posts.",
+   "url": "https://blog.matthewbrunelle.com/google-decided-to-index-my-blog-again/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Yandex:         2,400 views\nBing:           2,100 views\nDuckDuckGo:     1,300 views",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Alternative search engines sent far less traffic to amanhimself.dev in 2025: Yandex 2,400 views, Bing 2,100 views, and DuckDuckGo 1,300 views.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Second is duckduckgo and third is Reddit. I don't read Reddit much, but I post my blog posts to the theme of POSSE.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DuckDuckGo was the second-largest referrer and Reddit the third for the stfn.pl blog, with Reddit traffic coming from the author posting their articles there.",
+   "url": "https://stfn.pl/blog/90-2025-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Campaigns: 1.3% (mostly from ChatGPT)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Campaign traffic to Diverse Tech Geek was 1.3% of the total, mostly coming from ChatGPT.",
+   "url": "https://www.diversetechgeek.com/blog-status-update-october-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Social Networks | 29963 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Social networks sent about 29,963 visits to Jamie Tanna's blog in 2025, the third-largest channel.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "almost all long-term traffic comes from search and internal links, not social media.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Goldsborough's blog gets almost all of its long-term traffic from search and internal links rather than social media.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organic Social (Reddit): This was my primary launchpad.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Core Lab's author described Reddit, via shares in homelab and self-hosting subreddits, as the primary launchpad that drove the initial waves of high-intent readers.",
+   "url": "https://corelab.tech/self-hosted-ghost-blog-metrics-costs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reddit 69% hacker news 20% search engines<5% others 6%",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "On David Álvarez Rosa's blog, Hacker News accounts for about 20% of traffic.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Google | 4% |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Google search sent only about 4% of Josh Beckman's blog visits in 2025, far less than Hacker News.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Unknown - 18,943 hits\n2. Hacker News - 15,102 hits\n3. Bluesky - 1,861 hits\n4. Google - 1,455 hits",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In Q3 2026, Hacker News sent 15,102 hits to Vale.Rocks, second only to Unknown (18,943) and far above Bluesky (1,861) and Google (1,455).",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Traditional social, the non-aggregators, is only 8% of traffic.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Traditional (non-aggregator) social media accounts for only 8% of traffic to Matthew Brunelle's blog.",
+   "url": "https://blog.matthewbrunelle.com/google-decided-to-index-my-blog-again/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Twitter/X:      1,100 views\nGitHub:           310 views\nLinkedIn:         181 views",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Twitter/X sent only about 1,100 views to amanhimself.dev in 2025, GitHub 310 and LinkedIn 181, making social and referral channels minor.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each instance has its own referrer, and sometimes even the client apps put their own ones instead.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Fediverse traffic is hard to measure on stfn.pl because each instance and some client apps use their own referrer, and Mastodon historically sent none, though Fediverse-referred visits are growing steadily.",
+   "url": "https://stfn.pl/blog/90-2025-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The vast majority of traffic is coming from search engines (specifically Google, DuckDuckGo, and Bing) and direct links.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Diverse Tech Geek blog gets most of its traffic from Google, DuckDuckGo, and Bing plus direct links, while AI-based sources like ChatGPT hover around 1%.",
+   "url": "https://www.diversetechgeek.com/blog-status-update-october-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Websites | 5969 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Other websites (referrals) sent 5,969 visits to Jamie Tanna's blog in 2025.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The /blog index, /tags/nixos, and even /resume page each drive 30+ clicks. Once someone lands on the site, they often keep exploring.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Internal navigation pages (the /blog index, /tags/nixos, /resume) each drove 30+ clicks on Goldsborough's blog, so readers often keep exploring after landing.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I believe MOST of my traffic really came from Reddit, as that's the only place I shared other than a few links on Facebook.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Core Lab's author believes most traffic actually came from Reddit, the only place they shared besides a few Facebook links.",
+   "url": "https://corelab.tech/self-hosted-ghost-blog-metrics-costs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every search engine put together sends under one in twenty.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "On David Álvarez Rosa's blog, all search engines combined send under 5% of readers.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| tldrwebdev | 2% |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Josh Beckman's blog received small shares of referral traffic from his own notes site (2%), the tldrwebdev newsletter (2%), and his own newsletter andjosh (1%).",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. Hacker News - 8,243 hits\n3. Google - 1,873 hits\n4. Bluesky - 1,494 hits",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In Q2 2026, Hacker News sent 8,243 hits to Vale.Rocks, well ahead of Google (1,873) and Bluesky (1,494).",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If you remove those top sources, half of my traffic comes from search.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Excluding the top sources, about half of Matthew Brunelle's blog traffic comes from search, a smaller but stable source of visitors.",
+   "url": "https://blog.matthewbrunelle.com/google-decided-to-index-my-blog-again/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google is doing all the heavy lifting here. Social media is basically a rounding error.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The author of amanhimself.dev describes social media as a negligible traffic source compared with Google.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every time I publish a new blog post I publish a link to on both of my Fediverse accounts",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The stfn.pl author shares each new post on two Fediverse accounts, and most conversations about their posts happen there.",
+   "url": "https://stfn.pl/blog/90-2025-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Websites: 0.7%\n- Social networks: 0.5%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Social networks sent only 0.5% of Diverse Tech Geek's traffic, and websites (referrals) sent 0.7%.",
+   "url": "https://www.diversetechgeek.com/blog-status-update-october-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| AI assistants | 34 | | My RSS Feed | 1641 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Jamie Tanna's RSS feed drove 1,641 visits in 2025, and AI assistants only 34 visits, both very small channels.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hacker News isn't the firehose people imagine.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Hacker News sent only 14 hits in 90 days to Goldsborough's blog; a link in /new produces a short spike that fades quickly.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Referrals sat at a modest 1%, which is normal before a deep backlink profile develops.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Core Lab's referral traffic was about 1%, which the author considers normal before a deep backlink profile develops.",
+   "url": "https://corelab.tech/self-hosted-ghost-blog-metrics-costs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The traffic comes in spikes: a post hits a front page, pulls a few thousand reads in a day, then goes quiet.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "David Álvarez Rosa's blog traffic arrives in spikes when a post hits a front page, followed by quiet periods.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "~30,140 visits in the year, with a peak of 7,613 on 2025-08-11.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Josh Beckman's site had roughly 30,140 visits in 2025, with a single-day peak of 7,613 on 2025-08-11, suggesting traffic is spiky.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search Console reported 1,320 clicks from Google, and GoatCounter reported 1,269 visits from Google.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Google search sent comparatively little traffic to Vale.Rocks: Search Console reported 1,320 clicks and GoatCounter 1,269 Google visits in Q1 2026, with Google ranking second among referrers that quarter.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| DuckDuckGo | 59.1% |\n| Google | 15.3% |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Among search referrals to Matthew Brunelle's blog, DuckDuckGo is the largest engine at 59.1%, while Google is only 15.3%.",
+   "url": "https://blog.matthewbrunelle.com/google-decided-to-index-my-blog-again/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "that’s because of one post: “Expo Router Large header titles”, which was shared by the official Expo account.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The roughly 1,100 X (Twitter) visits to amanhimself.dev came largely from one post shared by the official Expo account.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a few fellow blogs whose creators have been so kind to link to my stuff (thank you!), and also, which makes me much less happy, LLMs going through my blog posts.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Other blogs linking to stfn.pl and LLMs crawling its posts also appear among the referrers.",
+   "url": "https://stfn.pl/blog/90-2025-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bluesky: 61.9%\n- Facebook: 11.2%\n- Mastodon: 8.8%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Within Diverse Tech Geek's small social traffic share, Bluesky was the largest source at 61.9%, followed by Facebook at 11.2% and Mastodon at 8.8%.",
+   "url": "https://www.diversetechgeek.com/blog-status-update-october-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It did well on Hacker News, reddit, and was then in many Go newsletters - and was the 9th most popular on Golang Weekly over the year",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A single post on Go 1.24's `go tool` drew traffic spikes from Hacker News, reddit, and Go newsletters, becoming the 9th most popular item on Golang Weekly in 2025.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It got 47 of those 88 hits in the first 7 days. That's almost certainly a referral spike from somewhere",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The 'Rewriting Claude Code in Rust' post got 47 of its first-30-day 88 hits in the first 7 days, which the author attributes to a likely referral spike rather than search.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paid ads sat at 0% because I don't buy ads",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Core Lab received 0% paid ad traffic because the author buys no ads.",
+   "url": "https://corelab.tech/self-hosted-ghost-blog-metrics-costs/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The three most-read posts owe over 41,000 reads to a few such days.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The three most-read posts on David Álvarez Rosa's blog owe over 41,000 reads to a few spike days.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "people find my writing useful enough to share themselves rather than just consuming it from a feed",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The author interprets high unknown referrals as readers sharing links directly rather than consuming via a feed, and notes tracking blockers make the data incomplete.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "First time seeing a significant number of hits from YouTube (402 in total). Mostly from Kevin Powell’s video",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A YouTube video by Kevin Powell drove the first significant YouTube traffic to Vale.Rocks, totalling 402 hits in Q2 2026.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the privacy focused search engines are ~75% of the traffic.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Privacy-focused search engines account for roughly 75% of search traffic to Matthew Brunelle's blog.",
+   "url": "https://blog.matthewbrunelle.com/google-decided-to-index-my-blog-again/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q09"
+}

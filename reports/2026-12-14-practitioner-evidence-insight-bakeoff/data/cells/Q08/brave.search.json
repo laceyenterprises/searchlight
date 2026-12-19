@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:08:45.761720Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6181,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-17",
+   "sha256": null,
+   "sha256_kept": "3d6d9642f1d8e212669eba2ccb24d9c04e348da4fa30882532522a73c008826d",
+   "title": "We Published 600 Blog Posts Nobody Read. Here Is the Data.",
+   "url": "https://sodio.tech/blogs/we-published-600-blog-posts-nobody-read-here-is-the-data"
+  },
+  {
+   "chars_delivered": 9509,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-04",
+   "sha256": null,
+   "sha256_kept": "ba48d85221fcab752e89711c99db5ce5e0c9d3c511340bc0f612756e7d34f973",
+   "title": "I Grew an Engineering Blog from 0 to 463,000 Pageviews - Here's What Worked - DEV Community",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj"
+  },
+  {
+   "chars_delivered": 3861,
+   "chars_kept": 3876,
+   "clip": false,
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "79f3fee75713c89f98fa61b188486c18446a598888bc6cd3faf653f36efc33fe",
+   "title": "Why Longer Posts Are More Popular: A Blogger's Counterintuitive Data - KongchangAI",
+   "url": "https://kongchang.com/en/articles/why-longer-posts-are-more-popular-a-blogger-s-counterintuitive-data"
+  },
+  {
+   "chars_delivered": 6581,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-01",
+   "sha256": null,
+   "sha256_kept": "c97e0591105039aa2401db08007f6b8a62143cd0dad1acf60ee97efe99752677",
+   "title": "Blogging Statistics 2026: Length, Traffic, AI and ROI",
+   "url": "https://www.blazehive.io/statistics/blogging-statistics/"
+  },
+  {
+   "chars_delivered": 10238,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-10",
+   "sha256": null,
+   "sha256_kept": "808b1ea0474a8a0890742b543d77fdb27cd4854bde0432a9c773eebc1a9e3a45",
+   "title": "Why write engineering blog posts? - by Cynthia Dunlop",
+   "url": "https://writethatblog.substack.com/p/why-write-engineering-blog-posts"
+  },
+  {
+   "chars_delivered": 5669,
+   "chars_kept": 5669,
+   "clip": false,
+   "published": "2026-10-18",
+   "sha256": "ac8db132d29df9e554d3d2988632dda8f854dcf9d55f7aaf25c1562da057f8b3",
+   "sha256_kept": "ac8db132d29df9e554d3d2988632dda8f854dcf9d55f7aaf25c1562da057f8b3",
+   "title": "Latest blogging statistics and facts for 2026",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts"
+  },
+  {
+   "chars_delivered": 8077,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2025-04-13",
+   "sha256": null,
+   "sha256_kept": "5de35df1a03ecd6f640c91a89294f961565c3cf192017f6c9f9cd8df879d2962",
+   "title": "Write Less, Reach More? Case Study On Blog Performance",
+   "url": "https://www.harshal-patil.com/post/blog-perf-writing-time-vs-views-2024"
+  },
+  {
+   "chars_delivered": 6581,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-10",
+   "sha256": null,
+   "sha256_kept": "ac2a1faf7da2c56518ca789c7f560fe0eb6f013c09a4f61645c7e3f446466832",
+   "title": "Blogging Statistics 2026: Evidence and Planning Limits",
+   "url": "https://www.digitalapplied.com/blog/blogging-statistics-2026-data-points"
+  },
+  {
+   "chars_delivered": 934,
+   "chars_kept": 955,
+   "clip": false,
+   "published": "2026-08-04",
+   "sha256": null,
+   "sha256_kept": "3e530b18568abce423f3dfaa244aff3704ea88faad2a10fd9f2914f6530ec063",
+   "title": "What I Learned Growing an Engineering Blog from 0 to 463,000 Pageviews | Vuink.com",
+   "url": "https://vuink.com/post/fnunafren-d-dqri/what-i-learned-growing-engineering-blog-463000-pageviews"
+  },
+  {
+   "chars_delivered": 8167,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-06-08",
+   "sha256": null,
+   "sha256_kept": "8f3c211a7dedd752ecbda41d56774926ac87227f3754f7c317acd0ba8f671768",
+   "title": "r/webdev on Reddit: Saw this on Linkedin, do devs often read blogs from these companies?",
+   "url": "https://www.reddit.com/r/webdev/comments/1tzwdoi/saw_this_on_linkedin_do_devs_often_read_blogs/"
+  }
+ ],
+ "latency_ms": 730.8,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q08",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What readership data have teams shared for long-form posts on engineering blogs?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "a9eed3a3555347dca9de1399fd6b9d27",
+ "response": {
+  "chars": 74134,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:08:45.030576Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

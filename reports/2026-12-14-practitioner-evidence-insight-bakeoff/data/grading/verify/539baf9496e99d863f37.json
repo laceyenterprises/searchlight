@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "471e40dfd2614833",
+ "resolved_url": "https://chicong115.com/blog/code-knowledge-base-staleness-20261005",
+ "url": "https://chicong115.com/blog/code-knowledge-base-staleness-20261005",
+ "verdicts": {
+  "Before the fix, the typical setup was a one-time index build, at most refreshed by a nightly cron, with no git-event re-index trigger or TTL.": 1,
+  "In PhoenixDX's scoring code, chunks with commit_distance above 15 are flagged and surfaced to the agent or reviewer.": 1,
+  "PhoenixDX changed its indexer from cron-driven to event-driven, using a webhook on merge-to-main to trigger re-indexing of the changed files within minutes.": 1,
+  "PhoenixDX tags each chunk with a commit_distance (merges since the chunk's content last changed), and retrieval scoring down-weights or flags chunks past a threshold.": 1,
+  "PhoenixDX's merge webhook handler re-indexes the changed files at the merge commit SHA and bumps commit_distance for all other chunks.": 1,
+  "The staleness penalty scales with commit distance via a decay rate of 0.08 per merge, capped at 0.9.": 1
+ },
+ "version": "insight-verify-v4"
+}

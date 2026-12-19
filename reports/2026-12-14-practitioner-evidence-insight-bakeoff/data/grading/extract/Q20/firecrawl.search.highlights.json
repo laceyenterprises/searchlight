@@ -1,0 +1,89 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "94a7f076eb3cea34",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Agent Builder provides a simple interface for you to integrate knowledge sources to make your declarative agent more intelligent and context-aware.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Agent Builder provides an interface for integrating knowledge sources into a declarative agent, intended to make the agent more intelligent and context-aware.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in a recent paper, we evaluated agents on the task of answering complex questions that require connecting information across multiple documents.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The team evaluated agents on answering complex questions that require connecting information across multiple documents, in a recent paper.",
+   "url": "https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Index any textual source, from CRMs and knowledge bases to Confluence, Jira, Notion, Slack and Microsoft Teams.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SupportLogic's Knowledge Agent can index any textual source, including CRMs, knowledge bases, Confluence, Jira, Notion, Slack and Microsoft Teams.",
+   "url": "https://www.supportlogic.com/platform/supportlogic-ambient-ai-agents/knowledge-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one outdated page misleads the requester who reads it and the agent that cites it.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Enjo article says that when an AI knowledge base answers from the same articles, a single outdated page misleads both the human requester who reads it and the agent that cites it.",
+   "url": "https://www.enjo.ai/post/best-knowledge-base-software",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citation Quality Agent:** Checks if the retrieved URLs actually support the legal arguments made.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Harvey uses a Citation Quality Agent to check whether the retrieved URLs actually support the legal arguments made, i.e., whether cited sources back the answer's claims.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We have developed a Microsoft 365 Copilot Agent using Agent Builder and configured a SharePoint-based knowledge repository to support AI-generated training",
+   "quote_found": true,
+   "resolved_url": "https://learn.microsoft.com/en-us/answers/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "source_index": 8,
+   "text": "A Microsoft 365 Copilot Agent built with Agent Builder was configured with a SharePoint-based knowledge repository to support AI-generated training content.",
+   "url": "https://learn.microsoft.com/en-us/questions/6000491/m365-copilot-agent-built-using-agent-builder-fails",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Users could ask the agents questions in Teams, Copilot and it would serve up the relevant content from the SP knowledge base.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Before the reported failure, users could ask Copilot Agents questions in Teams and Copilot and receive relevant content from the SharePoint knowledge base.",
+   "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a user does not have access to a document in the agent's knowledge base, the agent will not include that document's content in its response to that user.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "EPC Group states that a SharePoint Copilot agent omits a document's content from its response to a user who lacks access to that document in the agent's knowledge base (permission-based filtering of grounded answers).",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded?srsltid=AY6E9602emzCRu4qxq31lCztadOtNC6uLvHAjFqpXjnX_jayn5nPjk6S",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an agent’s responses were up to 4x faster and 30% more token-efficient with the knowledge base when retrieving content to answer questions and performing team tasks",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In early internal testing, agent responses using the knowledge base were up to 4x faster and 30% more token-efficient when retrieving content to answer questions and perform team tasks.",
+   "url": "https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q20"
+}

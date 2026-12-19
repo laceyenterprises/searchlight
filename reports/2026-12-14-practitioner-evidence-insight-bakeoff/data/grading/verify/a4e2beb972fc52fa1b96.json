@@ -1,0 +1,16 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "6a9f1d512d6496f3",
+ "resolved_url": "https://www.web.com/blog/long-form-content/",
+ "url": "https://www.web.com/blog/long-form-content/",
+ "verdicts": {
+  "Backlinko's analysis of Google's first page found the average word count of top-ranking pages was approximately 1,447 words.": null,
+  "Backlinko's analysis of Google's first page, cited by Web.com's long-form content article, found the average word count of top-ranking pages was approximately 1,447 words.": null,
+  "The web.com article defines short content as typically under 1,000 words, and long-form content as typically going beyond 1,000 words.": null,
+  "The web.com article says industry studies indicate longer, more comprehensive posts tend to rank higher in search results, particularly for informational queries.": null,
+  "The web.com article says readers tend to spend more time on the page and engage more deeply with thorough, well-structured long-form content.": null,
+  "Web.com's article says industry studies indicate longer, more comprehensive posts tend to rank higher in search results, particularly for informational queries.": null,
+  "Web.com's article says readers of thorough, well-structured long-form content tend to spend more time on the page and engage more deeply, which makes the articles more likely to attract backlinks and traffic over time.": null
+ },
+ "version": "insight-verify-v4"
+}

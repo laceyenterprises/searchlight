@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "39cdc78cbee52a5f",
+ "resolved_url": "https://authoredup.com/blog/linkedin-post-best-practices",
+ "url": "https://authoredup.com/blog/linkedin-post-best-practices",
+ "verdicts": {
+  "AuthoredUp found 68.47% of profiles were in the once-weekly-or-less band.": 1,
+  "AuthoredUp found carousel reach relative to follower band rose with account size, from 0.86× under 1,000 followers to 1.49× above 50,000.": 1,
+  "AuthoredUp found median impressions per post rose across cadence bands: 700, 831, 924, 1,376, and 1,420.": 1,
+  "AuthoredUp found scheduled and manual posts had similar median engagement rates across 300,994 posts (e.g., image 2.90% vs 2.86%).": 1,
+  "AuthoredUp found videos of 3 minutes or more had 1.21× reach multiplier versus 0.96× for 0–30 seconds.": 1,
+  "AuthoredUp's analysis of 12,418 personal profiles found median engagement rates of 2.40%, 2.50%, 2.60%, 2.41% and 2.33% at 1, 2–3, 4–5, 6–7 and 8+ posts/week, peaking at 4–5 posts/week.": 1,
+  "AuthoredUp's analysis of 12,418 personal profiles found median engagement rates of 2.40%, 2.50%, 2.60%, 2.41%, and 2.33% across rising cadence bands, peaking at 4–5 posts per week.": 1,
+  "AuthoredUp's benchmark of 12,418 personal profiles reported its highest median engagement rate at 4–5 posts per week (2.60%), falling to 2.33% at 8+.": 1,
+  "Below 5,000 followers a carousel reaches fewer people than an ordinary image post, at 5,000-20,000 followers the two are level, and past 20,000 the carousel pulls ahead.": 1,
+  "Image posts have median reach above the same-bracket median in every follower bracket (1.03x to 1.10x), the most consistent format in the table.": 0,
+  "In AuthoredUp's dataset of 3M+ personal-profile posts, carousels (document posts) reach 0.86x the median post at under 1,000 followers but 1.49x at over 50,000 followers.": 1,
+  "Polls reach 1.20x the median at 5,000-20,000 followers but only 0.78x at under 1,000 followers.": 1,
+  "Video reaches fewer people than the median post in every follower bracket measured, from 9% fewer at under 1,000 followers to 35% fewer at 20,000 to 50,000 followers.": 1,
+  "Videos longer than 3 minutes reach 1.21x the median video.": 1
+ },
+ "version": "insight-verify-v4"
+}

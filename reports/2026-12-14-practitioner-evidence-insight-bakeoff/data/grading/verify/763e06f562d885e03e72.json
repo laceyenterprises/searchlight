@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "db8f5c720a645494",
+ "resolved_url": "https://www.mdpi.com/2673-5172/7/2/113",
+ "url": "https://doi.org/10.3390/journalmedia7020113",
+ "verdicts": {
+  "In another subset of the Spanish media study, 17 pieces contained errors, mainly journalistic, while eight included writing errors.": 1,
+  "In the Spanish media study, more than half of the analysed articles contained errors (50 articles in the cited subset), nearly all of them journalistic in nature rather than writing errors.": 1,
+  "The Spanish media study checked the texts for accuracy of information, and the outlets' managers said all auto-generated content gets human review before publication.": 1,
+  "The Spanish media study found that articles written with the help of AI showed more journalistic errors than articles written entirely by AI.": 1,
+  "The Spanish media study reported that not all AI-assisted texts disclose AI use, and where disclosure appears it is separate from the byline or within the text.": 1,
+  "The study analysed 120 published news items from Spanish media outlets (RTVE, Mundo Deportivo, Heraldo de Aragón, La Vanguardia and eight Prensa Ibérica newspapers) that were generated or assisted by AI, published between June 2024 and January 2025.": 1
+ },
+ "version": "insight-verify-v4"
+}

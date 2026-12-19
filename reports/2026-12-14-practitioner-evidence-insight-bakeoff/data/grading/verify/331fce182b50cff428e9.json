@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8f20cc48c27205cc",
+ "resolved_url": "https://correct.space/6-editorial-checkpoints-to-stop-cleaning-up-after-ai",
+ "url": "https://correct.space/6-editorial-checkpoints-to-stop-cleaning-up-after-ai",
+ "verdicts": {
+  "A dedicated human fact-checker or research editor reviews the AI draft after it is generated and before copyediting.": 1,
+  "Legal or rights review is assigned to a legal reviewer or rights manager, with triage by a senior editor, and is triggered for high-risk content via CMS risk tags.": 1,
+  "Red team review is used for policy, health and finance pieces, where reviewers use adversarial prompts to find hallucinations and misinterpretations.": 1,
+  "The checklist requires a clinician or licensed expert to sign off on health and finance recommendations or how-to material.": 1,
+  "The correct.space checklist assigns the red team/misinformation stress test to a senior editor or external subject-matter reviewer, occasionally rotated to maintain rigor.": 1,
+  "The red team stage is applied before publishing high-impact stories and periodically for evergreen content.": 1
+ },
+ "version": "insight-verify-v4"
+}

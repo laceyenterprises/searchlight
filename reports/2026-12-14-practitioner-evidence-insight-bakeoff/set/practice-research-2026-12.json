@@ -1,0 +1,33 @@
+{
+  "set_id": "practice-research-2026-12",
+  "title": "Practitioner evidence for content, knowledge bases and AI agents",
+  "frozen_on": "2026-12-11",
+  "purpose": "Compare research services on their ability to find verifiable evidence for five kinds of practice: A. content operations with AI agents, B. technical writing for developer audiences, C. professional social and B2B thought leadership, D. knowledge bases as context for AI agents, and E. evaluating AI agents in production business use. Vendor content is expected to dominate results for Q01, Q11, Q16 and Q23.",
+  "context_for_judges": "The reader chooses practices for content teams and production AI agents. Valuable findings include verified practitioner measurements, first-hand accounts of practices in use, and independent research. For a measurement, value the result in context, including what was counted, over what period or sample, and against what baseline where available. For a first-hand case, look for a specific workflow or outcome supported by the cited page. Vendor self-promotion without data and generic recommendations carry little value.",
+  "questions": [
+    {"id": "Q01", "area": "A", "freshness_days": 365, "text": "What changes in publication throughput have editorial teams measured after adopting AI-assisted drafting?"},
+    {"id": "Q02", "area": "A", "freshness_days": 365, "text": "What acceptance criteria have editorial teams documented in briefs for AI-assisted articles?"},
+    {"id": "Q03", "area": "A", "freshness_days": 365, "text": "How have editorial teams assigned subject-matter review of AI-assisted drafts in publicly documented workflows?"},
+    {"id": "Q04", "area": "A", "freshness_days": 1460, "text": "What share of AI-assisted articles reviewed in public editorial audits required factual corrections?"},
+    {"id": "Q05", "area": "A", "freshness_days": 365, "text": "What have publishers or researchers measured about reader trust when an article is disclosed as AI-assisted?"},
+    {"id": "Q06", "area": "B", "freshness_days": 730, "text": "What have engineering blog teams reported about readership after changing their publishing cadence?"},
+    {"id": "Q07", "area": "B", "freshness_days": 730, "text": "What do developer surveys show about which written formats developers use to learn a new tool?"},
+    {"id": "Q08", "area": "B", "freshness_days": 730, "text": "What readership data have teams shared for long-form posts on engineering blogs?"},
+    {"id": "Q09", "area": "B", "freshness_days": 730, "text": "What do public traffic breakdowns from developer blogs show about which channels send readers to their articles?"},
+    {"id": "Q10", "area": "B", "freshness_days": 730, "text": "What metrics have developer relations teams used to measure whether readers act on a technical article?"},
+    {"id": "Q11", "area": "C", "freshness_days": 730, "text": "What do published analyses of professional social networks show about the relationship between posting frequency and engagement per post?"},
+    {"id": "Q12", "area": "C", "freshness_days": 730, "text": "What do datasets of organic posts on professional social networks show about engagement by post format?"},
+    {"id": "Q13", "area": "C", "freshness_days": 730, "text": "Which kinds of evidence do B2B buyers say make thought leadership credible, according to buyer surveys?"},
+    {"id": "Q14", "area": "C", "freshness_days": 730, "text": "What engagement rates do published benchmarks for organic posts on professional social networks report by account size?"},
+    {"id": "Q15", "area": "C", "freshness_days": 730, "text": "What have B2B teams reported about qualified leads attributable to organic thought-leadership posts?"},
+    {"id": "Q16", "area": "D", "freshness_days": 365, "text": "What measured effect does splitting knowledge-base articles by section heading have on retrieval accuracy?"},
+    {"id": "Q17", "area": "D", "freshness_days": 365, "text": "What tags have teams used to show the source or confidence level of knowledge-base entries supplied to AI agents?"},
+    {"id": "Q18", "area": "D", "freshness_days": 365, "text": "What triggers have teams documented for refreshing stale knowledge-base content supplied to agents?"},
+    {"id": "Q19", "area": "D", "freshness_days": 365, "text": "What differences in answer accuracy have evaluations found between retrieving reference material and putting it directly in an agent's prompt?"},
+    {"id": "Q20", "area": "D", "freshness_days": 365, "text": "How have teams tested whether answers from their agents are supported by the knowledge-base pages they cite?"},
+    {"id": "Q21", "area": "E", "freshness_days": 365, "text": "How have teams turned real production cases into evaluation suites for AI agents?"},
+    {"id": "Q22", "area": "E", "freshness_days": 365, "text": "How have teams chosen which production agent outputs to send to human reviewers?"},
+    {"id": "Q23", "area": "E", "freshness_days": 365, "text": "What changes in time to resolve customer requests have teams measured after deploying AI agents in live support queues?"},
+    {"id": "Q24", "area": "E", "freshness_days": 365, "text": "What comparison groups have teams used to estimate the business impact of AI agents deployed in production?"}
+  ]
+}

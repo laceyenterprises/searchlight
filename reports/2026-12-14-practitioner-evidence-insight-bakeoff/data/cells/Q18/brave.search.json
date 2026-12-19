@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:45:49.353352Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4500,
+   "chars_kept": 4516,
+   "clip": false,
+   "published": "2026-02-26",
+   "sha256": null,
+   "sha256_kept": "46e348ae9d18180c307def358738e12d9bb14c0dad601f1d299e4d40b721fc9d",
+   "title": "Why my Copilot Agent in Teams is not using my new knowledge source after publishing and forcing newest version - Microsoft Q&A",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new"
+  },
+  {
+   "chars_delivered": 6249,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-01",
+   "sha256": null,
+   "sha256_kept": "7c30933b2fb613b587d0ac0bac0fd3ca6c6a3a3adc03595d2606426a2fd0d2cc",
+   "title": "How to Keep Your AI Support Knowledge Base Up to Date · Owlish Blog",
+   "url": "https://owlish.bot/blog/ai-knowledge-base-maintenance/"
+  },
+  {
+   "chars_delivered": 7677,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "d8ff80fd05a3d8c160283925a19935811b42319051b36f2f329b270c1ae56d0e",
+   "title": "AI Agent Context Freshness: How to Keep Policies and Task Facts Current | Alignbase Blog",
+   "url": "https://alignbase.com/blogs/ai-agent-context-freshness/"
+  },
+  {
+   "chars_delivered": 18829,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "3850224e5e23899a9bb8240e6464c30104e5a70a7fe75049e6459b7d33fc48dc",
+   "title": "How to Keep Super Intelligence Workplace Knowledge Current | eduKateSG",
+   "url": "https://edukatesg.com/2026/10/01/how-to-keep-super-intelligence-workplace-knowledge-current/"
+  },
+  {
+   "chars_delivered": 4538,
+   "chars_kept": 4549,
+   "clip": false,
+   "published": "2026-05-06",
+   "sha256": null,
+   "sha256_kept": "7448035aa5cf5057a7b84b28014ef1d64fef3eab9c69f0212c476b58618846ea",
+   "title": "How to Design a Continuous Update Trigger Mechanism for Your Knowledge Base - Slack-First AI Answer Agent for Enterprises ∙ Question Base",
+   "url": "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base"
+  },
+  {
+   "chars_delivered": 7826,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-17",
+   "sha256": null,
+   "sha256_kept": "afa465e5711bc7e4a1a8815c1e80b47bf43b57fa5b27cb4e0a802bd6fbd20b87",
+   "title": "The self-maintaining knowledge base: what it is and why every team needs one",
+   "url": "https://slite.com/learn/self-maintaining-knowledge-base-guide"
+  },
+  {
+   "chars_delivered": 3720,
+   "chars_kept": 3732,
+   "clip": false,
+   "published": "2026-10-20",
+   "sha256": null,
+   "sha256_kept": "46d3e82c5f9b966da87c59d990a2a9eac646ff4336a108004ff66ce27f3909fa",
+   "title": "Knowledge base governance: Why it decays and how to fix it | GB Advisors",
+   "url": "https://www.gb-advisors.com/blog/knowledge-base-governance-why-it-decays-and-how-to-fix-it"
+  },
+  {
+   "chars_delivered": 7457,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-08-27",
+   "sha256": null,
+   "sha256_kept": "f7d267e9c4f32553a44fc3ededd53e5e0c5b0b5e86a5a0e0ee0bf986d213b351",
+   "title": "The Knowledge Base Is Code: Keeping AI Support in Sync With a Product That Ships Daily",
+   "url": "https://emergent.sh/blog/our-knowledge-base-is-code"
+  },
+  {
+   "chars_delivered": 3034,
+   "chars_kept": 3050,
+   "clip": false,
+   "published": "2026-09-15",
+   "sha256": null,
+   "sha256_kept": "13bc02d823a89653ea19722092430342bab8888a9c2f99637f01d51bee96d803",
+   "title": "Knowledge Base For AI Agents: What It Must Do - DEV Community",
+   "url": "https://dev.to/ziikly/knowledge-base-for-ai-agents-what-it-must-do-2bmd"
+  },
+  {
+   "chars_delivered": 11891,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-28",
+   "sha256": null,
+   "sha256_kept": "fda215f40de48f93835bc6cac3699541b59733eb3d6603ddf3ab78d3495fdee8",
+   "title": "Knowledge Base Drift Detection & AI Agent Calibration",
+   "url": "https://www.intellectyx.com/knowledge-base-drift-detection-ai-agent-calibration/"
+  }
+ ],
+ "latency_ms": 730.7,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q18",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What triggers have teams documented for refreshing stale knowledge-base content supplied to agents?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "1de376ee199d4b4098a5620e3676600f",
+ "response": {
+  "chars": 84417,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:45:48.622395Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

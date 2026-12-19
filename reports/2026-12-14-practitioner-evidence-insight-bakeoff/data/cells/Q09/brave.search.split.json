@@ -1,0 +1,316 @@
+{
+ "arm_id": "brave.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "estimate",
+  "credits": 0.0,
+  "usd": 0.015
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:08:13.560292Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 9157,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-11",
+   "sha256": null,
+   "sha256_kept": "0620c57dd7e0fa77b15955f7b0ae713c9231d824380e1102480531cd7e3d4614",
+   "title": "How Much Traffic Comes From Organic Search? 2026 Benchmarks",
+   "url": "https://www.seoinc.com/seo-blog/much-traffic-comes-organic-search/"
+  },
+  {
+   "chars_delivered": 5251,
+   "chars_kept": 5263,
+   "clip": false,
+   "published": "2026-08-10",
+   "sha256": null,
+   "sha256_kept": "f3de2bfac53676202f7365f5a65960455c3b76d70c9776bf394df709f9ea5c90",
+   "title": "Reddit vs. Hacker News vs. Indie Hackers: Which Community Actually Sends Traffic to a New Product in 2026? | AlexSignal",
+   "url": "https://alexsignal.com/blog/reddit-vs-hacker-news-vs-indie-hackers-traffic-comparison-2026"
+  },
+  {
+   "chars_delivered": 9106,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-06-26",
+   "sha256": null,
+   "sha256_kept": "f784d790646bd5172a1c19ffbd045d02b1ea45c63b8b53137aee57b0369c057e",
+   "title": "The Definitive Guide to Google Analytics for Publishers (2020)",
+   "url": "https://www.monsterinsights.com/the-definitive-guide-to-google-analytics-for-publishers/"
+  },
+  {
+   "chars_delivered": 5861,
+   "chars_kept": 5870,
+   "clip": false,
+   "published": "2026-08-21",
+   "sha256": null,
+   "sha256_kept": "90f55612ca9f40120048bdae6efd65c8abe9d832d7d3128c01d61f0422dc14c1",
+   "title": "Website Traffic Sources Explained: Direct, Organic, Referral - palvdm.com",
+   "url": "https://palvdm.com/blog/traffic-sources-explained/"
+  },
+  {
+   "chars_delivered": 6696,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-14",
+   "sha256": null,
+   "sha256_kept": "3f5ed2c2fe8c2db1c558af51a40cf202d3eed158c7a415c80f5ffdda916cd063",
+   "title": "Reddit vs Hacker News 2026: Which Wins for Tech Marketing?",
+   "url": "https://www.teract.ai/resources/reddit-vs-hackernews-tech-marketing-2026"
+  },
+  {
+   "chars_delivered": 5348,
+   "chars_kept": 5357,
+   "clip": false,
+   "published": "2026-06-19",
+   "sha256": null,
+   "sha256_kept": "43a4fc9bd301aa43702e5e74170dfb3f997343e09fb8ebc1bacc07f2afad7738",
+   "title": "How Do You Use Google Analytics 4 to Grow a WordPress Blog? - Analytify",
+   "url": "https://analytify.io/use-google-analytics-4-to-grow-wordpress-blog/"
+  },
+  {
+   "chars_delivered": 6737,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-13",
+   "sha256": null,
+   "sha256_kept": "7bc4bc03c015cea26439fdbc77f0219c2c8d5d1aa10e84d568d6a501416b6e81",
+   "title": "Traffic Sources: What They Are and How Much Each Weighs | Visilay",
+   "url": "https://www.visilay.com/blog/traffic-sources/"
+  },
+  {
+   "chars_delivered": 6625,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-17",
+   "sha256": null,
+   "sha256_kept": "92b4567dbc9ff5ebb879538d31aac8a6487447d983c4629bac689396fc2d596e",
+   "title": "Hacker News for data tool launches in 2026: the complete playbook | DataDriven Partners",
+   "url": "https://datadriven.partners/reach/channels/hacker-news-for-data-tools/"
+  },
+  {
+   "chars_delivered": 7323,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-18",
+   "sha256": null,
+   "sha256_kept": "06e7d0f8d82524d3bfea47f8614306ee40f629ee6ef0b8f11366c661ea98558e",
+   "title": "Web Analysis and Your Blogs - Part 1",
+   "url": "https://www.gamedeveloper.com/business/web-analysis-and-your-blogs-part-1"
+  },
+  {
+   "chars_delivered": 4829,
+   "chars_kept": 4839,
+   "clip": false,
+   "published": "2026-11-24",
+   "sha256": null,
+   "sha256_kept": "3b0ed6bca295e80baeaa3d7dbd6c34e0160ebf5ee97884b27a042dbf06e7fd09",
+   "title": "Website Traffic Statistics in 2026: Key Data, Trends & Benchmarks",
+   "url": "https://readdy.ai/blog/website-traffic-statistics"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 1039.8,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "07878d4d77e217b3e744306c73c6b0b9b21a35d917c12faf3af05acb84b76b2f",
+ "question_id": "Q09",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What percentage of developer blog traffic comes from organic search versus direct, social, and referral channels according to published analytics?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "77450d3fb63545c99f19d6ccf64599dc",
+ "response": {
+  "chars": 213007,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What percentage of developer blog traffic comes from organic search versus direct, social, and referral channels according to published analytics?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What percentage of developer blog traffic comes from organic search versus direct, social, and referral channels according to published analytics?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://www.seoinc.com/seo-blog/much-traffic-comes-organic-search/",
+     "https://palvdm.com/blog/traffic-sources-explained/",
+     "https://www.visilay.com/blog/traffic-sources/",
+     "https://readdy.ai/blog/website-traffic-statistics",
+     "https://netotraffic.com/research/website-traffic-benchmarks/",
+     "https://giantpartners.com/traffic-sources-overview-7-optimization-techniques-you-must-know/",
+     "https://www.semrush.com/blog/traffic-channel-mix-study/",
+     "https://www.searchenginejournal.com/45-of-sites-that-lost-search-visits-still-grew-total-traffic/601101/",
+     "https://www.outrank.so/blog/website-traffic-sources",
+     "https://www.brightedge.com/blog/organic-share-of-traffic-increases-to-53"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "How much traffic do developer blog posts receive from Hacker News and Reddit compared with steady sources?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "How much traffic do developer blog posts receive from Hacker News and Reddit compared with steady sources?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://alexsignal.com/blog/reddit-vs-hacker-news-vs-indie-hackers-traffic-comparison-2026",
+     "https://www.teract.ai/resources/reddit-vs-hackernews-tech-marketing-2026",
+     "https://datadriven.partners/reach/channels/hacker-news-for-data-tools/",
+     "https://swanbase.co/en/blog/launch-product-us-hacker-news-product-hunt-reddit/",
+     "https://business.daily.dev/resources/hacker-news-marketing-developer-tools-show-hn-launch-day-sustained-coverage/",
+     "https://hashmeta.com/blog/hackernews-and-product-hunt-the-developer-community-marketing-playbook/",
+     "https://www.welaunch.sh/blog/launch-teardown-2026-we-tracked-one-product-across-product-hunt-reddit-and-hacke",
+     "https://dowhatmatter.com/guides/product-hunt-vs-hacker-news",
+     "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+     "https://dev.to/lightningdev123/reddit-as-a-developer-marketing-channel-a-six-month-technical-case-study-c8d"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "Which analytics tools do developer blog authors use to publish traffic source breakdowns, and what do their reports show?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "Which analytics tools do developer blog authors use to publish traffic source breakdowns, and what do their reports show?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://www.monsterinsights.com/the-definitive-guide-to-google-analytics-for-publishers/",
+     "https://analytify.io/use-google-analytics-4-to-grow-wordpress-blog/",
+     "https://www.gamedeveloper.com/business/web-analysis-and-your-blogs-part-1",
+     "https://knowledge.hubspot.com/reports/understand-hubspots-traffic-sources-in-the-traffic-analytics-tool",
+     "https://superblog.ai/blog/best-blog-analytics-tools/",
+     "https://knowledge.hubspot.com/blog/analyze-blog-performance",
+     "https://burst-statistics.com/definition/what-is-a-traffic-source/",
+     "https://devhunt.org/blog/top-web-analytics-tools-for-developers",
+     "https://wordpress.org/plugins/independent-analytics/",
+     "https://knowledge.hubspot.com/reports/analyze-your-site-traffic-with-the-traffic-analytics-tool"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:08:12.520528Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

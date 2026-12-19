@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "73fcfa63cd6c318e",
+ "resolved_url": "https://telemetrymachine.com/blog/getting-off-my-engineer-ass-and-doing-sales",
+ "url": "https://telemetrymachine.com/blog/getting-off-my-engineer-ass-and-doing-sales",
+ "verdicts": {
+  "About 100 visitors to Telemetry Machine's article went on to a pricing page, demo or other blog post, but no conversion or blog email signup was reported.": 1,
+  "Telemetry Machine's Datadog profitability analysis posts received over 275,000 Reddit views and about 140 upvotes, while the linked article got over 1,000 visits.": 1
+ },
+ "version": "insight-verify-v4"
+}

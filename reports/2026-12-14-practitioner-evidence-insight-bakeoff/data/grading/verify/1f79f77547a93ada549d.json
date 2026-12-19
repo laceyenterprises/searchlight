@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "6600f9eedfa5be4d",
+ "resolved_url": "https://atlan.com/know/llm-knowledge-base-staleness/",
+ "url": "https://atlan.com/know/llm-knowledge-base-staleness/",
+ "verdicts": {
+  "AI agents monitoring the catalog's live signal stream trigger remediation when knowledge base entries reference changed or deprecated assets, routing the workflow to the current owner.": 1,
+  "Age-based refresh thresholds are configured per content type: financial data at 24 hours, product docs at 90 days, regulatory content in real time.": 1,
+  "Atlan contrasts event-driven triggers with scheduled crawls and human audit cycles, saying its approach requires neither.": 1,
+  "Atlan describes detection of staleness as only the trigger; remediation follows a governance path in which staleness is flagged, routed to the asset owner, the owner confirms, updates, or deprecates the entry, and the knowledge base is refreshed or removed.": 1,
+  "Atlan states that a knowledge base built on active metadata does not need a separate refresh pipeline.": 1,
+  "Atlan's Agentic Data Steward agents flag knowledge base entries that reference a deprecated asset (e.g., a dbt model deprecating `net_revenue_old` for `net_revenue_v2`) and queue a refresh, with deprecation of the underlying asset acting as the trigger.": 1,
+  "Atlan's agentic steward triggers remediation by monitoring the catalog's live signal stream for knowledge base entries that reference changed or deprecated assets, then routing workflows to the current owner.": 1,
+  "Catalog-native active metadata sync treats schema changes, lineage updates, ownership transfers and quality score changes as real-time signals that propagate to systems reading from the catalog, rather than requiring a separate refresh pipeline.": 1,
+  "Document-level staleness triggers include last-verified timestamps, owner-confirmation dates and age thresholds by content type, combined with retrieval-level signals such as embedding drift, declining similarity scores and user feedback.": 1,
+  "In the Atlan/Agentic Data Steward approach, deprecating a dbt model field (net_revenue_old in favor of net_revenue_v2) triggers the agentic steward to flag every knowledge base entry referencing the old field and queue a refresh.": 1,
+  "The documented remediation path after a staleness flag runs through the asset owner: flagged, routed to owner, owner confirms/updates/deprecates, then the knowledge base entry is refreshed or removed.": 1,
+  "Where schedules are used, the source advises that refresh cadence should be set by how quickly the content decays rather than by a universal schedule.": 1
+ },
+ "version": "insight-verify-v4"
+}

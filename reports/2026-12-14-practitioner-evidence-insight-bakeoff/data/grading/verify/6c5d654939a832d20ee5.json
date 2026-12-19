@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "6e930ae23d40e904",
+ "resolved_url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach/",
+ "url": "https://www.imarkinfotech.com/new-research-how-much-does-posting-frequency-actually-affect-social-media-reach",
+ "verdicts": {
+  "The article advises giving a new cadence longer than a few days before judging it, since a brief spike (e.g., one viral post) says little about whether it works.": 1,
+  "The article flags audience fatigue as a cost of overposting, as a flooded feed can teach followers to scroll past an account faster.": 1,
+  "The article says a steady cadence (three posts a week, every week) builds stronger habits than posting daily for two weeks and then stopping.": 1,
+  "The article says an account posting fewer, stronger posts often outperforms one posting daily with weak engagement.": 1,
+  "The article says rushed content made to hit a posting quota tends to lower average engagement across an account.": 1,
+  "The article says that past a certain point, engagement quality tends to matter more than raw post count for reach.": 1,
+  "The article says the same posting frequency can yield different results for a fast-moving trend account versus a slower, expert-focused account because their audiences engage differently.": 1,
+  "The imarkinfotech article reports that reach rises with posting frequency up to a point, after which additional posts add little.": 1
+ },
+ "version": "insight-verify-v4"
+}

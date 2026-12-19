@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "8a4130a4d37aa8ef",
+ "resolved_url": "https://deepeval.com/docs/metrics-citation-faithfulness",
+ "url": "https://deepeval.com/docs/metrics-citation-faithfulness",
+ "verdicts": {
+  "CitationFaithfulnessMetric is stricter than DeepEval's FaithfulnessMetric because it catches misattribution: a claim cited to a passage that does not support it, even when another passage in the context would.": 1,
+  "DeepEval's CitationFaithfulnessMetric is stricter than FaithfulnessMetric: it catches misattribution where a claim is cited to a passage that does not support it, even if another passage in the context does.": 1,
+  "DeepEval's CitationFaithfulnessMetric uses LLM-as-a-judge to check whether each [N] citation marker in a RAG pipeline's actual_output points to the retrieval_context passage that supports the specific claim it is attached to.": 1,
+  "DeepEval's CitationFaithfulnessMetric uses an LLM-as-a-judge to check whether each [N] citation marker in a RAG pipeline's actual_output points to the retrieval_context passage that supports the specific claim it is attached to.": 1,
+  "In DeepEval's documented example, an answer citing the completion-year claim to passage [1] (which only covers height) would pass FaithfulnessMetric but fail CitationFaithfulnessMetric.": 1,
+  "In the LLM-as-a-judge mode, a single LLM judge reads the question, numbered passages and answer and returns a binary verdict: faithful (1.0) only if every claim is supported and every [N] marker points to a supporting passage.": 1,
+  "In the default LLM mode, a single LLM judge returns a binary verdict: faithful (score 1.0) only if every claim is supported and every [N] citation points to a passage supporting that claim.": 1,
+  "The CitationFaithfulnessMetric defaults to a threshold of 1.0, so a faithful verdict is required to pass.": 1,
+  "The CitationFaithfulnessMetric requires input, actual_output and retrieval_context in an LLMTestCase, and the retrieval_context passages are numbered ([1], [2], ...) before being shown to the judge so that [N] markers refer to those numbers.": 1,
+  "The CitationFaithfulnessMetric requires input, actual_output and retrieval_context in an LLMTestCase, and the retrieval_context passages are numbered ([1], [2], ...) before being shown to the judge.": 1,
+  "The CitationFaithfulnessMetric scores an answer unfaithful (0.0) if any claim is unsupported, contradicts a passage, or carries a citation [N] whose passage N does not support the claim.": 1,
+  "The metric scores 0.0 (unfaithful) if any claim is unsupported, contradicts a passage, or is cited to a passage that does not support it even if another passage would.": 1
+ },
+ "version": "insight-verify-v4"
+}

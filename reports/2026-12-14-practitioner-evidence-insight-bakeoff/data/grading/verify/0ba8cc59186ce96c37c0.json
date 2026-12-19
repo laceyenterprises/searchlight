@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "1db98f900272faca",
+ "resolved_url": "https://aiassemblylines.com/post/how-to-measure-ai-roi-ai-agents-operations-framework",
+ "url": "https://aiassemblylines.com/post/how-to-measure-ai-roi-ai-agents-operations-framework",
+ "verdicts": {
+  "The 4-stage framework treats a pre-deployment baseline of the process being automated (before agents touch live workflows) as the comparison group for ROI, covering cost per interaction, average handling time, error rate, and escalation rate.": 1,
+  "The framework identifies variance reduction (relative to the 90th percentile baseline cost and handling time) as often the largest single ROI driver for AI agents in operations.": 1,
+  "The framework recommends recording the median, 90th percentile, and worst-case performance in the baseline period rather than averages alone, so that the value of variance reduction versus the baseline can be calculated later.": 1,
+  "The framework says ROI cannot be calculated without a documented pre-deployment baseline; without one the result is only an anecdote.": 1,
+  "The framework says the baseline cannot be reconstructed after the fact, so it must be captured before deployment.": 1,
+  "The framework says the baseline for agent ROI should capture median and 90th percentile values because agents handle variance differently than human workers, implying human-handled performance is the comparator.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "9fe0176af1420884",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Google:        41,900 views (54%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Google search was the largest traffic source for amanhimself.dev in 2025, sending 41,900 page views, about 54% of the total.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| (direct) | 391 |\n| Google | 382 |",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In Jake Goldsborough's blog analytics (last 90 days), direct traffic (391 hits) and Google (382 hits) were the top two referrers, nearly tied.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| (unknown) | 31% |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "On Josh Beckman's blog, the largest referrer category in 2025 was unknown/untracked sources at 31% of visits.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Hacker News - 27,623 hits\n2. Unknown - 25,985 hits",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "On Vale.Rocks across 2025 (88,144 total hits), Hacker News was the top referrer with 27,623 hits, just ahead of Unknown at 25,985.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| TLDR Newsletter | 2,277 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The TLDR Newsletter was the largest referral source for Jake Goldsborough's blog post, sending 2,277 visits from publication through October 24, 2026.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reddit and Hacker News send nearly nine in ten readers; every search engine put together sends under one in twenty.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "On David Álvarez Rosa's blog, Reddit and Hacker News together send nearly nine in ten readers.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "PT: 748 pageviews, 709 sessions- EN: 195 pageviews, 176 sessions- JA: 27 pageviews, 29 sessions- ES: 7 pageviews, 7 sessions",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Ken Imoto's blog kenimoto.dev got 748 pageviews on its Portuguese pages versus 195 on English, 27 on Japanese and 7 on Spanish over a 22-day GA4 window (2026-04-30 to 2026-05-21).",
+   "url": "https://kenimoto.dev/blog/four-languages-thirty-days-portuguese-four-x-traffic/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Twitter/X and LinkedIn have driven a combined 4% of my lifetime traffic, and nearly all of it evaporated within 48 hours of posting.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Joseph Khan's developer blog got only about 4% of its lifetime traffic from Twitter/X and LinkedIn combined, and nearly all of it vanished within 48 hours of posting.",
+   "url": "https://josephkhan.me/three-years-traffic-data-invisible-internet/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "people usually discover me through Google Search, finding dannb.org or my YouTube channel through searches for `Function Health` or `Obsidian`.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Dann Berg's blog readers mainly arrive via Google Search, finding dannb.org or his YouTube channel through queries like 'Function Health' and 'Obsidian'.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "dannb.org begins the year receiving a moderate amount of traffic, mostly from Google Search, and\nmostly from a few articles related to Obsidian",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Dann Berg's blog dannb.org began 2024 receiving moderate traffic, mostly from Google Search, and mostly from a few Obsidian-related articles.",
+   "url": "https://dannb.org/blog/2024/best-of-2024/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Direct:        24,900 views (32%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Direct traffic was the second-largest source for amanhimself.dev in 2025, with 24,900 views (32%).",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DuckDuckGo (45) and Kagi (19) combined still trail Google by an order of magnitude.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DuckDuckGo (45 hits) and Kagi (19 hits) combined sent far fewer readers than Google on Goldsborough's blog.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Hacker News | 22% |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Hacker News was the largest identifiable referrer to Josh Beckman's blog in 2025, sending 22% of visits.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Unknown - 18,943 hits\n2. Hacker News - 15,102 hits\n3. Bluesky - 1,861 hits\n4. Google - 1,455 hits",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In Vale.Rocks Quarter 3 (July–Sept 2026), Hacker News sent 15,102 hits, second only to Unknown (18,943) and far above Bluesky (1,861) and Google (1,455).",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Hacker News | 978 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Hacker News was the second-largest referrer to the post, sending 978 visits.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reddit 69% hacker news 20% search engines<5% others 6%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "On David Álvarez Rosa's blog, Reddit accounts for about 69% of traffic.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TabNews delivers consistent referral traffic. Dev.to mostly delivers crickets unless I already have followers.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Cross-posting the same article to TabNews (Portuguese) produced consistent referral traffic for kenimoto.dev, while Dev.to (English) mostly produced little unless the author already had followers.",
+   "url": "https://kenimoto.dev/blog/four-languages-thirty-days-portuguese-four-x-traffic/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Referral traffic is a sugar rush. Search traffic is a slow-drip IV.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Khan characterizes referral (social) traffic as a short-lived spike and search traffic as a steady, long-lasting source of readers.",
+   "url": "https://josephkhan.me/three-years-traffic-data-invisible-internet/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a segment of my blog traffic will explore other articles on my website (either from the Articles page or the Start Here page). A smaller segment still will discover my monthly newsletter and subscribe",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After arriving from search, a segment of dannb.org visitors explores other articles via the Articles page or Start Here page, and a smaller segment subscribes to the monthly newsletter.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instead, most users discover me when searching for note-taking help.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Dann Berg says most users discover the site by searching for note-taking help, and may then find his other content and subscribe.",
+   "url": "https://dannb.org/blog/2024/best-of-2024/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Yandex:         2,400 views\nBing:           2,100 views\nDuckDuckGo:     1,300 views",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Other search engines (Yandex 2,400, Bing 2,100, DuckDuckGo 1,300 views) each sent far less traffic than Google to amanhimself.dev.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The /blog index, /tags/nixos, and even /resume page each drive 30+ clicks.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Internal navigation pages (the /blog index, /tags/nixos, and /resume) each drove 30+ referral hits on Goldsborough's blog.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Google | 4% |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Google search sent only about 4% of visits to Josh Beckman's blog in 2025, far less than Hacker News.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. Hacker News - 8,243 hits\n3. Google - 1,873 hits\n4. Bluesky - 1,494 hits",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In Vale.Rocks Quarter 2 (April–June 2026), Hacker News was the largest identified referrer with 8,243 hits, well ahead of Google (1,873) and Bluesky (1,494).",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TLDR and Hacker News account for about two-thirds of the article's counted visits. They explain most of the volume.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "TLDR and Hacker News together accounted for about two-thirds of the article's counted visits, explaining most of the volume.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reddit 69% hacker news 20% search engines<5% others 6%",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "On David Álvarez Rosa's blog, Hacker News accounts for about 20% of traffic.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TabNews is a Brazilian developer community where you can post a technical article and have it actually read by humans, the same day, without already having an audience.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "TabNews is a Brazilian developer community where a technical article from an author with no audience can be read by humans the same day.",
+   "url": "https://kenimoto.dev/blog/four-languages-thirty-days-portuguese-four-x-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "People find it through searches like 'cors error node react fix' — searches I did not optimize for",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Khan's most-read post, a CORS error fix tutorial for Node and React, draws its readers through search queries such as 'cors error node react fix', which he did not optimize for.",
+   "url": "https://josephkhan.me/three-years-traffic-data-invisible-internet/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google Search Console, which shows organic traffic from Google only. Since most of my traffic comes from Google, we can extrapolate total traffic numbers.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Because most of dannb.org's traffic comes from Google, Dann Berg extrapolates total traffic from Google Search Console's organic-only data.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I start posting regularly on YouTube, converting all of these blog posts into videos and creating some new content. These videos did well, and drove traffic growth to dannb.org",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Dann Berg converted blog posts into regular YouTube videos in 2024, which did well and drove traffic growth to dannb.org.",
+   "url": "https://dannb.org/blog/2024/best-of-2024/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Twitter/X:      1,100 views\nGitHub:           310 views\nLinkedIn:         181 views",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Twitter/X sent only about 1,100 views to amanhimself.dev in 2025, GitHub 310 and LinkedIn 181, so social referrals were minimal.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hacker News isn't the firehose people imagine.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Hacker News sent only 14 referral hits over 90 days to Goldsborough's blog, and a link in /new yields a short spike that fades quickly.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| notes.joshbeckman.org | 2% |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Josh Beckman's own notes site (notes.joshbeckman.org) accounted for about 2% of visits to his blog in 2025.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "First time seeing a significant number of hits from YouTube (402 in total).",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Vale.Rocks received a significant number of YouTube hits (402) for the first time in Q2 2026, mostly from a Kevin Powell video.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By October 24, GoatCounter had recorded 4,818 visits to it. On September 28 alone, it recorded 3,229.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The post received 4,818 recorded visits by October 24, with 3,229 on September 28 alone, showing a sharp spike shortly after publication.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every search engine put together sends under one in twenty.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "On David Álvarez Rosa's blog, all search engines combined send under 5% of readers.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Japanese developers mostly read Qiita and Zenn, not standalone blogs.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Japanese developers mostly read on Qiita and Zenn rather than standalone blogs, so the author's own-domain Japanese posts got few views while the same article on Zenn got dozens of reads on day one.",
+   "url": "https://kenimoto.dev/blog/four-languages-thirty-days-portuguese-four-x-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a single post — one post — accounts for 44% of them.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A single post (the CORS tutorial) accounts for 44% of Khan's roughly 380,000 page views over three years, and the top ten posts account for over 80%.",
+   "url": "https://josephkhan.me/three-years-traffic-data-invisible-internet/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I published my Function Health review on March 8th, and the traffic increase from that one article is obvious from the chart above.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A single article, the Function Health review published March 8, 2025, produced a step-function traffic increase visible in the Search Console chart.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Newsletter subscriptions (which had remained largely flat for roughly three years) starts growing thanks to the popularity of the YouTube videos",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Dann Berg's newsletter subscriptions, flat for about three years, began growing thanks to the popularity of his YouTube videos.",
+   "url": "https://dannb.org/blog/2024/best-of-2024/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google is doing all the heavy lifting here. Social media is basically a rounding error.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The author describes Google as carrying most of the traffic and social media as negligible.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "almost all long-term traffic comes from search and internal links, not social media.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Goldsborough concludes that almost all of the blog's long-term traffic comes from search and internal links rather than social media.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| tldrwebdev | 2% |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The tldrwebdev newsletter/referrer sent about 2% of visits to Josh Beckman's blog in 2025.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3. TLDR - 4,315 hits\n4. Reddit - 4,077 hits\n5. Google - 1,560 hits",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In 2025, the newsletter TLDR and Reddit were the third and fourth top referrers to Vale.Rocks (4,315 and 4,077 hits), ahead of Google (1,560).",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Another 1,155 visits had no recorded referrer. That bucket could include bookmarks, email, private messages, and browsers that strip the information.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "1,155 visits had no recorded referrer, a bucket that could include bookmarks, email, private messages, and browsers that strip referrer information.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The traffic comes in spikes: a post hits a front page, pulls a few thousand reads in a day, then goes quiet.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "David Álvarez Rosa's blog traffic arrives in spikes when a post reaches a front page, then goes quiet.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The problem is distribution: I have no equivalent of TabNews to post to.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The author's Spanish pages got only single-digit pageviews, which the author attributes to lacking an open community posting platform equivalent to TabNews.",
+   "url": "https://kenimoto.dev/blog/four-languages-thirty-days-portuguese-four-x-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about 12% of my traffic comes from searches I can't fully explain.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "About 12% of Khan's traffic comes from unexplained long-tail search queries, e.g. a screenshot ranking for a German keyboard layout query.",
+   "url": "https://josephkhan.me/three-years-traffic-data-invisible-internet/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There was a new step-function in my traffic in 2025 that dwarfs last year’s growth, all due to a single article (and companion YouTube video): my review of the service Function Health.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A single article and companion YouTube video (the Function Health review) drove a traffic jump across Dann Berg's web properties in 2025, in both traffic and affiliate revenue.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I had a Substack Note go minimally viral, driving a large increase in Newsletter subscribers but no additional traffic to this website or YouTube",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A minimally viral Substack Note drove a large increase in newsletter subscribers but no additional traffic to the website or YouTube.",
+   "url": "https://dannb.org/blog/2024/best-of-2024/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "that’s because of one post: “Expo Router Large header titles”, which was shared by the official Expo account.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The blog's X traffic came largely from a single post shared by the official Expo account.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Usually 20-50 unique visitors a day, mostly from search.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The blog typically gets 20-50 unique visitors a day, mostly from search.",
+   "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| andjosh (my newsletter) | 1% |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author's own newsletter (andjosh) accounted for about 1% of visits to the blog in 2025.",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search Console reported 1,320 clicks from Google, and GoatCounter reported 1,269 visits from Google.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Vale.Rocks's Google Search Console reported 1,320 clicks from Google while GoatCounter reported 1,269 visits from Google over the 2025 period, indicating Google search sent comparatively few readers.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google accounted for just 31 visits in the referral data.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Google search sent only 31 visits to this essay-style post, whereas the author's earlier technical posts were found mainly through search for specific problems.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The three most-read posts owe over 41,000 reads to a few such days.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The three most-read posts on David Álvarez Rosa's blog account for over 41,000 reads, driven by a few spike days.",
+   "url": "https://david.alvarezrosa.com/posts/one-hundred-thousand-reads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the 24-hour security agent post: 375 PV) got more pageviews than my entire English blog combined.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A single Portuguese article on a 24-hour security agent drew 375 pageviews, more than the entire English blog combined.",
+   "url": "https://kenimoto.dev/blog/four-languages-thirty-days-portuguese-four-x-traffic/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My traffic chart shows no correlation between publishing cadence and traffic.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Khan found no correlation between publishing cadence and traffic; his big post grew during a hiatus.",
+   "url": "https://josephkhan.me/three-years-traffic-data-invisible-internet/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Function Health traffic dwarfs Obsidian traffic by a large margin. On top of that, the engagement is high.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Function Health content draws far more traffic than Obsidian content on Dann Berg's site, with high engagement such as emails and messages from readers.",
+   "url": "https://dannb.org/blog/2025/best-of-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "consistency is super important when traffic is being driven by Google (ie a personal blog or YouTube). When you post more, you get rewarded with traffic",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Dann Berg's main lesson is that consistent posting is rewarded with Google-driven traffic, since Google identifies active creators.",
+   "url": "https://dannb.org/blog/2024/best-of-2024/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q09"
+}

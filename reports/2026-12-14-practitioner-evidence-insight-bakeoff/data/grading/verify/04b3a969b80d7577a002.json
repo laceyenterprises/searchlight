@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "a307387964de2000",
+ "resolved_url": "https://arxiv.org/html/2611.36894",
+ "url": "https://arxiv.org/html/2611.36894#S4.SS5",
+ "verdicts": {
+  "Full MAS4BE vs. a version without sandbox signals yielded +0.54 points, replicated in a preregistered replication.": 1,
+  "MAS4BE first paid annual subscription purchases rose from 1.85% to 2.43% for full system vs. incumbent (p = 0.018).": 1,
+  "MAS4BE's 28-day trial with 29,526 merchants used three arms: existing propensity ranker, ranker plus contact recency, and full system.": 1
+ },
+ "version": "insight-verify-v4"
+}

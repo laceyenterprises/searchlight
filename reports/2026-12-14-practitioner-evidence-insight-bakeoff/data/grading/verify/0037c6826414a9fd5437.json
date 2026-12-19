@@ -1,0 +1,27 @@
+{
+ "capture": "captured",
+ "digest": "b8cfd94aa85421fe",
+ "resolved_url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/",
+ "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/",
+ "verdicts": {
+  "A Strands Evals Experiment bundles multiple Cases with one or more evaluators, running the agent on each Case and scoring results, analogous to a test suite.": 1,
+  "For production monitoring, Strands Evals recommends periodically running offline evaluation on real user interactions to reveal unusual queries, unanticipated edge cases, and gradual drift in agent behavior.": 1,
+  "For production monitoring, Strands Evals recommends periodically running offline evaluation on real user interactions, which reveals unusual queries, unanticipated edge cases, and gradual drift in agent behavior that development testing might miss.": 1,
+  "In CI/CD pipelines, Strands Evals evaluation can serve as a quality gate with score thresholds that must be met for a build to pass, preventing quality regressions from reaching production.": 1,
+  "In Strands Evals, an Experiment bundles multiple Cases with one or more evaluators, acting like a test suite that runs the agent on each Case and scores the results.": 1,
+  "In Strands Evals, cases are bundled together with evaluators into an experiment.": 1,
+  "Offline evaluation in Strands Evals is suited to evaluating production traffic, historical analysis, and comparing agent versions against the same set of real user interactions.": 1,
+  "Strands Evals Cases can come from real user queries, synthetic generation, or identified edge cases, and are bundled with evaluators into an Experiment.": 1,
+  "Strands Evals Cases can originate from real user queries, synthetic generation, or edge cases the team has identified, and are then bundled with evaluators into an Experiment.": 1,
+  "Strands Evals can simulate users for multi-turn testing by creating an ActorSimulator from a Case, with a configurable maximum number of turns.": 1,
+  "Strands Evals describes evaluation cases as coming from real user queries, synthetic generation, or identified edge cases.": 1,
+  "Strands Evals describes offline evaluation as working with historical data: the Task Function retrieves previously recorded traces from logs, databases, or observability systems and parses them into the format evaluators expect, rather than invoking the agent.": 1,
+  "Strands Evals offline evaluation is suited to evaluating production traffic, historical analysis, and comparing agent versions against the same set of real user interactions.": 1,
+  "Strands Evals recommends combining online evaluation during development with offline evaluation of production traces, since the two approaches catch different types of problems.": 1,
+  "Strands Evals represents a test case as a Case object with an input and metadata including a task description, such as opening a checking account.": 1,
+  "Strands Evals suggests using evaluation as a CI/CD quality gate with score thresholds that must be met for a build to pass, and tracking results over time.": 1,
+  "Strands Evals supports offline evaluation, where the Task Function retrieves previously recorded traces from logs, databases, or observability systems and parses them into the format evaluators expect, enabling evaluation of production traffic.": 1,
+  "The Strands Evals guide recommends combining online evaluation during development with offline evaluation of production traces, since the two catch different types of problems.": 1
+ },
+ "version": "insight-verify-v4"
+}

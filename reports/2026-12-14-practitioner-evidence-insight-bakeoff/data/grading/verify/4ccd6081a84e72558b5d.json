@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "b20f76cb186073ff",
+ "resolved_url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-business-value-measure-impact",
+ "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-business-value-measure-impact",
+ "verdicts": {
+  "Agent Assisted Value is computed as Agent Assisted Hours times an hourly rate, defaulting to $72 based on U.S. Bureau of Labor Statistics compensation data.": 1,
+  "Agents that target a specific high-volume Tier-1 task show return on investment faster than agents aimed at generic productivity.": 1,
+  "Efficiency impact is estimated by comparing productive hours returned by the agent against the fully loaded value of a productive hour.": 1,
+  "Error-rate delta versus baseline is a lagging indicator for the quality value driver.": 1,
+  "For the quality value driver, impact is priced by comparing error rates before and after the agent, multiplied by volume and cost per error.": 1,
+  "For the revenue value driver, impact is priced from the conversion or deflection delta (a comparison of outcomes with versus without the agent), multiplied by volume, unit revenue, and an attribution discount.": 1,
+  "Microsoft's guidance says agent impact is measured against a baseline: teams measure the agent against baseline for 90 days before deciding whether to scale or retire it.": 1,
+  "Quality value is measured against a pre-agent baseline, using error-rate delta versus baseline as a lagging indicator.": 1,
+  "Retention delta and pipeline conversion lift are lagging indicators for revenue impact.": 1,
+  "Revenue impact is estimated by comparing conversion or deflection deltas, discounted for attribution, and tracked via retention delta and pipeline conversion lift.": 1,
+  "Revenue-related retention is compared as a retention delta, and revenue metrics include conversion lift and cross-sell rate.": 1,
+  "The Agent Assisted Hours method values efficiency by weighting sessions by outcome, comparing resolved sessions (1.0) with escalated or abandoned sessions (0.7).": 1,
+  "The Microsoft Copilot Studio guidance prices quality impact by comparing error rates before versus after agent deployment, multiplied by volume and cost per error.": 1
+ },
+ "version": "insight-verify-v4"
+}

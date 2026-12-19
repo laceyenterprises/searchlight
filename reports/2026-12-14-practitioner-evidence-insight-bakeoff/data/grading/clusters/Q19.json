@@ -1,0 +1,8454 @@
+{
+ "blocked_merges": [
+  [
+   "parallel.search.fast#37",
+   "perplexity.search.context#7",
+   [
+    "perplexity.search#7"
+   ]
+  ],
+  [
+   "firecrawl.search#1",
+   "firecrawl.search.loop2#5",
+   [
+    "tavily.search#5"
+   ]
+  ],
+  [
+   "exa.search#59",
+   "parallel.search.fast#14",
+   [
+    "tavily.search.split#4",
+    "tavily.search.split#7"
+   ]
+  ],
+  [
+   "brave.search.split#7",
+   "perplexity.search.context#4",
+   [
+    "perplexity.search#11"
+   ]
+  ],
+  [
+   "perplexity.search.context#6",
+   "perplexity.search.context#13",
+   [
+    "perplexity.search#13"
+   ]
+  ],
+  [
+   "parallel.search#17",
+   "perplexity.search.context#30",
+   [
+    "perplexity.search#10"
+   ]
+  ],
+  [
+   "brave.search.split#7",
+   "brave.search.split#17",
+   [
+    "exa.search.deep#14"
+   ]
+  ]
+ ],
+ "cluster_sizes": {
+  "clusters": 534,
+  "largest": [
+   10,
+   7,
+   7,
+   6,
+   6
+  ],
+  "singletons": 423
+ },
+ "clusters": [
+  {
+   "id": "Q19-k1",
+   "members": [
+    "brave.search#1"
+   ],
+   "representative": "brave.search#1"
+  },
+  {
+   "id": "Q19-k2",
+   "members": [
+    "brave.search#10"
+   ],
+   "representative": "brave.search#10"
+  },
+  {
+   "id": "Q19-k3",
+   "members": [
+    "brave.search#11"
+   ],
+   "representative": "brave.search#11"
+  },
+  {
+   "id": "Q19-k4",
+   "members": [
+    "brave.search#12"
+   ],
+   "representative": "brave.search#12"
+  },
+  {
+   "id": "Q19-k5",
+   "members": [
+    "brave.search#13"
+   ],
+   "representative": "brave.search#13"
+  },
+  {
+   "id": "Q19-k6",
+   "members": [
+    "brave.search#14",
+    "brave.search#19"
+   ],
+   "representative": "brave.search#14"
+  },
+  {
+   "id": "Q19-k7",
+   "members": [
+    "brave.search#15"
+   ],
+   "representative": "brave.search#15"
+  },
+  {
+   "id": "Q19-k8",
+   "members": [
+    "brave.search#16",
+    "brave.search#27"
+   ],
+   "representative": "brave.search#16"
+  },
+  {
+   "id": "Q19-k9",
+   "members": [
+    "brave.search#17",
+    "brave.search#6",
+    "brave.search#7"
+   ],
+   "representative": "brave.search#6"
+  },
+  {
+   "id": "Q19-k10",
+   "members": [
+    "brave.search#18"
+   ],
+   "representative": "brave.search#18"
+  },
+  {
+   "id": "Q19-k11",
+   "members": [
+    "brave.search#2"
+   ],
+   "representative": "brave.search#2"
+  },
+  {
+   "id": "Q19-k12",
+   "members": [
+    "brave.search#20"
+   ],
+   "representative": "brave.search#20"
+  },
+  {
+   "id": "Q19-k13",
+   "members": [
+    "brave.search#21",
+    "brave.search#31"
+   ],
+   "representative": "brave.search#21"
+  },
+  {
+   "id": "Q19-k14",
+   "members": [
+    "brave.search#22"
+   ],
+   "representative": "brave.search#22"
+  },
+  {
+   "id": "Q19-k15",
+   "members": [
+    "brave.search#23"
+   ],
+   "representative": "brave.search#23"
+  },
+  {
+   "id": "Q19-k16",
+   "members": [
+    "brave.search#24",
+    "brave.search#29",
+    "exa.search#27"
+   ],
+   "representative": "brave.search#24"
+  },
+  {
+   "id": "Q19-k17",
+   "members": [
+    "brave.search#25"
+   ],
+   "representative": "brave.search#25"
+  },
+  {
+   "id": "Q19-k18",
+   "members": [
+    "brave.search#26"
+   ],
+   "representative": "brave.search#26"
+  },
+  {
+   "id": "Q19-k19",
+   "members": [
+    "brave.search#28"
+   ],
+   "representative": "brave.search#28"
+  },
+  {
+   "id": "Q19-k20",
+   "members": [
+    "brave.search#3"
+   ],
+   "representative": "brave.search#3"
+  },
+  {
+   "id": "Q19-k21",
+   "members": [
+    "brave.search#30"
+   ],
+   "representative": "brave.search#30"
+  },
+  {
+   "id": "Q19-k22",
+   "members": [
+    "brave.search#32"
+   ],
+   "representative": "brave.search#32"
+  },
+  {
+   "id": "Q19-k23",
+   "members": [
+    "brave.search#33"
+   ],
+   "representative": "brave.search#33"
+  },
+  {
+   "id": "Q19-k24",
+   "members": [
+    "brave.search#34",
+    "brave.search#39"
+   ],
+   "representative": "brave.search#34"
+  },
+  {
+   "id": "Q19-k25",
+   "members": [
+    "brave.search#35"
+   ],
+   "representative": "brave.search#35"
+  },
+  {
+   "id": "Q19-k26",
+   "members": [
+    "brave.search#36",
+    "brave.search#37"
+   ],
+   "representative": "brave.search#36"
+  },
+  {
+   "id": "Q19-k27",
+   "members": [
+    "brave.search#38"
+   ],
+   "representative": "brave.search#38"
+  },
+  {
+   "id": "Q19-k28",
+   "members": [
+    "brave.search#4",
+    "brave.search#9"
+   ],
+   "representative": "brave.search#4"
+  },
+  {
+   "id": "Q19-k29",
+   "members": [
+    "brave.search#40"
+   ],
+   "representative": "brave.search#40"
+  },
+  {
+   "id": "Q19-k30",
+   "members": [
+    "brave.search#41"
+   ],
+   "representative": "brave.search#41"
+  },
+  {
+   "id": "Q19-k31",
+   "members": [
+    "brave.search#42"
+   ],
+   "representative": "brave.search#42"
+  },
+  {
+   "id": "Q19-k32",
+   "members": [
+    "brave.search#43"
+   ],
+   "representative": "brave.search#43"
+  },
+  {
+   "id": "Q19-k33",
+   "members": [
+    "brave.search#44",
+    "brave.search#49"
+   ],
+   "representative": "brave.search#44"
+  },
+  {
+   "id": "Q19-k34",
+   "members": [
+    "brave.search#45"
+   ],
+   "representative": "brave.search#45"
+  },
+  {
+   "id": "Q19-k35",
+   "members": [
+    "brave.search#46",
+    "brave.search#47"
+   ],
+   "representative": "brave.search#46"
+  },
+  {
+   "id": "Q19-k36",
+   "members": [
+    "brave.search#48"
+   ],
+   "representative": "brave.search#48"
+  },
+  {
+   "id": "Q19-k37",
+   "members": [
+    "brave.search#5"
+   ],
+   "representative": "brave.search#5"
+  },
+  {
+   "id": "Q19-k38",
+   "members": [
+    "brave.search#50"
+   ],
+   "representative": "brave.search#50"
+  },
+  {
+   "id": "Q19-k39",
+   "members": [
+    "brave.search#51"
+   ],
+   "representative": "brave.search#51"
+  },
+  {
+   "id": "Q19-k40",
+   "members": [
+    "brave.search#52"
+   ],
+   "representative": "brave.search#52"
+  },
+  {
+   "id": "Q19-k41",
+   "members": [
+    "brave.search#53"
+   ],
+   "representative": "brave.search#53"
+  },
+  {
+   "id": "Q19-k42",
+   "members": [
+    "brave.search#54",
+    "brave.search#59"
+   ],
+   "representative": "brave.search#54"
+  },
+  {
+   "id": "Q19-k43",
+   "members": [
+    "brave.search#55"
+   ],
+   "representative": "brave.search#55"
+  },
+  {
+   "id": "Q19-k44",
+   "members": [
+    "brave.search#56",
+    "brave.search#57"
+   ],
+   "representative": "brave.search#56"
+  },
+  {
+   "id": "Q19-k45",
+   "members": [
+    "brave.search#58"
+   ],
+   "representative": "brave.search#58"
+  },
+  {
+   "id": "Q19-k46",
+   "members": [
+    "brave.search#60"
+   ],
+   "representative": "brave.search#60"
+  },
+  {
+   "id": "Q19-k47",
+   "members": [
+    "brave.search#8"
+   ],
+   "representative": "brave.search#8"
+  },
+  {
+   "id": "Q19-k48",
+   "members": [
+    "brave.search.split#1",
+    "claude-native.search#3",
+    "exa.search#11",
+    "exa.search.deep#1",
+    "perplexity.search.context#15"
+   ],
+   "representative": "exa.search.deep#1"
+  },
+  {
+   "id": "Q19-k49",
+   "members": [
+    "brave.search.split#10"
+   ],
+   "representative": "brave.search.split#10"
+  },
+  {
+   "id": "Q19-k50",
+   "members": [
+    "brave.search.split#11",
+    "claude-native.search#4",
+    "exa.search#21",
+    "exa.search.deep#11",
+    "perplexity.search.context#22"
+   ],
+   "representative": "exa.search.deep#11"
+  },
+  {
+   "id": "Q19-k51",
+   "members": [
+    "brave.search.split#12"
+   ],
+   "representative": "brave.search.split#12"
+  },
+  {
+   "id": "Q19-k52",
+   "members": [
+    "brave.search.split#13"
+   ],
+   "representative": "brave.search.split#13"
+  },
+  {
+   "id": "Q19-k53",
+   "members": [
+    "brave.search.split#14",
+    "tavily.search.split#37"
+   ],
+   "representative": "brave.search.split#14"
+  },
+  {
+   "id": "Q19-k54",
+   "members": [
+    "brave.search.split#15",
+    "tavily.search.split#12"
+   ],
+   "representative": "brave.search.split#15"
+  },
+  {
+   "id": "Q19-k55",
+   "members": [
+    "brave.search.split#16"
+   ],
+   "representative": "brave.search.split#16"
+  },
+  {
+   "id": "Q19-k56",
+   "members": [
+    "brave.search.split#17",
+    "exa.search.deep#14"
+   ],
+   "representative": "brave.search.split#17"
+  },
+  {
+   "id": "Q19-k57",
+   "members": [
+    "brave.search.split#18",
+    "parallel.search.fast#45"
+   ],
+   "representative": "brave.search.split#18"
+  },
+  {
+   "id": "Q19-k58",
+   "members": [
+    "brave.search.split#19"
+   ],
+   "representative": "brave.search.split#19"
+  },
+  {
+   "id": "Q19-k59",
+   "members": [
+    "brave.search.split#2"
+   ],
+   "representative": "brave.search.split#2"
+  },
+  {
+   "id": "Q19-k60",
+   "members": [
+    "brave.search.split#20"
+   ],
+   "representative": "brave.search.split#20"
+  },
+  {
+   "id": "Q19-k61",
+   "members": [
+    "brave.search.split#21",
+    "claude-native.search#1",
+    "exa.search#1",
+    "exa.search.deep#21",
+    "parallel.search.fast#14",
+    "perplexity.search#1",
+    "perplexity.search#8",
+    "perplexity.search.context#1",
+    "tavily.search.split#4",
+    "tavily.search.split#7"
+   ],
+   "representative": "brave.search.split#21"
+  },
+  {
+   "id": "Q19-k62",
+   "members": [
+    "brave.search.split#22"
+   ],
+   "representative": "brave.search.split#22"
+  },
+  {
+   "id": "Q19-k63",
+   "members": [
+    "brave.search.split#23"
+   ],
+   "representative": "brave.search.split#23"
+  },
+  {
+   "id": "Q19-k64",
+   "members": [
+    "brave.search.split#24",
+    "parallel.search#22",
+    "parallel.search.fast#15",
+    "parallel.search.fast#60",
+    "tavily.search.split#20",
+    "tavily.search.split#44",
+    "tavily.search.split#52"
+   ],
+   "representative": "brave.search.split#24"
+  },
+  {
+   "id": "Q19-k65",
+   "members": [
+    "brave.search.split#25",
+    "tavily.search.split#22"
+   ],
+   "representative": "brave.search.split#25"
+  },
+  {
+   "id": "Q19-k66",
+   "members": [
+    "brave.search.split#26"
+   ],
+   "representative": "brave.search.split#26"
+  },
+  {
+   "id": "Q19-k67",
+   "members": [
+    "brave.search.split#27"
+   ],
+   "representative": "brave.search.split#27"
+  },
+  {
+   "id": "Q19-k68",
+   "members": [
+    "brave.search.split#28"
+   ],
+   "representative": "brave.search.split#28"
+  },
+  {
+   "id": "Q19-k69",
+   "members": [
+    "brave.search.split#29"
+   ],
+   "representative": "brave.search.split#29"
+  },
+  {
+   "id": "Q19-k70",
+   "members": [
+    "brave.search.split#3",
+    "brave.search.split#32"
+   ],
+   "representative": "brave.search.split#3"
+  },
+  {
+   "id": "Q19-k71",
+   "members": [
+    "brave.search.split#30"
+   ],
+   "representative": "brave.search.split#30"
+  },
+  {
+   "id": "Q19-k72",
+   "members": [
+    "brave.search.split#31",
+    "claude-native.search#2",
+    "exa.search#31",
+    "exa.search.deep#31",
+    "perplexity.search#15",
+    "perplexity.search.context#8"
+   ],
+   "representative": "brave.search.split#31"
+  },
+  {
+   "id": "Q19-k73",
+   "members": [
+    "brave.search.split#33"
+   ],
+   "representative": "brave.search.split#33"
+  },
+  {
+   "id": "Q19-k74",
+   "members": [
+    "brave.search.split#34",
+    "tavily.search.split#47"
+   ],
+   "representative": "brave.search.split#34"
+  },
+  {
+   "id": "Q19-k75",
+   "members": [
+    "brave.search.split#35",
+    "parallel.search#41",
+    "parallel.search.fast#55"
+   ],
+   "representative": "parallel.search.fast#55"
+  },
+  {
+   "id": "Q19-k76",
+   "members": [
+    "brave.search.split#36"
+   ],
+   "representative": "brave.search.split#36"
+  },
+  {
+   "id": "Q19-k77",
+   "members": [
+    "brave.search.split#37"
+   ],
+   "representative": "brave.search.split#37"
+  },
+  {
+   "id": "Q19-k78",
+   "members": [
+    "brave.search.split#38",
+    "grok-native.search#27",
+    "tavily.search.raw#7"
+   ],
+   "representative": "grok-native.search#27"
+  },
+  {
+   "id": "Q19-k79",
+   "members": [
+    "brave.search.split#39"
+   ],
+   "representative": "brave.search.split#39"
+  },
+  {
+   "id": "Q19-k80",
+   "members": [
+    "brave.search.split#4",
+    "parallel.search#1",
+    "parallel.search.fast#4",
+    "parallel.search.fast#7",
+    "tavily.search.split#27",
+    "tavily.search.split#34"
+   ],
+   "representative": "brave.search.split#4"
+  },
+  {
+   "id": "Q19-k81",
+   "members": [
+    "brave.search.split#40"
+   ],
+   "representative": "brave.search.split#40"
+  },
+  {
+   "id": "Q19-k82",
+   "members": [
+    "brave.search.split#41",
+    "exa.search#41",
+    "exa.search.deep#41"
+   ],
+   "representative": "brave.search.split#41"
+  },
+  {
+   "id": "Q19-k83",
+   "members": [
+    "brave.search.split#42"
+   ],
+   "representative": "brave.search.split#42"
+  },
+  {
+   "id": "Q19-k84",
+   "members": [
+    "brave.search.split#43"
+   ],
+   "representative": "brave.search.split#43"
+  },
+  {
+   "id": "Q19-k85",
+   "members": [
+    "brave.search.split#44"
+   ],
+   "representative": "brave.search.split#44"
+  },
+  {
+   "id": "Q19-k86",
+   "members": [
+    "brave.search.split#45"
+   ],
+   "representative": "brave.search.split#45"
+  },
+  {
+   "id": "Q19-k87",
+   "members": [
+    "brave.search.split#46",
+    "tavily.search#16",
+    "tavily.search.raw#8"
+   ],
+   "representative": "tavily.search#16"
+  },
+  {
+   "id": "Q19-k88",
+   "members": [
+    "brave.search.split#47"
+   ],
+   "representative": "brave.search.split#47"
+  },
+  {
+   "id": "Q19-k89",
+   "members": [
+    "brave.search.split#48"
+   ],
+   "representative": "brave.search.split#48"
+  },
+  {
+   "id": "Q19-k90",
+   "members": [
+    "brave.search.split#49"
+   ],
+   "representative": "brave.search.split#49"
+  },
+  {
+   "id": "Q19-k91",
+   "members": [
+    "brave.search.split#5",
+    "parallel.search#21",
+    "parallel.search.fast#46",
+    "tavily.search.split#2"
+   ],
+   "representative": "brave.search.split#5"
+  },
+  {
+   "id": "Q19-k92",
+   "members": [
+    "brave.search.split#50"
+   ],
+   "representative": "brave.search.split#50"
+  },
+  {
+   "id": "Q19-k93",
+   "members": [
+    "brave.search.split#51",
+    "exa.search#51",
+    "exa.search.deep#51",
+    "perplexity.search.context#28"
+   ],
+   "representative": "brave.search.split#51"
+  },
+  {
+   "id": "Q19-k94",
+   "members": [
+    "brave.search.split#52"
+   ],
+   "representative": "brave.search.split#52"
+  },
+  {
+   "id": "Q19-k95",
+   "members": [
+    "brave.search.split#53"
+   ],
+   "representative": "brave.search.split#53"
+  },
+  {
+   "id": "Q19-k96",
+   "members": [
+    "brave.search.split#54",
+    "exa.search#57",
+    "parallel.search.fast#34",
+    "tavily.search.split#15",
+    "tavily.search.split#39"
+   ],
+   "representative": "brave.search.split#54"
+  },
+  {
+   "id": "Q19-k97",
+   "members": [
+    "brave.search.split#55",
+    "tavily.search.split#32"
+   ],
+   "representative": "brave.search.split#55"
+  },
+  {
+   "id": "Q19-k98",
+   "members": [
+    "brave.search.split#56"
+   ],
+   "representative": "brave.search.split#56"
+  },
+  {
+   "id": "Q19-k99",
+   "members": [
+    "brave.search.split#57",
+    "grok-native.search#23",
+    "perplexity.search#24",
+    "perplexity.search.context#18"
+   ],
+   "representative": "brave.search.split#57"
+  },
+  {
+   "id": "Q19-k100",
+   "members": [
+    "brave.search.split#58"
+   ],
+   "representative": "brave.search.split#58"
+  },
+  {
+   "id": "Q19-k101",
+   "members": [
+    "brave.search.split#59"
+   ],
+   "representative": "brave.search.split#59"
+  },
+  {
+   "id": "Q19-k102",
+   "members": [
+    "brave.search.split#6"
+   ],
+   "representative": "brave.search.split#6"
+  },
+  {
+   "id": "Q19-k103",
+   "members": [
+    "brave.search.split#60"
+   ],
+   "representative": "brave.search.split#60"
+  },
+  {
+   "id": "Q19-k104",
+   "members": [
+    "brave.search.split#7",
+    "exa.search.deep#4",
+    "grok-native.search#21",
+    "perplexity.search#18",
+    "perplexity.search.context#11"
+   ],
+   "representative": "brave.search.split#7"
+  },
+  {
+   "id": "Q19-k105",
+   "members": [
+    "brave.search.split#8",
+    "parallel.search.fast#36"
+   ],
+   "representative": "brave.search.split#8"
+  },
+  {
+   "id": "Q19-k106",
+   "members": [
+    "brave.search.split#9"
+   ],
+   "representative": "brave.search.split#9"
+  },
+  {
+   "id": "Q19-k107",
+   "members": [
+    "claude-native.search#10"
+   ],
+   "representative": "claude-native.search#10"
+  },
+  {
+   "id": "Q19-k108",
+   "members": [
+    "claude-native.search#11"
+   ],
+   "representative": "claude-native.search#11"
+  },
+  {
+   "id": "Q19-k109",
+   "members": [
+    "claude-native.search#12"
+   ],
+   "representative": "claude-native.search#12"
+  },
+  {
+   "id": "Q19-k110",
+   "members": [
+    "claude-native.search#13"
+   ],
+   "representative": "claude-native.search#13"
+  },
+  {
+   "id": "Q19-k111",
+   "members": [
+    "claude-native.search#14"
+   ],
+   "representative": "claude-native.search#14"
+  },
+  {
+   "id": "Q19-k112",
+   "members": [
+    "claude-native.search#15"
+   ],
+   "representative": "claude-native.search#15"
+  },
+  {
+   "id": "Q19-k113",
+   "members": [
+    "claude-native.search#16"
+   ],
+   "representative": "claude-native.search#16"
+  },
+  {
+   "id": "Q19-k114",
+   "members": [
+    "claude-native.search#17"
+   ],
+   "representative": "claude-native.search#17"
+  },
+  {
+   "id": "Q19-k115",
+   "members": [
+    "claude-native.search#18"
+   ],
+   "representative": "claude-native.search#18"
+  },
+  {
+   "id": "Q19-k116",
+   "members": [
+    "claude-native.search#19"
+   ],
+   "representative": "claude-native.search#19"
+  },
+  {
+   "id": "Q19-k117",
+   "members": [
+    "claude-native.search#20"
+   ],
+   "representative": "claude-native.search#20"
+  },
+  {
+   "id": "Q19-k118",
+   "members": [
+    "claude-native.search#21"
+   ],
+   "representative": "claude-native.search#21"
+  },
+  {
+   "id": "Q19-k119",
+   "members": [
+    "claude-native.search#22"
+   ],
+   "representative": "claude-native.search#22"
+  },
+  {
+   "id": "Q19-k120",
+   "members": [
+    "claude-native.search#23"
+   ],
+   "representative": "claude-native.search#23"
+  },
+  {
+   "id": "Q19-k121",
+   "members": [
+    "claude-native.search#24"
+   ],
+   "representative": "claude-native.search#24"
+  },
+  {
+   "id": "Q19-k122",
+   "members": [
+    "claude-native.search#25"
+   ],
+   "representative": "claude-native.search#25"
+  },
+  {
+   "id": "Q19-k123",
+   "members": [
+    "claude-native.search#5"
+   ],
+   "representative": "claude-native.search#5"
+  },
+  {
+   "id": "Q19-k124",
+   "members": [
+    "claude-native.search#6",
+    "exa.search#59",
+    "perplexity.search.context#32",
+    "perplexity.search.context#35",
+    "tavily.search.split#14",
+    "tavily.search.split#17"
+   ],
+   "representative": "exa.search#59"
+  },
+  {
+   "id": "Q19-k125",
+   "members": [
+    "claude-native.search#7"
+   ],
+   "representative": "claude-native.search#7"
+  },
+  {
+   "id": "Q19-k126",
+   "members": [
+    "claude-native.search#8",
+    "codex-native.search#21"
+   ],
+   "representative": "claude-native.search#8"
+  },
+  {
+   "id": "Q19-k127",
+   "members": [
+    "claude-native.search#9",
+    "codex-native.search#20",
+    "exa.search#14",
+    "exa.search.deep#18"
+   ],
+   "representative": "claude-native.search#9"
+  },
+  {
+   "id": "Q19-k128",
+   "members": [
+    "codex-native.search#1"
+   ],
+   "representative": "codex-native.search#1"
+  },
+  {
+   "id": "Q19-k129",
+   "members": [
+    "codex-native.search#10"
+   ],
+   "representative": "codex-native.search#10"
+  },
+  {
+   "id": "Q19-k130",
+   "members": [
+    "codex-native.search#11"
+   ],
+   "representative": "codex-native.search#11"
+  },
+  {
+   "id": "Q19-k131",
+   "members": [
+    "codex-native.search#12"
+   ],
+   "representative": "codex-native.search#12"
+  },
+  {
+   "id": "Q19-k132",
+   "members": [
+    "codex-native.search#13"
+   ],
+   "representative": "codex-native.search#13"
+  },
+  {
+   "id": "Q19-k133",
+   "members": [
+    "codex-native.search#14"
+   ],
+   "representative": "codex-native.search#14"
+  },
+  {
+   "id": "Q19-k134",
+   "members": [
+    "codex-native.search#15",
+    "parallel.search#25",
+    "parallel.search#5"
+   ],
+   "representative": "codex-native.search#15"
+  },
+  {
+   "id": "Q19-k135",
+   "members": [
+    "codex-native.search#16",
+    "parallel.search#53"
+   ],
+   "representative": "codex-native.search#16"
+  },
+  {
+   "id": "Q19-k136",
+   "members": [
+    "codex-native.search#17"
+   ],
+   "representative": "codex-native.search#17"
+  },
+  {
+   "id": "Q19-k137",
+   "members": [
+    "codex-native.search#18",
+    "parallel.search#15"
+   ],
+   "representative": "codex-native.search#18"
+  },
+  {
+   "id": "Q19-k138",
+   "members": [
+    "codex-native.search#19"
+   ],
+   "representative": "codex-native.search#19"
+  },
+  {
+   "id": "Q19-k139",
+   "members": [
+    "codex-native.search#2"
+   ],
+   "representative": "codex-native.search#2"
+  },
+  {
+   "id": "Q19-k140",
+   "members": [
+    "codex-native.search#22"
+   ],
+   "representative": "codex-native.search#22"
+  },
+  {
+   "id": "Q19-k141",
+   "members": [
+    "codex-native.search#23"
+   ],
+   "representative": "codex-native.search#23"
+  },
+  {
+   "id": "Q19-k142",
+   "members": [
+    "codex-native.search#24"
+   ],
+   "representative": "codex-native.search#24"
+  },
+  {
+   "id": "Q19-k143",
+   "members": [
+    "codex-native.search#25"
+   ],
+   "representative": "codex-native.search#25"
+  },
+  {
+   "id": "Q19-k144",
+   "members": [
+    "codex-native.search#26"
+   ],
+   "representative": "codex-native.search#26"
+  },
+  {
+   "id": "Q19-k145",
+   "members": [
+    "codex-native.search#27"
+   ],
+   "representative": "codex-native.search#27"
+  },
+  {
+   "id": "Q19-k146",
+   "members": [
+    "codex-native.search#28"
+   ],
+   "representative": "codex-native.search#28"
+  },
+  {
+   "id": "Q19-k147",
+   "members": [
+    "codex-native.search#29"
+   ],
+   "representative": "codex-native.search#29"
+  },
+  {
+   "id": "Q19-k148",
+   "members": [
+    "codex-native.search#3"
+   ],
+   "representative": "codex-native.search#3"
+  },
+  {
+   "id": "Q19-k149",
+   "members": [
+    "codex-native.search#30"
+   ],
+   "representative": "codex-native.search#30"
+  },
+  {
+   "id": "Q19-k150",
+   "members": [
+    "codex-native.search#31"
+   ],
+   "representative": "codex-native.search#31"
+  },
+  {
+   "id": "Q19-k151",
+   "members": [
+    "codex-native.search#32"
+   ],
+   "representative": "codex-native.search#32"
+  },
+  {
+   "id": "Q19-k152",
+   "members": [
+    "codex-native.search#33"
+   ],
+   "representative": "codex-native.search#33"
+  },
+  {
+   "id": "Q19-k153",
+   "members": [
+    "codex-native.search#34"
+   ],
+   "representative": "codex-native.search#34"
+  },
+  {
+   "id": "Q19-k154",
+   "members": [
+    "codex-native.search#35"
+   ],
+   "representative": "codex-native.search#35"
+  },
+  {
+   "id": "Q19-k155",
+   "members": [
+    "codex-native.search#36"
+   ],
+   "representative": "codex-native.search#36"
+  },
+  {
+   "id": "Q19-k156",
+   "members": [
+    "codex-native.search#37"
+   ],
+   "representative": "codex-native.search#37"
+  },
+  {
+   "id": "Q19-k157",
+   "members": [
+    "codex-native.search#38"
+   ],
+   "representative": "codex-native.search#38"
+  },
+  {
+   "id": "Q19-k158",
+   "members": [
+    "codex-native.search#39"
+   ],
+   "representative": "codex-native.search#39"
+  },
+  {
+   "id": "Q19-k159",
+   "members": [
+    "codex-native.search#4"
+   ],
+   "representative": "codex-native.search#4"
+  },
+  {
+   "id": "Q19-k160",
+   "members": [
+    "codex-native.search#40"
+   ],
+   "representative": "codex-native.search#40"
+  },
+  {
+   "id": "Q19-k161",
+   "members": [
+    "codex-native.search#41"
+   ],
+   "representative": "codex-native.search#41"
+  },
+  {
+   "id": "Q19-k162",
+   "members": [
+    "codex-native.search#5"
+   ],
+   "representative": "codex-native.search#5"
+  },
+  {
+   "id": "Q19-k163",
+   "members": [
+    "codex-native.search#6"
+   ],
+   "representative": "codex-native.search#6"
+  },
+  {
+   "id": "Q19-k164",
+   "members": [
+    "codex-native.search#7"
+   ],
+   "representative": "codex-native.search#7"
+  },
+  {
+   "id": "Q19-k165",
+   "members": [
+    "codex-native.search#8"
+   ],
+   "representative": "codex-native.search#8"
+  },
+  {
+   "id": "Q19-k166",
+   "members": [
+    "codex-native.search#9"
+   ],
+   "representative": "codex-native.search#9"
+  },
+  {
+   "id": "Q19-k167",
+   "members": [
+    "exa.search#10"
+   ],
+   "representative": "exa.search#10"
+  },
+  {
+   "id": "Q19-k168",
+   "members": [
+    "exa.search#12"
+   ],
+   "representative": "exa.search#12"
+  },
+  {
+   "id": "Q19-k169",
+   "members": [
+    "exa.search#13"
+   ],
+   "representative": "exa.search#13"
+  },
+  {
+   "id": "Q19-k170",
+   "members": [
+    "exa.search#15"
+   ],
+   "representative": "exa.search#15"
+  },
+  {
+   "id": "Q19-k171",
+   "members": [
+    "exa.search#16"
+   ],
+   "representative": "exa.search#16"
+  },
+  {
+   "id": "Q19-k172",
+   "members": [
+    "exa.search#17"
+   ],
+   "representative": "exa.search#17"
+  },
+  {
+   "id": "Q19-k173",
+   "members": [
+    "exa.search#18"
+   ],
+   "representative": "exa.search#18"
+  },
+  {
+   "id": "Q19-k174",
+   "members": [
+    "exa.search#19"
+   ],
+   "representative": "exa.search#19"
+  },
+  {
+   "id": "Q19-k175",
+   "members": [
+    "exa.search#2"
+   ],
+   "representative": "exa.search#2"
+  },
+  {
+   "id": "Q19-k176",
+   "members": [
+    "exa.search#20"
+   ],
+   "representative": "exa.search#20"
+  },
+  {
+   "id": "Q19-k177",
+   "members": [
+    "exa.search#22"
+   ],
+   "representative": "exa.search#22"
+  },
+  {
+   "id": "Q19-k178",
+   "members": [
+    "exa.search#23"
+   ],
+   "representative": "exa.search#23"
+  },
+  {
+   "id": "Q19-k179",
+   "members": [
+    "exa.search#24",
+    "exa.search.deep#38"
+   ],
+   "representative": "exa.search.deep#38"
+  },
+  {
+   "id": "Q19-k180",
+   "members": [
+    "exa.search#25"
+   ],
+   "representative": "exa.search#25"
+  },
+  {
+   "id": "Q19-k181",
+   "members": [
+    "exa.search#26"
+   ],
+   "representative": "exa.search#26"
+  },
+  {
+   "id": "Q19-k182",
+   "members": [
+    "exa.search#28"
+   ],
+   "representative": "exa.search#28"
+  },
+  {
+   "id": "Q19-k183",
+   "members": [
+    "exa.search#29"
+   ],
+   "representative": "exa.search#29"
+  },
+  {
+   "id": "Q19-k184",
+   "members": [
+    "exa.search#3"
+   ],
+   "representative": "exa.search#3"
+  },
+  {
+   "id": "Q19-k185",
+   "members": [
+    "exa.search#30"
+   ],
+   "representative": "exa.search#30"
+  },
+  {
+   "id": "Q19-k186",
+   "members": [
+    "exa.search#32"
+   ],
+   "representative": "exa.search#32"
+  },
+  {
+   "id": "Q19-k187",
+   "members": [
+    "exa.search#33"
+   ],
+   "representative": "exa.search#33"
+  },
+  {
+   "id": "Q19-k188",
+   "members": [
+    "exa.search#34"
+   ],
+   "representative": "exa.search#34"
+  },
+  {
+   "id": "Q19-k189",
+   "members": [
+    "exa.search#35"
+   ],
+   "representative": "exa.search#35"
+  },
+  {
+   "id": "Q19-k190",
+   "members": [
+    "exa.search#36"
+   ],
+   "representative": "exa.search#36"
+  },
+  {
+   "id": "Q19-k191",
+   "members": [
+    "exa.search#37"
+   ],
+   "representative": "exa.search#37"
+  },
+  {
+   "id": "Q19-k192",
+   "members": [
+    "exa.search#38"
+   ],
+   "representative": "exa.search#38"
+  },
+  {
+   "id": "Q19-k193",
+   "members": [
+    "exa.search#39"
+   ],
+   "representative": "exa.search#39"
+  },
+  {
+   "id": "Q19-k194",
+   "members": [
+    "exa.search#4",
+    "exa.search.deep#8"
+   ],
+   "representative": "exa.search.deep#8"
+  },
+  {
+   "id": "Q19-k195",
+   "members": [
+    "exa.search#40"
+   ],
+   "representative": "exa.search#40"
+  },
+  {
+   "id": "Q19-k196",
+   "members": [
+    "exa.search#42"
+   ],
+   "representative": "exa.search#42"
+  },
+  {
+   "id": "Q19-k197",
+   "members": [
+    "exa.search#43"
+   ],
+   "representative": "exa.search#43"
+  },
+  {
+   "id": "Q19-k198",
+   "members": [
+    "exa.search#44"
+   ],
+   "representative": "exa.search#44"
+  },
+  {
+   "id": "Q19-k199",
+   "members": [
+    "exa.search#45"
+   ],
+   "representative": "exa.search#45"
+  },
+  {
+   "id": "Q19-k200",
+   "members": [
+    "exa.search#46"
+   ],
+   "representative": "exa.search#46"
+  },
+  {
+   "id": "Q19-k201",
+   "members": [
+    "exa.search#47"
+   ],
+   "representative": "exa.search#47"
+  },
+  {
+   "id": "Q19-k202",
+   "members": [
+    "exa.search#48"
+   ],
+   "representative": "exa.search#48"
+  },
+  {
+   "id": "Q19-k203",
+   "members": [
+    "exa.search#49"
+   ],
+   "representative": "exa.search#49"
+  },
+  {
+   "id": "Q19-k204",
+   "members": [
+    "exa.search#5"
+   ],
+   "representative": "exa.search#5"
+  },
+  {
+   "id": "Q19-k205",
+   "members": [
+    "exa.search#50"
+   ],
+   "representative": "exa.search#50"
+  },
+  {
+   "id": "Q19-k206",
+   "members": [
+    "exa.search#52"
+   ],
+   "representative": "exa.search#52"
+  },
+  {
+   "id": "Q19-k207",
+   "members": [
+    "exa.search#53"
+   ],
+   "representative": "exa.search#53"
+  },
+  {
+   "id": "Q19-k208",
+   "members": [
+    "exa.search#54"
+   ],
+   "representative": "exa.search#54"
+  },
+  {
+   "id": "Q19-k209",
+   "members": [
+    "exa.search#55"
+   ],
+   "representative": "exa.search#55"
+  },
+  {
+   "id": "Q19-k210",
+   "members": [
+    "exa.search#56"
+   ],
+   "representative": "exa.search#56"
+  },
+  {
+   "id": "Q19-k211",
+   "members": [
+    "exa.search#58"
+   ],
+   "representative": "exa.search#58"
+  },
+  {
+   "id": "Q19-k212",
+   "members": [
+    "exa.search#6"
+   ],
+   "representative": "exa.search#6"
+  },
+  {
+   "id": "Q19-k213",
+   "members": [
+    "exa.search#60"
+   ],
+   "representative": "exa.search#60"
+  },
+  {
+   "id": "Q19-k214",
+   "members": [
+    "exa.search#7"
+   ],
+   "representative": "exa.search#7"
+  },
+  {
+   "id": "Q19-k215",
+   "members": [
+    "exa.search#8"
+   ],
+   "representative": "exa.search#8"
+  },
+  {
+   "id": "Q19-k216",
+   "members": [
+    "exa.search#9"
+   ],
+   "representative": "exa.search#9"
+  },
+  {
+   "id": "Q19-k217",
+   "members": [
+    "exa.search.deep#10"
+   ],
+   "representative": "exa.search.deep#10"
+  },
+  {
+   "id": "Q19-k218",
+   "members": [
+    "exa.search.deep#12"
+   ],
+   "representative": "exa.search.deep#12"
+  },
+  {
+   "id": "Q19-k219",
+   "members": [
+    "exa.search.deep#13"
+   ],
+   "representative": "exa.search.deep#13"
+  },
+  {
+   "id": "Q19-k220",
+   "members": [
+    "exa.search.deep#15"
+   ],
+   "representative": "exa.search.deep#15"
+  },
+  {
+   "id": "Q19-k221",
+   "members": [
+    "exa.search.deep#16"
+   ],
+   "representative": "exa.search.deep#16"
+  },
+  {
+   "id": "Q19-k222",
+   "members": [
+    "exa.search.deep#17"
+   ],
+   "representative": "exa.search.deep#17"
+  },
+  {
+   "id": "Q19-k223",
+   "members": [
+    "exa.search.deep#19"
+   ],
+   "representative": "exa.search.deep#19"
+  },
+  {
+   "id": "Q19-k224",
+   "members": [
+    "exa.search.deep#2"
+   ],
+   "representative": "exa.search.deep#2"
+  },
+  {
+   "id": "Q19-k225",
+   "members": [
+    "exa.search.deep#20"
+   ],
+   "representative": "exa.search.deep#20"
+  },
+  {
+   "id": "Q19-k226",
+   "members": [
+    "exa.search.deep#22"
+   ],
+   "representative": "exa.search.deep#22"
+  },
+  {
+   "id": "Q19-k227",
+   "members": [
+    "exa.search.deep#23"
+   ],
+   "representative": "exa.search.deep#23"
+  },
+  {
+   "id": "Q19-k228",
+   "members": [
+    "exa.search.deep#24"
+   ],
+   "representative": "exa.search.deep#24"
+  },
+  {
+   "id": "Q19-k229",
+   "members": [
+    "exa.search.deep#25"
+   ],
+   "representative": "exa.search.deep#25"
+  },
+  {
+   "id": "Q19-k230",
+   "members": [
+    "exa.search.deep#26"
+   ],
+   "representative": "exa.search.deep#26"
+  },
+  {
+   "id": "Q19-k231",
+   "members": [
+    "exa.search.deep#27"
+   ],
+   "representative": "exa.search.deep#27"
+  },
+  {
+   "id": "Q19-k232",
+   "members": [
+    "exa.search.deep#28"
+   ],
+   "representative": "exa.search.deep#28"
+  },
+  {
+   "id": "Q19-k233",
+   "members": [
+    "exa.search.deep#29"
+   ],
+   "representative": "exa.search.deep#29"
+  },
+  {
+   "id": "Q19-k234",
+   "members": [
+    "exa.search.deep#3"
+   ],
+   "representative": "exa.search.deep#3"
+  },
+  {
+   "id": "Q19-k235",
+   "members": [
+    "exa.search.deep#30"
+   ],
+   "representative": "exa.search.deep#30"
+  },
+  {
+   "id": "Q19-k236",
+   "members": [
+    "exa.search.deep#32"
+   ],
+   "representative": "exa.search.deep#32"
+  },
+  {
+   "id": "Q19-k237",
+   "members": [
+    "exa.search.deep#33"
+   ],
+   "representative": "exa.search.deep#33"
+  },
+  {
+   "id": "Q19-k238",
+   "members": [
+    "exa.search.deep#34",
+    "grok-native.search#22"
+   ],
+   "representative": "exa.search.deep#34"
+  },
+  {
+   "id": "Q19-k239",
+   "members": [
+    "exa.search.deep#35"
+   ],
+   "representative": "exa.search.deep#35"
+  },
+  {
+   "id": "Q19-k240",
+   "members": [
+    "exa.search.deep#36"
+   ],
+   "representative": "exa.search.deep#36"
+  },
+  {
+   "id": "Q19-k241",
+   "members": [
+    "exa.search.deep#37"
+   ],
+   "representative": "exa.search.deep#37"
+  },
+  {
+   "id": "Q19-k242",
+   "members": [
+    "exa.search.deep#39"
+   ],
+   "representative": "exa.search.deep#39"
+  },
+  {
+   "id": "Q19-k243",
+   "members": [
+    "exa.search.deep#40"
+   ],
+   "representative": "exa.search.deep#40"
+  },
+  {
+   "id": "Q19-k244",
+   "members": [
+    "exa.search.deep#42"
+   ],
+   "representative": "exa.search.deep#42"
+  },
+  {
+   "id": "Q19-k245",
+   "members": [
+    "exa.search.deep#43"
+   ],
+   "representative": "exa.search.deep#43"
+  },
+  {
+   "id": "Q19-k246",
+   "members": [
+    "exa.search.deep#44",
+    "grok-native.search#25",
+    "perplexity.search#28",
+    "perplexity.search.context#25"
+   ],
+   "representative": "perplexity.search.context#25"
+  },
+  {
+   "id": "Q19-k247",
+   "members": [
+    "exa.search.deep#45"
+   ],
+   "representative": "exa.search.deep#45"
+  },
+  {
+   "id": "Q19-k248",
+   "members": [
+    "exa.search.deep#46"
+   ],
+   "representative": "exa.search.deep#46"
+  },
+  {
+   "id": "Q19-k249",
+   "members": [
+    "exa.search.deep#47"
+   ],
+   "representative": "exa.search.deep#47"
+  },
+  {
+   "id": "Q19-k250",
+   "members": [
+    "exa.search.deep#48"
+   ],
+   "representative": "exa.search.deep#48"
+  },
+  {
+   "id": "Q19-k251",
+   "members": [
+    "exa.search.deep#49"
+   ],
+   "representative": "exa.search.deep#49"
+  },
+  {
+   "id": "Q19-k252",
+   "members": [
+    "exa.search.deep#5"
+   ],
+   "representative": "exa.search.deep#5"
+  },
+  {
+   "id": "Q19-k253",
+   "members": [
+    "exa.search.deep#50"
+   ],
+   "representative": "exa.search.deep#50"
+  },
+  {
+   "id": "Q19-k254",
+   "members": [
+    "exa.search.deep#52"
+   ],
+   "representative": "exa.search.deep#52"
+  },
+  {
+   "id": "Q19-k255",
+   "members": [
+    "exa.search.deep#53"
+   ],
+   "representative": "exa.search.deep#53"
+  },
+  {
+   "id": "Q19-k256",
+   "members": [
+    "exa.search.deep#54"
+   ],
+   "representative": "exa.search.deep#54"
+  },
+  {
+   "id": "Q19-k257",
+   "members": [
+    "exa.search.deep#55"
+   ],
+   "representative": "exa.search.deep#55"
+  },
+  {
+   "id": "Q19-k258",
+   "members": [
+    "exa.search.deep#56"
+   ],
+   "representative": "exa.search.deep#56"
+  },
+  {
+   "id": "Q19-k259",
+   "members": [
+    "exa.search.deep#57"
+   ],
+   "representative": "exa.search.deep#57"
+  },
+  {
+   "id": "Q19-k260",
+   "members": [
+    "exa.search.deep#58"
+   ],
+   "representative": "exa.search.deep#58"
+  },
+  {
+   "id": "Q19-k261",
+   "members": [
+    "exa.search.deep#59"
+   ],
+   "representative": "exa.search.deep#59"
+  },
+  {
+   "id": "Q19-k262",
+   "members": [
+    "exa.search.deep#6"
+   ],
+   "representative": "exa.search.deep#6"
+  },
+  {
+   "id": "Q19-k263",
+   "members": [
+    "exa.search.deep#60"
+   ],
+   "representative": "exa.search.deep#60"
+  },
+  {
+   "id": "Q19-k264",
+   "members": [
+    "exa.search.deep#7"
+   ],
+   "representative": "exa.search.deep#7"
+  },
+  {
+   "id": "Q19-k265",
+   "members": [
+    "exa.search.deep#9"
+   ],
+   "representative": "exa.search.deep#9"
+  },
+  {
+   "id": "Q19-k266",
+   "members": [
+    "firecrawl.search#1",
+    "firecrawl.search#6",
+    "firecrawl.search.loop2#5",
+    "tavily.search#21",
+    "tavily.search#5"
+   ],
+   "representative": "firecrawl.search.loop2#5"
+  },
+  {
+   "id": "Q19-k267",
+   "members": [
+    "firecrawl.search#10"
+   ],
+   "representative": "firecrawl.search#10"
+  },
+  {
+   "id": "Q19-k268",
+   "members": [
+    "firecrawl.search#11"
+   ],
+   "representative": "firecrawl.search#11"
+  },
+  {
+   "id": "Q19-k269",
+   "members": [
+    "firecrawl.search#12"
+   ],
+   "representative": "firecrawl.search#12"
+  },
+  {
+   "id": "Q19-k270",
+   "members": [
+    "firecrawl.search#13",
+    "firecrawl.search.highlights#3"
+   ],
+   "representative": "firecrawl.search.highlights#3"
+  },
+  {
+   "id": "Q19-k271",
+   "members": [
+    "firecrawl.search#14"
+   ],
+   "representative": "firecrawl.search#14"
+  },
+  {
+   "id": "Q19-k272",
+   "members": [
+    "firecrawl.search#15"
+   ],
+   "representative": "firecrawl.search#15"
+  },
+  {
+   "id": "Q19-k273",
+   "members": [
+    "firecrawl.search#16",
+    "firecrawl.search.loop2#12",
+    "tavily.search.split#49",
+    "tavily.search.split#5"
+   ],
+   "representative": "firecrawl.search#16"
+  },
+  {
+   "id": "Q19-k274",
+   "members": [
+    "firecrawl.search#17",
+    "firecrawl.search.loop2#9"
+   ],
+   "representative": "firecrawl.search#17"
+  },
+  {
+   "id": "Q19-k275",
+   "members": [
+    "firecrawl.search#18",
+    "firecrawl.search.highlights#2"
+   ],
+   "representative": "firecrawl.search.highlights#2"
+  },
+  {
+   "id": "Q19-k276",
+   "members": [
+    "firecrawl.search#19"
+   ],
+   "representative": "firecrawl.search#19"
+  },
+  {
+   "id": "Q19-k277",
+   "members": [
+    "firecrawl.search#2",
+    "firecrawl.search#9",
+    "firecrawl.search.loop2#2",
+    "firecrawl.search.loop2#7"
+   ],
+   "representative": "firecrawl.search#2"
+  },
+  {
+   "id": "Q19-k278",
+   "members": [
+    "firecrawl.search#20"
+   ],
+   "representative": "firecrawl.search#20"
+  },
+  {
+   "id": "Q19-k279",
+   "members": [
+    "firecrawl.search#21"
+   ],
+   "representative": "firecrawl.search#21"
+  },
+  {
+   "id": "Q19-k280",
+   "members": [
+    "firecrawl.search#22"
+   ],
+   "representative": "firecrawl.search#22"
+  },
+  {
+   "id": "Q19-k281",
+   "members": [
+    "firecrawl.search#23",
+    "firecrawl.search.loop2#4"
+   ],
+   "representative": "firecrawl.search#23"
+  },
+  {
+   "id": "Q19-k282",
+   "members": [
+    "firecrawl.search#24",
+    "firecrawl.search.highlights#5"
+   ],
+   "representative": "firecrawl.search.highlights#5"
+  },
+  {
+   "id": "Q19-k283",
+   "members": [
+    "firecrawl.search#25"
+   ],
+   "representative": "firecrawl.search#25"
+  },
+  {
+   "id": "Q19-k284",
+   "members": [
+    "firecrawl.search#26",
+    "firecrawl.search.loop2#18"
+   ],
+   "representative": "firecrawl.search#26"
+  },
+  {
+   "id": "Q19-k285",
+   "members": [
+    "firecrawl.search#27",
+    "firecrawl.search.highlights#7"
+   ],
+   "representative": "firecrawl.search.highlights#7"
+  },
+  {
+   "id": "Q19-k286",
+   "members": [
+    "firecrawl.search#3",
+    "firecrawl.search.loop2#14"
+   ],
+   "representative": "firecrawl.search#3"
+  },
+  {
+   "id": "Q19-k287",
+   "members": [
+    "firecrawl.search#4"
+   ],
+   "representative": "firecrawl.search#4"
+  },
+  {
+   "id": "Q19-k288",
+   "members": [
+    "firecrawl.search#5"
+   ],
+   "representative": "firecrawl.search#5"
+  },
+  {
+   "id": "Q19-k289",
+   "members": [
+    "firecrawl.search#7"
+   ],
+   "representative": "firecrawl.search#7"
+  },
+  {
+   "id": "Q19-k290",
+   "members": [
+    "firecrawl.search#8"
+   ],
+   "representative": "firecrawl.search#8"
+  },
+  {
+   "id": "Q19-k291",
+   "members": [
+    "firecrawl.search.highlights#1"
+   ],
+   "representative": "firecrawl.search.highlights#1"
+  },
+  {
+   "id": "Q19-k292",
+   "members": [
+    "firecrawl.search.highlights#4"
+   ],
+   "representative": "firecrawl.search.highlights#4"
+  },
+  {
+   "id": "Q19-k293",
+   "members": [
+    "firecrawl.search.highlights#6"
+   ],
+   "representative": "firecrawl.search.highlights#6"
+  },
+  {
+   "id": "Q19-k294",
+   "members": [
+    "firecrawl.search.loop2#1"
+   ],
+   "representative": "firecrawl.search.loop2#1"
+  },
+  {
+   "id": "Q19-k295",
+   "members": [
+    "firecrawl.search.loop2#10"
+   ],
+   "representative": "firecrawl.search.loop2#10"
+  },
+  {
+   "id": "Q19-k296",
+   "members": [
+    "firecrawl.search.loop2#11"
+   ],
+   "representative": "firecrawl.search.loop2#11"
+  },
+  {
+   "id": "Q19-k297",
+   "members": [
+    "firecrawl.search.loop2#13"
+   ],
+   "representative": "firecrawl.search.loop2#13"
+  },
+  {
+   "id": "Q19-k298",
+   "members": [
+    "firecrawl.search.loop2#15"
+   ],
+   "representative": "firecrawl.search.loop2#15"
+  },
+  {
+   "id": "Q19-k299",
+   "members": [
+    "firecrawl.search.loop2#16"
+   ],
+   "representative": "firecrawl.search.loop2#16"
+  },
+  {
+   "id": "Q19-k300",
+   "members": [
+    "firecrawl.search.loop2#17"
+   ],
+   "representative": "firecrawl.search.loop2#17"
+  },
+  {
+   "id": "Q19-k301",
+   "members": [
+    "firecrawl.search.loop2#19"
+   ],
+   "representative": "firecrawl.search.loop2#19"
+  },
+  {
+   "id": "Q19-k302",
+   "members": [
+    "firecrawl.search.loop2#20"
+   ],
+   "representative": "firecrawl.search.loop2#20"
+  },
+  {
+   "id": "Q19-k303",
+   "members": [
+    "firecrawl.search.loop2#21"
+   ],
+   "representative": "firecrawl.search.loop2#21"
+  },
+  {
+   "id": "Q19-k304",
+   "members": [
+    "firecrawl.search.loop2#22"
+   ],
+   "representative": "firecrawl.search.loop2#22"
+  },
+  {
+   "id": "Q19-k305",
+   "members": [
+    "firecrawl.search.loop2#23"
+   ],
+   "representative": "firecrawl.search.loop2#23"
+  },
+  {
+   "id": "Q19-k306",
+   "members": [
+    "firecrawl.search.loop2#24"
+   ],
+   "representative": "firecrawl.search.loop2#24"
+  },
+  {
+   "id": "Q19-k307",
+   "members": [
+    "firecrawl.search.loop2#25"
+   ],
+   "representative": "firecrawl.search.loop2#25"
+  },
+  {
+   "id": "Q19-k308",
+   "members": [
+    "firecrawl.search.loop2#3"
+   ],
+   "representative": "firecrawl.search.loop2#3"
+  },
+  {
+   "id": "Q19-k309",
+   "members": [
+    "firecrawl.search.loop2#6"
+   ],
+   "representative": "firecrawl.search.loop2#6"
+  },
+  {
+   "id": "Q19-k310",
+   "members": [
+    "firecrawl.search.loop2#8"
+   ],
+   "representative": "firecrawl.search.loop2#8"
+  },
+  {
+   "id": "Q19-k311",
+   "members": [
+    "grok-native.search#1"
+   ],
+   "representative": "grok-native.search#1"
+  },
+  {
+   "id": "Q19-k312",
+   "members": [
+    "grok-native.search#10"
+   ],
+   "representative": "grok-native.search#10"
+  },
+  {
+   "id": "Q19-k313",
+   "members": [
+    "grok-native.search#11"
+   ],
+   "representative": "grok-native.search#11"
+  },
+  {
+   "id": "Q19-k314",
+   "members": [
+    "grok-native.search#12"
+   ],
+   "representative": "grok-native.search#12"
+  },
+  {
+   "id": "Q19-k315",
+   "members": [
+    "grok-native.search#13"
+   ],
+   "representative": "grok-native.search#13"
+  },
+  {
+   "id": "Q19-k316",
+   "members": [
+    "grok-native.search#14"
+   ],
+   "representative": "grok-native.search#14"
+  },
+  {
+   "id": "Q19-k317",
+   "members": [
+    "grok-native.search#15"
+   ],
+   "representative": "grok-native.search#15"
+  },
+  {
+   "id": "Q19-k318",
+   "members": [
+    "grok-native.search#16"
+   ],
+   "representative": "grok-native.search#16"
+  },
+  {
+   "id": "Q19-k319",
+   "members": [
+    "grok-native.search#17"
+   ],
+   "representative": "grok-native.search#17"
+  },
+  {
+   "id": "Q19-k320",
+   "members": [
+    "grok-native.search#18"
+   ],
+   "representative": "grok-native.search#18"
+  },
+  {
+   "id": "Q19-k321",
+   "members": [
+    "grok-native.search#19"
+   ],
+   "representative": "grok-native.search#19"
+  },
+  {
+   "id": "Q19-k322",
+   "members": [
+    "grok-native.search#2"
+   ],
+   "representative": "grok-native.search#2"
+  },
+  {
+   "id": "Q19-k323",
+   "members": [
+    "grok-native.search#20"
+   ],
+   "representative": "grok-native.search#20"
+  },
+  {
+   "id": "Q19-k324",
+   "members": [
+    "grok-native.search#24"
+   ],
+   "representative": "grok-native.search#24"
+  },
+  {
+   "id": "Q19-k325",
+   "members": [
+    "grok-native.search#26"
+   ],
+   "representative": "grok-native.search#26"
+  },
+  {
+   "id": "Q19-k326",
+   "members": [
+    "grok-native.search#28"
+   ],
+   "representative": "grok-native.search#28"
+  },
+  {
+   "id": "Q19-k327",
+   "members": [
+    "grok-native.search#3"
+   ],
+   "representative": "grok-native.search#3"
+  },
+  {
+   "id": "Q19-k328",
+   "members": [
+    "grok-native.search#4"
+   ],
+   "representative": "grok-native.search#4"
+  },
+  {
+   "id": "Q19-k329",
+   "members": [
+    "grok-native.search#5"
+   ],
+   "representative": "grok-native.search#5"
+  },
+  {
+   "id": "Q19-k330",
+   "members": [
+    "grok-native.search#6"
+   ],
+   "representative": "grok-native.search#6"
+  },
+  {
+   "id": "Q19-k331",
+   "members": [
+    "grok-native.search#7"
+   ],
+   "representative": "grok-native.search#7"
+  },
+  {
+   "id": "Q19-k332",
+   "members": [
+    "grok-native.search#8"
+   ],
+   "representative": "grok-native.search#8"
+  },
+  {
+   "id": "Q19-k333",
+   "members": [
+    "grok-native.search#9"
+   ],
+   "representative": "grok-native.search#9"
+  },
+  {
+   "id": "Q19-k334",
+   "members": [
+    "parallel.search#10"
+   ],
+   "representative": "parallel.search#10"
+  },
+  {
+   "id": "Q19-k335",
+   "members": [
+    "parallel.search#11",
+    "parallel.search.fast#17"
+   ],
+   "representative": "parallel.search.fast#17"
+  },
+  {
+   "id": "Q19-k336",
+   "members": [
+    "parallel.search#12",
+    "parallel.search.fast#25"
+   ],
+   "representative": "parallel.search.fast#25"
+  },
+  {
+   "id": "Q19-k337",
+   "members": [
+    "parallel.search#13"
+   ],
+   "representative": "parallel.search#13"
+  },
+  {
+   "id": "Q19-k338",
+   "members": [
+    "parallel.search#14",
+    "parallel.search#19",
+    "parallel.search.fast#13"
+   ],
+   "representative": "parallel.search#14"
+  },
+  {
+   "id": "Q19-k339",
+   "members": [
+    "parallel.search#16",
+    "parallel.search.fast#11"
+   ],
+   "representative": "parallel.search.fast#11"
+  },
+  {
+   "id": "Q19-k340",
+   "members": [
+    "parallel.search#17",
+    "perplexity.search#17",
+    "perplexity.search#3",
+    "perplexity.search.context#3"
+   ],
+   "representative": "parallel.search#17"
+  },
+  {
+   "id": "Q19-k341",
+   "members": [
+    "parallel.search#18"
+   ],
+   "representative": "parallel.search#18"
+  },
+  {
+   "id": "Q19-k342",
+   "members": [
+    "parallel.search#2",
+    "parallel.search.fast#5"
+   ],
+   "representative": "parallel.search.fast#5"
+  },
+  {
+   "id": "Q19-k343",
+   "members": [
+    "parallel.search#20"
+   ],
+   "representative": "parallel.search#20"
+  },
+  {
+   "id": "Q19-k344",
+   "members": [
+    "parallel.search#23"
+   ],
+   "representative": "parallel.search#23"
+  },
+  {
+   "id": "Q19-k345",
+   "members": [
+    "parallel.search#24",
+    "parallel.search#29",
+    "parallel.search.fast#42",
+    "parallel.search.fast#43"
+   ],
+   "representative": "parallel.search.fast#42"
+  },
+  {
+   "id": "Q19-k346",
+   "members": [
+    "parallel.search#26",
+    "parallel.search.fast#21"
+   ],
+   "representative": "parallel.search.fast#21"
+  },
+  {
+   "id": "Q19-k347",
+   "members": [
+    "parallel.search#27",
+    "perplexity.search#10",
+    "perplexity.search.context#30"
+   ],
+   "representative": "perplexity.search.context#30"
+  },
+  {
+   "id": "Q19-k348",
+   "members": [
+    "parallel.search#28"
+   ],
+   "representative": "parallel.search#28"
+  },
+  {
+   "id": "Q19-k349",
+   "members": [
+    "parallel.search#3"
+   ],
+   "representative": "parallel.search#3"
+  },
+  {
+   "id": "Q19-k350",
+   "members": [
+    "parallel.search#30"
+   ],
+   "representative": "parallel.search#30"
+  },
+  {
+   "id": "Q19-k351",
+   "members": [
+    "parallel.search#31",
+    "parallel.search.fast#37",
+    "perplexity.search#14",
+    "perplexity.search#21",
+    "perplexity.search.context#14",
+    "perplexity.search.context#21",
+    "tavily.search.split#42"
+   ],
+   "representative": "parallel.search.fast#37"
+  },
+  {
+   "id": "Q19-k352",
+   "members": [
+    "parallel.search#32",
+    "parallel.search.fast#35"
+   ],
+   "representative": "parallel.search.fast#35"
+  },
+  {
+   "id": "Q19-k353",
+   "members": [
+    "parallel.search#33"
+   ],
+   "representative": "parallel.search#33"
+  },
+  {
+   "id": "Q19-k354",
+   "members": [
+    "parallel.search#34"
+   ],
+   "representative": "parallel.search#34"
+  },
+  {
+   "id": "Q19-k355",
+   "members": [
+    "parallel.search#35"
+   ],
+   "representative": "parallel.search#35"
+  },
+  {
+   "id": "Q19-k356",
+   "members": [
+    "parallel.search#36",
+    "parallel.search.fast#50"
+   ],
+   "representative": "parallel.search.fast#50"
+  },
+  {
+   "id": "Q19-k357",
+   "members": [
+    "parallel.search#37"
+   ],
+   "representative": "parallel.search#37"
+  },
+  {
+   "id": "Q19-k358",
+   "members": [
+    "parallel.search#38"
+   ],
+   "representative": "parallel.search#38"
+  },
+  {
+   "id": "Q19-k359",
+   "members": [
+    "parallel.search#39",
+    "parallel.search#52"
+   ],
+   "representative": "parallel.search#39"
+  },
+  {
+   "id": "Q19-k360",
+   "members": [
+    "parallel.search#4",
+    "parallel.search#9",
+    "parallel.search.fast#2",
+    "parallel.search.fast#3"
+   ],
+   "representative": "parallel.search.fast#2"
+  },
+  {
+   "id": "Q19-k361",
+   "members": [
+    "parallel.search#40"
+   ],
+   "representative": "parallel.search#40"
+  },
+  {
+   "id": "Q19-k362",
+   "members": [
+    "parallel.search#42"
+   ],
+   "representative": "parallel.search#42"
+  },
+  {
+   "id": "Q19-k363",
+   "members": [
+    "parallel.search#43"
+   ],
+   "representative": "parallel.search#43"
+  },
+  {
+   "id": "Q19-k364",
+   "members": [
+    "parallel.search#44"
+   ],
+   "representative": "parallel.search#44"
+  },
+  {
+   "id": "Q19-k365",
+   "members": [
+    "parallel.search#45"
+   ],
+   "representative": "parallel.search#45"
+  },
+  {
+   "id": "Q19-k366",
+   "members": [
+    "parallel.search#46"
+   ],
+   "representative": "parallel.search#46"
+  },
+  {
+   "id": "Q19-k367",
+   "members": [
+    "parallel.search#47"
+   ],
+   "representative": "parallel.search#47"
+  },
+  {
+   "id": "Q19-k368",
+   "members": [
+    "parallel.search#48"
+   ],
+   "representative": "parallel.search#48"
+  },
+  {
+   "id": "Q19-k369",
+   "members": [
+    "parallel.search#49"
+   ],
+   "representative": "parallel.search#49"
+  },
+  {
+   "id": "Q19-k370",
+   "members": [
+    "parallel.search#50"
+   ],
+   "representative": "parallel.search#50"
+  },
+  {
+   "id": "Q19-k371",
+   "members": [
+    "parallel.search#51"
+   ],
+   "representative": "parallel.search#51"
+  },
+  {
+   "id": "Q19-k372",
+   "members": [
+    "parallel.search#54",
+    "parallel.search.fast#59"
+   ],
+   "representative": "parallel.search.fast#59"
+  },
+  {
+   "id": "Q19-k373",
+   "members": [
+    "parallel.search#55"
+   ],
+   "representative": "parallel.search#55"
+  },
+  {
+   "id": "Q19-k374",
+   "members": [
+    "parallel.search#56"
+   ],
+   "representative": "parallel.search#56"
+  },
+  {
+   "id": "Q19-k375",
+   "members": [
+    "parallel.search#57"
+   ],
+   "representative": "parallel.search#57"
+  },
+  {
+   "id": "Q19-k376",
+   "members": [
+    "parallel.search#58"
+   ],
+   "representative": "parallel.search#58"
+  },
+  {
+   "id": "Q19-k377",
+   "members": [
+    "parallel.search#59"
+   ],
+   "representative": "parallel.search#59"
+  },
+  {
+   "id": "Q19-k378",
+   "members": [
+    "parallel.search#6",
+    "parallel.search.fast#31"
+   ],
+   "representative": "parallel.search.fast#31"
+  },
+  {
+   "id": "Q19-k379",
+   "members": [
+    "parallel.search#60"
+   ],
+   "representative": "parallel.search#60"
+  },
+  {
+   "id": "Q19-k380",
+   "members": [
+    "parallel.search#7",
+    "perplexity.search#23",
+    "perplexity.search#27",
+    "perplexity.search#30",
+    "perplexity.search.context#10"
+   ],
+   "representative": "parallel.search#7"
+  },
+  {
+   "id": "Q19-k381",
+   "members": [
+    "parallel.search#8",
+    "parallel.search.fast#6"
+   ],
+   "representative": "parallel.search.fast#6"
+  },
+  {
+   "id": "Q19-k382",
+   "members": [
+    "parallel.search.fast#1"
+   ],
+   "representative": "parallel.search.fast#1"
+  },
+  {
+   "id": "Q19-k383",
+   "members": [
+    "parallel.search.fast#10",
+    "parallel.search.fast#30"
+   ],
+   "representative": "parallel.search.fast#10"
+  },
+  {
+   "id": "Q19-k384",
+   "members": [
+    "parallel.search.fast#12",
+    "parallel.search.fast#33"
+   ],
+   "representative": "parallel.search.fast#12"
+  },
+  {
+   "id": "Q19-k385",
+   "members": [
+    "parallel.search.fast#16"
+   ],
+   "representative": "parallel.search.fast#16"
+  },
+  {
+   "id": "Q19-k386",
+   "members": [
+    "parallel.search.fast#18",
+    "parallel.search.fast#39"
+   ],
+   "representative": "parallel.search.fast#18"
+  },
+  {
+   "id": "Q19-k387",
+   "members": [
+    "parallel.search.fast#19",
+    "parallel.search.fast#8"
+   ],
+   "representative": "parallel.search.fast#8"
+  },
+  {
+   "id": "Q19-k388",
+   "members": [
+    "parallel.search.fast#20"
+   ],
+   "representative": "parallel.search.fast#20"
+  },
+  {
+   "id": "Q19-k389",
+   "members": [
+    "parallel.search.fast#22",
+    "parallel.search.fast#23"
+   ],
+   "representative": "parallel.search.fast#22"
+  },
+  {
+   "id": "Q19-k390",
+   "members": [
+    "parallel.search.fast#24",
+    "tavily.search.split#24"
+   ],
+   "representative": "parallel.search.fast#24"
+  },
+  {
+   "id": "Q19-k391",
+   "members": [
+    "parallel.search.fast#26"
+   ],
+   "representative": "parallel.search.fast#26"
+  },
+  {
+   "id": "Q19-k392",
+   "members": [
+    "parallel.search.fast#27"
+   ],
+   "representative": "parallel.search.fast#27"
+  },
+  {
+   "id": "Q19-k393",
+   "members": [
+    "parallel.search.fast#28"
+   ],
+   "representative": "parallel.search.fast#28"
+  },
+  {
+   "id": "Q19-k394",
+   "members": [
+    "parallel.search.fast#29",
+    "parallel.search.fast#38"
+   ],
+   "representative": "parallel.search.fast#29"
+  },
+  {
+   "id": "Q19-k395",
+   "members": [
+    "parallel.search.fast#32"
+   ],
+   "representative": "parallel.search.fast#32"
+  },
+  {
+   "id": "Q19-k396",
+   "members": [
+    "parallel.search.fast#40"
+   ],
+   "representative": "parallel.search.fast#40"
+  },
+  {
+   "id": "Q19-k397",
+   "members": [
+    "parallel.search.fast#41"
+   ],
+   "representative": "parallel.search.fast#41"
+  },
+  {
+   "id": "Q19-k398",
+   "members": [
+    "parallel.search.fast#44"
+   ],
+   "representative": "parallel.search.fast#44"
+  },
+  {
+   "id": "Q19-k399",
+   "members": [
+    "parallel.search.fast#47"
+   ],
+   "representative": "parallel.search.fast#47"
+  },
+  {
+   "id": "Q19-k400",
+   "members": [
+    "parallel.search.fast#48"
+   ],
+   "representative": "parallel.search.fast#48"
+  },
+  {
+   "id": "Q19-k401",
+   "members": [
+    "parallel.search.fast#49"
+   ],
+   "representative": "parallel.search.fast#49"
+  },
+  {
+   "id": "Q19-k402",
+   "members": [
+    "parallel.search.fast#51"
+   ],
+   "representative": "parallel.search.fast#51"
+  },
+  {
+   "id": "Q19-k403",
+   "members": [
+    "parallel.search.fast#52"
+   ],
+   "representative": "parallel.search.fast#52"
+  },
+  {
+   "id": "Q19-k404",
+   "members": [
+    "parallel.search.fast#53"
+   ],
+   "representative": "parallel.search.fast#53"
+  },
+  {
+   "id": "Q19-k405",
+   "members": [
+    "parallel.search.fast#54"
+   ],
+   "representative": "parallel.search.fast#54"
+  },
+  {
+   "id": "Q19-k406",
+   "members": [
+    "parallel.search.fast#56"
+   ],
+   "representative": "parallel.search.fast#56"
+  },
+  {
+   "id": "Q19-k407",
+   "members": [
+    "parallel.search.fast#57"
+   ],
+   "representative": "parallel.search.fast#57"
+  },
+  {
+   "id": "Q19-k408",
+   "members": [
+    "parallel.search.fast#58"
+   ],
+   "representative": "parallel.search.fast#58"
+  },
+  {
+   "id": "Q19-k409",
+   "members": [
+    "parallel.search.fast#9"
+   ],
+   "representative": "parallel.search.fast#9"
+  },
+  {
+   "id": "Q19-k410",
+   "members": [
+    "perplexity.search#11",
+    "perplexity.search#4",
+    "perplexity.search.context#4"
+   ],
+   "representative": "perplexity.search.context#4"
+  },
+  {
+   "id": "Q19-k411",
+   "members": [
+    "perplexity.search#12",
+    "perplexity.search.context#12"
+   ],
+   "representative": "perplexity.search.context#12"
+  },
+  {
+   "id": "Q19-k412",
+   "members": [
+    "perplexity.search#13",
+    "perplexity.search.context#13"
+   ],
+   "representative": "perplexity.search.context#13"
+  },
+  {
+   "id": "Q19-k413",
+   "members": [
+    "perplexity.search#16",
+    "perplexity.search.context#16"
+   ],
+   "representative": "perplexity.search.context#16"
+  },
+  {
+   "id": "Q19-k414",
+   "members": [
+    "perplexity.search#19",
+    "perplexity.search.context#19"
+   ],
+   "representative": "perplexity.search.context#19"
+  },
+  {
+   "id": "Q19-k415",
+   "members": [
+    "perplexity.search#2",
+    "perplexity.search.context#2"
+   ],
+   "representative": "perplexity.search.context#2"
+  },
+  {
+   "id": "Q19-k416",
+   "members": [
+    "perplexity.search#20",
+    "perplexity.search.context#20"
+   ],
+   "representative": "perplexity.search.context#20"
+  },
+  {
+   "id": "Q19-k417",
+   "members": [
+    "perplexity.search#22",
+    "perplexity.search.context#29"
+   ],
+   "representative": "perplexity.search.context#29"
+  },
+  {
+   "id": "Q19-k418",
+   "members": [
+    "perplexity.search#25",
+    "perplexity.search.context#26"
+   ],
+   "representative": "perplexity.search.context#26"
+  },
+  {
+   "id": "Q19-k419",
+   "members": [
+    "perplexity.search#26",
+    "perplexity.search.context#27"
+   ],
+   "representative": "perplexity.search.context#27"
+  },
+  {
+   "id": "Q19-k420",
+   "members": [
+    "perplexity.search#29",
+    "perplexity.search.context#31"
+   ],
+   "representative": "perplexity.search.context#31"
+  },
+  {
+   "id": "Q19-k421",
+   "members": [
+    "perplexity.search#31"
+   ],
+   "representative": "perplexity.search#31"
+  },
+  {
+   "id": "Q19-k422",
+   "members": [
+    "perplexity.search#5",
+    "perplexity.search.context#5"
+   ],
+   "representative": "perplexity.search.context#5"
+  },
+  {
+   "id": "Q19-k423",
+   "members": [
+    "perplexity.search#6",
+    "perplexity.search.context#6"
+   ],
+   "representative": "perplexity.search.context#6"
+  },
+  {
+   "id": "Q19-k424",
+   "members": [
+    "perplexity.search#7",
+    "perplexity.search.context#7"
+   ],
+   "representative": "perplexity.search.context#7"
+  },
+  {
+   "id": "Q19-k425",
+   "members": [
+    "perplexity.search#9",
+    "perplexity.search.context#9"
+   ],
+   "representative": "perplexity.search.context#9"
+  },
+  {
+   "id": "Q19-k426",
+   "members": [
+    "perplexity.search.context#17"
+   ],
+   "representative": "perplexity.search.context#17"
+  },
+  {
+   "id": "Q19-k427",
+   "members": [
+    "perplexity.search.context#23"
+   ],
+   "representative": "perplexity.search.context#23"
+  },
+  {
+   "id": "Q19-k428",
+   "members": [
+    "perplexity.search.context#24"
+   ],
+   "representative": "perplexity.search.context#24"
+  },
+  {
+   "id": "Q19-k429",
+   "members": [
+    "perplexity.search.context#33"
+   ],
+   "representative": "perplexity.search.context#33"
+  },
+  {
+   "id": "Q19-k430",
+   "members": [
+    "perplexity.search.context#34"
+   ],
+   "representative": "perplexity.search.context#34"
+  },
+  {
+   "id": "Q19-k431",
+   "members": [
+    "perplexity.search.context#36"
+   ],
+   "representative": "perplexity.search.context#36"
+  },
+  {
+   "id": "Q19-k432",
+   "members": [
+    "perplexity.search.context#37"
+   ],
+   "representative": "perplexity.search.context#37"
+  },
+  {
+   "id": "Q19-k433",
+   "members": [
+    "tavily.search#1",
+    "tavily.search.raw#3"
+   ],
+   "representative": "tavily.search#1"
+  },
+  {
+   "id": "Q19-k434",
+   "members": [
+    "tavily.search#10",
+    "tavily.search.raw#24"
+   ],
+   "representative": "tavily.search#10"
+  },
+  {
+   "id": "Q19-k435",
+   "members": [
+    "tavily.search#11"
+   ],
+   "representative": "tavily.search#11"
+  },
+  {
+   "id": "Q19-k436",
+   "members": [
+    "tavily.search#12"
+   ],
+   "representative": "tavily.search#12"
+  },
+  {
+   "id": "Q19-k437",
+   "members": [
+    "tavily.search#13"
+   ],
+   "representative": "tavily.search#13"
+  },
+  {
+   "id": "Q19-k438",
+   "members": [
+    "tavily.search#14",
+    "tavily.search.raw#19"
+   ],
+   "representative": "tavily.search#14"
+  },
+  {
+   "id": "Q19-k439",
+   "members": [
+    "tavily.search#15",
+    "tavily.search.raw#14"
+   ],
+   "representative": "tavily.search#15"
+  },
+  {
+   "id": "Q19-k440",
+   "members": [
+    "tavily.search#17"
+   ],
+   "representative": "tavily.search#17"
+  },
+  {
+   "id": "Q19-k441",
+   "members": [
+    "tavily.search#18"
+   ],
+   "representative": "tavily.search#18"
+  },
+  {
+   "id": "Q19-k442",
+   "members": [
+    "tavily.search#19"
+   ],
+   "representative": "tavily.search#19"
+  },
+  {
+   "id": "Q19-k443",
+   "members": [
+    "tavily.search#2"
+   ],
+   "representative": "tavily.search#2"
+  },
+  {
+   "id": "Q19-k444",
+   "members": [
+    "tavily.search#20"
+   ],
+   "representative": "tavily.search#20"
+  },
+  {
+   "id": "Q19-k445",
+   "members": [
+    "tavily.search#22",
+    "tavily.search.raw#32",
+    "tavily.search.raw#40"
+   ],
+   "representative": "tavily.search.raw#32"
+  },
+  {
+   "id": "Q19-k446",
+   "members": [
+    "tavily.search#23"
+   ],
+   "representative": "tavily.search#23"
+  },
+  {
+   "id": "Q19-k447",
+   "members": [
+    "tavily.search#24"
+   ],
+   "representative": "tavily.search#24"
+  },
+  {
+   "id": "Q19-k448",
+   "members": [
+    "tavily.search#25"
+   ],
+   "representative": "tavily.search#25"
+  },
+  {
+   "id": "Q19-k449",
+   "members": [
+    "tavily.search#26"
+   ],
+   "representative": "tavily.search#26"
+  },
+  {
+   "id": "Q19-k450",
+   "members": [
+    "tavily.search#27",
+    "tavily.search.raw#6"
+   ],
+   "representative": "tavily.search#27"
+  },
+  {
+   "id": "Q19-k451",
+   "members": [
+    "tavily.search#28",
+    "tavily.search.raw#46"
+   ],
+   "representative": "tavily.search#28"
+  },
+  {
+   "id": "Q19-k452",
+   "members": [
+    "tavily.search#29"
+   ],
+   "representative": "tavily.search#29"
+  },
+  {
+   "id": "Q19-k453",
+   "members": [
+    "tavily.search#3",
+    "tavily.search.raw#4"
+   ],
+   "representative": "tavily.search#3"
+  },
+  {
+   "id": "Q19-k454",
+   "members": [
+    "tavily.search#30"
+   ],
+   "representative": "tavily.search#30"
+  },
+  {
+   "id": "Q19-k455",
+   "members": [
+    "tavily.search#31"
+   ],
+   "representative": "tavily.search#31"
+  },
+  {
+   "id": "Q19-k456",
+   "members": [
+    "tavily.search#32"
+   ],
+   "representative": "tavily.search#32"
+  },
+  {
+   "id": "Q19-k457",
+   "members": [
+    "tavily.search#33"
+   ],
+   "representative": "tavily.search#33"
+  },
+  {
+   "id": "Q19-k458",
+   "members": [
+    "tavily.search#34"
+   ],
+   "representative": "tavily.search#34"
+  },
+  {
+   "id": "Q19-k459",
+   "members": [
+    "tavily.search#4",
+    "tavily.search.raw#16"
+   ],
+   "representative": "tavily.search#4"
+  },
+  {
+   "id": "Q19-k460",
+   "members": [
+    "tavily.search#6"
+   ],
+   "representative": "tavily.search#6"
+  },
+  {
+   "id": "Q19-k461",
+   "members": [
+    "tavily.search#7",
+    "tavily.search.raw#5"
+   ],
+   "representative": "tavily.search#7"
+  },
+  {
+   "id": "Q19-k462",
+   "members": [
+    "tavily.search#8",
+    "tavily.search.raw#11"
+   ],
+   "representative": "tavily.search#8"
+  },
+  {
+   "id": "Q19-k463",
+   "members": [
+    "tavily.search#9",
+    "tavily.search.raw#30"
+   ],
+   "representative": "tavily.search#9"
+  },
+  {
+   "id": "Q19-k464",
+   "members": [
+    "tavily.search.raw#1"
+   ],
+   "representative": "tavily.search.raw#1"
+  },
+  {
+   "id": "Q19-k465",
+   "members": [
+    "tavily.search.raw#10"
+   ],
+   "representative": "tavily.search.raw#10"
+  },
+  {
+   "id": "Q19-k466",
+   "members": [
+    "tavily.search.raw#12"
+   ],
+   "representative": "tavily.search.raw#12"
+  },
+  {
+   "id": "Q19-k467",
+   "members": [
+    "tavily.search.raw#13"
+   ],
+   "representative": "tavily.search.raw#13"
+  },
+  {
+   "id": "Q19-k468",
+   "members": [
+    "tavily.search.raw#15"
+   ],
+   "representative": "tavily.search.raw#15"
+  },
+  {
+   "id": "Q19-k469",
+   "members": [
+    "tavily.search.raw#17",
+    "tavily.search.raw#9"
+   ],
+   "representative": "tavily.search.raw#9"
+  },
+  {
+   "id": "Q19-k470",
+   "members": [
+    "tavily.search.raw#18"
+   ],
+   "representative": "tavily.search.raw#18"
+  },
+  {
+   "id": "Q19-k471",
+   "members": [
+    "tavily.search.raw#2"
+   ],
+   "representative": "tavily.search.raw#2"
+  },
+  {
+   "id": "Q19-k472",
+   "members": [
+    "tavily.search.raw#20"
+   ],
+   "representative": "tavily.search.raw#20"
+  },
+  {
+   "id": "Q19-k473",
+   "members": [
+    "tavily.search.raw#21"
+   ],
+   "representative": "tavily.search.raw#21"
+  },
+  {
+   "id": "Q19-k474",
+   "members": [
+    "tavily.search.raw#22"
+   ],
+   "representative": "tavily.search.raw#22"
+  },
+  {
+   "id": "Q19-k475",
+   "members": [
+    "tavily.search.raw#23"
+   ],
+   "representative": "tavily.search.raw#23"
+  },
+  {
+   "id": "Q19-k476",
+   "members": [
+    "tavily.search.raw#25"
+   ],
+   "representative": "tavily.search.raw#25"
+  },
+  {
+   "id": "Q19-k477",
+   "members": [
+    "tavily.search.raw#26"
+   ],
+   "representative": "tavily.search.raw#26"
+  },
+  {
+   "id": "Q19-k478",
+   "members": [
+    "tavily.search.raw#27"
+   ],
+   "representative": "tavily.search.raw#27"
+  },
+  {
+   "id": "Q19-k479",
+   "members": [
+    "tavily.search.raw#28"
+   ],
+   "representative": "tavily.search.raw#28"
+  },
+  {
+   "id": "Q19-k480",
+   "members": [
+    "tavily.search.raw#29"
+   ],
+   "representative": "tavily.search.raw#29"
+  },
+  {
+   "id": "Q19-k481",
+   "members": [
+    "tavily.search.raw#31"
+   ],
+   "representative": "tavily.search.raw#31"
+  },
+  {
+   "id": "Q19-k482",
+   "members": [
+    "tavily.search.raw#33"
+   ],
+   "representative": "tavily.search.raw#33"
+  },
+  {
+   "id": "Q19-k483",
+   "members": [
+    "tavily.search.raw#34"
+   ],
+   "representative": "tavily.search.raw#34"
+  },
+  {
+   "id": "Q19-k484",
+   "members": [
+    "tavily.search.raw#35"
+   ],
+   "representative": "tavily.search.raw#35"
+  },
+  {
+   "id": "Q19-k485",
+   "members": [
+    "tavily.search.raw#36"
+   ],
+   "representative": "tavily.search.raw#36"
+  },
+  {
+   "id": "Q19-k486",
+   "members": [
+    "tavily.search.raw#37"
+   ],
+   "representative": "tavily.search.raw#37"
+  },
+  {
+   "id": "Q19-k487",
+   "members": [
+    "tavily.search.raw#38"
+   ],
+   "representative": "tavily.search.raw#38"
+  },
+  {
+   "id": "Q19-k488",
+   "members": [
+    "tavily.search.raw#39"
+   ],
+   "representative": "tavily.search.raw#39"
+  },
+  {
+   "id": "Q19-k489",
+   "members": [
+    "tavily.search.raw#41"
+   ],
+   "representative": "tavily.search.raw#41"
+  },
+  {
+   "id": "Q19-k490",
+   "members": [
+    "tavily.search.raw#42"
+   ],
+   "representative": "tavily.search.raw#42"
+  },
+  {
+   "id": "Q19-k491",
+   "members": [
+    "tavily.search.raw#43"
+   ],
+   "representative": "tavily.search.raw#43"
+  },
+  {
+   "id": "Q19-k492",
+   "members": [
+    "tavily.search.raw#44"
+   ],
+   "representative": "tavily.search.raw#44"
+  },
+  {
+   "id": "Q19-k493",
+   "members": [
+    "tavily.search.raw#45"
+   ],
+   "representative": "tavily.search.raw#45"
+  },
+  {
+   "id": "Q19-k494",
+   "members": [
+    "tavily.search.raw#47"
+   ],
+   "representative": "tavily.search.raw#47"
+  },
+  {
+   "id": "Q19-k495",
+   "members": [
+    "tavily.search.raw#48"
+   ],
+   "representative": "tavily.search.raw#48"
+  },
+  {
+   "id": "Q19-k496",
+   "members": [
+    "tavily.search.raw#49"
+   ],
+   "representative": "tavily.search.raw#49"
+  },
+  {
+   "id": "Q19-k497",
+   "members": [
+    "tavily.search.split#1"
+   ],
+   "representative": "tavily.search.split#1"
+  },
+  {
+   "id": "Q19-k498",
+   "members": [
+    "tavily.search.split#10"
+   ],
+   "representative": "tavily.search.split#10"
+  },
+  {
+   "id": "Q19-k499",
+   "members": [
+    "tavily.search.split#11"
+   ],
+   "representative": "tavily.search.split#11"
+  },
+  {
+   "id": "Q19-k500",
+   "members": [
+    "tavily.search.split#13"
+   ],
+   "representative": "tavily.search.split#13"
+  },
+  {
+   "id": "Q19-k501",
+   "members": [
+    "tavily.search.split#16"
+   ],
+   "representative": "tavily.search.split#16"
+  },
+  {
+   "id": "Q19-k502",
+   "members": [
+    "tavily.search.split#18"
+   ],
+   "representative": "tavily.search.split#18"
+  },
+  {
+   "id": "Q19-k503",
+   "members": [
+    "tavily.search.split#19",
+    "tavily.search.split#35"
+   ],
+   "representative": "tavily.search.split#19"
+  },
+  {
+   "id": "Q19-k504",
+   "members": [
+    "tavily.search.split#21"
+   ],
+   "representative": "tavily.search.split#21"
+  },
+  {
+   "id": "Q19-k505",
+   "members": [
+    "tavily.search.split#23"
+   ],
+   "representative": "tavily.search.split#23"
+  },
+  {
+   "id": "Q19-k506",
+   "members": [
+    "tavily.search.split#25"
+   ],
+   "representative": "tavily.search.split#25"
+  },
+  {
+   "id": "Q19-k507",
+   "members": [
+    "tavily.search.split#26"
+   ],
+   "representative": "tavily.search.split#26"
+  },
+  {
+   "id": "Q19-k508",
+   "members": [
+    "tavily.search.split#28"
+   ],
+   "representative": "tavily.search.split#28"
+  },
+  {
+   "id": "Q19-k509",
+   "members": [
+    "tavily.search.split#29"
+   ],
+   "representative": "tavily.search.split#29"
+  },
+  {
+   "id": "Q19-k510",
+   "members": [
+    "tavily.search.split#3"
+   ],
+   "representative": "tavily.search.split#3"
+  },
+  {
+   "id": "Q19-k511",
+   "members": [
+    "tavily.search.split#30"
+   ],
+   "representative": "tavily.search.split#30"
+  },
+  {
+   "id": "Q19-k512",
+   "members": [
+    "tavily.search.split#31"
+   ],
+   "representative": "tavily.search.split#31"
+  },
+  {
+   "id": "Q19-k513",
+   "members": [
+    "tavily.search.split#33"
+   ],
+   "representative": "tavily.search.split#33"
+  },
+  {
+   "id": "Q19-k514",
+   "members": [
+    "tavily.search.split#36"
+   ],
+   "representative": "tavily.search.split#36"
+  },
+  {
+   "id": "Q19-k515",
+   "members": [
+    "tavily.search.split#38"
+   ],
+   "representative": "tavily.search.split#38"
+  },
+  {
+   "id": "Q19-k516",
+   "members": [
+    "tavily.search.split#40"
+   ],
+   "representative": "tavily.search.split#40"
+  },
+  {
+   "id": "Q19-k517",
+   "members": [
+    "tavily.search.split#41"
+   ],
+   "representative": "tavily.search.split#41"
+  },
+  {
+   "id": "Q19-k518",
+   "members": [
+    "tavily.search.split#43"
+   ],
+   "representative": "tavily.search.split#43"
+  },
+  {
+   "id": "Q19-k519",
+   "members": [
+    "tavily.search.split#45"
+   ],
+   "representative": "tavily.search.split#45"
+  },
+  {
+   "id": "Q19-k520",
+   "members": [
+    "tavily.search.split#46"
+   ],
+   "representative": "tavily.search.split#46"
+  },
+  {
+   "id": "Q19-k521",
+   "members": [
+    "tavily.search.split#48"
+   ],
+   "representative": "tavily.search.split#48"
+  },
+  {
+   "id": "Q19-k522",
+   "members": [
+    "tavily.search.split#50"
+   ],
+   "representative": "tavily.search.split#50"
+  },
+  {
+   "id": "Q19-k523",
+   "members": [
+    "tavily.search.split#51"
+   ],
+   "representative": "tavily.search.split#51"
+  },
+  {
+   "id": "Q19-k524",
+   "members": [
+    "tavily.search.split#53"
+   ],
+   "representative": "tavily.search.split#53"
+  },
+  {
+   "id": "Q19-k525",
+   "members": [
+    "tavily.search.split#54"
+   ],
+   "representative": "tavily.search.split#54"
+  },
+  {
+   "id": "Q19-k526",
+   "members": [
+    "tavily.search.split#55"
+   ],
+   "representative": "tavily.search.split#55"
+  },
+  {
+   "id": "Q19-k527",
+   "members": [
+    "tavily.search.split#56"
+   ],
+   "representative": "tavily.search.split#56"
+  },
+  {
+   "id": "Q19-k528",
+   "members": [
+    "tavily.search.split#57"
+   ],
+   "representative": "tavily.search.split#57"
+  },
+  {
+   "id": "Q19-k529",
+   "members": [
+    "tavily.search.split#58"
+   ],
+   "representative": "tavily.search.split#58"
+  },
+  {
+   "id": "Q19-k530",
+   "members": [
+    "tavily.search.split#59"
+   ],
+   "representative": "tavily.search.split#59"
+  },
+  {
+   "id": "Q19-k531",
+   "members": [
+    "tavily.search.split#6"
+   ],
+   "representative": "tavily.search.split#6"
+  },
+  {
+   "id": "Q19-k532",
+   "members": [
+    "tavily.search.split#60"
+   ],
+   "representative": "tavily.search.split#60"
+  },
+  {
+   "id": "Q19-k533",
+   "members": [
+    "tavily.search.split#8"
+   ],
+   "representative": "tavily.search.split#8"
+  },
+  {
+   "id": "Q19-k534",
+   "members": [
+    "tavily.search.split#9"
+   ],
+   "representative": "tavily.search.split#9"
+  }
+ ],
+ "digest": "dede4a1f84500f0b",
+ "merges_blocked_by_probe": 7,
+ "pairs_checked": 889,
+ "pairs_considered": 988,
+ "pairs_judged": 889,
+ "pairs_scanned": 988,
+ "probe_pairs_judged": 15,
+ "rep_pairs_judged": 874,
+ "requeue": [],
+ "requeued": 127,
+ "truncated": false,
+ "verdicts": [
+  [
+   "brave.search#2",
+   "brave.search#15",
+   0
+  ],
+  [
+   "brave.search#2",
+   "brave.search#26",
+   0
+  ],
+  [
+   "brave.search#2",
+   "claude-native.search#16",
+   0
+  ],
+  [
+   "brave.search#2",
+   "codex-native.search#9",
+   0
+  ],
+  [
+   "brave.search#2",
+   "exa.search.deep#19",
+   0
+  ],
+  [
+   "brave.search#3",
+   "brave.search#13",
+   0
+  ],
+  [
+   "brave.search#3",
+   "brave.search#23",
+   0
+  ],
+  [
+   "brave.search#3",
+   "brave.search#33",
+   0
+  ],
+  [
+   "brave.search#3",
+   "codex-native.search#28",
+   0
+  ],
+  [
+   "brave.search#4",
+   "brave.search#9",
+   1
+  ],
+  [
+   "brave.search#4",
+   "brave.search#19",
+   0
+  ],
+  [
+   "brave.search#4",
+   "brave.search#54",
+   0
+  ],
+  [
+   "brave.search#4",
+   "exa.search#7",
+   0
+  ],
+  [
+   "brave.search#4",
+   "exa.search#37",
+   0
+  ],
+  [
+   "brave.search#5",
+   "brave.search#8",
+   0
+  ],
+  [
+   "brave.search#5",
+   "brave.search#15",
+   0
+  ],
+  [
+   "brave.search#5",
+   "brave.search#25",
+   0
+  ],
+  [
+   "brave.search#5",
+   "brave.search#35",
+   0
+  ],
+  [
+   "brave.search#5",
+   "brave.search.split#53",
+   0
+  ],
+  [
+   "brave.search#5",
+   "codex-native.search#1",
+   0
+  ],
+  [
+   "brave.search#5",
+   "exa.search.deep#56",
+   0
+  ],
+  [
+   "brave.search#5",
+   "tavily.search.split#41",
+   0
+  ],
+  [
+   "brave.search#6",
+   "brave.search#7",
+   1
+  ],
+  [
+   "brave.search#6",
+   "brave.search#17",
+   1
+  ],
+  [
+   "brave.search#6",
+   "brave.search#36",
+   0
+  ],
+  [
+   "brave.search#6",
+   "codex-native.search#23",
+   0
+  ],
+  [
+   "brave.search#7",
+   "brave.search#17",
+   0
+  ],
+  [
+   "brave.search#8",
+   "brave.search.split#53",
+   0
+  ],
+  [
+   "brave.search#8",
+   "codex-native.search#1",
+   0
+  ],
+  [
+   "brave.search#8",
+   "exa.search.deep#56",
+   0
+  ],
+  [
+   "brave.search#8",
+   "tavily.search.split#41",
+   0
+  ],
+  [
+   "brave.search#9",
+   "brave.search#19",
+   0
+  ],
+  [
+   "brave.search#13",
+   "brave.search#23",
+   0
+  ],
+  [
+   "brave.search#13",
+   "brave.search#33",
+   0
+  ],
+  [
+   "brave.search#13",
+   "codex-native.search#28",
+   0
+  ],
+  [
+   "brave.search#14",
+   "brave.search#19",
+   1
+  ],
+  [
+   "brave.search#14",
+   "codex-native.search#32",
+   0
+  ],
+  [
+   "brave.search#14",
+   "exa.search#22",
+   0
+  ],
+  [
+   "brave.search#14",
+   "exa.search#37",
+   0
+  ],
+  [
+   "brave.search#15",
+   "brave.search#26",
+   0
+  ],
+  [
+   "brave.search#15",
+   "claude-native.search#16",
+   0
+  ],
+  [
+   "brave.search#15",
+   "codex-native.search#9",
+   0
+  ],
+  [
+   "brave.search#15",
+   "exa.search.deep#19",
+   0
+  ],
+  [
+   "brave.search#15",
+   "exa.search#19",
+   0
+  ],
+  [
+   "brave.search#15",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "brave.search#16",
+   "brave.search#27",
+   1
+  ],
+  [
+   "brave.search#21",
+   "brave.search#31",
+   1
+  ],
+  [
+   "brave.search#23",
+   "codex-native.search#28",
+   0
+  ],
+  [
+   "brave.search#24",
+   "exa.search#27",
+   1
+  ],
+  [
+   "brave.search#26",
+   "claude-native.search#11",
+   0
+  ],
+  [
+   "brave.search#26",
+   "claude-native.search#16",
+   0
+  ],
+  [
+   "brave.search#26",
+   "codex-native.search#9",
+   0
+  ],
+  [
+   "brave.search#26",
+   "exa.search.deep#19",
+   0
+  ],
+  [
+   "brave.search#26",
+   "grok-native.search#2",
+   0
+  ],
+  [
+   "brave.search#26",
+   "tavily.search.raw#23",
+   0
+  ],
+  [
+   "brave.search#26",
+   "tavily.search.split#3",
+   0
+  ],
+  [
+   "brave.search#26",
+   "tavily.search.split#29",
+   0
+  ],
+  [
+   "brave.search#33",
+   "brave.search#43",
+   0
+  ],
+  [
+   "brave.search#35",
+   "brave.search#45",
+   0
+  ],
+  [
+   "brave.search#41",
+   "codex-native.search#36",
+   0
+  ],
+  [
+   "brave.search#41",
+   "parallel.search#40",
+   0
+  ],
+  [
+   "brave.search#41",
+   "parallel.search#58",
+   0
+  ],
+  [
+   "brave.search#41",
+   "tavily.search.split#43",
+   0
+  ],
+  [
+   "brave.search#43",
+   "codex-native.search#32",
+   0
+  ],
+  [
+   "brave.search#44",
+   "brave.search#49",
+   1
+  ],
+  [
+   "brave.search#44",
+   "exa.search#55",
+   0
+  ],
+  [
+   "brave.search#45",
+   "parallel.search.fast#16",
+   0
+  ],
+  [
+   "brave.search#46",
+   "brave.search#47",
+   1
+  ],
+  [
+   "brave.search#46",
+   "brave.search#56",
+   0
+  ],
+  [
+   "brave.search#53",
+   "brave.search.split#58",
+   0
+  ],
+  [
+   "brave.search#53",
+   "parallel.search.fast#20",
+   0
+  ],
+  [
+   "brave.search#53",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "brave.search#56",
+   "brave.search#57",
+   1
+  ],
+  [
+   "brave.search#56",
+   "brave.search.split#49",
+   0
+  ],
+  [
+   "brave.search#56",
+   "tavily.search#3",
+   0
+  ],
+  [
+   "brave.search.split#1",
+   "claude-native.search#1",
+   0
+  ],
+  [
+   "brave.search.split#1",
+   "claude-native.search#3",
+   1
+  ],
+  [
+   "brave.search.split#1",
+   "exa.search.deep#1",
+   1
+  ],
+  [
+   "brave.search.split#1",
+   "exa.search#11",
+   1
+  ],
+  [
+   "brave.search.split#1",
+   "exa.search#59",
+   0
+  ],
+  [
+   "brave.search.split#1",
+   "parallel.search.fast#14",
+   0
+  ],
+  [
+   "brave.search.split#1",
+   "perplexity.search.context#15",
+   1
+  ],
+  [
+   "brave.search.split#1",
+   "tavily.search.split#7",
+   0
+  ],
+  [
+   "brave.search.split#3",
+   "brave.search.split#13",
+   0
+  ],
+  [
+   "brave.search.split#3",
+   "brave.search.split#32",
+   1
+  ],
+  [
+   "brave.search.split#4",
+   "parallel.search.fast#4",
+   1
+  ],
+  [
+   "brave.search.split#4",
+   "parallel.search.fast#7",
+   1
+  ],
+  [
+   "brave.search.split#4",
+   "parallel.search#1",
+   1
+  ],
+  [
+   "brave.search.split#4",
+   "tavily.search.split#27",
+   1
+  ],
+  [
+   "brave.search.split#4",
+   "tavily.search.split#34",
+   1
+  ],
+  [
+   "brave.search.split#5",
+   "brave.search.split#15",
+   0
+  ],
+  [
+   "brave.search.split#5",
+   "brave.search.split#25",
+   0
+  ],
+  [
+   "brave.search.split#5",
+   "exa.search#46",
+   0
+  ],
+  [
+   "brave.search.split#5",
+   "parallel.search.fast#4",
+   0
+  ],
+  [
+   "brave.search.split#5",
+   "parallel.search.fast#17",
+   0
+  ],
+  [
+   "brave.search.split#5",
+   "parallel.search.fast#46",
+   1
+  ],
+  [
+   "brave.search.split#5",
+   "parallel.search#21",
+   1
+  ],
+  [
+   "brave.search.split#5",
+   "tavily.search.raw#27",
+   0
+  ],
+  [
+   "brave.search.split#5",
+   "tavily.search.split#54",
+   0
+  ],
+  [
+   "brave.search.split#7",
+   "brave.search.split#17",
+   1
+  ],
+  [
+   "brave.search.split#7",
+   "brave.search.split#27",
+   0
+  ],
+  [
+   "brave.search.split#7",
+   "brave.search.split#57",
+   0
+  ],
+  [
+   "brave.search.split#7",
+   "exa.search.deep#4",
+   1
+  ],
+  [
+   "brave.search.split#7",
+   "exa.search.deep#14",
+   0
+  ],
+  [
+   "brave.search.split#7",
+   "exa.search.deep#24",
+   0
+  ],
+  [
+   "brave.search.split#7",
+   "grok-native.search#21",
+   1
+  ],
+  [
+   "brave.search.split#7",
+   "perplexity.search.context#4",
+   1
+  ],
+  [
+   "brave.search.split#7",
+   "perplexity.search.context#11",
+   1
+  ],
+  [
+   "brave.search.split#7",
+   "perplexity.search#4",
+   1
+  ],
+  [
+   "brave.search.split#7",
+   "perplexity.search#11",
+   0
+  ],
+  [
+   "brave.search.split#7",
+   "perplexity.search#18",
+   1
+  ],
+  [
+   "brave.search.split#8",
+   "parallel.search.fast#36",
+   1
+  ],
+  [
+   "brave.search.split#9",
+   "tavily.search.split#53",
+   0
+  ],
+  [
+   "brave.search.split#10",
+   "brave.search.split#30",
+   0
+  ],
+  [
+   "brave.search.split#11",
+   "brave.search.split#21",
+   0
+  ],
+  [
+   "brave.search.split#11",
+   "claude-native.search#4",
+   1
+  ],
+  [
+   "brave.search.split#11",
+   "claude-native.search#6",
+   0
+  ],
+  [
+   "brave.search.split#11",
+   "exa.search.deep#1",
+   0
+  ],
+  [
+   "brave.search.split#11",
+   "exa.search.deep#11",
+   1
+  ],
+  [
+   "brave.search.split#11",
+   "exa.search#11",
+   0
+  ],
+  [
+   "brave.search.split#11",
+   "exa.search#21",
+   1
+  ],
+  [
+   "brave.search.split#11",
+   "perplexity.search.context#15",
+   0
+  ],
+  [
+   "brave.search.split#11",
+   "perplexity.search.context#22",
+   1
+  ],
+  [
+   "brave.search.split#14",
+   "brave.search.split#45",
+   0
+  ],
+  [
+   "brave.search.split#14",
+   "parallel.search.fast#10",
+   0
+  ],
+  [
+   "brave.search.split#14",
+   "parallel.search.fast#20",
+   0
+  ],
+  [
+   "brave.search.split#14",
+   "parallel.search.fast#27",
+   0
+  ],
+  [
+   "brave.search.split#14",
+   "tavily.search.split#37",
+   1
+  ],
+  [
+   "brave.search.split#15",
+   "parallel.search.fast#46",
+   1
+  ],
+  [
+   "brave.search.split#17",
+   "brave.search.split#27",
+   0
+  ],
+  [
+   "brave.search.split#17",
+   "brave.search.split#47",
+   0
+  ],
+  [
+   "brave.search.split#17",
+   "codex-native.search#12",
+   0
+  ],
+  [
+   "brave.search.split#17",
+   "exa.search.deep#14",
+   1
+  ],
+  [
+   "brave.search.split#17",
+   "exa.search.deep#54",
+   0
+  ],
+  [
+   "brave.search.split#17",
+   "perplexity.search.context#4",
+   0
+  ],
+  [
+   "brave.search.split#17",
+   "perplexity.search.context#11",
+   1
+  ],
+  [
+   "brave.search.split#18",
+   "parallel.search.fast#45",
+   1
+  ],
+  [
+   "brave.search.split#18",
+   "perplexity.search.context#24",
+   0
+  ],
+  [
+   "brave.search.split#20",
+   "brave.search.split#60",
+   0
+  ],
+  [
+   "brave.search.split#20",
+   "grok-native.search#28",
+   0
+  ],
+  [
+   "brave.search.split#20",
+   "perplexity.search.context#4",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "brave.search.split#31",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "claude-native.search#1",
+   1
+  ],
+  [
+   "brave.search.split#21",
+   "exa.search.deep#1",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "exa.search.deep#11",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "exa.search.deep#21",
+   1
+  ],
+  [
+   "brave.search.split#21",
+   "exa.search.deep#24",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "exa.search#1",
+   1
+  ],
+  [
+   "brave.search.split#21",
+   "exa.search#7",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "exa.search#59",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "parallel.search.fast#14",
+   1
+  ],
+  [
+   "brave.search.split#21",
+   "parallel.search#28",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "perplexity.search.context#1",
+   1
+  ],
+  [
+   "brave.search.split#21",
+   "perplexity.search.context#8",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "perplexity.search#1",
+   1
+  ],
+  [
+   "brave.search.split#21",
+   "perplexity.search#8",
+   1
+  ],
+  [
+   "brave.search.split#21",
+   "tavily.search.raw#21",
+   0
+  ],
+  [
+   "brave.search.split#21",
+   "tavily.search.split#4",
+   1
+  ],
+  [
+   "brave.search.split#21",
+   "tavily.search.split#7",
+   1
+  ],
+  [
+   "brave.search.split#24",
+   "parallel.search.fast#15",
+   1
+  ],
+  [
+   "brave.search.split#24",
+   "parallel.search.fast#60",
+   1
+  ],
+  [
+   "brave.search.split#24",
+   "parallel.search#7",
+   0
+  ],
+  [
+   "brave.search.split#24",
+   "parallel.search#22",
+   1
+  ],
+  [
+   "brave.search.split#24",
+   "perplexity.search.context#3",
+   0
+  ],
+  [
+   "brave.search.split#24",
+   "tavily.search.split#20",
+   1
+  ],
+  [
+   "brave.search.split#24",
+   "tavily.search.split#44",
+   1
+  ],
+  [
+   "brave.search.split#24",
+   "tavily.search.split#52",
+   1
+  ],
+  [
+   "brave.search.split#25",
+   "brave.search.split#35",
+   0
+  ],
+  [
+   "brave.search.split#25",
+   "brave.search.split#55",
+   0
+  ],
+  [
+   "brave.search.split#25",
+   "exa.search.deep#24",
+   0
+  ],
+  [
+   "brave.search.split#25",
+   "parallel.search.fast#27",
+   0
+  ],
+  [
+   "brave.search.split#25",
+   "parallel.search.fast#46",
+   1
+  ],
+  [
+   "brave.search.split#25",
+   "tavily.search.split#22",
+   1
+  ],
+  [
+   "brave.search.split#25",
+   "tavily.search.split#32",
+   0
+  ],
+  [
+   "brave.search.split#27",
+   "exa.search.deep#14",
+   0
+  ],
+  [
+   "brave.search.split#27",
+   "perplexity.search.context#4",
+   0
+  ],
+  [
+   "brave.search.split#27",
+   "perplexity.search.context#11",
+   0
+  ],
+  [
+   "brave.search.split#27",
+   "perplexity.search#11",
+   0
+  ],
+  [
+   "brave.search.split#28",
+   "brave.search.split#38",
+   0
+  ],
+  [
+   "brave.search.split#28",
+   "codex-native.search#31",
+   0
+  ],
+  [
+   "brave.search.split#28",
+   "exa.search#8",
+   0
+  ],
+  [
+   "brave.search.split#28",
+   "tavily.search.split#15",
+   0
+  ],
+  [
+   "brave.search.split#30",
+   "exa.search.deep#5",
+   0
+  ],
+  [
+   "brave.search.split#31",
+   "brave.search.split#41",
+   0
+  ],
+  [
+   "brave.search.split#31",
+   "claude-native.search#2",
+   1
+  ],
+  [
+   "brave.search.split#31",
+   "claude-native.search#7",
+   0
+  ],
+  [
+   "brave.search.split#31",
+   "exa.search.deep#31",
+   1
+  ],
+  [
+   "brave.search.split#31",
+   "exa.search#31",
+   1
+  ],
+  [
+   "brave.search.split#31",
+   "perplexity.search.context#8",
+   1
+  ],
+  [
+   "brave.search.split#31",
+   "perplexity.search#15",
+   1
+  ],
+  [
+   "brave.search.split#33",
+   "exa.search#20",
+   0
+  ],
+  [
+   "brave.search.split#33",
+   "parallel.search.fast#20",
+   0
+  ],
+  [
+   "brave.search.split#34",
+   "parallel.search.fast#56",
+   0
+  ],
+  [
+   "brave.search.split#34",
+   "parallel.search#17",
+   0
+  ],
+  [
+   "brave.search.split#34",
+   "tavily.search.split#47",
+   1
+  ],
+  [
+   "brave.search.split#35",
+   "parallel.search.fast#55",
+   1
+  ],
+  [
+   "brave.search.split#35",
+   "tavily.search.split#54",
+   0
+  ],
+  [
+   "brave.search.split#37",
+   "firecrawl.search.loop2#13",
+   0
+  ],
+  [
+   "brave.search.split#37",
+   "tavily.search#3",
+   0
+  ],
+  [
+   "brave.search.split#38",
+   "grok-native.search#27",
+   1
+  ],
+  [
+   "brave.search.split#39",
+   "tavily.search.split#33",
+   0
+  ],
+  [
+   "brave.search.split#41",
+   "exa.search.deep#41",
+   1
+  ],
+  [
+   "brave.search.split#41",
+   "exa.search#41",
+   1
+  ],
+  [
+   "brave.search.split#45",
+   "tavily.search.split#54",
+   0
+  ],
+  [
+   "brave.search.split#46",
+   "tavily.search#16",
+   1
+  ],
+  [
+   "brave.search.split#47",
+   "exa.search.deep#14",
+   0
+  ],
+  [
+   "brave.search.split#49",
+   "tavily.search#3",
+   0
+  ],
+  [
+   "brave.search.split#51",
+   "exa.search.deep#1",
+   0
+  ],
+  [
+   "brave.search.split#51",
+   "exa.search.deep#51",
+   1
+  ],
+  [
+   "brave.search.split#51",
+   "exa.search#51",
+   1
+  ],
+  [
+   "brave.search.split#51",
+   "perplexity.search.context#28",
+   1
+  ],
+  [
+   "brave.search.split#53",
+   "codex-native.search#1",
+   0
+  ],
+  [
+   "brave.search.split#53",
+   "exa.search.deep#56",
+   0
+  ],
+  [
+   "brave.search.split#53",
+   "tavily.search.split#41",
+   0
+  ],
+  [
+   "brave.search.split#54",
+   "exa.search#57",
+   1
+  ],
+  [
+   "brave.search.split#54",
+   "parallel.search.fast#34",
+   1
+  ],
+  [
+   "brave.search.split#54",
+   "tavily.search.split#15",
+   1
+  ],
+  [
+   "brave.search.split#54",
+   "tavily.search.split#39",
+   1
+  ],
+  [
+   "brave.search.split#55",
+   "tavily.search.split#32",
+   1
+  ],
+  [
+   "brave.search.split#57",
+   "exa.search.deep#14",
+   0
+  ],
+  [
+   "brave.search.split#57",
+   "grok-native.search#23",
+   1
+  ],
+  [
+   "brave.search.split#57",
+   "parallel.search#15",
+   0
+  ],
+  [
+   "brave.search.split#57",
+   "perplexity.search.context#4",
+   0
+  ],
+  [
+   "brave.search.split#57",
+   "perplexity.search.context#18",
+   1
+  ],
+  [
+   "brave.search.split#57",
+   "perplexity.search#24",
+   1
+  ],
+  [
+   "brave.search.split#58",
+   "parallel.search.fast#20",
+   0
+  ],
+  [
+   "brave.search.split#58",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "brave.search.split#60",
+   "grok-native.search#28",
+   0
+  ],
+  [
+   "brave.search.split#60",
+   "perplexity.search.context#4",
+   0
+  ],
+  [
+   "claude-native.search#1",
+   "exa.search.deep#21",
+   1
+  ],
+  [
+   "claude-native.search#1",
+   "parallel.search.fast#14",
+   1
+  ],
+  [
+   "claude-native.search#1",
+   "perplexity.search.context#1",
+   1
+  ],
+  [
+   "claude-native.search#1",
+   "perplexity.search#1",
+   1
+  ],
+  [
+   "claude-native.search#1",
+   "tavily.search.split#4",
+   1
+  ],
+  [
+   "claude-native.search#1",
+   "tavily.search.split#7",
+   1
+  ],
+  [
+   "claude-native.search#2",
+   "exa.search.deep#31",
+   1
+  ],
+  [
+   "claude-native.search#2",
+   "exa.search#31",
+   1
+  ],
+  [
+   "claude-native.search#2",
+   "perplexity.search.context#8",
+   1
+  ],
+  [
+   "claude-native.search#2",
+   "perplexity.search#15",
+   1
+  ],
+  [
+   "claude-native.search#3",
+   "claude-native.search#4",
+   0
+  ],
+  [
+   "claude-native.search#3",
+   "exa.search.deep#1",
+   1
+  ],
+  [
+   "claude-native.search#3",
+   "exa.search#11",
+   1
+  ],
+  [
+   "claude-native.search#3",
+   "perplexity.search.context#15",
+   1
+  ],
+  [
+   "claude-native.search#4",
+   "exa.search.deep#11",
+   1
+  ],
+  [
+   "claude-native.search#4",
+   "exa.search#21",
+   1
+  ],
+  [
+   "claude-native.search#4",
+   "perplexity.search.context#22",
+   1
+  ],
+  [
+   "claude-native.search#6",
+   "exa.search.deep#1",
+   0
+  ],
+  [
+   "claude-native.search#6",
+   "exa.search.deep#11",
+   0
+  ],
+  [
+   "claude-native.search#6",
+   "exa.search#59",
+   1
+  ],
+  [
+   "claude-native.search#6",
+   "parallel.search.fast#14",
+   1
+  ],
+  [
+   "claude-native.search#6",
+   "perplexity.search.context#32",
+   1
+  ],
+  [
+   "claude-native.search#6",
+   "perplexity.search.context#35",
+   1
+  ],
+  [
+   "claude-native.search#6",
+   "tavily.search.split#17",
+   1
+  ],
+  [
+   "claude-native.search#8",
+   "claude-native.search#9",
+   0
+  ],
+  [
+   "claude-native.search#8",
+   "claude-native.search#10",
+   0
+  ],
+  [
+   "claude-native.search#8",
+   "codex-native.search#21",
+   1
+  ],
+  [
+   "claude-native.search#8",
+   "parallel.search#55",
+   0
+  ],
+  [
+   "claude-native.search#8",
+   "tavily.search.raw#43",
+   0
+  ],
+  [
+   "claude-native.search#9",
+   "claude-native.search#10",
+   0
+  ],
+  [
+   "claude-native.search#9",
+   "codex-native.search#15",
+   0
+  ],
+  [
+   "claude-native.search#9",
+   "codex-native.search#20",
+   1
+  ],
+  [
+   "claude-native.search#9",
+   "exa.search.deep#18",
+   1
+  ],
+  [
+   "claude-native.search#9",
+   "exa.search.deep#34",
+   0
+  ],
+  [
+   "claude-native.search#9",
+   "exa.search#14",
+   1
+  ],
+  [
+   "claude-native.search#9",
+   "exa.search#25",
+   0
+  ],
+  [
+   "claude-native.search#10",
+   "claude-native.search#12",
+   0
+  ],
+  [
+   "claude-native.search#10",
+   "codex-native.search#20",
+   1
+  ],
+  [
+   "claude-native.search#10",
+   "exa.search#25",
+   0
+  ],
+  [
+   "claude-native.search#11",
+   "grok-native.search#2",
+   0
+  ],
+  [
+   "claude-native.search#11",
+   "tavily.search.raw#23",
+   0
+  ],
+  [
+   "claude-native.search#11",
+   "tavily.search.split#3",
+   0
+  ],
+  [
+   "claude-native.search#11",
+   "tavily.search.split#29",
+   0
+  ],
+  [
+   "claude-native.search#15",
+   "claude-native.search#16",
+   0
+  ],
+  [
+   "claude-native.search#15",
+   "claude-native.search#24",
+   0
+  ],
+  [
+   "claude-native.search#16",
+   "codex-native.search#6",
+   0
+  ],
+  [
+   "claude-native.search#16",
+   "codex-native.search#9",
+   0
+  ],
+  [
+   "claude-native.search#16",
+   "exa.search.deep#19",
+   0
+  ],
+  [
+   "claude-native.search#17",
+   "claude-native.search#18",
+   0
+  ],
+  [
+   "claude-native.search#17",
+   "claude-native.search#19",
+   0
+  ],
+  [
+   "claude-native.search#17",
+   "exa.search#45",
+   0
+  ],
+  [
+   "claude-native.search#17",
+   "parallel.search.fast#18",
+   0
+  ],
+  [
+   "claude-native.search#17",
+   "parallel.search.fast#29",
+   0
+  ],
+  [
+   "claude-native.search#18",
+   "claude-native.search#19",
+   0
+  ],
+  [
+   "claude-native.search#18",
+   "claude-native.search#20",
+   0
+  ],
+  [
+   "claude-native.search#18",
+   "codex-native.search#30",
+   0
+  ],
+  [
+   "claude-native.search#18",
+   "exa.search#45",
+   0
+  ],
+  [
+   "claude-native.search#18",
+   "grok-native.search#5",
+   0
+  ],
+  [
+   "claude-native.search#18",
+   "parallel.search.fast#18",
+   0
+  ],
+  [
+   "claude-native.search#18",
+   "parallel.search.fast#29",
+   0
+  ],
+  [
+   "claude-native.search#19",
+   "exa.search#15",
+   0
+  ],
+  [
+   "claude-native.search#20",
+   "claude-native.search#22",
+   0
+  ],
+  [
+   "claude-native.search#20",
+   "codex-native.search#17",
+   0
+  ],
+  [
+   "claude-native.search#20",
+   "codex-native.search#30",
+   0
+  ],
+  [
+   "claude-native.search#21",
+   "claude-native.search#22",
+   0
+  ],
+  [
+   "claude-native.search#21",
+   "claude-native.search#23",
+   0
+  ],
+  [
+   "claude-native.search#22",
+   "claude-native.search#23",
+   0
+  ],
+  [
+   "claude-native.search#23",
+   "codex-native.search#16",
+   0
+  ],
+  [
+   "claude-native.search#23",
+   "parallel.search.fast#55",
+   0
+  ],
+  [
+   "claude-native.search#24",
+   "tavily.search#8",
+   0
+  ],
+  [
+   "codex-native.search#1",
+   "exa.search.deep#56",
+   0
+  ],
+  [
+   "codex-native.search#1",
+   "tavily.search.split#41",
+   0
+  ],
+  [
+   "codex-native.search#2",
+   "codex-native.search#9",
+   0
+  ],
+  [
+   "codex-native.search#4",
+   "codex-native.search#6",
+   0
+  ],
+  [
+   "codex-native.search#4",
+   "parallel.search.fast#10",
+   0
+  ],
+  [
+   "codex-native.search#4",
+   "parallel.search.fast#20",
+   0
+  ],
+  [
+   "codex-native.search#6",
+   "exa.search#20",
+   0
+  ],
+  [
+   "codex-native.search#6",
+   "parallel.search.fast#10",
+   0
+  ],
+  [
+   "codex-native.search#6",
+   "parallel.search.fast#20",
+   0
+  ],
+  [
+   "codex-native.search#6",
+   "parallel.search.fast#44",
+   0
+  ],
+  [
+   "codex-native.search#7",
+   "codex-native.search#8",
+   0
+  ],
+  [
+   "codex-native.search#7",
+   "codex-native.search#12",
+   0
+  ],
+  [
+   "codex-native.search#8",
+   "codex-native.search#29",
+   0
+  ],
+  [
+   "codex-native.search#9",
+   "exa.search.deep#19",
+   0
+  ],
+  [
+   "codex-native.search#12",
+   "exa.search.deep#54",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "codex-native.search#16",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "codex-native.search#18",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "codex-native.search#31",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "exa.search.deep#6",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "grok-native.search#1",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "grok-native.search#11",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "grok-native.search#12",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "grok-native.search#28",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "parallel.search.fast#10",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "codex-native.search#15",
+   "parallel.search#5",
+   1
+  ],
+  [
+   "codex-native.search#15",
+   "parallel.search#25",
+   1
+  ],
+  [
+   "codex-native.search#16",
+   "exa.search.deep#6",
+   0
+  ],
+  [
+   "codex-native.search#16",
+   "grok-native.search#28",
+   0
+  ],
+  [
+   "codex-native.search#16",
+   "parallel.search.fast#55",
+   0
+  ],
+  [
+   "codex-native.search#16",
+   "parallel.search#53",
+   1
+  ],
+  [
+   "codex-native.search#17",
+   "codex-native.search#37",
+   0
+  ],
+  [
+   "codex-native.search#17",
+   "parallel.search#38",
+   0
+  ],
+  [
+   "codex-native.search#18",
+   "parallel.search#15",
+   1
+  ],
+  [
+   "codex-native.search#21",
+   "parallel.search#55",
+   0
+  ],
+  [
+   "codex-native.search#21",
+   "tavily.search.raw#43",
+   0
+  ],
+  [
+   "codex-native.search#25",
+   "grok-native.search#6",
+   0
+  ],
+  [
+   "codex-native.search#28",
+   "exa.search.deep#42",
+   0
+  ],
+  [
+   "codex-native.search#28",
+   "exa.search#20",
+   0
+  ],
+  [
+   "codex-native.search#30",
+   "codex-native.search#31",
+   0
+  ],
+  [
+   "codex-native.search#30",
+   "tavily.search.raw#10",
+   0
+  ],
+  [
+   "codex-native.search#31",
+   "exa.search#8",
+   0
+  ],
+  [
+   "codex-native.search#31",
+   "parallel.search.fast#10",
+   0
+  ],
+  [
+   "codex-native.search#32",
+   "exa.search#22",
+   0
+  ],
+  [
+   "codex-native.search#32",
+   "exa.search#37",
+   0
+  ],
+  [
+   "codex-native.search#36",
+   "parallel.search.fast#10",
+   0
+  ],
+  [
+   "codex-native.search#36",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "codex-native.search#36",
+   "parallel.search#40",
+   0
+  ],
+  [
+   "codex-native.search#36",
+   "parallel.search#58",
+   0
+  ],
+  [
+   "codex-native.search#36",
+   "tavily.search.split#43",
+   0
+  ],
+  [
+   "codex-native.search#37",
+   "codex-native.search#38",
+   0
+  ],
+  [
+   "codex-native.search#37",
+   "exa.search#9",
+   0
+  ],
+  [
+   "codex-native.search#37",
+   "parallel.search#38",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "exa.search.deep#59",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "exa.search#9",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "grok-native.search#1",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "grok-native.search#13",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "parallel.search.fast#10",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "parallel.search#10",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "parallel.search#35",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "parallel.search#38",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "parallel.search#49",
+   0
+  ],
+  [
+   "codex-native.search#38",
+   "parallel.search#58",
+   0
+  ],
+  [
+   "codex-native.search#39",
+   "codex-native.search#41",
+   0
+  ],
+  [
+   "codex-native.search#40",
+   "exa.search#45",
+   0
+  ],
+  [
+   "codex-native.search#40",
+   "parallel.search#35",
+   0
+  ],
+  [
+   "exa.search.deep#1",
+   "exa.search.deep#11",
+   0
+  ],
+  [
+   "exa.search.deep#1",
+   "exa.search#11",
+   1
+  ],
+  [
+   "exa.search.deep#1",
+   "exa.search#21",
+   0
+  ],
+  [
+   "exa.search.deep#1",
+   "perplexity.search.context#15",
+   1
+  ],
+  [
+   "exa.search.deep#1",
+   "perplexity.search.context#22",
+   0
+  ],
+  [
+   "exa.search.deep#2",
+   "exa.search.deep#12",
+   0
+  ],
+  [
+   "exa.search.deep#2",
+   "exa.search.deep#22",
+   0
+  ],
+  [
+   "exa.search.deep#2",
+   "exa.search.deep#52",
+   0
+  ],
+  [
+   "exa.search.deep#4",
+   "grok-native.search#21",
+   1
+  ],
+  [
+   "exa.search.deep#4",
+   "perplexity.search.context#4",
+   1
+  ],
+  [
+   "exa.search.deep#4",
+   "perplexity.search#4",
+   1
+  ],
+  [
+   "exa.search.deep#5",
+   "exa.search.deep#35",
+   0
+  ],
+  [
+   "exa.search.deep#6",
+   "exa.search.deep#16",
+   0
+  ],
+  [
+   "exa.search.deep#6",
+   "grok-native.search#28",
+   0
+  ],
+  [
+   "exa.search.deep#7",
+   "exa.search.deep#37",
+   0
+  ],
+  [
+   "exa.search.deep#8",
+   "exa.search#4",
+   1
+  ],
+  [
+   "exa.search.deep#8",
+   "exa.search#34",
+   0
+  ],
+  [
+   "exa.search.deep#10",
+   "exa.search.deep#50",
+   0
+  ],
+  [
+   "exa.search.deep#11",
+   "exa.search#11",
+   0
+  ],
+  [
+   "exa.search.deep#11",
+   "exa.search#21",
+   1
+  ],
+  [
+   "exa.search.deep#11",
+   "parallel.search.fast#14",
+   0
+  ],
+  [
+   "exa.search.deep#11",
+   "perplexity.search.context#15",
+   0
+  ],
+  [
+   "exa.search.deep#11",
+   "perplexity.search.context#22",
+   1
+  ],
+  [
+   "exa.search.deep#12",
+   "exa.search.deep#22",
+   0
+  ],
+  [
+   "exa.search.deep#12",
+   "exa.search.deep#42",
+   0
+  ],
+  [
+   "exa.search.deep#12",
+   "exa.search.deep#52",
+   0
+  ],
+  [
+   "exa.search.deep#14",
+   "grok-native.search#21",
+   1
+  ],
+  [
+   "exa.search.deep#14",
+   "perplexity.search.context#4",
+   0
+  ],
+  [
+   "exa.search.deep#17",
+   "exa.search#5",
+   0
+  ],
+  [
+   "exa.search.deep#18",
+   "exa.search#14",
+   1
+  ],
+  [
+   "exa.search.deep#19",
+   "exa.search.deep#49",
+   0
+  ],
+  [
+   "exa.search.deep#19",
+   "exa.search#2",
+   0
+  ],
+  [
+   "exa.search.deep#21",
+   "exa.search#1",
+   1
+  ],
+  [
+   "exa.search.deep#21",
+   "parallel.search.fast#14",
+   1
+  ],
+  [
+   "exa.search.deep#21",
+   "parallel.search.fast#24",
+   0
+  ],
+  [
+   "exa.search.deep#21",
+   "perplexity.search.context#1",
+   1
+  ],
+  [
+   "exa.search.deep#21",
+   "perplexity.search#1",
+   1
+  ],
+  [
+   "exa.search.deep#21",
+   "tavily.search.split#4",
+   1
+  ],
+  [
+   "exa.search.deep#21",
+   "tavily.search.split#7",
+   1
+  ],
+  [
+   "exa.search.deep#22",
+   "exa.search.deep#32",
+   0
+  ],
+  [
+   "exa.search.deep#22",
+   "exa.search.deep#42",
+   0
+  ],
+  [
+   "exa.search.deep#22",
+   "parallel.search#60",
+   0
+  ],
+  [
+   "exa.search.deep#24",
+   "perplexity.search.context#11",
+   1
+  ],
+  [
+   "exa.search.deep#26",
+   "exa.search.deep#36",
+   0
+  ],
+  [
+   "exa.search.deep#28",
+   "exa.search.deep#38",
+   0
+  ],
+  [
+   "exa.search.deep#28",
+   "exa.search#24",
+   1
+  ],
+  [
+   "exa.search.deep#31",
+   "exa.search#31",
+   1
+  ],
+  [
+   "exa.search.deep#31",
+   "perplexity.search.context#8",
+   1
+  ],
+  [
+   "exa.search.deep#31",
+   "perplexity.search#15",
+   1
+  ],
+  [
+   "exa.search.deep#33",
+   "exa.search#53",
+   0
+  ],
+  [
+   "exa.search.deep#34",
+   "grok-native.search#22",
+   1
+  ],
+  [
+   "exa.search.deep#35",
+   "exa.search#10",
+   0
+  ],
+  [
+   "exa.search.deep#38",
+   "exa.search#24",
+   1
+  ],
+  [
+   "exa.search.deep#41",
+   "exa.search#41",
+   1
+  ],
+  [
+   "exa.search.deep#42",
+   "exa.search.deep#52",
+   0
+  ],
+  [
+   "exa.search.deep#44",
+   "grok-native.search#25",
+   0
+  ],
+  [
+   "exa.search.deep#44",
+   "perplexity.search.context#25",
+   1
+  ],
+  [
+   "exa.search.deep#44",
+   "perplexity.search#28",
+   1
+  ],
+  [
+   "exa.search.deep#45",
+   "parallel.search#17",
+   0
+  ],
+  [
+   "exa.search.deep#51",
+   "exa.search#51",
+   1
+  ],
+  [
+   "exa.search.deep#51",
+   "perplexity.search.context#28",
+   1
+  ],
+  [
+   "exa.search.deep#54",
+   "grok-native.search#25",
+   0
+  ],
+  [
+   "exa.search.deep#56",
+   "tavily.search.split#41",
+   0
+  ],
+  [
+   "exa.search.deep#59",
+   "grok-native.search#1",
+   0
+  ],
+  [
+   "exa.search.deep#59",
+   "grok-native.search#13",
+   0
+  ],
+  [
+   "exa.search.deep#59",
+   "parallel.search#35",
+   0
+  ],
+  [
+   "exa.search.deep#59",
+   "parallel.search#38",
+   0
+  ],
+  [
+   "exa.search#1",
+   "parallel.search.fast#14",
+   1
+  ],
+  [
+   "exa.search#1",
+   "perplexity.search.context#1",
+   1
+  ],
+  [
+   "exa.search#1",
+   "perplexity.search#1",
+   1
+  ],
+  [
+   "exa.search#1",
+   "perplexity.search#8",
+   1
+  ],
+  [
+   "exa.search#1",
+   "tavily.search.split#4",
+   1
+  ],
+  [
+   "exa.search#1",
+   "tavily.search.split#7",
+   1
+  ],
+  [
+   "exa.search#2",
+   "tavily.search.raw#9",
+   0
+  ],
+  [
+   "exa.search#3",
+   "firecrawl.search#1",
+   0
+  ],
+  [
+   "exa.search#3",
+   "firecrawl.search.loop2#3",
+   0
+  ],
+  [
+   "exa.search#3",
+   "firecrawl.search.loop2#5",
+   0
+  ],
+  [
+   "exa.search#3",
+   "tavily.search#7",
+   0
+  ],
+  [
+   "exa.search#3",
+   "tavily.search#27",
+   0
+  ],
+  [
+   "exa.search#3",
+   "tavily.search.raw#1",
+   0
+  ],
+  [
+   "exa.search#5",
+   "exa.search#15",
+   0
+  ],
+  [
+   "exa.search#7",
+   "exa.search#37",
+   0
+  ],
+  [
+   "exa.search#7",
+   "exa.search#59",
+   0
+  ],
+  [
+   "exa.search#7",
+   "parallel.search.fast#24",
+   0
+  ],
+  [
+   "exa.search#7",
+   "tavily.search.raw#21",
+   0
+  ],
+  [
+   "exa.search#11",
+   "exa.search#21",
+   0
+  ],
+  [
+   "exa.search#11",
+   "exa.search#51",
+   0
+  ],
+  [
+   "exa.search#11",
+   "perplexity.search.context#15",
+   1
+  ],
+  [
+   "exa.search#11",
+   "perplexity.search.context#22",
+   0
+  ],
+  [
+   "exa.search#19",
+   "exa.search#35",
+   0
+  ],
+  [
+   "exa.search#19",
+   "grok-native.search#11",
+   0
+  ],
+  [
+   "exa.search#19",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "exa.search#20",
+   "parallel.search.fast#20",
+   0
+  ],
+  [
+   "exa.search#21",
+   "perplexity.search.context#15",
+   0
+  ],
+  [
+   "exa.search#21",
+   "perplexity.search.context#22",
+   1
+  ],
+  [
+   "exa.search#22",
+   "exa.search#37",
+   0
+  ],
+  [
+   "exa.search#25",
+   "exa.search#40",
+   0
+  ],
+  [
+   "exa.search#30",
+   "exa.search#58",
+   0
+  ],
+  [
+   "exa.search#31",
+   "perplexity.search.context#8",
+   1
+  ],
+  [
+   "exa.search#31",
+   "perplexity.search#15",
+   1
+  ],
+  [
+   "exa.search#35",
+   "grok-native.search#11",
+   0
+  ],
+  [
+   "exa.search#37",
+   "grok-native.search#8",
+   0
+  ],
+  [
+   "exa.search#37",
+   "perplexity.search.context#20",
+   0
+  ],
+  [
+   "exa.search#45",
+   "parallel.search.fast#18",
+   0
+  ],
+  [
+   "exa.search#45",
+   "parallel.search.fast#29",
+   0
+  ],
+  [
+   "exa.search#45",
+   "parallel.search#35",
+   0
+  ],
+  [
+   "exa.search#46",
+   "parallel.search.fast#4",
+   0
+  ],
+  [
+   "exa.search#46",
+   "tavily.search.raw#27",
+   0
+  ],
+  [
+   "exa.search#46",
+   "tavily.search.split#54",
+   0
+  ],
+  [
+   "exa.search#48",
+   "tavily.search.split#51",
+   0
+  ],
+  [
+   "exa.search#51",
+   "perplexity.search.context#28",
+   1
+  ],
+  [
+   "exa.search#57",
+   "tavily.search.split#39",
+   1
+  ],
+  [
+   "exa.search#59",
+   "parallel.search.fast#14",
+   1
+  ],
+  [
+   "exa.search#59",
+   "perplexity.search.context#32",
+   1
+  ],
+  [
+   "exa.search#59",
+   "perplexity.search.context#35",
+   1
+  ],
+  [
+   "exa.search#59",
+   "tavily.search.raw#21",
+   0
+  ],
+  [
+   "exa.search#59",
+   "tavily.search.split#4",
+   0
+  ],
+  [
+   "exa.search#59",
+   "tavily.search.split#7",
+   0
+  ],
+  [
+   "exa.search#59",
+   "tavily.search.split#14",
+   1
+  ],
+  [
+   "exa.search#59",
+   "tavily.search.split#17",
+   1
+  ],
+  [
+   "firecrawl.search.highlights#1",
+   "firecrawl.search.highlights#4",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#1",
+   "firecrawl.search.loop2#10",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#2",
+   "firecrawl.search.highlights#6",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#2",
+   "firecrawl.search.highlights#7",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#2",
+   "firecrawl.search#5",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#2",
+   "firecrawl.search#7",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#2",
+   "firecrawl.search#18",
+   1
+  ],
+  [
+   "firecrawl.search.highlights#2",
+   "firecrawl.search#23",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#2",
+   "firecrawl.search.loop2#5",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#2",
+   "tavily.search#7",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#3",
+   "firecrawl.search.highlights#5",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#3",
+   "firecrawl.search.highlights#6",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#3",
+   "firecrawl.search.highlights#7",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#3",
+   "firecrawl.search#13",
+   1
+  ],
+  [
+   "firecrawl.search.highlights#3",
+   "firecrawl.search#20",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#4",
+   "firecrawl.search.loop2#10",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#5",
+   "firecrawl.search.highlights#6",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#5",
+   "firecrawl.search.highlights#7",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#5",
+   "firecrawl.search#24",
+   1
+  ],
+  [
+   "firecrawl.search.highlights#5",
+   "firecrawl.search.loop2#10",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#6",
+   "firecrawl.search.highlights#7",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#6",
+   "firecrawl.search#20",
+   0
+  ],
+  [
+   "firecrawl.search.highlights#7",
+   "firecrawl.search#27",
+   1
+  ],
+  [
+   "firecrawl.search#1",
+   "firecrawl.search#5",
+   0
+  ],
+  [
+   "firecrawl.search#1",
+   "firecrawl.search#6",
+   1
+  ],
+  [
+   "firecrawl.search#1",
+   "firecrawl.search#7",
+   0
+  ],
+  [
+   "firecrawl.search#1",
+   "firecrawl.search.loop2#1",
+   0
+  ],
+  [
+   "firecrawl.search#1",
+   "firecrawl.search.loop2#3",
+   0
+  ],
+  [
+   "firecrawl.search#1",
+   "firecrawl.search.loop2#5",
+   1
+  ],
+  [
+   "firecrawl.search#1",
+   "tavily.search#5",
+   0
+  ],
+  [
+   "firecrawl.search#1",
+   "tavily.search#7",
+   0
+  ],
+  [
+   "firecrawl.search#1",
+   "tavily.search#21",
+   1
+  ],
+  [
+   "firecrawl.search#1",
+   "tavily.search.raw#1",
+   0
+  ],
+  [
+   "firecrawl.search#2",
+   "firecrawl.search#9",
+   1
+  ],
+  [
+   "firecrawl.search#2",
+   "firecrawl.search.loop2#2",
+   1
+  ],
+  [
+   "firecrawl.search#2",
+   "firecrawl.search.loop2#7",
+   1
+  ],
+  [
+   "firecrawl.search#3",
+   "firecrawl.search.loop2#14",
+   1
+  ],
+  [
+   "firecrawl.search#5",
+   "firecrawl.search#15",
+   0
+  ],
+  [
+   "firecrawl.search#5",
+   "firecrawl.search.loop2#1",
+   0
+  ],
+  [
+   "firecrawl.search#5",
+   "firecrawl.search.loop2#8",
+   0
+  ],
+  [
+   "firecrawl.search#5",
+   "firecrawl.search.loop2#19",
+   0
+  ],
+  [
+   "firecrawl.search#5",
+   "tavily.search#7",
+   0
+  ],
+  [
+   "firecrawl.search#6",
+   "firecrawl.search#7",
+   0
+  ],
+  [
+   "firecrawl.search#6",
+   "firecrawl.search.loop2#3",
+   0
+  ],
+  [
+   "firecrawl.search#6",
+   "firecrawl.search.loop2#5",
+   1
+  ],
+  [
+   "firecrawl.search#6",
+   "tavily.search#5",
+   1
+  ],
+  [
+   "firecrawl.search#6",
+   "tavily.search#7",
+   0
+  ],
+  [
+   "firecrawl.search#6",
+   "tavily.search#21",
+   0
+  ],
+  [
+   "firecrawl.search#6",
+   "tavily.search.raw#1",
+   0
+  ],
+  [
+   "firecrawl.search#7",
+   "firecrawl.search.loop2#5",
+   0
+  ],
+  [
+   "firecrawl.search#7",
+   "tavily.search#5",
+   1
+  ],
+  [
+   "firecrawl.search#7",
+   "tavily.search#21",
+   0
+  ],
+  [
+   "firecrawl.search#9",
+   "firecrawl.search.loop2#7",
+   1
+  ],
+  [
+   "firecrawl.search#11",
+   "tavily.search#13",
+   0
+  ],
+  [
+   "firecrawl.search#16",
+   "firecrawl.search.loop2#12",
+   1
+  ],
+  [
+   "firecrawl.search#16",
+   "tavily.search.split#5",
+   1
+  ],
+  [
+   "firecrawl.search#16",
+   "tavily.search.split#49",
+   1
+  ],
+  [
+   "firecrawl.search#17",
+   "firecrawl.search.loop2#9",
+   1
+  ],
+  [
+   "firecrawl.search#21",
+   "tavily.search#13",
+   0
+  ],
+  [
+   "firecrawl.search#23",
+   "firecrawl.search.loop2#4",
+   1
+  ],
+  [
+   "firecrawl.search#26",
+   "firecrawl.search.loop2#18",
+   1
+  ],
+  [
+   "firecrawl.search#26",
+   "tavily.search#14",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#1",
+   "firecrawl.search.loop2#5",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#1",
+   "tavily.search#5",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#1",
+   "tavily.search.raw#5",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#3",
+   "firecrawl.search.loop2#5",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#3",
+   "tavily.search#5",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#3",
+   "tavily.search#7",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#3",
+   "tavily.search#21",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#3",
+   "tavily.search.raw#1",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#5",
+   "tavily.search#5",
+   1
+  ],
+  [
+   "firecrawl.search.loop2#5",
+   "tavily.search#7",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#5",
+   "tavily.search#21",
+   1
+  ],
+  [
+   "firecrawl.search.loop2#5",
+   "tavily.search.raw#1",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#5",
+   "tavily.search.raw#5",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#10",
+   "firecrawl.search.loop2#22",
+   0
+  ],
+  [
+   "firecrawl.search.loop2#12",
+   "tavily.search.split#49",
+   1
+  ],
+  [
+   "grok-native.search#1",
+   "grok-native.search#2",
+   0
+  ],
+  [
+   "grok-native.search#1",
+   "grok-native.search#11",
+   0
+  ],
+  [
+   "grok-native.search#1",
+   "grok-native.search#12",
+   0
+  ],
+  [
+   "grok-native.search#1",
+   "grok-native.search#13",
+   0
+  ],
+  [
+   "grok-native.search#1",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "grok-native.search#1",
+   "parallel.search#35",
+   0
+  ],
+  [
+   "grok-native.search#1",
+   "parallel.search#38",
+   0
+  ],
+  [
+   "grok-native.search#2",
+   "grok-native.search#3",
+   0
+  ],
+  [
+   "grok-native.search#2",
+   "tavily.search.raw#23",
+   0
+  ],
+  [
+   "grok-native.search#2",
+   "tavily.search.split#3",
+   0
+  ],
+  [
+   "grok-native.search#2",
+   "tavily.search.split#29",
+   0
+  ],
+  [
+   "grok-native.search#6",
+   "grok-native.search#7",
+   0
+  ],
+  [
+   "grok-native.search#8",
+   "perplexity.search.context#20",
+   0
+  ],
+  [
+   "grok-native.search#10",
+   "grok-native.search#11",
+   0
+  ],
+  [
+   "grok-native.search#10",
+   "grok-native.search#12",
+   0
+  ],
+  [
+   "grok-native.search#10",
+   "parallel.search.fast#20",
+   0
+  ],
+  [
+   "grok-native.search#10",
+   "tavily.search.raw#10",
+   0
+  ],
+  [
+   "grok-native.search#11",
+   "grok-native.search#12",
+   0
+  ],
+  [
+   "grok-native.search#11",
+   "grok-native.search#14",
+   0
+  ],
+  [
+   "grok-native.search#11",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "grok-native.search#11",
+   "parallel.search.fast#53",
+   0
+  ],
+  [
+   "grok-native.search#12",
+   "grok-native.search#14",
+   0
+  ],
+  [
+   "grok-native.search#12",
+   "grok-native.search#16",
+   0
+  ],
+  [
+   "grok-native.search#12",
+   "grok-native.search#24",
+   0
+  ],
+  [
+   "grok-native.search#12",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "grok-native.search#12",
+   "parallel.search.fast#53",
+   0
+  ],
+  [
+   "grok-native.search#12",
+   "perplexity.search.context#7",
+   0
+  ],
+  [
+   "grok-native.search#13",
+   "grok-native.search#14",
+   0
+  ],
+  [
+   "grok-native.search#13",
+   "grok-native.search#15",
+   0
+  ],
+  [
+   "grok-native.search#13",
+   "parallel.search#35",
+   0
+  ],
+  [
+   "grok-native.search#13",
+   "parallel.search#38",
+   0
+  ],
+  [
+   "grok-native.search#14",
+   "grok-native.search#18",
+   0
+  ],
+  [
+   "grok-native.search#21",
+   "grok-native.search#23",
+   0
+  ],
+  [
+   "grok-native.search#21",
+   "perplexity.search.context#4",
+   0
+  ],
+  [
+   "grok-native.search#21",
+   "perplexity.search.context#11",
+   1
+  ],
+  [
+   "grok-native.search#21",
+   "perplexity.search#4",
+   1
+  ],
+  [
+   "grok-native.search#21",
+   "perplexity.search#11",
+   0
+  ],
+  [
+   "grok-native.search#21",
+   "perplexity.search#18",
+   1
+  ],
+  [
+   "grok-native.search#23",
+   "perplexity.search.context#18",
+   1
+  ],
+  [
+   "grok-native.search#23",
+   "perplexity.search#24",
+   1
+  ],
+  [
+   "grok-native.search#24",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "grok-native.search#24",
+   "perplexity.search.context#7",
+   0
+  ],
+  [
+   "grok-native.search#25",
+   "perplexity.search.context#25",
+   1
+  ],
+  [
+   "grok-native.search#27",
+   "tavily.search.raw#7",
+   1
+  ],
+  [
+   "grok-native.search#28",
+   "perplexity.search.context#4",
+   0
+  ],
+  [
+   "parallel.search.fast#1",
+   "parallel.search.fast#11",
+   0
+  ],
+  [
+   "parallel.search.fast#1",
+   "parallel.search#16",
+   1
+  ],
+  [
+   "parallel.search.fast#1",
+   "parallel.search#26",
+   0
+  ],
+  [
+   "parallel.search.fast#2",
+   "parallel.search.fast#3",
+   1
+  ],
+  [
+   "parallel.search.fast#2",
+   "parallel.search.fast#13",
+   0
+  ],
+  [
+   "parallel.search.fast#2",
+   "parallel.search.fast#22",
+   0
+  ],
+  [
+   "parallel.search.fast#2",
+   "parallel.search.fast#23",
+   0
+  ],
+  [
+   "parallel.search.fast#2",
+   "parallel.search#4",
+   1
+  ],
+  [
+   "parallel.search.fast#2",
+   "parallel.search#9",
+   1
+  ],
+  [
+   "parallel.search.fast#2",
+   "parallel.search#34",
+   0
+  ],
+  [
+   "parallel.search.fast#2",
+   "parallel.search#39",
+   0
+  ],
+  [
+   "parallel.search.fast#3",
+   "parallel.search#4",
+   1
+  ],
+  [
+   "parallel.search.fast#3",
+   "parallel.search#9",
+   1
+  ],
+  [
+   "parallel.search.fast#4",
+   "parallel.search.fast#7",
+   1
+  ],
+  [
+   "parallel.search.fast#4",
+   "parallel.search#1",
+   1
+  ],
+  [
+   "parallel.search.fast#4",
+   "tavily.search.raw#27",
+   0
+  ],
+  [
+   "parallel.search.fast#4",
+   "tavily.search.split#34",
+   1
+  ],
+  [
+   "parallel.search.fast#4",
+   "tavily.search.split#54",
+   0
+  ],
+  [
+   "parallel.search.fast#5",
+   "parallel.search#2",
+   1
+  ],
+  [
+   "parallel.search.fast#6",
+   "parallel.search.fast#14",
+   0
+  ],
+  [
+   "parallel.search.fast#6",
+   "parallel.search.fast#26",
+   0
+  ],
+  [
+   "parallel.search.fast#6",
+   "parallel.search#8",
+   1
+  ],
+  [
+   "parallel.search.fast#6",
+   "parallel.search#18",
+   0
+  ],
+  [
+   "parallel.search.fast#6",
+   "parallel.search#28",
+   0
+  ],
+  [
+   "parallel.search.fast#7",
+   "parallel.search.fast#17",
+   0
+  ],
+  [
+   "parallel.search.fast#7",
+   "parallel.search.fast#27",
+   0
+  ],
+  [
+   "parallel.search.fast#7",
+   "parallel.search.fast#46",
+   0
+  ],
+  [
+   "parallel.search.fast#7",
+   "parallel.search#1",
+   1
+  ],
+  [
+   "parallel.search.fast#7",
+   "tavily.search.split#27",
+   1
+  ],
+  [
+   "parallel.search.fast#8",
+   "parallel.search.fast#19",
+   1
+  ],
+  [
+   "parallel.search.fast#10",
+   "parallel.search.fast#20",
+   0
+  ],
+  [
+   "parallel.search.fast#10",
+   "parallel.search.fast#30",
+   1
+  ],
+  [
+   "parallel.search.fast#10",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "parallel.search.fast#10",
+   "parallel.search#10",
+   0
+  ],
+  [
+   "parallel.search.fast#10",
+   "parallel.search#49",
+   0
+  ],
+  [
+   "parallel.search.fast#10",
+   "parallel.search#58",
+   0
+  ],
+  [
+   "parallel.search.fast#11",
+   "parallel.search.fast#21",
+   0
+  ],
+  [
+   "parallel.search.fast#11",
+   "parallel.search.fast#31",
+   0
+  ],
+  [
+   "parallel.search.fast#11",
+   "parallel.search#16",
+   1
+  ],
+  [
+   "parallel.search.fast#12",
+   "parallel.search.fast#33",
+   1
+  ],
+  [
+   "parallel.search.fast#12",
+   "parallel.search.fast#42",
+   0
+  ],
+  [
+   "parallel.search.fast#13",
+   "parallel.search.fast#22",
+   1
+  ],
+  [
+   "parallel.search.fast#13",
+   "parallel.search#14",
+   1
+  ],
+  [
+   "parallel.search.fast#13",
+   "parallel.search#19",
+   1
+  ],
+  [
+   "parallel.search.fast#13",
+   "parallel.search#43",
+   0
+  ],
+  [
+   "parallel.search.fast#14",
+   "parallel.search#18",
+   0
+  ],
+  [
+   "parallel.search.fast#14",
+   "perplexity.search.context#32",
+   1
+  ],
+  [
+   "parallel.search.fast#14",
+   "perplexity.search.context#35",
+   1
+  ],
+  [
+   "parallel.search.fast#14",
+   "tavily.search.split#4",
+   1
+  ],
+  [
+   "parallel.search.fast#14",
+   "tavily.search.split#7",
+   1
+  ],
+  [
+   "parallel.search.fast#14",
+   "tavily.search.split#14",
+   1
+  ],
+  [
+   "parallel.search.fast#14",
+   "tavily.search.split#17",
+   1
+  ],
+  [
+   "parallel.search.fast#14",
+   "tavily.search.split#24",
+   0
+  ],
+  [
+   "parallel.search.fast#15",
+   "parallel.search#22",
+   1
+  ],
+  [
+   "parallel.search.fast#15",
+   "tavily.search.split#20",
+   1
+  ],
+  [
+   "parallel.search.fast#15",
+   "tavily.search.split#44",
+   1
+  ],
+  [
+   "parallel.search.fast#15",
+   "tavily.search.split#52",
+   1
+  ],
+  [
+   "parallel.search.fast#16",
+   "parallel.search.fast#26",
+   0
+  ],
+  [
+   "parallel.search.fast#16",
+   "tavily.search.raw#13",
+   0
+  ],
+  [
+   "parallel.search.fast#17",
+   "parallel.search.fast#27",
+   0
+  ],
+  [
+   "parallel.search.fast#17",
+   "parallel.search.fast#46",
+   0
+  ],
+  [
+   "parallel.search.fast#17",
+   "parallel.search#1",
+   1
+  ],
+  [
+   "parallel.search.fast#17",
+   "parallel.search#11",
+   1
+  ],
+  [
+   "parallel.search.fast#18",
+   "parallel.search.fast#29",
+   0
+  ],
+  [
+   "parallel.search.fast#18",
+   "parallel.search.fast#39",
+   1
+  ],
+  [
+   "parallel.search.fast#20",
+   "parallel.search.fast#49",
+   0
+  ],
+  [
+   "parallel.search.fast#20",
+   "tavily.search.raw#10",
+   0
+  ],
+  [
+   "parallel.search.fast#21",
+   "parallel.search.fast#41",
+   0
+  ],
+  [
+   "parallel.search.fast#21",
+   "parallel.search#26",
+   1
+  ],
+  [
+   "parallel.search.fast#22",
+   "parallel.search.fast#23",
+   1
+  ],
+  [
+   "parallel.search.fast#22",
+   "parallel.search#14",
+   0
+  ],
+  [
+   "parallel.search.fast#22",
+   "parallel.search#39",
+   0
+  ],
+  [
+   "parallel.search.fast#24",
+   "tavily.search.raw#21",
+   0
+  ],
+  [
+   "parallel.search.fast#24",
+   "tavily.search.split#24",
+   1
+  ],
+  [
+   "parallel.search.fast#25",
+   "parallel.search#12",
+   1
+  ],
+  [
+   "parallel.search.fast#27",
+   "parallel.search.fast#46",
+   0
+  ],
+  [
+   "parallel.search.fast#27",
+   "parallel.search#11",
+   0
+  ],
+  [
+   "parallel.search.fast#28",
+   "parallel.search.fast#56",
+   0
+  ],
+  [
+   "parallel.search.fast#29",
+   "parallel.search.fast#38",
+   1
+  ],
+  [
+   "parallel.search.fast#31",
+   "parallel.search#6",
+   1
+  ],
+  [
+   "parallel.search.fast#35",
+   "parallel.search#32",
+   1
+  ],
+  [
+   "parallel.search.fast#36",
+   "parallel.search#27",
+   0
+  ],
+  [
+   "parallel.search.fast#37",
+   "parallel.search#31",
+   1
+  ],
+  [
+   "parallel.search.fast#37",
+   "perplexity.search.context#7",
+   1
+  ],
+  [
+   "parallel.search.fast#37",
+   "perplexity.search.context#14",
+   1
+  ],
+  [
+   "parallel.search.fast#37",
+   "perplexity.search.context#21",
+   1
+  ],
+  [
+   "parallel.search.fast#37",
+   "perplexity.search#7",
+   0
+  ],
+  [
+   "parallel.search.fast#37",
+   "perplexity.search#14",
+   1
+  ],
+  [
+   "parallel.search.fast#37",
+   "perplexity.search#21",
+   1
+  ],
+  [
+   "parallel.search.fast#37",
+   "tavily.search.split#42",
+   1
+  ],
+  [
+   "parallel.search.fast#42",
+   "parallel.search.fast#43",
+   1
+  ],
+  [
+   "parallel.search.fast#42",
+   "parallel.search.fast#52",
+   0
+  ],
+  [
+   "parallel.search.fast#42",
+   "parallel.search#24",
+   1
+  ],
+  [
+   "parallel.search.fast#42",
+   "parallel.search#29",
+   1
+  ],
+  [
+   "parallel.search.fast#43",
+   "parallel.search.fast#52",
+   0
+  ],
+  [
+   "parallel.search.fast#44",
+   "perplexity.search.context#20",
+   0
+  ],
+  [
+   "parallel.search.fast#44",
+   "tavily.search#32",
+   0
+  ],
+  [
+   "parallel.search.fast#44",
+   "tavily.search.split#43",
+   0
+  ],
+  [
+   "parallel.search.fast#46",
+   "parallel.search#21",
+   1
+  ],
+  [
+   "parallel.search.fast#49",
+   "parallel.search.fast#58",
+   0
+  ],
+  [
+   "parallel.search.fast#49",
+   "perplexity.search.context#7",
+   0
+  ],
+  [
+   "parallel.search.fast#50",
+   "parallel.search#36",
+   1
+  ],
+  [
+   "parallel.search.fast#51",
+   "parallel.search.fast#52",
+   0
+  ],
+  [
+   "parallel.search.fast#54",
+   "parallel.search.fast#55",
+   0
+  ],
+  [
+   "parallel.search.fast#55",
+   "parallel.search#41",
+   1
+  ],
+  [
+   "parallel.search.fast#59",
+   "parallel.search#54",
+   1
+  ],
+  [
+   "parallel.search#1",
+   "parallel.search#11",
+   1
+  ],
+  [
+   "parallel.search#3",
+   "parallel.search#13",
+   0
+  ],
+  [
+   "parallel.search#4",
+   "parallel.search#9",
+   1
+  ],
+  [
+   "parallel.search#4",
+   "parallel.search#34",
+   1
+  ],
+  [
+   "parallel.search#7",
+   "parallel.search#17",
+   0
+  ],
+  [
+   "parallel.search#7",
+   "parallel.search#46",
+   0
+  ],
+  [
+   "parallel.search#7",
+   "parallel.search#55",
+   0
+  ],
+  [
+   "parallel.search#7",
+   "perplexity.search.context#3",
+   0
+  ],
+  [
+   "parallel.search#7",
+   "perplexity.search.context#10",
+   1
+  ],
+  [
+   "parallel.search#7",
+   "perplexity.search.context#34",
+   0
+  ],
+  [
+   "parallel.search#7",
+   "perplexity.search#3",
+   0
+  ],
+  [
+   "parallel.search#7",
+   "perplexity.search#23",
+   1
+  ],
+  [
+   "parallel.search#7",
+   "perplexity.search#27",
+   1
+  ],
+  [
+   "parallel.search#7",
+   "perplexity.search#30",
+   1
+  ],
+  [
+   "parallel.search#8",
+   "parallel.search#18",
+   0
+  ],
+  [
+   "parallel.search#10",
+   "parallel.search#20",
+   0
+  ],
+  [
+   "parallel.search#10",
+   "parallel.search#30",
+   0
+  ],
+  [
+   "parallel.search#10",
+   "parallel.search#40",
+   0
+  ],
+  [
+   "parallel.search#10",
+   "parallel.search#49",
+   0
+  ],
+  [
+   "parallel.search#10",
+   "parallel.search#58",
+   0
+  ],
+  [
+   "parallel.search#14",
+   "parallel.search#19",
+   1
+  ],
+  [
+   "parallel.search#16",
+   "parallel.search#26",
+   0
+  ],
+  [
+   "parallel.search#17",
+   "perplexity.search.context#3",
+   1
+  ],
+  [
+   "parallel.search#17",
+   "perplexity.search.context#30",
+   1
+  ],
+  [
+   "parallel.search#17",
+   "perplexity.search#3",
+   1
+  ],
+  [
+   "parallel.search#17",
+   "perplexity.search#10",
+   0
+  ],
+  [
+   "parallel.search#17",
+   "perplexity.search#17",
+   1
+  ],
+  [
+   "parallel.search#18",
+   "parallel.search#28",
+   0
+  ],
+  [
+   "parallel.search#20",
+   "parallel.search#30",
+   0
+  ],
+  [
+   "parallel.search#20",
+   "parallel.search#40",
+   0
+  ],
+  [
+   "parallel.search#20",
+   "parallel.search#49",
+   0
+  ],
+  [
+   "parallel.search#22",
+   "tavily.search.split#20",
+   1
+  ],
+  [
+   "parallel.search#22",
+   "tavily.search.split#44",
+   1
+  ],
+  [
+   "parallel.search#22",
+   "tavily.search.split#52",
+   1
+  ],
+  [
+   "parallel.search#24",
+   "parallel.search#29",
+   1
+  ],
+  [
+   "parallel.search#25",
+   "parallel.search#35",
+   0
+  ],
+  [
+   "parallel.search#27",
+   "parallel.search#37",
+   0
+  ],
+  [
+   "parallel.search#27",
+   "perplexity.search.context#3",
+   1
+  ],
+  [
+   "parallel.search#27",
+   "perplexity.search.context#30",
+   1
+  ],
+  [
+   "parallel.search#27",
+   "perplexity.search#10",
+   1
+  ],
+  [
+   "parallel.search#27",
+   "perplexity.search#17",
+   0
+  ],
+  [
+   "parallel.search#27",
+   "perplexity.search#31",
+   0
+  ],
+  [
+   "parallel.search#30",
+   "parallel.search#49",
+   0
+  ],
+  [
+   "parallel.search#31",
+   "perplexity.search.context#21",
+   1
+  ],
+  [
+   "parallel.search#31",
+   "perplexity.search#21",
+   1
+  ],
+  [
+   "parallel.search#31",
+   "tavily.search.split#42",
+   1
+  ],
+  [
+   "parallel.search#35",
+   "parallel.search#38",
+   0
+  ],
+  [
+   "parallel.search#37",
+   "perplexity.search.context#3",
+   0
+  ],
+  [
+   "parallel.search#38",
+   "parallel.search#47",
+   0
+  ],
+  [
+   "parallel.search#39",
+   "parallel.search#52",
+   1
+  ],
+  [
+   "parallel.search#40",
+   "parallel.search#58",
+   0
+  ],
+  [
+   "parallel.search#40",
+   "tavily.search.split#43",
+   0
+  ],
+  [
+   "parallel.search#43",
+   "perplexity.search.context#12",
+   0
+  ],
+  [
+   "parallel.search#46",
+   "perplexity.search.context#3",
+   0
+  ],
+  [
+   "parallel.search#49",
+   "parallel.search#58",
+   0
+  ],
+  [
+   "parallel.search#55",
+   "tavily.search.raw#43",
+   0
+  ],
+  [
+   "parallel.search#58",
+   "tavily.search.split#43",
+   0
+  ],
+  [
+   "perplexity.search.context#1",
+   "perplexity.search#1",
+   1
+  ],
+  [
+   "perplexity.search.context#1",
+   "perplexity.search#8",
+   1
+  ],
+  [
+   "perplexity.search.context#1",
+   "tavily.search.split#7",
+   1
+  ],
+  [
+   "perplexity.search.context#2",
+   "perplexity.search#2",
+   1
+  ],
+  [
+   "perplexity.search.context#2",
+   "tavily.search#10",
+   0
+  ],
+  [
+   "perplexity.search.context#3",
+   "perplexity.search.context#30",
+   1
+  ],
+  [
+   "perplexity.search.context#3",
+   "perplexity.search#3",
+   1
+  ],
+  [
+   "perplexity.search.context#3",
+   "perplexity.search#10",
+   1
+  ],
+  [
+   "perplexity.search.context#3",
+   "perplexity.search#17",
+   1
+  ],
+  [
+   "perplexity.search.context#4",
+   "perplexity.search.context#11",
+   0
+  ],
+  [
+   "perplexity.search.context#4",
+   "perplexity.search.context#25",
+   0
+  ],
+  [
+   "perplexity.search.context#4",
+   "perplexity.search#4",
+   1
+  ],
+  [
+   "perplexity.search.context#4",
+   "perplexity.search#11",
+   1
+  ],
+  [
+   "perplexity.search.context#5",
+   "perplexity.search.context#12",
+   0
+  ],
+  [
+   "perplexity.search.context#5",
+   "perplexity.search#5",
+   1
+  ],
+  [
+   "perplexity.search.context#6",
+   "perplexity.search.context#13",
+   1
+  ],
+  [
+   "perplexity.search.context#6",
+   "perplexity.search.context#20",
+   0
+  ],
+  [
+   "perplexity.search.context#6",
+   "perplexity.search#6",
+   1
+  ],
+  [
+   "perplexity.search.context#6",
+   "perplexity.search#13",
+   0
+  ],
+  [
+   "perplexity.search.context#7",
+   "perplexity.search.context#14",
+   0
+  ],
+  [
+   "perplexity.search.context#7",
+   "perplexity.search.context#21",
+   0
+  ],
+  [
+   "perplexity.search.context#7",
+   "perplexity.search#7",
+   1
+  ],
+  [
+   "perplexity.search.context#7",
+   "perplexity.search#14",
+   0
+  ],
+  [
+   "perplexity.search.context#8",
+   "perplexity.search#15",
+   1
+  ],
+  [
+   "perplexity.search.context#9",
+   "perplexity.search.context#23",
+   0
+  ],
+  [
+   "perplexity.search.context#9",
+   "perplexity.search#9",
+   1
+  ],
+  [
+   "perplexity.search.context#11",
+   "perplexity.search#11",
+   0
+  ],
+  [
+   "perplexity.search.context#11",
+   "perplexity.search#18",
+   1
+  ],
+  [
+   "perplexity.search.context#12",
+   "perplexity.search.context#19",
+   0
+  ],
+  [
+   "perplexity.search.context#12",
+   "perplexity.search#12",
+   1
+  ],
+  [
+   "perplexity.search.context#13",
+   "perplexity.search#13",
+   1
+  ],
+  [
+   "perplexity.search.context#14",
+   "perplexity.search#7",
+   0
+  ],
+  [
+   "perplexity.search.context#14",
+   "perplexity.search#14",
+   1
+  ],
+  [
+   "perplexity.search.context#15",
+   "perplexity.search.context#22",
+   0
+  ],
+  [
+   "perplexity.search.context#16",
+   "perplexity.search.context#23",
+   0
+  ],
+  [
+   "perplexity.search.context#16",
+   "perplexity.search#16",
+   1
+  ],
+  [
+   "perplexity.search.context#18",
+   "perplexity.search#24",
+   1
+  ],
+  [
+   "perplexity.search.context#19",
+   "perplexity.search#25",
+   0
+  ],
+  [
+   "perplexity.search.context#20",
+   "perplexity.search#20",
+   1
+  ],
+  [
+   "perplexity.search.context#20",
+   "tavily.search#32",
+   0
+  ],
+  [
+   "perplexity.search.context#20",
+   "tavily.search.split#43",
+   0
+  ],
+  [
+   "perplexity.search.context#21",
+   "perplexity.search#21",
+   1
+  ],
+  [
+   "perplexity.search.context#25",
+   "perplexity.search#28",
+   1
+  ],
+  [
+   "perplexity.search.context#25",
+   "tavily.search.raw#9",
+   0
+  ],
+  [
+   "perplexity.search.context#26",
+   "perplexity.search#25",
+   1
+  ],
+  [
+   "perplexity.search.context#27",
+   "perplexity.search#26",
+   1
+  ],
+  [
+   "perplexity.search.context#29",
+   "perplexity.search#22",
+   1
+  ],
+  [
+   "perplexity.search.context#30",
+   "perplexity.search#10",
+   1
+  ],
+  [
+   "perplexity.search.context#31",
+   "perplexity.search#29",
+   1
+  ],
+  [
+   "perplexity.search.context#32",
+   "tavily.search.split#14",
+   1
+  ],
+  [
+   "perplexity.search.context#32",
+   "tavily.search.split#17",
+   1
+  ],
+  [
+   "perplexity.search#1",
+   "tavily.search.split#7",
+   1
+  ],
+  [
+   "perplexity.search#3",
+   "perplexity.search#27",
+   0
+  ],
+  [
+   "perplexity.search#3",
+   "perplexity.search#30",
+   0
+  ],
+  [
+   "perplexity.search#4",
+   "perplexity.search#11",
+   0
+  ],
+  [
+   "perplexity.search#7",
+   "perplexity.search#14",
+   0
+  ],
+  [
+   "perplexity.search#10",
+   "perplexity.search#30",
+   0
+  ],
+  [
+   "perplexity.search#21",
+   "tavily.search.split#42",
+   1
+  ],
+  [
+   "perplexity.search#23",
+   "perplexity.search#27",
+   0
+  ],
+  [
+   "tavily.search#1",
+   "tavily.search#8",
+   0
+  ],
+  [
+   "tavily.search#1",
+   "tavily.search#14",
+   0
+  ],
+  [
+   "tavily.search#1",
+   "tavily.search.raw#3",
+   1
+  ],
+  [
+   "tavily.search#1",
+   "tavily.search.raw#11",
+   0
+  ],
+  [
+   "tavily.search#2",
+   "tavily.search#15",
+   0
+  ],
+  [
+   "tavily.search#3",
+   "tavily.search.raw#4",
+   1
+  ],
+  [
+   "tavily.search#4",
+   "tavily.search#10",
+   0
+  ],
+  [
+   "tavily.search#4",
+   "tavily.search.raw#16",
+   1
+  ],
+  [
+   "tavily.search#4",
+   "tavily.search.raw#32",
+   0
+  ],
+  [
+   "tavily.search#5",
+   "tavily.search#7",
+   0
+  ],
+  [
+   "tavily.search#5",
+   "tavily.search#21",
+   0
+  ],
+  [
+   "tavily.search#5",
+   "tavily.search.raw#5",
+   0
+  ],
+  [
+   "tavily.search#7",
+   "tavily.search.raw#1",
+   0
+  ],
+  [
+   "tavily.search#7",
+   "tavily.search.raw#5",
+   1
+  ],
+  [
+   "tavily.search#7",
+   "tavily.search.split#59",
+   0
+  ],
+  [
+   "tavily.search#8",
+   "tavily.search#14",
+   0
+  ],
+  [
+   "tavily.search#8",
+   "tavily.search.raw#3",
+   0
+  ],
+  [
+   "tavily.search#8",
+   "tavily.search.raw#11",
+   1
+  ],
+  [
+   "tavily.search#9",
+   "tavily.search.raw#30",
+   1
+  ],
+  [
+   "tavily.search#10",
+   "tavily.search.raw#24",
+   1
+  ],
+  [
+   "tavily.search#10",
+   "tavily.search.raw#32",
+   0
+  ],
+  [
+   "tavily.search#11",
+   "tavily.search#17",
+   0
+  ],
+  [
+   "tavily.search#14",
+   "tavily.search.raw#19",
+   1
+  ],
+  [
+   "tavily.search#15",
+   "tavily.search.raw#14",
+   1
+  ],
+  [
+   "tavily.search#16",
+   "tavily.search.raw#8",
+   1
+  ],
+  [
+   "tavily.search#17",
+   "tavily.search#33",
+   0
+  ],
+  [
+   "tavily.search#22",
+   "tavily.search.raw#32",
+   1
+  ],
+  [
+   "tavily.search#27",
+   "tavily.search.raw#6",
+   1
+  ],
+  [
+   "tavily.search#28",
+   "tavily.search.raw#46",
+   1
+  ],
+  [
+   "tavily.search#32",
+   "tavily.search.split#43",
+   0
+  ],
+  [
+   "tavily.search.raw#1",
+   "tavily.search.raw#9",
+   0
+  ],
+  [
+   "tavily.search.raw#1",
+   "tavily.search.raw#25",
+   0
+  ],
+  [
+   "tavily.search.raw#3",
+   "tavily.search.raw#11",
+   0
+  ],
+  [
+   "tavily.search.raw#9",
+   "tavily.search.raw#17",
+   1
+  ],
+  [
+   "tavily.search.raw#9",
+   "tavily.search.raw#25",
+   0
+  ],
+  [
+   "tavily.search.raw#12",
+   "tavily.search.raw#43",
+   0
+  ],
+  [
+   "tavily.search.raw#23",
+   "tavily.search.split#3",
+   0
+  ],
+  [
+   "tavily.search.raw#23",
+   "tavily.search.split#29",
+   0
+  ],
+  [
+   "tavily.search.raw#24",
+   "tavily.search.raw#32",
+   0
+  ],
+  [
+   "tavily.search.raw#24",
+   "tavily.search.raw#40",
+   0
+  ],
+  [
+   "tavily.search.raw#27",
+   "tavily.search.split#54",
+   0
+  ],
+  [
+   "tavily.search.raw#32",
+   "tavily.search.raw#40",
+   1
+  ],
+  [
+   "tavily.search.split#1",
+   "tavily.search.split#21",
+   0
+  ],
+  [
+   "tavily.search.split#1",
+   "tavily.search.split#31",
+   0
+  ],
+  [
+   "tavily.search.split#3",
+   "tavily.search.split#13",
+   0
+  ],
+  [
+   "tavily.search.split#3",
+   "tavily.search.split#29",
+   0
+  ],
+  [
+   "tavily.search.split#4",
+   "tavily.search.split#7",
+   1
+  ],
+  [
+   "tavily.search.split#4",
+   "tavily.search.split#14",
+   0
+  ],
+  [
+   "tavily.search.split#4",
+   "tavily.search.split#24",
+   0
+  ],
+  [
+   "tavily.search.split#5",
+   "tavily.search.split#49",
+   1
+  ],
+  [
+   "tavily.search.split#7",
+   "tavily.search.split#14",
+   0
+  ],
+  [
+   "tavily.search.split#7",
+   "tavily.search.split#24",
+   0
+  ],
+  [
+   "tavily.search.split#14",
+   "tavily.search.split#17",
+   1
+  ],
+  [
+   "tavily.search.split#14",
+   "tavily.search.split#24",
+   0
+  ],
+  [
+   "tavily.search.split#15",
+   "tavily.search.split#39",
+   1
+  ],
+  [
+   "tavily.search.split#19",
+   "tavily.search.split#35",
+   1
+  ],
+  [
+   "tavily.search.split#20",
+   "tavily.search.split#44",
+   1
+  ],
+  [
+   "tavily.search.split#20",
+   "tavily.search.split#52",
+   1
+  ],
+  [
+   "tavily.search.split#21",
+   "tavily.search.split#31",
+   0
+  ],
+  [
+   "tavily.search.split#44",
+   "tavily.search.split#52",
+   1
+  ]
+ ],
+ "version": "insight-cluster-v6"
+}

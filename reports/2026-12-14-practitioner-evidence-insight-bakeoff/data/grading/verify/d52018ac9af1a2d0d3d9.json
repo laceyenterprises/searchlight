@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4ef22bda10bc5d64",
+ "resolved_url": "https://josephkhan.me/three-years-traffic-data-invisible-internet/",
+ "url": "https://josephkhan.me/three-years-traffic-data-invisible-internet/",
+ "verdicts": {
+  "A single post (the CORS tutorial) accounts for 44% of Khan's roughly 380,000 page views over three years, and the top ten posts account for over 80%.": 1,
+  "About 12% of Khan's traffic comes from unexplained long-tail search queries, e.g. a screenshot ranking for a German keyboard layout query.": 1,
+  "Joseph Khan's developer blog got only about 4% of its lifetime traffic from Twitter/X and LinkedIn combined, and nearly all of it vanished within 48 hours of posting.": 1,
+  "Khan characterizes referral (social) traffic as a short-lived spike and search traffic as a steady, long-lasting source of readers.": 1,
+  "Khan found no correlation between publishing cadence and traffic; his big post grew during a hiatus.": 1,
+  "Khan's most-read post, a CORS error fix tutorial for Node and React, draws its readers through search queries such as 'cors error node react fix', which he did not optimize for.": 1
+ },
+ "version": "insight-verify-v4"
+}

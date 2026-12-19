@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "af3d22a2a6b87b6a",
+ "resolved_url": "https://stackoverflow.blog/2025/01/01/developers-want-more-more-more-the-2024-results-from-stack-overflow-s-annual-developer-survey",
+ "url": "https://stackoverflow.blog/2025/01/01/developers-want-more-more-more-the-2024-results-from-stack-overflow-s-annual-developer-survey",
+ "verdicts": {
+  "Among developers using technical documentation to learn, 90% use the documentation found in API and SDK packages.": 1,
+  "In the 2024 Stack Overflow Developer Survey, 84% of developers who are not using Stack Overflow reported using technical documentation to learn.": 1,
+  "In the 2024 Stack Overflow survey, 82% of developers are learning to code using online resources, compared with 49% who are learning in school.": 1
+ },
+ "version": "insight-verify-v4"
+}

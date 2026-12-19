@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b0020cd3c7f00fc8",
+ "resolved_url": "https://journals.plos.org/plosone/article",
+ "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0342852",
+ "verdicts": {
+  "In the PLOS One study, disclosing AI use offset the negative effect on perceived quality of AI-generated blogs (reported at the p<0.1 level).": 1,
+  "In the PLOS One study, research stakeholders rated AI-generated blogs marginally lower in quality than human-written ones (reported at the p<0.1 level).": 1,
+  "Keenan et al. (2026) ran an 11-country experiment that cross-randomized a research blog's actual author and reported author as AI or human, to test how AI authorship and disclosure affect reader perceptions.": 1,
+  "The PLOS One study found no effects of AI authorship or disclosure on readers' reported likelihood of engaging with the blog, or on beliefs about others' predicted engagement.": 1,
+  "The authors hypothesize that researchers can use AI to communicate their research without a penalty from disclosing its use.": 1,
+  "The sample consisted of highly educated policy-relevant stakeholders, including thematic specialists, who preferred slightly more technical summaries; the authors suggest this may explain the findings and that prompts should be tailored to the audience.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "695d8c64fe4436d6",
+ "resolved_url": "https://academic.oup.com/pnasnexus/article/5/11/pgag353/9025436",
+ "url": "https://academic.oup.com/pnasnexus/article/5/11/pgag353/9025436",
+ "verdicts": {
+  "A controlled experiment with 285 participants writing 1,000-word stories found similar total completion times across AI collaboration designs, with time shifting from drafting to editing.": null,
+  "The design where AI led all stages and humans mainly approved/rejected produced lower quality, satisfaction, and creative diversity.": null
+ },
+ "version": "insight-verify-v4"
+}

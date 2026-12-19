@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "88a7208f61060eca",
+ "resolved_url": "https://pressgazette.co.uk/press-gazette-events/ai-in-the-newsroom/",
+ "url": "https://pressgazette.co.uk/press-gazette-events/ai-in-the-newsroom/",
+ "verdicts": {
+  "Reach's Mantis Scribe can turn a 35-page planning document into a 10-paragraph first draft and re-version one story for multiple local sites.": 1,
+  "Reuters gives no before-and-after story-volume figure for its automated translation of earnings-based stories, which publishes in multiple languages near-instantly.": 1,
+  "The Independent's CEO Christian Broughton said editors who fully use the in-house AI tools are six times more economically productive than those who don't; no method, baseline, sample or period was disclosed.": 1,
+  "The Independent's CEO said editors fully using its in-house AI newsroom tools were six times more economically productive than those who do not, with no disclosed denominator, time window, definition or audit.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3dbc4735ee5eba69",
+ "resolved_url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+ "url": "https://business.daily.dev/resources/marketing-attribution-for-developer-products-what-works/",
+ "verdicts": {
+  "\"Time to First Hello World\", how quickly a developer can execute a core action (ideally under 5 minutes), is a key metric for whether developers act on and stick with a product.": 1,
+  "Code sample execution (whether developers test the provided examples) is tracked as an evaluation-stage metric.": 1,
+  "Datadog defines Product Qualified Leads as users who send at least 100 monitoring events and stay active for 7+ days, which yields a 22% conversion rate.": 1,
+  "Documentation engagement metrics tracked include search success rate, code sample execution, and API reference visits.": 1,
+  "Stripe found that developers who viewed 5 or more unique documentation pages in their first session had a 340% higher conversion rate than those who viewed only a single page.": 1,
+  "Trial-stage metrics to track include Time to First Hello World, API calls made, integration connections, and feature usage.": 1
+ },
+ "version": "insight-verify-v4"
+}

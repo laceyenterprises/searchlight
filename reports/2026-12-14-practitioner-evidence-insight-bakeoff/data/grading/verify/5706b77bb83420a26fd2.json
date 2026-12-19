@@ -1,0 +1,30 @@
+{
+ "capture": "captured",
+ "digest": "56b84ee56c8e0f02",
+ "resolved_url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+ "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+ "verdicts": {
+  "AI hallucinations turned fact-checking at HubSpot's blog from a light final step into one of the most time-consuming parts of the process.": 1,
+  "According to a HubSpot blog manager's account of going AI-first, AI drafting sometimes took longer than manual drafting because writers had to spend time verifying and correcting the AI's errors.": 1,
+  "After HubSpot's blog team adopted AI-assisted writing, the quantity of posts stayed about the same, but posts became longer, more detailed, and more demanding to produce.": 1,
+  "After reviewing time tracking data a couple of months after adopting AI, the HubSpot blog team found the quantity of posts stayed about the same.": 1,
+  "At HubSpot's blog, AI hallucinations made fact-checking one of the most time-consuming parts of the process, and in some cases AI drafting took longer than manual drafting.": 1,
+  "At HubSpot's blog, AI hallucinations made fact-checking one of the most time-consuming parts of the process, rather than a light final step.": 1,
+  "At HubSpot's blog, time saved by AI in drafting was absorbed by other work required for a competitive post, such as testing software, sourcing expert quotes, and in-depth reviews.": 1,
+  "Before AI, a standard HubSpot blog post took a full day's work or longer, with most of the time spent in the drafting phase.": 1,
+  "Before AI, a standard HubSpot blog post took easily a full day's work or longer, with most time spent on drafting.": 1,
+  "HubSpot's blog posts became longer, more detailed, and more demanding to produce after AI adoption, rather than output volume increasing.": 1,
+  "HubSpot's blog team formally adopted an AI-first writing model in June 2025, before which a standard post took a full day's work or longer, mostly in drafting.": 1,
+  "HubSpot's blog team formally adopted an AI-first writing model in June 2025.": 1,
+  "HubSpot's blog team found QA time grew after AI adoption, beyond what fact-checking already caught, covering voice, editorial standards, and search/AI parseability.": 1,
+  "HubSpot's blog team found QA time grew beyond what fact-checking already covered, including checks on human-sounding voice, editorial standards, and structure for search engines and AI tools.": 1,
+  "HubSpot's blog team found that time AI saved in drafting was absorbed by other work required for a competitive post, such as testing software, sourcing expert quotes, in-depth tool reviews, and deeper topic coverage.": 1,
+  "HubSpot's blog team reported that QA time grew after AI adoption, beyond what fact-checking already covered.": 1,
+  "HubSpot's blog team reported that in some cases AI drafting took longer than manual drafting because writers had to verify AI errors.": 1,
+  "HubSpot's blog team switched to an AI-first writing model in June 2025.": 1,
+  "HubSpot's blog writers spent more time on testing software, sourcing expert quotes, in-depth tool reviews, and deeper topic coverage, which absorbed the drafting time AI saved.": 1,
+  "In some cases at HubSpot's blog, AI drafting took longer than manual drafting because writers had to verify what the AI got wrong.": 1,
+  "On the HubSpot blog team, the quantity of posts stayed about the same after AI adoption, while posts became longer, more detailed, and more demanding to produce.": 1
+ },
+ "version": "insight-verify-v4"
+}

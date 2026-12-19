@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "42919d4d9285dd2b",
+ "resolved_url": "https://agnost.ai/blog/ai-agent-benchmarks-vs-production-evals/",
+ "url": "https://agnost.ai/blog/ai-agent-benchmarks-vs-production-evals/",
+ "verdicts": {
+  "Agnost AI's product ingests OpenTelemetry traces, batch-judges conversations after 15 minutes idle, and turns failure patterns into eval dataset rows linked to traces, with an optional GitHub Actions pass-bar check.": 1
+ },
+ "version": "insight-verify-v4"
+}

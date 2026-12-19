@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "7d097b647fb00106",
+ "resolved_url": "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind",
+ "url": "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind",
+ "verdicts": {
+  "After automated de-identification, leaks most often remain in tool arguments, CRM/database free-text fields, attachments and pasted secrets, so the article recommends reading a random 50 traces end to end to find what the tool missed.": 1,
+  "Anomaly cases are drawn from traces with unusually many tool calls, tool errors, loops, cost outliers, or high latency.": 1,
+  "De-identification uses Presidio plus custom regexes, replacing sensitive values with consistent placeholders (e.g. Person_1) that preserve data shape, so conversations stay coherent and replays don't break.": 1,
+  "For a first pull of 300 to 400 production traces, the article suggests a starting mix of about 40% random, 40% signal-driven and 20% anomaly cases, to be shifted toward whichever bucket surfaces the most real bugs.": 1,
+  "Signal-driven cases for eval sets come from thumbs-down ratings, users rephrasing the same request twice, handoffs to a human, and abandoned sessions.": 1,
+  "When cleaning the pulled set, teams stratify by intent or segment, cap traces per user, and collapse near-duplicates so that one bug or one chatty account doesn't skew the pass rate.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,31 @@
+{
+ "capture": "captured",
+ "digest": "60ab80e1b7e1c3f1",
+ "resolved_url": "https://arxiv.org/html/2603.06976v1",
+ "url": "https://arxiv.org/html/2603.06976v1",
+ "verdicts": {
+  "A simple fixed-length character chunking baseline had mean nDCG@5 below 0.244, with only about 2-3% of queries retrieving a relevant document at rank 1.": 1,
+  "Best chunking strategy varies by domain: dynamic token sizing is strongest in biology, physics and health, while paragraph grouping is strongest in legal and maths.": 1,
+  "Dynamic Token Size Chunking achieved the best nDCG@5 in Biology (0.534), Health (0.621) and Physics (0.648), showing that the best strategy depends on domain.": 1,
+  "Dynamic Token Size Chunking outperformed other strategies in specific domains: Biology (0.534), Health (0.621) and Physics (0.648) nDCG@5, indicating optimal chunking is context-dependent.": 1,
+  "Paragraph Group Chunking achieved the highest mean nDCG@5 (about 0.459) across all evaluated domains and embedding models, ahead of Dynamic Token Size Chunking (0.441).": 1,
+  "Paragraph Group Chunking reached Precision@1 of about 24% and Hit@5 of about 59%.": 1,
+  "Paragraph Group Chunking was the best overall strategy, with mean nDCG@5 of about 0.459, about 24% Precision@1 and about 59% Hit@5.": 1,
+  "Paragraph Group Chunking was the top-performing strategy, with mean nDCG@5 of about 0.459, Precision@1 of about 24%, and Hit@5 of about 59%.": 1,
+  "Retrieval relevance was graded by an LLM judge (Mixtral-8x22B) against a golden reference answer on a three-point scale, with the query withheld from the judge.": 1,
+  "Retrieval was evaluated using nDCG@5 as the primary metric, complemented by Hit@5 and MRR, with graded relevance from an LLM judge.": 1,
+  "Simple fixed-size character chunking baselines performed poorly, with nDCG@5 below 0.244 and Precision@1 around 2-3%.": 1,
+  "Simple fixed-size character chunking baselines performed poorly, with nDCG@5 below 0.244 and Precision@1 of about 2-3%.": 1,
+  "Structure-aware chunking methods leverage layout cues such as headings, sections, and metadata to preserve logical boundaries.": 1,
+  "The benchmark evaluated 36 chunking strategies across 6 domains and 5 embedding models (1,080 configurations), with nDCG@5 as the primary metric, complemented by Hits@5 and MRR.": 1,
+  "The evaluation covered retrieval only, with no sparse retrieval, re-ranking, fusion, or generation; the provided excerpt does not report a specific result for section-heading splitting.": 0,
+  "The provided text does not report a result specifically for splitting by section heading; it only reports that structure-aware/content-aware methods generally beat fixed-size chunking.": 0,
+  "The study benchmarked 36 chunking strategies, including structure-aware methods that use headings and sections, across six domains and five embedding models (1,080 configurations).": 0,
+  "The study benchmarked 36 segmentation methods (including structure-aware ones) across six domains and five embedding models, using nDCG@5 as the primary metric.": 1,
+  "The study evaluated 36 chunking strategies (including structure-aware ones) across six domains and five embedding models, giving 1,080 configurations, using nDCG@5 as the primary metric.": 1,
+  "The study found that content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting.": 1,
+  "The study found that content-aware chunking that preserves natural semantic or structural units consistently outperforms fixed-size baselines, which can severely degrade retrieval performance.": 1,
+  "The supplied excerpt does not report a result specifically for splitting articles by section heading; it reports only general findings on structure-aware versus fixed-size chunking.": 0
+ },
+ "version": "insight-verify-v4"
+}

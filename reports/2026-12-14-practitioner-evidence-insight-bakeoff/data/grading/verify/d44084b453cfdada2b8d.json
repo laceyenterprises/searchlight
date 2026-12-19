@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "76034835f56d73a9",
+ "resolved_url": "https://arxiv.org/html/2512.04123v4",
+ "url": "https://arxiv.org/html/2512.04123v4#S6.SS2",
+ "verdicts": {
+  "Among 31 deployed-system survey respondents, 74.2% used human evaluation, 51.6% used model-based evaluation, and 39% combined the two.": 1,
+  "In MAP, every interviewed team using an LLM judge had it score confidence on each final response, routing low-confidence cases to experts and sending a random share of high-confidence outputs to humans for ongoing validation.": 1,
+  "In the Pan et al. study, all interviewed teams that used an LLM judge paired it with human review.": 0,
+  "MAP found human-in-the-loop evaluation used by 74.2% of deployed systems and LLM-as-a-judge by 51.6%, with 39% combining model-based evaluation with human verification.": 1,
+  "The study describes judges sending low-confidence cases to experts and randomly sampling some high-confidence outputs for ongoing validation.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,31 @@
+{
+ "capture": "captured",
+ "digest": "8cd883ee253064fa",
+ "resolved_url": "https://bekahhw.com/developer-content-metrics",
+ "url": "https://bekahhw.com/developer-content-metrics",
+ "verdicts": {
+  "At OpenSauced, docs effectiveness was partly measured via first-time contributor conversion, contributor retention, and contribution progression.": 1,
+  "At OpenSauced, documentation effectiveness was partly assessed through contribution ladder metrics, including the percentage of documentation readers who make a first contribution.": 1,
+  "Bekah Hunter Williams (OpenSauced) lists code example copy events as a developer content metric, indicating how often developers copy sample code as a sign of intent to implement.": 1,
+  "BekahHW describes support-deflection metrics, including reduced tickets on documented topics and self-service resolution through documentation.": 1,
+  "BekahHW lists code example copy events as a metric for developer content, indicating developers' intent to implement the sample code.": 1,
+  "BekahHW lists code example copy events as an advanced engagement metric for developer content, treating how often developers copy sample code as an indicator of intent to implement.": 1,
+  "BekahHW lists content completion rates, the percentage of developers who complete multi-step tutorials, as an advanced engagement metric.": 1,
+  "BekahHW lists documentation-to-implementation time, how quickly developers move from reading docs to successful implementation, as an engagement metric.": 1,
+  "BekahHW names content completion rates, code-example copy events, documentation-to-implementation time, and return-visit patterns as advanced article-action metrics.": 1,
+  "BekahHW names documentation-influenced conversion, comparing conversion rates of users who engage with documentation against those who don't, as a product adoption metric.": 1,
+  "BekahHW names documentation-influenced conversion, feature-adoption correlation, time-to-value, and retention differences for docs users versus non-users as product-side metrics.": 1,
+  "BekahHW names feature adoption correlation, the relationship between documentation engagement and feature usage, as a metric for whether docs lead to product use.": 1,
+  "BekahHW recommends a minimal start of helpfulness widgets, code-copy tracking, and search-query monitoring.": 1,
+  "BekahHW recommends tracking content completion rates for multi-step tutorials as an engagement metric.": 1,
+  "BekahHW suggests comparing conversion rates between users who engage with documentation and those who do not, as a product adoption metric.": 1,
+  "BekahHW suggests connecting documentation to product data, such as time spent in documentation versus successful API calls.": 1,
+  "BekahHW suggests measuring documentation-to-implementation time, i.e. how quickly developers move from reading docs to successful implementation.": 1,
+  "OpenSauced used 'contribution ladder' metrics, including the percentage of documentation readers who make a first contribution, to assess documentation effectiveness.": 1,
+  "The article lists content completion rates for multi-step tutorials as a metric of whether developers succeed with documentation.": 1,
+  "The article proposes documentation-influenced conversion, comparing conversion rates of users who engage with documentation against those who don't.": 1,
+  "The article proposes time-to-value, measuring how quickly new developers reach their first success milestone, as an adoption metric.": 1,
+  "The article suggests measuring documentation-to-implementation time, i.e. how quickly developers move from reading docs to successful implementation.": 1
+ },
+ "version": "insight-verify-v4"
+}

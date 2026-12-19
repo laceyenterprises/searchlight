@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "7894822a84effe92",
+ "resolved_url": "https://uand.ai/workflows/ai-workflow-for-content-teams/",
+ "url": "https://uand.ai/workflows/ai-workflow-for-content-teams/",
+ "verdicts": {
+  "For unclear availability claims such as another country, the uand.ai guide's ledger directs editors to ask the product owner or omit the claim.": 1,
+  "In the uand.ai guide, a two-person team has the second person run an independent check, such as following the setup path and verifying the plan restriction and call to action for product articles.": 1,
+  "The uand.ai guide assigns compatibility questions to a product owner as subject-matter reviewer.": 1,
+  "The uand.ai guide assigns voice fixes to a brand editor and gives the publishing editor ownership of the headline and final decision.": 1,
+  "The uand.ai guide recommends giving each brief a named contact for unresolved points and a source of truth for availability.": 1,
+  "The uand.ai guide says that when reviewers disagree, the disputed wording stays out of the release until someone with the right authority resolves it.": 1,
+  "The uand.ai workflow guide says an extra reviewer should be used only where their judgment changes the result.": 1
+ },
+ "version": "insight-verify-v4"
+}

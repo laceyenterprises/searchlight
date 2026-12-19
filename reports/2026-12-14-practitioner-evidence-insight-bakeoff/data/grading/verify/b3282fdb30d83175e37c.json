@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "e79b02beed022c92",
+ "resolved_url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf",
+ "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=6",
+ "verdicts": {
+  "Edelman–LinkedIn 2026 surveyed 1,135 executives on September 4–21, 2026 across seven countries.": null
+ },
+ "version": "insight-verify-v4"
+}

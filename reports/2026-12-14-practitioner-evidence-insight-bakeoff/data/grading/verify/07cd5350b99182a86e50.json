@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "065b3395b0d6d689",
+ "resolved_url": "https://arxiv.org/html/2510.12049v6",
+ "url": "https://arxiv.org/html/2510.12049v6#S3.SS4",
+ "verdicts": {
+  "The authors annualized randomized treatment-versus-control lifts across four retail workflows to $4.63–$5.18 incremental value per consumer, assuming linear additivity.": 1
+ },
+ "version": "insight-verify-v4"
+}

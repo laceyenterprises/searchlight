@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "c76780c842452ced",
+ "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+ "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+ "verdicts": {
+  "Because the evaluation tasks are frozen, Mercor can change an agent and rerun the same incidents, attributing differences to the change rather than to variation in alert volume.": 1,
+  "Mercor builds each offline evaluation task for its SRE agents from a real production incident that on-call engineers closed with a written root-cause analysis (RCA) and post-mortem.": 1,
+  "Mercor freezes the evidence at the responder's last action and excludes anything learned afterward, to prevent answer leakage and hindsight bias.": 1,
+  "Mercor grades with deterministic checks wherever possible, reserving an LLM judge for root-cause analysis, and validates the grader against known correct and incorrect answers before adding a task to the suite.": 1,
+  "Mercor's grader assigns a zero if required outputs are missing or if the agent cites numbers not found in the evidence, and the agent has no access to the answer key, grader, or live systems.": 1,
+  "Mercor's initial evaluation suite had five recent incidents, spanning a Sev 1 full outage (shared storage full) to a Sev 4 false alarm, and the team treats results from this small sample as directional.": 1
+ },
+ "version": "insight-verify-v4"
+}

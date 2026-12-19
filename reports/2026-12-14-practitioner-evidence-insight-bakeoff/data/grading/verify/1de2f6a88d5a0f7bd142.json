@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e4d0cb2b6b9b5d87",
+ "resolved_url": "https://jatinbansal.com/ai-engineering/human-feedback-loops/",
+ "url": "https://jatinbansal.com/ai-engineering/human-feedback-loops/",
+ "verdicts": {
+  "RLTHF (Wang et al., 2025) reported that LLM-based initial labelling with selective human review of uncertain rows matched full-human-annotation alignment quality using only 6–7% of the human effort on HH-RLHF and TL;DR benchmarks.": 1,
+  "Random sampling is kept as a floor of 10–30% of the annotation budget because it is the only policy that discovers unknown unknowns, even during incidents.": 1,
+  "Stratified sampling draws randomly within each error-analysis category so long-tail categories (e.g. billing dispute, refund processing), where failures concentrate, get proportional annotation time.": 1,
+  "Teams send traces with explicit thumbs-down or high-precision implicit negatives (regenerate, abandon, immediate-pivot) to the review queue with a high prior, capping the rate so a single noisy user cannot dominate.": 1,
+  "The source's author recommends a practical sampling mix of 25% random, 25% stratified by category, 30% capped negative-feedback, 10% uncertainty-based, and 10% targeted on drift alerts, re-tuned quarterly based on which slice caught the most failures.": 1,
+  "Uncertainty-based active learning routes traces where the LLM judge's score sits at a rubric boundary to humans; literature reports 50–80% annotation budget reductions versus random, but it over-indexes on edge cases.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "2a54dc10e38d997c",
+ "resolved_url": "https://arxiv.org/html/2607.23507v1",
+ "url": "https://arxiv.org/html/2607.23507v1",
+ "verdicts": {
+  "Retrieval quality collapses for every model tested below roughly 16 tokens per chunk.": 1,
+  "The study describes chunking strategy as having a direct effect on retrieval quality and as one of the most consequential design decisions in a retrieval pipeline.": 1,
+  "The study found that retrieval quality plateaus at a chunk size of 32 tokens, so gains from chunking strategy diminish sharply above that size.": 1,
+  "The study found that semantic chunking meaningfully outperforms fixed-size chunking at small chunk sizes.": 1,
+  "The study reports that all chunking strategies degrade below roughly 16 tokens, regardless of method.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "c6fe2effe5e0a6c9",
+ "resolved_url": "https://aiscope.digital/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+ "url": "https://aiscopedigital.com/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting",
+ "verdicts": {
+  "AI Scope Digital assigns the subject expert the role of validating the substance of AI-assisted drafts, including specialist claims, business information, interpretation and practical accuracy.": 1,
+  "AI Scope Digital places subject-expert review (Stage 04) before editorial review (Stage 05), factual verification (Stage 06) and final approval (Stage 07) in its seven-stage pipeline.": 1,
+  "AI Scope Digital recommends documenting who supplied source material, who reviewed the draft, which claims were verified and who approved publication, especially at scale with many experts and AI tools.": 1,
+  "AI Scope Digital says separating responsibilities, including expert review, is particularly valuable for important or high-risk content, though the AI operator may also approve content.": 1,
+  "AI Scope Digital separates the roles of AI operator, subject expert, editor and publisher, so the person who prompts the AI is not the one who validates specialist content.": 0,
+  "AI Scope Digital's final publication checklist asks whether a knowledgeable person has reviewed specialist information before publishing.": 1,
+  "AI Scope Digital's recommended workflow includes a dedicated expert review stage in which a knowledgeable reviewer verifies technical details, business facts, interpretation and claims that depend on specialist expertise.": 1
+ },
+ "version": "insight-verify-v4"
+}

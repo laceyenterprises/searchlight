@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "eafc55317ab847f4",
+ "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+ "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+ "verdicts": {
+  "Because telemetry expires, Datadog snapshots the investigation context; regenerating overly narrow labels with broader reconstruction cut the pass rate by roughly 11% and label count by 35%.": 1,
+  "Datadog assigns confidence scores to generated labels on dimensions such as thoroughness, specificity, and accuracy, and flags labels below a threshold for human review.": 1,
+  "Datadog found simulated worlds must be noisy: snapshots are expanded with related but uninvolved components (same platform, team, monitor, or similar name) to mimic red herrings.": 1,
+  "Datadog saw roughly a 30% increase in the quality of root causes in generated labels, i.e., root causes that hold up under a '5 Whys' postmortem analysis.": 1,
+  "Datadog segments labels by technology, problem type, monitor type and difficulty, and runs the full evaluation set weekly to catch regressions, which caught one missed by a small subset.": 1,
+  "Datadog used Bits itself to pre-validate labels before human review, cutting validation time per label by more than 95% in a single week; low-confidence labels are flagged for humans.": 1,
+  "Datadog used its agent to propose ground-truth root causes and signal sets, with humans shifting to validating and refining Bits' outputs, which cut validation time per label by more than 95% in a week.": 1,
+  "Datadog's Bits Investigation team turns customer feedback on Bits AI investigations, together with investigation data, into evaluation labels containing a ground truth root cause analysis and the queries forming the world snapshot.": 1,
+  "Datadog's Bits evaluation system pairs a curated label set of representative investigations with an orchestration platform that executes and scores the agent against them.": 1,
+  "Datadog's world-snapshots preserve the telemetry queries the agent needs (e.g., where to find memory metrics, container logs, deployment events) rather than raw data.": 1,
+  "Each Datadog evaluation label has a ground-truth root cause and a world snapshot of the signals available at the time of the issue, preserving telemetry queries rather than raw data.": 1,
+  "Each Datadog evaluation label represents one production investigation scenario and consists of a ground-truth root cause plus a world-snapshot of the signals available when the issue occurred.": 1,
+  "Embedding label creation in the Bits product raised Datadog's label creation rate by an order of magnitude, making label collection a pipeline that grows with product usage.": 1
+ },
+ "version": "insight-verify-v4"
+}

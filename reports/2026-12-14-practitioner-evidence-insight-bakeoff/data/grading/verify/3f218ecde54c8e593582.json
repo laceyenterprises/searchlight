@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "baa008cea24e31c9",
+ "resolved_url": "https://dev.to/israelhen153/agent-memory-v2-seven-rules-after-the-poisoning-2d9h",
+ "url": "https://dev.to/israelhen153/agent-memory-v2-seven-rules-after-the-poisoning-2d9h",
+ "verdicts": {
+  "A self-poisoning postmortem proposed requiring verified, unverified, or unavailable_at_write_time labels carried into retrieved context.": 1,
+  "Hen's memory-poisoning incident: a summarizer stored a wrong claim as category=fact, source=summary, and four days later a new session treated it as ground truth.": 1,
+  "Hen's v2 rules say confidence can rank claims but cannot promote them, and the provenance tag must survive retrieval into the prompt.": 1,
+  "Israel Hen's v2 design uses a required provenance field with three states: verified, unverified, unavailable_at_write_time.": 1
+ },
+ "version": "insight-verify-v4"
+}

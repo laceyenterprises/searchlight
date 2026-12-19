@@ -1,0 +1,268 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "dd793076f8aaf9e0",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "47.6%Long-form articles40.8%Chat (bot/AI)33.2%Coding challenges29.5%Chat (people)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the 2025 Stack Overflow Developer Survey, long-form articles were the most wanted developer content format, selected by 47.6% of respondents.",
+   "url": "https://survey.stackoverflow.co/2025/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developers learning to code in the past year are continuing to use technical documentation more than other resources (68%)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Among developers who learned to code in the past year, technical documentation was the most-used learning resource, at 68%, ahead of other resources.",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "to type `go help test` instead… go help test # oh, actually, the info I’m looking for is in `testflag` go help testflag",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The 2025 Go Developer Survey reports that developers find the help system of a core Go tool confusing, and some had to look in a different help topic (testflag) to find the information they wanted.",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "**October 6, 2026 Update**: The Developer Survey results are now live!",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The 2026 Stack Overflow Developer Survey results were published live on October 6, 2026, on a new 2026 subsite, though the source says nothing about written learning formats.",
+   "url": "https://meta.stackoverflow.com/questions/438884/help-shape-the-2026-developer-survey-update-survey-results-are-now-live",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "84% of developers are using AI tools",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Stack Overflow Developer Survey 2025 found that 84% of developers are using AI tools.",
+   "url": "https://www.reddit.com/r/programming/comments/1mdyy9x/stack_overflow_survey_2025_84_of_devs_use_ai_but/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It asks about the tools people use, how they learn, how they work, and, since 2023, whether and how they use AI tools.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Stack Overflow Developer Survey, run annually since 2011, asks developers about the tools they use and how they learn, but the source text does not break down which written formats (docs, tutorials, blogs) developers use to learn a new tool.",
+   "url": "https://ourworldindata.org/grapher/share-of-professional-software-developers-using-ai-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "What tools do you turn to when you want to learn a new programming language or technology?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Stack Overflow 2024 Developer Survey asked developers which tools they turn to when they want to learn a new programming language or technology.",
+   "url": "https://www.facebook.com/officialstackoverflow/posts/software-developers-are-constantly-learning-especially-when-the-technology-we-us/1275551811286998/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "58.9% of developers who picked up a new coding skill in the past year used docs, with AI tools close behind at 52.6% and videos at 41.1%",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In Stack Overflow's 2026 survey, 58.9% of developers who learned a new coding skill in the past year used technical documentation, making docs the top learning resource, ahead of AI tools (52.6%) and videos (41.1%).",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While all age groups want lists and articles, younger developers show a significantly higher interest in more social and interactive formats.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "All age groups in the 2025 Stack Overflow Developer Survey want lists and articles, while younger developers show significantly higher interest in social and interactive formats.",
+   "url": "https://survey.stackoverflow.co/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "44% learned with the help of AI-enabled tools, up from 37% in 2024.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "44% of developers who learned new coding techniques or a new language in the last year did so with the help of AI-enabled tools, up from 37% in 2024.",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "review documentation for core `go` subcommands, including `go build`, `go run`, and `go mod`, suggesting meaningful room for improvement with the `go`",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The 2025 Go Developer Survey asked respondents whether they frequently review documentation for Go subcommands, and found room for improvement in documentation for core go subcommands such as go build, go run, and go mod.",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "we ask about 400+ technologies and there are lots of new ways to share the data when you click into the details.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The 2026 Developer Survey asks about more than 400 technologies, but the supplied text does not report which written formats developers use to learn a new tool.",
+   "url": "https://meta.stackoverflow.com/questions/438884/help-shape-the-2026-developer-survey-update-survey-results-are-now-live",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "46% say they don't trust the accuracy of AI output",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the Stack Overflow Developer Survey 2025, 46% of developers said they don't trust the accuracy of AI output.",
+   "url": "https://www.reddit.com/r/programming/comments/1mdyy9x/stack_overflow_survey_2025_84_of_devs_use_ai_but/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They are not a random sample: people who use Stack Overflow often are more likely to see the survey, so the results may not represent all developers worldwide.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Stack Overflow survey is not a random sample, because respondents self-select and are recruited mainly via Stack Overflow's own channels, so any findings about learning formats may not represent all developers.",
+   "url": "https://ourworldindata.org/grapher/share-of-professional-software-developers-using-ai-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recommendation lists are the most wanted content format at 47.6%, followed by long-form articles at 40.8% (Stack Overflow 2025).",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In Stack Overflow's 2025 survey, recommendation lists were the most wanted content format among developers at 47.6%, followed by long-form articles at 40.8%.",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "37% of 18-24 year olds want \"Chat (people)\", compared to only 20% of 55-64 year olds.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the 2025 Stack Overflow Developer Survey, 37% of 18-24 year olds want \"Chat (people)\" compared with 20% of 55-64 year olds.",
+   "url": "https://survey.stackoverflow.co/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "69% of developers have spent time in the last year learning new coding techniques or a new programming language",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "69% of developers spent time in the last year learning new coding techniques or a new programming language.",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Do you find yourself frequently reviewing documentation for any of the following Go subcommands?",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The survey asked: \"Do you find yourself frequently reviewing documentation for any of the following Go subcommands?\"",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "We have open-sourced the survey format, question schema, and data structure.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The survey format, question schema and data structure are open-sourced, with data from all years available in a GitHub repo, so learning-format data could be checked there; the supplied source does not give it.",
+   "url": "https://meta.stackoverflow.com/questions/438884/help-shape-the-2026-developer-survey-update-survey-results-are-now-live",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recommendation lists hold steady at 46% to 49% in every age group",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Demand for recommendation lists is stable across age groups, staying between 46% and 49% in every group.",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "39% of the youngest cohort want \"Coding challenges,\" also aligning with a motivation to skill up.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the 2025 Stack Overflow Developer Survey, 39% of the youngest cohort want \"Coding challenges\", which aligns with a motivation to skill up.",
+   "url": "https://survey.stackoverflow.co/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stack Overflow (84%), GitHub (67%), and YouTube (61%) leading the pack.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Stack Overflow was the most-used community platform among developers (84%), ahead of GitHub (67%) and YouTube (61%).",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Most Go developers are now using AI-powered development tools when seeking",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Most Go developers surveyed in 2025 use AI-powered development tools to seek information, such as learning how to use a module, as well as for toilsome tasks.",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in 2025, only about a quarter of developers wanted it as a content format, yet about half used it to learn to code.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Only about a quarter of developers wanted video as a content format in 2025, yet about half used it to learn to code.",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the new top desired tool is GitHub. Markdown continues to be the most admired sync tool for the third year.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Among developers surveyed in 2025, Markdown was the most admired sync tool for the third year, and GitHub became the top desired tool for code documentation and collaboration, replacing Jira.",
+   "url": "https://survey.stackoverflow.co/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When developers visit Stack Overflow, their top-ranked activity is reading comments",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "When developers visit Stack Overflow, reading comments is their top-ranked activity.",
+   "url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Top way to learn a new skill, 59% (Stack Overflow 2026) | Most-used practice, rated below other practices on effectiveness (Instruqt)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Developers rank technical documentation as the top way to learn a new skill (59%, Stack Overflow 2026), while marketing teams rate docs below other practices on effectiveness (Instruqt), so docs are under-credited.",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Yes, I learned how to use AI-enabled tools required for my job or to benefit my career36.3%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the 2025 Stack Overflow Developer Survey, 36.3% of respondents said they learned to use AI-enabled tools required for their job or career in the past year.",
+   "url": "https://survey.stackoverflow.co/2025/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "90% of professional developers use AI coding agents at work at least weekly, and 68% use them daily.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "AI tools are the second most used learning resource in Stack Overflow's 2026 survey (52.6%), and 90% of professional developers use AI coding agents at work at least weekly per JetBrains.",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q07"
+}

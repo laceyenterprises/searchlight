@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d8ac3daacbe3621a",
+ "resolved_url": "https://www.langchain.com/resources/llm-as-a-judge",
+ "url": "https://www.langchain.com/resources/llm-as-a-judge",
+ "verdicts": {
+  "A pairwise evaluator can compare answers from two prompt versions against the same retrieved documents.": 1,
+  "An LLM judge requires the output to evaluate, evidence to evaluate against, and a rubric defining how to score.": 1,
+  "In RAG applications, teams use an LLM judge that compares the agent's answer with the retrieved documents to assess whether the sources support its claims.": 1,
+  "LLM-as-a-judge is suited to checking a response against supplied evidence such as retrieved documents or a policy, where many wordings could be correct.": 1,
+  "Reference-based evaluation, where the judge compares output against source documents or ground truth, is used for RAG evaluations and detecting hallucinations.": 1,
+  "Teams validate the judge by comparing its scores with human judgments, with reviewers correcting scores and explaining their reasoning in annotation queues.": 1
+ },
+ "version": "insight-verify-v4"
+}

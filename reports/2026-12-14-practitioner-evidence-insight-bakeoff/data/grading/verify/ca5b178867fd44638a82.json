@@ -1,0 +1,14 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "b37fe06e80622d74",
+ "resolved_url": "https://www.landbase.com/blog/why-most-founder-led-linkedin-posts-dont-convert-and-how-to-fix-it",
+ "url": "https://landbase.com/blog/why-most-founder-led-linkedin-posts-dont-convert-and-how-to-fix-it",
+ "verdicts": {
+  "Landbase says a post about cold emails produced 3 new opportunities within a week, including one Fortune 500 prospect that had been unresponsive.": null,
+  "Reported third-party stats include 47% of C-level executives sharing contact information after strong content and employee posts getting 8x the engagement of company-channel posts.": null,
+  "The Landbase page cites a 6x conversion lift from pairing content exposure with direct outreach.": null,
+  "The Landbase page says Dreamdata's organic employee LinkedIn activity drove $1M in pipeline.": null,
+  "The Landbase page, citing a Letterdrop reference, says a TACK founder's LinkedIn presence generated $2M+ in pipeline, including $1.2M in closed deals, with no period given.": null
+ },
+ "version": "insight-verify-v4"
+}

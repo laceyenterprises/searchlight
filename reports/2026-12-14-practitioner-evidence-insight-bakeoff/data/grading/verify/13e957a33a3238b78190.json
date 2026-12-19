@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "6768b0bffff8e182",
+ "resolved_url": "https://aisuperthinkers.com/measure-ai-agent-performance/",
+ "url": "https://aisuperthinkers.com/measure-ai-agent-performance/",
+ "verdicts": {
+  "For agents replacing human work, the guide suggests using the human baseline as the comparison for average handling time.": 1,
+  "The AI Super Thinkers guide recommends comparing agent performance against a documented pre-AI (\"before AI\") baseline as a comparison group for estimating improvement and business impact.": 1,
+  "The AI Super Thinkers guide recommends tracking human performance versus agent performance side-by-side, and says this comparison is the basis of an ROI figure.": 1,
+  "The guide advises documenting a \"before AI\" performance baseline as a comparison group for measuring the agent's impact.": 1,
+  "The guide advises running the agent for two weeks to record a baseline of current performance, which is needed to show any later improvement.": 1,
+  "The guide recommends comparing one's own baseline to example targets in the guide, and then setting one's own targets.": 1,
+  "The guide recommends tracking human performance versus AI agent performance side-by-side, and uses that comparison as the basis for an ROI figure.": 1,
+  "The guide says to compare your own baseline to example targets (such as DataRobot's benchmarks) and then set your own targets.": 0,
+  "The guide says to run the agent for two weeks and record current performance, creating a baseline needed to show later improvement.": 1,
+  "The guide suggests comparing agent handling time against the human baseline when the agent replaces human work.": 1,
+  "The guide's business impact metrics tie agent performance to outcomes such as revenue impact, cost savings from labor hours saved, churn reduction, and productivity gains.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,195 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "4a7f7151d0099d78",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The blog had two posts in 2023, none in 2024 and seven in 2025.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Sahan Serasinghe's personal engineering blog had two posts in 2023, none in 2024 and seven in 2025.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Lifetime pageviews were 463,362 as of 1 Aug 2026.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Sahan Serasinghe's blog reached 463,362 lifetime pageviews as of 1 Aug 2026.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "307,476 came in the first ~3.5 years (to about mid-2023) and 155,886 in the following three years.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Sahan Serasinghe's blog got 307,476 pageviews in its first ~3.5 years and 155,886 in the following three years, a period that included the publishing gap.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the blog kept growing even when publishing had to wait,",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The author of the Sahan Serasinghe blog says it kept growing even when publishing paused, suggesting existing posts kept drawing search traffic.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The most-viewed post, from January 2020, is still the largest entry point.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Sahan Serasinghe blog's most-viewed post, from January 2020, remains the largest entry point.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "During the four months with no posts, total daily visits rose about 29% from October's 92.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's average daily visits rose from 92 in October 2025 to a range of 98 to 119 over four months (Nov 2025 to Feb 2026) with no new posts, about 29% total growth.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organic visits fell from 845 to 727.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's organic visits fell from 845 to 727 during the four-month period with no posts.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "October's organic figure was 846, down 14% from September's peak of 979.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's organic visits in October 2025 were 846, down 14% from September's peak of 979.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The author calls the organic plateau and slip an early warning sign. Total traffic masked it.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's author calls the organic plateau and slip an early warning sign that total traffic masked, and says updating top posts during the gap could have kept organic traffic growing.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the 62 posts from April to October 2025 kept gaining rankings and backlinks during the gap.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's author attributes gap-period traffic to the 62 posts published April to October 2025 continuing to gain rankings and backlinks.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The March–April 2026 push had 38 posts, 29 of them programmatic SEO comparison posts. Daily visits rose 49% from February to April 2026.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog published 38 posts in March to April 2026, 29 of them programmatic SEO comparison posts, and daily visits rose 49% from February to April 2026.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| May 2025 | 16 | 93 (+33% on April) |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's average daily visits rose 33% from April 2025 (70) to May 2025 (93) when posts went from 9 to 16 per month.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "publish as much as quality allows below 50 posts, 3–8 a month once established, and at least 2–4 a month to maintain.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's author recommends at least 2-4 posts a month to maintain traffic and 3-8 a month once established.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The author says this is one blog's data, that the traffic changes are correlated with publishing, and that other factors could be involved.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "inblog's author cautions that the data comes from one blog, the traffic changes are correlated with publishing, and other factors could be involved.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Output went from 4 posts in 2024 to 177 articles and 24 \"byte-sized\" pieces in 2025.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ide Idiallo's blog went from 4 posts in 2024 to 177 articles and 24 byte-sized pieces in 2025.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2025 views were 9,158,823 from all sources, bots included.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ide Idiallo's blog received 9,158,823 views in 2025 from all sources, bots included.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They later moved to 12pm UTC because the earlier slot was when Reddit and Hacker News traffic was lowest, and posts were getting buried.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ide Idiallo moved the posting time from 7am UTC to 12pm UTC because the earlier slot had the lowest Reddit and Hacker News traffic and posts were getting buried.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google impressions grew with the publishing schedule until September, then flattened.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Google impressions for Ide Idiallo's blog grew with the publishing schedule until September 2025, then flattened, and traffic began recovering in October after a spam problem was fixed.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The blog ranked #9 among the top 10 blogs on Hacker News for 2025.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ide Idiallo's blog ranked #9 among the top 10 blogs on Hacker News for 2025.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Daily RSS pings rose from 889 (about 56 bots, 149 unique IPs) to 4,711 (about 131 bots, 563 unique IPs).",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Daily RSS pings to Ide Idiallo's blog rose from 889 to 4,711 during 2025.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q06",
+ "render": {
+  "chars_in": 3620,
+  "chars_out": 3620,
+  "citations_mapped": 6,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "319bad1f924e483d"
+}

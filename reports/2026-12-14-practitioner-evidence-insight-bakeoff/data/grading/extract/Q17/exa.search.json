@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "3556507d04b951f3",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "with confidence level and an authoritative source flag on top.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "EY's metadata schema adds a confidence level field and an authoritative source flag on top of its minimum fields (topic, business domain, content owner, SME approver, last review date, version, source system).",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a `confidence` grade in { established, emerging, contested}",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The GROOM paper's knowledge-base pages carry a `confidence` grade in YAML frontmatter, with values established, emerging, or contested, to signal confidence level to consuming agents.",
+   "url": "https://labs.beconfident.app/papers/groom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "confidence: high | medium | low",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The AI Ark LLM Wiki schema defines a `confidence` frontmatter field for wiki pages with values high, medium, or low, marked optional.",
+   "url": "https://datasys2026.github.io/aiark-llm-wiki-quartz-site/schema",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Provenance (`sources:`) - what this concept derives from, with signals (`author`, `usage_count`, `last_modified`) rather than authority scores.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "OKF (Open Knowledge Format) frontmatter uses a `sources:` provenance family that records what a concept derives from, with signals such as author, usage_count and last_modified rather than authority scores.",
+   "url": "https://lyonwj.com/blog/google-okf-neo4j-knowledge-graph",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`sources` | The materials a concept derives from, each with objective credibility signals (`author`, `usage_count`, `last_modified`)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "OKF v0.2 adds a `sources` frontmatter field listing the materials a concept derives from, each with objective credibility signals (author, usage_count, last_modified).",
+   "url": "https://www.darinor.com/blog/open-knowledge-format-okf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "OKF defines three trust tiers derived from the `verified` field:",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "OKF (Open Knowledge Format) defines three trust tiers, derived from the `verified` field, to signal the confidence level of knowledge entries supplied to LLM agents.",
+   "url": "https://www.worldprogramming.org/posts/why-your-coding-agent-keeps-hallucinating-and-how-okf-fixes-it-wi5b67",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "markdown plus a little YAML frontmatter: a `title`, a `summary`, some `tags`, an `updated` date, a `confidence` level.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "GROOM's plain knowledge-base format uses markdown with YAML frontmatter containing a title, summary, tags, an updated date, and a confidence level.",
+   "url": "https://labs.beconfident.app/papers/introducing-groom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`verified: [{by, at}]` | Who confirmed it against its sources, and when.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Open Knowledge Format (OKF) v0.2 frontmatter uses a `verified` field recording who confirmed a document against its sources and when, as a list of {by, at} entries.",
+   "url": "https://dev.to/scaccogatto/dont-store-trust-derive-it-a-trust-model-for-agent-written-docs-515e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Four tags exist: EVIDENCE-BASED (controlled research or authoritative primary data), PRACTITIONER (operationally useful applied judgment, not proven by studies), CONTESTED",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Fable Second Brain vault's Confidence Tag Policy defines four tags for domain claims: EVIDENCE-BASED, PRACTITIONER, CONTESTED, and FOLKLORE.",
+   "url": "https://agricidaniel.github.io/fablesecondbrain/decisions/Confidence-Tag-Policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tag every indexed source with a reliability tier (official/reviewed, semi-official, user-generated/unreviewed) at ingestion time",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Good Agent Lab article recommends tagging every indexed knowledge source with a reliability tier (official/reviewed, semi-official, user-generated/unreviewed) at ingestion time.",
+   "url": "https://agent-kb-autopublish.vercel.app/knowledge-source-reliability-unknown/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a five-tier authority scale running from Source of Truth down to Unverified",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Savanta's schema includes a five-tier authority scale ranging from Source of Truth down to Unverified, to signal how authoritative an entry is.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "state established plainly, hedge emerging, present contested as a disagreement.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In GROOM, the `confidence` grade tells a consuming agent how strongly to rely on a claim: established is stated plainly, emerging is hedged, and contested is presented as a disagreement.",
+   "url": "https://labs.beconfident.app/papers/groom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`reliability` — 可信度評估",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The AI Ark LLM Wiki uses a `reliability` meta tag for credibility assessment of sources.",
+   "url": "https://datasys2026.github.io/aiark-llm-wiki-quartz-site/schema",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Trust (`generated:` / `verified:`) - who wrote it is deliberately separated from who confirmed it.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "OKF frontmatter uses `generated:` and `verified:` fields to mark trust, deliberately separating who wrote an entry from who confirmed it.",
+   "url": "https://lyonwj.com/blog/google-okf-neo4j-knowledge-graph",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`generated`, `verified` | Who wrote it (which may be an agent) vs. who confirmed it (possibly a human)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "OKF v0.2 uses the `generated` and `verified` fields to show who wrote a concept (possibly an agent) versus who confirmed it (possibly a human), indicating how much to trust it.",
+   "url": "https://www.darinor.com/blog/open-knowledge-format-okf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "`unverified` — No one checked this. Consider it, but verify.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The OKF `unverified` tier marks knowledge that no one has checked; the agent should consider it but verify.",
+   "url": "https://www.worldprogramming.org/posts/why-your-coding-agent-keeps-hallucinating-and-how-okf-fixes-it-wi5b67",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "confidence: established",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A GROOM example page's frontmatter shows the confidence field set to the value \"established\".",
+   "url": "https://labs.beconfident.app/papers/introducing-groom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`generated: {by, at}` | Who produced the current content, and when it last meaningfully changed.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "OKF frontmatter uses a `generated: {by, at}` field to record who produced the current content and when it last meaningfully changed.",
+   "url": "https://dev.to/scaccogatto/dont-store-trust-derive-it-a-trust-model-for-agent-written-docs-515e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every domain claim carries exactly one tag, and a bestseller or popularity is not evidence.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Confidence Tag Policy requires every domain claim in the vault to carry exactly one confidence tag, and says popularity or bestseller status is not evidence.",
+   "url": "https://agricidaniel.github.io/fablesecondbrain/decisions/Confidence-Tag-Policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "incorporate this tier as an explicit ranking factor alongside semantic relevance rather than relying on relevance alone.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The reliability tier is meant to be used as an explicit ranking factor alongside semantic relevance, rather than relying on relevance alone.",
+   "url": "https://agent-kb-autopublish.vercel.app/knowledge-source-reliability-unknown/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a separate lifecycle status tracking whether a document is in Draft, Approved, Needs Review, Deprecated or Excluded.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Savanta also uses a separate lifecycle status field tracking whether a document is Draft, Approved, Needs Review, Deprecated or Excluded.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each page is prefixed with YAML frontmatter carrying a one-line `summary` (what a consuming agent reads to decide whether to load the page), an `updated` date",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "GROOM knowledge-base pages are Markdown files prefixed with YAML frontmatter containing a one-line `summary`, an `updated` date, and a `confidence` grade.",
+   "url": "https://labs.beconfident.app/papers/groom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "sources:\n  - resource: /raw/articles/source-name.md",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Wiki pages in the AI Ark LLM Wiki cite their sources through a `sources:` frontmatter list of raw resource paths.",
+   "url": "https://datasys2026.github.io/aiark-llm-wiki-quartz-site/schema",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verifier kinds yield a derived trust tier: `unverified` → `machine-confirmed` → `human-reviewed`.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "OKF verifier kinds yield a derived trust tier running from `unverified` to `machine-confirmed` to `human-reviewed`.",
+   "url": "https://lyonwj.com/blog/google-okf-neo4j-knowledge-graph",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`stale_after` | An absolute date — staleness becomes a plain date comparison, no TTL math",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "OKF v0.2 uses the `stale_after` field, an absolute date, to mark freshness, making staleness a plain date comparison.",
+   "url": "https://www.darinor.com/blog/open-knowledge-format-okf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "`machine-confirmed` — A tool (linter, CI, analyzer) verified it. Prefer over training data.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The OKF `machine-confirmed` tier marks knowledge verified by a tool such as a linter, CI, or analyzer, and is preferred over training data.",
+   "url": "https://www.worldprogramming.org/posts/why-your-coding-agent-keeps-hallucinating-and-how-okf-fixes-it-wi5b67",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The runtime does not read the frontmatter to do its job.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "GROOM's runtime does not read the frontmatter metadata (such as confidence) to do its job.",
+   "url": "https://labs.beconfident.app/papers/introducing-groom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`human:dana` for people, `process:finance-nightly` for automation, `doc_agent/1.0` for agents and tools.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "OKF uses a machine-parseable actor prefix convention to distinguish humans, automation processes, and agents/tools in the provenance fields.",
+   "url": "https://dev.to/scaccogatto/dont-store-trust-derive-it-a-trust-model-for-agent-written-docs-515e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CONTESTED (mixed, disputed, or failed-replication evidence, always with a caveat)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The CONTESTED tag in the Fable Second Brain policy marks mixed, disputed, or failed-replication evidence and always comes with a caveat.",
+   "url": "https://agricidaniel.github.io/fablesecondbrain/decisions/Confidence-Tag-Policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "have the response explicitly indicate the source’s tier and hedge accordingly, rather than presenting all retrieved content with uniform confidence.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "When only lower-reliability sources are available, the article recommends that agent responses state the source's tier and hedge accordingly (reliability-aware confidence framing).",
+   "url": "https://agent-kb-autopublish.vercel.app/knowledge-source-reliability-unknown/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "last review date, version and source system",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "EY's minimum field set includes a source system field, identifying where each entry originates, alongside owner, SME approver, review date and version.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a consuming agent reads the index, picks one to four pages whose summaries match its question, and loads only those.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The GROOM `summary` frontmatter field lets a consuming agent decide which pages to load, enabling progressive disclosure of one to four pages.",
+   "url": "https://labs.beconfident.app/papers/groom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tags: [raw-evidence]\nresource: https://example.com/article\nstatus: draft",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Raw source captures in the AI Ark LLM Wiki are tagged `raw-evidence` and carry provenance metadata such as source_url, sha256 and a status field.",
+   "url": "https://datasys2026.github.io/aiark-llm-wiki-quartz-site/schema",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the tier derivation checks verifier kind, not independence - a self-verification still earns `human-reviewed`",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The OKF trust-tier derivation checks verifier kind, not independence, so a self-verification still earns `human-reviewed`; the author suggests enforcing verifier ≠ generator.",
+   "url": "https://lyonwj.com/blog/google-okf-neo4j-knowledge-graph",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`status` | `draft → stable → deprecated` (absent means stable)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "OKF v0.2 uses the `status` field (draft → stable → deprecated) to show whether an entry is the current version; absence means stable.",
+   "url": "https://www.darinor.com/blog/open-knowledge-format-okf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "`human-reviewed` — A human explicitly reviewed and signed off. Override training data.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The OKF `human-reviewed` tier marks knowledge that a human explicitly reviewed and signed off, and it overrides training data.",
+   "url": "https://www.worldprogramming.org/posts/why-your-coding-agent-keeps-hallucinating-and-how-okf-fixes-it-wi5b67",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It runs on its own format or on Google’s Open Knowledge Format, so the corpus stays portable.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "GROOM can run on its own format or on Google's Open Knowledge Format, keeping the corpus portable.",
+   "url": "https://labs.beconfident.app/papers/introducing-groom",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`sources[]` | What it derives from, with per-source credibility signals (`author`, `last_modified`, `usage_count`).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "OKF records sources with per-source credibility signals such as author, last_modified, and usage_count in a `sources[]` field.",
+   "url": "https://dev.to/scaccogatto/dont-store-trust-derive-it-a-trust-model-for-agent-written-docs-515e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "FOLKLORE (popular claim without credible support, demoted and never presented as fact)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The FOLKLORE tag in the policy marks popular claims without credible support; such claims are demoted and never presented as fact.",
+   "url": "https://agricidaniel.github.io/fablesecondbrain/decisions/Confidence-Tag-Policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "default to the official source’s content and either suppress the lower-tier content or present it explicitly as a secondary, less-authoritative note.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article proposes an authoritative-source override: official/reviewed content is preferred over lower-tier content, which is suppressed or shown as a secondary, less-authoritative note.",
+   "url": "https://agent-kb-autopublish.vercel.app/knowledge-source-reliability-unknown/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Current, Deprecated or Superseded status, paired with a Supersedes/Superseded By link connecting a document to whatever replaced it.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "IBM tags entries with Current, Deprecated or Superseded status plus a Supersedes/Superseded By link to the replacing document, so agents can tell which source is current and authoritative.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an `updated` date, and a `confidence` grade in { established, emerging, contested}",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The `updated` date in GROOM frontmatter serves as a freshness marker alongside the confidence grade, as part of typing the corpus for machine consumption.",
+   "url": "https://labs.beconfident.app/papers/groom",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3+ 來源合成的頁面，在段落末尾加 `^[raw/articles/source-file.md]` 標示該段資訊的來源",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For AI Ark LLM Wiki pages synthesized from 3 or more sources, paragraph-level provenance markers pointing to the raw file are appended at paragraph ends; single-source pages rely on `sources:` frontmatter.",
+   "url": "https://datasys2026.github.io/aiark-llm-wiki-quartz-site/schema",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Credibility is inferred by the consumer, never stored.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In OKF credibility is inferred by the consumer and never stored in the file.",
+   "url": "https://lyonwj.com/blog/google-okf-neo4j-knowledge-graph",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`Attested Computation` | The computation, its executor, and a deterministic attester",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "OKF v0.2 includes an `Attested Computation` element recording the computation, its executor, and a deterministic attester, to show a number was produced the sanctioned way.",
+   "url": "https://www.darinor.com/blog/open-knowledge-format-okf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "who wrote this, who verified it, and whether you should trust it. That’s the `generated` and `verified` fields.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "OKF entries carry provenance in YAML frontmatter via `generated` and `verified` fields, recording who wrote the entry, who verified it, and whether it should be trusted.",
+   "url": "https://www.worldprogramming.org/posts/why-your-coding-agent-keeps-hallucinating-and-how-okf-fixes-it-wi5b67",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Lifecycle: `draft / stable / deprecated`, and an absolute date after which the content is stale.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "OKF uses lifecycle fields `status` (draft/stable/deprecated) and an absolute `stale_after` date to mark staleness.",
+   "url": "https://dev.to/scaccogatto/dont-store-trust-derive-it-a-trust-model-for-agent-written-docs-515e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A claim sourced only from the system prompt export is EVIDENCE-BASED with `source_type: primary` and a mandatory line reference in the L123-145 format",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Claims sourced only from the system prompt export are tagged EVIDENCE-BASED with `source_type: primary` and a mandatory line reference in the L123-145 format, and the note must name the harness (claude.ai) it describes.",
+   "url": "https://agricidaniel.github.io/fablesecondbrain/decisions/Confidence-Tag-Policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "maintain a separate, exclusively-official index that queries in those domains draw from by default, falling back to the broader mixed-reliability index",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "For high-stakes domains (compliance, safety, legal), the article recommends a separate exclusively-official index, with fallback to the mixed-reliability index only when no official source exists.",
+   "url": "https://agent-kb-autopublish.vercel.app/knowledge-source-reliability-unknown/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an owner, a review date and a current-vs.-outdated marker.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The three organizations independently converged on a common minimum: an owner, a review date and a current-vs.-outdated marker.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "本 wiki 採 OKF v0.2：保留 AI Ark 既有 domain schema，並以 progressive disclosure、provenance、trust 與 lifecycle metadata 供人與 Agent 共用。",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The AI Ark LLM Wiki adopts OKF v0.2, using provenance, trust and lifecycle metadata shared by humans and agents.",
+   "url": "https://datasys2026.github.io/aiark-llm-wiki-quartz-site/schema",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "generated: { by: reference_agent/gemini-2.5-pro, at: 2026-06-30T14:00:00Z }\nverified:\n  - { by: human:jsmith@acme, at: 2026-07-01T09:00:00Z }\nstatus: stable",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "An OKF sample concept (Gross Margin metric) shows these fields in use: `generated` with a model name, `verified` with a human reviewer, `status: stable`, `stale_after`, and `sources` entries.",
+   "url": "https://lyonwj.com/blog/google-okf-neo4j-knowledge-graph",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no verifier means unverified; machine-only confirmation means machine-confirmed; a `human: ` confirmation means human-reviewed.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "OKF records signals rather than credibility scores; consumers derive trust tiers from `verified` (unverified, machine-confirmed, human-reviewed).",
+   "url": "https://www.darinor.com/blog/open-knowledge-format-okf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "status: stable generated:  by: human:lead-engineer  at: 2025-07-15T10:00:00Z",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "OKF frontmatter also includes a `status` field (e.g., `stable`), and an entry's `generated` and `verified` fields record the author or verifier (e.g., `human:lead-engineer`) with timestamps.",
+   "url": "https://www.worldprogramming.org/posts/why-your-coding-agent-keeps-hallucinating-and-how-okf-fixes-it-wi5b67",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No `verified` key ⇒ unverified. Verified by non-`human:` actors only ⇒ machine-confirmed. Any `human:` verifier ⇒ human-reviewed.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "OKF derives trust tiers at read time from the frontmatter: unverified if no `verified` key, machine-confirmed if only non-human verifiers, human-reviewed if any human verifier, and stale once stale_after has passed.",
+   "url": "https://dev.to/scaccogatto/dont-store-trust-derive-it-a-trust-model-for-agent-written-docs-515e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A claim corroborated by a dated public Anthropic URL (docs, news, engineering) is EVIDENCE-BASED.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A claim corroborated by a dated public Anthropic URL is tagged EVIDENCE-BASED, while plausible operational advice without official confirmation is tagged PRACTITIONER.",
+   "url": "https://agricidaniel.github.io/fablesecondbrain/decisions/Confidence-Tag-Policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reliability_tier_coverage | Share of indexed content with an assigned reliability tier | Alert if < 95%",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article defines a monitoring metric, reliability_tier_coverage, measuring the share of indexed content with an assigned reliability tier, alerting below 95%.",
+   "url": "https://agent-kb-autopublish.vercel.app/knowledge-source-reliability-unknown/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`gov-owned` — 官方/政府媒體",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The AI Ark LLM Wiki taxonomy includes source-attribute tags such as `gov-owned` (official/government media) and `think-tank`, which indicate the kind of source.",
+   "url": "https://datasys2026.github.io/aiark-llm-wiki-quartz-site/schema",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "curated organizational knowledge written as plain markdown files with YAML frontmatter, designed to be consumed by AI agents.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "OKF is an open specification from Google Cloud for curated organizational knowledge as markdown files with YAML frontmatter, designed for consumption by AI agents.",
+   "url": "https://lyonwj.com/blog/google-okf-neo4j-knowledge-graph",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only surface human-reviewed metrics in the executive dashboard",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "OKF trust tiers are advisory rather than access control, but allow consumers to filter on frontmatter, e.g. surfacing only human-reviewed metrics in an executive dashboard.",
+   "url": "https://www.darinor.com/blog/open-knowledge-format-okf",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q17"
+}

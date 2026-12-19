@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d8d6cfac74bf332c",
+ "resolved_url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics/",
+ "url": "https://employabledatascientist.com/blog/how-to-measure-devrel-without-vanity-metrics",
+ "verdicts": {
+  "The article lists docs clicks, repo clones, package installs, example downloads, and tutorial completion indicators as engagement metrics showing developers interacted meaningfully with material.": 1,
+  "The article lists first API call, successful install, completed quickstart, and example app deployed as activation metrics showing developers reached a first useful outcome.": 1,
+  "The article suggests contribution can be claimed using tracked tutorial referrals and quickstart completions, e.g., 140 new activated developer accounts.": 1,
+  "The article's example of a better blog post report ties 10,000 views from the right developer audience to 600 docs visits and 90 new package installs, rather than reporting views alone.": 1,
+  "The article's example table uses 400 docs clicks and 70 repo clones as engagement evidence that readers took a technical next step after an integration guide, and 28 completed example runs as activation.": 1,
+  "The article's sample DevRel report for a tutorial and quickstart reports 3,200 tutorial visits, 780 docs clicks, 210 repo clones, and 96 completed quickstart events as developer response.": 1
+ },
+ "version": "insight-verify-v4"
+}

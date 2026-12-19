@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "dd03b614e5b3a9b2",
+ "resolved_url": "https://sderosiaux.github.io/developer-marketing-guides/guide-12-metrics-attribution.html",
+ "url": "https://sderosiaux.github.io/developer-marketing-guides/guide-12-metrics-attribution.html",
+ "verdicts": {
+  "The sderosiaux guide describes a lower-bound ROI estimate from signups, demo requests and high-intent pageviews as a floor, not full ROI.": 1,
+  "The sderosiaux guide lists journey metrics including time to first Hello World, time to first API call, quickstart completions and integrations connected.": 0,
+  "The sderosiaux guide notes software attribution misses podcasts, Slack recommendations, word of mouth and conferences.": 1,
+  "The sderosiaux guide recommends a 1–2 week lift test on one channel.": 1,
+  "The sderosiaux guide recommends search analytics including top searches, zero-result searches and search-to-bounce sequences.": 1,
+  "The sderosiaux guide says docs page satisfaction of 60% or more is considered good.": 1,
+  "The sderosiaux guide suggests adding a fake 'billboards'-type option on the signup question to measure and subtract baseline noise.": 1
+ },
+ "version": "insight-verify-v4"
+}

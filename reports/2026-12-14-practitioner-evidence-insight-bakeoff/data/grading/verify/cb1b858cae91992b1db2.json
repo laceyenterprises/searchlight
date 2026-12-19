@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8f46e34909286891",
+ "resolved_url": "https://www.digitaldividedata.com/blog/why-your-retrieval-system-is-only-as-good-as-your-knowledge-base-curation",
+ "url": "https://www.digitaldividedata.com/blog/why-your-retrieval-system-is-only-as-good-as-your-knowledge-base-curation",
+ "verdicts": {
+  "Metadata tags make retrieval constrainable and auditable, because vector search alone has no sense of source, recency, permission, or document type.": 1,
+  "Structural context tags (section heading, document type, position) preserve the hierarchy that chunking would otherwise flatten.": 1,
+  "The article recommends access and domain tags (permission level, business unit, topic) to enable filtered retrieval and keep restricted content out of unauthorized answers.": 1,
+  "The article recommends temporal metadata (creation date, last-updated date, and an explicit staleness threshold) so the retriever can prefer current content and flag aged content.": 1,
+  "The article's recommended practice is to tag metadata before chunking, use model-assisted extraction, and keep a human in the loop for fields where errors are costly.": 1,
+  "The digitaldividedata article says a RAG metadata schema should include source and provenance fields: document title, author or owner, originating system, and a stable chunk ID, so answers can cite a pointer back to the source.": 1
+ },
+ "version": "insight-verify-v4"
+}

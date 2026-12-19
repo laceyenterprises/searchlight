@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "2f45e3474f13bf94",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "teams can usually tell you what they did by using metrics like video views, blog traffic, event attendance, stars on GitHub repositories, community growth and Net Promoter Scores.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "DevRel teams commonly report tactical metrics such as video views, blog traffic, event attendance, GitHub stars, community growth and Net Promoter Scores.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Code example copy events: How often do developers copy sample code (indicates intent to implement)?",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BekahHW lists code example copy events as a metric for developer content, indicating developers' intent to implement the sample code.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Task completion was the primary metric because it most directly reflects the purpose of the page.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author of the DEV Community article used task completion rate as the primary metric, defined as the share of sessions that reach a defined success event after viewing the page.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scroll depth on technical sections",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 lists scroll depth on technical sections as an engagement signal for whether readers used a developer tool article.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We try to track conversions — how many people who read the docs have signed up to our cloud software.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "dbt Labs tracks conversions, measuring how many people who read the docs have signed up for its dbt Cloud SaaS product.",
+   "url": "https://stateofdocs.com/blog/open-source-documentation-at-scale-a-conversation-with-dbt-labs-mirna-wong-and-matt-shaver",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A tutorial might be measured by:\n- completed runs\n- repo clones\n- package installs\n- docs clicks\n- support tickets avoided\n- activation from the example path",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article lists completed runs, repo clones, package installs, docs clicks, support tickets avoided, and activation from the example path as metrics for measuring a developer tutorial.",
+   "url": "https://employabledatascientist.com/blog/developer-content-that-doesnt-feel-like-marketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: fetch_timeout",
+   "quote": "Drop-Off Rate: The ratio of developers signing up on our dashboard vs making their first working integration with us.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Web3Auth's DevRel team tracked a drop-off rate, defined as the ratio of developers signing up on the dashboard versus those making their first working integration.",
+   "url": "https://devrel.page/crafting-a-data-driven-devrel-strategy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the next one for me is content and channel metrics.\nThis could be something like documentation views, for example, the views to activation ratio, blog to sign up conversion.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Marcos Placona of DevRel Bridge describes content and channel metrics, such as documentation views, views-to-activation ratio, and blog-to-sign-up conversion, as a layer of DevRel measurement.",
+   "url": "https://www.reo.dev/devgtm-ecosystem/how-to-build-devrel-that-impacts-revenue-in-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Comments with real technical discussion",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Estefany Aguilar of NodeSource tracks comments containing real technical discussion as a signal of developer community health and content engagement.",
+   "url": "https://www.commudle.com/blogs/devrelviews-estefany-aguilar-teaching-tools-to-teaching-thinking",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Measure the median, not the average, and compare groups of users who signed up before and after a docs change.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Time to first success, the time from sign-up or first docs visit to a user's first meaningful action, is a metric for measuring whether getting-started docs work, best measured as the median.",
+   "url": "https://asklet.io/blog/how-to-measure-documentation-roi/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blog traffic, video views, community engagement rates, tutorial completion and similar. These are indicators of real things that DevRel teams are doing",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Chris Reddington lists blog traffic, video views, community engagement rates and tutorial completion as tactical indicators of what DevRel teams are doing and how they are performing.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documentation-to-implementation time: How quickly do developers move from reading docs to successful implementation?",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BekahHW suggests measuring documentation-to-implementation time, i.e. how quickly developers move from reading docs to successful implementation.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Share of sessions that reach a defined success event (for example, a 200 response from the model endpoint) after viewing the page",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Task completion rate is defined as the share of sessions reaching a defined success event, such as a 200 response from the model endpoint, after viewing the page.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Code snippet or command copy events",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 lists code snippet or command copy events as an engagement signal for developer content.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "comparing a particular feature's adoption rate, then trying to see how the docs play into that adoption.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "dbt Labs is experimenting with comparing a particular feature's adoption rate against docs views to see how the docs contribute to adoption of that feature, though it is tricky because of many variables.",
+   "url": "https://stateofdocs.com/blog/open-source-documentation-at-scale-a-conversation-with-dbt-labs-mirna-wong-and-matt-shaver",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A comparison guide might be measured by:\n- assisted pipeline\n- demo requests\n- product-qualified signups\n- follow-up questions from high-intent readers",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article suggests measuring a comparison guide by assisted pipeline, demo requests, product-qualified signups, and follow-up questions from high-intent readers.",
+   "url": "https://employabledatascientist.com/blog/developer-content-that-doesnt-feel-like-marketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: fetch_timeout",
+   "quote": "When I joined, 80-90% of developers dropped off before completing their first integration. Through iterative improvements, we reduced this to 20-30%.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "At Web3Auth, 80-90% of developers dropped off before completing their first integration when the author joined, and iterative improvements reduced this to 20-30%.",
+   "url": "https://devrel.page/crafting-a-data-driven-devrel-strategy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I'm not just focusing on views, I'm not just focusing on blogs, I'm focusing on views to activation, blog to sign up, support tickets to activation.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Placona says blog effectiveness should be measured by conversion to sign-up rather than by views alone.",
+   "url": "https://www.reo.dev/devgtm-ecosystem/how-to-build-devrel-that-impacts-revenue-in-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Content being shared internally in teams",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Estefany Aguilar treats content being shared internally within developer teams as a success signal, and reports teams sharing NodeSource posts as onboarding material.",
+   "url": "https://www.commudle.com/blogs/devrelviews-estefany-aguilar-teaching-tools-to-teaching-thinking",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the share of Yes answers per page and per section gives you a reading within weeks, while ticket numbers can take a quarter to move.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Page-level helpfulness, a one-tap question at the end of each page, is a metric showing whether each page did its job, and it moves faster than ticket numbers.",
+   "url": "https://asklet.io/blog/how-to-measure-documentation-roi/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A DevRel team that cannot identify whether their content is being consumed, or whether their community is engaged cannot even begin to understand whether their work is having an impact.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Reddington argues these tactical metrics are necessary because a team that cannot tell whether content is consumed or the community is engaged cannot begin to understand its impact.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content completion rates: What percentage of developers complete multi-step tutorials?",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BekahHW recommends tracking content completion rates for multi-step tutorials as an engagement metric.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time from first page view to first successful API call by that developer",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Time to first successful request (TTFSR) measures the time from a developer's first page view to their first successful API call, and the team wanted it to go down.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Clicks from blog → docs, GitHub, API reference, pricing, or integrations",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 lists clicks from a blog to docs, GitHub, API reference, pricing, or integrations as a signal of reader action.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we have the standard page views, engagement sessions, referrals, and search data.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "dbt Labs uses standard documentation analytics: page views, engagement sessions, referrals, and search data.",
+   "url": "https://stateofdocs.com/blog/open-source-documentation-at-scale-a-conversation-with-dbt-labs-mirna-wong-and-matt-shaver",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An explainer might be measured by:\n- qualified traffic\n- time on page\n- newsletter signups\n- sales-call mentions\n- internal reuse by sales or solutions teams",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article suggests measuring an explainer by qualified traffic, time on page, newsletter signups, sales-call mentions, and internal reuse by sales or solutions teams.",
+   "url": "https://employabledatascientist.com/blog/developer-content-that-doesnt-feel-like-marketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: fetch_timeout",
+   "quote": "We followed the journey of a developer who encountered our product and observed their progress from initial exploration to successfully integrating our SDK.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Web3Auth's DevRel team used a first-impression metric, following a developer's journey from initial exploration to successfully integrating the SDK across multiple personas to find onboarding and content gaps.",
+   "url": "https://devrel.page/crafting-a-data-driven-devrel-strategy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "my blog has a million views so if it doesn't lead to anything then it's like it's it's not the wrong metric but it's probably incomplete",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Placona considers a blog with a million views that leads to nothing an incomplete metric, not necessarily a wrong one.",
+   "url": "https://www.reo.dev/devgtm-ecosystem/how-to-build-devrel-that-impacts-revenue-in-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Repeat engagement from the same developers",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Estefany Aguilar uses repeat engagement from the same developers as a metric of community health.",
+   "url": "https://www.commudle.com/blogs/devrelviews-estefany-aguilar-teaching-tools-to-teaching-thinking",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A reader who opened a page did not necessarily avoid a ticket.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Ticket deflection is a documentation metric that finance teams understand well, but it is easy to overstate because opening a page does not mean a ticket was avoided.",
+   "url": "https://asklet.io/blog/how-to-measure-documentation-roi/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DevRel has plenty of vanity metrics: numbers that are easy to collect, easy to report, and easy to mistake for evidence that something important changed.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Reddington describes many DevRel metrics as vanity metrics that are easy to collect and report but do not show the full story on their own.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documentation-influenced conversion: Conversion rates for users who engage with documentation vs. those who don’t",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BekahHW suggests comparing conversion rates between users who engage with documentation and those who do not, as a product adoption metric.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TTFSR caught a subtler problem: docs where people eventually succeeded, but only after trial and error.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "TTFSR was used to catch docs where developers eventually succeeded only after trial and error.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Repeat visits from the same company or region",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 lists repeat visits from the same company or region as an engagement signal for developer content.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We’re also trying to see if they’re actually coming from the cloud, our actual SaaS software, to help us see their journey.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "dbt Labs tracks whether docs readers arrive from the dbt Cloud SaaS product, to understand their journey.",
+   "url": "https://stateofdocs.com/blog/open-source-documentation-at-scale-a-conversation-with-dbt-labs-mirna-wong-and-matt-shaver",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A community or DevRel strategy post might be measured by:\n- founder inquiries\n- recruiting conversations\n- saved/shared references\n- invitations to advise on program design",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article suggests measuring a community or DevRel strategy post by founder inquiries, recruiting conversations, saved/shared references, and invitations to advise on program design.",
+   "url": "https://employabledatascientist.com/blog/developer-content-that-doesnt-feel-like-marketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: fetch_timeout",
+   "quote": "we aimed to make basic working integrations possible within five minutes.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Web3Auth's DevRel team set a 5-minute rule as a target: developers should be able to achieve a basic working integration within five minutes.",
+   "url": "https://devrel.page/crafting-a-data-driven-devrel-strategy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one that I like to use is time to first API call. You can replace API with anything else",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Placona uses time to first API call (time to first product execution) as an activation metric.",
+   "url": "https://www.reo.dev/devgtm-ecosystem/how-to-build-devrel-that-impacts-revenue-in-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Questions that show deeper understanding",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Estefany Aguilar looks at whether developers ask questions that show deeper understanding as a signal that content had an effect.",
+   "url": "https://www.commudle.com/blogs/devrelviews-estefany-aguilar-teaching-tools-to-teaching-thinking",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "count how many people open a suggestion and then leave without sending the form. That is the closest thing to a direct measure.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Counting readers who open a suggested article in a contact form and leave without sending the form is described as the closest thing to a direct measure of ticket deflection.",
+   "url": "https://asklet.io/blog/how-to-measure-documentation-roi/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did any of them go on to try the product, and did any of them come back? Did the content help someone move from different stages of ... Evaluate to Learn, or from Learn to Build)?",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Better outcome-oriented questions for content include whether it reached the intended developers, led them to try the product, brought them back, or moved them between journey stages such as Evaluate to Learn or Learn to Build.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track time spent in documentation vs. successful API calls",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BekahHW suggests connecting documentation to product data, such as time spent in documentation versus successful API calls.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tickets tagged to the documented product, normalised per 1,000 active developers",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Support ticket volume, tagged to the documented product and normalised per 1,000 active developers, was used as a lagging guardrail metric to confirm that an experiment win held up in the real world.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Account creation, API keys, setup completion, first successful request",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 recommends measuring activation tutorials by account creation, API keys, setup completion, and first successful request.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if a person rage quits a page, or if they enter and exit real quickly, how far down they’re making it on the page, how long they linger in particular sections",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "dbt Labs uses on-page behavior tools that show rage quits, quick entry and exit, scroll depth, and time spent lingering in particular sections.",
+   "url": "https://stateofdocs.com/blog/open-source-documentation-at-scale-a-conversation-with-dbt-labs-mirna-wong-and-matt-shaver",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developer content should be measured, but not every piece should be judged by the same metric.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article argues that developer content should be measured, but different pieces should be judged by different metrics rather than a single one.",
+   "url": "https://employabledatascientist.com/blog/developer-content-that-doesnt-feel-like-marketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: fetch_timeout",
+   "quote": "Metrics like onboarding success rates or drop-off points provide actionable insights into where improvements are needed.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The author advises using metrics such as onboarding success rates and drop-off points to identify where improvements are needed.",
+   "url": "https://devrel.page/crafting-a-data-driven-devrel-strategy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the activation rate, which is like what percentage of sign apps actually reach a meaningful milestone within your product.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Placona uses activation rate, the percentage of sign-ups who reach a meaningful product milestone, as an activation metric.",
+   "url": "https://www.reo.dev/devgtm-ecosystem/how-to-build-devrel-that-impacts-revenue-in-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "The best signal: developers thinking with you, not just consuming.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Estefany Aguilar says the best signal from NodeSource content is developers engaging in discussion with the team rather than only consuming.",
+   "url": "https://www.commudle.com/blogs/devrelviews-estefany-aguilar-teaching-tools-to-teaching-thinking",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Searches with no results. Each one is a topic readers expect and you have not covered, or covered under a different name.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Search exits, such as searches with no results or searches followed by leaving, reveal questions the docs fail to answer.",
+   "url": "https://asklet.io/blog/how-to-measure-documentation-roi/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They could tell you how many people watched their last tutorial, but couldn’t connect that back to the product adoption targets that the company was working towards.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the 13 leader interviews, teams could report tutorial viewership but could not connect it to the company's product adoption targets.",
+   "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Self-service resolution rates: Percentage of developers who resolve issues through documentation rather than support channels",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BekahHW describes support-deflection metrics, including reduced tickets on documented topics and self-service resolution through documentation.",
+   "url": "https://bekahhw.com/developer-content-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Made an API call\" is too loose, because a failed call with a 401 error is still a call.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author argues success must be defined narrowly as the specific outcome the page promises, since a failed API call such as a 401 would otherwise still count as a call.",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Docs clicks, pricing clicks, demo clicks, trial signups, return visits",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 recommends measuring evaluation content such as comparison pages by docs clicks, pricing clicks, demo clicks, trial signups, and return visits.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "how many PRs have been opened that month, how many are new contributors, how many issues are being opened and closed",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "dbt Labs monitors GitHub repository health metrics: PRs opened per month, new contributors, and issues opened and closed.",
+   "url": "https://stateofdocs.com/blog/open-source-documentation-at-scale-a-conversation-with-dbt-labs-mirna-wong-and-matt-shaver",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The point is not to force every post into a revenue spreadsheet. The point is to decide what kind of signal the post is supposed to create before you publish it.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article says the goal is to decide in advance what signal a post should create, not to force every post into a revenue spreadsheet.",
+   "url": "https://employabledatascientist.com/blog/developer-content-that-doesnt-feel-like-marketing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: fetch_timeout",
+   "quote": "We built community programs around the 90:9:1 rule:",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Web3Auth's DevRel team segmented community engagement using the 90:9:1 rule, with 90% lurkers who consume content and 9% contributors who engage with content and programs.",
+   "url": "https://devrel.page/crafting-a-data-driven-devrel-strategy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if you have tutorials, it's gonna be something like your tutorial completion rates.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Placona uses tutorial completion rate as an activation metric when a team has tutorials.",
+   "url": "https://www.reo.dev/devgtm-ecosystem/how-to-build-devrel-that-impacts-revenue-in-90-days",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Did this content change how they build or debug?",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Estefany Aguilar says platforms mostly offer vanity metrics and cannot show whether content changed how developers build or debug, so impact on thinking is unmeasured.",
+   "url": "https://www.commudle.com/blogs/devrelviews-estefany-aguilar-teaching-tools-to-teaching-thinking",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Docs-assisted sign-ups | Docs as part of the sales path | Web analytics: docs visits before sign-up | Claiming credit for sign-ups that would happen anyway",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Docs-assisted sign-ups, measured via docs visits before sign-up in web analytics, show docs as part of the sales path, with the risk of claiming credit for sign-ups that would happen anyway.",
+   "url": "https://asklet.io/blog/how-to-measure-documentation-roi/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q10"
+}

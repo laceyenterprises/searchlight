@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "781d10071c8737b8",
+ "resolved_url": "https://www.haamu.io/insights/what-works-on-linkedin-may-2026",
+ "url": "https://www.haamu.io/insights/what-works-on-linkedin-may-2026",
+ "verdicts": {
+  "Benchmark thresholds for 1,001-5,000 followers: poor <1.5%, typical 2.0%, exceptional 3.3%+.": 1,
+  "For LinkedIn accounts with 1,000 to 5,000 followers, the median engagement rate was 1.99% (1,349 impressions, 26 reactions).": 1,
+  "For LinkedIn accounts with 10,000+ followers, the median engagement rate was 1.95% (7,002 impressions, 83 reactions).": 1,
+  "For LinkedIn accounts with 5,000 to 10,000 followers, the median engagement rate was 1.87% (2,568 impressions, 42 reactions).": 1,
+  "For LinkedIn accounts with under 1,000 followers, Haamu's May 2026 data shows a median of 486 impressions, 13 reactions, and a 2.06% engagement rate.": 1,
+  "Haamu's benchmark table gives typical, poor and exceptional rates: 0-1,000 followers: poor <1.6%, typical 2.1%, exceptional 5%+.": 1
+ },
+ "version": "insight-verify-v4"
+}

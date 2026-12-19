@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "5435758c00b3bd70",
+ "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+ "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+ "verdicts": {
+  "Datadog builds each Bits AI evaluation label from two parts: a ground-truth root cause and a world-snapshot of the signals available when the issue occurred.": 1,
+  "Datadog found that broadening early snapshots, which had made the task too easy, lowered the reported pass rate by about 11% and reduced the label count by 35%.": 1,
+  "Datadog ran alignment studies with human judges to check that agent-derived root causes were high quality and causally accurate.": 1,
+  "Datadog reports validation time per label fell by more than 95% in one week.": 1,
+  "Datadog runs tens of thousands of real-incident scenarios weekly, and the full suite caught a regression that a smaller trial had missed.": 1,
+  "Datadog turns customer feedback on Bits AI investigations into evaluation labels, so every user interaction can become a potential label.": 1,
+  "Datadog uses Bits itself to pre-validate labels before human review, resolving ambiguous feedback (e.g., 'it was slow') and building a causal chain from problem statement to root cause.": 1,
+  "Datadog uses Bits to help resolve ambiguous feedback and propose labels, with humans validating and low-confidence labels flagged; label creation rose about 10x and validation time per label fell more than 95%.": 1,
+  "Datadog uses offline replay with isolated cases that preserve distracting telemetry, because live reruns became unreproducible as telemetry expired.": 1,
+  "Datadog's Bits Investigation flagged evaluation labels with confidence below a defined threshold for human validation and refinement.": 1,
+  "Datadog's SRE team generated eval cases from customer feedback and investigation telemetry, each with a ground-truth root cause and a snapshot of the signals available at the time.": 0,
+  "Datadog's world snapshots preserve telemetry queries and structure rather than raw data, because telemetry expires after a limited TTL.": 1,
+  "Embedding label creation in the Bits product increased Datadog's label creation rate by an order of magnitude.": 1
+ },
+ "version": "insight-verify-v4"
+}

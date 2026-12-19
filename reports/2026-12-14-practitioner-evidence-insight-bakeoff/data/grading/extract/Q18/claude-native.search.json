@@ -1,0 +1,305 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "9d2e0ea745103b7e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Metadata-only updates should not trigger re-embedding.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The matheuspalma.com pipeline re-indexes a document when its content hash changes, and metadata-only updates should not trigger re-embedding.",
+   "url": "https://matheuspalma.com/blog/rag-freshness-pipelines-incremental-indexing-document-versions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Row-level database changes captured via CDC.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "dev.to describes row-level database changes captured via CDC as one source-change trigger for refreshing RAG content.",
+   "url": "https://dev.to/imversion_tech/rag-freshness-strategies-for-syncing-data-in-production-2026-2j54",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Webhooks from SaaS tools such as Confluence and Salesforce.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "dev.to lists webhooks from SaaS tools such as Confluence and Salesforce as a refresh trigger.",
+   "url": "https://dev.to/imversion_tech/rag-freshness-strategies-for-syncing-data-in-production-2026-2j54",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structural edits (headings, tables, ordering) that invalidate chunk boundaries.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "dev.to distinguishes structural edits (headings, tables, ordering) as invalidating chunk boundaries and so triggering re-chunking.",
+   "url": "https://dev.to/imversion_tech/rag-freshness-strategies-for-syncing-data-in-production-2026-2j54",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A webhook starts the update, then selective polling confirms the latest state",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "dev.to describes a hybrid trigger where a webhook starts the update and selective polling confirms the latest state.",
+   "url": "https://dev.to/imversion_tech/rag-freshness-strategies-for-syncing-data-in-production-2026-2j54",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The tombstone approach is recommended as the safer default over hard deletion",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co recommends tombstoning over hard deletion as the safer default for deleted sources.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It misses hard deletes, which leave orphaned vectors",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co says timestamp polling misses hard deletes, leaving orphaned vectors.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Debezium and Striim are named",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co names Debezium and Striim as transaction-log CDC options for detecting source changes.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The source says not to rely on HTTP `Last-Modified` headers",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co advises against relying on HTTP Last-Modified headers in scheduled re-crawls with hash comparison.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Compliance documents: zero tolerance. Policies: 24 hours. Reference material: 30 days.",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co gives example staleness thresholds: zero tolerance for compliance documents, 24 hours for policies, 30 days for reference material.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Embedding model upgrade, chunking config change, or widespread embedding drift",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co treats embedding model upgrades, chunking config changes, or widespread embedding drift as triggers for planned full re-embedding migrations.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "deleted, superseded or access-revoked sources should have their derivatives, embeddings, cached answers and search results tombstoned or removed",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "ai-businessbrain.com says deleted, superseded or access-revoked sources should have derivatives, embeddings, cached answers and search results tombstoned or removed.",
+   "url": "https://ai-businessbrain.com/insights/knowledge-base-continuous-update-trigger-mechanism-design",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For policy, compliance or ambiguous changes. It needs an owner, an effective date and decision evidence",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "ai-businessbrain.com lists a human review request, needing an owner, effective date and decision evidence, as a trigger for policy, compliance or ambiguous changes.",
+   "url": "https://ai-businessbrain.com/insights/knowledge-base-continuous-update-trigger-mechanism-design",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Treat an event as a work signal and re-fetch the current source version before publishing",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "ai-businessbrain.com recommends treating an event as a work signal and re-fetching the current source version before publishing.",
+   "url": "https://ai-businessbrain.com/insights/knowledge-base-continuous-update-trigger-mechanism-design",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Withhold consequential answers when a required source is stale",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "ai-businessbrain.com suggests publishing freshness status to the answer layer and withholding consequential answers when a required source is stale.",
+   "url": "https://ai-businessbrain.com/insights/knowledge-base-continuous-update-trigger-mechanism-design",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Zendesk tickets, Notion, GitHub issues | 5 min",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "kapa.ai gives per-source refresh intervals: 5 minutes for Zendesk tickets, Notion and GitHub issues; 10 minutes for Confluence and Google Drive.",
+   "url": "https://www.kapa.ai/library/how-to-keep-a-rag-knowledge-base-in-sync-with-changing-docs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Slack | 6 hours",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "kapa.ai lists Slack at a 6-hour refresh interval and docs-site crawls at 24 hours.",
+   "url": "https://www.kapa.ai/library/how-to-keep-a-rag-knowledge-base-in-sync-with-changing-docs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the embedding model meaningfully improves, about 10–15% of the corpus changes, or the domain shifts",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "kapa.ai lists three re-embedding triggers: a meaningfully improved embedding model, about 10–15% of the corpus changing, or a domain shift.",
+   "url": "https://www.kapa.ai/library/how-to-keep-a-rag-knowledge-base-in-sync-with-changing-docs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If more than 45% of pages change at once, the update goes to optional human review.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "kapa.ai sends an update to optional human review if more than 45% of pages change at once.",
+   "url": "https://www.kapa.ai/library/how-to-keep-a-rag-knowledge-base-in-sync-with-changing-docs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Diff `documents.id` against `rag_index_state.doc_id` and enqueue missing or outdated rows",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "matheuspalma.com runs a nightly reconciliation diffing documents.id against rag_index_state.doc_id and enqueuing missing or outdated rows.",
+   "url": "https://matheuspalma.com/blog/rag-freshness-pipelines-incremental-indexing-document-versions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bump `corpus_version` and run a throttled backfill with dual-read during cutover",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "matheuspalma.com bumps corpus_version and runs a throttled backfill with dual-read cutover on embedding model change, chunking policy change, or bulk purge.",
+   "url": "https://matheuspalma.com/blog/rag-freshness-pipelines-incremental-indexing-document-versions",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The check over-fetches `k*2` and filters against `rag_index_state`.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "matheuspalma.com drops query-time hits whose contentVersion differs from the authoritative version, over-fetching k*2 and filtering against rag_index_state.",
+   "url": "https://matheuspalma.com/blog/rag-freshness-pipelines-incremental-indexing-document-versions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Force re-retrieval when a session began under an older `corpus_version`",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "matheuspalma.com forces re-retrieval when a session began under an older corpus_version.",
+   "url": "https://matheuspalma.com/blog/rag-freshness-pipelines-incremental-indexing-document-versions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The job key is `index_job:${docId}:${contentVersion}` with `ON CONFLICT DO NOTHING`",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "matheuspalma.com keys indexing jobs as index_job:${docId}:${contentVersion} with ON CONFLICT DO NOTHING for idempotency.",
+   "url": "https://matheuspalma.com/blog/rag-freshness-pipelines-incremental-indexing-document-versions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LangChain's Record Manager and LlamaIndex's ingestion pipeline are named as using it",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co names LangChain's Record Manager and LlamaIndex's ingestion pipeline as using hash-based skipping.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stale documents still match queries semantically, so latency, context recall and faithfulness stay flat while answers are wrong",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co says stale documents still match semantically, so latency, context recall and faithfulness stay flat while answers are wrong.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run 50–100 representative queries against the live index",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co recommends running 50–100 representative benchmark queries weekly against the live index to detect staleness.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The source calls it the earliest warning signal",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co calls stale retrieval rate the earliest warning signal of staleness.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`updated_at` can be touched by unrelated joins",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "matheuspalma.com notes that updated_at can be touched by unrelated joins, making timestamps a spurious trigger.",
+   "url": "https://matheuspalma.com/blog/rag-freshness-pipelines-incremental-indexing-document-versions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "60% of enterprise RAG projects that fail after a successful proof of concept fail because they can't maintain freshness",
+   "quote_found": false,
+   "resolved_url": "https://tianpan.co/blog/2026/04/20/rag-knowledge-base-freshness-index-rot",
+   "source_index": 3,
+   "text": "tianpan.co claims 60% of enterprise RAG projects that fail after a successful proof of concept fail because they can't maintain freshness, without naming studies.",
+   "url": "https://tianpan.co/blog/2026-04-20-rag-knowledge-base-freshness-index-rot",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"They get 70% there, and then it never makes its way into production\"",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "kapa.ai quotes Dana Lawson, CTO at Netlify, on in-house pipelines stalling before production.",
+   "url": "https://www.kapa.ai/library/how-to-keep-a-rag-knowledge-base-in-sync-with-changing-docs",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q18",
+ "render": {
+  "chars_in": 8629,
+  "chars_out": 8629,
+  "citations_mapped": 10,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "152f55f31a0f70d5"
+}

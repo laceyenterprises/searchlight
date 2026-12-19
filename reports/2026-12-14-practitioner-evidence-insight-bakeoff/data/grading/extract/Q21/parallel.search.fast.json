@@ -1,0 +1,589 @@
+{
+ "arm_id": "parallel.search.fast",
+ "cell_sha": "01ec105541479f22",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "When customers provide feedback on a Bits AI investigation, we use that signal, along with the information from the investigation itself, to construct a ground truth root cause analysis",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 1,
+   "text": "Datadog's Bits Investigation team turns customer feedback on Bits AI investigations, together with investigation data, into evaluation labels containing a ground truth root cause analysis and the queries forming the world snapshot.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We constructed a small dataset of ~30 real (sanitized) resolved IT tickets, chosen from our internal IT help desk to cover common request categories",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 2,
+   "text": "monday Service built its initial offline evaluation dataset from about 30 real, sanitized, resolved tickets from its internal IT help desk, covering common request categories.",
+   "url": "https://blog.langchain.dev/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "To solve this, we built an automated process for creating offline evaluations from real incidents.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 3,
+   "text": "Mercor built an automated process for creating offline evaluations from real production incidents to compare its two SRE agents, Medic and Momo, which handled the same alerts.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Acting somewhat like a unit-testing layer, runs the agent against curated \"golden datasets”.",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 4,
+   "text": "monday Service uses offline evaluations as a 'safety net' layer that works like unit testing, running the agent against curated golden datasets.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every interaction of Open SWE is traced, so those can easily become evals to make sure the mistake doesn’t happen again.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LangChain's Open SWE background coding agent traces every interaction, so mistakes in real bug-fix work can easily become evals that prevent the mistake from recurring.",
+   "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "samples production traces from Application Insights into a versioned dataset registered in your project.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Microsoft Foundry trace dataset generation samples production traces from Application Insights into a versioned dataset registered in the project, which serves as the basis for evaluation datasets.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That feedback is connected to the span ID for the response and uploaded into Arize, allowing the team to return to the exact trace behind a user’s feedback.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring/",
+   "source_index": 7,
+   "text": "PagerDuty connects Slack thumbs up/down feedback on its Insights and Shift Agents to the span ID of the response and uploads it into Arize, so the team can return to the exact trace behind a user's feedback.",
+   "url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "turn the traces your agent already emits into a curated, versioned dataset you can evaluate against.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Microsoft Foundry's data generation feature turns traces an agent already emits into a curated, versioned dataset that can be used for evaluation.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with common production requests, high-risk edge cases, and failures collected from traces, evaluator results, or human review.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 9,
+   "text": "Arize recommends seeding an agent evaluation dataset with common production requests, high-risk edge cases, and failures collected from traces, evaluator results, or human review.",
+   "url": "https://arize.com/ai-agents/agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Study a relevant public benchmark.** Examine how it frames tasks, samples inputs, defines success, captures evidence, and grades the result.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/anthropic-tips-how-to-build-evals-you-can-trust/",
+   "source_index": 10,
+   "text": "Arize's guidance describes a five-step eval data pipeline: study a public benchmark, mine production traces, create a small expert-labeled reference set, calibrate a capable model against those labels, and repeat as the system changes.",
+   "url": "https://arize.com/blog/ai-agent-evaluation-how-to-build-evals-you-can-trust",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Embedding label creation in the product increased our label creation rate by an order of magnitude.",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 1,
+   "text": "Embedding label creation in the Bits product raised Datadog's label creation rate by an order of magnitude, making label collection a pipeline that grows with product usage.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Access & Identity (e.g. IDP, SSO, Software Access)",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 2,
+   "text": "monday Service's initial dataset covered categories such as access and identity, VPN and connectivity, and device/OS support.",
+   "url": "https://blog.langchain.dev/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each task for our offline agent starts as a real incident that on-call engineers closed with a written root-cause analysis (RCA) and post-mortem.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 3,
+   "text": "Each Mercor evaluation task starts from a real incident that on-call engineers closed with a written root-cause analysis (RCA) and post-mortem.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tests both **core logic** (e.g., groundedness, retrieval accuracy, tool-calling) and **specific edge cases** (e.g., KB article conflict or priority resolution)",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 4,
+   "text": "monday Service's offline evaluations test core logic such as groundedness, retrieval accuracy and tool-calling, as well as specific edge cases such as KB article conflict or priority resolution.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We dogfood our agents every day. Every error becomes an opportunity to write an eval and update our agent definition & context engineering practices.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LangChain dogfoods its agents daily and treats every error as an opportunity to write an eval and update the agent definition and context engineering practices.",
+   "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Microsoft Foundry uses MinHash sampling to filter out repetitive messages and select diverse conversations.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "When max_samples is set, Foundry uses MinHash sampling to filter out repetitive messages and select diverse conversations from production traces.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we’re able to use those individual human responses to identify areas where it’s performing badly or it’s performing well and build out our datasets from that.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring/",
+   "source_index": 7,
+   "text": "PagerDuty uses individual human feedback responses on production traces to identify where its agents perform badly or well and to build out its datasets from that.",
+   "url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When you set `max_samples` , the service doesn't just randomly sample from the\nselected window.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Foundry's intelligent sampling, enabled by setting max_samples, selects a representative subset of traces instead of sampling randomly from the chosen time window.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Filter traces for failed evaluations or problematic behavior.\n2. Select representative examples instead of exporting every failure.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 9,
+   "text": "Arize's AX workflow for turning production traces into a regression dataset: filter traces for failed evaluations, select representative examples, add expected outcome or human-reviewed label, save as a regression dataset, and keep adding new production failures.",
+   "url": "https://arize.com/ai-agents/agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with reported incidents, then analyze the larger archive of transcripts that no human has reviewed.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/anthropic-tips-how-to-build-evals-you-can-trust/",
+   "source_index": 10,
+   "text": "Teams are advised to start with reported incidents and then analyze the larger archive of production transcripts that no human has reviewed.",
+   "url": "https://arize.com/blog/ai-agent-evaluation-how-to-build-evals-you-can-trust",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The first is the **ground truth** , which defines the root cause of the issue. The second is the **world-snapshot**",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 1,
+   "text": "Each Datadog evaluation label has a ground-truth root cause and a world snapshot of the signals available at the time of the issue, preserving telemetry queries rather than raw data.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We started with an off-the-shelf evaluator from OpenEvals (Correctness) that compares the agent response to the reference output from the same resolved-ticket dataset.",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 2,
+   "text": "monday Service used an off-the-shelf OpenEvals Correctness evaluator to compare the agent's response against the reference output from the resolved-ticket dataset.",
+   "url": "https://blog.langchain.dev/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the on-call engineer replies to Medic’s own alert thread with a single request including the incident number, root cause, post-mortem, and mitigation strategies.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 3,
+   "text": "An on-call engineer triggers task creation by replying to Medic's alert thread with the incident number, root cause, post-mortem, and mitigation strategies, and Medic then builds the evaluation task in six steps.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This layer helps to ensure that a simple prompt tweak doesn't **inadvertently break** the agent's ability to handle **other** **tasks** .",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 4,
+   "text": "monday Service's offline evaluation layer is intended to ensure that a simple prompt tweak does not inadvertently break the agent's ability to handle other tasks.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Because traces are often large, we use a built-in agent like Polly or Insights to analyze them at scale.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LangChain uses agents such as Polly or Insights to analyze large production traces at scale, aiming to understand each failure mode, propose a fix, rerun the agent, and track progress and regressions.",
+   "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pinning `agent_version` samples behavior from one known release while redacting private content ( `redact_private_content=True` ) by default.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Foundry trace dataset generation can pin an agent_version to sample behavior from one known release and redacts private content by default.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "PagerDuty can query its own data to determine the answer and evaluate the agent against it.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring/",
+   "source_index": 7,
+   "text": "For tasks with a knowable answer, PagerDuty queries its own data to determine the correct answer and evaluates the Insights Agent against it, regenerating ground truth during each evaluation.",
+   "url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Filters out uninteresting traces** such as single-character messages and other low-intent traffic that add no evaluation signal.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Foundry's intelligent sampling filters out low-intent traces, such as single-character messages, that add no evaluation signal.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the input, relevant context, available tools, expected output or system state, and metadata such as task type or failure category.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 9,
+   "text": "Each Arize dataset row should preserve everything needed to rerun the task: input, context, available tools, expected output or system state, and metadata such as task type or failure category.",
+   "url": "https://arize.com/ai-agents/agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customer complaints offer an obvious starting point, although they often only capture the failures visible enough to provoke a report.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/anthropic-tips-how-to-build-evals-you-can-trust/",
+   "source_index": 10,
+   "text": "Customer complaints capture only failures visible enough to provoke a report, so the larger opportunity lies in the hundreds of thousands or millions of unread agent trajectories.",
+   "url": "https://arize.com/blog/ai-agent-evaluation-how-to-build-evals-you-can-trust",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Validation time per label dropped by more than 95% in a single week",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 1,
+   "text": "Datadog used Bits itself to pre-validate labels before human review, cutting validation time per label by more than 95% in a single week; low-confidence labels are flagged for humans.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we expanded with smaller, **use-case-specific** datasets to probe **specific behaviors**",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 2,
+   "text": "After the baseline existed, monday Service expanded with smaller use-case-specific datasets to probe behaviors such as session memory, KB retrieval, grounding and conflict resolution, and guardrails.",
+   "url": "https://blog.langchain.dev/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we freeze the evidence at the responder’s last action and exclude anything learned afterward.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 3,
+   "text": "Mercor freezes the evidence at the responder's last action and excludes anything learned afterward, to prevent answer leakage and hindsight bias.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we quickly realized that dual-layered approach is necessary",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 4,
+   "text": "monday Service concluded from its research into agent evaluation best practices that a dual-layered evaluation approach, with offline evaluations as one pillar, is necessary.",
+   "url": "https://blog.langchain.com/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Because we trace every eval run to a shared LangSmith project, anyone on the team can jump in to analyze issues, make fixes, and reassess the value of a given eval.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LangChain traces every eval run to a shared LangSmith project so anyone on the team can analyze issues, fix them, and reassess an eval's value.",
+   "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "flagged traces often expose three failure patterns:",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "For an order refund agent, flagged production traces exposed failure patterns including unsafe retries after a tool timeout, premature completion claims on asynchronous work, and prompt injection inside untrusted tool data.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ralph describes it as “a living set of evals,” rather than a fixed golden dataset.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring/",
+   "source_index": 7,
+   "text": "PagerDuty treats its evals as a living set rather than a fixed golden dataset, because ground truth such as 'yesterday' changes daily.",
+   "url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Selects a diverse, representative sample** by using MinHash so the result covers the range of your agent's scenarios",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Foundry's intelligent sampling uses MinHash to select a diverse sample covering the range of agent scenarios, rather than overindexing on frequent, near-identical prompts.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Confirm the failure, remove duplicates and sensitive data, then preserve the smallest amount of state required to reproduce and judge it.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 9,
+   "text": "Arize advises against copying every failed production trace into the dataset; failures should be confirmed, deduplicated, scrubbed of sensitive data, and reduced to the minimal state needed to reproduce and judge them.",
+   "url": "https://arize.com/ai-agents/agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A smaller, inexpensive model can help mine this archive by:",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/anthropic-tips-how-to-build-evals-you-can-trust/",
+   "source_index": 10,
+   "text": "A smaller, inexpensive model can mine the trace archive by clustering similar trajectories, tagging recurring failure modes, and surfacing unusual tool sequences.",
+   "url": "https://arize.com/blog/ai-agent-evaluation-how-to-build-evals-you-can-trust",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we capture more than the minimal signal needed to explain the issue. We expand the snapshot by discovering related components based on the root cause chain",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 1,
+   "text": "Datadog found simulated worlds must be noisy: snapshots are expanded with related but uninvolved components (same platform, team, monitor, or similar name) to mimic red herrings.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every CI run is **automatically** logged as a distinct experiment in the **LangSmith platform** , and each test suite functions as a **dataset**",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 2,
+   "text": "monday Service ran offline evals through the LangSmith Vitest integration, so each CI run is logged as a distinct experiment and each test suite functions as a dataset.",
+   "url": "https://blog.langchain.dev/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with an LLM judge reserved for root-cause analysis. Before adding a task to the evaluation suite, we test the grader against known correct and incorrect answers.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 3,
+   "text": "Mercor's grader favors deterministic checks, uses an LLM judge only for root-cause analysis, and is validated against known correct and incorrect answers before a task is added to the suite.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams using it touch many different codebases with different context, conventions, and goals. This naturally leads to mistakes.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Open SWE is used across many codebases with different context, conventions and goals, which naturally surfaces mistakes that feed evals.",
+   "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Inspect each sampled trace and add the reviewed business outcome ( `status` , `order_id` , `refund_id` , and `reason` ) to `ground_truth` .",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Human reviewers inspect each sampled trace and add the verified business outcome to ground_truth, while preserving the original captured response as the historical record.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "PagerDuty uses LLM-as-a-judge evaluations to examine individual parts of the agent journey.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring/",
+   "source_index": 7,
+   "text": "For tasks without a single correct answer, PagerDuty uses LLM-as-a-judge evaluations on individual parts of the agent journey: tool selection, parameters, tool performance, and response relevance.",
+   "url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set `max_samples` from 1 through 1,000 to cap the generated dataset. Omit `max_samples` to turn off sampling.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Foundry lets users cap the generated dataset with max_samples from 1 to 1,000, omit it to process matching traces without sampling, or supply specific trace IDs in trace_ids.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Production trace → confirmed failure → regression case → experiment → deployment",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 9,
+   "text": "Arize describes the pipeline from production to deployment as production trace, confirmed failure, regression case, experiment, deployment.",
+   "url": "https://arize.com/ai-agents/agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Finding cases in which the agent succeeded through a suspicious path",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/anthropic-tips-how-to-build-evals-you-can-trust/",
+   "source_index": 10,
+   "text": "The mining model can also identify examples resembling known incidents and find cases where the agent succeeded through a suspicious path.",
+   "url": "https://arize.com/blog/ai-agent-evaluation-how-to-build-evals-you-can-trust",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This reduced our pass rate by roughly 11% and decreased our label count by 35%.",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 1,
+   "text": "Because telemetry expires, Datadog snapshots the investigation context; regenerating overly narrow labels with broader reconstruction cut the pass rate by roughly 11% and label count by 35%.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Parallel + Concurrent |18\\.60s |8\\.7x faster |",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 2,
+   "text": "monday Service sped up eval runs by sharding datasets across test files run in parallel and running LLM evaluations concurrently; on 20 tickets, parallel plus concurrent took 18.60s versus 162.35s sequential (8.7x faster).",
+   "url": "https://blog.langchain.dev/customers-monday",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the grader assigns a zero if required outputs are missing or if the agent cites numbers not found in the evidence.",
+   "quote_found": true,
+   "resolved_url": "https://www.mercor.com/blog/offline-evaluations-sre-agent/",
+   "source_index": 3,
+   "text": "The agent is scored zero if required outputs are missing or if it cites numbers not found in the evidence, which discourages gaming.",
+   "url": "https://www.mercor.com/blog/offline-evaluations-sre-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pulling selected evals from external benchmarks (like Terminal Bench 2.0 or BFCL ) and often adapting them for a particular agent",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LangChain sources evals from dogfooding feedback, adapted external benchmarks (Terminal Bench 2.0, BFCL), and hand-written evals.",
+   "url": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bind each evaluation case to controlled tool doubles and a resettable test database or ledger snapshot.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Evaluation cases are bound to controlled tool doubles and a resettable test database or ledger snapshot, so runs are isolated from live payment APIs and customer databases.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Being able to break apart the full journey and provide individual assessments of bits of each of those traces allows us to gain confidence in the whole of a complex agentic system,",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring/",
+   "source_index": 7,
+   "text": "PagerDuty uses Arize AX to trace each agent step, which lets it assess parts of a trace individually to build confidence in a complex agentic system.",
+   "url": "https://arize.com/customers/pagerduty-ai-agent-quality-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By default, the service\nredacts private content from traces.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Foundry redacts private content from traces by default when generating datasets; redaction can be turned off with redact_private_content set to false only if privacy, retention and access requirements allow.",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Add the case when the expected behavior is agreed and its supporting evidence can be inspected.",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+   "source_index": 9,
+   "text": "A failure becomes a regression case in Arize's process once expected behavior is agreed and supporting evidence can be inspected; the fix is run against it before merging and it is retained for future changes.",
+   "url": "https://arize.com/ai-agents/agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This process turns observability data into evaluation data .",
+   "quote_found": true,
+   "resolved_url": "https://arize.com/blog/anthropic-tips-how-to-build-evals-you-can-trust/",
+   "source_index": 10,
+   "text": "Mining traces turns observability data into evaluation data, deciding which behaviors earn a permanent place in the test suite.",
+   "url": "https://arize.com/blog/ai-agent-evaluation-how-to-build-evals-you-can-trust",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we run the full evaluation set weekly to catch regressions that may have slipped through",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "source_index": 1,
+   "text": "Datadog segments labels by technology, problem type, monitor type and difficulty, and runs the full evaluation set weekly to catch regressions, which caught one missed by a small subset.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we could define a **custom inactivity window** to pinpoint exactly when a session should be considered \" **complete** \" and ready for evaluation, and easily apply a **sampling rate**",
+   "quote_found": true,
+   "resolved_url": "https://www.langchain.com/blog/customers-monday",
+   "source_index": 2,
+   "text": "For production traffic, monday Service uses LangSmith's Multi-Turn Evaluator, an LLM-as-judge scoring whole conversation threads on real production traces, with a custom inactivity window to mark sessions complete and a sampling rate to control LLM cost.",
+   "url": "https://blog.langchain.dev/customers-monday",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q21"
+}

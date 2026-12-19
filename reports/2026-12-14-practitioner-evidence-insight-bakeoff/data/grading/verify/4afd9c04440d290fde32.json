@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "65c2132a1b2be093",
+ "resolved_url": "https://www.growthbook.io/insights/how-track-unique-visitors-website",
+ "url": "https://www.growthbook.io/insights/how-track-unique-visitors-website",
+ "verdicts": {
+  "Adobe Analytics replaces the 'Unique visitors' metric with 'Unique devices' when Cross-Device Analytics is enabled, showing that the metric counts identifiers rather than individuals.": 1,
+  "Google Analytics 4 stores its identification cookies for two years by default, which sets how long visitor identification is intended to persist.": 1,
+  "GrowthBook's Edge App uses a cookie named gbuuid for UUID-based visitor identification.": 1,
+  "In Adobe Analytics, a visitor who comes to a site every day for a month counts as a single unique visitor for that month, while the same person yields 30 daily unique visitors.": 1,
+  "The GrowthBook guide gives an example in which one person visiting twice in a week and viewing five pages each time yields 1 unique visitor, 2 sessions, and 10 pageviews.": 1,
+  "The GrowthBook guide states that 30–40% of real human users run ad blockers or privacy tools that prevent client-side analytics scripts from working, creating an accuracy gap in unique visitor counts.": 1
+ },
+ "version": "insight-verify-v4"
+}

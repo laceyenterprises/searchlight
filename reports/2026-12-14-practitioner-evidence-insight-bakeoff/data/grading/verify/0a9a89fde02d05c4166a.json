@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "d1c8a6c45afc36fc",
+ "resolved_url": "https://www.themightyquill.com/ai-assisted-editorial-workflow-template/",
+ "url": "https://www.themightyquill.com/ai-assisted-editorial-workflow-template/",
+ "verdicts": {
+  "The Mighty Quill briefs call for 2–3 required supporting points, internal links, claims needing citations, prohibited angles, voice, and legal boundaries.": 1,
+  "The Mighty Quill human editor must add at least one specific example, analogy, or data point and rewrite at least three formulaic patterns.": 1,
+  "The Mighty Quill requires a first draft to cover all required sections, answer the search query, and be within ±20% of target length.": 1
+ },
+ "version": "insight-verify-v4"
+}

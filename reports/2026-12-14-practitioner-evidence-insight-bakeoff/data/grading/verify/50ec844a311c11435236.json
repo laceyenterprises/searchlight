@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "cd98aab2e1e79975",
+ "resolved_url": "https://support.zendesk.com/hc/en-us/articles/11498997023386-Service-Incident-November-3-2026-AI-Agents-AI-agents-are-unresponsive",
+ "url": "https://support.zendesk.com/hc/en-us/articles/11498997023386-Service-Incident-November-3-2026-AI-Agents-AI-agents-are-unresponsive",
+ "verdicts": {
+  "Zendesk's AI Agents outage on November 3, 2026 ran from 10:20 to 15:30 UTC across all pods, including failed human handoffs.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "65749a08c7b0dea1",
+ "resolved_url": "https://tvnewscheck.com/ai/article/bloomberg-has-a-rocky-start-with-ai-summaries/",
+ "url": "https://tvnewscheck.com/ai/article/bloomberg-has-a-rocky-start-with-ai-summaries/",
+ "verdicts": {
+  "Bloomberg issued dozens of corrections to AI-generated article summaries by March 2025.": 1
+ },
+ "version": "insight-verify-v4"
+}

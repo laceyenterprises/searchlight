@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "3b3a6774246563ec",
+ "resolved_url": "https://android-developers.googleblog.com/2026/05/io-2026-whats-new-in-google-play.html",
+ "url": "https://android-developers.googleblog.com/2026/05/io-2026-whats-new-in-google-play.html",
+ "verdicts": {
+  "App opens driven by Google Play's Engage SDK surfaces grew 45% year-over-year.": 1,
+  "Google Play announced a new reach metric that shows an app's total visibility on Play.": 1,
+  "Google Play introduced a new reach metric showing an app's total visibility on Play.": 1,
+  "Google Play introduced new traffic source breakdowns for analyzing downstream impact such as engagement, retention, and monetization.": 1,
+  "Google Play introduced traffic source breakdowns that let developers analyze downstream impact such as engagement, retention, and monetization.": 1,
+  "Google Play's Engage SDK surfaces deliver developers' content to over 30 million monthly active users and drive millions of app opens every month, a 45% year-over-year increase.": 1,
+  "Google Play's Engage SDK surfaces deliver developers' content to over 30 million monthly active users and drive millions of app opens every month.": 1
+ },
+ "version": "insight-verify-v4"
+}

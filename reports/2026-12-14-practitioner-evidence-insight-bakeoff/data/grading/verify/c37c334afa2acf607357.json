@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "d44260ab31456cfe",
+ "resolved_url": "https://arxiv.org/html/2501.01880",
+ "url": "https://arxiv.org/html/2501.01880",
+ "verdicts": {
+  "Across the 12 datasets evaluated in the long-context vs. RAG study, long context (LC) answered more questions correctly than RAG overall: 7,676 versus 6,683 of 13,628 questions.": 0,
+  "In the Long Context vs. RAG evaluation, long-context (LC) LLMs correctly answered 56.3% of questions overall, versus 49.0% for RAG.": 1,
+  "LC answered more than 2,000 questions that RAG missed, while RAG exclusively answered almost 1,300 questions that LC missed.": 1,
+  "LC generally outperforms RAG on question-answering benchmarks, especially for Wikipedia-based questions.": 1,
+  "On MultiDoc2Dial, RAG outperformed long context in correct answers (38 vs. 14), a reversal of the general trend.": 0,
+  "On QASPER, long context and RAG were nearly equal in correct answers (884 vs. 863).": 0,
+  "On QuALITY, long context answered 2,290 questions correctly versus 2,050 for RAG, with 402 LC-only and 162 RAG-only correct answers.": 0,
+  "On Wikipedia-based multi-hop QA, long context beat RAG, e.g., 2WikiMHQA at 594 vs. 431 correct and HotpotQA at 876 vs. 723.": 0,
+  "Overall, 2,287 questions were answered correctly only by long context, versus 1,294 answered correctly only by RAG.": 0,
+  "RAG has advantages over LC in dialogue-based and general question queries.": 1,
+  "Summarization-based retrieval performs comparably to long context, while chunk-based retrieval lags behind.": 1,
+  "Under the loose evaluation setting, LC answered 3,433 questions better than RAG, while RAG answered 1,843 questions better than LC.": 1
+ },
+ "version": "insight-verify-v4"
+}

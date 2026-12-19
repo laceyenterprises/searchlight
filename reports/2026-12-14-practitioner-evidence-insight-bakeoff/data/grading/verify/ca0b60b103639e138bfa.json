@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "6515a85692db208a",
+ "resolved_url": "https://www.aiworkforce.co.uk/blogs/best-ai-tools-for-content-creation",
+ "url": "https://www.aiworkforce.co.uk/blogs/best-ai-tools-for-content-creation",
+ "verdicts": {
+  "The AI Workforce Content Model states that only content that has passed verification and edit goes live, a publishing gate rather than a measured throughput change.": 1,
+  "The AI Workforce guide advises measuring the complete workflow, including review and correction time, rather than assuming faster generation produces a productivity gain. It reports no measured throughput figures.": 1,
+  "The AI Workforce guide advises measuring the complete workflow, including review and correction time, rather than assuming faster generation yields a productivity gain.": 1,
+  "The AI Workforce guide recommends that if output rises while the factual correction burden also rises sharply, teams should measure the net effect rather than treat higher publishing volume as a productivity gain.": 1,
+  "The AI Workforce guide says articles published per month is a poor measure of success, because a team publishing twice as much content that converts at half the rate, or that draws four times as many post-publication factual corrections, has gained nothing. This is a hypothetical illustration, not a measured result.": 1,
+  "The AI Workforce guide says articles published per month is a poor measure of success. Publishing twice as much content that converts at half the rate, or that draws four times as many post-publication factual corrections, is not a gain. This is an illustrative scenario, not a measured result.": 1,
+  "The AI Workforce guide says that as content production becomes easier to automate, review capacity becomes a more important part of the workflow.": 1,
+  "The AI Workforce guide says that as production becomes easier to automate, review capacity becomes a more important part of the workflow.": 1,
+  "The AI Workforce guide says that if output rises while the factual correction burden also rises sharply, teams should measure the net effect rather than assume higher publishing volume is a productivity gain.": 1,
+  "The AI Workforce guide says the net productivity benefit of AI-assisted drafting depends on the time needed for research, verification and editing, so faster generation does not automatically mean a productivity gain.": 1
+ },
+ "version": "insight-verify-v4"
+}

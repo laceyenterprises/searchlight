@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "378a3302ff38c378",
+ "resolved_url": "https://algeriatech.news/developer-relations-devrel-career-2026/",
+ "url": "https://algeriatech.news/developer-relations-devrel-career-2026/",
+ "verdicts": {
+  "At Stripe and Algolia, documentation is treated as a product with its own roadmap, user research, and iteration cycles.": 1,
+  "Companies that retained DevRel teams (Stripe, Vercel, Supabase, Cloudflare) tied DevRel to product and growth metrics including documentation quality scores, time-to-first-API-call, developer NPS, community-driven product feedback loops, and attribution of developer signups to DevRel-created content.": 1,
+  "Companies that retained DevRel teams, including Stripe, Vercel, Supabase and Cloudflare, tied DevRel to product and growth metrics such as documentation quality scores, time-to-first-API-call, developer NPS, community-driven product feedback loops, and attribution of developer signups to DevRel-created content.": 1,
+  "DevRel documentation work includes continuously improving the 'time to first hello world' for new developers, a measure of how quickly readers of tutorials and quickstarts act.": 0,
+  "DevRel professionals are increasingly expected to demonstrate measurable impact through documentation engagement, developer activation rates, community health scores, and content attribution.": 1,
+  "DevRel work on tutorials and quickstart guides is aimed at improving the 'time to first hello world' for new developers.": 0
+ },
+ "version": "insight-verify-v4"
+}

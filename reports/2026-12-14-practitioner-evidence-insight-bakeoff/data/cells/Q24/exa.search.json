@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:14:37.413392Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6252,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-08",
+   "sha256": null,
+   "sha256_kept": "64c6e3d1b4937c5baf0d1a505b8f92945967d02d937edacfdd5997e98d9ca68a",
+   "title": "Generative AI in Action: Field Experimental Evidence from Alibaba's Customer Service Operations",
+   "url": "https://doi.org/10.48550/arxiv.2603.29888"
+  },
+  {
+   "chars_delivered": 6609,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-18",
+   "sha256": null,
+   "sha256_kept": "ba50a6b4d1ffbaf733a6ca8740435c0432bf9c7b40512661f0fe8ddbf70e791e",
+   "title": "Selling in the Wild: Benchmark and Randomized Field Evidence for a Sales Agent Trained on Commercial Conversations",
+   "url": "https://arxiv.org/html/2610.25461v1"
+  },
+  {
+   "chars_delivered": 6251,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-04",
+   "sha256": null,
+   "sha256_kept": "14f90aa052701e4923d59ab560a381941c589579e93841b0079e6dc8e6e1b31e",
+   "title": "Measuring Agents in Production",
+   "url": "https://arxiv.org/abs/2512.04123v4"
+  },
+  {
+   "chars_delivered": 7827,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-01",
+   "sha256": null,
+   "sha256_kept": "c3bf27e4318c27e190ae620d4e9b8163d20780727299fbbce0f5e0eb4d9628af",
+   "title": "Learning Selective LLM Autonomy from Copilot Feedback in Enterprise Customer Support Workflows",
+   "url": "https://doi.org/10.18653/v1/2026.acl-industry.141"
+  },
+  {
+   "chars_delivered": 6249,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-07",
+   "sha256": null,
+   "sha256_kept": "f3a430a93d71f89db74ead19225d66d8f5d0cd2ad719fa518cc2ff2209c317da",
+   "title": "Building Customer Support AI Agents at 100M-User Scale: An Evaluation-Driven Framework",
+   "url": "https://arxiv.org/pdf/2606.08867"
+  },
+  {
+   "chars_delivered": 3162,
+   "chars_kept": 3160,
+   "clip": true,
+   "published": "2026-03-31",
+   "sha256": null,
+   "sha256_kept": "5518798a7de27a1b02f46773fb7a6f3cb9530399d765491b6e2dfe0c404a25c8",
+   "title": "Agentic Agent, Better Agent: Evidence from Agentic AI in Telemarketing by Mingrui  Zhang, Yu (Rain) Kan, Wenkang Qiu, Fengwen Chen, Yong Tan :: SSRN",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6502379"
+  },
+  {
+   "chars_delivered": 6250,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-18",
+   "sha256": null,
+   "sha256_kept": "80bc2b3cb6951fbc6f1b018c0ec5947ae4c30174296cd7d306ce9a6e52dae17c",
+   "title": "EnterpriseVal: Quantifying the Efficacy, Reliability and Value of Generative AI in the Enterprise",
+   "url": "https://doi.org/10.48550/arxiv.2609.21841"
+  },
+  {
+   "chars_delivered": 10933,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-24",
+   "sha256": null,
+   "sha256_kept": "8bff4f19713aa2ca94d39fae39a918c3be4ca25220e1b2325e9c888fc3c9b267",
+   "title": "Attribution Methods for AI Benefits | Terence Kok",
+   "url": "https://terencekok.com/blog/attribution-methods-for-ai-benefits/"
+  },
+  {
+   "chars_delivered": 6251,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-17",
+   "sha256": null,
+   "sha256_kept": "68323b9e865a19e3bde4691dc5e925d61a2c7628b8090286a2bf28df620d62ff",
+   "title": "Setting the Baseline Before an AI Pilot Starts",
+   "url": "https://doi.org/10.5281/zenodo.23803940"
+  },
+  {
+   "chars_delivered": 9124,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-06",
+   "sha256": null,
+   "sha256_kept": "c035504670208290762d86722c17d3d9344bb44a3c76e249185ba40d0e55082f",
+   "title": "How IBM measured the ROI of AI-assisted development",
+   "url": "https://www.ibm.com/think/insights/measuring-roi-ai-assisted-development-how-ibm-did-it"
+  }
+ ],
+ "latency_ms": 2071.2,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q24",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What comparison groups have teams used to estimate the business impact of AI agents deployed in production?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "6a8bd0523a2848f4b6e65739d4d264ae",
+ "response": {
+  "chars": 87591,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:14:35.342168Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

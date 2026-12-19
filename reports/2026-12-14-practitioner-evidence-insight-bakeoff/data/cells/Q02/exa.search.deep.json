@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search.deep",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "total": 0.012
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.012
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:20:42.778578Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6252,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-17",
+   "sha256": null,
+   "sha256_kept": "79fa70cbbbcdb883eea843cf1118ef4f5434631fbda6eec722c05e34c8cd25fd",
+   "title": "AI Content Strategy | Videntic",
+   "url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content"
+  },
+  {
+   "chars_delivered": 6254,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-04-12",
+   "sha256": null,
+   "sha256_kept": "cff39e024a7848c74ecab992f0ce54e652ed8a8347c2868d7ac4c8e547e92f77",
+   "title": "Prompt Governance for Editorial Teams",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-"
+  },
+  {
+   "chars_delivered": 7116,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-02",
+   "sha256": null,
+   "sha256_kept": "b1035f25e4d1d970eac2fc536e6bebc33d3e3476b6ba5b4e3c42b4953999c6b6",
+   "title": "AI Content Brief Template: 14 Fields | OpenMax",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template"
+  },
+  {
+   "chars_delivered": 6248,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-24",
+   "sha256": null,
+   "sha256_kept": "e2c7029198d2675de960e4a5fa0b73b169d80d9b6fa1fe6c820b38aa91cd38ad",
+   "title": "AI for Content Generation: Briefs, Evidence and Editorial Review | Open for AI",
+   "url": "https://openforai.com/insights/ai-for-content-generation"
+  },
+  {
+   "chars_delivered": 6249,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-26",
+   "sha256": null,
+   "sha256_kept": "71086ebc21f6619c9a880d7eab6954ee5f606b0b44a5ceeacf30186134a0af04",
+   "title": "Journalistic or Web Article Process | Digital Sanctum",
+   "url": "https://digitalsanctum.com.au/standards/journalistic-web-articles/"
+  },
+  {
+   "chars_delivered": 11627,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-29",
+   "sha256": null,
+   "sha256_kept": "813fc2dcba2afb8cee83bfb034ddf9673cea5c2de1551a1b81dad3cf6e8ae66e",
+   "title": "AI Usage Policy | 3News",
+   "url": "https://3news.com/ai-usage-policy"
+  },
+  {
+   "chars_delivered": 14604,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-03",
+   "sha256": null,
+   "sha256_kept": "4ed1c3a53ab47c63bbb877839cba3f42d219afaa3b1cb99f079d886c902945d6",
+   "title": "Política de Uso de Inteligencia Artificial - La Campesina Radio  | La Campesina",
+   "url": "https://campesina.com/politica-de-uso-de-inteligencia-artificial-la-campesina-radio/"
+  },
+  {
+   "chars_delivered": 6664,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-12",
+   "sha256": null,
+   "sha256_kept": "ae5cb5ed25cb5fc8ee52497f5c5a39fd954918ac24d325a07044887fb976bc8c",
+   "title": "Free AI Use Policy and Editorial Review Standard | Proofmap",
+   "url": "https://proofmap.com/insights/toolkit/ai-use-policy-editorial-review-standard"
+  },
+  {
+   "chars_delivered": 11574,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-18",
+   "sha256": null,
+   "sha256_kept": "c40324650ba28b2e0b79e5152552c4503ce3225d362594f0fd65801e44814c5d",
+   "title": "AI Use Policy | The Biotech Times",
+   "url": "https://thebiotechtimes.com/editorial/ai-policy"
+  },
+  {
+   "chars_delivered": 8459,
+   "chars_kept": 5024,
+   "clip": true,
+   "published": "2026-06-22",
+   "sha256": null,
+   "sha256_kept": "2a994a9fca99b4040d3695d709dfa707f099dbf597f9693dd3b12c294cfa5b5e",
+   "title": "dpa German Press Agency",
+   "url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team"
+  }
+ ],
+ "latency_ms": 9798.0,
+ "notices": null,
+ "profile_sha256": "18b3a08c0d3ea8b8458af3dfaf52d4ddf05df3830027d11280525958d79f414d",
+ "question_id": "Q02",
+ "request": {
+  "body": {
+   "additionalQueries": [
+    "editorial brief AI-assisted articles acceptance criteria",
+    "newsroom AI-assisted content brief checklist requirements",
+    "AI-assisted article editorial guidelines human review sign-off"
+   ],
+   "contents": {
+    "highlights": true,
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "objective": "Identify what acceptance criteria editorial teams have documented in content briefs, guidelines, or policies for AI-assisted articles. Prioritize primary sources such as newsroom AI policies, published editorial standards, style guides, and content brief templates from news organizations, publishers, and content agencies, plus credible reporting or analysis of them. Pages should contain verifiable details such as required human review and editor sign-off, fact-checking and source verification rules, disclosure or labeling requirements, plagiarism and originality checks, bias and tone checks, prohibited uses, and accountability or approval steps.",
+   "query": "What acceptance criteria have editorial teams documented in briefs for AI-assisted articles?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "deep"
+  },
+  "headers": {
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "be92c6295721476a9a7f5b6fef427968",
+ "response": {
+  "chars": 91749,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:20:32.980484Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

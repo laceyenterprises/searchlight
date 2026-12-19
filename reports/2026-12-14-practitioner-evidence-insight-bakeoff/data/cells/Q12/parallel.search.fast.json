@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:23:56.121372Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5871,
+   "chars_kept": 5215,
+   "clip": true,
+   "page_chars_delivered": 16254,
+   "page_chars_kept": 10188,
+   "page_clip": true,
+   "page_sha256_kept": "0a0693632160e6572a086f099d8069bfb8a964a9b485bfd1e0be920a0b0ae4c0",
+   "post_step": "fetched",
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "2a16beff181fa59027685f60f549f3959559471b67c9e2a00ee4e3c6ba35e447",
+   "title": "LinkedIn Post Formats Compared: Carousel vs Video vs Text",
+   "url": "https://ligosocial.com/research/linkedin-post-formats"
+  },
+  {
+   "chars_delivered": 6721,
+   "chars_kept": 6000,
+   "clip": true,
+   "page_chars_delivered": 67987,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "bc3226819a9d7769565ee79a9f43b310f6f9a0523cd68eedae46d9c068570e5e",
+   "post_step": "fetched",
+   "published": "2026-10-09",
+   "sha256": null,
+   "sha256_kept": "d242b6d28157b326808d5173c0a4025af63795e27de9807e997ea94e5495b317",
+   "title": "What Works on LinkedIn: 74,119 posts measured | NBK Social Research",
+   "url": "https://www.nbksocial.com/research/what-works-on-linkedin"
+  },
+  {
+   "chars_delivered": 6658,
+   "chars_kept": 6000,
+   "clip": true,
+   "page_chars_delivered": 57178,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "77c0c1665693ebe913fd2767a5905f03b360e426c583b70835471541193d7a1b",
+   "post_step": "fetched",
+   "published": "2026-03-16",
+   "sha256": null,
+   "sha256_kept": "9fa3951e45d99eb7dc49db4bc15a303f1ae7fcdffbb95ae68c9a426aadbd47a6",
+   "title": "LinkedIn Organic Benchmarks 2026",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin?Y3RN1QQnTvHP=SwKFPFn&uqENd=R8gSl&utm=listinai"
+  },
+  {
+   "chars_delivered": 3078,
+   "chars_kept": 3073,
+   "clip": true,
+   "published": "2026-10-15",
+   "sha256": null,
+   "sha256_kept": "eb106d43b7207a7a5b977e623fbbda62ef6607e5018d87a82352acc46c365e57",
+   "title": "What to Post on Social Media in 2026 Based On Data",
+   "url": "https://www.socialinsider.io/blog/what-to-post-on-social-media"
+  },
+  {
+   "chars_delivered": 3723,
+   "chars_kept": 3485,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1a7550e4f0a4fb662ea5f0c7cc58a710ae3d3586d4d98d757b232c22bc90329d",
+   "title": "LinkedIn Organic Benchmarks 2026",
+   "url": "https://www.socialinsider.io/blog/linkedin-engagement-benchmarks"
+  },
+  {
+   "chars_delivered": 6810,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-22",
+   "sha256": null,
+   "sha256_kept": "86eef05daf8c5ed1b1e70ea3c89daee2ad3dac6729c2238f4d0b7c8c15e15f62",
+   "title": "LinkedIn Engagement Statistics 2026: 62,820 Posts Analyzed | Postiv AI Blog",
+   "url": "https://postiv.ai/blog/linkedin-post-study-2026"
+  },
+  {
+   "chars_delivered": 4335,
+   "chars_kept": 4227,
+   "clip": true,
+   "published": "2026-04-14",
+   "sha256": null,
+   "sha256_kept": "a1c6b2ae579085404d5e69f1ac0a25b534fc72ae0efe71594608993d41d147f4",
+   "title": "Metricool’s 2026 LinkedIn Study Reveals the Rise of Invisible Interactions as Video Performance Slips | Metricool",
+   "url": "https://metricool.com/press-release-linkedin-study-2026"
+  },
+  {
+   "chars_delivered": 4999,
+   "chars_kept": 4835,
+   "clip": true,
+   "published": "2026-03-05",
+   "sha256": null,
+   "sha256_kept": "aab8c4f200319c766600b8aca915c6d1b609029e6f45a725c1f70153e5f237b5",
+   "title": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  },
+  {
+   "chars_delivered": 4190,
+   "chars_kept": 4177,
+   "clip": true,
+   "published": "2025-12-09",
+   "sha256": null,
+   "sha256_kept": "8dfa31cd1ce25f84193ebc73dd3a9ced217365d7e41a58c6f3192ba00a68790c",
+   "title": "LinkedIn Engagement Benchmarks 2026: Median Data From 100,000 Posts",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/"
+  },
+  {
+   "chars_delivered": 2983,
+   "chars_kept": 2874,
+   "clip": true,
+   "published": "2026-03-19",
+   "sha256": null,
+   "sha256_kept": "1c333204e5d4266fe3215705129572bb63a352054fe4151b96891124119d0995",
+   "title": "Best Content Format on Social Platforms in 2026: 45M+ Posts Analyzed",
+   "url": "https://buffer.com/resources/data-best-content-format-social-media"
+  }
+ ],
+ "latency_ms": 1657.2,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q12",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2024-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Find what large datasets of organic (non-paid) posts on professional social networks, chiefly LinkedIn, show about engagement by post format, such as text-only, image, native video, document/carousel, polls, and link posts. Prioritize primary sources like published studies from analytics vendors (Socialinsider, Buffer, Hootsuite, Sprout Social, Shield, Richard van der Blom's Algorithm Insights) and academic papers, plus credible reporting on them. Pages should state dataset size, time period, metrics used (engagement rate, impressions, reach, reactions, comments), account or follower-size segmentation, and quantified differences between formats.",
+   "search_queries": [
+    "LinkedIn organic post engagement by format study",
+    "LinkedIn carousel document video text engagement rate data",
+    "LinkedIn post format benchmarks organic reach analysis"
+   ],
+   "session_id": "sl-parallel.search.fast-Q12-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "be9ae0118b7348498645fced053ec434",
+ "response": {
+  "chars": 53129,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:23:54.464169Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

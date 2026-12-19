@@ -1,0 +1,508 @@
+{
+ "arm_id": "tavily.search.raw",
+ "cell_sha": "998f7e6f5afc2fc9",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "After adopting AI, their weekly output rose to five articles.",
+   "quote_found": true,
+   "resolved_url": "https://draftandedit.com/blog/publishing-velocity-with-ai/",
+   "source_index": 1,
+   "text": "After adopting AI drafting, a team's weekly output rose to five articles, up from two articles per week before adoption.",
+   "url": "https://draftandedit.com/blog/publishing-velocity-with-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| **Editing efficiency** | 15% | Time required to reach an approved output |",
+   "quote_found": true,
+   "resolved_url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow/",
+   "source_index": 2,
+   "text": "The digimetrics.ai article proposes weighting 'Editing efficiency' (time required to reach an approved output) at 15% in a framework for evaluating AI writing tools, which is a suggested evaluation criterion rather than a measured throughput result.",
+   "url": "https://digimetrics.ai/blog/ai-writing-tools-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**48%** have already increased publishing frequency since adopting AI tools",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 3,
+   "text": "In the AI Refine 2026 marketing benchmark, 48% of teams reported having already increased publishing frequency since adopting AI tools.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "surveyed 1,015 B2B marketers between June 24 and August 14, 2025, mostly in North America. It reports 95% organizational use of AI-powered applications.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The CMI/MarketingProfs 2026 report surveyed 1,015 B2B marketers and found 95% organizational use of AI-powered applications.",
+   "url": "https://www.digitalapplied.com/blog/content-operations-statistics-2026-team-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The quantity of posts stayed about the same, but posts were getting longer, more detailed, and more demanding to produce.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "After HubSpot's blog team adopted AI-assisted writing, the quantity of posts stayed about the same, but posts became longer, more detailed, and more demanding to produce.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "these workflows can increase content output by 40-60% while simultaneously improving quality metrics and reducing time-to-publish.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Hashmeta states that thoughtfully implemented AI-assisted editorial workflows can increase content output by 40-60% while reducing time-to-publish.",
+   "url": "https://hashmeta.com/blog/how-to-build-an-ai-assisted-editorial-workflow-a-complete-guide-for-modern-marketing-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Short-form technical content, such as meta descriptions, ad copy, and alt text, is now almost entirely AI-assisted",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Carat says its editorial teams' short-form technical content (meta descriptions, ad copy, alt text) is now almost entirely AI-assisted, though no throughput figures are given.",
+   "url": "https://www.carat.com/en-gb/thoughts-and-views/how-ai-is-reshaping-digital-editorial-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Neither page supplies a comparative measure of editorial time, factual error or post-publication corrections.",
+   "quote_found": true,
+   "resolved_url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work/",
+   "source_index": 8,
+   "text": "The Tomorrow's Publisher article states that neither iMore page supplies a comparative measure of editorial time, factual error or post-publication corrections, so no measured throughput change is reported for iMore Labs.",
+   "url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Useful measures include production time, editing time, verification failures, corrections, unsupported claims, audience performance and business outcomes.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The NewsBolts article says publishers should measure both efficiency and editorial quality when adopting AI, including production time, editing time, verification failures, corrections, unsupported claims, audience performance and business outcomes, but it reports no measured throughput changes.",
+   "url": "https://www.newsbolts.com/post/inside-an-ai-newsroom-from-news-discovery-to-verification-drafting-and-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In these situations, the value of AI is not creativity in the abstract; it is throughput.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The source describes AI's value in content operations as throughput rather than abstract creativity, for tasks like summarizing, outlining, drafting metadata, repurposing and first-pass social copy; it gives no measured throughput figures.",
+   "url": "https://digitalvision.cloud/ai-as-co-creator-turn-intuit-s-ai-vs-human-playbook-into-con",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before AI adoption, they produced two articles per week.",
+   "quote_found": true,
+   "resolved_url": "https://draftandedit.com/blog/publishing-velocity-with-ai/",
+   "source_index": 1,
+   "text": "Before adopting AI, the team in the before/after comparison produced two articles per week.",
+   "url": "https://draftandedit.com/blog/publishing-velocity-with-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sixty-five percent expect output to grow by half or more.",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 3,
+   "text": "In the AI Refine benchmark, 65% of marketing teams expect their content output to grow by half or more with AI.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among surveyed marketers using AI for content creation, 58% say content quality improved and 12% say it decreased.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Among surveyed B2B marketers using AI for content creation, 58% said content quality improved and 12% said it decreased; these are self-reported outcomes, not independently measured production gains.",
+   "url": "https://www.digitalapplied.com/blog/content-operations-statistics-2026-team-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The time AI saved in drafting was being absorbed by everything else a competitive post requires.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "HubSpot's blog writers spent more time on testing software, sourcing expert quotes, in-depth tool reviews, and deeper topic coverage, which absorbed the drafting time AI saved.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams typically reduce content production time by 30-50% when AI handles research, first drafts, and optimization tasks.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Hashmeta reports that teams typically reduce content production time by 30-50% when AI handles research, first drafts, and optimization tasks.",
+   "url": "https://hashmeta.com/blog/how-to-build-an-ai-assisted-editorial-workflow-a-complete-guide-for-modern-marketing-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "iteration cycles have accelerated, with writers testing unpredictable structural and tonal approaches in the time it once took to produce a single first draft.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Carat reports that iteration cycles have accelerated: writers can test varied structural and tonal approaches in the time once needed for a single first draft (qualitative, not a measured throughput figure).",
+   "url": "https://www.carat.com/en-gb/thoughts-and-views/how-ai-is-reshaping-digital-editorial-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These are illustrative assumptions, not iMore results.",
+   "quote_found": true,
+   "resolved_url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work/",
+   "source_index": 8,
+   "text": "The article's time-accounting example is explicitly hypothetical: drafting falls from 50 to 15 minutes but checking rises from 20 to 40, so total work falls from 70 to 55 minutes. These are not iMore results.",
+   "url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "NewsBolts could eventually conduct a first-party study of AI newsroom workflows using actual publisher data.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "NewsBolts states that it could eventually conduct a first-party study of AI newsroom workflows using actual publisher data, indicating no such measured throughput data is presented in the article.",
+   "url": "https://www.newsbolts.com/post/inside-an-ai-newsroom-from-news-discovery-to-verification-drafting-and-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it can generate a coherent draft from a brief in seconds",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The source states AI can generate a coherent draft from a brief in seconds, a qualitative speed claim rather than a measured change in publication throughput.",
+   "url": "https://digitalvision.cloud/ai-as-co-creator-turn-intuit-s-ai-vs-human-playbook-into-con",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Greenfield Marketing’s content team doubled their output within just weeks.",
+   "quote_found": true,
+   "resolved_url": "https://draftandedit.com/blog/publishing-velocity-with-ai/",
+   "source_index": 1,
+   "text": "Greenfield Marketing's content team doubled their output within just weeks of using AI drafts.",
+   "url": "https://draftandedit.com/blog/publishing-velocity-with-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Marketing professionals report spending an average of **45 minutes editing each piece of AI-generated content** before it reaches publish-ready standard.",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 3,
+   "text": "Marketing professionals report spending an average of 45 minutes editing each piece of AI-generated content before it is publish-ready, which for teams producing ten or more AI-assisted pieces per week amounts to 7.5 or more hours of editorial rework.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dividing 240 by eight yields a theoretical 30 articles, but the editor still supports only 16. The extra drafting speed has not raised the current publication ceiling.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In a fictional illustrative model (not observed data), cutting drafting from four to two hours raises the theoretical total-hours ceiling to 30 articles, but a single editor still supports only 16, so the publication ceiling does not rise.",
+   "url": "https://www.digitalapplied.com/blog/content-operations-statistics-2026-team-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In some cases, AI drafting took longer than manual drafting because writers had to spend time verifying what the AI got wrong.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "At HubSpot's blog, AI hallucinations made fact-checking one of the most time-consuming parts of the process, and in some cases AI drafting took longer than manual drafting.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A marketing team that previously published eight articles monthly might scale to twelve or fifteen with the same headcount.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Hashmeta gives an illustrative example of a marketing team scaling from eight articles per month to twelve or fifteen with the same headcount after adopting AI assistance.",
+   "url": "https://hashmeta.com/blog/how-to-build-an-ai-assisted-editorial-workflow-a-complete-guide-for-modern-marketing-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The blank page block is largely gone for teams using AI well.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Carat states that teams using AI well have largely eliminated blank-page block (qualitative claim, no measurement).",
+   "url": "https://www.carat.com/en-gb/thoughts-and-views/how-ai-is-reshaping-digital-editorial-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the same analysis gives only a 38.4% chance of a qualifying evaluation appearing between 19 November 2026 and 18 November 2027.",
+   "quote_found": true,
+   "resolved_url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work/",
+   "source_index": 8,
+   "text": "A forecasting service gives only a 38.4% chance that a qualifying public comparison of AI-assisted versus non-generative-AI drafting, reporting total human labour and factual-error outcomes, will be published between 19 November 2026 and 18 November 2027.",
+   "url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An AI newsroom needs more than an “articles published” counter.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article cautions that an AI newsroom should not be judged by a simple count of articles published and should not be defined by how much content a publisher can generate.",
+   "url": "https://www.newsbolts.com/post/inside-an-ai-newsroom-from-news-discovery-to-verification-drafting-and-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the bottleneck is often not ideas but execution bandwidth.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The source says the bottleneck for creator teams is often execution bandwidth rather than ideas, with editors spending too much time writing from scratch, but it provides no measured results from adopting AI drafting.",
+   "url": "https://digitalvision.cloud/ai-as-co-creator-turn-intuit-s-ai-vs-human-playbook-into-con",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Due to these time constraints, the team publishes around sixteen pieces monthly.",
+   "quote_found": true,
+   "resolved_url": "https://draftandedit.com/blog/publishing-velocity-with-ai/",
+   "source_index": 1,
+   "text": "BrightWave Media's content team, working without AI, publishes around sixteen pieces per month.",
+   "url": "https://draftandedit.com/blog/publishing-velocity-with-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams measuring only draft generation speed, not total time-to-publish, report productivity improvements that collapse once editorial rework is accounted for.",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 3,
+   "text": "Teams that measure only draft generation speed rather than total time-to-publish report productivity gains that collapse once editorial rework is counted.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If assisted drafts need three editing hours rather than two, 32 editor hours support only ten whole articles with two hours left over.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the fictional model, if assisted drafts need three editing hours instead of two, 32 editor hours support only ten whole articles; this is a sensitivity example, not a prediction about AI.",
+   "url": "https://www.digitalapplied.com/blog/content-operations-statistics-2026-team-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For a standard blog post, you’re easily looking at a full day’s work, usually longer.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Before AI, a standard HubSpot blog post took a full day's work or longer, with most of the time spent in the drafting phase.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most organizations see positive ROI within 3-6 months",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Hashmeta says most organizations see positive ROI from AI-assisted editorial workflows within 3-6 months.",
+   "url": "https://hashmeta.com/blog/how-to-build-an-ai-assisted-editorial-workflow-a-complete-guide-for-modern-marketing-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track time savings and output volume, and pay attention to quality indicators – client satisfaction, reduction in revision cycles",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Carat recommends tracking time savings and output volume alongside quality indicators such as client satisfaction, fewer revision cycles, and AI-assisted vs human-written content performance, but reports no measured results.",
+   "url": "https://www.carat.com/en-gb/thoughts-and-views/how-ai-is-reshaping-digital-editorial-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These were suppliers’ descriptions of capabilities, not an audit of Future’s systems or measured editorial savings.",
+   "quote_found": true,
+   "resolved_url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work/",
+   "source_index": 8,
+   "text": "The WAN-IFRA webinar descriptions of AI embedded in content management systems were supplier statements of capability, not an audit of Future's systems or measured editorial savings.",
+   "url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the cost of a confident error is often higher than the cost of a slower draft.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The source argues that the cost of a confident AI error in publishing is often higher than the cost of a slower draft, implying speed gains must be balanced against verification.",
+   "url": "https://digitalvision.cloud/ai-as-co-creator-turn-intuit-s-ai-vs-human-playbook-into-con",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On average, BrightWave produces four articles per week without AI support.",
+   "quote_found": true,
+   "resolved_url": "https://draftandedit.com/blog/publishing-velocity-with-ai/",
+   "source_index": 1,
+   "text": "BrightWave produces an average of four articles per week without AI support.",
+   "url": "https://draftandedit.com/blog/publishing-velocity-with-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only 23% of teams receive publish-ready AI output.",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 3,
+   "text": "Only 23% of teams receive publish-ready AI output on the first pass, so AI speeds up drafting but shifts editorial work from creation to correction rather than eliminating it.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same report places 68% in exploratory or developing AI implementation stages. That percentage is not the share of first drafts written with AI.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source states 68% of surveyed marketers are in exploratory or developing AI implementation stages, which is not the share of first drafts written with AI.",
+   "url": "https://www.digitalapplied.com/blog/content-operations-statistics-2026-team-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "QA time grew too, for reasons beyond what fact-checking was already catching.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "HubSpot's blog team found QA time grew beyond what fact-checking already covered, including checks on human-sounding voice, editorial standards, and structure for search engines and AI tools.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "can be adapted across social, newsletters, scripts, and short-form assets with minimal additional human effort.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Carat says content adaptation across social, newsletters, scripts and short-form assets now requires minimal additional human effort and is standard practice.",
+   "url": "https://www.carat.com/en-gb/thoughts-and-views/how-ai-is-reshaping-digital-editorial-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "editorial teams must not use AI tools to generate new articles for publication on its properties.",
+   "quote_found": true,
+   "resolved_url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work/",
+   "source_index": 8,
+   "text": "Future's public policy bars editorial teams from using AI tools to generate new articles for publication and restricts initial drafting where a human has not conducted the core reporting.",
+   "url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The tracking spanned across a continuous four-week period.",
+   "quote_found": true,
+   "resolved_url": "https://draftandedit.com/blog/publishing-velocity-with-ai/",
+   "source_index": 1,
+   "text": "The comparison tracked publishing over a continuous four-week period, recording completed drafts and published posts separately.",
+   "url": "https://draftandedit.com/blog/publishing-velocity-with-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams that increase output without strengthening editorial review, governance and workflow design frequently discover that more content means more rework — not more efficiency.",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 3,
+   "text": "Teams that raise output without strengthening editorial review, governance and workflow design often find that more content means more rework rather than more efficiency.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These inputs are illustrative, not observed client data or an industry target.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source's capacity figures are illustrative inputs, not observed client data or an industry target, so it reports no measured throughput change from AI-assisted drafting.",
+   "url": "https://www.digitalapplied.com/blog/content-operations-statistics-2026-team-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When our blog team made the switch to an AI-first writing model in June 2025",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "HubSpot's blog team switched to an AI-first writing model in June 2025.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "assigns only a 35% chance that Future puts into effect, after 18 November 2026 and by 18 November 2027",
+   "quote_found": true,
+   "resolved_url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work/",
+   "source_index": 8,
+   "text": "The same forecasting analysis assigns a 35% chance that Future adopts a policy expressly permitting AI drafting of original articles beyond iMore Labs, with human editorial approval, within the year after 18 November 2026.",
+   "url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the editing phase requires around 3 to 4 hours per article.",
+   "quote_found": true,
+   "resolved_url": "https://draftandedit.com/blog/publishing-velocity-with-ai/",
+   "source_index": 1,
+   "text": "Editing takes roughly 3 to 4 hours per article, which limits throughput even with faster AI drafting.",
+   "url": "https://draftandedit.com/blog/publishing-velocity-with-ai",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "report publish-ready rates above 40% — nearly double the benchmark average.",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 3,
+   "text": "Teams using structured briefs, approved sources, governed prompt templates and professional human editorial review report publish-ready rates above 40%, nearly double the benchmark average.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Measure corrections and reviewer time in your workflow before assuming the first-draft gain survives through publication.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source advises that teams measure corrections and reviewer time in their own workflow before assuming first-draft gains survive through publication.",
+   "url": "https://www.digitalapplied.com/blog/content-operations-statistics-2026-team-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Publishers may keep useful trials private, and a full comparison takes more work than a launch announcement.",
+   "quote_found": true,
+   "resolved_url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work/",
+   "source_index": 8,
+   "text": "The article says publishers may keep useful trials private, and a full comparison takes more work than a launch announcement, so measured results may not be public.",
+   "url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Companies using AI drafts witness an increase in weekly publishing frequency.",
+   "quote_found": true,
+   "resolved_url": "https://draftandedit.com/blog/publishing-velocity-with-ai/",
+   "source_index": 1,
+   "text": "Companies using AI drafts see an increase in weekly publishing frequency.",
+   "url": "https://draftandedit.com/blog/publishing-velocity-with-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ninety-two percent of teams use it. Seventy-eight percent use it daily.",
+   "quote_found": true,
+   "resolved_url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare/",
+   "source_index": 3,
+   "text": "Ninety-two percent of marketing teams use AI and 78% use it daily.",
+   "url": "https://www.ai-refine.com/insights/ai-adoption-benchmark-2026-how-does-your-marketing-team-compare",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q01"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "682f63b3ed517502",
+ "resolved_url": "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/",
+ "url": "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/",
+ "verdicts": {
+  "A model drafts the expected outcome and criteria for each trace, and a person accepts, edits or rejects the draft, at roughly a minute or two per trace.": 1,
+  "Each production case needs a snapshot of the relevant state, or mocked/sandboxed tools seeded with it, because replaying against live systems yields different behavior and wrong labels.": 1,
+  "Logged outcome signals such as thumbs-downs, user rephrasing, human handoffs, refunds and reopened tickets serve as free labels for finding traces worth reviewing.": 1,
+  "Teams add a random slice of ordinary successes, a quarter to a third of the dataset, so regressions in the common path are detected.": 1,
+  "Teams label the outcome (end state) rather than the path the agent took, so valid alternative routes are not penalized.": 1,
+  "Teams select production traces for the eval set by ranking them by trouble (tool errors, step counts above the 95th percentile, cost outliers, negative feedback, human escalations, low automated-grader scores) rather than sampling randomly.": 1
+ },
+ "version": "insight-verify-v4"
+}

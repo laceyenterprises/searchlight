@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "ecba1fe526a380a3",
+ "resolved_url": "https://umebius.com/ai/gsc-mcp-claude-code-keyword-analysis/",
+ "url": "https://umebius.com/ai/gsc-mcp-claude-code-keyword-analysis/",
+ "verdicts": {
+  "U-Mebius's ORM field types guide drew 157 sessions, averaged 519 seconds of time spent, and 1.59 page views per session.": 1,
+  "U-Mebius's admin-screen feature guide drew 30 sessions, 346 seconds and 1.30 views per session.": 1,
+  "U-Mebius's two error-message posts recorded 187 and 107 sessions, 145 and 126 seconds, and 1.10 and 1.07 views per session.": 1
+ },
+ "version": "insight-verify-v4"
+}

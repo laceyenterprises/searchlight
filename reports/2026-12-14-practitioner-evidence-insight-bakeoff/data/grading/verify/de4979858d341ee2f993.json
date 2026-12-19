@@ -1,0 +1,17 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "d44ed95bb813cf11",
+ "resolved_url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+ "url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+ "verdicts": {
+  "In the Diztaly case study of an unnamed SaaS company, first response time fell from 6 hours to 4 minutes, a 98.9% reduction.": null,
+  "In the Diztaly case study, 71% of tickets were resolved without a human.": null,
+  "In the Diztaly case study, CSAT rose from 3.4 to 4.6.": null,
+  "In the Diztaly case study, about 29% of tickets still need human judgment, empathy or escalation authority.": null,
+  "In the Diztaly case study, agent attrition fell from 65% to 18%.": null,
+  "In the Diztaly case study, agent handoff time fell from about 8 minutes to under 90 seconds per ticket.": null,
+  "In the Diztaly case study, cost per ticket fell from £14.20 to £5.80.": null,
+  "In the Diztaly case study, weekly ticket volume rose from 2,500 to 4,800 with the same 15 agents.": null
+ },
+ "version": "insight-verify-v4"
+}

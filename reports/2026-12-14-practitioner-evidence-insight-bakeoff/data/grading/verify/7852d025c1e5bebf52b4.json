@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "614a11036a9fccfa",
+ "resolved_url": "https://www.strategicnerds.com/blog/how-do-you-measure-developer-advocacy",
+ "url": "https://www.strategicnerds.com/how-do-you-measure-developer-advocacy",
+ "verdicts": {
+  "A standard, consistent tracking-code schema lets DevRel teams later query the efficacy of general tactics, specific content pieces, publications, events, and even individual team members.": 1,
+  "In the suggested DevRel UTM schema, utm_source identifies the specific content referring traffic, i.e. where the link is placed.": 1,
+  "In the suggested schema, utm_campaign identifies the larger campaign or initiative the content belongs to.": 1,
+  "In the suggested schema, utm_medium identifies the type of content or distribution channel (e.g. blog, email, event, website, youtube, twitter, linkedin, reddit) referring traffic.": 1,
+  "Strategic Nerds' author measures developer relations content and event impact using URL query parameters (tracking codes), which requires basic web measurement techniques.": 1,
+  "The Strategic Nerds approach adapts Google UTM links, which are normally used by marketers, for Developer Relations content measurement.": 1
+ },
+ "version": "insight-verify-v4"
+}

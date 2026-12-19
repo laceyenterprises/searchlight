@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "51494d921c637c59",
+ "resolved_url": "https://aclanthology.org/2026.emnlp-industry.69.pdf",
+ "url": "https://aclanthology.org/2026.emnlp-industry.69.pdf",
+ "verdicts": {
+  "EvidenT is a lightweight pipeline that verifies extracted evidence against retrieved documents before answer generation, without model retraining.": 1,
+  "EvidenT was evaluated on approximately 500 real enterprise queries derived from a pilot, improving gold-source hit rate by an average of 29% over prompting baselines.": 1,
+  "EvidenT's evaluation defined a binary %Groundedness metric that checks whether the output cites at least one gold-annotated source document.": 1,
+  "EvidenT's evaluation defined a binary %Hallucination metric that scores 0 only if every generated citation corresponds to a retrieved document, and 1 otherwise.": 1,
+  "Gold citations were provided by subject-matter experts and are sufficient but not exhaustive, so citations outside the gold set were not penalized.": 1,
+  "The EvidenT evaluation computed 95% confidence intervals using a binomial approximation of the standard error and used two-proportion z-tests for significance.": 1
+ },
+ "version": "insight-verify-v4"
+}

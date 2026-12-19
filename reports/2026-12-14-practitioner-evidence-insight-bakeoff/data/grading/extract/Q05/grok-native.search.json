@@ -1,0 +1,249 @@
+{
+ "arm_id": "grok-native.search",
+ "cell_sha": "88584fbb647d607f",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Article-level trust means: one-line **10.430**, no disclosure **10.257**, detailed **9.938**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Prajod et al. found article-level trust means of 10.430 for one-line disclosure, 10.257 for no disclosure, and 9.938 for detailed disclosure in a lab study of AI-assisted news.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Lifestyle articles dropped under detailed disclosure (**9.180**) vs no disclosure (**9.939**) and one-line (**10.156**).",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Prajod et al., lifestyle articles with detailed AI disclosure had lower trust (9.180) than with no disclosure (9.939), a significant difference (adjusted p = 0.023).",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Subscription rates: no disclosure **0.50**; one-line overall **0.438**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Prajod et al., subscription rates were 0.50 with no disclosure, 0.438 with one-line disclosure, and 0.278 with detailed disclosure.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Detailed + high AI vs no disclosure: **z = 2.133, adjusted-p = 0.046**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Prajod et al. found that detailed disclosure combined with high AI involvement significantly lowered subscription versus no disclosure (adjusted p = 0.046).",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source-checking (tokens per article): no disclosure **0.309**, one-line **0.415**, detailed **0.459**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Prajod et al. found source-checking tokens per article rose with disclosure: 0.309 with none, 0.415 one-line, 0.459 detailed.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "22 of 34 preferred detailed disclosures; 11 preferred one-line.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Prajod et al. interviews, 22 of 34 participants preferred detailed disclosures and 11 preferred one-line, despite detailed disclosure lowering trust and subscriptions (transparency dilemma).",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6 were dropped because they \"did not notice or read the disclosure statement for at least one session\"; **final N = 34**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Prajod et al. excluded 6 of 40 participants who did not notice or read the disclosure statement, leaving N = 34.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Participants said detailed notices were too long, especially on phones, and \"likely to be skipped,\" comparing them to cookie banners.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Prajod et al. participants said detailed notices were too long, especially on phones, and likely to be skipped like cookie banners; one-line notices were easy to misread.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "12 participants cited AI involvement as a reason not to subscribe.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Prajod et al., 12 participants cited AI involvement as a reason not to subscribe.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Labeled: involvement **3.07 (SD 0.66)**, credibility **2.95 (SD 0.75)**. Raw credibility gap **0.48** points, **Cohen’s d = 0.65**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Hai's study of 1,024 Chinese adults, an AI-generated label lowered perceived credibility from 3.43 to 2.95 (Cohen's d = 0.65).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789970/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Indirect effect **β = −0.19, 95% CI [−0.23, −0.16]** (~three fifths of the total).",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Hai found the AI label reduced perceived human involvement (3.67 to 3.07), which partially mediated the credibility drop (indirect effect β = −0.19).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789970/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "penalty **β = −0.52** at low literacy (−1 SD) and **β = −0.32** at high literacy (+1 SD)",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Hai's study, AI literacy moderated the penalty: the label's effect on perceived human involvement was β = −0.52 at low literacy and β = −0.32 at high literacy.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789970/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Label × topic interaction on credibility was null (**F = 0.01, p = 0.941**).",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Hai found no label × topic interaction on credibility (health-technology vs urban-culture).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789970/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "This study labeled stories as **AI-generated**, not “AI-assisted.”",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Hai's study labeled stories as AI-generated and did not include a separate AI-assisted condition.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789970/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**39%**: use of AI would **reduce their trust in the information outright**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In Gallup's May 2026 survey of 2,062 U.S. adults, 39% said AI use in news would reduce their trust in the information outright.",
+   "url": "https://news.gallup.com/poll/711242/news-rare.aspx",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**22%**: consumers could verify the information with a different source.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Gallup found 22% said verifying with another source and 20% said a human editor's verification would increase trust in AI-disclosed news, while only 7% cited clear AI disclosure.",
+   "url": "https://news.gallup.com/poll/711242/news-rare.aspx",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among 18- to 49-year-olds, **43%** said AI use in reporting would reduce trust, vs **34%** of those 50+.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Gallup found 43% of 18–49-year-olds said AI use in reporting would reduce trust, versus 34% of those 50+.",
+   "url": "https://news.gallup.com/poll/711242/news-rare.aspx",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**24%** said they had seen **a label saying content was made with AI** on a news site or app in the last week",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The Reuters Institute 2026 survey found 24% across nine countries had seen a label saying content was made with AI on a news site or app in the last week.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**12%** were very or somewhat comfortable with news **made entirely by AI**; **19%** if there is **some human oversight**.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Reuters Institute found 12% were comfortable with news made entirely by AI, rising to 19% with some human oversight.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "respondents expected AI to make news **less trustworthy** (**−17 percentage-point** difference between “more” and “less”) and **less transparent** (**−10pp**)",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Reuters Institute respondents expected AI to make news less trustworthy (−17pp) and less transparent (−10pp).",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "driven more by **perceived dishonesty about their AI use**, and less to do with perceived competence or bad intentions.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Reuters Institute found pessimism about newsroom AI use is driven more by perceived dishonesty about AI use than by perceived competence or bad intentions.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "People were “more uncomfortable still” with AI used for **commentary or opinion**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Reuters Institute found people were more comfortable with AI for translation and spelling/grammar editing, and more uncomfortable with it for commentary or opinion.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**AI provenance cues were not associated with a consistent “AI penalty”**: most extractable results showed **no difference**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Licenji and Hoxha's systematic review of 47 studies found AI provenance cues were not associated with a consistent AI penalty; most results showed no difference and effects were conditional.",
+   "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evidence on **disclosure cues was limited to 10 studies** and was “dominated by **null or conditional findings**.”",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The review found disclosure-cue evidence was limited to 10 studies and dominated by null or conditional findings.",
+   "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "“Scepticism appeared more likely when disclosures implied **full automation without accompanying accountability or oversight information**.”",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The review found scepticism was more likely when disclosures implied full automation without accountability or oversight information.",
+   "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**message-level credibility can remain stable even when trust in the producing actor, outlet, or production process is more contested**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The review states message-level credibility can remain stable even when trust in the outlet or production process is more contested.",
+   "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q05",
+ "render": {
+  "chars_in": 12575,
+  "chars_out": 12575,
+  "citations_mapped": 5,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "3e70e678aeed3a23"
+}

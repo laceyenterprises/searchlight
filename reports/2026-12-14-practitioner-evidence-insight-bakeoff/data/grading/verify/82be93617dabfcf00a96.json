@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d0658b3938d66503",
+ "resolved_url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846",
+ "url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/13368/3846",
+ "verdicts": {
+  "At top-k=3 on StructuredQA, the fixed-size baseline had F1 40.83 and Rouge-L 40.25, compared with Chunk-Graph RAG's F1 of 47.58 and Rouge-L of 46.13 (alpha 0.3).": 1,
+  "On StructuredQA with top-k=5, the fixed-size baseline scored F1 47.62, Exact Match 37.86 and Rouge-L 47.09, while Chunk-Graph RAG with alpha 0.3 scored F1 50.23 and Exact Match 39.60.": 1,
+  "On StructuredQA with top-k=5, the heading-aware Chunk-Graph RAG (alpha 0.5) reached 50.84% precision and 50.77% recall, versus 48.33% precision and 49.54% recall for fixed-size RAG baseline at top-k=5.": 1,
+  "The baseline vanilla RAG compared against used fixed-size chunks that ignored chapter or subchapter structure and retrieved on semantic similarity alone.": 1,
+  "The heading-aware Chunk-Graph approach costs more time: at top-k=5, durations were 254-292 seconds versus 152.50 seconds for the fixed-size baseline.": 1,
+  "The study's chunking process splits Markdown documents by recognizing heading markers assigned during pre-processing, so each chunk represents a complete subchapter or chapter.": 1
+ },
+ "version": "insight-verify-v4"
+}

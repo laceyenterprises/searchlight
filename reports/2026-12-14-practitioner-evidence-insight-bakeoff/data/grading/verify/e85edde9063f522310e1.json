@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "bc4773ecb0f9d557",
+ "resolved_url": "https://www.itechguides.com/how-to-evaluate-ai-generated-research-for-accuracy-bias-and-unsupported-claims/",
+ "url": "https://www.itechguides.com/how-to-evaluate-ai-generated-research-for-accuracy-bias-and-unsupported-claims/",
+ "verdicts": {
+  "Publishing requires a named human reviewer who is accountable for the final version and ensures all citations correspond to actual, accessible publications.": 0
+ },
+ "version": "insight-verify-v4"
+}

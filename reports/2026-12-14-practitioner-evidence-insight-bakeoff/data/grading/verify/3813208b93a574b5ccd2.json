@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: http_401",
+ "digest": "d82483ccb786b220",
+ "resolved_url": "https://www.reuters.com/info-pages/reuters-and-ai/",
+ "url": "https://www.reuters.com/info-pages/reuters-and-ai/",
+ "verdicts": {
+  "Reuters' public standard is that primarily or solely AI-produced news content is clearly disclosed with context about how the tool was used.": null
+ },
+ "version": "insight-verify-v4"
+}

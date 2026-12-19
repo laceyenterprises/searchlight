@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "f4afcfd41900214f",
+ "resolved_url": "https://daily.dev/blog/where-to-find-long-form-engineering-essays/",
+ "url": "https://daily.dev/blog/where-to-find-long-form-engineering-essays",
+ "verdicts": {
+  "ACM Queue is characterized as requiring a technical background, with essays that demand more focus than a tutorial; no readership figures are given.": 1,
+  "Hacker News is listed as a place to find essays and reader debate, with quality varying by the linked source; no readership statistics are provided.": 1,
+  "Increment is described as an archive that publishes no new issues, which is a limitation rather than readership data.": 1,
+  "The daily.dev comparison of long-form engineering essay sources does not report any readership data (such as views, read time or completion rates) that teams shared for long-form posts on engineering blogs; it only lists each source's best use and limitations.": 1
+ },
+ "version": "insight-verify-v4"
+}

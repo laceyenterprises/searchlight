@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "824ffe1fc6e32c15",
+ "resolved_url": "https://arxiv.org/html/2510.18774v4",
+ "url": "https://arxiv.org/html/2510.18774v4",
+ "verdicts": {
+  "A University of Maryland-led audit analyzed 186,507 articles from 1,528 U.S. newspapers (June 15–September 15, 2025) using Pangram v2.0, labeling about 9.1% of recent news as AI-Generated (5.24%) or Mixed (3.98%).": 0,
+  "AI-labeled newspaper articles were 8.2 times more likely to contain hallucinations than human-written ones, a statistically significant difference (Fisher's exact test).": 1,
+  "In a manual review of 100 AI-labeled and 100 human-labeled newspaper articles, 41% of the AI-labeled articles contained at least one hallucinated claim.": 1,
+  "In manual review of 100 AI-Generated and 100 Human-written articles, 41% of AI-labeled news contained at least one hallucinated claim versus 5% of human-labeled articles (8.2 times more likely).": 1,
+  "Only 5% of articles predicted as human-written contained hallucinations in the same manual review, a baseline against which AI-labeled articles were compared.": 1,
+  "The arXiv paper states that AI-generated information is often inaccurate and not corrected by human revision.": 1,
+  "The authors did not do a large-scale factuality evaluation of AI-generated articles beyond studying the authenticity of quotations.": 1,
+  "The manual hallucination review covered 100 AI-generated and 100 human-written articles.": 1,
+  "The study measured hallucinated claims, not corrections issued; the authors say the AI-flagged articles' errors were not corrected by human revision.": 0,
+  "Typical factual errors in the AI-labeled articles included fabricated quotes, incorrect statistics, and misdated events.": 1
+ },
+ "version": "insight-verify-v4"
+}

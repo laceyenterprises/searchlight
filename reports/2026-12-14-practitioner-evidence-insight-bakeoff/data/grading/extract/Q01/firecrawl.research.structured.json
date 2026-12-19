@@ -1,0 +1,204 @@
+{
+ "arm_id": "firecrawl.research.structured",
+ "cell_sha": "c524c523af6ed056",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "reduced the time from brief to draft from 75 minutes to 9 minutes",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "NewsLabs reported its AI system cut time from brief to draft from 75 minutes to 9 minutes in work with partner newsrooms, a company-reported figure covering only first-draft time.",
+   "url": "https://www.therecursive.com/newslabs-wants-newsrooms-to-ask-why-theyre-saving-time-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "93% team satisfaction among its partners",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "NewsLabs reported 93% team satisfaction among partners, a self-reported vendor metric rather than an audited throughput measure.",
+   "url": "https://www.therecursive.com/newslabs-wants-newsrooms-to-ask-why-theyre-saving-time-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "one newspaper was producing 50 stories per day with it",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "WizPress creator Nuno Costa said one Portuguese newspaper was producing 50 stories per day with the tool, which is used by more than 10 local and regional news organizations.",
+   "url": "https://generative-ai-newsroom.com/differing-business-models-help-explain-variations-in-journalists-use-of-ai-when-writing-a93658ebe9d7",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "freed each reporter roughly an extra workday per week for interviews and source development",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "At Cleveland.com/The Plain Dealer, an AI rewrite desk freed each of three reporters roughly an extra workday per week for interviews and source development.",
+   "url": "https://www.cleveland.com/news/2026/02/journalism-schools-are-teaching-fear-of-the-future-letter-from-the-editor.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "the experiment was expanded from three counties to Medina County, with northern Summit County planned",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The Plain Dealer expanded its AI rewrite experiment from three counties to Medina County, with northern Summit County planned.",
+   "url": "https://www.cleveland.com/news/2026/02/journalism-schools-are-teaching-fear-of-the-future-letter-from-the-editor.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "put the first version of a story live roughly six minutes after its editor fed a conference-transcript disclosure into the AI newsroom",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "RuntimeWire put the first version of a story live roughly six minutes after its editor fed a conference-transcript disclosure into the AI newsroom.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/inside-rise-ai-native-newsrooms-run-autonomous-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "generated about 100 draft articles per day but published only 20–30 of them after automated checks",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Moj Kraj generated about 100 draft articles per day but published only 20–30 after automated checks, rejecting roughly 70%–80% of drafts.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/inside-rise-ai-native-newsrooms-run-autonomous-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-written articles were around 90% publication-ready, but he still edited and fact-checked every draft",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The Tucson Daily Brief's founder said its AI-written articles were around 90% publication-ready, and its live AI reporter could cover multiple town-hall meetings simultaneously, though he edited and fact-checked every draft.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/inside-rise-ai-native-newsrooms-run-autonomous-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "let him produce 20–25 straightforward articles while retaining time for original reporting",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Journal Métro's single human editor Olivier Robichaud said AI drafts let him produce 20–25 straightforward articles while retaining time for original reporting.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/inside-rise-ai-native-newsrooms-run-autonomous-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI drafts sometimes miss the right angle or tackle subjects too complex or sensitive for the system",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Journal Métro's AI drafts sometimes miss the right angle or tackle subjects too complex or sensitive, bounding the throughput gain by human review.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/inside-rise-ai-native-newsrooms-run-autonomous-agents",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "had published four corrections by October 2026",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Redazione Zero, which publishes without human pre-publication review, had issued four corrections by October 2026.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/news/inside-rise-ai-native-newsrooms-run-autonomous-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "editors who fully use the publisher's in-house AI newsroom tools were six times more economically productive than editors who do not",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The Independent's CEO said editors fully using its in-house AI newsroom tools were six times more economically productive than those who do not, with no disclosed denominator, time window, definition or audit.",
+   "url": "https://pressgazette.co.uk/press-gazette-events/ai-in-the-newsroom/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "turn a 35-page planning document into a 10-paragraph first draft",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Reach's Mantis Scribe can turn a 35-page planning document into a 10-paragraph first draft and re-version one story for multiple local sites.",
+   "url": "https://pressgazette.co.uk/press-gazette-events/ai-in-the-newsroom/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "publish earnings-based stories in multiple languages near-instantly",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Reuters gives no before-and-after story-volume figure for its automated translation of earnings-based stories, which publishes in multiple languages near-instantly.",
+   "url": "https://pressgazette.co.uk/press-gazette-events/ai-in-the-newsroom/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "teams self-reported 30%–50% time savings on drafting emails, proposals and campaign messaging",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "In an AJP survey of 28 local newsrooms, teams self-reported 30%–50% time savings on drafting emails, proposals and campaign messaging in reader-revenue campaigns.",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "saved $6,500 and 150 hours across its first five English-newsletter editions",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Enlace Latino NC estimated its AI-assisted translation workflow saved $6,500 and 150 hours across its first five English-newsletter editions.",
+   "url": "https://theajp.org/how-ai-assisted-translation-helps-newsrooms-reach-new-audiences/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ongoing savings of approximately $2,500 per month",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "After scaling to eight translated articles per month, Enlace Latino NC's editor estimated ongoing savings of about $2,500 per month.",
+   "url": "https://theajp.org/how-ai-assisted-translation-helps-newsrooms-reach-new-audiences/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "more than 1,460 subscribers and a higher open rate than its original Spanish newsletter",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Enlace Latino NC's AI-assisted English newsletter had more than 1,460 subscribers and a higher open rate than its Spanish newsletter.",
+   "url": "https://theajp.org/how-ai-assisted-translation-helps-newsrooms-reach-new-audiences/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "grew revenue 23% year over year from 2024 to 2025",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Signal Ohio's three publications grew revenue 23% year over year from 2024 to 2025 after adopting an AI Campaign Assistant that reduced drafting time, though multiple factors contributed.",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "44% said newsroom AI initiatives were showing promising results while 42% described them as limited; 67% said they had not saved any jobs",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "In the Reuters Institute's survey of 280 digital news leaders, 44% said AI initiatives showed promising results while 42% called them limited; 67% said AI efficiencies had not saved any jobs.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/journalism-media-and-technology-trends-and-predictions-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "time savings was the most common primary KPI for AI success at 46%, while volume was selected by 9% and 21% had no defined AI-success KPI",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "In FT Strategies' study of 448 newsroom respondents, time savings was the most common primary AI KPI at 46%, volume was chosen by 9%, and 21% had no defined KPI.",
+   "url": "https://www.ftstrategies.com/en-gb/insights/the-unrealised-potential-of-ai-why-publishers-need-to-think-beyond-efficiency-gains",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q01",
+ "render": {
+  "chars_in": 6863,
+  "chars_out": 6863,
+  "citations_mapped": 21,
+  "citations_unmapped": 0,
+  "renderer": "firecrawl-agent"
+ },
+ "render_sha": "80867fc5a4e29040"
+}

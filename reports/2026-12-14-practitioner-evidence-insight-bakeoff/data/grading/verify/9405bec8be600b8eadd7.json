@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "2b5179213fcb30db",
+ "resolved_url": "https://converso.ai/blogs/how-ai-improves-first-response-time-in-helpdesks",
+ "url": "https://www.converso.ai/blog/how-ai-improves-first-response-time-in-helpdesks",
+ "verdicts": {
+  "AI achieves a typical ticket deflection rate of 40–60% within six months of deployment, up to 95% in niche areas like gaming support.": 1,
+  "AI systems often reduce resolution times by 40–60% within six months of deployment.": 1,
+  "On average, AI-assisted teams resolve issues 44% faster.": 1,
+  "One company cut its resolution time from nearly 32 hours to just 32 minutes after adopting AI-powered support.": 1,
+  "Teams using AI report 33% more issues resolved on the first attempt and 84% fewer transfers between departments.": 1,
+  "Teams using AI report a 40% drop in Time to Resolution (TTR).": 1,
+  "Teams using AI save 45% of the time spent on calls.": 1
+ },
+ "version": "insight-verify-v4"
+}

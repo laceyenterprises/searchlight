@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "86746fd5edfb298b",
+ "resolved_url": "https://www.scribd.com/document/1036454134/Metricool-LinkedIn-Platform-Study-2026",
+ "url": "https://www.scribd.com/document/1036454134/Metricool-LinkedIn-Platform-Study-2026",
+ "verdicts": {
+  "Metricool's 2026 company-page data show carousels had a 49.52% engagement rate and multi-image 37.82%, versus 5.77% for single images and 6.91% for video.": null,
+  "Metricool's 2026 data show company-page posts with a link had 51% more impressions, 41% more interactions and 5% higher engagement.": null,
+  "Metricool's 2026 data show personal-profile posts with a link had 27% fewer impressions, 20% fewer interactions and 8% lower engagement.": null,
+  "Metricool's 2026 personal-profile data show multi-image had the highest engagement rate (3.71%), single images the most interactions (21.51) and carousels the most impressions (1,451.19).": null
+ },
+ "version": "insight-verify-v4"
+}

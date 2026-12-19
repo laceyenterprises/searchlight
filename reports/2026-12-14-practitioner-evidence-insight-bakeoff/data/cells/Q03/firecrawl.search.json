@@ -1,0 +1,182 @@
+{
+ "arm_id": "firecrawl.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 12.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 12
+    }
+   }
+  ],
+  "usd": 0.00996
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.6,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:53:38.477665Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 22962,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-27",
+   "sha256": null,
+   "sha256_kept": "deabbcd84f4d47d524d2bd93d0aca53336f9ab3a104957b2b0dc18f4dce18feb",
+   "title": "How Marketing Teams Can Build an AI-Assisted Content Workflow",
+   "url": "https://opendatascience.com/how-marketing-teams-can-build-an-ai-assisted-content-workflow/"
+  },
+  {
+   "chars_delivered": 32453,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "f099abad0627e7fe3acf85acaa33e2302233aa377a6be147fdd1105c4f1c8fcc",
+   "title": "How to implement an AI content review workflow",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow"
+  },
+  {
+   "chars_delivered": 19066,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-25",
+   "sha256": null,
+   "sha256_kept": "8745244ccc6d04e3e8242e9ccdffff2c9966baa3080b3225694e168f74d50dc8",
+   "title": "AI Content Approval Workflow + Free Review Template - FlyingToast",
+   "url": "https://flyingtoast.ai/blog/ai-content-approval-workflow"
+  },
+  {
+   "chars_delivered": 433474,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "0dc5841827bbe9031c9d0515d891e80deef986c3b24ef7269aa1aade963fb741",
+   "title": "Build an AI-assisted support email workflow with Power Automate and ...",
+   "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/build-an-ai-assisted-support-email-workflow-with-power-automate-and-microsoft-fo/4554297"
+  },
+  {
+   "chars_delivered": 18868,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-23",
+   "sha256": null,
+   "sha256_kept": "95a081171df21f92e8c0def8b35cef1b8adebdda8ba5a00b9242284e5b311761",
+   "title": "This Is How the Every Editorial Team Uses AI",
+   "url": "https://every.to/p/this-is-how-the-every-editorial-team-uses-ai"
+  },
+  {
+   "chars_delivered": 8930,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-05-18",
+   "sha256": null,
+   "sha256_kept": "84ebd7a451a8e4c95e123e8cf3f80d1fe19db1e245cd9db0af80a87cd881e280",
+   "title": "AI Workflow for Content Teams: Briefs, Sources and Editorial Review",
+   "url": "https://uand.ai/workflows/ai-workflow-for-content-teams/"
+  },
+  {
+   "chars_delivered": 17520,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-25",
+   "sha256": null,
+   "sha256_kept": "bb9f839b9e67d2288ed569ecbb13f6328b253ee4ffc73ae95d13ea0a7fcd368e",
+   "title": "Will AI Replace Writers? Understanding the Impact of AI",
+   "url": "https://coursiv.io/blog/will-ai-replace-writers"
+  },
+  {
+   "chars_delivered": 37175,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "7c9712538aa2f5dd8613e2d2f0bb14b873d7099183ec9f1ad36c556c4de9a8e7",
+   "title": "AI guidelines for marketing and communications",
+   "url": "https://ucomm.stanford.edu/policies-and-guidance/ai-guidelines-marketing-and-communications"
+  },
+  {
+   "chars_delivered": 73108,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "b3749f907cbcbece924262a29c179403e409b63515e0f5116e1508f3d99a69b1",
+   "title": "Editorial Policies and Publication Ethics",
+   "url": "https://stacksjournal.org/editorial-policies/"
+  },
+  {
+   "chars_delivered": 32790,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-26",
+   "sha256": null,
+   "sha256_kept": "006d341ae07855e2046698fde1188f60e4230c1a1da5e3bf3822ed441d677044",
+   "title": "How to Use AI to Write a Case Report: Prompts, Examples, and Tips ...",
+   "url": "https://www.editage.com/blog/how-to-use-ai-to-write-a-case-report-prompts-examples-and-tips-to-avoid-hallucinations/"
+  }
+ ],
+ "latency_ms": 15099.9,
+ "notices": null,
+ "profile_sha256": "8e8ae6d695e515c2cf41f05cdda58e07139cfa99c6eb42df515b89046c87bd4f",
+ "question_id": "Q03",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "How have editorial teams assigned subject-matter review of AI-assisted drafts in publicly documented workflows?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "153db723dda84af2867017a079335954",
+ "response": {
+  "chars": 757734,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T06:53:23.377687Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

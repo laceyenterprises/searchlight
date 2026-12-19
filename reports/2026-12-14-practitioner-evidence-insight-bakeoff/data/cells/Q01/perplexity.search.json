@@ -1,0 +1,165 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 13
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:17:57.651325Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1947,
+   "chars_kept": 1950,
+   "clip": false,
+   "published": "2025-12-21",
+   "sha256": null,
+   "sha256_kept": "d44d721dfedd25725e1de7c841d1ac6ad5e4995baab5b6cccf56d4374d7f4384",
+   "title": "Scientists who use AI tools are publishing more papers than ever before",
+   "url": "https://phys.org/news/2025-12-scientists-ai-tools-publishing-papers.html"
+  },
+  {
+   "chars_delivered": 1857,
+   "chars_kept": 1868,
+   "clip": false,
+   "published": "2026-10-23",
+   "sha256": null,
+   "sha256_kept": "dd4bdadbc2c8ec639fb0818480e7718bc6112eb1fad86234fb95044abfcb24d8",
+   "title": "GenAI-Assisted Writing and Academic Performance:",
+   "url": "https://arxiv.org/html/2510.02408v2"
+  },
+  {
+   "chars_delivered": 671,
+   "chars_kept": 694,
+   "clip": false,
+   "published": "2025-12-23",
+   "sha256": null,
+   "sha256_kept": "dfc3b24153616c02978e78939f638313c33031df1a5122a3266a6434e716f4fd",
+   "title": "AI Content Workflow Automation: From Ideation to Publication in Half the Time",
+   "url": "https://artifio.ai/blog/ai-content-workflow-automation"
+  },
+  {
+   "chars_delivered": 1675,
+   "chars_kept": 1662,
+   "clip": true,
+   "published": "2026-01-05",
+   "sha256": null,
+   "sha256_kept": "b7a128b5cc0f7e01eda70ac311585248bd4247b712fcc5de9c2da2708ee5a0d8",
+   "title": "MIT Working Paper: Productivity Effects of Generative AI in ...",
+   "url": "https://www.studocu.com/en-gb/document/pearson-college-london/administracion-financiera/mit-working-paper-productivity-effects-of-generative-ai-in-writing-tasks/150199705"
+  },
+  {
+   "chars_delivered": 353,
+   "chars_kept": 351,
+   "clip": true,
+   "published": "2026-01-01",
+   "sha256": null,
+   "sha256_kept": "73d6267ccb21ba55c66565806bfd3fa2d46e7a185a23a202197dfefe2dff0204",
+   "title": "AI Statistics for Writers 2026",
+   "url": "https://zekaiwork.com/ai-statistics-for-writers-2026/"
+  },
+  {
+   "chars_delivered": 944,
+   "chars_kept": 959,
+   "clip": false,
+   "published": "2026-01-01",
+   "sha256": null,
+   "sha256_kept": "5a30acef398c3d3129434bf4c21198704059b264ace49f588187f5f99d465fd4",
+   "title": "An Experimental Comparison of Cognitive Forcing Functions for Execution Plans in AI-Assisted Writing: Effects On Trust, Overreliance, and Perceived Critical Thinking",
+   "url": "https://www.microsoft.com/en-us/research/publication/an-experimental-comparison-of-cognitive-forcing-functions-for-execution-plans-in-ai-assisted-writing-effects-on-trust-overreliance-and-perceived-critical-thinking/"
+  },
+  {
+   "chars_delivered": 427,
+   "chars_kept": 450,
+   "clip": false,
+   "published": "2026-01-08",
+   "sha256": null,
+   "sha256_kept": "2310625c050f870e2907d60c1185727dc65d56bd360703e670a653e0655386a1",
+   "title": "How AI Writing Help Increases Writer Productivity? With Real-Data",
+   "url": "https://www.authorflows.com/blogs/ai-writing-help-increases-writer-productivity"
+  },
+  {
+   "chars_delivered": 487,
+   "chars_kept": 510,
+   "clip": false,
+   "published": "2025-12-17",
+   "sha256": null,
+   "sha256_kept": "b7670b781053b013fac915d9dd21ca6e5a0b69f8622b44baf205099d904e4ff5",
+   "title": "The Role of Human+AI Editorial Workflows in Scholarly ...",
+   "url": "https://novatechset.com/blog/the-role-of-humanai-editorial-workflows-in-scholarly-publishing/"
+  },
+  {
+   "chars_delivered": 1011,
+   "chars_kept": 1018,
+   "clip": false,
+   "published": "2026-02-25",
+   "sha256": null,
+   "sha256_kept": "2f35c5e8b741a5d6c792b54db38ad28642a05a8ae677605afa4435513a72a3bf",
+   "title": "In This Cleveland Newsroom, AI Is Writing (But Not Reporting) the News",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php"
+  },
+  {
+   "chars_delivered": 863,
+   "chars_kept": 878,
+   "clip": false,
+   "published": "2026-06-10",
+   "sha256": null,
+   "sha256_kept": "3783df1d663f94a46ec628c1460bb806fa66dd86c80a4517e513511fb05b9cc7",
+   "title": "The Centre Daily Times unionizes after backlash to McClatchy’s AI tool",
+   "url": "https://www.niemanlab.org/2026/06/the-centre-daily-times-unionizes-after-backlash-to-mcclatchys-ai-tool/?relatedstory"
+  }
+ ],
+ "latency_ms": 472.4,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q01",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "editorial team AI-assisted drafting publication throughput",
+    "newsroom AI drafting articles published per week",
+    "AI-assisted writing editorial output productivity study"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "10457972cd1e4498995cdbf1312f8c2c",
+ "response": {
+  "chars": 15953,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:17:57.178933Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

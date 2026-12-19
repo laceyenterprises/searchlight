@@ -1,0 +1,25 @@
+{
+ "capture": "capture_failed: http_405",
+ "digest": "12ef46aa6c58a086",
+ "resolved_url": "https://www.domo.com/glossary/ai-agent-kpis",
+ "url": "https://www.domo.com/glossary/ai-agent-kpis",
+ "verdicts": {
+  "Cost avoidance is estimated from what it would cost to handle agent-resolved tasks through alternative channels, and is often the largest ROI component.": null,
+  "Cost per resolution for an AI agent is compared against human-handled equivalents, so human-handled work is a comparison group.": null,
+  "Domo states that AI agent KPIs track three areas: task completion, operational reliability, and business value.": null,
+  "Domo's AI agent KPI framework says showing that an agent caused an improvement requires a baseline measurement taken before deployment, so the pre-deployment state is a comparison group.": null,
+  "Domo's AI agent KPI guide recommends capturing pre-deployment baseline figures (process cycle time, cost per resolution, error rates, customer satisfaction) for the workflow the agent will handle, so ROI can be calculated against the pre-agent process.": null,
+  "Domo's guide describes cost per resolution as total agent operating cost divided by successful resolutions.": null,
+  "Domo's guide says business impact KPIs translate agent activity into cost savings, revenue, or efficiency gains.": null,
+  "Domo's guide says that without pre-deployment baseline numbers, calculating ROI becomes guesswork.": null,
+  "Domo's guide suggests comparing agent cost per resolution against human-handled equivalents, making human-handled resolution the comparison group.": null,
+  "For agents in sales or conversion workflows, Domo's guide suggests tracking attributed revenue or conversion lift as the revenue impact measure.": null,
+  "For agents in sales or conversion workflows, the Domo guide suggests tracking attributed revenue or conversion lift as revenue impact.": null,
+  "For process automation agents, cycle time reduction is measured as the reduction in end-to-end process duration compared to the pre-agent baseline.": null,
+  "The Domo AI agent KPI guide recommends comparing agent cost per resolution against human-handled equivalents as a way to estimate business impact.": null,
+  "The Domo glossary page describes a five-tier framework for AI agent KPIs that connects technical performance to measurable ROI, but the supplied excerpt does not name any comparison groups (e.g., control groups or baselines) used to estimate business impact.": null,
+  "The Domo guide says teams should capture pre-deployment baseline figures (cycle time, cost per resolution, error rates, customer satisfaction) for the workflow the agent will handle, so ROI can be calculated against that baseline.": null,
+  "Without pre-deployment baseline numbers, the Domo guide says calculating ROI becomes guesswork.": null
+ },
+ "version": "insight-verify-v4"
+}

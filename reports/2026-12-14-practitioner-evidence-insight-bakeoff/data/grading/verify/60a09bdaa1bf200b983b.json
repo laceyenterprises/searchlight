@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "cc19f4ee40727441",
+ "resolved_url": "https://slite.com/learn/self-maintaining-knowledge-base-guide",
+ "url": "https://slite.com/learn/self-maintaining-knowledge-base-guide",
+ "verdicts": {
+  "In Slite, AI search handles ingestion and keeps the index fresh, while Slite Agent runs the comparisons on all three triggers.": 1,
+  "Slite describes a maintenance agent that compares the wiki against a fresh index of connected tools on three triggers, the first being a schedule.": 1,
+  "Slite plans for approved docs to receive a 'self-maintained' status that places them on a recurring re-check cadence against the same source channels originally used to cross-reference them.": 1,
+  "Slite's retrieval layer keeps an always-fresh index of connected tools so the agent has current material to compare the wiki against.": 1,
+  "Slite's self-maintaining KB agent compares the wiki against a fresh index of connected tools on three triggers: a schedule, on demand, and event-based.": 1,
+  "The event-based trigger fires when a document flagged as self-maintained is due for a re-check.": 1,
+  "The event-based trigger in Slite's approach fires when a doc flagged as self-maintained is due for a re-check.": 1,
+  "The on-demand trigger fires when someone asks whether a document is still right.": 1,
+  "The on-demand trigger in Slite's approach fires when someone asks whether a doc is still right.": 1,
+  "The output of these triggered comparisons is a list of specific sections that no longer match a specific source, with a link to the source for verification.": 1,
+  "The scheduled trigger in Slite's approach is a weekly sweep of the whole knowledge base.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4946383a5a99a2f2",
+ "resolved_url": "https://harshalpatil.substack.com/p/blog-perf-writing-time-vs-views-2024",
+ "url": "https://harshalpatil.substack.com/p/blog-perf-writing-time-vs-views-2024",
+ "verdicts": {
+  "Harshal Patil removed the y-axis view counts, so absolute pageviews are not published.": 1,
+  "Harshal Patil's analysis of 800 data points from 77 posts in 2024 found longer posts tended to get more views on websites, but not on LinkedIn.": 1,
+  "In a personal blog analysis, the author wrote 77 posts in 2024 and analyzed about 800 data points across 4+ platforms.": 1,
+  "In the 2024 analysis, blog views correlate slightly positively with writing time, while LinkedIn views correlate slightly negatively.": 1,
+  "In the 2024 analysis, blog views correlate slightly with read time, while LinkedIn views show no such correlation.": 1,
+  "The author found longer year-end review posts did not resonate with readers and now splits long posts into a summary plus appendix-style posts.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,573 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "0678ed699a667985",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A0→A2 -a re-cut of the same text at induced structural boundaries, with no prefix -is worth +0.041 on Wikipedia-FA and +0.019 on QASPER.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2610.10170",
+   "source_index": 1,
+   "text": "Re-cutting the same text at induced structural boundaries with no prefix (A0→A2) improved coverage-aware nDCG@10 by +0.041 on Wikipedia Featured Articles.",
+   "url": "https://doi.org/10.48550/arxiv.2610.10170",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the pipeline improves MRR@5 from 0.374 to 0.463 (+23.8%) on the full set",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2608.00824",
+   "source_index": 2,
+   "text": "The three-stage chunking pipeline (header split, semantic merge, title-chain prefixing) raised MRR@5 from 0.374 to 0.463 (+23.8%) on the full 1600-query evaluation set.",
+   "url": "https://doi.org/10.48550/arxiv.2608.00824",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The study found that content-aware chunking significantly improves retrieval effectiveness over naive fixed-length splitting.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "structure-aware segmentation yields more stable early ranking behavior, reflected in higher nDCG@10 and MRR, while maintaining competitive recall",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The study found that structure-aware segmentation, which preserves legal hierarchy, yields more stable early ranking behavior in Kazakh legal RAG retrieval, reflected in higher nDCG@10 and MRR.",
+   "url": "https://ieeexplore.ieee.org/document/11596467/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Section chunks, ~375 words | 2 | 97.7% | 99.6% | 521 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the NRLC.ai retest, section-based chunks (~375 words, 2 retrieved) retrieved the answer 97.7% of the time across 797 questions on a pooled 50-article BM25 index.",
+   "url": "https://nrlc.ai/research/headings-chunking-retest/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "re-cutting the same text at section boundaries, with nothing added, raised the retrieval score from 0.362 to 0.403 on Wikipedia",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In arXiv:2610.10170, re-cutting the same text at section boundaries (structural chunking) with nothing added raised the retrieval score (coverage-nDCG@10) on Wikipedia from 0.362 to 0.403.",
+   "url": "https://kaizen-ai-strategy.com/en/blog/page-structure-ai-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On a benchmark of 20 SOP PDFs and 100 questions, PALC achieves the best step-level retrieval across K={5,10,15}.",
+   "quote_found": true,
+   "resolved_url": "https://inass.org/wp-content/uploads/2025/12/2026043059-3.pdf",
+   "source_index": 7,
+   "text": "On a benchmark of 20 SOP PDFs and 100 questions, Procedural-Aware Layout Chunking (PALC), which builds chunks around procedures and section headings, achieved the best step-level retrieval across K={5,10,15}.",
+   "url": "https://doi.org/10.22266/ijies2026.0430.59",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ToC is a significant main effect on answer quality (d = +0.41, p = 0.031), with the largest gains in completeness (+0.40) and usefulness (+0.40)",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2607.24781",
+   "source_index": 8,
+   "text": "ToC-guided page retrieval (heading-based retrieval) had a significant positive main effect on answer quality, with effect size d = +0.41 (p = 0.031).",
+   "url": "https://doi.org/10.48550/arxiv.2607.24781",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structure-aligned chunks with real heading paths beat contextualized fixed windows by +0.022 and +0.012 cov-nDCG@10",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the Kuehlkamp, Moreira and Rund study, structure-aligned chunks (split along document structure such as headings) beat contextualized fixed windows by +0.022 and +0.012 cov-nDCG@10 on the two corpora tested.",
+   "url": "https://www.ozercemkelahmet.com/articles/contextual-retrieval-chunk-context-headers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Heading-aware | 2,713 | 534 | 0.0% | 2.1% | 0.712 | 0.933 | 0.804 |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On the FastAPI docs benchmark, heading-aware chunking (split at headings, then paragraph-pack) raised hit@1 from 0.389 (Fixed 800/100) to 0.712.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A0→A2 -a re-cut of the same text at induced structural boundaries, with no prefix -is worth +0.041 on Wikipedia-FA and +0.019 on QASPER.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2610.10170",
+   "source_index": 1,
+   "text": "Re-cutting the same text at induced structural boundaries with no prefix (A0→A2) improved coverage-aware nDCG by +0.019 on QASPER.",
+   "url": "https://doi.org/10.48550/arxiv.2610.10170",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "from 0.828 to 0.925 (+11.7%) on the answerable subset (n=563)",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2608.00824",
+   "source_index": 2,
+   "text": "On the answerable subset (n=563), the pipeline raised MRR@5 from 0.828 to 0.925 (+11.7%).",
+   "url": "https://doi.org/10.48550/arxiv.2608.00824",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paragraph Group Chunking (PGC) achieved the highest mean nDCG@5 ($\\approx 0.459$; Figure 2), outperforming the next-best Dynamic Token Size Chunking (DFC; 0.441)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Paragraph Group Chunking achieved the highest mean nDCG@5 (about 0.459) across all evaluated domains and embedding models, ahead of Dynamic Token Size Chunking (0.441).",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "while maintaining competitive recall",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Structure-aware segmentation maintained competitive recall in the Kazakh legal RAG experiments, so the ranking gains did not come at a notable cost to recall.",
+   "url": "https://ieeexplore.ieee.org/document/11596467/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 200-word windows | 4 | 98.2% | 99.7% | 630 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The benchmark's 200-word windows (4 retrieved) retrieved the answer 98.2% of the time, slightly higher than section chunks (97.7%), returning more words on average (630 vs 521).",
+   "url": "https://nrlc.ai/research/headings-chunking-retest/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "from 0.098 to 0.117 on the scientific papers",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In arXiv:2610.10170, section-boundary chunking raised the retrieval score on the scientific papers (QASPER) collection from 0.098 to 0.117.",
+   "url": "https://kaizen-ai-strategy.com/en/blog/page-structure-ai-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At K=10, PALC improves step-level Recall@10 from 0.204 (Fixed) and 0.177 (Layout) to 0.371",
+   "quote_found": true,
+   "resolved_url": "https://inass.org/wp-content/uploads/2025/12/2026043059-3.pdf",
+   "source_index": 7,
+   "text": "At K=10, PALC raised step-level Recall@10 from 0.204 (fixed-window chunking) and 0.177 (raw layout-block chunking) to 0.371.",
+   "url": "https://doi.org/10.22266/ijies2026.0430.59",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Completeness score 3.74 3.94 +0.20 Accuracy score 3.79 3.90 +0.11",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2607.24781",
+   "source_index": 8,
+   "text": "Enabling ToC raised the completeness score from 3.74 to 3.94 (+0.20) and the accuracy score from 3.79 to 3.90 (+0.11).",
+   "url": "https://doi.org/10.48550/arxiv.2607.24781",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "and beat the placebo by +0.010 and +0.016. Their summary: \"the cause is content, not tokens.\"",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the same study, structure-aligned chunks with real heading paths beat the placebo (heading paths shuffled across documents) by +0.010 and +0.016 cov-nDCG@10, indicating the gain comes from content rather than added tokens.",
+   "url": "https://www.ozercemkelahmet.com/articles/contextual-retrieval-chunk-context-headers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Heading-aware + heading path | 2,713 | 534 | 0.0% | 2.1% | 0.785 | 0.966 | 0.859 |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Prepending the heading path (Page title > Section > Subsection) to heading-aware chunks raised hit@1 further to 0.785, hit@5 to 0.966, and MRR to 0.859.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structure-aligned chunks with heading-path prefixes beat contextualized fixed windows by +0.022 cov-nDCG@10 on Wikipedia-FA and +0.012 on QASPER.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2610.10170",
+   "source_index": 1,
+   "text": "Structure-aligned chunks with real heading paths beat contextualized fixed windows by +0.022 cov-nDCG@10 on Wikipedia-FA and +0.012 on QASPER, both Holm-significant.",
+   "url": "https://doi.org/10.48550/arxiv.2610.10170",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with four of five categories improving and only the adversarial distractor category slightly degrading ($-16.7\\%$)",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2608.00824",
+   "source_index": 2,
+   "text": "Four of five query categories improved with the pipeline; only the adversarial distractor category degraded slightly (-16.7%).",
+   "url": "https://doi.org/10.48550/arxiv.2608.00824",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Precision@1 $\\approx$ 24%, Hit@5 $\\approx$ 59%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Paragraph Group Chunking reached Precision@1 of about 24% and Hit@5 of about 59%.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "preserves legal hierarchy while applying semantic refinement within structural boundaries to control chunk length and coherence",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The structure-aware semantic chunking pipeline preserves legal hierarchy and applies semantic refinement within structural boundaries to control chunk length and coherence.",
+   "url": "https://ieeexplore.ieee.org/document/11596467/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 200-word windows (4) vs section chunks (2) | +0.5 | −0.6 to +1.4 | 12 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The paired difference between 200-word windows (4 chunks) and section chunks (2 chunks) was +0.5 percentage points with a 95% interval of -0.6 to +1.4, so section splitting showed no statistically distinguishable accuracy change.",
+   "url": "https://nrlc.ai/research/headings-chunking-retest/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On both collections, the change of cut was worth two to four times the heading prefix.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Changing the cut to structural chunks was worth two to four times as much as adding a heading-path prefix on both collections.",
+   "url": "https://kaizen-ai-strategy.com/en/blog/page-structure-ai-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "nDCG@10 from 0.246/0.197 to 0.349 (95% bootstrap CIs reported)",
+   "quote_found": true,
+   "resolved_url": "https://inass.org/wp-content/uploads/2025/12/2026043059-3.pdf",
+   "source_index": 7,
+   "text": "At K=10, PALC raised nDCG@10 from 0.246 (fixed) and 0.197 (layout) to 0.349.",
+   "url": "https://doi.org/10.22266/ijies2026.0430.59",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Avg citations per answer 5.73 6.39 +0.66",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2607.24781",
+   "source_index": 8,
+   "text": "Enabling ToC increased average citations per answer from 5.73 to 6.39 (+0.66).",
+   "url": "https://doi.org/10.48550/arxiv.2607.24781",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tested four ways of adding document structure, including LLM-generated chunk contexts and heading-path metadata, on 200 Wikipedia Featured Articles and 1,585 QASPER papers.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The study tested on 200 Wikipedia Featured Articles and 1,585 QASPER papers, comparing four ways of adding document structure, including LLM-generated chunk contexts and heading-path metadata.",
+   "url": "https://www.ozercemkelahmet.com/articles/contextual-retrieval-chunk-context-headers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size chunks crossed section boundaries 59% of the time. Heading-aware chunks never did.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Heading-aware chunks never crossed a section boundary, whereas fixed-size chunks crossed sections 58.8% of the time (Fixed 800/100).",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the move from fixed windows to bare structure-aligned chunks (A0→A2) is worth two to four times the marginal heading-path step (A2→A3).",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2610.10170",
+   "source_index": 1,
+   "text": "Most of the gain from structure comes from where the text is cut: the boundary step is worth two to four times the heading-path step.",
+   "url": "https://doi.org/10.48550/arxiv.2610.10170",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "(1) header-split respects ##-level document structure instead of character counts",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2608.00824",
+   "source_index": 2,
+   "text": "The header-split stage respects ##-level document structure rather than character counts.",
+   "url": "https://doi.org/10.48550/arxiv.2608.00824",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "simple fixed-size character chunking as baselines performed poorly (nDCG@5 < 0.244, Precision@1 $\\approx$ 2-3%)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Simple fixed-size character chunking baselines performed poorly, with nDCG@5 below 0.244 and Precision@1 of about 2-3%.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "The approach is evaluated under sparse, dense, and hybrid retrieval configurations on a curated Kazakh legal corpus.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The structure-aware chunking approach was evaluated under sparse, dense, and hybrid retrieval configurations on a curated Kazakh legal corpus.",
+   "url": "https://ieeexplore.ieee.org/document/11596467/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every condition found the answer at least 96.4% of the time, and only removing the subject's name moved the result by more than chance.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Every chunking condition found the answer at least 96.4% of the time; only removing the subject's name moved results more than chance.",
+   "url": "https://nrlc.ai/research/headings-chunking-retest/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adding the true heading path on top of those structural chunks added much less: 0.011 on Wikipedia, 0.009 on the papers.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Adding the true heading path on top of structural chunks added only 0.011 on Wikipedia and 0.009 on the scientific papers.",
+   "url": "https://kaizen-ai-strategy.com/en/blog/page-structure-ai-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average human faithfulness is 1.39 for PALC vs 1.22 (Fixed) and 0.74 (Layout)",
+   "quote_found": true,
+   "resolved_url": "https://inass.org/wp-content/uploads/2025/12/2026043059-3.pdf",
+   "source_index": 7,
+   "text": "PALC improved end-to-end answer faithfulness: average human faithfulness was 1.39 for PALC versus 1.22 for fixed and 0.74 for layout chunking.",
+   "url": "https://doi.org/10.22266/ijies2026.0430.59",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ToC contributes 20% of citations despite adding only 2.9 pages per query",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2607.24781",
+   "source_index": 8,
+   "text": "ToC contributed about 20% of citations (250 page citations, 20.4%) while adding only about 2.9 pages per query.",
+   "url": "https://doi.org/10.48550/arxiv.2607.24781",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Naive two-stage hierarchical retrieval hurt, by -0.033 and -0.015.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Naive two-stage hierarchical retrieval hurt retrieval performance in the study, by -0.033 and -0.015.",
+   "url": "https://www.ozercemkelahmet.com/articles/contextual-retrieval-chunk-context-headers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "But heading-aware chunks of the same average size scored 0.93. The remaining gap comes from respecting section boundaries.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A size-matched fixed 530/100 control reached hit@5 of 0.766 versus 0.933 for heading-aware chunks of the same average size, indicating that section-boundary respect, not only chunk size, drives the gain.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A2→A3, the addition of the real heading path, adds only +0.011 and +0.009.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2610.10170",
+   "source_index": 1,
+   "text": "Adding the real heading path on top of structure-aligned chunks (A2→A3) adds only +0.011 on Wikipedia-FA and +0.009 on QASPER.",
+   "url": "https://doi.org/10.48550/arxiv.2610.10170",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fixed-threshold splitting produced 272 garbage chunks (content glued across section boundaries) and 31% duplication",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2608.00824",
+   "source_index": 2,
+   "text": "The baseline fixed-threshold splitting produced 272 garbage chunks and 31% duplication in the production Markdown knowledge base, polluting retrieval.",
+   "url": "https://doi.org/10.48550/arxiv.2608.00824",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "36 segmentation methods spanning fixed-size, semantic, structure-aware, hierarchical, adaptive, and LLM-assisted approaches are benchmarked across six diverse knowledge domains using five different em",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The study benchmarked 36 segmentation methods (including structure-aware ones) across six domains and five embedding models, using nDCG@5 as the primary metric.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "cross-encoder reranking does not provide consistent gains in this setting and significantly increases latency",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In this setting, cross-encoder reranking did not give consistent gains and significantly increased latency.",
+   "url": "https://ieeexplore.ieee.org/document/11596467/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Adding the heading path to named chunks | 0.0 | −0.4 to +0.4 | 2 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Prefixing section chunks with the heading path (Article > Section > Subsection) changed retrieval by 0.0 points (95% interval -0.4 to +0.4), so headings attached to chunks did not help.",
+   "url": "https://nrlc.ai/research/headings-chunking-retest/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "rose from 0.248 with fixed windows to 0.302 with structural chunks and real heading paths.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "On the scientific papers, the share of evidence passages in the top 50 results rose from 0.248 with fixed windows to 0.302 with structural chunks and real heading paths.",
+   "url": "https://kaizen-ai-strategy.com/en/blog/page-structure-ai-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gemini-based faithfulness is 1.31 vs 1.27 and 0.77.",
+   "quote_found": true,
+   "resolved_url": "https://inass.org/wp-content/uploads/2025/12/2026043059-3.pdf",
+   "source_index": 7,
+   "text": "Gemini-based faithfulness scores were 1.31 for PALC versus 1.27 for fixed and 0.77 for layout chunking.",
+   "url": "https://doi.org/10.22266/ijies2026.0430.59",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it outperforms query-side decomposition + verification (d = +0.32, p = 0.036)",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2607.24781",
+   "source_index": 8,
+   "text": "ToC combined with answer-side completeness check outperformed query-side decomposition plus completeness check by d = +0.32 (p = 0.036).",
+   "url": "https://doi.org/10.48550/arxiv.2607.24781",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It cost nothing and added 7 points of hit@1.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Adding the heading path to each chunk added about 7 points of hit@1 at no cost.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Real paths beat shuffled paths of identical format, depth, and length (+0.0099 Wikipedia-FA; +0.0161 QASPER",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2610.10170",
+   "source_index": 1,
+   "text": "Real heading paths beat shuffled placebo paths of identical format, depth and length, by +0.0099 on Wikipedia-FA and +0.0161 on QASPER.",
+   "url": "https://doi.org/10.48550/arxiv.2610.10170",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "de-prefixing changes the top-1 result in 86.9% of queries",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2608.00824",
+   "source_index": 2,
+   "text": "Removing the title-chain prefix changed the top-1 retrieval result in 86.9% of queries, showing the prefix restructures retrieval rather than decorating it.",
+   "url": "https://doi.org/10.48550/arxiv.2608.00824",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "dynamic token sizing is strongest in biology, physics and health, while paragraph grouping is strongest in legal and maths",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Best chunking strategy varies by domain: dynamic token sizing is strongest in biology, physics and health, while paragraph grouping is strongest in legal and maths.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "In legal domains, retrieval performance is closely linked to how documents are segmented into retrieval units.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The paper reports that retrieval performance in legal domains is closely linked to how documents are segmented into retrieval units.",
+   "url": "https://ieeexplore.ieee.org/document/11596467/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Removing the subject's name (section chunks) | −1.4 | −2.6 to −0.1 | 15 |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Replacing the article title with \"it\" in section chunks reduced answer retrieval by 1.4 percentage points (95% interval -2.6 to -0.1), and neither page title nor heading path restored it.",
+   "url": "https://nrlc.ai/research/headings-chunking-retest/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed windows with a generated context sentence scored 0.391 on Wikipedia and 0.114 on the papers.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Plain structural chunks (0.403 Wikipedia, 0.117 papers) outscored fixed windows with an LLM-generated context sentence (0.391 and 0.114).",
+   "url": "https://kaizen-ai-strategy.com/en/blog/page-structure-ai-retrieval/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reconstructs heading hierarchy and step boundaries from PDF layout blocks, merges contiguous steps into procedure-centric chunks, and attaches section-path metadata.",
+   "quote_found": true,
+   "resolved_url": "https://inass.org/wp-content/uploads/2025/12/2026043059-3.pdf",
+   "source_index": 7,
+   "text": "PALC reconstructs heading hierarchy and step boundaries from PDF layout blocks, merges contiguous steps into procedure-centric chunks, and attaches section-path metadata. This is a procedure-aware approach, not plain splitting by heading.",
+   "url": "https://doi.org/10.22266/ijies2026.0430.59",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "gains are directionally larger on longer documents (up to +1.50 on 118 pages), though the trend does not reach significance with 8 documents",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2607.24781",
+   "source_index": 8,
+   "text": "ToC gains were directionally larger on longer documents (up to +1.50 on a 118-page document), but the trend was not statistically significant with 8 documents.",
+   "url": "https://doi.org/10.48550/arxiv.2607.24781",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paragraph packing alone didn’t help. It halves the number of broken code blocks",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Paragraph-packed 800 chunking alone did not improve retrieval (hit@1 0.375), because its chunks crossed sections 57.2% of the time, though it halved split code blocks.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A0 0.098 < P 0.109 < A1 0.114 < A2 0.117 < A3 0.125.",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2610.10170",
+   "source_index": 1,
+   "text": "On QASPER, bare structural cutting (A2 0.117) outscored LLM-contextualized fixed windows (A1 0.114) and raw fixed windows (A0 0.098); real heading paths scored highest (A3 0.125).",
+   "url": "https://doi.org/10.48550/arxiv.2610.10170",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with dual-annotator Cohen’s kappa 0.45 (unweighted, 16,000 score pairs)",
+   "quote_found": true,
+   "resolved_url": "https://arxiv.org/abs/2608.00824",
+   "source_index": 2,
+   "text": "The reported gains come from the full pipeline, not header splitting alone; the paper does not isolate the header-split stage's effect. Annotator agreement was moderate (Cohen's kappa 0.45).",
+   "url": "https://doi.org/10.48550/arxiv.2608.00824",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q16"
+}

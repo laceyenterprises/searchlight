@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "90aab0268fd7efa5",
+ "resolved_url": "https://business.daily.dev/resources/developer-relations-marketing-channel-how-devrel-drives-pipeline/",
+ "url": "https://business.daily.dev/resources/developer-relations-marketing-channel-how-devrel-drives-pipeline/",
+ "verdicts": {
+  "The daily.dev article lists DevRel-Qualified Leads (DRQLs), signups, and content reach as acquisition metrics measuring top-of-funnel success.": 1,
+  "The daily.dev article lists Monthly Active Developers (MAD) and API call volume as retention metrics reflecting long-term platform engagement.": 1,
+  "The daily.dev article lists Monthly Active Developers (MAD) and API call volume as retention metrics.": 1,
+  "The daily.dev article lists Time to Hello World (TTHW) and quickstart completion rate as activation metrics showing how effectively friction is reduced for developers.": 1,
+  "The daily.dev article lists developer engagement metrics including API call frequency, GitHub activity, documentation views, SDK implementation rates, feature activation, and onboarding completion.": 1,
+  "The daily.dev article lists influenced pipeline and trial-to-paid conversion as revenue metrics for DevRel.": 1,
+  "The daily.dev article lists influenced pipeline and trial-to-paid conversion as revenue metrics linking DevRel to ARR growth.": 1,
+  "The daily.dev article lists time to Hello World (TTHW) and quickstart completion rate as activation metrics for developer relations teams.": 1,
+  "The daily.dev article recommends tracking DevRel-Qualified Leads (DRQLs), signups, and content reach as acquisition metrics.": 1,
+  "The daily.dev article recommends tracking developer engagement metrics including API call frequency, GitHub activity, documentation views, SDK implementation rates, feature activation, and onboarding completion to show DevRel's contribution to pipeline.": 1,
+  "The daily.dev article sets a time-to-value benchmark of a \"Hello World\" in under 15 minutes.": 1,
+  "The daily.dev article suggests a target of DevRel-attributed signups making up 15% of total company signups.": 1,
+  "The daily.dev article suggests targeting DevRel-attributed signups at 15% of total company signups.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: connection_failed",
+ "digest": "b0567c393d0008c9",
+ "resolved_url": null,
+ "url": "https://www.washingtonpost.com/technology/2026/03/01/ai-journalism-writing-cleveland-plain-dealer/",
+ "verdicts": {
+  "The Plain Dealer estimated its AI rewrite desk freed one workday per affected reporter per week.": null,
+  "The Plain Dealer's filing expectation was four stories per reporter per day.": null
+ },
+ "version": "insight-verify-v4"
+}

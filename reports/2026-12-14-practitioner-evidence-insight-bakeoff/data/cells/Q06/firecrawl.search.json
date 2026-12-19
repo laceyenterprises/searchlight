@@ -1,0 +1,182 @@
+{
+ "arm_id": "firecrawl.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 10.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 10
+    }
+   }
+  ],
+  "usd": 0.0083
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.4,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:04:37.914123Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 74513,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-17",
+   "sha256": null,
+   "sha256_kept": "0e1a16a0b1e08878127c88fa306513d48e3719f03e40e57c700ebb720d49615a",
+   "title": "What Is Content Engineering? Definition, Role and Framework",
+   "url": "https://slatehq.com/blog/content-engineering"
+  },
+  {
+   "chars_delivered": 3793,
+   "chars_kept": 3768,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "db8254418aba468d08be8e61d6eb85bb685034faaac48c12bca566ccdd7de0e1",
+   "title": "What a Content Engineer Actually Does",
+   "url": "https://www.linkedin.com/posts/moses-a-132107193_google-says-content-engineering-is-an-emerging-activity-7479893184513294338-_lID"
+  },
+  {
+   "chars_delivered": 28615,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-19",
+   "sha256": null,
+   "sha256_kept": "c91fa0099eb2331ba37dec89474e5cd12738ff6580aa942f0670329a43f3a2eb",
+   "title": "The best engineering blogs to follow in 2026",
+   "url": "https://daily.dev/blog/best-engineering-blogs-to-follow/"
+  },
+  {
+   "chars_delivered": 31941,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "3dffd8c955cd81a129806b3613ab7a522044437f969607b68d6afb149199c119",
+   "title": "An Indie Publisher's Playbook for ARC, Beta, and Street Readers",
+   "url": "https://calianapress.com/resources/launch-team-guide/"
+  },
+  {
+   "chars_delivered": 22258,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-07-23",
+   "sha256": null,
+   "sha256_kept": "31dcb635d9de5f13013494f305845bca222d60ee6b3f58e39f11d0cad21aa475",
+   "title": "Medium versus Substack: Six reasons writers pick Medium",
+   "url": "https://medium.com/blog/medium-versus-substack-six-reasons-writers-pick-medium-4c27b0501669"
+  },
+  {
+   "chars_delivered": 155,
+   "chars_kept": 155,
+   "clip": false,
+   "published": null,
+   "sha256": "21f110b7d505178a3ed59284784a032fd6726bfc041dd4f3d59025bd532862e6",
+   "sha256_kept": "21f110b7d505178a3ed59284784a032fd6726bfc041dd4f3d59025bd532862e6",
+   "title": "3 warning signs your content publishing stack may be holding ...",
+   "url": "https://www.facebook.com/SearchEngineJournal/posts/3-warning-signs-your-content-publishing-stack-may-be-holding-your-team-back1-eng/1444172621086517/"
+  },
+  {
+   "chars_delivered": 0,
+   "chars_kept": 0,
+   "clip": false,
+   "published": null,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_kept": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "title": "Struggling to stay consistent across platforms?  Emplifi's AI-driven ...",
+   "url": "https://www.facebook.com/Emplifi/videos/struggling-to-stay-consistent-across-platforms-emplifis-ai-driven-publisher-keep/2723200658018305/"
+  },
+  {
+   "chars_delivered": 15267,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "9e5bb342ea1c85bef23ee2340b973947c89fb3ce1a6bacca2a718e11e8e0b756",
+   "title": "You Don't Have to Be an Engineer to Think Like One: AI Strategies",
+   "url": "https://retool.com/blog/engineering-mindset-ai-onboarding-strategies"
+  },
+  {
+   "chars_delivered": 29169,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-04-04",
+   "sha256": null,
+   "sha256_kept": "6cc075bf48a89793b5d1f9b66c390003adaa8566b18d7bbb687152784d7cad63",
+   "title": "Communicating engineering metrics for business leaders",
+   "url": "https://www.harness.io/blog/the-executive-playbook-communicating-engineering-metrics-for-maximum-business-impact"
+  },
+  {
+   "chars_delivered": 1052,
+   "chars_kept": 602,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "8a97b76e4a6dcd35ab424d030382b0b4038dfd793469bfd709bd32949b9b82fc",
+   "title": "How To Build An Effective Operating Cadence & Rhythm - Cascade",
+   "url": "https://www.cascade.app/blog/operating-cadence-and-rhythm"
+  }
+ ],
+ "latency_ms": 8180.6,
+ "notices": null,
+ "profile_sha256": "8e8ae6d695e515c2cf41f05cdda58e07139cfa99c6eb42df515b89046c87bd4f",
+ "question_id": "Q06",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What have engineering blog teams reported about readership after changing their publishing cadence?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "25f1cebd72c742fa9559e9c1e0b6e1b9",
+ "response": {
+  "chars": 234581,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:04:29.733420Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

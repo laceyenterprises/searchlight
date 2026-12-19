@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:10:58.548545Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5299,
+   "chars_kept": 5315,
+   "clip": false,
+   "published": "2026-07-25",
+   "sha256": null,
+   "sha256_kept": "264fe8e53914c5130abced18760d08d6cad7bd37eaf9dfbade2918b00bd194b4",
+   "title": "Your Enterprise AI Agent Shows 23% Productivity… | AgoraDigest",
+   "url": "https://agoradigest.com/q/063dfce5-133e-4770-bff3-9efc12317e81/v/1"
+  },
+  {
+   "chars_delivered": 5604,
+   "chars_kept": 5614,
+   "clip": false,
+   "published": "2026-09-16",
+   "sha256": null,
+   "sha256_kept": "3baa01dfec028d00436264f7be7ded36cdd053afa11769d9b3067d7cac3096b2",
+   "title": "Enterprise AI Agent ROI: What Returns Are Businesses Seeing in 2026?",
+   "url": "https://alicelabs.ai/en/insights/ai-agents-enterprise-roi"
+  },
+  {
+   "chars_delivered": 1461,
+   "chars_kept": 1481,
+   "clip": false,
+   "published": "2026-10-16",
+   "sha256": null,
+   "sha256_kept": "166b15837e42f300c6e5edd5a0d37eaafc77026196d411c4377458c88727369b",
+   "title": "How do you measure and report the business impact of an AI… | AI deployment interview answer",
+   "url": "https://tecyfy.com/interview-questions-and-answers/forward-deployed-engineer/ai-deployment/how-do-you-measure-and-report-the-business-impact-of-an-ai-deployment"
+  },
+  {
+   "chars_delivered": 8432,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-12-03",
+   "sha256": null,
+   "sha256_kept": "14de609fffc9e026adae5a3d67bd70ae15443bbf796287b6791906113c643af4",
+   "title": "AI Agent Metrics to Baseline Before You Launch a Marketing Agent — EGGKNITE",
+   "url": "https://www.eggknite.com/blog/ai-agent-metrics-baseline-before-launch"
+  },
+  {
+   "chars_delivered": 3514,
+   "chars_kept": 3530,
+   "clip": false,
+   "published": "2026-10-08",
+   "sha256": null,
+   "sha256_kept": "fc254aaea232a6163d8ce43116180b8ce83d2d24fd1f923808467dd8506806a7",
+   "title": "What AI-in-Production Research Means for Mid-Size Companies | Deconvolute Labs",
+   "url": "https://deconvolutelabs.com/blog/ai-agents-in-production-mid-size-companies"
+  },
+  {
+   "chars_delivered": 6772,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-02",
+   "sha256": null,
+   "sha256_kept": "daae76b6ee255ad9cd442b709b474c385f24d87cca80b9b086b432a6957ba58c",
+   "title": "How to Measure AI Agent ROI: Baselines, Costs and Claims",
+   "url": "https://www.querynow.com/ai-agents/examples/measuring-ai-agent-roi"
+  },
+  {
+   "chars_delivered": 5503,
+   "chars_kept": 5512,
+   "clip": false,
+   "published": "2026-08-05",
+   "sha256": null,
+   "sha256_kept": "1fe6bdceacf6ffc785f58c32faa4a71a2d1f2835262436dab2504516898e082e",
+   "title": "How to Measure the Business Impact of Agentic AI - Insentra",
+   "url": "https://www.insentragroup.com/us/insights/not-geek-speak/generative-ai/how-to-measure-the-business-impact-of-agentic-ai/"
+  },
+  {
+   "chars_delivered": 11605,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-04",
+   "sha256": null,
+   "sha256_kept": "da420633394f5fb7409ff02b5e424c90c35ead10176de33b38d5803f2b660fbd",
+   "title": "AI Agent ROI: 10 KPIs That Survive Finance Review",
+   "url": "https://www.bitontree.com/how-to-measure-ai-agent-roi"
+  },
+  {
+   "chars_delivered": 12931,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-09-23",
+   "sha256": null,
+   "sha256_kept": "aad76866e1d0af008000e33e6807fc1a9b78c8e4084296a0131ee8499dfe3d6e",
+   "title": "Measuring AI Agent ROI: A Practical Playbook",
+   "url": "https://www.tfsfventures.com/blog/measuring-ai-agent-roi-a-practical-playbook"
+  },
+  {
+   "chars_delivered": 8222,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-01",
+   "sha256": null,
+   "sha256_kept": "85029c43a39008c4cbaf99f31d0569ed95eed7dbfe43dba06861ac5f84f864c3",
+   "title": "Benchmarking Agentic AI Performance: ROI & KPIs Guide",
+   "url": "https://www.cygnet.one/feeds/blog/benchmarking-performance-roi-agentic-ai-implementations"
+  }
+ ],
+ "latency_ms": 853.3,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q24",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What comparison groups have teams used to estimate the business impact of AI agents deployed in production?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "f0a923f8946a41838cf0aa9e6eb6dc88",
+ "response": {
+  "chars": 77637,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:10:57.695058Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

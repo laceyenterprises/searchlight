@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "ca91917af432e615",
+ "resolved_url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+ "url": "https://chrisreddington.com/blog/devrel-tactics-to-strategy/",
+ "verdicts": {
+  "Better outcome-oriented questions for content include whether it reached the intended developers, led them to try the product, brought them back, or moved them between journey stages such as Evaluate to Learn or Learn to Build.": 1,
+  "Chris Reddington lists blog traffic, video views, community engagement rates and tutorial completion as tactical indicators of what DevRel teams are doing and how they are performing.": 1,
+  "DevRel teams commonly report tactical metrics such as video views, blog traffic, event attendance, GitHub stars, community growth and Net Promoter Scores.": 1,
+  "DevRel teams commonly report video views, blog traffic, event attendance, GitHub stars, community growth and Net Promoter Scores as evidence of what they did.": 1,
+  "DevRel.Agency's framing divides metrics into program goals (why), activity metrics (how), and community metrics (ecosystem strength); reporting only activity metrics yields 'motion without meaning'.": 1,
+  "In the 13 leader interviews, teams could report tutorial viewership but could not connect it to the company's product adoption targets.": 1,
+  "Of 13 DevRel leaders interviewed, only two could clearly link tactical activity to organisational strategy; the others had extensive dashboards and reporting but could not connect metrics like tutorial views to product adoption targets.": 1,
+  "Reddington argues these tactical metrics are necessary because a team that cannot tell whether content is consumed or the community is engaged cannot begin to understand its impact.": 1,
+  "Reddington describes many DevRel metrics as vanity metrics that are easy to collect and report but do not show the full story on their own.": 1,
+  "The article lists blog traffic, video views, community engagement rates, and tutorial completion as tactical DevRel metrics that indicate whether content is being consumed.": 1,
+  "The article notes that raw view counts (e.g., 10,000 views on a blog post) need a baseline for the content type and evidence that they reached the intended developers.": 1,
+  "The author suggests content effectiveness should be assessed by whether readers tried the product, returned, and moved between developer journey stages such as Evaluate to Learn or Learn to Build.": 1
+ },
+ "version": "insight-verify-v4"
+}

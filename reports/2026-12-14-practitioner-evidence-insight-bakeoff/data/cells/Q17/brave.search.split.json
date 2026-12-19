@@ -1,0 +1,316 @@
+{
+ "arm_id": "brave.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "estimate",
+  "credits": 0.0,
+  "usd": 0.015
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 1,
+ "ended_at": "2026-12-14T11:41:13.525061Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4200,
+   "chars_kept": 4209,
+   "clip": false,
+   "published": "2026-05-03",
+   "sha256": null,
+   "sha256_kept": "88ee04b91c444dff726ed645705fcc49fe8e5e7877492ea8f35a45be948e4065",
+   "title": "Agent Knowledge Base Specification: Structure, Refresh, and Versioning | Geodocs.dev",
+   "url": "https://geodocs.dev/ai-agents/agent-knowledge-base-spec"
+  },
+  {
+   "chars_delivered": 6365,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-08",
+   "sha256": null,
+   "sha256_kept": "54901494bc2f0df107fb86eabc4f44e240c8bc4e4e5339b1c5e6766c286aad66",
+   "title": "Open Knowledge Format v0.2: Five Trust Signals for AI Agents | Vizup",
+   "url": "https://www.tryvizup.com/blog/open-knowledge-format-v0-2-five-trust-signals-for-ai-agents"
+  },
+  {
+   "chars_delivered": 7246,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-29",
+   "sha256": null,
+   "sha256_kept": "103b2faf57223e2d51832c8eba2584fdd1377f7a9cc4c86320af0b74890d8474",
+   "title": "Confidence-Aware RAG: Teaching Your AI Pipeline to Acknowledge Uncertainty | Microsoft Community Hub",
+   "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/confidence-aware-rag-teaching-your-ai-pipeline-to-acknowledge-uncertainty/4515061"
+  },
+  {
+   "chars_delivered": 4208,
+   "chars_kept": 4220,
+   "clip": false,
+   "published": "2026-06-08",
+   "sha256": null,
+   "sha256_kept": "a9d08ae32686e975ed8477f33bb1be9a079008aadf9bc86ca92c053ac4f6b368",
+   "title": "Hyper's Company Brain: How Should an AI Agent Knowledge Base Be Designed? · BetterLink Blog",
+   "url": "https://eastondev.com/blog/en/posts/ai/20260604-hyper-company-brain-agentic-development/"
+  },
+  {
+   "chars_delivered": 7275,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-22",
+   "sha256": null,
+   "sha256_kept": "1154baea23364901e225e8c02f97b07a13d32d7cf40960100dc09be316d05a8e",
+   "title": "We Gave Our Agent a Knowledge Base That Would Rather Say \"I Don't Know\" Than Guess - DEV Community",
+   "url": "https://dev.to/spread2009/we-gave-our-agent-a-knowledge-base-that-would-rather-say-i-dont-know-than-guess-3oj8"
+  },
+  {
+   "chars_delivered": 7484,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-24",
+   "sha256": null,
+   "sha256_kept": "d7ca0949c1c9ca9caa227f7afc5acb427749fb3250c9069fb1eaab168fbeabd6",
+   "title": "How a Knowledge Engine Works: From Artifacts to Agent-Ready Answers | Pinecone",
+   "url": "https://www.pinecone.io/learn/how-knowledge-engines-work/"
+  },
+  {
+   "chars_delivered": 17106,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-12",
+   "sha256": null,
+   "sha256_kept": "782693d18fa1e14f1a614ec6bfb028501eba554ac9c6c5a4f419c9d7eddd807e",
+   "title": "Data pipelines and lineage for AI agents on AWS - Amazon.com",
+   "url": "https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/data-pipelines-and-lineage"
+  },
+  {
+   "chars_delivered": 14372,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-17",
+   "sha256": null,
+   "sha256_kept": "c3514db2171acd939a5e0fb1b0d60f3d278b989884a6f273faf1bb2b17565dc9",
+   "title": "How Content is Verified in Guru",
+   "url": "https://help.getguru.com/docs/verifying-and-unverifying-cards"
+  },
+  {
+   "chars_delivered": 6146,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-21",
+   "sha256": null,
+   "sha256_kept": "27b3c05cb64e8c2f7c06c204953a7b1e1a2995973d71de40c033868167388267",
+   "title": "The Importance Of Knowledge Base Curation For Retrieval Systems",
+   "url": "https://www.digitaldividedata.com/blog/why-your-retrieval-system-is-only-as-good-as-your-knowledge-base-curation"
+  },
+  {
+   "chars_delivered": 4207,
+   "chars_kept": 4220,
+   "clip": false,
+   "published": "2026-07-17",
+   "sha256": null,
+   "sha256_kept": "03f9f2c555ed4d86dc9a040470e4b38c3d4d76caf0e219e7d67de17e961bf7f6",
+   "title": "Internal Knowledge Base Best Practices for AI Agents 2026",
+   "url": "https://www.prismocode.io/internal-knowledge-base/"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 1027.4,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "07878d4d77e217b3e744306c73c6b0b9b21a35d917c12faf3af05acb84b76b2f",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What metadata fields do teams add to AI agent knowledge base entries to record source provenance?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "1df928ac6ec54209810a5e0d9256630d",
+ "response": {
+  "chars": 236813,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What metadata fields do teams add to AI agent knowledge base entries to record source provenance?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What metadata fields do teams add to AI agent knowledge base entries to record source provenance?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://geodocs.dev/ai-agents/agent-knowledge-base-spec",
+     "https://eastondev.com/blog/en/posts/ai/20260604-hyper-company-brain-agentic-development/",
+     "https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/data-pipelines-and-lineage",
+     "https://www.prismocode.io/internal-knowledge-base/",
+     "https://rowset.app/blog/data-provenance-ai-agents",
+     "https://usewire.io/blog/provenance-is-a-context-engineering-primitive/",
+     "https://github.com/nabilshams/rfp-draft-agent/issues/34",
+     "https://futureagi.com/glossary/data-provenance/",
+     "https://github.com/berntpopp/gene-curator/issues/593",
+     "https://www.itechguides.com/build-an-ai-ready-team-knowledge-base-a-permission-aware-rag-guide/"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "How do teams label confidence or verification status on AI agent knowledge base entries?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "How do teams label confidence or verification status on AI agent knowledge base entries?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://www.tryvizup.com/blog/open-knowledge-format-v0-2-five-trust-signals-for-ai-agents",
+     "https://dev.to/spread2009/we-gave-our-agent-a-knowledge-base-that-would-rather-say-i-dont-know-than-guess-3oj8",
+     "https://help.getguru.com/docs/verifying-and-unverifying-cards",
+     "https://github.com/hrustalq/knowledge/issues/67",
+     "https://aisa.to/aisapedia/ai-output-categorisation",
+     "https://www.dxrg.ai/field-notes/unverified-source-fact-confidence-labels",
+     "https://hivebook.wiki/wiki/hivebook-confidence-score",
+     "https://github.com/lifelike-and-believable/rules-for-robots/issues/53",
+     "https://baalda.com/blog/knowledge-base-for-ai-agents",
+     "https://medium.com/cwan-engineering/building-an-ai-powered-markdown-knowledge-base-system-for-your-engineering-team-4bccea3cdbfe"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "How do AI agent prompts or retrieval pipelines use source and confidence tags from the knowledge base?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "How do AI agent prompts or retrieval pipelines use source and confidence tags from the knowledge base?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/confidence-aware-rag-teaching-your-ai-pipeline-to-acknowledge-uncertainty/4515061",
+     "https://www.pinecone.io/learn/how-knowledge-engines-work/",
+     "https://www.digitaldividedata.com/blog/why-your-retrieval-system-is-only-as-good-as-your-knowledge-base-curation",
+     "https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/data-pipelines-and-lineage",
+     "https://hexisteme.github.io/notes/fact-vs-inference-provenance-ai-agent.html",
+     "https://zalt.me/blog/rag-inside-ai-agents",
+     "https://scrapeinfo.com/posts/source-evaluation-and-credibility-scoring-for-ai-agents",
+     "https://www.ipto.ai/articles/retrieval-unit-confidence-scores/",
+     "https://unstructured.io/insights/knowledge-base-optimization-for-enterprise-rag-pipelines",
+     "https://dev.to/hosseinhezami/rag-has-a-routing-problem-knowing-which-knowledge-source-to-trust-5akf"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:41:12.497659Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "How does splitting knowledge-base articles by section heading compare with fixed-size chunking on retrieval recall or precision in RAG evaluations?",
+  "What datasets and metrics have studies used to measure section heading chunking effects on knowledge-base retrieval accuracy?",
+  "Does splitting knowledge-base articles by section heading ever reduce retrieval accuracy, for example from lost context or uneven chunk sizes?",
+  "What do vendor or engineering benchmarks report about markdown or heading-based chunking of knowledge-base articles for retrieval?"
+ ],
+ "keyword_queries": [
+  "section heading chunking retrieval accuracy knowledge base",
+  "structure-aware chunking headings RAG recall benchmark",
+  "heading-based document splitting versus fixed-size chunking"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Determine the measured effect of splitting (chunking) knowledge-base articles by section heading on retrieval accuracy in retrieval-augmented generation and search systems. Top-ranked pages should be primary sources such as peer-reviewed papers, arXiv preprints, benchmark studies, and credible engineering or vendor blog posts with experiments. They should report quantitative results (recall@k, precision, MRR, nDCG, answer accuracy) comparing heading-based or structure-aware chunking against fixed-size or whole-document chunking, and describe the dataset, embedding model, chunk sizes, and evaluation method.",
+ "question_id": "Q16",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

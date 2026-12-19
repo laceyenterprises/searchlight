@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "f02f74dec3c6c05a",
+ "resolved_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+ "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+ "verdicts": {
+  "Anthropic advises that teams can start agent evals with 20-50 simple tasks drawn from real failures rather than waiting to build hundreds of tasks.": 1,
+  "Anthropic argues evals should be started early because early product requirements translate naturally into test cases, while waiting forces teams to reverse-engineer success criteria from a live system.": 1,
+  "Anthropic recommends building the initial eval dataset from the manual checks developers already run during development, such as behaviors verified before each release and common end-user tasks.": 1,
+  "Anthropic recommends reading sampled transcripts weekly and notes user feedback skews toward severe issues.": 1,
+  "Anthropic says converting user-reported failures into test cases makes the eval suite reflect actual usage, and that prioritizing by user impact focuses effort where it matters.": 1,
+  "Anthropic states that small samples suffice early in agent development because each system change tends to have a large, noticeable effect, whereas more mature agents need larger, harder evals to detect smaller effects.": 1,
+  "For agents already in production, Anthropic suggests mining the bug tracker and support queue to source eval tasks.": 1
+ },
+ "version": "insight-verify-v4"
+}

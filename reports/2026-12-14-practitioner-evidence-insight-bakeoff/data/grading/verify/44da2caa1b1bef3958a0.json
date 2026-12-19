@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d3b27a26afd9b24c",
+ "resolved_url": "https://nomadva.com/blog/how-to-brief-a-content-writer",
+ "url": "https://nomadva.com/blog/how-to-brief-a-content-writer",
+ "verdicts": {
+  "Nomad VAs recommends reviewing every draft against written acceptance criteria rather than against taste.": 1,
+  "Nomad VAs' acceptance checklist requires one clear primary call to action.": 1,
+  "Nomad VAs' acceptance checklist sets the meta description pass standard at 140 to 160 (characters).": 1,
+  "Nomad VAs' brief requires the keyphrase to appear in the H1, the first 100 words, one H2 and the slug.": 1,
+  "Nomad VAs' brief specifies the meta title at 50 to 60 characters, the meta description at 140 to 160 characters, and a three-to-six-word URL slug.": 1,
+  "Nomad VAs' ten-point acceptance checklist requires an answer-first intro, with a 40 to 60 word direct answer appearing in the first screen.": 1
+ },
+ "version": "insight-verify-v4"
+}

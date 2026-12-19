@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8b5e32ddf3421d39",
+ "resolved_url": "https://www.intercom.com/learning-center/chatbot-knowledge-base",
+ "url": "https://www.intercom.com/learning-center/chatbot-knowledge-base",
+ "verdicts": {
+  "Intercom advises testing a knowledge base agent before launch by running a sample of recent real conversations through it and checking every answer against the source article.": 1,
+  "Intercom recommends comparing which articles the agent cites in resolved conversations versus escalated ones, as a way to assess article-level performance.": 1,
+  "Intercom recommends reviewing the top ten articles in the resolution and escalation lists monthly, rewriting escalation-heavy articles first.": 1,
+  "Intercom says pre-launch testing of real questions against source articles is where contradictions and gaps missed by the content audit are found.": 1,
+  "Intercom says that when a tool reports only deflection, teams should check a sample of conversations by hand.": 1,
+  "Intercom suggests that articles frequently cited in handoffs signal problems such as ambiguity, outdated content, or a missing condition.": 1
+ },
+ "version": "insight-verify-v4"
+}

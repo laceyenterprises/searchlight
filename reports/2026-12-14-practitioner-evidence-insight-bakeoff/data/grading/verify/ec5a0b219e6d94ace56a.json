@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "5fc48aef510f419b",
+ "resolved_url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever",
+ "url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever",
+ "verdicts": {
+  "CircleCI's Shelly Stuart said output metrics show what is happening while developer experience data indicates whether it is sustainable.": 1,
+  "Commits, pull requests, story points, and deployment frequency have traditionally served as proxies for productivity.": 1,
+  "DORA metrics (deployment frequency, lead time for changes, change failure rate, mean time to recovery) are the industry benchmark for delivery system performance, not individual productivity.": 1,
+  "Laura Tacho's research on 18 companies found that pull request count alone kept misleading organizations measuring AI's impact, so successful companies paired activity numbers with a quality check.": 1,
+  "Laura Tacho's study of 18 companies found that pull request count alone was misleading, and successful companies paired activity numbers with a quality check before trusting them.": 1,
+  "Stack Overflow's 2025 Developer Survey found 84% of developers use or plan to use AI tools, but only 52% say the tools made them more productive.": 1,
+  "The DORA metrics are deployment frequency, lead time for changes, change failure rate, and mean time to recovery, and they measure delivery system performance rather than individual productivity.": 1,
+  "The SPACE framework measures developer and team effectiveness across satisfaction and well-being, performance, activity, communication and collaboration, and efficiency and flow.": 1,
+  "The SPACE framework measures productivity across satisfaction and well-being, performance, activity, communication and collaboration, and efficiency and flow.": 1,
+  "The SPACE framework, introduced by Nicole Forsgren and colleagues in 2021, measures developer and team effectiveness across satisfaction and well-being, performance, activity, communication and collaboration, and efficiency and flow.": 1,
+  "The article distinguishes activity metrics (commits, pull requests, tickets, story points) from outcome metrics (lead time, rework rate, customer adoption, incident rate).": 1,
+  "The article says engineering metrics should be sorted into activity (commits, pull requests, tickets, story points) and outcome (lead time, rework rate, customer adoption, incident rate) piles.": 1,
+  "The article suggests asking whether customers are adopting what gets built as an outcome-oriented measure.": 1,
+  "The article suggests customer adoption of what gets built and improving reliability are the outcome questions leaders should ask.": 1,
+  "The source does not address developer relations teams or reader action on technical articles; it discusses engineering productivity metrics, so the question is not directly answered by it.": 0
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "d5a08925552e4767",
+ "resolved_url": "https://technicalqa.com/qa-insights/rag-groundedness-testing-catches-hallucinations",
+ "url": "https://technicalqa.com/qa-insights/rag-groundedness-testing-catches-hallucinations",
+ "verdicts": {
+  "Technical QA calibrates an LLM judge for semantic support and contradiction against at least 100 hand-labeled examples.": null,
+  "Technical QA runs deterministic citation and entity checks before adding an LLM judge to the groundedness pipeline.": null,
+  "Technical QA splits answers into atomic claims using a lightweight parser, then manually reviews edge cases during calibration.": null,
+  "Technical QA's groundedness testing scores per claim rather than per answer, so unsupported facts cannot hide behind one correct sentence.": null,
+  "Technical QA's scoring stack includes citation fidelity, which checks whether each citation actually backs the sentence it sits beside.": null,
+  "Technical QA's scoring stack includes retrieval coverage, which checks whether the right chunk or document appeared in the retrieved set.": null
+ },
+ "version": "insight-verify-v4"
+}

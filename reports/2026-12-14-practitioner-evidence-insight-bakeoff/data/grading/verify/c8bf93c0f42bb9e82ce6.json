@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "37054216cd642f10",
+ "resolved_url": "https://00xcyd.github.io/blog/tying-a-fact-to-the-work-that-produced-it/",
+ "url": "https://00xcyd.github.io/blog/tying-a-fact-to-the-work-that-produced-it",
+ "verdicts": {
+  "ARTEX's patch adds provenance values recorded_activity, operator_input, and unverified, and downgrades uncorroborated facts to inference so they cannot prove the goal.": 1,
+  "In ARTEX, fact records carried `confidence: observed | inferred` and a source of target_response, tool_output, third_party_intel, operator_input, or inference, but the model chose the labels, so hostile target text could be relabeled as tool output.": 1
+ },
+ "version": "insight-verify-v4"
+}

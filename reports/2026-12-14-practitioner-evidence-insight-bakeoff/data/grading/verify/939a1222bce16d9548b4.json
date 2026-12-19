@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "0088c82720fd2ee8",
+ "resolved_url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md",
+ "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md",
+ "verdicts": {
+  "Individual claims in OKF concepts are attributed to sources via markdown footnotes whose label matches a `sources[].id`.": 1,
+  "OKF `verified` entries use actor conventions such as `human:<id>` and `process:<id>` with timestamps to show who confirmed an entry.": 1,
+  "OKF concept frontmatter supports an optional `tags` list alongside `type`, `title`, `description` and `resource`.": 1,
+  "OKF defines an `Attested Computation` concept type so a consumer can confirm a value was produced by running a sanctioned computation.": 1,
+  "OKF derives trust tiers (unverified, machine-confirmed, human-reviewed) from a concept's `verified` field.": 1,
+  "OKF records per-source credibility signals (`author`, `usage_count`, `last_modified`) rather than a stored credibility score, leaving trust to be inferred by the consumer.": 1,
+  "OKF records provenance of a concept in a `sources` field listing the materials it derives from, internal or external to the bundle.": 1,
+  "OKF stores objective per-source credibility signals (author, usage_count, last_modified) rather than a credibility score, so consumers infer credibility.": 1,
+  "OKF uses a `verified` frontmatter field, kept distinct from `generated`, to record who or what has confirmed a concept's content against its sources or resource.": 1,
+  "The OKF spec defines a `sources` frontmatter field that records the materials a concept derives from, whether external or internal to the bundle, as its provenance mechanism.": 1,
+  "The OKF spec defines a `verified` frontmatter field from which a trust tier is derived: unverified, machine-confirmed, or human-reviewed.": 1,
+  "The `generated` field records how the current content was produced (by whom and when), while `verified` records who or what confirmed it; the two are kept distinct.": 1,
+  "The `generated` frontmatter field in OKF requires a `by` actor and can include an `at` datetime marking the content's last meaningful change.": 1
+ },
+ "version": "insight-verify-v4"
+}

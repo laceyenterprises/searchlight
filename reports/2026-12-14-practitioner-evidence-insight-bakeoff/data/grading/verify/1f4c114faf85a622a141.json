@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "f64b49347c55c637",
+ "resolved_url": "https://arxiv.org/abs/2512.04123v4",
+ "url": "https://arxiv.org/abs/2512.04123v4",
+ "verdicts": {
+  "In the MAP survey, 26% of teams report that no meaningful baseline exists for comparing their agent systems.": 0,
+  "In the MAP survey, only 39% of teams compare their agent systems to non-agentic baselines such as existing software or human execution.": 0,
+  "MAP found that deployed agents operate in latency-tolerant settings where they outperform human baselines even with long response times.": 0,
+  "The comparison baselines named in the MAP study for agent evaluation are existing software and human execution (non-agentic baselines).": 0
+ },
+ "version": "insight-verify-v4"
+}

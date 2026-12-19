@@ -1,0 +1,14 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "d0e3bbe9de9421b1",
+ "resolved_url": "https://blogcutter.com/2026-ai-writing-trends-how-blog-cutter-ai-transforms-long-form",
+ "url": "https://blogcutter.com/2026-ai-writing-trends-how-blog-cutter-ai-transforms-long-form",
+ "verdicts": {
+  "Blog Cutter AI claims conversion forms placed after key slices convert more and that emails with slice previews earn higher open rates, without quantified data.": null,
+  "Blog Cutter AI claims engagement time rises when long-form content is divided into clear segments, with no numbers provided.": null,
+  "Blog Cutter AI says heat maps are used to show reader hotspots within slices of a blog post.": null,
+  "Blog Cutter AI's analytics report clicks per slice, time on slice, and scroll depth (including drop-off points) as performance metrics for sliced blog content.": null,
+  "Blog Cutter AI's materials claim that sliced content shows higher click-through rates, though no specific figures are given.": null
+ },
+ "version": "insight-verify-v4"
+}

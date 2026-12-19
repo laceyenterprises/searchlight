@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "0e1c9815ef895f78",
+ "resolved_url": "https://www.databricks.com/blog/long-context-rag-performance-llms",
+ "url": "https://www.databricks.com/blog/long-context-rag-performance-llms?spm=a2c6h.13046898.publish-article.6.78d16ffaLTeJ04",
+ "verdicts": {
+  "Average retrieval recall rises with the number of retrieved chunks and context length, from 0.468 at 2k tokens to 0.95 at 128k tokens, then plateaus.": 1,
+  "Llama-3.1-405b's RAG performance begins to decrease after 32k tokens of context, while GPT-4-0125-preview's decreases after 64k tokens.": 1,
+  "Longer context is not always better for RAG: most models' accuracy declines past a certain context size.": 1,
+  "On FinanceBench, recall@k climbs from 0.097 at 2k context to 0.916 at 96k, showing that retrieving more content greatly improves coverage of the needed information on that dataset.": 1,
+  "Only a few models maintain consistent long-context RAG performance across all datasets evaluated.": 1,
+  "Retrieving more documents for a query raises the likelihood that the right information reaches the LLM, which can improve overall RAG system accuracy for long-context models.": 1
+ },
+ "version": "insight-verify-v4"
+}

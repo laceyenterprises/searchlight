@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "a74578058c8ddaab",
+ "resolved_url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+ "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+ "verdicts": {
+  "Customer corrections and negative feedback are listed by Fiddler as signals for selecting interactions for human review.": 1,
+  "Fiddler describes using automated evaluations to assess production traces at scale, with their results and other monitoring signals selecting cases for human review, since reviewing every interaction manually is impractical.": 1,
+  "Fiddler lists attempts by the agent to take actions that are not permitted as a selection signal for human review.": 1,
+  "Fiddler lists failed or inconclusive evaluation results as a signal for selecting production interactions for human review.": 1,
+  "Fiddler lists inaccurate final responses as a selection signal for human review.": 1,
+  "Fiddler lists unusual numbers of tool calls as a selection signal for human review.": 1,
+  "Fiddler recommends that each selected interaction retain its trace reference, agent configuration, relevant inputs and system state, and reason for selection, and that near-identical cases be deduplicated so one incident is not overrepresented.": 1,
+  "Fiddler suggests teams starting out focus selection on one high-impact task and a critical failure, such as a checkout agent submitting an order without approval or claiming a rejected order succeeded.": 1
+ },
+ "version": "insight-verify-v4"
+}

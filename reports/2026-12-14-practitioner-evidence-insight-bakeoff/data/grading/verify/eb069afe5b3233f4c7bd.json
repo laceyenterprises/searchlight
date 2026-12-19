@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "af507d7206b30e0b",
+ "resolved_url": "https://www.gamut.so/blog/best-ai-agents-for-business",
+ "url": "https://www.gamut.so/blog/best-ai-agents-for-business",
+ "verdicts": {
+  "A Microsoft-commissioned IDC study measured a 3.7x average return per dollar invested in AI, an investment-versus-return comparison.": 1,
+  "A Microsoft-commissioned IDC study measured a 3.7x average return per dollar invested in AI.": 1,
+  "Google Cloud found that 74% of executives achieved ROI within the first year of AI deployment.": 1,
+  "Google Cloud found that 74% of executives achieved ROI within the first year, comparing outcomes against the first year of investment.": 0,
+  "IBM's 2025 CEO Study found only 25% of AI initiatives delivered expected ROI, a comparison of results against expectations.": 1,
+  "IBM's 2025 CEO Study found only 25% of AI initiatives delivered expected ROI, i.e. results compared against expectations.": 1,
+  "Klarna's AI agent deployment was assessed against human customer service performance, where customer satisfaction dropped on complex queries and the company rehired humans.": 0,
+  "Klarna's AI handled 2.3 million conversations in its first month, a throughput measure the source says must be paired with quality metrics in ROI calculation.": 1,
+  "McKinsey compared its back-office functions before and after deploying 25,000 AI agents alongside 40,000 human consultants, finding back-office functions shrank 25% while output rose 10%.": 1,
+  "PwC reports just 12% of CEOs achieved both revenue gains and cost reduction from AI.": 1,
+  "PwC reports that just 12% of CEOs achieved both revenue gains and cost reduction from AI.": 1,
+  "Teams using negative instruction sets (explicit boundaries on what agents must not do) reduced agent-related incidents by 60% within 90 days, a comparison against incident levels before adoption.": 1,
+  "Wiley, a Salesforce Agentforce customer, saw a more than 40% increase in case resolution during back-to-school season after implementation, a before/after comparison against its prior performance.": 1
+ },
+ "version": "insight-verify-v4"
+}

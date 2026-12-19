@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "b0d73ee56b57a91b",
+ "resolved_url": "https://upscend.com/blogs/how-to-run-an-ai-verification-checklist-before-publishing",
+ "url": "https://upscend.com/blogs/how-to-run-an-ai-verification-checklist-before-publishing",
+ "verdicts": {
+  "Upscend recommends piloting the checklist on one channel for two weeks and making it mandatory for medium- and high-risk content.": 1
+ },
+ "version": "insight-verify-v4"
+}

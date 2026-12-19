@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "2f8a7ccab1900c93",
+ "resolved_url": "https://www.fluxgraph.app/blog/linkedin-engagement-rate-benchmarks",
+ "url": "https://www.fluxgraph.app/blog/linkedin-engagement-rate-benchmarks",
+ "verdicts": {
+  "Flux personal-profile median rates per follower: 0.47% (1K–4,999), 0.26% (5K–9,999), 0.28% (10K–49,999), 0.18% (50K+).": 1,
+  "Flux reports median follower-based rates for tracked personal profiles of 0.47% (1,000–4,999), 0.26% (5,000–9,999), 0.28% (10,000–49,999), and 0.18% (50,000+).": 1,
+  "Flux's <1K result of 0.52% came from only two profiles, below its minimum for a benchmark.": 1,
+  "Flux's analysis of 13,275 posts from 133 personal profiles found a median follower-based engagement rate of 0.62% below 1 post/week versus 0.10% at 7+/week, confounded by audience size.": 1,
+  "Flux's under-1,000-follower result (0.52%) covers only two profiles and is labelled anecdotal rather than a benchmark.": 1,
+  "In Flux's sample, high-frequency accounts had 98,500 median followers versus 7,700 among infrequent posters, and Flux did not separate size from frequency.": 1
+ },
+ "version": "insight-verify-v4"
+}

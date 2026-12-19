@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "ac3dc71f0591a17e",
+ "resolved_url": "https://arxiv.org/html/2603.15911v1",
+ "url": "https://arxiv.org/html/2603.15911v1",
+ "verdicts": {
+  "A study of 278,790 code review conversations found over 95% of AI-agent comments focused on code improvement and defect detection, while humans additionally supplied understanding, testing and knowledge-transfer feedback.": 1,
+  "AI-generated code-review suggestions were adopted at 16.6% versus 56.5% for human suggestions; 28.7% of unadopted AI suggestions were incorrect.": 1,
+  "Conversations ending at an AI-agent response had higher rejection rates (7.1%–25.8%) than those ending at a human response (0.9%–7.8%).": 1
+ },
+ "version": "insight-verify-v4"
+}

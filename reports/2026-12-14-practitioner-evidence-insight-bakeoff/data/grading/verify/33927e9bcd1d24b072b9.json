@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "abdbcc31669e8786",
+ "resolved_url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/",
+ "url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/",
+ "verdicts": {
+  "A within-subjects experiment (N = 433) found a truth-falsity crossover effect: AI disclosure reduced perceived credibility of correct science information but increased perceived credibility of misinformation.": 1,
+  "In science communication (vaccines, vaping, medical advice), prior research consistently found AI disclosure lowered audience evaluations such as perceived effectiveness, argument strength, and quality.": 1,
+  "In the study, readers' negative attitudes towards AI significantly moderated the disclosure effects, while audience involvement had only limited influence.": 1,
+  "Prior work suggests AI disclosure may decrease perceived reliability and persuasiveness of content, empathy, and willingness to follow health advice.": 1,
+  "Some prior studies in journalism found that AI disclosure can reduce public trust and perceived accuracy (Toff & Simon, 2025; Altay & Gilardi, 2024).": 1,
+  "Studies in marketing and consumer contexts have found that AI disclosure does not necessarily reduce authenticity and can even enhance credibility.": 1
+ },
+ "version": "insight-verify-v4"
+}

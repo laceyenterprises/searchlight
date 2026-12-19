@@ -1,0 +1,197 @@
+{
+ "arm_id": "grok-native.search",
+ "cell_sha": "6db25eb922af053b",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "technical documentation 82%",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Docker's 2025 State of Application Development survey found technical documentation was the most-used online resource (82%) for learning to code.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "written tutorials 66%",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Docker's 2025 survey found written tutorials were used by 66% of respondents learning to code via online resources.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "blogs 63%",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Docker's 2025 survey found blogs were used by 63% of respondents learning to code via online resources.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reading documentation 29%",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Docker's 2025 survey, reading documentation was the preferred learning method for 29% of respondents, narrowly ahead of videos (28%) and side projects (28%).",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "developer communities, social media, and **blogs tied at 23%**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Docker's 2025 survey, blogs, developer communities and social media tied at 23% as ways of finding out about new tools across all industries.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "blogs 54%",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Docker's 2025 survey of IT respondents, blogs (54%) were the top way of finding out about new tools, ahead of developer communities (52%) and social media (50%).",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "books 25%",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Docker's 2025 survey found 25% of respondents across industries learned via books.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Technical documentation (is generated for/by the tool or system) | 8,555 | 58.9%",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In the Stack Overflow 2026 survey (n=14,530), technical documentation was the most-cited way of learning to code in the past year at 58.9%.",
+   "url": "https://survey.stackoverflow.co/2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Other online resources (e.g. standard search, forum, online community) | 7,518 | 51.7%",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In the Stack Overflow 2026 survey, 51.7% cited other online resources such as search, forums and online communities.",
+   "url": "https://survey.stackoverflow.co/2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stack Overflow or Stack Exchange | 4,909 | 33.8%",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In the Stack Overflow 2026 survey, 33.8% cited Stack Overflow or Stack Exchange as a way they learned to code.",
+   "url": "https://survey.stackoverflow.co/2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blogs or podcasts | 4,010 | 27.6%",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In the Stack Overflow 2026 survey, 27.6% cited blogs or podcasts as a way they learned to code.",
+   "url": "https://survey.stackoverflow.co/2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Books / physical media | 3,846 | 26.5%",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In the Stack Overflow 2026 survey, 26.5% cited books or physical media as a way they learned to code.",
+   "url": "https://survey.stackoverflow.co/2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI codegen tools **52.6%**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In the Stack Overflow 2026 survey, AI codegen tools were cited by 52.6%, placing second behind technical documentation.",
+   "url": "https://survey.stackoverflow.co/2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**internal documentation (design, product, or planning docs), wiki, or knowledge base 60.1%**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The Stack Overflow 2026 work-related question found internal documentation, wikis or knowledge bases were used most often by 60.1%, and official docs by 30.5%.",
+   "url": "https://survey.stackoverflow.co/2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Technical documentation is the most used resource**, with **nearly 68%**",
+   "quote_found": false,
+   "resolved_url": "https://survey.stackoverflow.co/2025/developers",
+   "source_index": 5,
+   "text": "The Stack Overflow 2025 survey found technical documentation was the most-used learning resource, at nearly 68% of respondents.",
+   "url": "https://survey.stackoverflow.co/2025/developers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**44%** learned with AI-enabled tools, up from **37%** in 2024.",
+   "quote_found": false,
+   "resolved_url": "https://survey.stackoverflow.co/2025/developers",
+   "source_index": 5,
+   "text": "In the Stack Overflow 2025 survey, 44% learned with AI-enabled tools, up from 37% in 2024.",
+   "url": "https://survey.stackoverflow.co/2025/developers/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "technical documentation 83.9%** and **Stack Overflow 80.3%",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Assemble Studio's summary of the Stack Overflow 2024 survey reports technical documentation (83.9%) and Stack Overflow (80.3%) as the two most commonly used online resources for learning to code.",
+   "url": "https://www.assemblestudio.com/blog/the-state-of-web-dev-the-stack-overflow-developer-survey-sparknotes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Written tutorials, blogs, how-to videos, and video-based e-courses** fill out the **top 6**.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The Stack Overflow 2024 survey placed written tutorials and blogs among the top 6 online learning resources.",
+   "url": "https://www.assemblestudio.com/blog/the-state-of-web-dev-the-stack-overflow-developer-survey-sparknotes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**13.5% cited newsletters or blogs** and **5.5% cited podcasts**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "In the Stack Overflow 2026 survey, 13.5% said newsletters or blogs influenced which technology to learn next, and 5.5% said podcasts.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**does not distinguish** blog reading from podcast listening",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "The Stack Overflow 2026 'blogs or podcasts' category does not distinguish blog reading from podcast listening.",
+   "url": "https://daily.dev/blog/how-developers-learn-consume-news-statistics/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q07",
+ "render": {
+  "chars_in": 5979,
+  "chars_out": 5979,
+  "citations_mapped": 10,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "f8844c206de09607"
+}

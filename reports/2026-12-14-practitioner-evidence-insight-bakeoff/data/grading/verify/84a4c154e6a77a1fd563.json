@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "ebfa988dbd9f240c",
+ "resolved_url": "https://arxiv.org/html/2601.19964",
+ "url": "https://arxiv.org/html/2601.19964",
+ "verdicts": {
+  "Google ran randomized A/B tests of IDE features with engineers assigned to treatment and control; a context-optimization test raised acceptance 5% but raised median latency 46%.": 1,
+  "Google's discoverability A/B test with 10,000+ users per group over one month increased prompts 40% and users sending at least one prompt 64%.": 1
+ },
+ "version": "insight-verify-v4"
+}

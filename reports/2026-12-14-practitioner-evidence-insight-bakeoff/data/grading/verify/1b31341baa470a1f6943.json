@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d5e0d84726f42877",
+ "resolved_url": "https://lp.jetbrains.com/python-developers-survey-2024/",
+ "url": "https://lp.jetbrains.com/python-developers-survey-2024?%5C_gl=1*1ohj2d6*%5C_gcl%5C_aw*R0NMLjE3NTQ5MjYxNTkuQ2owS0NRandxZWJFQmhEOUFSSXNBRlpNYmZ6NUlZZmZudjB4elh0YXZqVk5WUTYyY3JRM09GR3czUXhYUW5ENnZaazdwSUItUE44ZXVlNGFBa1luRUFMd193Y0I.*%5C_gcl%5C_au*MTczMjQ5NTYyNC4xNzUyNzU5NjY0*FPAU*MTczMjQ5NTYyNC4xNzUyNzU5NjY0*%5C_ga*MjA0NjM4MTA1Ny4xNzUyNzU5OTI1*%5C_ga%5C_9J976DJZ68*czE3NTYwOTgxNDkkbzUxJGcxJHQxNzU2MDk5MTg4JGo2MCRsMCRoMA..",
+ "verdicts": {
+  "AI tools were used by 27% of respondents to learn about new Python tools, and among learners usage for this purpose rose from 19% in 2023 to 27% in 2024.": 1,
+  "Blogs were used by 38% of Python developers surveyed to learn about new tools and technologies.": 1,
+  "Books were used by 28% of respondents in 2023 and 22% in 2024 to learn about new Python tools and technologies, a decline.": 1,
+  "In the 2024 Python Developers Survey, 58% of respondents reported learning about new tools and technologies through documentation and APIs, up from 55% in 2023.": 1,
+  "Python.org was used by 44% of respondents in 2023 and 41% in 2024 to learn about new Python tools and technologies.": 1,
+  "Stack Overflow was used by 42% of respondents in 2023 and 43% in 2024 to learn about new Python tools and technologies.": 1
+ },
+ "version": "insight-verify-v4"
+}

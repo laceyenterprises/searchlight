@@ -1,0 +1,235 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:05:20.480221Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2100,
+   "chars_kept": 2117,
+   "clip": false,
+   "page_chars_delivered": 2193,
+   "page_chars_kept": 2186,
+   "page_clip": true,
+   "page_sha256_kept": "7010c6b24513ad39dcc744398c5b063bca3ce30b48832c72a634bf01e9d382ab",
+   "post_step": "fetched",
+   "published": "2026-07-07",
+   "sha256": null,
+   "sha256_kept": "68599dcb2446759102da281c08f25e5a4b2abd2beb9810affcce4f50b59b58a9",
+   "title": "Why company engineering blogs go quiet after a big launch | Hexbrief Blog",
+   "url": "https://www.hexbrief.com/blog/why-company-blogs-go-quiet-after-launch"
+  },
+  {
+   "chars_delivered": 1748,
+   "chars_kept": 1767,
+   "clip": false,
+   "page_chars_delivered": 1629,
+   "page_chars_kept": 1626,
+   "page_clip": true,
+   "page_sha256_kept": "a15f015e6d7228670996cd96300b82798d1b749069c16f39d8583129c2be9c13",
+   "post_step": "fetched",
+   "published": "2026-07-14",
+   "sha256": null,
+   "sha256_kept": "99d94bc26232db49a0f5369d0f53eef317b82802d16b748e105e7bcd45e12d36",
+   "title": "What the Engineering Blog Says That the Founder Won't — RJP",
+   "url": "https://ryanjpeterson.com/insights/engineering-blog-signal"
+  },
+  {
+   "chars_delivered": 1768,
+   "chars_kept": 1785,
+   "clip": false,
+   "page_chars_delivered": 1711,
+   "page_chars_kept": 1706,
+   "page_clip": true,
+   "page_sha256_kept": "14d657f731d05532ffdd3c7f6088eba508a7443425e200efd42d412b5dd5576a",
+   "post_step": "fetched",
+   "published": "2026-07-01",
+   "sha256": null,
+   "sha256_kept": "19fd955992cde9531bea91548b239d8160ff3608441b5f6ddec6256f06273153",
+   "title": "Blog Traffic Dropping Despite Publishing? 5 Causes",
+   "url": "https://www.clicklaboratory.com/content-analytics/blog-traffic-dropping-despite-publishing"
+  },
+  {
+   "chars_delivered": 1805,
+   "chars_kept": 1826,
+   "clip": false,
+   "page_chars_delivered": 1955,
+   "page_chars_kept": 1945,
+   "page_clip": true,
+   "page_sha256_kept": "66016f83a34fb106832b3e6aaad25160a5219ea9bef4c379004a3069dd756075",
+   "post_step": "fetched",
+   "published": "2026-10-19",
+   "sha256": null,
+   "sha256_kept": "f7da30a6154fb8c08880a33d7a54a298f8f9b8f019202661d50988344ef4c890",
+   "title": "How to Start a Tech Blog That Gets Read (2026) | Misar.Blog",
+   "url": "https://www.misar.blog/@misar-blog/articles/how-to-start-tech-blog-that-gets-read-2026"
+  },
+  {
+   "chars_delivered": 2091,
+   "chars_kept": 2107,
+   "clip": false,
+   "page_chars_delivered": 1738,
+   "page_chars_kept": 1732,
+   "page_clip": true,
+   "page_sha256_kept": "53e9e06eeee21bef4f45f809b73362b8a75d21c5f1b9334715b78c71588f6d25",
+   "post_step": "fetched",
+   "published": "2026-08-13",
+   "sha256": null,
+   "sha256_kept": "fe0a23c20d9f9545e0620e669cafa862617f4be509640b791f90ad9a3108c72d",
+   "title": "How Blog Publishing Frequency Affects Your Rankings · Ranksector Blog · Ranksector",
+   "url": "https://ranksector.com/blog/how-blog-publishing-frequency-affects-rankings"
+  },
+  {
+   "chars_delivered": 710,
+   "chars_kept": 731,
+   "clip": false,
+   "page_chars_delivered": 1967,
+   "page_chars_kept": 1963,
+   "page_clip": true,
+   "page_sha256_kept": "4ba0b4fdb3505c49571ac59dd7f74eb9257cd3d8243bdf496cf1926eb6f50a4a",
+   "post_step": "fetched",
+   "published": "2026-04-17",
+   "sha256": null,
+   "sha256_kept": "90528f57a2883ee65ad3a3965e6496d69dbd8361c2431561f569f8fcc821e7b0",
+   "title": "What Is Content Engineering? Definition, Role and Framework",
+   "url": "https://slatehq.com/blog/content-engineering"
+  },
+  {
+   "chars_delivered": 1946,
+   "chars_kept": 1955,
+   "clip": false,
+   "page_chars_delivered": 2091,
+   "page_chars_kept": 2050,
+   "page_clip": true,
+   "page_sha256_kept": "7d2c7d3af2a1139d247c557e9fd00250c150cfc11aa0f5fa0f53dae256c94d5c",
+   "post_step": "fetched",
+   "published": "2026-07-01",
+   "sha256": null,
+   "sha256_kept": "71e24e0712eb3efab9e8121a1146fdc3d40fc90a42e12df32af8350caebbe673",
+   "title": "Sustainable Publishing Cadence: The Complete 2026 Guide",
+   "url": "https://www.thesharpdigital.com/blog/sustainable-publishing-cadence-the-complete-2026-guide"
+  },
+  {
+   "chars_delivered": 2187,
+   "chars_kept": 2204,
+   "clip": false,
+   "page_chars_delivered": 2330,
+   "page_chars_kept": 2323,
+   "page_clip": true,
+   "page_sha256_kept": "f6d95bc6a9ebdad8a432a65b1324c66594c237c28c720a0e50cece5b5d050cb1",
+   "post_step": "fetched",
+   "published": "2026-09-15",
+   "sha256": null,
+   "sha256_kept": "9fa49c56c389d4078a65ce38a32ee3d02cddb6f9a989191dcf1ce03adb7814a6",
+   "title": "Why Your Substack Open Rate Is Falling While Your Audience Grows | Narrareach",
+   "url": "https://www.narrareach.com/blog/substack-open-rate-falling-audience-growing"
+  },
+  {
+   "chars_delivered": 2132,
+   "chars_kept": 2140,
+   "clip": false,
+   "page_chars_delivered": 2246,
+   "page_chars_kept": 2230,
+   "page_clip": true,
+   "page_sha256_kept": "a0339e44a58bf26a6135073406b1bc2d48db14816182c2d4f619f314b9153788",
+   "post_step": "fetched",
+   "published": "2026-11-11",
+   "sha256": null,
+   "sha256_kept": "9f5aafcb20013413efb5fecf0b80cc5aa75607f3ac910324f1fd21da1bdbd918",
+   "title": "The best newsletters for engineering managers and tech leads in 2026 | daily.dev",
+   "url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads"
+  },
+  {
+   "chars_delivered": 1056,
+   "chars_kept": 1078,
+   "clip": false,
+   "page_chars_delivered": 1867,
+   "page_chars_kept": 1862,
+   "page_clip": true,
+   "page_sha256_kept": "21af68d0619f1ab6cb7650fe329b31a950ce50bea52a31c67d070f8602e9a702",
+   "post_step": "fetched",
+   "published": "2026-08-05",
+   "sha256": null,
+   "sha256_kept": "4f7026cfc7242b8031b3876aab9a6f811f588c66deaa6e7a5dbb2164acbbd154",
+   "title": "Blog Publishing Frequency: Proven Best SEO Cadence 2026",
+   "url": "https://whitewolfmarketing.com/blog-publishing-frequency"
+  }
+ ],
+ "latency_ms": 4843.7,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q06",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What have engineering blog teams reported about readership after changing their publishing cadence?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q06-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "c261d2b9d35041f58f74834a650d495f",
+ "response": {
+  "chars": 21084,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:05:15.636466Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

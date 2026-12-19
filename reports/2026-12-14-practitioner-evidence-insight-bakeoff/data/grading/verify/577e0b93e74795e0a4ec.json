@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "5306b1afce22d425",
+ "resolved_url": "https://arxiv.org/html/2606.20898",
+ "url": "https://arxiv.org/html/2606.20898",
+ "verdicts": {
+  "Average per-query cost was about $0.1181 for long-context prompting versus about $0.0046 for keyword RAG and $0.0045 for semantic RAG, more than an order of magnitude difference.": 1,
+  "Helpfulness showed a similar but smaller separation: long-context prompting was helpful in 79.63% (mini) and 75.93% (nano) of cases, versus 76.54% and 71.60% for semantic RAG.": 1,
+  "In a 324-pair matched comparison, long-context prompting reached 73.1% correctness versus 65.4% for OpenAI semantic RAG, a 7.7 percentage point advantage for long context.": 1,
+  "In an evaluation of 324 matched question/evaluation pairs, the long-context approach achieved 73.1% correctness versus 65.4% for OpenAI semantic RAG.": 1,
+  "In discordant pairs, long-context prompting was correct where semantic RAG was not in 52 cases, versus 27 cases where semantic RAG was correct and long-context was not.": 1,
+  "In discordant pairs, long-context prompting was correct where semantic RAG was not in 52 cases, whereas semantic RAG was correct where long-context was not in 27 cases.": 1,
+  "Long-context prompting outperformed OpenAI semantic RAG in aggregate accuracy by 7.7 percentage points.": 1,
+  "Other prior work cited in the paper found that extra context does not always help, and that order-preserving retrieval can outperform long-context prompting with fewer tokens.": 1,
+  "The long-context accuracy gain came at a much higher cost: about 26 times the per-query token cost of semantic RAG.": 1,
+  "With the gpt-5.4-mini model, long-context prompting achieved 75.93% correctness versus 67.28% for semantic RAG and 62.35% for keyword RAG.": 1,
+  "With the gpt-5.4-nano model, long-context prompting achieved 70.37% correctness versus 63.58% for semantic RAG and 59.26% for keyword RAG.": 1
+ },
+ "version": "insight-verify-v4"
+}

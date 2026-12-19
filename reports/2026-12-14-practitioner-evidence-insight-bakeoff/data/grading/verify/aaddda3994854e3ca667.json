@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "de79a9530a75d538",
+ "resolved_url": "https://arxiv.org/html/2606.26289v2",
+ "url": "https://arxiv.org/html/2606.26289v2#S1",
+ "verdicts": {
+  "A study of AI coding-agent adoption compared 2,246 treated GitHub repositories with 3,798 propensity-matched control repositories, finding a 0.019–0.048 decline in human-contributor density.": 1
+ },
+ "version": "insight-verify-v4"
+}

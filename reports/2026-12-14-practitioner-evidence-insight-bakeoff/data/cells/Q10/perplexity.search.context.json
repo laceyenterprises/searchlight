@@ -1,0 +1,195 @@
+{
+ "arm_id": "perplexity.search.context",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 14
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/context"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": {
+      "cost": {
+       "currency": "USD",
+       "total_cost": 0.003
+      },
+      "fetched_urls": 3
+     }
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:15:01.845884Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1054,
+   "chars_kept": 1069,
+   "clip": false,
+   "page_chars_delivered": 14501,
+   "page_chars_kept": 14417,
+   "page_clip": true,
+   "page_sha256_kept": "5f4c45a38e360512e0018ab3248a726c4ee6ecd1a8e98e4a13484363f9cada4b",
+   "post_step": "fetched",
+   "published": "2026-01-01",
+   "sha256": null,
+   "sha256_kept": "9b3f75757ae04488c6981e2219e3cf98fbfa968a48069680d3a9eece4758d258",
+   "title": "Developer Relations in 2026: The Career That Bridges Code, Community, and Business",
+   "url": "https://algeriatech.news/developer-relations-devrel-career-2026/"
+  },
+  {
+   "chars_delivered": 1470,
+   "chars_kept": 1473,
+   "clip": false,
+   "page_chars_delivered": 22612,
+   "page_chars_kept": 19999,
+   "page_clip": true,
+   "page_sha256_kept": "ab038f6e3dcb31dd0a95697634ba83323c43c7b1a3f5416c968a422d694f35e3",
+   "post_step": "fetched",
+   "published": "2026-03-29",
+   "sha256": null,
+   "sha256_kept": "6c0c56453dd6b1c372c906c87b09db5cef5972ab8438641ba3074f8f8e550a20",
+   "title": "DevRel Strategy: Developer Relations Guide 2026",
+   "url": "https://www.stackfyi.com/guides/devrel-strategy-developer-relations-guide-2026"
+  },
+  {
+   "chars_delivered": 2686,
+   "chars_kept": 2677,
+   "clip": true,
+   "page_chars_delivered": 30484,
+   "page_chars_kept": 18721,
+   "page_clip": true,
+   "page_sha256_kept": "a6393958d3f227e4460a88296b7c14081660f48484e98df7d266cf8e9a856d48",
+   "post_step": "fetched",
+   "published": "2025-11-06",
+   "sha256": null,
+   "sha256_kept": "8ff15d93c6932476df4f0b80fa019a71e4fe45378002618c3682c629255adda9",
+   "title": "The Community-Led Growth Framework for Developer-First Companies",
+   "url": "https://blog.stateshift.com/best-practices-for-devrel-programs/"
+  },
+  {
+   "chars_delivered": 1236,
+   "chars_kept": 1247,
+   "clip": false,
+   "published": "2025-05-09",
+   "sha256": null,
+   "sha256_kept": "5100c6b0c3e5bc61b2038e78c6c885594c2aa0848b98617fac8aa5093af9d547",
+   "title": "What Is DevRel (Developer Relations) and Why It Matters",
+   "url": "https://dev.to/austinwdigital/what-is-devrel-developer-relations-and-why-it-matters-1d42"
+  },
+  {
+   "chars_delivered": 356,
+   "chars_kept": 379,
+   "clip": false,
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "eae9bb4ee51e3b372cfa29459cbc40d0ad538e385fdf9c5a6dfc60932059367f",
+   "title": "Devrel Strategist (Grade A) - Claude Skill",
+   "url": "https://skills-marketing.vercel.app/skills/ferroxlabs-devrel-strategist-murage"
+  },
+  {
+   "chars_delivered": 436,
+   "chars_kept": 459,
+   "clip": false,
+   "published": "2026-05-01",
+   "sha256": null,
+   "sha256_kept": "be46bdbac9891cab7aad382c8486c63e758b6a13f3585de26633832dad58c840",
+   "title": "DevRel Content Marketing: Why Your IT Technical Blog Generates 300% Fewer Leads | Lead The Way",
+   "url": "https://leadtheway-marketing.com/en/blog/devrel-content-marketing-it-saas"
+  },
+  {
+   "chars_delivered": 759,
+   "chars_kept": 746,
+   "clip": true,
+   "published": "2025-12-29",
+   "sha256": null,
+   "sha256_kept": "8ad0287c5cabf5e03c272ccbf3e72a02377c6f4b09df4c43684552ef9685c758",
+   "title": "developer-marketing-guides/guide-12-metrics-attribution.html ...",
+   "url": "https://github.com/sderosiaux/developer-marketing-guides/blob/main/guide-12-metrics-attribution.html"
+  },
+  {
+   "chars_delivered": 1139,
+   "chars_kept": 1142,
+   "clip": false,
+   "published": "2025-07-04",
+   "sha256": null,
+   "sha256_kept": "a38c66190ec46ff848f51570ed2fc5e00cd09577181c4b865fc07beefe25a82d",
+   "title": "AiCMO-Marketing-Prompt-Collection/02_Product-Marketing/Go-To-Market-Strategy/Platform-&-API-Developer-Ecosystem-GTM-Intelligence-Engine.md at main · AICMO/AiCMO-Marketing-Prompt-Collection",
+   "url": "https://github.com/AICMO/AiCMO-Marketing-Prompt-Collection/blob/main/02_Product-Marketing/Go-To-Market-Strategy/Platform-&-API-Developer-Ecosystem-GTM-Intelligence-Engine.md"
+  },
+  {
+   "chars_delivered": 1117,
+   "chars_kept": 1132,
+   "clip": false,
+   "published": "2026-04-01",
+   "sha256": null,
+   "sha256_kept": "04f1e3eec15af320d2b4f1b91e69a6423d7b7fae4488951301d518acddf3d63e",
+   "title": "Developer Relations as a Marketing Channel: How DevRel Drives Pipeline",
+   "url": "https://business.daily.dev/resources/developer-relations-marketing-channel-how-devrel-drives-pipeline/"
+  },
+  {
+   "chars_delivered": 972,
+   "chars_kept": 975,
+   "clip": false,
+   "published": "2026-01-09",
+   "sha256": null,
+   "sha256_kept": "9215c58c0ea25c44701dbcc7d76749c7ee80bc0aa7aa08438a5131a51d342bd2",
+   "title": "Metrics for DevRel: How to Measure the Success of Developer Relations Teams",
+   "url": "https://blog.stateshift.com/metrics-for-devrel/"
+  }
+ ],
+ "latency_ms": 2839.8,
+ "notices": null,
+ "profile_sha256": "b0c34be72bbdfb722775f9b67f4f610c0d0c4c02e8a40387b49571b5f141aeee",
+ "question_id": "Q10",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "developer relations metrics technical article conversion",
+    "DevRel measuring blog post tutorial action",
+    "developer relations content attribution API activation metrics"
+   ],
+   "search_after_date_filter": "12/14/2024",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "5071669b52524d7b84303e49208841eb",
+ "response": {
+  "chars": 17195,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:14:59.006005Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "32ff595180f7d29b",
+ "resolved_url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance/",
+ "url": "https://recited.io/kb/human-ai-collaboration-in-content-creation/limits-of-all-ai-and-all-human-approaches/human-ai-collaboration-in-content-creation-workflows-ethics-and-quality-assurance",
+ "verdicts": {
+  "A media site tracks error rate, edit distance from first draft to final, and reader engagement for both AI-assisted and traditional pieces, and its editorial board pauses AI use in investigative formats until parity in accuracy and source transparency is consistently achieved.": 1,
+  "A strategic brief written by humans specifies the objective, audience, key messages, constraints, acceptable sources, and tone to ground AI generation in explicit context.": 1,
+  "AI-assisted content must meet the same accuracy, usefulness, tone, and ethical integrity standards as human-only content, and higher volume does not justify reduced rigor.": 1,
+  "Content cannot move to publishing until all QA checks are green.": 1,
+  "In an example product launch blog brief, the content lead specifies the ICP, two proof points, required terminology, and banned claims, and the AI draft must adhere to it.": 1,
+  "The editorial QA checklist for AI-assisted drafts requires verifying each claim against primary sources, running a bias scan for sensitive phrasing, confirming rights for included data, and logging reviewer sign-off.": 1
+ },
+ "version": "insight-verify-v4"
+}

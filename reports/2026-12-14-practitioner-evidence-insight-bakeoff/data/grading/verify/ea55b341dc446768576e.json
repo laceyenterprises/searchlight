@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "88aea35590a33397",
+ "resolved_url": "https://vandatateam.com/blog/human-review-loops-for-production-ai-agents",
+ "url": "https://vandatateam.com/blog/human-review-loops-for-production-ai-agents",
+ "verdicts": {
+  "Van Data Team advises using approval before action when the next step is expensive, irreversible, or externally visible, such as customer outreach, account changes, payment-related workflows, or actions crossing a policy boundary.": 1,
+  "Van Data Team describes escalation on exception as suited to workflows where standard cases are predictable but edge cases are hard: the agent handles standard cases and asks for help when the signal becomes weak or a rule no longer applies.": 1,
+  "Van Data Team describes sample-based review for high-volume workflows where checking everything is too costly; reviewers inspect a slice of outputs, watch quality trends, and feed adjustments into prompts, routing, or policy logic.": 1,
+  "Van Data Team recommends choosing review points by defining which failures would actually hurt the business, rather than adding human review out of discomfort with AI.": 1,
+  "Van Data Team recommends choosing review points by first defining concrete failures that matter, such as an incorrect customer message, an update to a revenue or access workflow, or a misleading summary for leadership or compliance.": 1,
+  "Van Data Team routes weak cases to reviewers by setting confidence thresholds, and maps the agent's risky actions to decide where review applies.": 1,
+  "Van Data Team says a strong answer on where review belongs should consider risk, confidence, reversibility, and operator load.": 1,
+  "Van Data Team sets confidence thresholds that route weak cases to a reviewer, after mapping the agent's risky actions.": 1,
+  "Van Data Team uses approval before action for steps that are expensive, irreversible, or externally visible, such as customer outreach, account changes, or payment-related workflows.": 1,
+  "Van Data Team uses escalation on exception, where the agent handles standard cases and sends cases to a reviewer when the signal is weak or a rule no longer applies.": 1,
+  "Van Data Team uses sample-based review for high-volume workflows where checking every output is too costly; reviewers inspect a slice of outputs and watch quality trends.": 1
+ },
+ "version": "insight-verify-v4"
+}

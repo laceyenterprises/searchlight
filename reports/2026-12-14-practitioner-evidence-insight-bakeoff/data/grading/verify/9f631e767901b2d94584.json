@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "4a2882c3bc91d86a",
+ "resolved_url": "https://www.socialinsider.io/reports/linkedin-engagement-benchmarks",
+ "url": "https://www.socialinsider.io/reports/linkedin-engagement-benchmarks",
+ "verdicts": {
+  "Socialinsider's 2026 LinkedIn report is broken down by page size, but the full report is behind a form.": 1
+ },
+ "version": "insight-verify-v4"
+}

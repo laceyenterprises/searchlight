@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "eaf81877130dfc33",
+ "resolved_url": "https://www.linkedin.com/pulse/chunking-cut-decides-hit-dilip-more-kxvwf",
+ "url": "https://www.linkedin.com/pulse/chunking-cut-decides-hit-dilip-more-kxvwf",
+ "verdicts": {
+  "In the RBI example, near-identical scores (0.771 vs 0.768) did not separate the right document from the wrong one, and a 44-character chapter-title chunk scored 0.779, above a fixed window listing wilful-defaulter acts (0.773).": 1,
+  "On 40 RBI directions, for the KYC applicability query, a section cut returned the correct KYC 'Applicability' passage (0.771) while fixed windows (0.768) and paragraph packs (0.733) returned securitisation directions content.": 1
+ },
+ "version": "insight-verify-v4"
+}

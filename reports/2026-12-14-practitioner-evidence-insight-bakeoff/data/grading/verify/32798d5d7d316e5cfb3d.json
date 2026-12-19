@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "de5e6699e6df9852",
+ "resolved_url": "https://cleverx.com/blog/b2b-developer-community-and-devrel-research-understanding-developer-audiences/",
+ "url": "https://cleverx.com/blog/b2b-developer-community-and-devrel-research-understanding-developer-audiences",
+ "verdicts": {
+  "CleverX classes page views and video watch count as vanity metrics for content, not goals to optimize.": 1,
+  "CleverX lists behavioral DevRel signals including documentation usage, time to first successful call, sign-ups, and active projects.": 1,
+  "CleverX suggests perception research tracking awareness, trust, and net sentiment among target developers over time to complement behavioral metrics.": 1,
+  "For advocacy, CleverX recommends tracking the share of developers who recommend unprompted through brand and sentiment tracking, rather than mentions volume.": 1,
+  "For content, CleverX recommends tracking whether docs reduced time to first success (via product analytics plus follow-up interviews) rather than page views or video watch count.": 1,
+  "For events, CleverX recommends measuring changed intent to try or adopt via pre and post surveys of matched attendees, instead of booth scans or session attendance.": 1
+ },
+ "version": "insight-verify-v4"
+}

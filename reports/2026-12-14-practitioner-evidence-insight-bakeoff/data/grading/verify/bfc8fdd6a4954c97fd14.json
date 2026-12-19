@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "843dfb4b8a26ead4",
+ "resolved_url": "https://www.beri.net/article/human-in-the-loop-agent-approval-gates-buyers-guide-reviewer-cost-kill-switch",
+ "url": "https://www.beri.net/article/human-in-the-loop-agent-approval-gates-buyers-guide-reviewer-cost-kill-switch",
+ "verdicts": {
+  "Amazon A2I's published routing sends inferences below 60% confidence to a human and samples 5% of those above 90%.": 1,
+  "Beri recommends moving reversible actions from blocking approval to a 5% after-the-fact random sample, while still routing low-confidence actions to the gate.": 1,
+  "Beri recommends planting known-bad items in 1–2% of the queue to score reviewer hit rate, and moving an action to sampling if approval rate stays above 95% for a month.": 1,
+  "Beri reports reviewer vigilance decay: detection fell 10–15% in the first 30 minutes, and reviewers approve almost everything when real problems are rare.": 1,
+  "Beri's gate test: gate actions that are hard to reverse and that someone outside the system would notice; the highest-consequence tier gets two people, and the remaining traffic gets sampled audit.": 1,
+  "Claude Code users approve 93% of permission prompts; in a study of 1,053 testers, human review caught 13.6% of harmful actions versus 89% for Anthropic's automated classifier.": 1,
+  "In Sibos 2026 bank deployments, agents repair and prepare payments while a person still releases them.": 1
+ },
+ "version": "insight-verify-v4"
+}

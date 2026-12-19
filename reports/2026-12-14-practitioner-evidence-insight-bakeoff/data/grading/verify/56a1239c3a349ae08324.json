@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "fa085b8f78c12d1d",
+ "resolved_url": "https://arxiv.org/html/2605.14421",
+ "url": "https://arxiv.org/html/2605.14421",
+ "verdicts": {
+  "MemLineage classifies memory as Trusted, Semi-trusted or External, with LLM-written descendants labelled Derived-Trusted or Derived-Untrusted.": 1,
+  "MemLineage records include writer, source and context hashes, trust level 0-3, parent IDs, attribution weights, timestamps and signatures.": 1
+ },
+ "version": "insight-verify-v4"
+}

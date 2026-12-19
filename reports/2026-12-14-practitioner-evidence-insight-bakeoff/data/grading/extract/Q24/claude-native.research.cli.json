@@ -1,0 +1,287 @@
+{
+ "arm_id": "claude-native.research.cli",
+ "cell_sha": "ea73f66094bea6ae",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Against no agent, revenue per visitor rose 10.0% (95% CI +5.1 to +14.9).",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the 'Selling in the Wild' randomized experiment, revenue per visitor rose 10.0% (95% CI +5.1 to +14.9) versus a no-agent control across 100 live sites in 14 industries.",
+   "url": "https://arxiv.org/abs/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Visitors to 100 live sites in 14 industries were randomized, May 1 – Sept 30, 2026, 14.8M visitors in total.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Selling in the Wild study randomized visitors across 100 live sites in 14 industries, 14.8M visitors in total, between May 1 and Sept 30, 2026.",
+   "url": "https://arxiv.org/abs/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among engaged visitors, Javo's conversion was 21.6% higher (95% CI +16.9 to +26.3).",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Among engaged visitors, the Javo agent's conversion was 21.6% higher (95% CI +16.9 to +26.3) than a frontier-model agent arm using the same interface and tools.",
+   "url": "https://arxiv.org/abs/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engaged conversion was 11.26% for the agent vs 11.20% for human associates.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "On 20 staffed sites, engaged conversion was 11.26% for the agent versus 11.20% for human associates, non-inferior within a −7% margin (one-sided p=0.004).",
+   "url": "https://arxiv.org/abs/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Cost per conversation was 1.8% of the human cost.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Selling in the Wild study, cost per conversation for the agent was 1.8% of the human cost.",
+   "url": "https://arxiv.org/abs/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the control saw an auto-reply saying no service was available; 44,614 consumers. Sales +16.3% and conversion +21.7%, both p<0.01.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Fang et al.'s cross-border e-commerce field experiments, the pre-sale chatbot control group saw an auto-reply saying no service was available; sales rose 16.3% and conversion 21.7% among 44,614 consumers.",
+   "url": "https://arxiv.org/html/2510.12049v5",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Seven field experiments ran Sept 2023 – June 2024. Six randomized consumers and one randomized products.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Fang et al. ran seven field experiments on a cross-border e-commerce platform from Sept 2023 to June 2024, six randomizing consumers and one randomizing products.",
+   "url": "https://arxiv.org/html/2510.12049v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "came only from the platform's internal analysis, with no significance tests.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The chargeback-defense and live-chat translation results in Fang et al. came only from the platform's internal analysis without significance tests.",
+   "url": "https://arxiv.org/html/2510.12049v5",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ratings for AI-eligible chats \"dropped substantially\".",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In an Alibaba/Taobao randomized experiment, control workers handled all chats themselves while treated workers supervised an AI that resolved AI-eligible chats; the agent shortened chats and ratings for AI-eligible chats dropped substantially.",
+   "url": "https://arxiv.org/abs/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human intervention preserved quality on technical escalations but not on emotional ones.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In the Alibaba human-supervised agent study, human intervention preserved quality on technical escalations but not emotional ones.",
+   "url": "https://arxiv.org/abs/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Top performers got worse because the tool disrupted their workflow.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In an Alibaba randomized study of an AI assistant for human agents, results showed faster service and higher ratings with no significant effect on retrials, while top performers got worse.",
+   "url": "https://arxiv.org/abs/2603.29888",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-interviewed applicants were 12% more likely to get an offer",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "In Jabarian & Henkel's study, 70,000 applicants were randomly interviewed by an AI voice agent or a human recruiter, and AI-interviewed applicants were 12% more likely to get an offer.",
+   "url": "https://ideas.repec.org/p/arx/papers/2607.28222.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the comparison was 10 random groups of engineers who never used either tool",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Microsoft's study used 10 random groups of engineers who never used the tools as a synthetic control (CausalImpact), with a 461-day pre-period and 115-day post-period.",
+   "url": "https://arxiv.org/html/2607.01418v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Merged PRs per engineer per day rose 24.0% (95% CI +14.5% to +33.7%).",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "At Microsoft, merged PRs per engineer per day rose 24.0% (95% CI +14.5% to +33.7%) among adopters of Claude Code and Copilot CLI versus the synthetic control.",
+   "url": "https://arxiv.org/html/2607.01418v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A placebo test with a fake rollout date of Oct 6, 2025 gave −1.1% (CI −10.6% to +8.6%)",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "A placebo test with a fake rollout date of Oct 6, 2025 gave −1.1% (CI −10.6% to +8.6%) in the Microsoft study, showing no false jump.",
+   "url": "https://arxiv.org/html/2607.01418v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the lift rose from +15.0% at 3 tool-use days a week to +50.1% at 5 or more.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "In the Microsoft within-person models, the lift rose from +15.0% at 3 tool-use days a week to +50.1% at 5 or more.",
+   "url": "https://arxiv.org/html/2607.01418v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "adopters chose themselves; merged PRs are a proxy for value; quality wasn't measured",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "The Microsoft study's adopters self-selected, and the authors work at Microsoft, which sells these tools.",
+   "url": "https://arxiv.org/html/2607.01418v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Data were Jellyfish telemetry from 720,542 engineers at 655 firms, Jan 2021 – Aug 2026.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Chen & Stratton used Jellyfish telemetry from 720,542 engineers at 655 firms with earlier vs later adopters, finding +35.7% PRs and +56.1% time from submission to approval twelve months after adoption.",
+   "url": "https://www.beri.net/article/harvard-jellyfish-study-ai-coding-agents-code-review-bottleneck-output-employment-engineering-org-design",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The August version (718 firms, data through March 2026) reported no significant change in resolved issues",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The Harvard study's earlier version (718 firms) reported no significant change in resolved issues, so the headline depends on version.",
+   "url": "https://www.beri.net/article/harvard-jellyfish-study-ai-coding-agents-code-review-bottleneck-output-employment-engineering-org-design",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Static-analysis warnings rose about 18% and cognitive complexity about 39%, and these persisted.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Agarwal, He & Vasilescu compared open-source repos adopting agents (first agent-authored PR) with matched controls, finding short-lived speed gains and persistent rises in static-analysis warnings (~18%) and cognitive complexity (~39%).",
+   "url": "https://arxiv.org/abs/2601.13597",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "669 developers in 103 repos were compared with 228 control developers from repos with no agent activity.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "An ESEM 2026 study compared 669 developers in 103 repos with 228 control developers from repos with no agent activity; PR descriptions got 76.8% longer.",
+   "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "each treated user was matched to a control user in the same calendar week a year earlier.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "NBER w35275 matched each treated GitHub user to a control user in the same calendar week a year earlier, across more than 100,000 developers.",
+   "url": "https://www.nber.org/system/files/working_papers/w35275/w35275.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "400 were randomly given two months of Claude Max (Claude Code access) and 560 were controls.",
+   "quote_found": false,
+   "resolved_url": "https://www.anthropic.com/research/social-science-rct",
+   "source_index": 11,
+   "text": "In Anthropic's RCT, 400 of 960 non-user researchers were randomly given two months of Claude Max and 560 were controls, with 248 existing users followed separately.",
+   "url": "https://anthropic.com/research/social-science-rct",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This gap may reflect who chose to adopt, which shows how an adopter-vs-non-adopter comparison can overstate impact.",
+   "quote_found": false,
+   "resolved_url": "https://www.anthropic.com/research/social-science-rct",
+   "source_index": 11,
+   "text": "Anthropic's randomized result showed projects started +14%, while existing adopters showed +24% projects and +27% papers, suggesting selection effects can overstate impact.",
+   "url": "https://anthropic.com/research/social-science-rct",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "a fall of 10% to more than 17% year over year in support cost per booking",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "Airbnb's AI support agent is linked to a year-over-year fall of 10% to more than 17% in support cost per booking, with no control group described.",
+   "url": "https://www.customerexperiencedive.com/news/airbnb-reduces-customer-support-cost-per-booking-17/874307/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "None described a control group.",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "On Q3 2026 earnings calls, Uber, DoorDash and Airbnb compared agent-driven orders with total volume without describing control groups.",
+   "url": "https://fortune.com/2026/11/10/ai-agents-uber-doordash-airbnb-limited-traction/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only 22 disclosed cost or financial impact (71 reported time savings, 10 revenue)",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "An audit of 150 deployments found only 22 disclosed cost or financial impact, and C.H. Robinson's example was a before/after quote coverage change from about 60–65% to 100%.",
+   "url": "https://forkast.news/the-enterprise-agent-maturity-gap-adoption-is-surging-but-the-deployments-that-work-stay-bounded-and-poorly-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "deflection and containment metrics hide repeat contacts and customers who gave up trying to reach a human",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "CMSWire warns that deflection and containment metrics hide repeat contacts and recommends a pre-launch baseline, staggered rollout as an experiment, and comparing AI-served B2B accounts with similar human-served accounts.",
+   "url": "https://www.cmswire.com/customer-experience/your-all-green-customer-experience-ai-dashboard-should-worry-you/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "randomizing at the account or team level so users who see the feature don't spill over into the control",
+   "quote_found": false,
+   "source_index": 17,
+   "text": "GrowthBook advises randomizing at the account or team level so users who see the feature don't spill over into the control.",
+   "url": "https://www.growthbook.io/blog/how-to-a-b-test-ai-a-practical-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent-simulated A/B results tend to be larger than real historical effects",
+   "quote_found": false,
+   "source_index": 18,
+   "text": "Agent-simulated A/B test results tend to be larger than real historical effects.",
+   "url": "https://arxiv.org/pdf/2608.02345",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q24",
+ "render": {
+  "chars_in": 10912,
+  "chars_out": 10912,
+  "citations_mapped": 20,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "e269f12c3566c400"
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "f57ee2faf71f45f8",
+ "resolved_url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+ "url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+ "verdicts": {
+  "DoorDash built a test scenario generation pipeline that extracts behavioral insights from historical support transcripts as the first component of its simulation architecture.": null,
+  "DoorDash uses LLM-as-a-judge evaluations, calibrated to match expert human judgment, to assess simulated conversations at scale and to check both whether a change fixed the target problem and whether it degraded existing metrics.": null,
+  "DoorDash's AI-driven offline simulator uses LLMs to play the customer dynamically, adapting to chatbot responses with pushback, clarifying questions and escalation, and also simulates tool calls and backend responses such as delivery status and refund decisions.": null,
+  "DoorDash's flywheel workflow is to write an evaluation capturing a observed failure mode, baseline the current system pass rate, modify the prompt, rerun the simulator, and iterate until exit criteria are met.": null,
+  "DoorDash's mock data blends test and production data to cover edge cases.": null,
+  "DoorDash's transcript analysis turns raw production transcripts into structured, reusable, parameterized test scenarios that capture the full behavioral richness of the conversations.": null,
+  "In the hallucination case study, DoorDash built a test set from observed failure cases and created a binary evaluation able to identify hallucinations before iterating on the fix.": null
+ },
+ "version": "insight-verify-v4"
+}

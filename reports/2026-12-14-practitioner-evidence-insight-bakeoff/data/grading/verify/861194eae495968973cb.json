@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "955e99da1c9d9bcb",
+ "resolved_url": "https://www.linkedin.com/posts/bruce-fram_contentstrategy-b2btech-appsec-activity-7419380684982702080-M_iK",
+ "url": "https://www.linkedin.com/posts/bruce-fram_contentstrategy-b2btech-appsec-activity-7419380684982702080-M_iK",
+ "verdicts": {
+  "A large competitor had not posted a blog in over a year, which the team noted when analyzing their own performance.": 1,
+  "Bruce Fram observed that one of their biggest competitors had not posted a blog in over a year.": 1,
+  "Bruce Fram's team concluded that blogs function as trust signals rather than engagement drivers.": 1,
+  "Bruce Fram's team found their blog drew thousands of site visitors per day but had minimal blog engagement.": 1,
+  "Bruce Fram's team found their traffic came from emails and social rather than from people reading blog posts.": 1,
+  "Bruce Fram's team plans to repurpose blog content for LinkedIn and email because that is where people actually engage.": 1,
+  "Bruce Fram's team reduced their cadence from weekly to two well-researched posts per month, prioritizing recency as a trust signal over SEO volume.": 1,
+  "The team concluded that blogs function as trust signals rather than engagement drivers.": 1,
+  "The team cut its publishing cadence from weekly to two well-researched posts per month, focusing on recency as a trust signal rather than SEO volume.": 1,
+  "The team plans to repurpose blog content for LinkedIn and email because that is where people actually engage.": 1,
+  "The team reported that traffic came from emails and social rather than people reading blog posts.": 1
+ },
+ "version": "insight-verify-v4"
+}

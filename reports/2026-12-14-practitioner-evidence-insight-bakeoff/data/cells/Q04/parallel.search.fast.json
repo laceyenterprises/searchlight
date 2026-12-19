@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:56:43.101956Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6125,
+   "chars_kept": 4863,
+   "clip": true,
+   "page_chars_delivered": 27235,
+   "page_chars_kept": 11002,
+   "page_clip": true,
+   "page_sha256_kept": "e7e0ccde6a1cebbb1213aa5aaf0dab3260a5e518bb0e6a9e88d194151f98bcb4",
+   "post_step": "fetched",
+   "published": "2023-01-25",
+   "sha256": null,
+   "sha256_kept": "07876363762c3f4294bb21d3d28706038a2c279d277c339101b7186319418a2c",
+   "title": "CNET Is Testing an AI Engine. Here's What We've Learned, Mistakes and All - CNET",
+   "url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all"
+  },
+  {
+   "chars_delivered": 430,
+   "chars_kept": 357,
+   "clip": true,
+   "page_chars_delivered": 341,
+   "page_chars_kept": 265,
+   "page_clip": true,
+   "page_sha256_kept": "75ede513e5176f7e47a81e07dfc01cd008df5f7b7d2ca4b60d782084609518be",
+   "post_step": "fetched",
+   "published": "2023-01-25",
+   "sha256": null,
+   "sha256_kept": "663eceefade571307aa5e9014c9db3cdc2436ebcc02f363d46fc883f113f31b1",
+   "title": "CNET found errors in more than half of its AI-written stories | The Verge",
+   "url": "https://www.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures"
+  },
+  {
+   "chars_delivered": 3301,
+   "chars_kept": 2605,
+   "clip": true,
+   "page_chars_delivered": 3426,
+   "page_chars_kept": 2594,
+   "page_clip": true,
+   "page_sha256_kept": "35f4264d0741bc8ad9374faf12036c448098ef6d0ab390bc7a9462f6b3d54379",
+   "post_step": "fetched",
+   "published": "2023-01-25",
+   "sha256": null,
+   "sha256_kept": "569bf70f2db01dc136ad010e8085c6c3fea63ba3355c3dfd8c452d9bd4f23dfc",
+   "title": "CNET had to correct most of its AI-written articles - Engadget",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html"
+  },
+  {
+   "chars_delivered": 399,
+   "chars_kept": 420,
+   "clip": false,
+   "published": "2023-01-25",
+   "sha256": null,
+   "sha256_kept": "bb51fa7acb732c71e091297a780ffbf8112636721221d511ab54b2d8fc61a364",
+   "title": "Plagued with errors: A news outlet’s decision to write stories with AI backfires | CNN Business",
+   "url": "https://www.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories"
+  },
+  {
+   "chars_delivered": 7014,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-04-26",
+   "sha256": null,
+   "sha256_kept": "c449eca68a9cfc72f92a33acb48ac2f72b6a14a037f38d7932fb15f909b75f60",
+   "title": "AI use in American newspapers is widespread, uneven, and rarely disclosed",
+   "url": "https://arxiv.org/html/2510.18774v4"
+  },
+  {
+   "chars_delivered": 5191,
+   "chars_kept": 4681,
+   "clip": true,
+   "published": "2023-01-17",
+   "sha256": null,
+   "sha256_kept": "eb3de1e398c95eebf43aa94f15d449efe4234f1fd67860bbaa1bd5fc116776dd",
+   "title": "CNET bot-written stories had several errors in them",
+   "url": "https://thedesk.net/2023/01/cnet-artificial-intelligence-ai-article-errors-futurism"
+  },
+  {
+   "chars_delivered": 387,
+   "chars_kept": 410,
+   "clip": false,
+   "published": "2024-03-13",
+   "sha256": null,
+   "sha256_kept": "a0dfcd78135591cabfc896744fede26101e7d71b90a96197502ac9ea28651efd",
+   "title": "AI news that’s fit to print: The New York Times’ editorial AI director on the current state of AI-powered journalism | Nieman Journalism Lab",
+   "url": "https://www.niemanlab.org/2024/03/ai-news-thats-fit-to-print-the-new-york-times-editorial-ai-director-on-the-current-state-of-ai-powered-journalism"
+  },
+  {
+   "chars_delivered": 465,
+   "chars_kept": 377,
+   "clip": true,
+   "published": "2023-01-17",
+   "sha256": null,
+   "sha256_kept": "6d0d42d9846de579e6d5d716a7c7175b2cb1e4560674309c8679801bbae8f53f",
+   "title": "CNET Is Reviewing the Accuracy of All Its AI-Written Articles After Multiple Major Corrections",
+   "url": "https://gizmodo.com/cnet-ai-chatgpt-news-robot-1849996151"
+  },
+  {
+   "chars_delivered": 3881,
+   "chars_kept": 3269,
+   "clip": true,
+   "published": "2026-07-01",
+   "sha256": null,
+   "sha256_kept": "f9fccba73db286faeb9425f656ac6fe2bbb9e6ddd9e93dfce4491552d543f111",
+   "title": "AI use in American newspapers is widespread, uneven, and rarely disclosed - ACL Anthology",
+   "url": "http://aclanthology.org/2026.acl-long.663"
+  },
+  {
+   "chars_delivered": 6924,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-26",
+   "sha256": null,
+   "sha256_kept": "0a752e1535b1a4f096ee07739232164ad5cbe8accaf0264650c7c4ef97296673",
+   "title": "How AI errors in journalism reached print at three publishers",
+   "url": "https://brenzuri.com/blog/ai-errors-in-journalism-three-publishers"
+  }
+ ],
+ "latency_ms": 1540.3,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q04",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2022-12-15"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Determine what share of AI-assisted articles reviewed in public editorial audits, newsroom reviews, or corrections analyses required factual corrections. Prioritize primary sources such as published audit reports, newsroom editor's notes, and academic or industry studies (e.g., Columbia Journalism Review, Poynter, Nieman Lab), plus credible reporting on cases like CNET, Sports Illustrated, and Gannett. Pages should state the number of articles audited, the number and percentage needing corrections, the audit's date, the methodology, and the type of errors found.",
+   "search_queries": [
+    "AI-assisted articles audit factual corrections percentage",
+    "AI-generated news articles corrections rate editorial audit",
+    "newsroom AI-written articles errors review corrected share"
+   ],
+   "session_id": "sl-parallel.search.fast-Q04-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "b151a6028c57408a8b51072c7220ea71",
+ "response": {
+  "chars": 37581,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T06:56:41.561636Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "d7cbbb158fe10613",
+ "resolved_url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content",
+ "url": "https://www.videntic.com/blog/ai-content-strategy-visibility-analysis-to-published-content",
+ "verdicts": {
+  "Videntic describes a constrained brief for AI-assisted articles as specifying a target question, reader, angle, mandatory claims, source requirements, internal pages to consider, exclusions, and a definition of success.": 1,
+  "Videntic recommends reviewing generated copy for generic phrasing, unsupported certainty, and repeated structures, with originality coming from a distinct editorial point of view.": 1,
+  "Videntic says each editorial action should have an owner, an evidence standard, and a measurement plan defined before production starts.": 1,
+  "Videntic's brief template converts an opportunity into instructions defining scope, claims, exclusions, sources, and acceptance criteria.": 1,
+  "Videntic's publication handoff criteria include confirming the final title, URL, metadata, links, media rights, approvals, publication date, and owner.": 1,
+  "Videntic's research ledger pairs every factual claim with its original source, publication date, reviewer, and verification status.": 1,
+  "Videntic's workflow requires that a person verify the original passage of a source and keep the URL with the claim it supports.": 1
+ },
+ "version": "insight-verify-v4"
+}

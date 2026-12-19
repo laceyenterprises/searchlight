@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:14:38.552265Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 617,
+   "chars_kept": 346,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "8c5e53bd88194be6e7ebdfffdff19c8c97fe364219f55c16a0f8a363b9593bb8",
+   "title": "16 developer productivity metrics top companies actually use",
+   "url": "https://getdx.com/blog/developer-productivity-metrics/"
+  },
+  {
+   "chars_delivered": 1118,
+   "chars_kept": 1057,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "f93b0fa7b4576681eb95957d308352783861ab0b1a8fb83f588df712a6ff1e8d",
+   "title": "Developer Productivity Metrics That Matter in 2026 | Early",
+   "url": "https://www.startearly.ai/post/developer-productivity-metrics/"
+  },
+  {
+   "chars_delivered": 301,
+   "chars_kept": 301,
+   "clip": false,
+   "published": null,
+   "sha256": "3692c5b82105e8d544a1463b9c21f7d372890b1eb0dd541a859464828b22794c",
+   "sha256_kept": "3692c5b82105e8d544a1463b9c21f7d372890b1eb0dd541a859464828b22794c",
+   "title": "Understanding developer well-being: measuring mental health and ...",
+   "url": "https://link.springer.com/article/10.1007/s10664-026-10830-6"
+  },
+  {
+   "chars_delivered": 859,
+   "chars_kept": 433,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "66563a3a77fe7042d33fa220c33a596ee058bc7ea60b394b1719d881ef93bd59",
+   "title": "Developer Metrics Encyclopedia: 70+ Stats for AI, Velocity, Debt, DORA, ...",
+   "url": "https://www.gitclear.com/developer_metrics_encyclopedia_illustrated_software_metrics_and_measurements"
+  },
+  {
+   "chars_delivered": 365,
+   "chars_kept": 331,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c7edee757397826fed17bca4d3d51e12ea7dfa42f26f0a51804a16b81a358dc9",
+   "title": "DORA's software delivery performance metrics",
+   "url": "https://dora.dev/guides/dora-metrics/"
+  },
+  {
+   "chars_delivered": 161,
+   "chars_kept": 161,
+   "clip": false,
+   "published": null,
+   "sha256": "543265c42183682713403e4ad573751d833bc9899f23236bc24d58cc58f65b6c",
+   "sha256_kept": "543265c42183682713403e4ad573751d833bc9899f23236bc24d58cc58f65b6c",
+   "title": "Exploring metrics with the SPACE model for developer productivity",
+   "url": "https://arxiv.org/html/2511.20955v1"
+  },
+  {
+   "chars_delivered": 828,
+   "chars_kept": 66,
+   "clip": true,
+   "published": null,
+   "sha256": "27edbceebec183a3c5fcb10fd01dce40746d4f9e39e01ff6e3c9fde8428ef941",
+   "sha256_kept": "bc6b9d56831c8221f4ce1fb095191dc39c3f32bb0c8df50caebaf5064a5b5d20",
+   "title": "Success Metrics for Platform Engineering Teams",
+   "url": "https://www.datadoghq.com/blog/platform-engineering-metrics/"
+  },
+  {
+   "chars_delivered": 445,
+   "chars_kept": 444,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ade720b9a3436c58534074d0b110b2fdd920921f7df105098e490b3bc3e82df0",
+   "title": "How to Measure DevRel Success: Metrics That Matter | KNOTiC",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations"
+  },
+  {
+   "chars_delivered": 431,
+   "chars_kept": 429,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "b62a5b0eb7255885173fb9afdef8584a2ceaa09cee25862064d1870d13b2300f",
+   "title": "How to Measure Developer Productivity in 2026",
+   "url": "https://www.catio.tech/blog/how-to-measure-developer-productivity"
+  },
+  {
+   "chars_delivered": 411,
+   "chars_kept": 364,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "a063c232531f1fc96a4716f198956afd8fb05ba4bbbf6c44a23bd335c143205c",
+   "title": "Measuring engineering productivity is harder than ever",
+   "url": "https://leaddev.com/reporting/measuring-engineering-productivity-is-harder-than-ever"
+  }
+ ],
+ "latency_ms": 2154.8,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q10",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What metrics have developer relations teams used to measure whether readers act on a technical article?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "216d98069aec45d7a91f17428358dd07",
+ "response": {
+  "chars": 7496,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:14:36.397389Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

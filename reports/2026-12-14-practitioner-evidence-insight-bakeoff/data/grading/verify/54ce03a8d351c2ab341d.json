@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "fd4f29ba4bbc07cd",
+ "resolved_url": "https://techsy.io/en/blog/rag-chunking-strategies",
+ "url": "https://techsy.io/en/blog/rag-chunking-strategies",
+ "verdicts": {
+  "Across the splitters Chroma measured, recall varied only modestly, with the choice of splitter worth up to about 9% in recall.": 1,
+  "Chroma's July 2024 study measured fixed-size token chunking at 86.7% recall and 5.1% precision at 200 tokens.": 1,
+  "Chroma's July 2024 study measured recursive character splitting at 88.5% recall and 7.0% precision at 200 tokens, a baseline for general document splitting but not a heading-based split.": 1,
+  "Chroma's study covered 472 queries, with recall of 86.7% to 91.7% across the measured splitters in the retrieve-5 rows.": 1,
+  "Precision varied several times more than recall across Chroma's measured splitters (1.5% to 8.0%, a 5.3x spread versus recall's 1.1x), so splitter choice mostly affects precision and token cost.": 1,
+  "The LLM-based splitter reached 91.7% recall but only 3.9% precision in Chroma's study, so top recall came with worse precision.": 1,
+  "The techsy.io ranking table lists document/structure-aware chunking (splitting on Markdown headers, HTML tags, AST boundaries) as having no public head-to-head benchmark yet, so no measured retrieval-accuracy effect is available for splitting by section heading.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "ede7c8513028adbd",
+ "resolved_url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications/",
+ "url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications",
+ "verdicts": {
+  "A faithfulness test should flag answers that introduce facts absent from the retrieved evidence, overstate uncertain evidence, or merge evidence incorrectly.": 1,
+  "Automated RAG regression tests run a fixed set of representative questions through the application and compare results against expected quality criteria.": 1,
+  "Citation presence alone does not establish grounding; a response can have citations and still be poorly grounded, so presence is only the first check.": 1,
+  "Citation tests also verify that every key claim has a citation, and that citation links are valid and formatting is stable.": 1,
+  "Citation tests check that the cited source actually supports the claim, that the citation points to a retrieved source, and that no citation is attached to unrelated evidence.": 1,
+  "Faithfulness tests check whether the generated answer is supported by the retrieved context, and are described as one of the most important RAG regression checks.": 1
+ },
+ "version": "insight-verify-v4"
+}

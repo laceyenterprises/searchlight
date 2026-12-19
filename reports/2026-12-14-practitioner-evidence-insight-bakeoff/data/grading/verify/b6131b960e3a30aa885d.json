@@ -1,0 +1,31 @@
+{
+ "capture": "captured",
+ "digest": "bb60d98677dc41fc",
+ "resolved_url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+ "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+ "verdicts": {
+  "Guerrilla Growth defines an AI-assisted brief as seven fields: reader, question, useful outcome, evidence, format, boundaries (prohibited claims), and owner (editor, technical reviewer, and publication authorizer).": 1,
+  "Guerrilla Growth instructs AI to propose an outline and list claims to verify, not to fill gaps with invented examples; suggested references remain leads until a person checks them.": 1,
+  "Guerrilla Growth names preparation time, reviewer time, number of material corrections, and whether the article answers the original question as measurement fields; its time comparison is fictional.": 1,
+  "Guerrilla Growth requires a qualified person to approve the brief, verify sources, and review the finished piece before publication.": 1,
+  "Guerrilla Growth's brief has seven fields: reader, reader's question, useful outcome, approved evidence, format, prohibited claims, and named human reviewer.": 1,
+  "Guerrilla Growth's example brief bans invented client results, guaranteed rankings, unsupported technical claims, and private customer information.": 1,
+  "Guerrilla Growth's pre-publication checklist says that if a critical source cannot be verified, the claim is removed or the article held, and rejected claims and unresolved gaps are recorded.": 1,
+  "Guerrilla Growth's worked example sets boundaries of no invented client results, guaranteed rankings, unsupported technical claims, or private customer information.": 1,
+  "In Guerrilla Growth's brief, AI may propose an outline, identify missing evidence and list claims needing verification, but must not fill gaps with invented examples; suggested references stay unverified until a person checks them.": 1,
+  "The Guerrilla Growth brief requires that a designated person has reviewed the final article before publication, along with confirming the question is genuine and important claims have evidence.": 1,
+  "The article advises keeping a record of rejected claims and unresolved gaps as part of acceptance.": 1,
+  "The article says that if a critical source cannot be verified, the claim should be removed or the article held.": 1,
+  "The article's checklist requires confirming the question is genuine, important claims have evidence, examples are accurately labeled, the next step is appropriate, and a designated person reviewed the final article.": 1,
+  "The brief requires a record of rejected claims and unresolved gaps to be kept.": 1,
+  "The brief requires that the first AI-generated draft not be published without factual and editorial checks.": 1,
+  "The brief sets a rule that if a critical source cannot be verified, the claim must be removed or the article held.": 1,
+  "The brief sets boundaries prohibiting invented client results, guaranteed rankings, unsupported technical claims and private customer information.": 1,
+  "The brief specifies a defined format as an acceptance element: a direct answer, three diagnostic steps, a hypothetical example and four concise FAQs.": 1,
+  "The example brief defines a useful outcome as a diagnostic checklist helping the owner identify the next appropriate step.": 1,
+  "The example brief sets boundaries excluding invented client results, guaranteed rankings, unsupported technical claims and private customer information.": 1,
+  "The guerrillagrowth article says a brief should be approved by a qualified person who also verifies its sources and reviews the finished piece before publication.": 1,
+  "Under Guerrilla Growth's checklist, if a critical source cannot be verified, the claim is removed or the article is held.": 1
+ },
+ "version": "insight-verify-v4"
+}

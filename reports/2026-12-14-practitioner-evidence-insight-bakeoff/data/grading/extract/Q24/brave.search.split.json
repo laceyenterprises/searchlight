@@ -1,0 +1,547 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "e1b277378cc5a0fc",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Send a random slice of volume (say 20%) through the old process for a fixed window.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A holdout group is one comparison approach: a random slice of volume (e.g., 20%) is sent through the old process for a fixed window, so both paths absorb the same seasonality and staffing.",
+   "url": "https://opennash.com/blog/measure-the-outcome-not-the-prompt-business-metrics-for/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A baseline is a recorded snapshot of process performance taken before the agent runs in production.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A pre-launch baseline, a recorded snapshot of process performance before the agent runs in production, serves as the comparison point for later measuring what an agent changed.",
+   "url": "https://prefactor.tech/blog/why-enterprises-can-t-quantify-agent-roi-and-what-evaluation-baseline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Carnegie Mellon researchers studied open-source repositories using a staggered difference-in-differences design with matched controls",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Carnegie Mellon researchers compared projects that adopted AI agents with matched control projects using a staggered difference-in-differences design in open-source repositories.",
+   "url": "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Randomly assign eligible customers to the proposed intervention or the normal experience.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "iKawn describes randomized holdouts, where eligible customers are randomly assigned to the proposed agent intervention or to the normal experience, as the way to measure whether an ecommerce AI agent improves outcomes.",
+   "url": "https://ikawn.com/blog/agent-intervention-holdouts-commerce-automation-incrementality/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Random holdout.** Assign each lead by ID before anyone sees it and keep a fixed share manual.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The EGGKNITE guide recommends a random holdout control group, in which each lead is assigned by ID before anyone sees it and a fixed share stays on the manual process, as a way to isolate an AI agent's impact.",
+   "url": "https://www.eggknite.com/blog/ai-agent-metrics-baseline-before-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "compared against 1,784 never-adopter controls selected by the matching stage",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The study compared 603 adopting projects with at least six months of pre-adoption history against 1,784 never-adopter controls selected by the matching stage.",
+   "url": "https://arxiv.org/html/2607.01810v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The other, the holdout, gets whatever you did before: business-as-usual messaging, human-run outreach, or nothing. The gap in outcomes is your incremental lift.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A holdout group design randomly splits an eligible audience so one group gets the AI agent's actions and the other (the holdout) gets business-as-usual messaging, human-run outreach, or nothing; the outcome gap is the incremental lift.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run your baseline logging window for four to six weeks before go-live.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Agentic Ready article recommends using the process's own pre-deployment baseline (volume, cycle time, error rate, cost per unit) logged for four to six weeks before go-live as the comparison group for agent impact.",
+   "url": "https://www.getreadyforagents.com/blog/how-to-measure-what-your-agent-actually-did-before-and-after/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "later adopters serve as controls for earlier adopters prior to adoption; never-adopters provide additional counterfactuals.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The study used a staggered difference-in-differences design in which later adopters serve as controls for earlier adopters before adoption, and never-adopters provide additional counterfactuals.",
+   "url": "https://arxiv.org/html/2601.13597",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A Holdout Group is a randomly-selected subset of customers explicitly excluded from an ML-driven intervention, used as a control to measure the actual impact of the intervention.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A holdout group is a randomly-selected subset of customers explicitly excluded from an ML-driven intervention, serving as a control to measure the intervention's actual impact.",
+   "url": "https://gamblitude.ai/resources/igaming-glossary/holdout-group/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Turn the agent on for one region, team, or product line first. The untouched units are your control.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A staged rollout uses units where the agent is not yet enabled (other regions, teams, or product lines) as the control group.",
+   "url": "https://opennash.com/blog/measure-the-outcome-not-the-prompt-business-metrics-for/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quantified value requires three things: a baseline figure, a post-deployment figure measured with the same method, and a clear attribution argument.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Quantified agent value requires a pre-deployment baseline figure, a post-deployment figure measured with the same method, and an attribution argument.",
+   "url": "https://prefactor.tech/blog/why-enterprises-can-t-quantify-agent-roi-and-what-evaluation-baseline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It’s a design that compares how adopters changed with how similar non-adopters changed over the same period.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The difference-in-differences design compares how adopters changed with how similar non-adopters changed over the same period.",
+   "url": "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Without a comparable group that did not receive the discretionary intervention, successful-looking automation can receive credit for purchases it did not create.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In iKawn's design, the holdout group is a comparable group of customers who did not receive the discretionary agent intervention, used to estimate incremental outcomes beyond what would have happened anyway.",
+   "url": "https://ikawn.com/blog/agent-intervention-holdouts-commerce-automation-incrementality/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Staggered rollout.** Switch the agent on team by team and compare live teams with waiting ones in the same weeks.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The EGGKNITE guide describes a staggered rollout as a comparison design, with live teams compared against waiting teams in the same weeks.",
+   "url": "https://www.eggknite.com/blog/ai-agent-metrics-baseline-before-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "matched on pre-adoption age, popularity, language, and recent activity, and apply *difference-in-differences* (DiD)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Control projects for the AI coding agent adopters were matched on pre-adoption age, popularity, language, and recent activity, and difference-in-differences compared adopters' before/after change with the controls' change.",
+   "url": "https://arxiv.org/html/2607.01810v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Users were randomly assigned either to the agentic system or to a holdout control group receiving the platform’s standard messaging.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "An arXiv study of agentic personalisation used randomised controlled trial data over 11 months, assigning users to the agentic system or to a holdout control group receiving the platform's standard messaging.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Compare at 30, 60, and 90 days.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article recommends comparing post-launch metrics against the pre-deployment baseline at 30, 60, and 90 days, with 90 days being the figure presented to leadership.",
+   "url": "https://www.getreadyforagents.com/blog/how-to-measure-what-your-agent-actually-did-before-and-after/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Treated repositories are matched to maximum three controls with similar propensity scores and the same primary language",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Treated repositories that adopted coding agents were matched via propensity scores to at most three control repositories with similar propensity and the same primary language.",
+   "url": "https://arxiv.org/html/2601.13597",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Model-specific holdouts: holdouts excluded from specific ML-driven recommendations to measure model impact.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Model-specific holdouts, which are excluded from specific ML-driven recommendations, are used to measure the impact of an ML model.",
+   "url": "https://gamblitude.ai/resources/igaming-glossary/holdout-group/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Compare a measured pre-period against the post-period and explicitly subtract known confounders like a headcount change or a pricing event.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A before-and-after comparison with adjustment is the weakest option, used only when volume cannot be split; it compares a pre-period to a post-period and subtracts known confounders such as headcount changes or pricing events.",
+   "url": "https://opennash.com/blog/measure-the-outcome-not-the-prompt-business-metrics-for/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "was able to report $60 million in annual cost savings by Q3 2025, with the agent handling work equivalent to 853 full-time employees, because the pre-agent cost structure was known.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Klarna reported $60 million in annual cost savings from its customer service agent by comparing against its known pre-agent cost structure of a documented support operation.",
+   "url": "https://prefactor.tech/blog/why-enterprises-can-t-quantify-agent-roi-and-what-evaluation-baseline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Large, front-loaded velocity gains showed up only when agents were the first observable AI tool in a project.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The study split comparison groups by tool history: projects where agents were the first observable AI tool versus projects with earlier AI IDE use. Large, front-loaded velocity gains appeared only in the former.",
+   "url": "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Assigning customers consistently is often preferable to assigning individual messages",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "iKawn recommends assigning customers consistently to the intervention or holdout group rather than assigning individual messages, so the same person is not in both groups across sessions.",
+   "url": "https://ikawn.com/blog/agent-intervention-holdouts-commerce-automation-incrementality/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Shadow mode.** The agent decides, people still act, and its calls are compared with theirs.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The EGGKNITE guide describes shadow mode as a comparison design, in which the agent decides, people still act, and the agent's calls are compared with the people's calls.",
+   "url": "https://www.eggknite.com/blog/ai-agent-metrics-baseline-before-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We apply difference-in-differences against matched non-adopting controls, restricting the main analysis to the 603 adopters with a genuine pre-adoption period.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The study used matched non-adopting projects as the comparison group to identify the effect of agent adoption on newcomer inflow, finding no significant decline.",
+   "url": "https://arxiv.org/html/2607.01810v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The audience was roughly 8.8 million users, split 90-10 between agentic and business-as-usual.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The arXiv trial covered roughly 8.8 million users, split 90-10 between the agentic system and business-as-usual (holdout was the smaller share).",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Salesforce’s internal legal team cut $5 million in legal costs using contract automation agents, but that figure only holds up because they had a prior cost structure to subtract from.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Salesforce's internal legal team's $5 million legal cost saving from contract automation agents is credible because a prior cost structure existed to subtract from.",
+   "url": "https://www.getreadyforagents.com/blog/how-to-measure-what-your-agent-actually-did-before-and-after/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we partition treated repositories into *agent-first* (AF), which show no traces of AI IDEs throughout the collection time period, and *IDE-first* (IF), which exhibit IDE activity prior to agent adopti",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The study split treated repositories into agent-first (no traces of AI IDEs) and IDE-first (IDE activity before agent adoption) groups, with matched controls mirroring each group's status.",
+   "url": "https://arxiv.org/html/2601.13597",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Universal holdouts: small persistent holdout never receiving any CRM intervention, measuring aggregate CRM impact.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Universal holdouts are small persistent groups that never receive any CRM intervention, used to measure aggregate CRM impact.",
+   "url": "https://gamblitude.ai/resources/igaming-glossary/holdout-group/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they ran the agent on 80% of volume for eight weeks, with 20% held out through the old process.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the accounts-payable invoice example, the agent handled 80% of volume for eight weeks while 20% was held out through the old human process.",
+   "url": "https://opennash.com/blog/measure-the-outcome-not-the-prompt-business-metrics-for/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the scope was narrow enough to isolate, the volume was large enough to be statistically meaningful, and the pre-launch cost structure was documented.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Salesforce's Agentforce claims were credible because they relied on a documented pre-launch cost structure and a narrow, isolatable scope with large volume.",
+   "url": "https://prefactor.tech/blog/why-enterprises-can-t-quantify-agent-roi-and-what-evaluation-baseline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Repositories with earlier AI IDE use saw minimal or short-lived throughput increases.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Repositories with earlier AI IDE use saw minimal or short-lived throughput increases after agent adoption.",
+   "url": "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The intervention group produces 120 orders during the observation window; the holdout produces 110.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "iKawn's illustrative example compares two groups of 1,000 eligible customers, with 120 orders in the intervention group versus 110 in the holdout, giving an incremental lift of 10 orders (one percentage point), not 120 orders credited to the agent.",
+   "url": "https://ikawn.com/blog/agent-intervention-holdouts-commerce-automation-incrementality/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep a control group by routing a random share of the same work through the old process for the whole measurement window.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The EGGKNITE guide recommends routing a random share of the same work through the old process for the whole measurement window, so the agent is compared with work done in the same weeks under the same conditions.",
+   "url": "https://www.eggknite.com/blog/ai-agent-metrics-baseline-before-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1,888 projects that adopted an agent by committing a .cursorrules or CLAUDE.md file",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Adoption was dated by the first commit of a .cursorrules or CLAUDE.md configuration file, a visible signal, among 1,888 identified adopter projects.",
+   "url": "https://arxiv.org/html/2607.01810v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It kept a persistent holdout across both an active human-management phase and a later passive phase in which agents ran autonomously.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The arXiv study kept a persistent holdout across both an active human-management phase and a later passive autonomous phase, allowing comparison of agent performance with and without human oversight.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Klarna’s customer service agent did the equivalent work of 853 full-time employees and reduced repeat inquiries by 25%, saving $60 million annually.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Klarna's customer service agent was credited with work equivalent to 853 full-time employees, a 25% reduction in repeat inquiries and $60 million annual savings, mapped to prior staffing cost.",
+   "url": "https://www.getreadyforagents.com/blog/how-to-measure-what-your-agent-actually-did-before-and-after/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After filtering, the agent-first group had 401 repositories matched to 606 controls and the IDE-first group had 117 repositories matched to 73 controls.",
+   "url": "https://arxiv.org/html/2601.13597",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Campaign-specific holdouts: holdouts per individual campaign measuring that campaign's impact.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Campaign-specific holdouts are set up per individual campaign to measure that campaign's impact.",
+   "url": "https://gamblitude.ai/resources/igaming-glossary/holdout-group/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before touching the model, the team measured a four-week baseline:",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the invoice example, the team first measured a four-week human-only baseline (4.6 days cycle time, $6.10 cost per invoice, 2.3% posting error rate) before introducing the agent.",
+   "url": "https://opennash.com/blog/measure-the-outcome-not-the-prompt-business-metrics-for/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Capture mean and 90th percentile. Agents often compress mean time dramatically while leaving tail latency unchanged",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The recommended baseline covers four areas: process cost, quality rate, cycle time (mean and 90th percentile), and escalation/error frequency, measured with a reapplicable method.",
+   "url": "https://prefactor.tech/blog/why-enterprises-can-t-quantify-agent-roi-and-what-evaluation-baseline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Then compare teams that added agents on top of an AI IDE with teams that started with agents. Match them on repository size and type of work so the comparison stays fair.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For enterprise teams, Larridin suggests comparing teams that added agents on top of an AI IDE with teams that started with agents, matched on repository size and type of work.",
+   "url": "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep required service, order updates, and existing customer commitments available to both groups.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Required service, order updates, and existing customer commitments stay available to both the intervention and holdout groups, so the holdout covers only discretionary guidance.",
+   "url": "https://ikawn.com/blog/agent-intervention-holdouts-commerce-automation-incrementality/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "80% routed to the agent and 20% kept manual.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In EGGKNITE's worked example, a B2B team routes 80% of 2,000 monthly inbound leads to the agent and keeps 20% manual as the control group.",
+   "url": "https://www.eggknite.com/blog/ai-agent-metrics-baseline-before-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Using only the comparison projects and the treated projects’ *pre-adoption* months, it learns how each outcome would evolve absent adoption",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Because adoption is staggered, the study used several modern estimators, including an imputation approach that predicts counterfactual post-adoption paths from comparison projects and treated projects' pre-adoption months.",
+   "url": "https://arxiv.org/html/2607.01810v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "autonomous agents sustained a roughly 57% lift in notification clicks during the passive period",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the arXiv study, autonomous agents sustained roughly 57% lift in notification clicks in the passive period, with lift dampening by about 15% for overall engagement and 26% for days with intent and conversion events per user when humans stepped back.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "note what the baseline would likely have looked like at that date under normal growth assumptions. A flat cycle time is a gain if volume grew 30% in the same period.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The article advises a counterfactual comparison: estimating what the baseline would have looked like at the reporting date under normal growth assumptions, since volume and seasonality change over time.",
+   "url": "https://www.getreadyforagents.com/blog/how-to-measure-what-your-agent-actually-did-before-and-after/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we model adoption likelihood using repository age at the month prior to observation, six monthly covariate lags, and cumulative historical covariates",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Propensity models used repository age, six monthly covariate lags, and cumulative historical covariates, and achieved AUC of 0.92–0.99.",
+   "url": "https://arxiv.org/html/2601.13597",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Randomly assign a subset (typically 5-10%) to the holdout: explicitly excluded from the intervention.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Holdouts are typically 5-10% of the eligible population, randomly assigned and excluded from the intervention, while the treatment group receives it.",
+   "url": "https://gamblitude.ai/resources/igaming-glossary/holdout-group/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "invoices routed through the agent closed in 1.9 days versus 4.6 days for the control group, at 41% lower cost per case",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Against the holdout control, the agent path cut invoice cycle time to 1.9 days from 4.6 days and cost per invoice to $3.60 from $6.10 (41% lower).",
+   "url": "https://opennash.com/blog/measure-the-outcome-not-the-prompt-business-metrics-for/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Apply the same measurement method at 30, 60, and 90 days.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The suggested approach is to compare the same process at 30, 60, and 90 days after launch against the pre-launch baseline, starting with one process, one team, one agent.",
+   "url": "https://prefactor.tech/blog/why-enterprises-can-t-quantify-agent-roi-and-what-evaluation-baseline",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A related study of Cursor adoption in open-source projects found a similar split.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A related study of Cursor adoption in open-source projects found a similar pattern: a large but transient velocity increase with persistently higher static-analysis warnings and code complexity.",
+   "url": "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Comparing only successfully delivered messages with everyone else introduces selection differences.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "iKawn says assignment should be recorded before execution and retained even if a message fails to send, rather than comparing only delivered messages against everyone else, which introduces selection differences.",
+   "url": "https://ikawn.com/blog/agent-intervention-holdouts-commerce-automation-incrementality/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A plain before and after would credit the agent with a 4-point lift in sales acceptance. The control group gained a point on its own, so the defensible claim is 3 points.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In EGGKNITE's worked example, a plain before-and-after comparison would credit the agent with a 4-point lift in sales acceptance. The control group gained a point on its own, so the defensible incremental effect is 3 points.",
+   "url": "https://www.eggknite.com/blog/ai-agent-metrics-baseline-before-launch",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "nearly two-thirds of the 1,888 treated projects are “born with the tool,” and for them the DiD design is unidentified.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Nearly two-thirds of treated projects adopted at or near their first commit and were excluded from the main analysis because they lack a pre-adoption period for DiD.",
+   "url": "https://arxiv.org/html/2607.01810v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For agents that buy media or shift spend, geography often works better because people see ads across devices.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "For agents that buy media or shift spend, geography-based treatment and control groups are often preferred over user-level randomization because people see ads across devices; for individual-messaging agents (CRM, outreach, support), user-level randomization is usually cleanest.",
+   "url": "https://www.influencers-time.com/prove-ai-agent-lift-with-holdout-tests-before-scaling/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "instrument each hand-off point separately so you can isolate which agent is contributing which effect.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For multi-agent systems, the article suggests instrumenting each hand-off point separately to isolate which agent contributes which effect.",
+   "url": "https://www.getreadyforagents.com/blog/how-to-measure-what-your-agent-actually-did-before-and-after/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AF repos see large average gains (+36.3% commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; -6.3%).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Agent-first repositories saw large velocity gains versus controls (+36.3% commits, +76.6% lines added), while IDE-first repositories saw minimal changes (+3.1%, -6.3%).",
+   "url": "https://arxiv.org/html/2601.13597",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the holdout group receives no treatment (or sometimes a baseline alternative).",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The holdout group may receive no treatment or, sometimes, a baseline alternative as the comparison condition.",
+   "url": "https://gamblitude.ai/resources/igaming-glossary/holdout-group/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q24"
+}

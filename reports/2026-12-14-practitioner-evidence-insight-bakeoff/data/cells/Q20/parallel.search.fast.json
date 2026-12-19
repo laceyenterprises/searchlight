@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.5,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:57:53.897631Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5453,
+   "chars_kept": 5109,
+   "clip": true,
+   "page_chars_delivered": 8581,
+   "page_chars_kept": 7766,
+   "page_clip": true,
+   "page_sha256_kept": "5e15ad7c73b41642d2fd81e4e448bd1846db84abe8e2d1cb967063a9c55e3174",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c766ad7a8b176c05984505ef1a7c8a193bc6f05c4dc869065cfce533fb313c88",
+   "title": "Citation Faithfulness | DeepEval - The LLM Evaluation Framework",
+   "url": "https://deepeval.com/docs/metrics-citation-faithfulness"
+  },
+  {
+   "chars_delivered": 5957,
+   "chars_kept": 5870,
+   "clip": true,
+   "page_chars_delivered": 117449,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "971796bc97f07b66e33deb307ea7e671176c4ccb618e9782c0530f26e9b7dad6",
+   "post_step": "fetched",
+   "published": "2026-10-20",
+   "sha256": null,
+   "sha256_kept": "c84dc8fa63d87804e351f43cfba6382eaca9f9b5e800e11c387e01d78e9a315d",
+   "title": "Who is the Agent to Blame? Localizing Faithfulness and Citation Mistakes in Agentic Deep Research",
+   "url": "https://aclanthology.org/2026.emnlp-main.1681.pdf"
+  },
+  {
+   "chars_delivered": 5375,
+   "chars_kept": 5340,
+   "clip": true,
+   "page_chars_delivered": 58132,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "9666362fd084505d90da41d45e1f994dd087733256cc1e801bfcabebe021f1d1",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "073dafc4aca99a34a29e1cab5c18eb079ebe8930a93e90e5dca6640a9d20c2df",
+   "title": "Cited but Not Verified: Parsing and Evaluating Source Attribution in LLM Deep Research Agents",
+   "url": "https://arxiv.org/html/2605.06635"
+  },
+  {
+   "chars_delivered": 4013,
+   "chars_kept": 3980,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "a87a8bb490916ada6d74ad0056478de78a65fddc9cad6c23ca12e8e8fcfc5e51",
+   "title": "Beyond Hallucinated References: A Benchmark of RAG and Agentic Approaches for Claim Verification",
+   "url": "https://arxiv.org/html/2612.14537v1"
+  },
+  {
+   "chars_delivered": 4519,
+   "chars_kept": 4518,
+   "clip": true,
+   "published": "2026-10-21",
+   "sha256": null,
+   "sha256_kept": "9350f0038438b113255ddd8e8a643dada6714c9ee60356491f4d035cfcd8c7df",
+   "title": "EvidenT : Building Trustworthy Enterprise Assistants through Evidence Groundedness and Traceability",
+   "url": "https://aclanthology.org/2026.emnlp-industry.69.pdf"
+  },
+  {
+   "chars_delivered": 4589,
+   "chars_kept": 4544,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "505ec954dddfecb32c771370d24e3decae9b90a189cf1991860281e770e541ed",
+   "title": "DS@GT ARC at LongEval: Citation Integrity and Factual Grounding in Scientific QA",
+   "url": "https://arxiv.org/html/2607.14400"
+  },
+  {
+   "chars_delivered": 2713,
+   "chars_kept": 2725,
+   "clip": false,
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "4bb926360d93ab5337e84632d8e499b5d3d5d616ca09c93441b984bd232757db",
+   "title": "Groundedness Is Not Truth: Evidence-Chain Forensics for Retrieval-Augmented Generation",
+   "url": "https://aclanthology.org/2026.groundlm-1.54.pdf"
+  },
+  {
+   "chars_delivered": 5121,
+   "chars_kept": 5106,
+   "clip": true,
+   "published": "2026-06-05",
+   "sha256": null,
+   "sha256_kept": "5b06258380f39464af5c10b89eef763f054d5dedc00283fe2dc1bf3390e142bc",
+   "title": "V C : Evaluating Sentence-Level Citation Faithfulness in Retrieval-Augmented Medical Question Answering",
+   "url": "https://aclanthology.org/2026.bionlp-1.62.pdf"
+  },
+  {
+   "chars_delivered": 6081,
+   "chars_kept": 5947,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c4cd266e25066ae83048d8089be10a46a2062ed869ff480b0b3f591e67729a71",
+   "title": "Who is the Agent to Blame?Localizing Faithfulness and Citation Mistakes in Agentic Deep Research",
+   "url": "https://arxiv.org/html/2608.24306"
+  },
+  {
+   "chars_delivered": 6060,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-06",
+   "sha256": null,
+   "sha256_kept": "bc1b0244686bbd6d1d1225382ae650c6c03f651786c33c1085df6ae96390b06d",
+   "title": "Laboratory for Analytic Sciences in TREC 2025 RAG and RAGTIME Tracks",
+   "url": "https://trec.nist.gov/pubs/trec34/papers/ncsu-las.rag.ragtime.pdf"
+  }
+ ],
+ "latency_ms": 1815.0,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q20",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Find how teams test whether answers from their AI agents (RAG or retrieval-based assistants) are supported by the knowledge-base pages they cite, i.e. citation faithfulness, groundedness and attribution evaluation. Prioritize primary sources such as engineering blogs, technical papers, evaluation framework documentation, and credible case studies. Pages should describe concrete methods (LLM-as-judge groundedness checks, claim-level entailment, citation precision and recall, human review, regression test suites), named tools or metrics, datasets, thresholds, and observed results or lessons learned.",
+   "search_queries": [
+    "agent citation faithfulness evaluation knowledge base",
+    "testing agent answers grounded in cited pages",
+    "agent groundedness citation verification RAG evaluation"
+   ],
+   "session_id": "sl-parallel.search.fast-Q20-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "c6b161fdcf144429b0736729f66ea71a",
+ "response": {
+  "chars": 53384,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:57:52.082571Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

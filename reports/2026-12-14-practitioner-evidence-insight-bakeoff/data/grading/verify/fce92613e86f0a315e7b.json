@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "5691e10044e09a85",
+ "resolved_url": "https://stacksjournal.org/editorial-policies/",
+ "url": "https://stacksjournal.org/editorial-policies/",
+ "verdicts": {
+  "Stacks Journal assigns a Section Editor or Editorial Board member to view a manuscript under review when their subject expertise is needed for an ethics evaluation, a conflicting set of reviews, or an appeal.": 1,
+  "Stacks Journal brings in a Section Editor or Editorial Board member for subject expertise in three situations: an ethics evaluation, a conflicting set of reviews, or an appeal.": 1,
+  "Stacks Journal brings in a Section Editor or Editorial Board member for subject-expertise review of a manuscript only in specific cases: an ethics evaluation, a conflicting set of reviews, or an appeal.": 1,
+  "Stacks Journal defines its Editorial Team as the Editor-in-Chief together with the journal's editorial staff.": 1,
+  "Stacks Journal may use AI checking and text similarity software such as iThenticate to screen submissions during Desk Check, before peer review.": 1,
+  "Stacks Journal may use AI checking software such as iThenticate to screen submissions during Desk Check, before peer review.": 0,
+  "Stacks Journal may use AI-assisted tools to derive the subject classifications that are used for reviewer matching.": 1,
+  "Stacks Journal may use AI-assisted tools to summarise a reviewer's publicly available publication record, to match reviewers to manuscripts and to support verification of identity and expertise.": 1,
+  "Stacks Journal may use AI-assisted tools to summarise a reviewer's publicly available publication record, to match reviewers to manuscripts and to support verification of their identity and expertise.": 1,
+  "Stacks Journal may use automated tools to match submitted manuscripts with reviewers based on subject expertise, availability, and review history.": 1,
+  "Stacks Journal states that manuscript content needed by its AI tools is processed by a contracted AI provider under terms prohibiting model training, and is never submitted to public or consumer AI services.": 1,
+  "Stacks Journal's editorial policy states that a manuscript under review is seen by the Editorial Team and the reviewers assigned to it, and by a Section Editor or Editorial Board member where subject expertise is needed.": 1,
+  "Where AI tools at Stacks Journal need manuscript content, a contracted AI provider processes it under terms prohibiting model training, and it is never submitted to public or consumer AI services.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "c0faa8281dcc8652",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "2024년 상반기까지는 월평균 1천-2천 PV(페이지뷰) 수준의 방문자 통계를 보여주고 있습니다.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "SK Planet's Tech Topic blog averaged about 1,000-2,000 monthly page views through the first half of 2024, when it posted roughly every other month.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The traffic to enechain's Tech Blog has tripled in the last six months.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "enechain's Tech Blog traffic tripled over roughly six months after the team systematized its publishing process and set a goal of four articles per month.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After two years of writing this newsletter, we reached 100,000 readers!",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Ryan Peterman's The Peterman Post newsletter reached 100,000 subscribers after two years of writing, during which he committed to publishing weekly.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By the end of 2025, I had published 177 articles and 24 \"byte-sized\" pieces",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Ibrahim Diallo's blog went from 4 posts in 2024 to 177 articles and 24 byte-sized pieces in 2025 after he set out to write consistently.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Publishing consistency improved. We went from sporadic posts to a predictable cadence. Readers knew when to expect new content. We aim to publish every week now.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SK NEXUS reported that after moving to Substack and adopting a predictable, roughly weekly publishing cadence, it went from sporadic posts to consistent publishing, which readers could anticipate.",
+   "url": "https://www.sknexus.org/p/year-in-review-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Starting in October, Code Like A Girl will publish two stories a week instead of three.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Code Like A Girl reduced its publishing cadence from three stories a week to two, starting in October 2026, because of editorial workload and the risk of burnout; the source does not report readership effects of this change.",
+   "url": "https://codelikeagirl.substack.com/p/why-we-turned-off-paid-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most posts land, get a modest trickle from search over the following weeks, and settle into single or low-double-digit monthly reads.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The author of the 114-post blog found that ten months of publishing did not produce an audience that shows up because of publication; most posts get a modest search trickle and settle at single or low-double-digit monthly reads.",
+   "url": "https://devshakib.jumyn.com/blog/114-blog-posts-ten-months-engineering-career-retrospective",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Daily visits grew from 92 (October) to 119 (February) — a 29% increase with no new content.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "inblog's B2B blog saw average daily visits rise from 92 in October 2025 to 119 in February 2026, a 29% increase, during four months with no new posts.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we ran several tests on HubSpot's Marketing Blog and determined that our sweet spot hovered around four posts a day",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "HubSpot's Marketing Blog (a marketing blog, not an engineering blog) previously determined from several tests that its optimal publishing cadence was around four posts per day.",
+   "url": "https://blog.hubspot.com/marketing/blog-strategy-quality-quantity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "What’s different is I now have strict deadlines to publish: twice a week, for my paying subscribers!",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Gergely Orosz reports that a strict twice-weekly publishing deadline for paying subscribers of The Pragmatic Engineer has increased his writing cadence.",
+   "url": "https://writethatblog.substack.com/p/gergely-orosz-on-technical-blogging",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "'24년 하반기에는 월평균 5천-6천 PV 수준으로 상승하는 그래프를 보여 주었습니다",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "After Tech Topic shifted toward developer-preferred topics and raised posting frequency to 2-3 posts per month in the second half of 2024, monthly page views rose to about 5,000-6,000.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we set a goal of publishing four articles a month and systematized the process leading up to publication.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "enechain set a target of publishing four articles a month and systematized the process leading up to publication, alongside a repositioning of the blog's purpose; both PV and UU grew significantly over the past year.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The results were overwhelmingly in favor of not caring when the newsletter arrives as long as the quality is high.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Peterman polled readers about the weekly cadence, and the results overwhelmingly favored not caring when the newsletter arrives as long as quality is high.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The blog received 9,158,823 views from all sources, bots and humans alike.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Diallo's blog received 9,158,823 views in 2025 from all sources, bots and humans combined.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement skyrocketed. Substack’s comment system and email notifications meant people actually responded.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SK NEXUS reported that engagement rose sharply after the Substack migration, with comments and email notifications prompting readers to respond, producing probably the most comments in its publishing history.",
+   "url": "https://www.sknexus.org/p/year-in-review-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In just over a year on Substack, more than 3,000 of you have subscribed to Code Like A Girl.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Code Like A Girl had more than 3,000 subscribers on Substack after just over a year, before the cadence change, and this is not an engineering blog.",
+   "url": "https://codelikeagirl.substack.com/p/why-we-turned-off-paid-substack",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A handful of posts — fewer than ten — account for more than half of everything.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Traffic on the author's blog is heavily power-law distributed: fewer than ten posts account for more than half of all traffic.",
+   "url": "https://devshakib.jumyn.com/blog/114-blog-posts-ten-months-engineering-career-retrospective",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organic visits did decline slightly (846 → 727), but total traffic more than compensated.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "inblog's organic visits declined slightly (846 to 727) during the four-month publishing gap, even though total traffic grew.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the Marketing Blog has typically published 3-5 blog posts each week day and 1 blog post each weekend day, totaling about 20-25 posts in a given week.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "HubSpot's Marketing Blog typically published about 20-25 posts per week, with 3-5 posts each weekday and 1 post each weekend day, before running its quality-vs-quantity experiment.",
+   "url": "https://blog.hubspot.com/marketing/blog-strategy-quality-quantity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My writing cadence is up thanks to this self-imposed constraint.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Orosz states that his self-imposed publishing constraint raised his writing cadence.",
+   "url": "https://writethatblog.substack.com/p/gergely-orosz-on-technical-blogging",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2025년에는 월 1회 수준으로 운영하였으며 월평균 3천-5천 PV 수준으로 조금 떨어졌는데요.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In 2025, with posting reduced to about once a month, Tech Topic's monthly page views fell to about 3,000-5,000.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Entering 2024, we have been posting four articles every month, and we also held the enechain Advent Calendar in December.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "enechain's Tech Blog has posted four articles every month since entering 2024, and it also ran an Advent Calendar in December.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I’ll stop posting weekly on Fridays and instead invest in less frequent, more interesting posts.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Based on the poll, Peterman decided to stop posting weekly on Fridays and instead publish less frequent, more interesting posts.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "So I adjusted. I gradually shifted my publication time to 12pm UTC, giving my articles a better shot at visibility during peak hours.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Diallo shifted publication time from 7am UTC to 12pm UTC because posts shared on Reddit and Hacker News were getting buried at the earlier, low-traffic time, and this made a difference.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average monthly readership of 4,000+ views",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "As of December 2025, SK NEXUS reported average monthly readership of 4,000+ views, compared with roughly 3,000-4,000 views at the start of 2025.",
+   "url": "https://www.sknexus.org/p/year-in-review-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By August, we had around 70 paid subscribers. We were roughly 30 people away from our first Bestseller badge.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Code Like A Girl had around 70 paid subscribers by August, roughly 30 short of its first Bestseller badge, before paid subscriptions were turned off.",
+   "url": "https://codelikeagirl.substack.com/p/why-we-turned-off-paid-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "two of the ones I was proudest of did nothing, and one I nearly didn't publish became one of the top performers.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The author's top-performing posts were deep, operational posts answering specific search queries, but performance was unpredictable: two posts they were proudest of did nothing while one they nearly didn't publish became a top performer.",
+   "url": "https://devshakib.jumyn.com/blog/114-blog-posts-ten-months-engineering-career-retrospective",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 62 posts we published between April and October 2025 were still gaining authority, earning backlinks, and climbing in rankings during those quiet months.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "inblog attributes traffic growth during the gap to the compounding effect of the 62 posts published between April and October 2025, which kept gaining authority and rankings.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "92% of our leads and 75% of our traffic in a given month are from posts published prior to that month.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "HubSpot measured the experiment on views, net new leads, and subscribers, and only on the effects of new posts, because older posts drive most of its traffic and leads.",
+   "url": "https://blog.hubspot.com/marketing/blog-strategy-quality-quantity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "started to write one post per week. I managed to do it for two months, before throwing in the towel.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Orosz's early attempt at a weekly posting cadence on pragmaticengineer.com lasted only about two months before he stopped.",
+   "url": "https://writethatblog.substack.com/p/gergely-orosz-on-technical-blogging",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "7월 한 달간 8천+ PV로 증가하였으며",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In a July 2025 experiment, Tech Topic increased posting from 1 to 3 posts and monthly page views rose to over 8,000.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Both PV and UU for enechain's Tech Blog have grown significantly over the past year.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Both page views (PV) and unique users (UU) of enechain's Tech Blog grew significantly over the past year.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even though quality was my number one priority, I believed focusing on quantity was how I’d get there. That’s why I committed to writing weekly.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Peterman initially believed that focusing on quantity (a weekly publishing commitment) would improve quality, and he reports the quality improved between an old and a new post.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By year's end, that climbed to 4,711 daily pings from roughly 131 bots and 563 unique IPs.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Diallo's RSS readership grew over 2025, with daily pings rising from 889 (about 56 bots, 149 unique IPs) to 4,711 (about 131 bots, 563 unique IPs).",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our average monthly readership sat around 3,000-4,000 views",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "At the start of 2025, before the migration and cadence change, SK NEXUS's average monthly readership was around 3,000-4,000 views.",
+   "url": "https://www.sknexus.org/p/year-in-review-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In September alone, 8 of our 13 stories were new collaborations.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Code Like A Girl's founder said the shift to more new collaborations, rather than reposts, increased editing workload, which motivated the slower cadence.",
+   "url": "https://codelikeagirl.substack.com/p/why-we-turned-off-paid-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most of what I published in the first two months only started getting traffic around month six.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Readership on the author's new domain was slow to arrive: posts from the first two months only began getting traffic around month six, and the first three or four months felt like publishing into a void.",
+   "url": "https://devshakib.jumyn.com/blog/114-blog-posts-ten-months-engineering-career-retrospective",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We published 16 posts in May 2025 — our highest single month. Daily visits jumped from 70 to 93 (+33%).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "After inblog published 16 posts in May 2025, its highest month, daily visits rose from 70 to 93 (+33%).",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Six months after starting this experiment on the Marketing Blog, we've uncovered some compelling insights that will transform how our section operates.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "HubSpot ran a six-month experiment on its Marketing Blog to test its editorial strategy and said it uncovered insights that will change how the section operates; the supplied excerpt does not include the actual readership results.",
+   "url": "https://blog.hubspot.com/marketing/blog-strategy-quality-quantity",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That instinct has earned him over a million regular readers, making The Pragmatic Engineer the top newsletter in tech.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Pragmatic Engineer, which Orosz publishes on a regular schedule, has over a million regular readers and is described as the top newsletter in tech.",
+   "url": "https://writethatblog.substack.com/p/gergely-orosz-on-technical-blogging",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "글 포스팅은 첫 1주차에는 올리지 않고, 2주차부터 주 1회 수준으로 유입하여",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the experiment, Tech Topic skipped week 1 and published weekly from week 2, to observe the effect of existing and new posts over the accumulation period.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some people even said they thought it was a \"good development organization\" after reading the Tech Blog",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Some job candidates in enechain's recent development-department interviews had read the Tech Blog, and some said it made them think enechain was a good development organization, so the blog contributes indirectly to recruitment.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I put the same amount of effort into polishing each post, yet some posts did much better than others.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Peterman found that topic choice and attention management mattered more to readership than structure: posts with equal polish performed very differently, e.g. an LLM-assisted dev tooling post did unusually well.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search impressions increased steadily with my publishing schedule, until September, when everything flattened.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Diallo's Google traffic fell even as RSS grew; search impressions rose with the publishing schedule until September, when they flattened.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "400+ Substack subscribers + 1,000+ Followers on other platforms",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SK NEXUS reported 100+ published articles and 400+ Substack subscribers (plus 1,000+ followers on other platforms) as of December 2025.",
+   "url": "https://www.sknexus.org/p/year-in-review-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A typical collaboration takes me three to four hours in total.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The founder of Code Like A Girl said a typical collaboration takes three to four hours, versus about an hour for a repost.",
+   "url": "https://codelikeagirl.substack.com/p/why-we-turned-off-paid-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The cadence that actually survived ten months is roughly two a week, with permission to be zero.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The author's planned weekday publishing cadence lasted about eleven days; the cadence that survived ten months was roughly two posts a week, with permission to publish zero.",
+   "url": "https://devshakib.jumyn.com/blog/114-blog-posts-ten-months-engineering-career-retrospective",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We published 38 posts in March-April 2026 (including 29 programmatic SEO comparison posts). Daily visits surged from 119 to 177 (+49%).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "After inblog published 38 posts in March–April 2026, including 29 programmatic SEO comparison posts, daily visits rose from 119 to 177 (+49%), and several pSEO posts reached page 1 within 3 weeks.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "As a B2B business, our traffic is most consistent during the week, so it’s the best sample to use for this experiment.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "HubSpot restricted the experiment to weekday results because its B2B traffic is most consistent on weekdays.",
+   "url": "https://blog.hubspot.com/marketing/blog-strategy-quality-quantity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "첫 2-3주간은 SEO를 타는 글은 조회수의 영향을 받지 않았으나, 4주차 이후부터는 블로그 메인 및 오가닉 조회수의 동반상승 효과를 보고 있습니다.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Posts did not lift views in the first 2-3 weeks, but from week 4 onward blog main-page and organic views rose together.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Numbers such as PV and UU were also shared at every general meeting of the Technology Division, \"Tech Kaigi.\"",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "enechain shared PV and UU numbers at every Technology Division general meeting (Tech Kaigi) to build momentum for strengthening the blog's reach.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Substack recommendations drove most of my growth (~69% of total subs).",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Substack recommendations were the largest source of Peterman's subscribers (about 69k of the total), followed by LinkedIn (~15.5k).",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Then I discovered another problem: I had become a spam vector. Once I fixed that in October, traffic started recovering.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Diallo found his blog had become a spam vector, and traffic began recovering after he fixed it in October.",
+   "url": "https://idiallo.com/blog/what-its-like-blogging-in-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every article now gets read by hundreds. Every publish sparks discussion.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "SK NEXUS reported that every article now gets read by hundreds of readers and each publication sparks discussion.",
+   "url": "https://www.sknexus.org/p/year-in-review-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "So rather than finding out exactly how much I can do before I hit the wall, I’m changing the way we work before we get there.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Code Like A Girl's founder said the cadence change was made proactively to avoid burnout, and the publication could end if the founder burns out.",
+   "url": "https://codelikeagirl.substack.com/p/why-we-turned-off-paid-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "wrote three thin posts in two days, and published all three. Those three are among the worst posts on the site.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "After a nine-day publishing gap, the author wrote and published three thin posts in two days to catch up, and considers them among the worst on the site.",
+   "url": "https://devshakib.jumyn.com/blog/114-blog-posts-ten-months-engineering-career-retrospective",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "without fresh content, your existing posts maintain their rankings for a while, but you lose the boost that new content provides to the overall domain's crawl frequency and topical authority.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "inblog suggests that without fresh content, existing posts hold their rankings for a while, but the domain loses the crawl frequency and topical authority boost that new content provides.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We reached out to Trevor Klein at Moz to see if he wanted to run a similar experiment with their audience.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Moz was invited to run a similar publishing-frequency experiment with its audience and published its own findings on its blog.",
+   "url": "https://blog.hubspot.com/marketing/blog-strategy-quality-quantity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "글 하나의 반감기는 차이는 있겠지만 5일 전후로 관찰되고 있습니다.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A single post's effect on views was observed over roughly 5 days.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "changing it to \"for the author's knowledge organization and personal branding.\" Originally, the Tech Blog was intended for recruitment PR.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "enechain changed the blog's purpose from recruitment PR to the author's knowledge organization and personal branding, which it believes lowered the psychological hurdle to writing.",
+   "url": "https://note.com/enechain/n/n02904bc344c7?hl=en",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06"
+}

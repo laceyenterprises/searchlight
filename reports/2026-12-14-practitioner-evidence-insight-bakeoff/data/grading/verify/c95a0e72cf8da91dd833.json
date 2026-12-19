@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "11399c50de1a733d",
+ "resolved_url": "https://www.zendesk.com/customer/fortnum-mason/",
+ "url": "https://www.zendesk.com/customer/fortnum-mason/",
+ "verdicts": {
+  "Fortnum & Mason reduced its live-messaging process time from five minutes to about 30 seconds after adopting Zendesk agentic AI, giving each agent four and a half minutes back per chat.": 1,
+  "Fortnum & Mason reports a 41 percent AI automated resolution rate and a 91 percent AI understanding rate alongside the time reductions.": 1,
+  "Fortnum & Mason saw average handling times drop by 75 percent and live chat processing times decrease by 90 percent after integrating agentic AI with Zendesk.": 1,
+  "Fortnum & Mason's end-to-end handle time, which previously stretched beyond an hour, now averages about 15 minutes, a 75 percent decrease.": 1
+ },
+ "version": "insight-verify-v4"
+}

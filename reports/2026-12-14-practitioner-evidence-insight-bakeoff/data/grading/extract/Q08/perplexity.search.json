@@ -1,0 +1,452 @@
+{
+ "arm_id": "perplexity.search",
+ "cell_sha": "c11e62d069fee86e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Users who came from my technical blog posts (like this one) spent significantly more time exploring the code than users who clicked through from Twitter.",
+   "quote_found": true,
+   "resolved_url": "https://avnishyadav.com/blogs",
+   "source_index": 1,
+   "text": "Avnish Yadav observed that blog readers who came from his technical blog posts spent significantly more time exploring the GitHub repo code than users who clicked through from Twitter.",
+   "url": "https://avnishyadav.com/blogs/monthly-growth-retrospective-metrics-analysis",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By 1 August 2026, the blog had accumulated **463,362 recorded pageviews**.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The sahansera.dev engineering blog accumulated 463,362 recorded pageviews between its first posts in December 2019 and 1 August 2026.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the author published 141 posts (33 reached aggregator front pages)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The 2025 year-end recap of a technical blog reports the author published 141 posts in 2025, 33 of which reached aggregator front pages.",
+   "url": "https://devblogs.sh/posts/2025-was-an-excellent-year-for-this-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blog traffic shifted from single spikes to consistent readership, with over 13,600 unique visitors in 2026.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The engineering blog's traffic shifted from single spikes to consistent readership in 2026.",
+   "url": "https://sitem.co/public/summary/9675/the-compounding-value-of-exploration-a-data-driven-analysis-of-engineering-productivity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "100 blog posts, 6 years, 5 million views",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The Engineered.at article title reports a blog with 100 posts over 6 years that accumulated 5 million views.",
+   "url": "https://engineered.at/articles/100-blog-posts-6-years-5-million-views",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ideally, the average time on page should be around one to two minutes.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Jetpack's blog analytics guide suggests average time on page for a blog post should ideally be around one to two minutes.",
+   "url": "https://jetpack.com/resources/blog-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "roughly 200 visitors per day to the site",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The \"Four Years\" personal technical blog reports roughly 200 visitors per day to the site.",
+   "url": "https://devblogs.sh/posts/four-years",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the useful metrics are short**: top pages this month, referrers (who’s linking to you), and rough visit count.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source recommends that an engineering blog track top pages this month, referrers, and rough visit count as its useful readership metrics.",
+   "url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its report shows visitors, views, entrances, bounce rate and exit rate, with a chart for the chosen dates.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "WP Statistics' Content Analytics report for a WordPress post shows visitors, views, entrances, bounce rate and exit rate, with a chart for the chosen dates.",
+   "url": "https://wp-statistics.com/2025/12/track-blog-post-performance-on-wordpress/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Long-form content filters for quality.\nA Twitter user wants a quick fix; a blog reader is looking for a solution to architect.",
+   "quote_found": true,
+   "resolved_url": "https://avnishyadav.com/blogs",
+   "source_index": 1,
+   "text": "Avnish Yadav concluded that long-form content filters for quality, since blog readers look for solutions to architect while Twitter users want a quick fix.",
+   "url": "https://avnishyadav.com/blogs/monthly-growth-retrospective-metrics-analysis",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it has reached readers in **at least 184 countries and territories**.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The sahansera.dev blog has reached readers in at least 184 countries and territories.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "peaked at around 1.3M monthly views, and grew to ~2,500 email subscribers",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The 2025 recap blog peaked at around 1.3M monthly views and grew to roughly 2,500 email subscribers.",
+   "url": "https://devblogs.sh/posts/2025-was-an-excellent-year-for-this-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with over 13,600 unique visitors in 2026",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The engineering blog received over 13,600 unique visitors in 2026.",
+   "url": "https://sitem.co/public/summary/9675/the-compounding-value-of-exploration-a-data-driven-analysis-of-engineering-productivity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "A “challenging projects/algorithms” series remains among the top viewed posts even several years later",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "On Engineered.at, a series on challenging projects/algorithms remains among the top viewed posts even several years later, indicating durable demand for progressively difficult engineering topics.",
+   "url": "https://engineered.at/articles/100-blog-posts-6-years-5-million-views",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If you publish long-form content, this metric should be higher (as people will take longer to read a post).",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Jetpack's guide says that for long-form content, the time-on-page metric should be higher than the typical one-to-two-minute benchmark because readers take longer to read a post.",
+   "url": "https://jetpack.com/resources/blog-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about 600 RSS feed requests daily",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The \"Four Years\" blog reports about 600 RSS feed requests daily.",
+   "url": "https://devblogs.sh/posts/four-years",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Conversion funnels and bounce rate don’t mean anything when your “goal” is “someone read a post.”",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source says conversion funnels and bounce rate are not meaningful for an engineering blog whose goal is that someone reads a post.",
+   "url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Page views and unique visitors",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "WP Statistics offers free tracking of WordPress post performance metrics including page views and unique visitors.",
+   "url": "https://wp-statistics.com/2025/12/track-blog-post-performance-on-wordpress/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Twitter is 60%, LinkedIn 30%, Direct 10%.",
+   "quote_found": true,
+   "resolved_url": "https://avnishyadav.com/blogs",
+   "source_index": 1,
+   "text": "Traffic sources to Avnish Yadav's GitHub repo were reported as Twitter 60%, LinkedIn 30%, and Direct 10%.",
+   "url": "https://avnishyadav.com/blogs/monthly-growth-retrospective-metrics-analysis",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just five articles account for roughly 46% of all the pageviews the blog has recorded since launch.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Five articles account for roughly 46% of all pageviews recorded on sahansera.dev since launch.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "received hundreds of reader emails",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The 2025 recap blog's author received hundreds of reader emails during the year.",
+   "url": "https://devblogs.sh/posts/2025-was-an-excellent-year-for-this-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Public blog posts increased from near zero in 2023–2024 to 16 posts totaling ~27,000 words in 2026.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Public blog posts grew from near zero in 2023–2024 to 16 posts totaling about 27,000 words in 2026.",
+   "url": "https://sitem.co/public/summary/9675/the-compounding-value-of-exploration-a-data-driven-analysis-of-engineering-productivity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "The author reports being poor at predicting which posts will perform well",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Engineered.at author reports being poor at predicting which posts will perform well.",
+   "url": "https://engineered.at/articles/100-blog-posts-6-years-5-million-views",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you’ll want it to be longer than time on page (at least three minutes).",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Jetpack's guide recommends that average session duration be longer than time on page, at least three minutes.",
+   "url": "https://jetpack.com/resources/blog-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "having published 383 posts before this entry",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The author of the \"Four Years\" blog had published 383 posts before this entry.",
+   "url": "https://devblogs.sh/posts/four-years",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time-on-page is unreliable because RSS readers and reading-list apps skew it.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source says time-on-page is unreliable for blogs because RSS readers and reading-list apps skew it.",
+   "url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Traffic sources and referrer sites",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "WP Statistics tracks traffic sources and referrer sites for blog posts.",
+   "url": "https://wp-statistics.com/2025/12/track-blog-post-performance-on-wordpress/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We saw a 40-star increase on the `micro-saas-agent-starter` repo.",
+   "quote_found": true,
+   "resolved_url": "https://avnishyadav.com/blogs",
+   "source_index": 1,
+   "text": "The `micro-saas-agent-starter` repo gained 40 stars in the month, and Avnish Yadav treats it as a lead magnet for technical authority.",
+   "url": "https://avnishyadav.com/blogs/monthly-growth-retrospective-metrics-analysis",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Simple In-Memory Caching in .NET with `IMemoryCache`|86,975|",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The top sahansera.dev article, 'Simple In-Memory Caching in .NET with IMemoryCache', has 86,975 lifetime pageviews.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average monthly visits (178,900 visits; ~77,800 unique visitors)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A personal website's 2013 stats post reports 178,900 average monthly visits and about 77,800 unique visitors, with most traffic from the USA.",
+   "url": "https://devblogs.sh/posts/2025-was-an-excellent-year-for-this-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Internal long-form technical writeups grew from 4–5 per year in 2023/2024 to 23 in 2026.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Internal long-form technical writeups grew from 4–5 per year in 2023/2024 to 23 in 2026.",
+   "url": "https://sitem.co/public/summary/9675/the-compounding-value-of-exploration-a-data-driven-analysis-of-engineering-productivity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time on page is how long a visitor stays on a single page.\nSession duration is the total time someone spends on your site during one visit.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Jetpack defines time on page as how long a visitor stays on a single page, and session duration as the total time someone spends on the site during one visit.",
+   "url": "https://jetpack.com/resources/blog-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "averaging approximately two posts every three days",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The author of the \"Four Years\" blog averages approximately two posts every three days.",
+   "url": "https://devblogs.sh/posts/four-years",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A weekly five-minute glance is the right interaction.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source advises a weekly five-minute glance at analytics as the right level of interaction for a blog.",
+   "url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Real-time visitor activity",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "WP Statistics provides real-time visitor activity tracking for WordPress posts.",
+   "url": "https://wp-statistics.com/2025/12/track-blog-post-performance-on-wordpress/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Understanding WebSockets with ASP.NET|43,272|",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The sahansera.dev article 'Understanding WebSockets with ASP.NET' has 43,272 lifetime pageviews.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "referral sources (search engines, Reddit, StackOverflow, pygame.org)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The 2013 website stats post lists referral sources including search engines, Reddit, StackOverflow, and pygame.org.",
+   "url": "https://devblogs.sh/posts/2025-was-an-excellent-year-for-this-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with entries mirrored on other aggregator sites",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Entries from the \"Four Years\" blog are mirrored on other aggregator sites.",
+   "url": "https://devblogs.sh/posts/four-years",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On a blog, track pageviews and referrers - not events.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source advises tracking pageviews and referrers rather than click events on a blog, adding custom events only for specific questions.",
+   "url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This metric shows how long your visitors actively interact with your post.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Average engagement time shows how long visitors actively interact with a post, such as scrolling, clicking, or reading rather than just opening it.",
+   "url": "https://wp-statistics.com/2025/12/track-blog-post-performance-on-wordpress/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Distributed Caching in ASP.NET Core with Redis|31,911|",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The sahansera.dev article 'Distributed Caching in ASP.NET Core with Redis' has 31,911 lifetime pageviews.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "roughly 200 visitors per day to the site and about 600 RSS feed requests daily",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The \"You and the 199 others\" post reports a personal technical blog gets roughly 200 visitors per day and about 600 RSS feed requests daily.",
+   "url": "https://devblogs.sh/posts/2025-was-an-excellent-year-for-this-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most tools filter known bots automatically; exclude your own IP or use the per-tool “exclude me” cookie/local-storage helper.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source notes that inflated pageview counts can come from bot traffic or the author's own repeat visits, and that most tools filter known bots automatically.",
+   "url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Page views measure how many times your blog post has been loaded.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Page views measure how many times a blog post has been loaded and are described as one of the most important metrics for analyzing a post.",
+   "url": "https://wp-statistics.com/2025/12/track-blog-post-performance-on-wordpress/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The historical reports showed that most visitors left after reading a single page.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Historical reports for sahansera.dev showed most visitors left after reading a single page.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "481 posts in 1461 days (one leap year), averaging 3.04 days between posts and a mean of 9.8 posts/month",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The \"Four Years\" retrospective reports 481 posts in 1461 days, averaging 3.04 days between posts and a mean of 9.8 posts per month.",
+   "url": "https://devblogs.sh/posts/2025-was-an-excellent-year-for-this-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gate the include behind `site.analytics.enabled` and disable it via a dev-only `_config_dev.yml`.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source notes that local development pageviews can pollute production stats if the analytics snippet is unconditionally in the layout, and suggests gating it behind site.analytics.enabled.",
+   "url": "https://blog.drinkbird.com/courses/jekyll-engineering-blog-github-pages/04-production-polish/04-privacy-friendly-analytics/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My current analytics setup contains no configured conversion events.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The sahansera.dev analytics setup has no configured conversion events, so the author could not measure outcomes beyond pageviews.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "median 391 words, mean 524, max 2592",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In \"Four Years\", the author's post length had a median of 391 words, a mean of 524, and a maximum of 2592 words.",
+   "url": "https://devblogs.sh/posts/2025-was-an-excellent-year-for-this-blog",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q08"
+}

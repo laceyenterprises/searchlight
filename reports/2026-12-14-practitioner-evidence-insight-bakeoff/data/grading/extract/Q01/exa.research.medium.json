@@ -1,0 +1,276 @@
+{
+ "arm_id": "exa.research.medium",
+ "cell_sha": "03fa00ade295dd27",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "daily output rose from **80–90 to 150–200 articles per day**—approximately a doubling",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Briefly News' daily article output rose from 80–90 to 150–200 articles per day after adopting EditorialEye, roughly a doubling.",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over six months, Briefly News also reported **22% higher pageviews**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Briefly News reported 22% higher pageviews over six months after adopting EditorialEye.",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "EditorialEye did not write publishable copy; it performed structured checks",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Briefly News' EditorialEye performed structured checks rather than writing publishable copy, with humans accepting, rejecting, or adapting recommendations.",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "increased output from **180 to 540 pieces per month**—**3×**, with unchanged editorial headcount",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Quillhouse Media's output rose from 180 to 540 pieces per month (3×) with unchanged editorial headcount within two quarters.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average draft time from brief to editor-ready fell **58%**, first-pass editor acceptance reached **87%**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Quillhouse's average draft time from brief to editor-ready fell 58%, with 87% first-pass editor acceptance and 34% higher organic traffic.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This is a vendor-published case study",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The Quillhouse figures come from a vendor-published case study without publicly disclosed independent audit details.",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fell from roughly **1.5–2 hours to about 40 minutes**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Haitian Times cut time from filed copy to live story from roughly 1.5–2 hours to about 40 minutes with a custom GPT editor.",
+   "url": "https://newspack.com/haitian-times-built-custom-gpt-editor/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The public account does not report a before/after article count",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The Haitian Times account reports cycle-time reduction, not a before/after article count.",
+   "url": "https://newspack.com/haitian-times-built-custom-gpt-editor/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the workflows sent **414 drafts** to the CMS",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Stuff's workflows sent 414 drafts to the CMS between 1 September and 28 October 2026, with a busiest day of 21 drafts.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "output rose from about **9 to 11 drafts per working day**—about **22%**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "After automated police-release drafting went live, Stuff's output rose from about 9 to 11 drafts per working day (~22%).",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fell from **20 to 13 minutes**—**7 minutes or 35% faster**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Stuff reduced the time from police release issuance to a draft in the publishing system from 20 to 13 minutes (35% faster).",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a run took nearly **four minutes**, making a human faster for breaking news",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Stuff's pipeline run took nearly four minutes, making a human faster for breaking news.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "its pipeline had no memory: an updated police release could be written as if it were new",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Stuff's pipeline had no memory, so an updated police release could be written as if it were new.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**95 editors used it daily**, and Nikkei published **70–160 AI-assisted articles per month**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Nikkei's SCOPE was used daily by 95 editors, and Nikkei published 70–160 AI-assisted articles per month, about 10% of its business articles.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about **4,000 listed companies** but reporters regularly covered only around half",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Nikkei covers about 4,000 listed companies but reporters regularly covered only about half; SCOPE's source database covered approximately 2,000 companies.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**50 paid online subscribers** acquired during July–September 2026",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Nikkei attributed 50 paid online subscribers acquired July–September 2026 to SCOPE-assisted coverage.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "does **not** disclose a pre-SCOPE article baseline or per-article time saving",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Nikkei did not disclose a pre-SCOPE article baseline or per-article time saving.",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the publisher reported capacity of **up to 30 stories per reporter per day**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Newsquest had more than 30 AI-assisted reporters using News Creator, with reported capacity of up to 30 stories per reporter per day.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/journalism-media-and-technology-trends-and-predictions-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It does not provide a comparable pre-adoption output baseline, actual realised average output",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "The Newsquest report gives no pre-adoption output baseline or realised average output.",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/journalism-media-and-technology-trends-and-predictions-2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "press release to published article in **19 minutes**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "A Velora Digital breaking-news example went from press release to published article in 19 minutes with one full-time staffer.",
+   "url": "https://www.journalism.co.uk/source-code-stage-notes-what-journalists-really-want-to-know-about-the-future-of-ai-and-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RuntimeWire published a story roughly **six minutes** after its operator fed a conference transcript",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "RuntimeWire published a story roughly six minutes after its operator fed in a conference transcript, three hours before Wired.",
+   "url": "https://www.niemanlab.org/2026/12/inside-the-rise-of-ai-native-newsrooms-run-by-autonomous-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "automated checks rejected **70–80%**, leaving roughly **20–30 published**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Moj Kraj drafted about 100 articles per day but automated checks rejected 70–80%, leaving roughly 20–30 published.",
+   "url": "https://www.niemanlab.org/2026/12/inside-the-rise-of-ai-native-newsrooms-run-by-autonomous-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Redazione Zero had issued four corrections",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Redazione Zero had issued four corrections for outdated or misinterpreted material and other editorial failures.",
+   "url": "https://www.niemanlab.org/2026/12/inside-the-rise-of-ai-native-newsrooms-run-by-autonomous-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "at least **52 articles by one AI-assisted reporter on 8 October**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Press Gazette observed at least 52 articles by one AI-assisted Quartz reporter on 8 October, with estimated output around 20,000 words per day.",
+   "url": "https://pressgazette.co.uk/publishers/digital-journalism/quartz-website-mainly-produced-by-one-ai-assisted-reporter-writing-50-stories-per-day/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Press Gazette could not establish the exact human review process",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Press Gazette could not establish Quartz's exact human review process.",
+   "url": "https://pressgazette.co.uk/publishers/digital-journalism/quartz-website-mainly-produced-by-one-ai-assisted-reporter-writing-50-stories-per-day/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "rejected about **one in six** first-model suggestions across roughly **200 articles per day**",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "In a Norway/VG account, a second model rejected about one in six first-model suggestions across roughly 200 articles per day.",
+   "url": "https://fortune.com/2026/11/27/checking-ai-work-human-in-the-loop-newsrooms/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "roughly **one in ten** needed a fix",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "At Bergens Tidende, AI short summaries took seconds to minutes to check and roughly one in ten needed a fix, mainly grammar and emphasis issues.",
+   "url": "https://fortune.com/2026/11/27/checking-ai-work-human-in-the-loop-newsrooms/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "**285 participants** writing **1,000-word stories** found that AI collaboration designs had similar total completion times",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "A controlled experiment with 285 participants writing 1,000-word stories found similar total completion times across AI collaboration designs, with time shifting from drafting to editing.",
+   "url": "https://academic.oup.com/pnasnexus/article/5/11/pgag353/9025436",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "produced lower quality, satisfaction, and creative diversity",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "The design where AI led all stages and humans mainly approved/rejected produced lower quality, satisfaction, and creative diversity.",
+   "url": "https://academic.oup.com/pnasnexus/article/5/11/pgag353/9025436",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q01",
+ "render": {
+  "chars_in": 11073,
+  "chars_out": 11073,
+  "citations_mapped": 13,
+  "citations_unmapped": 0,
+  "renderer": "exa-agent"
+ },
+ "render_sha": "6070fce44eeecca8"
+}

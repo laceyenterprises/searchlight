@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "31265f0adfbeb4e6",
+ "resolved_url": "https://github.com/eresende/pitlane-mcp/releases",
+ "url": "https://github.com/eresende/pitlane-mcp/releases#v0160",
+ "verdicts": {
+  "A pitlane-mcp parser bug accepted only full RFC 3339 timestamps, so a date-only stale_after skipped the stale penalty and stale entries surfaced at the top.": 1,
+  "pitlane-mcp ranking adds 0.05 for human-reviewed material and subtracts 0.05 for deprecated and 0.10 for stale material.": 1,
+  "pitlane-mcp v0.16.0 exposes a min_trust filter alongside okf_type, status, tag, and path_filter in the Markdown index.": 1
+ },
+ "version": "insight-verify-v4"
+}

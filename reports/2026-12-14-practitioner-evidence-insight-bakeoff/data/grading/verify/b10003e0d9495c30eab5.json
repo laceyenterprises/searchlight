@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "4e9a14e62b4167d3",
+ "resolved_url": "https://owlish.bot/blog/ai-knowledge-base-maintenance/",
+ "url": "https://owlish.bot/blog/ai-knowledge-base-maintenance/",
+ "verdicts": {
+  "A re-index of the whole knowledge base is triggered by structural changes such as a new embedding model, a different chunking strategy, or a change in text normalization.": 1,
+  "Editing a source should trigger re-ingestion so the live index matches the live page.": 1,
+  "Owlish documents drift signals prompting re-ingestion: a fixed probe-query set re-run after updates, a rising 'no source found' handoff count, and citation inspection of wrong answers.": 1,
+  "Owlish notes the agent searches an ingested copy, so editing a live page does not change answers until re-crawl/re-index.": 1,
+  "Owlish reviews medium-volatility content monthly or per release and low-volatility content quarterly or biannually.": 1,
+  "Owlish says to re-ingest on edit, re-crawl on schedule, and re-index when the embedding model, chunking, or normalization changes.": 1,
+  "Owlish treats high-volatility content (pricing, billing, shipping, stock, security/compliance, legal) as 'check on every change', tied to the owning system.": 1,
+  "Probe queries are re-run after any meaningful content update, and a changed or degraded known-good answer signals retrieval drift to investigate.": 1,
+  "Rising agent handoffs with a 'no source found' reason on one topic signal that the underlying knowledge has moved or disappeared, which triggers review of that content.": 1,
+  "The Owlish Blog recommends pinning medium-volatility content (features, how-to steps, plan limits, integrations) to the release cadence, so a doc is reviewed in the same cycle in which something ships or changes.": 1,
+  "The Owlish Blog recommends tying updates to high-volatility content (pricing, billing rules, shipping, compliance, legal terms) to the systems that own them, so a change there triggers a content change.": 1
+ },
+ "version": "insight-verify-v4"
+}

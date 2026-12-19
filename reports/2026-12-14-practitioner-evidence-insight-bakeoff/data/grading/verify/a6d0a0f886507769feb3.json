@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "f8d94e51fa529430",
+ "resolved_url": "https://blog.stateshift.com/developer-video-strategy/",
+ "url": "https://blog.stateshift.com/developer-video-strategy",
+ "verdicts": {
+  "Developers still learn from documentation first, ahead of video formats, according to the Stack Overflow survey data cited by Stateshift.": null,
+  "In the 2024 Stack Overflow Developer Survey, technical documentation was named by 83.9% of nearly 49,000 developers as a resource they use to learn to code, the highest-ranked format cited.": null,
+  "In the 2024 Stack Overflow Developer Survey, written tutorials were named by 68.4% of developers as a learning resource, second to technical documentation among written formats.": null,
+  "Video formats rank behind written ones in the 2024 Stack Overflow survey: 54.2% named how-to videos and 49.9% named video-based courses as learning resources.": null
+ },
+ "version": "insight-verify-v4"
+}

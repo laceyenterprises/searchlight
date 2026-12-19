@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "ffe063696fb881bb",
+ "resolved_url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf",
+ "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=46",
+ "verdicts": {
+  "Chatbot with escalation vs. human-only yielded +11.5% sales at the 10% significance level.": 1,
+  "The retailer's chatbot vs. unavailability message comparison yielded +16.3% sales and +21.7% conversion; vs. human-only yielded +3.7% sales and −1.0% conversion, both inconclusive.": 1,
+  "The retailer's chatbot with human escalation vs. the unavailability message yielded +25.0% sales and +29.0% conversion.": 1,
+  "The retailer's main comparison had 44,614 observations from a September–October 2023 randomized experiment.": 1
+ },
+ "version": "insight-verify-v4"
+}

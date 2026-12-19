@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What do experimental studies show about how AI-assisted article disclosure labels change reader trust and perceived credibility?",
+  "What do Reuters Institute and Pew surveys report about audience comfort with AI-assisted article disclosure in news?",
+  "How have publishers reported reader reactions to AI-assisted article disclosure after labeling their content?",
+  "Does the wording or detail of an AI-assisted article disclosure affect reader trust differently?"
+ ],
+ "keyword_queries": [
+  "AI-assisted article disclosure reader trust study",
+  "AI disclosure news credibility experiment results",
+  "AI-generated content labels audience trust survey"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Find what publishers and researchers have measured about reader trust when articles are disclosed as AI-assisted or AI-generated. Prioritize primary sources such as peer-reviewed studies, survey reports from the Reuters Institute, Pew Research, Poynter, and university labs, plus credible reporting on newsroom experiments. Pages should include sample sizes, study design, the magnitude of change in trust or credibility ratings, differences by disclosure wording or level of AI involvement, and publisher case examples with outcomes.",
+ "question_id": "Q05",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

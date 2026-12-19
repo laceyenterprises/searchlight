@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "9e15ea3c5bfaf068",
+ "resolved_url": "https://ansaribilal.com/blog/12-weeks-blogging-builder-traffic-lessons-2025/",
+ "url": "https://ansaribilal.com/blog/12-weeks-blogging-builder-traffic-lessons-2025/",
+ "verdicts": {
+  "LinkedIn cross-posts produced almost no engagement for technical content on this blog.": 1,
+  "On the developer's portfolio blog, Reddit cross-posts achieved 8x the click-through of X/Twitter.": 1,
+  "Publication day had almost no correlation with traffic; the subreddit chosen and title specificity mattered more.": 1,
+  "The client-rendered blog relied on a static sitemap.xml listing every post slug to aid search discovery.": 1,
+  "Tutorial posts on relevant subreddits (r/webdev, r/selfhosted, r/privacy, r/ChatGPT) drove the most qualified traffic to the blog.": 1,
+  "With no meaningful external backlinks, Google discovered and ranked individual posts on the blog only through internal linking.": 1,
+  "X/Twitter threads got 2,000-8,000 impressions each but click-through was only about 0.3-0.5%, making it a brand-building rather than traffic channel.": 1
+ },
+ "version": "insight-verify-v4"
+}

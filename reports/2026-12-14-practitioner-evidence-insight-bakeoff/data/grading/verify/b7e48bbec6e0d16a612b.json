@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: source_too_large",
+ "digest": "e371a6fc2a526b89",
+ "resolved_url": null,
+ "url": "https://fin.ai/learn/monitor-ai-agent-quality-at-scale-with-automated-qa",
+ "verdicts": {
+  "Fin's team notes that a 3% manual QA sample on thousands of weekly conversations leaves 97% unreviewed, motivating automated QA and targeting.": null
+ },
+ "version": "insight-verify-v4"
+}

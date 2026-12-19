@@ -1,0 +1,565 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "066c747d8469124d",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Automated scorers, such as LLM-as-a-judge or deterministic checks, flag traces below a quality threshold and send them to review",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust's guide describes score-based routing, where automated scorers (LLM-as-a-judge or deterministic checks) flag traces below a quality threshold and send them to human review, typically 5-15% of production traces.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "aggregated into a composite triage score that prioritizes trajectories exhibiting one or more signal activations.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Signals paper proposes signal-based sampling, which selects trajectories using cheap interaction and execution signals aggregated into a composite triage score, to prioritize trajectories for human review.",
+   "url": "https://arxiv.org/html/2604.00356v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Automations route production traces to datasets or annotation queues based on configurable rules and sampling strategies.",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Datadog Agent Observability Automations route production traces to datasets or annotation queues for human review based on configurable rules and sampling strategies.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Flagged by users:** traces with negative user feedback.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Langfuse recommends sending traces with negative user feedback to human reviewers.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Filter traces using available facets (evaluation results, error status, application, time range)",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 5,
+   "text": "Datadog LLM Observability users can manually select traces in Trace Explorer, filtering by facets such as evaluation results, error status, application, and time range, then flag them for annotation.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "all 40 traces from the newest prompt version\n               - random 80 of the remaining failures\n               - 30 unflagged random traces (control sample)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In a worked example, an Arize failure-review queue for 400 evaluator-flagged traces and about 150 review slots took all 40 traces from the newest prompt version, 80 random remaining failures, and 30 unflagged random control traces.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adventure Works collects approval feedback only for the 8-12% of interactions that escalate to human review.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Adventure Works collects approval feedback only for the 8-12% of interactions that escalate to human review, so human-reviewed outputs are a sparse subset of agent interactions.",
+   "url": "https://learn.microsoft.com/en-us/training/modules/aaai-design-human-in-loop-approval-workflows/4-build-active-learn-human-feedback",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Keep a small random baseline for calibration health. Stratify the rest on model signals.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fiddler recommends keeping a small random baseline of production traces for human review to monitor calibration health, and stratifying the remaining review budget on model and business-risk signals.",
+   "url": "https://www.fiddler.ai/blog/human-in-the-loop-evaluation-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instead of reviewing everything, send particular subsets to the queue (runs with negative feedback, high-cost interactions, or queries from a specific time window)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "LangChain describes annotation queues as routing specific subsets of production traces to human reviewers, such as runs with negative feedback, high-cost interactions, or queries from a specific time window, instead of reviewing everything.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sample a mix of full conversations, both with and without tool errors, and judge whether the agent’s final verdict actually matches its reasoning.",
+   "quote_found": true,
+   "resolved_url": "https://blog.sentry.io/claude-routines-agent-triage/",
+   "source_index": 10,
+   "text": "Sentry's Claude Routine samples a mix of full Seer conversations, both with and without tool errors, and judges whether the agent's final verdict matches its reasoning.",
+   "url": "https://blog.sentry.io/claude-routines-agent-triage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces that involve financial transactions, data changes, user-facing escalations, or compliance-sensitive actions, regardless of automated scores",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The guide recommends high-stakes sampling: reviewing all traces involving financial transactions, data changes, user-facing escalations, or compliance-sensitive actions regardless of automated scores.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "signal-based sampling achieves an 82% informativeness rate compared to 74% for heuristic filtering and 54% for random sampling",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Signals study on τ-bench, signal-based sampling achieved an 82% informativeness rate versus 74% for heuristic filtering and 54% for random sampling.",
+   "url": "https://arxiv.org/html/2604.00356v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evaluation failures or low evaluation scores (for example, `score < 0.5` )",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Datadog Automations can select traces for routing based on evaluation failures or low evaluation scores, such as a score below 0.5.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "traces where an automated evaluator scored low, or where two evaluators disagree.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Langfuse recommends queuing traces where an automated evaluator scored low, or where two evaluators disagree, for human review.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "use Automation Rules to route traces into annotation queues automatically based on filters and sampling criteria.",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 5,
+   "text": "Datadog Automation Rules can route traces into annotation queues automatically based on filters and sampling criteria, enabling continuous queue population without manual selection.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Without it, you can estimate how often the evaluator’s flags are right. You cannot estimate how many failures it missed.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Arize notes that the unflagged control sample lets teams estimate how many failures the evaluator missed, which flagged-only review cannot do, and that teams most often skip it.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adventure Works prioritizes feedback examples using three criteria:",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Adventure Works prioritizes feedback examples using three criteria: confidence-outcome mismatch, novel scenarios, and high-frequency patterns.",
+   "url": "https://learn.microsoft.com/en-us/training/modules/aaai-design-human-in-loop-approval-workflows/4-build-active-learn-human-feedback",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if trace.token_cost > COST_P95 or trace.n_tool_calls > 8:",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fiddler's illustrative sampling router sends a trace to human review via routes: a 2% random baseline, judge disagreement, user thumbs-down, policy-sensitive intent, and long or costly traces (token cost above P95 or more than 8 tool calls).",
+   "url": "https://www.fiddler.ai/blog/human-in-the-loop-evaluation-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We've found they work best when focused on specific high-value traces rather than attempting comprehensive coverage.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "LangChain reports that annotation queues work best when focused on specific high-value traces rather than attempting comprehensive coverage, because they require dedicated reviewer time and can slow the improvement cycle.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "From that list of errored tools, sample some spans to see real examples and trends behind the failures.",
+   "quote_found": true,
+   "resolved_url": "https://blog.sentry.io/claude-routines-agent-triage/",
+   "source_index": 10,
+   "text": "Sentry's routine starts from aggregate tool error stats, then samples spans from errored tools to see real examples behind the failures, and pulls full conversations for the flagged tool.",
+   "url": "https://blog.sentry.io/claude-routines-agent-triage",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review a fixed percentage of production traces to catch drift and failure patterns that automated scorers miss",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The guide recommends random production sampling of roughly 1-5% of total traffic to catch drift and failure patterns that automated scorers miss.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Trajectories containing at least 10 user messages, the most natural first-pass filter a practitioner might apply.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A common first-pass heuristic practitioners use to choose trajectories for review is to select conversations with at least 10 user messages, on the intuition that longer conversations are more complex or more failure-prone.",
+   "url": "https://arxiv.org/html/2604.00356v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "User feedback such as a thumbs-down rating or a negative sentiment",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Datadog Automations can route traces that carry negative user feedback, such as a thumbs-down rating or negative sentiment.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Random sample:** a small share of all traffic, so you catch failures nothing flagged.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Langfuse recommends reviewing a small random share of all traffic to catch failures that nothing else flagged.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Apply filters to identify traces you want to route (evaluation failures, latency thresholds, specific applications).",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 5,
+   "text": "Automation rules for annotation queues can filter on criteria such as evaluation failures, latency thresholds, and specific applications.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Common choices are a random sample, all failures flagged by an evaluator, low-confidence cases, high-traffic slices, or a mix.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Common selection strategies for annotation queues include a random sample, all evaluator-flagged failures, low-confidence cases, high-traffic slices, or a mix.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "High-confidence rejections (agent was confident but wrong) and low-confidence approvals (agent was uncertain but correct) are most valuable.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Adventure Works treats high-confidence rejections (agent confident but wrong) and low-confidence approvals (agent uncertain but correct) as most valuable, since they reveal miscalibration and possibly misconfigured escalation thresholds.",
+   "url": "https://learn.microsoft.com/en-us/training/modules/aaai-design-human-in-loop-approval-workflows/4-build-active-learn-human-feedback",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Model signals include low-confidence scores, multi-judge disagreement, and novel topics.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Model-based signals used to select traces for human review include low-confidence scores, multi-judge disagreement, and novel topics.",
+   "url": "https://www.fiddler.ai/blog/human-in-the-loop-evaluation-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human reviewers can meaningfully assess 50-100 traces per hour, but at 1,000 requests per day, full manual review would require 10-20 hours of dedicated human time, daily.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Manual review of all production traces does not scale: reviewers can assess about 50-100 traces per hour, so 1,000 requests per day would need 10-20 hours of human time daily.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "keep an eye on the long tail of unusual runs (the ones that were unusually expensive or made far more tool calls than a typical conversation)",
+   "quote_found": true,
+   "resolved_url": "https://blog.sentry.io/claude-routines-agent-triage/",
+   "source_index": 10,
+   "text": "Sentry's triage goals included monitoring the long tail of unusual runs, meaning conversations that were unusually expensive or made far more tool calls than typical, for review.",
+   "url": "https://blog.sentry.io/claude-routines-agent-triage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces tied to errors, timeouts, or user complaints first so teams can address the most visible problems quickly",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The guide recommends failure-first prioritization, reviewing traces tied to errors, timeouts, or user complaints first so teams can address the most visible problems quickly.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Uniform sampling from the full trajectory pool, serving as the unbiased baseline.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Uniform random sampling from the full trajectory pool serves as the unbiased baseline for choosing trajectories to review.",
+   "url": "https://arxiv.org/html/2604.00356v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Error status and retries\n* Latency thresholds",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Datadog Automations can route traces based on error status and retries, and on latency thresholds.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**New surface:** every output of a new feature or prompt version for its first days.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Langfuse recommends sending every output of a new feature or prompt version to human review during its first days.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Configure sampling rate (up to 5% for annotation queues; for example, 2% of matching traces).",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 5,
+   "text": "Sampling for annotation queue automation rules is capped at 5% of matching traces.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Labels from flagged cases describe flagged cases, not production as a whole.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Labels from flagged cases describe only flagged cases, not production as a whole, because selection defines the population the labels describe.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Novelty detection compares the feedback example's embedding to the existing training data distribution—examples far from known clusters are prioritized.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Adventure Works prioritizes feedback from request types the agent rarely encounters, detecting novelty by comparing the example's embedding to the existing training data distribution.",
+   "url": "https://learn.microsoft.com/en-us/training/modules/aaai-design-human-in-loop-approval-workflows/4-build-active-learn-human-feedback",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Business-risk signals include user thumbs-down, policy-sensitive intents, and high-cost or long traces.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Business-risk signals used to select traces for human review include user thumbs-down, policy-sensitive intents, and high-cost or long traces.",
+   "url": "https://www.fiddler.ai/blog/human-in-the-loop-evaluation-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Annotation queues are especially valuable when you're trying to understand a new failure mode, build up training data for evaluators, or get expert domain feedback on specialized queries.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Annotation queues are especially valuable for understanding a new failure mode, building training data for evaluators, or getting expert domain feedback on specialized queries.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "sample the conversations that looked good to actually confirm they were good, not just assume it.",
+   "quote_found": true,
+   "resolved_url": "https://blog.sentry.io/claude-routines-agent-triage/",
+   "source_index": 10,
+   "text": "Sentry deliberately samples conversations that looked good, to confirm they were good rather than assuming it.",
+   "url": "https://blog.sentry.io/claude-routines-agent-triage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The strongest review workflow combines all four strategies.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The guide says the strongest workflow combines all four selection strategies, each covering a different need (quality, risk, blind spots, urgency).",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "applying such evaluation to every trajectory is cost-prohibitive at scale.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The paper argues that evaluating every trajectory with an auxiliary LLM judge is cost-prohibitive at scale, and that manual review of every trajectory does not scale.",
+   "url": "https://arxiv.org/html/2604.00356v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sampling rates (for example, capture 10% of matching traces)",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Datadog Automations support sampling rates so that only a fraction of matching traces, for example 10%, are routed to reviewers.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewer time is the constraint, so each item should have a reason to be in the queue:",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Langfuse advises that each item in the review queue should have a reason to be there because reviewer time is the constraint.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Existing traces matching the filter are not added retroactively.",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 5,
+   "text": "Automation rules apply only to new traces going forward; existing matching traces are not added retroactively.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "To estimate production failure rates, you need a random sample. To fix failures, you need flagged cases oversampled. To validate an evaluator, you need both flagged and unflagged cases.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Arize advises matching the selection to the decision: random samples to estimate production failure rates, oversampled flagged cases to fix failures, and both flagged and unflagged cases to validate an evaluator.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Group feedback by request similarity and prioritize clusters with many examples.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Adventure Works prioritizes failures on common request types, grouping feedback by similarity and focusing on clusters with many examples.",
+   "url": "https://learn.microsoft.com/en-us/training/modules/aaai-design-human-in-loop-approval-workflows/4-build-active-learn-human-feedback",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Size the queue to a sustainable SME budget rather than reviewing every request.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Fiddler advises sizing the human review queue to a sustainable reviewer budget rather than reviewing every request.",
+   "url": "https://www.fiddler.ai/blog/human-in-the-loop-evaluation-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set up rubrics so reviewers know exactly what to evaluate (relevance, correctness, tone, safety)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Annotation queues use predefined rubrics so reviewers know what to evaluate (e.g., relevance, correctness, tone, safety).",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A conversation can complete without a single tool error and still reach the wrong conclusion",
+   "quote_found": true,
+   "resolved_url": "https://blog.sentry.io/claude-routines-agent-triage/",
+   "source_index": 10,
+   "text": "Sentry found that sampling successful conversations mattered because a conversation can complete without any tool error yet reach a wrong conclusion, which only shows up when the reasoning is checked against the verdict.",
+   "url": "https://blog.sentry.io/claude-routines-agent-triage",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewing every production trace is impractical for any agent handling real traffic.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The guide says reviewing every production trace is impractical, so reviewers should be directed to the traces where manual review adds the most value.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "heuristic sampling selects predominantly failed trajectories (70% with reward = 0), while random sampling reflects the pool’s base rate (37% failed). Signal sampling draws a more balanced mix (52% fai",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The heuristic length filter mostly selected failed trajectories (70% with reward = 0), while signal sampling drew a more balanced mix (52% failed), and signal sampling had higher informativeness among successful trajectories (66.7% vs 50.0% for heuristic and 41.3% for random).",
+   "url": "https://arxiv.org/html/2604.00356v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Configurable sampling rates control how many traces are routed, helping you focus on high-signal requests without overwhelming reviewers.",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Datadog uses configurable sampling rates to focus reviewers on high-signal requests and avoid overwhelming them.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review a small, targeted sample every week instead of a large batch once.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Langfuse suggests reviewing a small, targeted sample every week rather than a large batch once.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sample evaluation results: all results, or a given score/threshold",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 5,
+   "text": "To validate LLM-as-a-Judge evaluations, teams sample evaluation results (all results or those at a given score/threshold) and add them to an annotation queue for human scoring.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most queues mix these groups deliberately and record which group each item came from.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Queues often mix selection groups deliberately and record which group each item came from.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "priority_score = 0.4 × confidence_mismatch + 0.3 × novelty + 0.3 × frequency",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Adventure Works combines the criteria into a weighted priority score (0.4 confidence mismatch, 0.3 novelty, 0.3 frequency), and the top 20% of examples become the focus for prompt optimization.",
+   "url": "https://learn.microsoft.com/en-us/training/modules/aaai-design-human-in-loop-approval-workflows/4-build-active-learn-human-feedback",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anthropic pairs automated evals with production monitoring and periodic human review. Methods include spot-check sampling and inter-annotator agreement checks",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Anthropic is cited as pairing automated evals with production monitoring and periodic human review, using spot-check sampling and inter-annotator agreement checks.",
+   "url": "https://www.fiddler.ai/blog/human-in-the-loop-evaluation-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewed data can be annotated with corrections and added to evaluation datasets",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Reviewed queue data can be annotated with corrections and added to evaluation datasets, creating a feedback loop.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "But also sample some success conversations as well to see if they look correct with secondary inspection.",
+   "quote_found": true,
+   "resolved_url": "https://blog.sentry.io/claude-routines-agent-triage/",
+   "source_index": 10,
+   "text": "Sentry's routine prompt tells Claude to look for errors in the relevant stage and also to sample some successful conversations for secondary inspection.",
+   "url": "https://blog.sentry.io/claude-routines-agent-triage",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q22"
+}

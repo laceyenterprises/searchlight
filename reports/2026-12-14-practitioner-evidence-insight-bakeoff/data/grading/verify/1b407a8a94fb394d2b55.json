@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6fe151512e5c05ff",
+ "resolved_url": "https://www.aiappsapi.com/articles/multiagentai/sharedknowledge.php",
+ "url": "https://www.aiappsapi.com/articles/multiagentai/sharedknowledge.php",
+ "verdicts": {
+  "Agents use confidence levels to decide how much weight to give information, especially for customer-facing work.": 1,
+  "Each knowledge-base entry carries metadata including the knowledge type, creation time, the agent that created it (source), and the system's confidence in its accuracy.": 1,
+  "Entries that are re-verified get refreshed timestamps and confidence scores, while those that cannot be re-verified are flagged for human review or downgraded in confidence.": 1,
+  "Human-confirmed knowledge, such as rules explicitly set or facts verified by a person, carries the highest confidence level.": 1,
+  "The shared knowledge base tracks a confidence level for every entry so agents can decide how reliable the information is.": 1,
+  "Verified multi-source research ranks next in confidence, while single-source findings, preliminary observations, and AI-generated patterns carry lower confidence.": 1
+ },
+ "version": "insight-verify-v4"
+}

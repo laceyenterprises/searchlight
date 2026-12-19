@@ -1,0 +1,150 @@
+{
+ "arm_id": "firecrawl.research.structured",
+ "cell_sha": "1685792ce6cca9d1",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "labels attached to knowledge sources that steer Knowledge AI's search toward relevant sources",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Cognigy Knowledge AI supports source tags, labels attached to knowledge sources that steer search toward relevant sources so agents get targeted results rather than searching every source.",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/knowledge-source-tags",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its examples use tags such as `endpoint`, `voice`, `copilot`, `webchat`, `voice-gateway`, and `text-based`.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Cognigy's example source tags include endpoint, voice, copilot, webchat, voice-gateway, and text-based.",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/knowledge-source-tags",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the Search Extract Output node can apply `AND` or `OR` matching, supports up to five query tags, and a knowledge source can carry up to 50 tags",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Cognigy source tags are retrieval controls, not confidence scores: the Search Extract Output node supports AND/OR matching and up to five query tags, and a knowledge source can carry up to 50 tags using lowercase letters, digits, underscores and hyphens.",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/knowledge-source-tags",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a source can include `title`, `url`, and `tags`, and the agent can read these through `input.knowledgeSearch.topK.sourceMetadata`",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Cognigy exposes source metadata (title, url, tags) with retrieved chunks, readable via input.knowledgeSearch.topK.sourceMetadata, so agents can tell users where a reply came from.",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/overview",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each source can include an ID, resource, title, author, usage count, and last-modified date",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Google's OKF v0.2 uses a `sources` frontmatter field for provenance, with each source carrying an ID, resource, title, author, usage count, and last-modified date.",
+   "url": "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google explicitly chose to record these credibility signals rather than add a portable credibility/confidence score",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Google chose to record credibility signals rather than add a portable credibility/confidence score in OKF v0.2, because a score is subjective and becomes stale.",
+   "url": "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no `verified` field means unverified, machine-only confirmations mean machine-confirmed, and a `human:<id>` verifier means human-reviewed",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "OKF v0.2 uses `generated: { by, at }` and `verified: [{ by, at }]` fields, from which consumers derive advisory trust tiers: unverified, machine-confirmed, or human-reviewed (a `human:<id>` verifier).",
+   "url": "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`stale_after` is an absolute date, while `status` moves a concept through `draft`, `stable`, and `deprecated`",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "OKF v0.2 adds `stale_after` (an absolute date) and `status` (draft, stable, deprecated; absent means stable) as lifecycle signals to avoid surfacing stale or deprecated knowledge.",
+   "url": "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a `source` metadata tag whose documented values include `human`, `agent`, `tool`, and `system`",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Mem0 guidance uses a `source` metadata tag with values including human, agent, tool, and system (plus composites like human_model_mixed), letting retrieval distinguish human statements from agent-generated content.",
+   "url": "https://mem0.ai/library/ai-agent-security/memory-poisoning-how-bad-inputs-corrupt-your-ai-agent-s-memory",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "including excluding `source=agent` memories from safety-sensitive flows to reduce hallucination feedback loops",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Mem0 pairs the categorical `source` tag with a numeric `score` for confidence or utility and arbitrary tags, and can filter and rank on them, including excluding source=agent memories from safety-sensitive flows to reduce hallucination feedback loops.",
+   "url": "https://mem0.ai/library/ai-agent-security/memory-poisoning-how-bad-inputs-corrupt-your-ai-agent-s-memory",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "applies a 0.85× search-rank multiplier to inferred entries, and stores a `confidence_score` from 0 to 1",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "agent-knowledge tags entries `extracted` (user-written) or `inferred` (auto-distilled), applies a 0.85× search-rank multiplier to inferred entries, and stores a 0–1 `confidence_score` for model certainty.",
+   "url": "https://github.com/keshrath/agent-knowledge/blob/main/README.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`body_age_days`, `last_accessed`, `access_count`, `verified_at`, `verification_age_days`, and `evergreen`",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "agent-knowledge exposes freshness/trust metadata on search hits (body_age_days, last_accessed, access_count, verified_at, verification_age_days, evergreen).",
+   "url": "https://github.com/keshrath/agent-knowledge/blob/main/README.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`candidate` (<5 accesses, 0.5×) to `established` (5–19, 1.0×) to `proven` (20+, 1.5×)",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "agent-knowledge's confidence/decay model promotes entries from candidate (<5 accesses, 0.5×) to established (5–19, 1.0×) to proven (20+, 1.5×).",
+   "url": "https://github.com/keshrath/agent-knowledge/blob/main/README.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "labels agent-inferred implicit edges `INFERRED` with a confidence score or `AMBIGUOUS` when the relationship cannot be made confidently",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "LLM Wiki Agent labels graph edges EXTRACTED when from explicit wikilinks, INFERRED (with a confidence score) when agent-inferred, and AMBIGUOUS when the relationship cannot be made confidently.",
+   "url": "https://github.com/SamurAIGPT/llm-wiki-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it reports the path's overall confidence as the confidence of its weakest hop",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Graphify labels connections EXTRACTED (explicit in the source) or INFERRED (resolved by Graphify), and reports a path's confidence as that of its weakest hop.",
+   "url": "https://github.com/Graphify-Labs/graphify",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q17",
+ "render": {
+  "chars_in": 3556,
+  "chars_out": 3556,
+  "citations_mapped": 12,
+  "citations_unmapped": 1,
+  "renderer": "firecrawl-agent"
+ },
+ "render_sha": "1421ed9c5835b512"
+}

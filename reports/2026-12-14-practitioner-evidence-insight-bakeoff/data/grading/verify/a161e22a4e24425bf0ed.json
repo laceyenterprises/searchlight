@@ -1,0 +1,28 @@
+{
+ "capture": "captured",
+ "digest": "98f552eb3d2cbcd2",
+ "resolved_url": "https://symphonious-shortbread-cd2770.netlify.app/posts/posting-frequency-eda/",
+ "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/posting-frequency-eda/",
+ "verdicts": {
+  "For several platforms, the analysis found median engagement rate rises with the proportion of weeks in which a profile posts, but only up to roughly 50% of weeks, after which median engagement rates appear to decline.": 1,
+  "For several platforms, the proportion of weeks with posts correlates positively with median engagement rate only up to about 50% of weeks; beyond that, median engagement rates appear to decline.": 1,
+  "In the posting-frequency analysis, the fixed effects regression found that channels posting 1-2 times per week gained about 8 additional followers compared with weeks in which they did not post.": 1,
+  "The Buffer posting-frequency analysis found that channels posting 10+ times per week see the largest follower growth, averaging 32 additional followers compared to weeks with no posts.": 1,
+  "The analysis concludes that more active channels outperform less active ones, while noting that the optimal frequency varies by platform and audience.": 1,
+  "The analysis concludes that more active channels outperform less active ones, while noting the optimal posting frequency varies by platform and audience.": 1,
+  "The analysis concludes that optimal frequency varies by platform and audience, but more active channels outperform less active ones.": 1,
+  "The analysis found a strong positive correlation between the number of posts sent in a week and followers gained, with a penalty for not posting.": 1,
+  "The analysis found that once a profile posts in at least 50% of eligible weeks, median engagement rates seem to decline.": 1,
+  "The analysis reports a strong positive correlation between the number of posts sent in a week and followers gained, and describes a penalty for not posting.": 1,
+  "The analysis reports that channels posting 10+ times per week see the largest follower growth, averaging 32 additional followers compared to weeks with no posts (this concerns follower growth, not per-post engagement).": 1,
+  "The analysis reports that channels posting 10+ times per week see the largest follower growth, averaging 32 additional followers compared to weeks with no posts.": 1,
+  "The analysis states there is a strong positive correlation between the number of posts sent in a week and followers gained, and a penalty for not posting.": 1,
+  "The analysis's sample was limited to profiles with at least 12 weeks of tenure and at least 20 posts, and excluded Pinterest, TikTok and YouTube.": 1,
+  "The engagement analysis excluded Pinterest, TikTok and YouTube and only included profiles with at least 12 weeks of tenure and 20 posts.": 1,
+  "The engagement analysis excluded Pinterest, TikTok and YouTube, used profiles with at least 12 weeks of tenure and 20+ posts, and used each profile's median engagement rate as baseline; for Instagram engagement was computed as (likes+comments+shares)/reach.": 1,
+  "The fixed effects regression found that posting 1-2 times per week gains channels about 8 additional followers compared to weeks with no posts.": 1,
+  "The fixed effects regression model in the analysis estimated that channels posting 1-2 times per week gain about 8 additional followers compared to weeks with no posts.": 1,
+  "The posting-frequency analysis found that, for several platforms, median engagement rate correlates positively with the proportion of weeks in which a profile posted, but only up to about 50% of weeks.": 1
+ },
+ "version": "insight-verify-v4"
+}

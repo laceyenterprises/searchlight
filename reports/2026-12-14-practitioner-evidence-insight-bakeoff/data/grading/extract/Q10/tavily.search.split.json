@@ -1,0 +1,577 @@
+{
+ "arm_id": "tavily.search.split",
+ "cell_sha": "db376fc2d9dc86ad",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Content impact: Views, shares, and referrals from DevRel-produced technical blogs, talks, or videos.",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/guides/what-is-developer-relations/",
+   "source_index": 1,
+   "text": "Developer relations teams have used content impact, meaning views, shares, and referrals from DevRel-produced technical blogs, talks, or videos, to measure how their content performs.",
+   "url": "https://developerrelations.com/guides/what-is-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documentation depth of navigation | Developer moves beyond the landing page",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "source_index": 2,
+   "text": "Hackmamba lists documentation depth of navigation, where a developer moves beyond the landing page, as a signal of developer engagement with technical content.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Measure DevRel ROI as a chain, not one number.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The article recommends tracking DevRel impact as a chain of levels: reach, engagement, activation, retention, and revenue influence, rather than a single number.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A reader who copies an install command is often more valuable than ten skimmers.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 lists copying an install command as an engagement signal, saying a reader who does so is often more valuable than ten skimmers.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Code snippet copies: Indicates developer interest in implementing your tools.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "source_index": 5,
+   "text": "daily.dev lists code snippet copies as an optimization-dashboard metric indicating developer interest in implementing a product's tools.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if 500 developers watch a video and 50 click through to a code sample, the engagement ratio is 0.1.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 6,
+   "text": "The DevRel Handbook's Engagement Ratio measures actions relative to audience reach for individual content assets and events, e.g., 500 video viewers with 50 click-throughs to a code sample gives 0.1.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Developers moving from basic to advanced use cases are clearly finding value.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "MAXIMIZE recommends tracking technical progression, such as developers moving from basic to advanced use cases, as an engagement indicator that they are finding value.",
+   "url": "https://maximize.partners/resources/beyond-signups-measuring-true-engagement-in-plg-developer-strategies",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: tls_error",
+   "quote": "The important thing is to adopt a standard, consistent schema, so that you can run queries later to determine the efficacy of general tactics, specific pieces of content, publications, or events",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Strategic Nerds article suggests using Google UTM-formatted tracking links with a standard, consistent schema so DevRel teams can query the efficacy of general tactics, specific content pieces, publications, events, and even specific team members.",
+   "url": "https://www.picksandshovels.dev/blog/how-do-you-measure-developer-advocacy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time-to-First-API-Call (TTFAC) is the elapsed time between account creation and the first successful, authenticated API request.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Time-to-First-API-Call (TTFAC) is defined as the elapsed time between account creation and the first successful, authenticated API request.",
+   "url": "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Stronger content metrics include:\n- Watch time\n- Completion rate\n- Repeat views\n- Documentation dwell time",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/metrics-for-devrel/",
+   "source_index": 10,
+   "text": "Stateshift lists watch time, completion rate, repeat views, and documentation dwell time as stronger content metrics for DevRel than raw views.",
+   "url": "https://blog.stateshift.com/metrics-for-devrel",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developer activation: Percentage of new sign-ups who create an API key, make their first API call, or complete a tutorial.",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/guides/what-is-developer-relations/",
+   "source_index": 1,
+   "text": "Developer relations teams have used developer activation, the percentage of new sign-ups who create an API key, make a first API call, or complete a tutorial, to measure whether developers act after engaging.",
+   "url": "https://developerrelations.com/guides/what-is-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Code sample copy events | Developer copies example snippets",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "source_index": 2,
+   "text": "Hackmamba lists code sample copy events, where a developer copies example snippets, as a signal of engagement with technical content.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Signups with a DevRel first touch, quickstart completion, first successful API call within 7 days",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "At the activation level, DevRel teams measure signups with a DevRel first touch, quickstart completion, and a first successful API call within 7 days.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A reader who moves from a tutorial to API docs is showing more intent than someone who only reads thought leadership.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 treats a reader moving from a tutorial to API docs as showing more intent than a reader who only reads thought leadership.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tutorial completion rates: Tracks how effectively users are guided through initial steps.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "source_index": 5,
+   "text": "daily.dev lists tutorial completion rates as a metric tracking how effectively users are guided through initial steps.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Activated accounts with a tracked tutorial touchpoint ÷ unique tutorial readers × 100.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 6,
+   "text": "Tutorial-to-activation conversion is a DevRel metric calculated as activated accounts with a tracked tutorial touchpoint divided by unique tutorial readers, times 100, identifying content that drives product usage.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Track not just page views but time on page, scroll depth, search queries, and navigation patterns.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "MAXIMIZE recommends instrumenting documentation with time on page, scroll depth, search queries, and navigation patterns, not just page views, to see how developers evaluate and learn a product.",
+   "url": "https://maximize.partners/resources/beyond-signups-measuring-true-engagement-in-plg-developer-strategies",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: tls_error",
+   "quote": "`utm_source` - the specific content that’s referring traffic (where you’re using the link).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the article's DevRel UTM schema, utm_source identifies the specific content referring traffic, i.e. where the link is used.",
+   "url": "https://www.picksandshovels.dev/blog/how-do-you-measure-developer-advocacy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "developer products with median TTFAC under 15 minutes converted free signups at 2.4x the rate of products with median TTFAC over 45 minutes",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "OpenView Partners' 2023 Developer-Led Growth survey found developer products with median TTFAC under 15 minutes converted free signups at 2.4x the rate of products with median TTFAC over 45 minutes.",
+   "url": "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "| Awareness | Page views | Time spent reading documentation |",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/metrics-for-devrel/",
+   "source_index": 10,
+   "text": "Stateshift contrasts the vanity metric of page views with the signal metric of time spent reading documentation for measuring awareness.",
+   "url": "https://blog.stateshift.com/metrics-for-devrel",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documentation engagement: Unique visitors to key documentation pages, time spent, and completion rates for getting started guides.",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/guides/what-is-developer-relations/",
+   "source_index": 1,
+   "text": "Developer relations teams have used documentation engagement, including unique visitors to key pages, time spent, and completion rates for getting started guides, as a metric.",
+   "url": "https://developerrelations.com/guides/what-is-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Starter repo clones | Developer downloads or forks an example project",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "source_index": 2,
+   "text": "Hackmamba lists starter repo clones, where a developer downloads or forks an example project, as an engagement signal.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DevRel-sourced developers active in week 4, returning community members, contributors with a second merged PR",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "At the retention level, DevRel metrics include DevRel-sourced developers active in week 4, returning community members, and contributors with a second merged PR.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Account creation, API keys, setup completion, first successful request",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "For activation content such as first API call guides, Studio1 suggests measuring account creation, API keys, setup completion, and first successful request.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Documentation depth: A reflection of how engaged users are with your resources.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "source_index": 5,
+   "text": "daily.dev lists documentation depth as a metric reflecting how engaged users are with a product's resources.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Activated accounts ÷ new signups in the same cohort × 100, using product analytics.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 6,
+   "text": "Developer activation rate is the percentage of new signups reaching their first meaningful product milestone, calculated from activated accounts divided by new signups in the same cohort.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Time on task, pages visited, and breadth of exploration all indicate depth.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "MAXIMIZE argues that depth of engagement (time on task, pages visited, breadth of exploration) is a better signal than visit frequency.",
+   "url": "https://maximize.partners/resources/beyond-signups-measuring-true-engagement-in-plg-developer-strategies",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: tls_error",
+   "quote": "`utm_medium` - the type of content/distribution channel that’s referring traffic (what you’re publishing or sharing the link via)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the article's DevRel UTM schema, utm_medium identifies the type of content or distribution channel (e.g. blog, email, event, website, youtube, twitter, linkedin, reddit) referring traffic.",
+   "url": "https://www.picksandshovels.dev/blog/how-do-you-measure-developer-advocacy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TTFAC = timestamp of first authenticated API call − timestamp of signup. Filter to calls that returned a 2xx status code to exclude setup/validation calls.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "TTFAC is computed as the timestamp of the first authenticated API call minus the signup timestamp, filtered to calls returning a 2xx status code to exclude setup/validation calls.",
+   "url": "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "| Onboarding | Signups | Time to first successful integration |",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/metrics-for-devrel/",
+   "source_index": 10,
+   "text": "Stateshift recommends time to first successful integration rather than signups as the onboarding signal metric.",
+   "url": "https://blog.stateshift.com/metrics-for-devrel",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Community engagement: Participation in forums, Discord/Slack activity, or open-source contributions.",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/guides/what-is-developer-relations/",
+   "source_index": 1,
+   "text": "Developer relations teams have used community engagement, such as forum participation, Discord/Slack activity, or open-source contributions, as a metric.",
+   "url": "https://developerrelations.com/guides/what-is-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Event: docs\\_page\\_path\\_depth and scroll depth | Track via google analytics, Plausible, or PostHog | Shows exploration into workflow understanding",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "source_index": 2,
+   "text": "Documentation path depth and scroll depth can be tracked as events in Google Analytics, Plausible, or PostHog, and indicate exploration into workflow understanding.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Visitors to tutorials and docs entry pages, talk and video views, community post impressions",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Reach metrics for DevRel content include visitors to tutorials and docs entry pages, talk and video views, and community post impressions.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Docs clicks, pricing clicks, demo clicks, trial signups, return visits",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "For evaluation content such as comparison articles, Studio1 suggests measuring docs clicks, pricing clicks, demo clicks, trial signups, and return visits.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "API success rates: Success during onboarding can predict long-term usage.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "source_index": 5,
+   "text": "daily.dev lists API success rates during onboarding as a metric that can predict long-term usage.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median time between signup and the activation event.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 6,
+   "text": "Time to first value, measured as the median time between signup and the activation event, is used to gauge onboarding smoothness.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Aggregate this engagement data to understand total community involvement.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "MAXIMIZE suggests aggregating community interactions across platforms such as Slack, GitHub discussions, Stack Overflow, and Discord to gauge total community involvement.",
+   "url": "https://maximize.partners/resources/beyond-signups-measuring-true-engagement-in-plg-developer-strategies",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: tls_error",
+   "quote": "`utm_campaign` - the larger campaign or initiative.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the article's DevRel UTM schema, utm_campaign identifies the larger campaign or initiative that a piece of content belongs to.",
+   "url": "https://www.picksandshovels.dev/blog/how-do-you-measure-developer-advocacy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track the full distribution — p25, p50, p75, p90. A low median can hide a long tail of developers struggling.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The SaasDash.ai article recommends tracking the full TTFAC distribution (p25, p50, p75, p90) rather than only the median, since a low median can hide a long tail of struggling developers.",
+   "url": "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "In content, views are a weak signal. Depth matters more.",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/metrics-for-devrel/",
+   "source_index": 10,
+   "text": "Stateshift states that content views are a weak signal and that depth of engagement matters more.",
+   "url": "https://blog.stateshift.com/metrics-for-devrel",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a DevRel team focused on API adoption might report on the specific engagement metrics that contribute to MAU growth",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/guides/what-is-developer-relations/",
+   "source_index": 1,
+   "text": "A DevRel team focused on API adoption might report engagement metrics that contribute to monthly active user (MAU) growth.",
+   "url": "https://developerrelations.com/guides/what-is-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Event: copy\\_code\\_sample | Add a click event to copy buttons | Shows intent to test code in local environment",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "source_index": 2,
+   "text": "A copy_code_sample event, set up by adding a click event to copy buttons on code blocks, signals intent to test the code in a local environment.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Questions, non-staff replies in Discord or Slack, clicks from content to docs",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Engagement metrics include questions, non-staff replies in Discord or Slack, and clicks from content to docs.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "signup, workspace or project creation, API key generation, SDK install, first successful API call, integrations, webhooks, dashboard usage, team invites, ongoing usage, and free-to-paid conversion",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 defines product movement for a developer tool as signup, workspace or project creation, API key generation, SDK install, first successful API call, integrations, webhooks, dashboard usage, team invites, ongoing usage, and free-to-paid conversion.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "are 4x more likely to convert . Use server-side analytics to track actions like \"copy code\" clicks or scroll depth.",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "source_index": 5,
+   "text": "daily.dev reports that developers who read deeply into documentation, such as specific API references, are 4x more likely to convert, and suggests tracking copy-code clicks and scroll depth.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tag every tutorial, talk, and newsletter link with UTM parameters, read the tag at signup in your product analytics, and store it on the CRM record",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 6,
+   "text": "DevRel teams tag tutorial, talk and newsletter links with UTM parameters, read the tag at signup in product analytics, and store it on the CRM record so pipeline traces back to the originating content.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Tag users who convert, churn, expand, or become advocates.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "MAXIMIZE recommends tagging users who convert, churn, expand, or become advocates and analyzing which engagement patterns preceded those outcomes, to find metrics that predict business results.",
+   "url": "https://maximize.partners/resources/beyond-signups-measuring-true-engagement-in-plg-developer-strategies",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: tls_error",
+   "quote": "post it to the DEV community. Within the article, you link to your product documentation. You would append the following UTM parameters",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For an article posted to the DEV community, the author recommends linking to product documentation with UTM parameters appended, so that traffic from the article to the docs is attributed.",
+   "url": "https://www.picksandshovels.dev/blog/how-do-you-measure-developer-advocacy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`/health` and `/ping` endpoints are not \"first API calls\" for TTFAC purposes.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "TTFAC instrumentation should exclude health check calls such as /health and /ping, because they do not indicate a developer understands the product.",
+   "url": "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Watch time, repeat usage, contribution rates, and activation milestones provide stronger signals than impressions or followers.",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/metrics-for-devrel/",
+   "source_index": 10,
+   "text": "Stateshift recommends measuring engagement by depth rather than reach, citing watch time, repeat usage, contribution rates, and activation milestones as stronger signals than impressions or followers.",
+   "url": "https://blog.stateshift.com/metrics-for-devrel",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Strategic reporting metrics demonstrate the program’s value to the wider organization, while operational metrics help the team optimize their daily work.",
+   "quote_found": true,
+   "resolved_url": "https://developerrelations.com/guides/what-is-developer-relations/",
+   "source_index": 1,
+   "text": "DevRel teams need strategic reporting metrics to show program value to the wider organization and operational metrics to help optimize their daily work.",
+   "url": "https://developerrelations.com/guides/what-is-developer-relations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Clone counts and referrers | Review weekly in the Traffic tab | Shows preparation for hands-on evaluation",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics/",
+   "source_index": 2,
+   "text": "GitHub Insights Traffic clone counts and referrers, reviewed weekly, signal preparation for hands-on evaluation.",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Attribute with UTM links, a \"How did you hear about us?\" field, stored signup source and influenced pipeline.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Attribution of developer signups to DevRel work uses UTM links, a \"How did you hear about us?\" field, stored signup source, and influenced pipeline.",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "visiting docs, checking pricing, copying a snippet, installing a package, creating an API key, running a first request, joining Discord, or starring a GitHub repo",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Studio1 lists small first conversions beyond demo bookings, including visiting docs, checking pricing, copying a snippet, installing a package, creating an API key, running a first request, joining Discord, or starring a GitHub repo.",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time on Page (Docs), Scroll Depth, Inbound Links, 90-day View Growth | Plausible, GA4, Search Console",
+   "quote_found": true,
+   "resolved_url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters/",
+   "source_index": 5,
+   "text": "daily.dev's content performance metrics include time on page for docs, scroll depth, inbound links, and 90-day view growth, measured with tools such as Plausible, GA4, and Search Console.",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "track events such as API key creation and first successful setup.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/devrel/devrel-metrics/",
+   "source_index": 6,
+   "text": "Product analytics events such as API key creation and first successful setup can be tracked as activation signals.",
+   "url": "https://hackmamba.io/devrel/devrel-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "a developer who never touches your tutorials but successfully implements your API has clearly activated.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "MAXIMIZE states that a developer who successfully implements the API without using tutorials has activated, so successful implementation is a stronger signal than tutorial completion.",
+   "url": "https://maximize.partners/resources/beyond-signups-measuring-true-engagement-in-plg-developer-strategies",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: tls_error",
+   "quote": "I like to use a link shortener (such as bit.ly, or a branded one like Bl.ink) coupled with the aforementioned UTM parameters",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For conference talks, the author pairs a link shortener (such as bit.ly or Bl.ink) with UTM parameters to drive traffic to the website with correct attribution.",
+   "url": "https://www.picksandshovels.dev/blog/how-do-you-measure-developer-advocacy",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Creating an API key is not the same as using it.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "API key creation should not be used as the TTFAC trigger, because creating a key is not the same as using it.",
+   "url": "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "tracking behaviors like time to first successful integration, weekly active usage, and meaningful community contributions rather than surface-level growth metrics.",
+   "quote_found": true,
+   "resolved_url": "https://blog.stateshift.com/metrics-for-devrel/",
+   "source_index": 10,
+   "text": "Stateshift recommends tracking time to first successful integration, weekly active usage, and meaningful community contributions to connect DevRel activity to adoption, retention, and revenue.",
+   "url": "https://blog.stateshift.com/metrics-for-devrel",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q10"
+}

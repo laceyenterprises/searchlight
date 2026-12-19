@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "e1d3e16b7d8234f7",
+ "resolved_url": "https://dev.to/david-alvarez-rosa/one-hundred-thousand-reads-1mej",
+ "url": "https://dev.to/david-alvarez-rosa/one-hundred-thousand-reads-1mej",
+ "verdicts": {
+  "David Álvarez Rosa reported over 100,000 reads and an average visit of 5.5 minutes; his lock-free ring-buffer post led with 17,169 reads.": 1
+ },
+ "version": "insight-verify-v4"
+}

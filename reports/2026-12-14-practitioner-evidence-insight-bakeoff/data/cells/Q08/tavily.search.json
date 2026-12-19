@@ -1,0 +1,231 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 9,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:12:07.558367Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1679,
+   "chars_kept": 1697,
+   "clip": false,
+   "page_chars_delivered": 2011,
+   "page_chars_kept": 2000,
+   "page_clip": true,
+   "page_sha256_kept": "7e35cbb4eaedafeb5311d7ee000ac8b7835f1ea96539524f4c94cc001bf13f5d",
+   "post_step": "fetched",
+   "published": "2026-11-16",
+   "sha256": null,
+   "sha256_kept": "2991213b22ecd57dbb62e0b9e6573bc4af2024a20be27034538d3d3ae78db3e5",
+   "title": "Where to find long-form engineering essays worth your time | daily.dev",
+   "url": "https://daily.dev/blog/where-to-find-long-form-engineering-essays"
+  },
+  {
+   "chars_delivered": 1992,
+   "chars_kept": 2015,
+   "clip": false,
+   "page_chars_delivered": 2096,
+   "page_chars_kept": 2094,
+   "page_clip": true,
+   "page_sha256_kept": "62362c21688bcfd9e3bdbd1c86ce01cf72c1673f6f7c0cd5de58a117323182af",
+   "post_step": "fetched",
+   "published": "2025-03-28",
+   "sha256": null,
+   "sha256_kept": "f77450809599137bb2d6bce75f4379d971637ad7ed23aa1d99fafee31477bc79",
+   "title": "TOP 20 BLOG TRAFFIC STATISTICS 2026 THAT REVEAL EXPLOSIVE GLOBAL CONTENT GROWTH",
+   "url": "https://www.amraandelma.com/best-blog-traffic-statistics"
+  },
+  {
+   "chars_delivered": 1402,
+   "chars_kept": 1415,
+   "clip": false,
+   "page_chars_delivered": 2206,
+   "page_chars_kept": 2186,
+   "page_clip": true,
+   "page_sha256_kept": "bf457d21bc70fec0668271c80cc1ffa5f2d5c1b62f9933af3ad92a2c6d44019f",
+   "post_step": "fetched",
+   "published": "2026-05-21",
+   "sha256": null,
+   "sha256_kept": "b579c6001605faef81aab4dc8a22ed216d6aa9790d8d37841b6d6f7ed102ba16",
+   "title": "The Best Engineering Blogs to Follow in 2026 | StandIn",
+   "url": "https://www.standin.co/blog/best-engineering-blogs-2026"
+  },
+  {
+   "chars_delivered": 1491,
+   "chars_kept": 1510,
+   "clip": false,
+   "page_chars_delivered": 2147,
+   "page_chars_kept": 2128,
+   "page_clip": true,
+   "page_sha256_kept": "c530c69b9ac300e9332a79bfc03a10a2215b91daaf2c9ce3cca2318498720f2a",
+   "post_step": "fetched",
+   "published": "2026-08-24",
+   "sha256": null,
+   "sha256_kept": "041fe7dddef193583b77638bdbd85c5952701fa8328e2b5048c8617a43fb0683",
+   "title": "Latest blogging statistics and facts for 2026",
+   "url": "https://www.wix.com/blog/blogging-statistics-and-facts#viewer-89yhp340862"
+  },
+  {
+   "chars_delivered": 2321,
+   "chars_kept": 2342,
+   "clip": false,
+   "page_chars_delivered": 2237,
+   "page_chars_kept": 2237,
+   "page_clip": false,
+   "page_sha256_kept": "0992da313b0bd91ba952075fa406f80b2ad1b6233bd0abd0f339a41c4fb64990",
+   "post_step": "fetched",
+   "published": "2026-02-06",
+   "sha256": null,
+   "sha256_kept": "9c5c7d22449cf2236bb078ce73143551d2728bf1ebafd8a64bca08f7e6e49b0b",
+   "title": "2026 AI Writing Trends: How Blog Cutter AI Transforms Long-Form Blogs into Traffic Magnets",
+   "url": "https://blogcutter.com/2026-ai-writing-trends-how-blog-cutter-ai-transforms-long-form"
+  },
+  {
+   "chars_delivered": 740,
+   "chars_kept": 763,
+   "clip": false,
+   "page_chars_delivered": 2104,
+   "page_chars_kept": 2090,
+   "page_clip": true,
+   "page_sha256_kept": "354ea1ebc94236b13869c7d6d0c1ee6be37c7f77763cc8611ae7bee083664df6",
+   "post_step": "fetched",
+   "published": "2026-05-13",
+   "sha256": null,
+   "sha256_kept": "d6b1ff55148c3d45802d2a64555ccd24de6c96a4d01f7aa196f30dfff684511b",
+   "title": "Best Platforms for Dev Content",
+   "url": "https://resources.plainenglish.io/best-platforms-for-dev-content"
+  },
+  {
+   "chars_delivered": 2247,
+   "chars_kept": 2105,
+   "clip": true,
+   "post_step": "fetch_failed",
+   "published": "2026-02-12",
+   "sha256": null,
+   "sha256_kept": "53aebe9e305887197c0869d335fe253dc508d31bd3d1b12d01699c132951192c",
+   "title": "100+ Blog Readership Statistics (2026, Verified)",
+   "url": "https://wifitalents.com/blog-readership-statistics"
+  },
+  {
+   "chars_delivered": 588,
+   "chars_kept": 588,
+   "clip": false,
+   "page_chars_delivered": 1706,
+   "page_chars_kept": 1700,
+   "page_clip": true,
+   "page_sha256_kept": "da092176635a6f353a5ddfc38da0e1ef0209de50159f3467f4ec406c172d50ac",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "4960fee80cb5e8bdc081596a1add417a6c133e5441380364caf12e0ff3a6e2ff",
+   "sha256_kept": "4960fee80cb5e8bdc081596a1add417a6c133e5441380364caf12e0ff3a6e2ff",
+   "title": "Scroll Depth Map Blog Block for React",
+   "url": "https://www.shadcn.io/blocks/blog-metrics"
+  },
+  {
+   "chars_delivered": 1415,
+   "chars_kept": 1434,
+   "clip": false,
+   "page_chars_delivered": 2063,
+   "page_chars_kept": 2056,
+   "page_clip": true,
+   "page_sha256_kept": "a714cfcf06e56b56878b5c1abbb87aea2c27f9a885536bc61173d45a1aa3acdd",
+   "post_step": "fetched",
+   "published": "2026-04-16",
+   "sha256": null,
+   "sha256_kept": "15335a155571b46fb0a97b51718a071ac2b0fcc03e2905ec5aafe38a623edaa5",
+   "title": "Blogging Statistics for 2026: The Numbers Shaping the Industry - SEO Consultant",
+   "url": "https://fortunelords.com/blogging-statistics"
+  },
+  {
+   "chars_delivered": 1555,
+   "chars_kept": 1576,
+   "clip": false,
+   "page_chars_delivered": 1191,
+   "page_chars_kept": 1187,
+   "page_clip": true,
+   "page_sha256_kept": "36d947a646a4367d2bfb8e9dd58e82d5ee311ce314c961ebe5eec51fe9c051c5",
+   "post_step": "fetched",
+   "published": "2026-10-01",
+   "sha256": null,
+   "sha256_kept": "140910c3a5855c4b6dff3ad0d2d4c0fe137bbfac37fd3f841dd87296b47bc158",
+   "title": "Blogging Statistics 2026: Length, Traffic, AI and ROI",
+   "url": "https://www.blazehive.io/statistics/blogging-statistics"
+  }
+ ],
+ "latency_ms": 7760.8,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q08",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What readership data have teams shared for long-form posts on engineering blogs?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q08-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "99916fd1b4024b1193ef1a487f1abfcf",
+ "response": {
+  "chars": 18757,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:11:59.797483Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

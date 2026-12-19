@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "52a5f4b4fd39e502",
+ "resolved_url": "https://www.therecursive.com/newslabs-wants-newsrooms-to-ask-why-theyre-saving-time-with-ai/",
+ "url": "https://www.therecursive.com/newslabs-wants-newsrooms-to-ask-why-theyre-saving-time-with-ai",
+ "verdicts": {
+  "NewsLabs reports its system cut brief-to-draft time from 75 minutes to nine in work with partners; this is company-reported.": 1
+ },
+ "version": "insight-verify-v4"
+}

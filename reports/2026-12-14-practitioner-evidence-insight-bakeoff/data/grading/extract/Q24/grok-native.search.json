@@ -1,0 +1,294 @@
+{
+ "arm_id": "grok-native.search",
+ "cell_sha": "80f81dc089d7cb0b",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Only **39%** of teams compare agent systems to **non-agentic baselines (existing software, human execution)**; **26%** report **no meaningful baseline exists**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the MAP survey, only 39% of teams compare agent systems to non-agentic baselines (existing software, human execution), while 26% report no meaningful baseline exists.",
+   "url": "https://arxiv.org/html/2512.04123",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**83% prefer agents over non-agentic solutions (software or human execution)**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Among practitioners who evaluated alternatives for the same objectives, 83% prefer agents over non-agentic solutions (software or human execution).",
+   "url": "https://arxiv.org/html/2512.04123",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**minutes-scale agents still outperform human baselines by 10x**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Interviewed practitioners report minutes-scale agents outperform human baselines by 10x, citing cases C01, C02 and C16.",
+   "url": "https://arxiv.org/html/2512.04123",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**75%** of case-study teams evaluate **without benchmark sets**, relying instead on **A/B testing, user feedback, and production monitoring**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "75% of MAP case-study teams evaluate without benchmark sets, relying on A/B testing, user feedback, and production monitoring.",
+   "url": "https://arxiv.org/html/2512.04123",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the non-agentic system mixes **human procedures, legacy software, and document systems**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Comparison to a baseline is hard when the non-agentic system mixes human procedures, legacy software, and document systems, as in the C17 HR agent case.",
+   "url": "https://arxiv.org/html/2512.04123",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**real users split between control and treatment**, both arms **run at the same time**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Arize's production A/B design splits real users between control and treatment arms that run at the same time, randomized and assigned on session_id.",
+   "url": "https://arize.com/resources/agent-experimentation-loop/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "define primary metric, guardrails, duration, and stopping rules **before launch**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Arize treats comparing this week's treatment with last month's control as contaminated, and says pre-define primary metric, guardrails, duration and stopping rules before launch.",
+   "url": "https://arize.com/resources/agent-experimentation-loop/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the **escalation-rate guardrail gets worse**, so the treatment does not ship",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Arize's illustrative example, offline faithfulness improves but the escalation-rate guardrail worsens, so the treatment does not ship; the numbers are illustrative only.",
+   "url": "https://arize.com/resources/agent-experimentation-loop/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "against a control group or a comparable period without the agent where you can.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "QueryNow recommends measuring a baseline for at least a month before launch, then remeasuring on the same definitions against a control group or comparable period without the agent where possible.",
+   "url": "https://www.querynow.com/ai-agents/examples/measuring-ai-agent-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "need a comparison group",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "QueryNow says revenue and risk effects need a comparison group because many things move revenue at once.",
+   "url": "https://www.querynow.com/ai-agents/examples/measuring-ai-agent-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "rework **2% → 3% in the first quarter, then 1.5%**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "QueryNow's accounts-payable worked example is explicitly not from a real company: invoice handling time falls from 6 to 1.5 minutes and rework goes from 2% to 3% in the first quarter, then 1.5%.",
+   "url": "https://www.querynow.com/ai-agents/examples/measuring-ai-agent-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "over 40% better case resolution than the old chatbot",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Wiley's Agentforce pilot reports over 40% better case resolution than the old chatbot, while the 213% ROI is attributed to the wider Service Cloud program without separating the agent share.",
+   "url": "https://www.querynow.com/ai-agents/examples/measuring-ai-agent-roi",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "none of the clouds computes an agent’s return",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "QueryNow states there is no accepted standard ROI calculator for multi-agent workloads and that none of the clouds computes an agent's return.",
+   "url": "https://www.querynow.com/ai-agents/examples/measuring-ai-agent-roi",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**ESS Agent vs Legacy Bot vs phone, email, and web**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Microsoft's Employee Self-Service Agent was compared against the Legacy Bot and phone, email and web channels; in Europe North ESS rose to more than half of support interactions after six months.",
+   "url": "https://www.microsoft.com/insidetrack/blog/transforming-it-support-across-microsoft-with-the-employee-self-service-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**reduce human-led support tickets by 40%**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Microsoft measures ESS Agent success as ticket reduction versus calling the global help desk, with a long-term ambition of reducing human-led support tickets by 40%.",
+   "url": "https://www.microsoft.com/insidetrack/blog/transforming-it-support-across-microsoft-with-the-employee-self-service-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**more than 300,000 employees and vendors in 103 countries**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Microsoft's ESS Agent rolled out to more than 300,000 employees and vendors in 103 countries.",
+   "url": "https://www.microsoft.com/insidetrack/blog/transforming-it-support-across-microsoft-with-the-employee-self-service-agent/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**30% overall reduction in IT support tickets created**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "After a trust-building redesign, Microsoft reported a 30% overall reduction in IT support tickets created and 50% of employees starting support with the agent, up from 27%.",
+   "url": "https://www.microsoft.com/insidetrack/blog/building-trust-in-ai-powered-support-at-microsoft-our-employee-self-service-agent-story/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "treated the agent as a **dead end**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Microsoft research found employees treated the agent as a dead end if it repeated tried steps or lacked a live-agent handoff.",
+   "url": "https://www.microsoft.com/insidetrack/blog/building-trust-in-ai-powered-support-at-microsoft-our-employee-self-service-agent-story/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**1.8 percentage points fewer failure reports**, **20% of the sample mean of 8.8%**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "In a field test of 45,471 episodes by 463 developers, delegated episodes had 1.8 percentage points fewer failure reports (20% of the 8.8% sample mean) than comparable solo episodes.",
+   "url": "https://arxiv.org/html/2612.09314",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**delegated attempt vs a lone agent the developer asks again**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "The delegated-vs-solo gap holds in matched comparisons within sessions and at equal bins of time, agent steps or tokens, and against a lone agent the developer asks again.",
+   "url": "https://arxiv.org/html/2612.09314",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "would make teams appear to cut failure reports by **33% of their mean rate**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "A naive same-developer comparison would make teams appear to cut failure reports by 33% of their mean rate.",
+   "url": "https://arxiv.org/html/2612.09314",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "resolved **3.9 pp more often**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Tasks begun alone and scored through two attempts are resolved 3.9 pp more often than starts with one delegated attempt; delegation buys about one fewer failure report per 54 tasks.",
+   "url": "https://arxiv.org/html/2612.09314",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "**1 SD higher agentic beta → 2.11% lower** total posting growth over **six months** and **3.20% lower** over **nine months**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Borri et al. compare U.S. public firms with higher vs lower agentic beta; 1 SD higher agentic beta is associated with 2.11% lower posting growth over six months and 3.20% over nine months.",
+   "url": "https://arxiv.org/html/2611.27210",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "**1 SD higher pre-release agentic beta → 4.73% lower** posting growth over six months",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "In an event study around the 29 September 2025 Claude Code 2.0 release, 1 SD higher pre-release agentic beta is associated with 4.73% lower posting growth over six months, with no significant pre-release relation.",
+   "url": "https://arxiv.org/html/2611.27210",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "**No decline in advertised wages**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The agentic-exposure effect on postings is concentrated in non-senior roles and jobs requiring under 6 years experience; senior estimates are insignificant and advertised wages did not decline.",
+   "url": "https://arxiv.org/html/2611.27210",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Direct firm-level agentic token use or spend **is not available**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The labor-market study's exposure is market-implied; direct firm-level agentic token use or spend is not available.",
+   "url": "https://arxiv.org/html/2611.27210",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Lightcast **34.8 million** U.S. job postings matched to **1,784** listed parents",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "The study sample comprises 34.8 million U.S. job postings matched to 1,784 listed parents, alongside OpenRouter token data.",
+   "url": "https://arxiv.org/html/2611.27210",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**piloting n=50, production n=34, scaling n=16**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "HFS Research surveyed 100 senior leaders at $1B+ firms, comparing those piloting (n=50), in production (n=34) and scaling (n=16).",
+   "url": "https://www.hfsresearch.com/research/ai-production-gap-five-learnings/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**43%** of spend is in stalled work",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "HFS found an average of 26% of agentic initiatives in production and 43% of spend in stalled work.",
+   "url": "https://www.hfsresearch.com/research/ai-production-gap-five-learnings/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**53%** slower than expected vs **14%** faster",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "The average POC-to-production journey is about 12 months, and 53% say it was slower than expected versus 14% faster.",
+   "url": "https://www.hfsresearch.com/research/ai-production-gap-five-learnings/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cost reduction **62% vs 44%**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Cost reduction is sought by 62% of all respondents vs 44% of scaling firms, while customer satisfaction is sought by 64% vs 81%.",
+   "url": "https://www.hfsresearch.com/research/ai-production-gap-five-learnings/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q24",
+ "render": {
+  "chars_in": 12268,
+  "chars_out": 12268,
+  "citations_mapped": 36,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "ecb0a3498077680c"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "57e4bf34c6830b57",
+ "resolved_url": "https://www.kore.ai/blog/ai-agents-evaluation",
+ "url": "https://www.kore.ai/blog/ai-agents-evaluation",
+ "verdicts": {
+  "Before launch, Kore.ai Autoloop builds the agent and its test coverage from the enterprise's own operating procedures.": 1,
+  "Kore.ai Autoloop runs evaluation suites that simulate conversations and score the agent against every goal.": 1,
+  "Kore.ai teams can also build evaluation suites by hand.": 1,
+  "Kore.ai's Arch AI, the platform's AI solution architect, can generate an evaluation suite from the project, which teams then review and edit before running.": 1,
+  "On the Kore.ai Agent Platform, an evaluation suite is a set of scenarios, personas, evaluators, and run settings that defines how an agent is tested.": 1,
+  "Reusable scenarios, personas, and evaluators are stored in a shared Eval Library within each Kore.ai project.": 1
+ },
+ "version": "insight-verify-v4"
+}

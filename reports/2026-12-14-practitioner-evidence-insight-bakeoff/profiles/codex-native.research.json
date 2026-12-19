@@ -1,0 +1,39 @@
+{
+ "arm": "codex-native",
+ "async": {
+  "timeout_s": 1200
+ },
+ "est_cost_usd_per_question": 0.5,
+ "freshness_overlay": {
+  "brief_suffix": "Only use sources published on or after {{AFTER_DATE}}."
+ },
+ "harness": "codex",
+ "kind": "answer",
+ "operation": "research",
+ "optional": true,
+ "params": {
+  "brief": "{{RESEARCH_BRIEF}}",
+  "context_size": "high",
+  "max_fetches": 20,
+  "max_searches": 15,
+  "max_turns": 24,
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high"
+ },
+ "query_transform": "harness-model-writes-queries",
+ "query_transform_notes": "Use the fixed brief, append advisory turn, search and fetch counts, and record observed usage. The harness enforces the wall-clock timeout.",
+ "unverified_fields": {
+  "params.max_fetches": {
+   "note": "Advisory prompt text only. Neither Codex CLI nor the bench enforces this cap.",
+   "unverified": true
+  },
+  "params.max_searches": {
+   "note": "Advisory prompt text only. Neither Codex CLI nor the bench enforces this cap.",
+   "unverified": true
+  },
+  "params.max_turns": {
+   "note": "Advisory prompt text only. A Codex exec turn covers the full prompt and can include multiple tool actions.",
+   "unverified": true
+  }
+ }
+}

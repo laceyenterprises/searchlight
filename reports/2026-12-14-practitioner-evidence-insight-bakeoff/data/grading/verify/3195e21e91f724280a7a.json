@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "e1c0c69a725f3e49",
+ "resolved_url": "https://www.anthropic.com/research/social-science-rct",
+ "url": "https://anthropic.com/research/social-science-rct",
+ "verdicts": {
+  "Anthropic's randomized result showed projects started +14%, while existing adopters showed +24% projects and +27% papers, suggesting selection effects can overstate impact.": 0,
+  "In Anthropic's RCT, 400 of 960 non-user researchers were randomly given two months of Claude Max and 560 were controls, with 248 existing users followed separately.": 1
+ },
+ "version": "insight-verify-v4"
+}

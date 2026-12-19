@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "17c81d68f081f94b",
+ "resolved_url": "https://www.postinapp.com/en/blog/how-often-to-post-on-linkedin",
+ "url": "https://www.postinapp.com/en/blog/how-often-to-post-on-linkedin",
+ "verdicts": {
+  "Buffer found that accounts posting 2 to 5 times a week got about 1,182 more impressions per post than when posting once a week.": 1,
+  "Buffer found that posting 11 or more times a week yielded about 16,946 more impressions per post than posting once a week.": 1,
+  "Buffer found that posting 6 to 10 times a week yielded about 5,001 more impressions per post than posting once a week.": 1,
+  "Buffer's analysis of more than 2 million posts from more than 94,000 LinkedIn accounts compared each account with itself in weeks when it posted more versus less.": 1,
+  "Buffer's authors caution that each increase in posting frequency adds less than the previous one and that quality matters more than volume.": 1,
+  "Buffer's editorial conclusion names 2 to 5 posts a week as the sweet spot even though its data shows more posting always adds some impressions.": 1
+ },
+ "version": "insight-verify-v4"
+}

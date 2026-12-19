@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "57e8408eff2692b3",
+ "resolved_url": "https://blog.hubspot.com/website/website-traffic-analysis-tools",
+ "url": "https://blog.hubspot.com/blog/tabid/6307/bid/33986/a-breakdown-of-all-your-website-s-traffic-sources-what-means-what.aspx",
+ "verdicts": {
+  "Direct traffic is traffic with no referring URL and may include untracked 'dark social' traffic from emails and instant messengers.": 0,
+  "HubSpot classifies a visit from a link posted on a social network such as Facebook or a tweet as Social Media traffic, not direct or referral.": 0,
+  "HubSpot defines Direct Traffic as visits that arrive without any referring URL and do not come through any other channel.": 0,
+  "HubSpot describes Organic Search as traffic from people who found the site using a search engine.": 0,
+  "HubSpot places tracked campaigns that fit no other channel in an 'Other Campaigns' bucket.": 0,
+  "HubSpot reports that email marketing drives many monthly visits to its blog, from subscribers notified of new posts who click through.": 0,
+  "HubSpot reports that email subscriptions to its blog drive many monthly visits, since subscribers notified of new posts click through to them.": 0,
+  "HubSpot's article lists seven website traffic source categories: organic search, referrals, social media, email marketing, paid search, direct traffic, and other campaigns.": 0,
+  "HubSpot's breakdown lists paid search (PPC campaigns via Google or other providers) as a distinct traffic source channel.": 0,
+  "HubSpot's traffic source breakdown defines Referrals as any website sending traffic to a site via an inbound link, and notes what it includes varies by analytics tool.": 0,
+  "Organic search traffic is traffic from people who found the site through a search engine; Google's SSL encryption hid keyword data for logged-in users.": 0,
+  "Social media traffic comes from links on social networks, such as a tweeted link or a Facebook page post.": 0,
+  "The HubSpot article defines referral traffic as any website sending traffic via an inbound link, and notes that HubSpot's software excludes social media sites from it.": 0,
+  "The article is a general explainer of channel definitions and does not give per-channel traffic shares for any developer blog's articles.": 0
+ },
+ "version": "insight-verify-v4"
+}

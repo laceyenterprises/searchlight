@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "e00fc99ffbfbc4d1",
+ "resolved_url": "https://dev.to/kazutaka-dev/i-tracked-every-visitor-for-24-hours-a-1975-biology-paper-explained-the-results-ign",
+ "url": "https://dev.to/kazutaka-dev/i-tracked-every-visitor-for-24-hours-a-1975-biology-paper-explained-the-results-ign",
+ "verdicts": {
+  "In one day of RepoClip blog events, 34 of 50 sessions matched a known bot pattern and only 16 were plausibly human.": 1,
+  "RepoClip's only paying customer in that day arrived on a technical blog post via Google organic search.": 1,
+  "Sugiyama found that aggregator 'referrals' with fake referrers appeared in the referral channel and none were people.": 1,
+  "Sugiyama measured that nofollow ugc links from dev.to, Medium, and Hashnode did not move his search position.": 1,
+  "Sugiyama's bot filter under-counted bots by about 3×, making conversion rates too optimistic.": 1
+ },
+ "version": "insight-verify-v4"
+}

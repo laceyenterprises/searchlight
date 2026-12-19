@@ -1,0 +1,195 @@
+{
+ "arm_id": "perplexity.search.context",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 14
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/context"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": {
+      "cost": {
+       "currency": "USD",
+       "total_cost": 0.003
+      },
+      "fetched_urls": 3
+     }
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:37:21.465402Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2156,
+   "chars_kept": 2166,
+   "clip": false,
+   "page_chars_delivered": 5996,
+   "page_chars_kept": 5933,
+   "page_clip": true,
+   "page_sha256_kept": "5d5855b2819b3868f3e290b8b6eb4a7070791e725b592b00df6df52486e4ac41",
+   "post_step": "fetched",
+   "published": "2026-12-04",
+   "sha256": null,
+   "sha256_kept": "cef0a658ff44d4c7652bc4a3993d6bbec64cf59eab97bc10b760c636e47f56b0",
+   "title": "Turning Thought Leadership into Measurable Pipeline Growth",
+   "url": "https://www.atlasdigital.co/case-studies/turning-thought-leadership-into-measurable-pipeline-growth"
+  },
+  {
+   "chars_delivered": 1309,
+   "chars_kept": 1320,
+   "clip": false,
+   "page_chars_delivered": 5047,
+   "page_chars_kept": 4634,
+   "page_clip": true,
+   "page_sha256_kept": "7cef9da20af3fe3f4a49da8314c4b57918429b438b9c3a8a39adc0ac339ad859",
+   "post_step": "fetched",
+   "published": "2026-03-03",
+   "sha256": null,
+   "sha256_kept": "d0fa5f7f70bddcb8446c93dafe6a813f732b3f839659ef0255bc228fff1ba983",
+   "title": "How we helped PX go from 0 to 40 marketing-attributed meetings per month",
+   "url": "https://www.sprintsandsneakers.com/cases/px"
+  },
+  {
+   "chars_delivered": 1209,
+   "chars_kept": 1224,
+   "clip": false,
+   "page_chars_delivered": 17678,
+   "page_chars_kept": 17590,
+   "page_clip": true,
+   "page_sha256_kept": "55effede395de9c2b7547b2c0b156025bd66f7e60ebb19a2207215b4806564fa",
+   "post_step": "fetched",
+   "published": "2025-10-31",
+   "sha256": null,
+   "sha256_kept": "e7e22bebaaa3d36ec5a3154ede34b8600bd03dd0535ada88d7628b8ed4e31107",
+   "title": "B2B Social Media ROI: Proving Real Returns With Numbers",
+   "url": "https://keomarketing.com/b2b-social-media-roi-revealed/"
+  },
+  {
+   "chars_delivered": 1260,
+   "chars_kept": 1267,
+   "clip": false,
+   "published": "2025-04-10",
+   "sha256": null,
+   "sha256_kept": "141e47b44598ddb1a07a1b7b7c92e0ccb462f9b173f90536266f459f5a3507fa",
+   "title": "Leveraging LinkedIn Analytics to Drive B2B Success",
+   "url": "https://www.linkedin.com/pulse/leveraging-linkedin-analytics-drive-b2b-success-abiola-olowoyo-nylie"
+  },
+  {
+   "chars_delivered": 1026,
+   "chars_kept": 1029,
+   "clip": false,
+   "published": "2025-11-28",
+   "sha256": null,
+   "sha256_kept": "477d151456c9ac046a001701f9194350d65b0ed5b80cf3c358e6245a7751db29",
+   "title": "SaaS Thought Leadership: Build Authority & Rankings in 2026",
+   "url": "https://vrid.ai/blog/saas-thought-leadership-seo"
+  },
+  {
+   "chars_delivered": 575,
+   "chars_kept": 598,
+   "clip": false,
+   "published": "2025-12-03",
+   "sha256": null,
+   "sha256_kept": "4ceeb413a95d8dbf221418bd8adbb3693617688beba83781c5fa670b27f6e457",
+   "title": "Turn B2B Thought Leadership Into a Pipeline Engine",
+   "url": "https://www.etavrian.com/blog/b2b-thought-leadership-pipeline-engine"
+  },
+  {
+   "chars_delivered": 809,
+   "chars_kept": 816,
+   "clip": false,
+   "published": "2026-03-12",
+   "sha256": null,
+   "sha256_kept": "0617b96f3a9b8bcfda9dcb2df6465da51fa235740983c641bebc60da3a33063c",
+   "title": "LinkedIn Thought Leadership: 5 Examples That Generated Pipeline",
+   "url": "https://getfuzzy.ai/blog/linkedin-thought-leadership-examples"
+  },
+  {
+   "chars_delivered": 924,
+   "chars_kept": 931,
+   "clip": false,
+   "published": "2026-01-16",
+   "sha256": null,
+   "sha256_kept": "2de60ede892d4e116c1a26dcbb849c9633b33b432e76769e9c8952a1f45db464",
+   "title": "B2B Thought Leadership Content Strategy for Lead Generation Vendors and Operators",
+   "url": "https://www.leadgen-economy.com/blog/b2b-thought-leadership-content-lead-generation/"
+  },
+  {
+   "chars_delivered": 693,
+   "chars_kept": 716,
+   "clip": false,
+   "published": "2025-04-27",
+   "sha256": null,
+   "sha256_kept": "893f7aa9d594a779393377e7c5d73bba179af4b4fa70d5319cf29353ed3eb18e",
+   "title": "LinkedIn B2B Content Ideas That Drive Engagement and Leads",
+   "url": "https://team-maia.com/blog/linkedin-b2b-content-ideas-that-drive-engagement-and-leads/"
+  },
+  {
+   "chars_delivered": 689,
+   "chars_kept": 708,
+   "clip": false,
+   "published": "2025-09-18",
+   "sha256": null,
+   "sha256_kept": "46e8156744c3e48f1c7fe83b8e6fdfef11732fccc77783fc8ea3e2d34a819847",
+   "title": "Measuring ROI of LinkedIn Marketing Strategies",
+   "url": "https://www.linkedin.com/top-content/business-strategy/business-strategy-metrics/measuring-roi-of-linkedin-marketing-strategies/"
+  }
+ ],
+ "latency_ms": 2150.2,
+ "notices": null,
+ "profile_sha256": "b0c34be72bbdfb722775f9b67f4f610c0d0c4c02e8a40387b49571b5f141aeee",
+ "question_id": "Q15",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "B2B thought leadership organic posts qualified leads",
+    "B2B thought leadership LinkedIn pipeline attribution case study",
+    "B2B organic thought leadership content lead generation results"
+   ],
+   "search_after_date_filter": "12/14/2024",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "db44cdd0a1394b38b1ca4040ab723347",
+ "response": {
+  "chars": 16767,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:37:19.315132Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

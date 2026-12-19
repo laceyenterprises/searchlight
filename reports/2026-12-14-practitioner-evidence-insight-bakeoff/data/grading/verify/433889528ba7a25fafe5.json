@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "dec3d92d30d6fe26",
+ "resolved_url": "https://microsoft.github.io/nfw-reader/downloads/papers/use-case-inference-and-value-estimation.pdf",
+ "url": "https://microsoft.github.io/nfw-reader/downloads/papers/use-case-inference-and-value-estimation.pdf#page=12",
+ "verdicts": {
+  "Microsoft's automated completion judge, validated against human review of 172 production sessions, had 91.6% recall, 77.2% precision and 77.9% overall accuracy.": 1
+ },
+ "version": "insight-verify-v4"
+}

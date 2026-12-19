@@ -1,0 +1,18 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "5c7fc4a2ef2dc7d3",
+ "resolved_url": "https://www.emerald.com/aiie/article/2/2/247/1365521/Guest-editorial-AI-assisted-academic-writing",
+ "url": "https://www.emerald.com/aiie/article/2/2/247/1365521/Guest-editorial-AI-assisted-academic-writing",
+ "verdicts": {
+  "A bibliometric analysis by Mittal et al. (2026) of 2015-2024 research found highly cited studies concentrating on GenAI, with a thematic shift toward literacy, academic integrity and ethics, rather than reporting throughput measurements.": null,
+  "Grundy (2026) emphasized that with AI tools, authors no longer need a completed manuscript to pitch to agents or publishers and can independently handle editing, marketing and distribution.": null,
+  "Grundy (2026) reports that with AI tools, authors can independently handle editing, marketing and distribution, and no longer need a completed manuscript to pitch to agents or publishers; no measured throughput figures are given.": null,
+  "Grundy (2026) reports that with AI tools, authors can independently handle editing, marketing and distribution, and no longer need a completed manuscript to pitch to agents or publishers; this is qualitative, not a measured throughput change.": null,
+  "Mittal et al. (2026), in a bibliometric analysis of research trends from 2015 to 2024, found that highly cited studies concentrate on GenAI, with a thematic shift towards literacy, academic integrity and ethics.": null,
+  "Mittal et al. (2026), through bibliometric analysis of 2015-2024 research trends, found highly cited studies concentrating on GenAI, with a thematic shift towards literacy, academic integrity and ethics; this concerns research topics, not editorial throughput.": null,
+  "The editorial states that GenAI serves as a co-creation tool in writing literary pieces, self-publishing and marketing, described qualitatively rather than as measured publication throughput changes.": null,
+  "The guest editorial describes GenAI as a co-creation tool in writing, self-publishing and marketing, but gives no measured publication throughput figures for editorial teams.": null,
+  "The guest editorial states that with AI tools, authors can independently handle editing, marketing and distribution of their work; it reports no measured publication throughput figures from editorial teams.": null
+ },
+ "version": "insight-verify-v4"
+}

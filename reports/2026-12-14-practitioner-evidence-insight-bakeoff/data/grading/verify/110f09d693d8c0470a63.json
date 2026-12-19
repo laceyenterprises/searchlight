@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "52f7f611ada4f1c0",
+ "resolved_url": "https://www.institutepm.com/knowledge-hub/ai-output-review-guide",
+ "url": "https://www.institutepm.com/knowledge-hub/ai-output-review-guide",
+ "verdicts": {
+  "Institute PM describes exception-triggered review using automatic flags such as confidence scores, keyword filters and anomaly detection, framed by consequence severity and frequency.": 1,
+  "Institute PM says review interfaces should be task-specific and show only what is needed, since too much raw output and metadata can overwhelm reviewers.": 1
+ },
+ "version": "insight-verify-v4"
+}

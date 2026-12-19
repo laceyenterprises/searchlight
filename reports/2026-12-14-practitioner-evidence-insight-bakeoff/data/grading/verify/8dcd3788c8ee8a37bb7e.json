@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "99b192e62bea63a3",
+ "resolved_url": "https://taplio.com/linkedin-benchmarks/mar-26",
+ "url": "https://taplio.com/linkedin-benchmarks/mar-26",
+ "verdicts": {
+  "Taplio's March 2026 data (219,456 posts) shows median like+comment rates of 2.34% at 1–5k followers (highest) and 1.66% at 50k+.": 1,
+  "Taplio's median views rise from 136 at 0–1k followers to 3,577 at 50k+.": 1,
+  "Taplio's platform average (mean) engagement rate in March 2026 was 3.49%.": 1
+ },
+ "version": "insight-verify-v4"
+}

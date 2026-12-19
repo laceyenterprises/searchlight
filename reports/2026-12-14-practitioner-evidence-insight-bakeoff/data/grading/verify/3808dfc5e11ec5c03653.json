@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "8822d37833ea6659",
+ "resolved_url": "https://www.fullstory.com/blog/how-to-persuade-a-software-engineering-team-to-write-26-blog-articles-in-12/",
+ "url": "https://www.fullstory.com/blog/how-to-persuade-a-software-engineering-team-to-write-26-blog-articles-in-12/",
+ "verdicts": {
+  "Fullstory reported a 730% year-over-year readership increase after moving from 5 articles to one every other week (26 in 2020), but this predates the date window.": 1
+ },
+ "version": "insight-verify-v4"
+}

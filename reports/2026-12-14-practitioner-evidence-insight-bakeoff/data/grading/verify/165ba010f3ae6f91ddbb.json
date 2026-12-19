@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "337020da85f3cd0d",
+ "resolved_url": "https://github.com/mem0ai/mem0/discussions/3917",
+ "url": "https://github.com/mem0ai/mem0/discussions/3917",
+ "verdicts": {
+  "A commenter suggests a 'verified' boolean field so users can confirm or deny memories, building trust and quality.": 1,
+  "A mem0 discussion proposes a MemorySource enum tagging memory provenance as user_explicit, user_implicit, agent_derived, or external_api.": 1,
+  "RevolutionAI describes using a metadata JSON with a source tag (conversation, document, or tool_output), a confidence value from 0.0 to 1.0, and extraction_model.": 1,
+  "RevolutionAI's metadata also uses content tags such as preference, fact, and instruction.": 1,
+  "The proposed MemoryMetadata also stores a numeric confidence_score (default 0.8) alongside the categorical confidence level.": 1,
+  "The proposed metadata records provenance fields including source_message_id and extraction_model.": 1,
+  "The proposed schema defines a ConfidenceLevel enum with HIGH (directly stated), MEDIUM (reasonably inferred), and LOW (speculative) levels.": 1
+ },
+ "version": "insight-verify-v4"
+}

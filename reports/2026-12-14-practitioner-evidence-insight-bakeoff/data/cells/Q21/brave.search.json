@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:58:14.570506Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 8024,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-07",
+   "sha256": null,
+   "sha256_kept": "37570c1603fc47a5b578b3bd3d3c60210456e6c73868c8d85b1e256c5828c812",
+   "title": "How we evaluate AI agents across 1,000+ production scenarios | HOAi",
+   "url": "https://engineering.myhoai.com/posts/how-we-evaluate-ai-agents"
+  },
+  {
+   "chars_delivered": 5398,
+   "chars_kept": 5405,
+   "clip": false,
+   "published": "2026-06-18",
+   "sha256": null,
+   "sha256_kept": "7c40c48927628bcdc21946a54b9f11abf3f8bb374cfa7fd3e62fe093049e3910",
+   "title": "AI Agent Evaluation: Validating Agents Before Production",
+   "url": "https://isimplifyme.com/blog/agent-evaluation"
+  },
+  {
+   "chars_delivered": 6144,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-25",
+   "sha256": null,
+   "sha256_kept": "7c63d26a3146ec14ef9005c7766a8b99022f07c14d997c72f4817ec89aa9ed32",
+   "title": "AI Agent Evaluation: How Teams Write Evals in 2026 | RevOS",
+   "url": "https://www.revos.ai/blog/ai-agent-evaluation"
+  },
+  {
+   "chars_delivered": 4852,
+   "chars_kept": 4865,
+   "clip": false,
+   "published": "2026-05-06",
+   "sha256": null,
+   "sha256_kept": "b3bce9ecf420eb6e0664943b54d476c9ee744c955524c2a2f7851ce269ecc0c9",
+   "title": "Turn AI Agent Prod Failures into Eval Suites with Rynko Flow",
+   "url": "https://blog.rynko.dev/failures-as-eval-suites-madrigal"
+  },
+  {
+   "chars_delivered": 5670,
+   "chars_kept": 5683,
+   "clip": false,
+   "published": "2026-07-28",
+   "sha256": null,
+   "sha256_kept": "94ede42472b07b3ac97a8fa7dc1bbed7e6d842bcadfb04d5f14c6021c35a4300",
+   "title": "The Evaluation Suite. Engineering Behind Agents | B One Consulting",
+   "url": "https://www.boneconsulting.com/insight/evaluation-suite-agents-that-ship"
+  },
+  {
+   "chars_delivered": 9652,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-29",
+   "sha256": null,
+   "sha256_kept": "87c630c35f9e56f8805cda03831656cdc2caf55a67f754210ec5dd78ce92018b",
+   "title": "AI Agent Evaluation: How to Test an Agent Before You Ship It",
+   "url": "https://winder.ai/ai-agent-evaluation-testing-guide/"
+  },
+  {
+   "chars_delivered": 9694,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-23",
+   "sha256": null,
+   "sha256_kept": "ea3c34e5055bf367f2c7b9f1ffb6ae7e2035d75bde26da49110ea6d76c32cf11",
+   "title": "Evaluating AI Agents: A production blueprint with Strands and AgentCore | Artificial Intelligence",
+   "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-a-production-blueprint-with-strands-and-agentcore/"
+  },
+  {
+   "chars_delivered": 5529,
+   "chars_kept": 5539,
+   "clip": false,
+   "published": "2026-10-05",
+   "sha256": null,
+   "sha256_kept": "2e79ea9cbd5a0b34196ccceb52389e99a02987c5d04b51f685d5abdd8b9c84e1",
+   "title": "AI Agent Evaluation Framework: Metrics, Test Sets and CI Gate",
+   "url": "https://www.codiste.com/ai-agent-evaluation-framework"
+  },
+  {
+   "chars_delivered": 10649,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-28",
+   "sha256": null,
+   "sha256_kept": "121cee04d3a7143202a22dad415eb6b673f3ad2ef20669daaaf620d239ebba21",
+   "title": "Evaluating AI Agents at the Run, Trace, and Thread Level",
+   "url": "https://www.langchain.com/resources/agent-evals"
+  },
+  {
+   "chars_delivered": 6694,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-27",
+   "sha256": null,
+   "sha256_kept": "51749617dbfffb44b1191c7a0ff4a5525244e87c6d71c76413bf521a3fad3521",
+   "title": "Continuous Evaluation for AI Agents: From Offline Evals to Production Monitoring",
+   "url": "https://contextqa.com/blog/continuous-evaluation-for-ai-agents-from-offline-evals-to/"
+  }
+ ],
+ "latency_ms": 820.3,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q21",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "How have teams turned real production cases into evaluation suites for AI agents?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "51f4133a617e4f6bbc72dc93e37dd47d",
+ "response": {
+  "chars": 80026,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:58:13.749835Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

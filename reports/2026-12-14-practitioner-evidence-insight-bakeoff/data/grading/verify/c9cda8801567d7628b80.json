@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: http_410",
+ "digest": "98b9d983cb9b3bad",
+ "resolved_url": "https://nqz.ai/blog/features-ai-content-citability-audit",
+ "url": "https://nqz.ai/blog/features-ai-content-citability-audit",
+ "verdicts": {
+  "The nqzai article advises that the audit should categorize claims by type (statistical, historical, scientific) so opinions are not presented as facts.": null,
+  "The nqzai article recommends mandatory human review of all AI-generated content before publication, especially for factual claims and source attribution, as a safeguard against AI errors.": null,
+  "The nqzai article says an AI content citability audit requires verifying every factual claim against specific sources such as peer-reviewed journals or official reports.": null,
+  "The nqzai blog's AI content citability audit article does not report a share of AI-assisted articles needing factual corrections; its only figure is that 68% of surveyed researchers in a Pew study expressed skepticism about AI content without human oversight.": null
+ },
+ "version": "insight-verify-v4"
+}

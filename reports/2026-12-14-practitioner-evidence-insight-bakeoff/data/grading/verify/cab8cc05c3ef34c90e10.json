@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "c00df19097f96f44",
+ "resolved_url": "https://arxiv.org/html/2510.12049v3",
+ "url": "https://arxiv.org/html/2510.12049v3",
+ "verdicts": {
+  "In a cross-border retailer's 2023 randomized experiments, a GenAI chatbot raised sales per customer 16.3% versus a service-unavailable auto-reply among 44,614 shoppers.": 0,
+  "In the cross-border retailer experiments, a chatbot with human escalation raised sales 25% against no service and 11.5% against humans, the latter significant only at p<0.1.": 1,
+  "In the cross-border retailer experiments, chatbot-only sales were not significantly different from human-only replies.": 1
+ },
+ "version": "insight-verify-v4"
+}

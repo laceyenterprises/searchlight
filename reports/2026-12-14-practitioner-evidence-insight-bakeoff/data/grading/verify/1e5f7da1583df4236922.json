@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "c77481114e2e31f9",
+ "resolved_url": "https://www.loudscale.com/blog/ai-assisted-editorial-workflow-high-quality-blog-posts/",
+ "url": "https://www.loudscale.com/blog/ai-assisted-editorial-workflow-high-quality-blog-posts/",
+ "verdicts": {
+  "LoudScale defines an AI-assisted editorial workflow as a structured process in which AI handles time-intensive tasks such as research and initial drafting, while human editors supply judgment, creativity, and expertise.": 1,
+  "Loudscale describes an AI-assisted editorial workflow as one where AI handles time-intensive tasks such as research and initial drafting, while human editors provide judgment, creativity, and expertise.": 1
+ },
+ "version": "insight-verify-v4"
+}

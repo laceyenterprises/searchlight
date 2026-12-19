@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:14:50.745136Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 7930,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-11",
+   "sha256": null,
+   "sha256_kept": "0da9f71df3aa480a4f844a62c7591b41f4ab8629c0bf503585e717ebc9115e9c",
+   "title": "AI Content Editing Effectiveness Statistics: Top 20 Performance Indicators in 2026 - WriteBros.ai Resources",
+   "url": "https://writebros.ai/resources/ai-content-editing-effectiveness-statistics"
+  },
+  {
+   "chars_delivered": 18783,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-11",
+   "sha256": null,
+   "sha256_kept": "3b029cfc8ce1ce217b256e7cfe919774f9947c553e996eb5221cffdf5060dd93",
+   "title": "How AI is Changing Content Writing and Production -",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/"
+  },
+  {
+   "chars_delivered": 7964,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-21",
+   "sha256": null,
+   "sha256_kept": "d7c8323dc394249056422d184673efe56f72ffc5e2f4623f1bae7258aa2d5dff",
+   "title": "The bottleneck shift: why AI in publishing is now a human-time problem. Simon Beauloye",
+   "url": "https://simonbeauloye.com/writing/ai-publishing/ai-publishing-bottleneck-shift/"
+  },
+  {
+   "chars_delivered": 4954,
+   "chars_kept": 4965,
+   "clip": false,
+   "published": "2026-05-04",
+   "sha256": null,
+   "sha256_kept": "395b14629ab672d690afe59f24f7da2b01bcb39744330ba167adebd4ea0fea08",
+   "title": "AI for Editorial Workflows: Case Studies & Playbook",
+   "url": "https://topchat.us/how-to-leverage-ai-platforms-for-optimizing-editorial-workfl"
+  },
+  {
+   "chars_delivered": 6755,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-02",
+   "sha256": null,
+   "sha256_kept": "d8c23887c19ff32415fb6d7573c196c683a47e8400380ddf165e0727e2e34443",
+   "title": "AI Boosts Academic Paper Submissions and Reshapes Pu… #26177",
+   "url": "https://www.academicjobs.com/research-publication-news/ai-boosts-academic-paper-submissions-and-reshapes-publishing-trends-academicjobs-26177"
+  },
+  {
+   "chars_delivered": 5499,
+   "chars_kept": 5511,
+   "clip": false,
+   "published": "2026-08-22",
+   "sha256": null,
+   "sha256_kept": "eb97bd4ebdc20e3085c76adc1cd2bd70f5714b0220c5ab1b8c9bb6e7e5cebc37",
+   "title": "AI workflow in a client project: Real numbers | arocom Blog",
+   "url": "https://www.arocom.de/en/blog/ai-workflow-client-project"
+  },
+  {
+   "chars_delivered": 7608,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-16",
+   "sha256": null,
+   "sha256_kept": "caef34d8c1834d44b51b875a71d85a4dc60d4f86f029717299cdebf82a887ae6",
+   "title": "Why AI Made Writing Faster, Publishing Slower | TrueStandard",
+   "url": "https://truestandard.ai/blog/why-ai-made-writing-faster-but-publishing-slower"
+  },
+  {
+   "chars_delivered": 4978,
+   "chars_kept": 4987,
+   "clip": false,
+   "published": "2026-07-08",
+   "sha256": null,
+   "sha256_kept": "2b13401262653de09cb1f364a066feed73393a71fd4a525c5d5f42156aa4384a",
+   "title": "The AI Content ROI Study 2026 — the return is velocity",
+   "url": "https://switchtolanding.com/ai-content-roi-2026"
+  },
+  {
+   "chars_delivered": 1508,
+   "chars_kept": 1527,
+   "clip": false,
+   "published": "2026-09-02",
+   "sha256": null,
+   "sha256_kept": "5a8ff58471dcb67aa90fa6e674c4d58d72d8792f360fb3b8b504b6a986ab9259",
+   "title": "AI Raises Writing Quality Floor, Not Speed",
+   "url": "https://hellomarvisaitoday.com/articles/a5e138b6-837d-4e0c-8326-0165a4d9b35f"
+  },
+  {
+   "chars_delivered": 7032,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-05-04",
+   "sha256": null,
+   "sha256_kept": "ef7491e74627f48de4ea2a34fe31d7d24a54795d2078e2d4124ef5c82cf3f1bf",
+   "title": "AI is flooding peer review, and editors say it’s making science harder to judge - The Brighter Side of News",
+   "url": "https://www.thebrighterside.news/post/ai-is-flooding-peer-review-and-editors-say-its-making-science-harder-to-judge/"
+  }
+ ],
+ "latency_ms": 775.1,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q01",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What changes in publication throughput have editorial teams measured after adopting AI-assisted drafting?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "5e9bd84869c94301904774f34d87523d",
+ "response": {
+  "chars": 81179,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:14:49.969089Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "2cd891643035ec95",
+ "resolved_url": "https://community.powerplatform.com/forums/thread/details/",
+ "url": "https://community.powerplatform.com/forums/thread/details/?threadid=f8809b94-8d36-f111-88b5-000d3a54c4d2",
+ "verdicts": {
+  "A Microsoft employee suggested confirming the knowledge source index status shows Ready rather than Indexing or Error.": 1,
+  "A Microsoft employee suggested verifying that the knowledge source index shows 'Ready' rather than 'Indexing' or 'Error', as a check on whether content is retrievable.": 1,
+  "A suggested check is to create a new SharePoint site with a test document and add it as knowledge, to determine whether the issue is site-specific or tenant-wide.": 1,
+  "A suggested check was to create a new SharePoint site with a test document and add it as knowledge, to determine whether the problem is site-specific or tenant-wide.": 1,
+  "Before the reported failure, users could ask Copilot Agents questions in Teams and Copilot and receive relevant content from the SharePoint knowledge base.": 1,
+  "The forum poster tested whether the SharePoint knowledge source was the failure point by adding a Confluence knowledge source, which worked without issue, isolating the problem to SharePoint knowledge.": 1,
+  "The forum poster tested whether the agent's SharePoint-based answers were grounded by asking questions in Teams, Copilot and Copilot Studio and checking that relevant knowledge-base content was returned; this worked until the agents began returning fallback responses.": 1,
+  "The poster also compared against directly uploading knowledge into the agent, which worked, indicating the failure was in the SharePoint retrieval path.": 1,
+  "The poster compared SharePoint-based knowledge with uploading knowledge directly into the agent, and the direct upload worked fine.": 1,
+  "The poster isolated the problem to SharePoint knowledge by comparing knowledge source types: a Confluence source worked while SharePoint did not.": 1,
+  "The poster observed in Copilot Studio test runs that the agent searched for content but found no matches, returning a 'couldn't find' message and a fallback response instead of cited content.": 1,
+  "The poster ruled out permission problems by testing with a test user having the same visitor permissions and confirming they could access and read the documents.": 1,
+  "The poster tested agents in Copilot Studio and observed the agent searching for content but returning no matches, falling back to a response saying the information was not in the knowledge base.": 1,
+  "The poster tried re-adding the SharePoint knowledge and creating new agents from scratch as troubleshooting; the issue persisted.": 1,
+  "The poster tried removing and re-adding the SharePoint knowledge and creating new agents from scratch, and the same failure persisted.": 1,
+  "The poster verified access by using a test user with the same permissions as real users, who could read the site, folder and documents.": 1
+ },
+ "version": "insight-verify-v4"
+}

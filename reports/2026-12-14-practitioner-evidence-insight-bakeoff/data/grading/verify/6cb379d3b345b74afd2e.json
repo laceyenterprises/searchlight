@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "44b0172398c566d8",
+ "resolved_url": "https://neuralwired.com/ethics-ai-policy",
+ "url": "https://neuralwired.com/ethics-ai-policy",
+ "verdicts": {
+  "NeuralWired assigns editors responsibility for reviewing AI disclosure, fact-checking rigor, and editorial quality.": null,
+  "NeuralWired assigns writers responsibility for verifying all AI-generated claims and maintaining accuracy standards.": null,
+  "NeuralWired requires AI-generated summaries to be verified against primary sources.": null,
+  "NeuralWired requires all AI-assisted staff articles to be reviewed by a senior editor before publication.": null,
+  "NeuralWired requires an editor to approve all AI-assisted content before publication, as the final step after subject-matter technical review.": null,
+  "NeuralWired requires subject matter experts to review technical claims in AI-assisted articles as a distinct step (Step 4, Technical Accuracy) of its fact-checking workflow.": null
+ },
+ "version": "insight-verify-v4"
+}

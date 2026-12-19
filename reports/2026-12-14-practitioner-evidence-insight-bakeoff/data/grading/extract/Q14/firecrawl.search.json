@@ -1,0 +1,520 @@
+{
+ "arm_id": "firecrawl.search",
+ "cell_sha": "8126e63099487ed6",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Smaller accounts often see higher rates than large ones, since a smaller, more invested audience interacts at a higher proportion",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Smaller accounts often see higher engagement rates than large ones, because a smaller, more invested audience interacts at a higher proportion.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "LinkedIn: 3–3.5% average engagement rate",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Adobe's 2025 benchmark gives LinkedIn an average organic engagement rate of about 3–3.5%.",
+   "url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The average LinkedIn engagement rate by impressions was 5.20% in 2025, with native documents leading at 7.00%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Socialinsider reports LinkedIn's overall average engagement rate by impressions was 5.20% in 2025, with native documents leading at 7.00%.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Brands published an average of 9.5 social posts per day across networks in 2024—a slight dip from 2023.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Sprout Social's 2025 benchmarks report finds brands published an average of 9.5 social posts per day across networks in 2024, a slight dip from 2023.",
+   "url": "https://sproutsocial.com/insights/social-media-benchmarks-by-industry/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- LinkedIn: 3.40%",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Apaya's benchmarks post lists LinkedIn's engagement rate at 3.40%, the highest among the platforms listed (Instagram Reels 2.80%, X/Twitter 1.80%, Facebook 1.30%).",
+   "url": "https://apaya.com/blog/social-media-benchmarks",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "typical organic reach-based rates land roughly between 1% and 5% on most platforms, with niche B2B LinkedIn often lower and tight-community Instagram often higher.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source says typical organic reach-based engagement rates fall roughly between 1% and 5% on most platforms, with niche B2B LinkedIn often lower and tight-community Instagram often higher.",
+   "url": "https://www.stackmatix.com/blog/how-to-calculate-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "puts median engagement at around 4.7% for personal profiles and 1 to 2% for company pages.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Blueberry Media, citing Sprout Social data from Q1 2026, reports median engagement of around 4.7% for LinkedIn personal profiles.",
+   "url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-fundamentals-strategy/organic-reach-social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Facebook drives 77.5% of all social traffic. LinkedIn (8%) and Instagram (6%) trail far behind.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source reports Facebook drives 77.5% of social traffic to nonprofit websites, with LinkedIn at 8% and Instagram at 6%; this is traffic share, not organic post engagement rate by account size on professional networks.",
+   "url": "https://wiredimpact.com/nonprofit-website-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement rate falls as follower count rises, so accounts under 10K generally sit above these figures and accounts above 100K generally sit below them.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Engagement rate falls as follower count rises: accounts under 10K followers generally sit above the niche benchmark figures and accounts above 100K generally sit below them.",
+   "url": "https://creatorflow.so/blog/instagram-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At 3.9% overall, LinkedIn sits within half a percentage point of Instagram, with engagement up 8% year-over-year.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "LinkedIn's average engagement rate across industries is 3.9%, up 8% year-over-year, within half a percentage point of Instagram.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "What is a good social media engagement rate?\n- LinkedIn: 5%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Adobe's guide says a good LinkedIn engagement rate is 5%.",
+   "url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The sample size for this analysis includes only organic posts.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Socialinsider's LinkedIn benchmarks are based on organic posts only, from company pages grouped into follower brackets (under 5K, 5K-10K, 10K-50K, 50K-100K, and 100K+).",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "media brands leading in daily inbound interactions (1,459). On the other end, computer hardware companies see the lowest engagement (3).",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In EMEA, media brands lead in daily inbound engagements at 1,459, while computer hardware companies see the lowest at 3.",
+   "url": "https://sproutsocial.com/insights/social-media-benchmarks-by-industry/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rival IQ calculates median interactions divided by followers across 150 companies per industry. Hootsuite measures average engagement per individual post.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Hootsuite and Rival IQ use different engagement definitions: Rival IQ uses median interactions divided by followers across 150 companies per industry, while Hootsuite uses average engagement per individual post.",
+   "url": "https://apaya.com/blog/social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn's native analytics report engagement on an impressions basis and its audience is professional and quieter, so the same content reads lower there than on Instagram",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source states that LinkedIn's native analytics report engagement on an impressions basis and that its professional audience is quieter, so identical content reads lower on LinkedIn than on Instagram.",
+   "url": "https://www.stackmatix.com/blog/how-to-calculate-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "puts median engagement at around 4.7% for personal profiles and 1 to 2% for company pages.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Blueberry Media, citing Sprout Social data from Q1 2026, reports median engagement of 1 to 2% for LinkedIn company pages.",
+   "url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-fundamentals-strategy/organic-reach-social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The median engagement rate for nonprofit websites in our data is 43.2%.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The median engagement rate for nonprofit websites in Wired Impact's 2025 data is 43.2%; this is a website-level metric, not a LinkedIn post engagement rate by account size.",
+   "url": "https://wiredimpact.com/nonprofit-website-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average engagement rate per post at 0.48% across 2025 and 0.45% in Q3 2026, counting likes plus comments divided by followers",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Socialinsider reports an average Instagram engagement rate per post of 0.48% across 2025 and 0.45% in Q3 2026, calculated as likes plus comments divided by followers.",
+   "url": "https://creatorflow.so/blog/instagram-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anything above 4% is strong on Instagram and LinkedIn",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A good engagement rate generally falls between 1% and 5%, and above 4% is strong on Instagram and LinkedIn.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "LinkedIn continues to deliver the strongest engagement among major platforms, especially for **B2B brands, thought leaders, and professional creators**.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Adobe reports LinkedIn delivers the strongest engagement among major platforms, especially for B2B brands, thought leaders, and professional creators.",
+   "url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "engagement rate is reactions, comments and shares divided by impressions",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Socialinsider's engagement rate is calculated as reactions, comments and shares divided by impressions, averaged across posts within each format and period.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Leisure, sports and recreation brands top the list (5,376), while chemical companies sit at the bottom (3).",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In APAC, leisure, sports and recreation brands have the highest daily inbound engagement (5,376), while chemical companies have the lowest (3).",
+   "url": "https://sproutsocial.com/insights/social-media-benchmarks-by-industry/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rival IQ’s data shows medians from 0.14% to 2.10% (interactions per follower). Hootsuite’s data shows 3.00% to 4.40% (per post).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Rival IQ's industry medians range from 0.14% to 2.10% (interactions per follower), while Hootsuite's range from 3.00% to 4.40% (per post).",
+   "url": "https://apaya.com/blog/social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Averages blend accounts of wildly different sizes, niches, and posting cadences, so the number you get is neither your trajectory nor your peer group.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source does not break engagement benchmarks down by account size; it says industry average tables blend accounts of different sizes, niches and cadences, and audience size and niche shift ranges dramatically.",
+   "url": "https://www.stackmatix.com/blog/how-to-calculate-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "feed share approx. 65% profiles vs. approx. 5% pages; organic page reach minus 60 to 66% (2024 to early 2026)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "LinkedIn personal profiles hold roughly 65% of feed share versus roughly 5% for company pages, and organic page reach fell 60 to 66% from 2024 to early 2026.",
+   "url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-fundamentals-strategy/organic-reach-social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Data comes from Google Analytics for over 130 Wired Impact client websites with complete 2025 calendar year data.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Wired Impact's benchmarks derive from Google Analytics data for over 130 nonprofit client websites with complete 2025 data, not from social network account data.",
+   "url": "https://wiredimpact.com/nonprofit-website-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These benchmarks are based on analysis of 63 million posts across 600K+ accounts (eDigital Agency, February 2026).",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "eDigital Agency's analysis of 63 million Instagram posts across 600K+ accounts gives an overall average engagement rate of 1.55%.",
+   "url": "https://creatorflow.so/blog/instagram-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Professional services perform best on Instagram (4.1%) and LinkedIn (4.0%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Professional services (real estate, legal) average 4.0% engagement on LinkedIn.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Video and “personal story” posts still outperform corporate updates.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "On LinkedIn, video and personal story posts outperform corporate updates.",
+   "url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Native documents and multi-image posts were LinkedIn's most engaging formats in Q3 2026, both averaging a 6.40% engagement rate by impressions",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Native documents and multi-image posts were LinkedIn's most engaging formats in Q3 2026, each averaging a 6.40% engagement rate by impressions.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average inbound engagements on content per day** and **average daily inbound engagements per post",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Sprout's report offers two inbound engagement benchmarks: average inbound engagements on content per day and average daily inbound engagements per post. These are counts, not rates by account size.",
+   "url": "https://sproutsocial.com/insights/social-media-benchmarks-by-industry/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The same industry on the same platform can show 0.26% from one source and 3.80% from another",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The same industry on the same platform can show 0.26% from one source and 3.80% from another, depending on methodology.",
+   "url": "https://apaya.com/blog/social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "your own trailing median over the last 30 to 90 posts",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source recommends benchmarking against an account's own trailing median over the last 30 to 90 posts rather than external averages.",
+   "url": "https://www.stackmatix.com/blog/how-to-calculate-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn: organic reach minus almost 50%, based on over 1.8 million analyzed posts",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Richard van der Blom's LinkedIn Algorithm Insights Report 2025, based on over 1.8 million posts, found organic reach on LinkedIn fell by almost 50%.",
+   "url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-fundamentals-strategy/organic-reach-social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Donate pages show 83% engagement rate, the highest of any page type. Blog posts have the longest average duration (37 sec) but lower engagement (52%).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Donate pages have the highest engagement rate of any page type at 83%, while blog posts have 52%.",
+   "url": "https://wiredimpact.com/nonprofit-website-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Higher Ed accounts averaging 2.10% engagement, 5.8x the all-industry median of 0.36%",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Rival IQ's 2025 report found an all-industry median Instagram engagement rate of 0.36% for brand accounts, with Higher Ed averaging 2.10%.",
+   "url": "https://creatorflow.so/blog/instagram-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average LinkedIn engagement rate: 3.4%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Nonprofits average 3.4% engagement on LinkedIn.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "A “good” engagement rate varies by platform, audience size, and content type",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide states that what counts as a good engagement rate varies by platform, audience size, and content type, but it does not break LinkedIn benchmarks down by account size.",
+   "url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "which decreased from 4.50% in Q2 2026 to 3.60% in Q3",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Polls had the largest engagement drop on LinkedIn, falling from 4.50% in Q2 2026 to 3.60% in Q3.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each brand needs its own baseline. Enterprise teams typically benchmark internally instead",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source does not report engagement rates by account size; benchmarks are given by industry and platform, and the post advises enterprises with several brands to benchmark each brand internally.",
+   "url": "https://apaya.com/blog/social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For most organic social accounts a reach-based rate between 1% and 5% is typical, so 3% sits in a healthy band",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source says a 3% reach-based rate sits in a healthy band for most organic social accounts, but whether it is good depends on the account's own median.",
+   "url": "https://www.stackmatix.com/blog/how-to-calculate-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn: views minus 50%, engagement minus 25%, follower growth minus 59%",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The same LinkedIn report found views down 50%, engagement down 25% and follower growth down 59%.",
+   "url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-fundamentals-strategy/organic-reach-social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rival IQ’s benchmark report found Tech & Software averaging 0.33% engagement among brand accounts",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Rival IQ's 2025 report found Tech & Software brand accounts averaging 0.33% engagement, in the bottom third of industries.",
+   "url": "https://creatorflow.so/blog/instagram-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with LinkedIn at 3.4%. High posting volume spreads engagement thinner across a large follower base.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Media brands average 3.4% engagement on LinkedIn, with high posting volume spreading engagement thinner across a large follower base.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Instagram: ~0.45 – 0.6%, Facebook: ~0.06 – 0.2%, X: ~0.04 – 0.15%.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide's 2025 benchmarks for other platforms are Instagram ~0.45–0.6%, Facebook ~0.06–0.2%, and X ~0.04–0.15%.",
+   "url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "averaging 145 reactions per post at 50K–100K followers",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Multi-image posts earned the most reactions for LinkedIn company pages under 100K followers, averaging 145 reactions per post at 50K-100K followers.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most industries show 0.02–0.07% organic engagement in Rival IQ’s data. Even Hootsuite’s more generous methodology caps out at 2.20%.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Rival IQ's organic Facebook engagement is 0.02% to 0.07% for most industries, and Hootsuite's more generous methodology caps at 2.20%.",
+   "url": "https://apaya.com/blog/social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Flatters small accounts and ignores algorithmic reach; two audiences of different sizes are not comparable",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source notes that engagement rate by followers flatters small accounts and that accounts with different audience sizes are not comparable on that measure.",
+   "url": "https://www.stackmatix.com/blog/how-to-calculate-engagement-rate",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "None of the major studies publishes a clean reach rate as a percentage of followers",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Benchmarks report LinkedIn engagement by profile type (personal profile vs. company page) rather than by follower-count account size; no source in the evidence breaks engagement down by account size.",
+   "url": "https://blckalpaca.at/en/knowledge-base/social-media/social-media-fundamentals-strategy/organic-reach-social-media-benchmarks",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "put fashion brands at 0.15% and Health & Beauty brands at 0.14%. The all-account averages for the same niches are 1.24% and 1.19%.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Rival IQ found Health & Beauty brand accounts at 0.14% engagement and fashion brands at 0.15%, far below the all-account averages of 1.19% and 1.24%.",
+   "url": "https://creatorflow.so/blog/instagram-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All figures below reflect each platform’s best-performing content type, measured per post against follower count.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The benchmark figures are per-post rates against follower count for each platform's best-performing content type; the source gives no breakdown by account size beyond the qualitative note.",
+   "url": "https://blog.hootsuite.com/average-engagement-rate/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "the engagement rate means the total engagements a post received divided by the total number of impressions on that post.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Engagement rate is defined as total engagements divided by total impressions on a post, expressed as a percentage.",
+   "url": "https://www.adobe.com/express/learn/blog/what-is-a-good-social-media-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Multi-image posts generated the most impressions on LinkedIn for pages with 5K–50K followers in 2025 (up to 1,850 per post), while polls led above 50K followers with up to 9,797 impressions per post",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Multi-image posts generated the most impressions for pages with 5K-50K followers (up to 1,850 per post), while polls led above 50K followers with up to 9,797 impressions per post.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Without paid spend, organic reach on Facebook maxes out at roughly 2–5% of your existing followers.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Organic Facebook reach without paid spend maxes out at roughly 2–5% of existing followers.",
+   "url": "https://apaya.com/blog/social-media-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "(120 + 16) / 8,000 x 100 = 1.7%. The travel row is 1.83%, so this account sits about 7% below its niche average.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A worked example shows an 8,000-follower travel creator with 120 likes and 16 comments per post has a 1.7% engagement rate, about 7% below the 1.83% travel niche benchmark.",
+   "url": "https://creatorflow.so/blog/instagram-engagement-rate-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn video views fell 36% year over year in \\[2025\\], to between 155 and 1,380 views per video depending on page size",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "LinkedIn video views fell 36% year over year in 2025, to between 155 and 1,380 views per video depending on page size.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts posting regularly get 5x more engagement than those posting sporadically.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Buffer's analysis of 100,000+ users found accounts posting regularly get 5x more engagement than those posting sporadically.",
+   "url": "https://apaya.com/blog/social-media-benchmarks",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q14"
+}

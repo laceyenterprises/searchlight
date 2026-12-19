@@ -1,0 +1,357 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "d1f9ed18ca2aa4fd",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "We started small and published 77 short stories using the tool, about 1% of the total content published on our site during the same period.",
+   "quote_found": true,
+   "resolved_url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all/",
+   "source_index": 1,
+   "text": "CNET Money published 77 short stories using its internal AI engine, about 1% of the total content published on the site during the same period.",
+   "url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "41% of AI-labeled news contained at least one hallucinated claim, whereas only 5% of articles predicted as human-written had hallucinations.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In a manual review of 100 AI-Generated-labeled news articles, 41% contained at least one hallucinated claim, versus 5% of 100 articles predicted as human-written.",
+   "url": "https://arxiv.org/html/2510.18774",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "41% of AI-labeled news contained at least one hallucinated claim, whereas only 5% of articles predicted as human-written had halluci- nations.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In a manual review of 100 AI-GENERATED and 100 HUMAN-WRITTEN articles, 41% of the articles Pangram labeled AI-generated contained at least one hallucinated claim, versus 5% of those labeled human-written.",
+   "url": "https://aclanthology.org/2026.acl-long.663.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET issued corrections on 41 of the 77 stories the outlet published that were written using an AI tool.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "CNET issued corrections on 41 of the 77 stories it published that were written using an AI tool, which is about 53% (more than half).",
+   "url": "https://on.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "CNET identified additional stories that required correction, “with a small number requiring substantial correction.”",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CNET's audit of its AI-assisted articles identified additional stories that required correction, with a small number requiring substantial correction.",
+   "url": "https://www.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET then issued corrections on 41 out of 77 stories written with its AI tool.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CNET issued corrections on 41 of the 77 stories it wrote using its AI tool, roughly 53% of those articles.",
+   "url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In late 2023, the tech site Futurism noticed that some of SI’s stories were written by people who didn’t exist.",
+   "quote_found": false,
+   "resolved_url": "https://www.cjr.org/analysis/can-ai-tools-meet-journalistic-standards.php",
+   "source_index": 7,
+   "text": "Sports Illustrated published stories in late 2023 that were bylined to people who did not exist, as noticed by the tech site Futurism.",
+   "url": "http://cjr.org/analysis/can-ai-tools-meet-journalistic-standards.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "The Worthington Christian [[WINNING\\_TEAM\\_MASCOT]] defeated the Westerville North [[LOSING\\_TEAM\\_MASCOT]] 2-1 in an Ohio boys soccer game on Saturday.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A Gannett AI-generated high school sports story about Worthington Christian and Westerville North contained unfilled template placeholders (e.g., [[WINNING_TEAM_MASCOT]]) instead of team mascot names, an error preserved by the Internet Archive's Wayback Machine.",
+   "url": "https://www.cnn.com/2023/08/30/tech/gannett-ai-experiment-paused",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "of the 77 articles the publication now says were written as part of a trial to test an \"internally designed AI engine,\" 41 feature corrections.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "CNET issued corrections on 41 of the 77 articles it said were written as part of a trial of an internally designed AI engine, which is more than half.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "CNET identified additional stories that required correction, âwith a small number requiring substantial correction.â",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "After auditing its AI-written stories, CNET identified additional stories that required correction, with a small number requiring substantial correction.",
+   "url": "https://edition.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories/index.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After one of the AI-assisted stories was cited, rightly, for factual errors, the CNET Money editorial team did a full audit.",
+   "quote_found": true,
+   "resolved_url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all/",
+   "source_index": 1,
+   "text": "After one AI-assisted CNET Money story was cited for factual errors, the CNET Money editorial team conducted a full audit of the AI-assisted stories.",
+   "url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-labeled articles are 8.2x more likely to contain hallucinations",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "AI-labeled articles were 8.2 times more likely to contain hallucinations than human-labeled ones in the study's manual review (Fisher's exact test, p=2.3e-9).",
+   "url": "https://arxiv.org/html/2510.18774",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "articles flagged as AI-generated are 8.2 times more likely to contain halluci- nated claims than human-labeled news.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The ACL paper reports that articles flagged as AI-generated were 8.2 times more likely to contain hallucinated claims than human-labeled news.",
+   "url": "https://aclanthology.org/2026.acl-long.663.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an internal review of stories uncovered numerous errors in the articles at the center of the controversy.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "CNET editor-in-chief Connie Guglielmo said an internal review of the AI-written stories uncovered numerous errors in the articles at the center of the controversy.",
+   "url": "https://on.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "minor issues such as incomplete company names, transposed numbers, or language that our senior editors viewed as vague.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CNET's audit also found several AI-assisted stories with minor issues such as incomplete company names, transposed numbers, or language senior editors viewed as vague.",
+   "url": "https://www.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET Money, launched a test using an internally designed AI engine – not ChatGPT – to help editors create a set of basic explainers around financial services topics.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CNET Money launched the AI test in November using an internally designed AI engine (not ChatGPT) to help editors create basic explainers on financial services topics.",
+   "url": "https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The headshot attached to his profile was an AI-generated image available for purchase on a site called Generated Photos.",
+   "quote_found": true,
+   "resolved_url": "https://www.cjr.org/analysis/can-ai-tools-meet-journalistic-standards.php",
+   "source_index": 7,
+   "text": "A fake Sports Illustrated byline, Drew Ortiz, had a headshot that was an AI-generated image available for purchase on the site Generated Photos.",
+   "url": "http://cjr.org/analysis/can-ai-tools-meet-journalistic-standards.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "The page has since been updated.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The page containing the Worthington Christian vs. Westerville North AI-generated article with placeholder text has since been updated.",
+   "url": "https://www.cnn.com/2023/08/30/tech/gannett-ai-experiment-paused",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET has issued corrections for over half of the AI-written articles the outlet recently attributed to its CNET Money team.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "CNET issued corrections for over half of the AI-written articles attributed to its CNET Money team after an internal audit.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "several other stories with âminor issues such as incomplete company names, transposed numbers, or language that our senior editors viewed as vague.â",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CNET's audit also found several other AI-assisted stories with minor issues such as incomplete company names, transposed numbers, or language senior editors viewed as vague.",
+   "url": "https://edition.cnn.com/2023/01/25/tech/cnet-ai-tool-news-stories/index.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We identified additional stories that required correction, with a small number requiring substantial correction",
+   "quote_found": true,
+   "resolved_url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all/",
+   "source_index": 1,
+   "text": "CNET's audit found additional AI-assisted stories needing correction, with a small number requiring substantial correction; no exact share of the 77 stories was given.",
+   "url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We manually reviewed 200 articles: 100 articles predicted as AI-Generated and 100 predicted as Human-written.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The factuality review covered 200 articles: 100 predicted AI-Generated and 100 predicted Human-written.",
+   "url": "https://arxiv.org/html/2510.18774",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Typical factual errors include fabricated quotes, incorrect statistics, and misdated events",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The typical factual errors found in AI-flagged articles were fabricated quotes, incorrect statistics, and misdated events.",
+   "url": "https://aclanthology.org/2026.acl-long.663.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET editor-in-chief Connie Guglielmo defended the use of the AI writing tool",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "CNET editor-in-chief Connie Guglielmo defended the use of the AI writing tool despite the errors found.",
+   "url": "https://on.theverge.com/2023/1/25/23571082/cnet-ai-written-stories-errors-corrections-red-ventures",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "She claims a \"small number\" needed \"substantial correction,\" while others had \"minor issues\"",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "CNET Editor-in-Chief Connie Guglielmo said only a small number of the AI-written articles needed substantial correction, while others had minor issues such as incomplete company names and vague language.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "several stories with minor issues such as incomplete company names, transposed numbers or language that our senior editors viewed as vague",
+   "quote_found": true,
+   "resolved_url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all/",
+   "source_index": 1,
+   "text": "Several CNET AI-assisted stories had only minor issues, such as incomplete company names, transposed numbers or vague language.",
+   "url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Typical factual errors include fabricated quotes, incorrect statistics, and misdated events",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Typical factual errors found in AI-flagged articles included fabricated quotes, incorrect statistics, and misdated events.",
+   "url": "https://arxiv.org/html/2510.18774",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We manually reviewed 200 articles: 100 ar- ticles predicted as AI-GENERATED and 100 predicted as HUMAN-WRITTEN .",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The hallucination review covered 200 articles in total: 100 predicted AI-GENERATED and 100 predicted HUMAN-WRITTEN.",
+   "url": "https://aclanthology.org/2026.acl-long.663.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "replaced phrases that were not entirely original.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Some CNET AI-written articles were corrected because they contained phrases that were not entirely original, and CNET said its plagiarism checker was either not used properly or failed to detect copied text.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we’ve corrected these stories, with an editors’ note explaining what was changed. We’ve paused and will restart using the AI tool",
+   "quote_found": true,
+   "resolved_url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all/",
+   "source_index": 1,
+   "text": "CNET corrected the affected stories with an editors' note explaining the changes, and paused use of the AI tool until it is confident that the tool and its editorial processes will prevent errors.",
+   "url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we do not perform a large-scale evaluation of the factuality of AI-Generated articles in our dataset beyond studying the authenticity of quotations.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The study measured hallucinated/inaccurate claims, not whether corrections were issued; it does not report a share of articles that required corrections.",
+   "url": "https://arxiv.org/html/2510.18774",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "41% of AI-GENERATED and 5% of\nHUMAN-WRITTEN contained factual inaccuracies refered to as hallucinations.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The paper measures hallucinations (factual inaccuracies) found by the authors' manual review, not corrections issued by publishers, so it does not report a share of AI-assisted articles that required published factual corrections.",
+   "url": "https://aclanthology.org/2026.acl-long.663.pdf",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Following an internal audit after it was first notified of an AI-written article with substantial errors",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "CNET's internal audit was triggered after it was notified of an AI-written article with substantial errors.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In a handful of stories, our plagiarism checker tool either wasn’t properly used by the editor or it failed to catch sentences",
+   "quote_found": true,
+   "resolved_url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all/",
+   "source_index": 1,
+   "text": "In a handful of CNET's AI-assisted stories, the plagiarism checker was misused or failed to catch sentences closely resembling original language.",
+   "url": "https://www.cnet.com/tech/cnet-is-testing-an-ai-engine-heres-what-weve-learned-mistakes-and-all",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "96.5% of authors and 94.0% of publishers did not disclose AI use",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In a sample of 200 AI-flagged articles, 96.5% of authors and 94.0% of publishers did not disclose AI use.",
+   "url": "https://arxiv.org/html/2510.18774",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we do not perform a large-scale evaluation of the factuality of AI-GENERATED articles in our dataset beyond studying the authenticity of quo- tations.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The authors state they did not conduct a large-scale factuality evaluation of AI-generated articles beyond quotation authenticity.",
+   "url": "https://aclanthology.org/2026.acl-long.663.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "9.1%** of the 186K articles in recent_news are labeled by Pangram as ei- ther AI-GENERATED (5.2%) or MIXED (3.9%)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Roughly 9.1% of the 186K recent_news articles were labeled AI-GENERATED (5.2%) or MIXED (3.9%).",
+   "url": "https://aclanthology.org/2026.acl-long.663.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "96.5% of authors and 94.0% of publishers did not disclose AI use (Table 2).",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In a sample of 200 AI-flagged articles, 96.5% of authors and 94.0% of publishers did not disclose AI use.",
+   "url": "https://aclanthology.org/2026.acl-long.663.pdf",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q04"
+}

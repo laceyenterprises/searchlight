@@ -1,0 +1,182 @@
+{
+ "arm_id": "firecrawl.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 12.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 12
+    }
+   }
+  ],
+  "usd": 0.00996
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.3,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:20:59.173736Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 12074,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "fbbf090ca2a1ba91c71bddfdfea12958fc156b7e9bb0f5c8e06d5045af1cce23",
+   "title": "AI Policy for Authors, Reviewers, and Editors - InterPore Journal",
+   "url": "https://ipjournal.interpore.org/index.php/interpore/AI_Policy"
+  },
+  {
+   "chars_delivered": 23527,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "8f9ed847967d8fa5754fa16f657e747450f6f4ffdb4104f0e1bb53adbdbcddea",
+   "title": "AI Editorial Policies — CIViC documentation",
+   "url": "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html"
+  },
+  {
+   "chars_delivered": 133946,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "31a00c2a57a30d1317732e8b30680faaff3559e86a2d2ff33e25793b4d848d3b",
+   "title": "an open science framework for documenting generative AI use in ...",
+   "url": "https://link.springer.com/article/10.1186/s41073-026-00245-8"
+  },
+  {
+   "chars_delivered": 14164,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-08-11",
+   "sha256": null,
+   "sha256_kept": "f9467714676b30f1ad65221f82f157eb4efa39b6153dd26b9eb3ff05fbff6788",
+   "title": "Content Provenance for Publishers Using AI in Editorial Production",
+   "url": "https://www.3dissue.com/content-provenance-for-publishers-using-ai-in-editorial-production/"
+  },
+  {
+   "chars_delivered": 37138,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "70beb35e711a6213cdafcad4a696e8af7a31c1aa2c98bb3fd5474217798436b0",
+   "title": "AI guidelines for marketing and communications",
+   "url": "https://ucomm.stanford.edu/policies-and-guidance/ai-guidelines-marketing-and-communications"
+  },
+  {
+   "chars_delivered": 62835,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-03-24",
+   "sha256": null,
+   "sha256_kept": "d0f8337abff3f36e4f5cff1ee2d416c180eba545031ddbe3903186876ec6ef0b",
+   "title": "AI and Publishing: FAQ for Writers",
+   "url": "https://janefriedman.com/ai-and-publishing-faq-for-writers/"
+  },
+  {
+   "chars_delivered": 19341,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "3cb31ada3bf183c361060d6d44f62f75aab90b87dde1ca485c0577169d719449",
+   "title": "Human Editing vs AI Writing: Disclosure & Rejection",
+   "url": "https://pubrica.com/academy/journal-selection/human-editing-vs-ai-writing-tools/"
+  },
+  {
+   "chars_delivered": 30940,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2025-12-18",
+   "sha256": null,
+   "sha256_kept": "4db4f3bc5d5f3efd1361651e37dab7de8e807d38adf7d0e847f43e88b15c7dd4",
+   "title": "Hum(ai)n Peer Review",
+   "url": "https://www.ce-strategy.com/the-brief/humain-peer-review/"
+  },
+  {
+   "chars_delivered": 80122,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "6078e99bdbbfb0d3a866acdc21efb41051a85fa0694d8172ccaf012885f78dd3",
+   "title": "Use of artificial intelligence tools in the publishing process - PMC - NIH",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13216014/"
+  },
+  {
+   "chars_delivered": 13500,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "5b118b62e368f68376a652afb0c8c88deb9b4468d7bf20887ea93c6e6f117e7f",
+   "title": "AI Best Practices for Authors",
+   "url": "https://authorsguild.org/resource/ai-best-practices-for-authors/"
+  }
+ ],
+ "latency_ms": 16181.6,
+ "notices": null,
+ "profile_sha256": "8e8ae6d695e515c2cf41f05cdda58e07139cfa99c6eb42df515b89046c87bd4f",
+ "question_id": "Q02",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What acceptance criteria have editorial teams documented in briefs for AI-assisted articles?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "d2223258c640468dab9171038758a94f",
+ "response": {
+  "chars": 490361,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:20:42.992042Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

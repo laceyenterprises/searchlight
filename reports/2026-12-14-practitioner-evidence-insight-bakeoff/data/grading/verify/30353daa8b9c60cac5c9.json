@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "cd844e392b902666",
+ "resolved_url": "https://itbrief.asia/story/stack-overflow-survey-shows-developers-trust-ai-with-caveats",
+ "url": "https://itbrief.asia/story/stack-overflow-survey-shows-developers-trust-ai-with-caveats",
+ "verdicts": {
+  "52% of respondents in the Stack Overflow 2026 Developer Survey said they had acquired a new coding skill or learned a new programming language over the year.": 1,
+  "Among community resources in the Stack Overflow 2026 Developer Survey, public GitHub projects narrowly led at 69.5%, Stack Overflow followed at 68.6%, YouTube at 58% and Reddit at 54%.": 1,
+  "In the Stack Overflow 2026 Developer Survey, 52.7% of developers who learned a new coding skill or language used AI code-generation tools, 51.7% used other online resources, and 33.8% used Stack Overflow itself.": 1,
+  "In the Stack Overflow 2026 Developer Survey, online search was the most common first step for problem-solving (83%), followed by an AI agent (70%).": 1,
+  "In the Stack Overflow 2026 Developer Survey, technical documentation was the most common learning source (58.9%) among developers who acquired a new coding skill or language over the year.": 1
+ },
+ "version": "insight-verify-v4"
+}

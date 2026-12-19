@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "0109f17a9dc99fe5",
+ "resolved_url": "https://blog.moldstud.com/articles/p-harnessing-the-power-of-video-essential-web-development-tutorials-for-beginners-and-pros",
+ "url": "https://moldstud.com/articles/p-harnessing-the-power-of-video-essential-web-development-tutorials-for-beginners-and-pros",
+ "verdicts": {
+  "The MoldStud article reports that 72% of people prefer to learn through video formats rather than text-based resources, which is a claim about video preference rather than developer survey data on written formats.": 0,
+  "The article states that 79% of consumers prefer watching a video to reading text, a general consumer statistic and not a developer survey on written learning formats.": 0,
+  "The source cites that 87% of marketers use video content, which is marketing usage data and does not address which written formats developers use to learn a new tool.": 0
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "84c438aa70371fdc",
+ "resolved_url": "https://www.elastic.co/resources/article/elastic-support-assistant",
+ "url": "https://www.elastic.co/resources/article/elastic-support-assistant",
+ "verdicts": {
+  "Elastic reported $1.7M in cost avoidance from case deflections in the first year and full investment payback in four months.": 1,
+  "Elastic's Support Assistant reduced assisted support case volume by 7%.": 1,
+  "Elastic's Support Assistant reduced the time elapsed between support case submission and support engineer response, producing the 23% MTFR improvement.": 1,
+  "Elastic's Support Assistant, a generative AI tool, improved mean time to first response (MTFR) to customers by 23% since launch.": 1
+ },
+ "version": "insight-verify-v4"
+}

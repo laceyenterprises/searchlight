@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "c4b2df5a540f8ddf",
+ "resolved_url": "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md",
+ "url": "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md",
+ "verdicts": {
+  "OpenAI Agents SDK handles human review as a tool-level pause by setting needsApproval on side-effecting tools such as cancel_order, then resuming the serialized run state after approval.": 1
+ },
+ "version": "insight-verify-v4"
+}

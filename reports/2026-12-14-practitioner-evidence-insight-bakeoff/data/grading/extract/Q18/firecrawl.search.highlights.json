@@ -1,0 +1,97 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "1106c015ff20d71c",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A documented workaround for configuration refresh issues is to disable and then re-enable the agent app in the Microsoft Teams admin center.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Disabling and then re-enabling the agent app in the Microsoft Teams admin center is a documented workaround for configuration refresh issues with Copilot agents in Teams.",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent Builder provides a simple interface for you to integrate knowledge sources to make your declarative agent more intelligent and context-aware.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Agent Builder offers an interface for integrating knowledge sources into a declarative agent, making it more intelligent and context-aware; the supplied text documents no refresh triggers for stale knowledge-base content.",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Visibility into each crawl cycle helps you validate that refreshes are working and quickly resolve errors that would otherwise leave stale content in place.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "GoHighLevel provides visibility into each crawl cycle of its auto-refresh feature for Knowledge Base trained links, so teams can validate that refreshes are working and resolve errors that would otherwise leave stale content in place.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000006539-auto-refresh-of-knowledge-base-trained-links",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "What actually breaks AI answers is contradictions, staleness, gaps and applicability",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Rezolve.ai identifies contradictions, staleness, gaps and applicability as the factors that actually break AI answers drawn from a knowledge base, which makes staleness a recognized trigger for refreshing content.",
+   "url": "https://www.rezolve.ai/blog/ai-knowledge-base-what-actually-breaks-ai-answers-and-how-to-fix-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "which parts small SaaS teams can automate from releases and support tickets",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Ferndesk article says small SaaS teams can automate parts of keeping a knowledge base current by drawing on product releases and support tickets, which therefore serve as refresh triggers.",
+   "url": "https://ferndesk.com/blog/how-to-keep-knowledge-base-up-to-date-automatically",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A knowledge base is a searchable library of answers about one product or subject. For support teams it now has three readers: customers, agents and the AI agent",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Pluno knowledge base article describes a knowledge base as a searchable library of answers about one product or subject, which for support teams now has three readers: customers, agents and the AI agent.",
+   "url": "https://pluno.ai/blog/knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Document changes trigger events that flow through a processing pipeline: event capture, preprocessing, re-embedding, index update, and cache invalidation.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The fast.io guide documents that document changes act as triggers: they generate events that flow through a processing pipeline of event capture, preprocessing, re-embedding, index update, and cache invalidation.",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A self-updating knowledge base is a documentation system that detects stale or missing content automatically, from signals like failed searches,",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Dewstack describes a self-updating knowledge base as a documentation system that automatically detects stale or missing content from signals such as failed searches.",
+   "url": "https://www.dewstack.com/blog/self-updating-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Here's the 7-step playbook for auditing, tagging and testing your enterprise knowledge so agents actually work.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Reworked article presents a 7-step playbook for auditing, tagging and testing enterprise knowledge so that AI agents work effectively, which frames content-quality work as something to do before deploying an agent on a knowledge base.",
+   "url": "https://www.reworked.co/knowledge-findability/what-to-fix-before-you-deploy-an-ai-agent-on-your-knowledge-base/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it reflects that Teams can lag in picking up new agent versions.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Teams can lag in picking up new agent versions, which can cause a Copilot agent to not use a newly added knowledge source even after publishing, due to caching of the agent configuration.",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5789868/why-my-copilot-agent-in-teams-is-not-using-my-new",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q18"
+}

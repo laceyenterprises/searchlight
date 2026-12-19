@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "eb724c37c91078f5",
+ "resolved_url": "https://www.insentragroup.com/us/insights/not-geek-speak/generative-ai/how-to-measure-the-business-impact-of-agentic-ai/",
+ "url": "https://www.insentragroup.com/us/insights/not-geek-speak/generative-ai/how-to-measure-the-business-impact-of-agentic-ai/",
+ "verdicts": {
+  "Cost per successful outcome before and after deployment is listed as a metric likely to withstand executive scrutiny, which implies a pre-deployment versus post-deployment comparison.": 0,
+  "End-to-end cycle-time reduction is among the metrics expected to withstand executive scrutiny, which implies measuring against a prior-state baseline.": 0,
+  "Insentra advises comparing the same workflow's pre-deployment baseline with post-deployment results, using the same scope, definitions and measurement period, so that the effect of an AI agent is not confused with other factors.": 0,
+  "Insentra advises documenting end-to-end completion time, cost per completed outcome, and work volumes for each workflow as part of the pre-deployment baseline.": 0,
+  "Insentra proposes measuring agent impact across four dimensions: productivity, financial performance, quality and risk, and workforce experience.": 0,
+  "Insentra proposes measuring agentic AI value across four dimensions: productivity, financial performance, quality and risk, and workforce experience.": 0,
+  "Insentra says the baseline should also cover escalation rates, service-level performance, and customer or employee outcomes.": 0,
+  "Insentra says the baseline should include revenue influenced by the workflow and compliance and operational incidents.": 0,
+  "Insentra's baseline also includes compliance and operational incidents as a pre-deployment metric.": 0,
+  "Insentra's baseline includes customer or employee outcomes and revenue influenced by the workflow.": 0,
+  "Insentra's pre-deployment baseline for agentic AI includes error and rework rates, escalation rates, and service-level performance.": 0,
+  "PwC's 2026 AI performance study compared companies by returns, finding that 20% of 1,217 surveyed companies captured 74% of AI-driven returns.": 0,
+  "The Insentra Group article recommends establishing a pre-deployment baseline of the current workflow state as the comparison point for measuring an AI agent's business impact.": 0,
+  "The Insentra article recommends documenting a pre-deployment baseline of the current workflow state (the pre-agent state) as the comparison point for estimating an AI agent's business impact.": 0,
+  "The baseline for each proposed agent workflow should document the current state, including end-to-end completion time, cost per completed outcome, work volumes, error and rework rates, and escalation rates.": 0,
+  "The pre-deployment baseline suggested by Insentra includes end-to-end completion time, cost per completed outcome, work volumes, and error and rework rates.": 0,
+  "Without a reliable before-deployment baseline, improvements can wrongly be attributed to an agent when they were caused by demand changes, staffing, seasonality or another technology initiative.": 0
+ },
+ "version": "insight-verify-v4"
+}

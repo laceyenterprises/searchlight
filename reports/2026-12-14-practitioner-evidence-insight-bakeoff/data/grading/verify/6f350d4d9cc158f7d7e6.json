@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "edc0e361174e6329",
+ "resolved_url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+ "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+ "verdicts": {
+  "97 percent of content marketers now use AI to support their work in 2026, up from 90 percent in 2025.": 1,
+  "97 percent of content marketers use AI in 2026, up from 90 percent in 2025, per the Siege Media report.": 1,
+  "A pillar article cycle that once took about three weeks of research and drafting is now assigned over five days at one publisher/senior editor example.": 1,
+  "Arvow's 2026 report found an average ROI of 420 percent on AI content creation across surveyed brands.": 1,
+  "Editorial teams adopting AI content writing tools publish 42 percent more content per month, according to the 2026 Siege Media-cited report in the article.": 0,
+  "Editorial teams tracked in the Arvow 2026 benchmarks save about eleven hours per week per writer with AI drafting.": 1,
+  "Editorial teams using AI tools publish 42 percent more content per month, according to the cited 2026 report.": 1,
+  "Editors save about 11 hours per week per writer (Arvow 2026).": 1,
+  "Only 34 percent of organizations have redesigned their workflows around AI, with the rest still running one-off pilots.": 1,
+  "Only 34% of organizations have redesigned workflows around AI.": 1,
+  "Sites publishing hundreds of unedited AI pages per day saw 50 to 80 percent traffic drops after the March 2026 core update targeting scaled content abuse.": 1,
+  "Teams following an AI-integrated editorial workflow report a doubling of throughput per writer, per the Deloitte State of AI in the Enterprise 2026 report.": 1,
+  "Teams producing long-form pillar content with AI publish 42 percent more pieces per month than teams relying on manual drafting alone (Firewire Digital 2026 statistics).": 1,
+  "Teams producing long-form pillar content with AI publish 42% more pieces per month (Firewire Digital 2026).": 1,
+  "Teams tracked in the Arvow 2026 AI content marketing benchmarks report save about eleven hours per week per writer.": 1,
+  "Writers following prompt-first workflows report doubling of throughput (Deloitte 2026).": 0
+ },
+ "version": "insight-verify-v4"
+}

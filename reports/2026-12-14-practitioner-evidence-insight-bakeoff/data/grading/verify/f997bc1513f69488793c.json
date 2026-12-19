@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "459dfa11fce1413b",
+ "resolved_url": "https://www.linkedin.com/pulse/why-do-we-need-knowledge-base-when-ai-agents-can-read-albert-tsai-synvc",
+ "url": "https://www.linkedin.com/pulse/why-do-we-need-knowledge-base-when-ai-agents-can-read-albert-tsai-synvc",
+ "verdicts": {
+  "The article proposes a test set covering direct lookups, cross-document questions, conflicting guidance, and questions the sources cannot answer.": 1,
+  "The article proposes checking both the final answer and the evidence trail, including whether the agent found necessary records, preserved dates and exceptions, and supported its claims.": 1,
+  "The article proposes isolating navigation's contribution by comparing agent performance with and without explicit links from project pages to supporting records, holding compiled text unchanged.": 1,
+  "The article proposes testing persistent repair: correcting a page against its source, retaining a check for approval scope, and comparing results with and without the repair, including on related questions not used to develop it.": 1,
+  "The article proposes testing summaries, connections, and agent investigation separately, then testing whether retaining verified corrections improves later answers, with human-reviewed corrections.": 1,
+  "The article proposes that a summary-induced error (a team-specific exception turned into company-wide guidance) be repaired by restoring scope and source and adding a test asking whether the exception applies to another team.": 1
+ },
+ "version": "insight-verify-v4"
+}

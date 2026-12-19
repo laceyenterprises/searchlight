@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "7db47aacd764718a",
+ "resolved_url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+ "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+ "verdicts": {
+  "Another selection rule is to send traces where an automated evaluator scored low, or where two evaluators disagree.": 1,
+  "In Langfuse, items are selected by filtering the trace table with these rules and adding the selection to an annotation queue in bulk, or by adding items via the API from a script.": 1,
+  "Langfuse advises that each item in the review queue should have a reason to be there because reviewer time is the constraint.": 1,
+  "Langfuse recommends queuing traces where an automated evaluator scored low, or where two evaluators disagree, for human review.": 1,
+  "Langfuse recommends reviewing a small random share of all traffic to catch failures that nothing else flagged.": 1,
+  "Langfuse recommends sending every output of a new feature or prompt version to human review during its first days.": 1,
+  "Langfuse recommends sending traces with negative user feedback to human reviewers.": 1,
+  "Langfuse suggests reviewing a small, targeted sample every week rather than a large batch once.": 1,
+  "Langfuse's guide says reviewer time is the constraint, so each item sent to the human review queue should have a specific reason for being there.": 1,
+  "One selection rule in the Langfuse guide is to send traces that received negative user feedback to human reviewers.": 1,
+  "The Langfuse guide recommends a small random sample of all traffic for human review so that failures nothing else flagged are still caught.": 1,
+  "The Langfuse guide recommends reviewing every output of a new feature or prompt version during its first days.": 1,
+  "The guide advises a small, targeted human review sample every week rather than one large batch.": 1
+ },
+ "version": "insight-verify-v4"
+}

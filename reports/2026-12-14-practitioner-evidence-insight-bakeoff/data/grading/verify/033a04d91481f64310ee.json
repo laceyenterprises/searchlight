@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "ef7080e24a0f3afd",
+ "resolved_url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+ "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+ "verdicts": {
+  "Single Grain keeps publish rights with a person who signs off and records approval.": 1,
+  "Single Grain requires draft output to cite the brief id, claim ids, and source URLs; unsourced statistics do not move toward publish, and drafts that paraphrase public facts without depth are rejected.": 1,
+  "Single Grain requires every statistic, quote, and named third-party claim to have an opening source link with wording matching the source.": 1,
+  "Single Grain suggests pulling a bad page within about fifteen minutes and practicing that path about once a month.": 1,
+  "Single Grain treats top rows as the brief and bottom rows as the pre-publish check; a failed row sends the draft back with a note rather than an unrecorded fix.": 1,
+  "Single Grain's entity-parity check requires company names, product names, and figures to match across title, body, FAQs, and the linked source.": 1,
+  "Single Grain's sample brief has seven editor-check fields: target query and intent, reader and stage, original angle, claim source, entity parity, voice and brand, and SME sign-off.": 1,
+  "Single Grain's sample brief requires named SME sign-off on technical or product claims before publish, and a failed row sends the draft back with a recorded note.": 0,
+  "Single Grain's sample enterprise AI brief requires every statistic, quote, and named third-party claim to have an opening source link whose wording matches.": 1,
+  "Single Grain's stored rules include approved product facts, banned claims, tone rules, and prior reject reasons; unsourced statistics do not move toward publish.": 1
+ },
+ "version": "insight-verify-v4"
+}

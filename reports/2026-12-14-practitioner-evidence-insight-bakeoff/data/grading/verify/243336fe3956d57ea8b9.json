@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "7de5a49bf2bf7612",
+ "resolved_url": "https://pressgazette.co.uk/publishers/digital-journalism/quartz-website-mainly-produced-by-one-ai-assisted-reporter-writing-50-stories-per-day/",
+ "url": "https://pressgazette.co.uk/publishers/digital-journalism/quartz-website-mainly-produced-by-one-ai-assisted-reporter-writing-50-stories-per-day/",
+ "verdicts": {
+  "Press Gazette could not establish Quartz's exact human review process.": 0,
+  "Press Gazette observed at least 52 articles by one AI-assisted Quartz reporter on 8 October, with estimated output around 20,000 words per day.": 1
+ },
+ "version": "insight-verify-v4"
+}

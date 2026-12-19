@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "efb38cac77cec9ab",
+ "resolved_url": "https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+ "url": "https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed",
+ "verdicts": {
+  "LinkedIn says it is reducing distribution of repetitive, low-substance posts and engagement bait, but gives no numerical cadence threshold.": 0,
+  "LinkedIn's engineering account describes a feed ranking model using more than 1,000 historical interactions to predict interests, without disclosing a posting-frequency penalty.": 1
+ },
+ "version": "insight-verify-v4"
+}

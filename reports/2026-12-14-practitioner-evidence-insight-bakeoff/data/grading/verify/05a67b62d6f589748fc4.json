@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: fetch_timeout",
+ "digest": "9cee632facab0871",
+ "resolved_url": null,
+ "url": "https://kth.diva-portal.org/smash/get/diva2:2114658/FULLTEXT01.pdf",
+ "verdicts": {
+  "In the KTH thesis on finance/healthcare/law documents, heading-aware chunking was strongest on grounded success, including 0.60 with gemini-3-flash-preview, versus baseline 0.50–0.53.": null,
+  "Tabular financial data and multi-document comparisons remained failures that chunking did not fix in the KTH study.": null,
+  "The KTH thesis found chunking had a larger effect on answer correctness than generator choice; recursive character and LLM boundary chunking had highest mean correctness (0.737) and hierarchical was worst on most metrics.": null
+ },
+ "version": "insight-verify-v4"
+}

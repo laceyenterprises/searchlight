@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "8ddcaddc284b92a2",
+ "resolved_url": "https://theheretic.substack.com/p/the-words-didnt-change-the-author",
+ "url": "https://theheretic.substack.com/p/the-words-didnt-change-the-author",
+ "verdicts": {
+  "103 responses interpreted heavy AI use as laziness rather than assistance.": 1,
+  "AI involvement significantly boosted perceived competence in three communicative acts: Interact, Convince, and Imagine.": 1,
+  "Across all five measured dimensions, a higher disclosed AI percentage predicted a larger decline in ratings of the author.": 1,
+  "Among 929 coded open-ended responses, the most common negative theme (144 responses) was diminished credibility, with readers doubting the author understood or verified the AI's output; 132 responses said the writing read as mechanical.": 1,
+  "Disclosure had the strongest negative effect on the Interact category (emails to friends, gratitude letters, encouragement notes), significantly lowering trustworthiness, caring, and likability.": 1,
+  "In a study by Nakano et al. (IUI), 261 participants read entirely AI-generated texts labelled with a disclosed AI contribution from 0% to 100%, and rated a fictitious author on trustworthiness, caring, competence, likability, and desire for future interaction before and after disclosure.": 1
+ },
+ "version": "insight-verify-v4"
+}

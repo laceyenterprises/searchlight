@@ -1,0 +1,401 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 1,
+ "ended_at": "2026-12-14T07:01:38.010087Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2057,
+   "chars_kept": 2076,
+   "clip": false,
+   "page_chars_delivered": 1980,
+   "page_chars_kept": 1980,
+   "page_clip": false,
+   "page_sha256_kept": "24343f5814712cd6cb0dc922ab2172aae6b9302d9dce86c63513eedd42d51710",
+   "post_step": "fetched",
+   "published": "2026-10-29",
+   "sha256": null,
+   "sha256_kept": "fbe5c396fa0399ec718a9dfe933a219da6f9dad7c39d9f7bd76ff9f23086fc1f",
+   "title": "Should You Disclose AI-Assisted Content? Evidence Says | DeepSmith",
+   "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content"
+  },
+  {
+   "chars_delivered": 2314,
+   "chars_kept": 2328,
+   "clip": false,
+   "page_chars_delivered": 2033,
+   "page_chars_kept": 2019,
+   "page_clip": true,
+   "page_sha256_kept": "be6e3436a388d15ea32e8a17cd896b39a0fe97b06d85c4d6df159d2cce5d5ff2",
+   "post_step": "fetched",
+   "published": "2026-08-13",
+   "sha256": null,
+   "sha256_kept": "0dace1307a45e9afd6730831fc6bea96797c3530230cb53df6739d88af706cc1",
+   "title": "The AI Content Backlash Is Real. What To Do About It — Autoposting.ai",
+   "url": "https://autoposting.ai/blog/ai-content-backlash"
+  },
+  {
+   "chars_delivered": 1648,
+   "chars_kept": 1669,
+   "clip": false,
+   "page_chars_delivered": 1914,
+   "page_chars_kept": 1909,
+   "page_clip": true,
+   "page_sha256_kept": "9a930b13c93f842e1e1362204b85e1f2793914279cb941f7b50c40ccbc976437",
+   "post_step": "fetched",
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "2d0eeb91b7f93de20c83194b23c67d8cb67a1f34de79c9685dd83e0ba654cf55",
+   "title": "When Should You Disclose AI Use? The PACED Framework - NN/G",
+   "url": "https://www.nngroup.com/articles/disclose-ai-paced"
+  },
+  {
+   "chars_delivered": 1463,
+   "chars_kept": 1486,
+   "clip": false,
+   "page_chars_delivered": 2400,
+   "page_chars_kept": 2400,
+   "page_clip": false,
+   "page_sha256_kept": "dc3652a066ee063ca58ac7897ebf3c4a625eedb0780156c6fc660abfa2f85dfa",
+   "post_step": "fetched",
+   "published": "2026-11-10",
+   "sha256": null,
+   "sha256_kept": "4b0ce5d3a57ce53c2d0748f789c42ccbf13805ef7d0abe0c41f0982d75520a28",
+   "title": "Human verification statements under Article 50 of the EU AI Act may raise credibility without improving calibration | Discover Psychology | Springer Nature Link",
+   "url": "https://link.springer.com/article/10.1007/s44202-026-00994-z"
+  },
+  {
+   "chars_delivered": 2387,
+   "chars_kept": 2407,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": "2026-06-29",
+   "sha256": null,
+   "sha256_kept": "3ccaed5d6c9e3407ccd01ed4ab146205b68a8d16d2880857333d70b986044adb",
+   "title": "Quality perceptions and intended engagement in response to AI-generated and AI-assisted news | Scientific Reports",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0"
+  },
+  {
+   "chars_delivered": 134,
+   "chars_kept": 134,
+   "clip": false,
+   "page_chars_delivered": 1747,
+   "page_chars_kept": 1736,
+   "page_clip": true,
+   "page_sha256_kept": "9cdccc15b5de4de119e572aa74a10bae98bd55701d9bb866b47c0b776c9c6acf",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "ebadab6af24aba0e3dc3aea8cd84c9aac7a28bcdc1740c89d5556cbc06062ad5",
+   "sha256_kept": "ebadab6af24aba0e3dc3aea8cd84c9aac7a28bcdc1740c89d5556cbc06062ad5",
+   "title": "Disclosure of AI-Use in News Production: Effects on Audience Trust and News Credibility | Dialogue Social Science Review (DSSR)",
+   "url": "https://dialoguesreview.com/index.php/2/article/view/1166"
+  },
+  {
+   "chars_delivered": 2237,
+   "chars_kept": 2258,
+   "clip": false,
+   "page_chars_delivered": 2288,
+   "page_chars_kept": 2288,
+   "page_clip": false,
+   "page_sha256_kept": "96db901c16984cf62f0412fd2140162514733d8ad6531ce71fc6f2eb9bab684b",
+   "post_step": "fetched",
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "cd40ab1195648ecd7f382223ff7e6fdc8ab4122a358e8bd72d6c54284297d56e",
+   "title": "Full article: Feeling Iffy About Generative AI: Investigating Audiences’ Trustworthiness Perceptions of Task-Specific AI Disclosures",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599"
+  },
+  {
+   "chars_delivered": 2315,
+   "chars_kept": 2311,
+   "clip": true,
+   "page_chars_delivered": 2398,
+   "page_chars_kept": 2396,
+   "page_clip": true,
+   "page_sha256_kept": "fddb66b03062ec4b724c4150c5fda51a6984f3184ae530499dc37d532cf45963",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "05e80bcbbb6d691dc7bea84cd85ee484fc1cf06d8fa0cb25f0c739a5c52f1de1",
+   "title": "POOJA PRAJOD, Centrum Wiskunde & Informatica, the Netherlands HANNES COOLS, University of Amsterdam, the Netherlands",
+   "url": "https://ir.cwi.nl/pub/36702/36702.pdf"
+  },
+  {
+   "chars_delivered": 2222,
+   "chars_kept": 2245,
+   "clip": false,
+   "page_chars_delivered": 2402,
+   "page_chars_kept": 2402,
+   "page_clip": false,
+   "page_sha256_kept": "ddf43204b031e6d11755e83d0eb1754ee0b30f50aaf183ab1aa2b01c67e45d50",
+   "post_step": "fetched",
+   "published": "2026-11-24",
+   "sha256": null,
+   "sha256_kept": "b943bd52fc9ae7b29f00a61ce3493ceac3961f5078970e6cdc3121860cc20309",
+   "title": "The Suppressive Effect of AI Disclosure on Users’ Sharing Intention: A Dual-Pathway Mechanism of Perceived Effectiveness and Psychological Reactance",
+   "url": "https://www.mdpi.com/2076-328X/16/12/2227/pdf"
+  },
+  {
+   "chars_delivered": 2103,
+   "chars_kept": 2122,
+   "clip": false,
+   "page_chars_delivered": 2084,
+   "page_chars_kept": 2083,
+   "page_clip": true,
+   "page_sha256_kept": "25cd36251ffe38634a2d50376596f20a5c239d42bc4465082d5b326be8dc0884",
+   "post_step": "fetched",
+   "published": "2026-05-15",
+   "sha256": null,
+   "sha256_kept": "664fc68d101ff8c7ce3bb48405621320687cecafdd60239cb2a4e0bbb4f36227",
+   "title": "The Transparency Spectrum: Why Reader Trust Depends on What Newsrooms Say About AI, Not What They Hide | Verdice News",
+   "url": "https://verdice.news/article/the-transparency-spectrum-why-reader-trust-depends-on-what-newsrooms-say-about-a-20260515"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 9620.9,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q05",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What do experimental studies show about how AI-assisted article disclosure labels change reader trust and perceived credibility?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q05-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "40f06be3a0b647f9b6e37bf9596f4dc6",
+ "response": {
+  "chars": 63117,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What do experimental studies show about how AI-assisted article disclosure labels change reader trust and perceived credibility?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What do experimental studies show about how AI-assisted article disclosure labels change reader trust and perceived credibility?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q05-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+     "https://link.springer.com/article/10.1007/s44202-026-00994-z",
+     "https://dialoguesreview.com/index.php/2/article/view/1166",
+     "https://www.mdpi.com/2076-328X/16/12/2227/pdf",
+     "https://ir.cwi.nl/pub/36825/36825.pdf",
+     "https://theaistoic.com/ai-labels-truth-reduce-trust",
+     "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2700592",
+     "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1815243/full",
+     "https://link.springer.com/article/10.1007/s43681-026-01039-w",
+     "https://link.springer.com/article/10.1186/s40309-026-00301-y"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What do Reuters Institute and Pew surveys report about audience comfort with AI-assisted article disclosure in news?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What do Reuters Institute and Pew surveys report about audience comfort with AI-assisted article disclosure in news?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q05-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://autoposting.ai/blog/ai-content-backlash",
+     "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+     "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+     "https://verdice.news/article/the-transparency-spectrum-why-reader-trust-depends-on-what-newsrooms-say-about-a-20260515",
+     "https://wisevoter.com/world/2026/12/02/survey-public-prefers-human-made-news-ai",
+     "https://www.sourcefabric.org/blog/audience-trust-in-the-era-of-ai-and-fake-news?topic=blog",
+     "http://www.sourcefabric.org/blog/audience-trust-in-the-era-of-ai-and-fake-news",
+     "https://voxbooster.com/blog/ai-in-journalism-statistics-2026",
+     "https://contentengine.pro/resource-hub/ai-newsroom-human-editorial-review",
+     "https://www.linkedin.com/posts/newzdash_only-12-of-people-are-comfortable-with-activity-7526328921571655680-6gKN"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How have publishers reported reader reactions to AI-assisted article disclosure after labeling their content?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How have publishers reported reader reactions to AI-assisted article disclosure after labeling their content?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q05-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.nngroup.com/articles/disclose-ai-paced",
+     "https://www.nature.com/articles/s41598-026-58743-0",
+     "https://ir.cwi.nl/pub/36702/36702.pdf",
+     "https://journals.sagepub.com/doi/10.1177/14648849261460934",
+     "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2700592",
+     "https://medium.com/activated-thinker/when-the-label-says-ai-was-used-d18292f2be4f",
+     "https://appstate.figshare.com/articles/thesis/The_Impact_of_Disclosure_Exploring_Public_Perceptions_of_AI-Assisted_Journalism_in_News_Reporting/30034393",
+     "https://ebooksbyai.com/knowledge/what_are_the_ai_generated_book_disclosure_requirements_for_authors_and_publishers_in_2026.php",
+     "https://www.niemanlab.org/2026/06/how-should-news-organizations-label-their-ai-use-for-audiences-new-studies-suggest-some-answers",
+     "https://dev.to/pickuma/ai-assisted-writing-our-disclosure-policy-and-ethics-stance-1mf4"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T07:01:28.389123Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

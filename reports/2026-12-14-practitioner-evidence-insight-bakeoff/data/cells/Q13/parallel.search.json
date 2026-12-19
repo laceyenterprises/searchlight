@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "advanced",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.8,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:28:44.045885Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5496,
+   "chars_kept": 5297,
+   "clip": true,
+   "page_chars_delivered": 53526,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "fad78eb85497254f8fb468b9ac93bc5464b0cd9cf9a14e77654edb8271f32f46",
+   "post_step": "fetched",
+   "published": "2026-11-06",
+   "sha256": null,
+   "sha256_kept": "2804d3dd85f6025f5f620e24f9e186e0a9655621e01ddc3b496ea2b08015f895",
+   "title": "Presentation - edelman.com",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report.pdf"
+  },
+  {
+   "chars_delivered": 5859,
+   "chars_kept": 5624,
+   "clip": true,
+   "page_chars_delivered": 44805,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "8da8ccb8b5d6e83fdba843e44a7ad64cb9ebf12b525c16525aa835a3eb2ac360",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "dbb31da0e1c13d25f087f813e3f02c353285fdbb0383a0d6b6154c8d60eed3fc",
+   "title": "A Guide To Creating Compelling Customer-Centric Content",
+   "url": "https://thoughtleadership.forrester.com/go/forrester/customer-centric_content"
+  },
+  {
+   "chars_delivered": 6759,
+   "chars_kept": 5402,
+   "clip": true,
+   "page_chars_delivered": 44098,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "1b9dddc138d0a756bc9f0ce8f333d0eb15575935a1f5a89d63a96a12cfb25733",
+   "post_step": "fetched",
+   "published": "2025-08-29",
+   "sha256": null,
+   "sha256_kept": "5db0a9382c662ecbbbf233db6513b57f46aa7be7627495e52cf0c162611d10a6",
+   "title": "Content That Converts: 2025 B2B Buyer Insights",
+   "url": "https://redpointinsights.com/wp-content/uploads/2024/09/Content-That-Converts_2025-B2B-Buyer-Insights-FINAL_9-17-25.pdf"
+  },
+  {
+   "chars_delivered": 887,
+   "chars_kept": 900,
+   "clip": false,
+   "published": "2025-08-29",
+   "sha256": null,
+   "sha256_kept": "2122da6426802531eb6ed8ad7b72639ec0e29c7a6bc840a7cb2a90fbef8f9d9e",
+   "title": "Content That Converts: 2025 B2B Buyer Insights",
+   "url": "https://redpointinsights.com/wp-content/uploads/2025/09/B2B-Buyers-Content-that-Converts-Report-2025.pdf"
+  },
+  {
+   "chars_delivered": 5451,
+   "chars_kept": 5249,
+   "clip": true,
+   "published": "2026-12-10",
+   "sha256": null,
+   "sha256_kept": "3390a8543e74fae34c3464d6e47f8b0ee0e1b31190931ea3bece06c1c8720f03",
+   "title": "83 B2B Thought Leadership Statistics | Empact Partners",
+   "url": "https://www.empact.partners/empact-zone/b2b-thought-leadership-statistics"
+  },
+  {
+   "chars_delivered": 3574,
+   "chars_kept": 3554,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "389db0ed389acb343d511d0c9a3cde8ffab578d00d3340f90499c2807e6d2e8e",
+   "title": "Thought Leadership Marketing Trends for Manufacturers",
+   "url": "https://rhblake.com/thought-leadership-marketing-trends-manufacturing"
+  },
+  {
+   "chars_delivered": 5525,
+   "chars_kept": 5278,
+   "clip": true,
+   "published": "2025-05-27",
+   "sha256": null,
+   "sha256_kept": "6d95b01de065b6a5756ed7ad5c143362886447d4c027dad0e5092a39410bd3ff",
+   "title": "Thought Leadership in Practice - iresearchservices.com",
+   "url": "https://iresearchservices.com/wp-content/uploads/2026/02/Thought_Leadership_in_Practice_The_2025_Report.pdf"
+  },
+  {
+   "chars_delivered": 4447,
+   "chars_kept": 4367,
+   "clip": true,
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "40147ba264df887d9808d80e993ba4319b0f76c281ee93648d60fb3a40e05fe4",
+   "title": "Thought Leadership Isn't Just What You Say. It's What People Do With It. | Edelman",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it"
+  },
+  {
+   "chars_delivered": 3722,
+   "chars_kept": 3666,
+   "clip": true,
+   "published": "2025-07-09",
+   "sha256": null,
+   "sha256_kept": "339e5c6f845c3736585e0cbbdcf4c52229dd533f30c82436ecabe4806b21ab71",
+   "title": "Invisible Influence:",
+   "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf?download=1"
+  },
+  {
+   "chars_delivered": 3391,
+   "chars_kept": 3386,
+   "clip": true,
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "5515de7f155b474d3c24d95570ffabdfe63bae9c2eabbc489d0a7c5192d71615",
+   "title": "Client Perceptions of Thought Leadership - Source Global Research",
+   "url": "https://reports.sourceglobalresearch.com/report/download/9499/extract/Client+Perceptions+of+Thought+Leadership"
+  }
+ ],
+ "latency_ms": 2797.9,
+ "notices": null,
+ "profile_sha256": "88308d01ed23b49ec569daa2ee71d3c899468937cb93d84db6f9d9f9cebfd885",
+ "question_id": "Q13",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2024-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "advanced",
+   "objective": "Identify which kinds of evidence B2B buyers say make thought leadership credible, according to buyer surveys. Top results should be primary survey reports and credible coverage, such as the Edelman-LinkedIn B2B Thought Leadership Impact Study, Gartner, Forrester, and TrustRadius buyer research. Pages should state survey sample sizes, respondent roles, publication year, and ranked evidence types, for example original data, named expert authors, customer case studies, third-party validation, and transparent methodology, with percentages of buyers citing each.",
+   "search_queries": [
+    "B2B thought leadership credibility buyer survey evidence",
+    "B2B buyers thought leadership trust original data survey",
+    "B2B thought leadership credibility factors decision-makers research"
+   ],
+   "session_id": "sl-parallel.search-Q13-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "b57a0bd271264394ac600a989873ab87",
+ "response": {
+  "chars": 49434,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:28:41.247914Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

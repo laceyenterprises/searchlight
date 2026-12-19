@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "9dfc5bfed4b368aa",
+ "resolved_url": "https://www.salesforce.com/news/stories/cutting-inference-spend-by-right-sizing-models/",
+ "url": "https://www.salesforce.com/news/stories/cutting-inference-spend-by-right-sizing-models/",
+ "verdicts": {
+  "Salesforce uses TextEval, a 20-billion-parameter judge fine-tuned from GPT-OSS-20B, whose runtime check evaluates grounding and generates citations.": 1
+ },
+ "version": "insight-verify-v4"
+}

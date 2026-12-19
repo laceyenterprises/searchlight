@@ -1,0 +1,62 @@
+{
+ "arm_id": "claude-native.search",
+ "attempted": true,
+ "auth": "subscription",
+ "auth_source": "broker",
+ "cost": {
+  "basis": "subscription",
+  "credits": 0.0,
+  "usd": 0.0
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T12:03:40.295463Z",
+ "error_class": null,
+ "harness_event_count": 31,
+ "items": [],
+ "kind": "answer",
+ "latency_ms": 54832.4,
+ "model": "claude-sonnet-5-5",
+ "profile_sha256": "dc9f91a93000103409d5598871e47da30112601c0fb6ed5bcdf1a836e3cc1ac0",
+ "question_id": "Q22",
+ "reported_models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "request": {
+  "body": {
+   "brief": "Question: How have teams chosen which production agent outputs to send to human reviewers?\n\nSearch the web and read at most 10 pages. From what the pages actually state, list every specific, verifiable finding that answers the question (mechanisms, design details, numbers, names, dates, measured results, failure modes), each with the URL of the page that states it. Do not use prior knowledge. If something is not publicly disclosed, say so.\n\nOnly use sources published on or after 2025-12-14.",
+   "max_budget_usd": 2.0,
+   "max_searches": 20,
+   "max_turns": 40,
+   "model": "claude-sonnet-5-5"
+  },
+  "headers": {},
+  "method": "CLI",
+  "url": "claude -p (Claude Code headless) with built-in WebSearch + WebFetch"
+ },
+ "reservation_id": "7d15778e890644d78d291b12383ed7fc",
+ "response": {
+  "chars": 9899,
+  "local_only": true
+ },
+ "started_at": "2026-12-14T12:02:45.461409Z",
+ "status": "ok",
+ "stop_reason": "success",
+ "timeout_s": 1200.0,
+ "tool_counts": {
+  "fetches": 0,
+  "searches": 0,
+  "turns": 12
+ },
+ "usage": {
+  "cache_write": 10865,
+  "cache_write_1h": 0,
+  "cache_write_5m": 10865,
+  "cached_input": 35344,
+  "input": 10875,
+  "output": 4058,
+  "reasoning": 294,
+  "total_billable": 50571
+ },
+ "version": "insight-run-v6"
+}

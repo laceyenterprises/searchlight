@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "a077913327eb8ad0",
+ "resolved_url": "https://mediacopilot.ai/ap-ai-newsroom-standards-update/",
+ "url": "https://mediacopilot.ai/ap-ai-newsroom-standards-update/",
+ "verdicts": {
+  "AP requires disclosure when generative AI plays a \"material\" role in published work, and does not define \"material.\"": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "d823de1db127eeb4",
+ "resolved_url": "https://supermetrics.com/blog/social-media-analytics",
+ "url": "https://supermetrics.com/blog/social-media-analytics",
+ "verdicts": {
+  "Depending on the platform and format, performance reports can track views, impressions, engagement, or how much of a video people watch.": 1,
+  "Engagement rate is calculated as engagements divided by reach or impressions, multiplied by 100, and the numerator and denominator should be kept consistent when comparing results.": 1,
+  "Engagement rate is calculated as engagements divided by reach or impressions, multiplied by 100, and the source advises using a consistent numerator and denominator when comparing results.": 1,
+  "Performance reports can track different measures depending on the platform and format, such as views, impressions, engagement, or how much of a video people watch.": 1,
+  "Supermetrics lists LinkedIn Company Pages among its supported organic social connectors, with available fields varying by connector.": 1,
+  "The Supermetrics guide defines engagement rate as engagements divided by reach or impressions, multiplied by 100, and advises using a consistent numerator and denominator when comparing results.": 1,
+  "The source recommends breaking engagement down by format and posting time to find patterns worth testing, treating a strong result at one time of day as a hypothesis for the next campaign.": 1,
+  "The source says historical performance analysis shows which messages and formats earned the desired response, but it gives no format-specific engagement figures for professional networks such as LinkedIn.": 1
+ },
+ "version": "insight-verify-v4"
+}

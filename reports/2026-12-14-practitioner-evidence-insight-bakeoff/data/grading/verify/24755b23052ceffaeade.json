@@ -1,0 +1,22 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "8a0850de29fb4c74",
+ "resolved_url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+ "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084",
+ "verdicts": {
+  "AI-attributed article versions received lower overall credibility and media-trust ratings than human-attributed versions, but higher production–process trust.": null,
+  "AI-attributed versions received higher production-process trust ratings than human-attributed versions in the Zheng (2026) study.": null,
+  "In a 2×2 laboratory experiment (N=412, university-community sample) with Tobii Pro eye-tracking, researchers compared AI-attributed and human-attributed closely matched article versions across high- and low-salience topics.": null,
+  "In a 2×2 laboratory eye-tracking experiment (N = 412, university-community sample), AI-attributed article versions received lower overall credibility and media-trust ratings than closely matched human-attributed versions.": null,
+  "Readers of AI-attributed articles showed longer fixations and more re-fixations on factual-claim regions, indicating greater visual scrutiny of factual claims.": null,
+  "Readers of AI-attributed versions showed longer fixations and more re-fixations on factual-claim regions, indicating greater visual scrutiny.": null,
+  "Readers spent more time on the AI disclosure zone and returned to it more often, as measured by gaze behavior.": null,
+  "Readers spent more time on the AI disclosure zone and returned to it more often.": null,
+  "Supplementary-link clicking did not decline for AI-attributed articles.": null,
+  "The authors' findings support disclosure that specifies what the AI system did, what humans verified, and who retained editorial responsibility.": null,
+  "The study used a Tobii Pro eye-tracker to record gaze behavior, comparing AI- and human-attributed article versions across high- and low-salience topics.": null,
+  "The study's findings support disclosures that specify what the AI system did, what humans verified, and who retained editorial responsibility.": null,
+  "Topic salience amplified the credibility and media-trust deficits for AI-attributed news.": null
+ },
+ "version": "insight-verify-v4"
+}

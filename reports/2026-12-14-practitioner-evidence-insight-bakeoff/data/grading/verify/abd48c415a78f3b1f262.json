@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "df56c185e1bb1f93",
+ "resolved_url": "https://www.zenml.io/llmops-database/eval-driven-development-for-trustworthy-genai-products",
+ "url": "https://www.zenml.io/llmops-database/eval-driven-development-for-trustworthy-genai-products",
+ "verdicts": {
+  "ZenML's summary of Airbnb's approach says 5% of live de-identified traffic is sampled daily for programmatic checks and virtual judges, with flagged outputs surfaced for human review.": 1
+ },
+ "version": "insight-verify-v4"
+}

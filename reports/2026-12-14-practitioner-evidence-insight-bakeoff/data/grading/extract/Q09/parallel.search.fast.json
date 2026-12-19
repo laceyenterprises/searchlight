@@ -1,0 +1,595 @@
+{
+ "arm_id": "parallel.search.fast",
+ "cell_sha": "c2a41f70bf089cce",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "|Search Engines |90684 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2025/",
+   "source_index": 1,
+   "text": "Search engines were the largest single traffic source for Jamie Tanna's blog (jvt.me) in 2025, at 90,684 visits.",
+   "url": "https://www.jvt.me/site-in-review/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Search Engines |325135 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2023/",
+   "source_index": 2,
+   "text": "Jamie Tanna's blog received 325,135 visits from search engines in 2023, the largest single traffic source.",
+   "url": "https://www.jvt.me/site-in-review/2023",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google:        41,900 views (54%)",
+   "quote_found": true,
+   "resolved_url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "source_index": 3,
+   "text": "On Aman Mittal's blog (amanhimself.dev), Google was the largest traffic source in 2025, with 41,900 views, about 54% of all page views.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Search Engines |180324 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 4,
+   "text": "Search engines were the largest source of visits to Jamie Tanna's blog in 2024, at 180,324 of roughly 270,286 total visits.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "7월 한 달간 유입 경로별 분포는 **Organic > Direct > Referral **등의 순서로 전반적으로 건강하고 전형적인 트래픽 분포를 보여 주었습니다.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "SK플래닛's Tech Topic blog's July 2025 traffic by acquisition channel followed the order Organic > Direct > Referral, which the authors describe as a healthy, typical distribution.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|TLDR Newsletter |2,277 |",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 6,
+   "text": "The TLDR Newsletter was the largest referrer to Jake Goldsborough's blog post 'Goodbye to the Hard Parts That Never Mattered', sending 2,277 visits.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Search Engines |267354 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2022/",
+   "source_index": 7,
+   "text": "Search engines were the largest traffic channel for Jamie Tanna's blog in 2022, sending 267,354 visits.",
+   "url": "https://www.jvt.me/site-in-review/2022",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. **Organic Search** : 71.5%",
+   "quote_found": true,
+   "resolved_url": "https://themoderncoder.com/3-years-in-review-2019-2022/",
+   "source_index": 8,
+   "text": "Organic Search was the largest acquisition channel for The Modern Coder developer blog (2016-2019), at 71.5% of traffic.",
+   "url": "https://www.themoderncoder.com/3-years-in-review-2019-2022",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Direct traffic |`146587` |",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "On Luke Hsiao's blog, direct traffic (unattributed referrals) was by far the largest source in the week after his post hit Hacker News, with 146,587 referrals.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Hacker News \\- 27,623 hits\nOverall, the top referrers were:\n1. Hacker News \\- 27,623 hits\n2. _Unknown_ \\- 25,985 hits",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "On Vale.Rocks, Hacker News was the top identified referrer for 2025 with 27,623 hits, narrowly ahead of unknown referrers at 25,985 hits.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Direct Entry |84663 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2025/",
+   "source_index": 1,
+   "text": "Direct entry was nearly as large as search for jvt.me in 2025, at 84,663 visits.",
+   "url": "https://www.jvt.me/site-in-review/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Direct Entry |44009 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2023/",
+   "source_index": 2,
+   "text": "Direct entry was the second-largest channel for Jamie Tanna's blog in 2023, with 44,009 visits.",
+   "url": "https://www.jvt.me/site-in-review/2023",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Direct:        24,900 views (32%)",
+   "quote_found": true,
+   "resolved_url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "source_index": 3,
+   "text": "Direct traffic was the second-largest channel on amanhimself.dev in 2025, with 24,900 views, about 32% of views.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Direct Entry |53530 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 4,
+   "text": "Direct entry was the second-largest traffic source for Jamie Tanna's blog in 2024, with 53,530 visits.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "특히 Organic Search 비중이 약 43%로, 구글 검색 최적화가 잘 된 편으로 볼 수 있고",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Organic Search accounted for about 43% of the Tech Topic blog's traffic in July 2025, which the authors attribute to good Google search optimization.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Hacker News |978 |",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 6,
+   "text": "Hacker News was the second-largest referrer to the post, sending 978 visits.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Direct Entry |46843 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2022/",
+   "source_index": 7,
+   "text": "Direct entry was the second-largest source of visits to Jamie Tanna's blog in 2022, at 46,843 visits.",
+   "url": "https://www.jvt.me/site-in-review/2022",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. **Social** : 17.2%",
+   "quote_found": true,
+   "resolved_url": "https://themoderncoder.com/3-years-in-review-2019-2022/",
+   "source_index": 8,
+   "text": "Social was the second-largest acquisition channel for The Modern Coder blog (2016-2019), at 17.2%.",
+   "url": "https://www.themoderncoder.com/3-years-in-review-2019-2022",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|[hckrnews.com](https://hckrnews.com/) |`1281` |",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "hckrnews.com, a Hacker News mirror/reader site, sent 1,281 referrals to Hsiao's blog, more than news.ycombinator.com itself (864).",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Hacker News \\- 21,376 hits\n2. _Unknown_ \\- 13,761 hits\n3. TLDR \\- 2,934 hits\n4. Reddit \\- 2,281 hits",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In Q1 2025, Hacker News sent Vale.Rocks 21,376 hits, more than the unknown referrers (13,761) and far more than TLDR (2,934) or Reddit (2,281).",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Social Networks |29963 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2025/",
+   "source_index": 1,
+   "text": "Social networks sent 29,963 visits to jvt.me in 2025, making them the third-largest channel.",
+   "url": "https://www.jvt.me/site-in-review/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Social Networks |11696 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2023/",
+   "source_index": 2,
+   "text": "Social networks sent 11,696 visits to Jamie Tanna's blog in 2023, far fewer than search engines.",
+   "url": "https://www.jvt.me/site-in-review/2023",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google is doing all the heavy lifting here. Social media is basically a rounding error.",
+   "quote_found": true,
+   "resolved_url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "source_index": 3,
+   "text": "The author of amanhimself.dev describes Google as doing most of the work in driving traffic, and social media as a negligible source.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Social Networks |23566 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 4,
+   "text": "Social networks sent 23,566 visits to Jamie Tanna's blog in 2024, making them the third-largest channel after search and direct entry.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Direct 트래픽 비중도 약 39%를 차지,",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Direct traffic accounted for about 39% of the Tech Topic blog's July 2025 visits, which the authors read as possibly reflecting high brand awareness or loyalty.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TLDR and Hacker News account for about two-thirds of the article's counted\nvisits.",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 6,
+   "text": "TLDR and Hacker News together accounted for about two-thirds of the post's counted visits, explaining most of its volume.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Social Networks |33306 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2022/",
+   "source_index": 7,
+   "text": "Social networks sent 33,306 visits to Jamie Tanna's blog in 2022, the third-largest channel.",
+   "url": "https://www.jvt.me/site-in-review/2022",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3. **Direct** : 10.4%",
+   "quote_found": true,
+   "resolved_url": "https://themoderncoder.com/3-years-in-review-2019-2022/",
+   "source_index": 8,
+   "text": "Direct traffic accounted for 10.4% of The Modern Coder blog's acquisition (2016-2019), the smallest of the three listed channels.",
+   "url": "https://www.themoderncoder.com/3-years-in-review-2019-2022",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|[news.ycombinator.com](http://news.ycombinator.com/) |`864` |",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "news.ycombinator.com was credited with only 864 referrals to Hsiao's blog despite the post being on the HN front page, because the Referrer header is often not set.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. Hacker News \\- 8,243 hits\n3. Google \\- 1,873 hits",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In Q2 2026 Hacker News sent Vale.Rocks 8,243 hits, versus 1,873 from Google.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Websites |5969 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2025/",
+   "source_index": 1,
+   "text": "Other websites (referrals) sent only 5,969 visits to jvt.me in 2025.",
+   "url": "https://www.jvt.me/site-in-review/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Websites |5588 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2023/",
+   "source_index": 2,
+   "text": "Referring websites were the smallest listed channel for Jamie Tanna's blog in 2023, at 5,588 visits.",
+   "url": "https://www.jvt.me/site-in-review/2023",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "X (Twitter) brought 1,100 readers total for the entire year. And that’s because of one post",
+   "quote_found": true,
+   "resolved_url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "source_index": 3,
+   "text": "Twitter/X sent only about 1,100 views to amanhimself.dev in 2025, and the author attributes this to one post shared by the official Expo account.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Number of visits |270286 |389052 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 4,
+   "text": "Jamie Tanna's blog received 270,286 visits in 2024, down from 389,052 the previous year, with the author noting a notable drop in search engine traffic.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2구간의 이벤트 효과 및 추후 설명드릴 AEO 검색의 비중도 함께 반영이 되었음을 추정할 수 있습니다.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Tech Topic authors suggest the Direct share may also reflect an event effect in one posting period and AEO (AI answer engine) search, though this is an estimate.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Labnotes |67 |\n|Brutalist Report |52 |\n|LinkedIn |43 |\n|Google |31 |",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 6,
+   "text": "Smaller referral sources for the post included Labnotes (67), Brutalist Report (52), LinkedIn (43), Google (31), Kagi (15), and Slack (12).",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Websites |6612 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2022/",
+   "source_index": 7,
+   "text": "Referring websites were the smallest of the four channels for Jamie Tanna's blog in 2022, at 6,612 visits.",
+   "url": "https://www.jvt.me/site-in-review/2022",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. Add Git branch information to your ZSH prompt : 90,141",
+   "quote_found": true,
+   "resolved_url": "https://themoderncoder.com/3-years-in-review-2019-2022/",
+   "source_index": 8,
+   "text": "The Modern Coder blog's top article, on adding Git branch information to a ZSH prompt, drew 90,141 pageviews, far more than any other page, which suggests search-driven how-to content dominates its traffic.",
+   "url": "https://www.themoderncoder.com/3-years-in-review-2019-2022",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "But, if other HN users are like me, it turns out the `Referrer` header is not set.",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "The author was confident most traffic actually came from Hacker News, but browsers clicking HN links often do not send a Referrer header, so it appeared as direct traffic.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. Hacker News \\- 15,102 hits\n3. Bluesky \\- 1,861 hits\n4. Google \\- 1,455 hits\n5. Reddit \\- 1,055 hits",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In Q3 2026 Hacker News sent Vale.Rocks 15,102 hits, far above Bluesky (1,861), Google (1,455) and Reddit (1,055).",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|AI assistants |34 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2025/",
+   "source_index": 1,
+   "text": "AI assistants sent just 34 visits to jvt.me in 2025, a negligible channel compared with search.",
+   "url": "https://www.jvt.me/site-in-review/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Number of visits |389052 |363136 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2023/",
+   "source_index": 2,
+   "text": "Search engines accounted for roughly 84% of Jamie Tanna's blog's 389,052 visits in 2023 (325,135 of 389,052).",
+   "url": "https://www.jvt.me/site-in-review/2023",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Yandex:         2,400 views Bing:           2,100 views DuckDuckGo:     1,300 views Twitter/X:      1,100 views GitHub:           310 views LinkedIn:         181 views",
+   "quote_found": true,
+   "resolved_url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "source_index": 3,
+   "text": "Smaller referrers to amanhimself.dev in 2025 were Yandex (2,400 views), Bing (2,100), DuckDuckGo (1,300), GitHub (310) and LinkedIn (181).",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I've seen hits coming from ChatGPT and Microsoft Copilot directly to some of my posts too",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 4,
+   "text": "Jamie Tanna attributes the decline in search traffic to readers using AI/LLM tools instead of searching, and notes some hits arriving directly from ChatGPT and Microsoft Copilot.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "첫 2-3주간은 SEO를 타는 글은 조회수의 영향을 받지 않았으나, 4주차 이후부터는 블로그 메인 및 오가닉 조회수의 동반상승 효과를 보고 있습니다.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "For the Tech Topic blog, SEO-driven posts were not affected by view counts in the first 2-3 weeks; from week 4 onward, blog main-page and organic views rose together.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Another 1,155 visits had no recorded referrer. That bucket could include\nbookmarks, email, private messages, and browsers that strip the information.",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 6,
+   "text": "1,155 visits to the post had no recorded referrer, a bucket that could include bookmarks, email, private messages, and browsers that strip referrer information.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Number of visits |363136 |146772 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2022/",
+   "source_index": 7,
+   "text": "Jamie Tanna's blog had 363,136 total visits in 2022, up from 146,772 the previous year, so search engines accounted for roughly 74% of traffic.",
+   "url": "https://www.jvt.me/site-in-review/2022",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**New Users** : 118,145\n**Pageviews** : 172,257",
+   "quote_found": true,
+   "resolved_url": "https://themoderncoder.com/3-years-in-review-2019-2022/",
+   "source_index": 8,
+   "text": "The Modern Coder blog had 118,145 new users and 172,257 pageviews over 2016-2019.",
+   "url": "https://www.themoderncoder.com/3-years-in-review-2019-2022",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|google.co.uk |`1227` |",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "Search engines were minor referrers to Hsiao's blog: google.co.uk sent 1,227 and google.com 964 referrals.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. _Unknown_ \\- 5,895 hits\n2. Google \\- 1,269 hits\n3. GitHub \\- 1,156 hits\n4. Bluesky \\- 592 hits\n5. The Index \\- 586 hits",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In Q1 2026, with no Hacker News spike, the largest identified referrers to Vale.Rocks were Google (1,269 hits), GitHub (1,156), Bluesky (592) and The Index (586), while unknown referrers led with 5,895 hits.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|My RSS Feed |1641 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2025/",
+   "source_index": 1,
+   "text": "The author's own RSS feed drove 1,641 visits to jvt.me in 2025.",
+   "url": "https://www.jvt.me/site-in-review/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My salary history appeared on Hacker News again and had some good discussions",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2023/",
+   "source_index": 2,
+   "text": "Traffic spikes on Jamie Tanna's blog came from community aggregators and sharing: Hacker News discussion of the salary history page, plus reddit and Go newsletters for an oapi-codegen post.",
+   "url": "https://www.jvt.me/site-in-review/2023",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The top 10 most visited pages are mostly problem-solution oriented this year",
+   "quote_found": true,
+   "resolved_url": "https://amanhimself.dev/blog/2025-blog-stats/",
+   "source_index": 3,
+   "text": "The blog's most-visited pages in 2025 were mostly problem-solution posts of the kind people search for mid-task, which is consistent with search being the dominant channel.",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These numbers seem to align with numbers via Google Search Console, so don't seem to be related to folks with blocklists stopping my analytics from working.",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 4,
+   "text": "The decline in search traffic matched Google Search Console numbers, so Jamie Tanna did not think it was caused by readers' blocklists stopping analytics.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "저희는 개발자 대상 블로그라는 특성을 고려한 선택과 집중으로 Google 검색엔진 최적화를 중심으로 작업을 했구요.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Tech Topic blog focused its SEO work on Google because its audience is developers, using metadata (title, tags, description), tag taxonomy, document structure and multi-links.",
+   "url": "https://techtopic.skplanet.com/techblogupdate1/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google accounted for just 31 visits in the referral data.",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 6,
+   "text": "Search was a minor channel for this essay: Google sent only 31 visits, in contrast to the blog's technical posts, which were found through search for specific problems.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Lessons learned from the recent job hunt , which was popular on Hacker News",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2022/",
+   "source_index": 7,
+   "text": "Three of Jamie Tanna's 2022 posts drove key traffic spikes after being popular on Hacker News, showing that community aggregators contributed bursts of readership.",
+   "url": "https://www.jvt.me/site-in-review/2022",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. **Desktop** : 93.61%\n2. **Mobile** : 5.94%",
+   "quote_found": true,
+   "resolved_url": "https://themoderncoder.com/3-years-in-review-2019-2022/",
+   "source_index": 8,
+   "text": "Desktop devices accounted for 93.61% of The Modern Coder blog's visitors (2016-2019), with mobile at 5.94%.",
+   "url": "https://www.themoderncoder.com/3-years-in-review-2019-2022",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In other words, about **160k page views** in aggregate.",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "A Hacker News front-page post (722 points, 319 comments) generated about 160k page views and roughly 97.6k unique visitors in a week on Hsiao's blog.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1. AI is Stifling Tech Adoption \\- 29,371 hits",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A single article, 'AI is Stifling Tech Adoption', drew 29,371 hits in 2025, most of them in Q1 (28,570), showing traffic is concentrated in individual posts that are shared on aggregators.",
+   "url": "https://vale.rocks/posts/traffic-analysis",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q09"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "1da624076f9facd6",
+ "resolved_url": "https://stackoverflow.blog/2026/01/29/are-you-learning-with-ai-we-want-to-know-about-it/",
+ "url": "https://stackoverflow.blog/2026/01/29/are-you-learning-with-ai-we-want-to-know-about-it/",
+ "verdicts": {
+  "Developers used fewer learning tools on average in the last year, indicating consolidation to fewer key resources.": 1,
+  "Stack Overflow holds that developers need multiple sources to learn to code, including web forums, videos, and technical documentation.": 1,
+  "Stack Overflow's survey data shows developers used fewer learning tools on average in the last year, indicating consolidation to fewer key resources.": 1,
+  "The Stack Overflow annual Developer Survey asks developers how they originally learned to code, whether they are learning new tools, and what sources they use.": 1,
+  "The Stack Overflow annual Developer Survey asks developers how they originally learned to code, whether they are learning new tools, and which sources they use.": 1
+ },
+ "version": "insight-verify-v4"
+}

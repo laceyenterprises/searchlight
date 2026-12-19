@@ -1,0 +1,316 @@
+{
+ "arm_id": "brave.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "estimate",
+  "credits": 0.0,
+  "usd": 0.015
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:54:11.156708Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4536,
+   "chars_kept": 4547,
+   "clip": false,
+   "published": "2026-04-15",
+   "sha256": null,
+   "sha256_kept": "7605d4f6772afad132d69b3ab7cbc191af4f32abf3569a7c4618ca51b27f1345",
+   "title": "AI Agent Knowledge Base Management Guide for 2026 | Fastio",
+   "url": "https://fast.io/resources/ai-agent-knowledge-base-management/"
+  },
+  {
+   "chars_delivered": 8396,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-10",
+   "sha256": null,
+   "sha256_kept": "207aa46a86e09ed8de6473ac521c9ffc021c3162003591f9066de39a8ce39077",
+   "title": "LLM-as-Judge in Production: Agent Reasoning Verification, Self-Correction, and Hallucination Defense (2026) | Zylos Research",
+   "url": "https://zylos.ai/zh/research/2026-04-10-llm-as-judge-production-agent-verification-2026/"
+  },
+  {
+   "chars_delivered": 3896,
+   "chars_kept": 3912,
+   "clip": false,
+   "published": "2026-10-12",
+   "sha256": null,
+   "sha256_kept": "37e8b6103ab7fdf27f4cc92febe796d2b06d81e21775e1e9662ef05364c3a201",
+   "title": "From shadow to gate: how we fixed agent citation fraud in one production batch - DEV Community",
+   "url": "https://dev.to/janzong/from-shadow-to-gate-how-we-fixed-agent-citation-fraud-in-one-production-batch-1lji"
+  },
+  {
+   "chars_delivered": 9591,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-17",
+   "sha256": null,
+   "sha256_kept": "658e01e811f1b351d0f756f656ef3791015accd448aba38b412f57210114f1a6",
+   "title": "Agent Assist Knowledge Base: How to Help Support Teams ...",
+   "url": "https://knowledge-base.software/guides/agent-assist-knowledge-base/"
+  },
+  {
+   "chars_delivered": 8768,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-05-20",
+   "sha256": null,
+   "sha256_kept": "db04acbec39d5b56a0dff8bace14f398e3137c0aee797ea9bf0c73a7aa7f724b",
+   "title": "Evaluating LLM Citation & Attribution (2026)",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026/"
+  },
+  {
+   "chars_delivered": 10298,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-11",
+   "sha256": null,
+   "sha256_kept": "6f0d6f68524be11d5c87b1991bdb8f876cc91e0b2976259daeb8cfc13dac9f88",
+   "title": "Practical agent evaluation techniques for a real-world knowledge assistant: A Grid Dynamics case study",
+   "url": "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents"
+  },
+  {
+   "chars_delivered": 4153,
+   "chars_kept": 4167,
+   "clip": false,
+   "published": "2026-12-07",
+   "sha256": null,
+   "sha256_kept": "ef3930f92ef353c85129695678d8991bcc1385848dc8fb6cdb1473951f779634",
+   "title": "AI Agent Grounding: Keep Answers Tied to Approved Sources | Alignbase Blog",
+   "url": "https://alignbase.com/blogs/ai-agent-grounding/"
+  },
+  {
+   "chars_delivered": 8945,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-28",
+   "sha256": null,
+   "sha256_kept": "564970a953940e640e2bc58d901a65c39165aeb808fbd2025132332a516a0ff3",
+   "title": "What is LLM-as-a-Judge & How Can it Evaluate AI Agents?",
+   "url": "https://www.langchain.com/resources/llm-as-a-judge"
+  },
+  {
+   "chars_delivered": 9414,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-01",
+   "sha256": null,
+   "sha256_kept": "03cd111015d7e45b6da10eebdfd4f4c48ebe0db0d84698ef2c8281c9d7c03ad4",
+   "title": "An Agentic AI-Aided Review of Large Language Model Applications in Literature Reviews: A Seven-Layer Architecture",
+   "url": "https://doi.org/10.3390/informatics13100160"
+  },
+  {
+   "chars_delivered": 13137,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-10",
+   "sha256": null,
+   "sha256_kept": "4d1a0eac3d2e35f36ff5edac2a8308692dd45e0ea1f4e1de5e5ac8dbddee5f62",
+   "title": "Evaluating and Guarding Citation Faithfulness in Agentic Scientific Synthesis",
+   "url": "https://arxiv.org/html/2607.20527v1"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 1098.7,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "07878d4d77e217b3e744306c73c6b0b9b21a35d917c12faf3af05acb84b76b2f",
+ "question_id": "Q20",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What metrics and methods do teams use to measure whether an agent's cited knowledge-base pages support its answers?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "ce7ab59afd724c228ba425a5d777cffb",
+ "response": {
+  "chars": 243217,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What metrics and methods do teams use to measure whether an agent's cited knowledge-base pages support its answers?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What metrics and methods do teams use to measure whether an agent's cited knowledge-base pages support its answers?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://fast.io/resources/ai-agent-knowledge-base-management/",
+     "https://knowledge-base.software/guides/agent-assist-knowledge-base/",
+     "https://alignbase.com/blogs/ai-agent-grounding/",
+     "https://arxiv.org/html/2607.20527v1",
+     "https://www.custify.com/blog/ai-knowledge-bases-for-saas/",
+     "https://www.bitbear.net/en-US/blog/test-ai-support-knowledge-base-retrieval-and-answers",
+     "https://arxiv.org/html/2601.22025v1",
+     "https://agentshelf.ai/knowledge/website-agents/measure-website-agent-quality",
+     "https://ones.com/blog/how-to-evaluate-an-ai-knowledge-q-and-a-agent-key-criteria/",
+     "https://www.salesforce.com/blog/data-360-product-knowledge-ai/"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "How do teams use LLM-as-judge or entailment models to verify agent claims against cited knowledge-base sources?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "How do teams use LLM-as-judge or entailment models to verify agent claims against cited knowledge-base sources?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://zylos.ai/zh/research/2026-04-10-llm-as-judge-production-agent-verification-2026/",
+     "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026/",
+     "https://www.langchain.com/resources/llm-as-a-judge",
+     "https://arxiv.org/html/2605.06635",
+     "https://aiwithvd.com/blog/building-verification-layer-llm-outputs",
+     "https://www.alphaxiv.org/abs/2605.06635",
+     "https://arxiv.org/abs/2605.06635",
+     "https://www.mercor.com/resources/apex/what-is-llm-as-a-judge/",
+     "https://www.galtea.ai/blog/llm-as-a-judge-evaluation",
+     "https://7wdata.be/artificial-intelligence/llm-as-judge/"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What case studies describe agent teams building regression test suites or human review for citation accuracy against knowledge-base pages?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What case studies describe agent teams building regression test suites or human review for citation accuracy against knowledge-base pages?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://dev.to/janzong/from-shadow-to-gate-how-we-fixed-agent-citation-fraud-in-one-production-batch-1lji",
+     "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents",
+     "https://doi.org/10.3390/informatics13100160",
+     "https://arxiv.org/html/2603.08190v2",
+     "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+     "https://dotzlaw.com/insights/ai-56-organizational-second-brain-self-improvement-loop/",
+     "https://github.com/hemanthkumar1012/AI-Research-Agent/issues/1",
+     "https://arxiv.org/abs/2607.20527v1",
+     "https://www.reddit.com/r/AI_Agents/comments/1tupip4/automated_regression_testing_of_ai_agents/",
+     "https://www.besthub.dev/articles/making-agent-improvements-traceable-storage-agent-family-evaluation-engineering-practices-fb3041be663c"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:54:10.058024Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

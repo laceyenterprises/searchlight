@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "28ac4ea72d65088b",
+ "resolved_url": "https://blog.recurpost.com/linkedin-feed-engineering-explained/",
+ "url": "https://blog.recurpost.com/linkedin-feed-engineering-explained",
+ "verdicts": {
+  "A review of LinkedIn primary sources found none connecting posting cadence to feed distribution or stating a frequency-based suppression rule.": 1,
+  "LinkedIn FAQ states members who post twice per week see up to five times more profile views, which is a profile-view claim rather than a distribution claim.": 1,
+  "The review found LinkedIn documents distribution reduction for low-quality content, spam, inauthentic engagement, and engagement bait.": 1
+ },
+ "version": "insight-verify-v4"
+}

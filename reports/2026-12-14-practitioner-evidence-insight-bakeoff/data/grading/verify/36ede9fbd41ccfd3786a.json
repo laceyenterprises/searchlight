@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "08b3693a5cca0922",
+ "resolved_url": "https://www.oktopost.com/blog/b2b-social-drives-engagement-and-lead-generation-oktopost-research/",
+ "url": "https://www.oktopost.com/blog/b2b-social-drives-engagement-and-lead-generation-oktopost-research/",
+ "verdicts": {
+  "Oktopost found external-link posts averaged 4.2% engagement but had the highest click-through rate, 1.2%.": 1,
+  "Oktopost found posts without an external link averaged 8.89% engagement versus 5.01% for posts with a link.": 1,
+  "Oktopost's five-brand B2B sample of 9,346 company posts found image galleries averaged 23.2% engagement, versus 16.4% for carousels/PDFs and 5.0% for video.": 1
+ },
+ "version": "insight-verify-v4"
+}

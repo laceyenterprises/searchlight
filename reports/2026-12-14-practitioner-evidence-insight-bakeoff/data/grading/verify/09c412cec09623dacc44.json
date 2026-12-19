@@ -1,0 +1,14 @@
+{
+ "capture": "capture_failed: http_410",
+ "digest": "c7e6c7aaab1213f8",
+ "resolved_url": "https://milvus.io/ai-quick-reference/how-does-the-quality-relevance-of-retrieved-documents-impact-the-final-answer-accuracy-in-rag-and-what-metrics-could-highlight-this-impact",
+ "url": "https://milvus.io/ai-quick-reference/how-does-the-quality-relevance-of-retrieved-documents-impact-the-final-answer-accuracy-in-rag-and-what-metrics-could-highlight-this-impact",
+ "verdicts": {
+  "An illustrative example in the source shows RAG answer F1 falling from 90% to 60% when Precision@5 drops from 80% to 50%, demonstrating dependence of answer accuracy on retrieval quality.": null,
+  "In RAG systems, retrieved document relevance directly affects final answer accuracy, making retrieval quality a critical performance bottleneck.": null,
+  "Low retrieval precision combined with high answer F1 may indicate the generator is hallucinating rather than relying on retrieved data.": null,
+  "Tracking retrieval and answer metrics together helps determine whether inaccuracies come from poor retrieval or from generation flaws.": null,
+  "When retrieved documents are highly relevant, the generator can produce more accurate, specific and contextually appropriate responses.": null
+ },
+ "version": "insight-verify-v4"
+}

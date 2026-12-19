@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "796010d8ff7991ff",
+ "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+ "url": "https://www.nature.com/articles/s41598-026-58743-0?code=fef5d3e1-8be5-4262-b0d7-0af40f4c067b&error=cookies_not_supported",
+ "verdicts": {
+  "A preregistered survey experiment in German-speaking Switzerland (N = 599) tested how readers perceive human-written, AI-assisted, and fully AI-generated news excerpts and their engagement intentions after AI disclosure.": 1,
+  "After disclosure, participants in the AI-assisted and AI-generated conditions reported higher willingness to continue reading their assigned article than the control group, with a moderate-to-large effect size (d = 0.53–0.61).": 1,
+  "Before AI involvement was disclosed, perceived quality (credibility, readability, expertise) did not differ significantly between human-written, AI-assisted, and AI-generated articles.": 1,
+  "Disclosure of AI use did not change participants' future willingness to read AI-generated news across conditions.": 1,
+  "Equivalence tests in the study confirmed readers rated the articles as comparable in quality across conditions.": 1,
+  "Regression models showed neither the AI-assisted nor the AI-generated condition differed significantly from the human-written condition on expertise, readability, or credibility.": 1
+ },
+ "version": "insight-verify-v4"
+}

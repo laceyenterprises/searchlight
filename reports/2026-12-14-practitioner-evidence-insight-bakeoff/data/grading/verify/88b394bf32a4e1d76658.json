@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "1320049d4ed13467",
+ "resolved_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-json-humantaskactivationconditions-rekognition-example.html",
+ "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-json-humantaskactivationconditions-rekognition-example.html",
+ "verdicts": {
+  "Amazon A2I activation conditions include confidence-range checks and random Sampling with RandomSamplingPercentage from 0.01 to 100.": 1,
+  "An A2I example sends Graphic Male Nudity with confidence below 60 and also 5% of such labels with confidence above 90 to human review.": 1
+ },
+ "version": "insight-verify-v4"
+}

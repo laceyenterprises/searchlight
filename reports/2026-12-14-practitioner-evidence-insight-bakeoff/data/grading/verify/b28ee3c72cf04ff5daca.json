@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "b1ab35cc5cd67a54",
+ "resolved_url": "https://aiscope.digital/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+ "url": "https://aiscopedigital.com/faqs/what-editorial-process-should-sit-around-ai-assisted-drafting/",
+ "verdicts": {
+  "AI Scope Digital describes a \"Subject expert\" role that validates the substance of AI-assisted drafts, checking specialist claims, business information, interpretation and practical accuracy.": 1,
+  "AI Scope Digital describes a distinct expert review stage in which a knowledgeable reviewer verifies technical details, business facts, interpretation and claims that depend on specialist expertise.": 1,
+  "AI Scope Digital lists a subject-matter reviewer as a distinct role in the editorial process around AI-assisted drafting.": 1,
+  "AI Scope Digital lists a subject-matter reviewer as a distinct role within the editorial process around AI-assisted drafting.": 1,
+  "AI Scope Digital places expert review as the stage immediately after the AI draft and before fact checking, editorial edit and final approval.": 1,
+  "AI Scope Digital says AI-assisted drafting should sit within a defined editorial workflow that includes subject-matter expertise alongside a brief, controlled sources, human review, fact verification and final approval.": 1,
+  "AI Scope Digital states that AI-assisted drafting should sit within a defined editorial workflow that includes subject-matter expertise alongside human review, factual verification and final publication approval.": 1,
+  "AI Scope Digital's workflow includes an expert review stage in which a knowledgeable reviewer verifies technical details, business facts, interpretation and claims that depend on specialist expertise.": 1,
+  "AI Scope Digital's workflow names a \"Subject expert\" role that validates the substance of AI-assisted drafts, checking specialist claims, business information, interpretation and practical accuracy.": 1,
+  "In AI Scope Digital's workflow, subject-matter expert review comes after the AI draft and before fact checking, editorial edit and final approval.": 1
+ },
+ "version": "insight-verify-v4"
+}
