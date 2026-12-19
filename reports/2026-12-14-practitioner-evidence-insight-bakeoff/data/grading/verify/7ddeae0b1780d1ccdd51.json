@@ -1,0 +1,32 @@
+{
+ "capture": "captured",
+ "digest": "948bbe359e1263d3",
+ "resolved_url": "https://lucalp.dev/do-long-technical-posts-work/",
+ "url": "https://lucalp.dev/do-long-technical-posts-work",
+ "verdicts": {
+  "About 19% of page views on lucalp's post were return readers, which the author expected to be higher for more evergreen posts.": 1,
+  "About 19% of pageviews on Perić's tokenization post were associated with returning readers.": 0,
+  "About 9% of readers of lucalp's post reached the completion threshold, defined as scrolling to 80-85% of page length (an optimistic completion rate).": 1,
+  "Approximately 9% of readers of the lucalp.dev post reached the completion threshold, and about 19% of page views came from return readers.": 1,
+  "By the 25% scroll mark of lucalp's post, more than 75% of readers had already left.": 1,
+  "Footnote links can jump to the bottom of the page and trigger scroll events, and fast scrolling was not measured, limiting Perić's completion estimate.": 0,
+  "Luca Perić's 29-minute June 2025 tokenization post reached the Hacker News front page; roughly 53% of readers stopped within the first 5% of page length and over 75% left by the 25% mark.": 0,
+  "On lucalp's HackerNews front-page post, the largest reader drop-off came within the first 5% of the page, with about 53% of readers having stopped reading by then.": 1,
+  "On lucalp.dev's analyzed post, roughly 53% of readers stopped before reaching 5% of the page, and more than 75% had left by the 25% mark.": 1,
+  "Perić estimated completion (reaching 80%–85% of page length) at 9%, falling to 4% if all 100%-depth events were treated as false completions.": 0,
+  "The author estimated the true completion rate for web readers of the post at between 4% and 9%, after allowing for false completions such as footnote-click auto-scrolls.": 1,
+  "The lucalp.dev analysis defines Completion Rate as a crude proxy for a reader reaching 80–85% of page length, measured via scroll-depth percentage.": 1,
+  "The lucalp.dev analytics respect user privacy and do not re-trigger scroll events when a reader jumps to and from different sections.": 1,
+  "The lucalp.dev analytics respect user privacy, and scroll events do not re-trigger if a reader jumps between sections.": 1,
+  "The lucalp.dev author estimated the true web-reader completion rate lies between 4% and 9% after allowing for false completions from readers jumping to the end.": 1,
+  "The lucalp.dev author framed the findings as n=1 and fragile, to be held weakly pending more diverse data.": 1,
+  "The lucalp.dev author plans to extend metrics with scroll rate tracking to identify skipped sections and readers who skip the full post, and footnote click tracking.": 1,
+  "The lucalp.dev author reviewed engagement metrics for a single front-page HackerNews post (an n=1 review) to see how it performed over time.": 1,
+  "The lucalp.dev author tracked reader scroll depth percentage and defined 'Completion Rate' as a reader reaching roughly 80-85% of page length.": 1,
+  "The lucalp.dev completion rate is not comprehensive: it misses readers who skip sections due to prior knowledge or lack of interest, since it assumes reading from start to end.": 1,
+  "The lucalp.dev measurement covers only web readers, not those who use clippers.": 1,
+  "The lucalp.dev post was published to a seemingly zero-audience blog and reached the Hacker News front page two hours later.": 1,
+  "Traffic to lucalp's post was 53% mobile and 47% desktop.": 1
+ },
+ "version": "insight-verify-v4"
+}

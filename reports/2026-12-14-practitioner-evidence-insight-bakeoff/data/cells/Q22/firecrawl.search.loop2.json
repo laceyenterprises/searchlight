@@ -1,0 +1,414 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 49.0,
+  "usd": 0.04067
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.6,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:06:44.157913Z",
+ "error_class": null,
+ "gap_call": {
+  "cost": {
+   "basis": "subscription",
+   "usd": 0.0
+  },
+  "model": "claude-sonnet-5-5",
+  "model_calls": 1,
+  "queries": [
+   "Confidence threshold or LLM-as-judge score cutoff routing production agent outputs to human review: how teams set thresholds, review rates, and calibration against human labels",
+   "Risk-based human-in-the-loop approval rules for agent actions by sensitivity (financial, irreversible, external) and reported outcomes from annotation queues like LangSmith or Braintrust"
+  ],
+  "status": "ok",
+  "usage": {
+   "cache_write": 4518,
+   "cache_write_1h": 0,
+   "cache_write_5m": 4518,
+   "cached_input": 649,
+   "input": 4520,
+   "output": 130,
+   "reasoning": 0,
+   "total_billable": 5299
+  }
+ },
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 28908,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "6b6703551c77f8741f56ffbcd6d99fe462e4ba1af978b2c10707f10f4b2b18a5",
+   "title": "A Git-Centered Development Flow for Teams Using AI Coding Agents",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b"
+  },
+  {
+   "chars_delivered": 44584,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-22",
+   "sha256": null,
+   "sha256_kept": "c6475774d050a38194356339c552f1dffde32e78f8beba5e85556ecb38563dff",
+   "title": "AI Agent Evaluation: Build Production-Grade Agents",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation"
+  },
+  {
+   "chars_delivered": 43349,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-09",
+   "sha256": null,
+   "sha256_kept": "4be6e6f1d1be42f8d677609f37cd18f2904e98ae24ce4505e42a2dfaf90cd1af",
+   "title": "Demystifying evals for AI agents",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  },
+  {
+   "chars_delivered": 20449,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "00e2f91329eabbf3bb3c041c29ef0ffe131acf91431f2349a4b536805406901c",
+   "title": "How to set up manual review workflows for AI agent traces - Articles",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces"
+  },
+  {
+   "chars_delivered": 59332,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "16e9e60c78af2f2d0d63c44c8959aaf4fe9b045be0d1a13dc20eac99c311b0c7",
+   "title": "How to evaluate AI agents in production",
+   "url": "https://arize.com/ai-agents/agent-evaluation/"
+  },
+  {
+   "chars_delivered": 0,
+   "chars_kept": 0,
+   "clip": false,
+   "published": null,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_kept": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "title": "AI Agent Squad Architecture: Orchestrator, Researcher, Writer ...",
+   "url": "https://www.facebook.com/googlecloud/videos/moving-away-from-monolithic-prompts-to-a-squad-of-ai-agents-makes-your-system-ea/1360964615893134/"
+  },
+  {
+   "chars_delivered": 44348,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-08",
+   "sha256": null,
+   "sha256_kept": "e57132ac4cebf906c5274037f85bf795fb18c83415d788e9b8aa30da98db0bc7",
+   "title": "AI Orchestration: How to Coordinate AI Agents at Scale",
+   "url": "https://monday.com/blog/ai-agents/ai-orchestration/"
+  },
+  {
+   "chars_delivered": 27391,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-08",
+   "sha256": null,
+   "sha256_kept": "567d0c249f0195d84a5df4492e5017dffa1523cd8833908e041f65da647cda6f",
+   "title": "Human-AI Team Operating Model: Roles, Agents, Workflow Design",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model"
+  },
+  {
+   "chars_delivered": 18949,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-02",
+   "sha256": null,
+   "sha256_kept": "5a7e98edd6780d695648ddd237bbde81cbe0ac0f495f79f8ea95323030a1cc7f",
+   "title": "How I'd build an AI agent that actually survives production | by Fahim ul Haq",
+   "url": "https://medium.com/@fahimulhaq/how-id-build-an-ai-agent-that-actually-survives-production-8d4889f45a65"
+  },
+  {
+   "chars_delivered": 34491,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-09",
+   "sha256": null,
+   "sha256_kept": "9dd2b36e087c3e2fa16c061680ad52f5f241c050f796211ef73f56167586bbcb",
+   "title": "How to Build a Multi-Agent AI Team for Your Business (Without a Developer)",
+   "url": "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 55985.7,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "15f8aa1cf894c300cdd1d16e7b903d204aa07d66565600cbd8904c5604a26a5b",
+ "question_id": "Q22",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "How have teams chosen which production agent outputs to send to human reviewers?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "46007476f6694975a45f5966b64349aa",
+ "response": {
+  "chars": 1446330,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 11.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 11
+       }
+      }
+     ],
+     "usd": 0.00913
+    },
+    "error_class": null,
+    "query": "How have teams chosen which production agent outputs to send to human reviewers?",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "How have teams chosen which production agent outputs to send to human reviewers?",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b",
+     "https://mastra.ai/articles/ai-agent-evaluation",
+     "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+     "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+     "https://arize.com/ai-agents/agent-evaluation/",
+     "https://www.facebook.com/googlecloud/videos/moving-away-from-monolithic-prompts-to-a-squad-of-ai-agents-makes-your-system-ea/1360964615893134/",
+     "https://monday.com/blog/ai-agents/ai-orchestration/",
+     "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model",
+     "https://medium.com/@fahimulhaq/how-id-build-an-ai-agent-that-actually-survives-production-8d4889f45a65",
+     "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs"
+    ],
+    "status": "ok"
+   }
+  ],
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 21.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 21
+       }
+      }
+     ],
+     "usd": 0.01743
+    },
+    "error_class": null,
+    "query": "Confidence threshold or LLM-as-judge score cutoff routing production agent outputs to human review: how teams set thresholds, review rates, and calibration against human labels",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "Confidence threshold or LLM-as-judge score cutoff routing production agent outputs to human review: how teams set thresholds, review rates, and calibration against human labels",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://labelstud.io/learning-center/how-to-use-llm-as-judge-for-agent-evaluation/",
+     "https://www.langchain.com/resources/llm-as-a-judge",
+     "https://kili-technology.com/blog/data-story-decision-models-model-calibration",
+     "https://arxiv.org/html/2609.12191v1",
+     "https://www.openlayer.com/blog/llm-as-judge-evaluation-guide",
+     "https://www.enterpret.com/guides/llm-as-a-judge-vs-human-labels-6-rules-for-evaluating-ticket-categorization",
+     "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+     "https://www.fiddler.ai/blog/llm-performance-metrics",
+     "https://levelup.gitconnected.com/llm-as-a-judge-calibration-cohens-kappa-and-judge-bias-in-production-e8e7b58ba064",
+     "https://aclanthology.org/2026.emnlp-industry.201.pdf"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 17.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 17
+       }
+      }
+     ],
+     "usd": 0.014110000000000001
+    },
+    "error_class": null,
+    "query": "Risk-based human-in-the-loop approval rules for agent actions by sensitivity (financial, irreversible, external) and reported outcomes from annotation queues like LangSmith or Braintrust",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "Risk-based human-in-the-loop approval rules for agent actions by sensitivity (financial, irreversible, external) and reported outcomes from annotation queues like LangSmith or Braintrust",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://neuraltrust.ai/blog/human-in-the-loop-ai-agents",
+     "https://langguard.ai/ai-governance/human-in-the-loop/",
+     "https://medium.com/@adnanmasood/rubric-based-evals-llm-as-a-judge-methodologies-and-empirical-validation-in-domain-context-71936b989e80",
+     "https://www.braintrust.dev/articles/human-in-the-loop-evals-for-llm-apps",
+     "https://www.linkedin.com/pulse/ai-native-sdlc-human-in-the-loop-ux-architecture-world-arup-das-mohoc",
+     "https://hanjianghu.net/data/CV_HanjiangHu.pdf",
+     "https://woyce.ai/ai-systems-architect-roadmap",
+     "https://scholar.google.com/citations?user=vB1gm6wAAAAJ&hl=en",
+     "https://aojieyuan.com/papers/",
+     "https://chierhu.medium.com/the-basic-agent-loop-react-budgets-verification-and-the-hidden-cost-of-context-da2a47e4c133"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T12:05:48.171928Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

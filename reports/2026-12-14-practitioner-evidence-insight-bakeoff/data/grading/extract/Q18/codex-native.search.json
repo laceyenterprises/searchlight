@@ -1,0 +1,276 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "cf3b432d4e921331",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The published intervals are **5 minutes** for Zendesk tickets, Notion, and GitHub issues",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Kapa.ai connectors each run on their own schedule and sync additions, edits, and deletions, with intervals of 5 minutes for Zendesk tickets, Notion, and GitHub issues.",
+   "url": "https://www.kapa.ai/library/how-to-keep-a-rag-knowledge-base-in-sync-with-changing-docs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**10 minutes** for Confluence and Google Drive, **1 hour** for GitHub code, **6 hours** for Slack, and **24 hours** for website crawls",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Kapa.ai syncs Confluence and Google Drive every 10 minutes, GitHub code hourly, Slack every 6 hours, and website crawls every 24 hours.",
+   "url": "https://www.kapa.ai/library/how-to-keep-a-rag-knowledge-base-in-sync-with-changing-docs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If **more than 45%** of pages change at once, Kapa routes the update to optional human review",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Kapa.ai routes an update to optional human review when more than 45% of pages change at once, because a redesign or misconfiguration can corrupt the index.",
+   "url": "https://www.kapa.ai/library/how-to-keep-a-rag-knowledge-base-in-sync-with-changing-docs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "re-embedding when roughly **10\\u201315%** of the corpus changes, the embedding model materially improves, or the domain shifts",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Kapa.ai recommends re-embedding when roughly 10–15% of the corpus changes, the embedding model materially improves, or the domain shifts.",
+   "url": "https://www.kapa.ai/library/how-to-keep-a-rag-knowledge-base-in-sync-with-changing-docs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the documented sync frequency is **on demand**. An operator who expects a source change can choose **Sync now** or **Save changes and sync**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Cisco Webex AI Agent Studio website knowledge sources sync on demand; operators can choose Sync now or Save changes and sync when they expect a source change.",
+   "url": "https://help.webex.com/en-us/article/ncs9r37/%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%BF%D0%BE-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8E-Webex-AI-Agent-Studio",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "With approval enabled, an admin previews the extracted Markdown and reviews additions, modifications, and deletions.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Webex AI Agent Studio, with approval enabled an admin previews extracted Markdown and reviews additions, modifications, and deletions; approval applies the update immediately and declining discards the batch.",
+   "url": "https://help.webex.com/en-us/article/ncs9r37/%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%BF%D0%BE-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8E-Webex-AI-Agent-Studio",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**one concurrent website sync per knowledge base** and **three per organization**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Webex allows one concurrent website sync per knowledge base and three per organization.",
+   "url": "https://help.webex.com/en-us/article/ncs9r37/%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%BF%D0%BE-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8E-Webex-AI-Agent-Studio",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "documentation jobs triggered **on a schedule or after a pull request merges**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Documentation.AI's May 11 release added documentation jobs triggered on a schedule or after a pull request merges.",
+   "url": "https://documentation.ai/docs/changelog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "editing a shared snippet and publishing updates every page that uses it. Renaming or deleting it revalidates importing pages",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In Documentation.AI, editing a shared snippet and publishing updates every page that uses it, and renaming or deleting it revalidates importing pages.",
+   "url": "https://documentation.ai/docs/changelog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "manual **Refresh** and **Retry** controls for external website and PDF sources indexed by the AI Assistant",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Documentation.AI's October 8 release added manual Refresh and Retry controls for external website and PDF sources indexed by the AI Assistant.",
+   "url": "https://documentation.ai/docs/changelog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "split **more than 700 live articles** by product area and gave owners **one week** to check, update, or retire them",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Intercom's guide describes splitting more than 700 live articles by product area and giving owners one week to check, update, or retire them before supplying content to Fin.",
+   "url": "https://www.intercom.com/blog/guide-customer-service-knowledge-management-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reviewing the first **30 days** of agent data for handoffs, low resolution rates, and low customer satisfaction",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Intercom recommends reviewing the first 30 days of agent data for handoffs, low resolution rates, and low customer satisfaction.",
+   "url": "https://www.intercom.com/blog/guide-customer-service-knowledge-management-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Recommendations** uses real conversations to identify missing, unclear, duplicate, or contradictory content.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Intercom's Fin Recommendations uses real conversations to identify missing, unclear, duplicate, or contradictory content.",
+   "url": "https://www.intercom.com/blog/guide-customer-service-knowledge-management-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Operator** identifies content to create, update, or remove and drafts the changes.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Intercom's Operator identifies content to create, update, or remove and drafts the changes.",
+   "url": "https://www.intercom.com/blog/guide-customer-service-knowledge-management-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Product, plan, and policy changes call for immediate edits, with new material prepared before launch.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Intercom says product, plan, and policy changes call for immediate edits, with new material prepared before launch.",
+   "url": "https://www.intercom.com/blog/guide-customer-service-knowledge-management-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Improve analyzes resolved tickets **monthly**, within each workspace, and displays an insight only when **at least five tickets** support it.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Freshservice Improve analyzes resolved tickets monthly per workspace and shows an insight only when at least five tickets support it.",
+   "url": "https://support.freshservice.com/support/solutions/articles/50000014338-improve-your-knowledge-base-with-ai-generated-recommendations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If an existing article is outdated or incomplete, Improve proposes edits to the closest match. If coverage is missing, it proposes a new article.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Freshservice Improve proposes edits to the closest existing article if it is outdated or incomplete, or a new article if coverage is missing, with reasons and links to supporting tickets.",
+   "url": "https://support.freshservice.com/support/solutions/articles/50000014338-improve-your-knowledge-base-with-ai-generated-recommendations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recommendations expire at the next monthly cycle, and the next batch can take **2\\u20133 days** to appear.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Freshservice recommendations expire at the next monthly cycle, and the next batch can take 2–3 days to appear.",
+   "url": "https://support.freshservice.com/support/solutions/articles/50000014338-improve-your-knowledge-base-with-ai-generated-recommendations",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "launchpad continuously evaluates **ticket trends** and suggests new help-center articles or generative procedures.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Zendesk AI agent launchpad continuously evaluates ticket trends for existing agents and suggests new help-center articles or generative procedures.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/11469861874586-Announcing-AI-agent-launchpad",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Admins can generate a draft in one click, save the recommendation, or skip it and give feedback that informs future suggestions.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Zendesk launchpad lets admins generate a draft in one click, save the recommendation, or skip it and give feedback that informs future suggestions.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/11469861874586-Announcing-AI-agent-launchpad",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it uses account ticket history to find common topics, proposes content, and tests the agent on high-impact scenarios before launch.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "For new agents, Zendesk launchpad uses account ticket history to find common topics, proposes content, and tests the agent on high-impact scenarios before launch.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/11469861874586-Announcing-AI-agent-launchpad",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "opening an owner\\u2019s review task **before** a product release, policy update, or campaign goes live",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Nowdesk's playbook proposes opening an owner's review task before a product release, policy update, or campaign goes live.",
+   "url": "https://nowdesk.com/blog/knowledge-base-maintenance-playbook-for-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "releases with no matching article edit, policy changes logged outside support, retrievable promotions that have ended, and conflicting passages returned for the same query",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Nowdesk's playbook flags releases with no matching article edit, policy changes logged outside support, ended promotions that are still retrievable, and conflicting passages returned for the same query.",
+   "url": "https://nowdesk.com/blog/knowledge-base-maintenance-playbook-for-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "repeated fallbacks suggest missing coverage",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Nowdesk calls for weekly review of topic clusters, where repeated fallbacks suggest missing coverage and low ratings after automated answers suggest an article may be wrong or incomplete.",
+   "url": "https://nowdesk.com/blog/knowledge-base-maintenance-playbook-for-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "divergence between a documentation-grounded draft and a human resolution triggered gap detection",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "In the TriAgent pilot, divergence between a documentation-grounded draft and a human resolution triggered gap detection in live triage.",
+   "url": "https://arxiv.org/html/2611.23142v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "checked merges against a registry of **21 documentation targets** and **18 watched code packages**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "The TriAgent Code-Merge Watcher checked merges against a registry of 21 documentation targets and 18 watched code packages; a merge in an unmapped package yielded no candidate documents.",
+   "url": "https://arxiv.org/html/2611.23142v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Drafts underwent self-review and needed human approval to merge.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "TriAgent drafts underwent self-review and needed human approval to merge.",
+   "url": "https://arxiv.org/html/2611.23142v1",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over **43 days**, the shadow-mode pilot triaged **499 tickets** and logged **92 gaps**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Over 43 days the TriAgent shadow-mode pilot triaged 499 tickets and logged 92 gaps, of which 34 came from historical harvesting and 28 from live triage; the merge watcher logged zero.",
+   "url": "https://arxiv.org/html/2611.23142v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "blinded judges preferred the post-repair answer **71.4%** of the time",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "On 35 selected tickets re-answered after repair, blinded judges preferred the post-repair answer 71.4% of the time.",
+   "url": "https://arxiv.org/html/2611.23142v1",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q18",
+ "render": {
+  "chars_in": 8128,
+  "chars_out": 8128,
+  "citations_mapped": 9,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "77f9972bef2b636d"
+}

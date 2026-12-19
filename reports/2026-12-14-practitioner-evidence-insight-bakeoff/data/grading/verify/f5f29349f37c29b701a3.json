@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "91b8dc6047ad0295",
+ "resolved_url": "https://devshakib.jumyn.com/blog/114-blog-posts-ten-months-engineering-career-retrospective",
+ "url": "https://devshakib.jumyn.com/blog/114-blog-posts-ten-months-engineering-career-retrospective",
+ "verdicts": {
+  "After a nine-day publishing gap, the author wrote and published three thin posts in two days to catch up, and considers them among the worst on the site.": 1,
+  "Readership on the author's new domain was slow to arrive: posts from the first two months only began getting traffic around month six, and the first three or four months felt like publishing into a void.": 1,
+  "The author of the 114-post blog found that ten months of publishing did not produce an audience that shows up because of publication; most posts get a modest search trickle and settle at single or low-double-digit monthly reads.": 1,
+  "The author's planned weekday publishing cadence lasted about eleven days; the cadence that survived ten months was roughly two posts a week, with permission to publish zero.": 1,
+  "The author's top-performing posts were deep, operational posts answering specific search queries, but performance was unpredictable: two posts they were proudest of did nothing while one they nearly didn't publish became a top performer.": 1,
+  "Traffic on the author's blog is heavily power-law distributed: fewer than ten posts account for more than half of all traffic.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,70 @@
+{
+ "arm_id": "codex-native.research",
+ "attempted": true,
+ "auth": "subscription",
+ "auth_source": "broker",
+ "budget": {
+  "max_fetches": 20,
+  "max_searches": 15,
+  "max_turns": 24,
+  "timeout_s": 1200.0
+ },
+ "budget_enforcement": {
+  "max_fetches": "advisory",
+  "max_searches": "advisory",
+  "max_turns": "advisory",
+  "timeout_s": "enforced"
+ },
+ "context_size": "high",
+ "cost": {
+  "basis": "subscription",
+  "credits": 0.0,
+  "usd": 0.0
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T13:08:00.316477Z",
+ "error_class": null,
+ "harness_event_count": 24,
+ "items": [],
+ "kind": "answer",
+ "latency_ms": 125179.0,
+ "model": "gpt-6.2-sol",
+ "profile_sha256": "fb40f5c2ed7e0d03225e34106dff0b5e7dca05ee92b0072b476ad5d71a920ad0",
+ "question_id": "Q11",
+ "reported_models": [],
+ "request": {
+  "body": {
+   "brief": "Research question: What do published analyses of professional social networks show about the relationship between posting frequency and engagement per post?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.\n\nOnly use sources published on or after 2024-12-14.\n\nUse at most 24 turns, 15 web searches and 20 page fetches. Return the cited answer within 1200 seconds.",
+   "context_size": "high",
+   "max_fetches": 20,
+   "max_searches": 15,
+   "max_turns": 24,
+   "model": "gpt-6.2-sol",
+   "reasoning_effort": "high"
+  },
+  "headers": {},
+  "method": "CLI",
+  "url": "codex"
+ },
+ "reservation_id": "8272d1ce29e4455a8612939263ed4c8e",
+ "response": {
+  "chars": 8850,
+  "local_only": true
+ },
+ "started_at": "2026-12-14T13:05:55.136496Z",
+ "status": "ok",
+ "timeout_s": 1200.0,
+ "tool_counts": {
+  "fetches": 2,
+  "searches": 7,
+  "turns": 1
+ },
+ "usage": {
+  "cached_input": 431232,
+  "input": 88606,
+  "output": 3413,
+  "reasoning": 1716,
+  "total_billable": 524967
+ },
+ "version": "insight-run-v6"
+}

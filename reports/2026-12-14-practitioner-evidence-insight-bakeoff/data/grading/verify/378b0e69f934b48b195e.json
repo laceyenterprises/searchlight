@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "11e38ec714c5d394",
+ "resolved_url": "https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained",
+ "url": "https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained",
+ "verdicts": {
+  "Aral's research found that human-AI agent pairings can improve productivity and performance relative to humans working without agents.": 0,
+  "Aral's research found that pairing humans with AI agents can lead to improved productivity and performance, implying a human-only comparison baseline.": 0,
+  "In a large-scale marketing experiment, Aral's team compared AI agents designed with personalities complementing those of human and agent colleagues, finding better performance, productivity, and teamwork outcomes.": 1,
+  "In a large-scale marketing experiment, Aral's team compared agents designed with personalities complementing those of human and agent colleagues, finding better performance, productivity, and teamwork outcomes.": 1,
+  "Kellogg cautions that time reclaimed by an agent should not be equated with labor-cost savings, so business impact metrics must be aligned to business goals.": 1,
+  "Kellogg cautions that time reclaimed by an agentic AI model does not equal the same labor-cost savings, so business-impact metrics must be aligned to goals.": 1,
+  "The article recommends defining clear outcomes and KPIs at each phase of deployment, and metrics aligned to key business goals, to measure agentic AI benefits.": 1,
+  "The article states that even companies on the cutting edge of deployment don't fully understand how to use AI agents to maximize productivity and performance.": 1,
+  "The experiment compared personality pairings: open people performed better with a conscientious and agreeable AI agent, while conscientious people performed worse with agreeable AI.": 1,
+  "The marketing experiment found that the effect of agent personality differs by human personality: open people perform better with a conscientious, agreeable AI agent, while conscientious people perform worse with agreeable AI.": 1
+ },
+ "version": "insight-verify-v4"
+}

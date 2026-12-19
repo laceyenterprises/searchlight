@@ -1,0 +1,97 @@
+{
+ "arm_id": "firecrawl.research.structured",
+ "async_run_handle": "01a274ad-c053-779c-b858-de33d4ca7aba",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "maxCredits": 1000,
+     "model": "spark-2",
+     "path": "/v2/agent"
+    },
+    "response": {
+     "model": "spark-2",
+     "status": "completed"
+    }
+   }
+  ],
+  "usd": 1.5
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T13:13:45.952947Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [],
+ "latency_ms": 152402.6,
+ "notices": null,
+ "profile_sha256": "a2a270e7dcc23f48d9aa5037232b79a9029606dc4e19d2bbae28edcca3113184",
+ "question_id": "Q11",
+ "request": {
+  "body": {
+   "effort": "high",
+   "maxCredits": 1000,
+   "model": "spark-2",
+   "prompt": "Research question: What do published analyses of professional social networks show about the relationship between posting frequency and engagement per post?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.\n\nOnly use sources published on or after 2024-12-14.",
+   "schema": {
+    "properties": {
+     "findings": {
+      "items": {
+       "properties": {
+        "claim": {
+         "description": "One verifiable fact.",
+         "type": "string"
+        },
+        "source_url": {
+         "description": "URL of the page that states the fact.",
+         "type": "string"
+        }
+       },
+       "required": [
+        "claim",
+        "source_url"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "findings"
+    ],
+    "type": "object"
+   }
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/agent"
+ },
+ "reservation_id": "bfe2e215c03942138311cdd37f2eb528",
+ "response": {
+  "chars": 10339,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T13:11:13.549516Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "submission_accepted": true,
+ "vendor_stop": {
+  "message": "Research completed using post-cutoff (2025–2026) analyses. The evidence is mixed: some within-account LinkedIn analyses report higher per-post performance with more frequent posting, while another finds lower per-post engagement at higher weekly frequency; differences in account type, metric definitions, time windows, and study design help explain the conflict.",
+  "status": "completed"
+ },
+ "version": "insight-run-v6",
+ "warnings": []
+}

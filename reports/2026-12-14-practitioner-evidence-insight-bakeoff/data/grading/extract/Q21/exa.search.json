@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "a5b6e95ab632732c",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Five teams build custom benchmarks, one from scratch with expert-labeled ground truth, four by synthesizing existing data (test cases, logs, support tickets).",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Five teams in the MAP study build custom benchmarks (curated task sets with expected outputs) for systematic evaluation of their production agents.",
+   "url": "https://arxiv.org/html/2512.04123v4",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "1. A test scenario generation pipeline that extracts behavioral insights from historical transcripts",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DoorDash built a test scenario generation pipeline that extracts behavioral insights from historical support transcripts as the first component of its simulation architecture.",
+   "url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The benchmark runs against real, already resolved incidents from production infrastructure, using the same observability backends an engineer would query.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Grafana's benchmark for Assistant Investigations runs against real, already-resolved production incidents, using the same observability backends an engineer would query.",
+   "url": "https://medium.com/grafana-labs/enter-the-arena-evaluating-and-improving-grafana-assistant-investigations-against-real-incidents-d0a813404ad2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The label has two parts. The first is the ground truth, which defines the root cause of the issue. The second is the world-snapshot",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog builds each Bits AI evaluation label from two parts: a ground-truth root cause and a world-snapshot of the signals available when the issue occurred.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the Studio's data pipeline ingests raw operational logs from diverse formats (OpenAI native tracing, Claude Code local traces, or custom internal logs).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Robinhood's Agent Eval and Guardrail Studio ingests raw operational logs in diverse formats, including OpenAI native tracing, Claude Code local traces, and custom internal logs, to build evals from real agent traces.",
+   "url": "https://robinhood.com/us/en/careers/tech-blog/agent-eval-and-guardrail-studio-fixing-the-pain-of-designing-ai-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "record real agent runs with every model call, tool call and tool result, and redact them in process before anything is written.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The EvalShift post recommends building a golden suite by recording real agent runs with every model call, tool call and tool result, redacting them in process, converting each recorded turn into a test case, dropping duplicates and broken runs, tagging cases, and freezing the file before comparing models.",
+   "url": "https://www.evalshift.dev/blog/build-a-golden-suite-from-production-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the topic was investigations in our production cluster — real incidents. We started building bots that had different strategies and different tools; these were AI agents.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grafana built an 'arena' for its Investigations feature in which different AI agents, each with its own strategy and tools, tackle the same real incidents from Grafana's own production environment.",
+   "url": "https://nicolevanderhoeven.com/blog/20260730-investigations-arena/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Take 12 months of real tickets, strip them to the question and the verified correct outcome, and stratify into 150-400 cases",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Sigma Logic AI recommends building an eval set from 12 months of real support tickets, stratified into 150-400 cases across common, expensive, ambiguous, and should-refuse intents, then frozen and never tuned against.",
+   "url": "https://www.sigmalogicai.com/blog/building-an-eval-set-from-real-tickets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We build one small, focused dataset per failure mode. Datasets fall into four groups: functional behavior, reliability under repeated runs, red-team and safety, and brand and tone.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Expedia Group builds one small, focused dataset per failure mode, grouped into functional behavior, reliability under repeated runs, red-team and safety, and brand and tone.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we don’t write test scenarios by hand. We mine them from production data using a two-pronged approach: top-down from the operating procedure, and bottom-up from actual workflow runs.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "HOAi mines its agent test scenarios from production data using two approaches: top-down from the operating procedure and bottom-up from actual workflow runs, rather than writing them by hand.",
+   "url": "https://engineering.myhoai.com/posts/how-we-evaluate-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one from scratch with expert-labeled ground truth",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "One of the five teams building custom benchmarks created it from scratch with expert-labeled ground truth.",
+   "url": "https://arxiv.org/html/2512.04123v4",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "This analysis transforms raw transcripts into structured test scenarios — reusable, parameterized test cases that capture the full behavioral richness",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DoorDash's transcript analysis turns raw production transcripts into structured, reusable, parameterized test scenarios that capture the full behavioral richness of the conversations.",
+   "url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an entry point prompt built from the firing alert, and a set of grading criteria extracted from the human written analysis.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Each Grafana test case is built from a real incident report, converted into an entry-point prompt from the firing alert plus grading criteria extracted from the human-written analysis.",
+   "url": "https://medium.com/grafana-labs/enter-the-arena-evaluating-and-improving-grafana-assistant-investigations-against-real-incidents-d0a813404ad2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When customers provide feedback on a Bits AI investigation, we use that signal, along with the information from the investigation itself, to construct a ground truth root cause analysis",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog turns customer feedback on Bits AI investigations into evaluation labels, so every user interaction can become a potential label.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A specialized sub-agent clusters these trajectories and synthesizes a comprehensive, highly distinct set of representative test cases.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Robinhood's Studio, a specialized sub-agent clusters the ingested trajectories and synthesizes a distinct set of representative test cases from them.",
+   "url": "https://robinhood.com/us/en/careers/tech-blog/agent-eval-and-guardrail-studio-fixing-the-pain-of-designing-ai-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A suite written from memory tests the cases you already handle, and the cases that break a model change mostly exist only as traffic.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post argues that suites written from memory only cover cases the team already handles, whereas the cases that break a model change mostly exist only in production traffic.",
+   "url": "https://www.evalshift.dev/blog/build-a-golden-suite-from-production-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "for each incident we have a root cause that’s been verified by a human. That gives us our ground truth, and the LLM-as-judge compares that ground truth against the answers the agents came up with.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grafana scores agents with an LLM-as-judge that compares each agent's answer against a human-verified root cause for each incident, which serves as the ground truth.",
+   "url": "https://nicolevanderhoeven.com/blog/20260730-investigations-arena/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Common | 40-50% | The high-volume intents, roughly in proportion |",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Sigma Logic AI recommends a four-bucket stratification: Common 40-50%, Expensive 20-25%, Ambiguous 15-20%, and Should refuse 15-20% of cases by count.",
+   "url": "https://www.sigmalogicai.com/blog/building-an-eval-set-from-real-tickets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We split every dataset into a development set and a held-out test set, so we never tune against the test set.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Expedia Group splits every evaluation dataset into a development set and a held-out test set so that teams never tune against the test set.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the AOP contains 20 distinct conditions, the framework automatically generates a test case for each one - not one generic category that summarizes them.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the top-down approach, HOAi analyzes each Agent Operating Procedure (AOP) to extract every decision branch, condition, and rule variation, and generates a test case for each distinct condition rather than one generic category.",
+   "url": "https://engineering.myhoai.com/posts/how-we-evaluate-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "four by synthesizing existing data (test cases, logs, support tickets)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Four of the five teams built benchmarks by synthesizing existing data such as test cases, logs, and support tickets, i.e., turning real production artifacts into evaluation sets.",
+   "url": "https://arxiv.org/html/2512.04123v4",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "3. Mock data that blends test and production data to cover edge cases",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DoorDash's mock data blends test and production data to cover edge cases.",
+   "url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The criteria cover the dimensions that matter in a postmortem, including blast radius, root cause, and contributing factors. The incident report serves as ground truth.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Grafana's grading criteria cover postmortem dimensions such as blast radius, root cause and contributing factors, with the incident report serving as ground truth.",
+   "url": "https://medium.com/grafana-labs/enter-the-arena-evaluating-and-improving-grafana-assistant-investigations-against-real-incidents-d0a813404ad2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Embedding label creation in the product increased our label creation rate by an order of magnitude.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Embedding label creation in the Bits product increased Datadog's label creation rate by an order of magnitude.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This dynamically covers edge cases and unblocks testing weeks before real production data arrives.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Robinhood says synthesizing test cases from logs covers edge cases and lets teams start testing weeks before real production data arrives, addressing the cold-start problem.",
+   "url": "https://robinhood.com/us/en/careers/tech-blog/agent-eval-and-guardrail-studio-fixing-the-pain-of-designing-ai-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Tool results | The recorded result of each call | Replaying later rounds without live tools |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A golden case in the post's schema holds the input, history, tools offered, expected tool calls, tool results, expected reply and tags, each taken from a specific part of the recorded run.",
+   "url": "https://www.evalshift.dev/blog/build-a-golden-suite-from-production-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the demo environment wasn’t enough, because those cases were too easy and too far from the reality of a production environment. So we decided to build an arena.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grafana moved to production-based cases because the demo environment used to test Investigations V1 was too easy and too unlike a real production environment, and V1 had hit a ceiling.",
+   "url": "https://nicolevanderhoeven.com/blog/20260730-investigations-arena/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A resolved ticket contains what a competent human decided the answer was. That is the label",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Resolved support tickets supply ground-truth labels for free, because they record what a competent human decided the answer was, though resolved does not guarantee correct.",
+   "url": "https://www.sigmalogicai.com/blog/building-an-eval-set-from-real-tickets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each failure mode becomes a metric, meaning we write the requirements in the evaluation suite",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Expedia Group's evaluation lifecycle starts from product requirements: each way the agent can fail becomes a metric, so requirements are written into the evaluation suite.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We query the distribution of real routing outcomes and cluster actual workflow runs by behavior pattern.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the bottom-up approach, HOAi clusters actual workflow runs by behavior pattern to catch real-world edge cases the AOP does not describe, then cross-references these clusters against the top-down analysis to fill coverage gaps.",
+   "url": "https://engineering.myhoai.com/posts/how-we-evaluate-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We refer to benchmarks as curated task sets with expected outputs for systematic evaluation.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The MAP study defines benchmarks as curated task sets with expected outputs used for systematic evaluation.",
+   "url": "https://arxiv.org/html/2512.04123v4",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "2. Created a set of test scenarios from the failure cases.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the hallucination case study, DoorDash built a test set from observed failure cases and created a binary evaluation able to identify hallucinations before iterating on the fix.",
+   "url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every case carries a time cutoff at the moment the incident began.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Grafana applies a time cutoff at incident start to each case, excluding later telemetry and commits and the incident management records containing the resolution, so the agent cannot read the answer.",
+   "url": "https://medium.com/grafana-labs/enter-the-arena-evaluating-and-improving-grafana-assistant-investigations-against-real-incidents-d0a813404ad2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a world snapshot that preserves the telemetry queries the agent would need—such as where to find memory metrics, container logs, and deployment events—rather than raw data.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog's world snapshots preserve telemetry queries and structure rather than raw data, because telemetry expires after a limited TTL.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the Studio first analyzes trajectory-level span traces to understand the scope and purpose of each span.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Studio analyzes trajectory-level span traces to understand what each span does, then suggests atomic Pass/Fail criteria specific to the agent's actual execution path.",
+   "url": "https://robinhood.com/us/en/careers/tech-blog/agent-eval-and-guardrail-studio-fixing-the-pain-of-designing-ai-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Record what the model requested, not only what your app executed.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post advises recording the tool calls the model requested rather than only those the app executed, because executed calls reflect app retries, filtering and reordering.",
+   "url": "https://www.evalshift.dev/blog/build-a-golden-suite-from-production-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we need to make sure the LLM only looks at a specific time window — only from when the incident started — otherwise it would be able to find the pull request that was used to solve the incident.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Because the cases are past incidents, Grafana restricts agents to the data from the incident's time window so they cannot find the fix (such as the resolving pull request).",
+   "url": "https://nicolevanderhoeven.com/blog/20260730-investigations-arena/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Expect to discard 10-25% of candidates because the historical resolution was wrong, outdated, or unverifiable.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Sigma Logic AI advises discarding roughly 10-25% of candidate tickets because the historical resolution was wrong, outdated, or unverifiable, and treats this as a useful finding.",
+   "url": "https://www.sigmalogicai.com/blog/building-an-eval-set-from-real-tickets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every agent team runs the seven-step loop in Figure 1, from product requirements to production traffic feeding back into the datasets.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Expedia Group's seven-step evaluation loop runs from product requirements through to production traffic feeding back into the datasets.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "production data revealed that 12% of service requests involved repeat issues at the same property",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Production clustering at HOAi revealed that 12% of service requests involved repeat issues at the same property, a pattern the operating procedure did not explicitly address.",
+   "url": "https://engineering.myhoai.com/posts/how-we-evaluate-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "74% depend primarily on human evaluation.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Despite custom benchmarks at some teams, most production agent deployments depend primarily on human evaluation (74%).",
+   "url": "https://arxiv.org/html/2512.04123v4",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the simulator uses LLMs to generate dynamic customer behavior, adapting in real-time to the chatbot's responses with pushback, clarifying questions, and realistic escalation patterns.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DoorDash's AI-driven offline simulator uses LLMs to play the customer dynamically, adapting to chatbot responses with pushback, clarifying questions and escalation, and also simulates tool calls and backend responses such as delivery status and refund decisions.",
+   "url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A criterion can be fully met, partially met, or missed, and the weighted result is the score we compare across variants.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Grafana grades each agent variant on identical input against the same criteria at the level of individual claims, scoring each criterion as fully met, partially met or missed, and uses the weighted fraction as the score.",
+   "url": "https://medium.com/grafana-labs/enter-the-arena-evaluating-and-improving-grafana-assistant-investigations-against-real-incidents-d0a813404ad2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bits aggregates related signals, derives relevant relationships, and resolves ambiguous references in feedback.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog uses Bits itself to pre-validate labels before human review, resolving ambiguous feedback (e.g., 'it was slow') and building a causal chain from problem statement to root cause.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they frequently lack a representative dataset of test queries or production traces to begin with.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Robinhood describes the cold-start problem as teams lacking a representative dataset of test queries or production traces, which makes it hard to validate criteria or measure regressions early.",
+   "url": "https://robinhood.com/us/en/careers/tech-blog/agent-eval-and-guardrail-studio-fixing-the-pain-of-designing-ai-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Redact in process, before serialization; masking files after they are written means the raw data already sat on disk.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post says redaction must occur inside the capture path before serialization, since masking files after writing means raw personal data already sat on disk.",
+   "url": "https://www.evalshift.dev/blog/build-a-golden-suite-from-production-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We even have an agent that checks afterward, with the judge, to make sure they followed every rule.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grafana uses an additional agent alongside the judge to check after the fact that the investigating agents followed every rule.",
+   "url": "https://nicolevanderhoeven.com/blog/20260730-investigations-arena/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Group by intent before choosing anything. Existing helpdesk categories are a starting point but usually too coarse and often wrong",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Sigma Logic AI says to cluster tickets by intent before sampling, since helpdesk categories are built for routing and are often too coarse or wrong, and clustering reveals the true intent distribution.",
+   "url": "https://www.sigmalogicai.com/blog/building-an-eval-set-from-real-tickets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evaluators are written once, as plain functions, and run everywhere: on a developer's machine, in the continuous integration (CI) gate on every pull request, and on sampled production traffic.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Expedia Group writes evaluators once as plain functions of an agent's inputs and outputs, and runs them on developer machines, in the CI gate on every pull request, and on sampled production traffic.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The two analyses merge into a robust test suite of 1,000+ automatically generated scenarios - each characterized across the dimensions that matter for that workflow type.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "HOAi merges the top-down and bottom-up analyses into a suite of 1,000+ automatically generated scenarios, each characterized across workflow-specific dimensions so failures can be root-caused at a granular level.",
+   "url": "https://engineering.myhoai.com/posts/how-we-evaluate-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "we developed calibrated evaluations to match expert human judgment, enabling us to quickly assess whether a change solved the target problem and whether it degraded performance on existing success met",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DoorDash uses LLM-as-a-judge evaluations, calibrated to match expert human judgment, to assess simulated conversations at scale and to check both whether a change fixed the target problem and whether it degraded existing metrics.",
+   "url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quality is the only quantity we optimize.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Grafana optimizes only for quality; duration, tool calls, token counts and cost are recorded but excluded from the score, used only to choose between variants of equal quality.",
+   "url": "https://medium.com/grafana-labs/enter-the-arena-evaluating-and-improving-grafana-assistant-investigations-against-real-incidents-d0a813404ad2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We also produced several alignment studies with human judges to ensure we were producing high-quality and causally accurate root causes.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Datadog ran alignment studies with human judges to check that agent-derived root causes were high quality and causally accurate.",
+   "url": "https://www.datadoghq.com/blog/engineering/bits-ai-eval-platform/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "auto-expand broad goals into atomic sub-criteria. This allows the system to structurally enforce binary Pass/Fail checks instead of subjective scalar scores",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Studio expands broad goals into atomic sub-criteria via an in-house catalog and enforces binary Pass/Fail checks rather than subjective scalar scores, which stabilizes grading.",
+   "url": "https://robinhood.com/us/en/careers/tech-blog/agent-eval-and-guardrail-studio-fixing-the-pain-of-designing-ai-evals/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Make the recorder fail open, and switch it on at runtime instead of at deploy time.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "To avoid risking production, the post recommends a fail-open recorder that can be toggled at runtime, where recorder failures become dropped recordings rather than request-path exceptions.",
+   "url": "https://www.evalshift.dev/blog/build-a-golden-suite-from-production-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The arena also compares more than models: different harnesses running Sonnet vs. Opus, Claude Code with the Grafana MCP, even just hitting the public API directly with `curl`.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The arena compares more than models: it covers different harness versions running Sonnet vs. Opus, Claude Code with the Grafana MCP, and even calling the public API directly with curl.",
+   "url": "https://nicolevanderhoeven.com/blog/20260730-investigations-arena/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A set with only answerable questions cannot detect a system that answers everything.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Sigma Logic AI advises including cases the system must refuse or escalate, because a test set with only answerable questions cannot detect a system that answers everything.",
+   "url": "https://www.sigmalogicai.com/blog/building-an-eval-set-from-real-tickets",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Everything a team needs to run an evaluation lives in its repository as code and configuration, so it is reviewed in pull requests, repeatable, and runnable in CI.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Expedia Group keeps evaluations as code and configuration in each team's repository, so they are reviewed in pull requests and runnable in CI, with the LangSmith UI used for reading and comparing results.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For invoice processing alone, this produces 174 test cases across 4 routing categories - and that’s just one workflow type. Each references a real production run",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "For HOAi's invoice processing workflow alone, the approach yields 174 test cases across 4 routing categories, each referencing a real production run.",
+   "url": "https://engineering.myhoai.com/posts/how-we-evaluate-ai-agents/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "When we notice a problem, we write an evaluation that captures the failure mode. We then baseline the current system; for example, it may pass 50% of test cases.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DoorDash's flywheel workflow is to write an evaluation capturing a observed failure mode, baseline the current system pass rate, modify the prompt, rerun the simulator, and iterate until exit criteria are met.",
+   "url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q21"
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "1bccf1d7bb083565",
+ "resolved_url": "https://arxiv.org/html/2510.12049v4",
+ "url": "https://arxiv.org/html/2510.12049v4",
+ "verdicts": {
+  "In a cross-border retailer's 2023 chargeback-defense experiment, claims were randomized to GenAI-agent support or the existing process, and the platform's internal team reported a 15% increase in defense success rate.": 1
+ },
+ "version": "insight-verify-v4"
+}

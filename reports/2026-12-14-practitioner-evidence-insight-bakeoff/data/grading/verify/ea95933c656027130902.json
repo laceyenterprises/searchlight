@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "4e5d3341766d3258",
+ "resolved_url": "https://www.edelman.com/uk/insights/impressions-impact-crafting-thought-leadership-drive-sales-and-revenue",
+ "url": "https://www.edelman.com/uk/insights/impressions-impact-crafting-thought-leadership-drive-sales-and-revenue",
+ "verdicts": {
+  "75% of respondents say a strong piece of thought leadership prompted them to research a solution they had not previously considered.": null,
+  "86% of respondents are more likely to invite companies with high quality content to tender.": null,
+  "Edelman describes credible thought leadership as built on genuinely fresh perspectives and new data from subject matter experts, rather than aggregated existing views.": null,
+  "Edelman's Thought Leadership Flywheel names relevance, achieved by grounding insights in primary customer and real-world data, as one of six core attributes of effective content.": null,
+  "Edelman's survey found that 75% of decision-makers consider thought leadership a more trustworthy basis for assessing a company's capabilities than traditional advertising or product marketing.": null,
+  "Six in ten business leaders will pay a premium to work with a company that clearly proves the quality of its thinking and the expertise of its people.": null
+ },
+ "version": "insight-verify-v4"
+}

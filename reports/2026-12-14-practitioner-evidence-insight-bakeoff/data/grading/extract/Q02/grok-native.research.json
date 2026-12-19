@@ -1,0 +1,501 @@
+{
+ "arm_id": "grok-native.research",
+ "cell_sha": "69938589cc53ae6f",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "define audience, reader outcome, angle, primary keyword, key points, evidence needs, and **observable acceptance criteria** before writing",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Strive Calendar Pro's editorial-brief feature tells teams to define audience, reader outcome, angle, primary keyword, key points, evidence needs, and observable acceptance criteria before writing.",
+   "url": "https://strivecalendar.com/features/editorial-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Approved brief criteria can become checklist items. Enhanced Readiness can judge the draft against the saved audience and outcome.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Strive Calendar Pro, approved brief criteria can become checklist items and Enhanced Readiness can judge the draft against the saved audience and outcome.",
+   "url": "https://strivecalendar.com/features/editorial-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "nothing is saved silently, and private notes are excluded from AI brief requests",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Strive Calendar Pro does not save AI-proposed briefs silently, and private notes are excluded from AI brief requests.",
+   "url": "https://strivecalendar.com/features/editorial-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reader; the reader’s question; useful outcome; approved evidence; format; prohibited claims; and named human reviewer",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Guerrilla Growth's brief has seven fields: reader, reader's question, useful outcome, approved evidence, format, prohibited claims, and named human reviewer.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a ban on invented client results, guaranteed rankings, unsupported technical claims, or private customer information",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Guerrilla Growth's example brief bans invented client results, guaranteed rankings, unsupported technical claims, and private customer information.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it is instructed not to fill gaps with invented examples. Suggested references stay leads until a person checks them.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Guerrilla Growth instructs AI to propose an outline and list claims to verify, not to fill gaps with invented examples; suggested references remain leads until a person checks them.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a critical source cannot be verified, the claim is removed or the article is held.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Under Guerrilla Growth's checklist, if a critical source cannot be verified, the claim is removed or the article is held.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "who it is for, what the reader should be able to do, and what evidence the writer can actually use",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Editorialge's commissioning checklist says a writer should be able to answer from the brief alone who it is for, what the reader should be able to do, and what evidence the writer can use.",
+   "url": "https://editorialge.com/content-brief-checklist/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "reconcile one example against the report",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Editorialge says acceptance criteria should be editor-verifiable, replacing 'provide practical advice' with specific checks such as reconciling one example against the report.",
+   "url": "https://editorialge.com/content-brief-checklist/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Assignment is recorded as assign, assign with a note, or hold.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Editorialge records assignment as assign, assign with a note, or hold, with hold applying when the writer would have to guess the outcome, repeat an existing article, or lack accessible evidence for a central claim.",
+   "url": "https://editorialge.com/content-brief-checklist/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Acceptance criteria describe what the reader can do and what the editor can verify.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Editorialge's checklist ends with the item that acceptance criteria describe what the reader can do and what the editor can verify.",
+   "url": "https://editorialge.com/content-brief-checklist/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "primary reader (role, maturity, problem); search intent",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Julien Florkin's guide says a usable brief must include primary reader, search intent, article promise, differentiation, required sources, internal links, exclusions, and CTA logic, and that drafting is withheld if the brief is weak.",
+   "url": "https://julienflorkin.com/business/editorial-quality-gates-for-ai-assisted-publishing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the brief is the stage where quality is won or lost, and an AI prompt is not a brief",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Florkin's guide says the brief is the stage where quality is won or lost, and an AI prompt is not a brief.",
+   "url": "https://julienflorkin.com/business/editorial-quality-gates-for-ai-assisted-publishing/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every statistic, quote, and named third-party claim with an opening source link whose wording matches",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Single Grain's sample enterprise AI brief requires every statistic, quote, and named third-party claim to have an opening source link whose wording matches.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "named SME sign-off on technical or product claims before publish",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Single Grain's sample brief requires named SME sign-off on technical or product claims before publish, and a failed row sends the draft back with a recorded note.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "approved product facts, banned claims, tone rules, and prior reject reasons",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Single Grain's stored rules include approved product facts, banned claims, tone rules, and prior reject reasons; unsourced statistics do not move toward publish.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the brief sets page type, the reader’s job, and the evidence bar",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "GrowthX says the brief sets page type, the reader's job, and the evidence bar, and recurring corrections are written back into the next brief.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accuracy, product claims, sourcing of consequential claims, required specialist review, and accessibility basics",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "GrowthX lists gate criteria that fail a draft on their own: accuracy, product claims, sourcing of consequential claims, required specialist review, and accessibility basics.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reader job (25%), structure (20%), clarity (20%), tone and voice (15%), terminology and formatting (10%), and search/AI visibility (10%)",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "GrowthX's weighted criteria include reader job 25%, structure 20%, clarity 20%, tone and voice 15%, terminology and formatting 10%, and search/AI visibility 10%.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every statistic links the page that states it and names population and period",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "GrowthX's testable sourcing rule is that every statistic links the page that states it and names population and period.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one arguable insight; a “Not This” list",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Chief Content Marketer's six-part AI brief includes one arguable insight, a 'Not This' exclusion list, source material the model would not otherwise have, reader objections, voice constraints, and a 'But Actually' test.",
+   "url": "https://chiefcontentmarketer.com/build-ai-content-brief-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After reading this article, the reader will believe that ______.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Chief Content Marketer's insight test is 'After reading this article, the reader will believe that ______.'",
+   "url": "https://chiefcontentmarketer.com/build-ai-content-brief-framework/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "write down the intended reader, their question, and what they should be able to do after reading",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Morlix's checklist tells editors to write down the intended reader, their question, and what they should be able to do after reading, then mark decision-changing statements.",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Asking the same model to confirm its own answer is not independent verification.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Morlix says asking the same model to confirm its own answer is not independent verification, and it uses an evidence ledger recording statement, source, date checked, reviewer, and outcome.",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "High-consequence medical, legal, or financial advice needs specialist review.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Morlix requires specialist review for high-consequence medical, legal, or financial advice.",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Publish at ≥84 (70% of total); hold 60–83 for one revision; redraft below 60.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Digital Applied's rubric scores drafts on twelve 0–10 criteria (0–120 total): publish at 84 or above, hold 60–83 for one revision, and redraft below 60.",
+   "url": "https://www.digitalapplied.com/blog/ai-content-quality-rubric-12-point-scoring-system",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "≥6 attributable claims per 1,000 words for thought-leadership; ≥10 for data-led",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Digital Applied's rubric sets thresholds of at least 6 attributable claims per 1,000 words for thought-leadership and at least 10 for data-led content.",
+   "url": "https://www.digitalapplied.com/blog/ai-content-quality-rubric-12-point-scoring-system",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "had no record behind them; those figures were removed",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Digital Applied issued a 17 November 2026 correction removing figures and examples that had no record behind them.",
+   "url": "https://www.digitalapplied.com/blog/ai-content-quality-rubric-12-point-scoring-system",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Articles (insight, opinion, research, thought leadership) must show substantial human editorial judgment",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Learning News requires articles to show substantial human editorial judgment, including a defined point of view, original insight, evidence-based analysis, and concrete examples.",
+   "url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Largely generic, descriptive, or formulaic articles that restate widely known ideas without perspective, insight, or analysis are unlikely to be accepted.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Learning News says largely generic, descriptive, or formulaic articles restating widely known ideas are unlikely to be accepted.",
+   "url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no text published or accepted may be generated or modified by AI, in whole or in any part",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "The New Atlantis bars any text generated or modified by AI, including grammar, punctuation, or spelling fixes, and presumes text that reads like AI is AI-written.",
+   "url": "https://www.thenewatlantis.com/publications/why-we-will-not-publish-ai-writing",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every claim must be entirely attributable to sources written entirely by humans",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "The New Atlantis requires every claim to be entirely attributable to sources written entirely by humans.",
+   "url": "https://www.thenewatlantis.com/publications/why-we-will-not-publish-ai-writing",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in July 2026 they received 83",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "The New Atlantis received 83 unsolicited submissions in July 2026 versus fewer than 10 in a typical pre-ChatGPT month.",
+   "url": "https://www.thenewatlantis.com/publications/why-we-will-not-publish-ai-writing",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pangram found an AI signal in about three in four of those July 2026 submissions",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "i10X reports Pangram found an AI signal in about three in four of The New Atlantis's July 2026 submissions.",
+   "url": "https://i10x.ai/news/new-atlantis-ai-policy-bans-ai-grammar-fixes-pangram",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "generating article text for publication; producing quotes, statistics, or sources",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "HackNews by Hacklido permits AI for grammar, transcription, summarizing public documents for editors, and verified translation, but not for generating article text or producing quotes, statistics, or sources.",
+   "url": "https://hacklido.com/news/editorial-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No article publishes without a named human editor reading it end to end and taking responsibility for every claim.",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "HackNews requires a named human editor to read every article end to end and take responsibility for every claim before publication.",
+   "url": "https://hacklido.com/news/editorial-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A two-source rule applies to material factual claims not in a primary source.",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "HackNews applies a two-source rule to material factual claims not in a primary source, and never accepts AI-generated summaries as a sole source.",
+   "url": "https://hacklido.com/news/editorial-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "does the paper communicate those findings clearly to TMLR’s audience?",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "TMLR changed its audience-interest criterion to also ask whether the paper communicates its findings clearly, failing papers whose presentation prevents readers from determining the problem setting or experimental setup.",
+   "url": "https://blog.tmlr.org/2026/increasing-emphasis-on-clear-writing-in-acceptance-criteria/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This is not a requirement for elegant prose, flawless English, or a particular style.",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "TMLR says it is not requiring elegant prose or flawless English, and an entirely AI-generated paper is unlikely to meet the criterion with current systems.",
+   "url": "https://blog.tmlr.org/2026/increasing-emphasis-on-clear-writing-in-acceptance-criteria/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "None of the editors who replied were willing to follow that path.",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "Nieman Lab's survey of 24 newspapers found none of the replying editors willing to follow the WSJ's approach of AI-assisted op-eds without disclosure.",
+   "url": "https://www.niemanlab.org/2026/08/are-newspaper-opinion-sections-embracing-ai-written-op-eds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "disallows AI to generate content, explain ideas, create a draft, make writing or tone suggestions, or suggest alternate phrasing",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "The Boston Globe allows spell check, punctuation, and grammar tools but disallows AI to generate content, create a draft, or suggest alternate phrasing.",
+   "url": "https://www.niemanlab.org/2026/08/are-newspaper-opinion-sections-embracing-ai-written-op-eds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "forbid material generated, modified, or enhanced by generative AI tools, or input into those tools",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "The New York Times freelance rules forbid material generated, modified, or enhanced by generative AI tools, or input into those tools.",
+   "url": "https://www.niemanlab.org/2026/08/are-newspaper-opinion-sections-embracing-ai-written-op-eds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "allows AI for research, fact-checking, and basic copy editing without disclosure",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "San Francisco Chronicle asks writers to disclose AI use, allowing AI for research, fact-checking, and basic copy editing without disclosure.",
+   "url": "https://www.niemanlab.org/2026/08/are-newspaper-opinion-sections-embracing-ai-written-op-eds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "20 of 43 (47%) publish an AI rule readers can find",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Fractl's audit found 20 of 43 large U.S. newsrooms (47%) publish a findable AI rule.",
+   "url": "https://www.frac.tl/work/marketing-research/newsroom-ai-policies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "17 (85%) address human review of AI work before publishing",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Of the 20 published newsroom AI rules, 17 (85%) address human review of AI work before publishing.",
+   "url": "https://www.frac.tl/work/marketing-research/newsroom-ai-policies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "13 (65%) say readers are told when AI was used",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Of the 20 rules, 13 (65%) say readers are told when AI was used.",
+   "url": "https://www.frac.tl/work/marketing-research/newsroom-ai-policies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there will always be three or more journalists involved—an assigning editor, a reporter, and a publishing editor",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Newsweek's rule says three or more journalists will always be involved: an assigning editor, a reporter, and a publishing editor.",
+   "url": "https://www.frac.tl/work/marketing-research/newsroom-ai-policies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every time they use AI, even in minor ways, the output must be signed off by a human editor",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "The Independent requires every AI output, even in minor use, to be signed off by a human editor.",
+   "url": "https://www.frac.tl/work/marketing-research/newsroom-ai-policies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "few explain who should verify AI-generated material, what sources to check it against, or how much time they have",
+   "quote_found": false,
+   "source_index": 17,
+   "text": "The University of Toulouse study of 38 media AI guidelines found policies hold journalists responsible but few explain who should verify AI material, against what sources, or with how much time.",
+   "url": "https://wan-ifra.org/2026/12/most-newsroom-ai-guidelines-demand-human-oversight-but-who-does-the-checking/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI stops at the draft and the publish button stays human",
+   "quote_found": false,
+   "source_index": 18,
+   "text": "Naresh Nunna's AI editorial desk rules say AI is never a source, stops at the draft, and the publish button stays human.",
+   "url": "https://www.exchange4media.com/media-others-news/i-built-an-ai-editorial-desk-here-are-the-rules-it-taught-me-161290.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every fact must carry the link it came from; anything without one is marked UNVERIFIED.",
+   "quote_found": false,
+   "source_index": 18,
+   "text": "In Nunna's prototype desk, every fact must carry the link it came from and anything without one is marked UNVERIFIED.",
+   "url": "https://www.exchange4media.com/media-others-news/i-built-an-ai-editorial-desk-here-are-the-rules-it-taught-me-161290.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "verified, qualified, unresolved, contradicted, or ineligible",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "Chen's arXiv news-digest pipeline assigns each event a verification state of verified, qualified, unresolved, contradicted, or ineligible, and admits only verified or qualified news first reported in the weekly window.",
+   "url": "https://arxiv.org/html/2612.10600",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "headline plus a 250–300-character body",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "Chen's pipeline limits public copy to a headline plus a 250–300-character body and selects at most two items per each of five topics.",
+   "url": "https://arxiv.org/html/2612.10600",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Design authority and publication responsibility stayed human.",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "In Chen's pipeline, design authority and publication responsibility stayed human.",
+   "url": "https://arxiv.org/html/2612.10600",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02",
+ "render": {
+  "chars_in": 23139,
+  "chars_out": 23139,
+  "citations_mapped": 38,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "2780302198ae352a"
+}

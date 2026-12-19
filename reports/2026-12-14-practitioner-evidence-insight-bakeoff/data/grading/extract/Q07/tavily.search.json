@@ -1,0 +1,282 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "88b617c9d1225342",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "37% of 18-24 year olds want \"Chat (people)\", compared to only 20% of 55-64 year olds.",
+   "quote_found": true,
+   "resolved_url": "https://survey.stackoverflow.co/2025/",
+   "source_index": 1,
+   "text": "In the 2025 Stack Overflow Developer Survey, 37% of 18-24 year olds want \"Chat (people)\" developer content, compared to only 20% of 55-64 year olds.",
+   "url": "https://survey.stackoverflow.co/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Reading technical docs (59%) and using AI tools (53%) took this year's top spots",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Stack Overflow 2026 Developer Survey, reading technical documentation was the top way developers reported learning to code, at 59%.",
+   "url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Writing code and debugging are the two most common reported uses among developers, according to the Stack Overflow survey.",
+   "quote_found": true,
+   "resolved_url": "https://scrimba.com/articles/how-web-developers-can-use-ai/",
+   "source_index": 3,
+   "text": "The 2025 Stack Overflow Developer Survey found that writing code and debugging are the two most common reported uses of AI among developers, though it does not break out written formats used to learn new tools.",
+   "url": "https://scrimba.com/articles/how-web-developers-can-use-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "except for `go test`, between 15% – 25% of them felt they “often needed to review documentation” with working with these tools.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the 2025 Go Developer Survey, between 15% and 25% of respondents said they often needed to review documentation when working with core go subcommands (all except go test).",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Feedback on documentation quality, whether for APIs, onboarding materials, or internal systems, can guide investments in improving docs.",
+   "quote_found": true,
+   "resolved_url": "https://jellyfish.co/library/developer-experience/surveys/",
+   "source_index": 5,
+   "text": "The Jellyfish guide on developer experience surveys says DevEx surveys capture what developers experience day-to-day, and that feedback on documentation quality (APIs, onboarding materials, internal systems) can guide investments in improving docs.",
+   "url": "https://jellyfish.co/library/developer-experience/surveys",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reports like the Stack Overflow developer survey and the JetBrains developer survey collect responses from tens of thousands of software professionals.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Developer surveys such as the Stack Overflow developer survey and the JetBrains developer survey collect responses from tens of thousands of software professionals, but the source does not report which written formats developers use to learn a new tool.",
+   "url": "https://www.grape-data.com/service/programming-survey",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Top methods are \"Search online\" (83%) and \"Ask an AI agent\" (70%).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the Stack Overflow Developer Survey 2026, 83% of respondents said they search online when looking for answers.",
+   "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Writing documentation (74% effective)",
+   "quote_found": true,
+   "resolved_url": "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/",
+   "source_index": 9,
+   "text": "In Sonar's 2026 State of Code Developer Survey, developers rated writing documentation as the AI use case with the highest effectiveness, at 74% effective.",
+   "url": "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our global surveys reach over 30,000 developers each year across 165+ countries.",
+   "quote_found": true,
+   "resolved_url": "https://www.developernation.net/programs/surveys/",
+   "source_index": 10,
+   "text": "The Developer Nation Surveys Program, run by SlashData, reaches over 30,000 developers each year across 165+ countries, but the supplied page does not report which written formats developers use to learn a new tool.",
+   "url": "https://www.developernation.net/programs/surveys",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "39% of the youngest cohort want \"Coding challenges,\"",
+   "quote_found": true,
+   "resolved_url": "https://survey.stackoverflow.co/2025/",
+   "source_index": 1,
+   "text": "In the 2025 Stack Overflow Developer Survey, 39% of the youngest developer cohort want \"Coding challenges\" as a content format.",
+   "url": "https://survey.stackoverflow.co/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Reading technical docs (59%) and using AI tools (53%) took this year's top spots",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Stack Overflow 2026 Developer Survey, AI tools were the second most popular way developers learn to code, at 53%.",
+   "url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The main uses are writing and scaffolding code, debugging, generating tests, reviewing and refactoring, writing documentation, learning new tools, and building AI features into apps.",
+   "quote_found": true,
+   "resolved_url": "https://scrimba.com/articles/how-web-developers-can-use-ai/",
+   "source_index": 3,
+   "text": "The article lists learning new tools as one of the main ways web developers use AI, but the source gives no survey data on which written formats (docs, tutorials, blogs) developers use to learn a new tool.",
+   "url": "https://scrimba.com/articles/how-web-developers-can-use-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "A surprisingly high proportion of respondents said they frequently need to review documentation for core `go` subcommands, including `go build`, `go run`, and `go mod`",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The 2025 Go Developer Survey found a surprisingly high proportion of respondents frequently need to review documentation for go build, go run, and go mod, suggesting the go command's help system could be improved.",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Survey questions focused on internal resources and tooling can highlight where docs are unclear, incomplete, or hard to find.",
+   "quote_found": true,
+   "resolved_url": "https://jellyfish.co/library/developer-experience/surveys/",
+   "source_index": 5,
+   "text": "The Jellyfish guide says DevEx survey questions about internal resources and tooling can show where documentation is unclear, incomplete, or hard to find.",
+   "url": "https://jellyfish.co/library/developer-experience/surveys",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They reveal which programming languages are trending, how developer satisfaction is shifting, and where the ecosystem is heading.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "According to the page, public developer surveys reveal trending programming languages, shifting developer satisfaction, and ecosystem direction, not learning formats such as documentation or tutorials.",
+   "url": "https://www.grape-data.com/service/programming-survey",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Top methods are \"Search online\" (83%) and \"Ask an AI agent\" (70%).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the Stack Overflow Developer Survey 2026, 70% of respondents said they ask an AI agent when looking for answers.",
+   "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Explaining or understanding existing code (66% effective)",
+   "quote_found": true,
+   "resolved_url": "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/",
+   "source_index": 9,
+   "text": "In Sonar's survey, 66% of developers rated AI as effective for explaining or understanding existing code.",
+   "url": "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We listen to what they have to say about their projects, learning aspirations, and needs.",
+   "quote_found": true,
+   "resolved_url": "https://www.developernation.net/programs/surveys/",
+   "source_index": 10,
+   "text": "Developer Nation surveys ask developers about their learning aspirations, which is related to learning but gives no data on written formats such as documentation, tutorials or blogs.",
+   "url": "https://www.developernation.net/programs/surveys",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While all age groups want lists and articles, younger developers show a significantly higher interest in more social and interactive formats.",
+   "quote_found": true,
+   "resolved_url": "https://survey.stackoverflow.co/2025/",
+   "source_index": 1,
+   "text": "The 2025 Stack Overflow Developer Survey found that all age groups want lists and articles as developer content, while younger developers show significantly higher interest in social and interactive formats.",
+   "url": "https://survey.stackoverflow.co/2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "traditional schooling (14%) and coding bootcamps (6%) were some of the least popular ways to learn",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Stack Overflow 2026 Developer Survey, traditional schooling (14%) and coding bootcamps (6%) were among the least popular ways to learn to code.",
+   "url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In the 2025 Stack Overflow Developer Survey, 84% of developers said they use or plan to use AI tools in their work.",
+   "quote_found": true,
+   "resolved_url": "https://scrimba.com/articles/how-web-developers-can-use-ai/",
+   "source_index": 3,
+   "text": "In the 2025 Stack Overflow Developer Survey, 84% of developers said they use or plan to use AI tools in their work.",
+   "url": "https://scrimba.com/articles/how-web-developers-can-use-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Common reasons included remembering specific flags, understanding what different options do, and navigating the help system itself.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Go survey respondents cited remembering specific flags, understanding what options do, and navigating the help system itself as reasons for needing documentation.",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they describe the average developer, not yours.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The page says generic developer surveys describe the average developer rather than a specific segment, which limits their usefulness for segment-specific questions.",
+   "url": "https://www.grape-data.com/service/programming-survey",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generating tests (59% effective)",
+   "quote_found": true,
+   "resolved_url": "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/",
+   "source_index": 9,
+   "text": "In Sonar's survey, 59% of developers rated AI as effective for generating tests.",
+   "url": "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Over 14,000 developers shared how they're learning to code in this year's Developer Survey.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Stack Overflow 2026 Developer Survey learning-to-code question drew over 14,000 developer respondents.",
+   "url": "https://www.facebook.com/officialstackoverflow/posts/over-14000-developers-shared-how-theyre-learning-to-code-in-this-years-developer/1532454385596738",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only about 32.7% trust its accuracy (2025 Stack Overflow survey)",
+   "quote_found": true,
+   "resolved_url": "https://scrimba.com/articles/how-web-developers-can-use-ai/",
+   "source_index": 3,
+   "text": "Only about 32.7% of developers trust the accuracy of AI tools, according to the 2025 Stack Overflow survey.",
+   "url": "https://scrimba.com/articles/how-web-developers-can-use-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "navigating and parsing command help appears to be the underlying cause",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Go survey found that the difficulty lies in navigating and parsing command help, not only infrequent use of the tools.",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Most Go developers are now using AI-powered development tools when seeking information (e.g., learning how to use a module)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Most Go developers use AI-powered development tools to seek information, such as learning how to use a module, but their satisfaction is middling due partly to quality concerns.",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "One way to alleviate this additional load is context-specific guidance, such as a tutorial on “Error handling in Go for Java developers”.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Go survey authors suggest context-specific written guidance, such as a tutorial on error handling in Go for Java developers, to reduce cognitive load for developers working across languages.",
+   "url": "https://go.dev/blog/survey2025",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q07"
+}

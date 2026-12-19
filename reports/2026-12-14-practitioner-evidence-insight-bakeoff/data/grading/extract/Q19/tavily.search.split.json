@@ -1,0 +1,559 @@
+{
+ "arm_id": "tavily.search.split",
+ "cell_sha": "121511a4c8f9bbe2",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "| GPT-5 Full Context | 20.00 | 59.22 | 22.45 | 61.00 | 27.00 |\n| RAG | 65.00 | 45.53 | 13.38 | 50.50 | 47.00 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "On BrowseComp-Plus, RAG scored 65.00 accuracy versus 20.00 for GPT-5 given the full context in the prompt.",
+   "url": "https://arxiv.org/html/2603.20432v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Averaged across nine datasets with the Contriever retriever, Gemini-1.5-Pro scored 49.70 with long context and 37.33 with RAG.",
+   "quote_found": true,
+   "resolved_url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval/",
+   "source_index": 2,
+   "text": "In Li et al. (EMNLP 2024 industry track), averaged across nine datasets with the Contriever retriever, Gemini-1.5-Pro scored 49.70 with long context versus 37.33 with RAG.",
+   "url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "code generation tasks show modest improvements of 10% (DS1000), less than 20% (PNE), and just over 20% (Conala) when moving from recall=0 to recall=100%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In RAG evaluations, code generation tasks (DS1000, PNE, Conala) improved only about 10%, under 20%, and just over 20% respectively when moving from recall=0 to recall=100%.",
+   "url": "https://arxiv.org/html/2411.19463v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Long-context prompting answered more questions correctly than semantic RAG (73.1% versus 65.4%), at 26 times the per-query token cost.",
+   "quote_found": true,
+   "resolved_url": "https://qdrant.tech/articles/rag-is-dead/",
+   "source_index": 4,
+   "text": "A June 2026 manufacturing safety training case study found long-context prompting answered more questions correctly than semantic RAG, 73.1% versus 65.4%.",
+   "url": "https://qdrant.tech/articles/rag-is-dead",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "as token count grows, accuracy and recall degrade, a phenomenon it calls context rot",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Anthropic's documentation states that accuracy and recall degrade as token count grows in a long prompt, a phenomenon it calls context rot, which is a reason to retrieve relevant passages rather than paste a whole corpus into the prompt.",
+   "url": "https://www.maximem.ai/blog/what-is-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the quality of the final action depends on both the retrieval result and the model’s ability to use it correctly.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source says retrieval augmented generation makes the agent's final action quality depend on both the retrieval result and the model's ability to use it correctly.",
+   "url": "https://nhimg.org/faq/what-is-the-difference-between-in-context-learning-and-retrieval-augmented-gener",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "achieved the highest correctness (73.1% vs. 65.4% for semantic RAG), but at 26 times the per-query token cost",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A June 2026 manufacturing safety document benchmark found long-context prompting achieved higher correctness (73.1%) than semantic RAG (65.4%).",
+   "url": "https://intuitionlabs.ai/articles/long-context-ai-vs-retrieval-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We can observe an increase of performance across all models from 2k to 4k context length, and the increase persists for many models up to 16~32k context length.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the evaluation of long-context RAG, answer performance increased across all models as context size grew from 2k to 4k tokens, and the increase persisted for many models up to 16-32k tokens.",
+   "url": "https://billtcheng2013.medium.com/retrieval-augmented-generation-advanced-6ebcc4fa4914",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "showed it beat purely parametric models on open-domain QA while producing more specific, factual answers",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The original 2020 RAG paper by Lewis et al. found that a pretrained seq2seq model combined with a neural retriever over a Wikipedia index beat purely parametric models on open-domain QA while producing more specific, factual answers.",
+   "url": "https://www.sharvinshah.com/guides/rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The results show that neither approach is universally superior.\nInstead, performance depends heavily on the use case.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Studies comparing RAG and long-context LLMs found that neither approach is universally superior; performance depends heavily on the use case.",
+   "url": "https://medium.com/@MahabubKarim/rag-vs-long-context-llms-what-the-latest-research-really-says-c16e423825ba",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| GPT-5 Full Context | 20.00 | 59.22 | 22.45 | 61.00 | 27.00 |\n| RAG | 65.00 | 45.53 | 13.38 | 50.50 | 47.00 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "On Oolong-Syn, GPT-5 with full context (59.22) outperformed RAG (45.53), and on Oolong-Real full context (22.45) also beat RAG (13.38).",
+   "url": "https://arxiv.org/html/2603.20432v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GPT-4O scored 48.67 and 32.60.",
+   "quote_found": true,
+   "resolved_url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval/",
+   "source_index": 2,
+   "text": "In the same study, GPT-4O scored 48.67 with long context versus 32.60 with RAG.",
+   "url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "compared to the substantial 60% improvement observed in question answering tasks like NQ under the same conditions.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Question answering on NQ improved by about 60% when retrieval recall moved from 0 to 100%, much more than code generation tasks.",
+   "url": "https://arxiv.org/html/2411.19463v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "at 26 times the per-query token cost",
+   "quote_found": true,
+   "resolved_url": "https://qdrant.tech/articles/rag-is-dead/",
+   "source_index": 4,
+   "text": "In the June 2026 manufacturing safety case study, long-context prompting's higher accuracy came at 26 times the per-query token cost of semantic RAG.",
+   "url": "https://qdrant.tech/articles/rag-is-dead",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "models use information at the start or end of a long input better than information buried in the middle",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Lost in the Middle study found models use information at the start or end of a long input better than information buried in the middle.",
+   "url": "https://www.maximem.ai/blog/what-is-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "If the retrieved material is stale, incomplete, or poorly ranked, the agent may still sound confident while operating on the wrong basis.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source says that with RAG, stale, incomplete, or poorly ranked retrieved material can lead an agent to operate on the wrong basis while still sounding confident.",
+   "url": "https://nhimg.org/faq/what-is-the-difference-between-in-context-learning-and-retrieval-augmented-gener",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "but at 26 times the per-query token cost",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In that benchmark, long-context prompting's accuracy advantage over RAG came at 26 times the per-query token cost.",
+   "url": "https://intuitionlabs.ai/articles/long-context-ai-vs-retrieval-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there is a saturation point after which performance decreases, for example: 16k for gpt-4-turbo and claude-3-sonnet, 4k for mixtral-instruct and 8k for dbrx-instruct.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For most models, performance decreased after a saturation point of retrieved context: 16k for gpt-4-turbo and claude-3-sonnet, 4k for mixtral-instruct, and 8k for dbrx-instruct.",
+   "url": "https://billtcheng2013.medium.com/retrieval-augmented-generation-advanced-6ebcc4fa4914",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Grounding the model in retrieved text measurably cuts down on fabrication versus asking it to answer from parametric memory alone",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Grounding an LLM in retrieved text measurably reduces fabrication compared with answering from parametric memory alone, but does not eliminate hallucination because the model can still misread or overgeneralize retrieved content.",
+   "url": "https://www.sharvinshah.com/guides/rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the best choice depends on task type, model capability, context length, and retrieval quality.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The LaRA benchmark, designed to compare RAG and long-context LLMs, found that the better choice depends on task type, model capability, context length, and retrieval quality.",
+   "url": "https://medium.com/@MahabubKarim/rag-vs-long-context-llms-what-the-latest-research-really-says-c16e423825ba",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| GPT-5 Full Context | 20.00 | 59.22 | 22.45 | 61.00 | 27.00 |\n| RAG | 65.00 | 45.53 | 13.38 | 50.50 | 47.00 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "On LongBench, GPT-5 with full context scored 61.00 accuracy versus 50.50 for RAG.",
+   "url": "https://arxiv.org/html/2603.20432v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GPT-3.5-Turbo scored 32.07 and 30.33, a gap under two points.",
+   "quote_found": true,
+   "resolved_url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval/",
+   "source_index": 2,
+   "text": "GPT-3.5-Turbo showed only a small gap between long context (32.07) and RAG (30.33), under two points.",
+   "url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "complex prompting methods such as Few-Shot, Chain-of-Thought, and Chain-of-Note consistently underperform the Zero-Shot baseline across all three retrieval scenarios",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "On NQ, complex prompting methods (Few-Shot, Chain-of-Thought, Chain-of-Note) consistently underperformed the Zero-Shot baseline across all three retrieval scenarios in RAG.",
+   "url": "https://arxiv.org/html/2411.19463v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The study used two small language models and 972 answers.",
+   "quote_found": true,
+   "resolved_url": "https://qdrant.tech/articles/rag-is-dead/",
+   "source_index": 4,
+   "text": "The June 2026 manufacturing safety case study that found 73.1% vs 65.4% accuracy was based on two small language models and 972 answers, a limited sample.",
+   "url": "https://qdrant.tech/articles/rag-is-dead",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "keyword search won the average of the remaining four datasets once the natural-language-to-code dataset was removed, 0.5931 to 0.5614",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Maximem's study of 50,000 documents and 5,000 queries, vector search won the five-dataset average on MRR@10, but keyword search won the average of the other four datasets (0.5931 vs 0.5614) once the natural-language-to-code dataset was removed.",
+   "url": "https://www.maximem.ai/blog/what-is-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "In-context learning is about conditioning, while retrieval is about sourcing.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source says in-context learning is about conditioning while retrieval is about sourcing, so the two are not equivalent forms of knowledge injection.",
+   "url": "https://nhimg.org/faq/what-is-the-difference-between-in-context-learning-and-retrieval-augmented-gener",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "when resourced sufficiently, LC consistently outperforms RAG in terms of average performance",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Google's nine-dataset, three-model study found long context (LC) consistently outperforms RAG on average performance when sufficiently resourced.",
+   "url": "https://intuitionlabs.ai/articles/long-context-ai-vs-retrieval-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "recent models, such as gpt-4o, claude-3.5-sonnet and gpt-4o-mini, have improved long context behavior that shows little to no performance deterioration as context length increases.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Recent models (gpt-4o, claude-3.5-sonnet, gpt-4o-mini) show little to no performance deterioration as context length increases.",
+   "url": "https://billtcheng2013.medium.com/retrieval-augmented-generation-advanced-6ebcc4fa4914",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retrieving 20 chunks and dumping all of them into the prompt unranked is worse than retrieving and reranking down to the 4-6 that actually matter.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Retrieving 20 chunks and putting them all unranked into the prompt performs worse than retrieving and reranking down to the 4-6 chunks that matter.",
+   "url": "https://www.sharvinshah.com/guides/rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "SELF-ROUTE reduced costs dramatically while maintaining performance close to full Long-Context systems.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "SELF-ROUTE, which combines RAG and long-context processing, cut costs dramatically while keeping performance close to full long-context systems.",
+   "url": "https://medium.com/@MahabubKarim/rag-vs-long-context-llms-what-the-latest-research-really-says-c16e423825ba",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| GPT-5 Full Context | 20.00 | 59.22 | 22.45 | 61.00 | 27.00 |\n| RAG | 65.00 | 45.53 | 13.38 | 50.50 | 47.00 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "On NQ, RAG reached 47.00 exact match versus 27.00 for GPT-5 with full context.",
+   "url": "https://arxiv.org/html/2603.20432v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Long context scored higher than RAG for all three models, by under two ROUGE points",
+   "quote_found": true,
+   "resolved_url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval/",
+   "source_index": 2,
+   "text": "On the QMSum summarization dataset, long context beat RAG for all three models by under two ROUGE points.",
+   "url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the best result achieves only 2% accuracy improvement using self-refine on the NQ dataset, while many enhancements are negligible (e.g., Chain-of-Note improves HotpotQA accuracy by merely 0.1%)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For RAG-based QA with GPT-4o-mini, prompting gains were marginal: the best was about 2% accuracy using self-refine on NQ, and Chain-of-Note improved HotpotQA by only 0.1%.",
+   "url": "https://arxiv.org/html/2411.19463v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "long context consistently outperformed RAG on average when it was given enough resources, while RAG kept a significantly lower cost.",
+   "quote_found": true,
+   "resolved_url": "https://qdrant.tech/articles/rag-is-dead/",
+   "source_index": 4,
+   "text": "A 2024 study comparing RAG with long-context prompting on three LLMs found long context outperformed RAG on average when given enough resources, while RAG kept a significantly lower cost.",
+   "url": "https://qdrant.tech/articles/rag-is-dead",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it can answer confidently when retrieval returned nothing useful",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "RAG reduces hallucination by giving the model relevant source text, but does not eliminate it: a model can still misread retrieved passages or answer confidently when retrieval returned nothing useful.",
+   "url": "https://www.maximem.ai/blog/what-is-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "A model can be very good at using examples in the prompt and still be poor at selecting or interpreting retrieved evidence.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source says a model can use prompt examples well yet be poor at selecting or interpreting retrieved evidence.",
+   "url": "https://nhimg.org/faq/what-is-the-difference-between-in-context-learning-and-retrieval-augmented-gener",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Long context beats RAG on average, but adaptive routing cuts cost 65% (Gemini-1.5-Pro) / 39% (GPT-4O) at comparable accuracy",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Google's Self-Route reduces cost by 65% (Gemini-1.5-Pro) and 39% (GPT-4O) at comparable accuracy, by routing between RAG and long context.",
+   "url": "https://intuitionlabs.ai/articles/long-context-ai-vs-retrieval-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it encounters “lost in the middle” problem, Effective context length shorter than claimed maximum context length.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Long-context models face a 'lost in the middle' problem, and their effective context length is shorter than the claimed maximum context length.",
+   "url": "https://billtcheng2013.medium.com/retrieval-augmented-generation-advanced-6ebcc4fa4914",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content buried in the middle of a long context gets less attention than content near the start or end",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "LLMs weight tokens unevenly in long contexts: content in the middle of a long context gets less attention than content near the start or end (the \"lost in the middle\" problem).",
+   "url": "https://www.sharvinshah.com/guides/rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This question lacks specificity.\nThe retriever may not know which sections are relevant.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "RAG struggles with broad or vague questions because the retriever may not know which sections are relevant, which can hurt accuracy relative to reading the full context.",
+   "url": "https://medium.com/@MahabubKarim/rag-vs-long-context-llms-what-the-latest-research-really-says-c16e423825ba",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Codex (No Retriever) | 88.50 | 71.75 | 33.73 | 61.50 | 56.00 |\n| Codex + Gemini Emb. | 84.00 | 68.03 | 32.40 | 61.50 | – |\n| Codex + BM25 | 78.50 |",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Codex coding agent without a retriever scored higher on BrowseComp-Plus (88.50) than Codex with Gemini embeddings (84.00) or BM25 (78.50) retrieval.",
+   "url": "https://arxiv.org/html/2603.20432v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG did beat long context for GPT-3.5-Turbo on two long-input datasets, because the input exceeded that model’s window.",
+   "quote_found": true,
+   "resolved_url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval/",
+   "source_index": 2,
+   "text": "RAG outperformed long context for GPT-3.5-Turbo on two long-input datasets because the input exceeded that model's context window.",
+   "url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no methods improve RAG performance with Llama2-13B (Table 9), and only 4 out of 24 configurations show improvement with GPT-3.5-turbo (Table 10)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "With Llama2-13B no prompting method improved RAG QA performance, and with GPT-3.5-turbo only 4 of 24 configurations improved.",
+   "url": "https://arxiv.org/html/2411.19463v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the best choice between RAG and long context depends on the model’s size and long-text ability, the context length, the task type, and the retrieved chunks.",
+   "quote_found": true,
+   "resolved_url": "https://qdrant.tech/articles/rag-is-dead/",
+   "source_index": 4,
+   "text": "The LaRA benchmark found that the better choice between RAG and long context depends on model size and long-text ability, context length, task type, and retrieved chunks, so neither approach wins everywhere.",
+   "url": "https://qdrant.tech/articles/rag-is-dead",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cannot make a model error-proof.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "IBM's explainer states that RAG cannot make a model error-proof.",
+   "url": "https://www.maximem.ai/blog/what-is-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "a retrieval layer can surface excellent documents, yet the agent may still misapply them if the prompt does not constrain the task clearly enough.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source says a retrieval layer can surface excellent documents, yet the agent may still misapply them if the prompt does not constrain the task clearly.",
+   "url": "https://nhimg.org/faq/what-is-the-difference-between-in-context-learning-and-retrieval-augmented-gener",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a separate 2025 benchmark found RAG overtakes long context once corpora exceed roughly 128,000 tokens for most open models",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A separate 2025 benchmark found RAG overtakes long context once corpora exceed roughly 128,000 tokens for most open models, and found higher hallucination rates for long context.",
+   "url": "https://intuitionlabs.ai/articles/long-context-ai-vs-retrieval-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Multiple facts are not guaranteed to be retrieved, especially as the number of needles and context size increases.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Long-context retrieval gives no guarantee that multiple facts are retrieved, especially as the number of needles and context size increase.",
+   "url": "https://billtcheng2013.medium.com/retrieval-augmented-generation-advanced-6ebcc4fa4914",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accuracy degrades as token count grows, a pattern Anthropic’s own context window documentation calls “context rot.”",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Accuracy degrades as the number of tokens in context grows, a pattern Anthropic's context window documentation calls \"context rot\", which undermines the idea of skipping retrieval in favor of a bigger context window.",
+   "url": "https://www.sharvinshah.com/guides/rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Questions containing multiple constraints can confuse retrieval systems.\nThe search component may retrieve incomplete evidence.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "RAG can underperform on long, multi-constraint queries because the search component may retrieve incomplete evidence.",
+   "url": "https://medium.com/@MahabubKarim/rag-vs-long-context-llms-what-the-latest-research-really-says-c16e423825ba",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "equipping coding agents with retrieval tools does not consistently improve performance and can even degrade it.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The authors report that giving coding agents retrieval tools does not consistently improve performance and can degrade it.",
+   "url": "https://arxiv.org/html/2603.20432v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The better choice depends on model size, context length, task type and the characteristics of the retrieved chunks.",
+   "quote_found": true,
+   "resolved_url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval/",
+   "source_index": 2,
+   "text": "The LaRA benchmark (2025) concluded there is no silver bullet; the better choice depends on model size, context length, task type and retrieved chunk characteristics.",
+   "url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "code generation tasks demonstrate substantial improvements from prompting methods. Chain-of-Thought increases pass@1 by over 0.2 on CoNaLa",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In contrast to QA, code generation in RAG showed substantial gains from prompting, e.g., Chain-of-Thought raised pass@1 by over 0.2 on CoNaLa.",
+   "url": "https://arxiv.org/html/2411.19463v3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It reduced computation cost while keeping performance comparable to long context.",
+   "quote_found": true,
+   "resolved_url": "https://qdrant.tech/articles/rag-is-dead/",
+   "source_index": 4,
+   "text": "Self-Route, from the 2024 study by Li et al., lets the model decide per query whether retrieval suffices or long context is needed, reducing computation cost while keeping performance comparable to long context.",
+   "url": "https://qdrant.tech/articles/rag-is-dead",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "MRR@10 measures where the right document ranks and not whether the final answer was right.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Maximem's study measured MRR@10, which captures where the right document ranks rather than whether the final answer was correct, so it does not directly measure answer accuracy.",
+   "url": "https://www.maximem.ai/blog/what-is-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Use retrieval when the agent needs current, auditable, or domain-specific facts that should not live in the prompt.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The source recommends retrieval when an agent needs current, auditable, or domain-specific facts that should not live in the prompt.",
+   "url": "https://nhimg.org/faq/what-is-the-difference-between-in-context-learning-and-retrieval-augmented-gener",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if the relevant passage is never retrieved, the generator cannot use it, no matter how capable the underlying LLM is",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "RAG accuracy is bounded by retrieval quality: if the relevant passage is not retrieved, the generator cannot use it.",
+   "url": "https://intuitionlabs.ai/articles/long-context-ai-vs-retrieval-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "GPT-4 fails to retrieve needles towards the start of documents as context length increases.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "GPT-4 fails to retrieve facts located toward the start of documents as context length increases.",
+   "url": "https://billtcheng2013.medium.com/retrieval-augmented-generation-advanced-6ebcc4fa4914",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The knowledge needed exceeds what you can paste in",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Prompt engineering (putting material directly in context) suits small fixed reference material, but breaks down when the knowledge needed exceeds what can be pasted into the prompt.",
+   "url": "https://www.sharvinshah.com/guides/rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG performs best when answers are explicitly present in retrievable text.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "RAG performs poorly on implicit reasoning tasks where no single chunk contains the full answer, and performs best when answers are explicitly present in retrievable text.",
+   "url": "https://medium.com/@MahabubKarim/rag-vs-long-context-llms-what-the-latest-research-really-says-c16e423825ba",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q19"
+}

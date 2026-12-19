@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "8062187e5fa5b791",
+ "resolved_url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+ "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/?lang=fr",
+ "verdicts": {
+  "Stuff's draft volume rose from about 9 to 11 per working day after police releases began triggering drafts automatically on Oct. 16.": 1,
+  "Stuff's four live-feed workflows sent 414 drafts to the CMS from Sept. 1 to Oct. 28, 2026, with 21 on the busiest day.": 1,
+  "Stuff's pilot rose from about 9 to 11 drafts per working day, with 414 drafts sent to the CMS from September 1 to October 28, 2026, and a peak of 21 in one day.": 1,
+  "Stuff's pilot team grew from four to five people during the period of increased draft volume.": 1,
+  "Stuff's police release-to-CMS time fell from 20 to 13 minutes.": 1,
+  "Stuff's published stories matched in Parse.ly drew at least 3.5 million views.": 1,
+  "Stuff's time from police release to CMS draft fell from 20 to 13 minutes.": 1,
+  "Stuff's tribunal workflow run took nearly four minutes, slower than manual drafting for breaking news.": 0
+ },
+ "version": "insight-verify-v4"
+}

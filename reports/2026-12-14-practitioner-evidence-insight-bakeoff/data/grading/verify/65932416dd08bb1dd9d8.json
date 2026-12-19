@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "e433a9c2ce7589a6",
+ "resolved_url": "https://www.aininza.com/blog/ai-customer-support-reduce-response-time-70-percent/",
+ "url": "https://www.aininza.com/blog/ai-customer-support-reduce-response-time-70-percent/",
+ "verdicts": {
+  "AINinza reports that the AI-enabled flow gives a first response in under 3 minutes for 60–75% of inbound tickets.": 1,
+  "AINinza's table shows average first response time dropping from 14.2 hours to 2.8 hours at 30 days and 1.6 hours at 90 days.": 1,
+  "CSAT rose from 3.8 to 4.3 out of 5 over 90 days alongside the response time reductions.": 1,
+  "Five companies using AINinza's approach reduced average first response time from 14.2 hours to 1.6 hours within 90 days.": 1,
+  "In the AINinza table, average resolution time fell from 18.4 hours before AI to 8.2 hours after 30 days of AI deployment.": 1,
+  "In the AINinza table, average resolution time reached 5.1 hours after 90 days of AI deployment, down from 18.4 hours at baseline.": 1,
+  "The share of tickets handled manually fell from 100% to 68% at 30 days and 45% at 90 days, as 55% of tickets became auto-handled.": 1
+ },
+ "version": "insight-verify-v4"
+}

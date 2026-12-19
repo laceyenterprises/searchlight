@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "c4844ff4975537f9",
+ "resolved_url": "https://www.lindy.ai/blog/workflow-automation-examples",
+ "url": "https://www.lindy.ai/blog/workflow-automation-examples",
+ "verdicts": {
+  "In Lindy's AI content draft review example, the workflow can be triggered when a draft's status is set to \"Ready for review\".": 1,
+  "Lindy's workflow examples describe AI draft review as comparing submitted content against a written style guide before editorial review.": 1
+ },
+ "version": "insight-verify-v4"
+}

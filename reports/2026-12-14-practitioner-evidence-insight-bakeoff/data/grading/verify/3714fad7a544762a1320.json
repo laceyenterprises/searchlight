@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "814d5fac9e914679",
+ "resolved_url": "https://drpress.org/ojs/index.php/mmaa/article/view/35507",
+ "url": "https://drpress.org/ojs/index.php/mmaa/article/view/35507",
+ "verdicts": {
+  "Li (2026) finds that AI shifts editorial processes from sequential to collaborative, material management from static to intelligent, and distribution from broad to precise, but the supplied text reports no measured publication throughput figures.": null,
+  "The paper argues that AI removes repetitive tasks for editors, letting them focus on judgment, value control, and creative expression rather than reporting quantified throughput changes.": null,
+  "The paper describes the core function of editors as shifting from proofreading text to digging deeper into value, a qualitative change rather than a measured throughput result.": null
+ },
+ "version": "insight-verify-v4"
+}

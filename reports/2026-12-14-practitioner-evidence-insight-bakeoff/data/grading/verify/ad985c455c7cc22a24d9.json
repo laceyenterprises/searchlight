@@ -1,0 +1,14 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "8fbbde914579ef73",
+ "resolved_url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+ "url": "https://www.livepro.com/knowledge-management-system-ai-agents",
+ "verdicts": {
+  "The article advises regulated teams to check for permission-aware AI, source citations, and an audit log of questions and answers, which matters during complaints and audits.": null,
+  "livepro content goes through approvals, review dates, and expiry before reaching any channel, and chatbots, voice agents, IVR systems, and AI assistants draw from the same approved source.": null,
+  "livepro says regulated teams in banking, insurance, and government get a record of what the AI said, when, and which approved article it used.": null,
+  "livepro's AI search gives an AI summary at the top of every search result, drawn from approved content, with a citation to the source article, so answers can be checked against the cited page.": null,
+  "livepro's generative AI search builds direct answers only from the knowledge base.": null
+ },
+ "version": "insight-verify-v4"
+}

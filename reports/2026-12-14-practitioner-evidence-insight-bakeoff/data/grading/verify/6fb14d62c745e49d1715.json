@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "54cd71599188ce1b",
+ "resolved_url": "https://commandline.microsoft.com/from-custom-infrastructure-to-hosted-agents/",
+ "url": "https://commandline.microsoft.com/from-custom-infrastructure-to-hosted-agents/",
+ "verdicts": {
+  "In the Novo Nordisk clinical-trials agent, the same evaluation set and graders were kept when moving to a hosted agent, including comparisons with expert-supplied golden answers.": 1
+ },
+ "version": "insight-verify-v4"
+}

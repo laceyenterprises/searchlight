@@ -1,0 +1,249 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "ce593b49b6affa30",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The author estimated **4\\u20139%** after allowing for the possibility that every visit reaching 100% scroll depth",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "lucalp's long technical post estimated 4–9% completion using scroll-depth tracking, with about 9% reaching the 80–85% proxy threshold.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About **53%** dropped off within the first **5%**, over **75%** had left by the quarter mark",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In lucalp's analysis, about 53% of readers dropped off within the first 5% of the post and over 75% had left by the quarter mark.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about **19% of pageviews** came from returning readers. Traffic was **53% mobile and 47% desktop**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "lucalp's post saw about 19% of pageviews from returning readers and traffic was 53% mobile and 47% desktop.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reached Hacker News\\u2019s front page about **two hours** after publication.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "lucalp's post reached Hacker News's front page about two hours after publication, and Hacker News sent much more traffic than relevant subreddits at similar vote counts.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the site logged **184 human visits** after excluding the owner and bots. Bots accounted for about **60%** of logged page loads.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Cyrus Sarkosh's site logged 184 human visits from Oct. 15 to Nov. 13, with bots accounting for about 60% of logged page loads.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "measured a median **21.5 seconds** of visible-tab time per document",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sarkosh measured a median 21.5 seconds of visible-tab time per document using a 3 KB cookieless script.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of **170** document reads, **56** hit the end marker, including **23** in under **30 seconds**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Of 170 document reads on Sarkosh's site, 56 hit the end marker, including 23 in under 30 seconds.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**54 (37%)** held a body section mid-screen for **five seconds**, **29 (20%)** held at least two, and **10\\u201314%** met",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On Sarkosh's site, 37% of reads with section tracking held a body section mid-screen for five seconds, and 10–14% met both body-reading and end-marker criteria.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**168 of 184** visits opened no second page.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sarkosh found 168 of 184 visits opened no second page; related-reading cards drew one click and the 'Read next' link zero.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Word count and time spent had a rank correlation of about **0.01**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sarkosh found word count and time spent had a rank correlation of about 0.01; the best-held article was 2,500 words with a median 84 seconds across 18 visits.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About **half** of visits came from Google and **a quarter** from ChatGPT answers",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "About half of Sarkosh's visits came from Google and a quarter from ChatGPT answers.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the reader rate would need to rise from **37% to about 51%**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sarkosh's redesign had no measured outcome; at roughly 200 visits per four weeks the reader rate would need to rise from 37% to about 51% to be distinguishable from noise.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_503",
+   "quote": "Mews published **25 posts by 18 R&D authors** in 2024.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Mews R&D published 25 posts by 18 authors in 2024 and named a most-read post of the year and an all-time leader, without view totals.",
+   "url": "https://developers.mews.com/2024-at-mews/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "using AI to eliminate GraphQL schema bloat as one readers liked",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Whatnot Engineering singled out its AI-for-GraphQL-schema-bloat post as one readers liked, without rank or counts.",
+   "url": "https://www.whatnot.com/engineering/whatnot-engineerings-2025-blog-highlights",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The roundup gives no counts or ranking method.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "ScyllaDB listed its 10 most-read 2025 posts and 10 older favorites from 2020–2024 without counts or ranking method.",
+   "url": "https://www.scylladb.com/2025/12/22/top-blogs-of-2025-rust-elasticity-and-real-time-db-workloads/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The blog accounted for **17% of Pulse\\u2019s 2025 views**, ahead of the IXP Tracker (**15%**) and Internet Shutdown Tracker (**13%**).",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Internet Society Pulse's blog accounted for 17% of its 2025 views, ahead of IXP Tracker (15%) and Internet Shutdown Tracker (13%).",
+   "url": "https://pulse.internetsociety.org/en/blog/2026/01/how-you-used-pulse-in-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About **55% of site users** appeared to come from China, the US, the UK, India and France",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "About 55% of Pulse site users appeared to come from China, the US, the UK, India and France, with VPNs a caveat.",
+   "url": "https://pulse.internetsociety.org/en/blog/2026/01/how-you-used-pulse-in-2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AutoMQ named five 2025 engineering deep dives as its most-read technical pieces.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "AutoMQ named five 2025 engineering deep dives as its most-read technical pieces, with no counts or ranks.",
+   "url": "https://www.linkedin.com/pulse/automqs-top-blogs-2025-automq-fcekc",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**800 / 8,400 / 28,000 / 52,000 monthly unique readers**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Brahim Bouine reported monthly unique readers of 800 / 8,400 / 28,000 / 52,000 at months 1, 6, 12 and 18.",
+   "url": "https://brahimbouine.com/blog/building-engineering-brand-hiring/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**2.1 / 4.8 / 5.4 / 5.6 minutes average time on page**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Bouine reported average time on page of 2.1 / 4.8 / 5.4 / 5.6 minutes and 3 / 24 / 85 / 142 applications from blog readers over the same months.",
+   "url": "https://brahimbouine.com/blog/building-engineering-brand-hiring/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "still generated **15 applications per month** at age **14 months**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Bouine reported a post about cutting p99 latency by 80% still generated 15 applications per month at 14 months old.",
+   "url": "https://brahimbouine.com/blog/building-engineering-brand-hiring/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "collects pageviews with a Red Hat\\u2013hosted **Adobe Analytics** tag in `_includes/head.html`",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "KubeVirt's main site, which hosts the blog, collects pageviews with a Red Hat–hosted Adobe Analytics tag, but the CNCF audit publishes no readership figures.",
+   "url": "https://contribute.cncf.io/techdocs/analyses/2026/kubevirt/analysis/#seo-analytics-and-site-local-search",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "recorded **463,362 pageviews** by Aug. 1, 2026",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Sahan Serasinghe's blog recorded 463,362 pageviews by Aug. 1, 2026 across two exports, reaching at least 184 countries and territories.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Five posts accounted for about **46%** of views.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Five posts accounted for about 46% of Serasinghe's views, led by the IMemoryCache caching post with 86,975.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**two posts in 2023, zero in 2024, and seven in 2025**",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Serasinghe's blog kept attracting readers to older posts despite publishing two posts in 2023, zero in 2024, and seven in 2025.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just over **35%** of recent-export views had an unset title",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Serasinghe's analytics had gaps: just over 35% of recent-export views had an unset title and no conversion events were configured.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q08",
+ "render": {
+  "chars_in": 9117,
+  "chars_out": 9117,
+  "citations_mapped": 16,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "9aa910d280c1c36a"
+}

@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "cf4373e2a8f7423f",
+ "resolved_url": "https://mrgulshanyadav.medium.com/how-ai-agents-are-revolutionizing-customer-support-and-service-automation-b0608de21316",
+ "url": "https://mrgulshanyadav.medium.com/how-ai-agents-are-revolutionizing-customer-support-and-service-automation-b0608de21316",
+ "verdicts": {
+  "After deployment, the fintech's CSAT climbed back to 84%, from a drop to 71% beforehand.": 0,
+  "Before the AI agent deployment, each human agent at the fintech handled about 82 tickets per day, which made thoughtful responses impossible.": 1,
+  "Before the AI agent deployment, the Dubai fintech company's average first response time was 11 minutes.": 1,
+  "Before the AI agent deployment, the Dubai fintech company's support team had an average first response time of 11 minutes.": 1,
+  "In the author's Dubai fintech deployment, average first response time dropped to 8 seconds after the AI agent system was deployed.": 0,
+  "In the author's Dubai fintech support deployment, average first response time dropped to 8 seconds after the AI agent system was deployed, from a baseline of 11 minutes.": 0,
+  "The Dubai fintech company's human agents were each handling about 82 tickets per day before the AI agent deployment, making thoughtful responses impossible.": 1,
+  "The article reports that average first response time dropped to 8 seconds after deploying AI agents in customer support (a first-response metric, not a full time-to-resolution figure).": 0,
+  "Within 60 days of deployment, the AI agent system at the Dubai fintech company was autonomously resolving 64% of incoming tickets.": 0,
+  "Within 60 days of deployment, the AI agent system autonomously resolved 64% of incoming tickets at the Dubai fintech company.": 0
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "9e08ebf5c274c6c6",
+ "resolved_url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+ "url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+ "verdicts": {
+  "Learning News applies a higher editorial threshold to articles, requiring substantial human editorial judgement because AI output is vulnerable to being generic or formulaic.": 1,
+  "Learning News assesses news submissions on accuracy, originality, timeliness and news value, with all facts, claims and sources verified.": 1,
+  "Learning News assesses news submissions on accuracy, originality, timeliness, and news value, with all facts, claims, and sources verified.": 1,
+  "Learning News requires articles to show substantial human editorial judgment, including a defined point of view, original insight, evidence-based analysis, and concrete examples.": 1,
+  "Learning News says articles must show a clearly defined point of view, original insight, practitioner experience, evidence-based analysis, and concrete examples.": 1,
+  "Learning News says content that is largely generic, descriptive or formulaic is unlikely to be accepted.": 1,
+  "Learning News says generic, descriptive, or formulaic articles are unlikely to be accepted, and AI-assisted drafting is permitted if content is shaped by substantial human editorial judgement.": 1,
+  "Learning News says largely generic, descriptive, or formulaic articles restating widely known ideas are unlikely to be accepted.": 1
+ },
+ "version": "insight-verify-v4"
+}

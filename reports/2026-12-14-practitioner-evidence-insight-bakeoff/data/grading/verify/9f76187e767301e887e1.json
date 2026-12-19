@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "e0ce13d30f994445",
+ "resolved_url": "https://architect.salesforce.com/docs/architect/well-architected/guide/agentic-enterprise-fairness.html",
+ "url": "https://architect.salesforce.com/docs/architect/well-architected/guide/agentic-enterprise-fairness.html",
+ "verdicts": {
+  "Salesforce says escalation to an overloaded queue does not reduce harm and that thresholds should be calibrated against observed success rates per confidence band.": null
+ },
+ "version": "insight-verify-v4"
+}

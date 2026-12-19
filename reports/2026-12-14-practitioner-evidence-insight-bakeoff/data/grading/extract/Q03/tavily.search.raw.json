@@ -1,0 +1,560 @@
+{
+ "arm_id": "tavily.search.raw",
+ "cell_sha": "819d7eaf99f25635",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "writers draft, editors shape voice and structure, subject matter experts verify accuracy, and approvers confirm readiness",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Glean-described workflow assigns subject matter experts the role of verifying accuracy, separate from writers (drafting), editors (voice and structure), and approvers (readiness).",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Validation may also identify information that requires confirmation from a subject-matter expert, legal team, compliance reviewer, or other responsible stakeholder.",
+   "quote_found": true,
+   "resolved_url": "https://proedit.com/ai-content-review-and-validation/",
+   "source_index": 2,
+   "text": "ProEdit's content validation checks important claims against approved sources and can identify information that needs confirmation from a subject-matter expert, legal team, compliance reviewer, or other responsible stakeholder.",
+   "url": "https://proedit.com/ai-content-review-and-validation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "I have watched manuscript screening evolve from technical and administrative checks into subject-matter-based triage supported by AI-assisted tools.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The article's author, a peer review operations leader at Integra, describes manuscript screening as having evolved from technical and administrative checks into subject-matter-based triage supported by AI-assisted tools.",
+   "url": "https://editorscafe.org/details.php?id=209",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-assisted drafts and summaries still require editorial, brand, legal, or compliance review before advancing.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Box states that AI-assisted drafts and summaries still require editorial, brand, legal, or compliance review before advancing in a content workflow.",
+   "url": "https://blog.box.com/content-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI draft review compares submitted content with a written style guide before editorial review.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Lindy's workflow examples describe AI draft review as comparing submitted content against a written style guide before editorial review.",
+   "url": "https://www.lindy.ai/blog/workflow-automation-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Small's editorial team checks the disclosure against the manuscript when policy review is triggered",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Small's editorial team checks an AI disclosure against the manuscript at the desk-screen stage when policy review is triggered, a check that takes about 1-2 weeks.",
+   "url": "https://manusights.com/blog/small-ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Verify product claims | Product marketing | Product owner | Support or legal where relevant | Content owner |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "FlyingToast's approval workflow guide assigns 'Verify product claims' to Product marketing (responsible) and the Product owner (accountable), consulting support or legal where relevant.",
+   "url": "https://flyingtoast.ai/blog/ai-content-approval-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set the voice, fact, and compliance checks each client cares about, and they run automatically before the draft reaches the client. The editor approves on top",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Mole's editorial workflow lets teams configure voice, fact, and compliance checks per client that run automatically before the draft reaches the client, with the editor approving on top of those automated first-pass checks.",
+   "url": "https://www.agentmole.io/features/editorial-workflow",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Expert reviewer | Product, legal, technical, or subject expert, if required |",
+   "quote_found": true,
+   "resolved_url": "https://www.multicollab.com/blog/guide-editorial-workflow/",
+   "source_index": 9,
+   "text": "The multicollab editorial workflow template includes an optional 'Expert reviewer' role, described as a product, legal, technical, or subject expert, assigned per content item when required.",
+   "url": "https://www.multicollab.com/blog/guide-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The curator must have read the source material themselves and must verify every point in the AI-generated draft against the original paper",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CIViC requires the curator who uses an AI-generated draft summary to personally verify every point in it against the original paper, making the human curator the accountable reviewer.",
+   "url": "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the workflow does not advance until the current reviewer gives a clear yes or no.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the Glean-described workflow, the process does not advance past a reviewer, including a subject matter expert, until that reviewer gives a clear yes or no.",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Important information is evaluated against approved sources or referred to the appropriate subject-matter expert.",
+   "quote_found": true,
+   "resolved_url": "https://proedit.com/ai-content-review-and-validation/",
+   "source_index": 2,
+   "text": "ProEdit evaluates important information against approved sources or refers it to the appropriate subject-matter expert, rather than treating unsupported AI output as its own proof.",
+   "url": "https://proedit.com/ai-content-review-and-validation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "An AI-assisted triage tool is only as good as the escalation path behind it, the person who reviews its flags, questions its assumptions, and knows when to override it.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author states that an AI-assisted triage tool depends on a human escalation path: a person who reviews its flags, questions its assumptions, and decides when to override it.",
+   "url": "https://editorscafe.org/details.php?id=209",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it shouldn’t bypass required editorial, subject-matter, legal, compliance, or brand reviews.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Box says automation can route drafts, notify reviewers and update statuses, but should not bypass required editorial, subject-matter, legal, compliance, or brand reviews.",
+   "url": "https://blog.box.com/content-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A Ready for review status can trigger it",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Lindy's AI content draft review example, the workflow can be triggered when a draft's status is set to \"Ready for review\".",
+   "url": "https://www.lindy.ai/blog/workflow-automation-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editor requests revision before sending to peer review",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "At Small, an editor requests revision from authors before sending the manuscript to peer review if the AI disclosure is incomplete, which takes about 5-10 days.",
+   "url": "https://manusights.com/blog/small-ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Review high-impact claims | Assigned specialist | Risk owner | Legal, privacy, security, or compliance as applicable | Marketing lead |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "FlyingToast's RACI assigns review of high-impact claims to an assigned specialist, with a risk owner accountable and legal, privacy, security, or compliance consulted as applicable.",
+   "url": "https://flyingtoast.ai/blog/ai-content-approval-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The automated voice and fact checks run as a first pass, but a person makes every final call, and manual edits always take priority over anything the checks suggested.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In Mole's workflow, a human editor retains final authority over AI-assisted drafts: automated voice and fact checks are only a first pass, and manual edits take priority over check suggestions.",
+   "url": "https://www.agentmole.io/features/editorial-workflow",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 4. Review and editing | Editor and subject expert | Edited and verified draft | Required feedback has been addressed |",
+   "quote_found": true,
+   "resolved_url": "https://www.multicollab.com/blog/guide-editorial-workflow/",
+   "source_index": 9,
+   "text": "In the multicollab 8-stage workflow, the 'Review and editing' stage is jointly owned by the editor and the subject expert, with the output being an edited and verified draft.",
+   "url": "https://www.multicollab.com/blog/guide-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any AI-derived text should be substantially edited by the curator before submission for editorial approval.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CIViC requires AI-derived text to be substantially edited by the curator before it goes to editorial approval, so subject-matter review by the curator comes before the editorial review stage.",
+   "url": "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "assign reviewers based on content stakes — not availability.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Glean recommends assigning reviewers based on content stakes (risk tier) rather than reviewer availability.",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ProEdit’s reviewers interpret the content in context, investigate questions, apply professional editorial judgment, and escalate decisions to the appropriate client stakeholders.",
+   "quote_found": true,
+   "resolved_url": "https://proedit.com/ai-content-review-and-validation/",
+   "source_index": 2,
+   "text": "ProEdit's reviewers escalate decisions to the appropriate client stakeholders.",
+   "url": "https://proedit.com/ai-content-review-and-validation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "AI should augment editorial judgment, not replace it.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author argues that AI should augment rather than replace editorial judgment, and that humans remain responsible for decisions.",
+   "url": "https://editorscafe.org/details.php?id=209",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content can be routed for review, assigned to the right reviewer, and advanced automatically as it moves from draft to approved to published.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Box Relay supports assigning content to the right reviewer and advancing it automatically from draft to approved to published through rule-driven and status-based workflows.",
+   "url": "https://blog.box.com/content-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewers verify the disclosure matches the manuscript style",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Small's reviewers check during peer review that the AI disclosure matches the manuscript style.",
+   "url": "https://manusights.com/blog/small-ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Product or commercial | Feature, price, comparison, customer outcome | Does current evidence support every material claim? | Product marketing or product owner |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "FlyingToast's content-class table routes product or commercial content (features, prices, comparisons, customer outcomes) to product marketing or the product owner, asking whether current evidence supports every material claim.",
+   "url": "https://flyingtoast.ai/blog/ai-content-approval-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every suggestion is theirs to accept or reject, and a person makes the call.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Mole's editor can rewrite AI-generated drafts by hand, ask Mole to rework a passage, or combine both, and each AI suggestion is accepted or rejected by a person.",
+   "url": "https://www.agentmole.io/features/editorial-workflow",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Drafts wait too long for review | Review ownership or deadlines are unclear | Assign a named reviewer and review due date |",
+   "quote_found": true,
+   "resolved_url": "https://www.multicollab.com/blog/guide-editorial-workflow/",
+   "source_index": 9,
+   "text": "Multicollab recommends assigning a named reviewer and a review due date to fix drafts that wait too long for review due to unclear review ownership.",
+   "url": "https://www.multicollab.com/blog/guide-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The AI is just a drafting aid. The human expert must ensure the draft summary is accurate and complete.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CIViC treats AI as only a drafting aid and assigns responsibility for the accuracy and completeness of the summary to the human expert.",
+   "url": "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "assign it a risk tier that determines how many reviewers see it, which checks are automated, and how much human judgment is required.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Glean advises assigning each draft a risk tier that determines how many reviewers see it, which checks are automated, and how much human judgment is required.",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "High-risk review support** applies enhanced review criteria and identifies content requiring approval from subject-matter, legal, regulatory, compliance, or safety specialists.",
+   "quote_found": true,
+   "resolved_url": "https://proedit.com/ai-content-review-and-validation/",
+   "source_index": 2,
+   "text": "ProEdit's high-risk review support applies enhanced review criteria and identifies content requiring approval from subject-matter, legal, regulatory, compliance, or safety specialists.",
+   "url": "https://proedit.com/ai-content-review-and-validation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "AI can analyze, detect, and flag missing elements, incomplete statements, and discrepancies, and assess how well a manuscript's scope appears to fit a journal.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author says AI can flag missing elements, incomplete statements, discrepancies and apparent scope fit at initial triage, but questions whether it should make the scope judgment rather than recommend it.",
+   "url": "https://editorscafe.org/details.php?id=209",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "marking a draft as ready can route it to an editor, notify the required reviewers, update the asset’s status, and make its progress visible to the project manager.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In a Box managed workflow, marking a draft as ready can route it to an editor, notify required reviewers, update the asset's status and make progress visible to the project manager.",
+   "url": "https://blog.box.com/content-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reviewers may not share or upload any part of a submitted manuscript with any generative AI tool, may use AI only as a companion to the review",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Small's reviewer guidelines bar reviewers from uploading any part of a submitted manuscript to a generative AI tool, allow AI only as a companion to the review (e.g., polishing the report's language), and require reviewers to disclose any AI use to the editor.",
+   "url": "https://manusights.com/blog/small-ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| High-impact | Health, finance, legal, privacy, security, or safety claim | Which qualified reviewer and recordkeeping process apply? | Appropriate specialist |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "FlyingToast's guide routes high-impact content (health, finance, legal, privacy, security, safety claims) to an appropriate specialist, with the question of which qualified reviewer and recordkeeping process apply.",
+   "url": "https://flyingtoast.ai/blog/ai-content-approval-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Comments sit on the exact sentence they're about, every version is kept, and a suggested edit goes in with one click.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Mole places the client in the same draft as the editor, with comments anchored to specific sentences and all versions retained, so client review feedback is captured on the draft rather than in email.",
+   "url": "https://www.agentmole.io/features/editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Feedback conflicts | Several reviewers comment without clear decision rights | Name one final editorial decision-maker |",
+   "quote_found": true,
+   "resolved_url": "https://www.multicollab.com/blog/guide-editorial-workflow/",
+   "source_index": 9,
+   "text": "Multicollab recommends naming one final editorial decision-maker when several reviewers give conflicting feedback without clear decision rights.",
+   "url": "https://www.multicollab.com/blog/guide-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they may flag it for review. The burden of proof is on the contributor to show that the content is based on real sources",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CIViC curators/editors may flag a submission suspected of being AI-generated without proper verification for review.",
+   "url": "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Glean Agents can route drafts based on content type, topic, and risk classification",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Glean Agents can automatically route drafts to reviewers based on content type, topic, and risk classification, rather than relying on a project manager to sort requests manually.",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ProEdit can incorporate appropriate checks into the editorial workflow and flag items that require decisions from the client’s subject-matter experts, legal counsel, compliance professionals",
+   "quote_found": true,
+   "resolved_url": "https://proedit.com/ai-content-review-and-validation/",
+   "source_index": 2,
+   "text": "ProEdit incorporates checks into the editorial workflow and flags items needing decisions from the client's subject-matter experts, legal counsel, compliance professionals, or other responsible stakeholders.",
+   "url": "https://proedit.com/ai-content-review-and-validation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Automated manuscript checks are now part of day-to-day processing, but they cannot bypass human review.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author states that automated manuscript checks are part of daily processing but cannot bypass human review.",
+   "url": "https://editorscafe.org/details.php?id=209",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "support the review and approval roles that legal, compliance, and brand stakeholders play, applying access controls, threat detection, and retention and disposition policies",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Box Shield and Box Governance support the review and approval roles of legal, compliance, and brand stakeholders by applying access controls, threat detection, and retention policies to drafts and final assets.",
+   "url": "https://blog.box.com/content-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the Small editorial team needs the specific tool name, version, and specific use case",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Small's editorial team requires the specific tool name, version and use case in an AI disclosure; a vague statement such as 'AI tools were used in manuscript preparation' is considered too vague.",
+   "url": "https://manusights.com/blog/small-ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Draft routine content | Creator or AI-assisted workflow | Content owner | Brand owner | Publisher |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the FlyingToast guide, routine drafting is done by a creator or AI-assisted workflow, with the content owner accountable and the brand owner consulted.",
+   "url": "https://flyingtoast.ai/blog/ai-content-approval-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The client approves in the same place, so there is a clear, auditable sign-off rather than an implied thumbs-up.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Mole treats client approval as its own distinct sign-off step inside the draft, producing an auditable approval rather than an implied thumbs-up.",
+   "url": "https://www.agentmole.io/features/editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Approvers become overloaded | Every content type follows the same approval process | Use approval paths based on content risk |",
+   "quote_found": true,
+   "resolved_url": "https://www.multicollab.com/blog/guide-editorial-workflow/",
+   "source_index": 9,
+   "text": "Multicollab suggests approval paths based on content risk so that approvers are not overloaded, rather than the same approval process for all content types.",
+   "url": "https://www.multicollab.com/blog/guide-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editors may reach out to the contributor for clarification, asking for the sources used or whether AI played a role.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CIViC places the burden of proof on the contributor, and editors may ask the contributor for sources or whether AI was used.",
+   "url": "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a product announcement with pricing claims lands on legal's desk before anyone hits publish.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "As an example of risk-based routing, a product announcement with pricing claims is routed to legal review before publication, while a routine blog update goes to an editor.",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A responsible workflow also establishes who owns the content, who reviews it, which sources are authoritative, and who makes the final publication decision.",
+   "quote_found": true,
+   "resolved_url": "https://proedit.com/ai-content-review-and-validation/",
+   "source_index": 2,
+   "text": "ProEdit describes a responsible workflow as one that establishes content ownership, reviewers, authoritative sources, and who makes the final publication decision.",
+   "url": "https://proedit.com/ai-content-review-and-validation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "before layering AI tooling onto a process, the underlying human communication and judgment competencies that the tool depends on need to be already solid.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author recommends that human communication and judgment competencies be solid before AI tooling is layered onto a process, warning that skipping this causes quality problems later.",
+   "url": "https://editorscafe.org/details.php?id=209",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with a human in the loop, so that you can have the confidence that this is going right.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Box's AI product management director describes Box AI review-stage tools as operating with a human in the loop.",
+   "url": "https://blog.box.com/content-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Wiley says AI use in manuscript development is not grounds for rejection",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wiley's policy, which Small follows, states that AI use in manuscript development is not grounds for rejection.",
+   "url": "https://manusights.com/blog/small-ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Maintain approved sources | Content or product owner | Marketing lead | Subject-matter owner | Contributors |",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "FlyingToast's guide maintains approved sources via the content or product owner, with a subject-matter owner consulted.",
+   "url": "https://flyingtoast.ai/blog/ai-content-approval-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run review as separate gates, with the client in the same draft and a reason on every change.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Mole's workflow separates review into distinct gates (automated checks, editor review, client sign-off), with a recorded reason on every change.",
+   "url": "https://www.agentmole.io/features/editorial-workflow",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Review due date | Deadline for the current reviewer |",
+   "quote_found": true,
+   "resolved_url": "https://www.multicollab.com/blog/guide-editorial-workflow/",
+   "source_index": 9,
+   "text": "Multicollab's template tracks a review due date for the current reviewer and a next-action owner for each content item.",
+   "url": "https://www.multicollab.com/blog/guide-editorial-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an AI must not be asked to “decide” the clinical relevance of a variant, or to predict treatment outcomes that haven’t been vetted by a human domain expert.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CIViC does not allow AI to decide clinical significance; such interpretations must be vetted by a human domain expert.",
+   "url": "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use a shared scoring rubric so marketing, product, and subject-matter experts evaluate against the same standards.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Glean recommends defining who reviews for accuracy and who checks brand compliance, with handoff criteria between stages and a shared scoring rubric used by marketing, product, and subject-matter experts.",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "verify important information against approved sources, ask questions, and determine when additional subject-matter expertise is required.",
+   "quote_found": true,
+   "resolved_url": "https://proedit.com/ai-content-review-and-validation/",
+   "source_index": 2,
+   "text": "ProEdit's reviewers verify important information against approved sources and determine when additional subject-matter expertise is required.",
+   "url": "https://proedit.com/ai-content-review-and-validation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "A submission system can enforce a word limit consistently; it cannot always tell when enforcing it would work against the rigor it exists to protect.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The author says experienced humans are needed to handle exceptions that automated systems cannot, such as deciding when a rule like a word limit should bend to protect rigor.",
+   "url": "https://editorscafe.org/details.php?id=209",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "status labels still need defined owners and transition rules. Otherwise, work can remain in one stage indefinitely.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Box notes that status-based workflows need defined owners and transition rules for each status label, otherwise work can remain in one stage indefinitely.",
+   "url": "https://blog.box.com/content-workflow-automation",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q03"
+}

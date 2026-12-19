@@ -1,0 +1,348 @@
+{
+ "arm_id": "firecrawl.research.structured",
+ "cell_sha": "d4e5b39c1434c743",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "publishes AI-assisted articles only after the policy's checks are completed",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Global Advisory Experts publishes AI-assisted articles only after the policy's checks are completed.",
+   "url": "https://globaladvisoryexperts.com/editorial-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a second AI model checks factual statements against current sources, unsupported claims are corrected, and links to pages that no longer exist are removed",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Global Advisory Experts requires a separate fact-check stage in which a second AI model checks factual statements against current sources, unsupported claims are corrected, and dead links are removed.",
+   "url": "https://globaladvisoryexperts.com/editorial-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "uses primary sources where available—including legislation, regulators, courts, and official guidance—and lists specific sources under a Sources heading",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Global Advisory Experts uses primary sources where available (legislation, regulators, courts, official guidance) and lists specific sources under a Sources heading when an article relies on them.",
+   "url": "https://globaladvisoryexperts.com/editorial-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "requires first-publication and last-updated dates on articles",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Global Advisory Experts requires first-publication and last-updated dates on articles, and errors are corrected with the updated date changed.",
+   "url": "https://globaladvisoryexperts.com/editorial-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "does not publicly specify a numerical accuracy threshold, pass/fail score, or the identity/model of the second AI checker",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Global Advisory Experts does not publicly specify a numerical accuracy threshold, pass/fail score, or the identity of the second AI checker.",
+   "url": "https://globaladvisoryexperts.com/editorial-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "prohibits AI from writing stories, articles, columns, editorials, or other editorial content under a human byline",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "News in the Grove prohibits AI from writing stories, articles, columns, editorials, or other editorial content under a human byline.",
+   "url": "https://www.newsinthegrove.com/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "review by a second independent AI agent for accuracy, tone, and scope; and editor review, editing as needed, and approval before publication",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "News in the Grove's exception for basic factual notices requires a single official source, purely factual copy with no interpretation or commentary, review by a second independent AI agent for accuracy, tone and scope, and editor approval before publication.",
+   "url": "https://www.newsinthegrove.com/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it does not require labels for purely mechanical uses such as spell-checking, transcription, data sorting, or email scheduling",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "News in the Grove labels AI-assisted basic notices as drafted with AI assistance and reviewed by the editor, and does not require labels for purely mechanical uses such as spell-checking or transcription.",
+   "url": "https://www.newsinthegrove.com/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the review covers facts, sourcing, context, wording, and whether a claim is labeled confirmed, a testing/code finding, or a rumor",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "TestingCatalog requires every AI-assisted article to be reviewed and edited by its editor-in-chief before publication, covering facts, sourcing, context, wording, and whether a claim is labeled confirmed, a testing/code finding, or a rumor.",
+   "url": "https://www.testingcatalog.com/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "will not publish AI-generated quotes, sources, or statements",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "TestingCatalog will not publish AI-generated quotes, sources, or statements, and screenshots must be real captures rather than AI-generated images.",
+   "url": "https://www.testingcatalog.com/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Drafted with AI assistance, reviewed and edited by Alexey Shabanov",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "TestingCatalog labels AI-drafted articles with the note 'Drafted with AI assistance, reviewed and edited by Alexey Shabanov.'",
+   "url": "https://www.testingcatalog.com/ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in every case, AP journalists must review and edit the output before publication",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The AP requires its journalists to review and edit AI output in every approved use case before publication.",
+   "url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI does not replace reporting, sourcing, editorial judgment, or verification",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "AP states that AI does not replace reporting, sourcing, editorial judgment, or verification, and prohibits generative AI from creating, altering, or enhancing news photography.",
+   "url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-generated or manipulated material included in AP journalism to be clearly identified and presented in context",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "AP requires AI-generated or manipulated material in its journalism to be clearly identified and presented in context.",
+   "url": "https://www.ap.org/the-definitive-source/announcements/ap-updates-newsroom-standards-for-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Forbes requires disclosure of how and when it was used",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Forbes requires disclosure of how and when AI was used when AI creates or assists with content or curation.",
+   "url": "https://www.forbes.com/sites/forbesstaff/article/forbes-editorial-values-and-standards/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "all published work must avoid distortion, exaggeration, bias, carelessness, half-truths, and deceit",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Forbes requires published work to avoid distortion, exaggeration, bias, carelessness, half-truths, and deceit, including when AI is used, with major stories fact-checked by trained staff journalists.",
+   "url": "https://www.forbes.com/sites/forbesstaff/article/forbes-editorial-values-and-standards/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accuracy is not assumed and human review and verification are required",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Breitbart permits AI for support tasks only with human review and verification, since accuracy is not assumed.",
+   "url": "https://www.breitbart.com/policy-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "will not use AI to create realistic news photographs, will disclose AI-generated images or video that purport to represent reality",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Breitbart will not use AI to create realistic news photographs and will disclose AI-generated images or video purporting to represent reality.",
+   "url": "https://www.breitbart.com/policy-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "will not publish news content substantially created by AI without disclosure",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Breitbart will not publish news content substantially created by AI without disclosure.",
+   "url": "https://www.breitbart.com/policy-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "requires significant AI use in journalism to be documented and described with tool-specific disclosure",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Suncoast Searchlight requires significant AI use to be documented with tool-specific disclosure, which may include the prompts used.",
+   "url": "https://suncoastsearchlight.org/full-artificial-intelligence-ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "requires human verification of all AI-generated information and says an editor reviews prompts and other inputs",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Suncoast Searchlight requires human verification of all AI-generated information and editor review of prompts and inputs for substantial content, plus monitoring for bias and fairness.",
+   "url": "https://suncoastsearchlight.org/full-artificial-intelligence-ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "all uses must start with journalism-centered intentions and be cleared by its AI committee",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Suncoast Searchlight's AI-use intake form asks for purpose, fact-checking method, responsible staff, potential harms, safety nets and privacy implications, and uses must be cleared by its AI committee.",
+   "url": "https://suncoastsearchlight.org/full-artificial-intelligence-ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cross-check AI interview transcriptions against recordings, have an expert in the language review AI translations and disclose them",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Suncoast Searchlight requires cross-checking AI transcriptions against recordings, language-expert review and disclosure of AI translations, and data-skilled journalist checks of AI data analysis and code.",
+   "url": "https://suncoastsearchlight.org/full-artificial-intelligence-ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "prohibits wholesale AI writing or rewriting",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Suncoast Searchlight prohibits wholesale AI writing or rewriting and bars entering sensitive or proprietary information into generative AI tools.",
+   "url": "https://suncoastsearchlight.org/full-artificial-intelligence-ai-policy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "editorial content must generally be created by human journalists",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "WBEZ says editorial content must generally be created by human journalists, with significant AI use allowed only in rare cases after editor review and never without human review.",
+   "url": "https://www.wbez.org/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-generated language appearing in final content without substantial human rewriting",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "WBEZ defines significant AI use as AI language in final content without substantial human rewriting, unreviewed translation, or AI data analysis not verified by non-AI means, and requires audience disclosure of it.",
+   "url": "https://www.wbez.org/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "challenging but verifiable",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "WBEZ permits only challenging-but-verifiable tasks such as summaries, dataset mining, transcription and translation with human verification, and prohibits finished visuals made solely by prompting.",
+   "url": "https://www.wbez.org/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI outputs to meet the same editorial and design standards as non-AI work",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "WBEZ requires AI outputs to meet the same editorial standards as non-AI work, requires bias correction, and bars use of AI material whose accuracy or originality is in doubt.",
+   "url": "https://www.wbez.org/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "staff must obtain prior supervisor approval for each individual use",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "WBEZ requires prior supervisor approval for each individual AI use and disclosure when a human voice is represented or content has not been human-reviewed.",
+   "url": "https://www.wbez.org/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "reviewed, fact-checked, edited, and approved by the editorial team before publication, clearly labeled as AI-assisted",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "The Washington Times requires every AI-assisted article to be reviewed, fact-checked, edited, and approved by the editorial team, clearly labeled as AI-assisted, and held to the same standards as other journalism.",
+   "url": "https://www.washingtontimes.com/ai-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "cross-references multiple AI systems with traditional verification rather than relying on one AI platform",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "The Washington Times requires human verification of factual claims and prefers cross-referencing multiple AI systems with traditional verification.",
+   "url": "https://www.washingtontimes.com/ai-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "prohibits AI fabrication of fictional sources, quotes, facts, or misleading information",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "The Washington Times prohibits fabricated sources, quotes or facts, deceptive media manipulation, autonomous publishing, bypassing editorial judgment, privacy violations, and plagiarism.",
+   "url": "https://www.washingtontimes.com/ai-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "no AI-generated content is published automatically",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "The Washington Times' AI News Desk selects stories appropriate for AI assistance, performs quality control, and manually approves every article; nothing is published automatically.",
+   "url": "https://www.washingtontimes.com/ai-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "a human editor retaining final control",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Hmong Daily News requires pre-publication checks of factual claims against reliable sources and original evidence, covering names, dates, figures, quotations, translations, context, bias, and harm, with a human editor retaining final control.",
+   "url": "https://www.hmongdailynews.com/hmong-daily-news-ai-guidelines",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "qualified person with appropriate language skills to review AI translations before publication",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Hmong Daily News requires a qualified person with language skills to review AI translations of substantive, public-safety, or sensitive material before publication.",
+   "url": "https://www.hmongdailynews.com/hmong-daily-news-ai-guidelines",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "requires clear disclosure when AI materially contributes to generating, rewriting, translating, narrating, or otherwise shaping published content",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Hmong Daily News does not label basic spelling, grammar, or administrative AI assistance but requires clear disclosure when AI materially shapes published content, and synthetic media must not be presented as authentic documentation.",
+   "url": "https://www.hmongdailynews.com/hmong-daily-news-ai-guidelines",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "AI-generated research and summaries are not verified facts or substitutes for original sources",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Hmong Daily News says AI research and summaries are not verified facts, and AI-assisted content must be evaluated for bias and unfair representation of groups.",
+   "url": "https://www.hmongdailynews.com/hmong-daily-news-ai-guidelines",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q02",
+ "render": {
+  "chars_in": 10345,
+  "chars_out": 10345,
+  "citations_mapped": 36,
+  "citations_unmapped": 0,
+  "renderer": "firecrawl-agent"
+ },
+ "render_sha": "06f8660dc940abdf"
+}

@@ -1,0 +1,22 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "75b79dc1eb1a4648",
+ "resolved_url": "https://editorscafe.org/details.php",
+ "url": "https://editorscafe.org/details.php?id=209",
+ "verdicts": {
+  "The article describes AI in initial-stage triage as able to flag missing elements, incomplete statements and discrepancies, and assess a manuscript's scope fit for a journal, while questioning how it justifies scope decisions.": null,
+  "The article says that tools can detect whether an ethical statement is present or needed, but questions whether a tool can validate the statement's content, so a qualified person is needed to check it.": null,
+  "The article states that routine, repetitive tasks such as manuscript checks, follow-ups and drafting communications are already automated and should be, implying human subject-matter judgment is reserved for non-routine decisions.": null,
+  "The article's author questions whether AI should recommend or make scope judgments, favoring human editorial judgment as central to peer review as automation expands.": null,
+  "The article's author, a peer review operations leader at Integra, describes manuscript screening as having evolved from technical and administrative checks into subject-matter-based triage supported by AI-assisted tools.": null,
+  "The author argues that AI should augment rather than replace editorial judgment, and that humans remain responsible for decisions.": null,
+  "The author of the editorscafe.org article says manuscript screening has evolved from technical and administrative checks into subject-matter-based triage supported by AI-assisted tools.": null,
+  "The author recommends that human communication and judgment competencies be solid before AI tooling is layered onto a process, warning that skipping this causes quality problems later.": null,
+  "The author says AI can flag missing elements, incomplete statements, discrepancies and apparent scope fit at initial triage, but questions whether it should make the scope judgment rather than recommend it.": null,
+  "The author says experienced humans are needed to handle exceptions that automated systems cannot, such as deciding when a rule like a word limit should bend to protect rigor.": null,
+  "The author states that an AI-assisted triage tool depends on a human escalation path: a person who reviews its flags, questions its assumptions, and decides when to override it.": null,
+  "The author states that automated manuscript checks are part of daily processing but cannot bypass human review.": null,
+  "The editorscafe.org article argues that automated manuscript checks cannot bypass human review, and that a qualified person must own reviewing the flags raised by tools and deciding when to override them.": null
+ },
+ "version": "insight-verify-v4"
+}

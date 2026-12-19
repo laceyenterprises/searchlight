@@ -1,0 +1,222 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "22b364c7ab5baca8",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "manually approve every article before publication.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Washington Times uses a specialised team of experienced writers and editors to select stories and requires manual approval of every article before publication.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a designated team lead approves output after draft, internal review and verification.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Silat Wassel has a designated team lead approve AI output after draft, internal review and verification.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a native speaker has final say on AI-assisted Spanish translation.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "RANGE gives a native speaker final say on AI-assisted Spanish translation, and checks quotations against original audio and AI-cleaned data against the source.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an editor checks each draft against its source and the reviewer is named on each article.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Alaska's AI-drafted news site has an editor check each draft against its source, and the reviewer is named on each article.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an editor reviews the prompts and inputs behind substantial AI content. The editor-in-chief gives final approval.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Ithacan has an editor review the prompts and inputs behind substantial AI content, with the editor-in-chief giving final approval.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a senior editor must give explicit permission before significant AI-generated elements are included.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Guardian requires explicit permission from a senior editor before significant AI-generated elements are included.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "journalists and editors review AI-assisted content before publication.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Gannett and ZME Science have journalists and editors review AI-assisted content before publication.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-generated recaps carry a distinct byline and a corrections contact.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "ESPN's AI-generated recaps carry a distinct byline and a corrections contact.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "WBUR's committee has three senior managers and three staff journalists. Both meet quarterly.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Chicago Public Media has an AI Oversight Committee, and WBUR's committee has three senior managers and three staff journalists; both meet quarterly.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the catalog holds 133 records from 43 countries.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The AI For Newsroom catalog holds 133 records from 43 countries.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CBC flags automation bias, where people trust automated suggestions even when other information contradicts them.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "CBC flags automation bias, where people trust automated suggestions even when other information contradicts them.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most policies don't define who answers for a committee decision or who must respond to escalations.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Most newsroom AI policies don't define who answers for a committee decision or who must respond to escalations.",
+   "url": "https://aifornewsroom.in/insights/what-newsroom-ai-policies-say-and-what-they-leave-out",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a named human editor approves every published word.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The small-newsroom guide requires a named human editor to approve every published word, with the editor named in the policy before publication.",
+   "url": "https://public-media.net/innovation/ai-draft-summaries-local-newsrooms/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the editor compares every factual sentence against the source document. Untraceable sentences are deleted, not repaired.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Under the small-newsroom guide, the editor compares every factual sentence against the source document and deletes untraceable sentences rather than repairing them.",
+   "url": "https://public-media.net/innovation/ai-draft-summaries-local-newsrooms/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "investigative narrative, crime coverage, stories naming private individuals, and stories about someone's failure or misconduct.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The guide prohibits AI drafting of investigative narrative, crime coverage, stories naming private individuals, and stories about someone's failure or misconduct.",
+   "url": "https://public-media.net/innovation/ai-draft-summaries-local-newsrooms/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a one-line notice names the tool's function, the source document and the editor.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The guide requires a one-line disclosure naming the tool's function, the source document and the editor.",
+   "url": "https://public-media.net/innovation/ai-draft-summaries-local-newsrooms/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All AI-assisted materials undergo review and approval by qualified clinician authors and editors prior to publication.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "EB Medicine requires AI-assisted materials to be reviewed and approved by qualified clinician authors and editors before publication.",
+   "url": "https://www.ebmedicine.net/eb-medicine-2026-AI-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI may not create substantive clinical content",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "EB Medicine prohibits AI from creating substantive clinical content and from being listed as an author or source of clinical judgment.",
+   "url": "https://www.ebmedicine.net/eb-medicine-2026-AI-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accuracy rests with EB Medicine's authors and editorial leadership.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "EB Medicine places accountability for accuracy with its authors and editorial leadership.",
+   "url": "https://www.ebmedicine.net/eb-medicine-2026-AI-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "JAMA and 13 JAMA Network journals adopted a policy on author AI use and disclosure.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "JAMA and 13 JAMA Network journals adopted a policy on author AI use and disclosure, prohibiting AI for drafting letters, online comments or opinion manuscripts, and for peer review.",
+   "url": "https://www.ama-assn.org/practice-management/digital-health/jama-takes-action-combat-ai-slop-submissions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "authors disclose the tool, version, manufacturer, dates, and how and where it was used.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "JAMA requires authors to disclose the AI tool, version, manufacturer, dates, and how and where it was used.",
+   "url": "https://www.ama-assn.org/practice-management/digital-health/jama-takes-action-combat-ai-slop-submissions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "found only 3.3% declared AI use.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "A January JAMA study of more than 100,000 manuscripts found only 3.3% declared AI use, about 6% when translation disclosures were counted.",
+   "url": "https://www.ama-assn.org/practice-management/digital-health/jama-takes-action-combat-ai-slop-submissions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editors rely on observed signs: a spike in letters, near-identical opening paragraphs, and formulaic structure.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "JAMA editors detect undeclared AI use through observed signs such as letter spikes, near-identical opening paragraphs and formulaic structure, plus identity and reference-validity checks, not an automated detector.",
+   "url": "https://www.ama-assn.org/practice-management/digital-health/jama-takes-action-combat-ai-slop-submissions",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q03",
+ "render": {
+  "chars_in": 5831,
+  "chars_out": 5831,
+  "citations_mapped": 4,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "f878dd1f06cbe015"
+}

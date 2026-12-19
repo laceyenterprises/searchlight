@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "f33d56bb3bab9dea",
+ "resolved_url": "https://www.jvt.me/site-in-review/2025/",
+ "url": "https://www.jvt.me/site-in-review/2025",
+ "verdicts": {
+  "A single jvt.me post on Go 1.24's `go tool` drew a large spike, spreading via Hacker News, reddit and Go newsletters including Golang Weekly.": 1,
+  "AI assistants sent just 34 visits to jvt.me in 2025, a negligible channel compared with search.": 1,
+  "AI assistants were a negligible source for jvt.me in 2025, with only 34 visits.": 1,
+  "Direct entry was nearly as large as search for jvt.me in 2025, at 84,663 visits.": 1,
+  "On Jamie Tanna's blog (jvt.me) in 2025, search engines were the largest single traffic source, sending 90,684 visits.": 1,
+  "Other websites (referrals) sent only 5,969 visits to jvt.me in 2025.": 1,
+  "Referral from other websites was small for jvt.me in 2025 (5,969 visits), and the blog's own RSS feed brought only 1,641 visits.": 1,
+  "Search engines were the largest single traffic source for Jamie Tanna's blog (jvt.me) in 2025, at 90,684 visits.": 1,
+  "Social networks sent 29,963 visits to jvt.me in 2025, making them the third-largest channel.": 1,
+  "Social networks sent 29,963 visits to jvt.me in 2025, the third-largest channel.": 1,
+  "The author's own RSS feed drove 1,641 visits to jvt.me in 2025.": 1
+ },
+ "version": "insight-verify-v4"
+}

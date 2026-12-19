@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: capture_worker_failed",
+ "digest": "106ecc4bff6de79a",
+ "resolved_url": null,
+ "url": "https://medium.com@medium.com/@nishantbj/the-complete-2026-ai-agent-roi-measurement-framework-for-ctos-and-engineering-leaders-09c9a9d88add",
+ "verdicts": {
+  "Labor cost avoided (the value of human labor that would otherwise have been needed) is one of the KPIs used to quantify agent impact.": null,
+  "ROI components should be measured from the documented pre-deployment baseline rather than projected or estimated.": null,
+  "The article recommends comparing post-deployment agent performance against a documented pre-deployment baseline of the process the agent replaces or augments, as the basis for ROI calculation.": null,
+  "The baseline cost category is fully-loaded cost per transaction, including labor, tooling, and overhead; escalation is the percentage of cases needing human intervention and its cost.": null,
+  "The five baseline categories map to five value drivers: throughput increase, quality improvement, speed reduction, cost reduction, and escalation reduction.": null,
+  "The pre-deployment baseline (the comparison group) should cover five metric categories: throughput, quality, speed, cost, and escalation.": null
+ },
+ "version": "insight-verify-v4"
+}

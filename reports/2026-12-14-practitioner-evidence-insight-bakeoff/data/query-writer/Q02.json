@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What human review and editor approval criteria do editorial briefs require for AI-assisted articles?",
+  "What fact-checking and source verification standards do editorial teams set for AI-assisted articles?",
+  "What disclosure or labeling requirements do editorial policies set for AI-assisted articles?",
+  "What content brief templates list acceptance criteria for AI-assisted articles, such as originality, tone, and accuracy checks?"
+ ],
+ "keyword_queries": [
+  "editorial brief AI-assisted articles acceptance criteria",
+  "newsroom AI-assisted content brief checklist requirements",
+  "AI-assisted article editorial guidelines human review sign-off"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Identify what acceptance criteria editorial teams have documented in content briefs, guidelines, or policies for AI-assisted articles. Prioritize primary sources such as newsroom AI policies, published editorial standards, style guides, and content brief templates from news organizations, publishers, and content agencies, plus credible reporting or analysis of them. Pages should contain verifiable details such as required human review and editor sign-off, fact-checking and source verification rules, disclosure or labeling requirements, plagiarism and originality checks, bias and tone checks, prohibited uses, and accountability or approval steps.",
+ "question_id": "Q02",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

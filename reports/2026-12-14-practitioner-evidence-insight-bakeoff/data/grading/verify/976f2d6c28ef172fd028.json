@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "acad9242a0b58afe",
+ "resolved_url": "https://github.com/open-agent-power/open-knowledge-studio/blob/main/CONSTITUTION.md",
+ "url": "https://github.com/open-agent-power/open-knowledge-studio/blob/main/CONSTITUTION.md#revision-history",
+ "verdicts": {
+  "In Open Knowledge Studio, a confirms relationship adds 0.1 confidence up to 1.0, while challenges leaves the older entry recallable with [stale].": 1,
+  "In Open Knowledge Studio, three reads promoted a page from provisional to active, so /query injected it as [verified]; the fix required recorded evidence for verification.": 1
+ },
+ "version": "insight-verify-v4"
+}

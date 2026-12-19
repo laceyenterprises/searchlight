@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "9da6d596e4df43c1",
+ "resolved_url": "https://fontsarena.com/blog/do-readers-trust-ai-content-2026-stats-tell-the-story/",
+ "url": "https://fontsarena.com/blog/do-readers-trust-ai-content-2026-stats-tell-the-story",
+ "verdicts": {
+  "A KPMG and University of Melbourne global study found only 46% of people are willing to trust AI systems.": 1,
+  "HubSpot's State of Marketing Report found about eight in ten marketers use AI to create content, indicating readers will increasingly encounter AI-assisted content.": 1,
+  "In the Reuters Institute study, 62% of people were comfortable with entirely human-made news, the highest level among the tested conditions.": 1,
+  "In the Reuters Institute's six-country Generative AI and News study, only 12% of people said they were comfortable with fully AI-made news.": 1,
+  "The KPMG/University of Melbourne study found 66% of people rely on AI output without checking its accuracy, and 56% have made mistakes at work because of AI.": 1,
+  "The Reuters Institute study found comfort rose to 43% when journalists led the work and used AI only as support.": 1,
+  "The Reuters Institute study found comfort with news rose to 21% when AI produced the news with a human in the loop.": 1
+ },
+ "version": "insight-verify-v4"
+}

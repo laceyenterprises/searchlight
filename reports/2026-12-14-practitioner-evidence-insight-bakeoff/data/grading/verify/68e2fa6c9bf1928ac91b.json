@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "d548b3388a2fb15e",
+ "resolved_url": "https://openreview.net/attachment",
+ "url": "https://openreview.net/attachment?id=8Z01lIJdvc&name=pdf#page=1",
+ "verdicts": {
+  "In the Microsoft document QA evaluation, best-model scores on DocFinQA/TAT-QA/SlideVQA were 22%/18%/24% with the full document in the prompt and 6%/8%/10% with static retrieval.": null,
+  "In the Microsoft document QA evaluation, retrieved chunks plus tools scored 46%/43%/38% and full documents plus tools scored 40%/36%/32%.": null,
+  "In the Microsoft evaluation on DocFinQA, semantic routing reached 46% versus 14% and 16% for random and sequential tool routing, and extended thinking plus tools reached 48%.": null
+ },
+ "version": "insight-verify-v4"
+}

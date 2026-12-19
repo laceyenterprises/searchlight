@@ -1,0 +1,174 @@
+{
+ "arm_id": "tavily.search.raw",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.016
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:54:16.756037Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 43859,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-01",
+   "sha256": null,
+   "sha256_kept": "6b1166b98401331f68c2ff588581217024647e2873d36f576e07ac97cc8bea03",
+   "title": "How to implement an AI content review workflow",
+   "url": "https://www.glean.com/perspectives/how-to-implement-an-ai-content-review-workflow"
+  },
+  {
+   "chars_delivered": 15977,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-03-31",
+   "sha256": null,
+   "sha256_kept": "f768c68919123b7305e77164b84a35a34b1c05766fee96331d42272ccde65162",
+   "title": "AI Content Review and Validation Services - ProEdit",
+   "url": "https://proedit.com/ai-content-review-and-validation"
+  },
+  {
+   "chars_delivered": 9250,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-07",
+   "sha256": null,
+   "sha256_kept": "0bcf840aaee3edda6bb87d3922f430eaac6fdba5f1c0ea2317e4d1ff4c0e80cb",
+   "title": "The Judgment Layer: Why Editorial Experience Still Matters as Automation Expands",
+   "url": "https://editorscafe.org/details.php?id=209"
+  },
+  {
+   "chars_delivered": 24907,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "b0a6fa0df90aeaec2bbe16468301aab86a25393e4a443726fe87a8481f780c50",
+   "title": "The definitive playbook for centralized, intelligent content workflow automation | Box Blog",
+   "url": "https://blog.box.com/content-workflow-automation"
+  },
+  {
+   "chars_delivered": 160,
+   "chars_kept": 183,
+   "clip": false,
+   "published": "2026-11-20",
+   "sha256": null,
+   "sha256_kept": "1ee7cb986eee34c32f13e0a3ef44003d62a8715fbfd3baea832b9901929e7fa9",
+   "title": "30 Workflow Automation Examples by Team (With Steps)",
+   "url": "https://www.lindy.ai/blog/workflow-automation-examples"
+  },
+  {
+   "chars_delivered": 20955,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-05-08",
+   "sha256": null,
+   "sha256_kept": "434e123239b943fc67e82bfb916ab066fe14126deacd9f0fce5bf4bbb158a408",
+   "title": "Small AI Policy 2026: ChatGPT Disclosure",
+   "url": "https://manusights.com/blog/small-ai-policy"
+  },
+  {
+   "chars_delivered": 16443,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-25",
+   "sha256": null,
+   "sha256_kept": "f48b729301a2b9c3bccaff8fee52ecb2e0e4229c8d434451a07d33e6375852e7",
+   "title": "AI Content Approval Workflow + Free Review Template - FlyingToast",
+   "url": "https://flyingtoast.ai/blog/ai-content-approval-workflow"
+  },
+  {
+   "chars_delivered": 14079,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "534259fe06123088fc261ac2076d7097f6296aa3ee45592193d5d49f4c0211f1",
+   "title": "Editorial Workflow for Client Collaboration | Mole",
+   "url": "https://www.agentmole.io/features/editorial-workflow"
+  },
+  {
+   "chars_delivered": 38721,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-14",
+   "sha256": null,
+   "sha256_kept": "32edb6e67b86e5a55fedb33772fdff6232d75542092107c948cdc54eecb33ab5",
+   "title": "Editorial Workflow: 8 Steps, Examples & Template (2026)",
+   "url": "https://www.multicollab.com/blog/guide-editorial-workflow"
+  },
+  {
+   "chars_delivered": 23625,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-15",
+   "sha256": null,
+   "sha256_kept": "b6893479f614bbacd3c96a2779cbc610f61158626120bbe617495d79759ab782",
+   "title": "AI Editorial Policies — CIViC documentation",
+   "url": "https://docs.civicdb.org/en/latest/about/ai-editorial-policies.html"
+  }
+ ],
+ "latency_ms": 2573.0,
+ "notices": null,
+ "profile_sha256": "a676f6ea1b4df4ac6b8e3976dc0b750ae005f85fa5f04505077272673b18cca8",
+ "question_id": "Q03",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": "markdown",
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How have editorial teams assigned subject-matter review of AI-assisted drafts in publicly documented workflows?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.raw-Q03-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "fa3cc64db8784227b33f31447c88a4af",
+ "response": {
+  "chars": 215074,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T06:54:14.182998Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

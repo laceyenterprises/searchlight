@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "946e18520c7bc104",
+ "resolved_url": "https://www.synterex.com/post/acceptance-criteria-before-automation-how-regulatory-teams-should-evaluate-ai-assisted-medical-writ",
+ "url": "https://www.synterex.com/post/acceptance-criteria-before-automation-how-regulatory-teams-should-evaluate-ai-assisted-medical-writ",
+ "verdicts": {
+  "Synterex lists Appropriate Certainty as a criterion: language should reflect the strength of the available evidence and not overstate conclusions.": 1,
+  "Synterex lists Context Preservation as a criterion: the output should keep the limitations, qualifiers, and conditions present in the original material.": 1,
+  "Synterex lists Intended Use as a criterion: content should suit the specific document type, audience, and regulatory context.": 1,
+  "Synterex lists Source Support as an acceptance criterion for AI-assisted regulatory medical writing: every important claim should be connectable to an identifiable source.": 1,
+  "Synterex lists Terminology Consistency as a criterion: approved language should be used consistently throughout the document.": 1,
+  "Synterex lists Traceability as a criterion: reviewers should be able to determine how content was generated and what evidence influenced it.": 1
+ },
+ "version": "insight-verify-v4"
+}

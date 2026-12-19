@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3eb058b0d6a63441",
+ "resolved_url": "https://vistasocial.com/insights/what-content-performs-best-on-social-media",
+ "url": "https://vistasocial.com/insights/what-content-performs-best-on-social-media",
+ "verdicts": {
+  "Designed graphics and text cards, the most common brand images, had a 3% lower engagement rate on LinkedIn than the same brand's other images.": 1,
+  "On LinkedIn, 1 to 3 minute videos showed 0% change in engagement rate versus the same brand's other videos, and videos with on-screen captions showed no difference.": 1,
+  "On LinkedIn, inspirational videos had an 11% higher engagement rate than the same brand's other videos.": 1,
+  "On LinkedIn, video posts had a median engagement rate of 3.1% versus 4.8% for image posts, but among brands publishing both formats video was 6% higher than the same brand's images.": 1,
+  "On TikTok, video posts had a median engagement rate of 2.8% versus 0.8% for images, a 96% higher rate among brands publishing both.": 1,
+  "Vista Social's same-brand comparison found video engagement rate higher than images on Facebook, Instagram, LinkedIn and TikTok, while on X images were favored (video -36%).": 1
+ },
+ "version": "insight-verify-v4"
+}

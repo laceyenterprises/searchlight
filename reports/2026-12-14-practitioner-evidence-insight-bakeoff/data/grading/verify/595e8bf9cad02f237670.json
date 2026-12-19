@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "463e9a72c4a5ccab",
+ "resolved_url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+ "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+ "verdicts": {
+  "Anthropic had the highest AI crawl-to-refer ratios in 2025, up to 500,000:1, indicating very little referral traffic back to source sites.": 1,
+  "ChatGPT search links can increase referral counts and lower OpenAI's crawl-to-refer ratio, which reached as much as 3,700:1 in March.": 1,
+  "Cloudflare Radar's 2025 Year in Review reports that Starlink traffic doubled in 2025, including traffic from over 20 new countries/regions.": 1,
+  "Cloudflare identifies the search engine referring traffic using the HTTP referer header, and breaks market share out by device type and operating system.": 1,
+  "Cloudflare measured traffic trends using average daily traffic volume excluding bot traffic during the second full calendar week (January 12-18) of 2025 as the baseline.": 1,
+  "DuckDuckGo's crawl-to-refer ratio stayed below 1:1 for the first three quarters of 2025, then jumped to 1.5:1 in mid-October.": 1,
+  "Google referred the most traffic to sites protected and delivered by Cloudflare in 2025, with a nearly 90% share.": 1,
+  "Google's crawl-to-refer ratio started 2025 just over 3:1, rose to as high as 30:1 by April, then fell back to 3:1 by mid-July.": 1,
+  "In Russia, Yandex held a 65% search market share versus Google's 34%, showing regional variation in search referral sources.": 1,
+  "Other search engines in the top 5 referral sources were Bing (3.1%), Yandex (2.0%), Baidu (1.4%), and DuckDuckGo (1.2%).": 1,
+  "The Cloudflare Radar 2025 Year in Review covers data from January 1 to December 2, 2025, across six sections: Traffic, AI, Adoption & Usage, Connectivity, Security, and Email Security.": 1,
+  "The Cloudflare Radar 2025 Year in Review reports that global Internet traffic grew 19% in 2025, with significant growth starting in August.": 1
+ },
+ "version": "insight-verify-v4"
+}

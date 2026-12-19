@@ -1,0 +1,150 @@
+{
+ "arm_id": "perplexity.research",
+ "cell_sha": "0dcc6b1659a98421",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "nearly **3 million pageviews** for **28 Agents Week posts** published over nine days",
+   "quote_found": false,
+   "source_index": 38,
+   "text": "Cloudflare reported nearly 3 million pageviews for 28 Agents Week posts published over nine days, a combined count rather than per-post.",
+   "url": "https://blog.cloudflare.com/cloudflare-blog-uses-emdash/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**8,076 views and 894 likes** across **35 posts**",
+   "quote_found": false,
+   "source_index": 67,
+   "text": "Nyle Engineering Blog reported 8,076 views and 894 likes across 35 posts from late May through December 26, 2025.",
+   "url": "https://note.com/nyle_engineer/n/na2d645857255?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "**millions of pageviews** across nearly **1,000 publications** since 2015",
+   "quote_found": false,
+   "source_index": 165,
+   "text": "Sii Poland reported millions of pageviews across nearly 1,000 publications since 2015.",
+   "url": "https://sii.pl/en/news-feed/from-passion-and-knowledge-to-millions-of-page-views-the-history-of-the-sii-blog/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**2.1 million pageviews per month** in 2025, up **17%**",
+   "quote_found": false,
+   "source_index": 65,
+   "text": "The GitHub Blog was reported at 2.1 million pageviews per month in 2025, up 17% from its previous six-month average.",
+   "url": "https://contentmarketinginstitute.com/strategy-planning/award-winning-corporate-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**400–600 visits per day** in the recent month and over **1 million Google impressions**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Matmatch's educational engineering articles received 400–600 visits per day and over 1 million Google impressions in the preceding three months.",
+   "url": "https://engineeringcopywriter.com/engineering-content/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "passed **1 million subscribers** in April 2025",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Pragmatic Engineer newsletter passed 1 million subscribers in April 2025.",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**10,588,562 views** across **208 articles**, averaging about **1,500 words** each",
+   "quote_found": false,
+   "source_index": 62,
+   "text": "Gregor Ojstersek's Engineering Leadership newsletter reported 10,588,562 views across 208 articles after three years, averaging about 1,500 words each.",
+   "url": "https://newsletter.eng-leadership.com/p/amazing-3-years-of-writing-the-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**81,668 views** and **246 shares**",
+   "quote_found": false,
+   "source_index": 62,
+   "text": "The most-viewed Engineering Leadership article, on context switching, had 81,668 views and 246 shares.",
+   "url": "https://newsletter.eng-leadership.com/p/amazing-3-years-of-writing-the-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**71,878 views** and **264 shares**",
+   "quote_found": false,
+   "source_index": 62,
+   "text": "The most-shared Engineering Leadership article, a resources list, had 71,878 views and 264 shares.",
+   "url": "https://newsletter.eng-leadership.com/p/amazing-3-years-of-writing-the-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "totaled **463,362 lifetime pageviews**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Sahan Serasinghe's engineering blog totaled 463,362 lifetime pageviews by August 1, 2026.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in-memory caching **86,975**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Serasinghe's in-memory caching article had 86,975 pageviews.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "more than **35%** of views in a recent export lacked a page title",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "More than 35% of views in Serasinghe's recent export lacked a page title, and conversion events were not configured.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "over **100,000 site “reads”** and an average visit of **5.5 minutes**",
+   "quote_found": false,
+   "source_index": 181,
+   "text": "David Álvarez Rosa reported over 100,000 reads and an average visit of 5.5 minutes; his lock-free ring-buffer post led with 17,169 reads.",
+   "url": "https://dev.to/david-alvarez-rosa/one-hundred-thousand-reads-1mej",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about **53%** of visitors dropped off within the first **5%** of page length",
+   "quote_found": false,
+   "source_index": 46,
+   "text": "For one long technical post on lucalp's blog, about 53% of visitors dropped off within the first 5% of page length, and about 9% reached 80–85% page depth.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**184 human visits**, mostly to research documents, with **21.5 seconds median visible-tab time**",
+   "quote_found": false,
+   "source_index": 57,
+   "text": "Cyrus Sarkosh's site recorded 184 human visits in a month with 21.5 seconds median visible-tab time per document, and 37% of 145 document reads held a body section mid-screen for five seconds.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q08",
+ "render": {
+  "chars_in": 4843,
+  "chars_out": 4843,
+  "citations_mapped": 14,
+  "citations_unmapped": 0,
+  "renderer": "perplexity-agent"
+ },
+ "render_sha": "a96de33f98f14c49"
+}

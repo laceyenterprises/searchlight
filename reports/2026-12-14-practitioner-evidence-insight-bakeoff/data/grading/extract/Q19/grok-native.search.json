@@ -1,0 +1,267 @@
+{
+ "arm_id": "grok-native.search",
+ "cell_sha": "942b1ee0f5397fb5",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "gemma-4-31b endorsed the stale claim **14/50** times when it had to find the page in a search menu, and **0/50** when the same Wikipedia page was in the prompt.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Walters, Chen, and Toni's study, gemma-4-31b endorsed the stale claim 14/50 times on sports claims when it had to find the page in a search menu, versus 0/50 when the same Wikipedia page was in the prompt.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "gpt-oss-20b: **11/47** stale endorsements with search vs **1/50** with the page in the prompt.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "gpt-oss-20b gave 11/47 stale endorsements with search versus 1/50 with the page in the prompt.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "qwen3-8b: **16/49** vs **8/49**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "qwen3-8b gave 16/49 stale endorsements with search versus 8/49 with the page in the prompt.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Providing the page “reduces failures but does not eliminate them.”",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Providing the page in the prompt reduces stale-fact failures but does not eliminate them.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Restating the full prompt after each opened page recovered **41 of 157** failed fact-sheet checks (**26.1%**; **4.5–57.1%** across six re-run configurations).",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Restating the full prompt after each opened page recovered 41 of 157 failed fact-sheet checks (26.1%).",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "snippet-only episodes (retrieved, no page opened) were stale **6.4%** of the time (**87/1,366**) vs **1.3%** when an opened page was cited (**8/632**).",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Pooled over seven configurations, snippet-only episodes were stale 6.4% (87/1,366) of the time versus 1.3% (8/632) when an opened page was cited.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sports, open models: snippet-only answers stale **20.2%** vs **2.1%** when a page was opened and cited.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "For sports claims with open models, snippet-only answers were stale 20.2% of the time versus 2.1% when a page was opened and cited.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search raised claim-check accuracy by **27–42** points",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Search raised claim-check accuracy by 27–42 points in the Walters et al. study.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in failures the retrieved club can rank above the outdated club in upper layers, then the outdated club overtakes in the final layers.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In failure cases the retrieved club can rank above the outdated club in upper layers, then the outdated club overtakes in the final layers.",
+   "url": "https://arxiv.org/html/2610.21731v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 80 products | 23 / 23 | 26 / 26 | **40 / 40** |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In OpenRouter's test at 80 products, CAG (all docs in prompt) answered 40/40 for both models, versus 23/23 for plain RAG and 26/26 for hybrid RAG.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 600 | 10 / 10 | 17 / 17 | **31 / 35** |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "At 600 products, CAG got 31/35 correct versus 17/17 for hybrid RAG and 10/10 for plain RAG.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 3,000 | 9 / 9 | 17 / 16 | **31 / 32** |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "At 3,000 products, CAG got 31/32 correct versus 17/16 for hybrid RAG and 9/9 for plain RAG.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CAG answered **14 to 18** more questions than hybrid RAG, mostly two-hop items.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "CAG answered 14 to 18 more questions than hybrid RAG, mostly two-hop items.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Two-hop (12) | 0 / 0 | 1 / 0 | **11 / 12** |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On two-hop questions in the large catalog, CAG got 11/12 and 12 of 12 (Luna/DeepSeek: 11/12) while hybrid RAG got 1/0 and plain RAG 0/0.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hybrid RAG matched CAG on single-fact questions.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Hybrid RAG matched CAG on single-fact questions.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "plain RAG answered all 8 name lookups and **0 of 8** SKU lookups; the right page ranked **690th–2,384th** of 3,000.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On the 3,000-product catalog, plain RAG answered all 8 name lookups but 0 of 8 SKU lookups, with the right page ranked 690th–2,384th.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the second page ranked **18th–799th** and was never sent.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In two-hop questions, the second page ranked 18th–799th in retrieval and was never sent to the model.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CAG got **12/12** on the small catalog and **4 or 5 of 12** on the large one. RAG sends only 5 pages",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On whole-catalog counting, CAG got 12/12 on the small catalog but only 4 or 5 of 12 on the large one, while RAG sends only 5 pages.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "answered **all 40** large-catalog questions on both models.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "A model with two catalog tools (lookup and filter/sort) answered all 40 large-catalog questions on both models.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "synthetic templated catalog; one run per setup, so small differences are noise.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The OpenRouter results come from a synthetic templated catalog with one run per setup, so small differences are noise.",
+   "url": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| LlamaCloud premium, long-context | **59.6%** | **61.1%** |",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In SurfSense's benchmark, LlamaCloud premium long-context reached 59.6% accuracy versus 53.2% for SurfSense agentic RAG.",
+   "url": "https://www.surfsense.com/blog/agentic-rag-vs-long-context-llms-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the agentic-RAG vs premium-long-context gap did **not** clear that bar and “could plausibly be sample noise.”",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Premium long-context beat agentic RAG by about 6 points, but the gap did not clear McNemar significance and could plausibly be sample noise.",
+   "url": "https://www.surfsense.com/blog/agentic-rag-vs-long-context-llms-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "agentic RAG **$0.0827** per question vs LlamaCloud premium **$0.1885** and Azure premium **$0.2051**.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Agentic RAG cost $0.0827 per question versus $0.1885 for LlamaCloud premium and $0.2051 for Azure premium long-context.",
+   "url": "https://www.surfsense.com/blog/agentic-rag-vs-long-context-llms-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Premium layout-aware parsing: **+4 to +9** accuracy points over basic parsers on the same questions.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Premium layout-aware parsing gave +4 to +9 accuracy points over basic parsers on the same questions.",
+   "url": "https://www.surfsense.com/blog/agentic-rag-vs-long-context-llms-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Native PDF intrinsic failure rate **7.0%**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Native PDF attachment had a 7.0% intrinsic failure rate, while agentic RAG had 0/171 failures.",
+   "url": "https://www.surfsense.com/blog/agentic-rag-vs-long-context-llms-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "long context is **not reliably** more accurate than RAG: it avoids retrieval misses; RAG avoids distraction when the right passage is buried among similar ones.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "INFRO states long context is not reliably more accurate than RAG: it avoids retrieval misses, while RAG avoids distraction when the right passage is buried among similar ones.",
+   "url": "https://infro.io/blog/rag-vs-long-context-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "across all experiments, model performance consistently degrades with increasing input length,” even on simple tasks",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Chroma's July 2025 'Context Rot' report found model performance consistently degrades with increasing input length across 18 models.",
+   "url": "https://infro.io/blog/rag-vs-long-context-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recommends measuring both on 100–300 real questions, plus a hybrid of top **30–50** retrieved chunks into a long-context model.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "INFRO recommends a hybrid of top 30–50 retrieved chunks into a long-context model, and measuring both on 100–300 real questions.",
+   "url": "https://infro.io/blog/rag-vs-long-context-2026",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q19",
+ "render": {
+  "chars_in": 6931,
+  "chars_out": 6931,
+  "citations_mapped": 6,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "c149f211549f89a5"
+}

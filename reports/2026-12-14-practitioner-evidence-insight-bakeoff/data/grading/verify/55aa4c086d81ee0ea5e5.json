@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "cf0b8eaf60b0d309",
+ "resolved_url": "https://classmethod.jp/cases/levtech/",
+ "url": "https://classmethod.jp/cases/levtech/",
+ "verdicts": {
+  "Levtech upgraded to the paid Publication Pro in March 2024 for access analytics and review features, and reports the effect is worth the cost.": 1,
+  "Levtech's blog is maintaining a pace of 10 or more posts per month after launching its Zenn Publication.": 1,
+  "Levtech's blog team moved to making review optional, set the goal as continued output rather than post count or PV, and separated from the parent company's tech blog, after which posts and PV improved greatly.": 1,
+  "Levtech's development blog, before the change, struggled with page views (PV), which lowered writers' motivation.": 1,
+  "Levtech's development department reported that after opening a Zenn Publication and changing its blog operation, monthly average posts rose from 0.16 (2023) to 15 (2024), and monthly PV rose from 700 to 27,000 (2024 figure aggregated over Feb–Apr).": 1,
+  "Levtech's engineer-editor-in-chief found that Zenn was overwhelmingly more readable than the company's own domain after opening the Publication.": 1
+ },
+ "version": "insight-verify-v4"
+}

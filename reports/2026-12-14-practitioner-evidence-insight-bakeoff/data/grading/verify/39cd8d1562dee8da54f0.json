@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "865c8929213d97e9",
+ "resolved_url": "https://www.readsignal.io/article/hacker-news-strategy-developer-audience-aeo-citation-2026",
+ "url": "https://www.readsignal.io/article/hacker-news-strategy-developer-audience-aeo-citation-2026",
+ "verdicts": {
+  "A typical HN front-page thread contains 80 to 600 comments averaging 180 to 320 words each.": 1,
+  "According to the Y Combinator 2025 community report, 38 percent of Hacker News visitors arrived via referral from an LLM-mediated context.": 1,
+  "By comparison, the average r/programming Reddit thread runs 40 to 90 comments at 60 to 140 words each.": 1,
+  "Common Crawl May 2026 data showed news.ycombinator.com as the second-most-frequently-cited single-domain source in developer-topic queries across ChatGPT, Claude, and Perplexity, behind only Stack Overflow.": 1,
+  "Hacker News had crossed 6 million monthly unique visitors and 4.1 million daily page views, per Y Combinator's 2025 community report.": 1,
+  "The RedPajama-v2 dataset paper (2024) documented that HN content had a 4.7x higher inclusion rate in the filtered training corpus relative to its raw share of crawled text.": 1
+ },
+ "version": "insight-verify-v4"
+}

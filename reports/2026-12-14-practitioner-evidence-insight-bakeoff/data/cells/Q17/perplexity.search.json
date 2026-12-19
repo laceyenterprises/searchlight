@@ -1,0 +1,165 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 12
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:45:29.111567Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1521,
+   "chars_kept": 1453,
+   "clip": true,
+   "published": "2026-03-02",
+   "sha256": null,
+   "sha256_kept": "71f498f56240151b83317434084d69cc39f263ee10deeb5367e9519e930c2232",
+   "title": "Memory Entry | Databricks API Reference",
+   "url": "https://docs.databricks.com/api/agent-kit/v1/memory-entry"
+  },
+  {
+   "chars_delivered": 2012,
+   "chars_kept": 2007,
+   "clip": true,
+   "published": "2026-02-26",
+   "sha256": null,
+   "sha256_kept": "0ec206099af0cd7193a1ca65f357b72623fb28dc4f3b53aef3b4fb0428dedcaa",
+   "title": "Memory poisoning in AI agents: exploits that wait",
+   "url": "https://christian-schneider.net/blog/persistent-memory-poisoning-in-ai-agents/"
+  },
+  {
+   "chars_delivered": 371,
+   "chars_kept": 394,
+   "clip": false,
+   "published": "2025-12-25",
+   "sha256": null,
+   "sha256_kept": "40ccf6c6dd82c3083534edb6691aa9d9731339a888cb1dbf0b7f7731bd078f12",
+   "title": "Knowledge Graphs for Agents",
+   "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/"
+  },
+  {
+   "chars_delivered": 116,
+   "chars_kept": 139,
+   "clip": false,
+   "published": "2025-12-14",
+   "sha256": null,
+   "sha256_kept": "8c3b656ee2504e024c04e27101206f0030f3ddbd6dfdd2b0e92fae5bcde36059",
+   "title": "What are Enterprise Knowledge Management Systems?",
+   "url": "https://coworker.ai/blog/enterprise-knowledge-management-systems"
+  },
+  {
+   "chars_delivered": 2841,
+   "chars_kept": 2860,
+   "clip": false,
+   "published": "2026-11-13",
+   "sha256": null,
+   "sha256_kept": "5455cec71dc49ad682cc00589fd812cbd7b13b419252b73e135b265676f360a0",
+   "title": "COGX: Agent Memory Exchange Format - Cognee Documentation",
+   "url": "https://docs.cognee.ai/core-concepts/further-concepts/cogx"
+  },
+  {
+   "chars_delivered": 975,
+   "chars_kept": 982,
+   "clip": false,
+   "published": "2026-09-22",
+   "sha256": null,
+   "sha256_kept": "f940d9e995b5e2e30e849ab1a130d47430bd0555206f8b53d754a090b8ab7133",
+   "title": "GitHub - DrNFRZM/provenance-aware-agent-memory: A simulation comparing provenance, verification, and quarantine policies for agent memory.",
+   "url": "https://github.com/DrNFRZM/provenance-aware-agent-memory/tree/main"
+  },
+  {
+   "chars_delivered": 253,
+   "chars_kept": 276,
+   "clip": false,
+   "published": "2026-01-28",
+   "sha256": null,
+   "sha256_kept": "ffa5cb06d86b2506c57f97fc14d825daf32566929caeb4e527581fad7557a4c3",
+   "title": "guides_4_AIagents/guide_KG_DataProvenanceEvidenceTracking.md at master · GSA/guides_4_AIagents",
+   "url": "https://github.com/GSA/guides_4_AIagents/blob/master/guide_KG_DataProvenanceEvidenceTracking.md"
+  },
+  {
+   "chars_delivered": 828,
+   "chars_kept": 823,
+   "clip": true,
+   "published": "2026-10-15",
+   "sha256": null,
+   "sha256_kept": "45ab6b7e6d475a4153cf3f282031cfccc44daa11163d313ecf3f3fa1d08c565b",
+   "title": "Remembra — Agent Memory Atlas",
+   "url": "https://neoneye.github.io/agent-memory-atlas/systems/remembra/"
+  },
+  {
+   "chars_delivered": 822,
+   "chars_kept": 845,
+   "clip": false,
+   "published": "2026-04-10",
+   "sha256": null,
+   "sha256_kept": "1067b2a953b8ba504dc2ef045667722e8b3537602ce8f00f518bc6d621a709c2",
+   "title": "Agent Memory Poisoning: The Attack That Persists Across Sessions",
+   "url": "https://tianpan.co/blog/2026/04/10/agent-memory-poisoning-persistent-compromise"
+  },
+  {
+   "chars_delivered": 748,
+   "chars_kept": 771,
+   "clip": false,
+   "published": "2026-03-26",
+   "sha256": null,
+   "sha256_kept": "cd8fb67b60ebdd20b9c2cb3b02deb373909622df14c62209e5698d1ecfc6175c",
+   "title": "agent-knowledge/docs/USER-MANUAL.md at main · keshrath/agent-knowledge",
+   "url": "https://github.com/keshrath/agent-knowledge/blob/main/docs/USER-MANUAL.md"
+  }
+ ],
+ "latency_ms": 383.5,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "AI agent knowledge base provenance confidence tags",
+    "RAG metadata source confidence level labels",
+    "agent memory entries source trust score metadata"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "a4b7bcabb3124446ad4c0a4067ff1291",
+ "response": {
+  "chars": 14585,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:45:28.728045Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

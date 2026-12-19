@@ -1,0 +1,32 @@
+{
+ "capture": "captured",
+ "digest": "00164eaac33d6c15",
+ "resolved_url": "https://survey.stackoverflow.co/2025/",
+ "url": "https://survey.stackoverflow.co/2025/",
+ "verdicts": {
+  "37% of 18-24 year olds want 'Chat (people)' content, compared to 20% of 55-64 year olds.": 1,
+  "All age groups in the 2025 Stack Overflow Developer Survey want lists and articles, while younger developers show significantly higher interest in social and interactive formats.": 1,
+  "Among developers surveyed in 2025, Markdown was the most admired sync tool for the third year, and GitHub became the top desired tool for code documentation and collaboration, replacing Jira.": 1,
+  "Among the youngest cohort, 39% want 'Coding challenges', consistent with a motivation to skill up.": 1,
+  "In the 2025 Stack Overflow Developer Survey, 26.6% of respondents wanted videos as a developer content format, fewer than the 47.6% who wanted long-form articles.": 0,
+  "In the 2025 Stack Overflow Developer Survey, 36.3% of respondents said they learned to use AI-enabled tools required for their job or career in the past year.": 0,
+  "In the 2025 Stack Overflow Developer Survey, 37% of 18-24 year olds want \"Chat (people)\" compared with 20% of 55-64 year olds.": 1,
+  "In the 2025 Stack Overflow Developer Survey, 37% of 18-24 year olds wanted \"Chat (people)\" content, compared with only 20% of 55-64 year olds.": 1,
+  "In the 2025 Stack Overflow Developer Survey, 39% of the youngest cohort want \"Coding challenges\", which aligns with a motivation to skill up.": 1,
+  "In the 2025 Stack Overflow Developer Survey, long-form articles were the most wanted developer content format at 47.6% of respondents, ahead of AI chat (40.8%).": 0,
+  "In the 2025 Stack Overflow Developer Survey, long-form articles were the most wanted developer content format, selected by 47.6% of respondents.": 0,
+  "In the Stack Overflow 2025 survey, chat (bot/AI) was wanted by 33.2% of respondents as a content format.": 0,
+  "In the Stack Overflow 2025 survey, day-in-the-life profiles and expert interviews were wanted by 19% of respondents.": 0,
+  "In the Stack Overflow 2025 survey, lists of recommendations (tools, frameworks, technologies) were the most wanted content format at 47.6%.": 0,
+  "In the Stack Overflow 2025 survey, long-form articles were wanted by 40.8% of respondents as a content format.": 0,
+  "In the Stack Overflow 2025 survey, message boards were wanted by 17.8% of respondents as a content format.": 0,
+  "In the Stack Overflow 2025 survey, videos were wanted by 25% of respondents as a content format.": 0,
+  "Interest in chatting with people was 37% for ages 18–24 versus 20% for ages 55–64, showing younger developers favor social and interactive formats.": 1,
+  "Message boards were wanted as a developer content format by 19% of respondents, and videos by 26.6%, both well below long-form articles.": 0,
+  "Respondents learning to code use YouTube for community more than professional developers do (70% vs. 60%).": 1,
+  "Stack Overflow was the community/resource platform used by the most respondents (84.2%), ahead of GitHub (public) at 66.9%, YouTube at 60.5%, Reddit at 53.7% and Stack Exchange at 46.5%.": 0,
+  "The 2025 Stack Overflow Developer Survey found that all age groups want lists and articles as developer content, while younger developers show significantly higher interest in social and interactive formats.": 1,
+  "The 2025 Stack Overflow survey found that all age groups want lists and articles, while younger developers show significantly higher interest in social and interactive formats.": 1
+ },
+ "version": "insight-verify-v4"
+}

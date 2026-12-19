@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "d10394912bd3ec2f",
+ "resolved_url": "https://www.outrank.so/blog/website-traffic-sources",
+ "url": "https://www.outrank.so/blog/website-traffic-sources",
+ "verdicts": {
+  "BrightEdge's 2019 channel share research found organic search accounted for 53.3% of traffic and organic social for 5%.": 1,
+  "BrightEdge's 2019 channel share research put organic search at 53.3% of traffic and organic social at 5%.": 1,
+  "Clicks from email apps usually arrive as Direct because the apps send no referrer, while webmail clicks appear as Referral from the webmail domain, unless links are tagged.": 1,
+  "Conductor's 2025 benchmarks measured AI referrals at about 1.08% of traffic across 10 industries.": 1,
+  "GA4 sorts every visit into one of about 20 default channels based on source, medium and campaign name; the main sources include organic search, direct, referral, social, email, paid and AI assistants.": 1,
+  "Google Analytics 4 assigns every visit to one default channel (about 20 exist) using a fixed rule based on source, medium and campaign name.": 1,
+  "In Outrank's study of 415 sites, median Google impressions grew 2.18x between October 2025 and August 2026 while clicks grew only 22%, as AI Overviews answered more queries on the results page.": 1,
+  "In Outrank's study of 415 sites, median Google impressions grew 2.18× between October 2025 and August 2026 while clicks grew only 22%, attributed to AI Overviews answering queries on the results page.": 1,
+  "Organic search is the only channel that can be analyzed query by query, via Google Search Console.": 1,
+  "The source does not present traffic breakdowns from developer blogs specifically; it is a general explainer of GA4 channels and benchmarks.": 1,
+  "The source does not provide breakdowns specific to developer blogs; its figures are general cross-site benchmarks.": 1,
+  "Without tags, email clicks from mail apps usually arrive as Direct, and clicks from webmail show up as Referral from the webmail domain.": 1
+ },
+ "version": "insight-verify-v4"
+}

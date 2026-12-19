@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What metadata fields do teams add to AI agent knowledge base entries to record source provenance?",
+  "How do teams label confidence or verification status on AI agent knowledge base entries?",
+  "How do AI agent prompts or retrieval pipelines use source and confidence tags from the knowledge base?",
+  "What example schemas or frontmatter formats tag AI agent knowledge base entries with source and confidence?"
+ ],
+ "keyword_queries": [
+  "AI agent knowledge base provenance confidence tags",
+  "RAG metadata source confidence level labels",
+  "agent memory entries source trust score metadata"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Identify what metadata tags, labels, or fields teams have used to indicate the source or confidence level of knowledge-base entries (documents, chunks, memories) supplied to AI agents, such as in RAG pipelines, agent memory stores, and enterprise knowledge bases. Prioritize primary sources and credible reporting: engineering blogs, official documentation (vector databases, agent frameworks, knowledge management tools), technical write-ups, and open-source repositories. Pages should contain concrete tag or field names (e.g., source, provenance, confidence score, verified, trust level, last_reviewed), example schemas or prompts, and how agents use these tags to weigh or cite information.",
+ "question_id": "Q17",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

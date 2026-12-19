@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "6e263e1736b6c436",
+ "resolved_url": "https://arxiv.org/html/2605.06635",
+ "url": "https://arxiv.org/html/2605.06635",
+ "verdicts": {
+  "Across 14 LLMs, link validity and relevance were high but Fact Check accuracy was only 39–77% for the strongest frontier models.": 1,
+  "The Fact Check LLM judge was calibrated against human judgment through manual review of 50–100 LLM judgments.": 1,
+  "The Fact Check dimension uses an LLM-as-a-judge to compare facts, numbers, dates and assertions in the attribution text against the retrieved source, scoring 1 only if supported or consistent and 0 if contradicted, absent, or uncertain.": 1,
+  "The Fact Check evaluator uses an LLM-as-a-judge to give a binary score: 1 if facts are supported or consistent, 0 if contradicted, absent, or uncertain.": 1,
+  "The Link Works dimension checks URL accessibility without LLM inference, scoring 1 if the cited URL returns accessible content and 0 on HTTP errors, timeouts, or blocked access.": 1,
+  "The Relevant Content dimension uses an LLM-as-a-judge to decide whether the cited source (truncated to 5,000 characters) addresses the same topic as the claim, giving a binary score with an explanation.": 1,
+  "The arXiv paper's evaluation framework parses a deep research agent's Markdown output into an AttributionDocument of citation-claim pairs, then fetches each cited source and scores every pair on three dimensions.": 1,
+  "The framework evaluates each citation on three dimensions: Link Works, Relevant Content, and Fact Check.": 1,
+  "The framework retrieves the actual cited content so evaluators can judge each citation against its source, rather than verifying claims in isolation.": 1,
+  "The framework's parser uses sentence-level segmentation and backward attribution, so a citation at the end of a passage is applied to all preceding uncited sentences in that passage.": 1,
+  "The source attribution framework uses a Markdown AST parser to extract citation-claim pairs from LLM-generated reports without requiring LLM inference.": 1
+ },
+ "version": "insight-verify-v4"
+}

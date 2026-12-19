@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "e5dd42d18fd317f3",
+ "resolved_url": "https://arxiv.org/html/2610.10170",
+ "url": "https://arxiv.org/html/2610.10170",
+ "verdicts": {
+  "Gold structure outperformed LLM-induced structure on Wikipedia but not on QASPER.": 1,
+  "In the placebo-controlled ablation, structure-aligned chunking with real heading paths outperformed contextualized fixed windows by +0.022 cov-nDCG@10 on one corpus and +0.012 on the other.": 1,
+  "LLM-written per-chunk contexts on fixed windows (A1) lose to bare structural cutting with no prefix (A2).": 1,
+  "Most of the gain from structure comes from where text is cut rather than what is prepended; boundary placement is worth two to four times the heading-path step on both corpora.": 1,
+  "Naive two-stage hierarchical retrieval (routing to sections first) reduced cov-nDCG@10 by 0.033 and 0.015 on the two corpora, attributed to first-stage section recall.": 1,
+  "Re-cutting the same text at structural boundaries with no prefix (A0→A2) gains +0.041 cov-nDCG@10 on Wikipedia-FA and +0.019 on QASPER, larger than the heading-path step (+0.011 and +0.009).": 1,
+  "Structure-aligned chunking improves recall as well as ranking: on QASPER, strong-embedder recall@50 rises from 0.248 (fixed windows A0) to 0.302 (A3).": 1,
+  "Structure-aligned chunks with real heading paths also beat the shuffled-heading placebo by +0.010 and +0.016 cov-nDCG@10 across the two corpora, indicating the gain comes from content rather than token injection.": 1,
+  "Structure-aligned chunks with real heading paths beat contextualized fixed windows by +0.022 cov-nDCG@10 on Wikipedia Featured Articles and +0.012 on QASPER, both Holm-significant.": 1,
+  "The effects are small in magnitude (dz 0.06-0.11) but Holm-significant and consistent across both corpora; the authors claim reliability, not magnitude.": 1,
+  "The measured effects of structure are small (dz 0.06-0.11) but Holm-significant and consistent across the two corpora.": 1,
+  "The study concludes that organization helps and that the cause is the content of the structure, not merely added tokens.": 1
+ },
+ "version": "insight-verify-v4"
+}

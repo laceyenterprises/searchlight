@@ -1,0 +1,553 @@
+{
+ "arm_id": "brave.search",
+ "cell_sha": "278af2f18621c31e",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "a contrarian text post reportedly reached 145,000 impressions, a following infographic reached roughly 100,000, and the founder grew past 12,000 followers in under three months",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A Reddit-reported case of a custom AI solutions founder's LinkedIn content reportedly reached 145,000 impressions with a contrarian text post, a following infographic reached roughly 100,000, and the founder grew past 12,000 followers in under three months; these numbers are self-reported and unverified.",
+   "url": "https://elma.sh/blog/linkedin-thought-leadership-b2b-founder-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "I literally copied three of their tactics and saw a 15% lift in MQL-to-SQL conversion.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Marcus T., a VP of Marketing at a Series B SaaS firm, said he copied three tactics from Drift's published ABM playbook and saw a 15% lift in MQL-to-SQL conversion.",
+   "url": "https://synthetic.gatherhq.com/report/725c6d02-be43-41c5-9a16-3b06a24503eb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Judged purely on direct cost per lead, they’ll look expensive, and you’ll probably switch them off too early.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The source does not report qualified leads from organic thought-leadership posts; it advises measuring Thought Leader Ads on reach and engagement and on uplift in other campaigns, not direct cost per lead.",
+   "url": "https://www.florescomedia.com/linkedin-thought-leader-ads-a-complete-guide/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "HubSpot's 2025 report found that companies with active thought leaders see 2.7x more qualified leads than competitors without.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HubSpot's 2025 report, as cited by InfluenceFlow, found companies with active thought leaders see 2.7x more qualified leads than competitors without them.",
+   "url": "https://influenceflow.io/resources/thought-leadership-content-for-b2b-growth-the-complete-2026-strategy-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "One founder-operator duo reported reaching 10 million impressions in 12 months treating content as a system with distinct funnel stages",
+   "quote_found": true,
+   "resolved_url": "https://trysapience.com/blog",
+   "source_index": 5,
+   "text": "One founder-operator duo reported that 75% of their pipeline came directly from LinkedIn by the end of a year in which they reached 10 million impressions treating content as a system.",
+   "url": "https://trysapience.com/blog/thought-leadership-content-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "48% said a vendor's thought leadership influenced \"a lot\" or \"a great deal\" whether that vendor made the initial consideration list.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Edelman/LinkedIn 2026 B2B Thought Leadership Impact Report found that 48% of decision-makers said a vendor's thought leadership influenced 'a lot' or 'a great deal' whether that vendor made the initial consideration list, a purchase-framed measure of influence rather than a count of qualified leads.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**990+ webinar registrations and 124+ deals** to date, across six webinars",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "YOYABA's HubSpot DACH webinar campaigns using thought leader ads (promoted posts from internal voices, external creators and speakers) generated 990+ webinar registrations and 124+ deals across six webinars.",
+   "url": "https://www.yoyaba.com/en/blog/linkedin-thought-leader-ads",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A mid-market SaaS firm that ran a six-month original research campaign generated 1.8 million impressions, 580 marketing-qualified leads",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A mid-market SaaS firm's six-month original research campaign generated 580 marketing-qualified leads, along with 1.8 million impressions.",
+   "url": "https://www.darkmatter.nz/what-is-thought-leadership-content-and-how-does-it-work-for-b2b-companies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "And **23%** had begun working with the organisation that produced it",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "According to Edelman/LinkedIn research cited by Considered Content, 23% of decision-makers said a piece of thought leadership led them to begin working with the organisation that produced it.",
+   "url": "https://www.consideredcontent.com/why-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "41% of “marketing sourced leads” were not sales accepted because the content attracted the wrong problem awareness level.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Proven ROI's internal analysis of 60 B2B engagements with thought leadership as the primary initiative found that 41% of marketing sourced leads were not sales accepted because the content attracted the wrong problem awareness level.",
+   "url": "https://www.provenroi.com/blog/build-a-thought-leadership-content-strategy-for-b2b-brands",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Reddit author reported high impressions, follower growth, and inbound direct messages.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Reddit author reported high impressions, follower growth, and inbound direct messages, but the article states these are not interchangeable with revenue or proof of a durable acquisition channel.",
+   "url": "https://elma.sh/blog/linkedin-thought-leadership-b2b-founder-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Company X published this thought leadership piece and it generated 47 qualified leads worth $2.3M in pipeline",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Tanya gave a hypothetical example of the attribution she wants: a thought leadership piece generating 47 qualified leads worth $2.3M in pipeline.",
+   "url": "https://synthetic.gatherhq.com/report/725c6d02-be43-41c5-9a16-3b06a24503eb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There’s no lead generation or website conversion option, and only event posts get a button.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "LinkedIn Thought Leader Ads offer no lead generation or website conversion option, and only event posts get a button, so they are built for reach and trust rather than lead capture.",
+   "url": "https://www.florescomedia.com/linkedin-thought-leader-ads-a-complete-guide/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "those leads have a 34% higher close rate because the buyer already trusts you.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Leads from companies with active thought leaders have a 34% higher close rate, according to the HubSpot 2025 report as cited, because buyers already trust them.",
+   "url": "https://influenceflow.io/resources/thought-leadership-content-for-b2b-growth-the-complete-2026-strategy-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "We sent 847 LinkedIn connection requests for a B2B logistics client over 28 days. 63 replied. 8 booked a call. 2 closed in 30 days.",
+   "quote_found": true,
+   "resolved_url": "https://trysapience.com/blog",
+   "source_index": 5,
+   "text": "An example results post described a B2B logistics client campaign in which 847 LinkedIn connection requests over 28 days led to 63 replies, 8 booked calls, and 2 deals closed within 30 days.",
+   "url": "https://trysapience.com/blog/thought-leadership-content-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "59% of final decision-makers said a vendor's poor or absent thought leadership contributed to that vendor being removed from consideration.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the Edelman/LinkedIn survey, 59% of final decision-makers (base 317) said a vendor's poor or absent thought leadership contributed to that vendor being removed from consideration during an evaluation.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **best-performing post brought in 150 registrations and converted 25 deals** on its own",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "HubSpot's single best-performing thought leader post brought in 150 registrations and converted 25 deals.",
+   "url": "https://www.yoyaba.com/en/blog/linkedin-thought-leader-ads",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a 2.7% CTR on the LinkedIn promotion of its core research report, 350 of those MQLs sourced from a single asset.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In that SaaS firm's campaign, 350 of the 580 MQLs came from a single asset, its core research report, which was promoted on LinkedIn with a 2.7% CTR.",
+   "url": "https://www.darkmatter.nz/what-is-thought-leadership-content-and-how-does-it-work-for-b2b-companies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Three-quarters** of decision-makers and c-suite execs say a piece of thought leadership led them to research a product/service they weren’t previously considering",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Three-quarters of decision-makers and c-suite executives said a piece of thought leadership led them to research a product or service they weren't previously considering.",
+   "url": "https://www.consideredcontent.com/why-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even with that spend, inbound demo requests fell 22% quarter over quarter.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The anonymized mid-market B2B services client saw inbound demo requests fall 22% quarter over quarter despite $48,000 on content creation and distribution and $62,000 on paid search in the 90 days before engagement.",
+   "url": "https://www.provenroi.com/blog/build-a-thought-leadership-content-strategy-for-b2b-brands",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "across 33 posts for the same company, the personal account’s median impressions were reportedly 44 versus 11 for the brand account",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A Reddit commenter reported that across 33 posts for the same company, the personal account's median impressions were 44 versus 11 for the brand account.",
+   "url": "https://elma.sh/blog/linkedin-thought-leadership-b2b-founder-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "No respondent reported seeing content with credible revenue attribution attached",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In this synthetic pre-research, no respondent reported seeing content with credible revenue attribution attached.",
+   "url": "https://synthetic.gatherhq.com/report/725c6d02-be43-41c5-9a16-3b06a24503eb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It counts every click on the post, including the ones that never leave LinkedIn.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "ZenABM's 2026 benchmarks found a median Thought Leader Ads click-through rate of 2.68% versus 0.42% for single image ads, but that rate counts every click on the post, including clicks that stay on LinkedIn.",
+   "url": "https://www.florescomedia.com/linkedin-thought-leader-ads-a-complete-guide/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "B2B marketers who invest in **thought leadership content for B2B growth** see a 67% increase in qualified leads compared to those using only promotional content.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "LinkedIn reportedly found that B2B marketers investing in thought leadership content see a 67% increase in qualified leads compared with those using only promotional content.",
+   "url": "https://influenceflow.io/resources/thought-leadership-content-for-b2b-growth-the-complete-2026-strategy-guide/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "54% say thought leadership prompted them to research products they weren't previously considering",
+   "quote_found": true,
+   "resolved_url": "https://trysapience.com/blog",
+   "source_index": 5,
+   "text": "The 2025 Edelman-LinkedIn report found 54% of B2B decision-makers said thought leadership prompted them to research products they weren't previously considering.",
+   "url": "https://trysapience.com/blog/thought-leadership-content-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "76% of decision-makers said thought leadership shared or discussed within the group helped assess whether a vendor understood the organization's needs and priorities, and 52% said it helped the group ",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "76% of decision-makers said thought leadership shared or discussed within the buying group helped assess whether a vendor understood the organization's needs, and 52% said it helped the group decide which vendor to select.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On average, **37% of HubSpot's webinar registrants** came from creator and thought leader ad campaigns",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "On average, 37% of HubSpot's webinar registrants came from creator and thought leader ad campaigns.",
+   "url": "https://www.yoyaba.com/en/blog/linkedin-thought-leader-ads",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only 29% of B2B companies can link sales wins back to specific thought leadership efforts.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Only 29% of B2B companies can link sales wins back to specific thought leadership efforts, according to Edelman's research.",
+   "url": "https://www.darkmatter.nz/what-is-thought-leadership-content-and-how-does-it-work-for-b2b-companies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**58% of C-suite execs** say they are likely or extremely likely to make a purchase decision as a direct consequence of consuming thought leadership content.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "IBM Institute for Business Value found that 58% of C-suite executives are likely or extremely likely to make a purchase decision as a direct consequence of consuming thought leadership content.",
+   "url": "https://www.consideredcontent.com/why-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The website had 380 indexed URLs, yet fewer than 20 pages generated meaningful non branded organic clicks.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The client's website had 380 indexed URLs, but fewer than 20 pages generated meaningful non-branded organic clicks.",
+   "url": "https://www.provenroi.com/blog/build-a-thought-leadership-content-strategy-for-b2b-brands",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posts showing the working process performed better than posts merely presenting the end result",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The same commenter found that posts showing the working process performed better than posts presenting only the end result (anecdotal, not platform-wide data).",
+   "url": "https://elma.sh/blog/linkedin-thought-leadership-b2b-founder-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "when our sales team closes a $200k deal, how much of that came from our CEO's LinkedIn posts versus our white papers versus getting quoted in TechCrunch?",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Marcus T. said his core problem is attributing closed deals, such as a $200k deal, to CEO LinkedIn posts versus white papers versus press coverage.",
+   "url": "https://synthetic.gatherhq.com/report/725c6d02-be43-41c5-9a16-3b06a24503eb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Once you only count clicks through to a landing page, Thought Leader Ads drop to 0.29%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Counting only clicks through to a landing page, Thought Leader Ads' click-through rate drops to 0.29%, with a cost per landing page click of $3.06 according to ZenABM.",
+   "url": "https://www.florescomedia.com/linkedin-thought-leader-ads-a-complete-guide/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "According to a 2025 Edelman study, 73% of B2B buyers trust companies with strong thought leaders more than those without.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A 2025 Edelman study is cited as finding that 73% of B2B buyers trust companies with strong thought leaders more than those without.",
+   "url": "https://influenceflow.io/resources/thought-leadership-content-for-b2b-growth-the-complete-2026-strategy-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "79% say they are more likely to advocate for a vendor during an RFP if that vendor produces consistent, high-quality thought leadership",
+   "quote_found": true,
+   "resolved_url": "https://trysapience.com/blog",
+   "source_index": 5,
+   "text": "The 2025 Edelman-LinkedIn report found 79% of decision-makers are more likely to advocate for a vendor during an RFP if that vendor produces consistent, high-quality thought leadership.",
+   "url": "https://trysapience.com/blog/thought-leadership-content-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fieldwork ran from September 4 to September 21, 2026.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Edelman/LinkedIn report surveyed 1,135 business executives across seven countries from September 4 to 21, 2026, and reports no margin of error and no country-level results.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**CPLs as low as $3, and an average under $42.**",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "HubSpot's thought leader ad campaigns achieved cost per lead as low as $3 and an average under $42.",
+   "url": "https://www.yoyaba.com/en/blog/linkedin-thought-leader-ads",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Last-click attribution significantly undervalues thought leadership because it ignores everything that happened before the final conversion action.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Last-click attribution significantly undervalues thought leadership because it ignores earlier touchpoints before the final conversion.",
+   "url": "https://www.darkmatter.nz/what-is-thought-leadership-content-and-how-does-it-work-for-b2b-companies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "thought leadership is the single most effective tactic B2B marketers use across lead generation, demand generation and brand building.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The B2B Effectiveness Engine research, the world's largest study of B2B marketing effectiveness, found thought leadership to be the single most effective tactic across lead generation, demand generation and brand building.",
+   "url": "https://www.consideredcontent.com/why-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "64% of posts targeted beginners, while 73% of their closed deals came from buyers who already understood the category",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "64% of the client's posts targeted beginners, while 73% of its closed deals came from buyers who already understood the category and needed vendor differentiation.",
+   "url": "https://www.provenroi.com/blog/build-a-thought-leadership-content-strategy-for-b2b-brands",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It can create leads, but it often works first by building familiarity, sharpening category associations",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article says organic thought leadership can create leads but often first builds familiarity and category associations with future buyers, so a lack of immediate demos in the CRM does not prove it failed.",
+   "url": "https://elma.sh/blog/linkedin-thought-leadership-b2b-founder-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Show me a B2B company that can prove their CEO's LinkedIn posts directly contributed to $2M in closed revenue",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Marcus T. said he has not seen a company prove that CEO LinkedIn posts directly contributed to $2M in closed revenue.",
+   "url": "https://synthetic.gatherhq.com/report/725c6d02-be43-41c5-9a16-3b06a24503eb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "95% of hidden buyers say strong thought leadership makes them more receptive to sales and marketing outreach.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Edelman and LinkedIn 2025 B2B Thought Leadership Impact Report found that 95% of hidden buyers say strong thought leadership makes them more receptive to sales and marketing outreach.",
+   "url": "https://www.florescomedia.com/linkedin-thought-leader-ads-a-complete-guide/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A conservative estimate suggests **thought leadership content for B2B growth** influences 30-50% of the sales pipeline over a 6-12 month period.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A conservative estimate cited in the article is that thought leadership content influences 30-50% of the sales pipeline over a 6-12 month period.",
+   "url": "https://influenceflow.io/resources/thought-leadership-content-for-b2b-growth-the-complete-2026-strategy-guide/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "B2B thought leadership produces 156% ROI versus 9-10% for typical marketing content.",
+   "quote_found": true,
+   "resolved_url": "https://trysapience.com/blog",
+   "source_index": 5,
+   "text": "B2B thought leadership is reported to produce 156% ROI versus 9-10% for typical marketing content.",
+   "url": "https://trysapience.com/blog/thought-leadership-content-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content offering \"expertise, guidance, or a unique point of view on a topic or in a field,\"",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The report's 'thought leadership' definition covers free expert content such as articles, social posts, videos, webinars, slides and research reports, and excludes content primarily describing products or services; it does not report qualified-lead counts from organic posts.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "webinars, our main driver of deals, pipeline, and ultimately MRR.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A HubSpot marketing manager said YOYABA's promotion, especially of webinars, is its main driver of deals, pipeline and MRR.",
+   "url": "https://www.yoyaba.com/en/blog/linkedin-thought-leader-ads",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Self-reported attribution, asking buyers directly how they first encountered the firm, often surfaces thought leadership as a driver that dashboards never captured.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Self-reported attribution (asking buyers how they first found the firm) often shows thought leadership as a driver that dashboards never captured.",
+   "url": "https://www.darkmatter.nz/what-is-thought-leadership-content-and-how-does-it-work-for-b2b-companies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**73% of decision-makers** say a brand’s thought leadership is a more trustworthy basis for assessing its capabilities than its other marketing materials.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Edelman/LinkedIn found 73% of decision-makers consider a brand's thought leadership a more trustworthy basis for assessing its capabilities than its other marketing materials.",
+   "url": "https://www.consideredcontent.com/why-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Within 3 weeks, “unknown source” on new contacts dropped from 31% to 6%.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Before the work, lead source was missing on 31% of the client's HubSpot contacts; within 3 weeks of standardizing capture, unknown source on new contacts dropped to 6%, which affects the ability to attribute leads to content.",
+   "url": "https://www.provenroi.com/blog/build-a-thought-leadership-content-strategy-for-b2b-brands",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "more than 40% of B2B deals stall because of misalignment within buying groups.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The 2025 Edelman-LinkedIn report reportedly found that more than 40% of B2B deals stall because of misalignment within buying groups, and argues thought leadership can reach hidden buyers less open to conventional outreach.",
+   "url": "https://elma.sh/blog/linkedin-thought-leadership-b2b-founder-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "My board wants to see thought leadership ROI, but most companies are just throwing content at the wall",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Marcus T. said companies are producing content without a strategy, and that his board wants thought leadership ROI.",
+   "url": "https://synthetic.gatherhq.com/report/725c6d02-be43-41c5-9a16-3b06a24503eb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "79% say they’re more likely to back a vendor in an RFP if it publishes high-quality thought leadership consistently.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The same report found that 79% of hidden buyers are more likely to back a vendor in an RFP if it consistently publishes high-quality thought leadership.",
+   "url": "https://www.florescomedia.com/linkedin-thought-leader-ads-a-complete-guide/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "B2B content with original research receives 67% more engagement than opinion-based content.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Content Marketing Institute's 2025 report is cited as showing B2B content with original research receives 67% more engagement than opinion-based content.",
+   "url": "https://influenceflow.io/resources/thought-leadership-content-for-b2b-growth-the-complete-2026-strategy-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "A founder's LinkedIn post generates 7x more impressions and 4x more engagement than the same content posted from a company brand account.",
+   "quote_found": true,
+   "resolved_url": "https://trysapience.com/blog",
+   "source_index": 5,
+   "text": "A founder's LinkedIn post is reported to generate 7x more impressions and 4x more engagement than the same content posted from a company brand account.",
+   "url": "https://trysapience.com/blog/thought-leadership-content-guide",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some 89% of decision-makers agreed that high-quality thought leadership makes a company feel like a more viable long-term partner",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "89% of decision-makers agreed that high-quality thought leadership makes a company feel like a more viable long-term partner, and 78% said a company's thought leadership changed their view of it from vendor to potential strategic partner.",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**A high click-through rate is not the same as pipeline.** Plenty of posts rack up clicks and comments without moving a single deal.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source cautions that high engagement or click-through from thought leadership posts does not necessarily translate into pipeline.",
+   "url": "https://www.yoyaba.com/en/blog/linkedin-thought-leader-ads",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "75% of global B2B buyers and C-suite leaders said a piece of thought leadership led them to research a product or service they weren’t previously considering.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "According to the Edelman and LinkedIn 2026 report, 75% of global B2B buyers and C-suite leaders said a piece of thought leadership led them to research a product or service they weren't previously considering.",
+   "url": "https://www.darkmatter.nz/what-is-thought-leadership-content-and-how-does-it-work-for-b2b-companies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**90%** of B2B customers buy from a vendor they were already aware of before doing any research.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Bain and Google research found 90% of B2B customers buy from a vendor they were already aware of before doing any research (the 'Day One List').",
+   "url": "https://www.consideredcontent.com/why-thought-leadership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Non branded organic clicks increased 58% compared to the",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "After 120 days, the client's non-branded organic clicks increased 58% compared to the prior period (the source text is truncated).",
+   "url": "https://www.provenroi.com/blog/build-a-thought-leadership-content-strategy-for-b2b-brands",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q15"
+}

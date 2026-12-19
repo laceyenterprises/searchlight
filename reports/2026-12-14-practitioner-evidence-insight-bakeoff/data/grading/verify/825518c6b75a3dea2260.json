@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "ae0e17947cbc0cb6",
+ "resolved_url": "https://dev.to/flrnd/are-you-getting-almost-zero-views-from-devto-internal-traffic-heres-what-i-found-4ah4",
+ "url": "https://dev.to/flrnd/are-you-getting-almost-zero-views-from-devto-internal-traffic-heres-what-i-found-4ah4",
+ "verdicts": {
+  "Florian Rand reports Google brought ten times more readers than the hosting platform DEV.to for that article.": 1,
+  "For one recent DEV.to article by Florian Rand, Google supplied 62.50% of readers, Direct/Unknown 31.25%, and DEV.to itself 6.25%.": 1,
+  "On DEV.to, a long-running author's median reactions fell 85.5% and median comments fell 87.5% after 2020, with articles having no comments rising from 12.9% to 50%.": 1,
+  "Rand's own site gets nearly 5,000 unique visitors per month.": 1
+ },
+ "version": "insight-verify-v4"
+}

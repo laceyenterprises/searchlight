@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "d47e1b603f57f7e0",
+ "resolved_url": "https://docsbot.ai/article/help-your-ai-agent-find-the-right-sources-for-better-answers",
+ "url": "https://docsbot.ai/article/help-your-ai-agent-find-the-right-sources-for-better-answers",
+ "verdicts": {
+  "DocsBot Source Tags label groups of sources by product, topic, audience, and version so an AI agent searches the right knowledge, with example keys such as product-a, billing, customers, and v1.": 1,
+  "DocsBot source tags are for organization and retrieval context, not permissions; strict access separation needs separate bots.": 1,
+  "DocsBot's 7 Jul 2026 article says each bot can have up to 20 source tags, each with a key and a short description.": 1,
+  "Docsbot.ai describes contextual scope tags such as \"billing,\" \"v1,\" \"legacy-docs,\" or specific jurisdictions that let agents retrieve relevant subsets of the knowledge base.": 0
+ },
+ "version": "insight-verify-v4"
+}

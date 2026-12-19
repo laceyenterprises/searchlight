@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "3f96b9824a769df0",
+ "resolved_url": "https://www.propublica.org/ai-principles",
+ "url": "https://www.propublica.org/ai-principles",
+ "verdicts": {
+  "ProPublica requires independent verification of facts and claims, treating AI output as unverified.": 1
+ },
+ "version": "insight-verify-v4"
+}

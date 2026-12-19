@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "f2144e9e10d96e06",
+ "resolved_url": "https://www.intercom.com/help/en/articles/15445365-how-to-improve-your-fin-cx-score",
+ "url": "https://www.intercom.com/help/en/articles/15445365-how-to-improve-your-fin-cx-score",
+ "verdicts": {
+  "Intercom guidance suggests reviewing 20–50 conversations flagged for low answer quality to diagnose content gaps, and 10–15 conversations per week for recurring product feedback.": 1
+ },
+ "version": "insight-verify-v4"
+}

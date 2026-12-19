@@ -1,0 +1,168 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "d65332e7b96e36e3",
+ "claims": [
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "First response time fell from 6 hours to 4 minutes, a 98.9% reduction.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Diztaly case study of an unnamed SaaS company, first response time fell from 6 hours to 4 minutes, a 98.9% reduction.",
+   "url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Agent handoff time fell from about 8 minutes to under 90 seconds per ticket.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Diztaly case study, agent handoff time fell from about 8 minutes to under 90 seconds per ticket.",
+   "url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "71% of tickets were resolved without a human.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Diztaly case study, 71% of tickets were resolved without a human.",
+   "url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Weekly volume rose from 2,500 to 4,800 tickets with the same 15 agents.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Diztaly case study, weekly ticket volume rose from 2,500 to 4,800 with the same 15 agents.",
+   "url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "CSAT rose from 3.4 to 4.6.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Diztaly case study, CSAT rose from 3.4 to 4.6.",
+   "url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Cost per ticket fell from £14.20 to £5.80.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Diztaly case study, cost per ticket fell from £14.20 to £5.80.",
+   "url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Agent attrition fell from 65% to 18%.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Diztaly case study, agent attrition fell from 65% to 18%.",
+   "url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "About 29% of tickets still need human judgment, empathy or escalation authority.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Diztaly case study, about 29% of tickets still need human judgment, empathy or escalation authority.",
+   "url": "https://diztaly.com/blog/ai-agent-customer-service-case-study/*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "cut average resolution time from 8.5 to 3.2 minutes (−62.4%) over 10 months.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "A regional bank's wealth division cut average resolution time from 8.5 to 3.2 minutes (−62.4%) over 10 months, per AgileSoftLabs.",
+   "url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Post-call documentation fell from 2.5 minutes to 15 seconds.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "At the regional bank, post-call documentation fell from 2.5 minutes to 15 seconds.",
+   "url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Fraud false positives fell from 28% to 11%.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "At the regional bank, fraud false positives fell from 28% to 11%.",
+   "url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "first response went from 8.2 hours to 1.3 minutes.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "A fashion e-commerce company's first response time went from 8.2 hours to 1.3 minutes, per AgileSoftLabs.",
+   "url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "first response went from 4.5 hours to 54 minutes.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "A SaaS company's first response time went from 4.5 hours to 54 minutes, with auto-responses only above an 85% confidence threshold.",
+   "url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "hold time went from 12.3 to 2.1 minutes.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "A healthcare network's hold time went from 12.3 to 2.1 minutes, per AgileSoftLabs.",
+   "url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "response time at peak went from 93 minutes to 2.5 minutes.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "A travel agency's peak response time went from 93 minutes to 2.5 minutes, per AgileSoftLabs.",
+   "url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "The healthcare Epic EHR integration ran 8 weeks late.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The healthcare network's Epic EHR integration ran 8 weeks late.",
+   "url": "https://www.agilesoftlabs.com/blog/2026/07/ai-agents-for-customer-service-roi*",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Peddle's response-time cuts are 38% for chat and 67% for email.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Peddle's response-time cuts were 38% for chat and 67% for email, on an undated Intercom page.",
+   "url": "https://www.intercom.com/learning-center/improve-agent-productivity",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q23",
+ "render": {
+  "chars_in": 4172,
+  "chars_out": 4172,
+  "citations_mapped": 4,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "abe8868c38ae42ab"
+}

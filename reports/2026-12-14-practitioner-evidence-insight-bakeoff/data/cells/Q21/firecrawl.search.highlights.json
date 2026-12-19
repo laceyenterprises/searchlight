@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:01:57.981800Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2113,
+   "chars_kept": 2084,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c0716c12275939ee948ff7d243736f0d983baded7c9207bf2d5a2ded1f9817d2",
+   "title": "Demystifying evals for AI agents",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  },
+  {
+   "chars_delivered": 646,
+   "chars_kept": 490,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "40f706794719162fc47153f04a65f13c6b8a3833579177b83d8bda23e1bc4bd7",
+   "title": "AI Agent Evaluation: Build Production-Grade Agents",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation"
+  },
+  {
+   "chars_delivered": 1890,
+   "chars_kept": 1658,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ae01f72c9ab1de193d89d392612fcf4c471264d3f9e6ba32f7b81f6c7d0c70e2",
+   "title": "How Uber Evaluates AI Agents at Production Scale",
+   "url": "https://arize.com/blog/how-uber-evaluates-ai-agents-at-production-scale/"
+  },
+  {
+   "chars_delivered": 0,
+   "chars_kept": 0,
+   "clip": false,
+   "published": null,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_kept": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "title": "How are people evaluating AI agents after they go into production?",
+   "url": "https://www.reddit.com/r/AI_Agents/comments/1vxr42k/how_are_people_evaluating_ai_agents_after_they_go/"
+  },
+  {
+   "chars_delivered": 0,
+   "chars_kept": 0,
+   "clip": false,
+   "published": null,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_kept": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "title": "Most teams shipping AI agents still lack a real evaluation strategy. | Shamshuddin S.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_most-teams-shipping-ai-agents-still-lack-activity-7534640341103235073--N-u"
+  },
+  {
+   "chars_delivered": 0,
+   "chars_kept": 0,
+   "clip": false,
+   "published": null,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_kept": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "title": "AI agents are moving from demos into production workflows. | Shamshuddin S.",
+   "url": "https://www.linkedin.com/posts/shamshushaik_qualityengineering-aiagents-softwaretesting-activity-7533794610507067392-a-Rp"
+  },
+  {
+   "chars_delivered": 639,
+   "chars_kept": 637,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1124c1c81103c148232fe73e9037603f3103b250e46b431c0b6e2fda17391598",
+   "title": "Evaluating AI agents for production: A practical guide to Strands Evals",
+   "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-for-production-a-practical-guide-to-strands-evals/"
+  },
+  {
+   "chars_delivered": 0,
+   "chars_kept": 0,
+   "clip": false,
+   "published": null,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_kept": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "title": "How to Evaluate AI Agents vs Traditional Software with Annie Wang",
+   "url": "https://www.facebook.com/googlecloud/posts/traditional-software-tests-inputs-vs-outputs-but-with-ai-agents-you-need-to-eval/1197200345890624/"
+  },
+  {
+   "chars_delivered": 1169,
+   "chars_kept": 1162,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "d010d0165bc7cb14e979b27f80928d087e0c2a1e002a4a2b13e4fbdff87bc139",
+   "title": "AI Agent Evaluation 101 | Orq.ai",
+   "url": "https://orq.ai/reports/evaluation"
+  },
+  {
+   "chars_delivered": 282,
+   "chars_kept": 202,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "48dd081dad33998e0af1763dcf5e2d7ecac346f01cde84db4fb03fab8f7077fc",
+   "title": "How to Build an Agent Evaluation Framework for Production AI",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/agent-evaluation-framework.html"
+  }
+ ],
+ "latency_ms": 1988.8,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q21",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "How have teams turned real production cases into evaluation suites for AI agents?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "b7d7ce243bc8420f86798be036d90f1f",
+ "response": {
+  "chars": 9077,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:01:55.992944Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

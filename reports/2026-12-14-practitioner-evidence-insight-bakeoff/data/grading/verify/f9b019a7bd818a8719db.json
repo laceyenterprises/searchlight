@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "f133f7cbb7bec340",
+ "resolved_url": "https://www.facebook.com/keemanxp/posts/what-is-the-acceptable-percentage-of-ai-generated-text-in-a-research-manuscript/10163587731432039",
+ "url": "https://www.facebook.com/keemanxp/posts/what-is-the-acceptable-percentage-of-ai-generated-text-in-a-research-manuscript/10163587731432039",
+ "verdicts": {
+  "A review of 13 major academic publishers, shared by Chuah Kee Man, found that none requires authors to submit an AI detection report or specifies an acceptable AI detection threshold in its general publisher-level policy.": null,
+  "The publisher policies reviewed by Chuah Kee Man emphasize transparency, disclosure, human accountability and research integrity rather than detection thresholds.": null
+ },
+ "version": "insight-verify-v4"
+}

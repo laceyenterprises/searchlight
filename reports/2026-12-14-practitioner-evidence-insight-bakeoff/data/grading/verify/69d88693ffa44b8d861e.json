@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "27639651dc7b7433",
+ "resolved_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12235780/",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12235780/",
+ "verdicts": {
+  "In the study, 20 participants (50.0%) cautioned against overreliance on AI or insisted that human staff review AI outputs before action.": 1,
+  "In the study, 23 participants (57.5%) felt accountability should be partly shared with AI developers or the wider institution.": 1,
+  "In the study, 28 of 40 participants (70.0%) believed clinicians should bear primary responsibility for patient outcomes, which is unrelated to article correction rates.": 1,
+  "In the study, 28 of 40 participants (70.0%) believed clinicians should bear primary responsibility for patient outcomes.": 1,
+  "The source does not report a share of AI-assisted articles needing factual corrections in public editorial audits; it is a qualitative interview study of 40 healthcare professionals on AI ethics, so it does not answer the question.": 1,
+  "The source does not report the share of AI-assisted articles needing factual corrections in public editorial audits; it is a qualitative study of healthcare professionals' views on AI accountability, transparency, and bias.": 1
+ },
+ "version": "insight-verify-v4"
+}

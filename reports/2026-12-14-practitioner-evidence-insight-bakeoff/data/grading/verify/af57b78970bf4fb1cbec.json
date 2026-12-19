@@ -1,0 +1,25 @@
+{
+ "capture": "capture_failed: http_402",
+ "digest": "52e521f93b081917",
+ "resolved_url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+ "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+ "verdicts": {
+  "In the described workflow, a human verifies the AI-assisted output against primary sources and logs what was checked.": null,
+  "The article describes a workflow in which a human defines the question, AI produces a structured brief (timeline, stakeholders, competing claims), and a human verifies with primary sources and logs what was checked.": null,
+  "The article describes an AI-assisted workflow in which a human defines the question and the AI then produces a structured brief covering timeline, stakeholders, and competing claims.": null,
+  "The article recommends using approved inputs (style kit, product docs), requiring human approval for claims, and keeping an audit trail.": null,
+  "The article recommends using approved inputs such as a style kit and product docs, requiring human approval for claims, and keeping an audit trail.": null,
+  "The article's suggested AI content generation policy includes an approval workflow specifying who signs off for legal, PR, security, and brand.": null,
+  "The suggested AI content generation policy requires an audit trail so that it is possible to reconstruct who changed what and why.": null,
+  "The suggested policy includes PII and confidentiality rules on what data cannot be entered into AI tools.": null,
+  "The suggested policy includes a disclosure standard on when AI assistance is disclosed (public-facing vs. internal).": null,
+  "The suggested policy includes a model failure plan for when AI produces harmful or incorrect output.": null,
+  "The suggested policy includes a source policy defining which sources are allowed for drafts and what must be verified.": null,
+  "The suggested policy includes an audit trail criterion: being able to reconstruct who changed what and why.": null,
+  "The suggested policy requires a disclosure standard on when AI assistance is disclosed, distinguishing public-facing from internal use.": null,
+  "The suggested policy requires an approval workflow specifying who signs off for legal, PR, security, and brand.": null,
+  "The suggested policy requires defining a source policy: which sources are allowed for drafts and what must be verified.": null,
+  "The suggested policy requires specifying what PII and confidential data cannot be entered into AI tools.": null
+ },
+ "version": "insight-verify-v4"
+}

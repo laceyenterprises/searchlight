@@ -1,0 +1,75 @@
+{
+ "arm_id": "claude-native.research.cli",
+ "attempted": true,
+ "auth": "subscription",
+ "auth_source": "broker",
+ "budget": {
+  "max_fetches": 20,
+  "max_searches": 15,
+  "max_turns": 24,
+  "timeout_s": 1200.0
+ },
+ "budget_enforcement": {
+  "max_fetches": "advisory",
+  "max_searches": "advisory",
+  "max_turns": "enforced",
+  "timeout_s": "enforced"
+ },
+ "cost": {
+  "basis": "subscription",
+  "credits": 0.0,
+  "usd": 0.0
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T05:43:09.455375Z",
+ "error_class": null,
+ "harness_event_count": 102,
+ "items": [],
+ "kind": "answer",
+ "latency_ms": 180333.2,
+ "model": "claude-opus-5-5",
+ "profile_sha256": "8d45ea6287a7c3fac249906006f876a50832b51841814c0b3ca60ed2119fcddb",
+ "question_id": "Q01",
+ "reported_models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-5"
+ ],
+ "request": {
+  "body": {
+   "brief": "Research question: What changes in publication throughput have editorial teams measured after adopting AI-assisted drafting?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.\n\nOnly use sources published on or after 2025-12-14.\n\nUse at most 24 turns, 15 web searches and 20 page fetches. Return the cited answer within 1200 seconds.",
+   "max_budget_usd": 2.0,
+   "max_fetches": 20,
+   "max_searches": 15,
+   "max_turns": 24,
+   "model": "claude-opus-5-5"
+  },
+  "headers": {},
+  "method": "CLI",
+  "url": "claude-code"
+ },
+ "reservation_id": "b707b5bf78d848d8b6911bc296b645fc",
+ "response": {
+  "chars": 11630,
+  "local_only": true
+ },
+ "started_at": "2026-12-14T05:40:09.120370Z",
+ "status": "ok",
+ "stop_reason": "success",
+ "timeout_s": 1200.0,
+ "tool_counts": {
+  "fetches": 0,
+  "searches": 0,
+  "turns": 32
+ },
+ "usage": {
+  "cache_write": 35456,
+  "cache_write_1h": 0,
+  "cache_write_5m": 35456,
+  "cached_input": 327500,
+  "input": 35488,
+  "output": 7726,
+  "reasoning": 1088,
+  "total_billable": 371802
+ },
+ "version": "insight-run-v6"
+}

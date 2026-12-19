@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "f73a76c6503d6594",
+ "resolved_url": "https://arxiv.org/html/2601.11072",
+ "url": "https://arxiv.org/html/2601.11072",
+ "verdicts": {
+  "In Kusters et al., plain text communicated the collaboration least effectively, and the chatbot attracted longer gaze durations than other formats.": 1,
+  "In Kusters et al., the role timeline amplified perceived AI involvement in primarily human articles, while the task timeline shifted perceptions toward human involvement in primarily AI articles.": 1,
+  "Kusters et al. tested four disclosure formats with 32 readers in a within-subjects lab study: plain text, role timeline, task timeline, and menu-based chatbot.": 1
+ },
+ "version": "insight-verify-v4"
+}

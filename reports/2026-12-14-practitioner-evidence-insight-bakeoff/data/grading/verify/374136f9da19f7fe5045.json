@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3ea33fed8387ad89",
+ "resolved_url": "https://blog.sentry.io/claude-routines-agent-triage/",
+ "url": "https://blog.sentry.io/claude-routines-agent-triage",
+ "verdicts": {
+  "Sentry deliberately samples conversations that looked good, to confirm they were good rather than assuming it.": 1,
+  "Sentry found that sampling successful conversations mattered because a conversation can complete without any tool error yet reach a wrong conclusion, which only shows up when the reasoning is checked against the verdict.": 1,
+  "Sentry's Claude Routine samples a mix of full Seer conversations, both with and without tool errors, and judges whether the agent's final verdict matches its reasoning.": 1,
+  "Sentry's routine prompt tells Claude to look for errors in the relevant stage and also to sample some successful conversations for secondary inspection.": 1,
+  "Sentry's routine starts from aggregate tool error stats, then samples spans from errored tools to see real examples behind the failures, and pulls full conversations for the flagged tool.": 0,
+  "Sentry's triage goals included monitoring the long tail of unusual runs, meaning conversations that were unusually expensive or made far more tool calls than typical, for review.": 1
+ },
+ "version": "insight-verify-v4"
+}

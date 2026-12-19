@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:20:32.768102Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6250,
+   "chars_kept": 5802,
+   "clip": true,
+   "published": "2026-09-04",
+   "sha256": null,
+   "sha256_kept": "1478eb8462f69b44008d7a809be9dd78000054b89b17bae0bd8730566917c2f8",
+   "title": "Editorial Style Guide Template for AI-Assisted Content",
+   "url": "https://lastingcontent.com/guides/editorial-style-guide-template-for-human-sounding-ai-assisted-content"
+  },
+  {
+   "chars_delivered": 12121,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-06",
+   "sha256": null,
+   "sha256_kept": "4695ebd058f3db8cf2019a435f3afb7c721b70336365070b503f8bfdafe67e1b",
+   "title": "AI Content Acceptance Criteria: How to Decide What Is Ready to Publish - AI Content Marketing",
+   "url": "https://www.aicontent.marketing/ai-content-acceptance-criteria-how-to-decide-what-is-ready-to-publish"
+  },
+  {
+   "chars_delivered": 8916,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-02",
+   "sha256": null,
+   "sha256_kept": "c8313d743d6c457533bd9728cf81bccf50a9033b4b0c89c7ec06d87af0f5f2bb",
+   "title": "AI Content Brief Template: 14 Fields | OpenMax",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template"
+  },
+  {
+   "chars_delivered": 6286,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-24",
+   "sha256": null,
+   "sha256_kept": "bd9d29dddcc94334ab7c7b147262619ae3b09dc3eec69600e810fca31e2624b1",
+   "title": "AI for Content Generation: Briefs, Evidence and Editorial Review | Open for AI",
+   "url": "https://openforai.com/insights/ai-for-content-generation"
+  },
+  {
+   "chars_delivered": 6250,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-11",
+   "sha256": null,
+   "sha256_kept": "6b0df001319e480ffd661b45ec318737d82e71074c8101a25ae227ac32e601dd",
+   "title": "Verify AI content against a source document · Daniil Pustovalov",
+   "url": "https://dpustovalov.com/blog/ai-ready-content-brief-en"
+  },
+  {
+   "chars_delivered": 6251,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-06",
+   "sha256": null,
+   "sha256_kept": "d7c5b05f0837aed769500b051f210178f093f9acb2fda25e54d14bc51c5ddb0b",
+   "title": "How to Stop Unsupported Claims Before AI-Assisted Drafting",
+   "url": "https://trovance.ai/resources/why-ai-content-briefs-need-claim-contracts/"
+  },
+  {
+   "chars_delivered": 6256,
+   "chars_kept": 5998,
+   "clip": true,
+   "published": "2026-11-05",
+   "sha256": null,
+   "sha256_kept": "a96435ce31e6937ff27fb2c1b140fbc38dab8031858d6b49dae6999a4c616865",
+   "title": "ai generate content: A Practical, Measurable Pilot | SynthSEO",
+   "url": "https://www.synthseo.ai/blog/ai-generate-content-brief-draft-workflow-human-quality-checks"
+  },
+  {
+   "chars_delivered": 7159,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-12",
+   "sha256": null,
+   "sha256_kept": "e1d8b9941471432913796315fb488f3f075e7e68f1178bb001939ef37e2f469d",
+   "title": "Prompt Governance for Editorial Teams",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-"
+  },
+  {
+   "chars_delivered": 6250,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-14",
+   "sha256": null,
+   "sha256_kept": "d4ede417ec8d8a0da5d0c6ee5faa70cc5db8f2337b24fca60af51846a41ee6e9",
+   "title": "How to Brief a Content Writer (Framework + Template)",
+   "url": "https://nomadva.com/blog/how-to-brief-a-content-writer"
+  },
+  {
+   "chars_delivered": 6253,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-20",
+   "sha256": null,
+   "sha256_kept": "4bfcba6f7aaffe866913297f42930211004d662cf970969718aeef8c97978aea",
+   "title": "AI Content QA Sampling: How to Review More Pages Without Slowing Production - AI Content Marketing",
+   "url": "https://www.aicontent.marketing/ai-content-qa-sampling-how-to-review-more-pages-without-slowing-production"
+  }
+ ],
+ "latency_ms": 1619.3,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q02",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What acceptance criteria have editorial teams documented in briefs for AI-assisted articles?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "acb83d7442d24503b4d76741294e518a",
+ "response": {
+  "chars": 78625,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:20:31.148715Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

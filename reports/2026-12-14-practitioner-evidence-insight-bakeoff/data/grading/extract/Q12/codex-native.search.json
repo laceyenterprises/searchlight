@@ -1,0 +1,285 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "b57760b20e2b446b",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "| Native document | 6.10% | 7.00% | 6.40% |",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Socialinsider's analysis of organic company-page posts found native documents had the highest 2025 average engagement rate (7.00%) among formats, with multi-image at 6.45%.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The overall 2025 average was 5.20%.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Socialinsider reported a 2025 overall average engagement rate of 5.20%, with link posts at 3.25% and text at 4.50%.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Multi-image posts earned the most reactions or tied for first in every band below 100,000",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Socialinsider found multi-image posts earned the most reactions (or tied) in every company-page follower band below 100,000, while polls led on impressions at 50,000+ followers.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Video views fell across all five page-size bands.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Socialinsider reported video views fell across all five company-page size bands, a 36% decline.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "45.85% for document carousels, 29.32% for multi-image, 6.36% for text, 6.04% for single images, 4.76% for video and 3.78% for polls",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Metricool's 2025 study (577,180 posts) reported document carousels had a 45.85% engagement rate, multi-image 29.32%, text 6.36%, single images 6.04%, video 4.76% and polls 3.78%.",
+   "url": "https://www.scribd.com/document/858097436/LinkedIn-Study-2025-En",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Those posts had 4.90% more impressions and 13.57% more interactions.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Metricool's 2025 study found posts with an external link had 4.90% more impressions and 13.57% more interactions; 30.66% of posts contained one.",
+   "url": "https://www.scribd.com/document/858097436/LinkedIn-Study-2025-En",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Polls had the highest reported reach, 206.33% above average, and were the least used.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Metricool's 2025 study found polls had the highest reported reach (206.33% above average) and were the least used format.",
+   "url": "https://www.scribd.com/document/858097436/LinkedIn-Study-2025-En",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "| Carousel | 7.58% | 1,234.18 | 611.15 | 593.97 | 14.65 | 0.56 | 1.98 | 49.52% |",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Metricool's 2026 company-page data show carousels had a 49.52% engagement rate and multi-image 37.82%, versus 5.77% for single images and 6.91% for video.",
+   "url": "https://www.scribd.com/document/1036454134/Metricool-LinkedIn-Platform-Study-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Company-page posts containing a link had 51% more impressions, 41% more interactions and 5% higher engagement.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Metricool's 2026 data show company-page posts with a link had 51% more impressions, 41% more interactions and 5% higher engagement.",
+   "url": "https://www.scribd.com/document/1036454134/Metricool-LinkedIn-Platform-Study-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "multi-image 3.71%, 338.42, 12.56; single image 1.81%, 1,186.74, 21.51;",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Metricool's 2026 personal-profile data show multi-image had the highest engagement rate (3.71%), single images the most interactions (21.51) and carousels the most impressions (1,451.19).",
+   "url": "https://www.scribd.com/document/1036454134/Metricool-LinkedIn-Platform-Study-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Posts containing a link had 27% fewer impressions, 20% fewer interactions and 8% lower engagement.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Metricool's 2026 data show personal-profile posts with a link had 27% fewer impressions, 20% fewer interactions and 8% lower engagement.",
+   "url": "https://www.scribd.com/document/1036454134/Metricool-LinkedIn-Platform-Study-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "galleries averaged **23.2% engagement, 5,356 impressions and 1,243 engagements**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Oktopost's five-brand B2B sample of 9,346 company posts found image galleries averaged 23.2% engagement, versus 16.4% for carousels/PDFs and 5.0% for video.",
+   "url": "https://www.oktopost.com/blog/b2b-social-drives-engagement-and-lead-generation-oktopost-research/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The external-link format averaged **4.2% engagement, 2,356 impressions, 100 engagements and 28 clicks**, with the highest click-through rate, 1.2%.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Oktopost found external-link posts averaged 4.2% engagement but had the highest click-through rate, 1.2%.",
+   "url": "https://www.oktopost.com/blog/b2b-social-drives-engagement-and-lead-generation-oktopost-research/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 4,620 posts without an external link averaged 8.89% engagement",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Oktopost found posts without an external link averaged 8.89% engagement versus 5.01% for posts with a link.",
+   "url": "https://www.oktopost.com/blog/b2b-social-drives-engagement-and-lead-generation-oktopost-research/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Image | 1,031 | 36 | 3.49% | 1.20× |",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "AuthoredUp's personal-profile data show images had the highest reported rate (3.49%) and median engagements (36), with video at 3.38%, documents 2.92% and text 2.28%.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Video had the largest reported year-over-year loss in reach, from 1,157 to 740 median impressions, down 36%.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "AuthoredUp found video median impressions fell from 1,157 to 740 (down 36%) year over year, and median engagements fell from 34 to 25.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Poll | 1,529 | 10 | 0.65% | 1.78× |",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "AuthoredUp found polls had the highest median impressions (1,529) but only a 0.65% reported rate on personal profiles.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**0.86×, 0.94×, 1.05×, 1.30× and 1.49×**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "AuthoredUp found carousel reach relative to follower band rose with account size, from 0.86× under 1,000 followers to 1.49× above 50,000.",
+   "url": "https://authoredup.com/blog/linkedin-post-best-practices",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "0.96× for 0–30 seconds, 0.95× for 30–60 seconds, 0.97× for 60–90 seconds, 1.07× for 90 seconds–3 minutes and 1.21× for 3 minutes or more",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "AuthoredUp found videos of 3 minutes or more had 1.21× reach multiplier versus 0.96× for 0–30 seconds.",
+   "url": "https://authoredup.com/blog/linkedin-post-best-practices",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "scheduled versus manual rates were image 2.90% versus 2.86%, video 2.56% versus 2.61%",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "AuthoredUp found scheduled and manual posts had similar median engagement rates across 300,994 posts (e.g., image 2.90% vs 2.86%).",
+   "url": "https://authoredup.com/blog/linkedin-post-best-practices",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**image 18 engagements and 2.94%**, **video 16 and 2.78%**, **document 16 and 2.67%**, and **text five and 1.54%**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "ContentIn's analysis of 100,459 posts found median engagements of 18 for images, 16 for video and documents, and five for text; image rate 2.94% versus text 1.54%.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Images beat text for **81.6% of 741 accounts**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "ContentIn found images beat text for 81.6% of 741 accounts in within-account comparisons.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posts without URLs led by a median of 0.5 engagements, with a 95% interval of 0 to 1",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "ContentIn found a URL in the post body had little measured effect on engagement across 513 within-account comparisons.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "images beat text by 36%, documents by 22% and video by 17%.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "LigoSocial's data on 134,522 public posts show images beat text by 36%, documents by 22% and video by 17% within the same author, while link previews trailed text by 15% and polls by 50%.",
+   "url": "https://ligosocial.com/research/state-of-linkedin-2026#formats",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "those with 16 or more were 26% above it",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "LigoSocial found longer documents (16+ pages) were 26% above the author's average post and videos over five minutes were 27% above it.",
+   "url": "https://ligosocial.com/research/state-of-linkedin-2026#formats",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Documents earned 8.4 reposts per 100 reactions, the highest of any format, versus 1.5 for text.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "LigoSocial found documents earned 8.4 reposts per 100 reactions, versus 1.5 for text.",
+   "url": "https://ligosocial.com/research/state-of-linkedin-2026#formats",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The preview-card estimate was −15%, with a 95% interval of −19% to −10%",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "LigoSocial estimated a link preview card was associated with −15% engagement versus text, while a URL in the body was −4% with an interval including zero.",
+   "url": "https://ligosocial.com/research/state-of-linkedin-2026#formats",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**PDF carousel 21.77%, video 7.35%, image 6.52%, link 3.81% and text 3.18%**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Buffer reported median LinkedIn engagement rates of 21.77% for PDF carousels, 7.35% video, 6.52% image, 3.81% link and 3.18% text.",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "documents at **1.39× reach and 1.30× engagement**",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Van der Blom's 2026 report summary reports documents at 1.39× reach and 1.30× engagement, polls at 1.78× reach but 0.37× engagement, and video below 1.0× on both.",
+   "url": "https://www.linkedin.com/pulse/59-linkedin-formats-dos-donts-chapter-3-richard-van-der-blom-gvwre",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "LigoSocial cannot observe impressions, saves or dwell time in its public-post data.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "LigoSocial's public-post data cannot observe impressions, saves or dwell time, limiting interpretation of the format results.",
+   "url": "https://ligosocial.com/research/state-of-linkedin-2026",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q12",
+ "render": {
+  "chars_in": 17033,
+  "chars_out": 17033,
+  "citations_mapped": 25,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "6239987277b6b11a"
+}

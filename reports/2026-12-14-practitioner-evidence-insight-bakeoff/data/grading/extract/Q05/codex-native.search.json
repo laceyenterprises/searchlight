@@ -1,0 +1,397 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "2460765d811b27cb",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "randomly assigned 679 adults in Croatia, Italy, Germany, France, Spain, the UK, and the U.S. to one of three bylines on a mobile news page about a new bus timetable",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "NewsLabs' seven-country experiment randomly assigned 679 adults in Croatia, Italy, Germany, France, Spain, the UK, and the U.S. to one of three bylines on a mobile news page about a new bus timetable.",
+   "url": "https://newslabs.io/blog/ai-byline-trust-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**5.78/7** with a journalist’s name alone, **5.73** with the journalist’s name plus “with NewsLabs AI,” and **5.73** with “created by AI.”",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the NewsLabs experiment, credibility scores were 5.78/7 with a journalist's name alone, 5.73 with 'with NewsLabs AI', and 5.73 with 'created by AI'.",
+   "url": "https://newslabs.io/blog/ai-byline-trust-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it could rule out a penalty larger than about **0.2 points** and found no significant penalty in any country",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "NewsLabs reported it could rule out a credibility penalty larger than about 0.2 points and found no significant penalty in any country.",
+   "url": "https://newslabs.io/blog/ai-byline-trust-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**38%, 38%, and 39%**, respectively, said they would read to the end",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the NewsLabs reading-intention analysis (n = 675), 38%, 38%, and 39% across the three bylines said they would read to the end.",
+   "url": "https://newslabs.io/blog/ai-byline-trust-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**62%** believed AI had helped and **18%** believed a human had written the story alone",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the NewsLabs study, even with the journalist-only byline, 62% of readers believed AI had helped and 18% believed a human wrote the story alone.",
+   "url": "https://newslabs.io/blog/ai-byline-trust-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The online panel skewed younger, more educated, and more comfortable with AI than the general adult population.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The NewsLabs online panel skewed younger, more educated, and more comfortable with AI than the general adult population.",
+   "url": "https://newslabs.io/blog/ai-byline-trust-study",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "used a conjoint experiment with **683 Dutch respondents**. Readers rated **24 article profiles** on a **1–7** trustworthiness scale.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Mattis, Kieslich and de Vreese's Digital Journalism conjoint experiment used 683 Dutch respondents who rated 24 article profiles on a 1–7 trustworthiness scale.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Every AI task attribution lowered average trustworthiness compared with assigning that task to a person.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the Dutch conjoint experiment, every AI task attribution lowered average trustworthiness compared with assigning that task to a person.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The penalty for AI fact-checking was about **twice** the penalty for image generation.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the Dutch experiment, the penalty for AI fact-checking was about twice the penalty for image generation.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the absence of human oversight had a modest but significant penalty. Effects did not differ significantly across housing, vaccination, and logistics.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the Dutch experiment, lack of human oversight carried a modest but significant trust penalty, and effects did not differ significantly across housing, vaccination, and logistics topics.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the **40%** who answered at least six of seven AI-in-journalism knowledge questions correctly penalized AI fact-checking more across all three topics",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the Dutch experiment, the 40% of respondents with higher AI-journalism knowledge penalized AI fact-checking more across all three topics.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Respondents on the political left penalized AI writing more than centrists across all three topics. Respondents on the right penalized AI fact-checking less on logistics and vaccination.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the Dutch experiment, left-leaning respondents penalized AI writing more than centrists across all three topics, while right-leaning respondents penalized AI fact-checking less on logistics and vaccination.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "recruited **40** readers and analyzed **34**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Prajod et al.'s preprint recruited 40 readers and analyzed 34, using ChatGPT-4o to make lightly edited and substantially generated versions of six political and lifestyle stories.",
+   "url": "https://arxiv.org/html/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "means were **10.26** with no disclosure, **10.43** with one line, and **9.94** with detail",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "On a 15-point article-trust measure, mean scores were 10.26 with no disclosure, 10.43 with one-line disclosure, and 9.94 with detailed disclosure.",
+   "url": "https://arxiv.org/html/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For lifestyle stories, the means were **9.94, 10.16, and 9.18**. The detailed version scored significantly below both alternatives, with adjusted *p* values of **.023** and **.040**.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "For lifestyle stories, mean article trust was 9.94, 10.16, and 9.18 for no, one-line, and detailed disclosure, with detailed scoring significantly below both alternatives (adjusted p .023 and .040).",
+   "url": "https://arxiv.org/html/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Political-story ratings stayed close at **10.57, 10.70, and 10.69**, and outlet-trust means were **9.91, 10.31, and 9.89**.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Political-story trust ratings stayed close (10.57, 10.70, 10.69) and outlet-trust means were 9.91, 10.31, and 9.89 across disclosure conditions.",
+   "url": "https://arxiv.org/html/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average source checks per article were **0.309, 0.415, and 0.459** for no, one-line, and detailed disclosure.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Average source checks per article were 0.309, 0.415, and 0.459 for no, one-line, and detailed disclosure.",
+   "url": "https://arxiv.org/html/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**29.4%** without a label and **63.9%** with detail, adjusted *p* = **.021**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Detailed disclosure raised source checks for low-AI-involvement political stories from 29.4% without a label to 63.9% with detail (adjusted p = .021).",
+   "url": "https://arxiv.org/html/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hypothetical subscription choices were **50.0%, 43.8%, and 27.8%**.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Hypothetical subscription choices were 50.0%, 43.8%, and 27.8% for no, one-line, and detailed disclosure, and 22.2% for detailed high-AI sessions.",
+   "url": "https://arxiv.org/html/2601.09620",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**22 of 34** preferred detailed notices, **11** preferred one line, and one said it depended on the extent of AI use. **15** suggested a short notice with expandable detail",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In Prajod et al.'s lab study, 22 of 34 readers preferred detailed notices, 11 preferred one line, and 15 suggested a short notice with expandable detail.",
+   "url": "https://arxiv.org/html/2601.09620",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**180** readers assigned to four rewrites of a single FEMA story and **45** who read the original",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Khatiwada et al.'s CHI study used 180 readers assigned to four AI rewrites of a FEMA story and 45 who read the original.",
+   "url": "https://sensifylab.cis.udel.edu/docs/Prerana_paper_CHI2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "found no reliable overall disclosure effect or interaction across bias, trustworthiness, and argument balance",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The CHI paper's mixed-model analysis found no reliable overall disclosure effect or interaction across bias, trustworthiness, and argument balance.",
+   "url": "https://sensifylab.cis.udel.edu/docs/Prerana_paper_CHI2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A separate test found a **0.26-point drop** in trustworthiness on a **7-point** scale (*p* = **.042**, Cohen’s *d* = **0.21**).",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "A separate CHI test found a 0.26-point drop in trustworthiness on a 7-point scale (p = .042, d = 0.21) after disclosure.",
+   "url": "https://sensifylab.cis.udel.edu/docs/Prerana_paper_CHI2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The abstract describes a modest improvement in trustworthiness, which conflicts with the direction reported in the detailed results and discussion.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The CHI paper's abstract describes a modest improvement in trustworthiness, which conflicts with the direction in its detailed results.",
+   "url": "https://sensifylab.cis.udel.edu/docs/Prerana_paper_CHI2026.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Readers rated the AI-assisted news as more trustworthy and more worthy of subscribing to.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Waddell's online experiment with 675 U.S. participants found a newsroom AI policy increased perceived transparency, supervision, ethicality and helpfulness, and raised trustworthiness and subscription worthiness ratings.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/15205436.2026.2679456",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "It gives no effect sizes, exact policy wording, or separate result for perceived financial value.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Waddell's abstract gives no effect sizes or exact policy wording.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/15205436.2026.2679456",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Direct disclosure of AI-assisted fact-checking did not lower message, author, or source credibility.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Chung, Choi and Jones-Jang's experiment with 393 participants found direct disclosure of AI-assisted fact-checking did not lower message, author, or source credibility.",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/08838151.2026.2656696",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Detailed disclosure that explained procedures and human oversight increased **author and source** credibility through greater perceived transparency.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Detailed disclosure explaining procedures and human oversight increased author and source credibility through greater perceived transparency.",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/08838151.2026.2656696",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "A third party revealing previously undisclosed AI use lowered credibility and weakened correction of false beliefs.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "A third party revealing previously undisclosed AI use lowered credibility and weakened correction of false beliefs.",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/08838151.2026.2656696",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "readers often gave lower trust ratings after seeing disclosures on real news stories",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Trusting News reports readers often gave lower trust ratings after seeing disclosures, and explaining why AI was used and human involvement did not fully offset the penalty.",
+   "url": "https://trustingnews.org/trustkits/ai/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**47%** reacted positively to the information in the labels. In one cohort, **93.8%** wanted AI use disclosed.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Trusting News found 47% reacted positively to the information in the labels, and in one cohort 93.8% wanted AI use disclosed.",
+   "url": "https://trustingnews.org/trustkits/ai/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**87.2%** wanted to know why AI was used, **94.2%** wanted to know how accuracy and ethics were protected, and **91.5%** rated human involvement and review very important.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "In a Trusting News cohort, 87.2% wanted to know why AI was used, 94.2% wanted to know how accuracy and ethics were protected, and 91.5% rated human involvement and review very important.",
+   "url": "https://trustingnews.org/trustkits/ai/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "**74%** noticeability for immediately visible labels versus **under 50%** on average for hover-only labels, with one hover treatment at **26%**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Trusting News reports 74% noticeability for immediately visible labels versus under 50% on average for hover-only labels, with one hover treatment at 26%.",
+   "url": "https://trustingnews.org/trustkits/ai/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tested four formats with **32** readers in a within-subjects lab study",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Kusters et al. tested four disclosure formats with 32 readers in a within-subjects lab study: plain text, role timeline, task timeline, and menu-based chatbot.",
+   "url": "https://arxiv.org/html/2601.11072",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Plain text communicated the collaboration least effectively. The chatbot offered the most depth and attracted longer gaze durations than the other formats.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "In Kusters et al., plain text communicated the collaboration least effectively, and the chatbot attracted longer gaze durations than other formats.",
+   "url": "https://arxiv.org/html/2601.11072",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The role timeline amplified perceived AI involvement in primarily human articles. The task timeline shifted perceptions toward human involvement in primarily AI articles",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "In Kusters et al., the role timeline amplified perceived AI involvement in primarily human articles, while the task timeline shifted perceptions toward human involvement in primarily AI articles.",
+   "url": "https://arxiv.org/html/2601.11072",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "three Dutch focus groups with **21** people held in summer 2024",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Cools et al. held three Dutch focus groups with 21 people in summer 2024, and participants wanted visible labels and wording distinguishing proofreading or editing from substantial generation.",
+   "url": "https://pure.uva.nl/ws/files/358465198/_Transparency_is_More_Than_a_Label_.pdf#page=2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They wanted more explanation for sensitive political coverage than for lighter stories.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Cools et al. participants wanted more explanation for sensitive political coverage than for lighter stories.",
+   "url": "https://pure.uva.nl/ws/files/358465198/_Transparency_is_More_Than_a_Label_.pdf#page=2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "randomized **599** adults in German-speaking Switzerland",
+   "quote_found": false,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 10,
+   "text": "Gilardi et al.'s preregistered study randomized 599 adults in German-speaking Switzerland to SRF excerpts, ChatGPT rewrites, or ChatGPT articles generated from titles and leads.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Credibility, readability, and expertise were statistically equivalent within **±0.20** on the **1–5** scales **before** the production method was revealed.",
+   "quote_found": false,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 10,
+   "text": "Before disclosure, credibility, readability, and expertise were statistically equivalent within ±0.20 on 1–5 scales across conditions.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "willingness to finish the assigned articles was higher by **0.566 points** for AI-assisted text and **0.697 points** for fully generated text",
+   "quote_found": false,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 10,
+   "text": "After disclosure, willingness to finish the assigned articles was higher by 0.566 points for AI-assisted text and 0.697 points for fully generated text.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The study did not reassess credibility after disclosure, check whether readers registered the notice, or measure actual reading behavior.",
+   "quote_found": false,
+   "resolved_url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "source_index": 10,
+   "text": "The Gilardi study did not reassess credibility after disclosure or measure actual reading behavior.",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q05",
+ "render": {
+  "chars_in": 13499,
+  "chars_out": 13499,
+  "citations_mapped": 17,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "81c1f083e96214ca"
+}

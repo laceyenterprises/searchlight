@@ -1,0 +1,405 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.8,
+ "duplicates_merged": 4,
+ "ended_at": "2026-12-14T11:19:01.631933Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1312,
+   "chars_kept": 1312,
+   "clip": false,
+   "page_chars_delivered": 2394,
+   "page_chars_kept": 2394,
+   "page_clip": false,
+   "page_sha256_kept": "214e7967daadc5a006bfe901c4e7c05bb499bf295e0c3b4b617c588a3ca0f964",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "8005fd0384424250e66bb1c29dc4f8b0be38094cbcc42996767325904408c8b7",
+   "sha256_kept": "8005fd0384424250e66bb1c29dc4f8b0be38094cbcc42996767325904408c8b7",
+   "title": "Why You Should Post More on LinkedIn | Katie Street posted on the topic | LinkedIn",
+   "url": "https://www.linkedin.com/posts/katiestreet_have-you-noticed-your-linkedin-posts-are-activity-7368899805076566018-oGry"
+  },
+  {
+   "chars_delivered": 1844,
+   "chars_kept": 1863,
+   "clip": false,
+   "page_chars_delivered": 1982,
+   "page_chars_kept": 1974,
+   "page_clip": true,
+   "page_sha256_kept": "eef940c7be9633c9ddaa26683bcd58739420a7e7b706c1d6133f818de338fbf3",
+   "post_step": "fetched",
+   "published": "2026-05-29",
+   "sha256": null,
+   "sha256_kept": "18b3da5182d6258fc557d6eb30d0bdd109deb112e92e569c539d94baa6388f24",
+   "title": "LinkedIn Algorithm 2026: Why Your Reach Dropped (and How Topic Authority, Documents and Saves Fix It)",
+   "url": "https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority"
+  },
+  {
+   "chars_delivered": 2240,
+   "chars_kept": 2241,
+   "clip": false,
+   "page_chars_delivered": 2400,
+   "page_chars_kept": 2399,
+   "page_clip": true,
+   "page_sha256_kept": "481c768ebac3f51f1c8429246d570d7cb83042a27f6cc06398ffcc04dc49cf90",
+   "post_step": "fetched",
+   "published": "2026-05-13",
+   "sha256": null,
+   "sha256_kept": "7c132c5844678c115082cc2015249a1eebac9c8f7c45b2e0c386d0fb8a777105",
+   "title": "Optimal LinkedIn Posting Frequency: 3-5 times a week | Rocky Keller posted on the topic | LinkedIn",
+   "url": "https://www.linkedin.com/posts/rockykeller_ive-always-assumed-posting-more-on-linkedin-activity-7457368628221423616-RJaM"
+  },
+  {
+   "chars_delivered": 2075,
+   "chars_kept": 2089,
+   "clip": false,
+   "page_chars_delivered": 1947,
+   "page_chars_kept": 1937,
+   "page_clip": true,
+   "page_sha256_kept": "e0a0fcc6f9b8e76d92da94fd3c3442d4932526117f048f767344deac15524441",
+   "post_step": "fetched",
+   "published": "2026-07-31",
+   "sha256": null,
+   "sha256_kept": "265b19ac7be9f9be8a5359a43b0c4e052240fef4df6a1cc126b51a2c45e9746a",
+   "title": "How Often Should You Post on LinkedIn in 2026? | MeetEdgar",
+   "url": "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin"
+  },
+  {
+   "chars_delivered": 1995,
+   "chars_kept": 2015,
+   "clip": false,
+   "page_chars_delivered": 2060,
+   "page_chars_kept": 2057,
+   "page_clip": true,
+   "page_sha256_kept": "51c0ba2018f2c9b39d00342af3eed0f0ebb40216f30a25e926096f9eb3e880e0",
+   "post_step": "fetched",
+   "published": "2026-03-24",
+   "sha256": null,
+   "sha256_kept": "3994197e0a1c0fae0882f26247f09992d12c4be04d11695e34d2a2e7abda5818",
+   "title": "How Often to Post on LinkedIn in 2026 (Data: 1.8M Posts)",
+   "url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide"
+  },
+  {
+   "chars_delivered": 2324,
+   "chars_kept": 2341,
+   "clip": false,
+   "page_chars_delivered": 2078,
+   "page_chars_kept": 2073,
+   "page_clip": true,
+   "page_sha256_kept": "1d9117e1960373f8b1eed6ab1c4f40c35e2476a5dfe0803a35063dcad3aac73b",
+   "post_step": "fetched",
+   "published": "2025-09-24",
+   "sha256": null,
+   "sha256_kept": "95247132e9e3b558762b7d3807c8cbdcbfece17013032c3c2825d49cdf0a085a",
+   "title": "Medium",
+   "url": "https://medium.com/@michael.taylor_89349/consistency-vs-capacity-finding-your-best-linkedin-posting-rhythm-ede4f98ea803"
+  },
+  {
+   "chars_delivered": 2291,
+   "chars_kept": 2276,
+   "clip": true,
+   "page_chars_delivered": 1658,
+   "page_chars_kept": 1654,
+   "page_clip": true,
+   "page_sha256_kept": "2eb1a5e23030f25cea54352307b62e33b90e9fd17d9718a511632c4ad1828b49",
+   "post_step": "fetched",
+   "published": "2026-03-22",
+   "sha256": null,
+   "sha256_kept": "81d50c7cd39dbaf0f2eeb64d6377b2c2034491cd312101e2d0ecd0836f41c3ca",
+   "title": "Good news for founders and non-influencers who feel guilty about not posting every day on LinkedIn. You probably shouldn't. 🙀 We analyzed 6,700 posts from 31 LinkedIn influencers and found that… | Anita Moorthy",
+   "url": "https://www.linkedin.com/posts/amoorthy_good-news-for-founders-and-non-influencers-activity-7437636599976214529-D16k"
+  },
+  {
+   "chars_delivered": 1998,
+   "chars_kept": 2016,
+   "clip": false,
+   "page_chars_delivered": 1698,
+   "page_chars_kept": 1688,
+   "page_clip": true,
+   "page_sha256_kept": "54b0e899eb384988b181ebdb24d17d0040b5ac25e3b38dd8cfe2ac9d609f4a1d",
+   "post_step": "fetched",
+   "published": "2026-04-01",
+   "sha256": null,
+   "sha256_kept": "eaa311dfe9261933b1b36da85bee26c7ab26472659f3b31742e0e4a5e24975dd",
+   "title": "LinkedIn Posting Frequency: How Often to Post in 2026",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency"
+  },
+  {
+   "chars_delivered": 747,
+   "chars_kept": 747,
+   "clip": false,
+   "page_chars_delivered": 1799,
+   "page_chars_kept": 1797,
+   "page_clip": true,
+   "page_sha256_kept": "b1560282fa9bb9fdcd71fcddca215802f7e49fdf38598ef934731d68673f102b",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "bed88fd3a3b24706a88dd179a8f51508c1621884c43f9fe99d6c31e87b7f7de7",
+   "sha256_kept": "bed88fd3a3b24706a88dd179a8f51508c1621884c43f9fe99d6c31e87b7f7de7",
+   "title": "Posting more often on LinkedIn may actually hurt your engagement. | Arjun Moorthy 🛘🧂",
+   "url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-"
+  },
+  {
+   "chars_delivered": 1994,
+   "chars_kept": 2014,
+   "clip": false,
+   "page_chars_delivered": 2026,
+   "page_chars_kept": 2023,
+   "page_clip": true,
+   "page_sha256_kept": "248018f860e94f89f4ea2263a73cc6c9af46dc0f5ceac3ba5d72d81b32c30783",
+   "post_step": "fetched",
+   "published": "2026-04-27",
+   "sha256": null,
+   "sha256_kept": "468e40561ca4014ff5d68b803d5ac9808650edf8b5f48409fc616f1cb386a1d1",
+   "title": "Why Are My LinkedIn Posts Getting So Few Impressions? 2026",
+   "url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 6610.1,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q11",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What do large-scale LinkedIn data studies find about posts per week and engagement per post?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q11-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "20d2004f2caa4de684c5a17481040a90",
+ "response": {
+  "chars": 68779,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What do large-scale LinkedIn data studies find about posts per week and engagement per post?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What do large-scale LinkedIn data studies find about posts per week and engagement per post?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q11-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.linkedin.com/posts/katiestreet_have-you-noticed-your-linkedin-posts-are-activity-7368899805076566018-oGry",
+     "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin",
+     "https://www.linkedin.com/posts/amoorthy_good-news-for-founders-and-non-influencers-activity-7437636599976214529-D16k",
+     "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+     "https://buffer.com/resources/how-often-to-post-on-linkedin",
+     "https://reepl.io/pt/blog/linkedin-statistics-2026",
+     "https://www.linkedin.com/top-content/marketing/linkedin-marketing-guide/posting-frequency-for-better-linkedin-engagement",
+     "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+     "https://www.youtube.com/watch?v=Dnfx18FZXMQ",
+     "https://www.clickminded.com/social-media-benchmarks"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "Does LinkedIn posting frequency cause diminishing returns or lower reach per post, according to published analyses?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "Does LinkedIn posting frequency cause diminishing returns or lower reach per post, according to published analyses?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q11-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority",
+     "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+     "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+     "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions",
+     "https://www.linkboost.co/blog/linkedin-posting-frequency-best-practices-2026",
+     "https://www.businesstechweekly.com/technology-news/linkedin-success-insights-on-posting-frequency-for-maximum-engagement",
+     "https://www.repurposemywebinar.com/blog/linkedin-posting-frequency-best-practices-2026",
+     "https://workwithkeen.com/2025/09/02/posting-frequency-is-key-to-linkedin-success",
+     "https://www.repurposeyourcontent.com/blog/linkedin-posting-frequency-best-practices-2026",
+     "https://www.thestateofbrand.com/news/linked-posts-last-longer-in-feed"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What does LinkedIn itself say about optimal posting frequency and its effect on post engagement?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What does LinkedIn itself say about optimal posting frequency and its effect on post engagement?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q11-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.linkedin.com/posts/rockykeller_ive-always-assumed-posting-more-on-linkedin-activity-7457368628221423616-RJaM",
+     "https://medium.com/@michael.taylor_89349/consistency-vs-capacity-finding-your-best-linkedin-posting-rhythm-ede4f98ea803",
+     "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+     "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions",
+     "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+     "https://conv3rt.co.uk/articles/how-often-should-i-post-on-linkedin-for-optimal-engagement",
+     "https://buffer.com/resources/how-often-to-post-on-linkedin",
+     "https://www.linkboost.co/blog/linkedin-posting-frequency-best-practices-2026",
+     "https://www.getcreator.io/stats/linkedin-post-frequency",
+     "https://connectsafely.ai/articles/best-frequency-to-post-on-linkedin-guide-2026"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:18:55.021846Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

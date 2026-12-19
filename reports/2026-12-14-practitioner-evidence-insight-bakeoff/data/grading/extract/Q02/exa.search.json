@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "51af6b50d52a8071",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The editor must check first-150-word answer quality, source hygiene, generic phrasing, useful artifact value, and duplication risk.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Lasting Content style guide template requires editors to check first-150-word answer quality, source hygiene, generic phrasing, useful artifact value, and duplication risk before approving an AI-assisted page.",
+   "url": "https://lastingcontent.com/guides/editorial-style-guide-template-for-human-sounding-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use seven criteria for most AI-assisted editorial assets.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The AI content acceptance criteria framework from AI Content Marketing uses seven criteria for most AI-assisted editorial assets, each specific enough for consistent reviewer application but adaptable by content type.",
+   "url": "https://www.aicontent.marketing/ai-content-acceptance-criteria-how-to-decide-what-is-ready-to-publish",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The angle is relevant, defensible, and deliverable. The writer is not asked to imitate competitor wording or manufacture experience, research, quotes, data, controversy",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's brief template requires that the angle be relevant, defensible, and deliverable, and that the writer not be asked to imitate competitor wording or manufacture experience, research, quotes, data, controversy, or unsupported unique opinions.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Reader and task | Audience, situation and decision to support | Can the intended reader act on the explanation? |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template includes a 'Reader and task' item whose acceptance test is whether the intended reader can act on the explanation.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An AI content brief connects a reader’s question with verified evidence and explicit acceptance criteria.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "An AI content brief, as described by Pustovalov, connects a reader's question with verified evidence and explicit acceptance criteria.",
+   "url": "https://dpustovalov.com/blog/ai-ready-content-brief-en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Exact claim | What will the public draft assert? | The line is still a theme, instruction, or adjective |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The proposed claim contract includes a field for the exact claim, asking what the public draft will assert, with a stop condition when the line is still a theme, instruction, or adjective.",
+   "url": "https://trovance.ai/resources/why-ai-content-briefs-need-claim-contracts/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Acceptance criteria: required points covered, claims traceable, useful, on voice, approved by the named reviewer",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The SynthSEO article's pilot brief sets acceptance criteria requiring that required points are covered, claims are traceable, the content is useful, on voice, and approved by the named reviewer.",
+   "url": "https://www.synthseo.ai/blog/ai-generate-content-brief-draft-workflow-human-quality-checks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Acceptance criteria should be written so that reviewers can say yes or no without guessing.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The prompt governance guide says editorial acceptance criteria should be written so reviewers can answer yes or no without guessing.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Answer-first intro | A 40 to 60 word direct answer appears in the first screen",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Nomad VAs' ten-point acceptance checklist requires an answer-first intro, with a 40 to 60 word direct answer appearing in the first screen.",
+   "url": "https://nomadva.com/blog/how-to-brief-a-content-writer",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Define acceptance criteria before the batch is produced, ideally in the brief, workflow checklist, or editorial operating model.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The AI content QA sampling article says acceptance criteria should be defined before the batch is produced, ideally in the brief, workflow checklist, or editorial operating model.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-sampling-how-to-review-more-pages-without-slowing-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any claim about search rules, product behavior, traffic, rankings, or policy needs a named source or gets removed.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Lasting Content template sets an evidence standard that any claim about search rules, product behavior, traffic, rankings, or policy needs a named source or is removed.",
+   "url": "https://lastingcontent.com/guides/editorial-style-guide-template-for-human-sounding-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The article must satisfy the reader’s real job-to-be-done, not merely cover the keyword.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The intent-fit criterion requires an article to satisfy the reader's real job-to-be-done rather than merely cover the keyword.",
+   "url": "https://www.aicontent.marketing/ai-content-acceptance-criteria-how-to-decide-what-is-ready-to-publish",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The opening answers the promised question directly; the body earns and qualifies it; the conclusion does not introduce a new unsupported claim.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's acceptance criteria for the answer and takeaways field require the opening to answer the promised question directly, the body to earn and qualify it, and the conclusion to avoid introducing new unsupported claims.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Distinct contribution | Original reasoning, example, method or usable worksheet | Does the asset add something beyond a generic overview? |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template requires a 'Distinct contribution' (original reasoning, example, method or worksheet), tested by whether the asset adds something beyond a generic overview.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Give each section a decision to support, identify the source behind important claims, and list missing inputs separately.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The brief guidance says each section should be given a decision to support, important claims should be tied to a source, and missing inputs should be listed separately.",
+   "url": "https://dpustovalov.com/blog/ai-ready-content-brief-en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Source passage | Which passage entails the claim? | The source only discusses an adjacent idea |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The claim contract requires a source passage that entails the claim, and stops if the source only discusses an adjacent idea.",
+   "url": "https://trovance.ai/resources/why-ai-content-briefs-need-claim-contracts/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set criteria before generation so your reviewer judges against a standard instead of a feeling.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "SynthSEO advises setting acceptance criteria before generation so the reviewer judges against a standard rather than a feeling.",
+   "url": "https://www.synthseo.ai/blog/ai-generate-content-brief-draft-workflow-human-quality-checks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Typical criteria include factual accuracy, source fidelity, audience fit, original value, legal safety, and SEO usefulness.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The guide lists typical editorial acceptance criteria: factual accuracy, source fidelity, audience fit, original value, legal safety, and SEO usefulness.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Meta description | 140 to 160",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Nomad VAs' acceptance checklist sets the meta description pass standard at 140 to 160 (characters).",
+   "url": "https://nomadva.com/blog/how-to-brief-a-content-writer",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evidence quality: factual claims are supported by credible sources, current data, expert input, or proprietary insight.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "One documented acceptance criterion is evidence quality: factual claims must be supported by credible sources, current data, expert input, or proprietary insight.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-sampling-how-to-review-more-pages-without-slowing-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hypothetical examples must be labeled as author-invented. Never invent a real brand, customer, quote, metric, or case study.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Lasting Content template's example policy requires hypothetical examples to be labeled as author-invented and forbids invented real brands, customers, quotes, metrics, or case studies.",
+   "url": "https://lastingcontent.com/guides/editorial-style-guide-template-for-human-sounding-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The article answers the dominant intent early before adding nuance.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The intent-fit criterion requires the article to answer the dominant intent early before adding nuance, and to avoid padding that exists only to reach a word count.",
+   "url": "https://www.aicontent.marketing/ai-content-acceptance-criteria-how-to-decide-what-is-ready-to-publish",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every material factual, comparative, performance, legal, security, health, financial, or product claim has adequate support before publication.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's acceptance criteria for the claims and source plan field require adequate support for every material factual, comparative, performance, legal, security, health, financial, or product claim before publication, with proximate citations and no source stretched beyond its content.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Evidence | Approved sources, owners, dates and claim boundaries | Can consequential factual statements be checked? |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template requires approved sources, owners, dates and claim boundaries as evidence, tested by whether consequential factual statements can be checked.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This lets an editor assess whether the draft is useful instead of rewarding fluent language that conceals unsupported assumptions.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The stated purpose of these criteria is to let an editor judge usefulness rather than reward fluent language that hides unsupported assumptions.",
+   "url": "https://dpustovalov.com/blog/ai-ready-content-brief-en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Verifiable elements | Which names, numbers, dates, and relationships must survive? | One required element disappears in the rewrite |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The claim contract requires verifiable elements (names, numbers, dates, relationships) to survive the rewrite, and stops if one required element disappears.",
+   "url": "https://trovance.ai/resources/why-ai-content-briefs-need-claim-contracts/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reuse the fields from your existing content brief and baseline. Each assignment follows that same process.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "SynthSEO recommends making acceptance criteria observable and reusing the fields from the existing content brief and baseline, with the same process for each assignment.",
+   "url": "https://www.synthseo.ai/blog/ai-generate-content-brief-draft-workflow-human-quality-checks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no unsupported factual claims, no fabricated quotes, no missing attribution, no brand-voice violations, and no confidential information exposure",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The guide proposes a baseline checklist for every AI-assisted draft: no unsupported factual claims, no fabricated quotes, no missing attribution, no brand-voice violations, and no confidential information exposure.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Call to action | One clear primary CTA",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Nomad VAs' acceptance checklist requires one clear primary call to action.",
+   "url": "https://nomadva.com/blog/how-to-brief-a-content-writer",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Intent fit: the article answers the search or audience need promised by the brief.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "One documented acceptance criterion is intent fit: the article must answer the search or audience need promised by the brief.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-sampling-how-to-review-more-pages-without-slowing-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Template/tool articles must include a copyable artifact before the halfway point of the page.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Lasting Content template requires template/tool articles to include a copyable artifact before the halfway point of the page.",
+   "url": "https://lastingcontent.com/guides/editorial-style-guide-template-for-human-sounding-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The acceptance criterion is not “has sources.” It is “the reader can see why the advice should be trusted.”",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The evidence criterion is not merely having sources; it is that the reader can see why the advice should be trusted, which may draw on SME interviews, customer data, or internal data.",
+   "url": "https://www.aicontent.marketing/ai-content-acceptance-criteria-how-to-decide-what-is-ready-to-publish",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citations are proximate and no source is stretched beyond what it says.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's template says citations should be proximate and sources must not be stretched beyond what they say.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Offer limits | Available capabilities, exclusions and conditions | Does the draft avoid promises outside current scope? |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template includes 'Offer limits' (capabilities, exclusions, conditions), tested by whether the draft avoids promises outside current scope.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Create a row for each important claim with its source, verification date, supported conclusion, and limitation.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The evidence-map practice requires a row for each important claim recording source, verification date, supported conclusion, and limitation.",
+   "url": "https://dpustovalov.com/blog/ai-ready-content-brief-en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Scope and context | For which product, segment, period, or condition is it true? | Added context would change the meaning or verdict |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The claim contract requires scope and context (product, segment, period, or condition), and stops if added context would change the meaning or verdict.",
+   "url": "https://trovance.ai/resources/why-ai-content-briefs-need-claim-contracts/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Audience: operations leaders new to workshops\n- Format: blog section, set length\n- Voice: direct, accessible, professional",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the SynthSEO workshop example, the brief's listed criteria include audience (operations leaders new to workshops), format (blog section, set length), and voice (direct, accessible, professional).",
+   "url": "https://www.synthseo.ai/blog/ai-generate-content-brief-draft-workflow-human-quality-checks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "add standards for headline clarity, internal linking opportunity, metadata readiness, and search intent alignment",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "For publisher output, the guide adds criteria for headline clarity, internal linking opportunity, metadata readiness, and search intent alignment.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review every draft against written acceptance criteria, not against taste.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Nomad VAs recommends reviewing every draft against written acceptance criteria rather than against taste.",
+   "url": "https://nomadva.com/blog/how-to-brief-a-content-writer",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Original value: the piece adds frameworks, examples, analysis, or useful synthesis rather than generic coverage.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "One documented acceptance criterion is original value: the piece should add frameworks, examples, analysis, or useful synthesis rather than generic coverage.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-sampling-how-to-review-more-pages-without-slowing-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Cut broad landscape intros, “game-changer,” “unlock,” “leverage,” unnamed authority, and unsupported “best.”",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Lasting Content template specifies forbidden phrases to cut, including broad landscape intros, 'game-changer,' 'unlock,' 'leverage,' unnamed authority, and unsupported 'best.'",
+   "url": "https://lastingcontent.com/guides/editorial-style-guide-template-for-human-sounding-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the page could be recreated from the top five search results with light rewriting, it is not ready.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The originality criterion states that an article that could be recreated from the top five search results with light rewriting is not ready to publish.",
+   "url": "https://www.aicontent.marketing/ai-content-acceptance-criteria-how-to-decide-what-is-ready-to-publish",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A reviewer can decide whether the page belongs on this site, which existing URL it complements or replaces, and which user action signals value.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's business goal and page role field is accepted when a reviewer can decide whether the page belongs on the site, which existing URL it complements or replaces, and which user action signals value; traffic or word volume alone is not the goal.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Expression and assets | Tone, terminology and licensed or otherwise authorised media | Are words and visuals suitable for this use? |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template covers expression and assets (tone, terminology, licensed or authorised media), tested by whether words and visuals suit the use.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mark an invented teaching example as illustrative and keep its inputs available for review.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Invented teaching examples must be marked as illustrative, with their inputs kept available for review.",
+   "url": "https://dpustovalov.com/blog/ai-ready-content-brief-en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Ambiguity state | Can the source resolve every reference and interpretation? | Two plausible readings remain |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The claim contract has an ambiguity state field that stops drafting when two plausible readings remain.",
+   "url": "https://trovance.ai/resources/why-ai-content-briefs-need-claim-contracts/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accept the draft only if: [acceptance criteria].",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The SynthSEO brief template embeds the acceptance criteria in the prompt, so the draft is accepted only if the criteria are met.",
+   "url": "https://www.synthseo.ai/blog/ai-generate-content-brief-draft-workflow-human-quality-checks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Acceptance criteria should include scope, factual boundaries, required citations, tone, reading level, prohibited claims, and formatting requirements.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The guide says acceptance criteria in a brief should cover scope, factual boundaries, required citations, tone, reading level, prohibited claims, and formatting requirements.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the meta title (50 to 60 characters), the meta description (140 to 160 characters) and a three-to-six-word URL slug",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Nomad VAs' brief specifies the meta title at 50 to 60 characters, the meta description at 140 to 160 characters, and a three-to-six-word URL slug.",
+   "url": "https://nomadva.com/blog/how-to-brief-a-content-writer",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Brand alignment: voice, terminology, point of view, and level of sophistication match the publication.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "One documented acceptance criterion is brand alignment: voice, terminology, point of view, and sophistication level must match the publication.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-sampling-how-to-review-more-pages-without-slowing-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Open with the answer, then the template, then how to use it, then mistakes, then FAQ.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Lasting Content template prescribes a page structure of answer first, then template, how to use it, mistakes, then FAQ.",
+   "url": "https://lastingcontent.com/guides/editorial-style-guide-template-for-human-sounding-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A useful test is whether the draft could appear on any competitor’s blog without modification.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The brand and point-of-view criterion proposes a test: if the draft could appear on any competitor's blog without modification, it needs more editorial identity.",
+   "url": "https://www.aicontent.marketing/ai-content-acceptance-criteria-how-to-decide-what-is-ready-to-publish",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Implement exactly or raise a documented exception. | Verify observable completion, not intent.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "OpenMax's brief uses a state table in which REQUIRED items must be implemented exactly or raise a documented exception, and reviewers verify observable completion rather than intent.",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Review and upkeep | Editorial owner, expert checks and update triggers | Who accepts the version and maintains it? |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Open for AI's brief template includes review and upkeep (editorial owner, expert checks, update triggers), tested by who accepts and maintains the version.",
+   "url": "https://openforai.com/insights/ai-for-content-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "missing information remains a question for the expert. Do not ask a model to add the author’s firsthand experience when the source packet contains none.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The editorial rule is that missing information stays a question for the expert, and the model should not be asked to add firsthand experience absent from the source packet.",
+   "url": "https://dpustovalov.com/blog/ai-ready-content-brief-en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Evidence URL | Can a reviewer open the primary artifact? | The link ends at a summary or inaccessible chain |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The claim contract requires an evidence URL a reviewer can open to the primary artifact, and stops if the link ends at a summary or inaccessible chain.",
+   "url": "https://trovance.ai/resources/why-ai-content-briefs-need-claim-contracts/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Approved evidence: checklist, methodology document\n- Exclusions: client names, unapproved claims",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The SynthSEO example brief defines approved evidence as the firm's checklist and methodology document, and excludes client names and unapproved claims.",
+   "url": "https://www.synthseo.ai/blog/ai-generate-content-brief-draft-workflow-human-quality-checks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "might require neutral language, no pricing claims unless verified, and a section on limitations or trade-offs",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A product explainer example requires neutral language, no unverified pricing claims, and a section on limitations or trade-offs.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the H1, the first 100 words, one H2 and the slug",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Nomad VAs' brief requires the keyphrase to appear in the H1, the first 100 words, one H2 and the slug.",
+   "url": "https://nomadva.com/blog/how-to-brief-a-content-writer",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Conversion relevance: the article offers a logical next step without forcing a pitch into educational content.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "One documented acceptance criterion is conversion relevance: the article should offer a logical next step without forcing a pitch into educational content.",
+   "url": "https://www.aicontent.marketing/ai-content-qa-sampling-how-to-review-more-pages-without-slowing-production",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02"
+}

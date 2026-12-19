@@ -1,0 +1,397 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 7.0,
+  "usd": 0.056
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 3,
+ "ended_at": "2026-12-14T11:15:17.522033Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 495,
+   "chars_kept": 518,
+   "clip": false,
+   "page_chars_delivered": 2045,
+   "page_chars_kept": 2038,
+   "page_clip": true,
+   "page_sha256_kept": "c9d7d7bf52cb255d939f1dc6d3bcc18ea71a9ef522fd2ad4ff167001e56e5c1d",
+   "post_step": "fetched",
+   "published": "2025-02-08",
+   "sha256": null,
+   "sha256_kept": "19960b2cbf768c90cdc24cc3dac768d8eb7808919ea05867667620fd9984faa6",
+   "title": "What is developer relations?",
+   "url": "https://developerrelations.com/guides/what-is-developer-relations"
+  },
+  {
+   "chars_delivered": 957,
+   "chars_kept": 980,
+   "clip": false,
+   "page_chars_delivered": 1783,
+   "page_chars_kept": 1755,
+   "page_clip": true,
+   "page_sha256_kept": "951194d5b37e6f73329319540651257e3c0fa5d194812687bac001f799cfb870",
+   "post_step": "fetched",
+   "published": "2025-11-11",
+   "sha256": null,
+   "sha256_kept": "5bfc9db15390d35ad3583cb8ef1dae6a6279abf39454fbddd9601696f1d4dbb6",
+   "title": "The developer marketing metrics you should track (funnel-wise)",
+   "url": "https://hackmamba.io/developer-marketing/developer-marketing-metrics"
+  },
+  {
+   "chars_delivered": 1435,
+   "chars_kept": 1453,
+   "clip": false,
+   "page_chars_delivered": 2071,
+   "page_chars_kept": 2063,
+   "page_clip": true,
+   "page_sha256_kept": "3a5845fe89b28eeb481cca60c7bc8ffe7a8c034a5e62abf165db51cd40f33344",
+   "post_step": "fetched",
+   "published": "2026-10-13",
+   "sha256": null,
+   "sha256_kept": "6d97a47e1f3806a669d602d1dff4a5f16a352a668d49d7c509655ae871743845",
+   "title": "How to Measure DevRel ROI: Metrics That Show Adoption",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi"
+  },
+  {
+   "chars_delivered": 2185,
+   "chars_kept": 2204,
+   "clip": false,
+   "page_chars_delivered": 1921,
+   "page_chars_kept": 1910,
+   "page_clip": true,
+   "page_sha256_kept": "cd1612cb4723ff1592efa42898c52d73355049402fffcb6484c45d7239939f76",
+   "post_step": "fetched",
+   "published": "2026-06-22",
+   "sha256": null,
+   "sha256_kept": "16f3a39441e7b96d91d6fbaa058bf472a751a93f39695da88dbe4f742f020e16",
+   "title": "How Devtool Companies Measure Content ROI Beyond Pageviews",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews"
+  },
+  {
+   "chars_delivered": 1789,
+   "chars_kept": 1811,
+   "clip": false,
+   "page_chars_delivered": 1841,
+   "page_chars_kept": 1835,
+   "page_clip": true,
+   "page_sha256_kept": "31fa3d511e5e895cea1771ea569312a7ad07adf36792a9f35b6cc126bee378c0",
+   "post_step": "fetched",
+   "published": "2026-04-07",
+   "sha256": null,
+   "sha256_kept": "51a2c88741feb268fda6531eea3c19c5cbf190d5c723205f1cbe5909d695cb70",
+   "title": "Developer Marketing Analytics Stack: Tools and Dashboards for Measuring What Matters | daily.dev Ads",
+   "url": "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters"
+  },
+  {
+   "chars_delivered": 2387,
+   "chars_kept": 2407,
+   "clip": false,
+   "page_chars_delivered": 1841,
+   "page_chars_kept": 1835,
+   "page_clip": true,
+   "page_sha256_kept": "4938c6c276f33d925f1040b9b468a325b376e4c6cbb26b984839eeab642d3913",
+   "post_step": "fetched",
+   "published": "2026-11-11",
+   "sha256": null,
+   "sha256_kept": "acc17b26a1dfa5f740c8b3f6359efe3b4bb1c363b8472de0b17d3f67243412c7",
+   "title": "DevRel metrics: how to measure developer relations ROI",
+   "url": "https://hackmamba.io/devrel/devrel-metrics"
+  },
+  {
+   "chars_delivered": 2058,
+   "chars_kept": 2076,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": "2025-10-10",
+   "sha256": null,
+   "sha256_kept": "610d67d840db238d18d0808398f0454c9b1d6c40f8a3042aa1cc38b061177f6d",
+   "title": "Beyond signups: measuring true engagement in PLG developer strategies — MAXIMIZE",
+   "url": "https://maximize.partners/resources/beyond-signups-measuring-true-engagement-in-plg-developer-strategies"
+  },
+  {
+   "chars_delivered": 2302,
+   "chars_kept": 2279,
+   "clip": true,
+   "post_step": "fetch_failed",
+   "published": "2026-01-06",
+   "sha256": null,
+   "sha256_kept": "db06abebd44e24bf2122a40639e4968027ba45968015a72a53c816d12f37d83c",
+   "title": "How do you measure Developer Advocacy? | Strategic Nerds",
+   "url": "https://www.picksandshovels.dev/blog/how-do-you-measure-developer-advocacy"
+  },
+  {
+   "chars_delivered": 1891,
+   "chars_kept": 1910,
+   "clip": false,
+   "page_chars_delivered": 1173,
+   "page_chars_kept": 1167,
+   "page_clip": true,
+   "page_sha256_kept": "3751adae6077460bbc41ccd723efa471de03d6b782851d7a84cf0b67879fe95a",
+   "post_step": "fetched",
+   "published": "2026-06-14",
+   "sha256": null,
+   "sha256_kept": "42094ade197d5298322c1f99f5513f725a045d5385c29efb3ff51eb8933a0521",
+   "title": "Time-to-First-API-Call: The DevRel Metric That Predicts Activation — SaasDash.ai Blog",
+   "url": "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever"
+  },
+  {
+   "chars_delivered": 2074,
+   "chars_kept": 2085,
+   "clip": false,
+   "page_chars_delivered": 1966,
+   "page_chars_kept": 1945,
+   "page_clip": true,
+   "page_sha256_kept": "98995788dea1a66698e46aceb5b0a53d5764d1931ab700c6f9674ad94d17329b",
+   "post_step": "fetched",
+   "published": "2026-01-09",
+   "sha256": null,
+   "sha256_kept": "7f442cdbe12c9f923a61b07a81843e307eb48cf1f67515c8a9f447e09549e59e",
+   "title": "Metrics for DevRel: How to Measure the Success of Developer Relations Teams",
+   "url": "https://blog.stateshift.com/metrics-for-devrel"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 6316.8,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q10",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "Which conversion metrics (sign-ups, API key creation, first API call) do developer relations teams attribute to technical articles?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q10-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "24030fe953e74f859dd9f9ce3bf190da",
+ "response": {
+  "chars": 60959,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "Which conversion metrics (sign-ups, API key creation, first API call) do developer relations teams attribute to technical articles?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "Which conversion metrics (sign-ups, API key creation, first API call) do developer relations teams attribute to technical articles?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q10-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://developerrelations.com/guides/what-is-developer-relations",
+     "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+     "https://hackmamba.io/developer-marketing/developer-marketing-metrics",
+     "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+     "https://oleg-dubetcky.medium.com/how-to-excel-in-developer-relations-technical-products-and-communication-8714543a670b",
+     "https://koldconvert.com/services/developer-marketing/developer-relations-strategy",
+     "https://www.digitalapi.ai/blogs/api-developer-journey",
+     "https://ezzeddinabdullah.com/post/time-to-first-successful-api-call",
+     "https://www.digitalapi.ai/blogs/api-developer-experience-metrics",
+     "https://hackmamba.io/devrel/devrel-metrics"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do developer relations teams track engagement beyond pageviews, such as scroll depth, code copy, or tutorial completion?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do developer relations teams track engagement beyond pageviews, such as scroll depth, code copy, or tutorial completion?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q10-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://hackmamba.io/developer-marketing/developer-marketing-metrics",
+     "https://business.daily.dev/resources/developer-marketing-analytics-stack-tools-dashboards-measuring-what-matters",
+     "https://maximize.partners/resources/beyond-signups-measuring-true-engagement-in-plg-developer-strategies",
+     "https://blog.stateshift.com/metrics-for-devrel",
+     "https://personizely.net/glossary/scroll-depth",
+     "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews",
+     "https://www.linkedin.com/pulse/tracking-scroll-depth-engagement-mouseflow-margub-alam-gw44c",
+     "https://built-for-devs.ghost.io/devrel-playbook",
+     "https://www.stateshift.com/blog/how-to-create-a-devrel-kpi-dashboard-that-actually-proves-roi",
+     "https://usermaven.com/blog/value-of-scroll-depth"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What attribution methods, like UTM links or surveys, do developer relations teams use to tie technical articles to developer activation?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What attribution methods, like UTM links or surveys, do developer relations teams use to tie technical articles to developer activation?",
+      "search_depth": "advanced",
+      "start_date": "2024-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q10-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.studio1hq.com/blog/how-to-measure-devrel-roi",
+     "https://hackmamba.io/devrel/devrel-metrics",
+     "https://www.picksandshovels.dev/blog/how-do-you-measure-developer-advocacy",
+     "https://www.stateshift.com/blog/devrel-roi-metrics-how-to-measure-communitys-business-value",
+     "https://digital-astronauts.com/blog/developer-marketing-guide",
+     "https://www.saashero.net/content/devtools-content-marketing-strategies",
+     "https://business.daily.dev/resources/how-to-measure-roi-on-developer-marketing-campaigns",
+     "https://daily.dev/blog/marketing-attribution-developer-products-what-works",
+     "https://www.stateshift.com/blog/how-to-create-a-devrel-kpi-dashboard-that-actually-proves-roi",
+     "https://www.techiecv.com/resume-templates/developer-advocate"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:15:11.205192Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

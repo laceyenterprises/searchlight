@@ -1,0 +1,27 @@
+{
+ "capture": "captured",
+ "digest": "060c6c685ab01416",
+ "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+ "url": "https://www.jvt.me/site-in-review/2024",
+ "verdicts": {
+  "Direct entry was the second-largest channel for Jamie Tanna's blog in 2024, with 53,530 visits.": 1,
+  "Direct entry was the second-largest traffic source for Jamie Tanna's blog in 2024, with 53,530 visits.": 1,
+  "Jamie Tanna attributes the decline in search traffic to readers using AI/LLM tools instead of searching, and notes some hits arriving directly from ChatGPT and Microsoft Copilot.": 1,
+  "Jamie Tanna published 65 blogumentation articles in 2024 versus 44 in 2023.": 1,
+  "Jamie Tanna's RSS feed accounted for 2,359 visits in 2024.": 1,
+  "Jamie Tanna's blog had 270,286 visits in 2024 versus 389,052 in 2023, a decline he attributes mainly to lower search engine traffic.": 1,
+  "Jamie Tanna's blog received 270,286 visits in 2024, down from 389,052 the previous year, with the author noting a notable drop in search engine traffic.": 1,
+  "Jamie Tanna's site had 270,286 visits in 2024, down from 389,052 in 2023, even though the number of articles stayed at 83 in both years.": 1,
+  "Referring websites sent 7,653 visits and the author's own RSS feed only 2,359 visits to Jamie Tanna's blog in 2024.": 1,
+  "Search engines were the largest source of traffic to Jamie Tanna's blog in 2024, at 180,324 visits out of 270,286 total.": 1,
+  "Search engines were the largest source of traffic to Jamie Tanna's site in 2024 with 180,324 visits, followed by direct entry with 53,530 and social networks with 23,566.": 1,
+  "Search engines were the largest source of visits to Jamie Tanna's blog in 2024, at 180,324 of roughly 270,286 total visits.": 1,
+  "Social networks sent 23,566 visits to Jamie Tanna's blog in 2024, making them the third-largest channel after search and direct entry.": 1,
+  "Social networks sent 23,566 visits to Jamie Tanna's blog in 2024, the third-largest channel.": 1,
+  "The 2024 post recommending Renovate over other dependency update tools drew 12,476 pageviews (11,450 unique), the second most popular page on Jamie Tanna's site.": 1,
+  "The author believes the drop in search traffic is likely due to people using AI/LLM tools instead of searching, and he has seen referral hits from ChatGPT and Microsoft Copilot.": 1,
+  "The decline in search traffic matched Google Search Console numbers, so Jamie Tanna did not think it was caused by readers' blocklists stopping analytics.": 1,
+  "The most popular page on Jamie Tanna's site in 2024 was a 2022 post on Spring's failed ApplicationContext, with 19,370 pageviews (18,536 unique).": 1
+ },
+ "version": "insight-verify-v4"
+}

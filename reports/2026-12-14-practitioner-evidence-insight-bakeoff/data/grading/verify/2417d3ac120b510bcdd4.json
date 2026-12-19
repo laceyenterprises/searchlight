@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "c7ca615d7634320c",
+ "resolved_url": "https://dl.acm.org/doi/10.1145/3799682.3841081",
+ "url": "https://doi.org/10.1145/3799682.3841081",
+ "verdicts": {
+  "LineageGuard attaches root-source metadata to generated memory cards, admits only verified extractive cards, and expands citations back to primary sources.": null
+ },
+ "version": "insight-verify-v4"
+}

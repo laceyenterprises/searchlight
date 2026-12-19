@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "7851cd3764e3abe4",
+ "resolved_url": "https://www.antlytics.com/blog/blog-analytics-metrics-writing",
+ "url": "https://www.antlytics.com/blog/blog-analytics-metrics-writing",
+ "verdicts": {
+  "Antlytics says a flat traffic trend despite consistent publishing usually points to a distribution problem rather than a content quality problem.": 1,
+  "Antlytics says a referrer breakdown shows which distribution channels work for a blog's specific audience.": 1,
+  "Antlytics says that LinkedIn as a traffic driver indicates an audience that responds to professional framing.": 1,
+  "Antlytics says that if Hacker News is consistently among a blog's top referrers, the audience skews technical and HN-shaped.": 1,
+  "Antlytics says that the most-trafficked posts spread via social sharing or links, among other factors.": 1,
+  "Antlytics says that when most blog traffic is direct or from search, the blog has an SEO audience rather than a community audience.": 1
+ },
+ "version": "insight-verify-v4"
+}

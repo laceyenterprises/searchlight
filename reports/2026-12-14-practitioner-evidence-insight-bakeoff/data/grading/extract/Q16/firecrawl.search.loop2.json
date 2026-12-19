@@ -1,0 +1,495 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "cfe3fe5bdd8b1e69",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Recursive chunking tries to split on larger separators first (like headings or paragraphs), then falls back to smaller separators (lines, sentences, words) until the chunk fits within the size limit.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The source describes recursive chunking as splitting on larger separators such as headings or paragraphs first, then falling back to smaller separators until chunks fit the size limit; it reports no measured retrieval accuracy effect for this.",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You cannot determine the best chunking strategy by looking only at the chunks. You must test retrieval.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article does not report any measured effect of section-heading splitting on retrieval accuracy; it says chunking strategy can only be judged by testing retrieval with realistic questions.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if has_headings:\n        return \"subdocument\"",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Meilisearch hybrid chunking example routes documents containing markdown headings (levels 1-3) to a 'subdocument' chunking strategy that splits by heading.",
+   "url": "https://www.meilisearch.com/blog/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Document-specific splitting | PDFs with tables, code, mixed content | Complex setup; slower than text splitters",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source does not report a measured effect of splitting by section heading specifically; the closest evidence is that document-specific splitting is recommended for PDFs with tables, code, or mixed content, with complex setup and slower speed than text splitters.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content-aware approaches that preserve natural semantic or structural units consistently outperform fixed-size baselines, confirming that naive uniform segmentation can severely degrade performance.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The study found that content-aware chunking that preserves natural semantic or structural units consistently outperforms fixed-size baselines, which can severely degrade retrieval performance.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "chunks following the content's own structure gave far more accurate answers than fixed-token chunks",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A 2025 clinical study that changed only the chunking strategy found that chunks following the content's own structure gave far more accurate answers than fixed-token chunks.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "adaptive chunking aligned to logical topic boundaries hit 87% accuracy versus 13% for fixed-size baselines, with the gap statistically confirmed at p = 0.001",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In a clinical decision support study (MDPI Bioengineering, November 2025), adaptive chunking aligned to logical topic boundaries reached 87% accuracy versus 13% for fixed-size baselines, a gap statistically confirmed at p = 0.001.",
+   "url": "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Structure-aware chunking means: split on the document's own headers and sections first, and only fall back to size-based splitting inside a section",
+   "quote_found": true,
+   "resolved_url": "https://pub.towardsai.net/rag-from-scratch-part-3-chunking-the-decision-that-makes-or-breaks-your-retrieval-067b86066fae",
+   "source_index": 8,
+   "text": "The article defines structure-aware chunking as splitting on a document's own headers and sections first, falling back to size-based splitting within a section only if needed; the visible text gives no measured retrieval-accuracy effect.",
+   "url": "https://pub.towardsai.net/rag-from-scratch-part-3-chunking-the-decision-that-makes-or-breaks-your-retrieval-067b86066fae",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Internal RAG splits critical facts apart | Heading-aware or semantic chunking; parent-child retrieval | Recall@k / hit rate on a labeled question set",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source reports no measured accuracy effect of splitting knowledge-base articles by section heading; it only recommends heading-aware or semantic chunking for internal RAG systems where critical facts are split apart.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Produces logically meaningful chunks (one section = one chunk), and comes with useful metadata for free (e.g., \"this chunk is from the Refund Policy section\").",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article states that structure-aware chunking (e.g., splitting Markdown along its ## headers) produces logically meaningful chunks, with one section per chunk, and supplies useful metadata such as section name for free; no quantitative retrieval-accuracy effect is reported.",
+   "url": "https://builder.aws.com/content/3ItzVtUBI05X099loIJgD5s3IED/rag-from-basics-to-advanced-part-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Smaller chunks tend to improve precision because each chunk’s embedding focuses on a narrower idea.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The source states that smaller chunks tend to improve retrieval precision, but this is a qualitative claim, not a measured effect of heading-based splitting.",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Strategy: Structure-aware recursive splitting\nTarget size: 300 tokens\nHard maximum: Based on embedding-model limit\nOverlap: 30–40 tokens",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article recommends structure-aware recursive splitting (using document headings/sections) as a starting strategy, with a 300-token target size and 30–40 token overlap, and does not give quantified accuracy results for it.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Splits document at heading boundaries.\n    Each section from one heading to the next becomes one chunk.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The subdocument chunking function splits a document on markdown heading boundaries (levels 1-3), with each section becoming one chunk.",
+   "url": "https://www.meilisearch.com/blog/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the heuristic RecursiveCharacterTextSplitter with chunk size 200 and no overlap performs well,” with 88.1 recall at n=5",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Chroma's evaluation found a recursive character splitter with chunk size 200 and no overlap achieved 88.1 recall at n=5, a heuristic baseline rather than heading-based splitting.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the best method, Paragraph Group Chunking, achieved the highest overall retrieval quality (mean nDCG@5 ≈\\\\approx 0.459) along with substantially higher top-rank precision (≈\\\\approx 24% Precision@1)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Paragraph Group Chunking was the best overall strategy, with mean nDCG@5 of about 0.459, about 24% Precision@1 and about 59% Hit@5.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The question set was small and medical, so treat the size of the gain with care.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The clinical chunking study used a small, medical question set, so the size of the structure-aware chunking gain should be treated with care.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Page-level chunking won NVIDIA's benchmarks with 0.648 accuracy and the lowest variance across document types.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In NVIDIA's benchmarks, page-level chunking achieved the highest accuracy (0.648) with the lowest variance (0.107 standard deviation) across document types.",
+   "url": "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Chunk size is a tradeoff: too small loses context, too large loses precision",
+   "quote_found": true,
+   "resolved_url": "https://pub.towardsai.net/rag-from-scratch-part-3-chunking-the-decision-that-makes-or-breaks-your-retrieval-067b86066fae",
+   "source_index": 8,
+   "text": "The article says chunk size is a tradeoff: too small loses context, too large loses precision, with no measured accuracy figures in the visible text.",
+   "url": "https://pub.towardsai.net/rag-from-scratch-part-3-chunking-the-decision-that-makes-or-breaks-your-retrieval-067b86066fae",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recall@k / hit rate on a labeled question set",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source says heading-aware chunking should be validated using Recall@k / hit rate on a labeled question set, rather than stating a measured result.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This tends to give the best combination of retrieval quality and citation accuracy.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article claims structure-aware chunking of well-formatted documents (company wikis, structured manuals, Markdown docs) tends to give the best combination of retrieval quality and citation accuracy, without giving measured figures.",
+   "url": "https://builder.aws.com/content/3ItzVtUBI05X099loIJgD5s3IED/rag-from-basics-to-advanced-part-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "But large chunks often dilute the embedding signal. If a chunk contains several topics, it may match a query weakly",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The source says larger chunks preserve context but can dilute the embedding signal when a chunk contains several topics; this is qualitative, not measured.",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evaluation: Recall, precision and answer correctness",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article says retrieval of chunks from structure-aware splitting should be evaluated using recall, precision and answer correctness rather than assuming a gain.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The purpose of chunking is to increase the performance and accuracy of a RAG system.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The source states the purpose of chunking is to increase RAG system performance and accuracy by searching smaller pieces of information instead of processing one large document, but it gives no measured effect for heading-based splitting.",
+   "url": "https://www.meilisearch.com/blog/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size won on three of five evidence-retrieval datasets, and swapping the embedding model produced a 7.44% average F1 gain",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Qu et al. (2025) found that fixed-size chunking beat semantic chunkers on three of five evidence-retrieval datasets, and that swapping the embedding model gave a 7.44% average F1 gain, larger than any chunking-strategy difference.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a simple fixed-length character chunking baseline produced a mean nDCG@5 below 0.244 with only ≈\\\\approx 2-3% of queries retrieving a relevant document at rank 1.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A simple fixed-length character chunking baseline had mean nDCG@5 below 0.244, with only about 2-3% of queries retrieving a relevant document at rank 1.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size chunking is a common source of retrieval problems because it can split related ideas across boundaries.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Fixed-size chunking is a common source of retrieval problems because it can split related ideas across boundaries.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Vecta's February 2026 benchmark of 7 strategies across 50 academic papers placed recursive 512-token splitting first at 69% accuracy",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Vecta's February 2026 benchmark of 7 strategies across 50 academic papers ranked recursive 512-token splitting first at 69% accuracy.",
+   "url": "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a table reports answer accuracy, specify the sample size, model, retrieval configuration and test date.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source states that any table comparing fixed-size, heading-aware and semantic chunking should specify sample size, model, retrieval configuration and test date for accuracy claims, and no method should be called 'best' without supporting comparison.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "splitting a Markdown document along its _##_ headers, or a PDF along its sections and pages.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Structure-aware chunking respects document structure by splitting Markdown along its headers or PDFs along sections and pages.",
+   "url": "https://builder.aws.com/content/3ItzVtUBI05X099loIJgD5s3IED/rag-from-basics-to-advanced-part-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hierarchical chunking indexes small child chunks for precision, but retrieves larger parent chunks for generation context.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Hierarchical chunking indexes small child chunks for precision while retrieving larger parent chunks for generation context.",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most RAG applications should begin with a reliable, inexpensive method and become more complex only when evaluation demonstrates a real need.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article advises that simple chunking methods should be used first and made more complex only when evaluation shows a real need.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cut top-20 retrieval failures by 35% with embeddings alone, 49% with BM25, and 67% with reranking added",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Anthropic's Contextual Retrieval, which prepends LLM-written context to each chunk, cut top-20 retrieval failures by 35% with embeddings alone, 49% with BM25, and 67% with reranking added.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dynamic Token Size Chunking proves advantageous in Biology (0.534), Health (0.621), and Physics (0.648).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Dynamic Token Size Chunking achieved the best nDCG@5 in Biology (0.534), Health (0.621) and Physics (0.648), showing that the best strategy depends on domain.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Preserve structural relationships such as a table with its headers and a section with the heading that gives it meaning.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article does not report a measured effect specifically for splitting knowledge-base articles by section heading; it only advises preserving structure such as a section with its heading during context assembly.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "while semantic chunking landed at 54% after producing fragments averaging just 43 tokens",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the same Vecta benchmark, semantic chunking reached only 54% accuracy, producing fragments averaging 43 tokens.",
+   "url": "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In an owned RAG system, chunk size is an engineering variable: evaluate multiple sizes on the questions, documents and embedding/retrieval models that matter to you.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source says there is no universal ideal chunk length, and chunk size in an owned RAG system should be evaluated across multiple sizes on the user's own questions, documents and models.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Structure-aware | Well-formatted docs (Markdown, wikis) | Fails on unstructured text |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article's trade-off table lists structure-aware chunking as best for well-formatted documents (Markdown, wikis), with the drawback that it fails on unstructured text.",
+   "url": "https://builder.aws.com/content/3ItzVtUBI05X099loIJgD5s3IED/rag-from-basics-to-advanced-part-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bad chunking can separate related ideas, remove necessary context, increase storage costs, and cause the retrieval system to select the wrong passage.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article states that poor chunking can separate related ideas, remove context, and cause the retriever to select the wrong passage, which is a qualitative (unmeasured) effect on retrieval.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it improved nDCG@10 by 3.63% relative over naive chunking",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Late chunking improved nDCG@10 by 3.63% relative over naive chunking across three models and four BEIR datasets.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "systematic benchmark evaluating 36 chunking strategies across 6 domains and 5 embedding models (1,080 configurations total)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The study evaluated 36 chunking strategies (including structure-aware ones) across six domains and five embedding models, giving 1,080 configurations, using nDCG@5 as the primary metric.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Chroma's research showed it delivers 85-90% recall at 400 tokens, while semantic chunking reaches 91-92%.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Per Chroma's research, recursive splitting delivers 85-90% recall at 400 tokens, while semantic chunking reaches 91-92%.",
+   "url": "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anthropic reported a 35% average reduction in top-20 retrieval failures in its tested datasets when using contextual embeddings.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Anthropic's Contextual Retrieval research reportedly showed a 35% average reduction in top-20 retrieval failures with contextual embeddings in its tested datasets (this is about contextual embeddings, not heading-based splitting).",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A reasonable starting point is 300–500 tokens, tuned from there based on retrieval evaluation.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The article states there is no universal best chunk size and recommends starting at 300–500 tokens, tuned via retrieval evaluation.",
+   "url": "https://builder.aws.com/content/3ItzVtUBI05X099loIJgD5s3IED/rag-from-basics-to-advanced-part-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In many RAG systems, metadata quality is almost as important as the chunk text itself.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article states that metadata such as section and subsection headings attached to chunks is nearly as important as chunk text in many RAG systems.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with a tuned recursive or token-based splitter and a strong embedding model.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source advises starting with a tuned recursive or token-based splitter and a strong embedding model, adding more advanced chunking only when evaluators expose a nameable failure.",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the top-5 retrieved chunks are evaluated by a Mixtral-8x22B LLM judge against the golden reference answer using a three-point graded relevance scale.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Retrieval relevance was graded by an LLM judge (Mixtral-8x22B) against a golden reference answer on a three-point scale, with the query withheld from the judge.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The wrong strategy can create up to a 9% gap in recall performance between best and worst approaches.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The choice of chunking strategy can create up to a 9% recall gap between the best and worst approaches.",
+   "url": "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developer-controlled document splitting, Markdown header splitting and testing",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "LangChain text splitters are described as suited to Markdown header splitting and testing of developer-controlled document splitting.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Moving to semantic chunking helped keep that context together, which made the failures much easier to spot.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A commenter reported that moving from paragraph chunking to semantic chunking (not heading-based splitting) kept formulas with their conditions in a CFA RAG assistant; it was evaluated with a 100-question bank and LLM-as-a-judge, with no accuracy figures given.",
+   "url": "https://builder.aws.com/content/3ItzVtUBI05X099loIJgD5s3IED/rag-from-basics-to-advanced-part-chunking-strategies",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Chunk size is therefore a trade-off between **precision** and **context**.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article describes chunk size as a trade-off between precision and context, noting that smaller chunks are not automatically better.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "including fixed-size, semantic, structure-aware, hierarchical, adaptive, and late chunking",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The supplied excerpt does not report a result specifically for splitting articles by section heading; it reports only general findings on structure-aware versus fixed-size chunking.",
+   "url": "https://arxiv.org/html/2603.06976v1",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The benchmarks in this article used specific datasets, embedding models, and query patterns that probably differ from yours.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article gives no measured result for splitting knowledge-base articles specifically by section heading; it cautions that its benchmarks used datasets, embedding models and queries that probably differ from the reader's.",
+   "url": "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google advises that website owners do not need to split their pages into tiny chunks for Google AI Search.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Google advises that website owners do not need to split pages into tiny chunks for Google AI Search; chunk engineering is controllable mainly in one's own RAG index.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Produces ~434 chunks averaging ~400 tokens, but with cut lines that land on real topic shifts.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The only quantitative figure in the article for a chunking method is a semantic (Kamradt-modified) chunker producing about 434 chunks averaging about 400 tokens, which is not a retrieval accuracy measure or a heading-based result.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q16"
+}

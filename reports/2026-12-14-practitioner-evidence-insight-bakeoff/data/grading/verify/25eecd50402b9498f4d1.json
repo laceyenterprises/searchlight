@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "75343aaa2de01aff",
+ "resolved_url": "https://arxiv.org/html/2605.18684v1",
+ "url": "https://arxiv.org/html/2605.18684v1",
+ "verdicts": {
+  "Reversa classified 517 claims as 490 confirmed, 24 inferred, and 3 gaps in an educational COBOL-to-Go case.": 1
+ },
+ "version": "insight-verify-v4"
+}

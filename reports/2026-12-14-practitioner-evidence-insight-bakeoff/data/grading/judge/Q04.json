@@ -1,0 +1,1231 @@
+{
+ "digest": "aeb5037e45b33317",
+ "text_digests": {
+  "Q04-k1": "06273f123e117e52",
+  "Q04-k100": "ca48d65dc2f2f4fc",
+  "Q04-k101": "737b7aab221ed540",
+  "Q04-k102": "d210ebff420ddf85",
+  "Q04-k103": "47e5bce95412242e",
+  "Q04-k104": "87b58c9c3b892aec",
+  "Q04-k105": "0d93ee71895f234d",
+  "Q04-k106": "4638f44eedc2199f",
+  "Q04-k108": "29ddaaeb53df272e",
+  "Q04-k109": "260ffbb369d5f0dc",
+  "Q04-k11": "2baf39baf995ed53",
+  "Q04-k110": "5ffd5c4848f50f9b",
+  "Q04-k111": "a038d70738ccab5b",
+  "Q04-k112": "0338e3ad365f4dc3",
+  "Q04-k113": "d21bc7697e3488a9",
+  "Q04-k114": "6a30b00e96e22cff",
+  "Q04-k115": "818eea9cdadb179d",
+  "Q04-k116": "536fd042d6055b10",
+  "Q04-k118": "000d65f7f1dd5f0a",
+  "Q04-k119": "865ba0842de59511",
+  "Q04-k12": "6a1e7b6d9ff97fd5",
+  "Q04-k120": "b999686218c139bd",
+  "Q04-k121": "48385c59372a2e0e",
+  "Q04-k122": "40d6dd2ca1555642",
+  "Q04-k124": "2285a83853f19ae0",
+  "Q04-k125": "2db0193a43b3cec5",
+  "Q04-k126": "e4a2edee2457ec3d",
+  "Q04-k127": "237b26504e930fe7",
+  "Q04-k128": "0cc708ecc56587ee",
+  "Q04-k13": "014564de65e3eab5",
+  "Q04-k131": "6f2caa1a501503a3",
+  "Q04-k132": "e73d67ff60bd259e",
+  "Q04-k133": "f6e7acc4213e8506",
+  "Q04-k135": "ccda94d256c15f76",
+  "Q04-k136": "aca0356bba12c37f",
+  "Q04-k137": "5834cf9ad91cb94e",
+  "Q04-k139": "37e5cf6b5af4a831",
+  "Q04-k14": "54a6028a11b3a625",
+  "Q04-k140": "b2de8960b8bac97b",
+  "Q04-k141": "c6e405faf378bfbd",
+  "Q04-k142": "d1be958b25d58d19",
+  "Q04-k143": "ae0eea9e6b8a85d6",
+  "Q04-k144": "88a312c1679a4dce",
+  "Q04-k145": "649e46270f1676ee",
+  "Q04-k146": "0a5fe81d2afa03f4",
+  "Q04-k147": "faeb6e6d47b5ad91",
+  "Q04-k148": "8359481b07f88683",
+  "Q04-k149": "6e1041568ea2f9ab",
+  "Q04-k15": "709f4a2c47c85361",
+  "Q04-k150": "031f495ab46709aa",
+  "Q04-k152": "59dd8cdd9089b3ae",
+  "Q04-k153": "0c487cc76fffc172",
+  "Q04-k154": "f636fcd69bedb72d",
+  "Q04-k155": "e3866248b19e41ad",
+  "Q04-k156": "e6f0411531a31100",
+  "Q04-k159": "c96f3fe890ae545d",
+  "Q04-k16": "12f58366095e4e2f",
+  "Q04-k160": "ec57ba69b519402d",
+  "Q04-k161": "27d7804ed73610b7",
+  "Q04-k162": "975cf5074944e580",
+  "Q04-k163": "c34509661065a02b",
+  "Q04-k164": "8866e605ccaa8162",
+  "Q04-k165": "c0bf0900cf728362",
+  "Q04-k166": "d4a4e7250fac51e7",
+  "Q04-k168": "8e0bcd13428739c5",
+  "Q04-k169": "afe4cc23b29c572e",
+  "Q04-k17": "a7eebd8ca2bc3786",
+  "Q04-k170": "ed0389787fdcbbf8",
+  "Q04-k171": "37f5020689cf3804",
+  "Q04-k172": "520f290baae380d4",
+  "Q04-k174": "8c1d7ba38bfa6d1c",
+  "Q04-k175": "83cd6e10025a5428",
+  "Q04-k176": "5315f0d9a364351b",
+  "Q04-k178": "ebfd7032dbaab995",
+  "Q04-k179": "87a573d56dd86478",
+  "Q04-k18": "a83dbbef579d7a49",
+  "Q04-k180": "985abbc448045d8e",
+  "Q04-k181": "58735679b7668bc3",
+  "Q04-k182": "0db1e548deb70003",
+  "Q04-k183": "e9c50861857d78d9",
+  "Q04-k184": "176aa6953c746739",
+  "Q04-k185": "23f0ff2d91e6a167",
+  "Q04-k186": "5ddab075d07e8b37",
+  "Q04-k189": "1f7bab4f01b48cce",
+  "Q04-k19": "7cc8e917386f5e2e",
+  "Q04-k190": "c02cca5211e202ec",
+  "Q04-k191": "815a357d4eb229d4",
+  "Q04-k192": "139c28cea00ae361",
+  "Q04-k193": "15cd45921d6a25ac",
+  "Q04-k194": "2a6becc4f033724c",
+  "Q04-k195": "64ac61c866bb945d",
+  "Q04-k196": "c0ee258e03f7d026",
+  "Q04-k198": "95af92be43921d15",
+  "Q04-k199": "4f5e3c36148e0a74",
+  "Q04-k20": "d2ca3add575a1f10",
+  "Q04-k200": "d20bf5e64b23dc47",
+  "Q04-k201": "53211afce5b8c7fd",
+  "Q04-k202": "27b9fac83b09cab7",
+  "Q04-k203": "278cebcb87c13dc3",
+  "Q04-k204": "62ad8ee5f35faacc",
+  "Q04-k205": "d688a683dc77910c",
+  "Q04-k206": "526df67219d8af6c",
+  "Q04-k208": "317197fa22665c40",
+  "Q04-k209": "1e24e9f5e56f3906",
+  "Q04-k21": "491c2d837f7e73e3",
+  "Q04-k210": "759497b5fa13fc02",
+  "Q04-k211": "203557c4a00e16b7",
+  "Q04-k212": "b1b3f60317c15547",
+  "Q04-k213": "bfa8bb1cdf279250",
+  "Q04-k214": "8981be387407e52d",
+  "Q04-k215": "8cee86d2dabd43ad",
+  "Q04-k217": "c2be34f71804e288",
+  "Q04-k218": "e80fa2b027e3271c",
+  "Q04-k219": "a7de8ec3e806bdd0",
+  "Q04-k22": "474e20cb9d724928",
+  "Q04-k222": "78d30e86c06f6881",
+  "Q04-k223": "632c0e429a1236b1",
+  "Q04-k224": "1300e0b8f5d379c6",
+  "Q04-k225": "7341624960fc5377",
+  "Q04-k226": "864aa6880291725b",
+  "Q04-k227": "04adfe20eac8095d",
+  "Q04-k228": "c9d466de50c7a87b",
+  "Q04-k229": "f9a8782608c74cce",
+  "Q04-k23": "08eeb966d7057621",
+  "Q04-k231": "8816654b5eebbf40",
+  "Q04-k232": "3bbb93953d0faf85",
+  "Q04-k233": "81c3c48306fb4412",
+  "Q04-k234": "ac2143fe260f7129",
+  "Q04-k235": "35a2c9a000f5719c",
+  "Q04-k237": "45a8be638e10f44c",
+  "Q04-k238": "480a7baa8706fb9f",
+  "Q04-k239": "0fbda86d19ef9e01",
+  "Q04-k24": "e1d4595138ffeed6",
+  "Q04-k240": "71dd11aa6c53e770",
+  "Q04-k241": "b68ee03b89838d92",
+  "Q04-k243": "aca7390b9c0ca2f3",
+  "Q04-k245": "ddc49ee2ea29422f",
+  "Q04-k246": "6bcb0a847838d735",
+  "Q04-k247": "334d079c82be6e88",
+  "Q04-k25": "7f0311aad7cdabdb",
+  "Q04-k26": "e9d2b01f9dfd725a",
+  "Q04-k28": "a863f9e1bfe310cc",
+  "Q04-k29": "863386a229abc5b4",
+  "Q04-k3": "30a2881a200e797d",
+  "Q04-k30": "ce335f9baccebc9a",
+  "Q04-k31": "925680ff37e23c83",
+  "Q04-k32": "c82d5de2eb476691",
+  "Q04-k34": "1040be929f9b6c97",
+  "Q04-k35": "e66d164ad20d9a39",
+  "Q04-k36": "0310ebdaa8e2c40c",
+  "Q04-k38": "459c5ae9e338af75",
+  "Q04-k39": "aa30513679d2675a",
+  "Q04-k4": "cd0a0394145b64f5",
+  "Q04-k40": "d096a7d164c49c63",
+  "Q04-k41": "4b9c33d2a1e063f8",
+  "Q04-k43": "a3b874d008fa0cfe",
+  "Q04-k44": "b90bebebb7b6eba0",
+  "Q04-k46": "baa22dea5a45176f",
+  "Q04-k48": "2014c65a28ace4ce",
+  "Q04-k49": "bd41d9bda1c1100d",
+  "Q04-k5": "7c821d624a576e7a",
+  "Q04-k51": "37b0fdca31220f54",
+  "Q04-k53": "02f7f0a09f235f0a",
+  "Q04-k56": "a9bee6d603041ad1",
+  "Q04-k58": "db20d4d777d9d4be",
+  "Q04-k59": "52e31551f5317103",
+  "Q04-k6": "b2337da99594fa76",
+  "Q04-k60": "641e41dd6ffe3779",
+  "Q04-k62": "d7e2ea36abd8fa28",
+  "Q04-k63": "cf22e40fe4812b6f",
+  "Q04-k64": "a1309ee2be50f8b9",
+  "Q04-k65": "fa3ba3c4aeac11f2",
+  "Q04-k66": "9242940d041735d7",
+  "Q04-k67": "ec78c00db09971f0",
+  "Q04-k68": "8ff698e22c4a22bf",
+  "Q04-k69": "bce52810a9a4d2d4",
+  "Q04-k7": "2a4307e400c5a322",
+  "Q04-k70": "ee8898b1da0658a2",
+  "Q04-k71": "6c368336175e9240",
+  "Q04-k73": "67853d1c26434bbb",
+  "Q04-k75": "ec118fe71e8ecb5d",
+  "Q04-k76": "7f8692887c440bfa",
+  "Q04-k78": "2bc73e758c366848",
+  "Q04-k79": "16b708b6367a1be4",
+  "Q04-k8": "ecb90b1659413363",
+  "Q04-k80": "8f6731ee55191eb5",
+  "Q04-k81": "ab61bef0c09259da",
+  "Q04-k82": "04d1d8d237dd4369",
+  "Q04-k83": "e0ccc42fe492ebe2",
+  "Q04-k84": "e6654f6a9ea4c920",
+  "Q04-k85": "aa8ba7b6334a25bd",
+  "Q04-k86": "2427ecab1b5ea745",
+  "Q04-k87": "4721b6dd3b1fdcb2",
+  "Q04-k88": "a90d31725bce6b4b",
+  "Q04-k89": "dd54f39c359fc0ba",
+  "Q04-k9": "2f51e15c3e0ac49c",
+  "Q04-k91": "db43ccd1927c01b8",
+  "Q04-k93": "e1950b1839c5fabf",
+  "Q04-k94": "1d45f8ddf4efbdf1",
+  "Q04-k95": "4a42b6f9845ac832",
+  "Q04-k96": "47d40c7b40074946",
+  "Q04-k97": "3860c226eab66f7d",
+  "Q04-k98": "ddb6d5aad65a6519",
+  "Q04-k99": "8deeac040b3a9afc"
+ },
+ "values": {
+  "Q04-k1": {
+   "position": 103,
+   "reason": "It gives the most direct answer: a public audit of 77 AI-written CNET stories found 41 (~53%) needed corrections, with the review prompted by external exposure.",
+   "score": 3
+  },
+  "Q04-k100": {
+   "position": 99,
+   "reason": "Irrelevant academic replication requirement for simulated data.",
+   "score": 0
+  },
+  "Q04-k101": {
+   "position": 74,
+   "reason": "Unrelated clinical study statistic.",
+   "score": 0
+  },
+  "Q04-k102": {
+   "position": 136,
+   "reason": "It is generic guidance on when corrections are warranted.",
+   "score": 0
+  },
+  "Q04-k103": {
+   "position": 178,
+   "reason": "Prevalence of AI-generated articles by circulation is interesting context but does not concern corrections.",
+   "score": 1
+  },
+  "Q04-k104": {
+   "position": 201,
+   "reason": "This is a generic professional-ethics recommendation to fact-check AI content and gives no audit data or correction rate.",
+   "score": 0
+  },
+  "Q04-k105": {
+   "position": 118,
+   "reason": "This government audit found no accuracy-testing procedures at the sampled agencies, but it is not about editorial articles.",
+   "score": 1
+  },
+  "Q04-k106": {
+   "position": 49,
+   "reason": "This is a generic ICMJE accountability statement.",
+   "score": 0
+  },
+  "Q04-k108": {
+   "position": 186,
+   "reason": "Accountability attitudes survey is unrelated to correction rates.",
+   "score": 0
+  },
+  "Q04-k109": {
+   "position": 96,
+   "reason": "A materiality principle from an audit context that is minor for content teams.",
+   "score": 1
+  },
+  "Q04-k11": {
+   "position": 22,
+   "reason": "It clarifies that the CNET case cannot give an exact correction share, a useful caveat against citing a precise figure.",
+   "score": 2
+  },
+  "Q04-k110": {
+   "position": 18,
+   "reason": "This is a negative finding from an unrelated healthcare interview study.",
+   "score": 0
+  },
+  "Q04-k111": {
+   "position": 66,
+   "reason": "Irrelevant government AI governance audit with no correction share.",
+   "score": 0
+  },
+  "Q04-k112": {
+   "position": 175,
+   "reason": "Generic warning about AI output plus an authorship rule.",
+   "score": 0
+  },
+  "Q04-k113": {
+   "position": 38,
+   "reason": "This interview-study opinion share about human review comes from an unrelated domain.",
+   "score": 1
+  },
+  "Q04-k114": {
+   "position": 89,
+   "reason": "Explicitly offers no statistic.",
+   "score": 0
+  },
+  "Q04-k115": {
+   "position": 28,
+   "reason": "This measured prevalence of AI content by section is interesting but does not address corrections.",
+   "score": 1
+  },
+  "Q04-k116": {
+   "position": 104,
+   "reason": "It is a generic authorship policy that is off-question.",
+   "score": 0
+  },
+  "Q04-k118": {
+   "position": 53,
+   "reason": "A generic hallucination remark that gives no percentage.",
+   "score": 0
+  },
+  "Q04-k119": {
+   "position": 180,
+   "reason": "Retraction labelling policy is irrelevant to the question.",
+   "score": 0
+  },
+  "Q04-k12": {
+   "position": 120,
+   "reason": "It describes the range of CNET correction severity, which corroborates but is unquantified.",
+   "score": 1
+  },
+  "Q04-k120": {
+   "position": 184,
+   "reason": "Policy guidance on the correction threshold, with no share given.",
+   "score": 0
+  },
+  "Q04-k121": {
+   "position": 78,
+   "reason": "Generic guidance with no percentage.",
+   "score": 0
+  },
+  "Q04-k122": {
+   "position": 5,
+   "reason": "This government audit finding is about the absence of periodic AI reviews at an agency, which is unrelated to correction rates for articles.",
+   "score": 1
+  },
+  "Q04-k124": {
+   "position": 51,
+   "reason": "Generic review guidance that explicitly gives no correction rate.",
+   "score": 0
+  },
+  "Q04-k125": {
+   "position": 52,
+   "reason": "Generic distinction between draft and published errors, with no data.",
+   "score": 0
+  },
+  "Q04-k126": {
+   "position": 117,
+   "reason": "It lists the agencies in a government audit, which is trivia for this question.",
+   "score": 0
+  },
+  "Q04-k127": {
+   "position": 135,
+   "reason": "It is a generic observation that transparency aids oversight.",
+   "score": 0
+  },
+  "Q04-k128": {
+   "position": 19,
+   "reason": "This is a generic statement about who decides editorial actions.",
+   "score": 0
+  },
+  "Q04-k13": {
+   "position": 113,
+   "reason": "This is an independent measured result (41% of AI-labeled vs 5% of human-labeled articles had hallucinated claims, n=100 each) with a baseline, which directly informs review gating.",
+   "score": 3
+  },
+  "Q04-k131": {
+   "position": 114,
+   "reason": "It is a first-hand case of Gannett correcting LedeAI recaps, but it gives no counts or share.",
+   "score": 1
+  },
+  "Q04-k132": {
+   "position": 124,
+   "reason": "This is a useful caveat that the Gannett corrections were style/coding rewrites rather than documented factual errors.",
+   "score": 1
+  },
+  "Q04-k133": {
+   "position": 37,
+   "reason": "It is a trivia-level detail about fake bylines.",
+   "score": 0
+  },
+  "Q04-k135": {
+   "position": 36,
+   "reason": "This is a narrative detail with no practice value.",
+   "score": 0
+  },
+  "Q04-k136": {
+   "position": 116,
+   "reason": "It is a scope limitation noting that no large-scale factuality evaluation was done, which is minor context.",
+   "score": 1
+  },
+  "Q04-k137": {
+   "position": 153,
+   "reason": "Sports Illustrated fake-byline anecdote concerns authorship, not correction rates.",
+   "score": 0
+  },
+  "Q04-k139": {
+   "position": 157,
+   "reason": "Notes plagiarism as a further problem but is unquantified and corroborating.",
+   "score": 1
+  },
+  "Q04-k14": {
+   "position": 29,
+   "reason": "It is descriptive scope of an audit sample with no result.",
+   "score": 1
+  },
+  "Q04-k140": {
+   "position": 10,
+   "reason": "This concrete error example shows a basic financial-math failure that got past human editing.",
+   "score": 2
+  },
+  "Q04-k141": {
+   "position": 90,
+   "reason": "Shows CNET's remediation by human expert rewrite with named credit, a minor outcome detail.",
+   "score": 1
+  },
+  "Q04-k142": {
+   "position": 23,
+   "reason": "This detail about the scale of one specific correction mildly corroborates the CNET case.",
+   "score": 1
+  },
+  "Q04-k143": {
+   "position": 56,
+   "reason": "Timeline detail of the CNET pause that corroborates the case.",
+   "score": 1
+  },
+  "Q04-k144": {
+   "position": 65,
+   "reason": "Shows that claimed strict review failed to catch errors, a useful cautionary point without data.",
+   "score": 1
+  },
+  "Q04-k145": {
+   "position": 203,
+   "reason": "This describes where AI use is distributed, which is an audit-style finding that adds context, but it gives no correction share and no counts.",
+   "score": 1
+  },
+  "Q04-k146": {
+   "position": 122,
+   "reason": "It gives additional examples of CNET errors and plagiarism without figures.",
+   "score": 1
+  },
+  "Q04-k147": {
+   "position": 179,
+   "reason": "Confirms Futurism found mistakes but gives no share.",
+   "score": 1
+  },
+  "Q04-k148": {
+   "position": 190,
+   "reason": "Qualitative claim of errors with no numerical share.",
+   "score": 1
+  },
+  "Q04-k149": {
+   "position": 131,
+   "reason": "It is a vague restatement of the CNET corrections without figures.",
+   "score": 1
+  },
+  "Q04-k15": {
+   "position": 196,
+   "reason": "Breakdown of CNET correction severity (substantial vs minor) is useful context, but no share is given.",
+   "score": 2
+  },
+  "Q04-k150": {
+   "position": 69,
+   "reason": "Corroborates that CNET corrected errors identified externally.",
+   "score": 1
+  },
+  "Q04-k152": {
+   "position": 159,
+   "reason": "Philosophical argument about responsible authorship with no data.",
+   "score": 0
+  },
+  "Q04-k153": {
+   "position": 25,
+   "reason": "This methodological critique concerns ranking studies, not correction rates.",
+   "score": 1
+  },
+  "Q04-k154": {
+   "position": 170,
+   "reason": "Policy guidance on when a correction is needed, with no percentage given.",
+   "score": 0
+  },
+  "Q04-k155": {
+   "position": 105,
+   "reason": "It is a generic warning about AI output.",
+   "score": 0
+  },
+  "Q04-k156": {
+   "position": 142,
+   "reason": "It is reviewer AI-usage survey data that is off-question.",
+   "score": 0
+  },
+  "Q04-k159": {
+   "position": 101,
+   "reason": "It is a generic audit-trail recommendation from a vendor-style article with no data.",
+   "score": 0
+  },
+  "Q04-k16": {
+   "position": 64,
+   "reason": "A practitioner retroactive fact-check giving a ~5% correction rate for claims, a measured result relevant to the question.",
+   "score": 3
+  },
+  "Q04-k160": {
+   "position": 20,
+   "reason": "It is a specific disclosure requirement (tool, version, prompt) that could shape logging design.",
+   "score": 1
+  },
+  "Q04-k161": {
+   "position": 6,
+   "reason": "This is a generic publisher policy statement and contains no measurement.",
+   "score": 0
+  },
+  "Q04-k162": {
+   "position": 127,
+   "reason": "It is a policy framing with an explicit absence of a correction share.",
+   "score": 0
+  },
+  "Q04-k163": {
+   "position": 152,
+   "reason": "Conceptual argument about verification without any audit measurement.",
+   "score": 0
+  },
+  "Q04-k164": {
+   "position": 161,
+   "reason": "Generic recommendation that explicitly lacks measured outcomes.",
+   "score": 0
+  },
+  "Q04-k165": {
+   "position": 172,
+   "reason": "Generic accountability policy statement.",
+   "score": 0
+  },
+  "Q04-k166": {
+   "position": 33,
+   "reason": "It measures how many conference peer reviews were modified by LLMs, which concerns prevalence and not article corrections.",
+   "score": 1
+  },
+  "Q04-k168": {
+   "position": 35,
+   "reason": "It is a specific audit-logging design (model/version, prompt, approving editor, timestamp) usable for agent pipelines.",
+   "score": 2
+  },
+  "Q04-k169": {
+   "position": 121,
+   "reason": "Science's disclosure requirement (exact prompt and tool version) is a specific policy detail, but it is not about correction rates.",
+   "score": 1
+  },
+  "Q04-k17": {
+   "position": 169,
+   "reason": "Shows that an audit triggered by one error surfaced more corrections, a useful workflow lesson, though it is unquantified here.",
+   "score": 2
+  },
+  "Q04-k170": {
+   "position": 156,
+   "reason": "Reviewer AI-use policy is unrelated to the share of articles needing corrections.",
+   "score": 0
+  },
+  "Q04-k171": {
+   "position": 126,
+   "reason": "This is a normative statement about the duty to correct, which is generic.",
+   "score": 0
+  },
+  "Q04-k172": {
+   "position": 171,
+   "reason": "Generic disclosure-and-oversight policy statement.",
+   "score": 0
+  },
+  "Q04-k174": {
+   "position": 27,
+   "reason": "This is a scientific-correction guideline only loosely related to editorial AI corrections.",
+   "score": 1
+  },
+  "Q04-k175": {
+   "position": 8,
+   "reason": "This is generic policy language about peer review with no data.",
+   "score": 0
+  },
+  "Q04-k176": {
+   "position": 123,
+   "reason": "It is a peer-reviewer AI usage statistic that is unrelated to article correction rates.",
+   "score": 0
+  },
+  "Q04-k178": {
+   "position": 32,
+   "reason": "This is a generic journal policy.",
+   "score": 0
+  },
+  "Q04-k179": {
+   "position": 93,
+   "reason": "Irrelevant artwork policy.",
+   "score": 0
+  },
+  "Q04-k18": {
+   "position": 174,
+   "reason": "A concrete example of a CNET calculation error is illustrative but corroborating.",
+   "score": 1
+  },
+  "Q04-k180": {
+   "position": 139,
+   "reason": "It is generic guidance on context-dependent diligence.",
+   "score": 0
+  },
+  "Q04-k181": {
+   "position": 185,
+   "reason": "Generic point about the cost of corrections, with no measurement.",
+   "score": 1
+  },
+  "Q04-k182": {
+   "position": 41,
+   "reason": "This is a generic journal accountability policy.",
+   "score": 0
+  },
+  "Q04-k183": {
+   "position": 75,
+   "reason": "Concerns detection-tool error rates, not correction share.",
+   "score": 0
+  },
+  "Q04-k184": {
+   "position": 160,
+   "reason": "Image-provenance policy detail is irrelevant to article correction rates.",
+   "score": 0
+  },
+  "Q04-k185": {
+   "position": 130,
+   "reason": "It states generic author accountability for AI output.",
+   "score": 0
+  },
+  "Q04-k186": {
+   "position": 11,
+   "reason": "This is a generic recommendation that humans review AI output.",
+   "score": 0
+  },
+  "Q04-k189": {
+   "position": 63,
+   "reason": "A specific governance design detail (a named human owner signs off before publication), though it comes from a vendor article.",
+   "score": 2
+  },
+  "Q04-k19": {
+   "position": 24,
+   "reason": "It specifies the types of substantive hallucinations found (invented quotes, wrong budgets, wrong dates), which is useful for targeting fact-check steps.",
+   "score": 2
+  },
+  "Q04-k190": {
+   "position": 17,
+   "reason": "This is a negative finding, and the point about accountability and disclosure is generic.",
+   "score": 0
+  },
+  "Q04-k191": {
+   "position": 154,
+   "reason": "Publisher policy guidance to verify AI citations is generic and has no audit data.",
+   "score": 0
+  },
+  "Q04-k192": {
+   "position": 60,
+   "reason": "Vendor statistic on general edits that is not specific to factual corrections and lacks a clear methodology.",
+   "score": 1
+  },
+  "Q04-k193": {
+   "position": 112,
+   "reason": "It specifies manual fact-checking of titles, meta, structured data and alt text, a modest concrete pipeline detail but no measurement.",
+   "score": 1
+  },
+  "Q04-k194": {
+   "position": 88,
+   "reason": "Generic verification advice.",
+   "score": 0
+  },
+  "Q04-k195": {
+   "position": 106,
+   "reason": "It proposes a metric without giving any figures.",
+   "score": 0
+  },
+  "Q04-k196": {
+   "position": 3,
+   "reason": "This small reader-trust survey (n=100) is not about correction rates, though it mildly supports keeping a journalist in review.",
+   "score": 1
+  },
+  "Q04-k198": {
+   "position": 182,
+   "reason": "Conceptual distinction between detection and fact-checking, explicitly without correction data.",
+   "score": 1
+  },
+  "Q04-k199": {
+   "position": 200,
+   "reason": "This is a generic qualitative observation from a vendor-style article about error types, with no measured share of articles requiring corrections.",
+   "score": 1
+  },
+  "Q04-k20": {
+   "position": 197,
+   "reason": "EBU audit methodology describes scale but concerns assistant responses, not published articles.",
+   "score": 1
+  },
+  "Q04-k200": {
+   "position": 91,
+   "reason": "A vendor confidence-rating statistic that does not measure corrections.",
+   "score": 1
+  },
+  "Q04-k201": {
+   "position": 141,
+   "reason": "AP's mandatory journalist review of all AI output is a first-hand practice in use, but it is commonly known and has no outcome data.",
+   "score": 1
+  },
+  "Q04-k202": {
+   "position": 97,
+   "reason": "Vendor statistic on citation verification needs with unclear methodology.",
+   "score": 1
+  },
+  "Q04-k203": {
+   "position": 48,
+   "reason": "This is a generic warning without data.",
+   "score": 0
+  },
+  "Q04-k204": {
+   "position": 15,
+   "reason": "This secondhand claim that editors sometimes spend longer fixing AI text than writing comes without quantified data.",
+   "score": 1
+  },
+  "Q04-k205": {
+   "position": 67,
+   "reason": "Proposes a metric without any figures.",
+   "score": 1
+  },
+  "Q04-k206": {
+   "position": 102,
+   "reason": "It is a survey preference for corrections policies rather than a measured correction rate.",
+   "score": 0
+  },
+  "Q04-k208": {
+   "position": 59,
+   "reason": "Generic verification advice.",
+   "score": 0
+  },
+  "Q04-k209": {
+   "position": 176,
+   "reason": "Generic recommendation to run spot audits, with no data.",
+   "score": 1
+  },
+  "Q04-k21": {
+   "position": 119,
+   "reason": "It is a specific CNET detail showing some corrections were for plagiarism and that the plagiarism checker failed, which is a useful tooling lesson.",
+   "score": 2
+  },
+  "Q04-k210": {
+   "position": 54,
+   "reason": "Defines a factual-correctness metric that could be useful to adopt, but supplies no figures.",
+   "score": 1
+  },
+  "Q04-k211": {
+   "position": 173,
+   "reason": "A specific newsroom policy requiring human review and approval is a minor practice detail, not a correction share.",
+   "score": 1
+  },
+  "Q04-k212": {
+   "position": 30,
+   "reason": "This vendor-sourced statistic on manual review catching what automation misses has unclear methodology.",
+   "score": 1
+  },
+  "Q04-k213": {
+   "position": 83,
+   "reason": "A specific design rule (two reviewers and no auto-publishing for regulated domains), though it is a recommendation without data.",
+   "score": 2
+  },
+  "Q04-k214": {
+   "position": 107,
+   "reason": "It suggests a method and confirms that no result is presented.",
+   "score": 0
+  },
+  "Q04-k215": {
+   "position": 12,
+   "reason": "It ranks reader-preferred safeguards in a small survey, which is minor input when choosing disclosure and sourcing practices.",
+   "score": 1
+  },
+  "Q04-k217": {
+   "position": 82,
+   "reason": "A specific escalation-routing design detail for high-risk and unsupported claims.",
+   "score": 2
+  },
+  "Q04-k218": {
+   "position": 193,
+   "reason": "Generic recommendation to log AI-drafted content.",
+   "score": 1
+  },
+  "Q04-k219": {
+   "position": 92,
+   "reason": "A regulatory requirement (substantive human review plus named editorial responsibility) that could directly shape workflow design.",
+   "score": 2
+  },
+  "Q04-k22": {
+   "position": 87,
+   "reason": "Measured verification breakdown (68% clean, 13% partial) from a practitioner fact-check, which contextualizes the correction rate.",
+   "score": 2
+  },
+  "Q04-k222": {
+   "position": 158,
+   "reason": "Generic statement about where errors can enter AI workflows, with no measured rate.",
+   "score": 1
+  },
+  "Q04-k223": {
+   "position": 125,
+   "reason": "It is an audience comfort survey that does not bear on correction rates.",
+   "score": 0
+  },
+  "Q04-k224": {
+   "position": 183,
+   "reason": "Pulitzer AI-use pattern (AI as a document-processing layer) is an interesting practice signal but unrelated to correction share.",
+   "score": 1
+  },
+  "Q04-k225": {
+   "position": 134,
+   "reason": "This is a vendor-reported statistic with unclear meaning and no audit context.",
+   "score": 0
+  },
+  "Q04-k226": {
+   "position": 110,
+   "reason": "The finding concerns consumer trust in AI marketing rather than correction rates, so it is off-question.",
+   "score": 0
+  },
+  "Q04-k227": {
+   "position": 198,
+   "reason": "A vendor-reported 38% rate of second-pass issue detection has unclear methodology, but it is a quantified review metric.",
+   "score": 1
+  },
+  "Q04-k228": {
+   "position": 0,
+   "reason": "This is a negative finding: the article reports no correction share and only names a metric.",
+   "score": 0
+  },
+  "Q04-k229": {
+   "position": 1,
+   "reason": "This is a negative finding about a reader-trust survey and gives no correction rate.",
+   "score": 0
+  },
+  "Q04-k23": {
+   "position": 138,
+   "reason": "This is a large independent audit (22 broadcasters) measuring a 45% significant-issue rate in AI news answers, strong adjacent evidence but for assistant replies rather than articles.",
+   "score": 2
+  },
+  "Q04-k231": {
+   "position": 111,
+   "reason": "It is a negative finding that the source has no correction share, plus a generic note about human errors.",
+   "score": 0
+  },
+  "Q04-k232": {
+   "position": 202,
+   "reason": "This is a generic recommendation to verify all claims and largely restates k1, with no measurement.",
+   "score": 0
+  },
+  "Q04-k233": {
+   "position": 43,
+   "reason": "This is a negative finding with generic advice to collect your own data.",
+   "score": 0
+  },
+  "Q04-k234": {
+   "position": 79,
+   "reason": "An anecdotal single-edit scorecard improvement of unclear meaning.",
+   "score": 1
+  },
+  "Q04-k235": {
+   "position": 61,
+   "reason": "Generic statement about AI errors and fabricated citations.",
+   "score": 0
+  },
+  "Q04-k237": {
+   "position": 42,
+   "reason": "It describes a proposed benchmark with no results.",
+   "score": 0
+  },
+  "Q04-k238": {
+   "position": 194,
+   "reason": "Author-reported drop in repeat corrections after codifying rules is a specific practitioner measurement relevant to process design, though the sample is unclear.",
+   "score": 2
+  },
+  "Q04-k239": {
+   "position": 39,
+   "reason": "This is a generic oversight statement.",
+   "score": 0
+  },
+  "Q04-k24": {
+   "position": 164,
+   "reason": "Disclosure rates from a manual sample are useful context on the scale of AI use, but they are not correction rates.",
+   "score": 1
+  },
+  "Q04-k240": {
+   "position": 100,
+   "reason": "Confirms the NewsBolts source contains no measured correction rate, so it is only a minor clarifying negative.",
+   "score": 1
+  },
+  "Q04-k241": {
+   "position": 162,
+   "reason": "Shows that a single CNET AI-assisted article contained five distinct errors, a concrete severity detail that corroborates the audit.",
+   "score": 2
+  },
+  "Q04-k243": {
+   "position": 148,
+   "reason": "It is a vendor-recommended triage workflow without data.",
+   "score": 0
+  },
+  "Q04-k245": {
+   "position": 71,
+   "reason": "Indicates nearly all CNET AI pieces got editors' notes, suggesting a very high affected share in that audit.",
+   "score": 2
+  },
+  "Q04-k246": {
+   "position": 2,
+   "reason": "It is a model-level accuracy benchmark, not a measure of corrections to articles, so it only tangentially informs the risk of errors.",
+   "score": 1
+  },
+  "Q04-k247": {
+   "position": 26,
+   "reason": "It is a concrete three-layer citation-check design that could be adopted, though it comes from a vendor and has no outcome data.",
+   "score": 2
+  },
+  "Q04-k25": {
+   "position": 95,
+   "reason": "Independent BBC measurement (19% factual errors, 13% altered or fabricated quotes) that directly informs quote and fact verification design.",
+   "score": 3
+  },
+  "Q04-k26": {
+   "position": 199,
+   "reason": "Gemini sourcing-defect rate from the EBU audit is a specific measurement, relevant to tool choice though not about published articles.",
+   "score": 2
+  },
+  "Q04-k28": {
+   "position": 166,
+   "reason": "Large-scale prevalence measurement of AI-generated news, giving the denominator context, though it does not report corrections.",
+   "score": 2
+  },
+  "Q04-k29": {
+   "position": 44,
+   "reason": "This independent audit found about 81% of AI news responses had issues, the closest large-scale measured error rate, though it covers assistant answers rather than articles.",
+   "score": 3
+  },
+  "Q04-k3": {
+   "position": 189,
+   "reason": "Restates the CNET 41/77 (about 53%) correction share over a defined period, corroborating k28.",
+   "score": 2
+  },
+  "Q04-k30": {
+   "position": 80,
+   "reason": "Methodological context showing the audit spanned 14 languages, which supports generalizability.",
+   "score": 1
+  },
+  "Q04-k31": {
+   "position": 40,
+   "reason": "It gives important context that the EBU percentages describe assistant answers on high-risk news, not articles, which prevents misuse of the figure.",
+   "score": 2
+  },
+  "Q04-k32": {
+   "position": 68,
+   "reason": "Shows that CNET corrections covered both factual errors and plagiarism-like phrasing, a minor corroborating detail.",
+   "score": 1
+  },
+  "Q04-k34": {
+   "position": 188,
+   "reason": "BBC audit showing fabricated quotes and figures in AI summaries is relevant independent evidence of error types, though it is about assistants rather than published articles.",
+   "score": 2
+  },
+  "Q04-k35": {
+   "position": 108,
+   "reason": "It measures the prevalence of AI-detected text rather than correction rates, though it offers some context on AI-assisted volume.",
+   "score": 1
+  },
+  "Q04-k36": {
+   "position": 21,
+   "reason": "This repeats the CNET sample-size fact already given in k8.",
+   "score": 1
+  },
+  "Q04-k38": {
+   "position": 145,
+   "reason": "The Sports Illustrated fake-persona case concerns transparency rather than factual correction rates.",
+   "score": 1
+  },
+  "Q04-k39": {
+   "position": 132,
+   "reason": "It shows a claimed review process that failed, which is a relevant lesson that stated review does not guarantee accuracy, but it is unquantified.",
+   "score": 1
+  },
+  "Q04-k4": {
+   "position": 187,
+   "reason": "An independent measurement that AI-generated articles were 8.2 times more likely to contain hallucinated claims is a strong relative error-rate finding relevant to review design.",
+   "score": 3
+  },
+  "Q04-k40": {
+   "position": 109,
+   "reason": "This is a concrete fabrication rate (10 of 15) from a single AI-generated list, so it corroborates the risk but is not an audit share of articles.",
+   "score": 1
+  },
+  "Q04-k41": {
+   "position": 16,
+   "reason": "It is a specific count of at least five significant errors in one CNET AI explainer that were later corrected.",
+   "score": 2
+  },
+  "Q04-k43": {
+   "position": 70,
+   "reason": "Notes additional publishers pulling AI tools after errors, which is corroborating but unquantified.",
+   "score": 1
+  },
+  "Q04-k44": {
+   "position": 94,
+   "reason": "Undisclosed AI rewriting is a disclosure issue, not correction data.",
+   "score": 1
+  },
+  "Q04-k46": {
+   "position": 31,
+   "reason": "It corroborates the error types in the CNET compound-interest article.",
+   "score": 1
+  },
+  "Q04-k48": {
+   "position": 165,
+   "reason": "Disclosure-practice detail for CNET is context, not a correction share.",
+   "score": 1
+  },
+  "Q04-k49": {
+   "position": 137,
+   "reason": "It corroborates that the Red Ventures sister sites had errors, without figures.",
+   "score": 1
+  },
+  "Q04-k5": {
+   "position": 76,
+   "reason": "An independent BBC test with measured rates: over half of answers had significant issues and nearly a fifth introduced factual errors.",
+   "score": 3
+  },
+  "Q04-k51": {
+   "position": 147,
+   "reason": "It restates the Men's Journal error case without numbers.",
+   "score": 1
+  },
+  "Q04-k53": {
+   "position": 45,
+   "reason": "It largely duplicates the plagiarism-similarity finding in k10.",
+   "score": 1
+  },
+  "Q04-k56": {
+   "position": 191,
+   "reason": "The Verge's 'nearly half' figure is an alternate characterization of the CNET share, corroborating it.",
+   "score": 1
+  },
+  "Q04-k58": {
+   "position": 98,
+   "reason": "A first-hand newsroom measurement (2 errors in 40–50 AI summaries, ~4–5%, fixed within an hour) with a clear sample and outcome.",
+   "score": 3
+  },
+  "Q04-k59": {
+   "position": 86,
+   "reason": "A qualitative remark with no figure.",
+   "score": 0
+  },
+  "Q04-k6": {
+   "position": 128,
+   "reason": "This is a measured independent audit result (31% serious sourcing failures), but it covers AI assistant responses, not published articles, so it is adjacent evidence.",
+   "score": 2
+  },
+  "Q04-k60": {
+   "position": 85,
+   "reason": "Gives the denominator (77 articles) for the CNET audit, which is useful context for any rate.",
+   "score": 1
+  },
+  "Q04-k62": {
+   "position": 155,
+   "reason": "First-hand practitioner estimate that about 1 in 10 AI short versions needs a fix is a concrete error-rate measurement from a newsroom workflow.",
+   "score": 3
+  },
+  "Q04-k63": {
+   "position": 167,
+   "reason": "Practitioner report that errors are almost never hallucinations and that no critical mistakes were published is a useful qualitative outcome alongside the 1-in-10 rate.",
+   "score": 2
+  },
+  "Q04-k64": {
+   "position": 177,
+   "reason": "Directly answers the question with an exact count (41/77, 53.2%), the date of the audit, and the caveat that the count includes edits for unoriginal wording.",
+   "score": 3
+  },
+  "Q04-k65": {
+   "position": 58,
+   "reason": "A specific first-hand case that traces AI-article errors to an outdated internal dataset, a useful design lesson about data freshness.",
+   "score": 2
+  },
+  "Q04-k66": {
+   "position": 129,
+   "reason": "It is a concrete expert-measured error density (18 errors in ~700 words) for one AI article, a striking but single case.",
+   "score": 2
+  },
+  "Q04-k67": {
+   "position": 144,
+   "reason": "This is a concrete count of Bloomberg corrections to AI summaries, but without a denominator.",
+   "score": 1
+  },
+  "Q04-k68": {
+   "position": 55,
+   "reason": "Gives concrete error types from a real publisher deployment, which helps design review checks, but has no rate.",
+   "score": 1
+  },
+  "Q04-k69": {
+   "position": 4,
+   "reason": "This is a negative finding: the abstract gives no correction share.",
+   "score": 0
+  },
+  "Q04-k7": {
+   "position": 62,
+   "reason": "An independent multi-broadcaster audit measuring a 20% major-inaccuracy rate in AI assistant responses, the closest measured answer that could shape review requirements.",
+   "score": 3
+  },
+  "Q04-k70": {
+   "position": 7,
+   "reason": "It gives the sample size (77 stories, about 1% of output) needed to put the CNET corrections in context.",
+   "score": 2
+  },
+  "Q04-k71": {
+   "position": 81,
+   "reason": "Specific example of a CNET financial error that is illustrative but minor.",
+   "score": 1
+  },
+  "Q04-k73": {
+   "position": 9,
+   "reason": "It is a specific documented case of AI articles closely matching competitors' text, which argues for plagiarism checks in the pipeline.",
+   "score": 2
+  },
+  "Q04-k75": {
+   "position": 57,
+   "reason": "Confirms numerous errors were found in an internal audit, but without quantifying them.",
+   "score": 1
+  },
+  "Q04-k76": {
+   "position": 13,
+   "reason": "This independent study measured that more than half of auto-generated articles contained errors, mostly journalistic ones, which bears directly on the question.",
+   "score": 3
+  },
+  "Q04-k78": {
+   "position": 181,
+   "reason": "Error counts in a subset of the Spanish study give partial error-rate data, but the subset denominator is unclear.",
+   "score": 2
+  },
+  "Q04-k79": {
+   "position": 84,
+   "reason": "Names example articles, which is trivia.",
+   "score": 0
+  },
+  "Q04-k8": {
+   "position": 115,
+   "reason": "This is an important caveat on sample selection and detector limits that bounds how the 11.2% figure can be used.",
+   "score": 1
+  },
+  "Q04-k80": {
+   "position": 195,
+   "reason": "Describes the sample of the independent Spanish study (120 items, named outlets, a defined period), which is useful context for its error findings.",
+   "score": 2
+  },
+  "Q04-k81": {
+   "position": 72,
+   "reason": "Describes the post-audit process changes at CNET, which is corroborating.",
+   "score": 1
+  },
+  "Q04-k82": {
+   "position": 151,
+   "reason": "Comparative error finding from an independent Spanish media study is relevant context on AI-assisted vs fully AI articles, though it gives no correction share.",
+   "score": 2
+  },
+  "Q04-k83": {
+   "position": 163,
+   "reason": "Broad claim that human revision misses AI errors, with no quantified share.",
+   "score": 1
+  },
+  "Q04-k84": {
+   "position": 150,
+   "reason": "Describes the type of CNET errors qualitatively but gives no share of articles corrected.",
+   "score": 1
+  },
+  "Q04-k85": {
+   "position": 50,
+   "reason": "Documents the CNET outcome (blanket review disclaimer on all AI stories), but gives no correction share.",
+   "score": 1
+  },
+  "Q04-k86": {
+   "position": 192,
+   "reason": "Gives the CNET sample context (an internal engine, 77 stories, about 1% of content), which helps interpret the correction rate.",
+   "score": 2
+  },
+  "Q04-k87": {
+   "position": 146,
+   "reason": "It is a disclosure-placement observation that does not bear on correction rates.",
+   "score": 0
+  },
+  "Q04-k88": {
+   "position": 34,
+   "reason": "This measured result shows very low AI disclosure among flagged articles, which is relevant to transparency practices though not to corrections.",
+   "score": 2
+  },
+  "Q04-k89": {
+   "position": 14,
+   "reason": "It adds key context: errors persisted even though managers said all content was reviewed by humans before publication.",
+   "score": 2
+  },
+  "Q04-k9": {
+   "position": 143,
+   "reason": "It is a first-hand account of CNET's audit process noting that a small number needed substantial correction, which adds severity context to the 41/77 figure.",
+   "score": 2
+  },
+  "Q04-k91": {
+   "position": 168,
+   "reason": "Documents CNET's process response (an editors' note and a pause on the tool), a concrete operational outcome of the audit.",
+   "score": 2
+  },
+  "Q04-k93": {
+   "position": 140,
+   "reason": "It is a vague restatement that CNET updated dozens of stories.",
+   "score": 1
+  },
+  "Q04-k94": {
+   "position": 77,
+   "reason": "A plagiarism side issue, not factual-correction data.",
+   "score": 1
+  },
+  "Q04-k95": {
+   "position": 73,
+   "reason": "Confirms correction notes were added, but the exact share of the 77 stories is unknown.",
+   "score": 1
+  },
+  "Q04-k96": {
+   "position": 149,
+   "reason": "CNET's editor's-note wording on corrected AI stories is a specific correction-labeling practice detail.",
+   "score": 1
+  },
+  "Q04-k97": {
+   "position": 46,
+   "reason": "This first-hand admission of plagiarism-check failures corroborates the need for originality checks.",
+   "score": 1
+  },
+  "Q04-k98": {
+   "position": 47,
+   "reason": "It is a first-hand account that a human edit and fact-check workflow was in place, yet errors still shipped, which is a useful outcome for review design.",
+   "score": 2
+  },
+  "Q04-k99": {
+   "position": 133,
+   "reason": "It is a generic statement of the objective of a disclosure policy.",
+   "score": 0
+  }
+ }
+}

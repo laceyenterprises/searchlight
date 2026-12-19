@@ -1,0 +1,321 @@
+{
+ "arm_id": "perplexity.research",
+ "cell_sha": "dbee7d8d830e4c06",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "| 0–1,000 | 2.56% |",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "AuthoredUp reported a median engagement rate of 2.56% for personal-profile accounts with 0–1,000 followers.",
+   "url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 1,001–5,000 | 2.68% |",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "AuthoredUp reported a median engagement rate of 2.68% for personal-profile accounts with 1,001–5,000 followers.",
+   "url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 100,001+ | 1.53% |",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "AuthoredUp reported a median engagement rate of 1.53% for personal-profile accounts with 100,001+ followers.",
+   "url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 50,001–100,000 | 1.78% |",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "AuthoredUp reported a median engagement rate of 1.78% for personal-profile accounts with 50,001–100,000 followers.",
+   "url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AuthoredUp** analyzed 372,812 personal-profile posts published from September 2025 through February 2026. Its reported overall median was 2.50%.",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "AuthoredUp analyzed 372,812 personal-profile posts published September 2025 through February 2026, with an overall median of 2.50%.",
+   "url": "https://authoredup.com/blog/linkedin-metrics-to-track",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Under 1,000 | 2.17% |",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "ContentIn reported a median engagement rate of 2.17% for personal accounts under 1,000 followers.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 2,500–4,999 | 2.42% |",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "ContentIn reported a median engagement rate of 2.42% for accounts with 2,500–4,999 followers, the peak among its bands.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 10,000+ | 1.77% |",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "ContentIn reported a median engagement rate of 1.77% for personal accounts with 10,000+ followers.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median engagements nevertheless rise from **5** per post under 1,000 followers to **13** at 10,000 or more.",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "ContentIn's median engagements per post rise from 5 for accounts under 1,000 followers to 13 for accounts with 10,000 or more.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ContentIn** counted reactions, comments and reposts, but not clicks, divided by impressions. Its customer-history corpus covered 100,459 personal posts from 1,054 professionals",
+   "quote_found": false,
+   "source_index": 19,
+   "text": "ContentIn's rate counts reactions, comments and reposts but not clicks, divided by impressions, over 100,459 personal posts from 1,054 professionals.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "| Under 1,000 | 0.96% | 2.17% |",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "LigoSocial reported a median author engagement-per-follower rate of 0.96% for personal profiles under 1,000 followers, with a top-quarter threshold of 2.17%.",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "| 1,000–3,000 | 0.43% | 0.98% |",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "LigoSocial reported a median author rate of 0.43% for personal profiles with 1,000–3,000 followers.",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "| 10,000+ | 0.12% | 0.28% |",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "LigoSocial reported a median author rate of 0.12% for personal profiles with 10,000+ followers, with a top-quarter threshold of 0.28%.",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "For each author with at least five posts, it took the author’s median post and then calculated the distribution across authors.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "LigoSocial's personal-profile rate counts reactions, comments and reposts divided by followers, using each author's median post for authors with at least five posts.",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 1,000–10,000 | 0.93% |",
+   "quote_found": false,
+   "source_index": 45,
+   "text": "Favikon's September 2026 spot check of 499 creator profiles found a median engagement rate of 0.93% for 1,000–10,000 followers.",
+   "url": "https://www.favikon.com/favlab/linkedin-engagement-rate-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 10,000–50,000 | 0.29% |",
+   "quote_found": false,
+   "source_index": 45,
+   "text": "Favikon's spot check found a median engagement rate of 0.29% for 10,000–50,000 followers.",
+   "url": "https://www.favikon.com/favlab/linkedin-engagement-rate-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 500,000+ | 0.02% |",
+   "quote_found": false,
+   "source_index": 45,
+   "text": "Favikon's spot check found a median engagement rate of 0.02% for creators with 500,000+ followers.",
+   "url": "https://www.favikon.com/favlab/linkedin-engagement-rate-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 100,000–500,000 | 0.05% |",
+   "quote_found": false,
+   "source_index": 45,
+   "text": "Favikon's spot check found a median engagement rate of 0.05% for creators with 100,000–500,000 followers.",
+   "url": "https://www.favikon.com/favlab/linkedin-engagement-rate-benchmark",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 0–10,000 | 1.10% | 2.40%+ |",
+   "quote_found": false,
+   "source_index": 44,
+   "text": "Favikon's larger benchmark reports a median boundary of 1.10% and top-quarter threshold of 2.40%+ for 0–10,000 followers.",
+   "url": "https://www.favikon.com/blog/favikon-engagement-benchmark-report-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 10,000–100,000 | 0.30% | 0.70%+ |",
+   "quote_found": false,
+   "source_index": 44,
+   "text": "Favikon's larger benchmark reports a median boundary of 0.30% for 10,000–100,000 followers.",
+   "url": "https://www.favikon.com/blog/favikon-engagement-benchmark-report-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 500,000+ | 0.05% | 0.15%+ |",
+   "quote_found": false,
+   "source_index": 44,
+   "text": "Favikon's larger benchmark reports a median boundary of 0.05% for 500,000+ followers.",
+   "url": "https://www.favikon.com/blog/favikon-engagement-benchmark-report-2025",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "| Under 2,500 | 0.37% | 0.98% |",
+   "quote_found": false,
+   "source_index": 25,
+   "text": "LigoSocial's company-page study reported a median page rate of 0.37% for pages under 2,500 followers, with a top-quarter threshold of 0.98%.",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "| 15,000–100,000 | 0.06% | 0.10% |",
+   "quote_found": false,
+   "source_index": 25,
+   "text": "LigoSocial's company-page study reported a median rate of 0.06% for pages with 15,000–100,000 followers.",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "| 1 million+ | Under 0.01% | 0.01% |",
+   "quote_found": false,
+   "source_index": 25,
+   "text": "LigoSocial's company-page study reported a median rate under 0.01% for pages with 1 million+ followers.",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "It selected 200 English-language pages and 5,530 original posts; each page needed at least 10 original posts in the study period.",
+   "quote_found": false,
+   "source_index": 25,
+   "text": "LigoSocial's company-page study selected 200 English-language pages and 5,530 original posts, requiring at least 10 original posts per page.",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Under 1,000 | 2.3677% |",
+   "quote_found": false,
+   "source_index": 58,
+   "text": "PlayerSells reported a median page reaction rate of 2.3677% for company pages under 1,000 followers.",
+   "url": "https://playersells.com/learn/linkedin-company-page-benchmarks-what-29742-pages-reveal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 500,000+ | 0.0138% |",
+   "quote_found": false,
+   "source_index": 58,
+   "text": "PlayerSells reported a median page reaction rate of 0.0138% for company pages with 500,000+ followers.",
+   "url": "https://playersells.com/learn/linkedin-company-page-benchmarks-what-29742-pages-reveal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 1,000–4,999 | 0.7884% |",
+   "quote_found": false,
+   "source_index": 58,
+   "text": "PlayerSells reported a median page reaction rate of 0.7884% for company pages with 1,000–4,999 followers.",
+   "url": "https://playersells.com/learn/linkedin-company-page-benchmarks-what-29742-pages-reveal",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It measured 21,428 pages on August 27, 2026, sampling up to ten recent posts per page and requiring at least five.",
+   "quote_found": false,
+   "source_index": 58,
+   "text": "PlayerSells measured 21,428 company pages on August 27, 2026, using average reactions per post divided by followers and excluding comments and reposts.",
+   "url": "https://playersells.com/learn/linkedin-company-page-benchmarks-what-29742-pages-reveal",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Under 2,000 | 15.09% |",
+   "quote_found": false,
+   "source_index": 31,
+   "text": "Metricool's 2026 company-page study reported an engagement rate of 15.09% for pages under 2,000 followers.",
+   "url": "https://pettauer.net/en/b2b-social-media-news-new-linkedin-analytics-and-metas-paused-business-terms/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 10,000–100,000 | 13.90% |",
+   "quote_found": false,
+   "source_index": 31,
+   "text": "Metricool's 2026 company-page study reported 13.90% for 10,000–100,000 followers and 12.05% for 100,000–1 million.",
+   "url": "https://pettauer.net/en/b2b-social-media-news-new-linkedin-analytics-and-metas-paused-business-terms/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Over 1 million | 16.86% |",
+   "quote_found": false,
+   "source_index": 31,
+   "text": "Metricool reported a 16.86% engagement rate for company pages over 1 million followers, the highest among its size bands.",
+   "url": "https://pettauer.net/en/b2b-social-media-news-new-linkedin-analytics-and-metas-paused-business-terms/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the underlying study covered 673,658 posts from 63,108 accounts in January–February of both 2025 and 2026.",
+   "quote_found": false,
+   "source_index": 29,
+   "text": "Metricool's study covered 673,658 posts from 63,108 accounts in January–February of both 2025 and 2026.",
+   "url": "https://metricool.com/press-release-linkedin-study-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Socialinsider reports a **5.20% mean per impression** for organic company posts in 2025, excluding clicks",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Socialinsider reports a 5.20% mean per-impression engagement rate for organic company posts in 2025, excluding clicks.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q14",
+ "render": {
+  "chars_in": 6394,
+  "chars_out": 6394,
+  "citations_mapped": 25,
+  "citations_unmapped": 0,
+  "renderer": "perplexity-agent"
+ },
+ "render_sha": "6e73f9ab61ad3316"
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "80d291251e488f24",
+ "resolved_url": "https://arxiv.org/abs/2610.10170",
+ "url": "https://doi.org/10.48550/arxiv.2610.10170",
+ "verdicts": {
+  "Adding the real heading path on top of structure-aligned chunks (A2→A3) adds only +0.011 on Wikipedia-FA and +0.009 on QASPER.": 0,
+  "Most of the gain from structure comes from where the text is cut: the boundary step is worth two to four times the heading-path step.": 0,
+  "On QASPER, bare structural cutting (A2 0.117) outscored LLM-contextualized fixed windows (A1 0.114) and raw fixed windows (A0 0.098); real heading paths scored highest (A3 0.125).": 0,
+  "Re-cutting the same text at induced structural boundaries with no prefix (A0→A2) improved coverage-aware nDCG by +0.019 on QASPER.": 0,
+  "Re-cutting the same text at induced structural boundaries with no prefix (A0→A2) improved coverage-aware nDCG@10 by +0.041 on Wikipedia Featured Articles.": 0,
+  "Real heading paths beat shuffled placebo paths of identical format, depth and length, by +0.0099 on Wikipedia-FA and +0.0161 on QASPER.": 0,
+  "Structure-aligned chunks with real heading paths beat contextualized fixed windows by +0.022 cov-nDCG@10 on Wikipedia-FA and +0.012 on QASPER, both Holm-significant.": 1
+ },
+ "version": "insight-verify-v4"
+}

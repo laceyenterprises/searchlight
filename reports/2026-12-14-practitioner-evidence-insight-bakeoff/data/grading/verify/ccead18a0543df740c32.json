@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "41fb5d4f0ae7609a",
+ "resolved_url": "https://www.oktopost.com/blog/ceo-linkedin-strategy/",
+ "url": "https://www.oktopost.com/blog/ceo-linkedin-strategy/",
+ "verdicts": {
+  "Failure modes reported include vanity metrics (impressions and followers) without connecting posts to revenue.": 1,
+  "LinkedIn's Laura Lorenzetti reportedly said generic content was identified about 94% of the time in initial testing and its distribution beyond the poster's network was reduced.": 1,
+  "Oktopost describes a prospect who comments and gets two or three real replies as warmer than most form fills, and recommends alerting sales when target accounts engage.": 1,
+  "Oktopost recommends 2–3 posts a week, about 15 minutes a day on replies, and about 15 minutes of editing per post.": 1,
+  "Oktopost's article gives no measured pipeline figures, conversion rates or sample sizes; its CEO follower comparison is illustrative.": 1
+ },
+ "version": "insight-verify-v4"
+}

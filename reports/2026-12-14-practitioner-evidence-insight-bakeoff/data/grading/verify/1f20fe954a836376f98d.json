@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "078bfef72b48ecaa",
+ "resolved_url": "https://www.saaspa.ge/blog/blogging-for-devs",
+ "url": "https://www.saaspa.ge/blog/blogging-for-devs",
+ "verdicts": {
+  "About 68% of online experiences start from a search engine, which the article cites to argue search-driven blogging is a live distribution channel.": 1,
+  "Search engine traffic closes at about 14.6% versus 1.7% for outbound marketing, roughly eight times the rate.": 1,
+  "The article does not give actual per-channel traffic breakdowns for specific developer blogs; it offers only general search statistics and advice.": 1,
+  "The article recommends repurposing a launch post for channels including DEV.to, Hacker News, Reddit and email/changelog, each with its own framing.": 1,
+  "The article says developer blog readers arrive from search, social, or community traffic, and recommends consistent UTMs to tell which channels bring users.": 1,
+  "The article states that Hacker News responds better to technical novelty, contrarian lessons or serious postmortems, while DEV.to engages with practical walkthroughs.": 1
+ },
+ "version": "insight-verify-v4"
+}

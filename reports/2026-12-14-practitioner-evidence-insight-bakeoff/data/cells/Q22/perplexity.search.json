@@ -1,0 +1,165 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 12
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:06:51.096848Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1564,
+   "chars_kept": 1571,
+   "clip": false,
+   "published": "2026-12-11",
+   "sha256": null,
+   "sha256_kept": "d7e2b1d0d18731acb22522d7a37f382b32d7bcf9e7d8842580330cd1e8ca031d",
+   "title": "Set up annotation queues - CoreWeave Docs",
+   "url": "https://docs.coreweave.com/products/wandb/weave/guides/tracking/annotation-queues"
+  },
+  {
+   "chars_delivered": 1348,
+   "chars_kept": 1359,
+   "clip": false,
+   "published": "2026-11-13",
+   "sha256": null,
+   "sha256_kept": "26767e35a2fa79be01488b34380fd41f154f1847d73f86506309059af46ed839",
+   "title": "Annotation Queues - HoneyHive AI Docs",
+   "url": "https://docs.honeyhive.ai/v2/evaluation/annotation-queues"
+  },
+  {
+   "chars_delivered": 1029,
+   "chars_kept": 923,
+   "clip": true,
+   "published": "2026-11-22",
+   "sha256": null,
+   "sha256_kept": "bb6ffccec16120e70096dba78b2620fc1e9f297ef6efc6a1dd1516582bc7c0a2",
+   "title": "Use annotation queues - Docs by LangChain",
+   "url": "https://docs.langchain.com/langsmith/annotation-queues?ref=blog.langchain.com"
+  },
+  {
+   "chars_delivered": 650,
+   "chars_kept": 673,
+   "clip": false,
+   "published": "2026-03-12",
+   "sha256": null,
+   "sha256_kept": "d649fd6cf28c4b9b4ff5700232f584fc9e2028e9cfd1aedce93e05852bc3a99f",
+   "title": "AI Agent Evaluation in Production (2026 Guide)",
+   "url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production/"
+  },
+  {
+   "chars_delivered": 434,
+   "chars_kept": 457,
+   "clip": false,
+   "published": "2026-03-19",
+   "sha256": null,
+   "sha256_kept": "1669deb15dd6d8802c21b729de28c9f1bcdc8ff06efdf0d6d21614b6956787a6",
+   "title": "Testing and Monitoring AI Agents in Production | ECOSIRE",
+   "url": "https://ecosire.com/blog/openclaw-agent-testing-monitoring"
+  },
+  {
+   "chars_delivered": 1004,
+   "chars_kept": 1019,
+   "clip": false,
+   "published": "2026-11-11",
+   "sha256": null,
+   "sha256_kept": "f1c8effa8144aa4980f400133116fd49464754efd20b447441ae6a3977bf8683",
+   "title": "Annotations Overview - Splunk Agent Observability",
+   "url": "https://agent-observability-docs.splunk.com/concepts/annotations/overview"
+  },
+  {
+   "chars_delivered": 817,
+   "chars_kept": 828,
+   "clip": false,
+   "published": "2026-11-16",
+   "sha256": null,
+   "sha256_kept": "283c5cdad1f545968773400d3ff082784164beaa3ff30eba5d67df6c3c9b8f47",
+   "title": "Labeling Queues - Laminar documentation",
+   "url": "https://laminar.sh/docs/queues/quickstart"
+  },
+  {
+   "chars_delivered": 351,
+   "chars_kept": 374,
+   "clip": false,
+   "published": "2026-11-02",
+   "sha256": null,
+   "sha256_kept": "d508eef4343f162163cfc19cc4981d38d9a1644e32e3b18a541c3a4ebd05f5ba",
+   "title": "Human Review Queues for LLM and Agent Traces",
+   "url": "https://www.potatoannotator.com/docs/guides/human-review-queues-for-llm-traces"
+  },
+  {
+   "chars_delivered": 813,
+   "chars_kept": 824,
+   "clip": false,
+   "published": "2026-03-31",
+   "sha256": null,
+   "sha256_kept": "1dcb2411ffaaa8187c99615a4262ceab04d9ed504bdba836b880931af181dc83",
+   "title": "The Agent Improvement Loop Starts with a Trace",
+   "url": "https://www.langchain.com/blog/traces-start-agent-improvement-loop"
+  },
+  {
+   "chars_delivered": 889,
+   "chars_kept": 896,
+   "clip": false,
+   "published": "2026-11-13",
+   "sha256": null,
+   "sha256_kept": "0dcf9a28fbf7db2fb28f01965aa34fc08820660532de77ce6108d83275d6c714",
+   "title": "Annotation Queues",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/"
+  }
+ ],
+ "latency_ms": 360.2,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q22",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "production agent outputs human review sampling",
+    "human-in-the-loop agent output triage criteria",
+    "selecting agent traces for human annotation queue"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "d8a31869468742d6bd1c47c03f37c526",
+ "response": {
+  "chars": 12597,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:06:50.736617Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

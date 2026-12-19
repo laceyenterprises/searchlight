@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "427aaad34416cd47",
+ "resolved_url": "https://agentmarketcap.ai/blog/2026/08/11/linkedin-self-evolving-support-agent",
+ "url": "https://agentmarketcap.ai/blog/2026/08/11/linkedin-self-evolving-support-agent",
+ "verdicts": {
+  "LinkedIn ran a two-week user-randomized 50/50 test of its existing production support agent versus an evolved workflow; question-answer self-service rose from 33.7% to 42.7%.": 1
+ },
+ "version": "insight-verify-v4"
+}

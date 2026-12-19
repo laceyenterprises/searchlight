@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "ac3586dab3a46518",
+ "resolved_url": "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+ "url": "https://www.aiexplorermedia.com/blog/assisted-content-workflow",
+ "verdicts": {
+  "A brief should specify the intended reader and their knowledge level, primary question, scope and exclusions, needed evidence, contribution beyond existing coverage, relevant internal pages, and the reader's next action.": 1,
+  "A good brief should define the decision the article helps a reader make, rather than a vague topic such as 'Write about AI content tools'.": 1,
+  "Before approving a new article, the workflow requires checking whether an existing page already answers the same question, since updating a useful page may serve readers better.": 1,
+  "Before approving a new article, the workflow requires checking whether an existing page already answers the same question, since updating may serve readers better than publishing an overlapping guide.": 1,
+  "The Gate 1 pass condition is that the editor can explain who the article serves, what it helps them do, and what evidence is required.": 1,
+  "The Gate 2 research pass condition is that decision-critical claims have supporting evidence and unresolved gaps are visible.": 1,
+  "The Gate 3 outline pass condition is that every major section has a purpose and the article's contribution is clear.": 1,
+  "The aiexplorermedia workflow says a brief should list relevant internal pages and the next action that would help the reader.": 1,
+  "The aiexplorermedia workflow says a brief should specify the evidence needed for the article.": 1,
+  "The aiexplorermedia workflow says a brief should state the article's contribution beyond existing coverage.": 1,
+  "The aiexplorermedia workflow says a brief should state the primary question, along with the article's scope and exclusions.": 1,
+  "The aiexplorermedia workflow says an AI-assisted article brief should specify the intended reader and their level of knowledge.": 1,
+  "The article's Gate 1 brief-approval pass condition is that the editor can explain who the article serves, what it helps them do, and what evidence is required.": 1
+ },
+ "version": "insight-verify-v4"
+}

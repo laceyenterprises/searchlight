@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "efa016e5d3a94126",
+ "resolved_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk/",
+ "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk",
+ "verdicts": {
+  "A driver notebook sends per-KB prompts through the deployed agent, with financial questions routed to the financial KB and weather questions to the weather KB, each returning a grounded, cited answer.": 1,
+  "Dashboard A plots reference-free Layer 3 quality signals per knowledge base because AgenticRetrieveStream returns a synthesized, cited answer rather than per-chunk scores.": 1,
+  "Faithfulness and correctness scores are used to detect answers drifting from their sources, and cited answers trace back to source passages for auditability.": 1,
+  "The Amazon Bedrock agentic retrieval solution computes reference-free Layer 3 retrieval-quality signals from what the agent actually retrieved and cited, requiring no ground truth and no extra judge.": 1,
+  "The per-knowledge-base Layer 3 signals include retrieval utilization (a precision proxy), grounded coverage (a faithfulness proxy), duplicate rate, and retrieval-set counts.": 0,
+  "The solution provides two forms of evaluation, on-demand and continuous, provisioned by the same CDK application as the dashboards.": 1
+ },
+ "version": "insight-verify-v4"
+}

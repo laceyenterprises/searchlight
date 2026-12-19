@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "f1ca2fb4d413aefe",
+ "resolved_url": "https://meta-analysis.cz/ai-productivity/paper/",
+ "url": "https://meta-analysis.cz/ai-productivity/paper",
+ "verdicts": {
+  "In a randomized trial with 286 participants, AI access improved performance on reproducing results, detecting coding errors, proposing analyses, and writing referee reports.": 1
+ },
+ "version": "insight-verify-v4"
+}

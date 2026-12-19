@@ -1,0 +1,22 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "0da5cf35268f635d",
+ "resolved_url": "https://ligosocial.com/research/linkedin-statistics",
+ "url": "https://ligosocial.com/research/linkedin-statistics",
+ "verdicts": {
+  "Against the same author's text-only posts, LinkedIn documents (carousels) got 22% more engagement, video 17% more, link previews 15% less, and polls 50% less.": null,
+  "In LigoSocial Research's analysis of real LinkedIn posts, an author's image posts got 36% more engagement than the same author's text-only posts, the highest of the formats compared.": null,
+  "LigoSocial reports that LinkedIn company pages have lower follower-based engagement rates that fall with size: 0.37% under 2,500 followers, 0.25% at 2,500 to 15,000, 0.06% at 15,000 to 100,000, and under 0.01% past a million.": null,
+  "LigoSocial snippets report a median engagement of 0.96% for LinkedIn accounts under 1K followers and 0.12% for 10K+ accounts (unverified).": null,
+  "LigoSocial's analysis of LinkedIn personal profiles finds engagement rate falls with follower count: under 1,000 followers the typical rate is 0.96% (top 25%: 2.17%), with 4 engagements per post.": null,
+  "LinkedIn authors with 1,000 to 3,000 followers have a typical engagement rate of 0.43% (top 25%: 0.98%), about 7.5 engagements per post.": null,
+  "LinkedIn authors with 3,000 to 6,000 followers have a typical engagement rate of 0.31% (top 25%: 0.64%), about 13 engagements per post.": null,
+  "LinkedIn authors with 6,000 to 10,000 followers have a typical engagement rate of 0.18% (top 25%: 0.42%), about 15 engagements per post.": null,
+  "LinkedIn authors with more than 10,000 followers have a typical engagement rate of 0.12% (top 25%: 0.28%), about 20 engagements per post.": null,
+  "On LinkedIn company pages, link previews performed worst of all formats, getting 40% less engagement than the same page's image posts.": null,
+  "The LinkedIn post format analysis used 134,522 posts from 1,499 real LinkedIn profiles (January 2023 to September 2026) and 5,530 posts from 200 company pages (January 2025 to September 2026).": null,
+  "The format comparisons are within-author: each author is compared with themselves, such as their image posts against their own text-only posts.": null,
+  "The typical LinkedIn post earns 10 engagements (reactions, comments and reposts), and the typical engagement rate is 0.32% of followers.": null
+ },
+ "version": "insight-verify-v4"
+}

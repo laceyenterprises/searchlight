@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "01e88f5a3aee183c",
+ "resolved_url": "https://www.datadoghq.com/blog/debug-and-evaluate-your-ai-app-from-your-coding-agent/",
+ "url": "https://www.datadoghq.com/blog/debug-and-evaluate-your-ai-app-from-your-coding-agent/",
+ "verdicts": {
+  "Datadog lets coding agents turn production traces into evaluation datasets, using skills installed in the agent's skills directory to evaluate new application versions against real traffic.": 1,
+  "Datadog's Agent Observability skills let a coding agent turn production traces into evaluation datasets, using production LLM traces, evaluation results and experiment metrics.": 1,
+  "Datadog's Task Cruncher team found its agent's problems traced back to customers asking multi-project queries the agent was not built to handle, an insight used to improve the eval set.": 1,
+  "Datadog's Task Cruncher team found its problem stemmed from customers asking multi-project queries the agent wasn't built to handle, an issue surfaced through the trace-to-eval workflow.": 1,
+  "Datadog's agent-observability-eval-bootstrap skill bootstraps potential evaluators from production traces.": 1,
+  "Datadog's agent-observability-session-classify skill assigns binary thumbs-up or thumbs-down labels directly on production traces, filling gaps where user feedback is missing.": 1,
+  "Datadog's agent-observability-trace-rca skill runs an initial error analysis on production traces and can output results to a Datadog Notebook.": 1,
+  "Datadog's eval-bootstrap skill can output new evaluators either in its Python SDK or as a JSON struct importable into an external evaluation framework.": 1,
+  "Datadog's eval-bootstrap skill outputs new evaluators either in its Python SDK or as a JSON struct importable into an external evaluation framework.": 1,
+  "Datadog's skills are installed by copying skill directories from the datadog-labs/agent-skills repository into the coding agent's skills directory.": 1,
+  "The Datadog skills are installed by copying skill directories from the datadog-labs/agent-skills repository into the coding agent's skills directory.": 1
+ },
+ "version": "insight-verify-v4"
+}

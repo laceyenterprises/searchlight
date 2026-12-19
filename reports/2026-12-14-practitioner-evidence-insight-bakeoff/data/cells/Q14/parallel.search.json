@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "advanced",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:33:47.541879Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5637,
+   "chars_kept": 5175,
+   "clip": true,
+   "page_chars_delivered": 17268,
+   "page_chars_kept": 14899,
+   "page_clip": true,
+   "page_sha256_kept": "13bb26b48f75046454c5636b475cf626a9b8ff2dae1474105a084ad1cc461391",
+   "post_step": "fetched",
+   "published": "2026-12-10",
+   "sha256": null,
+   "sha256_kept": "773094c7f0463c04512379d2ed5834a25e156845c7d00b82a5590e78fce5999d",
+   "title": "LinkedIn Engagement Rate Benchmarks 2026: 8 Studies",
+   "url": "https://postinstantly.com/guides/linkedin-engagement-rate-benchmarks"
+  },
+  {
+   "chars_delivered": 3751,
+   "chars_kept": 3435,
+   "clip": true,
+   "page_chars_delivered": 15824,
+   "page_chars_kept": 9616,
+   "page_clip": true,
+   "page_sha256_kept": "f7cd157ec1a8b27047739066a08db4beeb40b40561eae12e73975a17dc6ceafa",
+   "post_step": "fetched",
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "7040329c07c5d1bf8e753d960bb635c571dc66799c6dd8d09f5f399a2f7da1ea",
+   "title": "What is a good LinkedIn engagement rate? Benchmarks by follower count",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks"
+  },
+  {
+   "chars_delivered": 5567,
+   "chars_kept": 5116,
+   "clip": true,
+   "page_chars_delivered": 18820,
+   "page_chars_kept": 12671,
+   "page_clip": true,
+   "page_sha256_kept": "2d028682de5857da26aa5f8afc11482c5d3c790f60f246120af8c71f64a46063",
+   "post_step": "fetched",
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "c46519a20ce08718d600ee1d669e8e2d08eee8d8b37221d07e3c08b202f64e7c",
+   "title": "LinkedIn Company Page Engagement Rate: 2026 Benchmarks",
+   "url": "http://ligosocial.com/research/linkedin-company-page-engagement-rate"
+  },
+  {
+   "chars_delivered": 5698,
+   "chars_kept": 5601,
+   "clip": true,
+   "published": "2026-05-22",
+   "sha256": null,
+   "sha256_kept": "b23f53f14cb7526549b9e8909665f0d56fa788f26c1d323f03d3eb842341aeb3",
+   "title": "LinkedIn Engagement Rate Benchmarks 2026 (Real Data) — GTM ...",
+   "url": "https://gtmbrigade.com/blog/linkedin-engagement-rate-benchmarks-2026"
+  },
+  {
+   "chars_delivered": 6221,
+   "chars_kept": 5960,
+   "clip": true,
+   "published": "2026-12-02",
+   "sha256": null,
+   "sha256_kept": "567643c89a676fd22b6c617a42caada230e89822bd1fff4ecd29643e4bb7d20c",
+   "title": "LinkedIn engagement rate benchmarks 2026: pages vs. profiles",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks"
+  },
+  {
+   "chars_delivered": 3530,
+   "chars_kept": 3522,
+   "clip": true,
+   "published": "2026-03-16",
+   "sha256": null,
+   "sha256_kept": "19c7e82aaef95ee618d7ac2a4c7112bd6baa052d287673646a2b3f375df85af7",
+   "title": "LinkedIn Organic Benchmarks 2026",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin"
+  },
+  {
+   "chars_delivered": 5820,
+   "chars_kept": 5620,
+   "clip": true,
+   "published": "2025-12-09",
+   "sha256": null,
+   "sha256_kept": "78f9c369cf4dac0c4815efd27b7f8a55d2beec66149a734ba33ec21e4a2ab86e",
+   "title": "LinkedIn Engagement Benchmarks 2026: Median Data From 100,000 Posts",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/"
+  },
+  {
+   "chars_delivered": 4644,
+   "chars_kept": 4563,
+   "clip": true,
+   "published": "2026-04-07",
+   "sha256": null,
+   "sha256_kept": "54f71df802650c15d221c0afd33e7d4b3c7c8e6315035df3885b314ab5b960cb",
+   "title": "Benchmarks•Trends•PerformanceData",
+   "url": "https://metricool.com/wp-content/uploads/Linkedin-Study-2026-EN.pdf?ct=YTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6NDg1Mzt9czo1OiJlbWFpbCI7aTo0ODUzO3M6NDoic3RhdCI7czoyMjoiNjlkZThlNWUzYzhjYjkxMTc2MjA5MiI7czo0OiJsZWFkIjtzOjc6IjY2NjQ3NzUiO3M6NzoiY2hhbm5lbCI7YToxOntzOjU6ImVtYWlsIjtpOjQ4NTM7fX0%3D"
+  },
+  {
+   "chars_delivered": 3139,
+   "chars_kept": 3040,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "2373625c62f32e8eccdd23b4fc7ee483eafd63b4a03c34ee4500ee1e323226a6",
+   "title": "LinkedIn benchmark: reach and engagement by bracket",
+   "url": "https://kliver-analytics.com/linkedin-benchmark"
+  },
+  {
+   "chars_delivered": 5712,
+   "chars_kept": 5464,
+   "clip": true,
+   "published": "2026-06-05",
+   "sha256": null,
+   "sha256_kept": "93296b607885dc3ed3c919faf0e089bc63e6ee853ee6bcfe30b7d41a69acaaa1",
+   "title": "Average Engagement Rate on LinkedIn: 0.39% (2026 Data)",
+   "url": "https://magicpost.in/blog/average-engagement-rate-on-linkedin"
+  }
+ ],
+ "latency_ms": 2713.8,
+ "notices": null,
+ "profile_sha256": "88308d01ed23b49ec569daa2ee71d3c899468937cb93d84db6f9d9f9cebfd885",
+ "question_id": "Q14",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2024-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "advanced",
+   "objective": "Find published benchmark reports on average engagement rates for organic (non-paid) posts on professional social networks, especially LinkedIn, broken down by account or follower size (for example under 1,000, 1,000-5,000, 5,000-10,000, 10,000+ followers). Top results should be annual social media benchmark studies from vendors such as Socialinsider, Sprout Social, Hootsuite, Rival IQ, Buffer, Emplifi, and Metricool, or credible reporting on them. Pages should state the methodology, sample size, the engagement rate formula (by followers or impressions), the year or period covered, and the numeric rates per follower tier and post format.",
+   "search_queries": [
+    "LinkedIn organic engagement rate benchmarks by follower count",
+    "LinkedIn engagement rate benchmark report company page size",
+    "LinkedIn average engagement rate by account size 2026"
+   ],
+   "session_id": "sl-parallel.search-Q14-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "2fe2a933001a44ecb1f028d39e9a5282",
+ "response": {
+  "chars": 53362,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:33:44.828042Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

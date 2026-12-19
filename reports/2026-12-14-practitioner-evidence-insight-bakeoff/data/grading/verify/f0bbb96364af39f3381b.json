@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "59ccaa5a363fff3f",
+ "resolved_url": "https://ajuxt.com/linkedin-posting-frequency/",
+ "url": "https://ajuxt.com/linkedin-posting-frequency/",
+ "verdicts": {
+  "Ajuxt reduced one brand page's output from about 46 posts per month to one per day in July and five per week in August–September, and reported engagement rate falling from 12.75% to 3.57% and monthly organic impressions falling 18%.": 1,
+  "In the Ajuxt test, one article accounted for 64% of August engagements, confounding the frequency effect.": 0
+ },
+ "version": "insight-verify-v4"
+}

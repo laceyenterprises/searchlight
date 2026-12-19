@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "33a1036f1c42679f",
+ "resolved_url": "https://www.docker.com/blog/docker-state-of-app-dev-dev-ex-productivity/",
+ "url": "https://www.docker.com/blog/docker-state-of-app-dev-dev-ex-productivity/",
+ "verdicts": {
+  "Docker's survey found 29% of developers lean on documentation to learn, slightly ahead of videos and side projects (28% each) and structured online training (26%).": 1,
+  "Docker's survey found documentation remained the top learning method despite the rise of new and interactive forms of learning.": 1,
+  "Documentation was also the top learning preference in Docker's previous year's report, despite the rise of new and interactive forms of learning.": 1,
+  "In Docker's 2025 State of App Dev report, reading documentation is the most common way developers prefer to learn, as it was in the prior year's report.": 1,
+  "In Docker's 2025 State of App Dev report, reading documentation is the most common way developers prefer to learn, cited by 29% of respondents.": 1,
+  "In Docker's 2025 State of App Dev survey, 29% of developers say they lean on documentation to learn, slightly ahead of structured online training at 26%.": 1
+ },
+ "version": "insight-verify-v4"
+}

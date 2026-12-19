@@ -1,0 +1,21 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "d5750bbfe3b117d1",
+ "resolved_url": "https://ieeexplore.ieee.org/document/11454314",
+ "url": "https://ieeexplore.ieee.org/document/11454314",
+ "verdicts": {
+  "In keyword-based (BM25) search, smaller fixed chunks of 256 tokens performed better than the other strategies, which the authors attribute to length bias, so structure-aware chunking did not improve lexical retrieval.": null,
+  "In semantic (dense) retrieval, structure-aware chunking achieved MRR 0.737, essentially equal to the large-context fixed-chunk strategy's 0.736, a numerically small difference.": null,
+  "Retrieval was evaluated with Hit@k and MRR on a synthetic dataset built from South Korea's Personal Information Protection Act, under both BM25 and dense retrieval.": null,
+  "Retrieval was evaluated with Hit@k and MRR under both BM25 lexical and dense semantic settings, using a synthetic dataset built from the PIPA.": null,
+  "Structure-aware chunking preserves complete legal provisions while keeping retrieval accuracy comparable to large fixed chunks, giving a trade-off between retrieval precision and semantic completeness.": null,
+  "The authors describe a performance inversion between lexical and semantic retrieval settings across chunking strategies.": null,
+  "The results come from a single statute and a retrieval-only setting, so they provide only an initial empirical basis rather than a general conclusion.": null,
+  "The results come from a single-statute, retrieval-only setting, so they are only an initial empirical basis and limited in generality.": null,
+  "The study compared fixed-size chunking (256, 512, 1024 tokens) with a structure-aware chunking method based on the legal Article-Paragraph-Subparagraph hierarchy.": null,
+  "The study compared fixed-size chunking (256, 512, 1024 tokens) with structure-aware chunking based on the legal article hierarchy (Article-Paragraph-Subparagraph) on South Korea's Personal Information Protection Act.": null,
+  "Under keyword-based (BM25) retrieval, smaller fixed chunks of 256 tokens performed better than the other approaches, which the authors attribute to length bias.": null,
+  "Under semantic (dense) retrieval, structure-aware chunking achieved an MRR of 0.737 versus 0.736 for large-context fixed chunking, a numerically small difference, while preserving complete legal provisions.": null
+ },
+ "version": "insight-verify-v4"
+}

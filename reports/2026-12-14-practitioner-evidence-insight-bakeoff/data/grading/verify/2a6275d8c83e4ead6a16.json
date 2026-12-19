@@ -1,0 +1,18 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "f19faf3f4374278e",
+ "resolved_url": "https://medium.com/blog/medium-versus-substack-six-reasons-writers-pick-medium-4c27b0501669",
+ "url": "https://medium.com/blog/medium-versus-substack-six-reasons-writers-pick-medium-4c27b0501669",
+ "verdicts": {
+  "Medium claims that forcing a publishing timeline turns writing into a job, based on what it hears from its writers. This is not readership data from engineering blog teams.": null,
+  "Medium says content creators on platforms like Substack feel pressure to publish continuously so paying subscribers do not unsubscribe; this is a general claim, not about engineering blog teams.": null,
+  "Medium says writers on platforms like Substack feel pressure to publish premium content continuously so subscribers do not unsubscribe or switch to another newsletter writer. This is about cadence pressure, not engineering teams' readership results.": null,
+  "Medium states that only 30% of paid Substack subscribers come from within Substack's own content ecosystem, whereas 95–100% of Medium subscribers come from within Medium's ecosystem.": null,
+  "Medium writer Burk reported that their Medium subscriber base was growing much faster than their Substack subscriber base.": null,
+  "Medium writer John Polonis reported getting an unprecedented number of email subscribers through a Medium feature.": null,
+  "Medium writer Leonard Tillerman said that on Medium they can publish when they want without feeling obliged to paid subscribers.": null,
+  "The Medium blog post says individual writers, not engineering blog teams, report that Medium lets them publish without a fixed schedule: Leonard Tillerman says he can publish when he wants without feeling obliged to paid subscribers.": null,
+  "Writer Burk reports that their Medium email subscriber base is growing much faster than their Substack base. This is not tied to a change in publishing cadence or to an engineering blog team.": null
+ },
+ "version": "insight-verify-v4"
+}

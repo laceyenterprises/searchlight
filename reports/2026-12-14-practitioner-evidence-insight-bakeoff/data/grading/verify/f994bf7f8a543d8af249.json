@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "be7b5a34d76aa982",
+ "resolved_url": "https://isimplifyme.com/blog/agent-evaluation",
+ "url": "https://isimplifyme.com/blog/agent-evaluation",
+ "verdicts": {
+  "A golden dataset includes the common case, the long tail, and every past production failure.": 1,
+  "Assertions are written at two levels: outcomes (e.g., refund issued, ticket routed correctly) and process (e.g., no PII left the boundary, tool calls within retry policy).": 1,
+  "Teams capture real production trajectories with a replay mechanism that records tool inputs and outputs, so the agent can be re-run against frozen tool responses.": 1,
+  "The article advises starting an agent evaluation suite from existing cases: every production incident, escalation, and 'agent did something weird' thread becomes a test to write.": 1,
+  "The article describes building an agent regression suite from a team's own incidents by turning each production failure into a frozen test case replayed against recorded tool responses, asserting on both outcome and trajectory.": 1,
+  "The article recommends 20 to 50 cases drawn from real production incidents over a thousand synthetic ones, with the dataset growing as each new failure becomes a permanent test.": 1
+ },
+ "version": "insight-verify-v4"
+}

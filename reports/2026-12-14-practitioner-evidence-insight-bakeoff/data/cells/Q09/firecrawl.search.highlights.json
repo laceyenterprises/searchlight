@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:10:45.235189Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 163,
+   "chars_kept": 163,
+   "clip": false,
+   "published": null,
+   "sha256": "b5b266558b61826fe3a69ffceb33548b5280983db5f300f7f0383eae0c76fd18",
+   "sha256_kept": "b5b266558b61826fe3a69ffceb33548b5280983db5f300f7f0383eae0c76fd18",
+   "title": "How are blogs getting traffic to their articles? | Neil Patel",
+   "url": "https://www.linkedin.com/posts/neilkpatel_how-are-blogs-getting-traffic-to-their-articles-activity-7299970985800192000-ZYzP"
+  },
+  {
+   "chars_delivered": 177,
+   "chars_kept": 145,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "9554fa43a15b64b6a806c4cbcb23c80a2ae30020a00ed5d486947dc40e397e42",
+   "title": "How To Increase Traffic To Your Blog: My Secret Weapon To Go From 0 To ...",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/"
+  },
+  {
+   "chars_delivered": 288,
+   "chars_kept": 288,
+   "clip": false,
+   "published": null,
+   "sha256": "2e07d99d8cd9fd90749f646cfb7eb70d292a78fb6997f138719d800fb1ebbce9",
+   "sha256_kept": "2e07d99d8cd9fd90749f646cfb7eb70d292a78fb6997f138719d800fb1ebbce9",
+   "title": "Website Traffic Sources: Every GA4 Channel Explained",
+   "url": "https://www.outrank.so/blog/website-traffic-sources"
+  },
+  {
+   "chars_delivered": 718,
+   "chars_kept": 347,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "f779eea752af0091771a85d8ee348c636f801767aab6bd1b29d607556dc984c3",
+   "title": "Website Traffic Sources Explained: What Each Channel Actually Tells ...",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained"
+  },
+  {
+   "chars_delivered": 182,
+   "chars_kept": 156,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "cd3cb4dcdd2195cb37d0b31dcbaa3c667ea28457b6dcc126e1821eb7abd9a629",
+   "title": "What Is a Blog? Types, Elements & Why You Need One in 2026",
+   "url": "https://contentpen.ai/blog/what-is-a-blog"
+  },
+  {
+   "chars_delivered": 1177,
+   "chars_kept": 332,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "8ebf36f2edd1b1c6e5e1303edc3267f590c34986d99e4bc5b558274b6e2bd460",
+   "title": "Introducing social channels in Search Console | Google Search Central Blog",
+   "url": "https://developers.google.com/search/blog/2025/12/social-channels-search-console"
+  },
+  {
+   "chars_delivered": 348,
+   "chars_kept": 142,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "e4e3e3d56d1141298a14c71fbec29ffbc5839bd74bdd8140b5832f6cde782d45",
+   "title": "How to start a blog in 10 steps: a beginner's guide",
+   "url": "https://www.wix.com/blog/how-to-start-a-blog"
+  },
+  {
+   "chars_delivered": 1476,
+   "chars_kept": 1106,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ace3138a4dbd4b5dbb0709d6843bc88c0769c499e36897191988fae0574d6bff",
+   "title": "2026 Marketing Statistics, Trends, & Data",
+   "url": "https://www.hubspot.com/marketing-statistics"
+  },
+  {
+   "chars_delivered": 817,
+   "chars_kept": 631,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ba3169386f8b14e058faca6a330149075778e812934110aa22dd45f4791d83c1",
+   "title": "Top 50 US news websites: Substack in rare traffic stall in November",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/"
+  },
+  {
+   "chars_delivered": 201,
+   "chars_kept": 130,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "b1d90215d32a4144655655419171108e4e21cb09181ec92fb834194fa7058a2b",
+   "title": "Fight Creepy ALPR Cameras",
+   "url": "https://www.aclu.org/campaigns-initiatives/get-the-flock-out"
+  }
+ ],
+ "latency_ms": 2092.0,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q09",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What do public traffic breakdowns from developer blogs show about which channels send readers to their articles?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "3032a9125421481ab5575bb56351764d",
+ "response": {
+  "chars": 7606,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:10:43.143120Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

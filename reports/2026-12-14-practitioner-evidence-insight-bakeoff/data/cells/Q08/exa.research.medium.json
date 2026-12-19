@@ -1,0 +1,73 @@
+{
+ "arm_id": "exa.research.medium",
+ "async_run_handle": "agent_run_55aca51c61114f4dbcebf372be62b336",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/agent/runs"
+    },
+    "response": {
+     "costDollars": {
+      "agentCompute": 0.04,
+      "emails": 0,
+      "phoneNumbers": 0,
+      "search": 0.06,
+      "total": 0.1
+     },
+     "status": "completed",
+     "usage": {
+      "agentComputeUnits": 0.4,
+      "emails": 0,
+      "phoneNumbers": 0,
+      "searches": 12
+     }
+    }
+   }
+  ],
+  "usd": 0.1
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T12:54:49.922832Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [],
+ "latency_ms": 61274.9,
+ "notices": null,
+ "profile_sha256": "4af6c959dbb7a1d9cd45003d04561a85c1407b9f3c89efdb0119e5ba367c6778",
+ "question_id": "Q08",
+ "request": {
+  "body": {
+   "effort": "medium",
+   "query": "Research question: What readership data have teams shared for long-form posts on engineering blogs?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.\n\nOnly use sources published on or after 2024-12-14."
+  },
+  "headers": {
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/agent/runs"
+ },
+ "reservation_id": "3ebb836e4ff2450897b6f21109cfe7f9",
+ "response": {
+  "chars": 13650,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:53:48.647558Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "submission_accepted": true,
+ "vendor_stop": {
+  "reason": "schema_satisfied",
+  "status": "completed"
+ },
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "c114ec6a996d6e89",
+ "resolved_url": "https://tomorrowspublisher.today/news/ai-agents-lift-newsroom-output-by-40-but-editors-remain-in-charge-57bc40ea6ad9/",
+ "url": "https://tomorrowspublisher.today/news/ai-agents-lift-newsroom-output-by-40-but-editors-remain-in-charge-57bc40ea6ad9/",
+ "verdicts": {
+  "At TUKO.co.ke, one journalist's daily article count rose from about 6 to about 10.": 1,
+  "At TUKO.co.ke, one journalist's daily article count rose from around six to about 10 after the AI assistant was introduced.": 1,
+  "Nieman Lab reported that the most advanced newsrooms use AI agents to support research, drafting and editing while keeping human judgement and editorial standards essential.": 1,
+  "TUKO's AI agent scans sources, processes documents, transcribes interviews and prepares early drafts.": 1,
+  "TUKO.co.ke reported a rise in editorial output of roughly 40 per cent after introducing its AI assistant.": 1,
+  "TUKO.co.ke says its output rose about 40% after it introduced an AI assistant.": 1,
+  "TUKO.co.ke says routine production steps that once took much of the day can now be completed far more quickly, freeing reporters for more demanding work.": 1,
+  "TUKO.co.ke uses an AI agent as an editorial assistant for scanning sources, processing documents, transcribing interviews and preparing early drafts.": 1,
+  "The TUKO article gives no baseline period, measurement method, or quality and error data.": 0,
+  "The TUKO article names risks including unclear accountability when AI fails, conflicts of interest from financial ties to AI firms, and speed compromising accuracy.": 1,
+  "The TUKO article says AI is not ready to be trusted with editorial judgement, and editors keep control.": 1,
+  "The article says TUKO's figures are the publication's own claims and are not independently verified.": 0
+ },
+ "version": "insight-verify-v4"
+}

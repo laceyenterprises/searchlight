@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "440e14752d142735",
+ "resolved_url": "https://www.inma.org/blogs/newsroom-initiative/post.cfm/legit-s-briefly-news-introduced-an-ai-tool-that-wins-the-newsroom-over",
+ "url": "https://www.inma.org/blogs/newsroom-initiative/post.cfm/legit-s-briefly-news-introduced-an-ai-tool-that-wins-the-newsroom-over",
+ "verdicts": {
+  "Briefly News's copy editors doubled the number of articles they could check daily after receiving cleaner copy.": 1,
+  "Briefly's first-generation Editorial Eye took 2–10 minutes per run, adding up to an hour for a writer producing six to ten articles daily.": 1
+ },
+ "version": "insight-verify-v4"
+}

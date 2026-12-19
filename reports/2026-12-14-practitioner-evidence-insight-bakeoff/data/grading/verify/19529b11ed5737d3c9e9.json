@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "7da5871a0ed5daae",
+ "resolved_url": "https://www.thewrap.com/media-platforms/journalism/ai-in-newsrooms-2026/",
+ "url": "https://www.thewrap.com/media-platforms/journalism/ai-in-newsrooms-2026",
+ "verdicts": {
+  "Business Insider's pilot published stories under an \"AI News Desk\" byline overseen by human editors, limited to topics where more reporting wouldn't add much value.": 1
+ },
+ "version": "insight-verify-v4"
+}

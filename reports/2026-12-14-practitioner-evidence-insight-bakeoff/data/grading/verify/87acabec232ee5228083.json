@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "a154370c75cba04a",
+ "resolved_url": "https://knowledgesdk.com/blog/knowledge-freshness-reindexing",
+ "url": "https://knowledgesdk.com/blog/knowledge-freshness-reindexing",
+ "verdicts": {
+  "A per-document TTL trigger tags each indexed URL with a freshness_tier metadata field, and separate re-indexing jobs apply the TTL for that tier.": 1,
+  "Change-detection webhooks have limits: they need external monitoring infrastructure, are often not free at scale, and do not work for pages behind authentication.": 1,
+  "Change-detection webhooks trigger re-indexing only when monitored page content changes; monitoring services such as Visualping or Distill fire a webhook to a registered callback URL.": 1,
+  "KnowledgeSDK's blog documents a time-based trigger: a daily cron job re-extracts any URL whose last_crawled_at timestamp is older than a set threshold, regardless of whether content changed.": 1,
+  "The documented freshness tiers are daily for high-churn content (pricing pages, news, job boards, stock data, changelogs), weekly for medium-churn content (product docs, feature pages, blog posts, API references), and monthly for low-churn content (about, terms, legal).": 1,
+  "User-triggered re-indexing: a 'flag as outdated' action in the agent UI extracts the source URL behind a stale answer and queues it for immediate re-indexing.": 1
+ },
+ "version": "insight-verify-v4"
+}

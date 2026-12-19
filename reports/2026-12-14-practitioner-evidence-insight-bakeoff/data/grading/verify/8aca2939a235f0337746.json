@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "b81e344be14df8f6",
+ "resolved_url": "https://aiworthtrying.com/blog/source-backed-editorial-brief",
+ "url": "https://aiworthtrying.com/blog/source-backed-editorial-brief",
+ "verdicts": {
+  "AI Worth Trying blocks publication for unsubstantiated performance claims, quotations without records, or recommendations depending on hands-on work nobody did.": 1,
+  "AI Worth Trying pauses drafting for an ambiguous decision, weak evidence, overlap with existing coverage, missing permission, or an unverifiable volatile claim.": 1,
+  "AI Worth Trying requires every material fact to point to an opened source and limitations to appear alongside the evidence.": 1
+ },
+ "version": "insight-verify-v4"
+}

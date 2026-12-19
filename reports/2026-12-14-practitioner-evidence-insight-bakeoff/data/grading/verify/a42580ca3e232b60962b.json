@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "80f3886d71645126",
+ "resolved_url": "https://www.fullfabric.com/articles/best-ai-software-admissions-teams",
+ "url": "https://www.fullfabric.com/articles/best-ai-software-admissions-teams",
+ "verdicts": {
+  "Element451's agents follow institutional rubrics while staff make the decisions, with performance dashboards.": 1,
+  "Full Fabric describes its AI-powered evaluation as reviewer assistance inside structured, human-led evaluation workflows, with reviewer assignment, permissions and audited review workflows, not autonomous decision-making.": 1,
+  "Full Fabric's AI-assisted evaluation uses custom evaluation templates, weighted criteria and calculated scores within its human-led workflow.": 1,
+  "Full Fabric's own AI documentation states that admissions outcomes and other sensitive decisions should be verified by staff against the underlying data.": 1,
+  "The Full Fabric AI Console is permission-aware, using the user's role and the data that role permits as context, with audit logging.": 1,
+  "The source advises institutions to verify what Full Fabric's AI generates, how reviewers validate it and what role the output may play, because public documentation does not fully describe the scoring mechanism.": 1
+ },
+ "version": "insight-verify-v4"
+}

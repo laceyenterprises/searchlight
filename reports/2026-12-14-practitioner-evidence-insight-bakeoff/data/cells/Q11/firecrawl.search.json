@@ -1,0 +1,182 @@
+{
+ "arm_id": "firecrawl.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 12.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 12
+    }
+   }
+  ],
+  "usd": 0.00996
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.2,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:18:20.596030Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 116017,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "e6d78ed94a732880f604319ab4bb08265820c01cee499cf3d86092f909d99ad1",
+   "title": "What Predicts Engagement on LinkedIn? Engagement-Boosting ...",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710"
+  },
+  {
+   "chars_delivered": 106879,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "e2ee68131723f11fc3209cd5f7b15b250622de3a52bff82b453037f1bd23b0fe",
+   "title": "The Influence of Posting Frequency, Content Quality, and Interaction with ...",
+   "url": "https://www.researchgate.net/publication/382070313_The_Influence_of_Posting_Frequency_Content_Quality_and_Interaction_with_Customers_on_Social_Media_on_Customer_Loyalty_in_a_Start-up_Business"
+  },
+  {
+   "chars_delivered": 47281,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "6d8bc2213db2ff0bc62caa49ca613d211fe2de9150e37fa4482b30dcd0cb8cdc",
+   "title": "How Often to Post on Social Media in 2026 — Data-Backed Guide",
+   "url": "https://buffer.com/resources/social-media-frequency-guide/"
+  },
+  {
+   "chars_delivered": 32731,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "a9c189e9bd270096499d13127a798843d6a3311d97165ff2e7c532d8e3ec26e3",
+   "title": "Posting Frequency and Engagement",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/posting-frequency-eda/"
+  },
+  {
+   "chars_delivered": 24738,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-02-14",
+   "sha256": null,
+   "sha256_kept": "fcd81885bbf71c5168ac69063d3a2a58fdc285ae0c99348ff792f93893294587",
+   "title": "Global social media statistics research summary 2025 [Feb 2025 update]",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/"
+  },
+  {
+   "chars_delivered": 23187,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "cc5f3e8cf464ebedddc79865f29971bc3e2c9dc438077b8785e750042ca1eef5",
+   "title": "Post, Engage, Grow: A Social Media Primer",
+   "url": "https://extension.missouri.edu/publications/g6225"
+  },
+  {
+   "chars_delivered": 203371,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "d48e5d2e57a82149b45b1fca95195b5250e1ed65875484028f7eddd38c048e40",
+   "title": "Multiple engagement by an individual on a social media post is rare",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X"
+  },
+  {
+   "chars_delivered": 41329,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2025-04-18",
+   "sha256": null,
+   "sha256_kept": "c8014e413b407bf9d16c7e410ba77773bd9ef32432d13b3a5d45447e04f7400b",
+   "title": "How often should a business post on social media? [2025 data]",
+   "url": "https://blog.hootsuite.com/how-often-to-post-on-social-media/"
+  },
+  {
+   "chars_delivered": 7551,
+   "chars_kept": 5041,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1091b2594cbb406559bce985f924eb4f36b387ad22d04186c2f1632cd8e94b00",
+   "title": "The Influence of Visual Content, Posting Frequency, and User ...",
+   "url": "https://www.atlantis-press.com/proceedings/gcbme-24/126015690"
+  },
+  {
+   "chars_delivered": 47009,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "29c28fe83d522214d9c77bae1fd1b00fadeb43925a5974059d10206b71363624",
+   "title": "Social media - statistics & facts",
+   "url": "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E962xjcuOpyxtsP5nVZAjGQISTAZtry4VGcg7LV9BPOXPVEWiyeBV"
+  }
+ ],
+ "latency_ms": 8147.1,
+ "notices": null,
+ "profile_sha256": "8e8ae6d695e515c2cf41f05cdda58e07139cfa99c6eb42df515b89046c87bd4f",
+ "question_id": "Q11",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What do published analyses of professional social networks show about the relationship between posting frequency and engagement per post?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "e817563d037e45a792eae13ebf4dd9e2",
+ "response": {
+  "chars": 700005,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:18:12.448867Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

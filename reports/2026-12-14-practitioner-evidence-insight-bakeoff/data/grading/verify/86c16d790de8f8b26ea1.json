@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "b88eac8b2274b73f",
+ "resolved_url": "https://www.libertify.com/interactive-library/ai-agents-production-deployment-study/",
+ "url": "https://www.libertify.com/interactive-library/ai-agents-production-deployment-study/",
+ "verdicts": {
+  "The Berkeley study found 75% of production teams evaluate without formal benchmarks, relying on A/B tests and expert feedback instead.": 0
+ },
+ "version": "insight-verify-v4"
+}

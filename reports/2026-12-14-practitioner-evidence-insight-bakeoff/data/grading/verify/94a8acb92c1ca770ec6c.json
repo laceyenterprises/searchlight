@@ -1,0 +1,16 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "54817a0d5ff4b66f",
+ "resolved_url": "https://nhimg.org/articles/agent-eval-cold-starts-are-breaking-production-readiness-for-ai-teams",
+ "url": "https://nhimg.org/articles/agent-eval-cold-starts-are-breaking-production-readiness-for-ai-teams",
+ "verdicts": {
+  "HoneyHive argues production traces are the durable source of truth for agent evaluation, because synthetic cases mainly reproduce what teams already imagined while real users produce edge cases, task drift, and unexpected tool use.": null,
+  "HoneyHive's approach, as summarized by NHI Mgmt Group, is to curate production traces into eval datasets by reviewing real sessions, labeling failure patterns, and turning the highest-value traces into regression cases reflecting actual usage.": null,
+  "Static pre-launch eval suites become brittle for general-purpose agents with tools like bash, browsers, and IDEs, because sessions can span hundreds of steps and the failure surface is effectively unbounded, motivating production-derived cases.": null,
+  "Synthetic cases are still used at the start of an eval programme, with production telemetry then serving as the foundation for the evaluation lifecycle.": null,
+  "The approach depends on the runtime generating trustworthy traces; without them the eval programme stalls.": null,
+  "The article defines 'evaluation debt' as the gap between what can be tested before launch and what the agent needs once real users arrive, and recommends shipping with visibility (instrumentation) to reduce it and speed dataset creation.": null,
+  "The control objective shifts from exhaustive pre-launch coverage to controlled learning in production, i.e., observing, bounding, and curating live behaviour.": null
+ },
+ "version": "insight-verify-v4"
+}

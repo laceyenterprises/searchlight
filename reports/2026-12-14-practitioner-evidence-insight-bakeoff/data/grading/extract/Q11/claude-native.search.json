@@ -1,0 +1,240 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "91c5e257d6527d68",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The dataset is 7,913 posts from 63 profiles.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Trevor Fox's dataset comprises 7,913 LinkedIn posts from 63 profiles.",
+   "url": "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "55 of those profiles met the 10-post minimum for the normalized analysis.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "55 of the 63 profiles in Fox's dataset met the 10-post minimum for the normalized analysis.",
+   "url": "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 6+ | 1.17x |",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Fox's analysis, engagement per post at 6+ posts per week was 1.17x the 1-post-per-week baseline.",
+   "url": "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 3 | 1.10x |",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Fox's analysis, engagement per post at 3 posts per week was 1.10x the 1-post-per-week baseline, higher than at 4–5 posts (1.07x).",
+   "url": "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each post's engagement was divided by that profile's median, and results were rebased so 1 post a week is 1.00x.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Fox's analysis compared each profile's high-output weeks against its own low-output weeks, normalizing each post's engagement by that profile's median and rebasing so 1 post per week equals 1.00x.",
+   "url": "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The author calls this \"zero cannibalization\": per-post engagement stays flat or rises slightly as volume increases.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Fox describes the finding as \"zero cannibalization\": per-post engagement stays flat or rises slightly as weekly volume increases.",
+   "url": "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement means likes, comments and shares. Reposts were excluded, and impressions weren't available.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Fox's analysis defines engagement as likes, comments and shares, excludes reposts, and lacked impression data.",
+   "url": "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The page gives no confidence intervals or significance tests.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Fox's page gives no confidence intervals, significance tests or per-bucket sample sizes, and its sample is users of the author's own analytics tool.",
+   "url": "https://trevorfox.com/2026/06/the-best-day-to-post-on-linkedin-is-different-for-everyone/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 7+ a week | 81 | 637 |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Creator's analysis covers 187 creators; those posting 7+ times a week (81 creators) averaged 637 engagements per post.",
+   "url": "https://www.getcreator.io/data/linkedin-posting-cadence-vs-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Under 1 a week | 7 | 117 |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Creators posting under once a week (7 creators) averaged 117 engagements per post in Creator's data.",
+   "url": "https://www.getcreator.io/data/linkedin-posting-cadence-vs-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 3–5 a week | 30 | 394 |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Creators posting 3–5 times a week (30 creators) averaged 394 engagements per post, versus 239 for the 5–7 a week group (48 creators).",
+   "url": "https://www.getcreator.io/data/linkedin-posting-cadence-vs-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 1–3 a week | 21 | 303 |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Creators posting 1–3 times a week (21 creators) averaged 303 engagements per post.",
+   "url": "https://www.getcreator.io/data/linkedin-posting-cadence-vs-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Creators posting 7+ times a week averaged about 5.4 times the engagement of those posting less than once a week.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Creator reports that creators posting 7+ times a week averaged about 5.4 times the engagement of those posting less than once a week, and describes the relationship as non-linear.",
+   "url": "https://www.getcreator.io/data/linkedin-posting-cadence-vs-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts were collected in 2025–2026. Engagement is likes, comments and shares.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Creator's engagement metric is likes, comments and shares, from posts collected in 2025–2026.",
+   "url": "https://www.getcreator.io/data/linkedin-posting-cadence-vs-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The highest individual figure is 8,926, from a creator posting 15.2 times a week.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Creator's data show wide variation: the highest individual figure is 8,926 (a creator posting 15.2 times a week) and the lowest is 1 (a creator posting 5.8 times a week).",
+   "url": "https://www.getcreator.io/data/linkedin-posting-cadence-vs-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It doesn't control for follower count, content type, industry or timing.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Creator's analysis is correlational with no coefficient and does not control for follower count, content type, industry or timing, and has no reach data.",
+   "url": "https://www.getcreator.io/data/linkedin-posting-cadence-vs-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ordinal's own data shows engagement rate flat at 1.81% to 1.88% from 1 to 6 posts a week on personal profiles.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ordinal's own data show personal-profile engagement rate flat at 1.81% to 1.88% from 1 to 6 posts per week.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting 6–10 times a week raises engagement rate by 0.76 percentage points versus once a week.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ordinal attributes to LinkedIn Marketing Solutions (2026) a 0.76 percentage-point engagement rate increase for 6–10 posts per week versus once a week, and about 5,001 added impressions per post.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ordinal's own data shows 2–5 posts a week adds about 1,182 impressions per post versus once a week.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ordinal's data show 2–5 posts per week adds about 1,182 impressions per post versus once a week.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ordinal's data shows posts within 12 hours of each other get 17% lower engagement.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ordinal's data show posts published within 12 hours of each other get 17% lower engagement, while posts more than 24 hours apart perform normally.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Personal accounts average about 8,700 impressions per post versus about 1,500 for company pages.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ordinal says personal accounts average about 8,700 impressions per post versus about 1,500 for company pages, per an Ordinal video interview.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For company pages, Ordinal says the best range is 6–15 posts a month and engagement declines above that.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ordinal says company pages perform best at 6–15 posts a month, with engagement declining above that, based on its experience.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The FAQ puts the decline at roughly 30 posts a month, which is inconsistent.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ordinal's page is inconsistent on the company-page decline threshold: the FAQ puts it at roughly 30 posts a month.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Follower growth is about +163 a month at 1–4 posts a month, rising to about +729 at 21+ posts a month.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ordinal cites follower growth of about +163 a month at 1–4 posts a month, rising to about +729 at 21+ posts a month, without a source.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The vendor discloses no sample sizes, time periods or methodology.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Ordinal discloses no sample sizes, time periods or methodology, and its data is correlational.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q11",
+ "render": {
+  "chars_in": 4475,
+  "chars_out": 4475,
+  "citations_mapped": 6,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "54af4f388b87aae3"
+}

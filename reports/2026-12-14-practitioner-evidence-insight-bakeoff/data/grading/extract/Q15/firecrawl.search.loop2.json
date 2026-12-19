@@ -1,0 +1,403 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "8f1f02512dacf1ea",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Producing thought leadership content is an effective strategy for fueling lead nurturing campaigns and supplying sales teams with enablement materials to build trust and move leads towards conversion.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Infuse states that thought-leadership content is an effective way to fuel lead nurturing campaigns and give sales teams enablement materials to build trust and move leads toward conversion; it reports no figures for qualified leads from organic thought-leadership posts.",
+   "url": "https://infuse.com/insight/mastering-organic-b2b-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn is Pylon's biggest source of pipeline by self-reported attribution, meaning the answer prospects give when they book a demo.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Pylon's CEO writes first-person LinkedIn posts, and LinkedIn is Pylon's biggest pipeline source by self-reported attribution (what prospects say when booking a demo); no pipeline or revenue figure is tied to the posts.",
+   "url": "https://inbeat.agency/blog/executive-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "track **MQL-to-SQL conversion rate by landing page**, not just total form fills.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Intelegencia B2B SEO article recommends tracking MQL-to-SQL conversion rate by landing page rather than only total form fills, to judge the quality of organic leads.",
+   "url": "https://www.intelegencia.com/blog/seo/b2b-seo-strategies-for-lead-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sales, content, PR, and demand teams can then use the resulting assets.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The TrendCandy source does not report any B2B team results on qualified leads attributable to organic thought-leadership posts; it only describes the report's intended uses (PR, content, demand generation, and sales assets).",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn data shows that employees’ combined networks are about 12 times larger than a company’s own following.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "LinkedIn data indicates that employees' combined networks are about 12 times larger than a company's own following, which supports distributing thought leadership through people rather than company pages.",
+   "url": "https://shareyourgenius.com/b2b-thought-leadership-content/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Thought leadership is now linked with content marketing because SEO, lead generation, and share-of-voice all gain from regularly producing a lot of content.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A Reddit r/b2bmarketing discussion states that thought leadership is now associated with content marketing because SEO, lead generation, and share-of-voice all benefit from regularly producing a lot of content.",
+   "url": "https://www.reddit.com/r/b2bmarketing/comments/1uso6by/is_b2b_thought_leadership_just_content_marketing/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We track account impressions and clicks and overlay that with opportunity or deal creation in Hubspot/Salesforce",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Joe Jarvie said his team tracks account impressions and clicks and overlays them with opportunity or deal creation in HubSpot/Salesforce so the attributed source can still be correlated.",
+   "url": "https://www.linkedin.com/posts/drosenberg_b2bmarketers-b2b-b2bmarketing-activity-7516134417128456192-5qUs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Most B2B websites take three to six months to see measurable organic results",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source does not report qualified-lead counts from organic thought-leadership posts; it says most B2B websites take three to six months to see measurable organic results.",
+   "url": "https://www.demandgenreport.com/demanding-views/the-free-organic-myth-what-b2b-demand-generation-marketers-keep-getting-wrong-about-pipeline-acquisition-costs/54196/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The companies winning on LinkedIn are building organic thought leadership alongside paid campaigns, publishing point-of-view content that demonstrates expertise",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Geisheker B2B marketing guide says the companies winning on LinkedIn build organic thought leadership alongside paid campaigns, publishing point-of-view content that demonstrates expertise.",
+   "url": "https://www.geisheker.com/b2b-marketing-campaign-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you should start generating qualified leads in a couple of months; however, the revenue impact will take time since the B2B sales cycle can stretch from 4-6 months or even longer.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Infuse says that applying its organic strategies should start generating qualified leads within a couple of months, but the revenue impact takes longer because B2B sales cycles can run 4-6 months or more.",
+   "url": "https://infuse.com/insight/mastering-organic-b2b-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "$2M+ monthly LinkedIn pipeline claimed by founder, unaudited",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Bar-Joseph (Swan AI) claims more than $2M in monthly LinkedIn pipeline, but the figure is founder-reported and unaudited.",
+   "url": "https://inbeat.agency/blog/executive-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A page generating fewer, higher-quality leads is outperforming one generating more, lower-quality ones - even if the traffic report says otherwise.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intelegencia says a landing page producing fewer, higher-quality leads is outperforming one producing more, lower-quality leads, even if the traffic report suggests otherwise.",
+   "url": "https://www.intelegencia.com/blog/seo/b2b-seo-strategies-for-lead-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TrendCandy delivers a complete thought-leadership survey report workflow in 2-3 weeks.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "TrendCandy states it delivers a complete thought-leadership survey report workflow, covering survey design, data collection, report generation, and content activation, in 2-3 weeks.",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "94 percent of B2B marketers agree that trust is the most important factor in succeeding as a B2B brand.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In a survey of B2B marketers, 94 percent agreed that trust is the most important factor in succeeding as a B2B brand.",
+   "url": "https://shareyourgenius.com/b2b-thought-leadership-content/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in #B2B, with long sales cycles and large buying teams, last click is just a tiny piece of the story.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Dan Rosenberg argued that in B2B, last click is only a small part of the story because of long sales cycles and large buying teams, and that view-throughs reveal marketing influence over months leading to pipeline and revenue.",
+   "url": "https://www.linkedin.com/posts/drosenberg_b2bmarketers-b2b-b2bmarketing-activity-7516134417128456192-5qUs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "often require six to twelve months before search rankings translate into meaningful pipeline contribution",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In competitive B2B categories (e.g., marketing technology, ABM platforms, sales enablement), organic search rankings often need six to twelve months before contributing meaningfully to pipeline.",
+   "url": "https://www.demandgenreport.com/demanding-views/the-free-organic-myth-what-b2b-demand-generation-marketers-keep-getting-wrong-about-pipeline-acquisition-costs/54196/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "89% of B2B marketers use LinkedIn, and 62% report it produces leads at twice the rate of any other social platform",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "According to SeoProfy (2026), as cited by Geisheker, 62% of B2B marketers report LinkedIn produces leads at twice the rate of any other social platform.",
+   "url": "https://www.geisheker.com/b2b-marketing-campaign-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The top challenges in lead generation include data accuracy, generating enough qualified leads, as well as obstacles related to lead nurturing, conversions, and client retention.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Infuse lists data accuracy and generating enough qualified leads among the top B2B lead generation challenges.",
+   "url": "https://infuse.com/insight/mastering-organic-b2b-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "$5M ARR in 13 months, reported from his talk; no post-level sales attribution",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Robinson (RB2B) reported reaching $5M ARR in 13 months, taken from his talk, with no post-level sales attribution.",
+   "url": "https://inbeat.agency/blog/executive-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "typical criteria include company size and industry fit, job title or seniority of the lead, stated budget or timeline, and engagement depth",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intelegencia lists company size and industry fit, job title or seniority, stated budget or timeline, and engagement depth as typical criteria for defining B2B lead quality.",
+   "url": "https://www.intelegencia.com/blog/seo/b2b-seo-strategies-for-lead-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TrendCandy creates a content package: the survey, report, blog post, and social or infographic assets.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "TrendCandy says its content package includes the survey, report, blog post, and social or infographic assets to support publishing, PR, and sales conversations.",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "52 percent of marketers believe AI makes content so easy to create that it is less effective overall, and 53 percent struggle to differentiate in an AI-saturated market.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "HubSpot's 2026 State of Marketing report found that 52 percent of marketers believe AI makes content so easy to create that it is less effective overall, and 53 percent struggle to differentiate in an AI-saturated market.",
+   "url": "https://shareyourgenius.com/b2b-thought-leadership-content/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "view-throughs can over-credit a channel when the buyer was already close to deciding. Pairing them with a holdout or lift test",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Commenter S N Mubashirullah cautioned that view-through metrics can over-credit a channel when the buyer was already close to deciding, and suggested pairing them with holdout or lift tests.",
+   "url": "https://www.linkedin.com/posts/drosenberg_b2bmarketers-b2b-b2bmarketing-activity-7516134417128456192-5qUs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "the people executing organic strategy are not interns. They are content strategists, SEO specialists, product marketers, and subject matter experts",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article argues organic content teams undercount costs, because labor from content strategists, SEO specialists, product marketers and subject matter experts is not tracked as a line item.",
+   "url": "https://www.demandgenreport.com/demanding-views/the-free-organic-myth-what-b2b-demand-generation-marketers-keep-getting-wrong-about-pipeline-acquisition-costs/54196/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "buyers who rate content as “extremely influential” are 131% more likely to purchase",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Per Content Marketing Institute research cited by Geisheker, B2B buyers who rate content as \"extremely influential\" are 131% more likely to purchase.",
+   "url": "https://www.geisheker.com/b2b-marketing-campaign-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Marketing-qualified leads are prospects who have interacted with your marketing efforts and have demonstrated interest.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Infuse describes marketing-qualified leads as prospects who have shown interest through behaviors such as repeat visits to specific pages, whitepaper downloads, or lead magnet use, which marketing then passes to sales.",
+   "url": "https://infuse.com/insight/mastering-organic-b2b-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**300K+** impressions on the first post",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Pylon's first LinkedIn post drew over 300K impressions, a self-reported figure relayed by a newsletter.",
+   "url": "https://inbeat.agency/blog/executive-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organic traffic that does not feed the pipeline is a vanity metric.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intelegencia states that organic traffic that does not feed the pipeline is a vanity metric, and that B2B SEO disconnects from sales needs are a common failure.",
+   "url": "https://www.intelegencia.com/blog/seo/b2b-seo-strategies-for-lead-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "61 percent of marketers agree that expressing taste and brand point of view is essential in the AI era. Yet 40 percent of teams have not clearly defined their unique value proposition.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the HubSpot study, 61 percent of marketers agreed that expressing taste and brand point of view is essential in the AI era, yet 40 percent of teams have not clearly defined their unique value proposition.",
+   "url": "https://shareyourgenius.com/b2b-thought-leadership-content/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A 9-month deal touches 15 pieces of content before anyone fills out a form.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Commenter Adam Garcia claimed a 9-month B2B deal touches about 15 pieces of content before anyone fills out a form (an anecdotal claim, not tied to organic thought-leadership or qualified-lead data).",
+   "url": "https://www.linkedin.com/posts/drosenberg_b2bmarketers-b2b-b2bmarketing-activity-7516134417128456192-5qUs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "If content, SEO, and organic social labor hours are not being mapped to pipeline contribution with the same rigor applied to paid programs, the comparison is not valid",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article recommends mapping content, SEO and organic social labor hours to pipeline contribution with the same rigor as paid programs, otherwise the paid-vs-organic comparison is invalid.",
+   "url": "https://www.demandgenreport.com/demanding-views/the-free-organic-myth-what-b2b-demand-generation-marketers-keep-getting-wrong-about-pipeline-acquisition-costs/54196/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the top marketing channels driving ROI for B2B brands were their website, blog, and SEO efforts, ahead of paid social and all other channels",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The HubSpot State of Marketing Report (2025), cited by Geisheker, found the website, blog and SEO efforts were the top ROI-driving channels for B2B brands in 2024, ahead of paid social.",
+   "url": "https://www.geisheker.com/b2b-marketing-campaign-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pages with a bounce rate of over 60% need to be addressed first.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Infuse recommends fixing web pages with a bounce rate above 60% first when optimizing content for organic search.",
+   "url": "https://infuse.com/insight/mastering-organic-b2b-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Event registrations at 142.9% of prior-year pace; no post-to-deal attribution",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Lemkin (SaaStr) reported event registrations at 142.9% of the prior-year pace, with no post-to-deal attribution.",
+   "url": "https://inbeat.agency/blog/executive-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Original research and data:** Studies, surveys, and benchmark reports attract natural backlinks as other writers cite your data.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intelegencia recommends original research and data (studies, surveys, benchmark reports) as content that attracts natural backlinks.",
+   "url": "https://www.intelegencia.com/blog/seo/b2b-seo-strategies-for-lead-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "attribution models that penalize paid for touching late-stage touches while crediting organic for early awareness",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The article claims attribution models often credit organic for early awareness while penalizing paid for late-stage touches, which skews channel comparisons.",
+   "url": "https://www.demandgenreport.com/demanding-views/the-free-organic-myth-what-b2b-demand-generation-marketers-keep-getting-wrong-about-pipeline-acquisition-costs/54196/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "85% of B2B marketers consider LinkedIn the most effective social channel",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Geisheker reports that 85% of B2B marketers consider LinkedIn the most effective social channel (SeoProfy, 2026).",
+   "url": "https://www.geisheker.com/b2b-marketing-campaign-strategies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each action is given its own weight based on how much it influences lead score, enabling marketing and sales teams to track the progress of each qualified lead in real time",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Infuse says each lead action is weighted by its influence on lead score, letting teams track qualified leads in real time and prioritize those with higher buyer intent.",
+   "url": "https://infuse.com/insight/mastering-organic-b2b-lead-generation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "42,000 newsletter readers claimed in site banner; no attributed deal count",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Gerhardt (Exit Five) claims 42,000 newsletter readers, with no attributed deal count.",
+   "url": "https://inbeat.agency/blog/executive-thought-leadership-examples",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a well-built **B2B SEO strategy** typically lowers customer acquisition cost over time instead of raising it.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intelegencia claims a well-built B2B SEO strategy typically lowers customer acquisition cost over time because ranking pages keep attracting prospects without per-click cost.",
+   "url": "https://www.intelegencia.com/blog/seo/b2b-seo-strategies-for-lead-generation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "a well-built paid campaign can generate MQLs, content-qualified leads, and intent-verified accounts on day one",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Paid campaigns can produce MQLs and intent-verified accounts on day one, unlike organic content, which requires months of compounding effort.",
+   "url": "https://www.demandgenreport.com/demanding-views/the-free-organic-myth-what-b2b-demand-generation-marketers-keep-getting-wrong-about-pipeline-acquisition-costs/54196/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "SEO and content marketing require six to twelve months to produce consistent organic pipeline.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Geisheker advises that SEO and content marketing take six to twelve months to produce consistent organic pipeline, so organic thought-leadership results are slow to appear.",
+   "url": "https://www.geisheker.com/b2b-marketing-campaign-strategies/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No leads, attributed deals, or revenue figures are tied to the videos in the sources cited here.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Blackstone's Gray reportedly has no leads, attributed deals, or revenue tied to his LinkedIn videos; clients only mention the videos in meetings.",
+   "url": "https://inbeat.agency/blog/executive-thought-leadership-examples",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over $10M cumulative business revenue, self-reported; channel split unknown",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Welsh self-reports over $10M cumulative business revenue, with the channel split unknown.",
+   "url": "https://inbeat.agency/blog/executive-thought-leadership-examples",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q15"
+}

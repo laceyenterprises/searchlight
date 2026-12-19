@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "0334989dee7e3f9c",
+ "resolved_url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+ "url": "https://jakegoldsborough.com/blog/2026/blog-stats-six-numbers/",
+ "verdicts": {
+  "DuckDuckGo (45 hits) and Kagi (19 hits) combined sent far fewer readers than Google on Goldsborough's blog.": 1,
+  "DuckDuckGo (45 hits) and Kagi (19 hits) together still trail Google by roughly an order of magnitude as referrers to Goldsborough's blog.": 1,
+  "Goldsborough attributed the rise in two Claude Code/NixOS posts to search and observed readers following links between them.": 1,
+  "Goldsborough concludes that almost all of the blog's long-term traffic comes from search and internal links rather than social media.": 1,
+  "Goldsborough's Rust rewrite post drew 47 of its first 88 hits in its first week, and he suspected a referral spike without being able to identify the source.": 1,
+  "Goldsborough's blog gets almost all of its long-term traffic from search and internal links rather than social media.": 1,
+  "Hacker News sent only 14 hits in 90 days to Goldsborough's blog; a link in /new produces a short spike that fades quickly.": 1,
+  "Hacker News sent only 14 referral hits over 90 days to Goldsborough's blog, and a link in /new yields a short spike that fades quickly.": 1,
+  "In Jake Goldsborough's May 2026 site-wide report, Google sent 382 hits and Hacker News sent 14 over 90 days.": 1,
+  "In Jake Goldsborough's blog analytics (last 90 days), direct traffic (391 hits) and Google (382 hits) were the top two referrers, nearly tied.": 1,
+  "Internal navigation pages (the /blog index, /tags/nixos, /resume) each drove 30+ clicks on Goldsborough's blog, so readers often keep exploring after landing.": 1,
+  "Internal navigation pages (the /blog index, /tags/nixos, and /resume) each drove 30+ referral hits on Goldsborough's blog.": 1,
+  "On Jake Goldsborough's blog, direct traffic (391 hits) and Google (382 hits) were nearly tied as the top two referrers over the last 90 days.": 1,
+  "The 'Rewriting Claude Code in Rust' post got 47 of its first-30-day 88 hits in the first 7 days, which the author attributes to a likely referral spike rather than search.": 1,
+  "The blog typically gets 20-50 unique visitors a day, mostly from search.": 1
+ },
+ "version": "insight-verify-v4"
+}

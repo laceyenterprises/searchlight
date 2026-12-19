@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "85e2671aba9fc95a",
+ "resolved_url": "https://dev.to/michaelaiglobal/stop-guessing-how-to-measure-b2b-content-roi-with-3-real-world-examples-code-4a5m",
+ "url": "https://dev.to/michaelaiglobal/stop-guessing-how-to-measure-b2b-content-roi-with-3-real-world-examples-code-4a5m",
+ "verdicts": {
+  "The michaelaiglobal post maps Blog Post → Newsletter Subscriber → Paid Cloud Conversion using UTM-tagged newsletter links.": 1,
+  "The michaelaiglobal post measures Time-to-First-Call per originating blog post.": 1,
+  "The michaelaiglobal post notes last-click bias credited paid search for work done by content.": 1,
+  "The michaelaiglobal post provides no sample sizes, time windows or methodology for its anonymized claims.": 0,
+  "The michaelaiglobal post stores attribution payload in a JSONB column in Postgres to query which posts drive paid conversions.": 1,
+  "The michaelaiglobal post uses a JavaScript snippet capturing utm_source, utm_medium, utm_campaign and document.referrer, sent with the signup request.": 1,
+  "The michaelaiglobal post's snippet logs success even when the server rejects signup because fetch doesn't throw on HTTP error statuses.": 0
+ },
+ "version": "insight-verify-v4"
+}

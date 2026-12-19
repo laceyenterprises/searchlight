@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "10f3af3e0e4f7950",
+ "resolved_url": "https://janefriedman.com/ai-and-publishing-faq-for-writers/",
+ "url": "https://janefriedman.com/ai-and-publishing-faq-for-writers/",
+ "verdicts": {
+  "Authors are expected to be transparent about AI use with agents, editors, and readers in book acknowledgments.": 1,
+  "Major publishers do not typically treat AI-assisted research, outlining, or brainstorming as a breach of contract, though authors should ask about the publisher's policy.": 1,
+  "Penguin Random House is the only Big Five publisher that has publicly indicated institutional use of AI detection software, as one component of editorial evaluation rather than a final word.": 1,
+  "Publishers generally expect authors to submit original work eligible for copyright protection.": 1,
+  "Publishers typically require disclosure when AI drafts or rewrites an author's work, or when facts come from an AI model rather than source materials.": 1,
+  "Publishers typically require disclosure when AI is drafting or rewriting an author's work, or when facts come from an AI model rather than source materials.": 1,
+  "Reader communities identified suspected AI use in Shy Girl by Mia Ballard and the discussion spread online before Hachette acquired the book; Hachette later canceled it in early 2026.": 1,
+  "Researchers who randomly selected 14,000 Kindle works to evaluate for AI assistance found that Daggermouth, the most highly rated work among those carrying substantial AI text, was 60 percent AI text as determined by Pangram (a detection measurement, not a reader-trust measure).": 1,
+  "The Authors Guild best practices ask that AI detection be disclosed to authors, with no retention or training on the work, and that no process-tracking tools be required of authors.": 1,
+  "The Authors Guild's non-binding best practices ask publishers to provide written AI policies and not to use AI editing beyond spelling and grammar without written permission.": 1,
+  "The source does not report any measurement of reader trust for AI-disclosed articles; it only describes publisher disclosure expectations, with authors expected to be transparent with readers in book acknowledgments.": 1
+ },
+ "version": "insight-verify-v4"
+}

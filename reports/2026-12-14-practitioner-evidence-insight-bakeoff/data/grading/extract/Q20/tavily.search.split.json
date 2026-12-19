@@ -1,0 +1,571 @@
+{
+ "arm_id": "tavily.search.split",
+ "cell_sha": "663e6eba3b4395a8",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "weekly spot-check with a 3-label rubric: correct / partially correct / unsupported; sample 30–50 answers across teams.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Ticnote describes a weekly grounded-accuracy spot-check that labels each sampled agent answer as correct, partially correct, or unsupported, sampling 30–50 answers across teams.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tests whether source evidence logically supports a claim | Claim-level factual support | Can struggle with complex reasoning",
+   "quote_found": true,
+   "resolved_url": "https://www.lyzr.ai/blog/groundness-scoring/",
+   "source_index": 2,
+   "text": "Entailment-based scoring tests whether source evidence logically supports a claim, evaluating claim-level factual support, though it can struggle with complex reasoning.",
+   "url": "https://www.lyzr.ai/blog/groundness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engineers rated each script using a standardized form, assessing block-level correctness, overall quality, readability, usability, and test smells (1–5 Likert scale)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Hacon's engineers evaluated AI-generated test scripts with a standardized survey, rating block-level correctness, overall quality, readability, usability, and test smells on a 1–5 Likert scale, plus open-text recommendations.",
+   "url": "https://arxiv.org/html/2603.08190v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pull a sample of recent conversations and run them through the agent before launch. Look at every answer against the source article.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intercom advises testing a knowledge base agent before launch by running a sample of recent real conversations through it and checking every answer against the source article.",
+   "url": "https://www.intercom.com/learning-center/chatbot-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structural: did the model emit a citation token in the right schema. Resolvability: does the citation point at a real, fetchable source. Semantic: does the cited source actually contain the claim atta",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "The article describes a three-rubric methodology for citation evaluation: structural, resolvability, and semantic.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Automated RAG regression tests run a fixed set of representative questions through the application and compare the results against expected quality criteria.",
+   "quote_found": true,
+   "resolved_url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications/",
+   "source_index": 6,
+   "text": "Automated RAG regression tests run a fixed set of representative questions through the application and compare results against expected quality criteria.",
+   "url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ALCE stands for Automatic LLMs’ Citation Evaluation. It evaluates generated answers along three dimensions: fluency, correctness, and citation quality.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "ALCE (Automatic LLMs' Citation Evaluation), introduced in 2023, evaluates generated answers on fluency, correctness, and citation quality.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each atomic claim is labelled with a six-class taxonomy and scored with strict-ALCE under cross-provider judging, where the answerer and verifier come from different model families.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The L-MARS audit labels each atomic claim with a six-class taxonomy and scores it with strict-ALCE under cross-provider judging, where the answerer and verifier come from different model families.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Faithfulness score: proportion of claims in the response that are directly supported by retrieved context. Evaluate with an LLM judge that’s given both the context and the response",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Faithfulness score measures the proportion of an agent's response claims that are directly supported by retrieved context, and is evaluated with an LLM judge given both the context and the response.",
+   "url": "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Measure answer quality using LLM-as-judge scoring for correctness and faithfulness, plus human review on a sample",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents/",
+   "source_index": 10,
+   "text": "The Atlan guide says teams should use LLM-as-judge scoring to measure answer quality for factual correctness and source faithfulness, with human review on a sample.",
+   "url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Starting point: keep \"unsupported\" under 5–10%.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Ticnote suggests a starting target for grounded accuracy of keeping the 'unsupported' answer share under 5–10%.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A judge model evaluates response claims against supplied evidence | Open-ended enterprise responses | Judge models have their own variability and bias",
+   "quote_found": true,
+   "resolved_url": "https://www.lyzr.ai/blog/groundness-scoring/",
+   "source_index": 2,
+   "text": "LLM-as-a-judge scoring uses a judge model to evaluate response claims against supplied evidence, and judge models have their own variability and bias.",
+   "url": "https://www.lyzr.ai/blog/groundness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The survey also covered the clarity, completeness, accuracy, and actionability of the generated markdown reports.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Hacon study also surveyed engineers on the clarity, completeness, accuracy, and actionability of the markdown reports the AI generated.",
+   "url": "https://arxiv.org/html/2603.08190v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This is where you find the contradictions and gaps the audit missed.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intercom says pre-launch testing of real questions against source articles is where contradictions and gaps missed by the content audit are found.",
+   "url": "https://www.intercom.com/learning-center/chatbot-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Split the answer into one-fact-per-claim units, then score each (claim, cited\\_passage) pair against a calibrated judge.",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "The semantic rubric tests support by decomposing an answer into one-fact-per-claim units and scoring each (claim, cited passage) pair with a calibrated judge.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Faithfulness tests ask whether the generated answer is supported by retrieved context.",
+   "quote_found": true,
+   "resolved_url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications/",
+   "source_index": 6,
+   "text": "Faithfulness tests check whether the generated answer is supported by the retrieved context, and are described as one of the most important RAG regression checks.",
+   "url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ALCE uses an automated natural language inference model to judge whether cited passages support a statement.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "ALCE uses an automated natural language inference model to judge whether cited passages support a statement.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "gpt-5.4-mini as the answerer, gemini-2.5-flash as the verifier, and claude-haiku-4-5 as the third-family cross-evaluator.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "L-MARS's citation audit uses three model families: gpt-5.4-mini as answerer, gemini-2.5-flash as verifier, and claude-haiku-4-5 as third-family cross-evaluator.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "asked to identify unsupported claims.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The LLM judge for faithfulness is asked to identify unsupported claims in the response.",
+   "url": "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "plus human review on a sample, prioritizing the highest-consequence query types.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents/",
+   "source_index": 10,
+   "text": "The Atlan guide recommends prioritizing human review on the highest-consequence query types when evaluating answer quality.",
+   "url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citation rate: % of answers that include at least one source link; measure directly in agent logs. Starting point: 70–95% for internal KM.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Ticnote recommends measuring citation rate, the percentage of answers with at least one source link, directly from agent logs, with a starting range of 70–95% for internal KM.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG knowledge answers | Entailment + LLM judge | Claims can vary significantly in wording",
+   "quote_found": true,
+   "resolved_url": "https://www.lyzr.ai/blog/groundness-scoring/",
+   "source_index": 2,
+   "text": "For RAG knowledge answers, the recommended groundedness method is entailment combined with an LLM judge, because claims can vary significantly in wording.",
+   "url": "https://www.lyzr.ai/blog/groundness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "two expert test engineers conducted a detailed artifact comparison. Using version control, they systematically compared the AI-generated scripts to the final, human-corrected versions",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "For about 20 representative cases, two expert test engineers compared AI-generated scripts against final human-corrected versions in version control, assessing semantic equivalence, maintainability, and recurring issues.",
+   "url": "https://arxiv.org/html/2603.08190v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "which articles the agent cites in resolved conversations versus escalated ones.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intercom recommends comparing which articles the agent cites in resolved conversations versus escalated ones, as a way to assess article-level performance.",
+   "url": "https://www.intercom.com/learning-center/chatbot-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The aggregate that matters is the percentage of claims whose cited passage entails them at a calibrated threshold, not a mean.",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "The semantic rubric's aggregate metric is the percentage of claims whose cited passage entails them at a calibrated threshold, not a mean score.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A faithfulness test should flag answers that introduce facts not present in the retrieved evidence, overstate uncertain evidence, or merge evidence incorrectly.",
+   "quote_found": true,
+   "resolved_url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications/",
+   "source_index": 6,
+   "text": "A faithfulness test should flag answers that introduce facts absent from the retrieved evidence, overstate uncertain evidence, or merge evidence incorrectly.",
+   "url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ALCE: whether individual statements have supporting citations.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "ALCE checks attribution at the level of individual statements, asking whether each has supporting citations.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On a stratified 100-question Bar Exam audit, retrieval barely moves accuracy, yet the multi-turn judge loop lifts strict citation from (naive RAG)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The L-MARS audit was run on a stratified 100-question Bar Exam set, where retrieval barely changed accuracy but the multi-turn judge loop raised strict citation support over naive RAG.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAGAS implements this as a decompose-then-verify pattern: break the response into atomic claims, check each claim against context independently, average the results.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "RAGAS implements faithfulness as a decompose-then-verify pattern: the response is broken into atomic claims, each checked independently against context, and results are averaged.",
+   "url": "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LLM-as-judge scoring covers factual correctness, source faithfulness, and completeness",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents/",
+   "source_index": 10,
+   "text": "The Atlan validation checklist says LLM-as-judge scoring should cover factual correctness, source faithfulness, and completeness.",
+   "url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An evaluation set built from real questions (support tickets, onboarding, incident reviews)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Ticnote recommends building an evaluation set from real questions such as support tickets, onboarding, and incident reviews.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citation presence | Deterministic | Easy to check mechanically",
+   "quote_found": true,
+   "resolved_url": "https://www.lyzr.ai/blog/groundness-scoring/",
+   "source_index": 2,
+   "text": "Citation presence is recommended to be checked with deterministic methods because it is easy to check mechanically.",
+   "url": "https://www.lyzr.ai/blog/groundness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "human oversight is indispensable for ensuring semantic correctness, maintainability, and trust in the regression suite.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Hacon case study found human review indispensable for ensuring semantic correctness, maintainability, and trust in the AI-generated regression suite.",
+   "url": "https://arxiv.org/html/2603.08190v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An article that shows up often in handoffs is doing something wrong: it may be ambiguous, outdated, or missing the one condition customers keep hitting.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intercom suggests that articles frequently cited in handoffs signal problems such as ambiguity, outdated content, or a missing condition.",
+   "url": "https://www.intercom.com/learning-center/chatbot-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That does not mean it contains the claim attached to it. The semantic rubric is the per-claim entailment check that catches the right-doc-wrong-claim failure.",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "The semantic rubric is designed to catch the failure where a citation points to a real, retrieved document that does not contain the attached claim.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cited source actually supports the claim",
+   "quote_found": true,
+   "resolved_url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications/",
+   "source_index": 6,
+   "text": "Citation tests check that the cited source actually supports the claim, that the citation points to a retrieved source, and that no citation is attached to unrelated evidence.",
+   "url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It includes three datasets — ASQA, QAMPARI, and ELI5 — covering answers that address multiple interpretations, lists of entities, and longer explanations.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "ALCE includes three datasets, ASQA, QAMPARI, and ELI5, covering multiple interpretations, lists of entities, and longer explanations.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "whether each answer claim is backed by a reachable source that actually supports it.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The L-MARS authors argue that evaluation should happen at the claim level, checking whether each answer claim is backed by a reachable source that actually supports it.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A low faithfulness score tells you the agent is hallucinating despite having the right information. That’s a generation problem.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A low faithfulness score indicates the agent is hallucinating despite having the right information, which is a generation problem.",
+   "url": "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Measure retrieval quality separately from answer quality: precision@K, recall@K, and mean reciprocal rank show whether retrieval surfaces the right content.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents/",
+   "source_index": 10,
+   "text": "The Atlan guide recommends measuring retrieval quality separately from answer quality, using precision@K, recall@K, and mean reciprocal rank.",
+   "url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Missing doc\" flag that creates a backlog item",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Ticnote's lightweight feedback loop includes thumbs up/down on answers and a 'Missing doc' flag that creates a backlog item.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Short factual answers | Entailment + deterministic | Claim support can be evaluated directly",
+   "quote_found": true,
+   "resolved_url": "https://www.lyzr.ai/blog/groundness-scoring/",
+   "source_index": 2,
+   "text": "For short factual answers, the recommended groundedness approach combines entailment with deterministic checks, since claim support can be evaluated directly.",
+   "url": "https://www.lyzr.ai/blog/groundness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The AI’s literal interpretation of specifications can lead to “technically correct” but contextually inappropriate solutions",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Hacon study found the AI's literal reading of specifications can yield technically correct but contextually inappropriate solutions, requiring domain-informed review.",
+   "url": "https://arxiv.org/html/2603.08190v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review the top ten in each list monthly and rewrite the escalation-heavy ones first.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intercom recommends reviewing the top ten articles in the resolution and escalation lists monthly, rewriting escalation-heavy articles first.",
+   "url": "https://www.intercom.com/learning-center/chatbot-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "URL returns 200, DOI resolves, chunk\\_id exists in the retrieval log",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "The resolvability rubric checks that URLs return 200, DOIs resolve, and chunk_ids exist in the retrieval log.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every key claim has a citation",
+   "quote_found": true,
+   "resolved_url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications/",
+   "source_index": 6,
+   "text": "Citation tests also verify that every key claim has a citation, and that citation links are valid and formatting is stable.",
+   "url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "KILT: whether the system returns the required evidence alongside its answer.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "KILT evaluates whether a system returns the required evidence (provenance) alongside its answer, with tasks sharing a common Wikipedia knowledge source.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the multi-agent search loop roughly doubles how often the cited source actually supports the claim, although the absolute level of citation support remains modest.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The audit found that the multi-agent search loop roughly doubles how often the cited source supports the claim, though absolute citation support remains modest.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A high faithfulness score on wrong information tells you retrieval is failing",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A high faithfulness score on wrong information indicates retrieval is failing rather than generation.",
+   "url": "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Set a deployment threshold before writing inference code: precision, faithfulness, and latency each above a set bar. Deploy only when the suite passes.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents/",
+   "source_index": 10,
+   "text": "The Atlan guide recommends setting deployment thresholds for precision, faithfulness, and latency before writing inference code, and deploying only when the evaluation suite passes.",
+   "url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every response can point back to the exact doc, ticket, or meeting line it used.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Ticnote states that a KM agent is a governed RAG flow whose answers can be audited because each response points back to the exact source it used.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Long-form research | LLM judge + claim-level checks | Requires contextual interpretation",
+   "quote_found": true,
+   "resolved_url": "https://www.lyzr.ai/blog/groundness-scoring/",
+   "source_index": 2,
+   "text": "Long-form research answers are recommended to be evaluated with an LLM judge plus claim-level checks because they require contextual interpretation.",
+   "url": "https://www.lyzr.ai/blog/groundness-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The client also questioned the representativeness of the test set, the completeness of test descriptions",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "An external client questioned the representativeness of the Hacon test set and the completeness of test descriptions, challenging the generalizability of the findings.",
+   "url": "https://arxiv.org/html/2603.08190v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If your tool only reports deflection, treat the number with caution and check a sample of conversations by hand.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Intercom says that when a tool reports only deflection, teams should check a sample of conversations by hand.",
+   "url": "https://www.intercom.com/learning-center/chatbot-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every claim carries a source\\_id and a quoted span.",
+   "quote_found": true,
+   "resolved_url": "https://futureagi.com/blog/",
+   "source_index": 5,
+   "text": "The structural rubric forces the model into a schema where each claim carries a source_id and a quoted span, and the resolvability rubric checks the source_id against the retrieval log and verifies metadata.",
+   "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A response can have citations and still be poorly grounded. Citation presence is only the first check.",
+   "quote_found": true,
+   "resolved_url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications/",
+   "source_index": 6,
+   "text": "Citation presence alone does not establish grounding; a response can have citations and still be poorly grounded, so presence is only the first check.",
+   "url": "https://agentengineeringdigest.com/knowledge-base/evaluation-and-quality/automated-regression-tests-for-rag-applications",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "KILT reports ordinary task metrics and versions that additionally require correct provenance.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "KILT reports ordinary task metrics as well as versions that additionally require correct provenance.",
+   "url": "https://medium.com/@okanyenigun/a-practical-guide-to-llm-agent-and-rag-benchmarks-2a2e4fffdb3f",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we re-label a stratified Case-3 slice (claims whose cite was located in the retrieved set, so the judge issued an NLI call) with claude-haiku-4-5 as a third-family judge.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "To check the LLM verifier, the authors re-labelled a stratified slice of claims whose cited source was found in the retrieved set (so an NLI call was issued) using claude-haiku-4-5 as a third-family judge.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citation accuracy: do the cited papers exist and support the claims made?",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For a research agent, teams evaluate citation accuracy: whether cited papers exist and support the claims made.",
+   "url": "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A ground truth dataset of at least 50 representative query-document pairs exists before inference code is written",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents/",
+   "source_index": 10,
+   "text": "The Atlan checklist calls for a ground truth dataset of at least 50 representative query-document pairs before inference code is written.",
+   "url": "https://atlan.com/know/ai-agent/data-for-ai/how-to-build-knowledge-base-for-ai-agents",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q20"
+}

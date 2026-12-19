@@ -1,0 +1,60 @@
+{
+ "arm_id": "brave.answers",
+ "cell_sha": "2f7878eaa4f0b0d0",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Sahan Serasinghe reported 463,362 pageviews by taking breaks rather than forcing a schedule",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sahan Serasinghe reported 463,362 pageviews on their engineering blog by taking breaks rather than forcing a publishing schedule.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "existing articles continued to compound traffic even during pauses in publishing.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Sahan Serasinghe's existing articles continued to compound traffic even during pauses in publishing.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "pivoting away from a struggling internal blog toward conference talks and open-source contributions increased external technical content consumption from 4 posts/year to over 36 interactions.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "XQA pivoted away from a struggling internal engineering blog toward conference talks and open-source contributions, and external technical content consumption increased from 4 posts per year to over 36 interactions.",
+   "url": "https://xqa.io/blog/killed-engineering-blog-nobody-wrote",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": null,
+   "quote": "narrow, high-utility \"mini-tips\" (e.g., bug fixes) generated significantly more traffic and better read-ratios (70–90%) than broad, high-level topics.",
+   "quote_found": false,
+   "source_index": null,
+   "text": "Collabne Engineering found that narrow, high-utility mini-tips such as bug fixes generated significantly more traffic and better read-ratios (70–90%) than broad, high-level topics.",
+   "url": null,
+   "verdict": "uncited"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "shifting from forced consistency to sustainable, quality-focused cadences leads to compounding long-term readership and higher engagement.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Engineering blog teams reported that shifting from forced consistency to sustainable, quality-focused publishing cadences led to compounding long-term readership and higher engagement.",
+   "url": "https://www.sitepoint.com/technical-blogging-for-developers-how-to-build-an-audience-that-actually-compounds/",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q06",
+ "render": {
+  "chars_in": 1560,
+  "chars_out": 1560,
+  "citations_mapped": 3,
+  "citations_unmapped": 0,
+  "renderer": "brave-answers"
+ },
+ "render_sha": "155283dfb532db82"
+}

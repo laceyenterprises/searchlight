@@ -1,0 +1,21 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "3fc9f2ea20a2ec70",
+ "resolved_url": "https://www.studocu.com/en-gb/document/pearson-college-london/administracion-financiera/mit-working-paper-productivity-effects-of-generative-ai-in-writing-tasks/150199705",
+ "url": "https://www.studocu.com/en-gb/document/pearson-college-london/administracion-financiera/mit-working-paper-productivity-effects-of-generative-ai-in-writing-tasks/150199705",
+ "verdicts": {
+  "After ChatGPT exposure, the time workers spent editing more than doubled.": null,
+  "ChatGPT raised output quality of professional writing tasks by 0.4 standard deviations.": null,
+  "ChatGPT restructured writing tasks toward idea-generation and editing and away from rough-drafting, mostly substituting for worker effort rather than complementing skills.": null,
+  "ChatGPT restructured writing tasks toward idea-generation and editing and away from rough-drafting.": null,
+  "In a preregistered online experiment with 444 college-educated professionals, exposure to ChatGPT reduced the time taken on writing tasks by 0.8 standard deviations.": null,
+  "In the ChatGPT treatment group, time taken on the post-treatment writing task dropped by 10 minutes (37%) relative to the control group, whose average was 27 minutes.": null,
+  "In the MIT working paper experiment, time taken on the post-treatment writing task dropped by about 10 minutes (37%) for the ChatGPT-exposed group relative to the control group, whose average was 27 minutes.": null,
+  "The experiment assigned occupation-specific, incentivized writing tasks to 444 college-educated professionals, randomly exposing half to ChatGPT.": null,
+  "The preregistered online experiment found ChatGPT reduced time taken on professional writing tasks by 0.8 standard deviations and raised output quality by 0.4 standard deviations.": null,
+  "The study found that ChatGPT mostly substitutes for worker effort rather than complementing worker skills.": null,
+  "The study reports that ChatGPT decreased inequality among workers.": null,
+  "Time spent editing more than doubled after exposure to ChatGPT, compared with a control-group split of roughly 25% brainstorming, 50% rough drafting, and 25% editing.": null
+ },
+ "version": "insight-verify-v4"
+}

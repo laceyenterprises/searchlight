@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "5b28d43c121941eb",
+ "resolved_url": "https://laminar.sh/docs/queues/quickstart",
+ "url": "https://laminar.sh/docs/queues/quickstart",
+ "verdicts": {
+  "In Laminar, a span-seeded queue item stores the span input as data and the span output as target, which is good for capturing real agent behavior that a human should correct.": 1,
+  "In Laminar, human reviewers edit the target, approve or discard each item, and push the approved batch into a dataset.": 1,
+  "In Laminar, teams can select one or more datapoints in a dataset and push them into a labeling queue.": 1,
+  "Laminar labeling queues can be seeded from raw agent traces, dataset rows, or SQL query results.": 1,
+  "Laminar lets reviewers capture a span's input and output from a trace view via 'Add to labeling queue', so the span input becomes the item's data and the output becomes its target, for real agent behavior a human should correct.": 1,
+  "Laminar lets reviewers open a span in the trace view and use \"Add to labeling queue\", so teams can pick specific agent spans to send for human correction; the span input becomes the item's data and the output becomes its target.": 1,
+  "Laminar suggests choosing items for review by filtering to the failures of interest with SQL, sending them to a queue, and labeling them.": 1,
+  "Laminar suggests choosing outputs for human review by filtering to the failures of interest in SQL, sending those results to a queue, and labeling them.": 1,
+  "Laminar teams select datapoints in a dataset and push them into a labeling queue, which is described as the fastest way to turn a slice of real traces into a labeling batch.": 0,
+  "Laminar's labeling queues can be seeded from raw agent traces, dataset rows, or SQL query results.": 1,
+  "Laminar's span-to-queue flow is aimed at capturing real agent behavior that a human should correct.": 1
+ },
+ "version": "insight-verify-v4"
+}

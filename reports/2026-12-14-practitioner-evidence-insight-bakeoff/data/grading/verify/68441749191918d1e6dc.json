@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "b043c947b7f31d42",
+ "resolved_url": "https://arxiv.org/abs/2610.25461",
+ "url": "https://arxiv.org/abs/2610.25461",
+ "verdicts": {
+  "Among engaged visitors, the Javo agent's conversion was 21.6% higher (95% CI +16.9 to +26.3) than a frontier-model agent arm using the same interface and tools.": 1,
+  "In the 'Selling in the Wild' randomized experiment, revenue per visitor rose 10.0% (95% CI +5.1 to +14.9) versus a no-agent control across 100 live sites in 14 industries.": 1,
+  "In the Selling in the Wild study, cost per conversation for the agent was 1.8% of the human cost.": 1,
+  "On 20 staffed sites, engaged conversion was 11.26% for the agent versus 11.20% for human associates, non-inferior within a −7% margin (one-sided p=0.004).": 1,
+  "The Selling in the Wild study randomized visitors across 100 live sites in 14 industries, 14.8M visitors in total, between May 1 and Sept 30, 2026.": 1
+ },
+ "version": "insight-verify-v4"
+}

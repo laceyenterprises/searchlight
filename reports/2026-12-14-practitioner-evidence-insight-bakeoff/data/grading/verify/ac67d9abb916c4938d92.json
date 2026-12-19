@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "ca4f09ca7fb74292",
+ "resolved_url": "https://buffer.com/resources/state-of-social-media-engagement-2026/",
+ "url": "https://buffer.com/resources/state-of-social-media-engagement-2026",
+ "verdicts": {
+  "Buffer found that posting more is associated with higher total engagement and follower growth, but this creates a tension with per-post reach.": 1,
+  "Buffer reports that even posting just 1–2 times per week produced a meaningful improvement over weeks with no posts at all.": 1,
+  "Buffer theorizes LinkedIn may follow Instagram's pattern, where videos mean reach but carousels mean engagement.": 1,
+  "Buffer's engagement rate analysis of 15.7M posts suggests that reach per post tends to decline at higher posting frequencies, even though more posting is associated with higher total engagement and follower growth.": 1,
+  "Buffer's frequency comparison defined top performers as the top 10% of total weekly engagement within each platform, each week, compared against the median account.": 1,
+  "Engagement rate in this study is defined as engagements divided by reach (unique accounts that saw the post), using impressions or views as the closest equivalent where reach is unavailable.": 1,
+  "Even a below-average LinkedIn carousel performs about as well as a typical video or image post.": 1,
+  "In Buffer's analysis of 4.8 million channel-week observations, accounts that did not post in a given week consistently underperformed their own baseline growth rates (the 'no-post penalty').": 1,
+  "LinkedIn carousel performance varies widely: stronger-performing carousels exceeded 41% engagement, while weaker ones were around 5.4%, close to the median for video and images.": 1,
+  "LinkedIn is described as carousel-dominant for engagement among post formats.": 1,
+  "On Facebook, format matters little: images have a slight edge and link posts are slightly behind, with less than one percentage point separating images from text.": 1,
+  "On LinkedIn, about 83% of profiles performed better when they replied, the highest share of any platform in the dataset.": 1,
+  "On LinkedIn, carousels (document/PDF posts) earn the most engagement, even though LinkedIn has been courting video creators.": 1,
+  "On LinkedIn, carousels earned a median engagement rate of 21.77% in Buffer's dataset, roughly three times that of video and images.": 1,
+  "On LinkedIn, carousels had a median engagement rate of 21.77%, roughly three times that of video and images.": 1,
+  "On LinkedIn, even a below-average carousel performs about as well as a typical video or image post.": 1,
+  "Top-performing accounts in Buffer's data publish more often and more consistently than the median account, but no single number of posts per week works across platforms, niches, account sizes, or teams.": 1
+ },
+ "version": "insight-verify-v4"
+}

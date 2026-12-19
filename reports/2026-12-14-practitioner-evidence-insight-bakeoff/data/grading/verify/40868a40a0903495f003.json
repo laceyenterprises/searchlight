@@ -1,0 +1,21 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "2bf44374bbcba187",
+ "resolved_url": "https://www.sciencedirect.com/science/article/pii/S2949882126001416",
+ "url": "https://www.sciencedirect.com/science/article/pii/S2949882126001416",
+ "verdicts": {
+  "AI attitudes moderated the effect on anchor credibility: disclosure lowered credibility for people with negative (b=-0.57) and moderate (b=-0.26) AI attitudes, but had no effect for those with positive AI attitudes (b=-0.01, p=.954).": null,
+  "AI disclosure did not significantly change issue agreement (agreement with policy statements in the clip) between the disclosed and non-disclosed groups.": null,
+  "AI disclosure did not significantly change political issue agreement with the news clip's content (d=0.01, p=.799).": null,
+  "Conservative participants showed no decline in perceived credibility when the AI origin was disclosed.": null,
+  "In an online U.S. experiment (N = 1344) on fully AI-generated climate change news presented by an artificial human news anchor, both the content and the anchor were rated less credible when the AI origin was disclosed.": null,
+  "In an online US experiment (N=1344), participants who saw a fully AI-generated climate news clip with AI origin disclosed rated the content as less credible than those without disclosure (t(1342)=3.11, p=.002, Cohen's d=0.17).": null,
+  "Participants with positive or moderate (but not negative) attitudes toward climate change rated both content and anchor as less credible when AI origin was revealed.": null,
+  "Participants with positive or moderate, but not negative, attitudes toward climate change rated both content and anchor as less credible when AI origin was revealed.": null,
+  "The AI news anchor was also rated less credible when AI origin was disclosed (t(1342)=3.52, p<.001, Cohen's d=0.19), a small effect.": null,
+  "The credibility decline after AI disclosure was especially pronounced among participants with negative attitudes toward AI, and among political liberals and moderates.": null,
+  "The credibility penalty from AI disclosure was strongest among people with negative attitudes toward AI, and among political liberals and moderates; conservatives showed no decline.": null,
+  "The study randomly assigned participants to a condition where content and video anchor were disclosed as AI-generated or a condition with no disclosure.": null
+ },
+ "version": "insight-verify-v4"
+}

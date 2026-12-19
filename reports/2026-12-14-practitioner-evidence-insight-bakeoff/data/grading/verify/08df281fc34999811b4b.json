@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "7985519102b203ed",
+ "resolved_url": "https://futurism.com/cnet-editor-in-chief-addresses-ai",
+ "url": "https://futurism.com/cnet-editor-in-chief-addresses-ai",
+ "verdicts": {
+  "After one AI-assisted CNET story was cited for factual errors, the CNET Money editorial team conducted a full audit of its AI-assisted stories.": 1,
+  "After one CNET AI-assisted story was cited for factual errors, the CNET Money editorial team audited its AI-assisted stories and found additional stories that required correction.": 1,
+  "CNET corrected the affected AI-assisted stories and added editors' notes explaining what was changed.": 1,
+  "CNET corrected the affected stories and added editors' notes explaining the changes.": 1,
+  "CNET paused its AI tool and said it would restart it once confident that the tool and editorial processes would prevent human and AI errors.": 1,
+  "CNET's audit found additional AI-assisted stories needing correction, with a small number requiring substantial correction and several having minor issues; no overall percentage or share was given.": 1,
+  "CNET's audit found that a small number of the AI-assisted stories required substantial correction, and several had minor issues such as incomplete company names, transposed numbers or vague language.": 1,
+  "CNET's editor-in-chief acknowledged plagiarism-check failures in a handful of AI-assisted stories.": 1,
+  "The minor issues CNET found in its AI-assisted stories included incomplete company names, transposed numbers, or language senior editors viewed as vague.": 1
+ },
+ "version": "insight-verify-v4"
+}

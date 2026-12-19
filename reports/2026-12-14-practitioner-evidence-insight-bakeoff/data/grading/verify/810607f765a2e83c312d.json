@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "84ae87cdcb021381",
+ "resolved_url": "https://www.bitontree.com/how-to-measure-ai-agent-roi",
+ "url": "https://www.bitontree.com/how-to-measure-ai-agent-roi",
+ "verdicts": {
+  "Agent accuracy is checked by auditing a sample of completed interactions against ground truth, with ten percent suggested as a starting sample, plus human review for customer-facing or financially consequential outputs.": 1,
+  "Resolution time is compared between agent-handled and human-handled cases, measured separately for each group.": 1,
+  "The baseline for the pre-deployment comparison covers volume, handling time, cost per interaction, error and rework rate, escalation patterns, outcome rate and satisfaction.": 1,
+  "The bitontree guide compares the agent's cost per autonomously resolved interaction against the fully loaded cost of the human-handled process, for example $6 per human-handled ticket versus $0.75 per agent-resolved ticket.": 1,
+  "The bitontree guide says to compare an AI agent against a pre-deployment baseline of the same process, captured before the agent handles any work, and to capture at least four weeks of that baseline (preferably a full quarter).": 1,
+  "The illustrative ROI example uses a human baseline, assuming an agent that handles 600 tickets per month and saves $6 per ticket against that baseline, giving ROI of -2% in year 1 and +27% in year 2 (cumulative).": 1
+ },
+ "version": "insight-verify-v4"
+}

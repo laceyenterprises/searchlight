@@ -1,0 +1,27 @@
+{
+ "capture": "captured",
+ "digest": "e41dc0e0011f8087",
+ "resolved_url": "https://ctxflow.sh/blog/rag-data-freshness/",
+ "url": "https://ctxflow.sh/blog/rag-data-freshness/",
+ "verdicts": {
+  "The ctxflow blog lists planned full rebuilds as a refresh trigger when the embedding model or the chunker changes.": 1,
+  "The ctxflow blog recommends event-driven ingestion (change feeds or webhooks) as a trigger for refreshing RAG content where sources offer them, and scheduled re-reads where they do not.": 1,
+  "The ctxflow blog recommends incremental indexing that uses content-hash change detection, replacement by source id, and explicit deletes to refresh only changed documents.": 1,
+  "The ctxflow blog recommends retries with recorded attempts and an alert when inputs do not get through, so failed pipeline steps trigger a re-run.": 1,
+  "The ctxflow blog says a source changing with no re-ingestion leaves the old version in the index, so the fix is event-driven ingestion or a scheduled re-read.": 1,
+  "The ctxflow blog says a source deletion should trigger an explicit delete event so the deleted document's chunks are removed from the index.": 1,
+  "The ctxflow.sh article describes incremental indexing that uses content-hash change detection to decide which documents to refresh.": 1,
+  "The ctxflow.sh article recommends event-driven ingestion, using change feeds or webhooks, as a trigger for refreshing RAG data where sources offer them.": 1,
+  "The ctxflow.sh article recommends planned full rebuilds of the RAG index when the embedding model or the chunker changes.": 1,
+  "The ctxflow.sh article recommends retrying failed pipeline steps with recorded attempts, and alerting when inputs do not get through.": 1,
+  "The ctxflow.sh article recommends scheduled re-reads as the refresh trigger for sources that do not offer change feeds or webhooks.": 1,
+  "The ctxflow.sh article says document deletions should be turned into explicit delete events so that removed content is dropped from the knowledge base.": 1,
+  "The ctxflow.sh blog describes content-hash change detection as the trigger for re-indexing a RAG document, with chunks replaced by source id.": 1,
+  "The ctxflow.sh blog documents per-answer detection, with a staleness verdict for each retrieved chunk at retrieval time, as a way to find stale content that prevention missed.": 1,
+  "The ctxflow.sh blog recommends event-driven ingestion, using change feeds or webhooks, as a trigger for refreshing RAG data where sources offer them.": 1,
+  "The ctxflow.sh blog says a change of embedding model or chunker should trigger a planned full rebuild of the RAG index.": 1,
+  "The ctxflow.sh blog says source deletions should be turned into explicit delete events so that the corresponding chunks are removed from the knowledge base.": 1,
+  "Where sources lack change feeds or webhooks, the ctxflow.sh blog documents scheduled re-reads as the refresh trigger for RAG data.": 1
+ },
+ "version": "insight-verify-v4"
+}

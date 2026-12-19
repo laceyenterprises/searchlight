@@ -1,0 +1,401 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:15:40.944867Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1842,
+   "chars_kept": 1861,
+   "clip": false,
+   "page_chars_delivered": 1978,
+   "page_chars_kept": 1974,
+   "page_clip": true,
+   "page_sha256_kept": "cff6767afaa33322a0a288bc521aaaa828e6575557f245c3d7297608d0037a77",
+   "post_step": "fetched",
+   "published": "2026-10-24",
+   "sha256": null,
+   "sha256_kept": "5c6e224ef9034572799d2aad89a8c5e71197dfa491cc4d86e18250299f70db0c",
+   "title": "Attribution Methods for AI Benefits | Terence Kok",
+   "url": "https://terencekok.com/blog/attribution-methods-for-ai-benefits"
+  },
+  {
+   "chars_delivered": 2061,
+   "chars_kept": 2079,
+   "clip": false,
+   "page_chars_delivered": 2085,
+   "page_chars_kept": 2080,
+   "page_clip": true,
+   "page_sha256_kept": "093d3b815e81c5dac059d1646260bab0a5de7a9e430e4ef613b7cefbfb9018a9",
+   "post_step": "fetched",
+   "published": "2026-07-16",
+   "sha256": null,
+   "sha256_kept": "361c39e403a9e3438b6079216f66b910f91eb662937cb14c7cc244363ea5f67e",
+   "title": "How to Measure AI ROI When Agents Automate Your Operations: A 4-Stage Framework for Enterprise Leaders",
+   "url": "https://aiassemblylines.com/post/how-to-measure-ai-roi-ai-agents-operations-framework"
+  },
+  {
+   "chars_delivered": 1948,
+   "chars_kept": 1963,
+   "clip": false,
+   "page_chars_delivered": 1789,
+   "page_chars_kept": 1781,
+   "page_clip": true,
+   "page_sha256_kept": "2ccf2990a43a5607cb8176c20bc92c55aa77868838cd77aa24a0ad049626c70c",
+   "post_step": "fetched",
+   "published": "2026-12-03",
+   "sha256": null,
+   "sha256_kept": "0957bdb09cfd6610dfec1b2034402be29160fa8fe831f9e6d56f29570c4c4135",
+   "title": "Rolling Out Coding Agents After an AI IDE | Larridin",
+   "url": "https://larridin.com/blog/coding-agent-rollout-after-ai-ide"
+  },
+  {
+   "chars_delivered": 2352,
+   "chars_kept": 2335,
+   "clip": true,
+   "page_chars_delivered": 2200,
+   "page_chars_kept": 2158,
+   "page_clip": true,
+   "page_sha256_kept": "d62357995a21f678fbfd8bbaf1b831f480c6fb1a64d54cd2180566de5bdf135f",
+   "post_step": "fetched",
+   "published": "2026-01-05",
+   "sha256": null,
+   "sha256_kept": "2f22649e4f316543eedc6dbfbd7568504331034794cb908fecffefa5954e5972",
+   "title": "How to Prove ROI for an AI Sales Agent: A Complete Guide - Sales Closer AI",
+   "url": "https://salescloser.ai/how-to-prove-roi-for-an-ai-sales-agent"
+  },
+  {
+   "chars_delivered": 1736,
+   "chars_kept": 1756,
+   "clip": false,
+   "page_chars_delivered": 1883,
+   "page_chars_kept": 1876,
+   "page_clip": true,
+   "page_sha256_kept": "58af0c68bb65a745e21e13168e1430635c6b3713be784532854264dbbe990de6",
+   "post_step": "fetched",
+   "published": "2026-10-28",
+   "sha256": null,
+   "sha256_kept": "9c20963c84101b6c376bedf2709b47e55040f39990fc4ad8b1dbf49def9515d5",
+   "title": "Agentic AI ROI Depends on Pre-Deployment Baselines, Not Vendor Projections",
+   "url": "https://aiintelreport.com/enterprise-ai/bounded-workflow-roi-baselines"
+  },
+  {
+   "chars_delivered": 2176,
+   "chars_kept": 2195,
+   "clip": false,
+   "page_chars_delivered": 2110,
+   "page_chars_kept": 2107,
+   "page_clip": true,
+   "page_sha256_kept": "230399c430ec6c807daac14b0da3d8e3df6bda57f867c465bdfaf388a1840774",
+   "post_step": "fetched",
+   "published": "2026-06-24",
+   "sha256": null,
+   "sha256_kept": "f03d2564b69d3318be30205faaa51971d55ba6e78e3c05369b5ce53bde41eb3d",
+   "title": "Augmentation with Dilution? A Large-Scale Empirical Study of Human Contributor Ecosystems After AI Coding Agent Adoption",
+   "url": "https://arxiv.org/pdf/2606.26289"
+  },
+  {
+   "chars_delivered": 1954,
+   "chars_kept": 1973,
+   "clip": false,
+   "page_chars_delivered": 1941,
+   "page_chars_kept": 1937,
+   "page_clip": true,
+   "page_sha256_kept": "42f2a70bd7a4ae430be2c5dff9f1ad122d80bff9205f138dd7c5001b4b89becb",
+   "post_step": "fetched",
+   "published": "2026-11-23",
+   "sha256": null,
+   "sha256_kept": "3dcb9daca2a702609d402839228f0e5d1409c737c234c195607ea20104ecfb26",
+   "title": "How to measure AI agent ROI: a scorecard for budget season",
+   "url": "https://www.ryzlabs.com/b/how-to-measure-ai-agent-roi"
+  },
+  {
+   "chars_delivered": 2025,
+   "chars_kept": 2041,
+   "clip": false,
+   "page_chars_delivered": 2226,
+   "page_chars_kept": 2217,
+   "page_clip": true,
+   "page_sha256_kept": "ae2d4c3053649028de049914728ab792573de36914f6505bbbe59dc08b1cad3e",
+   "post_step": "fetched",
+   "published": "2026-10-06",
+   "sha256": null,
+   "sha256_kept": "18d5819b256d534ee108a33b1dad4ed00542050a533488dfc16e863e0c558ea0",
+   "title": "AI Agent KPIs: A Framework for Measuring What Matters",
+   "url": "https://www.domo.com/glossary/ai-agent-kpis"
+  },
+  {
+   "chars_delivered": 157,
+   "chars_kept": 157,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": null,
+   "sha256": "9174421fa011425dc70c92ef9a374d30287e82a4e8535fc801738cd3e680e0a1",
+   "sha256_kept": "9174421fa011425dc70c92ef9a374d30287e82a4e8535fc801738cd3e680e0a1",
+   "title": "Adoption Is Not Impact: How to Prove a GenAI Rollout Actually Worked",
+   "url": "https://www.linkedin.com/pulse/adoption-impact-how-prove-genai-rollout-actually-worked-dr-eddie-lin-p5vuc"
+  },
+  {
+   "chars_delivered": 1836,
+   "chars_kept": 1853,
+   "clip": false,
+   "page_chars_delivered": 1956,
+   "page_chars_kept": 1950,
+   "page_clip": true,
+   "page_sha256_kept": "27903a43c1003dcc6524262a65262f1ec7281d4a252375fdf4a594f09f8f8228",
+   "post_step": "fetched",
+   "published": "2026-04-13",
+   "sha256": null,
+   "sha256_kept": "d88fc3d2e8a46c375aefa0e77f2dcba256578213b3436e087f7de93ee73446dd",
+   "title": "How to Prove AI Revenue With Holdout Tests (Not Guessing)",
+   "url": "https://alhena.ai/blog/measure-incremental-revenue-ai-holdout-test"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 6107.5,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q24",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How have teams used randomized control or holdout groups to measure the business impact of AI agents in production?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q24-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "6a6010597f7d4022b6970c90826545a3",
+ "response": {
+  "chars": 61232,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How have teams used randomized control or holdout groups to measure the business impact of AI agents in production?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How have teams used randomized control or holdout groups to measure the business impact of AI agents in production?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q24-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://terencekok.com/blog/attribution-methods-for-ai-benefits",
+     "https://salescloser.ai/how-to-prove-roi-for-an-ai-sales-agent",
+     "https://www.ryzlabs.com/b/how-to-measure-ai-agent-roi",
+     "https://alhena.ai/blog/measure-incremental-revenue-ai-holdout-test",
+     "https://ai2roi.substack.com/p/the-ai-driven-revenue-and-market",
+     "https://www.moengage.com/blog/how-to-maximize-customer-lifetime-value-ltv-with-ai-agents",
+     "https://www.tsia.com/blog/ai-agent-roi",
+     "https://www.nops.io/blog/ai-value-metrics",
+     "https://www.sesgo.ai/blog/measuring-ai-roi-business-impact",
+     "https://www.bcg.com/publications/2026/measuring-incrementality-in-next-best-action-programs"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What pre-deployment baselines or human-only workflows are used to evaluate AI agents business impact?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What pre-deployment baselines or human-only workflows are used to evaluate AI agents business impact?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q24-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://aiassemblylines.com/post/how-to-measure-ai-roi-ai-agents-operations-framework",
+     "https://aiintelreport.com/enterprise-ai/bounded-workflow-roi-baselines",
+     "https://www.domo.com/glossary/ai-agent-kpis",
+     "https://www.aspirenxt.com/post/the-business-impact-of-ai-agents-what-mid-market-it-leaders-should-measure-cost-cycle-time-capacity-1",
+     "https://medium.com@medium.com/@nishantbj/the-complete-2026-ai-agent-roi-measurement-framework-for-ctos-and-engineering-leaders-09c9a9d88add",
+     "https://wp.isometrik.ai/how-ai-agents-are-used-in-business",
+     "https://www.tfsfventures.com/blog/controlling-enterprise-ai-agent-spending",
+     "https://grokipedia.com/page/Return_on_investment_for_AI_agents_and_copilots",
+     "https://promethium.ai/guides/measuring-ai-agent-roi-12-metrics-2026",
+     "https://storypros.io/agentic-ai-strategy-a-5-step-roadmap-to-roi-in-2026"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do staggered rollouts and difference-in-differences compare adopting and non-adopting teams for AI agents impact?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do staggered rollouts and difference-in-differences compare adopting and non-adopting teams for AI agents impact?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q24-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://larridin.com/blog/coding-agent-rollout-after-ai-ide",
+     "https://arxiv.org/pdf/2606.26289",
+     "https://www.linkedin.com/pulse/adoption-impact-how-prove-genai-rollout-actually-worked-dr-eddie-lin-p5vuc",
+     "https://arxiv.org/html/2607.01418v1",
+     "https://diogoribeiro7.github.io/statistics/staggered_difference_in_differences_two_way_fixed_effects",
+     "https://note.com/modern_flea8708/n/n870ace8c4ed2?hl=en",
+     "https://www.anthropic.com/research/employment-at-anthropic",
+     "https://arxiv.org/html/2601.13597v1",
+     "https://resources.rework.com/libraries/ai-future-of-work/how-ai-is-changing-work-and-what-the-evidence-shows",
+     "https://pubsonline.informs.org/doi/abs/10.1287/isre.2025.2270"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T12:15:34.837384Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

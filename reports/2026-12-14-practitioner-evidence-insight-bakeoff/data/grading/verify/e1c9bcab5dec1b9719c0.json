@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "cc3964d9932c1787",
+ "resolved_url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work/",
+ "url": "https://tomorrowspublisher.today/news/futures-ai-lab-needs-to-count-the-editing-manual-2026-11-18-ai-editorial-work",
+ "verdicts": {
+  "A forecasting service gives only a 38.4% chance that a qualifying public comparison of AI-assisted versus non-generative-AI drafting, reporting total human labour and factual-error outcomes, will be published between 19 November 2026 and 18 November 2027.": 1,
+  "Future has set out plans for AI-assisted article drafting at iMore Labs, and its 16 November statement retains human editorial control; no measured throughput results are reported.": 1,
+  "Future's public policy bars editorial teams from using AI tools to generate new articles for publication and restricts initial drafting where a human has not conducted the core reporting.": 1,
+  "The Tomorrow's Publisher article states that neither iMore page supplies a comparative measure of editorial time, factual error or post-publication corrections, so no measured throughput change is reported for iMore Labs.": 1,
+  "The WAN-IFRA webinar descriptions of AI embedded in content management systems were supplier statements of capability, not an audit of Future's systems or measured editorial savings.": 1,
+  "The article gives only a 38.4% chance that a qualifying public evaluation, comparing AI-assisted drafting with non-generative-AI drafting on total human labour and factual errors, appears between 19 November 2026 and 18 November 2027.": 0,
+  "The article says publishers may keep useful trials private, and a full comparison takes more work than a launch announcement, so measured results may not be public.": 1,
+  "The article states that its drafting and checking figures are illustrative assumptions and not measured iMore results, so they are not measured throughput changes.": 1,
+  "The article's hypothetical example shows that if drafting falls from 50 to 15 minutes but checking rises from 20 to 40 minutes, total work falls from 70 to 55 minutes, a 15-minute saving rather than the 35 minutes drafting alone suggests.": 1,
+  "The article's time-accounting example is explicitly hypothetical: drafting falls from 50 to 15 minutes but checking rises from 20 to 40, so total work falls from 70 to 55 minutes. These are not iMore results.": 1,
+  "The same forecasting analysis assigns a 35% chance that Future adopts a policy expressly permitting AI drafting of original articles beyond iMore Labs, with human editorial approval, within the year after 18 November 2026.": 1
+ },
+ "version": "insight-verify-v4"
+}

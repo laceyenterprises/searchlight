@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "87f19d3032985d10",
+ "resolved_url": "https://engineered.at/articles/15-years-of-blogging",
+ "url": "https://engineered.at/articles/15-years-of-blogging",
+ "verdicts": {
+  "The Engineered.at article \"15 years of blogging\" is a personal retrospective tracing an engineering career from machine learning to web development, and it emphasizes that sharing technical work, especially performance measurement, can shape real engineering decisions; it provides no specific readership figures in the supplied text.": null,
+  "The Engineered.at article stresses finding the right audience rather than chasing raw traffic, implying that it prioritizes audience fit over traffic numbers rather than reporting readership data.": null
+ },
+ "version": "insight-verify-v4"
+}

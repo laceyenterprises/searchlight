@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "36d8b193eaeb6829",
+ "resolved_url": "https://towardsdatascience.com/kimi-k3s-1m-token-context-window-vs-rag-cost-latency-and-answer-quality/",
+ "url": "https://towardsdatascience.com/kimi-k3s-1m-token-context-window-vs-rag-cost-latency-and-answer-quality/",
+ "verdicts": {
+  "In the Kimi K3 experiment, the long-context setup (full corpus in the prompt) received full scores on all twelve questions across all three question groups and all three grading criteria.": 1,
+  "RAG answers were not fabricated or mostly wrong but were often incomplete or insufficiently precise.": 1,
+  "RAG's accuracy gap came almost entirely from completeness, where it scored only 0.83 out of 2.": 1,
+  "The RAG setup matched long-context on groundedness, scoring 2.00 on the grounded criterion.": 1,
+  "The RAG setup scored 1.92 on correctness, slightly below long-context.": 1,
+  "The author expected RAG to guess on corpus-wide questions because five chunks cannot cover 32 articles, but this did not happen.": 1
+ },
+ "version": "insight-verify-v4"
+}

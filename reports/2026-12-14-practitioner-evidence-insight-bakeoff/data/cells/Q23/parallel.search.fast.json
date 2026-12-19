@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.8,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:10:38.721350Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5483,
+   "chars_kept": 5425,
+   "clip": true,
+   "page_chars_delivered": 10819,
+   "page_chars_kept": 8041,
+   "page_clip": true,
+   "page_sha256_kept": "f346ee637126353136eaf4c17bc12da37b046852d88f510bf2dc80a9463c58be",
+   "post_step": "fetched",
+   "published": "2026-10-30",
+   "sha256": null,
+   "sha256_kept": "0e62f24c1af03455d29ac8fe3fb01db4a6d92767a1f8f597dd566d050d28ae2d",
+   "title": "AI Agent Assist Case Study: 8.5% Faster Handle Time | Humach",
+   "url": "https://humach.com/casestudy/ai-agent-assist"
+  },
+  {
+   "chars_delivered": 5980,
+   "chars_kept": 5933,
+   "clip": true,
+   "page_chars_delivered": 11809,
+   "page_chars_kept": 9037,
+   "page_clip": true,
+   "page_sha256_kept": "efbe20705ee5ac3ef2a358feedddfc9f8d1a5c8d78c5f31bea91ea113cbfbe37",
+   "post_step": "fetched",
+   "published": "2026-10-30",
+   "sha256": null,
+   "sha256_kept": "120681ce316d81b9c5823e71f4359c6967ce11095d61175167107ca292371836",
+   "title": "AI Agent Assist Case Study: 8.5% Faster Handle Time | Humach",
+   "url": "https://humach.com/case-studies/ai-agent-assist"
+  },
+  {
+   "chars_delivered": 4391,
+   "chars_kept": 4377,
+   "clip": true,
+   "page_chars_delivered": 15213,
+   "page_chars_kept": 14116,
+   "page_clip": true,
+   "page_sha256_kept": "98dce25d0dcf3926025105a2b5814c654659bb777f7c8f06b784a2af53459eee",
+   "post_step": "fetched",
+   "published": "2026-12-07",
+   "sha256": null,
+   "sha256_kept": "b8c89ffa4ce7337d435adcdc0f56f6b06ae8b1609ff1283168782e6e7d01bd54",
+   "title": "How AI-powered robots joined our customer support",
+   "url": "https://paysend.com/news/how-our-ai-approach-brought-non-biological-colleagues-into-customer-support"
+  },
+  {
+   "chars_delivered": 5531,
+   "chars_kept": 5372,
+   "clip": true,
+   "published": "2026-08-04",
+   "sha256": null,
+   "sha256_kept": "b251191d750eaf5d453222e9527e7a6941c3263355ac7aed8f612f1d5b1cd699",
+   "title": "Envato cuts first reply time with Zendesk AI",
+   "url": "https://www.zendesk.com/customer/envato/"
+  },
+  {
+   "chars_delivered": 3365,
+   "chars_kept": 3275,
+   "clip": true,
+   "published": "2026-05-15",
+   "sha256": null,
+   "sha256_kept": "33a5732f7386bcb8c9f209f8f0bd1a4ac561f1a77de15eb7ded28a4e507aa01e",
+   "title": "How PPC Energie cut call handling time by 75% in four weeks",
+   "url": "https://www.wonderful.ai/blog-articles/ppc-energie"
+  },
+  {
+   "chars_delivered": 3073,
+   "chars_kept": 3081,
+   "clip": false,
+   "published": "2026-06-01",
+   "sha256": null,
+   "sha256_kept": "a1b049214250c82acd3330dd3540b4a7e6cc4e724dced5523de0d8c93f430100",
+   "title": "IgniteTech Case Study: 68% Autonomous, $5.4M Impact | Kayako",
+   "url": "https://go.kayako.com/case-studies/ignitetech"
+  },
+  {
+   "chars_delivered": 5829,
+   "chars_kept": 5521,
+   "clip": true,
+   "published": "2026-02-03",
+   "sha256": null,
+   "sha256_kept": "55361bda2bef8774b9b220c28008229f8783f5d4d2c89f5720f9028e53b54dc5",
+   "title": "Customer Service Case Study with CoreWeave | Cohere",
+   "url": "http://cohere.com/customer-stories/coreweave"
+  },
+  {
+   "chars_delivered": 5133,
+   "chars_kept": 4833,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "d855d0d7f02f558742cc73da0cbfc81ce3f76f0a6bc645a4c791ad9bf082aad6",
+   "title": "Umniah transforms customer care with AI-powered chatbot, reduces agent handover by 53%",
+   "url": "http://www.sprinklr.com/stories/umniah"
+  },
+  {
+   "chars_delivered": 4892,
+   "chars_kept": 4704,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "dae6cefc262479abf86843be9571c4f2da03d9448a870807a6f45f1dc7cffe49",
+   "title": "How Thrasio Uses AI to Scale Support | Assembled",
+   "url": "https://www.assembled.com/case-study/thrasio-ai"
+  },
+  {
+   "chars_delivered": 5831,
+   "chars_kept": 5690,
+   "clip": true,
+   "published": "2026-11-20",
+   "sha256": null,
+   "sha256_kept": "eb0d90575877ab25c787bcc8e8102a8b307ebf4903b57a03541237d91bc5c499",
+   "title": "New Castle County Cuts Waits 71% with Webex AI Agent",
+   "url": "https://blog.webex.com/customer-experience/new-castle-county-cuts-queue-waits-from-seven-minutes-to-two-with-webex-ai-agent"
+  }
+ ],
+ "latency_ms": 1453.3,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q23",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Find measured changes in time to resolve customer support requests (resolution time, average handle time, first response time) after teams deployed AI agents in live customer support queues. Prioritize primary sources such as vendor case studies with named customers, company engineering or earnings disclosures, peer-reviewed or working-paper studies, and credible reporting from outlets like Reuters or Harvard Business Review. Pages should state the before and after metrics, percentage or minute changes, sample size, deployment scope, time period, and whether results came from a controlled experiment or a self-reported rollout.",
+   "search_queries": [
+    "AI agents support queue resolution time",
+    "AI customer service average handle time reduction",
+    "AI support agent deployment resolution time case study"
+   ],
+   "session_id": "sl-parallel.search.fast-Q23-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "ede978f510194820aeb1751b0d1744fd",
+ "response": {
+  "chars": 53209,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:10:37.268018Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

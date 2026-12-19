@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "48ad7202e0b15e94",
+ "resolved_url": "https://arxiv.org/html/2601.09620",
+ "url": "https://arxiv.org/html/2601.09620",
+ "verdicts": {
+  "About two-thirds of participants preferred detailed disclosures, and most who preferred one-line wanted detail-on-demand formats.": 1,
+  "Among lifestyle articles, trust dropped notably, with a statistically significant difference between no disclosure and detailed disclosure.": 1,
+  "Average source checks per article were 0.309, 0.415, and 0.459 for no, one-line, and detailed disclosure.": 1,
+  "Detailed disclosure raised source checks for low-AI-involvement political stories from 29.4% without a label to 63.9% with detail (adjusted p = .021).": 1,
+  "For lifestyle stories, mean article trust was 9.94, 10.16, and 9.18 for no, one-line, and detailed disclosure, with detailed scoring significantly below both alternatives (adjusted p .023 and .040).": 1,
+  "Hypothetical subscription choices were 50.0%, 43.8%, and 27.8% for no, one-line, and detailed disclosure, and 22.2% for detailed high-AI sessions.": 0,
+  "In Prajod et al.'s lab study, 22 of 34 readers preferred detailed notices, 11 preferred one line, and 15 suggested a short notice with expandable detail.": 1,
+  "Interviews suggested source-checking was driven mainly by topic interest, then trust, whereas trust was the main factor influencing subscription decisions.": 1,
+  "On a 15-point article-trust measure, mean scores were 10.26 with no disclosure, 10.43 with one-line disclosure, and 9.94 with detailed disclosure.": 1,
+  "Political-story trust ratings stayed close (10.57, 10.70, 10.69) and outlet-trust means were 9.91, 10.31, and 9.89 across disclosure conditions.": 1,
+  "Prajod et al.'s preprint recruited 40 readers and analyzed 34, using ChatGPT-4o to make lightly edited and substantially generated versions of six political and lifestyle stories.": 1,
+  "Questionnaire responses and subscription rates showed a trust decline only for detailed AI disclosures, while source-checking increased for both one-line and detailed disclosures, more so for detailed.": 1,
+  "The study by Prajod et al. used a 3×2×2 mixed factorial design with 40 participants, varying AI disclosure level (none, one-line, detailed), news type (politics, lifestyle), and AI involvement (low, high) to measure reader trust.": 1,
+  "Trust was measured with the News Media Trust questionnaire at both article and outlet levels, plus two behaviors: source-checking and subscription decisions.": 1
+ },
+ "version": "insight-verify-v4"
+}

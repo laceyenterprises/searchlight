@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6090cfdee5a89bd4",
+ "resolved_url": "https://www.mindstudio.ai/blog/ai-agents-customer-support-ways",
+ "url": "https://www.mindstudio.ai/blog/ai-agents-customer-support-ways",
+ "verdicts": {
+  "Agent assist tools are reported to improve first contact resolution by 20%.": 1,
+  "Companies using AI agents for initial customer contact reported first response times dropping from 12 minutes to 12 seconds.": 1,
+  "Companies using AI-powered ticket routing see a 30% improvement in first contact resolution, as tickets reach the right person instead of bouncing between teams.": 1,
+  "Companies using agent assist tools (AI co-pilots for human agents) report a 35% reduction in average handle time.": 1,
+  "Support agents save 5-10 minutes per ticket when unified customer data removes the need to search for information.": 1,
+  "Training time for new support agents drops by 50% in many organizations using agent assist AI.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "70bed98245a341fb",
+ "resolved_url": "https://www.stripedhorse.com/blog/website-traffic-sources",
+ "url": "https://www.stripedhorse.com/blog/website-traffic-sources",
+ "verdicts": {
+  "Analytics platforms typically separate social media traffic into organic social and paid social channels.": 1,
+  "Google Analytics 4's Traffic acquisition report splits sessions by 'Session primary channel group' into Direct, Organic Search, Referral, Paid Search, Social, Email, and other channels.": 1,
+  "The Striped Horse blog lists organic search, paid ads, social media, email, direct visits, referrals, and AI tools like ChatGPT and Perplexity as the core traffic source channels.": 1,
+  "The Striped Horse blog reports that organic search accounts for roughly 53% of all website traffic across industries, making it the largest single traffic source for most websites.": 1,
+  "The Striped Horse blog reports that organic search's share of traffic rises to about 64% for B2B sites.": 1
+ },
+ "version": "insight-verify-v4"
+}

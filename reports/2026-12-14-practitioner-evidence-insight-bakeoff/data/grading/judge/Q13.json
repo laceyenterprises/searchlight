@@ -1,0 +1,1609 @@
+{
+ "digest": "097164596ec69b63",
+ "text_digests": {
+  "Q13-k10": "ea967c39e5599b11",
+  "Q13-k100": "a203c7a5a71216f5",
+  "Q13-k101": "d0d86e9693c80466",
+  "Q13-k102": "025029f4fd4d4a2b",
+  "Q13-k103": "01cb546203146491",
+  "Q13-k104": "cf35fe6c36102cf4",
+  "Q13-k105": "71cd8952cff1136d",
+  "Q13-k106": "e756566099e995a0",
+  "Q13-k108": "eb3e9a7af8e54272",
+  "Q13-k109": "9bfd61fa457de4e6",
+  "Q13-k11": "5e3c9e98c0e0278d",
+  "Q13-k110": "819c9bb9f89f795d",
+  "Q13-k111": "ce8016acc42e06c5",
+  "Q13-k112": "5693cfea9487619c",
+  "Q13-k113": "ae9381e93afa6fd2",
+  "Q13-k114": "2cc7b99ae13e024d",
+  "Q13-k115": "80fe780fcda95978",
+  "Q13-k116": "e763072c67d228d4",
+  "Q13-k117": "74974c569bb552fd",
+  "Q13-k12": "66b16637ef31874b",
+  "Q13-k120": "fcb45454d2dfa0d3",
+  "Q13-k122": "d0865483ad715383",
+  "Q13-k124": "7dac52ab69eb0910",
+  "Q13-k125": "f2b96004dae847fa",
+  "Q13-k126": "8d27c2fbf1916cfa",
+  "Q13-k127": "95cd201940690178",
+  "Q13-k128": "79fef905091118d9",
+  "Q13-k130": "96d71e0943b85296",
+  "Q13-k133": "f1de842ea2a6f58b",
+  "Q13-k135": "ee5f5909161999be",
+  "Q13-k136": "1de55ba74caf6e74",
+  "Q13-k137": "7c3282a5ee41dd81",
+  "Q13-k139": "94746488aa79e17b",
+  "Q13-k14": "783cb9c27176ad1e",
+  "Q13-k140": "b4a484b795e22f79",
+  "Q13-k141": "624408d1d3eb7238",
+  "Q13-k142": "ef016662492463b3",
+  "Q13-k144": "7a7ca13acc5ac78a",
+  "Q13-k145": "e624c5964e3c0848",
+  "Q13-k147": "8c68f7c44466043e",
+  "Q13-k148": "386633aa67c1c79c",
+  "Q13-k149": "3858d6a6614c8ae0",
+  "Q13-k15": "c4e3b4f3ed9a8729",
+  "Q13-k150": "97616ab568a56e1a",
+  "Q13-k151": "dd83729f76281588",
+  "Q13-k153": "ec3340a1c359ff76",
+  "Q13-k154": "074248aed3fca984",
+  "Q13-k155": "a68a20b5dfd82606",
+  "Q13-k156": "a561e3303b77b5c7",
+  "Q13-k157": "0122e622e80a24cf",
+  "Q13-k159": "ca800771c305f028",
+  "Q13-k16": "496ff01c69efcab3",
+  "Q13-k160": "f87fec02bfffa54f",
+  "Q13-k161": "8b8be22fd33dbec0",
+  "Q13-k162": "e917cf663addd195",
+  "Q13-k163": "32d58f386e1579ad",
+  "Q13-k164": "cdfebe0c2653b202",
+  "Q13-k166": "664498dbbe28acdc",
+  "Q13-k168": "0298da894e4cdc43",
+  "Q13-k169": "da6b48d8081999d2",
+  "Q13-k17": "7be4a72f1d23a980",
+  "Q13-k170": "83c35a0cccf2c115",
+  "Q13-k172": "bdf36e6c58a141e0",
+  "Q13-k173": "f93f54973f2637b6",
+  "Q13-k174": "d2c0fdb460ad2e02",
+  "Q13-k175": "a8ab0902df92aae2",
+  "Q13-k176": "f888956874feb39f",
+  "Q13-k177": "880406fc95538118",
+  "Q13-k178": "33773c4ee3796e90",
+  "Q13-k179": "8af6f699efd30bd6",
+  "Q13-k18": "76c47b7ee7507522",
+  "Q13-k181": "533a795431d426ae",
+  "Q13-k182": "b968de025155299c",
+  "Q13-k183": "bc67636adf37df97",
+  "Q13-k184": "0a12e29fc64c6d40",
+  "Q13-k185": "512526c73392beb6",
+  "Q13-k186": "5360c4291fbedcd7",
+  "Q13-k187": "bf8e2f56eb05a8c1",
+  "Q13-k19": "999b4713ac856c9d",
+  "Q13-k190": "b06095ec40444980",
+  "Q13-k191": "122006a96c47bb87",
+  "Q13-k192": "0f647869838c159c",
+  "Q13-k193": "2cadb2b127025cbc",
+  "Q13-k194": "1925dbc90841db39",
+  "Q13-k195": "590ef87ee8547c98",
+  "Q13-k196": "a9ceefdcb6ee351f",
+  "Q13-k198": "987c5bf45fff9fa1",
+  "Q13-k199": "2c68b5d0eaaf45bb",
+  "Q13-k2": "8500fbbd71f641f0",
+  "Q13-k20": "331db7725e0653c2",
+  "Q13-k200": "48a86ba0359a9eba",
+  "Q13-k201": "e4fb7fd1d17f8e2e",
+  "Q13-k202": "28fb9d8abcaf3835",
+  "Q13-k203": "954aa20cdf784668",
+  "Q13-k204": "156716a1249b3bfa",
+  "Q13-k205": "24e92922d65fcf71",
+  "Q13-k206": "475516e8179377c7",
+  "Q13-k207": "19ec5c96c2827172",
+  "Q13-k208": "e67c40563f97ccbf",
+  "Q13-k21": "3784aadaeb711ee9",
+  "Q13-k210": "009a0abfa9ae302c",
+  "Q13-k211": "74208dc8388eafe4",
+  "Q13-k213": "9e4e5da51effb31c",
+  "Q13-k214": "1f69af67d3b8e182",
+  "Q13-k215": "53ee583acd77f0fe",
+  "Q13-k217": "3525787e1c0daad8",
+  "Q13-k218": "0858fca8cef3a3d0",
+  "Q13-k219": "25c20ad3d345849c",
+  "Q13-k22": "0c4605e76e5f3804",
+  "Q13-k220": "6beea98809a6f674",
+  "Q13-k221": "ae82a2cf5552e257",
+  "Q13-k223": "5ac77ef71070fec4",
+  "Q13-k224": "37dc1af9ca28059d",
+  "Q13-k225": "9b17648dc28ba988",
+  "Q13-k226": "0d97350a474bc7be",
+  "Q13-k227": "36b2400940c118e7",
+  "Q13-k228": "e382eb17cd5a5eaa",
+  "Q13-k229": "a2dbba3392648c47",
+  "Q13-k23": "a60e9e674cff802f",
+  "Q13-k230": "969a88441ac78e9f",
+  "Q13-k231": "02f0d13b889e7905",
+  "Q13-k232": "b41501b7da6e1cf3",
+  "Q13-k234": "859dac3994600486",
+  "Q13-k235": "a8a723179447cbe3",
+  "Q13-k236": "f4255750db4d469c",
+  "Q13-k237": "171db4b549b3ce01",
+  "Q13-k238": "e931adc7b91f749f",
+  "Q13-k239": "ebe744dc1b5f181a",
+  "Q13-k24": "d513bc11b6db6855",
+  "Q13-k240": "ae37b73a24143831",
+  "Q13-k241": "4d44db632fb15c15",
+  "Q13-k243": "6530dbe6683b2061",
+  "Q13-k246": "e69cbb7d83c578ae",
+  "Q13-k247": "ed7a4331c19ea819",
+  "Q13-k248": "b78329b543976600",
+  "Q13-k249": "b827b3bd5c1c2ec8",
+  "Q13-k25": "3dd84e304a7f9bf5",
+  "Q13-k250": "852e3a5d384f38fd",
+  "Q13-k251": "9b4373ae52731736",
+  "Q13-k252": "4adafd18e2eed35b",
+  "Q13-k253": "7db847ac4dac6f97",
+  "Q13-k254": "c40bdd6bec57509c",
+  "Q13-k255": "de0e694004668071",
+  "Q13-k256": "d81ca4d4056b4366",
+  "Q13-k257": "ff7521ef7b67cff6",
+  "Q13-k259": "02bf39880c797773",
+  "Q13-k26": "0d7688e0a80ef1dc",
+  "Q13-k260": "b65dcb2aace6b38e",
+  "Q13-k261": "861d3d23025a5eb7",
+  "Q13-k262": "0d31b59498489681",
+  "Q13-k263": "0c61e5c79e7508e4",
+  "Q13-k264": "4c461123ff111629",
+  "Q13-k265": "5a71e554951f0893",
+  "Q13-k266": "c7b349fa5ede0209",
+  "Q13-k267": "458ba2411b6defdd",
+  "Q13-k268": "b045b661fc3c1d66",
+  "Q13-k27": "559a7f003e8fbfd7",
+  "Q13-k271": "a5746ec1d27e6fca",
+  "Q13-k272": "9e3384f7dec14716",
+  "Q13-k273": "c81fa991a6407a7e",
+  "Q13-k275": "61b5910c0a1cfab5",
+  "Q13-k276": "7a42f6e4970379e8",
+  "Q13-k278": "df383ea6408be1c8",
+  "Q13-k279": "10de7a963dfebc82",
+  "Q13-k28": "12ee61599f28c76f",
+  "Q13-k280": "0b04aeedc42e2aeb",
+  "Q13-k281": "26e8f55c6dd79773",
+  "Q13-k282": "47bbb6fe1cf76346",
+  "Q13-k283": "12bd249e9d6746c1",
+  "Q13-k284": "c5b70f5a8ec23057",
+  "Q13-k285": "259cdadaed1dc3a5",
+  "Q13-k286": "0bca4870fe92a94d",
+  "Q13-k288": "2ad05b7d023b227d",
+  "Q13-k289": "fa42deb35ab03402",
+  "Q13-k290": "a6021768520b1e19",
+  "Q13-k291": "5c5cfc3246f6e06c",
+  "Q13-k292": "bde2ee282a31dbcb",
+  "Q13-k293": "d30f007d7a776e81",
+  "Q13-k294": "2416c5fc2b91b794",
+  "Q13-k295": "6f4c53e48a32ab27",
+  "Q13-k296": "b87484c2b6a5c8a3",
+  "Q13-k297": "909cb844f656440f",
+  "Q13-k298": "37576126956015d1",
+  "Q13-k299": "3a972a03d447edd6",
+  "Q13-k30": "f94a9724ac7a2304",
+  "Q13-k301": "10ec4b1a56ee001c",
+  "Q13-k302": "1853ffcbeb722734",
+  "Q13-k303": "10c019b9c1af2173",
+  "Q13-k305": "532726d518f39e88",
+  "Q13-k306": "aa2812a3b9ebe3d2",
+  "Q13-k307": "7bed72459319b46a",
+  "Q13-k308": "83a133c72700efde",
+  "Q13-k309": "5ca00473607f71ae",
+  "Q13-k31": "da50fd94bda33db9",
+  "Q13-k310": "1565209c0aa9c27f",
+  "Q13-k311": "7c32b6b0f9cb0bfa",
+  "Q13-k312": "f30ee30f30b80bfd",
+  "Q13-k313": "12c407989b380dc3",
+  "Q13-k314": "0892f44009dccd02",
+  "Q13-k315": "33a1a52e86360e36",
+  "Q13-k316": "5f1f1611763ae6e4",
+  "Q13-k317": "0ddbbb8a269e99e8",
+  "Q13-k318": "45377d4ff58c540e",
+  "Q13-k319": "c741634ffd2a69d4",
+  "Q13-k32": "79291f4c61629aae",
+  "Q13-k320": "f2ee717f145a392c",
+  "Q13-k321": "72ded66ad2294dee",
+  "Q13-k322": "c76b39520ae17484",
+  "Q13-k323": "84699f42f20a7be6",
+  "Q13-k324": "79c74c24e75f6336",
+  "Q13-k325": "7bf05962c1ea1358",
+  "Q13-k326": "4ab9a65f49b45f5b",
+  "Q13-k327": "b106bd8a45239d5a",
+  "Q13-k33": "0a3bec4dce21fdf1",
+  "Q13-k34": "5fc8f5f760d1a692",
+  "Q13-k35": "3d9043dbd8e1ba56",
+  "Q13-k36": "3e1084c7bb3346b4",
+  "Q13-k37": "efa3bb5bb2c41446",
+  "Q13-k38": "219a90c6e473038e",
+  "Q13-k4": "368611f5f2259d8b",
+  "Q13-k41": "da74b17d1e236485",
+  "Q13-k43": "84dcfc7ae21b0640",
+  "Q13-k45": "dfe27246960d4bd2",
+  "Q13-k49": "d47459f4e108f827",
+  "Q13-k5": "87a71191124aa659",
+  "Q13-k50": "582316ebc02d4bbd",
+  "Q13-k52": "9a17c717b65cc1e8",
+  "Q13-k53": "f4a548eae889a994",
+  "Q13-k55": "15b5fcfd8012c470",
+  "Q13-k56": "56a5fbaea1d21bf0",
+  "Q13-k57": "31d19c49da6903e0",
+  "Q13-k58": "e07111eb6bf44951",
+  "Q13-k59": "fe6f522b4523c0e2",
+  "Q13-k6": "c7c25cea9a418a75",
+  "Q13-k60": "3334658263d4453a",
+  "Q13-k61": "e80b426e0a374d99",
+  "Q13-k62": "e920ace0b0a1df8a",
+  "Q13-k63": "4c767fa9640ce9a1",
+  "Q13-k64": "cf854b5e28460d9f",
+  "Q13-k65": "6df22ca9a04381d6",
+  "Q13-k68": "9d0b045ec016a111",
+  "Q13-k69": "f6c078d36b57934b",
+  "Q13-k7": "a4af7e8c5ff462fa",
+  "Q13-k70": "a3277c708defa856",
+  "Q13-k71": "a853baf2d6d9ada8",
+  "Q13-k75": "82ef5654f0294327",
+  "Q13-k76": "d1bae2124aebbece",
+  "Q13-k77": "6f25337c8d3be0ba",
+  "Q13-k78": "5c7855a08b3f5f10",
+  "Q13-k8": "ca4c11c791edc228",
+  "Q13-k82": "bb96c6a819f4c545",
+  "Q13-k83": "06fa06c43fd651ad",
+  "Q13-k84": "50e1d6e9f5e0b962",
+  "Q13-k85": "0c375ac23624f05c",
+  "Q13-k86": "9cf9b0ae74499c97",
+  "Q13-k87": "2dff07a6d1ea9fc2",
+  "Q13-k88": "b6acf47d9297207b",
+  "Q13-k89": "7318f7623a7ff9f1",
+  "Q13-k9": "7febce3556ee1072",
+  "Q13-k91": "e8f10ad12f62c0d8",
+  "Q13-k92": "421f050dddb48017",
+  "Q13-k93": "3e6744ef8fa800f9",
+  "Q13-k95": "227cf34bbe148bb4",
+  "Q13-k96": "3f6b9bc143167ad0",
+  "Q13-k97": "d3517f6a100ad2c1",
+  "Q13-k98": "78b7073351edb43c",
+  "Q13-k99": "c7d3da0a864a4594"
+ },
+ "values": {
+  "Q13-k10": {
+   "position": 239,
+   "reason": "This buyer measurement shows demonstrated understanding of their constraints (56%) far outweighs product strength (14%) and market leadership (11%) for trust.",
+   "score": 3
+  },
+  "Q13-k100": {
+   "position": 209,
+   "reason": "This shows buyers value thought leadership but does not identify which evidence types make it credible.",
+   "score": 1
+  },
+  "Q13-k101": {
+   "position": 233,
+   "reason": "This buyer statistic on customer logos and testimonials as a trust signal is a specific measured evidence type.",
+   "score": 2
+  },
+  "Q13-k102": {
+   "position": 147,
+   "reason": "Ranked percentages for testimonials (55%) and case studies (54%) as trust elements, a specific buyer-survey result.",
+   "score": 2
+  },
+  "Q13-k103": {
+   "position": 24,
+   "reason": "Relevance by industry, company size and use case as the key credibility factor is a specific design detail.",
+   "score": 2
+  },
+  "Q13-k104": {
+   "position": 180,
+   "reason": "Counterpoint data showing thought leadership is the lowest-ranked shortlisting factor at 24%, but it does not address credibility evidence.",
+   "score": 1
+  },
+  "Q13-k105": {
+   "position": 221,
+   "reason": "This buyer preference for demonstrable technical expertise over awards or sponsorships is relevant, though no figures are given.",
+   "score": 2
+  },
+  "Q13-k106": {
+   "position": 38,
+   "reason": "Help with vendor selection is an impact statistic and does not name an evidence type.",
+   "score": 0
+  },
+  "Q13-k108": {
+   "position": 31,
+   "reason": "This gives a specific measured ranking of named testimonials as the most trusted customer evidence at 64%.",
+   "score": 3
+  },
+  "Q13-k109": {
+   "position": 23,
+   "reason": "The 39% figure for analyst reports as a trust builder is a specific survey figure for one evidence type.",
+   "score": 2
+  },
+  "Q13-k11": {
+   "position": 21,
+   "reason": "This survey has a trend baseline (59% in 2019 to 73%) showing thought leadership is trusted over marketing materials, though it names no evidence type.",
+   "score": 2
+  },
+  "Q13-k110": {
+   "position": 222,
+   "reason": "This shows advocacy effects of thought leadership, not which evidence makes it credible.",
+   "score": 1
+  },
+  "Q13-k111": {
+   "position": 178,
+   "reason": "Vague generational trend without a figure.",
+   "score": 1
+  },
+  "Q13-k112": {
+   "position": 123,
+   "reason": "A generic framing of the evidence types buyers want.",
+   "score": 1
+  },
+  "Q13-k113": {
+   "position": 212,
+   "reason": "This buyer data on information sources (peers, engineers, vendor sites) is relevant to trusted sources but not specific to thought leadership credibility.",
+   "score": 2
+  },
+  "Q13-k114": {
+   "position": 186,
+   "reason": "Impact metric that does not address which evidence makes content credible.",
+   "score": 1
+  },
+  "Q13-k115": {
+   "position": 116,
+   "reason": "Measured result that reputation is the top shortlist factor, but it concerns supplier selection rather than thought leadership credibility.",
+   "score": 1
+  },
+  "Q13-k116": {
+   "position": 255,
+   "reason": "Specific percentages on which content buyers seek out, but it bears only indirectly on what makes thought leadership credible.",
+   "score": 1
+  },
+  "Q13-k117": {
+   "position": 83,
+   "reason": "A specific buyer survey score ranking application-specific expertise as the top technical credibility factor, a measured result that can shape content strategy.",
+   "score": 3
+  },
+  "Q13-k12": {
+   "position": 22,
+   "reason": "The 77% preference for deep subject matter experts over executives is a specific buyer finding that shapes how authors are chosen.",
+   "score": 3
+  },
+  "Q13-k120": {
+   "position": 167,
+   "reason": "Survey of 811 respondents ranking analyst reports, third-party reviews and peer recommendations as trusted evidence types directly answers the question.",
+   "score": 2
+  },
+  "Q13-k122": {
+   "position": 139,
+   "reason": "A vendor representative's claim without survey figures.",
+   "score": 1
+  },
+  "Q13-k124": {
+   "position": 151,
+   "reason": "Survey result that independent third parties increase credibility directly answers the question, though 'substantial majority' gives no exact figure.",
+   "score": 2
+  },
+  "Q13-k125": {
+   "position": 67,
+   "reason": "A quantified buyer finding on the role of trusted recommendations in shortlisting, which is related to peer evidence but only moderately on-question.",
+   "score": 2
+  },
+  "Q13-k126": {
+   "position": 230,
+   "reason": "This buyer survey quantifies trust in vendor data alongside a desire for external validation, which informs evidence sourcing.",
+   "score": 2
+  },
+  "Q13-k127": {
+   "position": 125,
+   "reason": "Explicitly the source's own reading rather than survey data.",
+   "score": 0
+  },
+  "Q13-k128": {
+   "position": 144,
+   "reason": "Shows that proof matters for winning business but does not specify what kind of evidence.",
+   "score": 1
+  },
+  "Q13-k130": {
+   "position": 223,
+   "reason": "This is a statistic on AI use in large purchases and is only tangential to thought leadership credibility.",
+   "score": 1
+  },
+  "Q13-k133": {
+   "position": 62,
+   "reason": "Quantifies the reputational cost of poor content from a named buyer study, which shows quality risk but not which evidence types build credibility.",
+   "score": 2
+  },
+  "Q13-k135": {
+   "position": 183,
+   "reason": "Respondent-fit advice from a vendor guide is a minor design detail.",
+   "score": 1
+  },
+  "Q13-k136": {
+   "position": 76,
+   "reason": "An executive survey ranking originality, unique perspective and proprietary data as quality drivers, measured and directly on-question.",
+   "score": 2
+  },
+  "Q13-k137": {
+   "position": 203,
+   "reason": "This is a vendor marketer claim about original research and gives no buyer survey data.",
+   "score": 1
+  },
+  "Q13-k139": {
+   "position": 130,
+   "reason": "Context on AI use in buying, which is not about credibility evidence.",
+   "score": 0
+  },
+  "Q13-k14": {
+   "position": 159,
+   "reason": "Quantifies the gap in perceived insight quality but does not specify credibility-driving evidence types.",
+   "score": 1
+  },
+  "Q13-k140": {
+   "position": 25,
+   "reason": "Reading-time data explicitly does not identify credibility-building evidence types.",
+   "score": 0
+  },
+  "Q13-k141": {
+   "position": 27,
+   "reason": "This is a guide's credibility checklist for survey reports, not a buyer survey finding.",
+   "score": 1
+  },
+  "Q13-k142": {
+   "position": 135,
+   "reason": "Shows the impact of thought leadership on openness to outreach, not what makes it credible.",
+   "score": 1
+  },
+  "Q13-k144": {
+   "position": 77,
+   "reason": "A vendor framework for good versus weak data practice, which is generic and not drawn from buyer data.",
+   "score": 1
+  },
+  "Q13-k145": {
+   "position": 36,
+   "reason": "This is a general blog statement about human voices adding perspective, with no measurement.",
+   "score": 1
+  },
+  "Q13-k147": {
+   "position": 157,
+   "reason": "About information sources buyers rely on, not what makes thought leadership credible, so it is only tangential.",
+   "score": 1
+  },
+  "Q13-k148": {
+   "position": 249,
+   "reason": "This general finding that buyers vet vendors via thought leadership adds no specifics on evidence types.",
+   "score": 1
+  },
+  "Q13-k149": {
+   "position": 254,
+   "reason": "Vendor guide advice on methodology transparency, offered without buyer-survey evidence.",
+   "score": 1
+  },
+  "Q13-k15": {
+   "position": 226,
+   "reason": "This compares trust in thought leadership against marketing materials, but not the evidence types within it.",
+   "score": 1
+  },
+  "Q13-k150": {
+   "position": 94,
+   "reason": "A buyer ranking of case studies and testimonials among evidence types, on-question but lacking the full ranking context.",
+   "score": 2
+  },
+  "Q13-k151": {
+   "position": 75,
+   "reason": "Sample metadata that explicitly covers marketers rather than buyers, so it is off-question.",
+   "score": 0
+  },
+  "Q13-k153": {
+   "position": 42,
+   "reason": "This is an old, narrow-sample content consumption count with only weak relevance to credibility.",
+   "score": 1
+  },
+  "Q13-k154": {
+   "position": 14,
+   "reason": "Average channel counts concern distribution, not what makes evidence credible.",
+   "score": 0
+  },
+  "Q13-k155": {
+   "position": 68,
+   "reason": "Vendor advice that transparent participant descriptions build trust, a specific practice but without buyer data.",
+   "score": 1
+  },
+  "Q13-k156": {
+   "position": 244,
+   "reason": "This buyer trust finding that blind-but-verified evidence is nearly as credible as named evidence is a specific detail that could change evidence-sourcing practice.",
+   "score": 3
+  },
+  "Q13-k157": {
+   "position": 204,
+   "reason": "This marketer survey covers funnel usage, not what buyers find credible.",
+   "score": 0
+  },
+  "Q13-k159": {
+   "position": 256,
+   "reason": "A scope limitation on an older martech-buyer study that helps weigh evidence but doesn't itself say what buyers find credible.",
+   "score": 1
+  },
+  "Q13-k16": {
+   "position": 88,
+   "reason": "Edelman-LinkedIn 2026 buyer data naming first-hand customers as the most credible voice, with specific percentages, which could change content sourcing decisions.",
+   "score": 3
+  },
+  "Q13-k160": {
+   "position": 120,
+   "reason": "A list of formats with an admitted lack of buyer evidence behind it.",
+   "score": 0
+  },
+  "Q13-k161": {
+   "position": 261,
+   "reason": "Generic survey question-design advice from a vendor guide, not buyer evidence.",
+   "score": 0
+  },
+  "Q13-k162": {
+   "position": 194,
+   "reason": "Points to statistical proof and relevant use cases, but it is unquantified.",
+   "score": 1
+  },
+  "Q13-k163": {
+   "position": 265,
+   "reason": "Format-preference data from two surveys that informs production choices but concerns format more than the evidence that makes content credible.",
+   "score": 1
+  },
+  "Q13-k164": {
+   "position": 72,
+   "reason": "A marketer-practice statistic about funnel coverage, not buyer-reported credibility evidence.",
+   "score": 0
+  },
+  "Q13-k166": {
+   "position": 173,
+   "reason": "Explicitly the author's opinion rather than a buyer survey, though it offers a concrete case-study template.",
+   "score": 1
+  },
+  "Q13-k168": {
+   "position": 114,
+   "reason": "Explicitly not buyer-survey evidence on credibility.",
+   "score": 0
+  },
+  "Q13-k169": {
+   "position": 30,
+   "reason": "This is a commenter's opinion, not survey evidence.",
+   "score": 1
+  },
+  "Q13-k17": {
+   "position": 237,
+   "reason": "This buyer data shows peer recommendations (58%) outrank market leadership (39%), informing which credibility signals to emphasize.",
+   "score": 2
+  },
+  "Q13-k170": {
+   "position": 41,
+   "reason": "Starting-point data for review sites and analyst reports, with an age split, is relevant to which third-party evidence to obtain.",
+   "score": 2
+  },
+  "Q13-k172": {
+   "position": 129,
+   "reason": "A peer-recommendation statistic that is not specific to thought leadership credibility.",
+   "score": 1
+  },
+  "Q13-k173": {
+   "position": 54,
+   "reason": "Concerns channel effectiveness as rated by marketers, not by buyers, and the finding itself says it is off-question.",
+   "score": 0
+  },
+  "Q13-k174": {
+   "position": 52,
+   "reason": "Agency opinion on what makes research useful, with no buyer survey data behind it.",
+   "score": 1
+  },
+  "Q13-k175": {
+   "position": 55,
+   "reason": "Useful writing guidance that favors specific over vague case-study claims, but it is an article opinion without buyer survey data.",
+   "score": 1
+  },
+  "Q13-k176": {
+   "position": 202,
+   "reason": "This is a generic statement about buyers preferring expertise, with no measured result.",
+   "score": 1
+  },
+  "Q13-k177": {
+   "position": 102,
+   "reason": "An unsupported article claim about AI summaries, not buyer-survey evidence on credibility.",
+   "score": 0
+  },
+  "Q13-k178": {
+   "position": 89,
+   "reason": "A buyer-behavior statistic about sales contact, not about evidence types that confer credibility.",
+   "score": 1
+  },
+  "Q13-k179": {
+   "position": 257,
+   "reason": "Describes a survey's sample size and topic without reporting any finding about which proof types build trust.",
+   "score": 1
+  },
+  "Q13-k18": {
+   "position": 218,
+   "reason": "This executive survey shows 57% value original research and data unavailable elsewhere and 51% value human judgement, directly measuring credibility evidence types.",
+   "score": 3
+  },
+  "Q13-k181": {
+   "position": 112,
+   "reason": "Survey data on thought leadership outcomes (alignment, risk reduction) rather than on what makes it credible.",
+   "score": 1
+  },
+  "Q13-k182": {
+   "position": 170,
+   "reason": "Practitioner opinion on what earns attention, with no buyer data.",
+   "score": 0
+  },
+  "Q13-k183": {
+   "position": 181,
+   "reason": "Article opinion on depth and specificity without data.",
+   "score": 0
+  },
+  "Q13-k184": {
+   "position": 58,
+   "reason": "A generic claim about trust-building with no data or evidence types.",
+   "score": 0
+  },
+  "Q13-k185": {
+   "position": 236,
+   "reason": "This is an argument for inspectable proprietary evidence that lists concrete types, but it is not buyer-measured.",
+   "score": 1
+  },
+  "Q13-k186": {
+   "position": 216,
+   "reason": "This vendor guidance on transparency duplicates k14 and is not buyer data.",
+   "score": 1
+  },
+  "Q13-k187": {
+   "position": 252,
+   "reason": "A generic article recommendation about explaining methodology, with no buyer-survey data behind it.",
+   "score": 1
+  },
+  "Q13-k19": {
+   "position": 69,
+   "reason": "A quantified buyer finding from a named study that content revealing unrecognized challenges is valued, which can directly guide content design.",
+   "score": 2
+  },
+  "Q13-k190": {
+   "position": 160,
+   "reason": "Vendor guide advice on narrative framing, not buyer survey data.",
+   "score": 0
+  },
+  "Q13-k191": {
+   "position": 124,
+   "reason": "A methodological caveat showing the contributor-credibility results were hypothetical, which matters for weighing related findings.",
+   "score": 2
+  },
+  "Q13-k192": {
+   "position": 60,
+   "reason": "Gives a survey sample size without any finding attached, so it has little value on its own.",
+   "score": 1
+  },
+  "Q13-k193": {
+   "position": 117,
+   "reason": "A definition of 'trusted' content as reasoned arguments backed by evidence, which corroborates the theme but is generic.",
+   "score": 1
+  },
+  "Q13-k194": {
+   "position": 187,
+   "reason": "Buyer-stated top defining traits (data-backed, original, unbiased) directly answer the question, though percentages are absent.",
+   "score": 2
+  },
+  "Q13-k195": {
+   "position": 118,
+   "reason": "Concerns sharing behavior, not credibility.",
+   "score": 0
+  },
+  "Q13-k196": {
+   "position": 208,
+   "reason": "This buyer survey result ranks real-world experience as the top credibility trait, directly answering the question, though without percentages.",
+   "score": 2
+  },
+  "Q13-k198": {
+   "position": 197,
+   "reason": "Forrester's 86% figure for third-party backing increasing trust is a strong measured result that could shape evidence-sourcing practice.",
+   "score": 3
+  },
+  "Q13-k199": {
+   "position": 259,
+   "reason": "A research firm's definition listing evidence-backing as one quality trait, which is somewhat generic and doesn't quantify buyer preference.",
+   "score": 1
+  },
+  "Q13-k2": {
+   "position": 196,
+   "reason": "Specific 80% buyer preference for combining third-party data with proprietary insight is a concrete sourcing design decision.",
+   "score": 3
+  },
+  "Q13-k20": {
+   "position": 154,
+   "reason": "Identifiable expertise over faceless commentary is a relevant credibility signal, but it has no quantification.",
+   "score": 1
+  },
+  "Q13-k200": {
+   "position": 19,
+   "reason": "Calling for objective, data-backed and timely content is a generic statement without measurement.",
+   "score": 1
+  },
+  "Q13-k201": {
+   "position": 71,
+   "reason": "Buyer research identifying case studies, technical documentation and benchmark reports as proof points used for internal persuasion, which is specific and actionable.",
+   "score": 2
+  },
+  "Q13-k202": {
+   "position": 3,
+   "reason": "This is useful detail that executives check who said a claim and what research backs it, though it gives no figures.",
+   "score": 2
+  },
+  "Q13-k203": {
+   "position": 156,
+   "reason": "An executive's opinion favoring evidence-based content that corroborates other findings but is not survey data.",
+   "score": 1
+  },
+  "Q13-k204": {
+   "position": 145,
+   "reason": "Confirms 'evidence-based' as a rated quality dimension, which corroborates the theme.",
+   "score": 1
+  },
+  "Q13-k205": {
+   "position": 65,
+   "reason": "Explains why buyers distrust biased content, which supports balance and objectivity as a credibility factor but carries no numbers.",
+   "score": 1
+  },
+  "Q13-k206": {
+   "position": 2,
+   "reason": "Buyers ranking survey and benchmark reports among the top shared content types is a specific survey signal that original research carries weight.",
+   "score": 2
+  },
+  "Q13-k207": {
+   "position": 207,
+   "reason": "This lists credibility ingredients (experience, research data, expert bylines) linked to a manufacturing survey, but gives no figures.",
+   "score": 2
+  },
+  "Q13-k208": {
+   "position": 205,
+   "reason": "This vendor assertion that research turns opinion into insight is generic and not buyer-reported.",
+   "score": 1
+  },
+  "Q13-k21": {
+   "position": 131,
+   "reason": "A qualitative preference for substantive, challenging thinking that corroborates other findings.",
+   "score": 1
+  },
+  "Q13-k210": {
+   "position": 262,
+   "reason": "A specific figure showing case studies are among the top content buyers share with their committee, which corroborates customer proof as credible evidence.",
+   "score": 2
+  },
+  "Q13-k211": {
+   "position": 93,
+   "reason": "Definitional framing of 'useful' content, not buyer survey evidence.",
+   "score": 0
+  },
+  "Q13-k213": {
+   "position": 245,
+   "reason": "This buyer finding that source and methodology disclosure and data visualization increase trust is a concrete, actionable design requirement.",
+   "score": 3
+  },
+  "Q13-k214": {
+   "position": 70,
+   "reason": "A counterintuitive buyer finding that unique perspectives and decisive viewpoints rank lowest, which could change how content teams prioritize.",
+   "score": 3
+  },
+  "Q13-k215": {
+   "position": 189,
+   "reason": "Producer-side prevalence stat, not buyer credibility data.",
+   "score": 1
+  },
+  "Q13-k217": {
+   "position": 53,
+   "reason": "Definitional framing of a content category, not buyer-reported evidence of credibility.",
+   "score": 0
+  },
+  "Q13-k218": {
+   "position": 193,
+   "reason": "Qualitative restatement of the third-party credibility point covered quantitatively in k48.",
+   "score": 1
+  },
+  "Q13-k219": {
+   "position": 238,
+   "reason": "This buyer survey shows 93% trust brands that invest in original research more, a strong measured signal for research-based evidence.",
+   "score": 3
+  },
+  "Q13-k22": {
+   "position": 43,
+   "reason": "This is a comparative ranking of customer, creator and independent expert voices with exact percentages, which directly guides evidence choice.",
+   "score": 3
+  },
+  "Q13-k220": {
+   "position": 172,
+   "reason": "Shows thought leadership raises trust but does not specify evidence types.",
+   "score": 1
+  },
+  "Q13-k221": {
+   "position": 225,
+   "reason": "This is an organization satisfaction metric, not a buyer view.",
+   "score": 0
+  },
+  "Q13-k223": {
+   "position": 247,
+   "reason": "This is sample metadata for a consulting buyer survey, offering context only.",
+   "score": 1
+  },
+  "Q13-k224": {
+   "position": 251,
+   "reason": "A sampled buyer survey of 300 manufacturing buyers in which C-level executives named strong research data and recognized experts as credibility traits, which answers the question directly.",
+   "score": 3
+  },
+  "Q13-k225": {
+   "position": 150,
+   "reason": "Points to buyer perception of vendor bias as a credibility problem, but has no measured figure, so it mainly corroborates.",
+   "score": 1
+  },
+  "Q13-k226": {
+   "position": 46,
+   "reason": "This survey mixes producers with purchasers and concerns writing quality rather than evidence, so its value is minor.",
+   "score": 1
+  },
+  "Q13-k227": {
+   "position": 20,
+   "reason": "This is a general executive sentiment about credible data with no figures.",
+   "score": 1
+  },
+  "Q13-k228": {
+   "position": 80,
+   "reason": "Describes what buyers do after reading thought leadership, not what evidence makes it credible.",
+   "score": 1
+  },
+  "Q13-k229": {
+   "position": 74,
+   "reason": "A buyer finding that external voices, especially customers, increase credibility, directly on-question but without numbers here.",
+   "score": 2
+  },
+  "Q13-k23": {
+   "position": 48,
+   "reason": "This survey figure concerns the buying group's assessment of a vendor, not evidence types.",
+   "score": 1
+  },
+  "Q13-k230": {
+   "position": 96,
+   "reason": "A survey finding that detailed recommendations and case studies help executives act, on-question but without figures.",
+   "score": 1
+  },
+  "Q13-k231": {
+   "position": 115,
+   "reason": "Research ties credible data, detailed recommendations and case studies to actionability, which is moderately specific.",
+   "score": 2
+  },
+  "Q13-k232": {
+   "position": 235,
+   "reason": "This is generic advice.",
+   "score": 0
+  },
+  "Q13-k234": {
+   "position": 12,
+   "reason": "This research framework covers impact dimensions but does not identify specific evidence types.",
+   "score": 1
+  },
+  "Q13-k235": {
+   "position": 195,
+   "reason": "Definitional framing of authoritative and original without measurement.",
+   "score": 1
+  },
+  "Q13-k236": {
+   "position": 34,
+   "reason": "This is a reviewer quality-score change tied to real-world examples, a minor but concrete data point.",
+   "score": 1
+  },
+  "Q13-k237": {
+   "position": 227,
+   "reason": "This AI attitude statistic is tangential to credibility evidence.",
+   "score": 0
+  },
+  "Q13-k238": {
+   "position": 10,
+   "reason": "This is a concrete case where a reviewer credited credibility to transparent methodology, named respondents and sample size, which is a useful production detail.",
+   "score": 2
+  },
+  "Q13-k239": {
+   "position": 59,
+   "reason": "Points to year-on-year comparisons as a distinguishing research feature, a specific design detail from a quality review rather than a buyer survey.",
+   "score": 2
+  },
+  "Q13-k24": {
+   "position": 182,
+   "reason": "Specific practice of documenting a number's source, period and limitations to survive AI summarization is relevant for AI-mediated distribution.",
+   "score": 2
+  },
+  "Q13-k240": {
+   "position": 253,
+   "reason": "A measured comparison (56% of C-suite vs 44% of all buyers) showing original research matters more to executives, which is useful for targeting, though the survey source isn't named.",
+   "score": 2
+  },
+  "Q13-k241": {
+   "position": 188,
+   "reason": "Actionability is presented as an impact marker, which only indirectly relates to credibility.",
+   "score": 1
+  },
+  "Q13-k243": {
+   "position": 260,
+   "reason": "Sample metadata (May 2023, Forrester, n=767) that gives context but carries no finding on its own.",
+   "score": 1
+  },
+  "Q13-k246": {
+   "position": 15,
+   "reason": "This is a marketer self-rating of effectiveness rather than buyer evidence, so it is only tangential.",
+   "score": 1
+  },
+  "Q13-k247": {
+   "position": 121,
+   "reason": "A marketer survey rather than a buyer survey, so it only indirectly answers the question.",
+   "score": 1
+  },
+  "Q13-k248": {
+   "position": 190,
+   "reason": "Practical guidance cited by 61% is a quantified credibility or value factor, though the exact question context is unclear.",
+   "score": 2
+  },
+  "Q13-k249": {
+   "position": 110,
+   "reason": "Survey data on trusting peer recommendations for purchases, which is relevant to trusted voices but not specific to thought leadership.",
+   "score": 1
+  },
+  "Q13-k25": {
+   "position": 1,
+   "reason": "This survey measures buyer appetite for provocative insights, which is a content trait rather than an evidence type.",
+   "score": 1
+  },
+  "Q13-k250": {
+   "position": 243,
+   "reason": "This buyer statistic on relevance to an active decision (57%) is useful for the content-selection criteria teams use.",
+   "score": 2
+  },
+  "Q13-k251": {
+   "position": 158,
+   "reason": "Peer recommendations as the most trusted source gives some context on evidence types, but it is not specific to thought leadership.",
+   "score": 1
+  },
+  "Q13-k252": {
+   "position": 219,
+   "reason": "This vendor claim of a multiplier effect is unquantified and comes from marketers, not buyers.",
+   "score": 1
+  },
+  "Q13-k253": {
+   "position": 169,
+   "reason": "Generic framing without data.",
+   "score": 0
+  },
+  "Q13-k254": {
+   "position": 176,
+   "reason": "Generic assertion without data.",
+   "score": 0
+  },
+  "Q13-k255": {
+   "position": 119,
+   "reason": "A generic statement with no data.",
+   "score": 1
+  },
+  "Q13-k256": {
+   "position": 95,
+   "reason": "A buyer trust comparison showing peer recommendations over AI chatbots and white papers ranked last, specific and relevant to format choices.",
+   "score": 2
+  },
+  "Q13-k257": {
+   "position": 35,
+   "reason": "Recommending partnerships with industry experts is generic advice without data.",
+   "score": 1
+  },
+  "Q13-k259": {
+   "position": 192,
+   "reason": "Synthesis restating other findings, with no new data.",
+   "score": 1
+  },
+  "Q13-k26": {
+   "position": 6,
+   "reason": "Deal stalls caused by misaligned buying groups do not bear on which evidence types make content credible.",
+   "score": 0
+  },
+  "Q13-k260": {
+   "position": 47,
+   "reason": "This is a generic claim about product-independent data, with no figures.",
+   "score": 1
+  },
+  "Q13-k261": {
+   "position": 161,
+   "reason": "Survey of 797 leaders linking original research to trust is relevant, but it measures marketer views rather than buyer views.",
+   "score": 1
+  },
+  "Q13-k262": {
+   "position": 241,
+   "reason": "This marketer survey on interactive content is not about credibility.",
+   "score": 0
+  },
+  "Q13-k263": {
+   "position": 232,
+   "reason": "This marketer self-reported effectiveness (73% vs 29%) concerns expert collaboration, but it is not buyer-reported credibility.",
+   "score": 2
+  },
+  "Q13-k264": {
+   "position": 163,
+   "reason": "GenAI discovery share is useful context for AI agents but does not address credibility evidence.",
+   "score": 1
+  },
+  "Q13-k265": {
+   "position": 104,
+   "reason": "A practitioner opinion stressing independent research, which corroborates the theme but is not survey data.",
+   "score": 1
+  },
+  "Q13-k266": {
+   "position": 133,
+   "reason": "A practitioner view that data must be distilled into usable frameworks, a moderately useful design detail.",
+   "score": 2
+  },
+  "Q13-k267": {
+   "position": 229,
+   "reason": "This practitioner quote endorsing research-backed facts is anecdotal and generic.",
+   "score": 1
+  },
+  "Q13-k268": {
+   "position": 7,
+   "reason": "This is a generic description of what top marketers do, with no buyer data behind it.",
+   "score": 1
+  },
+  "Q13-k27": {
+   "position": 174,
+   "reason": "Quality can offset brand recognition, but the finding does not identify evidence types.",
+   "score": 1
+  },
+  "Q13-k271": {
+   "position": 92,
+   "reason": "Quantifies a buyer-perceived credibility gap but does not identify which evidence closes it.",
+   "score": 1
+  },
+  "Q13-k272": {
+   "position": 220,
+   "reason": "This marketer differentiation statistic does not address buyer credibility perceptions.",
+   "score": 0
+  },
+  "Q13-k273": {
+   "position": 258,
+   "reason": "A vendor argument about checkability of survey claims, with no buyer data supporting it.",
+   "score": 1
+  },
+  "Q13-k275": {
+   "position": 246,
+   "reason": "This is a generic claim about original data.",
+   "score": 1
+  },
+  "Q13-k276": {
+   "position": 33,
+   "reason": "Concrete guidance on respondent fit for survey evidence is a useful methodology detail.",
+   "score": 2
+  },
+  "Q13-k278": {
+   "position": 9,
+   "reason": "Buyers wanting deep, authentic insights is a generic statement without data.",
+   "score": 0
+  },
+  "Q13-k279": {
+   "position": 175,
+   "reason": "Specific methodological transparency practice (sample, dates, wording, source lines), but it is vendor-guide advice rather than buyer data.",
+   "score": 2
+  },
+  "Q13-k28": {
+   "position": 122,
+   "reason": "Identifies expert authorship and distinctive format as credibility factors in Edelman-LinkedIn research, which is a specific design detail.",
+   "score": 2
+  },
+  "Q13-k280": {
+   "position": 127,
+   "reason": "Marketer self-assessment, which is trivia for this question.",
+   "score": 0
+  },
+  "Q13-k281": {
+   "position": 11,
+   "reason": "This is a general article claim favoring firsthand research and specific examples, with no survey data.",
+   "score": 1
+  },
+  "Q13-k282": {
+   "position": 64,
+   "reason": "A vendor guideline to keep headlines within what the data supports, which is a sensible practice but not buyer survey data.",
+   "score": 1
+  },
+  "Q13-k283": {
+   "position": 184,
+   "reason": "Prevalence trivia unrelated to credibility.",
+   "score": 0
+  },
+  "Q13-k284": {
+   "position": 17,
+   "reason": "This survey shows how buyers use peer recommendations during evaluation, which is somewhat relevant to evidence choice.",
+   "score": 2
+  },
+  "Q13-k285": {
+   "position": 177,
+   "reason": "Generic traceability advice from a vendor guide.",
+   "score": 1
+  },
+  "Q13-k286": {
+   "position": 0,
+   "reason": "This is a buyer survey stat linking thought leadership to trust, but it names no evidence type, so it only corroborates.",
+   "score": 1
+  },
+  "Q13-k288": {
+   "position": 61,
+   "reason": "A marketer-side statistic on expert participation, not buyer perceptions of credibility.",
+   "score": 1
+  },
+  "Q13-k289": {
+   "position": 132,
+   "reason": "A reputation statistic about vendor credibility rather than thought leadership content.",
+   "score": 1
+  },
+  "Q13-k290": {
+   "position": 185,
+   "reason": "Specific analytic rule separating results from interpretation and association from causation is a useful guardrail for AI agents.",
+   "score": 2
+  },
+  "Q13-k291": {
+   "position": 29,
+   "reason": "Receptivity to sales outreach is an impact statistic and does not name an evidence type.",
+   "score": 0
+  },
+  "Q13-k292": {
+   "position": 142,
+   "reason": "A broad statistic linking valuable content to trust, without specifying evidence type.",
+   "score": 1
+  },
+  "Q13-k293": {
+   "position": 113,
+   "reason": "Lists the criteria buyers use to judge, including credible evidence and views beyond the vendor's own offering, but gives no numbers.",
+   "score": 2
+  },
+  "Q13-k294": {
+   "position": 18,
+   "reason": "This is useful guide advice for presenting statistics credibly, but it is not buyer survey data.",
+   "score": 1
+  },
+  "Q13-k295": {
+   "position": 266,
+   "reason": "A generic vendor claim that original data or a novel POV helps, offered without supporting survey numbers.",
+   "score": 0
+  },
+  "Q13-k296": {
+   "position": 198,
+   "reason": "Quantified 2x trust effect of peer endorsement or thought leader status, though somewhat indirect.",
+   "score": 2
+  },
+  "Q13-k297": {
+   "position": 50,
+   "reason": "Vendor guidance on sample alignment, not a buyer-survey finding about what evidence buyers find credible.",
+   "score": 1
+  },
+  "Q13-k298": {
+   "position": 137,
+   "reason": "A concrete verification workflow agents could use to check statistics, though it is not buyer evidence.",
+   "score": 2
+  },
+  "Q13-k299": {
+   "position": 85,
+   "reason": "A brief vendor assertion that citability makes research powerful, with no data.",
+   "score": 0
+  },
+  "Q13-k30": {
+   "position": 37,
+   "reason": "This is a specific 2026 survey figure: 72% say independent experts make thought leadership more credible.",
+   "score": 3
+  },
+  "Q13-k301": {
+   "position": 63,
+   "reason": "Buyers expect expertise and rich content, a measured but broad finding that only loosely names evidence types.",
+   "score": 1
+  },
+  "Q13-k302": {
+   "position": 155,
+   "reason": "Generic guidance on authenticity and point of view, not a buyer survey measurement.",
+   "score": 0
+  },
+  "Q13-k303": {
+   "position": 206,
+   "reason": "This content recommendation (include constraints and tradeoffs) is specific but is not tied to buyer survey data.",
+   "score": 1
+  },
+  "Q13-k305": {
+   "position": 28,
+   "reason": "Usage of thought leadership by hidden buyers does not address which evidence types are credible.",
+   "score": 0
+  },
+  "Q13-k306": {
+   "position": 49,
+   "reason": "This is a vendor claim about AI retrievability without buyer data, though the detail on methodology and dates has some practical use for agents.",
+   "score": 1
+  },
+  "Q13-k307": {
+   "position": 213,
+   "reason": "This vendor guidance on methodological transparency is a useful design detail but is not buyer-survey based.",
+   "score": 1
+  },
+  "Q13-k308": {
+   "position": 97,
+   "reason": "A marketing-blog opinion favoring expert diagnosis over predictions, with no buyer data.",
+   "score": 1
+  },
+  "Q13-k309": {
+   "position": 200,
+   "reason": "This is a vendor opinion about audience focus, not buyer survey evidence on which credibility signals matter.",
+   "score": 0
+  },
+  "Q13-k31": {
+   "position": 143,
+   "reason": "Measured behavior after AI citations, which concerns AI visibility rather than credibility.",
+   "score": 1
+  },
+  "Q13-k310": {
+   "position": 82,
+   "reason": "A marketing-blog opinion on SME credibility with no survey data.",
+   "score": 1
+  },
+  "Q13-k311": {
+   "position": 148,
+   "reason": "A buyer survey of 800+ showing expert or influencer affiliation raises trust (75%), though k25 notes the related contributor questions were hypothetical.",
+   "score": 2
+  },
+  "Q13-k312": {
+   "position": 152,
+   "reason": "Quantified 3X trust advantage for buyer-challenge content over product-superiority content is a measured result that could shape content strategy.",
+   "score": 3
+  },
+  "Q13-k313": {
+   "position": 231,
+   "reason": "This is a generic vendor assertion.",
+   "score": 0
+  },
+  "Q13-k314": {
+   "position": 106,
+   "reason": "Names specific trusted voices (customers, independent creators, experts) that matter for credibility, but gives no figures.",
+   "score": 2
+  },
+  "Q13-k315": {
+   "position": 86,
+   "reason": "Momentum ITSMA buyer percentages identify unoriginality and irrelevance as credibility failures, which is measured and on-question.",
+   "score": 2
+  },
+  "Q13-k316": {
+   "position": 99,
+   "reason": "An article listing substance types such as proprietary data and customer experience, which is generic advice without buyer data.",
+   "score": 1
+  },
+  "Q13-k317": {
+   "position": 98,
+   "reason": "Measures demand for vendor thought leadership but not which evidence makes it credible.",
+   "score": 1
+  },
+  "Q13-k318": {
+   "position": 128,
+   "reason": "A quantified comparison (5X) favoring content about buyer challenges over market-leadership claims, which is actionable for content teams.",
+   "score": 2
+  },
+  "Q13-k319": {
+   "position": 84,
+   "reason": "A generic claim about the value of original research with no buyer data.",
+   "score": 0
+  },
+  "Q13-k32": {
+   "position": 136,
+   "reason": "A specific checkable practice (published methodology, sources cited by name and year), but it comes from a vendor rather than a buyer survey.",
+   "score": 2
+  },
+  "Q13-k320": {
+   "position": 214,
+   "reason": "This is a generic recommendation to offer perspective, without data.",
+   "score": 0
+  },
+  "Q13-k321": {
+   "position": 56,
+   "reason": "Describes the practices of high-ROI marketing teams rather than buyer-reported credibility factors, and gives no figures.",
+   "score": 1
+  },
+  "Q13-k322": {
+   "position": 140,
+   "reason": "A generic statement about contributor expertise.",
+   "score": 1
+  },
+  "Q13-k323": {
+   "position": 164,
+   "reason": "Qualitative conclusion favoring customer understanding that largely duplicates k3 without numbers.",
+   "score": 1
+  },
+  "Q13-k324": {
+   "position": 228,
+   "reason": "This caveat about perceived versus observed behavior is useful for interpreting results but is minor.",
+   "score": 1
+  },
+  "Q13-k325": {
+   "position": 138,
+   "reason": "A generic principle about external voices with no data.",
+   "score": 1
+  },
+  "Q13-k326": {
+   "position": 107,
+   "reason": "Format preferences that are only loosely tied to credibility and come without data.",
+   "score": 1
+  },
+  "Q13-k327": {
+   "position": 224,
+   "reason": "This advice on external expert independence is plausible but is not supported by buyer data.",
+   "score": 1
+  },
+  "Q13-k33": {
+   "position": 108,
+   "reason": "Specific Edelman-LinkedIn percentages on format, tone and quick takeaways that could shape content production choices.",
+   "score": 2
+  },
+  "Q13-k34": {
+   "position": 217,
+   "reason": "This caveat that the statistics are self-reported attitudes is useful context but not an answer.",
+   "score": 1
+  },
+  "Q13-k35": {
+   "position": 26,
+   "reason": "This largely duplicates k6 but adds the 66% vendor-consideration figure.",
+   "score": 2
+  },
+  "Q13-k36": {
+   "position": 44,
+   "reason": "Partner viability perception is an impact statistic and does not name an evidence type.",
+   "score": 0
+  },
+  "Q13-k37": {
+   "position": 211,
+   "reason": "This Edelman-LinkedIn 2026 buyer statistic shows useful research, data or evidence drives sharing (73%), a direct measured signal of what buyers value.",
+   "score": 3
+  },
+  "Q13-k38": {
+   "position": 8,
+   "reason": "This is an author recommendation rather than a buyer survey finding, so it carries little weight.",
+   "score": 1
+  },
+  "Q13-k4": {
+   "position": 165,
+   "reason": "Shows the stakes of poor quality but not which evidence makes content credible.",
+   "score": 1
+  },
+  "Q13-k41": {
+   "position": 171,
+   "reason": "Marketer self-reported effectiveness, not buyer views on credibility, with likely selection bias.",
+   "score": 1
+  },
+  "Q13-k43": {
+   "position": 126,
+   "reason": "A marketer opinion rather than a buyer survey, and it duplicates k22.",
+   "score": 1
+  },
+  "Q13-k45": {
+   "position": 105,
+   "reason": "A useful qualitative point that vendor self-produced data is distrusted, but it carries no measurement.",
+   "score": 1
+  },
+  "Q13-k49": {
+   "position": 73,
+   "reason": "Recommends pairing original research with independently verified data, a useful design detail but with no measurement shown.",
+   "score": 1
+  },
+  "Q13-k5": {
+   "position": 66,
+   "reason": "A quantified buyer finding from a named independent study that assumption-challenging ideas are preferred, relevant to content framing.",
+   "score": 2
+  },
+  "Q13-k50": {
+   "position": 162,
+   "reason": "Measured buyer preference (62%) for current-trend analysis over speculation is a specific, actionable content-design signal.",
+   "score": 2
+  },
+  "Q13-k52": {
+   "position": 166,
+   "reason": "Specific CxO figures showing AI use and synthetic data undermine credibility could directly change how production AI agents are used.",
+   "score": 3
+  },
+  "Q13-k53": {
+   "position": 153,
+   "reason": "Shows thought leadership's influence on vetting and awarding business, but does not identify which kinds of evidence make it credible.",
+   "score": 1
+  },
+  "Q13-k55": {
+   "position": 79,
+   "reason": "A cross-study synthesis putting strong research and data as the top buyer-sought quality, directly on-question though not tied to a single sample.",
+   "score": 2
+  },
+  "Q13-k56": {
+   "position": 248,
+   "reason": "This compares the effectiveness of thought leadership against sales materials, not the evidence types that make it credible.",
+   "score": 1
+  },
+  "Q13-k57": {
+   "position": 179,
+   "reason": "Measured 82% buyer endorsement of original research, distinctive perspectives and human judgment directly answers the question and is relevant to AI-agent workflows.",
+   "score": 3
+  },
+  "Q13-k58": {
+   "position": 234,
+   "reason": "This sample-size detail gives context for the Edelman data but is not itself an answer.",
+   "score": 1
+  },
+  "Q13-k59": {
+   "position": 134,
+   "reason": "Survey methodology details with no clear tie to which study.",
+   "score": 1
+  },
+  "Q13-k6": {
+   "position": 45,
+   "reason": "This is a ranked survey result: strong research and data at 55% beats case studies at 43% as a quality mark.",
+   "score": 3
+  },
+  "Q13-k60": {
+   "position": 39,
+   "reason": "This is a self-reported impact statistic about vendor removal and does not name an evidence type.",
+   "score": 1
+  },
+  "Q13-k61": {
+   "position": 57,
+   "reason": "Shows thought leadership matters for shortlisting, but does not say which kinds of evidence make it credible.",
+   "score": 1
+  },
+  "Q13-k62": {
+   "position": 51,
+   "reason": "Measured client sentiment on continued thought leadership, but it is about relationship retention rather than which evidence types confer credibility, and the sample is unspecified.",
+   "score": 1
+  },
+  "Q13-k63": {
+   "position": 168,
+   "reason": "Buyer AI-usage figures matter for making content AI-legible, but they are not about credibility evidence.",
+   "score": 1
+  },
+  "Q13-k64": {
+   "position": 149,
+   "reason": "Concerns sharing channels, not credibility.",
+   "score": 0
+  },
+  "Q13-k65": {
+   "position": 91,
+   "reason": "A supplier distribution-practice statistic unrelated to buyer-perceived credibility evidence.",
+   "score": 0
+  },
+  "Q13-k68": {
+   "position": 5,
+   "reason": "This is a specific 2026 Edelman-LinkedIn survey figure showing that trusted outside voices substantially raise credibility.",
+   "score": 3
+  },
+  "Q13-k69": {
+   "position": 210,
+   "reason": "This abstract framework mentions outside validation, but gives no measured buyer preferences.",
+   "score": 1
+  },
+  "Q13-k7": {
+   "position": 111,
+   "reason": "Specific percentages for sharing drivers (practicality and relevance), which relate to value more than credibility.",
+   "score": 2
+  },
+  "Q13-k70": {
+   "position": 199,
+   "reason": "Survey of 250 U.S. decision-makers ranking original research top for trust at 70% is a specific measured result relevant to content practice.",
+   "score": 3
+  },
+  "Q13-k71": {
+   "position": 215,
+   "reason": "This shows thought leadership's perceived value is rising, not which evidence makes it credible.",
+   "score": 1
+  },
+  "Q13-k75": {
+   "position": 87,
+   "reason": "A named-sample buyer survey of 499 with ranked percentages for expertise, objectivity, relevance and source credibility, directly answering the question.",
+   "score": 3
+  },
+  "Q13-k76": {
+   "position": 141,
+   "reason": "Measured perceptions of AI content saturation and the scarcity of quality vendor content, which is relevant context for AI-assisted production.",
+   "score": 2
+  },
+  "Q13-k77": {
+   "position": 263,
+   "reason": "A specific measured gap between click-through and trust in AI citations of vendors, which is relevant to production AI agents and to how credibility is formed.",
+   "score": 2
+  },
+  "Q13-k78": {
+   "position": 191,
+   "reason": "Quantified buyer ranking of expert opinions (64%) and peer insights (62%) as trust-building elements directly answers the question.",
+   "score": 2
+  },
+  "Q13-k8": {
+   "position": 100,
+   "reason": "Specific buyer-survey percentage showing original research or data is a top valued credibility role, which directly answers the question.",
+   "score": 3
+  },
+  "Q13-k82": {
+   "position": 13,
+   "reason": "This gives measured trust rates for endorsements and bylines, a useful contrast showing that weaker signals underperform.",
+   "score": 3
+  },
+  "Q13-k83": {
+   "position": 146,
+   "reason": "A specific buyer survey result (three in four) showing objective data combined with third-party authorship increases trust, which could directly shape authorship and sourcing practices.",
+   "score": 3
+  },
+  "Q13-k84": {
+   "position": 78,
+   "reason": "A Forrester buyer measurement showing widespread perceived bias, which supports balance as a credibility lever.",
+   "score": 2
+  },
+  "Q13-k85": {
+   "position": 81,
+   "reason": "Specific buyer percentages for credibility added by customers, creators and independent experts supporting content after publication, directly comparable across voice types.",
+   "score": 3
+  },
+  "Q13-k86": {
+   "position": 32,
+   "reason": "This is a dated buyer survey figure naming peer recommendations as the most trusted proof type.",
+   "score": 3
+  },
+  "Q13-k87": {
+   "position": 103,
+   "reason": "A vendor report claim about testimonial trust with no sample or figures given, so it only corroborates a minor point.",
+   "score": 1
+  },
+  "Q13-k88": {
+   "position": 16,
+   "reason": "This is a measured buyer figure for visible expertise in shortlisting that can be compared with the independent validation figure.",
+   "score": 2
+  },
+  "Q13-k89": {
+   "position": 40,
+   "reason": "The 93% importance rating for real-world experiences and case studies is a specific buyer finding on an evidence type.",
+   "score": 3
+  },
+  "Q13-k9": {
+   "position": 109,
+   "reason": "Measured result showing self-promotional or market-leadership content does little for trust (14% and 11%), a counter-signal that could change content strategy.",
+   "score": 3
+  },
+  "Q13-k91": {
+   "position": 250,
+   "reason": "A specific buyer-survey percentage showing third-party reviews rank among the most trusted proof types, though the survey sample isn't stated in the finding itself.",
+   "score": 2
+  },
+  "Q13-k92": {
+   "position": 101,
+   "reason": "Measured buyer-survey result with a stated sample (200 UK tech decision-makers) showing case studies matter at 29%, though the finding is about shortlisting rather than thought leadership credibility.",
+   "score": 2
+  },
+  "Q13-k93": {
+   "position": 90,
+   "reason": "A buyer finding that past-customer references outweigh thought leadership and awards for credibility, specific and decision-relevant though limited to manufacturing.",
+   "score": 2
+  },
+  "Q13-k95": {
+   "position": 264,
+   "reason": "A specific buyer-survey result ranking case studies as the most trust-building vendor-controlled proof at 65%.",
+   "score": 2
+  },
+  "Q13-k96": {
+   "position": 242,
+   "reason": "This buyer statistic shows 62% cite peer insights as important for trust in content, directly answering the question.",
+   "score": 3
+  },
+  "Q13-k97": {
+   "position": 240,
+   "reason": "This shows a trend toward third-party review sites, relevant to external validation but not specific to thought leadership.",
+   "score": 2
+  },
+  "Q13-k98": {
+   "position": 4,
+   "reason": "This is a measured buyer figure for how much independent validation influences shortlisting, which bears directly on evidence choice.",
+   "score": 2
+  },
+  "Q13-k99": {
+   "position": 201,
+   "reason": "This buyer statistic shows demand for independent, non-sponsored sources, which is relevant to the credibility evidence buyers seek.",
+   "score": 2
+  }
+ }
+}

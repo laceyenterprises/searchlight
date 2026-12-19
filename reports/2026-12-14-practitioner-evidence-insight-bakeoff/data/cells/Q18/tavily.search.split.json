@@ -1,0 +1,401 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.7,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:49:10.618238Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2248,
+   "chars_kept": 2255,
+   "clip": false,
+   "page_chars_delivered": 2207,
+   "page_chars_kept": 2191,
+   "page_clip": true,
+   "page_sha256_kept": "aac81155d16e002fac71b0b267ed5c7a5bfa60946b1f4af423a30f7783a6bd52",
+   "post_step": "fetched",
+   "published": "2026-02-10",
+   "sha256": null,
+   "sha256_kept": "ac6b3c051198ad433c786bbdf95e3b95d2d4cf5577c9b1129e3c598e46bb9844",
+   "title": "AI Agent Webhook Integration Guide: Event-Driven Workflows | Fastio",
+   "url": "https://fast.io/resources/ai-agent-webhook-integration"
+  },
+  {
+   "chars_delivered": 1945,
+   "chars_kept": 1963,
+   "clip": false,
+   "page_chars_delivered": 1794,
+   "page_chars_kept": 1788,
+   "page_clip": true,
+   "page_sha256_kept": "8cf3e8f1761631f09003fdaacf9f726222465ea317942addfdbfcfb2ca11ae45",
+   "post_step": "fetched",
+   "published": "2026-09-10",
+   "sha256": null,
+   "sha256_kept": "82238cf7f345e8f9ca24aa9aa289867a64feb77238212b893cb01d1d47d2af9d",
+   "title": "Sanity Context knowledge bases, compiled for AI agents",
+   "url": "https://robotostudio.com/blog/sanity-knowledge-bases"
+  },
+  {
+   "chars_delivered": 1261,
+   "chars_kept": 1276,
+   "clip": false,
+   "page_chars_delivered": 2086,
+   "page_chars_kept": 2080,
+   "page_clip": true,
+   "page_sha256_kept": "2b86c664e59c6acc70fc11115ff00ecb4abf7f86d88a277555fc807902c24c02",
+   "post_step": "fetched",
+   "published": "2026-05-26",
+   "sha256": null,
+   "sha256_kept": "8484f14687b1a914fe4c46a0ac13a461f357d4adb1fc6a97178f0a77e03f0647",
+   "title": "LLM Knowledge Base Freshness Scoring: Engineering Guide",
+   "url": "https://www.happysupport.ai/en/blog/llm-knowledge-base-freshness-scoring"
+  },
+  {
+   "chars_delivered": 655,
+   "chars_kept": 674,
+   "clip": false,
+   "page_chars_delivered": 1468,
+   "page_chars_kept": 1458,
+   "page_clip": true,
+   "page_sha256_kept": "150d7cf01736730413fb5a8653d488e67603cc040360984b63712c3d864cb698",
+   "post_step": "fetched",
+   "published": "2026-08-10",
+   "sha256": null,
+   "sha256_kept": "8e1735c497d73f6500b47dadd6d16b79ffaf8559b1d4dcb15c9066496f4e5474",
+   "title": "Building a Knowledge Base for AI Agents",
+   "url": "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents"
+  },
+  {
+   "chars_delivered": 662,
+   "chars_kept": 685,
+   "clip": false,
+   "page_chars_delivered": 1989,
+   "page_chars_kept": 1985,
+   "page_clip": true,
+   "page_sha256_kept": "c967aa4cef67c0b3b9f7e847bbb5922489f2280726457e4be58c0d5aa1368647",
+   "post_step": "fetched",
+   "published": "2026-05-18",
+   "sha256": null,
+   "sha256_kept": "5868cfaf0112fbf3e85ef4cc986d37b60a22ce319a3bf4c724b0a76610bc3dde",
+   "title": "What Is an Agent Knowledge Base? How To Build It (and Why You Need One) | Wisq",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one"
+  },
+  {
+   "chars_delivered": 1382,
+   "chars_kept": 1403,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": "2026-11-16",
+   "sha256": null,
+   "sha256_kept": "0f2c25377833769cf70609e5c52d9f73053adee6464607faa1752a74b950cec8",
+   "title": "AI Agent Failures: Identifying Silent Risks in Production - DEV Community",
+   "url": "https://yo+challenge@dev.to/imversion_tech/ai-agent-failures-identifying-silent-risks-in-production-27fo"
+  },
+  {
+   "chars_delivered": 2147,
+   "chars_kept": 2165,
+   "clip": false,
+   "page_chars_delivered": 1897,
+   "page_chars_kept": 1889,
+   "page_clip": true,
+   "page_sha256_kept": "7e4b2178e40f0e48fc10428c3eda3ffb7733a1734d7a8474294ff4a32b2061ba",
+   "post_step": "fetched",
+   "published": "2026-06-24",
+   "sha256": null,
+   "sha256_kept": "1555919c6059ddc54146b5c7e0149368bf6295af12918afde4c5957c5fb356c3",
+   "title": "Knowledge graph RAG: structured retrieval for AI agents",
+   "url": "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents"
+  },
+  {
+   "chars_delivered": 2058,
+   "chars_kept": 2076,
+   "clip": false,
+   "page_chars_delivered": 2144,
+   "page_chars_kept": 2138,
+   "page_clip": true,
+   "page_sha256_kept": "5f606856351bcfeafb32fa13e21a4be38b0175967bbae8fbc097075f720431db",
+   "post_step": "fetched",
+   "published": "2026-05-06",
+   "sha256": null,
+   "sha256_kept": "b7698bab0a4925e7edac7de67f3a7d6c59bfa69e95096bd0bb040d527cfa269f",
+   "title": "How to Design a Continuous Update Trigger Mechanism for Your Knowledge Base - Slack-First AI Answer Agent for Enterprises ∙ Question Base",
+   "url": "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base"
+  },
+  {
+   "chars_delivered": 2137,
+   "chars_kept": 2153,
+   "clip": false,
+   "page_chars_delivered": 1812,
+   "page_chars_kept": 1805,
+   "page_clip": true,
+   "page_sha256_kept": "8babf976bb0f14812291afdfedce81dd80836180b314bd15430f1782e9fc4eef",
+   "post_step": "fetched",
+   "published": "2026-05-28",
+   "sha256": null,
+   "sha256_kept": "5fab5cc9dc6d81e6d4642c287f9e23d2a2dd75a8361ae649ad2b3d3db32a04c3",
+   "title": "How to Use Progress Agentic RAG to Identify Knowledge Gaps",
+   "url": "https://www.progress.com/amp/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2"
+  },
+  {
+   "chars_delivered": 1643,
+   "chars_kept": 1666,
+   "clip": false,
+   "page_chars_delivered": 2044,
+   "page_chars_kept": 2038,
+   "page_clip": true,
+   "page_sha256_kept": "241835042e459c2457218095d23bc4981929739bf225d75d128b81448cb27f1a",
+   "post_step": "fetched",
+   "published": "2026-05-25",
+   "sha256": null,
+   "sha256_kept": "6f725181f6e07416ac3394982f93dfd25d6c1571479497af7fe5237a294d40a5",
+   "title": "Agent Context Layer vs Knowledge Base: A Practical Guide",
+   "url": "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 5274.9,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q18",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What event-driven triggers (webhooks, change data capture) do teams use to re-index a knowledge base for AI agents?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q18-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "d708e6dd9e904cd88e2d7e874e960ad0",
+ "response": {
+  "chars": 59411,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What event-driven triggers (webhooks, change data capture) do teams use to re-index a knowledge base for AI agents?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What event-driven triggers (webhooks, change data capture) do teams use to re-index a knowledge base for AI agents?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q18-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://fast.io/resources/ai-agent-webhook-integration",
+     "https://www.scaler.com/topics/agentic-ai/knowledge-base-for-ai-agents",
+     "https://redis.io/blog/knowledge-graph-rag-structured-retrieval-ai-agents",
+     "https://atlan.com/know/ai-agent/agent-context-layer-vs-knowledge-base",
+     "https://pagecrawl.io/blog/notify-ai-agents-when-the-web-changes",
+     "https://www.padiso.ai/blog/cron-jobs-webhooks-event-driven-agents-picking-right-trigger",
+     "https://medium.com/@alokrahuldevops/day-70-why-argo-events-can-be-a-powerful-addition-to-our-ai-project-custom-document-analyser-3e90228616cb",
+     "https://www.scalekit.com/blog/triggers-webhooks-agent-integrations",
+     "https://atlan.com/know/event-driven-architecture-for-ai-agents",
+     "https://hookdeck.com/docs/use-cases/ai-agents"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What time-based TTL or scheduled refresh policies are documented for agent knowledge base content?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What time-based TTL or scheduled refresh policies are documented for agent knowledge base content?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q18-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://robotostudio.com/blog/sanity-knowledge-bases",
+     "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+     "https://www.questionbase.com/resources/blog/how-to-design-a-continuous-update-trigger-mechanism-for-your-knowledge-base",
+     "https://fast.io/resources/ai-agent-knowledge-base-management",
+     "https://micheallanham.substack.com/p/mitigating-ai-agent-data-leak-risks",
+     "https://atlan.com/know/llm-knowledge-base-staleness",
+     "https://www.corpexcellence.com/scheduled-rag-sync-knowledge-freshness-retrieval-lag-tests",
+     "https://www.supportbench.com/knowledge-governance-ownership-review-cycles-kb-debt",
+     "https://www.supportbench.com/blog/knowledge-governance-ownership-review-cycles-kb-debt",
+     "https://www.jetbrains.com/pages/ai-agents/architecture/ai-agent-memory"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How do teams detect stale knowledge base content for agents using feedback, low-confidence answers, or evaluation regressions?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How do teams detect stale knowledge base content for agents using feedback, low-confidence answers, or evaluation regressions?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q18-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.happysupport.ai/en/blog/llm-knowledge-base-freshness-scoring",
+     "https://yo+challenge@dev.to/imversion_tech/ai-agent-failures-identifying-silent-risks-in-production-27fo",
+     "https://www.progress.com/amp/how-to-use-progress-agentic-rag-to-identify-knowledge-gaps/dWU5d09jQTFGZndVVnJod2xERzk5TENYb204PQ2",
+     "https://www.channel.tel/blog/knowledge-base-bottleneck-why-rag-alone-isnt-enough-production-agents",
+     "https://affine.pro/blog/internal-ai-knowledge-base",
+     "https://medium.com/it-chronicles/how-an-ai-agents-retrieval-harness-protects-against-data-drift-1c4513c7b820",
+     "https://ferndesk.com/blog/ai-knowledge-base",
+     "https://atlan.com/know/llm-knowledge-base-staleness",
+     "https://www.intellectyx.com/knowledge-base-drift-detection-ai-agent-calibration",
+     "https://irisagent.com/blog/how-to-reduce-ai-hallucinations-in-customer-support"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:49:05.343326Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

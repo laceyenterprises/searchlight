@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "f80d6502ccad454a",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "respondents overwhelmingly favored technical documentation (82%) ahead of written tutorials and how-to videos (66% each), and blogs (63%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In Docker's 2025 State of App Dev survey, respondents learning to code via online resources most favored technical documentation (82%), ahead of written tutorials and how-to videos (66% each) and blogs (63%).",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The places to look for specific answers are the people you work with (72%), the code (63%), and documentation (60%).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the 2026 Stack Overflow Developer Survey, 60% of respondents named documentation as a place to look for specific answers.",
+   "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "59% used technical documentation to learn in the past year, ahead of AI code generation tools at 53%, videos at 41%, Stack Overflow at 34% and blogs or podcasts at 28%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In Stack Overflow's 2026 Developer Survey, 59% of developers used technical documentation to learn in the past year, making it the top learning resource.",
+   "url": "https://www.studio1hq.com/blog/what-is-developer-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Written documentation and video tutorials are widely adopted but fall short on perceived effectiveness compared to community and experiential formats.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The SlashData 2026 developer adoption report says written documentation and video tutorials are widely adopted by vendors but are perceived as less effective than community and experiential formats.",
+   "url": "https://www.slashdata.co/research/the-2026-state-of-developer-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "developers most often relied on developer community websites and forums (60%)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the 2026 SAP Developer Insights Survey, developers most often relied on developer community websites and forums for learning (60%).",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of the 14,530 people who said how they learned to code in the past year, 58.9% used technical documentation.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In Stack Overflow's 2026 Developer Survey, technical documentation was the most common way respondents learned to code in the past year, used by 58.9% of 14,530 respondents.",
+   "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "58.9% of developers who picked up a new coding skill in the past year used docs, with AI tools close behind at 52.6% and videos at 41.1%",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Stack Overflow's 2026 survey, 58.9% of developers who picked up a new coding skill in the past year used technical documentation, making it the leading learning resource, ahead of AI tools (52.6%) and videos (41.1%).",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "gathering 341 responses, of which 268 were completed and analyzed",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A survey of software developers and computer science students (ICSME 2024, Tayeb et al.) gathered 341 responses, of which 268 were completed and analyzed, to study learning resource preferences including written tutorials.",
+   "url": "https://ieeexplore.ieee.org/document/10795042",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Technical documentation\n58.9%",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Technical documentation was the most-chosen resource for how respondents learned to code in the past year in the 2026 Stack Overflow Developer Survey, at 58.9%.",
+   "url": "https://codetrendy.com/blog/how-developers-discover-new-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- Try a quickstart: 36.6%\n- Read tutorials: 36.6%",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the Pixel Personas survey of 202 open source developers at All Things Open 2025, 36.6% said their first action with a new tool is to read tutorials, the same share as those who try a quickstart.",
+   "url": "https://www.catchyagency.com/post/what-202-open-source-developers-taught-us-about-tool-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reading documentation tops the list, as in last year’s report",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Reading documentation was the top preferred way to learn among Docker survey respondents (29%), ahead of videos and side projects (28% each) and structured online training (26%).",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The best sources of trusted context are project goals and requirements (85%) and code and docs (73%).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the 2026 Developer Survey, 73% of respondents said code and docs are among the best sources of trusted context for AI.",
+   "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In the 2025 survey, the figure for documentation was nearly 68%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the 2025 Stack Overflow survey, nearly 68% of developers used documentation to learn, higher than the 59% in 2026.",
+   "url": "https://www.studio1hq.com/blog/what-is-developer-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most strongly for security and compliance guidance and installation and setup (both 56% vs 21%)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In SlashData's 2026 survey, structured learning beat peer-to-peer learning for security and compliance guidance and for installation and setup content, 56% vs 21% in both categories.",
+   "url": "https://www.slashdata.co/research/the-2026-state-of-developer-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "online tutorials, how-to videos, or webinars (47%)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the 2026 SAP Developer Insights Survey, 47% of developers used online tutorials, how-to videos, or webinars for learning.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The results page shows AI code generation tools second at 52.6%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "AI code generation tools ranked second among learning methods in Stack Overflow's 2026 Developer Survey, at 52.6%.",
+   "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recommendation lists are the most wanted content format at 47.6%, followed by long-form articles at 40.8% (Stack Overflow 2025).",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Stack Overflow's 2025 survey found recommendation lists were the most wanted content format (47.6%), followed by long-form articles (40.8%).",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "a significant number of respondents view AI chatbots as potential replacements for written tutorials",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the Tayeb et al. survey, a significant number of respondents viewed AI chatbots as potential replacements for written tutorials.",
+   "url": "https://ieeexplore.ieee.org/document/10795042",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI codegen tools or AI-enabled apps\n52.6%",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "AI codegen tools or AI-enabled apps were the second most-chosen way respondents learned to code in the past year, at 52.6%, behind technical documentation.",
+   "url": "https://codetrendy.com/blog/how-developers-discover-new-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only 12.9% start with documentation.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Only 12.9% of surveyed open source developers said reading documentation was their first action when discovering a tool.",
+   "url": "https://www.catchyagency.com/post/what-202-open-source-developers-taught-us-about-tool-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The primary ways devs learn about new tools are blogs (54%), developer communities (52%), and social media (50%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Among IT professionals in the Docker 2025 survey, blogs were the top way of discovering new tools (54%), ahead of developer communities (52%) and social media (50%).",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The best sources of trusted context are project goals and requirements (85%) and code and docs (73%).",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the 2026 Developer Survey, 85% of respondents identified project goals and requirements as a best source of trusted context.",
+   "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stack Overflow at 34% and blogs or podcasts at 28%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Blogs or podcasts were used for learning by 28% of developers in the Stack Overflow 2026 survey, the lowest of the listed learning resources.",
+   "url": "https://www.studio1hq.com/blog/what-is-developer-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Troubleshooting common errors is the only category where peer-to-peer leads, though narrowly (32% vs 36%).",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In SlashData's 2026 survey, troubleshooting common errors was the only content category where peer-to-peer learning led structured learning, and only narrowly.",
+   "url": "https://www.slashdata.co/research/the-2026-state-of-developer-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "self-directed learning using documentation and sample code (41%)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the 2026 SAP Developer Insights Survey, 41% of developers used self-directed learning with documentation and sample code.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Online courses or certification were picked by 29.3%, school (university or college) by 14.2% and coding bootcamps by 6.3%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Online courses or certification were chosen by 29.3% of respondents in the Stack Overflow 2026 survey, school by 14.2% and coding bootcamps by 6.3%.",
+   "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recommendation lists hold steady at 46% to 49% in every age group, which makes comparison pages the safest content bet.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Demand for recommendation lists stays between 46% and 49% across all age groups in Stack Overflow's 2025 data, per DevMarkLab's analysis.",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "while video tutorials continue to be highly preferred for their comprehensive coverage",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Tayeb et al. survey found video tutorials continued to be highly preferred by developers for their comprehensive coverage.",
+   "url": "https://ieeexplore.ieee.org/document/10795042",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blogs or podcasts\n27.6%",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Blogs or podcasts were chosen by 27.6% of respondents as a way they learned to code in the past year.",
+   "url": "https://codetrendy.com/blog/how-developers-discover-new-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "73.2% of developers want hands-on experience within minutes.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "73.2% of surveyed developers want hands-on experience within minutes of discovering a tool, rather than starting with documentation.",
+   "url": "https://www.catchyagency.com/post/what-202-open-source-developers-taught-us-about-tool-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the main ways are developer communities, social media, and blogs (tied at 23%)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Across all industries in the Docker 2025 survey, blogs tied with developer communities and social media as the main way to find new tools, each at 23%.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "83% still ask a search engine for answers, but 70% hit up their AI.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the 2026 Developer Survey, 83% of developers still ask a search engine for answers, while 70% ask AI.",
+   "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "videos at 41%, Stack Overflow at 34% and blogs or podcasts at 28%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Stack Overflow itself was used for learning by 34% of developers in the 2026 survey, behind documentation, AI code generation tools and videos.",
+   "url": "https://www.studio1hq.com/blog/what-is-developer-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structured learning leads in nearly every category, most strongly for security and compliance",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "SlashData's 2026 findings show structured learning leading peer-to-peer learning in nearly every developer content category.",
+   "url": "https://www.slashdata.co/research/the-2026-state-of-developer-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the large difference in popularity between tutorials and MOOCs (34% versus 8% for 2026)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The SAP survey found tutorials (34%) far more popular than MOOCs (8%) for learning in 2026, which the authors attribute to tutorials being hands-on and broken into smaller time chunks.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These are the guides that the makers of a language or tool write about it.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Technical documentation is described as guides that the makers of a language or tool write about it.",
+   "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in 2025, only about a quarter of developers wanted it as a content format, yet about half used it to learn to code.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Video is a mismatch: in 2025 only about a quarter of developers wanted it as a content format, yet about half used it to learn to code.",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "whether AI tools supplement or replace traditional learning resources such as video tutorials, written tutorials, and Q&A forums",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Tayeb et al. study examined whether AI tools supplement or replace traditional resources, including written tutorials and Q&A forums.",
+   "url": "https://ieeexplore.ieee.org/document/10795042",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Books / physical media\n26.5%",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Books / physical media were chosen by 26.5% of respondents as a way they learned to code in the past year.",
+   "url": "https://codetrendy.com/blog/how-developers-discover-new-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Trailblazer Tinkerers (34.2% of our sample) were even more extreme—49.3% jumped straight to the quickstart.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Among Trailblazer Tinkerers (34.2% of the sample), 49.3% jumped straight to the quickstart as their first action.",
+   "url": "https://www.catchyagency.com/post/what-202-open-source-developers-taught-us-about-tool-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "though blogs have moved up from third place to first",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the Docker survey, blogs moved from third place in 2024 to first place in 2025 as the way IT developers learn about new tools.",
+   "url": "https://www.docker.com/blog/2025-docker-state-of-app-dev/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "to trust what the AI gives requires source attribution (93%)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the 2026 Developer Survey, 93% of respondents said trusting AI output requires source attribution.",
+   "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stack Overflow 2026 Developer Survey, with 30,903 responses from 169 countries, collected between June 23 and August 5, 2026.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Stack Overflow 2026 Developer Survey had 30,903 responses from 169 countries, collected June 23 to August 5, 2026.",
+   "url": "https://www.studio1hq.com/blog/what-is-developer-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "based on an online survey of 424 professionals in North America working in marketing, sales, and developer education roles at software companies, fielded in March 2026.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The SlashData 2026 survey of 424 North American marketing, sales and developer education professionals at software companies was fielded in March 2026; it reflects vendor practitioners' views, not developers' own reports.",
+   "url": "https://www.slashdata.co/research/the-2026-state-of-developer-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "70% report using AI to explain something or to help them learn new concepts; 30% report doing this daily",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the 2026 SAP survey, 70% of respondents reported using AI to explain something or help them learn new concepts, and 30% did so daily.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fewer than a third used an online course or certificate.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Fewer than a third of Stack Overflow 2026 survey respondents used an online course or certificate to learn to code.",
+   "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For learning, technical documentation still leads in 2026",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Technical documentation still leads as a learning resource in 2026, based on Stack Overflow's 2026 survey of 14,530 responses.",
+   "url": "https://devmarklab.com/blog/developer-marketing-statistics-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "AI chatbots are increasingly considered valuable supplements to video tutorials",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "AI chatbots are increasingly considered valuable supplements to video tutorials by surveyed developers.",
+   "url": "https://ieeexplore.ieee.org/document/10795042",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "n = 14,530. The eight most-chosen of 13 options are shown. Documentation written for the tool itself leads every other resource, including AI tools.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The learning-to-code question was multi-select (n = 14,530) and showed only the eight most-chosen of 13 options; documentation written for the tool itself led every other resource, including AI tools.",
+   "url": "https://codetrendy.com/blog/how-developers-discover-new-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "- Good documentation: 34.2%\n- Bad documentation: 17.3%",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Good documentation was the top trust signal for 34.2% of surveyed developers, while bad documentation was an abandonment trigger for 17.3%.",
+   "url": "https://www.catchyagency.com/post/what-202-open-source-developers-taught-us-about-tool-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a large majority (79%) want to upskill their AI game.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the 2026 Developer Survey, 52% of developers are still learning new coding skills, while 79% want to upskill in AI.",
+   "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "82.7% of developers turn to online search first and 69.9% ask an AI agent, while only 8% post in a public forum",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "When seeking answers, 82.7% of developers turn to online search first and 69.9% ask an AI agent, while only 8% post in a public forum.",
+   "url": "https://www.studio1hq.com/blog/what-is-developer-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "what resources did you tend use the most? Please select up to three resources.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The SAP survey asked respondents to select up to three resources they used most when learning new skills or technical subjects over the past 12 months, and results were relatively unchanged year-to-year.",
+   "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-2026-developer-insights-survey-the-report/ba-p/14391535",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "People could pick more than one answer. The results page does not split the answers by experience.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Stack Overflow 2026 learning-method question allowed multiple answers and was not split by experience, so it does not show how beginners learned or how effective each method was.",
+   "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "learners preferred video tutorials for new content when both formats were available but relied on text tutorials for quick information retrieval",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Käfer et al. found that learners preferred video tutorials for new content but relied on text tutorials for quick information retrieval (a user study with undergraduates, not a developer survey).",
+   "url": "https://ieeexplore.ieee.org/document/10795042",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Well-organized and logical format and content\n59.1%",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The most important factor in developer trust in information found while searching was a well-organized and logical format and content, at 59.1% (top-3 choices, n = 15,355).",
+   "url": "https://codetrendy.com/blog/how-developers-discover-new-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "documentation is simultaneously the #1 trust signal and a top abandonment trigger.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Documentation was simultaneously the number one trust signal and a top abandonment trigger in the survey.",
+   "url": "https://www.catchyagency.com/post/what-202-open-source-developers-taught-us-about-tool-adoption",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "69.5% worked with public GitHub projects, 68.6% with Stack Overflow, 58.4% with YouTube and 53.8% with Reddit.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Among public platforms, 68.6% of developers worked with Stack Overflow, 58.4% with YouTube and 53.8% with Reddit, while 69.5% worked with public GitHub projects.",
+   "url": "https://www.studio1hq.com/blog/what-is-developer-marketing",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Register reported 30,903 responses from 169 countries.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Register reported 30,903 responses from 169 countries for the Stack Overflow 2026 Developer Survey.",
+   "url": "https://codeyoink.com/news/stack-overflow-survey-learning-to-code",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "incomplete or outdated documentation was observed by 93% of respondents [14]",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In GitHub's 2017 Open Source Survey, 93% of respondents observed incomplete or outdated documentation.",
+   "url": "https://codetrendy.com/blog/how-developers-discover-new-tools",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q07"
+}

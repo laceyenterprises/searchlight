@@ -1,0 +1,188 @@
+{
+ "arm_id": "perplexity.research",
+ "async_run_handle": "resp_46323270-2203-4e46-9be6-3f559cdb2010",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v1/agent"
+    },
+    "response": {
+     "model": "openai/gpt-6.1-terra",
+     "status": "completed",
+     "usage": {
+      "cost": {
+       "cache_creation_cost": 0.16053,
+       "cache_read_cost": 0.0403,
+       "currency": "USD",
+       "input_cost": 4e-05,
+       "output_cost": 0.02687,
+       "tool_calls_cost": 0.07862,
+       "tool_calls_cost_details": {
+        "fetch_url": 0.02162,
+        "sandbox": 0.03,
+        "search_web": 0.027
+       },
+       "total_cost": 0.30636
+      },
+      "input_tokens": 934397,
+      "input_tokens_details": {
+       "cache_creation_input_tokens": 128427,
+       "cache_read_input_tokens": 805934,
+       "cached_tokens": 805934
+      },
+      "output_tokens": 5374,
+      "output_tokens_details": {
+       "reasoning_tokens": 763
+      },
+      "tool_calls_details": {
+       "fetch_url": {
+        "cost_usd": 0.02162,
+        "invocation": 4,
+        "token_usage": [
+         {
+          "input_tokens": 60087,
+          "input_tokens_details": {
+           "cache_creation_input_tokens": 60084,
+           "cached_tokens": 0
+          },
+          "model": "openai/gpt-6-luna",
+          "output_tokens": 7874,
+          "output_tokens_details": {
+           "reasoning_tokens": 342
+          }
+         },
+         {
+          "input_tokens": 3706,
+          "input_tokens_details": {
+           "cache_creation_input_tokens": 3703,
+           "cached_tokens": 0
+          },
+          "model": "openai/gpt-6-luna",
+          "output_tokens": 1015,
+          "output_tokens_details": {
+           "reasoning_tokens": 320
+          }
+         },
+         {
+          "input_tokens": 2408,
+          "input_tokens_details": {
+           "cache_creation_input_tokens": 2405,
+           "cached_tokens": 0
+          },
+          "model": "openai/gpt-6-luna",
+          "output_tokens": 1068,
+          "output_tokens_details": {
+           "reasoning_tokens": 353
+          }
+         },
+         {
+          "input_tokens": 742,
+          "input_tokens_details": {
+           "cached_tokens": 0
+          },
+          "model": "openai/gpt-6-luna",
+          "output_tokens": 856,
+          "output_tokens_details": {
+           "reasoning_tokens": 257
+          }
+         },
+         {
+          "input_tokens": 8592,
+          "input_tokens_details": {
+           "cache_creation_input_tokens": 8589,
+           "cached_tokens": 0
+          },
+          "model": "openai/gpt-6-luna",
+          "output_tokens": 1465,
+          "output_tokens_details": {
+           "reasoning_tokens": 248
+          }
+         },
+         {
+          "input_tokens": 18984,
+          "input_tokens_details": {
+           "cache_creation_input_tokens": 18981,
+           "cached_tokens": 0
+          },
+          "model": "openai/gpt-6-luna",
+          "output_tokens": 3378,
+          "output_tokens_details": {
+           "reasoning_tokens": 559
+          }
+         }
+        ]
+       },
+       "sandbox": {
+        "cost_usd": 0.03,
+        "duration_ms": 254131,
+        "invocation": 0
+       },
+       "search_web": {
+        "cost_usd": 0.027,
+        "invocation": 27
+       }
+      },
+      "total_tokens": 939771
+     },
+     "web_search_calls": []
+    }
+   }
+  ],
+  "usd": 0.30636
+ },
+ "date": "2026-12-14",
+ "ended_at": "2026-12-14T14:20:31.126376Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [],
+ "latency_ms": 259698.1,
+ "notices": null,
+ "profile_sha256": "25667a04f6d8ee73cd367403c328ac6c843e5914ed0d257bfb30f3e4e1d39fb0",
+ "question_id": "Q24",
+ "request": {
+  "body": {
+   "background": true,
+   "effort": "high",
+   "input": "Research question: What comparison groups have teams used to estimate the business impact of AI agents deployed in production?\n\nSearch the web as needed and read primary sources such as engineering posts, documentation, talks, papers, filings, and code. Use credible independent reporting where it adds evidence. Run further searches to investigate material gaps or conflicting evidence. Look for specific facts that answer the question, including mechanisms, components, design decisions, measured results, and reported problems or failure modes. Report every distinct supported finding with enough context to verify it against its cited page. Identify who or what it concerns, what happened or how it works, when it applies, and any relevant numbers with their units. Cite the URL of the page that supports each finding. Say when a detail is not publicly disclosed.",
+   "tools": [
+    {
+     "filters": {
+      "search_after_date_filter": "12/14/2025"
+     },
+     "type": "web_search"
+    },
+    {
+     "type": "fetch_url"
+    }
+   ]
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/v1/agent"
+ },
+ "reservation_id": "ccc705e4944d4f5d82b66d29be9c15fb",
+ "response": {
+  "chars": 423342,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T14:16:11.426889Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "submission_accepted": true,
+ "vendor_stop": {
+  "status": "completed"
+ },
+ "version": "insight-run-v6",
+ "warnings": []
+}

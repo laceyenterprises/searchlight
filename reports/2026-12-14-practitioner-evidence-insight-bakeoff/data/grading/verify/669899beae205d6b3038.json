@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "ee5ca00be62dc549",
+ "resolved_url": "https://crisp.chat/en/reports/state-of-ai-support/",
+ "url": "https://crisp.chat/en/reports/state-of-ai-support/#small-teams-leverage",
+ "verdicts": {
+  "Crisp compared support teams by size: in August 2026, one-agent teams resolved 44% of conversations without humans, teams of 2-5 resolved 39%, and teams of 6-15 resolved 30%.": 1
+ },
+ "version": "insight-verify-v4"
+}

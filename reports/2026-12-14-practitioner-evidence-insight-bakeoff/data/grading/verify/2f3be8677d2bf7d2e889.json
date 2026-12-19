@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "f909b199070d77de",
+ "resolved_url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and",
+ "url": "https://blogs.oracle.com/developers/real-time-rag-live-sql-incremental-indexing-and",
+ "verdicts": {
+  "Deletion and supersession of source documents should propagate to retrieval, so those events trigger removal or deprecation of stale content.": null,
+  "For changing documents, Oracle recommends re-embedding only the chunks whose content changed (detected via chunk hashes) rather than the whole corpus.": null,
+  "Oracle advises that for rapidly changing structured data, such as a risk register that changes every five minutes, rows should be queried live instead of embedded, avoiding stale copies.": null,
+  "Oracle recommends testing freshness with challenge questions covering updated rows, stale or deleted document versions, superseded policies, and cached answer invalidation.": null,
+  "Oracle recommends tracking source modified timestamps, chunk hashes, embedding model versions, current-version flags, and delete state to detect when indexed document content is stale.": null,
+  "Oracle's guidance says cache invalidation should be tied to source change events, so a change in source data triggers refresh of cached content.": null
+ },
+ "version": "insight-verify-v4"
+}

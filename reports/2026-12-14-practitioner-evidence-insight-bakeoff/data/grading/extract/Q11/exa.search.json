@@ -1,0 +1,558 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "bfaa3a8f343f3d54",
+ "claims": [
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "A negative binomial regression analysis of a random sample of 991 LinkedIn posts reveals that tags and hashtags significantly increase the expected number of reactions",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Usera and Durham study analyzed a random sample of 991 LinkedIn posts using negative binomial regression to identify predictors of engagement (reactions, comments, reposts).",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "los años de mayor nivel de publicaciones (2022 y 2023) reciben los menores niveles de engagement, tanto en su valor medio como en la mediana",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 2,
+   "text": "In the Deloitte Insights LinkedIn study, 2022 and 2023, the years with the most posts, had the lowest average and median total interactions per post.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Educational content demonstrates superior cross-domain appeal (0.47) compared to research papers (0.23)",
+   "quote_found": true,
+   "resolved_url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/10212",
+   "source_index": 3,
+   "text": "The study found that educational content has higher cross-domain appeal (0.47) than research papers (0.23) on LinkedIn among computer science professionals.",
+   "url": "https://doi.org/10.30871/jaic.v9i4.10212",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We analyzed approximately 2 million posts shared in the last year by LinkedIn accounts connected to Buffer.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Buffer's analysis of about 2 million LinkedIn posts from Buffer-connected accounts used Z-scores and fixed effects regression to compare each account's performance against its own baseline.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "11+ posts per week: the biggest gains (+16,946 impressions per post, +1.40 percentage points, 3x more engagements).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Buffer's analysis of LinkedIn found that accounts posting 11+ times per week gained about 16,946 more impressions per post and a 1.40 percentage point higher engagement rate than posting once a week.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pages posting once a week every week get 250 impressions per post. Pages posting twice a week get 237 per post.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Willow's analysis of 488 LinkedIn company pages found that pages posting once a week every week averaged 250 impressions per post, versus 237 per post for pages posting twice a week, a small per-post dip for the higher frequency.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "SMPE data was collected from 231,554 posts from 43 distinct Instagram accounts for social network analysis",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study analyzed SMPE data from 231,554 posts across 43 distinct Instagram accounts for social network analysis.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting two to five times a week got about 1,182 more impressions per post than posting once a week.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In Buffer's study of over 2 million posts from more than 94,000 LinkedIn accounts, posting two to five times a week yielded about 1,182 more impressions per post than posting once a week.",
+   "url": "https://buffer.com/resources/how-to-increase-linkedin-followers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Three or more times a week: 42,382 median monthly reach, 1,587 per post",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In Haamu's September 2026 data for managed LinkedIn accounts, accounts posting three or more times a week had a median monthly reach of 42,382, versus 18,366 for one to three posts a week and 5,889 for less than once a week.",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-september-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts that posted three to five times a week built a median of around 67,000 impressions in June, more than four times the monthly reach of accounts posting one to three times a week (around 17,000",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Haamu-managed LinkedIn accounts posting three to five times a week had a median of around 67,000 impressions in June 2026, more than four times the monthly reach of accounts posting one to three times a week (around 17,000).",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-june-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Follower counts slightly increase engagement, while post age negatively impacts expected counts across all metrics.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the Usera and Durham study, the poster's follower count slightly increased engagement, while post age reduced expected counts across all three engagement metrics.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "un mayor número de publicaciones no conlleva un mayor nivel de interacción, sino que, por el contrario, puede contribuir al agotamiento de la audiencia",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 2,
+   "text": "Deloitte Insights' LinkedIn analysis concluded that more posts does not bring more interaction and may contribute to audience fatigue.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "optimal posting windows between 10 AM-12 PM achieving 23% higher cross-domain engagement",
+   "quote_found": true,
+   "resolved_url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/10212",
+   "source_index": 3,
+   "text": "Posting between 10 AM and 12 PM was associated with 23% higher cross-domain engagement in the LinkedIn study of computer science professionals.",
+   "url": "https://doi.org/10.30871/jaic.v9i4.10212",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting_frequency_bin11+ Posts  1.404902   0.112994 12.43343 < 2.2e-16 ***",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the fixed effects model, LinkedIn accounts posting 11+ times per week had engagement rates per post 1.40 percentage points higher than in their 1-post weeks, the largest effect among the frequency bins.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6 to 10 posts per week: stronger lift (+5,001 impressions per post, +0.76 percentage points).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Buffer's analysis found that posting 6 to 10 times per week on LinkedIn yielded about 5,001 more impressions per post and a 0.76 percentage point higher engagement rate compared with posting once a week.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Impressions per year: 31,135 vs. 49,385 (+59%)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Despite the slightly lower per-post impressions, pages posting twice weekly every week got 59% more impressions per year (49,385 vs. 31,135) than pages posting once weekly every week.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Multiple engagement by an individual on a social media post is rare: Insight from an analysis of 3.5 million Instagram user accounts and 29 user interviews",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study titled 'Multiple engagement by an individual on a social media post is rare' reports that multiple engagement behavior (MEB) on a single post is rare, based on 3.5 million Instagram user accounts and 29 user interviews.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts posting 11 or more times a week averaged nearly 17,000 more impressions per post.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In Buffer's study of 2 million+ LinkedIn posts, accounts posting 11 or more times a week averaged nearly 17,000 more impressions per post.",
+   "url": "https://buffer.com/resources/how-to-increase-linkedin-followers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each post reached about as many people either way: 1,587 against 1,489. The extra posts simply added up.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Per-post reach was nearly the same for accounts posting three or more times a week (1,587) and those posting one to three times a week (1,489), so the higher monthly reach came from the extra posts adding up rather than from higher reach per post.",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-september-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting frequency is the multiplier that",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The Haamu analysis describes posting frequency as a multiplier of monthly reach on LinkedIn, though the supplied evidence reports account-level monthly impressions, not engagement per post by frequency.",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-june-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "tags and hashtags significantly increase the expected number of reactions, with tags also substantially increasing comments.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The study found that tags and hashtags significantly increased expected reactions on LinkedIn posts, and tags also substantially increased comments.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "en el que aumenta casi 1 punto porcentual respecto al periodo anterior con cerca de un 45% menos de publicaciones",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 2,
+   "text": "Deloitte Insights' mean engagement rate rose to 3.21% in 2024 (361 posts) from 2.33% in 2023 (655 posts), roughly one percentage point higher with about 45% fewer posts.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "hybrid professionals, representing only 25% of the network, account for 52% of inter-cluster connections and achieve 2.8× higher crossdomain transfer rates",
+   "quote_found": true,
+   "resolved_url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/10212",
+   "source_index": 3,
+   "text": "Hybrid professionals make up 25% of the LinkedIn network studied but account for 52% of inter-cluster connections and achieve 2.8× higher cross-domain transfer rates.",
+   "url": "https://doi.org/10.30871/jaic.v9i4.10212",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts posting 6-10 times per week seeing 0.76 percentage points higher engagement rates",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Accounts posting 6-10 times per week had engagement rates per post 0.76 percentage points higher than in their single-post weeks.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2 to 5 posts per week: modest lift in reach (+1,182 impressions per post) and engagement rate (+0.23 percentage points).",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Buffer's analysis found that posting 2 to 5 times per week on LinkedIn yielded about 1,182 more impressions per post and a 0.23 percentage point higher engagement rate versus posting once weekly.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Followers gained per year: 202 vs. 330 (+63%)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Pages posting twice a week gained 63% more followers per year (330 vs. 202) than pages posting once a week.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "If MEB is rare, publicly available engagement counts may be a reasonable proxy for the audience.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "If multiple engagement behavior is rare, public engagement counts may be a reasonable proxy for audience size; if common, they would overestimate audience size.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn had the highest median engagement rate of any platform we looked at, at around 6.2%.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Buffer's analysis of 52 million posts across 10 platforms found LinkedIn had the highest median engagement rate of any platform examined, around 6.2%.",
+   "url": "https://buffer.com/resources/how-to-increase-linkedin-followers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Less than once a week: 5,889 median monthly reach, 853 per post",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Accounts posting less than once a week had a lower median reach per post (853) than more frequent posters (1,489 for one to three times a week).",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-september-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The typical June post looked like this: 1,557 impressions, 27 reactions, 2 comments, a 1.9% engagement rate.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The median June 2026 LinkedIn post in the Haamu data had 1,557 impressions, 27 reactions, 2 comments and a 1.9% engagement rate, the baseline for per-post comparisons.",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-june-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "comments boost reactions and reposts, reactions drive comments and reposts, and reposts increase reactions.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The study found the three LinkedIn engagement metrics (reactions, comments, reposts) are interrelated and reinforce each other.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "destaca que se consiga con un 58% menos de esfuerzo en términos de publicaciones",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 2,
+   "text": "Deloitte Insights reached its highest mean engagement rate (3.28%) in 2025 with only 152 posts, 58% fewer than the prior comparison period.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We analysed 50,000 CS professionals, 500,000 connections, and 100,000 technical posts over 12 months using a Modified Independent Cascade Model",
+   "quote_found": true,
+   "resolved_url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/10212",
+   "source_index": 3,
+   "text": "The LinkedIn study analysed 50,000 computer science professionals, 500,000 connections and 100,000 technical posts over 12 months using a Modified Independent Cascade Model that incorporates professional context factors.",
+   "url": "https://doi.org/10.30871/jaic.v9i4.10212",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts posting 2-5 times per week achieve 0.23 percentage points higher engagement rates per post compared to their single-post weeks",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Accounts posting 2-5 times per week had engagement rates per post 0.23 percentage points higher than in their single-post weeks.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts posting 11+ times weekly see nearly triple the engagements per post compared to once-a-week posters.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Buffer's LinkedIn study reported that accounts posting 11+ times weekly saw nearly triple the engagements per post compared with accounts posting once a week.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The algorithm splits reach across more posts when you publish more frequently, so the per-post number dips slightly, but the total impact surges.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Willow explains the small per-post decline at higher frequency as the algorithm splitting reach across more posts, while total impact rises.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "SEB is typically measured through metrics of views, reactions (e.g., likes), comments, and shares, which businesses and content creators use to gauge success.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Social media engagement metrics are typically measured through views, reactions, comments, and shares, which businesses and creators use to gauge success.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Personal LinkedIn profiles get 57% higher engagement than company pages, according to Buffer's analysis of 20 million LinkedIn posts.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Buffer's analysis of 20 million LinkedIn posts found personal profiles get 57% higher engagement than company pages.",
+   "url": "https://buffer.com/resources/how-to-increase-linkedin-followers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "its monthly reach was about 70% higher than in its own quieter months.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Comparing the same accounts with themselves, monthly reach was about 70% higher in months when an account posted three to five times a week than in its own quieter months (March to September 2026).",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-september-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The post count is almost identical to May (398 versus 383), but total impressions jumped from 1.35 million to over 2 million",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Haamu's June 2026 data showed total impressions rose from 1.35 million to over 2 million (about 50%) while post count stayed nearly the same as May (398 versus 383).",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-june-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "we consider four objectively measurable ones: the use of hashtags, tags, age of the post, and the poster’s follower counts.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The study examined four predictors of LinkedIn post engagement (hashtags, tags, post age, follower count); posting frequency was not among them, so it provides no direct evidence on frequency versus per-post engagement.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2023 655 40,52671756 28 39,14657789 2024 361 60,50692521 42 69,83819062 2025 152 94,00657895 75,5 66,89514348",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 2,
+   "text": "Deloitte Insights' mean interactions per post in 2023 (655 posts) was 40.5, the lowest of the period, versus 94.0 in 2025 (152 posts).",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bridge users in academic-industry transitions show significantly higher transfer effectiveness (Cohen's d = 1.47, p < 0.001).",
+   "quote_found": true,
+   "resolved_url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/10212",
+   "source_index": 3,
+   "text": "Bridge users in academic-industry transitions show significantly higher transfer effectiveness in the LinkedIn study (Cohen's d = 1.47, p < 0.001).",
+   "url": "https://doi.org/10.30871/jaic.v9i4.10212",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting_frequency_bin11+ Posts  -650.2180   260.8158 -2.49302 1.2668e-02 *",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Reach per post declined as LinkedIn posting frequency rose; the fixed effects model estimated about 650 fewer reach per post at 11+ posts per week than at 1 post per week.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each step up in frequency delivers better per-post results, even after controlling for account size and niche.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Buffer study analyzed over 2 million LinkedIn posts from 94,000+ accounts and reported that each step up in posting frequency improved per-post results even after controlling for account size and niche.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Impressions per post more than double: 106 to 233 - Engagements per post more than double: 2.7 to 5.9",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Moving from posting in some weeks (25-49% of weeks) to most weeks (50-79%) more than doubled impressions per post (106 to 233) and engagements per post (2.7 to 5.9) on LinkedIn pages.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Facebook admitted to significantly overestimating video view times by counting only views over 3 s, misleading advertisers.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Facebook admitted to overestimating video view times by counting only views over 3 seconds, illustrating the risk of relying on quantitative metrics alone.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn carousels had a median engagement rate of 21.77%, about three times video and nearly seven times text-only posts.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Buffer's analysis of 52 million posts found LinkedIn carousels had a median engagement rate of 21.77%, about three times video and nearly seven times text-only posts.",
+   "url": "https://buffer.com/resources/how-to-increase-linkedin-followers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Almost four in five accounts posting three or more times a week had one in September. Among accounts posting one to three times a week, fewer than half did.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Almost four in five accounts posting three or more times a week had a breakout post (reaching three times the typical post) in September, compared with fewer than half of accounts posting one to three times a week.",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-september-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In June, two posts each crossed 130,000 impressions. The average post reached about 5,100 impressions because of them.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LinkedIn reach is highly skewed: two posts exceeded 130,000 impressions, pulling the average post to about 5,100 impressions versus a median of 1,557.",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-june-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "When studying posts, most LinkedIn studies focus on business accounts rather than individual users.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Research on LinkedIn posts is limited, with most post studies focusing on business accounts rather than individual users.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A partir de 2.799 publicaciones, se examinan la frecuencia, formatos, temáticas y nivel de engagement",
+   "quote_found": true,
+   "resolved_url": "https://visualreview.net/revVISUAL/article/view/6476",
+   "source_index": 2,
+   "text": "The study analyzed 2,799 Deloitte Insights LinkedIn posts from March 2019 to March 2025 and found engagement increased from 2024 alongside a shift to visual content.",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts posting just once per week actually perform slightly above their own baseline for reach per post",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The analysis found accounts posting once per week underperformed their own baseline on engagement metrics, while they performed slightly above baseline on reach per post.",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if you can sustain it, posting more is almost always better, not only in terms of total engagement, but engagement per post as well.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Buffer's data scientist concluded that LinkedIn does not cap reach or penalize frequent posting, and that more frequent posting is almost always better for engagement per post if sustainable.",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Bursty pages: 138 posts/year (34% more), crammed into just 28.8% of weeks",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Bursty pages posted 34% more per year (138 vs. 103 posts) but concentrated them in 28.8% of weeks, versus 88.5% for steady pages, and performed far worse per post: 6x fewer impressions and 9x fewer engagements per post.",
+   "url": "https://willow.co/blog-linkedin-consistency-report",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "little attention has been paid to how an individual engages with a single social post.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The source does not report on posting frequency versus engagement per post on professional social networks; it focuses on Instagram and multiple engagement behavior per individual post.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S254392512500021X",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Don't worry about posting too often.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Buffer author advises not to worry about posting too often on LinkedIn, framing frequent posting as beneficial for impressions.",
+   "url": "https://buffer.com/resources/how-to-increase-linkedin-followers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts posting three or more times a week reached more than twice as many people over the month, and each post did just as well.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Haamu reports that accounts posting three or more times a week reached more than twice as many people over the month, and each post did just as well.",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-september-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posts over 1,900 characters earned 44 median reactions and a 3.4% engagement rate, nearly double the baseline.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Posts over 1,900 characters earned a median of 44 reactions and a 3.4% engagement rate, nearly double the baseline.",
+   "url": "https://www.haamu.io/insights/what-works-on-linkedin-june-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "action-oriented posts drive higher engagement (Sundström et al., 2021)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Prior research found that action-oriented business posts on LinkedIn drive higher engagement.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23294906251336710",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q11"
+}

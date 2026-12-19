@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "665e56f778be2bfa",
+ "resolved_url": "https://matthiasfrank.de/en/notion-self-healing-wiki/",
+ "url": "https://matthiasfrank.de/en/notion-self-healing-wiki",
+ "verdicts": {
+  "The Agent Confidence Log records, for every agent run, the question, an answer summary, a confidence level, the source, whether a gap was found, and the resolution status.": 1,
+  "The Notion self-healing wiki uses a verification property on Knowledge Base pages, so that verified pages signal Notion AI to prefer that content when answering.": 1,
+  "The Notion self-healing wiki's agent flags low-confidence answers and documentation gaps after every run, which become the backlog for updating documentation.": 1,
+  "The Notion wiki setup pins status, owner, verification, and category properties on the knowledge base, and groups the confidence log by whether a gap was identified.": 1
+ },
+ "version": "insight-verify-v4"
+}

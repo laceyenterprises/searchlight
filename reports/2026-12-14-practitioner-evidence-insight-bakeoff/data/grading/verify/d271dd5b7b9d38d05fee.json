@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "827181b2770ab51a",
+ "resolved_url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+ "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/",
+ "verdicts": {
+  "OpenAI is building an eval loop from gaps between agent-proposed PRs and the changes engineers ultimately merge.": 1,
+  "OpenAI names failure modes of historical tests: metrics and traces expire, and post-recovery evidence can give away the cause.": 1,
+  "OpenAI scores separately when the problem began, its size, affected requests, and how evidence is used to rank causes; an agent can get timing right yet blame the wrong deployment.": 1,
+  "OpenAI tested and refined its perf-forensics skill using evals based on past regressions, and backtests against past production incidents rerun when the skill or model changes.": 1,
+  "OpenAI's historical-incident evals start a fresh Codex investigator with the original signal stripped of answer-revealing details, and bar it from memories, the incident writeup, or prior-run results.": 1,
+  "OpenAI's manual review of 100 root-cause suggestions graded 70% as accurate.": 1
+ },
+ "version": "insight-verify-v4"
+}

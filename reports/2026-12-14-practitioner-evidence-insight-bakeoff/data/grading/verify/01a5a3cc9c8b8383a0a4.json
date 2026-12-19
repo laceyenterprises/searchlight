@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "7927a7c2c4529c03",
+ "resolved_url": "https://arxiv.org/html/2512.04123v4",
+ "url": "https://arxiv.org/html/2512.04123v4#S4.SS3",
+ "verdicts": {
+  "MAP interviews found teams often deploy agents internally first because errors have lower consequences and expert oversight is more available, and even external-facing systems commonly use humans as final verifiers.": 1
+ },
+ "version": "insight-verify-v4"
+}

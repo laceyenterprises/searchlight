@@ -1,0 +1,404 @@
+{
+ "arm_id": "tavily.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 8.0,
+  "usd": 0.064
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 4,
+ "ended_at": "2026-12-14T12:10:57.584177Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2143,
+   "chars_kept": 2161,
+   "clip": false,
+   "page_chars_delivered": 1850,
+   "page_chars_kept": 1845,
+   "page_clip": true,
+   "page_sha256_kept": "1ceca1978ab25f818f958c5e35581a467c347aa60ffd908c3da7cd274b03da93",
+   "post_step": "fetched",
+   "published": "2026-07-08",
+   "sha256": null,
+   "sha256_kept": "47c959d1103b933017e90821775a5423ee4e0af7efb7b1a98aabac6fa6c88636",
+   "title": "How AI Reduces Handle Time & Boosts Agent Efficiency",
+   "url": "https://www.intercom.com/learning-center/improve-agent-productivity"
+  },
+  {
+   "chars_delivered": 2254,
+   "chars_kept": 2258,
+   "clip": false,
+   "page_chars_delivered": 2153,
+   "page_chars_kept": 2136,
+   "page_clip": true,
+   "page_sha256_kept": "f9ce95cd3706376ebf11f3468dc149f08fd15833123f6ab383bfc07cfa79e707",
+   "post_step": "fetched",
+   "published": "2026-02-05",
+   "sha256": null,
+   "sha256_kept": "190b14bd0338153add15afd49d56d8f17df02851fdbcc44cfe838dc8c4d3b514",
+   "title": "7 Real-Life Examples of AI in Customer Service with Use Cases — Kayako",
+   "url": "https://kayako.com/blog/examples-of-ai-in-customer-service"
+  },
+  {
+   "chars_delivered": 2208,
+   "chars_kept": 2219,
+   "clip": false,
+   "page_chars_delivered": 2308,
+   "page_chars_kept": 2297,
+   "page_clip": true,
+   "page_sha256_kept": "695237e248aaca3a987618adcd866d7fbf209800a7c801c5700ed0bafc93a102",
+   "post_step": "fetched",
+   "published": "2026-11-02",
+   "sha256": null,
+   "sha256_kept": "1f6bfda065b58b78175e3194b927722d99d98185b7514bbfd60113615a882a73",
+   "title": "AI customer support for B2B teams: a 2026 guide | Pylon",
+   "url": "https://www.usepylon.com/blog/ai-powered-customer-support-guide"
+  },
+  {
+   "chars_delivered": 2122,
+   "chars_kept": 2130,
+   "clip": false,
+   "page_chars_delivered": 2208,
+   "page_chars_kept": 2184,
+   "page_clip": true,
+   "page_sha256_kept": "dc7fed710cba09dc0915b39eac915500dfe99b24d09406177b2d54be596a7bc7",
+   "post_step": "fetched",
+   "published": "2026-06-04",
+   "sha256": null,
+   "sha256_kept": "4b59c5533678e26fc928877eb527ab756cedbee7342dba12809305683841811e",
+   "title": "How AI agents cut customer support response time | Spikefrost",
+   "url": "https://www.spikefrost.com/en/blog/reduce-support-response-time-with-ai-agents"
+  },
+  {
+   "chars_delivered": 2085,
+   "chars_kept": 2102,
+   "clip": false,
+   "page_chars_delivered": 2109,
+   "page_chars_kept": 2098,
+   "page_clip": true,
+   "page_sha256_kept": "a2a1ff44dde5ac8108ba29d91554b31d6164b5df11cfcc9612ad4e223e7f20d5",
+   "post_step": "fetched",
+   "published": "2026-04-06",
+   "sha256": null,
+   "sha256_kept": "975a0049d64b6fd0eae8860fb8fdbf77c69499eb98aabbce62766231f90b7b19",
+   "title": "Low-latency AI agents for Customer Experience",
+   "url": "https://www.parloa.com/knowledge-hub/examples-of-low-latency-ai-agents"
+  },
+  {
+   "chars_delivered": 2236,
+   "chars_kept": 2249,
+   "clip": false,
+   "page_chars_delivered": 2147,
+   "page_chars_kept": 2141,
+   "page_clip": true,
+   "page_sha256_kept": "fdd1602794dcb3e77cbba7d1e8619785030ab4a59e5afc27838567acb38c59f6",
+   "post_step": "fetched",
+   "published": "2026-05-04",
+   "sha256": null,
+   "sha256_kept": "0e0e1a1adf3ca49a0ec58b7640185c31c046622bfd2820633f76bd7a5fa17f81",
+   "title": "11 AI Agent Challenges in Customer Support & How to Handle Them at Scale | Bland AI",
+   "url": "https://www.bland.ai/blog/ai-agent-challenge-in-customer-support"
+  },
+  {
+   "chars_delivered": 55,
+   "chars_kept": 55,
+   "clip": false,
+   "page_chars_delivered": 2035,
+   "page_chars_kept": 2032,
+   "page_clip": true,
+   "page_sha256_kept": "2983b944f8e58cc7f4ede89ce73217d6a512f7c4baf3d259ee27e23de881b605",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "85d9b0fd6e7d8ed7f9d369e51617f859944c63e90924f149b57504c952d39375",
+   "sha256_kept": "85d9b0fd6e7d8ed7f9d369e51617f859944c63e90924f149b57504c952d39375",
+   "title": "How AI Improves First Response Time in Helpdesks",
+   "url": "https://www.converso.ai/blog/how-ai-improves-first-response-time-in-helpdesks"
+  },
+  {
+   "chars_delivered": 2281,
+   "chars_kept": 2300,
+   "clip": false,
+   "page_chars_delivered": 1886,
+   "page_chars_kept": 1886,
+   "page_clip": false,
+   "page_sha256_kept": "c25be37b0e0a7d6ba07e35560aa8171150662cbb177e93ff50cc3f6cd9584cd5",
+   "post_step": "fetched",
+   "published": "2026-04-30",
+   "sha256": null,
+   "sha256_kept": "8570b1f25875974f17f3a38cf5414d90fdfe0f022a1883341a6c478fd3e60edd",
+   "title": "How Can AI Help Customer Service at Scale Without More Hires? | Bland AI",
+   "url": "https://www.bland.ai/blog/how-can-ai-help-customer-service"
+  },
+  {
+   "chars_delivered": 2290,
+   "chars_kept": 2293,
+   "clip": false,
+   "page_chars_delivered": 2137,
+   "page_chars_kept": 2114,
+   "page_clip": true,
+   "page_sha256_kept": "153425f75c7a7ae111ce9fff1c5859addcab55fe1658f62b3ef1c893e53fb3b7",
+   "post_step": "fetched",
+   "published": "2026-02-06",
+   "sha256": null,
+   "sha256_kept": "0c30befae4f105cfcec731ff29ee8c2042da05e46ef368b5fdb80eade78f2be8",
+   "title": "15 Ways to Use AI Agents for Customer Support | MindStudio",
+   "url": "https://www.mindstudio.ai/blog/ai-agents-customer-support-ways"
+  },
+  {
+   "chars_delivered": 860,
+   "chars_kept": 881,
+   "clip": false,
+   "page_chars_delivered": 2151,
+   "page_chars_kept": 2145,
+   "page_clip": true,
+   "page_sha256_kept": "b0c3045ac5efec5b9d46265d61f167f40491f523f00acb7b1e0ad735f69f07d1",
+   "post_step": "fetched",
+   "published": "2026-09-24",
+   "sha256": null,
+   "sha256_kept": "c394260e610c97c0297a97350cfcbf2fc4edf818c240279b7db65e14d3a42c55",
+   "title": "What is Agentic AI? Why It Matters for CX in 2026",
+   "url": "https://fin.ai/learn/agentic-ai-cx-teams"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 6947.3,
+ "notices": null,
+ "post_step_calls": 1,
+ "profile_sha256": "9026321c3cbcc28d3048dc4c08550ffcbf60b4be6ee31c3b41112ffda60eb7f5",
+ "question_id": "Q23",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What reduction in resolution time did AI agents achieve in live customer support queues at named companies?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.split-Q23-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "f872f222fdb248529be2ea2e1421f1a9",
+ "response": {
+  "chars": 64439,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What reduction in resolution time did AI agents achieve in live customer support queues at named companies?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What reduction in resolution time did AI agents achieve in live customer support queues at named companies?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q23-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.intercom.com/learning-center/improve-agent-productivity",
+     "https://kayako.com/blog/examples-of-ai-in-customer-service",
+     "https://www.parloa.com/knowledge-hub/examples-of-low-latency-ai-agents",
+     "https://www.bland.ai/blog/how-can-ai-help-customer-service",
+     "https://www.avaya.com/en/insights/agentic-ai-for-contact-centers",
+     "https://www.bland.ai/blog/ai-agent-challenge-in-customer-support",
+     "https://www.phonely.ai/learn/voice-ai/how-ai-reduces-wait-times",
+     "https://www.ibm.com/think/insights/accelerate-customer-service-response-time-ai",
+     "https://www.comm100.com/blog/ai-reduce-customer-service-agent-workload",
+     "https://www.mavenagi.com/glossary/ai-customer-experience-cx"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "What do controlled studies report about AI agents and time to resolve customer support tickets?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "What do controlled studies report about AI agents and time to resolve customer support tickets?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q23-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.intercom.com/learning-center/improve-agent-productivity",
+     "https://www.usepylon.com/blog/ai-powered-customer-support-guide",
+     "https://www.bland.ai/blog/ai-agent-challenge-in-customer-support",
+     "https://www.mindstudio.ai/blog/ai-agents-customer-support-ways",
+     "https://marketingenigma.ai/mcp-servers/customer-support",
+     "https://www.quipcom.ai/blog/ai-agents-for-customer-support-how-to-resolve-more-tickets-without-growing-your-team",
+     "https://fluid.ai/blog/how-ai-agents-resolve-customer-issues-without-crm-queues",
+     "https://landbot.io/customer-support-automation",
+     "https://sista.ai/en/services/ai-customer-support-agents",
+     "https://dust.tt/blog/how-to-automate-customer-support"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.008,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.tavily.com/pricing",
+     "credits": 2.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/search"
+       },
+       "response": {
+        "result_count": 10,
+        "usage": {
+         "credits": 2
+        }
+       }
+      }
+     ],
+     "usd": 0.016
+    },
+    "error_class": null,
+    "query": "How did AI agents change first response time and handle time in customer support queues after deployment?",
+    "request": {
+     "body": {
+      "auto_parameters": false,
+      "chunks_per_source": 3,
+      "include_answer": false,
+      "include_published_date": true,
+      "include_raw_content": false,
+      "include_usage": true,
+      "max_results": 10,
+      "query": "How did AI agents change first response time and handle time in customer support queues after deployment?",
+      "search_depth": "advanced",
+      "start_date": "2025-12-14",
+      "topic": "general"
+     },
+     "headers": {
+      "Authorization": "Bearer <TAVILY_API_KEY>",
+      "X-Session-Id": "sl-tavily.search.split-Q23-2026-12-14"
+     },
+     "method": "POST",
+     "url": "https://api.tavily.com/search"
+    },
+    "result_urls": [
+     "https://www.intercom.com/learning-center/improve-agent-productivity",
+     "https://www.spikefrost.com/en/blog/reduce-support-response-time-with-ai-agents",
+     "https://www.converso.ai/blog/how-ai-improves-first-response-time-in-helpdesks",
+     "https://fin.ai/learn/agentic-ai-cx-teams",
+     "https://www.converso.io/blog/how-ai-improves-first-response-time-in-helpdesks",
+     "https://www.phonely.ai/learn/voice-ai/how-ai-reduces-wait-times",
+     "https://www.bland.ai/blog/how-can-ai-help-customer-service",
+     "https://arahi.ai/blog/how-to-reduce-customer-support-response-time-with-ai",
+     "https://cloudtech.com/feeds/blog/ai-chatbot-customer-support-response-time-improvement"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T12:10:50.636801Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

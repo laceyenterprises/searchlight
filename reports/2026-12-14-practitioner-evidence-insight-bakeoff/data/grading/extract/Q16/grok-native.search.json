@@ -1,0 +1,168 @@
+{
+ "arm_id": "grok-native.search",
+ "cell_sha": "0f471fd55c313997",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "heading-aware chunks raised **hit@1 from 0.389 to 0.712**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "On FastAPI docs with BM25, RecallRun's heading-aware chunking raised hit@1 from 0.389 (fixed 800/100) to 0.712.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "prepending the heading path raised it to **0.785**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Prepending the heading path to heading-aware chunks on FastAPI docs raised hit@1 to 0.785, hit@5 to 0.966 and MRR to 0.859.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Heading-aware chunks of about the same average size scored **hit@5 0.93**.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Heading-aware chunks of about 534 characters scored hit@5 0.933 versus 0.766 for the size-matched fixed 530/100 control, so size alone does not explain the gain.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Heading-aware chunks never crossed a section (0.0%).",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Fixed 800/100 chunks crossed a section boundary 58.8% of the time, whereas heading-aware chunks crossed 0.0%.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paragraph packing alone did not help (hit@1 0.375) because those chunks still crossed sections 57.2% of the time.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Paragraph-packed 800 chunking did not help on FastAPI docs (hit@1 0.375) because 57.2% of its chunks still crossed sections.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "queries were the headings themselves, which favors heading-aware chunking; real user questions should show smaller gaps",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "RecallRun's queries were the headings themselves, which favors heading-aware chunking; real user questions should show smaller gaps.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "repeated changelog subsection headings made **8%** of FastAPI chunks near-duplicates and took **2.3%** of hybrid top-5 slots",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "RecallRun tested BM25 only, not embeddings, and repeated changelog headings made 8% of FastAPI chunks near-duplicates taking 2.3% of hybrid top-5 slots.",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recursive + headings | 42 | 304 | 100% | 100% | 881",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In NashTech's 30-question policy benchmark, recursive chunking with heading prefixes reached 100% hit@1 versus 80% for fixed-size (400 chars, 50 overlap) and 93% for plain recursive.",
+   "url": "https://blog.nashtechglobal.com/practical-ai-engineering-2-chunking-strategies-compared-with-a-benchmark-you-can-run/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size put the right chunk first on **24 of 30** questions; recursive on **28 of 30**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Fixed-size chunking put the right chunk first on 24 of 30 questions, recursive on 28, and recursive-with-headings on all 30.",
+   "url": "https://blog.nashtechglobal.com/practical-ai-engineering-2-chunking-strategies-compared-with-a-benchmark-you-can-run/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Semantic matched that score but used **204 embedding calls versus 42**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Semantic chunking matched the heading method's 100% hit@1 but used 204 embedding calls versus 42.",
+   "url": "https://blog.nashtechglobal.com/practical-ai-engineering-2-chunking-strategies-compared-with-a-benchmark-you-can-run/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the 28-versus-30 gap “might not be.”",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The NashTech author cautions that 30 questions is small; the 28-versus-30 gap might not be real.",
+   "url": "https://blog.nashtechglobal.com/practical-ai-engineering-2-chunking-strategies-compared-with-a-benchmark-you-can-run/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: fetch_timeout",
+   "quote": "**heading-aware chunking was strongest on grounded success**, including **0.60** with `gemini-3-flash-preview`",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In the KTH thesis on finance/healthcare/law documents, heading-aware chunking was strongest on grounded success, including 0.60 with gemini-3-flash-preview, versus baseline 0.50–0.53.",
+   "url": "https://kth.diva-portal.org/smash/get/diva2:2114658/FULLTEXT01.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: fetch_timeout",
+   "quote": "chunking had a larger effect on answer correctness than generator choice",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The KTH thesis found chunking had a larger effect on answer correctness than generator choice; recursive character and LLM boundary chunking had highest mean correctness (0.737) and hierarchical was worst on most metrics.",
+   "url": "https://kth.diva-portal.org/smash/get/diva2:2114658/FULLTEXT01.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: fetch_timeout",
+   "quote": "Failures that chunking did not fix: tabular financial data and multi-document comparisons.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Tabular financial data and multi-document comparisons remained failures that chunking did not fix in the KTH study.",
+   "url": "https://kth.diva-portal.org/smash/get/diva2:2114658/FULLTEXT01.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Section: **0.771**, “B. Applicability” from the KYC directions",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "On 40 RBI directions, for the KYC applicability query, a section cut returned the correct KYC 'Applicability' passage (0.771) while fixed windows (0.768) and paragraph packs (0.733) returned securitisation directions content.",
+   "url": "https://www.linkedin.com/pulse/chunking-cut-decides-hit-dilip-more-kxvwf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a 44-character chapter-title chunk scored **0.779**, above a fixed window that actually listed wilful-defaulter acts (**0.773**)",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "In the RBI example, near-identical scores (0.771 vs 0.768) did not separate the right document from the wrong one, and a 44-character chapter-title chunk scored 0.779, above a fixed window listing wilful-defaulter acts (0.773).",
+   "url": "https://www.linkedin.com/pulse/chunking-cut-decides-hit-dilip-more-kxvwf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "roughly 150–400 words",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Quanta Intelligence recommends headed sections of roughly 150–400 words, with four to eight headings for a 600–1,200 word article, but its card-declines example is hypothetical rather than an evaluated query set.",
+   "url": "https://quantaintelligence.ai/blog/how-to-build-a-support-knowledge-base-that-agents-can-search",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q16",
+ "render": {
+  "chars_in": 8276,
+  "chars_out": 8276,
+  "citations_mapped": 10,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "529e7da8f6f26785"
+}

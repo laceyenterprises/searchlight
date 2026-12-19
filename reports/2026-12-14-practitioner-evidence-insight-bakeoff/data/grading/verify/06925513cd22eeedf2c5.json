@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "236535b97ed7f7a6",
+ "resolved_url": "https://aclanthology.org/2026.bionlp-1.62.pdf",
+ "url": "https://aclanthology.org/2026.bionlp-1.62.pdf",
+ "verdicts": {
+  "At k=3, Llama-3.1-70B had the highest citation support rate (41.2%), followed by Claude-3.5-Haiku (38.9%), GPT-4o-mini (37.8%) and Mistral-7B (29.7%).": 1,
+  "Most unsupported citations were classed as irrelevant (51.6–61.7%): the cited abstract is on topic but no single source sentence entails the claim. Contradictions made up 6.6–9.5%.": 1,
+  "Only 27–41% of citation pairs were supported at the sentence level at k of 3 and 5, with rates declining further at larger k.": 1,
+  "The VeriCite pipeline retrieves PubMed abstracts via the NCBI E-utilities API, has LLMs generate answers with inline citations, and verifies each citation at the sentence level using a DeBERTa-v3-large NLI model.": 1,
+  "The evaluation covered four LLMs on 500 BioASQ questions at retrieval depths k of 3 and 5, with extended experiments up to k=15 and an oracle setting using gold-standard documents.": 1,
+  "With oracle retrieval (gold documents, 99.9% recall), citation support did not substantially improve: Mistral-7B fell to 22.5% from 29.7% at k=3, and Llama stayed comparable at 38.1% versus 41.2%, while answer quality (ROUGE-L) improved.": 1
+ },
+ "version": "insight-verify-v4"
+}

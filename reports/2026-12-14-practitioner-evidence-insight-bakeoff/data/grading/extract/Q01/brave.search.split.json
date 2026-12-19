@@ -1,0 +1,529 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "4d34133ae54d1a0d",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Since introducing its AI assistant, it has reported a rise in output of roughly 40 per cent",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "TUKO.co.ke reported a rise in editorial output of roughly 40 per cent after introducing its AI assistant.",
+   "url": "https://tomorrowspublisher.today/news/ai-agents-lift-newsroom-output-by-40-but-editors-remain-in-charge-57bc40ea6ad9/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editorial teams save about eleven hours per week and publish 42 percent more content per month.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Editorial teams adopting AI content writing tools publish 42 percent more content per month, according to the 2026 Siege Media-cited report in the article.",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "AI pushes editorial processes from sequential to collaborative, material management from static to intelligent, and distribution from broad to precise",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Li (2026) finds that AI shifts editorial processes from sequential to collaborative, material management from static to intelligent, and distribution from broad to precise, but the supplied text reports no measured publication throughput figures.",
+   "url": "https://drpress.org/ojs/index.php/mmaa/article/view/35507",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In reader revenue campaigns, newsrooms self-reported 30–50% in time savings on drafting emails, proposals and campaign messaging.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Newsrooms in the American Journalism Project cohort self-reported 30–50% time savings on drafting emails, proposals and campaign messaging in reader revenue campaigns.",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Total turnaround time | 6.5 to 8.5 hours | 3.5 to 5 hours | about a third less |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In an anonymised arocom client project, total turnaround time per standard article fell from 6.5 to 8.5 hours before AI-assisted drafting to 3.5 to 5 hours after, about a third less.",
+   "url": "https://www.arocom.de/en/blog/ai-workflow-client-project",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We design an incentivized randomized controlled trial with a hypothetical conference setup where participants with relevant expertise are split into an author and reviewer pool.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The study examined whether LLMs can support domain experts in scientific writing, focusing on abstract composition, using an incentivized randomized controlled trial with a hypothetical conference setup (author and reviewer pools).",
+   "url": "https://arxiv.org/html/2511.12529v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The result: more than 15 articles translated and published every day, where the previous human team had struggled to produce a handful.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "L'Orient-Le Jour now translates and publishes more than 15 articles per day for its English-language edition after integrating AI into its editorial workflow, where the previous human translation team had struggled to produce a handful.",
+   "url": "https://www.the-editorialist.com/en/insights/algorithms-artificial-intelligence/ai-and-journalism-how-newsrooms-are-reinventing-their-editorial-workflows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "used WriteBros.ai to rework 42 technical articles, cutting average editing time from 90 to 25 minutes and recovering 45.5 hours.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "An industrial water treatment supplier's three-person content team used WriteBros.ai to rework 42 technical articles, cutting average editing time from 90 to 25 minutes per article and recovering 45.5 hours.",
+   "url": "https://writebros.ai/case-studies/from-90-minutes-of-editing-to-25-minutes-per-article",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Editors used ChatGPT mainly to generate candidate repairs, from complete rewrites to local reformulations, and sometimes to help identify problems in the source text.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The study found that professional editors used ChatGPT mainly to generate candidate repairs, ranging from complete rewrites to local reformulations, and sometimes to help identify problems in the source text.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S8755461526000599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The company has reported a 30 percent reduction in turnaround time for content creation and a 2x increase in user engagement measured by pages per session.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "India Today Group, using its Google-built Pragya AI workflow platform, reported a 30 percent reduction in turnaround time for content creation.",
+   "url": "https://www.workclaw.com/blog/ai-agents-media-teams",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with one journalist’s daily article count climbing from around six to about 10",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "At TUKO.co.ke, one journalist's daily article count rose from around six to about 10 after the AI assistant was introduced.",
+   "url": "https://tomorrowspublisher.today/news/ai-agents-lift-newsroom-output-by-40-but-editors-remain-in-charge-57bc40ea6ad9/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "teams producing long-form pillar content with AI publish 42 percent more pieces per month.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Teams producing long-form pillar content with AI publish 42 percent more pieces per month than teams relying on manual drafting alone (Firewire Digital 2026 statistics).",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "by removing repetitive tasks, allows them to return to areas that cannot be replaced, such as making meaningful judgments, controlling value, and creative expression",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The paper argues that AI removes repetitive tasks for editors, letting them focus on judgment, value control, and creative expression rather than reporting quantified throughput changes.",
+   "url": "https://drpress.org/ojs/index.php/mmaa/article/view/35507",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "saved an estimated 150 hours of work and $6,500 across the first five newsletter editions,",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Enlace Latino NC's AI-assisted translation workflow saved an estimated 150 hours of work and $6,500 across the first five newsletter editions.",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Writing the first draft | 3 to 4 hours | 0.5 to 1 hour | strongly reduced |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the arocom client project, writing the first draft dropped from 3 to 4 hours to 0.5 to 1 hour per article after the AI workflow was introduced.",
+   "url": "https://www.arocom.de/en/blog/ai-workflow-client-project",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We find authors make most edits when editing human-written abstracts compared to AI-generated abstracts without source attribution, often guided by higher perceived readability in AI generation.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Without source attribution, authors made the most edits to human-written abstracts compared with AI-generated abstracts, often guided by higher perceived readability of the AI generation.",
+   "url": "https://arxiv.org/html/2511.12529v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Il Messaggero** has cut the time required to produce its data graphics from two hours to roughly fifteen minutes",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Il Messaggero cut the time needed to produce its data graphics from two hours to roughly fifteen minutes using AI.",
+   "url": "https://www.the-editorialist.com/en/insights/algorithms-artificial-intelligence/ai-and-journalism-how-newsrooms-are-reinventing-their-editorial-workflows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every AI-assisted draft required roughly 90 minutes of editor attention before it was technically clear and suitable for publication.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Before adopting WriteBros.ai, every AI-assisted draft at the water treatment supplier required roughly 90 minutes of editor attention before it was technically clear and publishable.",
+   "url": "https://writebros.ai/case-studies/from-90-minutes-of-editing-to-25-minutes-per-article",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Most evaluation, adaptation, and integration still took place in Word. ChatGPT replaced particular revision activities rather than the editing task as a whole.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the study, most evaluation, adaptation, and integration of generated material still took place in Word rather than in ChatGPT, and ChatGPT replaced particular revision activities rather than the whole editing task.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S8755461526000599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a 2x increase in user engagement measured by pages per session",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "India Today Group reported a 2x increase in user engagement, measured by pages per session, after deploying its Pragya AI platform.",
+   "url": "https://www.workclaw.com/blog/ai-agents-media-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "routine production steps that once took much of the day can now be completed far more quickly",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "TUKO.co.ke says routine production steps that once took much of the day can now be completed far more quickly, freeing reporters for more demanding work.",
+   "url": "https://tomorrowspublisher.today/news/ai-agents-lift-newsroom-output-by-40-but-editors-remain-in-charge-57bc40ea6ad9/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams that follow this workflow report a doubling of throughput per writer according to the Deloitte State of AI in the Enterprise 2026 report.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Teams following an AI-integrated editorial workflow report a doubling of throughput per writer, per the Deloitte State of AI in the Enterprise 2026 report.",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "the core function of editors shifts from proofreading text to digging deeper into value",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The paper describes the core function of editors as shifting from proofreading text to digging deeper into value, a qualitative change rather than a measured throughput result.",
+   "url": "https://drpress.org/ojs/index.php/mmaa/article/view/35507",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Signal Ohio saw 23% year-over-year revenue growth across its three publications from 2024 to 2025.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Signal Ohio saw 23% year-over-year revenue growth across its three publications from 2024 to 2025, with AI campaign tools credited as enabling a faster fundraising pace by reducing drafting time (multiple factors contributed).",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Research | 2 to 3 hours | 1 to 1.5 hours | roughly halved |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the arocom client project, research time per article roughly halved, from 2 to 3 hours to 1 to 1.5 hours.",
+   "url": "https://www.arocom.de/en/blog/ai-workflow-client-project",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Upon disclosure of source information, the volume of edits converges in both source treatments.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "When source information was disclosed, the volume of edits converged across the human-written and AI-generated abstract treatments.",
+   "url": "https://arxiv.org/html/2511.12529v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "processes around a thousand articles per month through a hybrid pipeline: auto-generated summaries aligned with the editorial charter, then systematic review by journalists.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Daily Maverick processes around a thousand articles per month through a hybrid pipeline of auto-generated summaries followed by systematic journalist review.",
+   "url": "https://www.the-editorialist.com/en/insights/algorithms-artificial-intelligence/ai-and-journalism-how-newsrooms-are-reinventing-their-editorial-workflows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A 1,400-word article about reverse-osmosis pretreatment could therefore take almost as long to clean up as it took the team to assemble its source material.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A 1,400-word reverse-osmosis pretreatment article could take almost as long to clean up as the team needed to assemble its source material, making editorial cleanup the slowest stage of the publishing workflow.",
+   "url": "https://writebros.ai/case-studies/from-90-minutes-of-editing-to-25-minutes-per-article",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Six professional editors revised four Dutch business letters with ChatGPT available alongside Word.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The study examined six professional editors who revised four Dutch business letters with ChatGPT available alongside Word, using Inputlog process data, ChatGPT interactions, interim texts, and interviews.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S8755461526000599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Industry researchers estimate this kind of automation can cut time-to-publish for structured content types by 50 to 80 percent",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Industry researchers estimate AI automation can cut time-to-publish for structured content types by 50 to 80 percent.",
+   "url": "https://www.workclaw.com/blog/ai-agents-media-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the publication has begun using an AI agent as an editorial assistant to handle tasks such as scanning sources, processing documents, transcribing interviews and preparing early drafts",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "TUKO.co.ke uses an AI agent as an editorial assistant for scanning sources, processing documents, transcribing interviews and preparing early drafts.",
+   "url": "https://tomorrowspublisher.today/news/ai-agents-lift-newsroom-output-by-40-but-editors-remain-in-charge-57bc40ea6ad9/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editors at teams tracked in the Arvow 2026 AI content marketing benchmarks report saving about eleven hours per week per writer.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Editorial teams tracked in the Arvow 2026 benchmarks save about eleven hours per week per writer with AI drafting.",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the AI campaign tools enabled a faster fundraising pace by significantly reducing drafting time.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Signal Ohio's chief audience officer said AI campaign tools enabled a faster fundraising pace by significantly reducing drafting time, and that the pace would not have been possible without AI.",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Editing and fact-checking | 1 hour | 1.5 to 2 hours | increased |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the arocom client project, editing and fact-checking time per article increased from 1 hour to 1.5 to 2 hours, because reviewers had to catch AI errors.",
+   "url": "https://www.arocom.de/en/blog/ai-workflow-client-project",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewer decisions remain unaffected by the source of the abstract, but bear a significant correlation with the number of edits made.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Reviewer decisions were not affected by the abstract's source but were significantly correlated with the number of edits made.",
+   "url": "https://arxiv.org/html/2511.12529v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "generating thousands of pieces of content without direct human intervention",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Bloomberg has automated production of financial market data reports, generating thousands of pieces of content without direct human intervention.",
+   "url": "https://www.the-editorialist.com/en/insights/algorithms-artificial-intelligence/ai-and-journalism-how-newsrooms-are-reinventing-their-editorial-workflows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In 31 of the 42 articles, the draft spent multiple paragraphs establishing concepts the intended audience already understood.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In 31 of 42 audited articles (74%), AI drafts spent multiple paragraphs on concepts the audience already understood, making this the most common cleanup problem.",
+   "url": "https://writebros.ai/case-studies/from-90-minutes-of-editing-to-25-minutes-per-article",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "They differed, however, in when they turned to the model and in how much revision they had already done themselves.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Editors differed in when they turned to ChatGPT and in how much revision they had already done themselves before using it.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S8755461526000599",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "outlets that have adopted it are consistent about never publishing AI-generated content without a human review step.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Outlets that have adopted AI automation consistently report never publishing AI-generated content without a human review step.",
+   "url": "https://www.workclaw.com/blog/ai-agents-media-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The publication said the most advanced newsrooms are using them to support research, drafting and editing",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Nieman Lab reported that the most advanced newsrooms use AI agents to support research, drafting and editing while keeping human judgement and editorial standards essential.",
+   "url": "https://tomorrowspublisher.today/news/ai-agents-lift-newsroom-output-by-40-but-editors-remain-in-charge-57bc40ea6ad9/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A senior editor once assigned a three-week research and drafting cycle for a pillar article, and now assigns the same job over five days.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A pillar article cycle that once took about three weeks of research and drafting is now assigned over five days at one publisher/senior editor example.",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the team reduced the time spent drafting fundraising emails and campaign messaging, removing one of the biggest bottlenecks in its workflow.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Signal Ohio's team used BlueLena's AI Campaign Assistant to reduce time spent drafting fundraising emails and campaign messaging, removing a major bottleneck, which supported a goal of weekly fundraising campaigns.",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Publishing and approval | 0.5 hour | 0.5 hour | unchanged |",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Publishing and approval time in the arocom client project stayed unchanged at 0.5 hour per article.",
+   "url": "https://www.arocom.de/en/blog/ai-workflow-client-project",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-generated abstracts hold potential to reach comparable levels of acceptability to human-written ones with minimal revision",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "AI-generated abstracts can reach acceptability comparable to human-written ones with minimal revision, and perceptions of AI authorship rather than objective quality drive much of the editing behavior.",
+   "url": "https://arxiv.org/html/2511.12529v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an agent automatically generates three versions of each article — one tailored to the codes of X (Twitter), one for LinkedIn, one for Instagram.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Le Parisien uses an agent that automatically generates three social media versions (X, LinkedIn, Instagram) of each article, which community managers then adapt.",
+   "url": "https://www.the-editorialist.com/en/insights/algorithms-artificial-intelligence/ai-and-journalism-how-newsrooms-are-reinventing-their-editorial-workflows/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Twenty-seven articles contained passages where several treatment methods were described with nearly interchangeable language",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Twenty-seven of the 42 articles (64%) had passages where different treatment methods were described with nearly interchangeable language, blurring technical distinctions that editors had to restore.",
+   "url": "https://writebros.ai/case-studies/from-90-minutes-of-editing-to-25-minutes-per-article",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "97 percent of publishers already use AI for back-end automation tasks like tagging, transcription, and metadata generation, and 82 percent apply it to newsgathering.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "According to a MindStudio survey, 97 percent of publishers use AI for back-end automation tasks such as tagging, transcription, and metadata generation, and 82 percent apply it to newsgathering.",
+   "url": "https://www.workclaw.com/blog/ai-agents-media-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "97 percent of content marketers now use AI to support their work, up from 90 percent in 2025.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "97 percent of content marketers now use AI to support their work in 2026, up from 90 percent in 2025.",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "campaign and fundraising copy (17 newsrooms), audience and data analysis (14), and transcription and summarization (13).",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In the survey of all 28 newsrooms, 17 reported using AI for campaign and fundraising copy, 14 for audience and data analysis, and 13 for transcription and summarization.",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After eight weeks of parallel operation, we had enough data points for an honest comparison.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The arocom measurements came from eight weeks of parallel operation of the old and new workflows at one mid-sized client with a small editorial team.",
+   "url": "https://www.arocom.de/en/blog/ai-workflow-client-project",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our main evaluation is based on the correlation between the rate of editing and the final rating an abstract receives, contrasting the controls and different treatments.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The study's data capture keystroke-level edits, and the main evaluation correlates editing rate with the final rating an abstract receives across controls and treatments.",
+   "url": "https://arxiv.org/html/2511.12529v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only a minority of edits involved changing specifications, process details, or maintenance recommendations.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Sentence-level cleanup rather than technical correction accounted for most of the revision workload; only a minority of edits changed specifications, process details, or maintenance recommendations.",
+   "url": "https://writebros.ai/case-studies/from-90-minutes-of-editing-to-25-minutes-per-article",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the New York Times built an internal tool called Echo that summarizes long reports and background documents so journalists can digest source material faster.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The New York Times built an internal tool, Echo, that summarizes long reports and background documents, compressing research that used to take hours into minutes.",
+   "url": "https://www.workclaw.com/blog/ai-agents-media-teams",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Arvow 2026 AI content marketing statistics report a 420 percent average ROI on AI content creation across the surveyed brands.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Arvow's 2026 report found an average ROI of 420 percent on AI content creation across surveyed brands.",
+   "url": "https://www.aiplusinfo.com/blog/how-ai-is-changing-content-writing-and-production/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI translation also allowed the newsroom to launch its first English-language newsletter, which has attracted new donors",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "AI translation let Enlace Latino NC launch its first English-language newsletter, which has attracted new donors and expanded reach.",
+   "url": "https://theajp.org/28-local-newsrooms-experimented-with-ai/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The measured effect, about a third less turnaround time at unchanged quality, clearly justified the rebuild.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The arocom author states the measured effect was about a third less turnaround time at unchanged quality, far below the 80 percent figure seen in demos.",
+   "url": "https://www.arocom.de/en/blog/ai-workflow-client-project",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The team reviewed all 42 technical articles produced during the six-week revision window",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The audit covered all 42 technical articles produced during a six-week revision window, comparing original AI-assisted drafts with editor-approved versions.",
+   "url": "https://writebros.ai/case-studies/from-90-minutes-of-editing-to-25-minutes-per-article",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In an organisation with very individual, research-heavy content, the saving is smaller; with strongly recurring formats, larger.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "arocom cautions that the figures are anonymised, rounded orders of magnitude from one project and not a transferable benchmark; savings are smaller for research-heavy content and larger for recurring formats.",
+   "url": "https://www.arocom.de/en/blog/ai-workflow-client-project",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q01"
+}

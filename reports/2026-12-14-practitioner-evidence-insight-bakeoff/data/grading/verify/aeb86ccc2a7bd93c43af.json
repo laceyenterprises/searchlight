@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "a8b72704ee142fc7",
+ "resolved_url": "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents",
+ "url": "https://www.griddynamics.com/blog/how-to-evaluate-ai-agents",
+ "verdicts": {
+  "A drop in the overall regression pass rate below 0.9 is the documented signal to investigate the Grid Dynamics knowledge assistant.": 1,
+  "Each expected statement gets a binary verdict from the LLM judge: the response either satisfies it or it does not.": 1,
+  "Grid Dynamics evaluates its knowledge assistant with regression cases made of short, independently verifiable expected statements rather than full expected answers.": 1,
+  "Grid Dynamics runs its regression suite after every change to verify that nothing broke, so any change to prompts, models, or content triggers a re-evaluation.": 0,
+  "Grid Dynamics runs quick local evaluations whenever prompts or agent configuration are being iterated on.": 1,
+  "Grid Dynamics tracks two scores per case: statement pass rate (share of expected statements satisfied) and case pass rate (whether all are satisfied).": 1,
+  "Grid Dynamics uses an LLM judge to check each expected statement against the agent's response, instead of exact-match comparison, because exact match is too brittle for free-text answers.": 1,
+  "Grid Dynamics' initial regression cases for its knowledge assistant include factual questions with verifiable answer content, as well as ambiguous and out-of-scope questions.": 1,
+  "Grid Dynamics' knowledge assistant is maintained by a small engineering team that ships updates as policies and content evolve, so content change is a recurring driver of updates to the agent.": 1,
+  "Production-observed gaps and failure patterns prompt additions to the Grid Dynamics suite, though not every failure warrants a new case.": 1,
+  "The Grid Dynamics regression suite runs automatically in CI/CD on every pull request before merge.": 0,
+  "The judge in Grid Dynamics' regression suite runs once per expected statement, so a case with three statements yields three independent verdicts.": 1
+ },
+ "version": "insight-verify-v4"
+}

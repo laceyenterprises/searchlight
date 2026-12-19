@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3f1e2e19c1a7db7a",
+ "resolved_url": "https://dev.to/shubhampalriwala/how-to-evaluate-ai-agents-what-to-measure-how-to-grade-it-and-a-worked-example-2026-3ga9",
+ "url": "https://dev.to/shubhampalriwala/how-to-evaluate-ai-agents-what-to-measure-how-to-grade-it-and-a-worked-example-2026-3ga9",
+ "verdicts": {
+  "Each case is labeled with the expected outcome rather than exact wording: end state, facts to state or avoid, tools to call or avoid, and the applicable policy.": 1,
+  "Policy rules each get one edge case just inside and one just outside the rule, and a few happy-path cases are kept to detect breakage of the common case.": 1,
+  "Production conversations that went wrong (wrong answers, loops, unwarranted escalations, users who gave up) are the first-listed source for building an agent eval dataset.": 1,
+  "Support tickets and complaints about the agent, traced back to the originating conversation, are used as a dataset source.": 1,
+  "The article's recommended starting point for agent evals is 20 to 50 tasks with clear success criteria, beginning with cases that already failed.": 1,
+  "The set is split into capability evals (low starting pass rate, showing where to improve) and regression evals (nearly 100% pass rate); every fixed production failure moves into the regression set so it cannot return quietly.": 1
+ },
+ "version": "insight-verify-v4"
+}

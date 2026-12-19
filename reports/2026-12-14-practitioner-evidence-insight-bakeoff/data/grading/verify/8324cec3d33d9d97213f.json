@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: capture_worker_failed",
+ "digest": "0713120167ae5dad",
+ "resolved_url": null,
+ "url": "https://medium.com@medium.com/@online-inference/evaluating-ai-agents-tools-for-smarter-performance-analysis-065481be85c1",
+ "verdicts": {
+  "In the described approach, observing production means collecting traces, failures, and user feedback, which serve as the source of new test cases.": null,
+  "The article describes a cyclical agent development loop (build, test, deploy, observe, refine) in which production cases are converted into new test items.": null,
+  "The article recommends that every significant production incident yield at least one new test case in the evaluation suite.": null,
+  "The article suggests test cases carry labels and metadata (agent level, required tools, expected outcomes, allowed variations, severity) and that agents and datasets be versioned to support regression and A/B testing.": null,
+  "Weave lets teams inspect full agent trajectories, including tool calls and parameters, to diagnose root causes of production failures.": null,
+  "Weights & Biases Weave supports monitoring production behavior and feeding real-world cases back into curated test sets, closing the build-test-deploy-observe-refine loop.": null
+ },
+ "version": "insight-verify-v4"
+}

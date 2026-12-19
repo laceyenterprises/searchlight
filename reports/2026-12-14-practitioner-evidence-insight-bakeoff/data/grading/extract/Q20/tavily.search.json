@@ -1,0 +1,558 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "331ff02a5fa23a7b",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "an agent’s responses were up to 4x faster and 30% more token-efficient with the knowledge base when retrieving content to answer questions and performing team tasks",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Microsoft's internal testing of the Work IQ-based team knowledge base found agent responses up to 4x faster and 30% more token-efficient when retrieving content to answer questions and perform team tasks; this measures speed and efficiency, not whether answers are supported by cited pages.",
+   "url": "https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Grounded accuracy: weekly spot-check with a 3-label rubric: correct / partially correct / unsupported; sample 30–50 answers across teams.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The ticnote guide describes a weekly spot-check of agent answers using a 3-label rubric (correct / partially correct / unsupported) to measure grounded accuracy.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "try representative questions in Artemis Search and Test. This lets a team inspect what the search returns without asking an agent to write the final answer.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Kore.ai suggests teams test search on its own in Artemis Search and Test, using representative questions, before connecting a knowledge base to an agent, so they can inspect what search returns without the agent writing a final answer.",
+   "url": "https://www.kore.ai/blog/how-to-connect-ai-agents-to-your-knowledge-base",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Run a test conversation.\n3. Ask a question that should be answered by the selected Knowledge Base.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HighLevel's Agent Studio documents testing the Knowledge Base Tool by running a test conversation and asking a question that the selected Knowledge Base should answer.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A model identifies specific legal materials (like statutes and judicial decisions) within the source, then reverse-engineers a precise, fact-pattern-based scenario",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Harvey uses an \"Answer-First\" approach in which a model identifies specific statutes or judicial decisions in a source and reverse-engineers a fact-pattern scenario that forces the agent to find and interpret that material.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Collect the 50 to 100 most common questions your team actually receives and run them through your system.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wisq recommends testing an agent knowledge base by running the 50 to 100 most common questions the team actually receives through the system before going live.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the assumption that whatever the knowledge source returns is inherently correct.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article argues that teams wrongly assume a retrieved RAG result is true, treating the vector store, CMS, Box, SharePoint or PDF repository as a curated, verified source of truth, which is a reason cited pages may not support correct answers.",
+   "url": "https://achan2013.medium.com/ai-agent-anti-patterns-part-3-knowledge-document-processing-0caf472856ff",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This is the step most organizations skip and then regret. Test the agent with users who have different permission levels:",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "EPC Group advises permission-aware testing of SharePoint Copilot agents with users at different permission levels before going live, and says many organizations skip this step and regret it.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "computes the reference-free Layer 3 retrieval-quality signals from what the agent actually retrieved and cited, no ground truth, no extra judge, and publishes them to CloudWatch.",
+   "quote_found": true,
+   "resolved_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk/",
+   "source_index": 9,
+   "text": "The Amazon Bedrock agentic retrieval solution computes reference-free Layer 3 retrieval-quality signals from what the agent actually retrieved and cited, requiring no ground truth and no extra judge.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "An AI summary sits at the top of every search result, drawn from approved content, with a citation to the source article.",
+   "quote_found": true,
+   "resolved_url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "source_index": 10,
+   "text": "livepro's AI search gives an AI summary at the top of every search result, drawn from approved content, with a citation to the source article, so answers can be checked against the cited page.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we evaluated agents on the task of answering complex questions that require connecting information across multiple documents.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Microsoft evaluated agents in a research paper on answering complex questions that require connecting information across multiple documents, and reported significant improvements in cost efficiency and quality versus agents using original documents or other enrichment methods.",
+   "url": "https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Starting point: keep \"unsupported\" under 5–10%.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide suggests keeping the share of answers labeled \"unsupported\" under 5–10% as a starting target for grounded accuracy.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If search finds a useful passage but the agent explains it incorrectly, review the agent’s instructions and how it uses the retrieved information.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Testing search separately helps locate a problem: if search finds a useful passage but the agent explains it incorrectly, the agent's instructions and its use of retrieved information should be reviewed.",
+   "url": "https://www.kore.ai/blog/how-to-connect-ai-agents-to-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Confirm the response matches the Knowledge Base content.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HighLevel's Agent Studio testing procedure has the tester confirm that the agent's response matches the Knowledge Base content.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each query is paired with \"underlying materials\" (the specific statutes or decisions the evaluator expects to find), creating ground truth without human labeling.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Harvey pairs each generated query with \"underlying materials\" the evaluator expects the agent to find, creating ground truth without human labeling.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did the agent retrieve the right content?",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wisq's per-question checklist includes whether the agent retrieved the right content, which checks that answers are grounded in the correct knowledge-base material.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "knowledge sources are often wrong long before the agent ever sees them.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article states that knowledge sources are often wrong before the agent ever sees them, so citing a retrieved page does not guarantee the answer is accurate.",
+   "url": "https://achan2013.medium.com/ai-agent-anti-patterns-part-3-knowledge-document-processing-0caf472856ff",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ask a question whose answer is in a restricted document. Verify the restricted user does not receive that content.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "One permission test is to ask a question whose answer is in a restricted document and verify the restricted user does not receive that content.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "retrieval utilization (precision proxy), grounded coverage (faithfulness proxy), duplicate rate, and retrieval-set counts",
+   "quote_found": true,
+   "resolved_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk/",
+   "source_index": 9,
+   "text": "The per-knowledge-base Layer 3 signals include retrieval utilization (a precision proxy), grounded coverage (a faithfulness proxy), duplicate rate, and retrieval-set counts.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "regulated teams in banking, insurance, and government get a record of what the AI said, when it said it, and which approved article it used.",
+   "quote_found": true,
+   "resolved_url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "source_index": 10,
+   "text": "livepro says regulated teams in banking, insurance, and government get a record of what the AI said, when, and which approved article it used.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We observed significant improvements in both cost efficiency and quality when compared with traditional agents that worked with the original documents or other enrichment methods.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The multi-document evaluation compared knowledge-base-based agents against traditional agents working with original documents or other enrichment methods, and showed significant gains in both cost efficiency and quality.",
+   "url": "https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citation rate: % of answers that include at least one source link; measure directly in agent logs. Starting point: 70–95% for internal KM.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Citation rate is measured as the percentage of answers that include at least one source link, taken directly from agent logs, with a suggested starting range of 70–95% for internal knowledge management.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "check whether the source is present and processed, then review its structure, available fields, and vocabulary settings. Prompt changes alone may not solve a retrieval problem.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "If search does not find the needed passage, teams should check whether the source is present and processed, then review its structure, available fields, and vocabulary settings; prompt changes alone may not fix retrieval problems.",
+   "url": "https://www.kore.ai/blog/how-to-connect-ai-agents-to-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ask an unrelated question to confirm the agent does not overuse the Knowledge Base.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HighLevel's Agent Studio testing includes asking an unrelated question to check that the agent does not overuse the Knowledge Base.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "general queries allowed agents to answer from base knowledge without citing documents, leading to false negatives due to lack of citations",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Harvey found that general queries let agents answer from base knowledge without citing documents, producing false negatives due to missing citations, which motivated the Answer-First design.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did it generate an accurate response?",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wisq's per-question checklist also checks whether the generated response was accurate.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG retrieves based on similarity, not on accuracy, relevance, authority, or correctness.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "RAG retrieves by similarity rather than accuracy, relevance, authority or correctness, so contradictory, outdated or duplicated content makes the agent's job harder.",
+   "url": "https://achan2013.medium.com/ai-agent-anti-patterns-part-3-knowledge-document-processing-0caf472856ff",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ask the same question as an authorized user. Verify they do receive the content.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The same question is also asked as an authorized user to verify that they do receive the content.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "because the agent uses AgenticRetrieveStream, which returns a synthesized, cited answer rather than per-chunk scores, the reference-free Layer 3 quality signals",
+   "quote_found": true,
+   "resolved_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk/",
+   "source_index": 9,
+   "text": "Dashboard A plots reference-free Layer 3 quality signals per knowledge base because AgenticRetrieveStream returns a synthesized, cited answer rather than per-chunk scores.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Check for permission-aware AI, source citations, and an audit log of questions and answers. This matters during complaints and audits.",
+   "quote_found": true,
+   "resolved_url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "source_index": 10,
+   "text": "The article advises regulated teams to check for permission-aware AI, source citations, and an audit log of questions and answers, which matters during complaints and audits.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Results are from a synthetic test environment and published in a public research paper.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The retrieval quality and cost improvements shown for the knowledge base corpus map came from a synthetic test environment and were published in a public research paper.",
+   "url": "https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An evaluation set built from real questions (support tickets, onboarding, incident reviews)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide recommends building an evaluation set from real questions such as support tickets, onboarding, and incident reviews to improve agent outcomes.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Artemis traces can help a team review the interaction and the search results.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Artemis traces can help a team review an agent interaction and the search results behind it.",
+   "url": "https://www.kore.ai/blog/how-to-connect-ai-agents-to-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adjust the tool instruction if the agent uses the Knowledge Base too often or not often enough.\n7. Save and test again.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In HighLevel's Agent Studio, testers adjust the tool instruction if the agent uses the Knowledge Base too often or not often enough, then save and retest.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We feed the agent's reasoning trace, retrieved documents, and final answer into a multi-step evaluator.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Harvey's trace validation feeds the agent's reasoning trace, retrieved documents, and final answer into a multi-step evaluator that checks whether the agent reached the right content or got stuck on search results.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did it escalate where it should have?",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wisq's checklist includes checking whether the agent personalized correctly where relevant and escalated where it should have.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG amplifies disorganization.It doesn’t correct it.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The article says RAG amplifies disorganization rather than correcting it.",
+   "url": "https://achan2013.medium.com/ai-agent-anti-patterns-part-3-knowledge-document-processing-0caf472856ff",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Test with guest users if the agent will be accessible to external parties.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The testing also covers guest users, if external parties will have access to the agent, and users with partial access to a library.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "plus two forms of evaluation (on-demand and continuous), all provisioned by the same CDK application.",
+   "quote_found": true,
+   "resolved_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk/",
+   "source_index": 9,
+   "text": "The solution provides two forms of evaluation, on-demand and continuous, provisioned by the same CDK application as the dashboards.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Agents ask a question in plain language and get a direct answer built only from the knowledge base.",
+   "quote_found": true,
+   "resolved_url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "source_index": 10,
+   "text": "livepro's generative AI search builds direct answers only from the knowledge base.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Show sources with titles and timestamps\nQuote short snippets for key claims",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide recommends making confidence signals visible and testable, including sources with titles and timestamps and short quoted snippets for key claims.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Where citations are enabled and source details are available, the answer can link back to its source.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Where citations are enabled and source details are available, an Artemis answer can link back to its source.",
+   "url": "https://www.kore.ai/blog/how-to-connect-ai-agents-to-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ask a related question such as “What is the price of the Samsung refrigerator?” The agent should search the selected Knowledge Base and answer using the available content.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HighLevel's Agent Studio gives an example test: for a Knowledge Base with refrigerator product information, ask about the price of a Samsung refrigerator and expect the agent to search the Knowledge Base and answer from its content.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Hallucinated citations cause an automatic rejection.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Harvey's trace validation automatically rejects answers containing hallucinated citations.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "having the right content and retrieving the right content are two different things.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wisq states that having the right documents in the knowledge base is not the same as the agent retrieving them, so browsing contents alone is not an adequate test.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the answer requires access to more than the top 5–10 chunks, the agent won’t be able to accurately answer the question.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "RAG retrieves only the top matching chunks at runtime, so questions needing more than the top 5-10 chunks cannot be answered accurately.",
+   "url": "https://achan2013.medium.com/ai-agent-anti-patterns-part-3-knowledge-document-processing-0caf472856ff",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Permission model validation with automated scanning and manual testing across user roles.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "EPC Group's agent development process includes permission model validation combining automated scanning with manual testing across user roles.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the faithfulness and correctness scores let you catch answers drifting from their sources rather than finding out in production.",
+   "quote_found": true,
+   "resolved_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk/",
+   "source_index": 9,
+   "text": "Faithfulness and correctness scores are used to detect answers drifting from their sources, and cited answers trace back to source passages for auditability.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Content goes through approvals, review dates, and expiry before it reaches any channel.",
+   "quote_found": true,
+   "resolved_url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+   "source_index": 10,
+   "text": "livepro content goes through approvals, review dates, and expiry before reaching any channel, and chatbots, voice agents, IVR systems, and AI assistants draw from the same approved source.",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every response can point back to the exact doc, ticket, or meeting line it used.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A knowledge management agent is described as a governed RAG flow that is easier to audit because each response can point back to the exact document, ticket, or meeting line used.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A review should still confirm that the passage supports the answer.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Even with citations, a review should confirm that the cited passage actually supports the answer.",
+   "url": "https://www.kore.ai/blog/how-to-connect-ai-agents-to-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It also helps you identify whether the instruction is too broad, too narrow, or missing important context.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HighLevel's Agent Studio says testing can reveal whether the tool instruction is too broad, too narrow, or missing important context.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "deterministic rules catch obvious failures (low number of citations per query or a high percentage of answers with poor citations), while a separate model handles nuanced cases",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Harvey uses a two-stage decision flow: deterministic rules catch obvious failures such as low citation counts or many poorly cited answers, while a separate model handles nuanced cases in an uncertainty band.",
+   "url": "https://www.harvey.ai/blog/using-agents-to-scale-harveys-knowledge-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The only reliable way to test your knowledge base is by running actual queries and auditing the results end-to-end.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wisq says the only reliable way to test a knowledge base is to run actual queries and audit the results end-to-end.",
+   "url": "https://www.wisq.com/blog-post/what-is-an-agent-knowledge-base-how-to-build-it-and-why-you-need-one",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Queries requiring counting (“How many products?”), document structure (“What’s the first row?”), or metadata filtering (“Search only PDFs”) fail",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Counting, document-structure and metadata-filtering queries fail with RAG because it cannot access the full corpus or preserve structural information.",
+   "url": "https://achan2013.medium.com/ai-agent-anti-patterns-part-3-knowledge-document-processing-0caf472856ff",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agent development and tuning in Copilot Studio with iterative testing against real user questions.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "EPC Group tunes agents in Copilot Studio through iterative testing against real user questions.",
+   "url": "https://www.epcgroup.net/blog/sharepoint-copilot-agents-knowledge-grounded",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Financial questions route to the financial KB and weather questions to the weather KB, each with a grounded, cited answer.",
+   "quote_found": true,
+   "resolved_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk/",
+   "source_index": 9,
+   "text": "A driver notebook sends per-KB prompts through the deployed agent, with financial questions routed to the financial KB and weather questions to the weather KB, each returning a grounded, cited answer.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-retrieval-on-a-managed-amazon-bedrock-knowledge-base-with-cdk",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Missing doc\" flag that creates a backlog item\nEditorial fixes to the source doc (not just the answer)",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide proposes a lightweight feedback loop of thumbs up/down and a \"missing doc\" flag that creates a backlog item, plus editorial fixes to the source document.",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retrieval helps connect the two, but it cannot by itself guarantee a correct answer.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Retrieval cannot by itself guarantee a correct answer; good source material, permissions, agent instructions, and regular testing all matter.",
+   "url": "https://www.kore.ai/blog/how-to-connect-ai-agents-to-your-knowledge-base",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Test the agent with questions that should be answered from the selected Knowledge Base and compare the response to the source content.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HighLevel's Agent Studio FAQ advises checking that the Knowledge Base Tool works by comparing the agent's answers to the source content.",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000007824-how-ai-agents-use-the-knowledge-base-tool-to-answer-customer-inquiries",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q20"
+}

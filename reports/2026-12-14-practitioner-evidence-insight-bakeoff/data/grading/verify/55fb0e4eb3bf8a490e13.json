@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "800298d6e104334c",
+ "resolved_url": "https://daily.dev/blog/ai-engineers-online-community-map-2026/",
+ "url": "https://daily.dev/blog/ai-engineers-online-community-map-2026",
+ "verdicts": {
+  "Latent Space is described as a major hub across its channels (podcast, newsletter, Paper Club) by 2026, with no audience or readership numbers given.": 1,
+  "The source reports no readership data from teams for long-form posts on engineering blogs; it only gives qualitative comparisons of community platforms, rating Latent Space's depth as 'Very High' with 'Low (weekly)' speed.": 1,
+  "daily.dev is described as pulling from more than 2,000 developer-focused sources, a scale figure about its feed rather than readership of engineering blog posts.": 1
+ },
+ "version": "insight-verify-v4"
+}

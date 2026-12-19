@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "c0b87a2aae3f9716",
+ "resolved_url": "https://dev.to/paullovelace/ramp-just-opened-early-access-to-inspect-the-ai-coding-agent-behind-74-of-its-merged-prs-3khf",
+ "url": "https://dev.to/paullovelace/ramp-just-opened-early-access-to-inspect-the-ai-coding-agent-behind-74-of-its-merged-prs-3khf",
+ "verdicts": {
+  "Klarna estimated a $40 million profit improvement for 2024 from the assistant.": 0,
+  "Klarna reported its OpenAI-powered assistant handled 2.3 million conversations in one month, two-thirds of chats, equal to 700 full-time agents' work.": 0,
+  "Klarna reported resolution time fell from 11 minutes to under 2 minutes, a pre/post comparison against its prior human-handled baseline.": 0
+ },
+ "version": "insight-verify-v4"
+}

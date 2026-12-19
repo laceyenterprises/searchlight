@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "d3293bd424b801db",
+ "resolved_url": "https://notontech.com/how-to-build-reliable-ai-research-workflows-with-better-web-evidence/",
+ "url": "https://notontech.com/how-to-build-reliable-ai-research-workflows-with-better-web-evidence/",
+ "verdicts": {
+  "Source-type tags such as \"primary source,\" \"expert analysis,\" \"news report,\" or \"user-generated material\" help agents weight claims against primary records like official documentation or court filings.": 0
+ },
+ "version": "insight-verify-v4"
+}

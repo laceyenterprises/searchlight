@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "05254269f4896fd8",
+ "resolved_url": "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+ "url": "https://medium.com/@vinodkrane/chapter-8-agent-evaluation-for-llms-how-to-test-tools-trajectories-and-llm-as-judge-788f6f3e0d52",
+ "verdicts": {
+  "A high faithfulness score on wrong information indicates retrieval is failing rather than generation.": 1,
+  "A low faithfulness score indicates the agent is hallucinating despite having the right information, which is a generation problem.": 1,
+  "Faithfulness score measures the proportion of an agent's response claims that are directly supported by retrieved context, and is evaluated with an LLM judge given both the context and the response.": 1,
+  "For a research agent, teams evaluate citation accuracy: whether cited papers exist and support the claims made.": 1,
+  "Human feedback on routed low-confidence cases is used to continuously update the calibration set and retrain or re-prompt the judge.": 1,
+  "RAGAS implements faithfulness as a decompose-then-verify pattern: the response is broken into atomic claims, each checked independently against context, and results are averaged.": 1,
+  "Score variance across multiple judge runs with slight prompt variations is used as an implicit uncertainty signal to identify outputs needing human review.": 1,
+  "Teams keep a small judge calibration set of about 200–500 human-verified examples and flag the judge for review when its correlation with human judgement drops below a threshold (typically Pearson r < 0.7).": 1,
+  "The AdaRubric framework recommends that an LLM judge with Krippendorff's α below 0.80 against human annotators not be used standalone, but as a first pass requiring human review.": 1,
+  "The LLM judge for faithfulness is asked to identify unsupported claims in the response.": 1,
+  "The source advises that a drop in context recall with stable generation quality points to a vector store or embedding model problem in a RAG agent.": 1,
+  "The source defines faithfulness for retrieval-based agents as whether the response is grounded in the retrieved context, which is a measure of answer accuracy relative to retrieved material, not a comparison with in-prompt reference material.": 0,
+  "The source describes human-in-the-loop calibration, where low-confidence judge cases (high score variance or conflicting verdicts) are routed to human annotators.": 1,
+  "The source says a response can be faithful to retrieved content yet irrelevant if retrieval fetched the wrong documents, so retrieval quality can limit answer accuracy.": 1,
+  "Under balanced position calibration, conflicting verdicts when A/B order is swapped are treated as uncertain, flagging those cases as candidates for escalation.": 1
+ },
+ "version": "insight-verify-v4"
+}

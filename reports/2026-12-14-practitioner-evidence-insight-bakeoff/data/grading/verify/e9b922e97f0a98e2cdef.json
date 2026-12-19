@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "d0052c5888693ffc",
+ "resolved_url": "https://developerrelations.com/guides/what-is-developer-relations/",
+ "url": "https://developerrelations.com/guides/what-is-developer-relations",
+ "verdicts": {
+  "A DevRel team focused on API adoption might report engagement metrics that contribute to monthly active user (MAU) growth.": 1,
+  "DevRel teams need strategic reporting metrics to show program value to the wider organization and operational metrics to help optimize their daily work.": 1,
+  "Developer relations teams have used community engagement, such as forum participation, Discord/Slack activity, or open-source contributions, as a metric.": 1,
+  "Developer relations teams have used content impact, meaning views, shares, and referrals from DevRel-produced technical blogs, talks, or videos, to measure how their content performs.": 1,
+  "Developer relations teams have used developer activation, the percentage of new sign-ups who create an API key, make a first API call, or complete a tutorial, to measure whether developers act after engaging.": 1,
+  "Developer relations teams have used documentation engagement, including unique visitors to key pages, time spent, and completion rates for getting started guides, as a metric.": 1,
+  "The developerrelations.com guide lists documentation engagement as a DevRel metric: unique visitors to key documentation pages, time spent, and completion rates for getting started guides.": 1,
+  "The guide lists community engagement as a DevRel metric: participation in forums, Discord/Slack activity, or open-source contributions.": 1,
+  "The guide lists content impact as a DevRel metric: views, shares, and referrals from DevRel-produced technical blogs, talks, or videos.": 1,
+  "The guide lists developer activation as a DevRel metric: the percentage of new sign-ups who create an API key, make their first API call, or complete a tutorial.": 1,
+  "The guide says DevRel teams need strategic reporting metrics to show value to the organization and operational metrics to optimize daily work.": 1,
+  "The guide says broad business metrics like monthly active users (MAU) are influenced by marketing, product, and DevRel, so they do not reflect DevRel's direct impact.": 1
+ },
+ "version": "insight-verify-v4"
+}

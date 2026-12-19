@@ -1,0 +1,552 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "5b1f34b979254363",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "CNET issued corrections on 41 of the 77 AI-written articles. That's a correction rate of 53% - more than half of the AI-generated output required fixes after the fact.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "CNET issued corrections on 41 of the 77 AI-written articles, i.e. more than half, after an internal audit.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "NPR counted a total of five of the 15 books in the reading list were real.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "NPR counted that only five of the 15 books in the Chicago Sun-Times and Philadelphia Inquirer \"Summer Reading List for 2025\" were real, so ten of the 15 were fabricated.",
+   "url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087?gi=8947ef5048cb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**45% of AI-generated answers contained at least one significant issue**",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the EBU/BBC-coordinated audit, 45% of AI assistant answers contained at least one significant issue.",
+   "url": "https://windowsforum.com/news/eu-study-finds-45-of-ai-news-answers-contain-major-errors.386459/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET corrected 41 of 77 finance articles.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "CNET corrected 41 of 77 of its AI-written personal-finance articles, roughly 53%, which is the main correction-rate figure in the source.",
+   "url": "https://www.trylyra.ai/blog/ai-content-google-penalty-case-studies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "roughly 45% of responses contained at least one significant issue",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/",
+   "source_index": 5,
+   "text": "In the EBU-coordinated audit, roughly 45% of about 3,000 AI assistant news responses contained at least one significant issue.",
+   "url": "https://windowsforum.com/threads/ai-news-summaries-under-scrutiny-45-misrepresentation-in-public-audits.385812/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "of the 77 articles the publication now says were written as part of a trial to test an \"internally designed AI engine,\" 41 feature corrections.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CNET issued corrections on 41 of the 77 articles written as part of its trial of an internally designed AI engine, which is over half (about 53%).",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the Verge uncovered that nearly half the site’s A.I.-generated articles required substantive corrections.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Verge found that nearly half of CNET's AI-generated articles required substantive corrections.",
+   "url": "https://slate.com/technology/2023/02/chatbots-suck-at-journalism-why-is-journalism-welcoming-them.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about **45%** of assistant replies contained at least one **significant** issue",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "source_index": 8,
+   "text": "In a coordinated audit by 22 public broadcasters, about 45% of AI assistant replies to news queries contained at least one significant issue.",
+   "url": "https://windowsforum.com/threads/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "used an “internally designed AI engine,” not ChatGPT, to help write 77 published stories since November. She said this amounted to about 1% of the total content",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "CNET used an internally designed AI engine to help write 77 published stories since November 2022, about 1% of its content in that period.",
+   "url": "https://abc17news.com/money/cnn-social-media-technology/2023/01/25/one-news-publication-had-an-ai-tool-write-articles-it-didnt-go-well/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "During 2022 and 2023, *CNET* discovered that 41 of 77 AI-written articles contained false information.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "CNET found that 41 of 77 AI-written articles it published during 2022 and 2023 contained false information, which is about 53%.",
+   "url": "https://cacm.acm.org/news/ai-rewrites-journalism/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Connie Guglielmo confirmed corrections were issued on 41 of the 77 articles - more than half - including some she described as \"substantial.\"",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "CNET editor-in-chief Connie Guglielmo confirmed corrections on 41 of 77 articles, including some she described as substantial.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "VRT found that 44 of the 46 articles published by Belgium’s Psychologies magazine had the fake persona Femke, a psychologist, on the byline.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "VRT found that 44 of the 46 articles published by Belgium's Psychologies magazine carried the fake persona Femke, a psychologist, on the byline.",
+   "url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087?gi=8947ef5048cb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**31%** of responses had serious sourcing failures: missing, incorrect, or misleading attributions.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "31% of the audited AI assistant responses had serious sourcing failures (missing, incorrect, or misleading attributions).",
+   "url": "https://windowsforum.com/news/eu-study-finds-45-of-ai-news-answers-contain-major-errors.386459/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sports Illustrated ran product reviews under invented author personas.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Sports Illustrated published product reviews under invented author personas, an unverified-AI-content failure that led to editorial and reputational consequences rather than a documented Google ranking action.",
+   "url": "https://www.trylyra.ai/blog/ai-content-google-penalty-case-studies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Journalists from 22 public-service media organizations evaluated approximately 3,000 assistant responses to news-oriented questions in 14 languages",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/",
+   "source_index": 5,
+   "text": "The EBU audit was coordinated with journalists from 22 public-service media organizations who evaluated approximately 3,000 assistant responses in 14 languages across 18 countries.",
+   "url": "https://windowsforum.com/threads/ai-news-summaries-under-scrutiny-45-misrepresentation-in-public-audits.385812/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET has issued corrections for over half of the AI-written articles the outlet recently attributed to its CNET Money team.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "CNET issued corrections for over half of the AI-written articles it attributed to its CNET Money team, following an internal audit.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The site’s editor in chief, in response to the reporting, claimed that every piece was “reviewed, fact-checked and edited” before publication",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "CNET's AI-written articles were published with little editorial oversight, transparency, or accuracy, and its editor in chief claimed every piece was reviewed, fact-checked and edited before publication.",
+   "url": "https://slate.com/technology/2023/02/chatbots-suck-at-journalism-why-is-journalism-welcoming-them.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "roughly **31–33%** had serious sourcing failures",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "source_index": 8,
+   "text": "Roughly 31–33% of the audited AI assistant responses had serious sourcing failures.",
+   "url": "https://windowsforum.com/threads/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET identified additional stories that required correction, “with a small number requiring substantial correction.”",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After a full audit by the CNET Money editorial team, CNET found additional AI-assisted stories needing correction, with a small number requiring substantial correction.",
+   "url": "https://abc17news.com/money/cnn-social-media-technology/2023/01/25/one-news-publication-had-an-ai-tool-write-articles-it-didnt-go-well/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "One widely cited “explainer” required at least five major corrections.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "One widely cited CNET AI-written explainer required at least five major corrections.",
+   "url": "https://cacm.acm.org/news/ai-rewrites-journalism/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a follow-up identified factual errors in a compound interest article, prompting a full audit.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "CNET's audit of its AI-written financial explainers was prompted by factual errors found in a compound interest article.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "half the articles published in Belgium’s version of Elle’s website had the bylines Marta Peeters and Sophie Vermeulen. But these were not real people.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "VRT found that over a three-month period, half the articles on Belgium's Elle website carried the bylines Marta Peeters and Sophie Vermeulen, who were not real people.",
+   "url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087?gi=8947ef5048cb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**20%** of responses included major factual inaccuracies, including temporal errors and fabricated details.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "20% of the audited AI assistant responses included major factual inaccuracies, including temporal errors and fabricated details.",
+   "url": "https://windowsforum.com/news/eu-study-finds-45-of-ai-news-answers-contain-major-errors.386459/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Gannett and G/O Media both pulled AI tools after factual errors went viral.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Gannett and G/O Media each pulled their AI tools after factual errors went viral.",
+   "url": "https://www.trylyra.ai/blog/ai-content-google-penalty-case-studies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any-problem rate (≈81%)**: When minor and major problems are combined, a very large majority of responses had at least one detectable issue.",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/",
+   "source_index": 5,
+   "text": "When minor and major problems were combined, about 81% of AI assistant news responses in the EBU audit had at least one detectable issue.",
+   "url": "https://windowsforum.com/threads/ai-news-summaries-under-scrutiny-45-misrepresentation-in-public-audits.385812/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "She claims a \"small number\" needed \"substantial correction,\" while others had \"minor issues\" that saw CNET fix things like incomplete company names",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "CNET Editor-in-Chief Connie Guglielmo said only a small number of the AI-written articles needed substantial correction, while others had minor issues such as incomplete company names and vague language.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Futurism soon found that CNET was using A.I. to rewrite some of its already published articles without due disclosure",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Futurism found CNET was using AI to rewrite some of its already published articles without due disclosure.",
+   "url": "https://slate.com/technology/2023/02/chatbots-suck-at-journalism-why-is-journalism-welcoming-them.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about **20%** included major factual or temporal errors",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "source_index": 8,
+   "text": "About 20% of the audited AI assistant responses included major factual or temporal errors.",
+   "url": "https://windowsforum.com/threads/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "several other stories with “minor issues such as incomplete company names, transposed numbers, or language that our senior editors viewed as vague.”",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "CNET's audit also found several AI-assisted stories with minor issues such as incomplete company names, transposed numbers, or vague language.",
+   "url": "https://abc17news.com/money/cnn-social-media-technology/2023/01/25/one-news-publication-had-an-ai-tool-write-articles-it-didnt-go-well/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "an overreliance on AI has already led to embarrassing errors at several major news sites, including Gannett, Schumacher, and *CNET*.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Overreliance on AI has led to embarrassing errors at several major news sites, including Gannett, Schumacher, and CNET.",
+   "url": "https://cacm.acm.org/news/ai-rewrites-journalism/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the article contained mathematical mistakes and conceptual misunderstandings about how compound interest works.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The compound interest article contained mathematical mistakes and conceptual misunderstandings.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "made it clear to us that the story had been an AI fabrication,” Wired published in an explanation. They removed the article that same month.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Wired removed the freelancer Margaux Blanchard's article in May 2025 after concluding the story was an AI fabrication that had not been properly fact-checked.",
+   "url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087?gi=8947ef5048cb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewers tested more than 3,000 replies from four widely used assistants",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The audit reviewed more than 3,000 replies from ChatGPT, Copilot, Gemini and Perplexity, with 22 public-service media organizations across 18 countries participating.",
+   "url": "https://windowsforum.com/news/eu-study-finds-45-of-ai-news-answers-contain-major-errors.386459/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CNET began quietly publishing AI-written personal-finance explainers in November 2022",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "CNET began publishing AI-written personal-finance explainers in November 2022.",
+   "url": "https://www.trylyra.ai/blog/ai-content-google-penalty-case-studies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Major factual errors (≈20%)**: One in five replies contained outdated or plainly incorrect factual claims",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/",
+   "source_index": 5,
+   "text": "About 20% of AI assistant news responses in the EBU audit contained major factual errors, such as outdated or incorrect claims.",
+   "url": "https://windowsforum.com/threads/ai-news-summaries-under-scrutiny-45-misrepresentation-in-public-audits.385812/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "replaced phrases that were not entirely original.\" In those instances, the outlet says its plagiarism checker tool either \"wasn't used properly\"",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Some CNET corrections concerned phrases that were not entirely original, because the plagiarism checker was not used properly by the assigned editor or failed to detect text lifted from another source.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Two more of its subsidiary sites, Bankrate and CreditCards.com, were also regularly publishing (erroneous) A.I.-written articles for a while.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Red Ventures subsidiaries Bankrate and CreditCards.com also regularly published erroneous AI-written articles.",
+   "url": "https://slate.com/technology/2023/02/chatbots-suck-at-journalism-why-is-journalism-welcoming-them.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the share of responses with *any* detectable problem climbs to roughly **80%**",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "source_index": 8,
+   "text": "When minor issues are included, roughly 80% of audited AI assistant responses had some detectable problem.",
+   "url": "https://windowsforum.com/threads/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Guglielmo did not state how many of the 77 published stories required corrections",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "CNET's editor-in-chief did not say how many of the 77 AI-assisted stories required corrections, so the exact share cannot be computed from this source.",
+   "url": "https://abc17news.com/money/cnn-social-media-technology/2023/01/25/one-news-publication-had-an-ai-tool-write-articles-it-didnt-go-well/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Guglielmo characterized the corrections as a mix of \"substantial\" and \"minor,\" but declined to break down how many fell into each category.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Guglielmo characterized CNET's corrections as a mix of substantial and minor but declined to give a breakdown.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Business Insider, Cone Magazine, and Naked Politics also removed articles written by Margaux, reports Press Gazette.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Business Insider, Cone Magazine, and Naked Politics also removed articles written by Margaux Blanchard.",
+   "url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087?gi=8947ef5048cb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "auditors flagged around **72%** of Gemini responses for significant sourcing defects",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Auditors flagged around 72% of Google Gemini responses for significant sourcing defects, the highest rate among the assistants tested.",
+   "url": "https://windowsforum.com/news/eu-study-finds-45-of-ai-news-answers-contain-major-errors.386459/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the consequence was an editorial and reputational one: corrections, paused programs, fired executives.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The consequences at the four newsrooms were editorial and reputational (corrections, paused programs, fired executives), with no documented Google ranking action blamed on AI authorship.",
+   "url": "https://www.trylyra.ai/blog/ai-content-google-penalty-case-studies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sourcing breakdown (≈31%)**: About a third of responses suffered serious sourcing errors",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/",
+   "source_index": 5,
+   "text": "About 31% of AI assistant news responses in the audit had serious sourcing errors.",
+   "url": "https://windowsforum.com/threads/ai-news-summaries-under-scrutiny-45-misrepresentation-in-public-audits.385812/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Following an internal audit after it was first notified of an AI-written article with substantial errors",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The internal audit began after CNET was notified of an AI-written article containing substantial errors.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "then published a chatbot-penned advice piece in Men’s Journal that contained significant errors.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Men's Journal (Arena Group) published a chatbot-written advice piece containing significant errors.",
+   "url": "https://slate.com/technology/2023/02/chatbots-suck-at-journalism-why-is-journalism-welcoming-them.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "then scored roughly 3,000 responses in 14 languages against newsroom standards",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "source_index": 8,
+   "text": "The audit covered roughly 3,000 responses from ChatGPT, Microsoft Copilot, Google Gemini and Perplexity, in 14 languages across 18 countries.",
+   "url": "https://windowsforum.com/threads/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The article has been corrected to clarify that the saver would earn $300 on top of their $10,000 principal amount",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "One CNET AI-assisted article on compound interest was corrected for a factual error: it wrongly said a saver would earn $10,300 in a year on $10,000 at 3%, when the saver would earn $300.",
+   "url": "https://abc17news.com/money/cnn-social-media-technology/2023/01/25/one-news-publication-had-an-ai-tool-write-articles-it-didnt-go-well/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By January 2023, 77 such articles had been published.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "CNET had published 77 AI-generated articles by January 2023, starting around November 2022.",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "he had used ChatGPT to research it but clearly didn’t check the output.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Freelancer Marco Buscaglia said he used ChatGPT to research the summer reading list and did not check the output or tell King Features he had used it.",
+   "url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087?gi=8947ef5048cb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Responses were assessed in **14 languages**, ensuring the problem was not limited to English.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The audit assessed responses in 14 languages, showing the problems were not limited to English.",
+   "url": "https://windowsforum.com/news/eu-study-finds-45-of-ai-news-answers-contain-major-errors.386459/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "more than half (51%) of AI-generated answers had significant issues",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/",
+   "source_index": 5,
+   "text": "The earlier BBC audit (February 2025) of 100 BBC stories found 51% of AI-generated answers had significant issues.",
+   "url": "https://windowsforum.com/threads/ai-news-summaries-under-scrutiny-45-misrepresentation-in-public-audits.385812/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "deep structural and phrasing similarities to articles previously published elsewhere.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Futurism reported that CNET's AI-generated content showed deep structural and phrasing similarities to articles published elsewhere, such as a Forbes Advisor piece on overdraft fees.",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "nearly one-fifth of responses that cited BBC content introduced fresh factual errors",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "source_index": 8,
+   "text": "The earlier BBC test found more than half of AI-generated answers checked had significant issues, and nearly one-fifth of responses citing BBC content introduced new factual errors.",
+   "url": "https://windowsforum.com/threads/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "“We’ve replaced phrases that were not entirely original,” according to the correction added to an article on how to close a bank account.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A CNET AI-assisted article on closing a bank account was corrected for phrases that were not entirely original, suggesting plagiarism.",
+   "url": "https://abc17news.com/money/cnn-social-media-technology/2023/01/25/one-news-publication-had-an-ai-tool-write-articles-it-didnt-go-well/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The L.A. Times appears to have deleted the comment.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The LA Times appended an AI-generated point of view to an opinion piece on the Klan, which drew accusations of sympathizing with the KKK, and the comment appears to have been deleted.",
+   "url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087?gi=8947ef5048cb",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "assistants **altered or fabricated quotes** and introduced incorrect dates and figures when summarising BBC reporting.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "An earlier February 2025 BBC audit found assistants altered or fabricated quotes and introduced incorrect dates and figures when summarising BBC reporting.",
+   "url": "https://windowsforum.com/news/eu-study-finds-45-of-ai-news-answers-contain-major-errors.386459/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "19% of answers that cited BBC content included factual errors, and around 13% of quoted material was altered or fabricated",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/",
+   "source_index": 5,
+   "text": "In the BBC test, 19% of answers citing BBC content included factual errors, and around 13% of quoted material was altered or fabricated.",
+   "url": "https://windowsforum.com/threads/ai-news-summaries-under-scrutiny-45-misrepresentation-in-public-audits.385812/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "popular AI chat assistants routinely misrepresent news, with nearly half of tested responses containing at least one significant problem",
+   "quote_found": true,
+   "resolved_url": "https://windowsforum.com/news/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "source_index": 8,
+   "text": "The audit evaluated AI assistant answers, not AI-assisted articles, so it does not give a share of articles requiring corrections.",
+   "url": "https://windowsforum.com/threads/audit-finds-ai-news-answers-often-mislead-readers.386033/",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q04"
+}

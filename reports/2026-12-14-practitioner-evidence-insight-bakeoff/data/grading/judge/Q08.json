@@ -1,0 +1,2941 @@
+{
+ "digest": "6db0f74ab62f3558",
+ "text_digests": {
+  "Q08-k10": "98b7080892b4b9d5",
+  "Q08-k101": "73ba90aad2fbea15",
+  "Q08-k102": "6391f07c6eb8cc5e",
+  "Q08-k103": "39c1eb147fc948c2",
+  "Q08-k104": "cb5fa53b5538333a",
+  "Q08-k105": "4cb13e9cf29d30f8",
+  "Q08-k106": "e6eac2a6c8e9fdf6",
+  "Q08-k108": "e7d108e2e600fec2",
+  "Q08-k109": "c79a602fdabd77ae",
+  "Q08-k11": "e7f158f277a3ad50",
+  "Q08-k110": "0e547b626b23adf6",
+  "Q08-k111": "d49ee7c7e2c2a228",
+  "Q08-k112": "60343d31c11e9c86",
+  "Q08-k113": "a248e01393801462",
+  "Q08-k114": "9878f8c7c178def4",
+  "Q08-k115": "a86552c896f546f2",
+  "Q08-k116": "a622d968c7f02d5a",
+  "Q08-k117": "9bd1ee515749cef0",
+  "Q08-k119": "76dc5945662acf38",
+  "Q08-k12": "f9ba1e47f40f1a9f",
+  "Q08-k120": "d3c2b696317f26f1",
+  "Q08-k121": "fa0648d14e66d0bb",
+  "Q08-k122": "abbda53af4e94ad0",
+  "Q08-k124": "ac6e4889456307f5",
+  "Q08-k125": "f676d9edb2c4d175",
+  "Q08-k126": "ecef3576d32a0bb1",
+  "Q08-k127": "070d0bf573e72098",
+  "Q08-k128": "f83093a7eaa4bc89",
+  "Q08-k13": "6f36f73310c63e42",
+  "Q08-k130": "5a8c91ac4e7ecd40",
+  "Q08-k131": "404b97b07923359a",
+  "Q08-k132": "a40648186aacc8d0",
+  "Q08-k133": "82a1dc43e86c3efa",
+  "Q08-k134": "22402d5c2b90cfdc",
+  "Q08-k135": "dd8d4f975f8241d0",
+  "Q08-k136": "490db62e467cb447",
+  "Q08-k138": "800dcc84afd1d1b0",
+  "Q08-k139": "6c508c38cbc0a81e",
+  "Q08-k14": "7753df3893c7c304",
+  "Q08-k140": "1a0910d1f6792512",
+  "Q08-k141": "c17e0126cf6c97ca",
+  "Q08-k142": "e0678ece9bb18b52",
+  "Q08-k143": "229b15532e30a348",
+  "Q08-k144": "62cc34f6f3f5a781",
+  "Q08-k145": "d87d03836abd0d63",
+  "Q08-k146": "16c6313780876948",
+  "Q08-k147": "d3bbcdcab63f1332",
+  "Q08-k148": "1b49d727794a04c8",
+  "Q08-k149": "e39091e41c171b78",
+  "Q08-k150": "86096e550cef3040",
+  "Q08-k151": "616c924d83fb05a3",
+  "Q08-k152": "f1d97c77485bbbd0",
+  "Q08-k153": "321477ff3fe670d7",
+  "Q08-k154": "1d4860c4f9d13104",
+  "Q08-k155": "ca09325aa001a3db",
+  "Q08-k156": "b8776cf5683cbdaa",
+  "Q08-k158": "8b8c351dd2c7e538",
+  "Q08-k159": "4db5e0cfd9fcadbf",
+  "Q08-k16": "1dc6bcbd1e2b69cc",
+  "Q08-k160": "26d2e1f6c3985899",
+  "Q08-k161": "44f3746ca1ca5dc0",
+  "Q08-k162": "80a9b86e909f3004",
+  "Q08-k163": "74e9c73bf0b736f0",
+  "Q08-k164": "299fc243a97942b3",
+  "Q08-k165": "c64dd78e3d0c4a37",
+  "Q08-k166": "c357e5b1e1667285",
+  "Q08-k167": "1e2260b29363cc8e",
+  "Q08-k168": "3021cfbd777b03a0",
+  "Q08-k169": "12787d7e2febbbfc",
+  "Q08-k17": "bf94013af2a4e5a3",
+  "Q08-k170": "0a247ecdb6e38f78",
+  "Q08-k172": "1262781bc947a251",
+  "Q08-k173": "3d3578b546cf6229",
+  "Q08-k174": "346badc746f020a0",
+  "Q08-k175": "059f43501cd9df9d",
+  "Q08-k176": "795e8d3221456d43",
+  "Q08-k177": "d2629ef3dc194218",
+  "Q08-k178": "c178fc63d8848496",
+  "Q08-k179": "cb21208e521f1f6e",
+  "Q08-k18": "88b29b2e51e94b0d",
+  "Q08-k180": "197dcfbae354232a",
+  "Q08-k182": "a1723a6242c8570e",
+  "Q08-k183": "a87ca4bfe7f6a7b8",
+  "Q08-k184": "9330417ef4ac5813",
+  "Q08-k185": "efd5c6cf3a6dbf43",
+  "Q08-k186": "9c6928583815e648",
+  "Q08-k187": "e67e89872b73e23a",
+  "Q08-k188": "4a565fadf8818a80",
+  "Q08-k189": "76d05e479bf8017a",
+  "Q08-k19": "732e6d748ac81f79",
+  "Q08-k191": "dfaff0563b12b978",
+  "Q08-k192": "019b375ff7e9b87a",
+  "Q08-k193": "d8a648533802b72f",
+  "Q08-k194": "01eccfaeece3e32a",
+  "Q08-k195": "5b69bdd5096e0f0d",
+  "Q08-k196": "2c35b957abc645dd",
+  "Q08-k197": "004d389e3f106169",
+  "Q08-k198": "e34d212de8c9c095",
+  "Q08-k199": "fea215b1057875b0",
+  "Q08-k2": "97a801186a128d51",
+  "Q08-k20": "a0758d89d1db81c8",
+  "Q08-k200": "dd1ac1048c5dd058",
+  "Q08-k201": "7bc4a211d74d46c7",
+  "Q08-k202": "7bcb7e988b438850",
+  "Q08-k203": "af3daf52add7ac55",
+  "Q08-k204": "85af5b48f2fe3bc6",
+  "Q08-k205": "14fe6de70f9f230d",
+  "Q08-k206": "3cb0dcd3fa0152ef",
+  "Q08-k207": "5066fdab93ba3c0c",
+  "Q08-k208": "c4574f82ef9cc480",
+  "Q08-k209": "81be6bf02df31ff0",
+  "Q08-k21": "677d3a3eef9631f7",
+  "Q08-k210": "4b709a1e4b77199a",
+  "Q08-k211": "93905590243f9d22",
+  "Q08-k212": "60aee311e2cc4e89",
+  "Q08-k213": "67718b239d55fa44",
+  "Q08-k214": "c5580d09a02f3624",
+  "Q08-k215": "1336109f4df59036",
+  "Q08-k216": "915955a67f93fd13",
+  "Q08-k217": "c1901bc547027d68",
+  "Q08-k219": "0999af236a2a9661",
+  "Q08-k22": "6bd3fdeb6a0a6fef",
+  "Q08-k220": "866c645a351a9826",
+  "Q08-k221": "54d87af37756bc23",
+  "Q08-k222": "88c94ddeb567f309",
+  "Q08-k223": "4d2f1f5de66885d0",
+  "Q08-k224": "ecc1ea0ce5a03bec",
+  "Q08-k225": "8d359f8d3f6c695b",
+  "Q08-k226": "17db582488f94396",
+  "Q08-k228": "d31b10fa2198d61f",
+  "Q08-k229": "7ac37d91725dc21f",
+  "Q08-k23": "cde3a2d02478a57f",
+  "Q08-k230": "58201252b8aaa19b",
+  "Q08-k231": "43e3cb8d2689e3a7",
+  "Q08-k232": "39ee56cab165877f",
+  "Q08-k233": "fe83d5cd82d6822d",
+  "Q08-k234": "20e2bfebf4fb0a07",
+  "Q08-k235": "cc1c40e8e0e16981",
+  "Q08-k236": "1b4f5315197bc8a6",
+  "Q08-k237": "08e6cb7f831be17d",
+  "Q08-k238": "2840c3c988ee7518",
+  "Q08-k239": "8c2e1619ece0689b",
+  "Q08-k24": "97d036c7f97f9542",
+  "Q08-k240": "6b2118570cd30809",
+  "Q08-k241": "aa6e1f7d0ee082f2",
+  "Q08-k242": "bd272ebaf7e5bda6",
+  "Q08-k243": "4f92b965a0704c02",
+  "Q08-k244": "f1313ab5affea7a0",
+  "Q08-k245": "8be709b55549b422",
+  "Q08-k246": "4a51a531e327c819",
+  "Q08-k247": "7d94138c057ff67e",
+  "Q08-k248": "150d68cbd3edb49e",
+  "Q08-k249": "99de3da7159e86ff",
+  "Q08-k25": "2805ac16a8517cea",
+  "Q08-k251": "3f2d5ad25d21a0e6",
+  "Q08-k252": "d29e1c1a7788aea1",
+  "Q08-k253": "905aecad109a33ff",
+  "Q08-k254": "451587f9a0634ae9",
+  "Q08-k255": "02765cc42d095f25",
+  "Q08-k256": "e8eb241388718b60",
+  "Q08-k257": "6719ad2cfe49cdb7",
+  "Q08-k258": "3e36853b3ccd8934",
+  "Q08-k259": "776054ff583023da",
+  "Q08-k260": "bd771c6bfb488f79",
+  "Q08-k261": "53139cd8148e0c45",
+  "Q08-k262": "985d9dcc21418e17",
+  "Q08-k263": "39caf46b82573806",
+  "Q08-k264": "922087027ed7ecd8",
+  "Q08-k265": "2a3cd500b01f9698",
+  "Q08-k266": "79fb6d316c4f5f2d",
+  "Q08-k267": "d82236170fccea3f",
+  "Q08-k268": "56876e209d1453e3",
+  "Q08-k269": "a165089ea4e7f5e4",
+  "Q08-k27": "b801f01660aa5d43",
+  "Q08-k270": "7dfab9b8c40d6105",
+  "Q08-k271": "378351cfa832f5ff",
+  "Q08-k272": "b0ebd80f5ac45a31",
+  "Q08-k273": "d4444a171c959e22",
+  "Q08-k274": "bcff695cf4d293c6",
+  "Q08-k275": "800b4b9554eeb40b",
+  "Q08-k276": "f83a46d5363c4533",
+  "Q08-k277": "cd613ff9f3c985be",
+  "Q08-k278": "b46e3ceb14e00b3d",
+  "Q08-k279": "572c47eb9c8a66c0",
+  "Q08-k28": "5ed7f27a725612c5",
+  "Q08-k280": "0e3107b84c84480b",
+  "Q08-k281": "4edf88c09f0e963a",
+  "Q08-k282": "cd6c3d583b8ca408",
+  "Q08-k283": "d229c509a2655319",
+  "Q08-k284": "010006d37f373224",
+  "Q08-k285": "3f2ab14a398089ee",
+  "Q08-k286": "dc4ffafd68f20197",
+  "Q08-k287": "4e61cbc5eb421a1e",
+  "Q08-k288": "95dc46581a855afe",
+  "Q08-k289": "c855285e4a5d284c",
+  "Q08-k29": "21cd1a442a0a5d33",
+  "Q08-k291": "3e83dd4029f02a3a",
+  "Q08-k292": "1447ca14d9cbade5",
+  "Q08-k294": "44387a753bb328d5",
+  "Q08-k298": "d8ca7ee755a7350d",
+  "Q08-k299": "c8976f4ed19cc889",
+  "Q08-k3": "19ef349204dc73ad",
+  "Q08-k30": "5eef79746ba73d0f",
+  "Q08-k300": "49173ad36c2363b8",
+  "Q08-k301": "9ee826b9e21ebb32",
+  "Q08-k302": "1f2d614a83ef2480",
+  "Q08-k304": "45f04e1fd4b8960c",
+  "Q08-k306": "f070f31e263439a8",
+  "Q08-k307": "6eba2287f1e06ecf",
+  "Q08-k308": "6bc7d11f94ec2549",
+  "Q08-k309": "32d3fd8950b921df",
+  "Q08-k31": "861017a77d4dfe0c",
+  "Q08-k310": "92d0ab4ba12f7ba3",
+  "Q08-k312": "073728d0d60f2672",
+  "Q08-k313": "140a450b0c3866c8",
+  "Q08-k314": "ce120ac8ffc77d62",
+  "Q08-k315": "b46eaeedb70b35d5",
+  "Q08-k316": "2f9d39be382a4d17",
+  "Q08-k317": "d46542a86b68413a",
+  "Q08-k319": "8a1a29f320860db1",
+  "Q08-k320": "6f4043830d82dbb9",
+  "Q08-k321": "5b5fdf8d61679cea",
+  "Q08-k322": "44e30d4aca640df9",
+  "Q08-k323": "81df2e0c7304749f",
+  "Q08-k324": "9d759da5f8a823f1",
+  "Q08-k325": "2594e276d6928c3a",
+  "Q08-k326": "84d2387b801336da",
+  "Q08-k327": "a9f4d47336da0951",
+  "Q08-k328": "ccf818593f7330be",
+  "Q08-k329": "e18847821213762b",
+  "Q08-k33": "887f613e147f2ab6",
+  "Q08-k330": "4b32e1cb2854fd08",
+  "Q08-k331": "a951fc4507e9d50d",
+  "Q08-k332": "5c659a26fc6b85bd",
+  "Q08-k333": "8ea9b1af8707ff30",
+  "Q08-k334": "be04d56ab4e0b017",
+  "Q08-k335": "c07eb73865197675",
+  "Q08-k336": "23118bacfc94e8a1",
+  "Q08-k337": "b8870f8f7d2b254f",
+  "Q08-k338": "00dd9011b2f45245",
+  "Q08-k339": "ae9568a604eb3ada",
+  "Q08-k34": "ab08efdf7459e2cf",
+  "Q08-k340": "4f773a89a7669773",
+  "Q08-k341": "a63864230f93e699",
+  "Q08-k342": "acc5e4778a60e92f",
+  "Q08-k343": "3681d76461872f05",
+  "Q08-k344": "743bd0fc539884af",
+  "Q08-k345": "bca798facb2d76af",
+  "Q08-k346": "a731bdc6d0750eaf",
+  "Q08-k348": "1604626569389fe3",
+  "Q08-k349": "560c0238459b81c3",
+  "Q08-k35": "548d25d85b27c1d8",
+  "Q08-k350": "d5fa16d763a5a26d",
+  "Q08-k351": "fe9fb4ed78bdc0cb",
+  "Q08-k353": "ce2af941409350e8",
+  "Q08-k354": "ea0a7fc10b24397b",
+  "Q08-k355": "e5dd1ed1868fdf92",
+  "Q08-k357": "3c8d72fd46567e3b",
+  "Q08-k358": "b81945131e05e878",
+  "Q08-k359": "35d4b133b97009d8",
+  "Q08-k36": "e5f2a2bfeb6ab789",
+  "Q08-k360": "84732cad096ab95c",
+  "Q08-k362": "3089ed7c6fd623c5",
+  "Q08-k363": "4b03d972ee42e2db",
+  "Q08-k365": "370560b5f4cf30e1",
+  "Q08-k366": "d859c765364b6aea",
+  "Q08-k367": "a12b4fa73b1ca01e",
+  "Q08-k368": "4a90c33ecda1dc35",
+  "Q08-k369": "984c53d03fa1265e",
+  "Q08-k370": "b42ee8319f8f3ed5",
+  "Q08-k374": "61a3964383379a2e",
+  "Q08-k375": "fb2289ee9aa4fa55",
+  "Q08-k376": "3b18b6529913070c",
+  "Q08-k377": "cc272e43dee48dc3",
+  "Q08-k378": "070b116c18b9ebc8",
+  "Q08-k38": "2047a9f7459dd1c8",
+  "Q08-k380": "8daf0b8cea124759",
+  "Q08-k381": "5f154911c458b52e",
+  "Q08-k382": "5538cf6e29251ab4",
+  "Q08-k383": "83a919e890b7dd65",
+  "Q08-k384": "ba0c32d46fc6b599",
+  "Q08-k385": "e1798b47066feeca",
+  "Q08-k388": "7284ac89dc8ef36e",
+  "Q08-k389": "986a6a03be481c74",
+  "Q08-k39": "115b85806622ea6e",
+  "Q08-k390": "1081464ae9c035ff",
+  "Q08-k391": "d01670d16c4f8075",
+  "Q08-k392": "92a8631f288321a4",
+  "Q08-k393": "9a1a8a8fe916d3d3",
+  "Q08-k395": "48539ed0ceeb95b9",
+  "Q08-k396": "0e389e76bdb926b9",
+  "Q08-k397": "184a0f31835b1eeb",
+  "Q08-k398": "9c669814e0a598c4",
+  "Q08-k40": "1679d9f5a4954c78",
+  "Q08-k400": "ba2296fee42feaa7",
+  "Q08-k401": "16750919f1566af3",
+  "Q08-k402": "07a434dc07c8cfc4",
+  "Q08-k403": "c086a8ca87f00d4d",
+  "Q08-k405": "1254c0cc43786a6d",
+  "Q08-k406": "027992583e83cda8",
+  "Q08-k407": "adfba2bfe3ec220c",
+  "Q08-k41": "023ce2af87d2eecb",
+  "Q08-k410": "f09894ed0bac0ad2",
+  "Q08-k411": "1832110ab1f9bc42",
+  "Q08-k412": "e1a370376b8681ac",
+  "Q08-k414": "8ee896d4b96986f5",
+  "Q08-k415": "f48412670ccdc491",
+  "Q08-k416": "ca2982ac22d86103",
+  "Q08-k418": "e276e51cac8cda6e",
+  "Q08-k419": "29ac68fc8a31de72",
+  "Q08-k420": "9acc2fef134505e4",
+  "Q08-k421": "d908a146e51df67d",
+  "Q08-k422": "6609184ea4f5796e",
+  "Q08-k423": "47e4a15a3f7a2c1c",
+  "Q08-k424": "5cbc437af2f820dd",
+  "Q08-k425": "a6f0d524d40e83f0",
+  "Q08-k426": "f8f0c28e4a1ff259",
+  "Q08-k427": "2f8ba0c46e8f28b7",
+  "Q08-k428": "a537181647de2a0d",
+  "Q08-k429": "9aba859e2aabbc70",
+  "Q08-k43": "a471245132d881b7",
+  "Q08-k430": "fca1b9d913953ac0",
+  "Q08-k431": "2dc460fc7d4f5f15",
+  "Q08-k432": "ae8d9a3901b4c0fe",
+  "Q08-k433": "490af8f5bf7fec27",
+  "Q08-k434": "779f5f517c75d142",
+  "Q08-k435": "4f883e4ccd959ffe",
+  "Q08-k436": "1df2bbbed1a894db",
+  "Q08-k437": "8005f85f9895d7c4",
+  "Q08-k438": "1f348473bb5c2c38",
+  "Q08-k439": "047865cadbfe2b8e",
+  "Q08-k44": "14b17fa68b0150fb",
+  "Q08-k440": "c52f419473c1c49b",
+  "Q08-k441": "ea4b1654e2daa6c9",
+  "Q08-k442": "38e2cb16eb0f0367",
+  "Q08-k443": "f6f0027534b797d0",
+  "Q08-k444": "ae19e2f0be92b772",
+  "Q08-k445": "f315b318f30b1608",
+  "Q08-k446": "d4c0fdb8bf28fe62",
+  "Q08-k447": "d7ff32ea2db04159",
+  "Q08-k448": "70173c3a7adee235",
+  "Q08-k449": "d5e3f798b3dbb8d1",
+  "Q08-k450": "efc01f2f9cec8b23",
+  "Q08-k452": "078c1c580b35b2ec",
+  "Q08-k453": "4591c5a591af5f70",
+  "Q08-k456": "e337f3a96c5a3b22",
+  "Q08-k458": "1079863dfab4281a",
+  "Q08-k459": "3d173e772350cd92",
+  "Q08-k46": "008774863e652a7e",
+  "Q08-k460": "4ee7a11e532d2848",
+  "Q08-k461": "32c01986bd240d4e",
+  "Q08-k463": "d3c9182662cb0e8a",
+  "Q08-k464": "61887c03515b1615",
+  "Q08-k466": "3a2dee1235eb9bdb",
+  "Q08-k468": "8450204c502f70a4",
+  "Q08-k47": "1175aa21f12fdc00",
+  "Q08-k470": "9927130e904de98f",
+  "Q08-k471": "685d3e4987f0760c",
+  "Q08-k472": "571a2dfac965a1db",
+  "Q08-k473": "627d52a8b06886af",
+  "Q08-k474": "8bd005083a020815",
+  "Q08-k475": "82ea920a72fe8ca3",
+  "Q08-k476": "976992088264f96d",
+  "Q08-k477": "994c3fdca70cb488",
+  "Q08-k478": "c975bc456b8dae76",
+  "Q08-k479": "f94c703b5edfcb01",
+  "Q08-k48": "4730e06e13eaf1dc",
+  "Q08-k480": "38d34f62cd3ba2f4",
+  "Q08-k481": "31b8760f521e3583",
+  "Q08-k482": "cec64c4d9b3d7b6d",
+  "Q08-k483": "8e8a4bd3dbb70c96",
+  "Q08-k485": "bb42730f24a2a25d",
+  "Q08-k486": "5c613f796c49b6e0",
+  "Q08-k489": "e3d7d98a5db705e0",
+  "Q08-k49": "25a27582e6207235",
+  "Q08-k491": "990030dfe88d49e7",
+  "Q08-k492": "9c19d7770a60ebb0",
+  "Q08-k493": "95c647b9d316eebf",
+  "Q08-k495": "c972a59b599976de",
+  "Q08-k498": "9867eee35f8ed497",
+  "Q08-k5": "dd92a09eafc21272",
+  "Q08-k50": "f766bae3cb148a12",
+  "Q08-k500": "a0df0410028873f5",
+  "Q08-k501": "3422bf6f3dc96a7c",
+  "Q08-k502": "a2df70dab25ce347",
+  "Q08-k503": "289e777e1a76670c",
+  "Q08-k504": "e5418ce658621e8a",
+  "Q08-k505": "77ceee12b7895c1c",
+  "Q08-k506": "6daa8674bf327fc2",
+  "Q08-k507": "3a2840c221ace1e7",
+  "Q08-k508": "92e9183420bc3756",
+  "Q08-k509": "035fa64bfa2d2ac3",
+  "Q08-k51": "5474b5ca7523175a",
+  "Q08-k510": "dabea1fa5deb4d46",
+  "Q08-k512": "a25468878c2d381f",
+  "Q08-k514": "57f4d54064899a10",
+  "Q08-k515": "c0ad677f7db40454",
+  "Q08-k516": "8b2d4f37266f6866",
+  "Q08-k517": "b422fd65f3f919a8",
+  "Q08-k518": "1730a7cf94b72d5c",
+  "Q08-k519": "ee2fff311bb83bc5",
+  "Q08-k52": "1a8246525fe862fb",
+  "Q08-k522": "3cbe71b59bdbf04a",
+  "Q08-k523": "4b86ae39baa5daba",
+  "Q08-k524": "f27ed83a49460575",
+  "Q08-k525": "c6a1d65531340bb8",
+  "Q08-k527": "6a0d74c743b7e8b3",
+  "Q08-k528": "6e21d74677729ac2",
+  "Q08-k53": "4a0975371ae3aa1a",
+  "Q08-k532": "e11752827bac85f9",
+  "Q08-k533": "e6eb71d6384b7893",
+  "Q08-k534": "ab7fd1226d737e4c",
+  "Q08-k537": "bd41b320e2db67cb",
+  "Q08-k538": "50225e5c72a6019d",
+  "Q08-k540": "9ca41a833b25e42c",
+  "Q08-k541": "7c622f7b97ef3d07",
+  "Q08-k543": "69851fa3e483b8d4",
+  "Q08-k544": "846e718a8f063513",
+  "Q08-k546": "d6b4415da99a936c",
+  "Q08-k547": "972d6567e3404a69",
+  "Q08-k548": "7ba6e9ca5db0f2e3",
+  "Q08-k549": "ccf64511e2f22cdb",
+  "Q08-k55": "ff3cb75bbc4dd932",
+  "Q08-k550": "8f0c9c9aedb20e6a",
+  "Q08-k551": "c2f095f1cbff785b",
+  "Q08-k552": "4e8d1c2e1c5271fd",
+  "Q08-k553": "035d0550d25276aa",
+  "Q08-k554": "4cfdf74596ff84be",
+  "Q08-k555": "e39bc32018ef41a2",
+  "Q08-k556": "fba100a2fa0fa975",
+  "Q08-k557": "1b4c60e46dd9b764",
+  "Q08-k56": "559b168441c4199b",
+  "Q08-k560": "10f82817dea2cee3",
+  "Q08-k561": "d0b160d7148951ed",
+  "Q08-k563": "8abd2aaf1a21107c",
+  "Q08-k564": "4d53b6439d14eb5c",
+  "Q08-k565": "dae0994047d7bae3",
+  "Q08-k566": "718359af305429f9",
+  "Q08-k567": "6cfadf156a366d5a",
+  "Q08-k568": "cf05e06c1ba03a58",
+  "Q08-k569": "4f18b7e4fe71edfe",
+  "Q08-k57": "171537bcdcc1f04d",
+  "Q08-k570": "cb0abe28490fe213",
+  "Q08-k571": "6bf1490ebb7334ba",
+  "Q08-k572": "651b6f7f15474966",
+  "Q08-k573": "9b0815bcf73ac2be",
+  "Q08-k574": "15f6f491f388b22d",
+  "Q08-k575": "d161baf3ea313c27",
+  "Q08-k576": "26b7acab603e0c5b",
+  "Q08-k577": "18a15b664a87160f",
+  "Q08-k578": "c755781aa99b6642",
+  "Q08-k58": "916463ac9a2e5b83",
+  "Q08-k580": "73f84d53f197bb18",
+  "Q08-k59": "bb0007bc6760a113",
+  "Q08-k60": "78bf58642029e36f",
+  "Q08-k61": "c1f10c2d3cc30325",
+  "Q08-k62": "e9a3ed18d861781a",
+  "Q08-k64": "cb159939dd5607e7",
+  "Q08-k65": "37b2e3c76745a0b0",
+  "Q08-k66": "1e653acb4c3d3f77",
+  "Q08-k67": "d210c252112edcd1",
+  "Q08-k68": "c6507a3ef86a8042",
+  "Q08-k7": "3ae5af97c3b4e2bd",
+  "Q08-k71": "847d8656f4565864",
+  "Q08-k73": "8f88ae57f2c4a1ed",
+  "Q08-k74": "619290e5e9de54dc",
+  "Q08-k75": "cbfc64aa010cc6ef",
+  "Q08-k76": "263224c60ad34f88",
+  "Q08-k77": "b2cc10a1a9058a88",
+  "Q08-k78": "84c2a1bf8e5609ad",
+  "Q08-k80": "325c0e7cdfd9b0a7",
+  "Q08-k81": "2b39eb14918efad2",
+  "Q08-k82": "183294cbb0e7636c",
+  "Q08-k83": "e0140448695eaea5",
+  "Q08-k84": "545d4ca9fa083c18",
+  "Q08-k85": "144f940b2e3c3d2c",
+  "Q08-k86": "22118abc0851535b",
+  "Q08-k87": "512b343f74f1ebd4",
+  "Q08-k88": "56490771bfa7829b",
+  "Q08-k9": "df529b62ce7b48c6",
+  "Q08-k90": "9ea9868fb9693acc",
+  "Q08-k91": "5318e097d2f21c51",
+  "Q08-k92": "5286a81e61ba29ef",
+  "Q08-k94": "fa566cc27926b358",
+  "Q08-k95": "f04c43438c26f78e",
+  "Q08-k96": "237dfcb82dbbcb4f",
+  "Q08-k97": "533291f850881826",
+  "Q08-k98": "39a16b29f66db7a0",
+  "Q08-k99": "f8058a70368b022a"
+ },
+ "values": {
+  "Q08-k10": {
+   "position": 481,
+   "reason": "This measured finding that 76% of monthly blog views come from older posts strongly supports evergreen investment, though it comes from marketing rather than engineering.",
+   "score": 2
+  },
+  "Q08-k101": {
+   "position": 196,
+   "reason": "Illustrative, not measured, scroll-depth figures from a vendor blog.",
+   "score": 1
+  },
+  "Q08-k102": {
+   "position": 202,
+   "reason": "This is a vendor documentation detail showing that 'unique visitors' counts identifiers rather than people, which is a minor measurement caveat.",
+   "score": 1
+  },
+  "Q08-k103": {
+   "position": 134,
+   "reason": "A first-hand instrumentation gap where views cannot be tied to sign-ups is a practical lesson for measuring outcomes.",
+   "score": 2
+  },
+  "Q08-k104": {
+   "position": 475,
+   "reason": "A vendor heuristic for interpreting scroll depth that contains no measured data.",
+   "score": 1
+  },
+  "Q08-k105": {
+   "position": 401,
+   "reason": "It concerns HN as an AI-citation source rather than readership of long-form posts, so it is tangential.",
+   "score": 1
+  },
+  "Q08-k106": {
+   "position": 264,
+   "reason": "A consultancy case with one engagement-rate figure and little context.",
+   "score": 1
+  },
+  "Q08-k108": {
+   "position": 225,
+   "reason": "This is a vendor implementation trivia detail unrelated to readership data.",
+   "score": 0
+  },
+  "Q08-k109": {
+   "position": 409,
+   "reason": "It gives platform-level HN traffic stats rather than post readership data, so it is context only.",
+   "score": 1
+  },
+  "Q08-k11": {
+   "position": 360,
+   "reason": "Vague subscriber count for a newsletter with no readership data on posts.",
+   "score": 0
+  },
+  "Q08-k110": {
+   "position": 168,
+   "reason": "Qualitative note that older posts keep drawing readers despite low publishing cadence, corroborating evergreen value.",
+   "score": 1
+  },
+  "Q08-k111": {
+   "position": 341,
+   "reason": "This is large-sample research quantifying pageviews by length band (302 vs 59), which directly bears on long-form decisions.",
+   "score": 3
+  },
+  "Q08-k112": {
+   "position": 157,
+   "reason": "Independent eyetracking research on attention concentration above the fold, relevant to long-form structure.",
+   "score": 2
+  },
+  "Q08-k113": {
+   "position": 316,
+   "reason": "This is large-sample independent research linking length to referring domains, explicitly framed as correlational.",
+   "score": 2
+  },
+  "Q08-k114": {
+   "position": 75,
+   "reason": "A specific view and share count for a top engineering-culture long-form post.",
+   "score": 2
+  },
+  "Q08-k115": {
+   "position": 438,
+   "reason": "It is a sized reader survey describing audience composition, relevant context for a major engineering publication.",
+   "score": 2
+  },
+  "Q08-k116": {
+   "position": 178,
+   "reason": "Notes ranking exists without counts, so it provides no usable data.",
+   "score": 0
+  },
+  "Q08-k117": {
+   "position": 43,
+   "reason": "It ranks posts without counts, so it has little value.",
+   "score": 0
+  },
+  "Q08-k119": {
+   "position": 476,
+   "reason": "This practitioner output and hit-rate figure (33 of 141 posts on aggregator front pages) is a useful benchmark, though it does not address length.",
+   "score": 2
+  },
+  "Q08-k12": {
+   "position": 468,
+   "reason": "A generic marketing statistic that is not about engineering blogs.",
+   "score": 0
+  },
+  "Q08-k120": {
+   "position": 12,
+   "reason": "These are recalled, unverified monthly figures, so they are only weak corroboration.",
+   "score": 1
+  },
+  "Q08-k121": {
+   "position": 428,
+   "reason": "It is a specific practitioner subscriber growth figure over a known period.",
+   "score": 1
+  },
+  "Q08-k122": {
+   "position": 441,
+   "reason": "It is a first-hand measurement gap, the missing conversion events, offering a practical lesson for analytics setup.",
+   "score": 2
+  },
+  "Q08-k124": {
+   "position": 217,
+   "reason": "This gives concrete reader and comment counts for an HN #1 technical post, which is useful as a corroborating benchmark.",
+   "score": 2
+  },
+  "Q08-k125": {
+   "position": 56,
+   "reason": "A useful measurement caveat that ad blockers undercount desktop readers, though it gives no figures.",
+   "score": 1
+  },
+  "Q08-k126": {
+   "position": 212,
+   "reason": "This is a concrete measured result showing that HN traffic (7,421 visits) converted to almost no subscribers (0.027%), which could change distribution strategy.",
+   "score": 3
+  },
+  "Q08-k127": {
+   "position": 27,
+   "reason": "It traces a post through to product conversion and gives the mobile share, which is a specific first-hand outcome.",
+   "score": 2
+  },
+  "Q08-k128": {
+   "position": 224,
+   "reason": "This is a specific data point showing that the top post was short, which corroborates the weak length-to-views finding.",
+   "score": 1
+  },
+  "Q08-k13": {
+   "position": 164,
+   "reason": "Practitioner-measured small positive correlation between read time and views is directly relevant to long-form value.",
+   "score": 2
+  },
+  "Q08-k130": {
+   "position": 78,
+   "reason": "PostHog's measured subscriber growth over 2025 is a concrete outcome for an engineering-content publication.",
+   "score": 2
+  },
+  "Q08-k131": {
+   "position": 88,
+   "reason": "Notes HN front-page help but gives no figures.",
+   "score": 1
+  },
+  "Q08-k132": {
+   "position": 390,
+   "reason": "A practitioner observation about unpredictable performance, with no data, is minor.",
+   "score": 1
+  },
+  "Q08-k133": {
+   "position": 378,
+   "reason": "Newsletter growth milestone and drivers are tangential to post-level readership.",
+   "score": 1
+  },
+  "Q08-k134": {
+   "position": 248,
+   "reason": "This is a newsletter paid-conversion figure that is tangential to blog readership.",
+   "score": 1
+  },
+  "Q08-k135": {
+   "position": 4,
+   "reason": "It is a first-hand account of a growth practice for a newsletter, but it is not long-form engineering-blog readership data.",
+   "score": 1
+  },
+  "Q08-k136": {
+   "position": 116,
+   "reason": "Two early long-form posts each passing 20k views against a baseline of under 1,000 monthly visitors is a strong first-hand contrast.",
+   "score": 3
+  },
+  "Q08-k138": {
+   "position": 444,
+   "reason": "It is a first-hand reframing of single-page visits for reference content, a useful interpretive practice.",
+   "score": 1
+  },
+  "Q08-k139": {
+   "position": 405,
+   "reason": "It is a measured relationship between read time and views across channels, which could inform length and distribution choices.",
+   "score": 2
+  },
+  "Q08-k14": {
+   "position": 104,
+   "reason": "A survey of average post length that describes what writers produce, not how readers respond.",
+   "score": 1
+  },
+  "Q08-k140": {
+   "position": 35,
+   "reason": "A measured correlation between writing time and views, split by channel, is a specific and decision-relevant result.",
+   "score": 2
+  },
+  "Q08-k141": {
+   "position": 391,
+   "reason": "A first-hand practice change (splitting long posts into a summary plus appendices) based on reader response is a specific design detail for long-form.",
+   "score": 2
+  },
+  "Q08-k142": {
+   "position": 146,
+   "reason": "Page views per day by article-length band on an engineering blog show a non-monotonic length effect, which directly informs length decisions.",
+   "score": 3
+  },
+  "Q08-k143": {
+   "position": 16,
+   "reason": "A measured publication-day lift with a stated baseline and decay period is decision-relevant practitioner data.",
+   "score": 3
+  },
+  "Q08-k144": {
+   "position": 136,
+   "reason": "A measured concentration of engagement on an engineering blog, with the top fifth getting 85% of bookmarks and a fifth getting none.",
+   "score": 2
+  },
+  "Q08-k145": {
+   "position": 216,
+   "reason": "This is a measured length-versus-engagement result from a corporate tech blog showing roughly 10x more bookmarks for 8k–12k-character articles, then a plateau, which directly informs long-form length choices.",
+   "score": 3
+  },
+  "Q08-k146": {
+   "position": 389,
+   "reason": "Aggregate bookmark and reader counts for an engineering blog provide context for k6 but are mostly corroborating.",
+   "score": 1
+  },
+  "Q08-k147": {
+   "position": 263,
+   "reason": "Describes the scope of a team blog analysis (1,000 posts, 185 contributors) without results.",
+   "score": 1
+  },
+  "Q08-k148": {
+   "position": 355,
+   "reason": "Measured power-law concentration (top 20% of articles get 79% of bookmarks) on a corporate engineering blog could shape how a team allocates content effort.",
+   "score": 3
+  },
+  "Q08-k149": {
+   "position": 435,
+   "reason": "These are specific top-post view counts from a company engineering blog over a defined half-year.",
+   "score": 2
+  },
+  "Q08-k150": {
+   "position": 181,
+   "reason": "Specific bookmark counts for top posts on a corporate tech blog, modest engagement data.",
+   "score": 1
+  },
+  "Q08-k151": {
+   "position": 267,
+   "reason": "A post count with no readership data, so it is trivia.",
+   "score": 0
+  },
+  "Q08-k152": {
+   "position": 37,
+   "reason": "It gives specific engagement metrics for a small sample of a single guide, so it is minor.",
+   "score": 1
+  },
+  "Q08-k153": {
+   "position": 174,
+   "reason": "Engagement by length band from a corporate tech blog, a specific measured relationship between length and response.",
+   "score": 2
+  },
+  "Q08-k154": {
+   "position": 317,
+   "reason": "This is a very small-sample session metric for a single guide.",
+   "score": 1
+  },
+  "Q08-k155": {
+   "position": 133,
+   "reason": "Small session and duration figures for two posts, with limited context.",
+   "score": 1
+  },
+  "Q08-k156": {
+   "position": 66,
+   "reason": "An engineering blog's yearly GA4 views with a year-over-year comparison give a concrete benchmark.",
+   "score": 2
+  },
+  "Q08-k158": {
+   "position": 332,
+   "reason": "These are minor top-post rankings without numbers.",
+   "score": 1
+  },
+  "Q08-k159": {
+   "position": 241,
+   "reason": "This is a ranking of the top article among 73 with no view counts, so it adds little.",
+   "score": 1
+  },
+  "Q08-k16": {
+   "position": 315,
+   "reason": "Measured word counts comparing the median post with top performers, plus an explanation, directly inform long-form length decisions.",
+   "score": 3
+  },
+  "Q08-k160": {
+   "position": 429,
+   "reason": "It is a methodology detail of a length analysis without the results, so it is minor.",
+   "score": 1
+  },
+  "Q08-k161": {
+   "position": 213,
+   "reason": "This is a specific methodology detail (views per day live, and its bias against older posts) that is useful for designing readership analysis.",
+   "score": 2
+  },
+  "Q08-k162": {
+   "position": 165,
+   "reason": "Specific view counts for long-form technical explainers on a corporate engineering blog.",
+   "score": 2
+  },
+  "Q08-k163": {
+   "position": 230,
+   "reason": "This shows measured views alongside low bookmarks for the same post, highlighting that views and bookmarks diverge as metrics.",
+   "score": 2
+  },
+  "Q08-k164": {
+   "position": 11,
+   "reason": "A measured rank correlation between bookmarks and views across posts from an engineering blog is a specific practitioner result.",
+   "score": 2
+  },
+  "Q08-k165": {
+   "position": 362,
+   "reason": "A measured split of article versus sitewide views and a top-fifth concentration on an engineering blog corroborates the power-law pattern with concrete numbers.",
+   "score": 3
+  },
+  "Q08-k166": {
+   "position": 86,
+   "reason": "A measured timing distribution of engagement after publication (56% within 24h, 81% within 3 days, n=5,480) informs promotion windows.",
+   "score": 2
+  },
+  "Q08-k167": {
+   "position": 358,
+   "reason": "Gives a specific operational definition for measuring long-form completion via scroll depth, which is a useful design detail for instrumentation.",
+   "score": 2
+  },
+  "Q08-k168": {
+   "position": 60,
+   "reason": "A practitioner measurement finding no relationship between doc length and time spent (rho≈0.01), with a concrete best-performer example, directly addresses long-form value, though the sample is small.",
+   "score": 3
+  },
+  "Q08-k169": {
+   "position": 461,
+   "reason": "A first-hand source breakdown showing ChatGPT links driving a quarter of visits is a notable, decision-relevant distribution finding.",
+   "score": 2
+  },
+  "Q08-k17": {
+   "position": 177,
+   "reason": "Concrete concentration of lifetime pageviews in a few engineering articles, informing focus on evergreen pieces.",
+   "score": 2
+  },
+  "Q08-k170": {
+   "position": 98,
+   "reason": "A concrete statistical-power calculation showing small blogs can't detect redesign effects is valuable for measurement practice.",
+   "score": 3
+  },
+  "Q08-k172": {
+   "position": 233,
+   "reason": "This is a qualitative mention with no rank or counts.",
+   "score": 0
+  },
+  "Q08-k173": {
+   "position": 3,
+   "reason": "This is a ranked list with no counts or method, so it provides no usable readership data.",
+   "score": 0
+  },
+  "Q08-k174": {
+   "position": 339,
+   "reason": "These are minor traffic-share figures that are not specific to long-form posts.",
+   "score": 1
+  },
+  "Q08-k175": {
+   "position": 180,
+   "reason": "Geographic audience split with caveats, minor for long-form readership questions.",
+   "score": 1
+  },
+  "Q08-k176": {
+   "position": 147,
+   "reason": "Names most-read pieces but gives no counts or ranks.",
+   "score": 0
+  },
+  "Q08-k177": {
+   "position": 342,
+   "reason": "A first-hand monthly reader trajectory over 18 months gives a concrete growth baseline.",
+   "score": 2
+  },
+  "Q08-k178": {
+   "position": 295,
+   "reason": "Measured scroll-depth drop-off on a long post (53% gone before 5%, over 75% gone by 25%), strongly relevant to long-form design.",
+   "score": 3
+  },
+  "Q08-k179": {
+   "position": 111,
+   "reason": "Monthly time-on-page tracked alongside hiring applications from blog readers ties readership directly to a business outcome.",
+   "score": 3
+  },
+  "Q08-k18": {
+   "position": 211,
+   "reason": "This reports a measured views range showing a power-law distribution across articles, which informs how teams should analyze and chart readership.",
+   "score": 2
+  },
+  "Q08-k180": {
+   "position": 265,
+   "reason": "A measured long-tail business outcome (15 applications a month at 14 months old) from a specific technical post, useful for deciding the value of recruiting content.",
+   "score": 3
+  },
+  "Q08-k182": {
+   "position": 209,
+   "reason": "This gives a specific returning-reader share and device split for a front-page long-form engineering post, from a single post.",
+   "score": 2
+  },
+  "Q08-k183": {
+   "position": 106,
+   "reason": "A first-hand account of how quickly a post reached the HN front page and how HN outdrew subreddits at similar vote counts.",
+   "score": 2
+  },
+  "Q08-k184": {
+   "position": 247,
+   "reason": "This is a measured share of bots (about 60% of page loads) on a personal site, a decision-relevant caveat for readership counts.",
+   "score": 2
+  },
+  "Q08-k185": {
+   "position": 197,
+   "reason": "Specific median engaged time on long research docs with sample and period, showing short real engagement.",
+   "score": 2
+  },
+  "Q08-k186": {
+   "position": 46,
+   "reason": "Measured end-of-doc completion, with fast scroll-throughs filtered out, is a valuable method and result.",
+   "score": 3
+  },
+  "Q08-k187": {
+   "position": 61,
+   "reason": "A granular engagement funnel from section-hold instrumentation (37% read a body section, 10–14% read the body and reached the end, n=145) is a rare and specific practitioner measurement.",
+   "score": 3
+  },
+  "Q08-k188": {
+   "position": 272,
+   "reason": "Measured evidence that related-reading cards and 'Read next' links barely drive clicks, which could change on-page design decisions.",
+   "score": 3
+  },
+  "Q08-k189": {
+   "position": 413,
+   "reason": "It is a concrete company engineering-newsletter readership and growth figure over a defined year.",
+   "score": 2
+  },
+  "Q08-k19": {
+   "position": 29,
+   "reason": "A measured concentration of leads in a small number of posts supports a strategy of investing in evergreen pieces, though it is not engineering-specific.",
+   "score": 2
+  },
+  "Q08-k191": {
+   "position": 330,
+   "reason": "Cumulative views across a known post count and timespan provide a solid long-run baseline for a technical blog.",
+   "score": 2
+  },
+  "Q08-k192": {
+   "position": 333,
+   "reason": "It is measured evidence that a long-form post sustains hundreds of daily views five years on, which bears on content-lifespan and evergreen strategy.",
+   "score": 3
+  },
+  "Q08-k193": {
+   "position": 269,
+   "reason": "A practitioner's year-over-year visit counts showing growth, a solid benchmark but not specific to long-form posts.",
+   "score": 2
+  },
+  "Q08-k194": {
+   "position": 455,
+   "reason": "This is a specific first-hand pageview and unique-pageview count for a technical tooling article, which is a useful practitioner data point.",
+   "score": 2
+  },
+  "Q08-k195": {
+   "position": 305,
+   "reason": "Specific annual referral counts show AI assistants driving negligible traffic compared with RSS, which is useful context for distribution choices.",
+   "score": 2
+  },
+  "Q08-k196": {
+   "position": 482,
+   "reason": "A first-hand view count tied to a known long-form post length and reading time directly answers the question about long-form readership.",
+   "score": 3
+  },
+  "Q08-k197": {
+   "position": 379,
+   "reason": "A lifetime unique-visitor milestone for a personal site is minor corroboration.",
+   "score": 1
+  },
+  "Q08-k198": {
+   "position": 326,
+   "reason": "Concrete annual views, unique visitors and post counts allow a per-post baseline for a technical blog.",
+   "score": 2
+  },
+  "Q08-k199": {
+   "position": 87,
+   "reason": "A bare top-post view count with no context.",
+   "score": 1
+  },
+  "Q08-k2": {
+   "position": 254,
+   "reason": "A verified practitioner pageview total over a defined period (Dec 2019 to Aug 2026) that works as a useful benchmark.",
+   "score": 2
+  },
+  "Q08-k20": {
+   "position": 130,
+   "reason": "Trivia about a post count, with no readership data.",
+   "score": 0
+  },
+  "Q08-k200": {
+   "position": 38,
+   "reason": "It is an aggregate reader claim with little context.",
+   "score": 1
+  },
+  "Q08-k201": {
+   "position": 366,
+   "reason": "An anecdotal 'traffic doubled' claim with no baseline or figures is minor.",
+   "score": 1
+  },
+  "Q08-k202": {
+   "position": 466,
+   "reason": "These are full-year practitioner metrics for a technical-writing blog, with pageviews, sessions, users and engagement time giving solid baseline context.",
+   "score": 2
+  },
+  "Q08-k203": {
+   "position": 51,
+   "reason": "A practitioner's measured 2025 traffic split and per-page views for a technical-writing blog give a concrete baseline for long-form docs content.",
+   "score": 2
+  },
+  "Q08-k204": {
+   "position": 126,
+   "reason": "Year-over-year visitor and pageview figures from a developer blog give a concrete growth measurement.",
+   "score": 2
+  },
+  "Q08-k205": {
+   "position": 253,
+   "reason": "Names a most-read post without any numbers, so it is trivia.",
+   "score": 0
+  },
+  "Q08-k206": {
+   "position": 44,
+   "reason": "This yearly total and top-post concentration figure corroborates the concentration of traffic in a few posts.",
+   "score": 1
+  },
+  "Q08-k207": {
+   "position": 392,
+   "reason": "An HN referral count for one site corroborates the importance of HN spikes.",
+   "score": 1
+  },
+  "Q08-k208": {
+   "position": 28,
+   "reason": "It is an argument rather than a measurement, though relevant to AI discovery.",
+   "score": 1
+  },
+  "Q08-k209": {
+   "position": 270,
+   "reason": "A large measured corpus (10.6M views across 208 long-form articles averaging about 1,500 words) that allows per-article averages.",
+   "score": 3
+  },
+  "Q08-k21": {
+   "position": 9,
+   "reason": "It is a vendor-study claim about dwell time with no sample detail, so it has limited value.",
+   "score": 1
+  },
+  "Q08-k210": {
+   "position": 347,
+   "reason": "Concrete views and shares are given for a long resource-style engineering-leadership article.",
+   "score": 2
+  },
+  "Q08-k211": {
+   "position": 262,
+   "reason": "Gives the length of a long-form article but no readership data.",
+   "score": 1
+  },
+  "Q08-k212": {
+   "position": 370,
+   "reason": "Measured subscriber growth tied to a twice-weekly cadence is a first-hand outcome, though it is newsletter rather than post readership.",
+   "score": 2
+  },
+  "Q08-k213": {
+   "position": 310,
+   "reason": "This is a newsletter subscriber count rather than per-post long-form readership.",
+   "score": 1
+  },
+  "Q08-k214": {
+   "position": 115,
+   "reason": "A per-article read range for long-form posts, but from a newsletter rather than an engineering blog.",
+   "score": 1
+  },
+  "Q08-k215": {
+   "position": 242,
+   "reason": "These are newsletter subscriber figures, not long-form blog post readership.",
+   "score": 1
+  },
+  "Q08-k216": {
+   "position": 384,
+   "reason": "A newsletter open rate is tangential to blog post readership.",
+   "score": 1
+  },
+  "Q08-k217": {
+   "position": 21,
+   "reason": "A measured completion-rate estimate for long-form web readers, with an adjustment for false completions, is highly relevant.",
+   "score": 3
+  },
+  "Q08-k219": {
+   "position": 364,
+   "reason": "A rough view count for a viral engineering post is corroborating but has little context.",
+   "score": 1
+  },
+  "Q08-k22": {
+   "position": 55,
+   "reason": "A first-hand null result on length versus LinkedIn views, but it is confounded by uniform excerpt length, so it carries little weight.",
+   "score": 1
+  },
+  "Q08-k220": {
+   "position": 33,
+   "reason": "The average and maximum views per article give a useful distribution reference point for practitioners.",
+   "score": 2
+  },
+  "Q08-k221": {
+   "position": 167,
+   "reason": "First-hand pageview count and evergreen status for a long-form architecture post.",
+   "score": 2
+  },
+  "Q08-k222": {
+   "position": 93,
+   "reason": "A specific subscriber-source breakdown, but for a newsletter rather than an engineering blog.",
+   "score": 1
+  },
+  "Q08-k223": {
+   "position": 228,
+   "reason": "These are newsletter audience size figures, not long-form engineering blog post readership.",
+   "score": 1
+  },
+  "Q08-k224": {
+   "position": 373,
+   "reason": "A Substack subscriber count is tangential to engineering-blog long-form readership.",
+   "score": 0
+  },
+  "Q08-k225": {
+   "position": 156,
+   "reason": "Geographic split of a newsletter audience is minor and not about long-form post readership.",
+   "score": 1
+  },
+  "Q08-k226": {
+   "position": 303,
+   "reason": "It is a measured first-hand finding that 53% of readers left in the first 5% of a long post, which directly informs how long-form intros should be structured.",
+   "score": 3
+  },
+  "Q08-k228": {
+   "position": 117,
+   "reason": "A view count for one post with no attribution, time window or baseline.",
+   "score": 1
+  },
+  "Q08-k229": {
+   "position": 160,
+   "reason": "Median versus mean views per article quantifies skew, useful for setting realistic baselines.",
+   "score": 2
+  },
+  "Q08-k23": {
+   "position": 395,
+   "reason": "Survey data on writing time per article is about production effort, not readership.",
+   "score": 1
+  },
+  "Q08-k230": {
+   "position": 369,
+   "reason": "A practitioner pageview count with an attributed driver (social news) is a useful comparative data point alongside k8.",
+   "score": 2
+  },
+  "Q08-k231": {
+   "position": 416,
+   "reason": "It is a newsletter subscriber count with no tie to long-form post readership.",
+   "score": 1
+  },
+  "Q08-k232": {
+   "position": 234,
+   "reason": "This is a newsletter open-rate observation that is tangential to engineering blog readership.",
+   "score": 1
+  },
+  "Q08-k233": {
+   "position": 372,
+   "reason": "Publishing volume and frequency for a newsletter is not a readership measurement.",
+   "score": 1
+  },
+  "Q08-k234": {
+   "position": 199,
+   "reason": "Single post view count without context, minor.",
+   "score": 1
+  },
+  "Q08-k235": {
+   "position": 457,
+   "reason": "The engagement averages lack context on the source, the period, and the post length.",
+   "score": 1
+  },
+  "Q08-k236": {
+   "position": 153,
+   "reason": "First-hand pageview count with a candid note that social news pickup, not quality, drove traffic.",
+   "score": 2
+  },
+  "Q08-k237": {
+   "position": 301,
+   "reason": "This is a first-hand measured outcome (about 2k subscribers at 0.2% conversion) for a distribution tactic, though it concerns newsletter growth rather than long-form post readership.",
+   "score": 2
+  },
+  "Q08-k238": {
+   "position": 319,
+   "reason": "A first-hand multi-year growth pattern ties steady publishing cadence to linear growth, which is useful for cadence decisions.",
+   "score": 2
+  },
+  "Q08-k239": {
+   "position": 407,
+   "reason": "This is a specific first-hand completion-rate measurement for a long technical post at HN front-page scale, directly relevant to long-form decisions.",
+   "score": 3
+  },
+  "Q08-k24": {
+   "position": 125,
+   "reason": "A qualitative observation about traffic concentration that the finding does not back with numbers.",
+   "score": 1
+  },
+  "Q08-k240": {
+   "position": 100,
+   "reason": "Audience demographics of a newsletter's readers say little about how long-form engineering posts perform.",
+   "score": 1
+  },
+  "Q08-k241": {
+   "position": 453,
+   "reason": "A newsletter expense ranking is trivia, not readership data for long-form posts.",
+   "score": 0
+  },
+  "Q08-k242": {
+   "position": 472,
+   "reason": "A newsletter subscriber count lacking long-form or baseline context is of minor value.",
+   "score": 1
+  },
+  "Q08-k243": {
+   "position": 148,
+   "reason": "A measured return-reader share on a front-page post, with the author's interpretation, is useful detail.",
+   "score": 2
+  },
+  "Q08-k244": {
+   "position": 1,
+   "reason": "This is a single view count for a listicle with no context on period or baseline, so it is minor corroboration.",
+   "score": 1
+  },
+  "Q08-k245": {
+   "position": 374,
+   "reason": "An article length distribution describes output rather than readership, so it is only minor context.",
+   "score": 1
+  },
+  "Q08-k246": {
+   "position": 402,
+   "reason": "It is a specific first-hand measurement of an evergreen technical post's annual pageviews, giving a useful long-tail baseline.",
+   "score": 2
+  },
+  "Q08-k247": {
+   "position": 238,
+   "reason": "This is a newsletter subscriber-source share that is tangential to the question.",
+   "score": 1
+  },
+  "Q08-k248": {
+   "position": 114,
+   "reason": "Publishing cadence for a non-engineering newsletter is only marginally relevant.",
+   "score": 1
+  },
+  "Q08-k249": {
+   "position": 49,
+   "reason": "It is a reader geography breakdown for a newsletter, which is minor for this question.",
+   "score": 1
+  },
+  "Q08-k25": {
+   "position": 207,
+   "reason": "This practitioner analysis with a defined sample (71 posts) quantifies a weak length-to-views relationship, which is directly relevant to long-form decisions.",
+   "score": 3
+  },
+  "Q08-k251": {
+   "position": 41,
+   "reason": "It is an anecdotal preference with no data.",
+   "score": 0
+  },
+  "Q08-k252": {
+   "position": 292,
+   "reason": "A single view count with little context about the post or period.",
+   "score": 1
+  },
+  "Q08-k253": {
+   "position": 219,
+   "reason": "This measured correlation (-0.0223) between character count and views, with a U-shaped pattern, is directly decision-relevant for long-form strategy.",
+   "score": 3
+  },
+  "Q08-k254": {
+   "position": 357,
+   "reason": "A first-hand pageview count paired with the author's mismatch between perceived and actual quality is a useful practitioner data point.",
+   "score": 2
+  },
+  "Q08-k255": {
+   "position": 352,
+   "reason": "This is newsletter growth data about cross-promotion, not readership of long-form engineering blog posts.",
+   "score": 1
+  },
+  "Q08-k256": {
+   "position": 68,
+   "reason": "A celebrity Substack subscriber count is irrelevant to engineering blogs.",
+   "score": 0
+  },
+  "Q08-k257": {
+   "position": 479,
+   "reason": "A geographic audience split that corroborates other findings and is minor.",
+   "score": 1
+  },
+  "Q08-k258": {
+   "position": 112,
+   "reason": "A specific first-year unique-visitor count for an engineering blog, though without per-post detail.",
+   "score": 2
+  },
+  "Q08-k259": {
+   "position": 97,
+   "reason": "Reports a viral spike with no numbers.",
+   "score": 1
+  },
+  "Q08-k260": {
+   "position": 149,
+   "reason": "An article count and total views over a defined one-year period give a usable per-article baseline.",
+   "score": 2
+  },
+  "Q08-k261": {
+   "position": 261,
+   "reason": "A practitioner's measured engagement figures (8,400 reading hours, 210k pageviews, 2:23 average time) over a defined year.",
+   "score": 3
+  },
+  "Q08-k262": {
+   "position": 176,
+   "reason": "Subscriber milestone for a newsletter, minor relative to long-form post readership.",
+   "score": 1
+  },
+  "Q08-k263": {
+   "position": 57,
+   "reason": "Specific per-post HN visitor counts and a 12s average duration show how shallow viral attention can be.",
+   "score": 2
+  },
+  "Q08-k264": {
+   "position": 26,
+   "reason": "A sustained median of monthly views for a canonical long-form article shows evergreen value.",
+   "score": 2
+  },
+  "Q08-k265": {
+   "position": 194,
+   "reason": "Engineering blog traffic baseline versus viral spikes is a concrete measured pattern.",
+   "score": 2
+  },
+  "Q08-k266": {
+   "position": 25,
+   "reason": "Contrasting views and subscriber conversion between a teardown and a correction post is concrete, decision-relevant data.",
+   "score": 2
+  },
+  "Q08-k267": {
+   "position": 145,
+   "reason": "One post's visitors and short duration give minor context.",
+   "score": 1
+  },
+  "Q08-k268": {
+   "position": 431,
+   "reason": "It is a specific practitioner metric definition, counting popular articles rather than total views, that could shape measurement practice.",
+   "score": 2
+  },
+  "Q08-k269": {
+   "position": 89,
+   "reason": "A measured finding that HN sent 28k visitors but only 102 subscribers is a decision-relevant fact about channel quality.",
+   "score": 3
+  },
+  "Q08-k27": {
+   "position": 175,
+   "reason": "Controlled consolidation experiment showing longer merged posts improved rankings versus a control, a measured result that could change content strategy.",
+   "score": 3
+  },
+  "Q08-k270": {
+   "position": 474,
+   "reason": "This practitioner measurement shows a Hacker News hit drawing 9.7k visitors but only 15 seconds of average duration, which usefully contrasts reach with depth.",
+   "score": 2
+  },
+  "Q08-k271": {
+   "position": 135,
+   "reason": "One post's visitor count and short dwell time give minor context.",
+   "score": 1
+  },
+  "Q08-k272": {
+   "position": 423,
+   "reason": "It is a practitioner's first-week readership distribution over a defined period with HN attribution, a useful baseline.",
+   "score": 2
+  },
+  "Q08-k273": {
+   "position": 90,
+   "reason": "A quantified per-visitor conversion comparison (~23x HN) across channels could change distribution strategy.",
+   "score": 3
+  },
+  "Q08-k274": {
+   "position": 382,
+   "reason": "Annual traffic-source counts for one practitioner site are corroborating detail.",
+   "score": 1
+  },
+  "Q08-k275": {
+   "position": 39,
+   "reason": "Measured click-through on end-of-doc elements, with clear counts and dates, can inform design decisions.",
+   "score": 3
+  },
+  "Q08-k276": {
+   "position": 53,
+   "reason": "A measured ~94% bounce rate for HN-driven traffic is useful context, though it overlaps with the device-level detail in k32 and k34.",
+   "score": 2
+  },
+  "Q08-k277": {
+   "position": 380,
+   "reason": "A first-hand measurement that most long-form articles on a prominent engineering site get under 1,000 monthly views is a valuable realistic baseline.",
+   "score": 2
+  },
+  "Q08-k278": {
+   "position": 480,
+   "reason": "This practitioner measurement finds that search converts visitors to subscribers at roughly three times the Hacker News rate, which could change channel strategy.",
+   "score": 3
+  },
+  "Q08-k279": {
+   "position": 101,
+   "reason": "A first-hand traffic-source comparison that k7 repeats with more detail.",
+   "score": 1
+  },
+  "Q08-k28": {
+   "position": 113,
+   "reason": "A lifetime pageview count for a long-lived practical .NET article shows evergreen technical posts can sustain traffic.",
+   "score": 2
+  },
+  "Q08-k280": {
+   "position": 477,
+   "reason": "A geographic breakdown that is minor for content-practice decisions.",
+   "score": 1
+  },
+  "Q08-k281": {
+   "position": 256,
+   "reason": "Gives a concrete evergreen-URL definition and count (86 URLs, median above 1,000 monthly views) from a well-known engineering writer, useful for designing evergreen metrics.",
+   "score": 3
+  },
+  "Q08-k282": {
+   "position": 289,
+   "reason": "Shows that high Reddit visitor counts don't turn into subscribers, a measured gap between traffic and conversion that matters for channel strategy.",
+   "score": 3
+  },
+  "Q08-k283": {
+   "position": 218,
+   "reason": "This is a qualitative popularity report for one post with no readership counts.",
+   "score": 1
+  },
+  "Q08-k284": {
+   "position": 351,
+   "reason": "Describes the scope of a practitioner's year-long analytics dataset (45 entry pages, multiple HN spikes) but gives no results itself.",
+   "score": 1
+  },
+  "Q08-k285": {
+   "position": 208,
+   "reason": "These are concrete monthly unique-visitor figures for a major engineering blog, but they are dated (2014) and not specific to long-form posts.",
+   "score": 2
+  },
+  "Q08-k286": {
+   "position": 271,
+   "reason": "A company-reported combined pageview count for a burst of posts, useful for scale, though explicitly not per-post.",
+   "score": 2
+  },
+  "Q08-k287": {
+   "position": 67,
+   "reason": "Output volume with no readership data.",
+   "score": 0
+  },
+  "Q08-k288": {
+   "position": 62,
+   "reason": "A concrete visit count for a vendor's long-form research post gives a useful upper-end data point.",
+   "score": 2
+  },
+  "Q08-k289": {
+   "position": 348,
+   "reason": "This is a minor single-post social traffic number.",
+   "score": 1
+  },
+  "Q08-k29": {
+   "position": 154,
+   "reason": "Measured result showing long articles do not lose like rate, a specific finding about long-form engagement.",
+   "score": 2
+  },
+  "Q08-k291": {
+   "position": 124,
+   "reason": "A measured multi-year drop in social sessions plus a newsletter subscriber count gives useful channel-shift evidence from a technical-writing blog.",
+   "score": 2
+  },
+  "Q08-k292": {
+   "position": 320,
+   "reason": "These are aggregate reader and subscriber counts with little per-post or length context.",
+   "score": 1
+  },
+  "Q08-k294": {
+   "position": 20,
+   "reason": "It names posts but gives no counts, so there is no usable data.",
+   "score": 0
+  },
+  "Q08-k298": {
+   "position": 331,
+   "reason": "This is a measured outcome for AI-generated blog content, relevant to production AI agents, though it is vendor-reported.",
+   "score": 2
+  },
+  "Q08-k299": {
+   "position": 385,
+   "reason": "A measured share of research posts among a vendor's most-viewed posts gives some signal on which content types draw readers.",
+   "score": 2
+  },
+  "Q08-k3": {
+   "position": 221,
+   "reason": "This is a preference claim with no traffic data.",
+   "score": 0
+  },
+  "Q08-k30": {
+   "position": 361,
+   "reason": "Measured effect of refreshing old posts on organic views is actionable, though it comes from a vendor marketing blog rather than an engineering blog.",
+   "score": 2
+  },
+  "Q08-k300": {
+   "position": 426,
+   "reason": "These are specific per-post search traffic figures from a vendor blog, though marketing-oriented rather than engineering.",
+   "score": 1
+  },
+  "Q08-k301": {
+   "position": 150,
+   "reason": "Specific practitioner pageview counts for long-form research posts on a company blog, useful though direct-traffic framing limits context.",
+   "score": 2
+  },
+  "Q08-k302": {
+   "position": 94,
+   "reason": "A longitudinal survey low in reported blog effectiveness is useful context but not specific to engineering readership.",
+   "score": 1
+  },
+  "Q08-k304": {
+   "position": 158,
+   "reason": "Generic marketing survey stat about small business ROI, not engineering blog readership.",
+   "score": 0
+  },
+  "Q08-k306": {
+   "position": 201,
+   "reason": "A third-party quality rating of Meta Engineering is marketing-style trivia that contains no readership measurements.",
+   "score": 0
+  },
+  "Q08-k307": {
+   "position": 14,
+   "reason": "It is a general marketing statistic that is not engineering-specific.",
+   "score": 0
+  },
+  "Q08-k308": {
+   "position": 447,
+   "reason": "It is a methodological caveat about a survey, of minor value.",
+   "score": 1
+  },
+  "Q08-k309": {
+   "position": 152,
+   "reason": "Vendor-survey length claim from 2022, generic content marketing rather than engineering blog data.",
+   "score": 1
+  },
+  "Q08-k31": {
+   "position": 291,
+   "reason": "An anecdotal remark with no measurement.",
+   "score": 0
+  },
+  "Q08-k310": {
+   "position": 237,
+   "reason": "This is marketing survey data on content formats, not engineering blog readership.",
+   "score": 0
+  },
+  "Q08-k312": {
+   "position": 92,
+   "reason": "A generic, unsourced internet-user statistic.",
+   "score": 0
+  },
+  "Q08-k313": {
+   "position": 91,
+   "reason": "A generic length recommendation from a stats aggregator without data.",
+   "score": 0
+  },
+  "Q08-k314": {
+   "position": 344,
+   "reason": "The source withdrew its data and offers no retained readership figures.",
+   "score": 0
+  },
+  "Q08-k315": {
+   "position": 277,
+   "reason": "Independent NN/g research quantifying how little of added text gets read, directly relevant to choosing post length.",
+   "score": 3
+  },
+  "Q08-k316": {
+   "position": 321,
+   "reason": "It is a first-hand account of one in-depth post gaining durable external adoption while most other posts got only trickle traffic, which illustrates hit-driven distribution.",
+   "score": 2
+  },
+  "Q08-k317": {
+   "position": 77,
+   "reason": "A marketer survey on ROI formats that is only tangentially relevant.",
+   "score": 1
+  },
+  "Q08-k319": {
+   "position": 329,
+   "reason": "These are generic reading-frequency statistics from a marketing site.",
+   "score": 0
+  },
+  "Q08-k320": {
+   "position": 171,
+   "reason": "Generic SEO length recommendation from a marketing aggregator without engineering-blog data.",
+   "score": 0
+  },
+  "Q08-k321": {
+   "position": 108,
+   "reason": "Corroborates the Orbit length trend but is about post length, not readership.",
+   "score": 1
+  },
+  "Q08-k322": {
+   "position": 442,
+   "reason": "It is a methodological caveat with no data.",
+   "score": 1
+  },
+  "Q08-k323": {
+   "position": 371,
+   "reason": "Independent platform data linking post length (about 7 minutes) to total reading time is directly relevant to long-form, though dated.",
+   "score": 2
+  },
+  "Q08-k324": {
+   "position": 63,
+   "reason": "A vague anecdote with no figures.",
+   "score": 0
+  },
+  "Q08-k325": {
+   "position": 308,
+   "reason": "This is a generic marketer ROI survey that does not address engineering-blog long-form readership.",
+   "score": 0
+  },
+  "Q08-k326": {
+   "position": 71,
+   "reason": "A generic vendor claim favoring long-form content without data.",
+   "score": 0
+  },
+  "Q08-k327": {
+   "position": 204,
+   "reason": "This is a generic word-count benchmark with no engineering-blog readership measurement.",
+   "score": 0
+  },
+  "Q08-k328": {
+   "position": 381,
+   "reason": "A methodological caution against treating self-reported outcomes as causal is a useful guardrail when interpreting survey data such as Orbit's.",
+   "score": 2
+  },
+  "Q08-k329": {
+   "position": 337,
+   "reason": "This is an anecdote with no data.",
+   "score": 0
+  },
+  "Q08-k33": {
+   "position": 349,
+   "reason": "It is a first-hand measured contrast showing that writing effort tracked blog views but not total views dominated by LinkedIn, which informs where to invest in long-form.",
+   "score": 3
+  },
+  "Q08-k330": {
+   "position": 240,
+   "reason": "This is a generic marketing claim.",
+   "score": 0
+  },
+  "Q08-k331": {
+   "position": 290,
+   "reason": "Generic SEO word-count research that is not engineering-specific.",
+   "score": 1
+  },
+  "Q08-k332": {
+   "position": 432,
+   "reason": "It is a generic survey-based recommendation.",
+   "score": 1
+  },
+  "Q08-k333": {
+   "position": 99,
+   "reason": "Standard, generic guidance on ambiguous metrics.",
+   "score": 1
+  },
+  "Q08-k334": {
+   "position": 356,
+   "reason": "This is a general content-marketing survey about writing time and post frequency, not engineering-blog readership.",
+   "score": 1
+  },
+  "Q08-k335": {
+   "position": 275,
+   "reason": "Independent Pew research measuring the click reduction from AI summaries, relevant to planning search-dependent traffic.",
+   "score": 2
+  },
+  "Q08-k336": {
+   "position": 162,
+   "reason": "Review of engineering blogs gives a quality share but no readership data.",
+   "score": 1
+  },
+  "Q08-k337": {
+   "position": 281,
+   "reason": "Generic business-blog statistics that are not engineering-specific.",
+   "score": 0
+  },
+  "Q08-k338": {
+   "position": 345,
+   "reason": "This is a generic definition.",
+   "score": 0
+  },
+  "Q08-k339": {
+   "position": 183,
+   "reason": "Old headline-share stat secondhand via a marketing blog, generic.",
+   "score": 0
+  },
+  "Q08-k34": {
+   "position": 42,
+   "reason": "It is a survey statistic on AI use that does not address readership.",
+   "score": 0
+  },
+  "Q08-k340": {
+   "position": 195,
+   "reason": "Marketer survey on video ROI, explicitly not long-form engineering readership.",
+   "score": 0
+  },
+  "Q08-k341": {
+   "position": 31,
+   "reason": "It is a qualitative rating with no readership data.",
+   "score": 0
+  },
+  "Q08-k342": {
+   "position": 469,
+   "reason": "A qualitative description with no readership data.",
+   "score": 0
+  },
+  "Q08-k343": {
+   "position": 236,
+   "reason": "This is a qualitative audience characterization without data.",
+   "score": 0
+  },
+  "Q08-k344": {
+   "position": 102,
+   "reason": "A generic length recommendation from a marketing aggregator, with no readership measurement behind it.",
+   "score": 0
+  },
+  "Q08-k345": {
+   "position": 397,
+   "reason": "Independent eye-tracking research showing attention concentrates at the top of the page could shape how long-form posts are structured.",
+   "score": 2
+  },
+  "Q08-k346": {
+   "position": 273,
+   "reason": "A generic consumer marketing statistic unrelated to engineering blogs.",
+   "score": 0
+  },
+  "Q08-k348": {
+   "position": 403,
+   "reason": "This is a concrete practitioner-reported annual readership figure with article count and subscriber conversion, useful as a benchmark.",
+   "score": 2
+  },
+  "Q08-k349": {
+   "position": 459,
+   "reason": "It explicitly provides no view counts, so it offers almost no readership data.",
+   "score": 0
+  },
+  "Q08-k35": {
+   "position": 187,
+   "reason": "Names durable topics without numbers, minor corroboration.",
+   "score": 1
+  },
+  "Q08-k350": {
+   "position": 163,
+   "reason": "HN upvote ranking as a popularity proxy is tangential to readership measurement.",
+   "score": 1
+  },
+  "Q08-k351": {
+   "position": 418,
+   "reason": "These are third-party estimates with undocumented methodology, so they are weak evidence.",
+   "score": 1
+  },
+  "Q08-k353": {
+   "position": 388,
+   "reason": "Details analytics tooling limits that affect how readership can be measured, which is minor but practical.",
+   "score": 1
+  },
+  "Q08-k354": {
+   "position": 19,
+   "reason": "It is a generic statement with no data.",
+   "score": 0
+  },
+  "Q08-k355": {
+   "position": 285,
+   "reason": "A publication count with no readership data.",
+   "score": 0
+  },
+  "Q08-k357": {
+   "position": 235,
+   "reason": "This measures a breakout article against the author's own baseline, illustrating the heavy-tailed outcomes of technical posts.",
+   "score": 2
+  },
+  "Q08-k358": {
+   "position": 268,
+   "reason": "Ties a long-form post over 2,000 words to its 71k views and its non-Google distribution channels, a concrete data point.",
+   "score": 2
+  },
+  "Q08-k359": {
+   "position": 375,
+   "reason": "Notes that the data is absent, which offers no value.",
+   "score": 0
+  },
+  "Q08-k36": {
+   "position": 376,
+   "reason": "A measured finding that most leads come from older posts supports a compounding long-tail strategy, though it is vendor marketing data.",
+   "score": 2
+  },
+  "Q08-k360": {
+   "position": 132,
+   "reason": "Large view and subscriber figures, but sourced from a secondhand aggregator summary.",
+   "score": 1
+  },
+  "Q08-k362": {
+   "position": 274,
+   "reason": "A first-week pageview figure for an interactive engineering article after reaching the HN front page, a specific benchmark.",
+   "score": 2
+  },
+  "Q08-k363": {
+   "position": 284,
+   "reason": "An isolated small engagement count without context.",
+   "score": 0
+  },
+  "Q08-k365": {
+   "position": 70,
+   "reason": "A measured gap between Reddit views and actual article visits (275k vs ~1k) is a striking fact about how distribution converts to reads.",
+   "score": 2
+  },
+  "Q08-k366": {
+   "position": 340,
+   "reason": "It is a measured downstream-behavior result, including the absence of conversions, which is useful as a realistic baseline.",
+   "score": 2
+  },
+  "Q08-k367": {
+   "position": 96,
+   "reason": "A first-hand case pairing HN front-page time with downstream outcomes (stars, customers) while lacking analytics is a specific outcome and a cautionary measurement gap.",
+   "score": 2
+  },
+  "Q08-k368": {
+   "position": 84,
+   "reason": "A useful definitional note that GA4 views are not people, which contextualizes k17.",
+   "score": 1
+  },
+  "Q08-k369": {
+   "position": 206,
+   "reason": "This first-hand account shows the effort of building interactive D3 long-form articles, but it gives no readership numbers.",
+   "score": 1
+  },
+  "Q08-k370": {
+   "position": 430,
+   "reason": "This is concrete engineering-blog readership over a defined period and post count, giving a modest-scale baseline.",
+   "score": 2
+  },
+  "Q08-k374": {
+   "position": 109,
+   "reason": "A dated visit count for one essay showing about two-thirds of its traffic arrived on a single day, which is useful spike-concentration evidence.",
+   "score": 2
+  },
+  "Q08-k375": {
+   "position": 80,
+   "reason": "A specific referrer breakdown for an essay, showing newsletters outweighing HN and negligible Google traffic, is informative for distribution planning.",
+   "score": 2
+  },
+  "Q08-k376": {
+   "position": 10,
+   "reason": "It is a year-long practitioner measurement of the mobile share of traffic from HN front-page posts, which is relevant to how long-form content is formatted.",
+   "score": 2
+  },
+  "Q08-k377": {
+   "position": 354,
+   "reason": "Measured downstream conversion from an engineering blog to its jobs page is a concrete outcome metric, though it concerns traffic flow rather than long-form readership.",
+   "score": 2
+  },
+  "Q08-k378": {
+   "position": 458,
+   "reason": "A single-day peak visit count from a practitioner gives limited context on the sustained readership of a long-form post.",
+   "score": 1
+  },
+  "Q08-k38": {
+   "position": 205,
+   "reason": "This is a measured before/after outcome from topic clusters, but it comes from a non-engineering business blog and is only tangential to long-form engineering posts.",
+   "score": 1
+  },
+  "Q08-k380": {
+   "position": 467,
+   "reason": "This first-hand outcome ties a long-form interactive article to a product launch and Hacker News traffic, though the visit count is vague.",
+   "score": 2
+  },
+  "Q08-k381": {
+   "position": 5,
+   "reason": "It counts publishing output rather than readership, which is minor here.",
+   "score": 0
+  },
+  "Q08-k382": {
+   "position": 478,
+   "reason": "A practitioner baseline of daily views gives minor context for traffic spikes.",
+   "score": 1
+  },
+  "Q08-k383": {
+   "position": 293,
+   "reason": "A third-party traffic estimate for a major engineering blog, a useful benchmark but estimated rather than measured first-party.",
+   "score": 2
+  },
+  "Q08-k384": {
+   "position": 81,
+   "reason": "Device-level HN traffic counts with bounce rate and duration give a specific measurement, overlapping with k4.",
+   "score": 2
+  },
+  "Q08-k385": {
+   "position": 246,
+   "reason": "These are concrete monthly visitor and pageview figures for a major engineering blog, though dated and not specific to long-form posts.",
+   "score": 2
+  },
+  "Q08-k388": {
+   "position": 192,
+   "reason": "Notes HN front page reach for an interactive article without numbers.",
+   "score": 1
+  },
+  "Q08-k389": {
+   "position": 15,
+   "reason": "This specific pageview data for a single post shows long-tail traffic to an older evergreen post, which is a useful practitioner measurement.",
+   "score": 2
+  },
+  "Q08-k39": {
+   "position": 229,
+   "reason": "This is a specific lifetime pageview count for a technical tutorial post, useful as a single-post benchmark.",
+   "score": 2
+  },
+  "Q08-k390": {
+   "position": 200,
+   "reason": "This is a minor analytics implementation detail about the lucalp.dev site, not readership data on long-form posts.",
+   "score": 0
+  },
+  "Q08-k391": {
+   "position": 437,
+   "reason": "It is a measured post-HN traffic decay pattern, useful for setting expectations on spikes.",
+   "score": 2
+  },
+  "Q08-k392": {
+   "position": 83,
+   "reason": "Mobile bounce and duration figures that corroborate k32.",
+   "score": 1
+  },
+  "Q08-k393": {
+   "position": 23,
+   "reason": "It is an aggregate reach claim with no per-post or method detail.",
+   "score": 1
+  },
+  "Q08-k395": {
+   "position": 465,
+   "reason": "This first-hand production-cost detail for PlanetScale's interactive long-form articles informs publishing cadence decisions.",
+   "score": 2
+  },
+  "Q08-k396": {
+   "position": 24,
+   "reason": "Specific pageviews for a recent opinionated post give corroborating practitioner data.",
+   "score": 1
+  },
+  "Q08-k397": {
+   "position": 143,
+   "reason": "A minor caveat about the limits of a completion-rate metric.",
+   "score": 1
+  },
+  "Q08-k398": {
+   "position": 131,
+   "reason": "A minor tooling detail on recovering traffic data after the fact.",
+   "score": 1
+  },
+  "Q08-k40": {
+   "position": 198,
+   "reason": "Single long-article view and like count, a minor data point.",
+   "score": 1
+  },
+  "Q08-k400": {
+   "position": 327,
+   "reason": "This is a minor device-segment statistic.",
+   "score": 1
+  },
+  "Q08-k401": {
+   "position": 127,
+   "reason": "A team's growth claim that gives no absolute numbers or per-post data.",
+   "score": 1
+  },
+  "Q08-k402": {
+   "position": 257,
+   "reason": "Quantifies how concentrated referrals are (TLDR and HN at about two-thirds of visits), which matters for choosing distribution channels, though the post isn't identified.",
+   "score": 2
+  },
+  "Q08-k403": {
+   "position": 396,
+   "reason": "A monthly hits figure with an explicit undercount caveat from ad blockers is a useful measurement-validity note.",
+   "score": 2
+  },
+  "Q08-k405": {
+   "position": 336,
+   "reason": "Specific annual traffic-source counts show search dominating for a technical blog.",
+   "score": 2
+  },
+  "Q08-k406": {
+   "position": 190,
+   "reason": "A measurement-scope caveat that clippers are excluded, minor but useful for interpreting data.",
+   "score": 1
+  },
+  "Q08-k407": {
+   "position": 266,
+   "reason": "A methodological point that server-side analytics are unsampled, relevant to choosing measurement tools.",
+   "score": 2
+  },
+  "Q08-k41": {
+   "position": 276,
+   "reason": "Counts content volume, not readership.",
+   "score": 0
+  },
+  "Q08-k410": {
+   "position": 452,
+   "reason": "It gives a channel breakdown for a major engineering blog, but the source is a third-party SimilarWeb estimate rather than data the team shared.",
+   "score": 1
+  },
+  "Q08-k411": {
+   "position": 0,
+   "reason": "A concrete measurement caveat about unattributed traffic is useful context, but it is minor and lacks a baseline share.",
+   "score": 1
+  },
+  "Q08-k412": {
+   "position": 179,
+   "reason": "Distribution mentions without readership numbers.",
+   "score": 1
+  },
+  "Q08-k414": {
+   "position": 404,
+   "reason": "It is a specific but minor channel measurement from a personal blog that lacks total context.",
+   "score": 1
+  },
+  "Q08-k415": {
+   "position": 45,
+   "reason": "It describes planned instrumentation, not results.",
+   "score": 1
+  },
+  "Q08-k416": {
+   "position": 425,
+   "reason": "It is a first-hand account that static free-tier hosting handled an HN spike, a concrete infrastructure outcome.",
+   "score": 2
+  },
+  "Q08-k418": {
+   "position": 129,
+   "reason": "A specific referral-source breakdown for a major engineering team blog that shows how much traffic HN drives.",
+   "score": 2
+  },
+  "Q08-k419": {
+   "position": 110,
+   "reason": "A year-over-year visit decline with article count held constant is a useful practitioner baseline for traffic decay.",
+   "score": 2
+  },
+  "Q08-k420": {
+   "position": 215,
+   "reason": "This only describes the scope of an n=1 review and contains no measurements itself.",
+   "score": 1
+  },
+  "Q08-k421": {
+   "position": 359,
+   "reason": "HN points are an engagement signal but not a readership measurement, so this is minor.",
+   "score": 1
+  },
+  "Q08-k422": {
+   "position": 283,
+   "reason": "A vendor case-study growth figure that is self-promotional.",
+   "score": 1
+  },
+  "Q08-k423": {
+   "position": 440,
+   "reason": "This is cross-channel impression data from one source, tangential to long-form readership.",
+   "score": 1
+  },
+  "Q08-k424": {
+   "position": 451,
+   "reason": "This is a practitioner-reported year-over-year traffic measurement for a company engineering blog, but it says nothing about post length.",
+   "score": 1
+  },
+  "Q08-k425": {
+   "position": 312,
+   "reason": "Topic-level average impressions per piece offer a specific efficiency measure for choosing content topics.",
+   "score": 2
+  },
+  "Q08-k426": {
+   "position": 64,
+   "reason": "A monthly pageview baseline for a major engineering blog is useful context, though dated and without per-post detail.",
+   "score": 2
+  },
+  "Q08-k427": {
+   "position": 18,
+   "reason": "This is a vendor case study showing a large organic traffic change, but it is self-promotional.",
+   "score": 1
+  },
+  "Q08-k428": {
+   "position": 189,
+   "reason": "Comparative engagement data across about 334 corporate tech blogs gives a useful benchmark.",
+   "score": 2
+  },
+  "Q08-k429": {
+   "position": 193,
+   "reason": "Specific impressions and CTR per topic over a defined month across 32 pieces.",
+   "score": 2
+  },
+  "Q08-k43": {
+   "position": 287,
+   "reason": "A first-hand finding that year-end review pieces underperform on writing time per view, a modest practical insight.",
+   "score": 2
+  },
+  "Q08-k430": {
+   "position": 311,
+   "reason": "It gives concrete cumulative views for a top engineering-blog post at a named company, though with no length or time baseline.",
+   "score": 2
+  },
+  "Q08-k431": {
+   "position": 48,
+   "reason": "It is a specific measurement of social impressions by content type, though it is network marketing data.",
+   "score": 1
+  },
+  "Q08-k432": {
+   "position": 483,
+   "reason": "This practitioner figure shows a long-lived technical article sustaining about 100 visitors per workday, which shows evergreen value.",
+   "score": 2
+  },
+  "Q08-k433": {
+   "position": 223,
+   "reason": "This is a relative ranking claim without numbers.",
+   "score": 1
+  },
+  "Q08-k434": {
+   "position": 386,
+   "reason": "CTR by topic category from an unspecified source is a minor data point.",
+   "score": 1
+  },
+  "Q08-k435": {
+   "position": 334,
+   "reason": "This only corroborates the Kakao Pay view counts.",
+   "score": 1
+  },
+  "Q08-k436": {
+   "position": 298,
+   "reason": "A content-mix breakdown with unclear source context, so it is minor.",
+   "score": 1
+  },
+  "Q08-k437": {
+   "position": 144,
+   "reason": "Social impressions across a content network are not readership of long-form posts.",
+   "score": 1
+  },
+  "Q08-k438": {
+   "position": 383,
+   "reason": "A steady per-workday visitor rate for an evergreen engineering article is a concrete long-tail measurement.",
+   "score": 2
+  },
+  "Q08-k439": {
+   "position": 278,
+   "reason": "Category-level impression efficiency data showing high volume yields low per-piece impressions, which can inform topic allocation.",
+   "score": 2
+  },
+  "Q08-k44": {
+   "position": 488,
+   "reason": "This survey of perceptions about AI content quality is off-topic for readership data.",
+   "score": 0
+  },
+  "Q08-k440": {
+   "position": 324,
+   "reason": "Additional view counts from the same blog only corroborate the Kakao Pay data.",
+   "score": 1
+  },
+  "Q08-k441": {
+   "position": 325,
+   "reason": "Topic-level volume, impressions and CTR give a specific comparative measure.",
+   "score": 2
+  },
+  "Q08-k442": {
+   "position": 309,
+   "reason": "These are minor referrer counts for a single post and only corroborate other referral data.",
+   "score": 1
+  },
+  "Q08-k443": {
+   "position": 105,
+   "reason": "A concrete measurement of visitors over a defined 28-day window for an engineering blog's article series.",
+   "score": 2
+  },
+  "Q08-k444": {
+   "position": 231,
+   "reason": "These are month-over-month topic CTR changes without context on long-form posts, so the result is minor.",
+   "score": 1
+  },
+  "Q08-k445": {
+   "position": 159,
+   "reason": "Specific measured new-user share for a corporate tech blog over defined periods.",
+   "score": 2
+  },
+  "Q08-k446": {
+   "position": 54,
+   "reason": "Topic-category CTR from an unspecified site says little about readership of long-form engineering posts.",
+   "score": 1
+  },
+  "Q08-k447": {
+   "position": 182,
+   "reason": "Cumulative visitor and pageview figures for a corporate tech blog over a defined period.",
+   "score": 2
+  },
+  "Q08-k448": {
+   "position": 410,
+   "reason": "This is a specific first-hand measurement of the blog-to-product conversion funnel at an engineering company blog.",
+   "score": 2
+  },
+  "Q08-k449": {
+   "position": 232,
+   "reason": "This gives monthly reach for a content network with year-over-year and month-over-month baselines, but it is not specific to long-form posts.",
+   "score": 1
+  },
+  "Q08-k450": {
+   "position": 346,
+   "reason": "Measured total reads, average visit duration and top-post reads for an in-depth technical blog provide a useful engagement benchmark.",
+   "score": 2
+  },
+  "Q08-k452": {
+   "position": 279,
+   "reason": "A monthly pageview benchmark for a major engineering blog, with a growth baseline.",
+   "score": 2
+  },
+  "Q08-k453": {
+   "position": 155,
+   "reason": "Specific traffic and impression figures for educational engineering articles over a stated period.",
+   "score": 2
+  },
+  "Q08-k456": {
+   "position": 214,
+   "reason": "This is a bare annual unique-visitor count for one unnamed engineering blog, with little context or baseline.",
+   "score": 1
+  },
+  "Q08-k458": {
+   "position": 377,
+   "reason": "A generic vendor benchmark recommendation with no measurement behind it.",
+   "score": 0
+  },
+  "Q08-k459": {
+   "position": 243,
+   "reason": "This gives a concrete daily-visitor and RSS-request baseline for a personal technical blog, showing that RSS volume can exceed web visits.",
+   "score": 2
+  },
+  "Q08-k46": {
+   "position": 297,
+   "reason": "A measured session-duration change from a content-cluster approach, moderately useful for a practice decision.",
+   "score": 2
+  },
+  "Q08-k460": {
+   "position": 95,
+   "reason": "A practitioner stance on which metrics matter for engineering blogs, relevant to metric selection but without data.",
+   "score": 1
+  },
+  "Q08-k461": {
+   "position": 72,
+   "reason": "A tool feature description amounting to marketing.",
+   "score": 0
+  },
+  "Q08-k463": {
+   "position": 188,
+   "reason": "Anecdotal reader email count, minor.",
+   "score": 1
+  },
+  "Q08-k464": {
+   "position": 448,
+   "reason": "It reports output volume rather than readership.",
+   "score": 1
+  },
+  "Q08-k466": {
+   "position": 414,
+   "reason": "It is a generic vendor benchmark recommendation, not team-shared data.",
+   "score": 0
+  },
+  "Q08-k468": {
+   "position": 365,
+   "reason": "Notes a specific measurement pitfall (RSS and reading-list apps skew time-on-page) that matters when choosing readership metrics.",
+   "score": 2
+  },
+  "Q08-k47": {
+   "position": 408,
+   "reason": "It is an anecdotal first-hand account of HN traffic crashing hosting, minor and without figures.",
+   "score": 1
+  },
+  "Q08-k470": {
+   "position": 412,
+   "reason": "This is specific practitioner traffic data with referral sources, though dated.",
+   "score": 2
+  },
+  "Q08-k471": {
+   "position": 191,
+   "reason": "Volume of internal writeups, not readership data.",
+   "score": 1
+  },
+  "Q08-k472": {
+   "position": 446,
+   "reason": "This is a generic metric definition.",
+   "score": 0
+  },
+  "Q08-k473": {
+   "position": 118,
+   "reason": "An unattributed publishing rate with no readership data.",
+   "score": 0
+  },
+  "Q08-k474": {
+   "position": 411,
+   "reason": "It is a generic recommendation about analytics cadence with no data.",
+   "score": 0
+  },
+  "Q08-k475": {
+   "position": 58,
+   "reason": "Mirroring on aggregators is trivia without any readership data.",
+   "score": 0
+  },
+  "Q08-k476": {
+   "position": 335,
+   "reason": "It is a concrete instrumentation practice: track pageviews and referrers, and add events only for specific questions.",
+   "score": 2
+  },
+  "Q08-k477": {
+   "position": 306,
+   "reason": "This is a vague qualitative trend with no numbers.",
+   "score": 1
+  },
+  "Q08-k478": {
+   "position": 239,
+   "reason": "This is a generic vendor definition of engagement time.",
+   "score": 0
+  },
+  "Q08-k479": {
+   "position": 6,
+   "reason": "This is a generic analytics caveat about bots and self-visits.",
+   "score": 0
+  },
+  "Q08-k48": {
+   "position": 120,
+   "reason": "Corroborates k14 with more pageview counts from the same blog.",
+   "score": 1
+  },
+  "Q08-k480": {
+   "position": 363,
+   "reason": "A generic vendor definition of page views adds nothing new.",
+   "score": 0
+  },
+  "Q08-k481": {
+   "position": 299,
+   "reason": "Volume and length statistics for posts, with no readership data.",
+   "score": 1
+  },
+  "Q08-k482": {
+   "position": 318,
+   "reason": "It is a concrete implementation detail for keeping development pageviews out of production stats.",
+   "score": 2
+  },
+  "Q08-k483": {
+   "position": 121,
+   "reason": "A generic time-on-page benchmark from a vendor guide, with no measured data shown.",
+   "score": 1
+  },
+  "Q08-k485": {
+   "position": 258,
+   "reason": "A generic recommendation of which metrics to track, with no data behind it.",
+   "score": 1
+  },
+  "Q08-k486": {
+   "position": 128,
+   "reason": "A description of an analytics tool's features, with no readership data.",
+   "score": 0
+  },
+  "Q08-k489": {
+   "position": 82,
+   "reason": "A concrete first-day visitor count from a #1 HN post provides a useful spike magnitude.",
+   "score": 2
+  },
+  "Q08-k49": {
+   "position": 17,
+   "reason": "Word count, views and likes for one long-form post are minor corroboration.",
+   "score": 1
+  },
+  "Q08-k491": {
+   "position": 251,
+   "reason": "Shows one long-lived post staying the top entry point for years, an evergreen signal, but gives no view counts.",
+   "score": 1
+  },
+  "Q08-k492": {
+   "position": 417,
+   "reason": "It notes that readership roundups exist without giving the figures, so it adds minor value.",
+   "score": 1
+  },
+  "Q08-k493": {
+   "position": 288,
+   "reason": "A first-hand log-analysis comparison showing HN traffic is more bot-like than Lobste.rs traffic, relevant to measurement accuracy.",
+   "score": 2
+  },
+  "Q08-k495": {
+   "position": 463,
+   "reason": "This practitioner-measured completion rate falls from 30% to 16% for long posts while paragraph-to-paragraph retention stays above 95%, which directly informs decisions on long-form length.",
+   "score": 3
+  },
+  "Q08-k498": {
+   "position": 436,
+   "reason": "It is a specific annual personal-blog traffic measurement with the tool named.",
+   "score": 1
+  },
+  "Q08-k5": {
+   "position": 52,
+   "reason": "A first-hand audit showing extreme concentration (8% of posts driving 71% of organic traffic) could reshape how a team allocates content effort.",
+   "score": 3
+  },
+  "Q08-k50": {
+   "position": 226,
+   "reason": "This is a generic anecdote with no data.",
+   "score": 0
+  },
+  "Q08-k500": {
+   "position": 367,
+   "reason": "A qualitative finding that popular posts map to big announcements, with no disclosed figures, is only minor.",
+   "score": 1
+  },
+  "Q08-k501": {
+   "position": 314,
+   "reason": "It is a motivation anecdote for adding analytics, with no measured result.",
+   "score": 1
+  },
+  "Q08-k502": {
+   "position": 462,
+   "reason": "This practitioner measurement-tooling detail (raw requests are mostly bots) is useful for choosing analytics, though it is not readership data itself.",
+   "score": 2
+  },
+  "Q08-k503": {
+   "position": 464,
+   "reason": "A concrete instrumentation detail for measuring read depth per post with PostHog, which is a useful design detail.",
+   "score": 2
+  },
+  "Q08-k504": {
+   "position": 227,
+   "reason": "This is a concrete practice of keeping analytics dashboards reproducible as code in the repository, a useful design detail for teams.",
+   "score": 2
+  },
+  "Q08-k505": {
+   "position": 328,
+   "reason": "It describes the specific metrics on a team's content dashboard in use, which is a useful design detail.",
+   "score": 2
+  },
+  "Q08-k506": {
+   "position": 280,
+   "reason": "A generic blogging claim about ideal post length with no sourced method.",
+   "score": 1
+  },
+  "Q08-k507": {
+   "position": 470,
+   "reason": "A useful caveat about sample size, but it is minor on its own.",
+   "score": 1
+  },
+  "Q08-k508": {
+   "position": 244,
+   "reason": "This only notes that a source has no readership data.",
+   "score": 0
+  },
+  "Q08-k509": {
+   "position": 473,
+   "reason": "It explicitly contains no readership data.",
+   "score": 0
+  },
+  "Q08-k51": {
+   "position": 485,
+   "reason": "Independent survey research linking posts over 2,000 words to self-reported strong results is relevant to length decisions, but it relies on self-reports.",
+   "score": 2
+  },
+  "Q08-k510": {
+   "position": 296,
+   "reason": "Vendor analysis across non-engineering verticals with a broad length claim.",
+   "score": 1
+  },
+  "Q08-k512": {
+   "position": 422,
+   "reason": "This is marketing positioning with no data.",
+   "score": 0
+  },
+  "Q08-k514": {
+   "position": 245,
+   "reason": "This is a specific scroll-depth tracking design (markers at 25/50/75/100%) that is relevant to measuring long-form completion.",
+   "score": 2
+  },
+  "Q08-k515": {
+   "position": 323,
+   "reason": "It is a survey statistic on format and success rates that is only loosely tied to engineering blogs.",
+   "score": 1
+  },
+  "Q08-k516": {
+   "position": 353,
+   "reason": "Qualitative characterization with no readership figures, so it adds little.",
+   "score": 0
+  },
+  "Q08-k517": {
+   "position": 141,
+   "reason": "A large-sample analysis tying length to traffic and shares, though it comes from a marketing vendor and is not specific to engineering blogs.",
+   "score": 2
+  },
+  "Q08-k518": {
+   "position": 322,
+   "reason": "This is an unsourced, marketing-style multiplier claim.",
+   "score": 1
+  },
+  "Q08-k519": {
+   "position": 186,
+   "reason": "Independent large-sample finding on backlinks, relevant context but not readership of engineering posts.",
+   "score": 1
+  },
+  "Q08-k52": {
+   "position": 304,
+   "reason": "It is a first-hand practice, splitting long posts into a summary plus appendices, with an observed effect on read time, though the measurement is loosely described.",
+   "score": 2
+  },
+  "Q08-k522": {
+   "position": 421,
+   "reason": "It is an unclear metric-derivation detail with no readership data.",
+   "score": 0
+  },
+  "Q08-k523": {
+   "position": 119,
+   "reason": "Survey data on infographic usage is off-topic for long-form readership.",
+   "score": 0
+  },
+  "Q08-k524": {
+   "position": 427,
+   "reason": "It is a generic description with no readership statistics.",
+   "score": 0
+  },
+  "Q08-k525": {
+   "position": 50,
+   "reason": "A widely cited length-versus-shares correlation, but it comes from SEO research rather than engineering-blog readership and is confounded by topic quality.",
+   "score": 1
+  },
+  "Q08-k527": {
+   "position": 393,
+   "reason": "Lists the parameters of an analytics block, which is a minor implementation detail for scroll-depth tracking.",
+   "score": 1
+  },
+  "Q08-k528": {
+   "position": 173,
+   "reason": "Blogger survey about list posts is generic and not about long-form engineering readership.",
+   "score": 0
+  },
+  "Q08-k53": {
+   "position": 203,
+   "reason": "This survey methodology detail describes B2B marketers, not engineering blog readership.",
+   "score": 0
+  },
+  "Q08-k532": {
+   "position": 300,
+   "reason": "It specifies how scroll-depth metrics such as median depth and steepest drop are derived, which is a concrete measurement-design detail.",
+   "score": 2
+  },
+  "Q08-k533": {
+   "position": 249,
+   "reason": "This is a generic vendor word-count recommendation without measured engineering data.",
+   "score": 0
+  },
+  "Q08-k534": {
+   "position": 399,
+   "reason": "Dated marketing data on social shares by format is of little relevance to engineering long-form readership.",
+   "score": 0
+  },
+  "Q08-k537": {
+   "position": 40,
+   "reason": "It is a dated marketing statistic on share concentration that is not engineering-specific.",
+   "score": 1
+  },
+  "Q08-k538": {
+   "position": 484,
+   "reason": "A general blogger survey result about visuals that is not specific to engineering readership.",
+   "score": 1
+  },
+  "Q08-k540": {
+   "position": 420,
+   "reason": "This is headline-length research on social shares, tangential to engineering blog readership.",
+   "score": 1
+  },
+  "Q08-k541": {
+   "position": 454,
+   "reason": "A generic description of a publication with no measurements.",
+   "score": 0
+  },
+  "Q08-k543": {
+   "position": 184,
+   "reason": "Describes a product feature's displayed metrics, not actual readership data.",
+   "score": 0
+  },
+  "Q08-k544": {
+   "position": 406,
+   "reason": "It is a survey statistic about B2B thought leadership consumption, not engineering blog readership data.",
+   "score": 1
+  },
+  "Q08-k546": {
+   "position": 85,
+   "reason": "An average post length from a survey, which is background rather than readership data.",
+   "score": 1
+  },
+  "Q08-k547": {
+   "position": 471,
+   "reason": "This secondhand marketing claim from an SEO vendor citing Semrush is not engineering-blog data and is weakly sourced.",
+   "score": 1
+  },
+  "Q08-k548": {
+   "position": 486,
+   "reason": "A general average reading-time statistic that is not specific to engineering blogs.",
+   "score": 1
+  },
+  "Q08-k549": {
+   "position": 255,
+   "reason": "Vendor research comparing word counts of top and low performers, generic and not engineering-specific.",
+   "score": 1
+  },
+  "Q08-k55": {
+   "position": 69,
+   "reason": "A first-hand before/after result from topic clustering (backlink share 18%→29%, crawl depth 4.7→3.1) is a specific practice outcome.",
+   "score": 2
+  },
+  "Q08-k550": {
+   "position": 443,
+   "reason": "This is a generic vendor statistic about skimming.",
+   "score": 1
+  },
+  "Q08-k551": {
+   "position": 445,
+   "reason": "It is a writing-time survey stat, not readership data.",
+   "score": 0
+  },
+  "Q08-k552": {
+   "position": 394,
+   "reason": "Generic advice that value matters more than length.",
+   "score": 0
+  },
+  "Q08-k553": {
+   "position": 220,
+   "reason": "This mainly reports an absence of data and adds a generic caution about ambiguous behavior metrics.",
+   "score": 1
+  },
+  "Q08-k554": {
+   "position": 387,
+   "reason": "This is a survey-based content-marketing claim with unclear measurement and only minor relevance.",
+   "score": 1
+  },
+  "Q08-k555": {
+   "position": 73,
+   "reason": "Large-sample independent data on a 10% year-over-year engagement decline is useful context, though it is not specific to engineering blogs.",
+   "score": 1
+  },
+  "Q08-k556": {
+   "position": 122,
+   "reason": "A marketing statistic about image counts that is not tied to engineering blogs.",
+   "score": 0
+  },
+  "Q08-k557": {
+   "position": 259,
+   "reason": "An industry estimate of decline in organic search traffic from AI Overviews, relevant context but not engineering-blog data.",
+   "score": 1
+  },
+  "Q08-k56": {
+   "position": 34,
+   "reason": "This geographic-reach claim is trivia.",
+   "score": 0
+  },
+  "Q08-k560": {
+   "position": 65,
+   "reason": "An aggregator source count, not readership data.",
+   "score": 0
+  },
+  "Q08-k561": {
+   "position": 434,
+   "reason": "It is a vendor threshold claim of minor value.",
+   "score": 0
+  },
+  "Q08-k563": {
+   "position": 419,
+   "reason": "It is a vendor-documented scroll-depth baseline for long-form content, useful but generic.",
+   "score": 1
+  },
+  "Q08-k564": {
+   "position": 400,
+   "reason": "This is a generic guide expectation about ranking timelines, not measured readership data from an engineering blog.",
+   "score": 0
+  },
+  "Q08-k565": {
+   "position": 138,
+   "reason": "Explicitly a hypothetical scenario with no real data.",
+   "score": 0
+  },
+  "Q08-k566": {
+   "position": 137,
+   "reason": "Large independent research finding no link between word count and AI Overview citation, which matters for length decisions.",
+   "score": 2
+  },
+  "Q08-k567": {
+   "position": 424,
+   "reason": "It states explicitly that no readership numbers are given.",
+   "score": 0
+  },
+  "Q08-k568": {
+   "position": 338,
+   "reason": "This is a generic list of success metrics with no measured results.",
+   "score": 1
+  },
+  "Q08-k569": {
+   "position": 460,
+   "reason": "A vendor rule-of-thumb threshold that is not measured readership data.",
+   "score": 1
+  },
+  "Q08-k57": {
+   "position": 2,
+   "reason": "It pairs a specific word count with a view count for a long-form post, giving a modest practitioner data point.",
+   "score": 1
+  },
+  "Q08-k570": {
+   "position": 450,
+   "reason": "A general caveat about analytics identifiers that adds no readership data for long-form engineering posts.",
+   "score": 0
+  },
+  "Q08-k571": {
+   "position": 302,
+   "reason": "This is a generic review-cadence recommendation with no data.",
+   "score": 1
+  },
+  "Q08-k572": {
+   "position": 487,
+   "reason": "Vendor interpretation guidance for scroll depth by page type that is a minor detail.",
+   "score": 1
+  },
+  "Q08-k573": {
+   "position": 294,
+   "reason": "A general caveat about tool discrepancies, minor but relevant to measurement.",
+   "score": 1
+  },
+  "Q08-k574": {
+   "position": 76,
+   "reason": "An important interpretive caveat that length studies are correlational, which tempers k1-style claims.",
+   "score": 2
+  },
+  "Q08-k575": {
+   "position": 286,
+   "reason": "A generic interpretation of scroll depth from an analytics vendor.",
+   "score": 1
+  },
+  "Q08-k576": {
+   "position": 140,
+   "reason": "A generic note about measurement methodology.",
+   "score": 0
+  },
+  "Q08-k577": {
+   "position": 142,
+   "reason": "A generic historical association with no new data.",
+   "score": 1
+  },
+  "Q08-k578": {
+   "position": 170,
+   "reason": "Vendor scroll-depth generalization about landing pages, not engineering long-form posts.",
+   "score": 1
+  },
+  "Q08-k58": {
+   "position": 166,
+   "reason": "General blog readership statistic, explicitly not engineering-specific, essentially trivia.",
+   "score": 0
+  },
+  "Q08-k580": {
+   "position": 123,
+   "reason": "A generic subscriber benchmark from a guide, not measured team data.",
+   "score": 0
+  },
+  "Q08-k59": {
+   "position": 30,
+   "reason": "It is an anecdotal practice statement with no data.",
+   "score": 0
+  },
+  "Q08-k60": {
+   "position": 252,
+   "reason": "Describes a practitioner's methodology (800 data points from 77 posts across three sites plus LinkedIn) but gives no readership result.",
+   "score": 2
+  },
+  "Q08-k61": {
+   "position": 7,
+   "reason": "It is a sample-scope caveat for a marketer survey, not engineering-blog readership data.",
+   "score": 0
+  },
+  "Q08-k62": {
+   "position": 210,
+   "reason": "This is a vendor claim about the ad-blocker accuracy gap; it is a useful measurement caveat, but secondhand.",
+   "score": 1
+  },
+  "Q08-k64": {
+   "position": 169,
+   "reason": "General claim about traffic sources without numbers.",
+   "score": 1
+  },
+  "Q08-k65": {
+   "position": 439,
+   "reason": "It is a specific small-scale measured baseline with session breakdown for a new blog.",
+   "score": 2
+  },
+  "Q08-k66": {
+   "position": 449,
+   "reason": "The scroll-depth figures are explicitly illustrative rather than measured.",
+   "score": 0
+  },
+  "Q08-k67": {
+   "position": 172,
+   "reason": "A specific referral-source share, but it concerns HN visitors rather than engineering blog long-form readership.",
+   "score": 1
+  },
+  "Q08-k68": {
+   "position": 222,
+   "reason": "This is a specific usability measurement (6 of 8 never scrolled past a false-bottom hero) that is relevant to long-form page design, though the sample is small.",
+   "score": 2
+  },
+  "Q08-k7": {
+   "position": 59,
+   "reason": "A measured long tail (the bottom 60% of ~600 posts each got under 50 lifetime sessions) strongly informs decisions about publishing volume versus quality.",
+   "score": 3
+  },
+  "Q08-k71": {
+   "position": 185,
+   "reason": "Analytics cookie default is tangential trivia for this question.",
+   "score": 0
+  },
+  "Q08-k73": {
+   "position": 47,
+   "reason": "It is a vendor's generic timeline claim.",
+   "score": 1
+  },
+  "Q08-k74": {
+   "position": 22,
+   "reason": "These tiny traffic numbers for a low-traffic blog are mostly trivia.",
+   "score": 1
+  },
+  "Q08-k75": {
+   "position": 32,
+   "reason": "Its figures are illustrative rather than measured.",
+   "score": 1
+  },
+  "Q08-k76": {
+   "position": 107,
+   "reason": "Statistics about HN comment threads are trivia, not blog readership data.",
+   "score": 0
+  },
+  "Q08-k77": {
+   "position": 398,
+   "reason": "A survey correlation between longer posts and self-reported strong results is relevant but rests on perceived outcomes, not measured readership.",
+   "score": 1
+  },
+  "Q08-k78": {
+   "position": 13,
+   "reason": "It gives generic benchmark thresholds without a sourced measurement.",
+   "score": 1
+  },
+  "Q08-k80": {
+   "position": 250,
+   "reason": "Ranks traffic channels for developer content, but it is a vendor's self-report with no counts and isn't tied to long-form posts.",
+   "score": 1
+  },
+  "Q08-k81": {
+   "position": 8,
+   "reason": "It explains a generic analytics definition and is not readership data.",
+   "score": 0
+  },
+  "Q08-k82": {
+   "position": 433,
+   "reason": "It is a vendor benchmark for scroll depth without a documented sample.",
+   "score": 1
+  },
+  "Q08-k83": {
+   "position": 260,
+   "reason": "A vague vendor claim about virality with no measurement.",
+   "score": 0
+  },
+  "Q08-k84": {
+   "position": 103,
+   "reason": "A first-hand zero-read result for a technical post, but a single data point with little context.",
+   "score": 1
+  },
+  "Q08-k85": {
+   "position": 79,
+   "reason": "Scroll-depth figures explicitly labeled illustrative rather than measured.",
+   "score": 0
+  },
+  "Q08-k86": {
+   "position": 368,
+   "reason": "Reddit comment-thread statistics are trivia relative to blog readership.",
+   "score": 0
+  },
+  "Q08-k87": {
+   "position": 456,
+   "reason": "A general blogger survey statistic that is not specific to engineering blogs and contains no readership data.",
+   "score": 1
+  },
+  "Q08-k88": {
+   "position": 74,
+   "reason": "Independent research linking attention time to return likelihood is relevant to choosing engagement metrics, though it comes from news sites.",
+   "score": 2
+  },
+  "Q08-k9": {
+   "position": 139,
+   "reason": "A practitioner analysis linking longer posts to more views at roughly two-thirds probability, though the sample size is unclear.",
+   "score": 2
+  },
+  "Q08-k90": {
+   "position": 161,
+   "reason": "Pageviews for a company website, not long-form engineering posts, so minor.",
+   "score": 1
+  },
+  "Q08-k91": {
+   "position": 313,
+   "reason": "This is a textbook analytics definition example with no readership data.",
+   "score": 0
+  },
+  "Q08-k92": {
+   "position": 350,
+   "reason": "Concrete lifetime pageview counts for specific long-form technical articles give a useful practitioner benchmark, though without period or baseline context.",
+   "score": 2
+  },
+  "Q08-k94": {
+   "position": 151,
+   "reason": "Vague anecdotal observation about promotion habits without readership numbers.",
+   "score": 1
+  },
+  "Q08-k95": {
+   "position": 415,
+   "reason": "It describes a reproducible traffic-measurement workflow committed to a repo, a specific practice detail.",
+   "score": 2
+  },
+  "Q08-k96": {
+   "position": 307,
+   "reason": "It is a useful caveat that a vendor's scroll-depth figures are illustrative rather than measured benchmarks.",
+   "score": 1
+  },
+  "Q08-k97": {
+   "position": 282,
+   "reason": "About training-data inclusion, not blog readership, so it is off-topic.",
+   "score": 0
+  },
+  "Q08-k98": {
+   "position": 343,
+   "reason": "Survey data on average post length and success rate gives useful context, though it is not engineering-specific.",
+   "score": 2
+  },
+  "Q08-k99": {
+   "position": 36,
+   "reason": "It is a generic SEO benchmark not tied to engineering blogs.",
+   "score": 1
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "3a147cebbe3c07cd",
+ "resolved_url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+ "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin?trk=article-ssr-frontend-pulse_little-text-block",
+ "verdicts": {
+  "LinkedIn engagement grew across all post formats in 2026, including videos (+7%), images (+9%), and text posts (+12%).": 0,
+  "LinkedIn image post engagement grew 9% year over year, and video post engagement grew 7%.": 1,
+  "LinkedIn's average overall engagement rate in 2026 is 5.20%, up 8% year over year.": 0,
+  "LinkedIn's overall average engagement rate is 5.20% in 2026, up 8% year over year.": 0,
+  "On LinkedIn, native document posts have the highest average engagement rate among formats, at 7.00% in 2026.": 1,
+  "On LinkedIn, text posts had the largest year-over-year engagement growth (+12%) among video, image, and text formats.": 1,
+  "On LinkedIn, text posts saw the largest year-over-year engagement growth among video, image and text formats (+12%).": 1,
+  "On LinkedIn, the native document format has the highest engagement rate among formats, averaging 7.00% in 2026.": 1,
+  "The LinkedIn native document format's engagement rate increased 14% year over year in 2026.": 1,
+  "The native document format on LinkedIn saw a 14% year-over-year increase in engagement rate.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "f24fddc3fbea28c8",
+ "resolved_url": "https://mastra.ai/articles/llm-evaluation-metrics",
+ "url": "https://mastra.ai/articles/llm-evaluation-metrics",
+ "verdicts": {
+  "In embedding-similarity evaluation, precision measures how closely the information in the generated answer matches the reference.": 1,
+  "In embedding-similarity evaluation, recall measures how much of the reference's information the generated answer includes.": 1
+ },
+ "version": "insight-verify-v4"
+}

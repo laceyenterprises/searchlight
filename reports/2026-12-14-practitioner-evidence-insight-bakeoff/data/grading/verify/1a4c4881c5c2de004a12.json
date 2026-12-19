@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "ceb497d0b0fcb521",
+ "resolved_url": "https://www.nature.com/articles/s41432-026-01227-x",
+ "url": "https://www.nature.com/articles/s41432-026-01227-x",
+ "verdicts": {
+  "A Frontiers global survey of over 1600 academics across 111 countries found 53% of peer reviewers have used AI tools in their work.": 1,
+  "Among peer reviewers who use AI, 59% use it to help write the report itself.": 1,
+  "Computational analysis of peer review reports submitted to major AI conferences estimated 6.5% to 16.9% of reviews contained text substantially modified by large language models.": 1,
+  "The source does not report the share of AI-assisted articles needing factual corrections in public editorial audits; it reports that detection tools have high false positive and false negative rates.": 1
+ },
+ "version": "insight-verify-v4"
+}

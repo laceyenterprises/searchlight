@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search",
+ "cell_sha": "b3f8612d04131b32",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Late last week, The Pragmatic Engineer passed 1 million subscribers.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Pragmatic Engineer newsletter passed 1 million subscribers in April 2025, about three and a half years after launching on Substack.",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the newsletter has more than 1.1M readers, tens of thousands of paid subscribers, a podcast, and more than 500,000 YouTube subscribers.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Pragmatic Engineer newsletter has more than 1.1M readers, tens of thousands of paid subscribers, a podcast, and more than 500,000 YouTube subscribers as of September 2026.",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-five-years",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You are now part of a 223,383 strong tribe outperforming the competition together.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Open Source CEO newsletter (Bill Kerr) reported 223,383 subscribers as of December 25, 2025.",
+   "url": "https://www.opensourceceo.com/p/wrapping-up-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "~9% of readers end up finishing the post",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In lucalp's analysis of a front-page HackerNews post, about 9% of readers reached the optimistic completion threshold of 80-85% of page length.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Today, 47,000 developers follow The Speed Engineer, and those articles have been read over 2.3 million times.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Speed Engineer's Medium publication reported about 47,000 developers following it after one year.",
+   "url": "https://medium.com/@speed_enginner/one-year-of-the-speed-engineer-top-10-articles-and-whats-next-441bef6f4978",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I really did not expect that I’d have more than 230,000 unique visitors in the first year.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Terrible Software blog had more than 230,000 unique visitors in its first year.",
+   "url": "https://terriblesoftware.org/2025/12/29/a-year-of-writing-for-myself-that-230000-people-read/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "総記事数: 220記事、総閲覧数: 421,140回",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Zenn author (Masanori Yoshida) published 220 articles over about one year, which together drew 421,140 total views.",
+   "url": "https://zenn.dev/acntechjp/articles/8a4547ea504f48",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "folks spent about 8400 hours reading stuff on my site this year (210k pageviews, 2:23 average time on site)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Will Larson's Irrational Exuberance blog drew about 8,400 hours of reading in 2018, with 210k pageviews and a 2:23 average time on site, according to Google Analytics.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After two years of writing this newsletter, we reached 100,000 readers!",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Ryan Peterman's newsletter The Peterman Post reached 100,000 readers (subscribers) after two years of writing, as of January 31, 2025.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the number of reads typically varies from around 50,000 to 120,000 per article.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hannah Ritchie's Substack newsletter (long-form posts) typically receives about 50,000 to 120,000 reads per article, including readers who are not subscribed.",
+   "url": "https://hannahritchie.substack.com/p/reflections-on-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Pragmatic Engineer relies exclusively upon organic growth in the form of word-of mouth recommendations, and Substack’s recommendations feature",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Pragmatic Engineer's growth to one million subscribers relied on organic growth (word-of-mouth and Substack recommendations) with no advertising or targeted growth activity.",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it was the #1 paid technology newsletter on Substack (!!), with 2,700 paid subscribers and 30,000 free subscribers.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "By the end of 2021, The Pragmatic Engineer was the #1 paid technology newsletter on Substack, with 2,700 paid subscribers and 30,000 free subscribers.",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-five-years",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average open rate:\n46.04%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Open Source CEO newsletter reported an average open rate of 46.04% for 2025.",
+   "url": "https://www.opensourceceo.com/p/wrapping-up-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the true completion rate for web readers is anywhere between 4% and 9%",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The lucalp blog author estimated the true completion rate for web readers of the post was between 4% and 9%, after accounting for possible false completions.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "those articles have been read over 2.3 million times",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Speed Engineer's articles were reported to have been read over 2.3 million times in the first year.",
+   "url": "https://medium.com/@speed_enginner/one-year-of-the-speed-engineer-top-10-articles-and-whats-next-441bef6f4978",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "What Actually Makes You Senior (40,000+ views). This went viral on both Hacker News and Reddit",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post \"What Actually Makes You Senior\" received over 40,000 views and went viral on both Hacker News and Reddit.",
+   "url": "https://terriblesoftware.org/2025/12/29/a-year-of-writing-for-myself-that-230000-people-read/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "平均閲覧数/記事: 1,923回、最大閲覧数/記事: 28,727回",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The author's articles averaged 1,923 views per article, with a maximum of 28,727 views for a single article.",
+   "url": "https://zenn.dev/acntechjp/articles/8a4547ea504f48",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Introduction to architecting systems for scale (25k pageviews) - continues to be my best evergreen post, written first in 2011",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Larson's 'Introduction to architecting systems for scale' was his most popular 2018 post, with 25k pageviews; it was first written in 2011 and cleaned up in 2018.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Substack recommendations drove most of my growth (~69% of total subs).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Substack recommendations drove about 69% of The Peterman Post's subscriber growth (~69k of 100k), making it the largest source.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I have a little over 56,000 subscribers.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hannah Ritchie reported having a little over 56,000 subscribers on her Substack after roughly two and a half years of publishing.",
+   "url": "https://hannahritchie.substack.com/p/reflections-on-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In 2024, we carried out the first survey of this newsletter’s reader base. Here’s what we learned from 2,395 responses:",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A 2024 survey of The Pragmatic Engineer's reader base received 2,395 responses.",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "crossed 1,000 paid subscribers six weeks after launch.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Pragmatic Engineer crossed 1,000 paid subscribers six weeks after launch.",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-five-years",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reader geo:\nUS 92%, UK 1.6%, Canada 1%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Open Source CEO newsletter's readership is geographically concentrated: 92% US, 1.6% UK, 1% Canada.",
+   "url": "https://www.opensourceceo.com/p/wrapping-up-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "before even getting through the \"problem statement\", ~53% have stopped reading",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "About 53% of readers of the lucalp post stopped reading within the first 5% of the page, before getting through the problem statement.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Twelve months ago, I published my first article about a database query that took 847 seconds to execute. I had no followers",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "The Speed Engineer began with no followers; its first article, about a database query that took 847 seconds to execute, was published twelve months before the October 2025 post.",
+   "url": "https://medium.com/@speed_enginner/one-year-of-the-speed-engineer-top-10-articles-and-whats-next-441bef6f4978",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "4. Stop Avoiding Politics (40,000+ views).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post \"Stop Avoiding Politics\" received over 40,000 views.",
+   "url": "https://terriblesoftware.org/2025/12/29/a-year-of-writing-for-myself-that-230000-people-read/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "中央値閲覧数/記事: 532.00回",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The median views per article was 532, far below the mean of 1,923.01, indicating a skewed distribution.",
+   "url": "https://zenn.dev/acntechjp/articles/8a4547ea504f48",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Digg’s v4 launch: an optimism born of necessity (14k) - driven by strong social media and social news.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Larson's 'Digg's v4 launch: an optimism born of necessity' got 14k pageviews, driven by strong social media and social news.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "~69k from Substack recommendations\n2. ~15.5k from LinkedIn\n3. ~7.3k from cross promotions & collaborations\n4. ~4k from Twitter",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Peterman Post's subscriber sources were roughly: 69k Substack recommendations, 15.5k LinkedIn, 7.3k cross promotions/collaborations, 4k Twitter, 2.7k referrals, 1k Google searches, 0.5k Instagram/Threads.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "only around half do (that half depends on the topic)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Only about half of Hannah Ritchie's subscribers open each email, and the share varies by topic.",
+   "url": "https://hannahritchie.substack.com/p/reflections-on-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "85% of readers are software engineers or engineering managers, 5% are product managers, and the remaining 10%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "85% of Pragmatic Engineer readers are software engineers or engineering managers, 5% are product managers, and 10% are other roles.",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the growth happened via word-of-mouth, and from me posting about issues on social media, without spending on ads and marketing.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Pragmatic Engineer's early growth came via word-of-mouth and social media posts, without spending on ads and marketing.",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-five-years",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editions & words:\n79 & 274,500 (approx)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Open Source CEO newsletter published 79 editions totaling roughly 274,500 words in 2025, at a twice-weekly (sometimes three times) frequency.",
+   "url": "https://www.opensourceceo.com/p/wrapping-up-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "by the time the 25% mark is reached, more than 75% of readers have already left",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "By the 25% scroll mark of the lucalp post, more than 75% of readers had already left.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "5. The Management Skill Nobody Talks About (35,000+ views).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post \"The Management Skill Nobody Talks About\" received over 35,000 views.",
+   "url": "https://terriblesoftware.org/2025/12/29/a-year-of-writing-for-myself-that-230000-people-read/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "平均いいね数/記事: 10.51回\n- 平均ブックマーク数/記事: 1.09回",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Average engagement per article was 10.51 likes and 1.09 bookmarks.",
+   "url": "https://zenn.dev/acntechjp/articles/8a4547ea504f48",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Notes on “A Philosophy of Software Design.” (12k) - a great book! Honestly, not a very good blog post",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Larson's 'Notes on A Philosophy of Software Design' got 12k pageviews, and he considered it not a very good post that was picked up on social news.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The only collaboration that was worth it was this one with ByteByteGo which drove ~2k subs (0.2% conversion rate)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A collaboration with ByteByteGo drove about 2k subscribers to The Peterman Post, a 0.2% conversion rate, and was the only collaboration worth the effort.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it’s an annoyingly straight line.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hannah Ritchie's subscriber growth over about 2.5 years was close to a straight line, driven by consistent weekly or biweekly publishing rather than viral jumps.",
+   "url": "https://hannahritchie.substack.com/p/reflections-on-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "72% of readers work at scaleups, startups, or large/medium tech companies.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "72% of Pragmatic Engineer readers work at scaleups, startups, or large/medium tech companies.",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "as per the Brex Benchmark, The Pragmatic Engineer is the third most expensed newsletter at startups, globally, in 2026",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Per the Brex Benchmark, The Pragmatic Engineer is the third most expensed newsletter at startups globally in 2026.",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-five-years",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Howdy to the 1,629 new legends who joined this week!",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Open Source CEO newsletter added 1,629 new subscribers in the week of the post.",
+   "url": "https://www.opensourceceo.com/p/wrapping-up-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "~19% of page views were return readers",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Roughly 19% of page views on the lucalp post came from return readers.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 7 Most Influential Papers in Computer Science History (32,000+ views).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post \"The 7 Most Influential Papers in Computer Science History\" received over 32,000 views.",
+   "url": "https://terriblesoftware.org/2025/12/29/a-year-of-writing-for-myself-that-230000-people-read/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "平均文字数/記事: 4,022.79字",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Average article length was about 4,023 characters; 1,000–3,000 character articles were most common, followed by 3,000–5,000.",
+   "url": "https://zenn.dev/acntechjp/articles/8a4547ea504f48",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Genetic algorithms: cool name & damn simple (11k) - my second best evergreen post, written in 2009.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Larson's 'Genetic algorithms: cool name & damn simple' (written in 2009) received 11k pageviews, making it his second best evergreen post.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the second tactic that drove significant growth was posting on social media (~20% of total subs).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Social media posting accounted for about 20% of The Peterman Post's total subscribers.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I’ve sent out a newsletter every one to two weeks.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Hannah Ritchie has published a newsletter every one to two weeks for around two and a half years.",
+   "url": "https://hannahritchie.substack.com/p/reflections-on-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "US and Canada: 33%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Pragmatic Engineer readers by region: US and Canada 33%, Europe 24%, India 15%, Rest of Asia 12%, Latin America 6%, Africa 5%, Australia/NZ 3%, Middle East 2%.",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "rebooted” as “The Pragmatic Engineer Blog” in 2015. At the time, it was read by almost nobody!",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Before the newsletter, the author's Pragmatic Engineer Blog (rebooted in 2015) was read by almost nobody.",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-five-years",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "THE DREAD PIRATE ROBERTS was also the most divisive, with a lot of readers claiming I’d written a puff piece",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The newsletter's author named a 6,000-word long-form piece on Ross Ulbricht as their favorite post of 2025, and it was also the most divisive among readers.",
+   "url": "https://www.opensourceceo.com/p/wrapping-up-2025",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mobile > desktop (53% mobile, 47% desktop)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Readers of the lucalp post were split 53% mobile and 47% desktop.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your Strengths Are Your Weaknesses (22,000+ views).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The post \"Your Strengths Are Your Weaknesses\" received over 22,000 views.",
+   "url": "https://terriblesoftware.org/2025/12/29/a-year-of-writing-for-myself-that-230000-people-read/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "文字数と閲覧数の相関係数は-0.0223と非常に弱く",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Character count had almost no correlation with views (-0.0223); very short (<1,000) and very long (10,000+) articles had relatively high average views, while mid-length (3,000–5,000) were lower.",
+   "url": "https://zenn.dev/acntechjp/articles/8a4547ea504f48",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Migrations: the sole scalable fix to technical debt (9k) - I think the best piece I wrote this year.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Larson's 'Migrations: the sole scalable fix to technical debt' received 9k pageviews; he thought it the best piece he wrote in 2018 though he didn't think it was very good when posted.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "newsletter collaborations are a higher-effort method to grow (~7.3% of total subs).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Newsletter collaborations accounted for about 7.3% of The Peterman Post's total subscribers, and writing fresh cross-promotion content gave underwhelming results relative to effort.",
+   "url": "https://www.developing.dev/p/100000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "He quickly amassed almost 400,000 subscribers.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Paul Krugman amassed almost 400,000 Substack subscribers quickly after leaving his New York Times column.",
+   "url": "https://hannahritchie.substack.com/p/reflections-on-substack",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My first two articles that got more than 20,000 views were:",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Gergely Orosz's two earliest articles on his blog to exceed 20,000 views were on moving from engineer to engineering manager and on distributed architecture concepts from a payments system.",
+   "url": "https://newsletter.pragmaticengineer.com/p/one-million",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "🇺🇸 - ~48%\n- 🇬🇧 - ~8%\n- 🇩🇪 - ~6%",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The top three countries of the lucalp post's readers were the US (~48%), UK (~8%) and Germany (~6%).",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "that’s when The Hidden Cost of AI Coding went viral. It hit #1 on Hacker News",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "\"The Hidden Cost of AI Coding\" went viral in April, hit #1 on Hacker News, and caused a traffic spike for the blog.",
+   "url": "https://terriblesoftware.org/2025/12/29/a-year-of-writing-for-myself-that-230000-people-read/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q08"
+}

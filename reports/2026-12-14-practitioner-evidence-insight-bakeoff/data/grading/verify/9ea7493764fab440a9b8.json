@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "8c3366b048910c34",
+ "resolved_url": "https://docs.langchain.com/langsmith/annotation-queues",
+ "url": "https://docs.langchain.com/langsmith/annotation-queues?ref=blog.langchain.com",
+ "verdicts": {
+  "A single add action to an annotation queue is limited to 100 runs or threads, so larger selections must be enqueued in batches.": 1,
+  "Entire threads can be selected for review to evaluate full multi-turn conversations, capturing quality signals that a single run cannot.": 1,
+  "Experiment outputs can be selected for review by choosing experiments in Datasets & Experiments and adding them to an annotation queue; pairwise queues pair runs from two experiments (e.g., baseline vs. candidate).": 1,
+  "In LangSmith, a reviewer can send the specific run they are viewing to an annotation queue by opening it in the Details view on the Tracing page of an agent environment.": 1,
+  "In LangSmith, teams can select multiple items using row checkboxes in the Traces or Runs tab and add them to an annotation queue in bulk.": 1,
+  "Individual runs can be added to a queue from the Details view side panel on an agent environment's Tracing page.": 1,
+  "LangSmith Engine can propose runs as offline examples, which appear in single-run queues with assertions for reviewers to check before saving them for offline evaluation.": 1,
+  "LangSmith annotation queues let teams group runs and threads together, prescribe rubrics, and track reviewer progress, rather than only annotating traces inline.": 1,
+  "LangSmith automation rules can automatically route runs or threads matching a filter, such as errors or low user scores, into an annotation queue for human review.": 1,
+  "LangSmith lets teams choose whether each selection is enqueued as a single run or as its entire thread.": 1,
+  "LangSmith suggests routing runs that already have user feedback, such as thumbs-down, into a single-run queue for triage and a pairwise queue for head-to-head comparison against a stronger baseline to catch regressions.": 1,
+  "Reviewers can hand-pick traces, runs, or whole threads in the Tracing page using row checkboxes and add them to an annotation queue, choosing to enqueue either the selected run or its entire thread.": 1
+ },
+ "version": "insight-verify-v4"
+}

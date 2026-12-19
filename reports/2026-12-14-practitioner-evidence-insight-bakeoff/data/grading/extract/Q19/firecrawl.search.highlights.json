@@ -1,0 +1,70 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "a049e8c73cd96bf9",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "**Precision:** How closely the information in the generated answer matches the reference.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In embedding-similarity evaluation, precision measures how closely the information in the generated answer matches the reference.",
+   "url": "https://mastra.ai/articles/llm-evaluation-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Answer relevancy**: whether the final response addresses what was actually asked.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Algolia article lists answer relevancy as a retrieval and grounding metric for RAG-enabled agents, measuring whether the final response addresses what was actually asked; it reports no accuracy comparison between retrieval and putting reference material directly in the prompt.",
+   "url": "https://www.algolia.com/blog/ai/ai-agent-evaluation-frameworks-metrics-testing-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retriever: whether the retrieval context contains all the information needed to produce the expected output.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Confident AI's guide lists Contextual Recall as a retriever metric that evaluates whether the retrieval context contains all the information needed to produce the expected output.",
+   "url": "https://www.confident-ai.com/blog/llm-evaluation-metrics-everything-you-need-for-llm-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Recall:** How much of the reference’s information the generated answer includes.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In embedding-similarity evaluation, recall measures how much of the reference's information the generated answer includes.",
+   "url": "https://mastra.ai/articles/llm-evaluation-metrics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retriever: whether relevant nodes in the retrieval context are ranked higher than irrelevant ones.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Confident AI's guide lists Contextual Precision as a retriever metric that evaluates whether relevant nodes in the retrieval context are ranked higher than irrelevant ones.",
+   "url": "https://www.confident-ai.com/blog/llm-evaluation-metrics-everything-you-need-for-llm-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generator: whether the RAG output is concise and directly addresses the user's input.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Confident AI's guide lists Answer Relevancy as a generator metric that evaluates whether the RAG output is concise and directly addresses the user's input.",
+   "url": "https://www.confident-ai.com/blog/llm-evaluation-metrics-everything-you-need-for-llm-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retriever: the proportion of sentences in the retrieval context that are actually relevant to the input.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Confident AI's guide lists Contextual Relevancy as a retriever metric measuring the proportion of sentences in the retrieval context that are relevant to the input.",
+   "url": "https://www.confident-ai.com/blog/llm-evaluation-metrics-everything-you-need-for-llm-evaluation",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q19"
+}

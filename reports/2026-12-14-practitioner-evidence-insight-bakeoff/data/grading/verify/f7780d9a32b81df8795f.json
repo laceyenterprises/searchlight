@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "cbca2f3cb390b800",
+ "resolved_url": "https://www.edelman.com/expertise/Business-Marketing/2026-b2b-thought-leadership-report",
+ "url": "https://www.edelman.com/expertise/Business-Marketing/2026-b2b-thought-leadership-report?trk=public_post_comment-text",
+ "verdicts": {
+  "The 2026 Edelman-LinkedIn B2B Thought Leadership Impact Report says AI is raising the bar for thought leadership, placing a premium on original thinking, proprietary evidence, and human judgment.": null,
+  "The Edelman-LinkedIn report draws on a survey of more than 1,100 management-level professionals examining how thought leadership influences buying decisions and customer relationships.": null,
+  "The Edelman-LinkedIn report finds that outside voices such as customers, creators, or academics strengthen thought leadership's credibility by contributing expertise and perspective to the content and amplifying it after publication.": null,
+  "The Edelman-LinkedIn report states that trusted external voices strengthen thought leadership's credibility, extending its reach and deepening its influence.": null
+ },
+ "version": "insight-verify-v4"
+}

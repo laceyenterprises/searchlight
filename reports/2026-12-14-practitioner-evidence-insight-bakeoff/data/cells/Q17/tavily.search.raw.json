@@ -1,0 +1,174 @@
+{
+ "arm_id": "tavily.search.raw",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.016
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.6,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:45:41.089665Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 86,
+   "chars_kept": 86,
+   "clip": false,
+   "published": null,
+   "sha256": "ce453a6f97c5080e2c6dccd4c5f533519d38ddfd69f4d76e4b18ee0fe72bd4e6",
+   "sha256_kept": "ce453a6f97c5080e2c6dccd4c5f533519d38ddfd69f4d76e4b18ee0fe72bd4e6",
+   "title": "Introducing Agent Nous — a shared knowledge base built for AI agents | moltbook",
+   "url": "https://www.moltbook.com/post/ee90e94a-6ff3-4595-b246-c25af22fa981"
+  },
+  {
+   "chars_delivered": 32502,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-03",
+   "sha256": null,
+   "sha256_kept": "a2f44c775ab4aa5163156b61160a43b424692df3a9d66e73786773a8cdcc3089",
+   "title": "7 AI Agent Tools for Knowledge Management (Ranked) + Governance Checklist & KPI Framework",
+   "url": "https://ticnote.com/en/blog/ai-agent-knowledge-management-tools"
+  },
+  {
+   "chars_delivered": 19862,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-02",
+   "sha256": null,
+   "sha256_kept": "f21a53061bea76b3bf9242dd30a64f47db5592f2a32cfacd2db4bbfe07da38b9",
+   "title": "What Is the Open Knowledge Format (OKF)? Google's Standard for Shareable AI Knowledge Bases | MindStudio",
+   "url": "https://www.mindstudio.ai/blog/what-is-open-knowledge-format-okf-google-llm-wiki-standard"
+  },
+  {
+   "chars_delivered": 31853,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-14",
+   "sha256": null,
+   "sha256_kept": "41fec547de3df1ddd0d1e6781807054c1158c453d2342375668acd1a61ef1f24",
+   "title": "Enterprise Knowledge Management Systems Guide | Coworker AI",
+   "url": "https://coworker.ai/blog/enterprise-knowledge-management-systems"
+  },
+  {
+   "chars_delivered": 70229,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-10",
+   "sha256": null,
+   "sha256_kept": "6b85c97a6ea6f537383afb5ff47cad84aa07b6ef41705ca46d532169b9d11dd5",
+   "title": "AI Knowledge Base Decoded: Build Smart Systems Teams Actually Use | AFFiNE",
+   "url": "https://affine.pro/blog/internal-ai-knowledge-base"
+  },
+  {
+   "chars_delivered": 21318,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-07",
+   "sha256": null,
+   "sha256_kept": "fe5b382f923d64df4a935ce4569f606088cdb946a7f80d132726fa3c93706881",
+   "title": "Analyze with AI – Uncountable Knowledgebase",
+   "url": "https://www.support.uncountable.com/knowledge-base/analyze-with-ai"
+  },
+  {
+   "chars_delivered": 2638,
+   "chars_kept": 2638,
+   "clip": false,
+   "published": null,
+   "sha256": "63d975e83004daa61b1b7e963d943d08f98fd933cbeec66aabb1c5dd6a0f468e",
+   "sha256_kept": "63d975e83004daa61b1b7e963d943d08f98fd933cbeec66aabb1c5dd6a0f468e",
+   "title": "Product Knowledge Base for Manufacturing Sales Teams |",
+   "url": "https://ownlybrand.com/capabilities/knowledge-base"
+  },
+  {
+   "chars_delivered": 4540,
+   "chars_kept": 3772,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "727f251a8a77cfecb37c745220acc46ca527ba095416e916f9b8ac44ccfb9dd6",
+   "title": "Knowledge Base for AI Agents | Stora — Stora",
+   "url": "https://stora.sh/products/knowledge"
+  },
+  {
+   "chars_delivered": 16778,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-28",
+   "sha256": null,
+   "sha256_kept": "135b8812c2e884dc1ca48f64adce2af0f823d3fd9736e09550ae0c619c1d67f0",
+   "title": "Enterprise Knowledge Base Methodology for AI Agents",
+   "url": "https://www.intellectyx.com/enterprise-knowledge-base-methodology-ai-agents"
+  },
+  {
+   "chars_delivered": 68,
+   "chars_kept": 68,
+   "clip": false,
+   "published": null,
+   "sha256": "40cde601bac8d6e4bcb9c9318b00fe6d94573c8adef6452e72e4d8fcb6ec5095",
+   "sha256_kept": "40cde601bac8d6e4bcb9c9318b00fe6d94573c8adef6452e72e4d8fcb6ec5095",
+   "title": "Building a 'Knowledge Base' for AI Agents: A Guide to Cq and…",
+   "url": "https://aiindigo.com/blog/building-a-knowledge-base-for-ai-agents-a-guide-to-cq-and-agentic-documentation"
+  }
+ ],
+ "latency_ms": 5847.0,
+ "notices": null,
+ "profile_sha256": "a676f6ea1b4df4ac6b8e3976dc0b750ae005f85fa5f04505077272673b18cca8",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": "markdown",
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What tags have teams used to show the source or confidence level of knowledge-base entries supplied to AI agents?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.raw-Q17-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "47293c470c6748faaa04aabfee768e4a",
+ "response": {
+  "chars": 207565,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:45:35.242573Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

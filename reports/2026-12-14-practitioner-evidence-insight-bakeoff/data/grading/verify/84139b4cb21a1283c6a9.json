@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "4bce444d80f8ab32",
+ "resolved_url": "https://apprun.yunusemrevurgun.com/guides/rag-chunking-strategies-compared/",
+ "url": "https://apprun.yunusemrevurgun.com/guides/rag-chunking-strategies-compared/",
+ "verdicts": {
+  "The article gives heading-aware chunking the failure mode that plain text has no headings, and says to test it when headings are reliable.": 1,
+  "The article reports no measured retrieval-accuracy effect for heading-aware chunking. Its quantitative results cover recursive, semantic, LLM-based, fixed-size and page-level chunkers, not heading-based splitting.": 1,
+  "The article says no chunking strategy wins everywhere. NVIDIA's page-level chunking had the highest average accuracy (0.648) but was not always best on every dataset.": 1,
+  "The article says the best chunk size varied by dataset in NVIDIA's tests: 1,024 tokens for FinanceBench (0.579 vs 0.506 at 2,048) and 512 for Earnings (0.681 vs 0.663 at 1,024).": 1,
+  "The article's table describes heading-aware chunking as cutting at Markdown or plain-text headings and then applying a size limit, so each chunk keeps its section context.": 1
+ },
+ "version": "insight-verify-v4"
+}

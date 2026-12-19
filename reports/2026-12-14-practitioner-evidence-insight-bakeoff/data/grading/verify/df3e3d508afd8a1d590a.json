@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "fc9b7f36e900896a",
+ "resolved_url": "https://zenodo.org/records/23803941",
+ "url": "https://doi.org/10.5281/zenodo.23803940",
+ "verdicts": {
+  "A pre-implementation baseline recorded from systems of record across at least one full business cycle is the reference against which pilot results are compared, rather than recollections or estimates from the pilot team.": 1,
+  "A randomised study by METR of 16 experienced open-source developers found they took 19 per cent longer with early-2025 AI tools allowed, while believing afterwards they had been 20 per cent faster.": 0,
+  "A staggered rollout or a holdout is a comparison group in which the AI pilot is compared with teams measured over the same weeks, so that movement shared by both cancels out.": 0,
+  "HM Treasury's Magenta Book says an appropriate comparison group may be needed, or baseline data collected before implementation, so that a counterfactual can be estimated.": 0,
+  "Pilots placed in the worst-performing team or month are subject to regression to the mean, so a baseline taken from the worst month credits the AI with improvement that would have happened anyway.": 0,
+  "The source recommends a control group when the smallest change a pilot could detect is larger than the gain the business case needs, as an alternative to running the pilot longer.": 1
+ },
+ "version": "insight-verify-v4"
+}

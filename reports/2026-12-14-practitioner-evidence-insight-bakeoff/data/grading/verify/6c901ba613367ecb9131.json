@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3236a8558be6daa4",
+ "resolved_url": "https://alexberman.com/what-companies-use-ai-for-customer-service",
+ "url": "https://alexberman.com/what-companies-use-ai-for-customer-service",
+ "verdicts": {
+  "Amtrak's AI assistant Julie reduced average handling time across the board.": 1,
+  "Klarna's AI assistant cut average customer resolution time from 11 minutes to just under two minutes.": 1,
+  "Klarna's AI assistant managed 2.3 million conversations in its first month, equivalent to the workload of 700 human agents.": 1,
+  "Lyft's agentic AI system for customer and driver support (built with Anthropic and AWS) reduced average resolution time by 87%.": 1,
+  "More than half of Lyft's customer and driver support requests were handled in under three minutes after deploying the AI system.": 1,
+  "Verizon's AI call-prediction and routing system reduces average in-store visit time by seven minutes per customer.": 1
+ },
+ "version": "insight-verify-v4"
+}

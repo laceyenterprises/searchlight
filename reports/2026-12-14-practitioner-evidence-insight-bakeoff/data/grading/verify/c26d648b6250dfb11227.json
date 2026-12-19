@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "4dc0a2d76208b5d6",
+ "resolved_url": "https://newsroomaicasebook.org/builds",
+ "url": "https://newsroomaicasebook.org/builds#how-la-diaria-built-nbel-its-weather-alert-article-generator",
+ "verdicts": {
+  "La Diaria required a journalist to verify every figure such as wind speeds, rainfall amounts, and affected departments in weather-alert drafts.": 1
+ },
+ "version": "insight-verify-v4"
+}

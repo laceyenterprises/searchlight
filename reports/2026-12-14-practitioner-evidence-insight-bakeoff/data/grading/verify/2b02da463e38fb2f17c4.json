@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "5dc16cf971fbca67",
+ "resolved_url": "https://micjm.com/blog/front-page-of-hacker-news-by-the-numbers/",
+ "url": "https://micjm.com/blog/front-page-of-hacker-news-by-the-numbers/",
+ "verdicts": {
+  "An article by micjm that peaked at HN #3 (249 points) had 7,421 visits but only 2 blog subscribers (0.027%).": 1,
+  "The micjm article sent 375 visitors to the author's product, leading to 9 downloads and 5 accounts, and 55% of readers were on phones.": 1
+ },
+ "version": "insight-verify-v4"
+}

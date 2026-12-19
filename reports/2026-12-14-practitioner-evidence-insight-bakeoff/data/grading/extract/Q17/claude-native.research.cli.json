@@ -1,0 +1,322 @@
+{
+ "arm_id": "claude-native.research.cli",
+ "cell_sha": "434e002da1c7d0af",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Each memory has four fields: subject, fact, citations and reason. Citations point to specific file and line locations that back the fact.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "GitHub Copilot memory stores each memory with four fields: subject, fact, citations and reason, with citations pointing to specific file and line locations.",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before applying a memory, the agent checks the cited code.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Before applying a Copilot memory, the agent checks the cited code, and stores a corrected version if the code contradicts the memory or a citation is invalid.",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If the citations check out, it re-stores the memory, which refreshes its timestamp.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "If Copilot memory citations check out, the agent re-stores the memory, which refreshes its timestamp.",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Coding agent A/B test: PR merge rate rose from 83% to 90%.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "GitHub's coding agent A/B test showed PR merge rate rising from 83% to 90% with memory.",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Code review A/B test: positive feedback on comments rose from 75% to 77%.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "GitHub's code review A/B test showed positive feedback on comments rising from 75% to 77%.",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The docs say unused memories are deleted after 28 days.",
+   "quote_found": false,
+   "resolved_url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory",
+   "source_index": 2,
+   "text": "Copilot memory docs say unused memories are deleted after 28 days.",
+   "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-memory",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each raw source (\"episode\") is tagged once when it is ingested. Examples include source system, verification status, department and classification.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Zep tags each raw source (episode) at ingestion with metadata including a boolean `verified` field.",
+   "url": "https://www.getzep.com/blog/how-zep-tracks-provenance-in-agent-memory/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Facts derived from several episodes carry the set of their parents' values. Two verified parents and one unverified parent give `[true, false]`.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "In Zep, facts derived from several episodes carry the set of their parents' values, e.g. [true, false] for two verified parents and one unverified.",
+   "url": "https://www.getzep.com/blog/how-zep-tracks-provenance-in-agent-memory/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Requiring any parent to be verified can hide an unverified allergy report. Requiring all parents can treat consent as on file when one parent is unverified.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Zep reports that requiring any parent to be verified can hide an unverified allergy report, while requiring all parents can treat consent as on file when one parent is unverified.",
+   "url": "https://www.getzep.com/blog/how-zep-tracks-provenance-in-agent-memory/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`declared`, `observed`, `verified` or `inferred`. Saves without one are rejected, and older records read as `unstated`.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "OpenVTC vta-agent-memory PR #44 requires a `basis` field with values declared, observed, verified or inferred; saves without one are rejected and older records read as unstated.",
+   "url": "https://github.com/OpenVTC/vta-agent-memory/pull/44",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is never used for ranking, because two writers' numbers aren't on the same scale.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "In PR #44 an optional 0–1 confidence is shown in recall output but never used for ranking because different writers' numbers aren't on the same scale.",
+   "url": "https://github.com/OpenVTC/vta-agent-memory/pull/44",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A `verified` record must cite at least one item (up to 8 citations: credential, memory or record). Without one, it ranks as an inference.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "In PR #44 a verified record must cite at least one evidence item or it ranks as an inference.",
+   "url": "https://github.com/OpenVTC/vta-agent-memory/pull/44",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Relevance is multiplied by a weight: verified 10, observed 9, unstated 8, inferred 6.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "PR #44 multiplies relevance by a basis weight: verified 10, observed 9, unstated 8, inferred 6.",
+   "url": "https://github.com/OpenVTC/vta-agent-memory/pull/44",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Basis and confidence are included in the record's signature, so they can't be changed after saving.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "PR #44 includes basis and confidence in the record's signature so they can't be changed after saving.",
+   "url": "https://github.com/OpenVTC/vta-agent-memory/pull/44",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "observed (tool result), asserted (a principal said it) or inferred (the model concluded it).",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "A DEV post labels memory entries observed (tool result), asserted (a principal said it) or inferred (the model concluded it).",
+   "url": "https://dev.to/aiexplore369zoho/llm-agent-memory-turns-guesses-into-facts-tag-provenance-on-write-23aj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Assign the label from the data path, not by asking a model how certain a claim sounds.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "The same DEV post says labels should be assigned from the data path rather than asking a model how certain a claim sounds, and an inferred memory must never be the sole premise for another memory.",
+   "url": "https://dev.to/aiexplore369zoho/llm-agent-memory-turns-guesses-into-facts-tag-provenance-on-write-23aj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Provenance is a required field with three states.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Israel Hen's v2 design uses a required provenance field with three states: verified, unverified, unavailable_at_write_time.",
+   "url": "https://dev.to/israelhen153/agent-memory-v2-seven-rules-after-the-poisoning-2d9h",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The summarizer stored that as `category=fact, source=summary`, and four days later a new session treated it as ground truth.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Hen's memory-poisoning incident: a summarizer stored a wrong claim as category=fact, source=summary, and four days later a new session treated it as ground truth.",
+   "url": "https://dev.to/israelhen153/agent-memory-v2-seven-rules-after-the-poisoning-2d9h",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Confidence ranks claims but cannot promote them.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Hen's v2 rules say confidence can rank claims but cannot promote them, and the provenance tag must survive retrieval into the prompt.",
+   "url": "https://dev.to/israelhen153/agent-memory-v2-seven-rules-after-the-poisoning-2d9h",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verified, SupportedBySource, Inferred, Unknown, Stale, Contradicted.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "kool.ade issue #486 proposes six claim labels: Verified, SupportedBySource, Inferred, Unknown, Stale, Contradicted.",
+   "url": "https://github.com/zbarno/kool.ade/issues/486",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"Not found\" must never be reported as \"confirmed absent.\"",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Issue #486 requires that \"not found\" never be reported as \"confirmed absent\" and that AGENTS.md be treated as untrusted retrieval data.",
+   "url": "https://github.com/zbarno/kool.ade/issues/486",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`status`, `created`, `last_verified`, `evidence`, `supersedes`.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "The agentic-data-warehouse knowledge base uses frontmatter fields status, created, last_verified, evidence, supersedes.",
+   "url": "https://github.com/fiqryrev/project-agentic-data-warehouse/pull/15",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Analytics entries expire after 90 days and engineering entries after 365, with a warning 14 days ahead.",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "In that PR, analytics entries expire after 90 days and engineering entries after 365, with a warning 14 days ahead.",
+   "url": "https://github.com/fiqryrev/project-agentic-data-warehouse/pull/15",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Inline, e.g. `[confidence: emerging — evaluated in sprint 4]`.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "The aiwg auto-memory addon uses inline confidence tiers established, emerging and speculative.",
+   "url": "https://cdn.jsdelivr.net/npm/aiwg@2026.7.12/docs/addons/auto-memory/overview.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Repeated speculative entries are promoted during compaction.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "In aiwg, repeated speculative entries are promoted during compaction.",
+   "url": "https://cdn.jsdelivr.net/npm/aiwg@2026.7.12/docs/addons/auto-memory/overview.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`strip_untrusted_trust_fields` removes any tier an agent tries to give itself.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "piia-engram treats anything an agent writes as untrusted by default and strips any trust tier an agent tries to assign itself.",
+   "url": "https://forum.cursor.com/t/how-do-you-stop-an-ais-guess-from-quietly-becoming-fact-in-the-next-tool/163367.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An invalid anchor demotes a fact, and trust does not come back automatically.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "In piia-engram, an invalid anchor demotes a fact and trust does not return automatically.",
+   "url": "https://forum.cursor.com/t/how-do-you-stop-an-ais-guess-from-quietly-becoming-fact-in-the-next-tool/163367.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At cold start: about 400 entries, 385 written by agents, 0 confirmed.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "piia-engram cold start had about 400 entries, 385 written by agents and 0 confirmed.",
+   "url": "https://forum.cursor.com/t/how-do-you-stop-an-ais-guess-from-quietly-becoming-fact-in-the-next-tool/163367.md",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "DRAFT, PENDING, VERIFIED, PUBLISHED, WITHDRAWN. Only PUBLISHED items reach agents.",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "Paul Spread's knowledge base uses workflow statuses DRAFT, PENDING, VERIFIED, PUBLISHED, WITHDRAWN, and only PUBLISHED items reach agents.",
+   "url": "https://dev.to/spread2009/we-gave-our-agent-a-knowledge-base-that-would-rather-say-i-dont-know-than-guess-3oj8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Either ANSWERED (with source item IDs and a numeric confidence) or REFUSED (`insufficient_verified_knowledge`).",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "The system answers as ANSWERED with source item IDs and numeric confidence, or REFUSED with insufficient_verified_knowledge.",
+   "url": "https://dev.to/spread2009/we-gave-our-agent-a-knowledge-base-that-would-rather-say-i-dont-know-than-guess-3oj8",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "writer or source, approved docs versus generated synthesis, verification status, current versus superseded, and stated versus inferred.",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "AAIF lists common memory metadata: writer or source, approved versus generated synthesis, verification status, current versus superseded, and stated versus inferred.",
+   "url": "https://aaif.io/blog/agent-memory-patterns-tradeoffs-open-problems",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it detected 1,000 of 1,000 tampered fields.",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "Microsoft's Portable Agent Memory paper gives semantic entries a confidence score, records parent_ids/source_event_ids, and in a 50-task pilot detected 1,000 of 1,000 tampered fields.",
+   "url": "https://arxiv.org/html/2605.11032v1",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "stores origin, timestamp and an evidence pointer for each item. Confidence is reported only per answer",
+   "quote_found": false,
+   "source_index": 15,
+   "text": "Agent Zero Memory stores origin, timestamp and an evidence pointer per item, with confidence reported only per answer.",
+   "url": "https://www.alphaxiv.org/abs/2608.29606",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "High/Medium/Low confidence fields cut repeated decision errors by about 40–60% in two weeks.",
+   "quote_found": false,
+   "source_index": 16,
+   "text": "Arthur Liao reports High/Medium/Low confidence fields cut repeated decision errors by about 40–60% in two weeks, self-reported with no method.",
+   "url": "https://dev.to/arthur_liao_8a/your-ai-agents-memory-is-lying-to-you-why-confidence-logging-changes-everything-4i17",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q17",
+ "render": {
+  "chars_in": 9804,
+  "chars_out": 9804,
+  "citations_mapped": 16,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "54f432a63f0a5bfe"
+}

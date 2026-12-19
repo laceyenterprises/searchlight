@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "3fb5fe7a61378f99",
+ "resolved_url": "https://tianpan.co/blog/2026/04/10/agent-memory-poisoning-persistent-compromise",
+ "url": "https://tianpan.co/blog/2026/04/10/agent-memory-poisoning-persistent-compromise",
+ "verdicts": {
+  "The article recommends a cryptographic checksum on each agent memory entry to detect tampering after storage.": 1,
+  "The article recommends a trust score on each agent memory entry, composed from source reliability, corroboration by other sources, and age.": 1,
+  "The article recommends ranking memories corroborated by multiple independent sources higher than single-source entries.": 1,
+  "The article recommends that each memory entry carry a cryptographic checksum to detect tampering after storage.": 1,
+  "The article recommends that each memory entry carry a timestamp recording when it was created and last accessed.": 1,
+  "The article recommends that each memory entry carry a trust score combining source reliability, corroboration by other sources, and age.": 1,
+  "The article recommends that every agent memory entry carry a source identifier metadata field naming the agent, user, or document that created it.": 1,
+  "The article recommends that every agent memory entry carry a source identifier naming the agent, user, or document that created it.": 1,
+  "The article recommends timestamps on agent memory entries recording both creation time and last access time.": 1,
+  "The article recommends weighting retrieval results by provenance metadata, ranking memories from authenticated admin actions above those derived from external documents.": 1,
+  "The article says memories corroborated by multiple independent sources should rank higher than single-source entries.": 1,
+  "The article says retrieval should weight results by provenance metadata, ranking memories from authenticated admin actions above those derived from processing external documents.": 1
+ },
+ "version": "insight-verify-v4"
+}

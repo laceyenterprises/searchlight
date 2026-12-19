@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "db8b79f7d8da8ece",
+ "resolved_url": "https://www.infrasity.com/blog/top-developer-marketing-channels",
+ "url": "https://www.infrasity.com/blog/top-developer-marketing-channels",
+ "verdicts": {
+  "A Hacker News post that reaches the front page through community voting can generate massive visibility in the developer ecosystem, and many early-stage devtools startups have used Hacker News launches to gain early traction.": 1,
+  "For Dev.to, discovery happens through tags and trending feeds, and suggested KPIs include traffic to product documentation.": 1,
+  "For Stack Overflow, the suggested KPIs include click-through traffic from Stack Overflow to a product's documentation or site, and mentions or links from Stack Overflow appearing in search results.": 1,
+  "HackerNoon articles are distributed through newsletters and social channels, which are routes by which readers reach them.": 1,
+  "HackerNoon articles often rank in search engines and keep generating traffic long after publication because of the site's strong domain authority, making search a traffic source for them.": 1
+ },
+ "version": "insight-verify-v4"
+}

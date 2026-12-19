@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "e24a7ca09c1fb33b",
+ "resolved_url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf",
+ "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=16",
+ "verdicts": {
+  "The platform's internal team reported a 15% increase in defense success from the chargeback agent, with no significance test given.": 1,
+  "The retailer's chargeback agent was tested against outsourced human follow-up on more than 30,000 consumers initiating chargebacks.": 1
+ },
+ "version": "insight-verify-v4"
+}

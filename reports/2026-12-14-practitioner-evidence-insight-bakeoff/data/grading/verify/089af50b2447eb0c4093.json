@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "61354f363e24d260",
+ "resolved_url": "https://aclanthology.org/2025.findings-acl.875/",
+ "url": "https://aclanthology.org/2025.findings-acl.875",
+ "verdicts": {
+  "GaRAGe contains 2366 questions and over 35K annotated passages retrieved from both private document sets and the Web.": 1,
+  "GaRAGe found performance was particularly reduced for time-sensitive questions and when drawing knowledge from sparser private grounding sources.": 1,
+  "GaRAGe is a RAG benchmark with human-curated long-form answers and annotations of each grounding passage, enabling fine-grained evaluation of whether LLMs identify relevant grounding when generating answers.": 1,
+  "GaRAGe measured attribution to relevant sources, with F1 at most 58.9% across evaluated LLMs.": 1,
+  "In GaRAGe evaluations, state-of-the-art LLMs reached at most a 60% Relevance-Aware Factuality Score when grounding answers strictly on annotated relevant passages, tending to over-summarise.": 1,
+  "In GaRAGe, models reached at most a 31% true positive rate in deflecting when no relevant grounding was available.": 1
+ },
+ "version": "insight-verify-v4"
+}

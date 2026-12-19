@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "329eb0a73c2650af",
+ "resolved_url": "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/",
+ "url": "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding",
+ "verdicts": {
+  "In Sonar's 2026 State of Code Developer Survey, developers rated writing documentation as the AI use case with the highest effectiveness, at 74% effective.": 1,
+  "In Sonar's survey, 59% of developers rated AI as effective for generating tests.": 1,
+  "In Sonar's survey, 66% of developers rated AI as effective for explaining or understanding existing code.": 1
+ },
+ "version": "insight-verify-v4"
+}

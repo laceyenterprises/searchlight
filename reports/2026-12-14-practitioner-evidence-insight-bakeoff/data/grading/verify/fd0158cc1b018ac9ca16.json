@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "3541c2939565c723",
+ "resolved_url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+ "url": "https://link.springer.com/article/10.1007/s43681-026-01330-w",
+ "verdicts": {
+  "The article argues that factual correctness, human review, and disclosure alone cannot establish responsible AI-assisted scientific writing, because none shows whether an author responsibly endorsed a claim.": 1,
+  "The article holds that an honest error in AI-assisted authorship need not be misconduct but still creates an obligation to correct the scholarly record.": 1,
+  "The article says authors must adjust the required level of diligence for AI-assisted scientific documents to the context rather than apply a uniform standard.": 1,
+  "The article states that neither human review nor disclosure establishes that claims in AI-assisted scientific writing were adequately verified.": 1
+ },
+ "version": "insight-verify-v4"
+}

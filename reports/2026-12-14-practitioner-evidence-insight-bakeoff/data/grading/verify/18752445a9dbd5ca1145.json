@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "075a7db41e1c99f4",
+ "resolved_url": "https://digitalvision.cloud/fact-check-by-prompt-practical-templates-journalists-and-pub",
+ "url": "https://digitalvision.cloud/fact-check-by-prompt-practical-templates-journalists-and-pub",
+ "verdicts": {
+  "The guide lists prohibited AI uses: unsupported factual assertions, generating unnamed sources, and filling reporting gaps without disclosure.": 1,
+  "The guide recommends labeling every AI-verified claim internally by source class, such as primary, official, secondary, database, interview, or inferred.": 1,
+  "The guide says a high-stakes story should not move from draft to publication on a claim extraction prompt alone; it should pass provenance and numeric validation before an editor's final call.": 1,
+  "The guide says publishers should write a short AI policy that sets allowed tasks (summarization, extraction, classification, supervised drafting) and prohibited uses.": 1,
+  "The guide says that in breaking news, AI should extract claims and locate source material, while editors decide newsworthiness, context, and wording.": 1,
+  "The newsroom guide recommends that every AI-assisted claim carry a status, a source class, a confidence level, and a human sign-off before publication.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6b592335cb097c8d",
+ "resolved_url": "https://www.getmacha.com/blog/knowledge-base-coverage-audit-ai-agent",
+ "url": "https://www.getmacha.com/blog/knowledge-base-coverage-audit-ai-agent",
+ "verdicts": {
+  "A data engineer on r/AI_Agents (July 2026) recommended logging retrieved chunks next to the final answer so query, chunks and answer can be inspected, which is needed to know what the agent retrieved.": 1,
+  "In the incorrect-answer log approach, every confident wrong answer pointed to either a stale article or a feature with no article, so the model effectively produced the gap report.": 1,
+  "Teams audited their agent by pulling the last 50 conversations where it was wrong, corrected by a human, or escalated, recording the cited article, and sorting each into exactly one of four buckets (no article, stale article, wrong article retrieved, or article fine but account data missing).": 1,
+  "Teams build a fixed set of 30 real customer questions taken verbatim from tickets, covering high-volume intents and risky policies, and run it before and after each content change to measure whether a fix worked.": 1,
+  "The article-by-article, last-verified-date review missed the worst problems because teams did not know which articles the agent actually pulled from; running the agent's incorrect-answer logs against the knowledge base worked better.": 1,
+  "The audit treats the audit as failing if more than 15 of the 50 sampled bad answers fall in bucket 1 (no article existed), meaning content does not cover demand.": 1
+ },
+ "version": "insight-verify-v4"
+}

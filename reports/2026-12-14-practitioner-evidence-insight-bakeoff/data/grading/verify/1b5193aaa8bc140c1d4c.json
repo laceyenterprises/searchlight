@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "e4ab93c341f4f3db",
+ "resolved_url": "https://dl.acm.org/doi/10.1145/3770855.3818332",
+ "url": "https://doi.org/10.1145/3770855.3818332",
+ "verdicts": {
+  "In Nubank's tests the AI was within roughly 1–10 points of expert humans on NPS in four use cases but 23.6 points below them in debt management.": null,
+  "Nubank launched production agent variants in online A/B tests, initially at 1% traffic, against the legacy support solution.": null
+ },
+ "version": "insight-verify-v4"
+}

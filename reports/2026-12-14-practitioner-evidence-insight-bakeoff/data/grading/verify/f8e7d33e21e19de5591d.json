@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "fe9bf8f99a177de1",
+ "resolved_url": "https://www.comm100.com/blog/guide-to-customer-service-automation/",
+ "url": "https://www.comm100.com/blog/guide-to-customer-service-automation/",
+ "verdicts": {
+  "Comm100 reported that AI agents handled 75.3% of chats on sites where they were deployed.": 1,
+  "Comm100 reported that human agent workloads dropped 5.8% over the year after AI agent deployment, with customer satisfaction holding steady at 4.1.": 0,
+  "Comm100's 2026 AI Live Chat Benchmark Report, covering over 220 million live chat interactions across 18 industries, found AI Agents handled 75.3% of chats on sites where they were deployed.": 1,
+  "Comm100's 2026 benchmark found customer satisfaction with chatbot interactions rose 9.1% as AI deployments matured, while overall CSAT held steady at 4.1 out of 5.": 1,
+  "In Comm100's 2026 AI Live Chat Benchmark Report, AI Agents handled 75.3% of chats on sites where they were deployed.": 1,
+  "In Comm100's 2026 benchmark, human agent workloads dropped 5.8% over the year after AI agent deployment.": 0,
+  "In Comm100's 2026 benchmark, human agent workloads dropped 5.8% over the year as AI agents were deployed.": 1,
+  "In Comm100's 2026 benchmark, overall customer satisfaction held steady at 4.1 out of 5 while AI agents handled most chats.": 1,
+  "Teams in Comm100's 2026 benchmark saw customer satisfaction with chatbot interactions rise 9.1% as AI deployments matured.": 1,
+  "The Comm100 2026 AI Live Chat Benchmark Report analyzed over 220 million live chat interactions across 18 industries.": 1
+ },
+ "version": "insight-verify-v4"
+}

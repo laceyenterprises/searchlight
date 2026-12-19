@@ -1,0 +1,565 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "d7229080abdaacb3",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "20 people a day. With Draft.dev the number has grown to over 1,500 per workday.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Earthly's organic blog traffic grew from about 20 visitors a day before working with Draft.dev to over 1,500 per workday afterward.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I published two posts in 2023, none in 2024, and returned with seven posts in 2025.",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 2,
+   "text": "Sahan Serasinghe's engineering blog published two posts in 2023, none in 2024, and seven in 2025, yet its existing articles kept attracting readers during the publishing pause.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ブログのビュー数が、11月までの平均に比べて3倍になった",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "GROOVE X's tech blog reported that after the 2024 advent calendar, blog page views rose to about three times the average seen through November.",
+   "url": "https://tech.groove-x.com/entry/2501-tech-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "overall page visitors have doubled while google search traffic is close to 4x",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x/",
+   "source_index": 4,
+   "text": "Endform's overall site visitors doubled within four months of working with Hackmamba after the company changed its content publishing approach.",
+   "url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**6,000+ readers** on the public changelog over six weeks.",
+   "quote_found": true,
+   "resolved_url": "https://trydock.ai/blog/business-agents",
+   "source_index": 5,
+   "text": "Dock's public changelog drew more than 6,000 readers over six weeks of shipping publicly and frequently.",
+   "url": "https://trydock.ai/blog/six-weeks-of-building-in-public",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There were times where the team published an average of 20 monthly blog posts while monthly traffic remained flat.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Twilio's Developer Blog team reported that at times it published an average of 20 blog posts per month while monthly traffic stayed flat, showing that higher publishing volume did not guarantee immediate traffic growth.",
+   "url": "https://marcusbattle.com/work/developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "定期的に記事を出していくほうが前回の記事で興味を持った人が続けて記事を見てくれるので、結果的には効果が出るということもわかりました。",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "KAKEHASHI's tech blog team found that publishing articles regularly means readers interested in a previous article keep reading later ones, so a steady cadence produced a viewership benefit.",
+   "url": "https://kakehashi-dev.hatenablog.com/entry/2023/12/02/124000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The eagle eyed amongst you might have noticed that 45 posts is less than 52. This is because I went bi-weekly a few months ago.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Tom Elliott's The Friday Deploy blog moved from weekly to bi-weekly posting, which is why it has 45 posts rather than 52 in its first year, alternating with posts on the Ocuroot blog.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the results were rather average with an average of **4\\.2 page views per day**",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Nicolas Brondin-Bernard's blog averaged about 4.2 page views per day (128 page views over 30 days) in the March 14 - April 13, 2020 baseline period, when he published roughly one article a week.",
+   "url": "https://code-garage.com/en/blog/publish-1-tech-blog-post-per-day-the-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**総投稿数は54** でした。1年=約52週として、「毎週投稿しつづけました！」と言いたいところですが、めちゃくちゃばらつきがあります。",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Nealle Developer's Blog (a company tech blog) published 54 posts in its first year, though publishing frequency varied widely rather than being consistently weekly.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A 346% increase in monthly blog visitors within 6 months",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Earthly reported a 346% increase in monthly blog visitors within 6 months of ramping up its content production with Draft.dev.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While I was not publishing, the existing articles continued answering questions, appearing in search results, and bringing new readers to the site.",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 2,
+   "text": "During the publishing pause, Serasinghe's existing articles kept answering questions, appearing in search results, and bringing in new readers.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "こちらはいつもより5倍くらいアクセスが増加し、驚きました。",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "GROOVE X's tech blog reported that its most-viewed article among the 25 advent calendar posts, 「工場でLOVOTができるまで」, got roughly five times its usual access.",
+   "url": "https://tech.groove-x.com/entry/2501-tech-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google search traffic grew to nearly 4× its previous level",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x/",
+   "source_index": 4,
+   "text": "Endform's Google search traffic grew to nearly 4x its previous level within four months of working with Hackmamba.",
+   "url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Readers came back because there was always something new — even when the new thing was small. The cadence created the readership.",
+   "quote_found": true,
+   "resolved_url": "https://trydock.ai/blog/business-agents",
+   "source_index": 5,
+   "text": "Dock reported that publishing several changelog entries per week made readers return, so the cadence itself created the readership.",
+   "url": "https://trydock.ai/blog/six-weeks-of-building-in-public",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the Blog recorded 9,831 organic views, up 103% week over week, while its reported conversion rate fell from 2% to 1%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Twilio's Developer Blog recorded 9,831 organic views in the week of May 10, 2026, up 103% week over week, while its reported conversion rate fell from 2% to 1%.",
+   "url": "https://marcusbattle.com/work/developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "View数は気にしないようにしました。",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "KAKEHASHI's tech blog team treats view counts as a metric to not fixate on, because over-focusing on views raises the writing hurdle and reduces the number of internal writers.",
+   "url": "https://kakehashi-dev.hatenablog.com/entry/2023/12/02/124000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Writing a post a week takes a decent amount of energy, and writing two posts amongst everything else I was doing for the business was a bit too much.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Elliott said writing a weekly post took substantial energy, and writing two posts a week alongside other business work was too much, which led to the cadence change.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "### Result: 128 page views",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The baseline period (March 14 - April 13, 2020) for Nicolas Brondin-Bernard's blog totaled 128 page views.",
+   "url": "https://code-garage.com/en/blog/publish-1-tech-blog-post-per-day-the-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**総PVは約6万** でした。1記事あたり1,000PV超えで、企業のテックブログとしてはかなり読まれているのでは！？",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Nealle Developer's Blog's first-year total was about 60,000 page views, averaging over 1,000 PV per article.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We still do our own writing for the blog, we use Draft.dev to augment our content creation process.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Earthly raised its publishing cadence from once a week in-house to the 4-5 articles weekly an investor recommended, by using Draft.dev to augment its own writing.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reaching 307,476 pageviews in its first three and a half years, then adding 155,886 views over the next three years for a total of 463,362 recorded pageviews",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 2,
+   "text": "The blog recorded 307,476 pageviews in its first three and a half years and then added 155,886 over the next three years, for 463,362 lifetime pageviews, a span that includes the 2023-2024 low-publishing period.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1日も遅れずに25日埋めることができた",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "GROOVE X's tech blog managed to publish all 25 days of the 2024 advent calendar without a single delay, after the 2023 edition had days with late articles.",
+   "url": "https://tech.groove-x.com/entry/2501-tech-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "New articles appeared about once every two weeks.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x/",
+   "source_index": 4,
+   "text": "Before the change, Endform published new articles only about once every two weeks, because drafts waited on founders' limited time for writing and editing.",
+   "url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**22 unsolicited inbound conversations** from the changelog and blog. About a third converted to design partners.",
+   "quote_found": true,
+   "resolved_url": "https://trydock.ai/blog/business-agents",
+   "source_index": 5,
+   "text": "Dock's public build-in-public effort produced 22 unsolicited inbound conversations from the changelog and blog, about a third of which became design partners.",
+   "url": "https://trydock.ai/blog/six-weeks-of-building-in-public",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I helped increase Developer Blog organic views by approximately 900% within my first 18 months.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Twilio's Developer Blog organic views grew approximately 900% within the first 18 months after the founding developer content member joined in September 2018.",
+   "url": "https://marcusbattle.com/work/developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ミニマムでも隔週に1度の記事公開というKPIを置いています。",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "KAKEHASHI set a minimum KPI of one article published every two weeks, prioritizing article count and uninterrupted publishing over per-article view counts.",
+   "url": "https://kakehashi-dev.hatenablog.com/entry/2023/12/02/124000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I’ve slowly amassed 109 subscribers, who’ve trickled in throughout the year. I’ve been pleasantly surprised by how attentive my subscribers have been, with my posts typically being read by ~50% of my ",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Friday Deploy had 109 subscribers after its first year, and typical posts were read by about 50% of them.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "### Result: 308 page views",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the April 14 - May 13, 2020 period, when Brondin-Bernard started writing more and sharing on social media, the blog got 308 page views.",
+   "url": "https://code-garage.com/en/blog/publish-1-tech-blog-post-per-day-the-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**総はてなブックマーク数は2401でした。** 1記事あたり平均で約44。",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Nealle Developer's Blog's articles earned a combined 2,401 Hatena bookmarks in the first year, averaging about 44 per article.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One to two full workdays. Between four people, that’s one to two days for each person per month.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Before the change, Earthly was publishing once a week, and each post took one to two full workdays to write.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The break had not erased the audience. It gave me a chance to return with different experiences and better questions.",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 2,
+   "text": "Serasinghe concluded that the pause did not erase the audience, and that returning to writing in 2025 brought new topics and better questions.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "SNSでたくさんコメント、反応をもらえた",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "GROOVE X's tech blog got many comments and reactions on social media in 2024, after it began posting every daily update to the SW team's X account.",
+   "url": "https://tech.groove-x.com/entry/2501-tech-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Endform moved from publishing roughly once every two weeks to a more consistent content cadence",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x/",
+   "source_index": 4,
+   "text": "Endform moved from roughly biweekly publishing to a more consistent content cadence, using a repeatable briefing, review, and editing workflow with templates for recurring formats.",
+   "url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The thread had more engagement than any of our launch posts.",
+   "quote_found": true,
+   "resolved_url": "https://trydock.ai/blog/business-agents",
+   "source_index": 5,
+   "text": "Dock's thread about a six-hour outage had more engagement than any of its launch posts, and readers said watching the recovery built trust.",
+   "url": "https://trydock.ai/blog/six-weeks-of-building-in-public",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By May 2026, we expanded our activity reporting to include maintained and updated posts alongside newly published content.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "By May 2026 the Twilio Developer Blog team expanded activity reporting to include maintained and updated posts alongside newly published content.",
+   "url": "https://marcusbattle.com/work/developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "記事ストックが十分にある時は毎週の記事公開に切り替えていました。",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "KAKEHASHI's tech blog kept a biweekly publishing cadence since release, and switched to weekly publishing when it had enough article stock.",
+   "url": "https://kakehashi-dev.hatenablog.com/entry/2023/12/02/124000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A typical post with minimal promotion (repost on BlueSky and LinkedIn plus SubStack emails) will get about 100 views over the first few days.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A typical Friday Deploy post with minimal promotion gets about 100 views in the first few days.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "which allowed me to more than double my number of page views in 1 month!",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Brondin-Bernard's first daily article, on Tailwind CSS, along with an off-topic counterfactual essay, helped more than double page views in one month.",
+   "url": "https://code-garage.com/en/blog/publish-1-tech-blog-post-per-day-the-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ブログ開設2ヶ月で毎週投稿が途切れてしまい、9月10月には月に1本だけという状況が続いた",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Nealle Developer's Blog's weekly posting streak broke after two months, and posting dropped to one article per month in September and October, before the advent calendar.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We had a series of articles on Makefiles written and they’ve brought 5,000 visitors in the last 28 days.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Earthly's Makefile article series brought 5,000 visitors in 28 days.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just five articles account for roughly 46% of all the pageviews the blog has recorded since launch.",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 2,
+   "text": "Five articles account for roughly 46% of all lifetime pageviews, indicating that a few durable posts drive readership more than a constant publishing schedule.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "10月にキックオフ、11月には担当とだいたいのテーマが決まってる状態で開始するようにしました。",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "GROOVE X's SW team addressed 2023's problems (tight schedule, late articles, inconsistent social posting) by starting preparation earlier, assigning roughly one article per team, adding review, linking to social media and preparing reserve articles.",
+   "url": "https://tech.groove-x.com/entry/2501-tech-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we've had blog articles that have really made a splash in the right communities.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x/",
+   "source_index": 4,
+   "text": "Endform reported that some of its blog articles gained traction in the Playwright communities it wanted to reach.",
+   "url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The fact that 41 posts shipped in 6 weeks is because none of them were standalone marketing efforts.",
+   "quote_found": true,
+   "resolved_url": "https://trydock.ai/blog/business-agents",
+   "source_index": 5,
+   "text": "Dock published 41 blog posts in six weeks because posts were a byproduct of workspace activity rather than standalone marketing efforts.",
+   "url": "https://trydock.ai/blog/six-weeks-of-building-in-public",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a cross-team audit identified 29 articles with fewer than 100 page views and no signups over approximately six months for review.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A March 2026 cross-team audit of the Twilio Developer Blog identified 29 articles with fewer than 100 page views and no signups over about six months for review, to be rewritten or archived.",
+   "url": "https://marcusbattle.com/work/developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "現在は幸いなことに記事執筆者も増え、定常的に毎週記事を公開できるようになりました。",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "KAKEHASHI reports that the number of writers grew and the team can now publish an article every week on a steady basis.",
+   "url": "https://kakehashi-dev.hatenablog.com/entry/2023/12/02/124000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This post gathered more than double the views of any single posts, and even a few likes for good measure.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The blog's most popular post, about the GoTH stack, received more than double the views of any other single post, helped by being shared on /r/golang.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "### Result: 1139 page views",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After a month of daily publishing (5 articles a week), Brondin-Bernard's blog reached 1139 page views in May 14 - June 13, 2020.",
+   "url": "https://code-garage.com/en/blog/publish-1-tech-blog-post-per-day-the-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "結果としては29記事を投稿でき、初めてのアドカレにしては上々だったのではないでしょうか。",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Nealle Developer's Blog ran its first advent calendar in December and published 29 articles during it.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There’s one on Docker Networking, that brings in 100 people per workday. There’s another one on Docker Multi-Stage that brings in 75 visitors per workday.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Earthly's Docker Networking article brings in 100 visitors per workday, and its Docker Multi-Stage article brings in 75 per workday.",
+   "url": "https://draft.dev/learn/creating-high-quality-technical-content-increases-blog-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My highest-traffic article is an introduction to in-memory caching that I published in January 2020. Years later, it is still the largest entry point to the site.",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 2,
+   "text": "The blog's top article, an in-memory caching introduction published in January 2020, remained the largest entry point to the site years later.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "記事が遅れてしまった日があった",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In 2023, GROOVE X's tech blog advent calendar was completed but with many reflections, including a too-tight schedule, some late articles, and inconsistent social media announcements.",
+   "url": "https://tech.groove-x.com/entry/2501-tech-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Blog posts were written when we had extra time, and editing took a long time.",
+   "quote_found": true,
+   "resolved_url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x/",
+   "source_index": 4,
+   "text": "Endform's co-founder said the earlier inconsistency came from writing posts only when there was spare time and from slow editing, leading to new content only every couple of weeks.",
+   "url": "https://hackmamba.io/case-study/how-endform-doubled-site-visitors-and-grew-search-traffic-4x",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The threads got engagement but they didn't drive traffic back.",
+   "quote_found": true,
+   "resolved_url": "https://trydock.ai/blog/business-agents",
+   "source_index": 5,
+   "text": "Dock dropped cross-posting blog content as Twitter/LinkedIn threads because the threads got engagement but did not drive traffic back to the blog.",
+   "url": "https://trydock.ai/blog/six-weeks-of-building-in-public",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Developer Blog signup intents |Up 153% year over year in May 2026, according to internal reporting",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Twilio Developer Blog signup intents were up 153% year over year in May 2026, according to internal reporting.",
+   "url": "https://marcusbattle.com/work/developer-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "テックブログは短期で成果を求めるものではなく、焦らず続けていればView数も伸びてくるものと考えるのが良いです。",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "KAKEHASHI's team advises that tech blog results should not be expected in the short term; continuing without rushing lets view counts grow over time.",
+   "url": "https://kakehashi-dev.hatenablog.com/entry/2023/12/02/124000",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most of my posts are going through a pattern if a burst of views over a week or two, then nothing.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Elliott's posts typically get a burst of views over a week or two and then little afterward, with little traffic apparently coming from search.",
+   "url": "https://thefridaydeploy.substack.com/p/a-year-of-the-friday-deploy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**it's still an increase of almost 900% compared to my reference period**",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The 1139 page views in the daily-publishing month were an increase of almost 900% over the baseline period.",
+   "url": "https://code-garage.com/en/blog/publish-1-tech-blog-post-per-day-the-results",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "逆にアドベントカレンダー期間は明らかにアクセスが多く、はてなブックマークも多くなる傾向にありました。",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "During the advent calendar period, Nealle Developer's Blog saw clearly higher access and more Hatena bookmarks, contrary to the worry that many same-day posts would compete and reduce readership.",
+   "url": "https://nealle-dev.hatenablog.com/entry/2025/04/30/152806",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06"
+}

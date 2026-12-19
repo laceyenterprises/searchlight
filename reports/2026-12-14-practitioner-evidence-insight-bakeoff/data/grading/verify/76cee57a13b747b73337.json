@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "fe29f9148be8b649",
+ "resolved_url": "https://libguides.library.tmc.edu/c.php",
+ "url": "https://libguides.library.tmc.edu/c.php?g=1475585&p=10988143",
+ "verdicts": {
+  "Annual Reviews has no formal AI policy and tells invited authors to check with their Annual Reviews Production Editor about AI use in manuscript creation, which routes the question to a production editor rather than a subject-matter reviewer.": 1,
+  "The American Society for Cell Biology and the American Society of Tropical Medicine and Hygiene have no formal AI policy, so no documented subject-matter review workflow for AI-assisted drafts exists for them.": 0,
+  "The TMC Library guide reports that publisher rules on the use of generative AI vary widely, so the evidence does not show a single common workflow for assigning subject-matter review of AI-assisted drafts.": 1,
+  "Thieme documents AI disclosure and transparency requirements in its authorship section, but the source does not describe who reviews AI-assisted drafts for subject-matter accuracy.": 1
+ },
+ "version": "insight-verify-v4"
+}

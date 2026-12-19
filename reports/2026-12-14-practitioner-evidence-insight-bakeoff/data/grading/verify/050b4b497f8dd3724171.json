@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "07621e31816b0a5d",
+ "resolved_url": "https://creativeminds.dev/blog/agent-action-approval-gates/",
+ "url": "https://creativeminds.dev/blog/agent-action-approval-gates/",
+ "verdicts": {
+  "High-risk actions such as external emails, irreversible operations, financial actions, and production-touching changes always go to a human for explicit approval, and the policy engine cannot approve them.": 1,
+  "Low-risk actions (read-only, idempotent, or strictly internal) execute automatically with no policy check, human approval, or queue.": 1,
+  "Medium-risk actions (contained, reversible or auditable internal writes) go through a deterministic policy engine and execute without a human if the rules pass; failures are denied or escalated depending on failure type.": 1,
+  "Per-action-context rules can set thresholds for human review, such as refunds above $500 requiring a human, or changes to sensitive fields requiring the customer's last-modified date to be older than seven days.": 1,
+  "The cmdev blog describes routing agent actions into three risk tiers (low, medium, high) so that humans are reserved for actions where their judgment changes outcomes.": 1,
+  "The policy engine evaluates per-tool, per-tenant, and per-action-context layers, and if any layer escalates, the action goes to a human regardless of the other layers.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "e7f7ed30d053b035",
+ "resolved_url": "https://commandline.microsoft.com/continuous-improvement-of-agents-evaluation-of-evals/",
+ "url": "https://commandline.microsoft.com/continuous-improvement-of-agents-evaluation-of-evals/",
+ "verdicts": {
+  "Microsoft builds evals from production traces: domain experts complete 'This response should have...' and split requirements into universal rubrics and task-specific criteria.": 1,
+  "Microsoft changes one lever at a time and reruns the same evaluation set, keeping the new version only if it scores better without violating guardrails.": 1,
+  "Microsoft's loop has monitoring surface new error cases, and experts turn them into new tasks and criteria so the dataset grows where the agent is weakest.": 1
+ },
+ "version": "insight-verify-v4"
+}

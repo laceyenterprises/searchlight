@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d661965045216798",
+ "resolved_url": "https://hackmamba.io/developer-marketing/developer-marketing-channels/",
+ "url": "https://hackmamba.io/developer-marketing/developer-marketing-channels",
+ "verdicts": {
+  "A Reddit thread on a developer-marketing topic ranks on Google and brings in hundreds of visitors, showing Reddit threads can send sustained search-driven traffic.": 0,
+  "Developer newsletters such as TLDR reach over 1.25 million readers and are a channel for placing technical content in front of developers.": 1,
+  "GitHub referral traffic to documentation or product sites is a KPI for the GitHub channel.": 1,
+  "The source recommends compound-first channels (GitHub, Stack Overflow, Reddit) before paid amplification channels such as newsletters, workshops and creator partnerships.": 1,
+  "WarpStream's founders hosted an AMA in r/apachekafka that drew 43 upvotes and 64 comments, and linked to blog posts in answers, using Reddit to send readers to their content.": 1,
+  "WarpStream's team linked to blog posts when questions touched on deeper topics, distributing their blogs through Reddit.": 1
+ },
+ "version": "insight-verify-v4"
+}

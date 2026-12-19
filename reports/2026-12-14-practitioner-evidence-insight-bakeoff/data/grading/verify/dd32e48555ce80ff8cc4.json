@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "8e1d9ace3b11dad5",
+ "resolved_url": "https://www.niemanlab.org/2024/03/ai-news-thats-fit-to-print-the-new-york-times-editorial-ai-director-on-the-current-state-of-ai-powered-journalism/",
+ "url": "https://www.niemanlab.org/2024/03/ai-news-thats-fit-to-print-the-new-york-times-editorial-ai-director-on-the-current-state-of-ai-powered-journalism",
+ "verdicts": {
+  "Six months later, the same articles were thoroughly updated by humans who were then credited by name and photograph under the heading \"Our experts.\"": 1,
+  "Some of the AI-written articles also plagiarized from other sources, a further problem of writing copy whole-cloth with generative AI.": 1,
+  "The article describes AI-generated articles (published without human authorship) as riddled with errors typical of LLM hallucinations that had to be corrected, but gives no numerical share of articles needing corrections.": 1
+ },
+ "version": "insight-verify-v4"
+}

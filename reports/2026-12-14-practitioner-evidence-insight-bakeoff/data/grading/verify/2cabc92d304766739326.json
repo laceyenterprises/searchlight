@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "38282e89324920db",
+ "resolved_url": "https://affine.pro/blog/customer-knowledge-base",
+ "url": "https://affine.pro/blog/customer-knowledge-base",
+ "verdicts": {
+  "AFFiNE advises tying content review triggers to product releases and assigning content owners as the fix for content decay caused by absent review processes.": 1,
+  "AFFiNE describes a product release by engineering as the most effective trigger for refreshing knowledge-base articles, rather than a calendar date.": 1,
+  "AFFiNE identifies a diagnostic trigger for content decay: more than 40% of articles not updated in six months, along with falling helpfulness scores.": 1,
+  "AFFiNE recommends that when engineering ships a release, every article tagged to the affected feature area be flagged for update.": 1,
+  "AFFiNE suggests calendar-based review cadences by content stability: quarterly for moderately stable content and six-monthly or annually for rarely changing content.": 1,
+  "AFFiNE suggests that agents rarely linking existing articles in ticket responses signals unreliable content, prompting an audit and update of the 20 most-avoided articles with subject matter expert input.": 1
+ },
+ "version": "insight-verify-v4"
+}

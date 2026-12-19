@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "fbb5879d9abc2801",
+ "resolved_url": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+ "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data",
+ "verdicts": {
+  "Despite lower per-post engagement, total weekly reactions rose with posting frequency in Flypost's LinkedIn data: 12 per week for under 1.5 posts/week, 39 for 1.5–4, and 42 for 4+.": 1,
+  "Flypost advises that lower per-post engagement with more frequent posting is not a sign of failure, as weekly total is the metric that grows an audience.": 1,
+  "Flypost analyzed over 116,000 posts by more than 2,400 B2B creators; among creators under 10,000 followers, those posting under 1.5 times weekly had 31 reactions per post and 12 per week, versus 8 per post and 42 per week for four or more posts weekly.": 1,
+  "Flypost found that LinkedIn creators posting 1.5–4 times per week earned a typical 16 reactions per post, between the low-frequency (31) and high-frequency (8) groups.": 1,
+  "Flypost found that among creators under 10,000 followers, those posting 4+/week earned 8 reactions per post versus 31 for those under 1.5/week, but 42 versus 12 reactions per week.": 1,
+  "Flypost reported approximately 10% fewer reactions for a post following another within a day, and about 9% fewer for an earlier post followed by another within two days.": 1,
+  "Flypost reports that a raw pattern of frequent posters getting more per post shrank to almost nothing or vanished under a within-creator test.": 1,
+  "Flypost reports that each post at high frequency earns about a quarter as much as at low frequency, while the weekly total is over three times higher.": 1,
+  "Flypost states the per-post decline and weekly gain pattern holds across all audience sizes on LinkedIn.": 1,
+  "In Flypost's analysis of LinkedIn creators with similar-sized audiences (accounts under 10,000 followers), those posting under 1.5 times per week earned a typical 31 reactions per post, versus 8 reactions per post for those posting 4+ times per week.": 1,
+  "In flypost.io's analysis of 116,000+ posts from 2,400+ B2B LinkedIn creators, the pattern that frequent posters get more engagement per post shrank to almost nothing or vanished once each creator was compared against their own posts.": 1,
+  "The flypost.io analysis covered 116,000+ posts from 2,400+ B2B creators and was run in July 2026 and re-run in October 2026.": 1,
+  "The flypost.io study compared each creator against their own posts (same person, same audience, same writing ability) to remove differences between people as a source of false results.": 1,
+  "The flypost.io study concluded that the apparent advantage of frequent posters per post was really measuring who was doing the posting, not posting frequency itself.": 1,
+  "flypost.io rates its evidence on posting frequency as weaker than the rest of its analysis, because each person has only one posting frequency and within-person comparison was not possible; the pattern cannot prove causation.": 1
+ },
+ "version": "insight-verify-v4"
+}

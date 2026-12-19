@@ -1,0 +1,18 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "069008ff45161707",
+ "resolved_url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087",
+ "url": "https://generative-ai-newsroom.com/the-news-industrys-genai-cautionary-tales-84387d1ca087",
+ "verdicts": {
+  "After an AI-assisted CNET story was cited for factual errors, the CNET Money editorial team did a full audit.": null,
+  "After one AI-assisted story was cited for factual errors, the CNET Money editorial team did a full audit of its AI-assisted stories.": null,
+  "Bloomberg had to correct at least three dozen AI-generated article summaries published in the first months of 2025, with errors including incorrect figures and incorrect attribution.": null,
+  "Bloomberg stated that 99 percent of its AI summaries currently meet its editorial standards, implying about 1% do not.": null,
+  "Bloomberg stated that 99 percent of its AI summaries meet its editorial standards, implying about 1% do not.": null,
+  "CNET's AI-assisted personal finance articles, first published in November 2022, were described as riddled with errors.": null,
+  "The Verge reported that more than half of CNET's AI-generated stories contained factual errors.": null,
+  "Wired counted that CNET corrected 41 of its 77 bot-written (AI-generated) articles, roughly 53%.": null,
+  "Wired counted that CNET corrected 41 of its 77 bot-written articles, about 53%.": null
+ },
+ "version": "insight-verify-v4"
+}

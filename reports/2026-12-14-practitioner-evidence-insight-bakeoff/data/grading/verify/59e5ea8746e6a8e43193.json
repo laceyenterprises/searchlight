@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "1799f88f4aed5cb9",
+ "resolved_url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership/",
+ "url": "https://www.cmoalliance.com/the-power-of-b2b-thought-leadership",
+ "verdicts": {
+  "The CMO Alliance article lists commercial indicators for measuring thought leadership: pipeline influence, deal velocity, and win rates.": 1,
+  "The CMO Alliance article says B2B buyers are often 60-70% through the decision process before speaking to sales.": 1,
+  "The CMO Alliance article says that when prospects already recognise a vendor's perspective, they move from awareness to decision faster, often eliminating weeks of vendor education.": 1,
+  "The CMO Alliance article says the return on thought leadership in 2026 is measured in Pipeline Velocity rather than traffic alone.": 1,
+  "The CMO Alliance article says thought leadership generates leads indirectly and strategically, influencing pipeline rather than acting as a direct response channel.": 1,
+  "The CMO Alliance article says thought leadership often influences pipeline rather than acting as a direct response channel, so direct attribution of qualified leads is limited.": 0
+ },
+ "version": "insight-verify-v4"
+}

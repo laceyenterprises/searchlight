@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "569831bdf46f7303",
+ "resolved_url": "https://crisp.chat/en/reports/state-of-ai-support/",
+ "url": "https://crisp.chat/en/reports/state-of-ai-support/",
+ "verdicts": {
+  "After an AI Agent hands off, Crisp operators typically take around one hour to respond.": 0,
+  "Crisp data (27,318 workspaces, 484.8 million conversations) shows median AI first response of 7 seconds in August 2026 versus 14 minutes for humans.": 0,
+  "Crisp does not publish end-to-end time-to-resolution.": 0,
+  "Crisp's human median first response moved from about 11 minutes to about 14 minutes.": 0,
+  "On human-only conversations, first-response time for AI-adopting teams rose to about 32 minutes by August versus about 13 minutes for never-adopters.": 0
+ },
+ "version": "insight-verify-v4"
+}

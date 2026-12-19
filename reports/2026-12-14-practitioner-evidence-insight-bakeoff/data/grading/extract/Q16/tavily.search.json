@@ -1,0 +1,564 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "3cee33ff6a984d4b",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "It is strong for documentation, help centers, manuals, and policy pages because it preserves the author’s structure",
+   "quote_found": true,
+   "resolved_url": "https://customgpt.ai/rag-chunking-strategies/",
+   "source_index": 1,
+   "text": "The source gives no measured effect of heading-based chunking on retrieval accuracy; it describes the approach only qualitatively, as strong for documentation, help centers, manuals, and policy pages.",
+   "url": "https://customgpt.ai/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Smaller chunks match narrow questions precisely but may lose nearby definitions, headings, exceptions, or steps.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Amazon Bedrock Knowledge Bases chunking article states that smaller chunks match narrow questions precisely but may lose nearby definitions, headings, exceptions, or steps.",
+   "url": "https://builder.aws.com/content/3IcXVXaS3xrA1NbAjG1PiPynNww/chunking-strategies-for-amazon-bedrock-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A 2025 clinical study that changed only the chunking strategy found that chunks following the content's own structure gave far more accurate answers than fixed-token chunks.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "A 2025 clinical study that changed only the chunking strategy found that structure-following chunks gave far more accurate answers than fixed-token chunks.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anthropic reported a 35% average reduction in top-20 retrieval failures in its tested datasets when using contextual embeddings.",
+   "quote_found": true,
+   "resolved_url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "source_index": 4,
+   "text": "The source states that Anthropic's 2024 Contextual Retrieval research reported a 35% average reduction in top-20 retrieval failures in tested datasets when using contextual embeddings (this is about contextual embeddings, not heading-based splitting).",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your document has clear headings or sections\nUse: `Structure-based splitting + Recursive splitting for oversized sections`",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The article gives no measured effect of section-heading splitting on retrieval accuracy; it only recommends structure-based splitting, with recursive splitting for oversized sections, for documents with clear headings or sections.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For Markdown and HTML-derived text, the most reliable structure is the heading hierarchy. Chunk first by header sections, then split oversized sections recursively.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The StackAI article recommends chunking Markdown/HTML-derived text first by header sections and then recursively splitting oversized sections, calling heading hierarchy the most reliable structure; it reports no measured retrieval accuracy effect.",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Uses structural elements such as headings, paragraphs, lists, tables, and callouts as natural boundaries.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies/",
+   "source_index": 7,
+   "text": "DigitalOcean's section-based chunking splits documents using structural elements such as headings, paragraphs, lists, tables, and callouts as natural boundaries.",
+   "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generic headings such as “Requirements” force the parser to look deeper into the content itself, slowing retrieval and reducing accuracy.",
+   "quote_found": true,
+   "resolved_url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction/",
+   "source_index": 8,
+   "text": "The Siteimprove article gives no measured effect of splitting knowledge-base articles by section heading on retrieval accuracy; it only qualitatively says generic headings such as \"Requirements\" slow retrieval and reduce accuracy.",
+   "url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Smaller fragments produced higher retrieval precision, while larger fragments substantially increased recall and improved answer quality as measured by token-level F1",
+   "quote_found": true,
+   "resolved_url": "https://yellow.ai/conversational/rag-chunking-strategies/",
+   "source_index": 9,
+   "text": "The source reports no measured retrieval-accuracy effect specifically for splitting by section heading; its only measured result concerns fixed chunk size, where smaller fragments gave higher retrieval precision.",
+   "url": "https://yellow.ai/conversational/rag-chunking-strategies",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "adaptive chunking achieved 87% accuracy versus 13% for fixed-size baselines (p = 0.001)",
+   "quote_found": true,
+   "resolved_url": "https://pub.towardsai.net/stop-blaming-your-llm-your-rag-system-is-failing-because-of-chunking-521e4dbdd20d",
+   "source_index": 10,
+   "text": "The article cites a 2025 clinical decision support study in which adaptive chunking reached 87% accuracy versus 13% for fixed-size baselines (p = 0.001); this is a comparison of adaptive versus fixed-size chunking, not section-heading splitting specifically.",
+   "url": "https://pub.towardsai.net/stop-blaming-your-llm-your-rag-system-is-failing-because-of-chunking-521e4dbdd20d",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Heading-based chunking uses H2, H3, and H4 sections as natural boundaries.",
+   "quote_found": true,
+   "resolved_url": "https://customgpt.ai/rag-chunking-strategies/",
+   "source_index": 1,
+   "text": "Heading-based chunking uses H2, H3, and H4 sections as natural chunk boundaries.",
+   "url": "https://customgpt.ai/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Larger chunks preserve context but may represent several topics, reducing precision and increasing generation tokens.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Larger chunks in Bedrock Knowledge Bases preserve context but may cover several topics, reducing precision and increasing generation tokens.",
+   "url": "https://builder.aws.com/content/3IcXVXaS3xrA1NbAjG1PiPynNww/chunking-strategies-for-amazon-bedrock-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The question set was small and medical, so treat the size of the gain with care.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The clinical study's question set was small and medical, so the size of the gain from structure-based chunking should be treated with care.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Internal RAG splits critical facts apart | Heading-aware or semantic chunking; parent-child retrieval | Recall@k / hit rate on a labeled question set",
+   "quote_found": true,
+   "resolved_url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "source_index": 4,
+   "text": "For internal RAG systems that split critical facts apart, the source recommends heading-aware or semantic chunking and parent-child retrieval, validated by Recall@k / hit rate on a labeled question set; it gives no measured accuracy figure for heading-based splitting.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Many documents already contain meaningful structure:\n- Markdown headings\n- HTML elements\n- PDF sections\n- Chapters",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The article lists Markdown headings, HTML elements, PDF sections, chapters, numbered clauses, FAQ entries and API endpoint headings as existing document structure that structure-based chunking can use.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Include a breadcrumb in chunk text, such as: Document Title → H1 → H2 → H3 This helps embeddings disambiguate similar subsections",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "StackAI suggests including a header breadcrumb (Document Title → H1 → H2 → H3) in chunk text so embeddings can disambiguate similar subsections, such as \"Retention\" under \"Security\" versus under \"Data Management\".",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Adjacent sections are merged or split based on the maximum chunk size (`max_chunk_size`).",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies/",
+   "source_index": 7,
+   "text": "DigitalOcean's section-based chunking merges or splits adjacent sections according to the maximum chunk size (max_chunk_size).",
+   "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Modern information retrieval systems prioritize well-structured content with clear heading hierarchies.",
+   "quote_found": true,
+   "resolved_url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction/",
+   "source_index": 8,
+   "text": "Siteimprove states that retrieval systems prioritize content with clear heading hierarchies, without giving a quantified accuracy figure.",
+   "url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tested 256, 512 and 1,024-token windows against LLM-based semantic segmentation on 225 question-answer pairs from the SQuALITY dataset",
+   "quote_found": true,
+   "resolved_url": "https://yellow.ai/conversational/rag-chunking-strategies/",
+   "source_index": 9,
+   "text": "A comparative chunk-granularity study tested 256, 512 and 1,024-token windows against LLM-based semantic segmentation on 225 question-answer pairs from the SQuALITY dataset.",
+   "url": "https://yellow.ai/conversational/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Chunking — how you split documents before indexing — determines:",
+   "quote_found": true,
+   "resolved_url": "https://pub.towardsai.net/stop-blaming-your-llm-your-rag-system-is-failing-because-of-chunking-521e4dbdd20d",
+   "source_index": 10,
+   "text": "The article states that chunking, meaning how documents are split before indexing, determines what content the retriever can find and whether answers are precise or vague.",
+   "url": "https://pub.towardsai.net/stop-blaming-your-llm-your-rag-system-is-failing-because-of-chunking-521e4dbdd20d",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it pairs well with metadata like title, section, product, region, and date.",
+   "quote_found": true,
+   "resolved_url": "https://customgpt.ai/rag-chunking-strategies/",
+   "source_index": 1,
+   "text": "Heading-based chunking pairs well with metadata such as title, section, product, region, and date.",
+   "url": "https://customgpt.ai/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There is no universal best size. The right choice depends on the documents, user questions, model limits, and retrieval settings.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article says there is no universal best chunk size; the right choice depends on documents, user questions, model limits, and retrieval settings.",
+   "url": "https://builder.aws.com/content/3IcXVXaS3xrA1NbAjG1PiPynNww/chunking-strategies-for-amazon-bedrock-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we split on document structure, including headings, sections, and speaker turns. When a unit is too large for the budget, we split it again. We never split mid-sentence.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Covalience's pipeline splits documents on structure (headings, sections, speaker turns), re-splits oversized units, and never splits mid-sentence.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Headings are useful structural cues, not mandatory cutting instructions for every retrieval engine.",
+   "quote_found": true,
+   "resolved_url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "source_index": 4,
+   "text": "The source says headings are useful structural cues but are not mandatory cutting instructions for every retrieval engine.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Removing headings from chunks: A paragraph titled “Contraindications” has a different meaning when the heading is removed.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The article warns that removing headings from chunks can change the meaning of a passage, such as one titled 'Contraindications'.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Store the header path as metadata (section\\_path) so you can filter or display it in results.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "StackAI advises storing the header path as metadata (section_path) so results can be filtered or displayed by section.",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Section-based chunking produces predictable, readable chunks.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies/",
+   "source_index": 7,
+   "text": "DigitalOcean describes section-based chunking as producing predictable, readable chunks, but gives no measured retrieval accuracy figure for it.",
+   "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These chunk titles serve as metadata for retrieval by deep learning models scanning for relevance signals.",
+   "quote_found": true,
+   "resolved_url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction/",
+   "source_index": 8,
+   "text": "Siteimprove says chunk titles derived from headings act as metadata that retrieval models scan for relevance signals, and that systems scan chunk labels first.",
+   "url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cut average retrieval latency because they created fewer vectors in the index",
+   "quote_found": true,
+   "resolved_url": "https://yellow.ai/conversational/rag-chunking-strategies/",
+   "source_index": 9,
+   "text": "Larger chunks cut average retrieval latency in the chunk-granularity study because they created fewer vectors in the index.",
+   "url": "https://yellow.ai/conversational/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "This guide covers 11 chunking strategies used in production RAG systems",
+   "quote_found": true,
+   "resolved_url": "https://pub.towardsai.net/stop-blaming-your-llm-your-rag-system-is-failing-because-of-chunking-521e4dbdd20d",
+   "source_index": 10,
+   "text": "The article says it covers 11 chunking strategies, ranging from fixed-length splitting to ML-powered semantic chunking and adaptive hybrid approaches, but the full text is paywalled, so no measured effect of splitting by section heading is available in the supplied evidence.",
+   "url": "https://pub.towardsai.net/stop-blaming-your-llm-your-rag-system-is-failing-because-of-chunking-521e4dbdd20d",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structure-aware chunking that preserves meaning and exact terms improves both keyword and vector retrieval.",
+   "quote_found": true,
+   "resolved_url": "https://customgpt.ai/rag-chunking-strategies/",
+   "source_index": 1,
+   "text": "Structure-aware chunking that preserves meaning and exact terms is said to improve both keyword and vector retrieval, without any quantified figure.",
+   "url": "https://customgpt.ai/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It can create coherent units but uses a foundation model during ingestion and adds cost.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Semantic chunking can create coherent units but uses a foundation model during ingestion, which adds cost.",
+   "url": "https://builder.aws.com/content/3IcXVXaS3xrA1NbAjG1PiPynNww/chunking-strategies-for-amazon-bedrock-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We tried embedding-based topic detection early on and dropped it because it produced unpredictable, tiny fragments for some document types. Structural splitting was more consistent.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Covalience found structural splitting more consistent than embedding-based topic detection, which was dropped for producing unpredictable, tiny fragments for some document types.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Boundaries matter when they separate a question from its answer, a claim from its supporting source, a price from its currency, or a table value from its header.",
+   "quote_found": true,
+   "resolved_url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "source_index": 4,
+   "text": "Chunk boundaries matter when they separate a question from its answer, a claim from its source, a price from its currency, or a table value from its header.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A more advanced splitter is not necessarily better. Without a test set, you cannot know whether additional complexity improved retrieval.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The article states that advanced splitters are not necessarily better and that, without a test set, it cannot be known whether added complexity improved retrieval.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with header-based chunking, then apply recursive splitting for oversized sections.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "For documents with strong structure (Markdown, clean HTML, manuals with headings), StackAI's decision framework says to start with header-based chunking and then apply recursive splitting to oversized sections.",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The chunking strategy you choose affects retrieval accuracy, indexing cost, and how much context your agent receives during inference.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies/",
+   "source_index": 7,
+   "text": "DigitalOcean advises that the chunking strategy affects retrieval accuracy, indexing cost, and how much context an agent receives, without quantifying the effect of any strategy.",
+   "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Enterprise search surfaces precise answers instead of whole-page results.",
+   "quote_found": true,
+   "resolved_url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction/",
+   "source_index": 8,
+   "text": "Siteimprove claims a working heading hierarchy lets enterprise search return precise answers instead of whole-page results (qualitative, not measured).",
+   "url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Header-based splitting keeps the warnings attached to the procedure they govern. Fixed windows decouple them",
+   "quote_found": true,
+   "resolved_url": "https://yellow.ai/conversational/rag-chunking-strategies/",
+   "source_index": 9,
+   "text": "Structure-aware (header-based) chunking keeps safety warnings attached to the procedures they govern in field service manuals, whereas fixed windows separate them.",
+   "url": "https://yellow.ai/conversational/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Chunks that are too small, too large, or split across a key idea reduce accuracy.",
+   "quote_found": true,
+   "resolved_url": "https://customgpt.ai/rag-chunking-strategies/",
+   "source_index": 1,
+   "text": "Chunks that are too small, too large, or split across a key idea reduce retrieval accuracy.",
+   "url": "https://customgpt.ai/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For long documents, it usually produces overly broad retrieval units.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "With no chunking, each source document is treated as one chunk, which for long documents usually produces overly broad retrieval units.",
+   "url": "https://builder.aws.com/content/3IcXVXaS3xrA1NbAjG1PiPynNww/chunking-strategies-for-amazon-bedrock-knowledge-bases",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Fixed-size chunking is a common source of retrieval problems because it can split related ideas across boundaries.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Fixed-size chunking is a common source of retrieval problems because it can split related ideas across boundaries.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In systems you operate, try heading-aware splitting, overlap where helpful and parent-document references.",
+   "quote_found": true,
+   "resolved_url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+   "source_index": 4,
+   "text": "For systems an operator controls, the source suggests heading-aware splitting, overlap where helpful, and parent-document references.",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use: `Recursive token-based splitting`\nStart here unless you have evidence that it is insufficient.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The article recommends recursive token-based splitting as the default general-purpose approach unless evidence shows it is insufficient.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Recursive chunking is often the baseline because it balances quality and simplicity without heavy compute.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "StackAI states that recursive chunking is often the baseline because it balances quality and simplicity without heavy compute; this is a qualitative claim, not a measured accuracy figure.",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review retrieval quality using metrics such as context relevance, response-context completeness, context adherence, and retrieved chunk usage.",
+   "quote_found": true,
+   "resolved_url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies/",
+   "source_index": 7,
+   "text": "DigitalOcean recommends measuring retrieval quality with metrics such as context relevance, response-context completeness, context adherence, and retrieved chunk usage, and adjusting chunking only when results show a clear issue.",
+   "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI search engines quote the right sections and cite back accurately, improving your content’s AI visibility.",
+   "quote_found": true,
+   "resolved_url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction/",
+   "source_index": 8,
+   "text": "Siteimprove claims a working heading hierarchy lets AI search engines quote the right sections and cite accurately (qualitative, not measured).",
+   "url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Heading path as metadata on every chunk, used for citation and for filtered retrieval.",
+   "quote_found": true,
+   "resolved_url": "https://yellow.ai/conversational/rag-chunking-strategies/",
+   "source_index": 9,
+   "text": "Structure-aware chunking with heading-path metadata makes citations usable in HR assistants by pointing answers to the relevant policy section.",
+   "url": "https://yellow.ai/conversational/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Retrieval quality depends directly on how content is chunked",
+   "quote_found": true,
+   "resolved_url": "https://customgpt.ai/rag-chunking-strategies/",
+   "source_index": 1,
+   "text": "Retrieval quality depends directly on how content is chunked.",
+   "url": "https://customgpt.ai/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The question set was small and medical, so treat the size of the gain with care.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The source gives no quantified measurement specific to splitting knowledge-base articles by section heading; the only measured evidence cited is the small clinical study.",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A question about failed logins matches Child 3, but the LLM receives the larger password-security section.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Hierarchical small-to-big retrieval matches a small child chunk but passes the larger parent section to the LLM, giving precise retrieval with sufficient surrounding context.",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The best chunking strategies for RAG often start by respecting structure and only then enforcing size limits.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "StackAI says the best chunking strategies for RAG often respect document structure first and only then enforce size limits.",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Structural ambiguities cause problems: retrieval collisions, chunk-title drift, and citation failures.",
+   "quote_found": true,
+   "resolved_url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction/",
+   "source_index": 8,
+   "text": "Siteimprove identifies structural ambiguities as causing retrieval collisions, chunk-title drift, and citation failures.",
+   "url": "https://www.siteimprove.com/blog/heading-hierarchy-ai-extraction",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A secondary recursive splitter for oversized sections, with overlap, because some headings run to 3,000 tokens.",
+   "quote_found": true,
+   "resolved_url": "https://yellow.ai/conversational/rag-chunking-strategies/",
+   "source_index": 9,
+   "text": "Structure-aware chunking needs a secondary recursive splitter with overlap for oversized sections, since some headings run to 3,000 tokens.",
+   "url": "https://yellow.ai/conversational/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Clean, well-scoped chunks produce specific, verifiable citations, while poor chunks can cite incomplete or irrelevant sections.",
+   "quote_found": true,
+   "resolved_url": "https://customgpt.ai/rag-chunking-strategies/",
+   "source_index": 1,
+   "text": "Well-scoped chunks produce specific, verifiable citations, while poor chunks can cite incomplete or irrelevant sections.",
+   "url": "https://customgpt.ai/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Misaligned columns produce confident wrong answers faster than missing ones.",
+   "quote_found": true,
+   "resolved_url": "https://yellow.ai/conversational/rag-chunking-strategies/",
+   "source_index": 9,
+   "text": "Misaligned table extraction in structure-aware chunking produces confident wrong answers faster than missing ones.",
+   "url": "https://yellow.ai/conversational/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Better chunking reduces hallucination risk by grounding on complete context",
+   "quote_found": true,
+   "resolved_url": "https://customgpt.ai/rag-chunking-strategies/",
+   "source_index": 1,
+   "text": "Better chunking is said to reduce hallucination risk by grounding answers on complete context.",
+   "url": "https://customgpt.ai/rag-chunking-strategies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Navigation text, cookie banners and legal footers pollute similarity scores across the whole corpus.",
+   "quote_found": true,
+   "resolved_url": "https://yellow.ai/conversational/rag-chunking-strategies/",
+   "source_index": 9,
+   "text": "Boilerplate such as navigation text, cookie banners and legal footers pollutes similarity scores across the corpus and should be deleted before indexing.",
+   "url": "https://yellow.ai/conversational/rag-chunking-strategies",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q16"
+}

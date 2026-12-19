@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "How have teams used randomized control or holdout groups to measure the business impact of AI agents in production?",
+  "What pre-deployment baselines or human-only workflows are used to evaluate AI agents business impact?",
+  "How do staggered rollouts and difference-in-differences compare adopting and non-adopting teams for AI agents impact?",
+  "What case studies report measured business outcomes of AI agents versus comparison groups, including customer support or coding agents?"
+ ],
+ "keyword_queries": [
+  "AI agents production impact control group",
+  "AI agent deployment A/B test holdout measurement",
+  "measuring AI agents business impact baseline comparison"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Identify which comparison groups (control groups, baselines, counterfactuals) teams have used to estimate the business impact of AI agents deployed in production, such as randomized holdouts, A/B tests, phased rollouts, difference-in-differences against non-adopting teams, pre-deployment baselines, and human-only workflows. Prioritize primary sources (company engineering blogs, case studies, academic papers, field experiments) and credible reporting that describe the methodology and report verifiable details like sample size, metrics (resolution rate, cost per ticket, productivity, revenue), duration, and measured lift.",
+ "question_id": "Q24",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

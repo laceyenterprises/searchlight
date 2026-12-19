@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "a74c8f423e243224",
+ "resolved_url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+ "url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+ "verdicts": {
+  "According to the Cloud Campaign article, engagement posts invite advice, lessons, quick takes, and corrections.": 0,
+  "Cloud Campaign describes co-creation posts (polls, naming prompts, caption contests, version-choice posts) as letting the audience help shape a choice.": 1,
+  "Cloud Campaign says different engagement signals mean different things: comments show participation, shares show passing-along value, and saves show utility.": 1,
+  "Cloud Campaign says different post formats should be judged by different outcomes rather than one generic engagement number.": 1,
+  "Cloud Campaign says expertise-format engagement posts, which invite advice, lessons, quick takes, and corrections, work well on LinkedIn and in professional communities.": 1,
+  "Cloud Campaign's engagement-posts article groups engagement posts into five repeatable formats, including preference, expertise, and co-creation posts.": 1,
+  "Co-creation engagement posts, such as polls, naming prompts and caption contests, let the audience help shape a choice.": 1,
+  "Expertise-format engagement posts, which invite advice, lessons, quick takes and corrections, work well on LinkedIn and in professional communities.": 1,
+  "MoEngage reports that B2C marketers use at least five channels on average to run engagement campaigns.": 1,
+  "Preference-format posts, which ask people what they like, choose, use, avoid or recommend, are easy to answer and yield audience language for brands.": 1,
+  "The Cloud Campaign article describes its full engagement system as post format, platform adaptation, reply workflow, and measurement.": 1,
+  "The Cloud Campaign article groups engagement posts into five repeatable formats, including preference, expertise, and co-creation posts.": 1,
+  "The Cloud Campaign article states that the best engagement post ideas for social media fall into five repeatable formats.": 1,
+  "The article contains no dataset of organic professional-network posts comparing engagement by format; it offers practitioner guidance, so it does not directly answer the question quantitatively.": 1,
+  "The article says different post formats should be judged by different outcomes rather than a single generic engagement number.": 1,
+  "The article treats different engagement signals as meaning different things: comments show participation, shares show passed-along value, saves show utility, and DMs show private intent.": 1,
+  "The source describes preference posts, which ask what people like, choose, use, avoid, or recommend, as easy to answer and useful for gathering audience language.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,28 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "6d88b9ff69149c41",
+ "resolved_url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+ "url": "https://www.livepro.com/knowledge-management-system-ai-agents/",
+ "verdicts": {
+  "Bloomfire's Synapse AI generates cited answers and detects contradictions and duplicates in content.": null,
+  "Bloomfire's Synapse AI generates cited answers, and it uses contradiction and duplicate detection for governance.": null,
+  "Document360 maintains content governance through version history and citations on AI answers.": null,
+  "Document360 provides citations on AI answers and version history as governance signals.": null,
+  "Document360 provides version history and citations on AI answers; Ask Eddy AI gives cited answers from the knowledge base.": null,
+  "Document360's Ask Eddy AI gives cited answers from the knowledge base, with federated search across external sources.": null,
+  "Guru attaches citations to every AI answer, giving a source indicator for knowledge supplied to AI agents.": null,
+  "Guru labels every AI answer with citations to its sources, which shows where each answer came from.": null,
+  "Guru uses automated verification (80–90%) together with citations as its content trust mechanism.": null,
+  "Guru uses automated verification (80–90%) together with citations as its governance mechanism for knowledge content.": null,
+  "Guru's AI answers carry citations to their sources, which lets users see where each answer came from.": null,
+  "KMS Lighthouse delivers cited, versioned answers inside the agent desktop and auto-flags content gaps.": null,
+  "Shelf offers permissions, review, lifecycle management and duplicate detection to keep content clean for AI.": null,
+  "eGain uses Smart Evaluator for continuous quality assurance of AI answers.": null,
+  "eGain uses a Smart Evaluator for continuous QA on AI answers, a confidence/quality check on supplied answers.": null,
+  "livepro governs content with owners, approvals, review dates, expiry, version control and an audit trail before it reaches AI agents.": null,
+  "livepro governs content with owners, approvals, review dates, expiry, version control and an audit trail, so content is marked as approved before reaching AI channels.": null,
+  "livepro governs knowledge content with owners, approvals, review dates, expiry, version control, and an audit trail, which indicate the status and provenance of entries.": null,
+  "livepro provides generative AI search and AI summaries with citations inside Genesys, NICE, Salesforce, Zendesk, and Teams.": null
+ },
+ "version": "insight-verify-v4"
+}

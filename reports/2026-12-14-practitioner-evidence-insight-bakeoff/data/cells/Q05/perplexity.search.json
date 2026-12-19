@@ -1,0 +1,155 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 9
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:01:02.769248Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4313,
+   "chars_kept": 4304,
+   "clip": true,
+   "published": "2026-06-29",
+   "sha256": null,
+   "sha256_kept": "ceb765d8c63ad388468a84183baa9a1a4013311018f147025b22432659f65afd",
+   "title": "Quality perceptions and intended engagement in response to AI-generated and AI-assisted news",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0"
+  },
+  {
+   "chars_delivered": 498,
+   "chars_kept": 521,
+   "clip": false,
+   "published": "2026-03-22",
+   "sha256": null,
+   "sha256_kept": "2b1ea02c721f0059f14ad6cce4592c4b2732cfd3f808bdc8a144a3e3d1a7284d",
+   "title": "Understanding Reader Perception Shifts upon Disclosure of AI Authorship",
+   "url": "https://dl.acm.org/doi/10.1145/3742413.3789076"
+  },
+  {
+   "chars_delivered": 1417,
+   "chars_kept": 1424,
+   "clip": false,
+   "published": "2026-03-29",
+   "sha256": null,
+   "sha256_kept": "209fdf198f22404c753400ebb5ce686b1f61350501b874c1c5c455e1f2021cdc",
+   "title": "The Effects of Generative AI in News on Media Credibility and Selectivity: Evidence from a Conjoint Experiment in Chile",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2649018"
+  },
+  {
+   "chars_delivered": 1430,
+   "chars_kept": 1433,
+   "clip": false,
+   "published": "2026-07-24",
+   "sha256": null,
+   "sha256_kept": "4fd607295aad3bc720b2bc7cf4eafec14c59edf5a65f6baad58b649b558fc287",
+   "title": "Feeling Iffy About Generative AI: Investigating Audiences’ Trustworthiness Perceptions of Task-Specific AI Disclosures",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21670811.2026.2703599"
+  },
+  {
+   "chars_delivered": 1070,
+   "chars_kept": 1081,
+   "clip": false,
+   "published": "2026-04-13",
+   "sha256": null,
+   "sha256_kept": "b7ab67baa7fc82fc344a41db215a42288cfd5a58161a9ebded2520c5926ad8c8",
+   "title": "When AI Rewrites the News: How Sentiment, Framing, and LLM Disclosure Shape Perceptions",
+   "url": "https://dl.acm.org/doi/10.1145/3772318.3791527"
+  },
+  {
+   "chars_delivered": 993,
+   "chars_kept": 1008,
+   "clip": false,
+   "published": "2026-11-01",
+   "sha256": null,
+   "sha256_kept": "891403ff3079b3bd1e08597611bd5033e2fc7cc632884f12b8023d83d456949b",
+   "title": "Seeing AI in the Byline: Disclosure Labels, Visual Scrutiny, and Trust in AI‐Attributed News - Zheng - 2026 - Journal of Applied Social Psychology",
+   "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1111/jasp.70084"
+  },
+  {
+   "chars_delivered": 1016,
+   "chars_kept": 1031,
+   "clip": false,
+   "published": "2026-04-22",
+   "sha256": null,
+   "sha256_kept": "dce38324cb6f72692d8709af053d125d1e510eac844114796080db509a891010",
+   "title": "To Disclose or Not to Disclose: How AI Use Transparency Increases Trust in Fact-Checking",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/08838151.2026.2656696"
+  },
+  {
+   "chars_delivered": 307,
+   "chars_kept": 330,
+   "clip": false,
+   "published": "2026-06-05",
+   "sha256": null,
+   "sha256_kept": "06f1973339ff0a426b91229fb8a3edf4fd47cc78d522390bb18dc9c14b11e92f",
+   "title": "The How and Why of Generative AI: The Effect of AI Disclosure Policies on the Perceived Trustworthiness and Financial Value of Automated News",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/15205436.2026.2679456"
+  },
+  {
+   "chars_delivered": 453,
+   "chars_kept": 476,
+   "clip": false,
+   "published": "2026-06-30",
+   "sha256": null,
+   "sha256_kept": "cdb79b2ca07d195fb50d7a626020f219a94e2be0ed228e307b0dc8b407e26627",
+   "title": "Feeling iffy about generative AI: Investigating Audiences ... - Sciety",
+   "url": "https://sciety.org/articles/activity/10.31219/osf.io/tmzq4_v2"
+  }
+ ],
+ "latency_ms": 402.7,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q05",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "AI-assisted article disclosure reader trust study",
+    "AI disclosure news credibility experiment results",
+    "AI-generated content labels audience trust survey"
+   ],
+   "search_after_date_filter": "12/14/2025",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "c8e5411c602e44c4a37e48ac568842ff",
+ "response": {
+  "chars": 14055,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:01:02.366469Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:40:12.967737Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 9359,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-07",
+   "sha256": null,
+   "sha256_kept": "cc863176764245a2cf7b75e8c7d4726c7b724d8c8d6919da690d2d3c953259a1",
+   "title": "Does Document Structure Help Dense Retrieval? A Placebo-Controlled Ablation of Four Mechanisms Across Two Corpora",
+   "url": "https://doi.org/10.48550/arxiv.2610.10170"
+  },
+  {
+   "chars_delivered": 6328,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-01",
+   "sha256": null,
+   "sha256_kept": "dae8f861e5c1973d41636df97accfb5a70ef34d7a79994a9c9d3beed1825956a",
+   "title": "Structure-Aware Semantic Chunking with Title-Chain Prefixes: A 1600-Query Evaluation and the Measurement Trap in Text-Transform Ablations",
+   "url": "https://doi.org/10.48550/arxiv.2608.00824"
+  },
+  {
+   "chars_delivered": 6253,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-07",
+   "sha256": null,
+   "sha256_kept": "848686f24fffdebec5cc09eb9c73d731859c06101ea0737d740a98ab3276078b",
+   "title": "A Systematic Investigation of Document Chunking Strategies and ...",
+   "url": "https://arxiv.org/html/2603.06976v1"
+  },
+  {
+   "chars_delivered": 3118,
+   "chars_kept": 3066,
+   "clip": true,
+   "published": "2026-07-14",
+   "sha256": null,
+   "sha256_kept": "f201fbb2e3deccb38bc676e6471655d27fe0164837299e1663aed4a453b5d28f",
+   "title": "Document Segmentation in Legal Retrieval-Augmented Generation: An Empirical Study on Kazakh Legal Texts",
+   "url": "https://ieeexplore.ieee.org/document/11596467/"
+  },
+  {
+   "chars_delivered": 9366,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-31",
+   "sha256": null,
+   "sha256_kept": "d480c519f47e4b6e53067df2d784eb3234a47f8eb6cec3e241d555b2b4e9f8bd",
+   "title": "Do Headings Survive Chunking? 800 Questions | NRLC.ai",
+   "url": "https://nrlc.ai/research/headings-chunking-retest/"
+  },
+  {
+   "chars_delivered": 6249,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-13",
+   "sha256": null,
+   "sha256_kept": "5010c27625f8e746236873974320fc085663781b6289c8057c61149cf1c0aa5a",
+   "title": "Does page structure help AI find your content? What a placebo test shows — KaiZen AI Strategy",
+   "url": "https://kaizen-ai-strategy.com/en/blog/page-structure-ai-retrieval/"
+  },
+  {
+   "chars_delivered": 6256,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-23",
+   "sha256": null,
+   "sha256_kept": "026e8c7d2cd8efe21a7190717ff19d644c4394f8b2c7f9cff3302f073d10782b",
+   "title": "A Procedural-aware Layout Chunking Approach for SOP Question Answering in Retrieval-augmented Generation Pipelines",
+   "url": "https://doi.org/10.22266/ijies2026.0430.59"
+  },
+  {
+   "chars_delivered": 6252,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-06-19",
+   "sha256": null,
+   "sha256_kept": "18dfedf9362e3794fe44d306691dad2c2b813de56d736c1eeae6012257f7f424",
+   "title": "Three Sides of Retrieval: Factorial Evidence for Document-Side, Query-Side, and Answer-Side Complementarity in RAG",
+   "url": "https://doi.org/10.48550/arxiv.2607.24781"
+  },
+  {
+   "chars_delivered": 6254,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-25",
+   "sha256": null,
+   "sha256_kept": "bf5672498b98f80b3e6c1764f44193f4841969c6d18e7cda862140551d9583db",
+   "title": "Contextual retrieval for RAG: chunk context, cost and tests",
+   "url": "https://www.ozercemkelahmet.com/articles/contextual-retrieval-chunk-context-headers"
+  },
+  {
+   "chars_delivered": 9425,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-27",
+   "sha256": null,
+   "sha256_kept": "11b1daffb8216faa6ec443aa80b930b91bb551a0da981d1aecb908cebb3b2f1d",
+   "title": "RAG chunking, measured: heading-aware chunks doubled hit@1 on the FastAPI docs | RecallRun",
+   "url": "https://recallrun.dev/posts/rag-chunking-strategies-measured/"
+  }
+ ],
+ "latency_ms": 1428.4,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q16",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What measured effect does splitting knowledge-base articles by section heading have on retrieval accuracy?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "a79b34350e2240b8b86093439546cd63",
+ "response": {
+  "chars": 83854,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:40:11.539288Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

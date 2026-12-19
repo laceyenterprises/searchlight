@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "8e6d949e2d1d3eeb",
+ "resolved_url": "https://www.computerweekly.com/opinion/The-role-of-humans-in-AI-agent-workflows",
+ "url": "https://www.computerweekly.com/opinion/The-role-of-humans-in-AI-agent-workflows",
+ "verdicts": {
+  "Gartner's Shiva Varma describes triggers for human review including confidence thresholds, topic-based routing, constraint violations, value thresholds, and random sampling of completed interactions for drift detection.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "611949d02acb63d0",
+ "resolved_url": "https://www.agentcenter.cloud/blogs/how-to-sample-ai-agent-outputs-for-quality-review",
+ "url": "https://www.agentcenter.cloud/blogs/how-to-sample-ai-agent-outputs-for-quality-review",
+ "verdicts": {
+  "AgentCenter recommends grouping agents into three risk tiers with review rates of 20–30% for high-risk, 5–10% for medium-risk, and 1–2% for low-risk outputs.": 1,
+  "AgentCenter's guidance tiers agents by risk and assigns review rates: high-risk agents (customer-facing, financial actions, regulatory implications) get 20-30% of outputs reviewed.": 1,
+  "Beyond percentage sampling, triggered reviews send outputs to humans when output length falls more than 40% below that agent's rolling average.": 1,
+  "Low-risk agents (pure data extraction, formatting, internal summarization) are sampled at only 1-2% of outputs.": 1,
+  "Medium-risk agents (internal reports, agent handoffs, content with downstream human review) are sampled at 5-10% of outputs.": 1,
+  "Outputs containing uncertainty phrases such as \"I was unable to\" or \"I couldn't find\" are routed to review as a trigger.": 1,
+  "Triggered reviews also fire when a task needed more than two retries or when a new prompt version was deployed within the last 24 hours.": 1
+ },
+ "version": "insight-verify-v4"
+}

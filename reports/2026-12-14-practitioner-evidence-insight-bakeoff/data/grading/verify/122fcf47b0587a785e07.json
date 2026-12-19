@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "7ae0c91f429a681f",
+ "resolved_url": "https://www.studio1hq.com/blog/what-is-developer-marketing",
+ "url": "https://www.studio1hq.com/blog/what-is-developer-marketing",
+ "verdicts": {
+  "Among public platforms, 68.6% of developers worked with Stack Overflow, 58.4% with YouTube and 53.8% with Reddit, while 69.5% worked with public GitHub projects.": 1,
+  "Blogs or podcasts were used for learning by 28% of developers in the Stack Overflow 2026 survey, the lowest of the listed learning resources.": 1,
+  "In Stack Overflow's 2026 Developer Survey, 59% of developers used technical documentation to learn in the past year, making it the top learning resource.": 1,
+  "In the 2025 Stack Overflow survey, nearly 68% of developers used documentation to learn, higher than the 59% in 2026.": 1,
+  "Stack Overflow itself was used for learning by 34% of developers in the 2026 survey, behind documentation, AI code generation tools and videos.": 1,
+  "The Stack Overflow 2026 Developer Survey had 30,903 responses from 169 countries, collected June 23 to August 5, 2026.": 1,
+  "When seeking answers, 82.7% of developers turn to online search first and 69.9% ask an AI agent, while only 8% post in a public forum.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "c686aef6cf0cb42f",
+ "resolved_url": "https://storyie.com/blog",
+ "url": "https://storyie.com/blog/zenn-tech-blog-35-articles-learnings",
+ "verdicts": {
+  "One exception to Storyie's early-engagement rule was its Supabase RLS multi-tenant isolation post, which received a like and a bookmark on day 6, likely from search traffic.": 0,
+  "Storyie did not disclose total readers or a pre-sprint baseline.": 0,
+  "Storyie found that posts with a reaction within the first two days kept accumulating engagement, while posts with no reaction after three days almost never recovered.": 0,
+  "Storyie observed that most posts with no reaction after three days did not recover, with a later-reacting security article as an exception.": 0,
+  "Storyie said its 35-post sprint yielded a low reaction rate.": 0,
+  "Storyie's engineering team found seven of nine Zenn articles with at least one bookmark concerned infrastructure, architecture or security.": 0,
+  "Storyie's engineering team published 35 technical articles on Zenn over roughly six weeks while building their Next.js + Expo diary app, and used the resulting like and bookmark data to analyze what readers engaged with.": 0,
+  "Storyie's leading multi-tenant feature-gate article received two likes and four bookmarks on publication day, while its AI-bot article got two likes and zero bookmarks.": 0,
+  "Storyie's multi-tenant feature gate post was the top post by bookmarks, earning 2 likes and 4 bookmarks on its publication day.": 0,
+  "Storyie's overall hit rate across 35 posts was low: two posts with 3+ likes and one post with 4 bookmarks.": 0,
+  "Storyie's two fastest posts to reach 3 likes were both about concrete numbers: a solo dev cost breakdown (AWS, Supabase, Cloudflare per month) and a solo dev infrastructure design post.": 0
+ },
+ "version": "insight-verify-v4"
+}

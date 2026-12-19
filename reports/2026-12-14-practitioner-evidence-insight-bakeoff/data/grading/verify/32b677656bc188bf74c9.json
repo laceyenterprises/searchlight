@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "2cfc19dd81b58384",
+ "resolved_url": "https://arxiv.org/html/2607.28222",
+ "url": "https://arxiv.org/html/2607.28222",
+ "verdicts": {
+  "In a hiring field experiment, 67,056 eligible applications were randomized to a human interviewer, an AI voice interviewer, or a choice of interviewer, with humans making final hiring decisions.": 1,
+  "In the hiring experiment, AI versus human interviewer arms had job-offer rates of 9.73% versus 8.70% and job-start rates of 6.71% versus 5.65%.": 1
+ },
+ "version": "insight-verify-v4"
+}

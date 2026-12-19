@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "a7b95c1e1ca783c8",
+ "resolved_url": "https://github.com/fiqryrev/project-agentic-data-warehouse/pull/15",
+ "url": "https://github.com/fiqryrev/project-agentic-data-warehouse/pull/15",
+ "verdicts": {
+  "In that PR, analytics entries expire after 90 days and engineering entries after 365, with a warning 14 days ahead.": 1,
+  "The agentic-data-warehouse knowledge base uses frontmatter fields status, created, last_verified, evidence, supersedes.": 1
+ },
+ "version": "insight-verify-v4"
+}

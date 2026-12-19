@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "7d15dabef0c0cd18",
+ "resolved_url": "https://docs.screenmeet.com/docs/ai-agent-connect-knowledge-bases",
+ "url": "https://docs.screenmeet.com/docs/ai-agent-connect-knowledge-bases",
+ "verdicts": {
+  "ScreenMeet lets administrators weight knowledge sources as Always trust, Trusted, or Reference, with web sources also Unverified.": 1
+ },
+ "version": "insight-verify-v4"
+}

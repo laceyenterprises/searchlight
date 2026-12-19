@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "d196ed08f8ba111d",
+ "resolved_url": "https://www.eggknite.com/blog/ai-agent-metrics-baseline-before-launch",
+ "url": "https://www.eggknite.com/blog/ai-agent-metrics-baseline-before-launch",
+ "verdicts": {
+  "A pre-launch baseline snapshot (a before/after comparison) is described as insufficient alone, because it shows only where the work started and not the counterfactual.": 1,
+  "A third design is shadow mode, in which the agent decides while people still act, and the agent's calls are compared with the people's.": 1,
+  "Another design is a staggered rollout, in which the agent is switched on team by team and live teams are compared with waiting teams in the same weeks.": 1,
+  "In EGGKNITE's worked example, a B2B team routes 80% of 2,000 monthly inbound leads to the agent and keeps 20% manual as the control group.": 1,
+  "In EGGKNITE's worked example, a plain before-and-after comparison would credit the agent with a 4-point lift in sales acceptance. The control group gained a point on its own, so the defensible incremental effect is 3 points.": 1,
+  "In the hypothetical example, 80% of 2,000 monthly leads go to the agent and 20% stay manual as control; a plain before/after would credit a 4-point sales acceptance lift, but the control gained 1 point, so the defensible claim is 3 points.": 1,
+  "NBER Working Paper 31161 studied the staggered introduction of a generative AI assistant across 5,179 customer support agents, finding issues resolved per hour rose 14% on average and 34% for novice and low-skilled workers.": 1,
+  "One control-group design is a random holdout: each lead is assigned by ID before anyone sees it and a fixed share stays manual.": 1,
+  "The EGGKNITE guide describes a staggered rollout as a comparison design, with live teams compared against waiting teams in the same weeks.": 1,
+  "The EGGKNITE guide describes shadow mode as a comparison design, in which the agent decides, people still act, and the agent's calls are compared with the people's calls.": 1,
+  "The EGGKNITE guide recommends a random holdout control group, in which each lead is assigned by ID before anyone sees it and a fixed share stays on the manual process, as a way to isolate an AI agent's impact.": 1,
+  "The EGGKNITE guide recommends routing a random share of the same work through the old process for the whole measurement window, so the agent is compared with work done in the same weeks under the same conditions.": 1,
+  "The EGGKNITE guide says a control group, made by routing a random share of the same work through the old process for the whole measurement window, shows what would have happened without the agent, so outside changes cancel out.": 1
+ },
+ "version": "insight-verify-v4"
+}

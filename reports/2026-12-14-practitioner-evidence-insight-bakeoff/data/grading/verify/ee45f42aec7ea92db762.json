@@ -1,0 +1,31 @@
+{
+ "capture": "capture_failed: source_too_large",
+ "digest": "7aadcbf18c9feb25",
+ "resolved_url": null,
+ "url": "https://fin.ai/learn/agentic-ai-cx-teams",
+ "verdicts": {
+  "According to Salesforce's State of Service report, 70% of organizations that deployed AI agents reported measurable value within 60 days.": null,
+  "Adoption of AI agents in customer service rose 1.7x from 2025 to 2026, from 39% to 66%.": null,
+  "Adoption of AI agents in customer service rose from 39% in 2025 to 66% in 2026, a 1.7x increase.": null,
+  "After deploying AI agents, customer satisfaction ranked as the number one improved KPI, ahead of average handle time and first-response time (the source gives no specific time-to-resolution change figures).": null,
+  "After deploying AI agents, customer satisfaction was the number one improved KPI, ranking ahead of average handle time and first-response time, so time-based metrics were improved less than satisfaction.": null,
+  "Anthropic reported a 50.8% resolution rate in the first month after buying Fin, with more than 1,700 hours saved.": null,
+  "Anthropic, after buying Fin, saw a 50.8% resolution rate in the first month and more than 1,700 hours saved.": null,
+  "Anthropic, after buying Fin, saw a 50.8% resolution rate in the first month and over 1,700 hours saved.": null,
+  "Anthropic, which bought Fin rather than building its own AI agent, saw a 50.8% resolution rate in the first month after deployment, with 1,700+ hours saved.": null,
+  "Customer satisfaction is the most improved KPI after deploying AI agents, ranking ahead of rep productivity, average handle time, and first-response time.": null,
+  "Customer satisfaction is the number one improved KPI after deploying AI agents, ranking ahead of service rep productivity, average handle time, and first-response time.": null,
+  "Fin's guide lists time to resolution, meaning how quickly issues are fully resolved including complex multi-step ones, as a metric CX teams should track for agentic AI. The supplied text reports no measured change in time to resolve after deployment.": null,
+  "Implementation time varies by vendor: some enterprise platforms need 3-6 months, while others can reach testing and production within days to weeks.": null,
+  "Nuuly reported a 10% increase in resolution rate from subscription management automation alone, equal to 20,000 additional conversations resolved monthly.": null,
+  "Nuuly reported a 10% increase in resolution rate from subscription management automation alone, equal to 20,000 additional conversations resolved per month.": null,
+  "Nuuly reported a 10% increase in resolution rate from subscription management automation alone, equating to 20,000 additional conversations resolved monthly.": null,
+  "Seventy percent of organizations that deployed AI agents in customer service reported measurable value within 60 days (per Salesforce's State of Service: AI Agents Edition report).": null,
+  "Seventy percent of organizations that deployed AI agents in customer service reported measurable value within 60 days, per Salesforce's State of Service: AI Agents Edition report.": null,
+  "Seventy percent of organizations that deployed AI agents reported measurable value within 60 days, per Salesforce's State of Service report.": null,
+  "Some enterprise AI agent platforms require 3-6 months of implementation, while others can go from testing to production launch within days to weeks.": null,
+  "Time to resolution is a recommended metric for agentic AI, covering how quickly issues, including complex multi-step ones, are fully resolved.": null,
+  "Well-optimized ecommerce deployments regularly achieve 70-84% resolution rates, and best-in-class agents average above 70% across industries.": null
+ },
+ "version": "insight-verify-v4"
+}

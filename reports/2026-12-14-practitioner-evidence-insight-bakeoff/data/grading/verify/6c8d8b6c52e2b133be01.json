@@ -1,0 +1,14 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "8bb341f00cf23229",
+ "resolved_url": "https://s2wmedia.com/blog/b2b-lead-conversion",
+ "url": "https://www.s2wmedia.com/blogs/b2b-lead-conversion",
+ "verdicts": {
+  "S2W Media lists email opens, click-throughs, and social media engagements as KPIs for evaluating thought leadership's impact on lead conversion.": null,
+  "S2W Media recommends tracking the number of generated leads to evaluate the impact of thought leadership on lead conversion, but reports no specific figures.": null,
+  "S2W Media says creating content relevant to the target audience increases visibility and organic traffic, which results in more lead conversion.": null,
+  "S2W Media states that thought leadership signals to potential customers that an organization is knowledgeable and trustworthy, building credibility and attracting more qualified leads.": null,
+  "S2W Media suggests measuring thought leadership reach and conversion impact through customer feedback, content downloads, and social media shares.": null
+ },
+ "version": "insight-verify-v4"
+}

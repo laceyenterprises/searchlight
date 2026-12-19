@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "dd3bff38e9e1548d",
+ "resolved_url": "https://support.fgfunnels.com/article/2117-knowledge-base-overview-train-your-ai-agents",
+ "url": "https://support.fgfunnels.com/article/2117-knowledge-base-overview-train-your-ai-agents",
+ "verdicts": {
+  "Auto-refresh is enabled per knowledge base by turning on the setting 'Auto-refresh uploaded links within the given time' on the Web crawler tab.": 1,
+  "FG Funnels documents a manual update loop: if testing shows the right content doesn't come up, update the knowledge base and test the same question again.": 1,
+  "FG Funnels knowledge base auto-refresh is enabled by turning on the setting for auto-refreshing uploaded links within the given time.": 1,
+  "FG Funnels re-reads all website pages in the knowledge base on the chosen schedule, so the agent picks up changes without manual action.": 1,
+  "FG Funnels' Web crawler offers an Auto-refresh option that re-reads all website pages in a knowledge base on a schedule of Daily, Weekly, or Monthly, so the agent picks up site changes automatically.": 1,
+  "FG Funnels' web crawler tab offers an Auto-refresh option that re-reads all website pages in a knowledge base on a user-set schedule, so agents pick up page changes automatically.": 1,
+  "If an FG Funnels knowledge base refresh fails, the last good version of the content stays in place until the page is fixed or refreshed again.": 1,
+  "If an automatic refresh fails, the last good version of the page content stays in place until the page is fixed or refreshed again.": 1,
+  "Individual web pages can also be refreshed manually, via a refresh button shown next to each page in the Web crawler tab.": 1,
+  "Refreshing a page, manually or via Auto-refresh, overwrites any manual edits made to the scraped content, so users should update their website to match or leave Auto-refresh off for that knowledge base.": 1,
+  "The FG Funnels knowledge base refresh frequency can be set to Daily, Weekly, or Monthly.": 1
+ },
+ "version": "insight-verify-v4"
+}

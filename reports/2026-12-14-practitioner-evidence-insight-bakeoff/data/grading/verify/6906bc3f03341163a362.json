@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "5bee968ab7db41f1",
+ "resolved_url": "https://feedroad.com/how-to-measure-blog-content-performance-without-getting-lost-in-analytics",
+ "url": "https://feedroad.com/how-to-measure-blog-content-performance-without-getting-lost-in-analytics",
+ "verdicts": {
+  "The source describes weekly reviews as useful for catching early problems but usually too short to judge search performance, and does not report any engineering blog's readership changes after a cadence change.": 1,
+  "The source recommends monthly reviews as the most practical baseline for most creators because they are frequent enough for course correction yet slow enough to show real movement.": 1,
+  "The source suggests tracking publishing consistency (whether a blog maintains its intended cadence) as a content-health check, without reporting readership outcomes of cadence changes.": 1
+ },
+ "version": "insight-verify-v4"
+}

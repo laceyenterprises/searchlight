@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "340e4320d1e73498",
+ "resolved_url": "https://www.stetcocosmin.com/articles/ai-agents-roi-measurement-strategy.html",
+ "url": "https://www.stetcocosmin.com/articles/ai-agents-roi-measurement-strategy.html",
+ "verdicts": {
+  "The article recommends a baseline of resource usage, including staff hours per task, time on specialized systems such as HPC clusters, and compute costs for traditional pipelines, as a comparison for AI agents.": 1,
+  "The article recommends a business-impact baseline (lost revenue due to delays, SLA penalties, time-to-results for critical analysis) as a comparison for estimating the impact of AI agents.": 1,
+  "The article recommends capturing a pre-deployment baseline of process metrics (average handling time, tasks completed per week, error or rework rate) as the comparison point for AI agent impact.": 1,
+  "The article recommends that teams capture a pre-deployment baseline of process metrics (average handling time, tasks completed per week, error or rework rate) to compare against AI agent performance.": 1,
+  "The article's baseline includes business impact measures: lost revenue due to delays, SLA penalties, and time-to-results for critical analysis.": 1,
+  "The article's baseline includes resource usage such as staff hours per task, time on specialized systems like HPC clusters, and compute costs for traditional pipelines.": 1
+ },
+ "version": "insight-verify-v4"
+}

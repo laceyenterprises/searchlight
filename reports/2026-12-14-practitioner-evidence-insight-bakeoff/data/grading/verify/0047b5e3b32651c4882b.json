@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "ef70bda85bfed907",
+ "resolved_url": "https://getdx.com/blog/engineering-metrics-top-teams/",
+ "url": "https://getdx.com/blog/engineering-metrics-top-teams",
+ "verdicts": {
+  "Atlassian measures pull request cycle time, the average time from open to merged over the last ten pull requests, which is an engineering process metric rather than a reader-action metric.": 1,
+  "Developer satisfaction is typically captured quarterly in a developer experience survey, including CSAT for specific tools.": 1,
+  "Lead time for changes, one of the DORA metrics, measures time from code change to release to end users.": 1,
+  "LinkedIn uses CI Determinism as a top-level metric, scoring each test by how often it gives the same result across runs.": 1,
+  "Many companies measure ease of delivery, a qualitative assessment often used as a north star metric for developer productivity teams.": 1,
+  "Some developer productivity teams measure engagement via a survey question asking how energized developers are by their work.": 1,
+  "The source describes engineering/developer-productivity metrics (e.g., code reviewer response time, PR cycle time, CI determinism), not metrics developer relations teams use to measure whether readers act on a technical article; it offers no direct evidence for the question.": 0
+ },
+ "version": "insight-verify-v4"
+}

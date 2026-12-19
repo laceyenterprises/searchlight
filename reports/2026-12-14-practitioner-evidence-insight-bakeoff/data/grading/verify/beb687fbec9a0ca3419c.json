@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "33b0284fc2f8c494",
+ "resolved_url": "https://qdrant.tech/articles/rag-is-dead/",
+ "url": "https://qdrant.tech/articles/rag-is-dead",
+ "verdicts": {
+  "A 2024 study comparing RAG with long-context prompting on three LLMs found long context outperformed RAG on average when given enough resources, while RAG kept a significantly lower cost.": 1,
+  "A June 2026 manufacturing safety training case study found long-context prompting answered more questions correctly than semantic RAG, 73.1% versus 65.4%.": 1,
+  "In the June 2026 manufacturing safety case study, long-context prompting's higher accuracy came at 26 times the per-query token cost of semantic RAG.": 1,
+  "Self-Route, from the 2024 study by Li et al., lets the model decide per query whether retrieval suffices or long context is needed, reducing computation cost while keeping performance comparable to long context.": 1,
+  "The June 2026 manufacturing safety case study that found 73.1% vs 65.4% accuracy was based on two small language models and 972 answers, a limited sample.": 0,
+  "The LaRA benchmark found that the better choice between RAG and long context depends on model size and long-text ability, context length, task type, and retrieved chunks, so neither approach wins everywhere.": 1
+ },
+ "version": "insight-verify-v4"
+}

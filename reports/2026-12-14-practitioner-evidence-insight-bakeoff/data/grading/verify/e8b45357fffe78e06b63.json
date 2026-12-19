@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "7e5870ce575098d5",
+ "resolved_url": "https://saasconsult.co/blog/developer-marketing-saas/",
+ "url": "https://saasconsult.co/blog/developer-marketing-saas/",
+ "verdicts": {
+  "SaaS Consult defines content usefulness as tutorial completion, sample-repo usage, and signups attributed to a piece.": 1,
+  "SaaS Consult defines docs visitors to signup rate as signups from sessions that included a docs page divided by those sessions.": 1,
+  "SaaS Consult defines quickstart completion as the share of users who start the quickstart and reach the final step.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4b3c3bc50bbac16d",
+ "resolved_url": "https://arxiv.org/html/2510.12049",
+ "url": "https://arxiv.org/html/2510.12049",
+ "verdicts": {
+  "In the retail platform's GenAI field experiments, six experiments randomly assigned consumers to treatment or control groups.": 1,
+  "The Google Advertising Title experiment randomized at the product level, dividing products selected for Google ads into treatment and control groups.": 1,
+  "The control group in the GenAI experiments continued under the platform's standard practices without GenAI, while the treatment group used GenAI-re-engineered workflows.": 1,
+  "The pre-sale service experiment compared a no pre-sale service condition against GenAI assistance combined with human escalation, finding a 25% sales increase.": 1,
+  "The retail platform's GenAI study used large-scale randomized field experiments involving millions of users and products across seven business workflows.": 1,
+  "Treatment status stayed fixed for each consumer or product throughout the experimental period, and consumer overlap across experiments was below 1%.": 1
+ },
+ "version": "insight-verify-v4"
+}

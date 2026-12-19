@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "1d9a3d1aa0f4694c",
+ "resolved_url": "https://arxiv.org/html/2612.17122",
+ "url": "https://arxiv.org/html/2612.17122#A2",
+ "verdicts": {
+  "KRAFTON humans inspected examples near each cluster center plus additional examples sampled from the cluster of confirmed unsafe turns.": 1,
+  "KRAFTON's fine-tuned Gemma 4 E4B screened every live interaction cycle and sent suspected unsafe cycles to Gemini 3 Flash.": 1,
+  "KRAFTON's flagged-only screening stage could not estimate how many unsafe cycles the first model missed.": 1
+ },
+ "version": "insight-verify-v4"
+}

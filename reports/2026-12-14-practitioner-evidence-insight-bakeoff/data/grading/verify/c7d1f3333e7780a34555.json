@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "6383bc01c5a52cbe",
+ "resolved_url": "https://www.salesforce.com/customer-stories/loreal/agentic-service-advisor-assistance/",
+ "url": "https://www.salesforce.com/customer-stories/loreal/agentic-service-advisor-assistance/",
+ "verdicts": {
+  "Generating a promotional code at L'Oréal went from roughly 10 minutes across about 15 screens to about 1 minute with Agentforce.": 1,
+  "L'Oréal reported a 90% speedup in promo code generation after deploying Agentforce.": 1,
+  "L'Oréal's Agentforce cut case handling time by 64%, from about 7 minutes to about 2.5 minutes, when AI-drafted responses needed no changes.": 1,
+  "More than 300 L'Oréal advisors use Agentforce daily, with 100% adoption among eligible advisors; deployment covers 25 brands in North America.": 1,
+  "When L'Oréal advisors edit the AI draft, case handling time still drops by about 40% with Agentforce.": 1
+ },
+ "version": "insight-verify-v4"
+}

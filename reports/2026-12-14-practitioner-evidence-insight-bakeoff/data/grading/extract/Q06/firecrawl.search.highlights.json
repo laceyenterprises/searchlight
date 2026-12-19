@@ -1,0 +1,16 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "af63e888ff5d2faa",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "specific strategies readers can use on their own blogs, like long-tail keywords, internal linking architecture, and publishing cadence.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The LinkedIn post 'What a Content Engineer Actually Does' says it covers strategies for readers' own blogs, including long-tail keywords, internal linking architecture, and publishing cadence, but it reports no readership results from changing cadence.",
+   "url": "https://www.linkedin.com/posts/moses-a-132107193_google-says-content-engineering-is-an-emerging-activity-7479893184513294338-_lID",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q06"
+}

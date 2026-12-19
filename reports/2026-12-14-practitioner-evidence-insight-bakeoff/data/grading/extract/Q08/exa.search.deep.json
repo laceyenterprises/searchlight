@@ -1,0 +1,547 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "13d277cbc3d005c7",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "~9% of readers end up finishing the post",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the lucalp.dev post 'Do Long Technical Posts Work?', the author reports an optimistic completion rate (reaching roughly 80-85% of page length) of about 9% of readers for their HackerNews front-page post.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The median engaged time on a doc, meaning the seconds the page was visible in the tab, was 21.5 seconds.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "On Cyrus Sarkosh's site csarko.sh, the median engaged time on a research doc was 21.5 seconds between Oct 15 and Nov 13, 2026, across 184 human visits.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Startup Winter & HN's Lost Faith | 9,700 | 9,900 | 15s |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Vincent Schmalbach's top Hacker News post, \"Startup Winter & HN's Lost Faith\", drew 9.7k visitors with an average duration of 15s.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By 1 August 2026, the blog had accumulated 463,362 recorded pageviews.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Sahan Serasinghe's engineering blog accumulated 463,362 recorded pageviews between its first posts in December 2019 and 1 August 2026.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Introduction to architecting systems for scale (25k pageviews) - continues to be my best evergreen post",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Will Larson's 'Introduction to architecting systems for scale' was his most popular post on Irrational Exuberance in 2018, with about 25k pageviews, and remains his best evergreen post.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the site did well in 2014, with a firm increase on the previous two years, with 186-249K visitors per month.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Martin Fowler's martinfowler.com site had 186-249K unique visitors per month in 2014, a firm increase over the previous two years.",
+   "url": "https://www.readpipe.org/posts/2e7e89c9-d71c-4a00-9fb4-b7802f651f69",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We launched 28 new posts over 9 days. And those posts got a lot of traffic, close to 3 million pageviews.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Cloudflare Blog's Agents Week launched 28 new posts over 9 days, which drew close to 3 million pageviews.",
+   "url": "https://blog.cloudflare.com/cloudflare-blog-uses-emdash/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most viewed article: Context-switching - one of the worst productivity killers in the engineering industry\n- 81,668 views\n- 246 shares",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Engineering Leadership newsletter's most viewed article, on context-switching as a productivity killer, received 81,668 views and 246 shares.",
+   "url": "https://newsletter.eng-leadership.com/p/amazing-3-years-of-writing-the-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "fifty-eight essays in 359 days, about 93,400 words",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Tech Trenches author reports 58 essays in 359 days totaling about 93,400 words.",
+   "url": "https://techtrenches.dev/p/tech-trenches-year-one-audit",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Number of visits | 389052 | 214996 |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Jamie Tanna's site recorded 389,052 visits in 2025, compared with 214,996 the previous year.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the true completion rate for web readers is anywhere between 4% and 9%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The lucalp author estimated that, after accounting for possible false completions, the true completion rate for web readers of their long post lies between 4% and 9%.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of 170 doc reads, 56 reached it, but 23 of those took under 30 seconds: a flick to the bottom, not a read.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Of 170 doc reads on csarko.sh, 56 reached the end marker, but 23 of those took under 30 seconds, so they were flicks to the bottom rather than reads.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Jujutsu: A Next-Generation Git Replacement | 2,000 | 2,100 | 12s |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Schmalbach's post on Jujutsu as a Git replacement brought 2,000 visitors, with 2,100 entrances and a 12s average duration.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just five articles account for roughly 46% of all the pageviews the blog has recorded since launch.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Five articles account for roughly 46% of all pageviews recorded on Sahan Serasinghe's blog since launch.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Digg’s v4 launch: an optimism born of necessity (14k) - driven by strong social media and social news.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Larson's Digg v4 launch post drew about 14k pageviews, driven by social media and social news.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It has immediately become the number 1 article on the site, with a median of 32K views per month, netting 345K in 2015.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The microservices article by James Lewis and Martin Fowler became the site's number 1 article, with a median of 32K page views per month.",
+   "url": "https://www.readpipe.org/posts/2e7e89c9-d71c-4a00-9fb4-b7802f651f69",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Normal load sits in the neighborhood of 75 requests per second (RPS), but also spikes up to over 5,000 RPS.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Cloudflare Blog's normal load is around 75 requests per second, with spikes above 5,000 RPS, some of which line up with publishing times of new posts that went viral.",
+   "url": "https://blog.cloudflare.com/cloudflare-blog-uses-emdash/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most shared article: 200+ Resources to Become a Great Engineering Leader in 2025\n- 71,878 views\n- 264 shares",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Engineering Leadership newsletter's most shared article, '200+ Resources to Become a Great Engineering Leader in 2025', had 71,878 views and 264 shares.",
+   "url": "https://newsletter.eng-leadership.com/p/amazing-3-years-of-writing-the-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the correction post on backing the wrong company drew 3,559 views and 10 subscribers. The largest teardown got 140,433 and 789.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Tech Trenches' largest teardown drew 140,433 views and 789 subscribers, while the correction post on backing the wrong company drew 3,559 views and 10 subscribers.",
+   "url": "https://techtrenches.dev/p/tech-trenches-year-one-audit",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Number of articles | 83 | 67 |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Jamie Tanna published 83 articles in 2025, versus 67 the year before.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "before even getting through the \"problem statement\", ~53% have stopped reading",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The lucalp author found the largest reader drop-off occurred within the first 5% of the page, with about 53% of readers having stopped before finishing the problem statement.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of the 145 doc reads since that test began on Oct 23, 54 passed it (37%), 29 held two body sections or more (20%), and only 10 to 14% both read the body and reached the end.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "On csarko.sh, of 145 doc reads since Oct 23, 54 (37%) held a body section mid-screen for five seconds, 29 (20%) held two or more sections, and only 10 to 14% both read the body and reached the end.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Google Now Defaults to Not Indexing Your Content | 1,900 | 1,900 | 22s |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Schmalbach's post \"Google Now Defaults to Not Indexing Your Content\" attracted 1,900 visitors and 1,900 entrances, with a 22s average duration.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Simple In-Memory Caching in .NET with `IMemoryCache` | 86,975 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The blog's top article, 'Simple In-Memory Caching in .NET with IMemoryCache', has 86,975 lifetime pageviews.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Notes on “A Philosophy of Software Design.” (12k)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Larson's 'Notes on A Philosophy of Software Design' got about 12k pageviews after being picked up on social news.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I'm defining a popular article as one that gets over 1000 unique page views in a month.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Fowler defines a popular article as one getting over 1000 unique page views in a month, and tracks the count of such articles instead of only total page views.",
+   "url": "https://www.readpipe.org/posts/2e7e89c9-d71c-4a00-9fb4-b7802f651f69",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Longest article: How to Use AI to Be a Great Engineering Leader\n- 30,075 characters\n- 4,933 words\n- 22M 25S ~ reading time",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The newsletter's longest article, 'How to Use AI to Be a Great Engineering Leader', is 4,933 words (30,075 characters) with about 22 minutes 25 seconds reading time.",
+   "url": "https://newsletter.eng-leadership.com/p/amazing-3-years-of-writing-the-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It sent 28,285 unique visitors, 10.23% of all traffic, second only to direct. It produced 102 subscribers.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Hacker News sent Tech Trenches 28,285 unique visitors (10.23% of traffic, second only to direct) but produced only 102 subscribers.",
+   "url": "https://techtrenches.dev/p/tech-trenches-year-one-audit",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Search Engines | 90684 |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Search engines were the largest traffic source for Jamie Tanna's site in 2025, with 90,684 visits.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "by the time the 25% mark is reached, more than 75% of readers have already left",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "By the 25% scroll mark of the lucalp post, more than 75% of readers had already left.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Almost nobody went further: 168 of the 184 visits never opened a second page.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "On csarko.sh, 168 of 184 visits never opened a second page.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Copilot vs Cursor vs Cody vs Supermaven vs Aider | 814 | 829 | 23s |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Schmalbach's AI coding assistant comparison post (Copilot vs Cursor vs Cody vs Supermaven vs Aider) got 814 visitors with a 23s average duration.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Understanding WebSockets with ASP.NET | 43,272 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The second most-viewed article, 'Understanding WebSockets with ASP.NET', has 43,272 lifetime pageviews.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Genetic algorithms: cool name & damn simple (11k) - my second best evergreen post, written in 2009.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Larson's 2009 post 'Genetic algorithms: cool name & damn simple' got about 11k pageviews in 2018, making it his second best evergreen post.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "most articles will get more than 1000 views in the first seven days, with a few well north of 10,000 views (usually due to the attention of Hacker News).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Most articles published 2012-2014 got more than 1000 unique page views in their first seven days, with a few well above 10,000, usually due to Hacker News attention.",
+   "url": "https://www.readpipe.org/posts/2e7e89c9-d71c-4a00-9fb4-b7802f651f69",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "10,588,562 (10.6M) views",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Across three years the Engineering Leadership newsletter accumulated about 10.6 million views from readers in 195 countries.",
+   "url": "https://newsletter.eng-leadership.com/p/amazing-3-years-of-writing-the-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "12,153 visitors, well under half of that, and produced 994 subscribers, 562 of them from Notes.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Substack's own network sent Tech Trenches 12,153 visitors and 994 subscribers (562 from Notes), about 23 times Hacker News' per-visitor conversion.",
+   "url": "https://techtrenches.dev/p/tech-trenches-year-one-audit",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Direct Entry | 84663 |\n| Social Networks | 29963 |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Direct entry brought 84,663 visits and social networks 29,963 visits to Jamie Tanna's site in 2025.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "~19% of page views were return readers",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "About 19% of page views on the lucalp HackerNews-front-page post were from return readers, which the author expected would be higher for more evergreen posts.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the cards got 1 click and Read next none. The Play button was clicked by 4 of the 29 readers who finished a doc that carried it.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In 172 csarko.sh doc page loads after the end-of-doc blocks were added on Oct 23, the Keep reading cards got 1 click and Read next got none, while the Play button was clicked by 4 of the 29 readers who finished a doc carrying it.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The ~94% bounce rate across devices suggests HN users are focused readers",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Schmalbach's HN-driven traffic had a bounce rate of about 94% across devices.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Distributed Caching in ASP.NET Core with Redis | 31,911 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "'Distributed Caching in ASP.NET Core with Redis' has 31,911 lifetime pageviews on the blog.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Migrations: the sole scalable fix to technical debt (9k) - I think the best piece I wrote this year.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Larson's 'Migrations: the sole scalable fix to technical debt' got about 9k pageviews; he considered it his best piece of 2018.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After six months, most articles get less than 1000 views a month.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Six months after launch, most of Fowler's articles get fewer than 1000 page views per month.",
+   "url": "https://www.readpipe.org/posts/2e7e89c9-d71c-4a00-9fb4-b7802f651f69",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "165k subscribers\n- 1504 paid subscribers",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The newsletter has about 165k subscribers, of whom 1504 are paid.",
+   "url": "https://newsletter.eng-leadership.com/p/amazing-3-years-of-writing-the-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google sent 4,785 and produced 50, which works out to roughly three times the per-visitor conversion",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Google sent Tech Trenches 4,785 visitors and 50 subscribers, roughly three times Hacker News' per-visitor conversion.",
+   "url": "https://techtrenches.dev/p/tech-trenches-year-one-audit",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| AI assistants | 34 |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "AI assistants referred only 34 visits and the author's RSS feed 1,641 visits to Jamie Tanna's site in 2025.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "HN traffic >> relevant subreddits (even at similar upvote counts)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The lucalp author reported that HackerNews traffic was much greater than traffic from relevant subreddits, even at similar upvote counts.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "About half the visits came from Google and a quarter from links inside ChatGPT answers, half of those on phones.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "About half of csarko.sh visits came from Google and a quarter from links inside ChatGPT answers, half of those on phones.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 🇺🇸 United States | 6,100 | 36.8% |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The United States was the top source of visitors to Schmalbach's blog at 6,100 visitors (36.8%), followed by the UK with 1,400 (8.7%) and Germany with 1,300 (8.0%).",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Having Fun with Microsoft IoC Container for .NET Core | 27,812 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "'Having Fun with Microsoft IoC Container for .NET Core' has 27,812 lifetime pageviews, and 'Understanding the .NET Generic Host Model' has 23,040.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "folks spent about 8400 hours reading stuff on my site this year (210k pageviews, 2:23 average time on site)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Across his site in 2018, Larson's readers spent about 8,400 hours reading, with 210k pageviews and a 2:23 average time on site.",
+   "url": "https://readpipe.org/posts/72319107-2eef-4c0c-9dca-e64b709e658e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Given that criteria, I end up with 86 evergreen URLs in 2014.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Fowler identified 86 evergreen URLs in 2014, defined as median monthly page views above 1000 and at least four months above 1000 views.",
+   "url": "https://www.readpipe.org/posts/2e7e89c9-d71c-4a00-9fb4-b7802f651f69",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We’ve been able to grow from around 77k subscribers to 165k, which is a 2.14x increase.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Over the last year the newsletter grew from about 77k to 165k subscribers (2.14x) and from 628 to 1504 paid subscribers (2.39x).",
+   "url": "https://newsletter.eng-leadership.com/p/amazing-3-years-of-writing-the-engineering",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reddit sent 8,683 and does not appear anywhere in the top seven subscriber sources.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Reddit sent Tech Trenches 8,683 visitors but does not appear in the top seven subscriber sources.",
+   "url": "https://techtrenches.dev/p/tech-trenches-year-one-audit",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "was also something I did agree with",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Jamie Tanna's post on Go 1.24's `go tool` (2025-01-27) did well on Hacker News and reddit and was the 9th most popular item on Golang Weekly over the year.",
+   "url": "https://www.jvt.me/site-in-review/2025/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mobile > desktop (53% mobile, 47% desktop)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The lucalp post's readership skewed mobile: 53% mobile versus 47% desktop.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The doc that held readers best is a 2,500 word answer to one concrete question, with a median of 84 seconds over 18 visits.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "On csarko.sh, doc length did not predict time spent (rank correlation about 0.01); the best-holding doc, a 2,500-word answer to one concrete question, had a median of 84 seconds over 18 visits.",
+   "url": "https://csarko.sh/research/what-keeps-readers-reading",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Note: Showing top 10 pages. Total of 45 entry pages tracked.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Schmalbach's analysis covers a year of Plausible Analytics data across multiple Hacker News front-page appearances, tracking 45 entry pages in total.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it has reached readers in at least 184 countries and territories.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The blog has reached readers in at least 184 countries and territories.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q08"
+}

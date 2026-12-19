@@ -1,0 +1,511 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "a9ebb0d8c93964c6",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "We looked at 301 blogs to determine what sources make up their traffic.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Neil Patel's analysis examined 301 blogs to determine which sources make up their traffic.",
+   "url": "https://www.linkedin.com/posts/neilkpatel_how-are-blogs-getting-traffic-to-their-articles-activity-7299970985800192000-ZYzP",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google search traffic was the foundation of my blog growth for many years.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sharon Gourlay says Google search traffic was the foundation of her blog's growth for many years, driven by keyword research.",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "BrightEdge's 2019 channel share research put organic search at 53.3% of traffic and organic social at 5%.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "BrightEdge's 2019 channel share research put organic search at 53.3% of traffic and organic social at 5%.",
+   "url": "https://www.outrank.so/blog/website-traffic-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A user clicks a link inside a WhatsApp group, the mobile app doesn’t pass referrer data, and GA4 records it as direct.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The source states that GA4 records visits without referrer data as Direct, so clicks from private messaging apps like WhatsApp are attributed to Direct traffic.",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One of the examples that we can think of is Usermaven. Their blogs focus on traffic attribution and AI analytics.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Usermaven, a SaaS/technology blog, is cited as an example of a blog focused on traffic attribution and AI analytics topics, but the source gives no channel breakdown for it.",
+   "url": "https://contentpen.ai/blog/what-is-a-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we are expanding the Search Console Insights report to include performance data not only for your website, but also for some of your social channels.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Google's Search Console Insights report is being expanded as an experiment to show Google Search performance for both a website and some of its associated social channels.",
+   "url": "https://developers.google.com/search/blog/2025/12/social-channels-search-console",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Backlinks from authoritative sites signal to search engines that your content is credible, improving its rankings and driving organic traffic",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Wix's blog-starting guide says that building backlinks through guest posts and thoughtful comments on other blogs improves search rankings and drives organic traffic.",
+   "url": "https://www.wix.com/blog/how-to-start-a-blog",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Website/blog/SEO remains the #1 ROI-generating channel according to marketers. It’s followed closely by paid social media with 26%",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "HubSpot's State of Marketing Report 2026 found that website/blog/SEO is the #1 ROI-generating channel according to marketers, followed closely by paid social media at 26%.",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Between July 2025 to July 2026, publishers in its network reported a 40.2% year-on-year traffic decline for Google Search referrals",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Chartbeat reported that publishers in its network saw Google Search referral traffic fall 40.2% year-on-year between July 2025 and July 2026.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there are many channels that most blogs don’t leverage, like SMS, that produce decent results.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Neil Patel said that many channels, such as SMS, are not leveraged by most blogs yet produce decent traffic results.",
+   "url": "https://www.linkedin.com/posts/neilkpatel_how-are-blogs-getting-traffic-to-their-articles-activity-7299970985800192000-ZYzP",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These days, I’m far more focused on Facebook pages and email marketing. I don’t spend time worrying about SEO keywords like I used to.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sharon Gourlay now focuses more on Facebook pages and email marketing than on SEO keywords.",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Conductor's 2025 benchmarks measured AI referrals at about 1.08% of traffic across 10 industries",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Conductor's 2025 benchmarks measured AI referrals at about 1.08% of traffic across 10 industries.",
+   "url": "https://www.outrank.so/blog/website-traffic-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In a controlled experiment tracking 16 subdomains, 100% of traffic from private messaging apps was recorded as direct.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In a controlled experiment tracking 16 subdomains, 100% of traffic from private messaging apps was recorded as direct.",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track it in Google Search Console or Google Analytics. If your organic traffic and sessions are growing month over month, your SEO strategy is doing its job.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source recommends checking Google Search Console or Google Analytics to see whether organic traffic and sessions are growing as a measure of SEO performance, without providing any actual traffic-channel figures.",
+   "url": "https://contentpen.ai/blog/what-is-a-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Total reach:** total clicks and impressions driving traffic from Google to your social channel.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Search Console Insights report for social channels shows total reach, measured as clicks and impressions driving traffic from Google to the social channel.",
+   "url": "https://developers.google.com/search/blog/2025/12/social-channels-search-console",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Growing your email list is one of the best ways to stay connected with readers and drive consistent traffic back to your blog.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Wix's guide recommends growing an email list as a way to drive consistent return traffic to a blog.",
+   "url": "https://www.wix.com/blog/how-to-start-a-blog",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Website/blog/SEO was #1 with 27%",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "HubSpot's State of Marketing 2026 reported that 27% of marketers named website/blog/SEO as a top ROI-driving channel, compared with 22% for email marketing, which ranked 5th.",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "and a 34.3% decline for Discover, according to Search Engine Journal.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Chartbeat reported that Google Discover referral traffic to publishers in its network declined 34.3% year-on-year between July 2025 and July 2026.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It’s fascinating to see how SEO still leads by a wide margin, but smaller channels like SMS can provide a unique boost.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A commenter reading the Neil Patel post said SEO still leads blog traffic by a wide margin, with smaller channels like SMS providing a boost.",
+   "url": "https://www.linkedin.com/posts/neilkpatel_how-are-blogs-getting-traffic-to-their-articles-activity-7299970985800192000-ZYzP",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Facebook traffic was the main reason I was able to get one of my newer blogs accepted into Raptive when the minimum traffic required was 50,000.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Facebook traffic was the main reason one of Sharon Gourlay's newer blogs was accepted into Raptive when the minimum traffic requirement was 50,000.",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "median Google impressions grew 2.18× between October 2025 and August 2026 while clicks grew 22%",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In Outrank's study of 415 sites, median Google impressions grew 2.18x between October 2025 and August 2026 while clicks grew only 22%, as AI Overviews answered more queries on the results page.",
+   "url": "https://www.outrank.so/blog/website-traffic-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "84% of consumer online sharing happens in private channels like WhatsApp, WeChat, and Slack, with only 16% occurring on public social platforms.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "According to RadiumOne, 84% of consumer online sharing happens in private channels and only 16% on public social platforms.",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This tells you how many people are finding your blog through search engines.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source says that tracking how many people find a blog through search engines is a key metric, indicating search is treated as a primary channel, but gives no percentages.",
+   "url": "https://contentpen.ai/blog/what-is-a-blog",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "total clicks your site receives from additional sources such as Image Search, Video Search, News Search, and Discover.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Search Console Insights report shows the total clicks a site receives from additional Google sources: Image Search, Video Search, News Search, and Discover.",
+   "url": "https://developers.google.com/search/blog/2025/12/social-channels-search-console",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: source_too_large",
+   "quote": "Helps new readers discover your blog through search engines",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Wix's guide lists SEO-friendly structure as a feature that helps new readers discover a blog through search engines.",
+   "url": "https://www.wix.com/blog/how-to-start-a-blog",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Globally, Facebook drives the most referral traffic out of all major social media networks, accounting for about 64%",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Globally, Facebook drives about 64% of referral traffic among major social media networks, according to DataReportal 2025.",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "referral declines from both platforms accelerated in 2025-26 compared with the previous year.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Chartbeat's playbook found referral declines from Google and Facebook accelerated in 2025-26 compared with the previous year.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over 53% of all website traffic comes from organic search.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A commenter stated that over 53% of all website traffic comes from organic search (a general web claim, not specific to the 301 blogs).",
+   "url": "https://www.linkedin.com/posts/neilkpatel_how-are-blogs-getting-traffic-to-their-articles-activity-7299970985800192000-ZYzP",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While Facebook groups are great for building community, I’ve found Facebook pages much more effective for generating large amounts of blog traffic.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sharon Gourlay found Facebook pages more effective than Facebook groups for generating large amounts of blog traffic, because of their potential reach.",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is the only channel you can analyze query by query, in Google Search Console (Performance → Search results).",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Organic search is the only channel that can be analyzed query by query, via Google Search Console.",
+   "url": "https://www.outrank.so/blog/website-traffic-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "referral traffic, while smaller in volume, consistently delivers some of the highest conversion rates of any channel, often above 3%",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Referral traffic is lower in volume than other channels but often converts above 3%.",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Well-optimized blog posts can continue attracting readers and generating results for months or years after publication",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Well-optimized blog posts can keep attracting readers for months or years after publication, in contrast to social media posts that quickly disappear from feeds.",
+   "url": "https://contentpen.ai/blog/what-is-a-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "top and trending queries leading users to your social profiles.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Search Console Insights report lists the top and trending search queries that lead users to a site's social profiles.",
+   "url": "https://developers.google.com/search/blog/2025/12/social-channels-search-console",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nearly 30% of marketers reported decreased search traffic as consumers turn to AI tools.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Nearly 30% of marketers reported decreased search traffic as consumers turn to AI tools (HubSpot State of Marketing Report, 2026).",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The publisher told Press Gazette last year that Reddit and Facebook were making up for falling referral traffic from Google.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Daily Beast told Press Gazette that Reddit and Facebook were making up for its falling referral traffic from Google.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Interesting to see SMS in the mix, even if small.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A commenter described SMS as a small but present traffic source in the breakdown.",
+   "url": "https://www.linkedin.com/posts/neilkpatel_how-are-blogs-getting-traffic-to-their-articles-activity-7299970985800192000-ZYzP",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pinterest can still be a useful traffic source, particularly for visual topics such as travel, food, home and lifestyle content.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sharon Gourlay says Pinterest can still be a useful traffic source for visual topics such as travel, food, home and lifestyle, though results vary by niche.",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Without tags, clicks from mail apps usually arrive as Direct because the apps send no referrer, and clicks from webmail show up as Referral",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Without tags, email clicks from mail apps usually arrive as Direct, and clicks from webmail show up as Referral from the webmail domain.",
+   "url": "https://www.outrank.so/blog/website-traffic-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Social Media | Very High | Low–Medium | Low (0.4–0.8%) | High |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Social media is listed as very high volume but with low conversion rates of 0.4–0.8%.",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "easily send your blog across major social media platforms, such as LinkedIn, X, Facebook, Instagram, and others.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Contentpen's integration with ContentStudio lets blog posts be sent to social platforms such as LinkedIn, X, Facebook and Instagram, suggesting social distribution as a channel.",
+   "url": "https://contentpen.ai/blog/what-is-a-blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We are rolling out these new insights for a limited set of websites.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The social channel insights are limited to a small set of websites, and only to sites and channels that Search Console has identified automatically.",
+   "url": "https://developers.google.com/search/blog/2025/12/social-channels-search-console",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "32.9% of internet users aged 16+ discover new brands, products, and services via search engines.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "32.9% of internet users aged 16+ discover new brands, products, and services via search engines (DataReportal, 2025).",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "others complain that the addition of AI-written summaries to Google search results has deeply impacted click-through rates to articles.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Publishers complain that Google's AI-written summaries in search results have deeply reduced click-through to articles, while some say Facebook referral traffic has returned.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "SEO is the backbone of blog traffic, but most blogs underuse channels like SMS, email & social.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A commenter said SEO is the backbone of blog traffic while most blogs underuse SMS, email and social channels.",
+   "url": "https://www.linkedin.com/posts/neilkpatel_how-are-blogs-getting-traffic-to-their-articles-activity-7299970985800192000-ZYzP",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I’ve experienced firsthand how quickly search traffic can change, even on established websites.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sharon Gourlay says she no longer recommends relying on Google as the only source of visitors, since search traffic can change quickly even on established sites.",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google Analytics 4 groups every visit into one of about 20 default channels based on its source, medium and campaign name.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "GA4 sorts every visit into one of about 20 default channels based on source, medium and campaign name; the main sources include organic search, direct, referral, social, email, paid and AI assistants.",
+   "url": "https://www.outrank.so/blog/website-traffic-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "when AI Overviews appear in Google search results, organic CTR drops by 67.8%.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "When AI Overviews appear in Google results, organic CTR drops by 67.8%, while brands cited in them receive 35% more organic clicks than brands not cited.",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Google accounts for over 93.9% of global mobile search market share",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Google holds over 93.9% of the global mobile search market share (StatCounter, 2025).",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The US Sun has been affected by Google’s algorithm changes and reduced the size of its newsroom in September",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The US Sun's traffic fell 63.8% year-over-year, which Press Gazette attributes to Google algorithm changes.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It generally takes me 3-6 months to have an article rank on the first page in search results.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sharon Gourlay says it generally takes her 3-6 months for an article to rank on the first page of search results.",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The useful benchmark is your own history: compare each channel's share with the same months last year",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The source does not provide breakdowns specific to developer blogs; its figures are general cross-site benchmarks.",
+   "url": "https://www.outrank.so/blog/website-traffic-sources",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ChatGPT’s paid subscribers often browse without passing referrer data, meaning the highest-intent AI users",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "ChatGPT paid subscribers often browse without passing referrer data, so their visits register as Direct traffic.",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most marketers report that mobile devices account for over half of their annual traffic",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Most marketers report that mobile devices account for over half of their annual traffic (HubSpot Web Strategy & Analytics Report, 2023).",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You can keep introducing readers to useful articles long after you’ve published them, without relying on Google or social media to send them back.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sharon Gourlay says email marketing lets her keep introducing readers to articles long after publication without relying on Google or social media.",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It’s one of the few channels where 1:1 attribution is genuinely achievable.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Email is one of the few channels where one-to-one attribution is achievable when UTM parameters are applied consistently.",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over 92% of marketers plan on or are already using SEO optimization for traditional and AI-powered search engines",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Over 92% of marketers plan on or are already using SEO optimization for both traditional and AI-powered search engines.",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q09"
+}

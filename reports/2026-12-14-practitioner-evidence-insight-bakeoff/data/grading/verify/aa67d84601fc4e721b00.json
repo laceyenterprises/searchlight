@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "88f6a2101a47fb80",
+ "resolved_url": "https://laybuild.com/blog/realtime-knowledge-sync-pipelines",
+ "url": "https://laybuild.com/blog/realtime-knowledge-sync-pipelines",
+ "verdicts": {
+  "Changes to policies or pricing are a trigger to review auto-learned Q&A pairs, since they may hold the old answer.": 1,
+  "Content with frequent change, such as prices, plan limits, UI paths, feature availability, numeric policies, bug workarounds and integration instructions, should be checked first for staleness.": 1,
+  "Conversation signals can indicate stale content: the fixed 'I do not have specific information' reply marks questions the docs don't answer, and handoffs and low ratings often mark wrong answers.": 1,
+  "LayBuild recommends searching the knowledge base for terms a release touches (plan name, setting, old menu path) before shipping, and updating every hit including Q&A pairs.": 1,
+  "LayBuild recommends tying knowledge document reviews to the release process, so that a release that changes behaviour triggers review of the documents it affects.": 1,
+  "LayBuild's outbound webhooks (e.g., on handoff) can route events to where a team tracks doc fixes, serving as a trigger for refresh work.": 1
+ },
+ "version": "insight-verify-v4"
+}

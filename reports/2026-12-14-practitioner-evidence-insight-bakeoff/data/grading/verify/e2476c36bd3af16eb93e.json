@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "fe3d8f86531ff5bb",
+ "resolved_url": "https://rdel.substack.com/p/rdel-164-what-does-it-take-to-keep",
+ "url": "https://rdel.substack.com/p/rdel-164-what-does-it-take-to-keep",
+ "verdicts": {
+  "Netflix's evaluation of LLM-generated recommendation explanations labels about 300 new explanations weekly with at least three human raters each to validate the judge.": 1
+ },
+ "version": "insight-verify-v4"
+}

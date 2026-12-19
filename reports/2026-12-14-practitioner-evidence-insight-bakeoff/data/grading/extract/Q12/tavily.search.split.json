@@ -1,0 +1,553 @@
+{
+ "arm_id": "tavily.search.split",
+ "cell_sha": "40193b94f0700d09",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "puts native documents at\n7.00% average engagement, up 14% YoY— the top format",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Socialinsider's 2026 LinkedIn Organic Benchmarks, covering 1.3M posts from 16,645 business pages (Jan 2024-Dec 2025), found native documents had the highest average engagement rate at 7.00%, up 14% year over year.",
+   "url": "https://meet-lea.com/en/blog/linkedin-content-formats-performance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Socialinsider's 2026 LinkedIn Organic Benchmarks, based on 1.3 million posts across 16,645 business pages, puts native documents at 7.00% average engagement, up 14% year-over-year",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Socialinsider's 2026 LinkedIn Organic Benchmarks, covering 1.3 million posts across 16,645 business pages, found native documents had the highest average engagement at 7.00%, up 14% year-over-year.",
+   "url": "https://linkboost-blog.ghost.io/linkedin-carousel-posts-guide-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "video 146 likes / 28 comments (n=5,269)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In LinkPost's dataset of 57,809 LinkedIn posts, video averaged 146 likes and 28 comments per post (n=5,269), the highest likes of any format.",
+   "url": "https://linkhub.gg/en/blog/format-post-linkedin-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "documents 1,198 and 35, images 1,031 and 36, text 921 and 21, video 740 and 25, polls 615 and 5, articles 596 and 12.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "AuthoredUp's analysis of 372,000+ personal profile posts (March 2025 to February 2026) found documents had median reach of 1,198 and 35 engagements, the highest median reach among formats.",
+   "url": "https://www.exeedin.com/post/linkedin-post-formats-compared",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Native document (carousel) | 7.00% | 6.40% |",
+   "quote_found": true,
+   "resolved_url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it/",
+   "source_index": 5,
+   "text": "Socialinsider's 2026 benchmarks report native document (carousel) posts from company pages had the highest average engagement rate by impressions, 7.00% in 2025 and 6.40% in Q3 2026.",
+   "url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "image posts and carousels tie at the top (34 median likes)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "MagicPost's study of 1,207,797 LinkedIn posts from the last 12 months found image posts and carousels tie for the top median likes at 34.",
+   "url": "https://magicpost.in/blog/best-linkedin-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "document carousels average about 6.6%, native video 5.6%, image posts 3.2% and text-only posts 2.0%",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Richard van der Blom's 2026 research of 1.3 million posts, document/PDF carousels averaged about 6.6% engagement on LinkedIn, the highest of any format.",
+   "url": "https://postbrander.com/benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn carousel median engagement of 21.77%, with cleaner cross-platform methodology.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Buffer's 2026 analysis of 52M+ posts across 10 platforms found LinkedIn carousels had a median engagement rate of 21.77%, the best of any format.",
+   "url": "https://meet-lea.com/en/blog/linkedin-carousel-engagement-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "put native documents first on engagement rate at 7.00%, ahead of multi-image at 6.45% and video at 6.00%",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Socialinsider's 2026 benchmarks found native document posts had the highest LinkedIn engagement rate at 7.00%, ahead of multi-image at 6.45% and video at 6.00%.",
+   "url": "https://frameos.studio/blog/linkedin-carousels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Image | 1.79% | 3.10% | 5.27% | 9.02% | 26 | 311,711 |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In MagicPost's dataset of LinkedIn posts, image posts had the highest median engagement rate (likes plus comments divided by impressions) of any format at 3.10%.",
+   "url": "https://magicpost.in/blog/linkedin-engagement-rate-by-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ahead of multi-images (6.45%) and video (6.00%) by a moderate margin",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In Socialinsider's 2025 LinkedIn data, multi-image posts averaged 6.45% engagement and video averaged 6.00%, both behind native documents.",
+   "url": "https://meet-lea.com/en/blog/linkedin-content-formats-performance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "the top format, ahead of multi-images at 6.45% and video at 6.00%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Socialinsider LinkedIn dataset, native documents (7.00%) ranked ahead of multi-image posts (6.45%) and video (6.00%).",
+   "url": "https://linkboost-blog.ghost.io/linkedin-carousel-posts-guide-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "image 127 / 35 (n=36,842)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In LinkPost's dataset, image posts averaged 127 likes and 35 comments (n=36,842), the highest average comments of any format and the largest sample.",
+   "url": "https://linkhub.gg/en/blog/format-post-linkedin-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "carousels averaged 1,451 impressions per post against 606 for video",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Metricool's 2026 LinkedIn study of 673,658 posts from 63,108 accounts found carousels averaged 1,451 impressions per post versus 606 for video.",
+   "url": "https://www.exeedin.com/post/linkedin-post-formats-compared",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Multiple images | 6.45% | 6.40% |",
+   "quote_found": true,
+   "resolved_url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it/",
+   "source_index": 5,
+   "text": "Socialinsider found multi-image posts on LinkedIn company pages averaged 6.45% engagement in 2025 and 6.40% in Q3 2026, ahead of video.",
+   "url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "video sits just behind (33) and is the only format still climbing",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Video posts on LinkedIn have 33 median likes, just behind image and carousel, and video is the only format still climbing.",
+   "url": "https://magicpost.in/blog/best-linkedin-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Van der Blom's 2026 data puts document posts at 6.60%.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Van der Blom's 2026 data puts LinkedIn document posts at 6.60% engagement, the highest of any format.",
+   "url": "https://postbrander.com/benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. Video: 7.35%\n3. Images: 6.52%\n4. Link posts: 3.81%\n5. Text-only: 3.18%",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In Buffer's 2026 median engagement ranking on LinkedIn, video was second at 7.35%, followed by images at 6.52%, link posts at 3.81%, and text-only posts at 3.18%.",
+   "url": "https://meet-lea.com/en/blog/linkedin-carousel-engagement-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "and up 14% year on year",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Socialinsider's native document engagement rate on LinkedIn rose 14% year on year.",
+   "url": "https://frameos.studio/blog/linkedin-carousels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Their p90 (9.28%) is the highest of any format, so a strong carousel can out-convert a strong image.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Carousels had the highest top-decile (p90) engagement rate of any LinkedIn format at 9.28%, above images at 9.02%, though their median (2.48%) was below images and video.",
+   "url": "https://magicpost.in/blog/linkedin-engagement-rate-by-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "native document 7.00% (+14% YoY), multi-image 6.45%, video 6.00%, image 5.30%, text 4.50%, poll 4.20%, link 3.25%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Socialinsider's full 2025 LinkedIn format ranking by average engagement rate was: native document 7.00%, multi-image 6.45%, video 6.00%, image 5.30%, text 4.50%, poll 4.20%, link 3.25%.",
+   "url": "https://meet-lea.com/en/blog/linkedin-content-formats-performance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "analyzing 52M+ posts across 10 platforms, reports a median 21.77% engagement rate for LinkedIn carousels",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Buffer's 2026 State of Social Media Engagement, analyzing 52M+ posts across 10 platforms, reports a median engagement rate of 21.77% for LinkedIn carousels.",
+   "url": "https://linkboost-blog.ghost.io/linkedin-carousel-posts-guide-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "carousel 100 / 29 (n=4,357)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In LinkPost's dataset, carousels ranked third on engagement with 100 average likes and 29 comments (n=4,357), contradicting the popular 'carousel = king' advice.",
+   "url": "https://linkhub.gg/en/blog/format-post-linkedin-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "multi-image posts reached a 3.71% engagement rate against about 1.8% for both single images and video.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In Metricool's data, multi-image posts reached a 3.71% engagement rate, about double the roughly 1.8% for both single images and video.",
+   "url": "https://www.exeedin.com/post/linkedin-post-formats-compared",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Video | 6.00% | 5.25% |",
+   "quote_found": true,
+   "resolved_url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it/",
+   "source_index": 5,
+   "text": "Socialinsider found video posts on LinkedIn company pages averaged 6.00% engagement in 2025, falling to 5.25% in Q3 2026.",
+   "url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "text-only earns half of that (16), link posts a third (10), and polls almost nothing (6).",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Text-only LinkedIn posts earn about half the median likes of the top formats (16), link posts about a third (10), and polls the least (6).",
+   "url": "https://magicpost.in/blog/best-linkedin-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "PostNitro's own dataset runs much higher, at 24.42%, which shows how much results vary between samples.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "PostNitro's own dataset measured carousel engagement at 24.42%, far above Van der Blom's figure, showing results vary widely between samples.",
+   "url": "https://postbrander.com/benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "PostNitro 2025 dataset: 24.42% average engagement rate vs 6.67% for text-only posts — a ~3.7x multiplier.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "PostNitro's 2025 dataset found LinkedIn carousels averaged a 24.42% engagement rate versus 6.67% for text-only posts, about 3.7x.",
+   "url": "https://meet-lea.com/en/blog/linkedin-carousel-engagement-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "found carousels averaging 1,451 impressions per post against 606 for video. That is reach, not engagement.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Metricool's 2026 LinkedIn study found carousels averaged 1,451 impressions per post versus 606 for video, a measure of reach rather than engagement.",
+   "url": "https://frameos.studio/blog/linkedin-carousels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Video | 1.60% | 2.68% | 4.33% | 6.89% | 20 | 36,739 |",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Video posts on LinkedIn had a median engagement rate of 2.68% (p25 1.60%, p75 4.33%, p90 6.89%), measured across 36,739 posts.",
+   "url": "https://magicpost.in/blog/linkedin-engagement-rate-by-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "24.42% average engagement rateversus 6.67% for text-only posts on the same page (~3.7x)",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "PostNitro's dataset reports a much larger carousel advantage: a 24.42% average engagement rate versus 6.67% for text-only posts on the same page, roughly 3.7x.",
+   "url": "https://meet-lea.com/en/blog/linkedin-content-formats-performance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "278% more than video, 303% more than images, and 596% more than text-only posts",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Buffer's data reports LinkedIn carousels outperform video by 278%, images by 303%, and text-only posts by 596% in engagement.",
+   "url": "https://linkboost-blog.ghost.io/linkedin-carousel-posts-guide-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "text-only 65 / 16 (n=11,341)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In LinkPost's dataset, text-only posts had the lowest engagement at 65 average likes and 16 comments (n=11,341).",
+   "url": "https://linkhub.gg/en/blog/format-post-linkedin-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Document / carousel | 7.00% | 1,198 | 2.38 |\n| Multi-image | 6.45% | Not reported | 0.85 |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Socialinsider's 2025 Company Page data ranks document/carousel highest in engagement rate at 7.00%, followed by multi-image (6.45%), video (6.00%), single image (5.30%), text (4.50%) and poll (4.20%).",
+   "url": "https://www.exeedin.com/post/linkedin-post-formats-compared",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| External link | 3.25% | 2.50% |",
+   "quote_found": true,
+   "resolved_url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it/",
+   "source_index": 5,
+   "text": "In Socialinsider's data, text posts (4.50% to 3.50%), polls (4.20% to 3.60%) and external link posts (3.25% to 2.50%) had lower engagement than video, with external links lowest.",
+   "url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Carousel | 69,835 | 34 | 9 | 1,031 |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Carousels have the highest median comments (9) among LinkedIn formats, versus 7 for images, 6 for video, 4 for text-only, and 1 for link/article posts.",
+   "url": "https://magicpost.in/blog/best-linkedin-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Van der Blom's data puts text at 2.00% and image plus text at 3.20%.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Van der Blom's data puts text-only LinkedIn posts at 2.00% engagement versus 3.20% for image plus text.",
+   "url": "https://postbrander.com/benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Carousels vs Video: ~3.0x more engagement\n- Carousels vs Images: ~3.3x more engagement",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Based on Buffer's 2026 medians, carousels get roughly 3.0x the engagement of video, 3.3x of images, and 6.8x of text-only posts on LinkedIn.",
+   "url": "https://meet-lea.com/en/blog/linkedin-carousel-engagement-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "drawn from 1.3 million posts across 16,645 business pages between January 2024 and December 2025",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Socialinsider's dataset comprised 1.3 million posts from 16,645 business pages, covering January 2024 to December 2025.",
+   "url": "https://frameos.studio/blog/linkedin-carousels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Pure-text formats sit in the middle, with plain text and articles both landing near 1.6% to 1.7%.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Text-only posts had a median engagement rate of 1.70% and articles 1.61%, placing pure-text formats in a middle tier below visual formats.",
+   "url": "https://magicpost.in/blog/linkedin-engagement-rate-by-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A separate Q2 2026 quarterly cut shows some movement (e.g. polls 4.50%, native documents 6.60%) without changing the ranking.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "A Socialinsider Q2 2026 quarterly cut shows some movement (polls 4.50%, native documents 6.60%) but does not change the format ranking.",
+   "url": "https://meet-lea.com/en/blog/linkedin-content-formats-performance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Collaborative Articles at 12.3% engagement rate, Polls at 8.9%, Carousel/Document posts at 6.60%, Video posts at 5.1% for native uploads, and Image posts at 2-3%",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Based on Q1 2026 data, LinkedIn format engagement rates were: Collaborative Articles 12.3%, Polls 8.9%, Carousel/Document 6.60%, native Video 5.1%, and Image posts 2-3%.",
+   "url": "https://linkboost-blog.ghost.io/linkedin-carousel-posts-guide-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "65 likes, i.e. 2.2x fewer than video, and only 16 comments",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Text-only LinkedIn posts received about 2.2 times fewer likes than video posts in the LinkPost data.",
+   "url": "https://linkhub.gg/en/blog/format-post-linkedin-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the most comments per post of any format in Metricool's data at 2.80.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In Metricool's data, single image posts got the most comments per post (2.80), ahead of document/carousel (2.38), while multi-image posts got only 0.85.",
+   "url": "https://www.exeedin.com/post/linkedin-post-formats-compared",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Socialinsider calculates engagement rates by dividing reactions, comments and shares by impressions.",
+   "quote_found": true,
+   "resolved_url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it/",
+   "source_index": 5,
+   "text": "Socialinsider calculates engagement rate as reactions, comments and shares divided by impressions.",
+   "url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Image | 731,277 | 34 | 7 | 823 |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Image posts are by far the most common format in the dataset (731,277 posts), ahead of text-only (195,686) and video (122,165).",
+   "url": "https://magicpost.in/blog/best-linkedin-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Socialinsider's 1.3 million business-page posts point the same way (5.30% for single images, 4.50% for text)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Socialinsider's 1.3 million business-page posts showed single images (5.30%) outperforming text posts (4.50%).",
+   "url": "https://postbrander.com/benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Two large datasets agree on direction (carousels are LinkedIn's top format) but disagree on exact rate:",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The two large datasets (PostNitro and Buffer) agree carousels are LinkedIn's top format by engagement but differ on the exact rate.",
+   "url": "https://meet-lea.com/en/blog/linkedin-carousel-engagement-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "built from 673,658 posts across 63,108 accounts and comparing January to February 2025 against the same window in 2026",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Metricool's study was built from 673,658 posts across 63,108 accounts, comparing January–February 2025 with the same window in 2026.",
+   "url": "https://frameos.studio/blog/linkedin-carousels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Polls trail everything, at roughly a third of a text post's rate and a fifth of an image's.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Polls had the lowest engagement of all LinkedIn formats, with a median rate of 0.62%, roughly a third of a text post's rate and a fifth of an image's.",
+   "url": "https://magicpost.in/blog/linkedin-engagement-rate-by-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "video ranks second, outperforming image by 7% and text by 84%",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer's LinkedIn statistics report video ranks second, outperforming image by 7% and text by 84%.",
+   "url": "https://meet-lea.com/en/blog/linkedin-content-formats-performance",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "document posts (PDF carousels) are hitting 6.60% engagement rates, the highest of any LinkedIn format, while standard text posts struggle to break 2%.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Richard van der Blom's Algorithm Insights 2025 Report found platform-wide LinkedIn declines (views down 50%, engagement down 25%, follower growth down 59%), yet document posts reached 6.60% engagement while standard text posts struggled to break 2%.",
+   "url": "https://linkboost-blog.ghost.io/linkedin-carousel-posts-guide-2026",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they often measure an engagement rate or reach, not absolute likes",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "LinkPost's author states that carousel does not dominate in their first-party data, unlike many third-party studies, which often measure engagement rate or reach rather than absolute likes.",
+   "url": "https://linkhub.gg/en/blog/format-post-linkedin-engagement",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "text 921 and 21, video 740 and 25, polls 615 and 5, articles 596 and 12.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "On profiles, AuthoredUp found text posts had median reach of 921 and 21 engagements, below documents and images, while polls (615 reach, 5 engagements) and articles (596 reach, 12 engagements) were weakest.",
+   "url": "https://www.exeedin.com/post/linkedin-post-formats-compared",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Metricool’s 2026 LinkedIn study analyzed more than 673,000 posts across company pages and personal profiles.",
+   "quote_found": true,
+   "resolved_url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it/",
+   "source_index": 5,
+   "text": "Metricool's 2026 LinkedIn study analyzed more than 673,000 posts across company pages and personal profiles and found carousels and multi-image posts often outperformed video.",
+   "url": "https://www.visla.us/blog/guides/linkedin-video-in-2027-whats-working-and-how-to-make-it",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Poll | 11,126 | 6 | 3 | 1,154 |",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Polls have the highest median reach (1,154) but the lowest median likes (6), showing reach and engagement diverge by format.",
+   "url": "https://magicpost.in/blog/best-linkedin-post-format",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posts of 1,301 to 2,500 characters had a median engagement rate of 2.61-2.67%, against 2.10% for posts under 400 characters.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In AuthoredUp's analysis of 372,126 posts, text posts of 1,301 to 2,500 characters had a median engagement of 2.61-2.67%, versus 2.10% for posts under 400 characters.",
+   "url": "https://postbrander.com/benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "52M+ posts across 10 platforms, the largest dataset to date",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Buffer's 2026 dataset is described as the largest to date, covering 52M+ posts across 10 platforms.",
+   "url": "https://meet-lea.com/en/blog/linkedin-carousel-engagement-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "document posts averaging 525 to 1,180 impressions depending on page size",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Socialinsider reports document posts averaging between 525 and 1,180 impressions depending on page size, a reality check on higher reach figures.",
+   "url": "https://frameos.studio/blog/linkedin-carousels",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Visual formats lead: image, video and carousel all convert above 2.4% of viewers.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Image, video and carousel posts all converted above 2.4% of viewers into engagers, making visual formats the top tier.",
+   "url": "https://magicpost.in/blog/linkedin-engagement-rate-by-post-format",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q12"
+}

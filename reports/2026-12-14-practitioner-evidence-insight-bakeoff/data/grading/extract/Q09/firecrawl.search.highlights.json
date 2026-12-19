@@ -1,0 +1,106 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "d2a0794bcccacc28",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "By guest posting or co-creating content, blogs can tap into new audiences and drive substantial traffic.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Neil Patel's LinkedIn post states that blogs can tap into new audiences and drive substantial traffic to their articles by guest posting or co-creating content.",
+   "url": "https://www.linkedin.com/posts/neilkpatel_how-are-blogs-getting-traffic-to-their-articles-activity-7299970985800192000-ZYzP",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How To Increase Traffic To Your Blog: My Secret Weapon To Go From 0 To 500,000 Page Views",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Sharon Gourlay's blog post titled 'How To Increase Traffic To Your Blog' claims a method took her blog from 0 to 500,000 page views, but the supplied text gives no channel breakdown.",
+   "url": "https://www.digitalnomadwannabe.com/increased-blog-traffic-from-0-to-100000/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Someone shares your article in a private Slack channel, their colleague clicks it on their phone, and again: direct.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The Topify article says that when a link shared in a private Slack channel is clicked on a colleague's phone, the visit is recorded as direct traffic, so the direct traffic number can be misleading.",
+   "url": "https://topify.ai/blog/website-traffic-sources-explained",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Content performance:** top social channel pages, as well as those trending up or down.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Google's Search Console social channels feature includes a content performance view showing top social channel pages, as well as pages trending up or down.",
+   "url": "https://developers.google.com/search/blog/2025/12/social-channels-search-console",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Short-form video (49%), long-form video (29%), and live-streaming video (25%) are the top 3 ROI-driving content formats reported by marketers",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the HubSpot State of Marketing Report 2026, marketers ranked short-form video (49%) as the top ROI-driving content format, ahead of long-form video (29%) and live-streaming video (25%).",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Top 50 US news websites: Substack in rare traffic stall in November",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The source is a Press Gazette ranking of US news websites by monthly traffic, not a breakdown of developer blogs' referral channels, so it does not show which channels send readers to developer-blog articles.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "93% of marketers say video is an important part of their marketing strategy",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the HubSpot State of Marketing Report 2026, 93% of marketers said video is an important part of their marketing strategy.",
+   "url": "https://www.hubspot.com/marketing-statistics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Next were Axios (15.3 million visits) and CNN (179.9 million), which both saw traffic fall by 48%.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the September 2026 ranking, CNN had 179.9 million visits and its traffic fell by 48%.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This was followed by NBC News, down 16% to 51.8 million.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the September 2026 ranking, NBC News traffic fell 16% to 51.8 million visits.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Al Jazeera saw the biggest year-on-year increase traffic, up 76% to 22.1 million visits.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In May 2026, Al Jazeera had the biggest year-on-year traffic increase, up 76% to 22.1 million visits.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ABC News (83.5 million visits) saw the most growth between June and July, increasing traffic 81%.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In July 2024, ABC News grew traffic 81% between June and July to 83.5 million visits.",
+   "url": "https://pressgazette.co.uk/media-audience-and-business-data/media_metrics/most-popular-websites-news-us-monthly-3/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q09"
+}

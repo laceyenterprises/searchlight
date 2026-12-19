@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "7e20418f88a227dd",
+ "resolved_url": "https://www.dewstack.com/blog/self-updating-knowledge-base",
+ "url": "https://www.dewstack.com/blog/self-updating-knowledge-base",
+ "verdicts": {
+  "A change in a synced source document (Notion, Google Docs, Confluence) triggers an immediate re-sync and a review of the diff.": 1,
+  "A drop in article ratings while traffic is rising triggers an audit of the article's accuracy.": 1,
+  "A product release shipping triggers updates to the articles listed in a release checklist.": 1,
+  "A published page left untouched past a set threshold, surfaced by a stale page report, is a trigger to re-read the page and draft a revision.": 1,
+  "A rating drop on rising article traffic triggers an accuracy audit of the article.": 1,
+  "A shipped release triggers updating the articles listed in a release checklist.": 1,
+  "Dewstack describes a self-updating knowledge base as a documentation system that automatically detects stale or missing content from signals such as failed searches.": 1,
+  "Dewstack documents that a change in a synced source document (Notion, Google Docs, Confluence) is a direct staleness event that triggers a re-sync and diff review.": 1,
+  "Dewstack exposes a time-since-last-edit trigger to agents as `list_stale_pages`, which returns published pages untouched past a chosen threshold.": 1,
+  "Dewstack exposes the time-since-last-edit staleness signal to agents as `list_stale_pages`, which returns published pages untouched past a chosen threshold.": 1,
+  "Dewstack's self-updating knowledge base treats unanswered AI assistant questions, found in conversation logs, as a trigger to draft a new article or section.": 1,
+  "Unanswered AI assistant questions in conversation logs are a documented trigger, leading to drafting a new article or section.": 1,
+  "Zero-result searches in search analytics are a documented trigger to add content or synonyms.": 1,
+  "Zero-result searches in search analytics trigger adding content or synonyms.": 1
+ },
+ "version": "insight-verify-v4"
+}

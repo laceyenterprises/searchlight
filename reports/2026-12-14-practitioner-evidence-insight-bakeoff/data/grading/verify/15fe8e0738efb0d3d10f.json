@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "0211229efc3c5c1a",
+ "resolved_url": "https://www.hfsresearch.com/research/ai-production-gap-five-learnings/",
+ "url": "https://www.hfsresearch.com/research/ai-production-gap-five-learnings/",
+ "verdicts": {
+  "Cost reduction is sought by 62% of all respondents vs 44% of scaling firms, while customer satisfaction is sought by 64% vs 81%.": 1,
+  "HFS Research surveyed 100 senior leaders at $1B+ firms, comparing those piloting (n=50), in production (n=34) and scaling (n=16).": 1,
+  "HFS found an average of 26% of agentic initiatives in production and 43% of spend in stalled work.": 1,
+  "The average POC-to-production journey is about 12 months, and 53% say it was slower than expected versus 14% faster.": 0
+ },
+ "version": "insight-verify-v4"
+}

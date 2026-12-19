@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "40997d4f1b76b68b",
+ "resolved_url": "https://digiday.com/sponsored/the-state-of-ai-in-the-newsroom/",
+ "url": "https://digiday.com/sponsored/the-state-of-ai-in-the-newsroom",
+ "verdicts": {
+  "86% of surveyed publishers reported a significant reduction in time spent on repetitive tasks within 6 months of AI adoption.": 1,
+  "Among respondents with longer-term AI use, 89% reported increased operational efficiency.": 1,
+  "Arc XP's stated core focus for AI is automating repetitive tasks and decreasing time to publication.": 1,
+  "In a Digiday survey, 85% of publisher respondents reported faster content creation as an initial outcome within 6 months of implementing AI in their newsrooms.": 1,
+  "Only 1% of publishers say AI is fully scaled across newsroom operations, indicating deeper integration remains limited.": 1,
+  "Only 4% of surveyed publishers reported expanded coverage as an initial AI outcome.": 1,
+  "Only 7% of surveyed publishers reported faster response time to breaking news as an initial outcome of AI adoption.": 1
+ },
+ "version": "insight-verify-v4"
+}

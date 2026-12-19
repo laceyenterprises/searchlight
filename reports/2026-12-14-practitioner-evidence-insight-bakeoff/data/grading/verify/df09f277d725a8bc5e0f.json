@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "07dd9d78a15908c2",
+ "resolved_url": "https://digitalvision.cloud/ai-as-co-creator-turn-intuit-s-ai-vs-human-playbook-into-con",
+ "url": "https://digitalvision.cloud/ai-as-co-creator-turn-intuit-s-ai-vs-human-playbook-into-con",
+ "verdicts": {
+  "The source argues that the cost of a confident AI error in publishing is often higher than the cost of a slower draft, implying speed gains must be balanced against verification.": 1,
+  "The source describes AI's value in content operations as throughput rather than abstract creativity, for tasks like summarizing, outlining, drafting metadata, repurposing and first-pass social copy; it gives no measured throughput figures.": 1,
+  "The source says the bottleneck for creator teams is often execution bandwidth rather than ideas, with editors spending too much time writing from scratch, but it provides no measured results from adopting AI drafting.": 1,
+  "The source states AI can generate a coherent draft from a brief in seconds, a qualitative speed claim rather than a measured change in publication throughput.": 1
+ },
+ "version": "insight-verify-v4"
+}

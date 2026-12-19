@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "d22a6fd14ca8f522",
+ "resolved_url": "https://www.socialinsider.io/social-media-benchmarks/linkedin",
+ "url": "https://www.socialinsider.io/blog/linkedin-engagement-benchmarks",
+ "verdicts": {
+  "Average LinkedIn engagement rate across all formats is 5.20%, an 8% year-over-year increase.": 0,
+  "Engagement grew across formats: videos up 7%, images up 9%, text posts up 12%, and native documents up 14% year over year.": 1,
+  "For LinkedIn pages with up to 50K followers, multi-image posts generate the highest number of impressions per post.": 1,
+  "LinkedIn image posts averaged 5.30% engagement in 2025 and text posts averaged 4.50%, both up from 2024 (4.85% and 4.00%).": 1,
+  "LinkedIn link posts had the lowest average engagement rate of the formats, at 3.25% in 2025 (3.30% in 2024), and polls also declined from 4.40% to 4.20%.": 1,
+  "LinkedIn polls averaged 4.20% engagement in 2025 (down from 4.40%) and link posts averaged 3.25% (down from 3.30%), the lowest of the formats listed.": 1,
+  "LinkedIn video posts averaged a 6.00% engagement rate in 2025, up from 5.60% in 2024.": 1,
+  "LinkedIn's average engagement rate across business pages in 2026 is 5.20%, an 8% year-over-year increase.": 0,
+  "Multi-image posts had the second-highest LinkedIn engagement rate in 2025 (6.45%), but it fell from 6.60% in 2024, one of only three formats to decline.": 1,
+  "Multi-image posts had the second-highest LinkedIn engagement rate in 2025 at 6.45%, a slight decline from 6.60% in 2024.": 1,
+  "Multi-image posts on LinkedIn averaged a 6.45% engagement rate in 2025, down from 6.60% in 2024.": 1,
+  "Native document posts had the highest average LinkedIn engagement rate in 2025, at 7.00%, up from 6.10% in 2024.": 1,
+  "Native document posts on LinkedIn have the highest average engagement rate by impressions, 7.00% in 2025, up from 6.10% in 2024.": 1,
+  "On LinkedIn, native document posts had the highest average engagement rate in the 2025 data at 7.00%, up from 6.10% in 2024.": 1,
+  "Overall LinkedIn engagement rate averaged 5.20% in 2026, an 8% year-over-year increase, and engagement grew across all formats: videos (+7%), images (+9%), text posts (+12%).": 0,
+  "Polls (4.20%) and link posts (3.25%) had the lowest engagement rates in 2025, and both declined from 2024 (4.40% and 3.30%).": 1,
+  "Video posts averaged 6.00% engagement in 2025 (up from 5.60%), image posts 5.30% (up from 4.85%), and text posts 4.50% (up from 4.00%).": 1
+ },
+ "version": "insight-verify-v4"
+}

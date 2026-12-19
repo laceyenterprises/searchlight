@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "d4916a015dc22720",
+ "resolved_url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+ "url": "https://www.splunk.com/en_us/blog/learn/agent-performance-metrics.html",
+ "verdicts": {
+  "A 2025 Galileo survey found that over two-thirds of teams with 90%–100% behavior coverage reported excellent reliability, compared with 32.4% of teams testing under half their behaviors.": 1,
+  "A 2025 Galileo survey of 500+ enterprise AI practitioners found 72% say thorough testing drives reliability, but only 15% achieve elite eval coverage, a 57-point gap.": 1,
+  "A Gartner survey found 75% of IT application leaders were piloting, deploying, or had deployed AI agents, but only 13% strongly agreed their governance structures were adequate.": 1,
+  "A Gartner survey found 75% of IT application leaders were piloting, deploying, or had deployed AI agents, while only 13% strongly agreed their governance structures were adequate.": 1,
+  "Claw-Eval research found that trajectory-opaque evaluation methods missed 44% of safety violations.": 1,
+  "Claw-Eval research found trajectory-opaque evaluation methods missed 44% of safety violations, a comparison against trajectory-aware evaluation.": 0,
+  "Gartner predicts more than 40% of agentic AI projects will be canceled by the end of 2027, citing escalating costs, unclear business value, and inadequate risk controls.": 1,
+  "In a Galileo survey, over two-thirds of teams with 90%–100% behavior coverage reported excellent reliability, versus 32.4% of teams testing under half their behaviors.": 1,
+  "Teams that skipped evals for supposedly low-risk behaviors experienced 2.3x more production incidents than other teams.": 1,
+  "Teams that skipped evals for supposedly low-risk behaviors experienced 2.3x more production incidents than teams that did not skip them.": 0,
+  "Teams that systematically create evals after production incidents report a 27.6-point reliability improvement, compared with teams that do not; only 51.7% of teams consistently do so.": 0,
+  "Teams that systematically create evals after production incidents report a 27.6-point reliability improvement, while only 51.7% of teams consistently do so.": 1,
+  "The Galileo survey of over 500 enterprise AI practitioners found 72% of teams say thorough testing drives reliability, but only 15% achieve elite eval coverage, a 57-percentage-point gap.": 1
+ },
+ "version": "insight-verify-v4"
+}

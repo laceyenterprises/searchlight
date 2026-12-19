@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "2f37de1c42756f8c",
+ "resolved_url": "https://arxiv.org/abs/2606.11116",
+ "url": "https://arxiv.org/abs/2606.11116",
+ "verdicts": {
+  "Readers in the cited experiment proposed detail-on-demand interactions, proportional AI-ratio visualizations, outlet-level signals, and explicit 'no AI' labels rather than rejecting transparency.": 1,
+  "The CHIWORK '26 position paper (arXiv 2606.11116) cites a controlled experiment with 34 news readers, in which detailed disclosures created a transparency dilemma and lowered trust.": 1,
+  "The position paper says one-line AI labels avoid the trust drop but leave an information gap, requiring readers to look for signs of AI use themselves.": 1,
+  "The position paper warns detailed disclosures risk becoming dark patterns, where readers scroll past them and feel informed without being informed.": 1
+ },
+ "version": "insight-verify-v4"
+}

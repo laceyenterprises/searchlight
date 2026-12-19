@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "d41286814d2e2e9c",
+ "resolved_url": "https://infro.io/blog/rag-vs-long-context-2026",
+ "url": "https://infro.io/blog/rag-vs-long-context-2026",
+ "verdicts": {
+  "Chroma's July 2025 'Context Rot' report found model performance consistently degrades with increasing input length across 18 models.": 1,
+  "INFRO recommends a hybrid of top 30–50 retrieved chunks into a long-context model, and measuring both on 100–300 real questions.": 1,
+  "INFRO states long context is not reliably more accurate than RAG: it avoids retrieval misses, while RAG avoids distraction when the right passage is buried among similar ones.": 1
+ },
+ "version": "insight-verify-v4"
+}

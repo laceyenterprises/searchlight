@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "a9d275eb972c4260",
+ "resolved_url": "https://aaahq.org/Research/Journals/Current-Issues-in-Auditing/Guide-for-Authors",
+ "url": "https://aaahq.org/Research/Journals/Current-Issues-in-Auditing/Guide-for-Authors",
+ "verdicts": {
+  "For AI-simulated data, Current Issues in Auditing requires authors to describe the prompts used and/or decisions made in enough detail for an independent research team to replicate the simulation.": 1,
+  "For AI-simulated data, Current Issues in Auditing requires authors to describe the prompts used and/or decisions made in simulating the data in enough detail for an independent research team to replicate it.": 1,
+  "The AAA guide holds authors accountable for all information in an article regardless of how it was produced.": 1,
+  "The AAA guide states that peer review's critical thinking and assessment are outside the scope of generative AI, which risks incorrect, incomplete, or biased conclusions.": 1,
+  "The AAA guide warns that AI output can be incorrect, incomplete, biased, or infringe copyrights, so authors must review and validate AI output they rely on.": 1,
+  "The AAA's Current Issues in Auditing guide for authors permits authors to use AI and AI-assisted tools in creating scholarly work provided the use is disclosed and accompanied by human oversight and control.": 1,
+  "The Current Issues in Auditing Guide for Authors says the purpose of its AI disclosure statement is to provide full transparency about the type and extent of AI use in preparing the work.": 1,
+  "The Current Issues in Auditing Guide for Authors states that the objective of its AI disclosure statement is full transparency about the type and extent of AI use during preparation of the work.": 1,
+  "The Current Issues in Auditing Guide for Authors states that the objective of its AI disclosure statement is to provide full transparency about the type and extent of AI use during preparation of the work.": 1
+ },
+ "version": "insight-verify-v4"
+}

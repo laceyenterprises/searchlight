@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "ab2564278d3a47a4",
+ "resolved_url": "https://coworker.ai/blog/enterprise-knowledge-management-systems",
+ "url": "https://coworker.ai/blog/enterprise-knowledge-management-systems",
+ "verdicts": {
+  "Coworker AI advises evaluating knowledge systems for clear sources and confidence scores on each result, plus reranking logic that pushes down stale or incorrect answers.": 1,
+  "Coworker AI lists provenance, confidence signals, and human review gates as guardrails it considers nonnegotiable for AI-augmented search.": 1,
+  "Coworker AI recommends showing the source, owner, and timestamp of every search result so users can see its origin, which helps maintain trust even when a suggestion is imperfect.": 1,
+  "Coworker AI recommends that every article or generated answer carry an owner, a timestamped edit history, and a legal hold flag, as authorship and provenance metadata.": 1,
+  "Coworker AI says adding provenance tags and confidence scores helps frontline workers understand why an AI system suggests particular answers.": 1,
+  "Coworker.ai advises evaluating AI search with a blind test that looks for clear sources and per-result confidence scores, with reranking that pushes down stale or incorrect answers.": 1,
+  "Coworker.ai describes confidence thresholds and drift detection, with a human-in-the-loop escalation path, as part of its deployment approach.": 1,
+  "Coworker.ai recommends adding context tags and role metadata to knowledge entries when they are created.": 1,
+  "Coworker.ai's blog says adding provenance tags and confidence scores helps frontline workers understand why AI-suggested answers are given.": 1,
+  "Coworker.ai's enterprise AI agents automate capture, tagging, and expert routing while preserving provenance and audit trails.": 1,
+  "Coworker.ai's remediation loop for knowledge debt includes adding provenance metadata to articles and assigning an owner for quarterly reviews.": 1,
+  "The Coworker.ai article says provenance, confidence signals, and human review gates are guardrails that are nonnegotiable when implementing AI systems on enterprise knowledge.": 1,
+  "The Coworker.ai blog names provenance, confidence signals, and human review gates as guardrails it considers nonnegotiable for AI answers.": 1,
+  "The Coworker.ai blog says guardrails for enterprise knowledge management, namely provenance, confidence signals, and human review gates, are nonnegotiable.": 0
+ },
+ "version": "insight-verify-v4"
+}

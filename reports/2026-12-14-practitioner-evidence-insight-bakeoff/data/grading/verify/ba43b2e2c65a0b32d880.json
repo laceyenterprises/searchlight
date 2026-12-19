@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "3c64b9b811dd211b",
+ "resolved_url": "https://arxiv.org/html/2606.19812v1",
+ "url": "https://arxiv.org/html/2606.19812v1",
+ "verdicts": {
+  "In a preliminary simulation, the thresholded HOTL scheme reduced privilege-waiver risk by up to 61% versus a fully autonomous baseline while routing fewer than one quarter of documents to attorneys.": 1,
+  "The legal discovery HOTL paper estimates uncertainty via entropy of self-consistency label distributions and mandates escalation to a human attorney when it exceeds a threshold tau.": 1
+ },
+ "version": "insight-verify-v4"
+}

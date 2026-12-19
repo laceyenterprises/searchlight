@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "4ed93232fd71afc0",
+ "resolved_url": "https://www.niemanlab.org/2026/08/are-newspaper-opinion-sections-embracing-ai-written-op-eds/",
+ "url": "https://www.niemanlab.org/2026/08/are-newspaper-opinion-sections-embracing-ai-written-op-eds/",
+ "verdicts": {
+  "Nieman Lab's survey of 24 newspapers found none of the replying editors willing to follow the WSJ's approach of AI-assisted op-eds without disclosure.": 1,
+  "San Francisco Chronicle asks writers to disclose AI use, allowing AI for research, fact-checking, and basic copy editing without disclosure.": 1,
+  "The Boston Globe allows spell check, punctuation, and grammar tools but disallows AI to generate content, create a draft, or suggest alternate phrasing.": 1,
+  "The New York Times freelance rules forbid material generated, modified, or enhanced by generative AI tools, or input into those tools.": 1
+ },
+ "version": "insight-verify-v4"
+}

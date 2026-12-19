@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "b9e751fe87a60d05",
+ "resolved_url": "https://www.thenewatlantis.com/publications/why-we-will-not-publish-ai-writing",
+ "url": "https://www.thenewatlantis.com/publications/why-we-will-not-publish-ai-writing",
+ "verdicts": {
+  "The New Atlantis bars any text generated or modified by AI, including grammar, punctuation, or spelling fixes, and presumes text that reads like AI is AI-written.": 0,
+  "The New Atlantis received 83 unsolicited submissions in July 2026 versus fewer than 10 in a typical pre-ChatGPT month.": 0,
+  "The New Atlantis requires every claim to be entirely attributable to sources written entirely by humans.": 0
+ },
+ "version": "insight-verify-v4"
+}

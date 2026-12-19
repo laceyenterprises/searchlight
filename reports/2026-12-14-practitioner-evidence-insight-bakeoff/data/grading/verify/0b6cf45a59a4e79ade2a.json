@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "b30c4d8a1042382e",
+ "resolved_url": "https://resources.plainenglish.io/which-developer-blogs-accept-guest-posts-complete-guide",
+ "url": "https://resources.plainenglish.io/which-developer-blogs-accept-guest-posts-complete-guide",
+ "verdicts": {
+  "In Plain English is reported to have millions of monthly views across its network and site, with 4k+ articles on its own site, but no traffic-source split is given.": 1,
+  "The guide names monthly unique visitors and pageviews, overall and by topic, as metrics to compare developer platforms, without giving per-channel referral data.": 1,
+  "The guide says Hashnode offers built-in discovery and custom domains, implying platform-internal discovery as a distribution channel, though no traffic share is quantified.": 1,
+  "The source lists 'search footprint: percent of traffic from organic search vs. internal distribution' as a metric to evaluate developer blog platforms, but it supplies no actual traffic-channel breakdown figures.": 1,
+  "freeCodeCamp News is described as having strong search reach among its learner-centric developer audience, which is the only channel-related claim for a specific platform.": 0
+ },
+ "version": "insight-verify-v4"
+}

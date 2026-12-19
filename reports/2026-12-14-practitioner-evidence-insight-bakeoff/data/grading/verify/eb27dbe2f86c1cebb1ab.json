@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "0a72837419ef389d",
+ "resolved_url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report%20%281%29.pdf",
+ "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report%20%281%29.pdf",
+ "verdicts": {
+  "82% of buyers in the Edelman-LinkedIn survey say thought leadership is becoming more valuable as AI becomes a more common research tool.": null,
+  "The 2026 Edelman-LinkedIn survey says buyers value original research, distinctive perspectives, and human judgment in thought leadership as AI becomes a more common research tool.": null,
+  "The Edelman-LinkedIn report concludes that B2B marketers should create distinctive thinking that is hard to replicate and easy to discover and share.": null,
+  "The Edelman-LinkedIn report says trusted outside voices strengthen the credibility of thought leadership.": null
+ },
+ "version": "insight-verify-v4"
+}

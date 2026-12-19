@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "0b02261636ff4921",
+ "resolved_url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+ "url": "https://dev.to/bekahhw/measuring-the-impact-of-developer-content-metrics-that-matter-i9i",
+ "verdicts": {
+  "BekahHW's article calls page views, time on page and bounce rate incomplete metrics.": 0,
+  "BekahHW's article lists completion rate for multi-step tutorials, code-example copy events, and documentation-to-implementation time as reader-action signals.": 1,
+  "BekahHW's article names support-ticket reduction on documented topics and a shift from basic how-to questions to advanced ones as downstream outcomes.": 1,
+  "BekahHW's article notes return visits may indicate confusion or high value, making them ambiguous.": 1,
+  "BekahHW's article suggests comparing conversion, feature adoption and retention for users who engage with docs versus those who don't.": 1,
+  "BekahHW's article suggests proxy metrics including support volume on updated topics, time in docs versus successful API calls, and onboarding completion before and after doc changes.": 1,
+  "BekahHW's article suggests tagging support tickets with related docs to find documentation gaps.": 1,
+  "BekahHW's article treats code-example copy events as a sign of intent to implement.": 1,
+  "For open source projects, BekahHW's article suggests tracking first-time contributor conversion from doc readers.": 1,
+  "The BekahHW author's team at OpenSauced had no KPIs, OKRs or dashboards for docs.": 1
+ },
+ "version": "insight-verify-v4"
+}

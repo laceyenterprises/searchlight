@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "0d5dbc28c0b20f99",
+ "resolved_url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads/",
+ "url": "https://daily.dev/blog/best-newsletters-engineering-managers-tech-leads",
+ "verdicts": {
+  "The Engineering Manager is listed with a monthly confirmed schedule (monthly deep dives), but no readership outcomes are given.": 1,
+  "The daily.dev article advises requiring a dated 2026 issue plus first-party proof of publishing frequency before subscribing, and says recent activity alone doesn't prove a schedule.": 1,
+  "The daily.dev article describes The Engineering Manager as a blog and email newsletter published monthly, with no readership outcome from cadence changes.": 1,
+  "The daily.dev article describes dev.to management content as community posts with irregular cadence, without reporting readership effects.": 1,
+  "The daily.dev article says Lara Hogan's site does not state a fixed publishing schedule, and gives no readership data tied to cadence changes.": 1,
+  "The daily.dev newsletter roundup lists Irrational Exuberance by Will Larson with a cadence of a few posts per month, active in 2026; it reports no readership changes from altering cadence.": 1,
+  "The daily.dev personalized feed updates continuously rather than on a fixed schedule, with no readership data reported.": 1,
+  "The daily.dev source page does not report any readership changes after publishing cadence changes; it advises checking a source's archive before relying on a stated schedule, since a recent post doesn't prove a weekly cadence.": 1
+ },
+ "version": "insight-verify-v4"
+}

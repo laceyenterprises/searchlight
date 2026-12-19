@@ -1,0 +1,553 @@
+{
+ "arm_id": "exa.search.deep",
+ "cell_sha": "e3faf78b44a13b24",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "description: Does the answer make only claims supported by the retrieved sources?",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Expedia Group uses an LLM judge named answer_faithfulness that checks whether an answer makes only claims supported by the retrieved sources, returning PASS or FAIL and quoting the unsupported claim.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In the absence of a gold QA set with ground truth answers in the development phase, we utilized an LLM-as-judge setup (Claude Sonnet 4.6) via the RAGAs framework",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DS@GT ARC used an LLM-as-judge setup (Claude Sonnet 4.6) via the RAGAs framework to evaluate faithfulness and relevancy when no gold QA set with ground truth answers was available.",
+   "url": "https://arxiv.org/html/2607.14400",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It matches each cited ID against the item's list of supporting sections for the asked version. It never reads the section, so it says nothing about the sentence.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The book's citation check matches each cited ID against the test item's list of supporting sections for the asked version, and never reads the section content, so it says nothing about whether the sentence is supported.",
+   "url": "https://rollingedition.com/evaluating-llm-applications/grounded-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "evaluator.evaluate_faithfulness\n: Computes the faithfulness metric for your answer generation tool.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The IBM watsonx.governance agentic AI evaluation module provides an evaluate_faithfulness evaluator that computes a faithfulness metric for an answer generation tool.",
+   "url": "https://www.ibm.com/docs/en/watsonx/w-and-w/2.2.0?topic=sdk-agentic-ai-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an answer receives a score of 0 if it contains any citation that does not correspond to a retrieved document, and a score of 1 otherwise.",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 5,
+   "text": "The EvidenT study scores hallucination as a binary measure, giving 0 to any answer containing a citation that does not correspond to a retrieved document.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "assert result[\"grounded\"], f\"{case['id']}: expected a grounded answer\"\nassert case[\"expected_source_doc\"] in cited_source_docs",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Aaqib Khorasi's RAG CI suite uses hard-gate checks on pipeline outputs: an answerable case must return a grounded answer and its expected source document must appear among the cited documents.",
+   "url": "https://dev.to/akhorasi/testing-rag-in-ci-without-trusting-the-llm-judge-k4d",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each document has a stable identifier, so an evaluation case can name the exact document its answer must come from.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grab's Fulfilment Analytics team gave each context document a stable identifier so that an evaluation case can name the exact document its answer must come from.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every citation the assistant produced resolved to a real document. Every citation followed the required format",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A financial services compliance team's internal policy assistant test suite checked only that citations resolved to real documents and followed the required format, not whether the cited passage supported the claim.",
+   "url": "https://qatronic.com/blog/ai-citation-grounding-testing-for-rag-and-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Binary supported or unsupported labels discard valuable diagnosis. Use at least four classes:",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The QASkills guide recommends labeling each claim-citation pair with at least four evidence-support classes (full, partial, none, contradiction) instead of a binary supported/unsupported label.",
+   "url": "https://qaskills.sh/blog/rag-testing-citation-accuracy-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For each atomic claim in the answer we run a citation verifier that issues one of six labels (supported, partially_supported, unsupported, citation_unreachable, no_citation, verifier_error)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The L-MARS audit ran a citation verifier that labels each atomic claim in an answer with one of six labels: supported, partially_supported, unsupported, citation_unreachable, no_citation, verifier_error.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "method: LLM judge, structured output, reasoning before verdict",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Expedia Group's faithfulness judge takes the question, the answer and the retrieved sources as inputs, and uses structured output with reasoning before the verdict.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the generated answer is decomposed into discrete, standalone claims. The judge LLM (Claude Sonnet 4.6) then decides if claims in the generated answer are grounded within the entirety of the supplied d",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DS@GT ARC's Global Faithfulness metric decomposes the generated answer into standalone claims and has the judge LLM check whether each is grounded in the supplied documents, scoring the ratio of grounded statements to total statements.",
+   "url": "https://arxiv.org/html/2607.14400",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The item rate counts an answered item once if at least one of its citations is supported, over all answered items, so one good citation carries the item.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The book prints two citation counts from the same replies: a citation rate (share of all citations in answered items that are supported) and an item rate (answered items with at least one supported citation over all answered items).",
+   "url": "https://rollingedition.com/evaluating-llm-applications/grounded-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "This metric does not require ground truth.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The faithfulness metric in IBM's agentic AI evaluation module does not require ground truth to compute.",
+   "url": "https://www.ibm.com/docs/en/watsonx/w-and-w/2.2.0?topic=sdk-agentic-ai-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "(i) at least one generated citation overlaps with the expertannotated sufficient set, and (ii) no generated citation is hallucinated",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 5,
+   "text": "The EvidenT study defines an answer as grounded only if at least one generated citation overlaps with the expert-annotated sufficient set and no citation is hallucinated.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I wrote 45 test cases by hand, each from a passage I actually read in the documents:",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The test set has 45 hand-written cases built from passages the author read: 38 answerable cases with a reference answer and expected source document, and 7 that the app should decline.",
+   "url": "https://dev.to/akhorasi/testing-rag-in-ci-without-trusting-the-llm-judge-k4d",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2. A named source. The metric, table, or document the answer must come from.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Each golden case in Grab's analytics agent eval requires a named source (the metric, table, or document) that the answer must come from.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Whether the cited passage supported the specific claim sitting next to it was never part of the suite",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The financial services team never included a check of whether the cited passage supported the adjacent claim, because no one had defined a way to measure or automate it.",
+   "url": "https://qatronic.com/blog/ai-citation-grounding-testing-for-rag-and-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| contradiction | Evidence conflicts with claim | Negative penalty and review | Source says 30 days, answer says 90 |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the four-way scheme, a contradiction label (e.g., source says 30 days, answer says 90) earns a negative penalty and triggers review.",
+   "url": "https://qaskills.sh/blog/rag-testing-citation-accuracy-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "strict-ALCE precision $P_{\\text{strict}}=S/(S+P+U+X)$, recall $R_{\\text{strict}}=S/T$, and their harmonic mean",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "L-MARS computes strict-ALCE precision as S/(S+P+U+X) and recall as S/T, with F1 as their harmonic mean, where unreachable citations count as failures.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the judge’s rubric asks whether each claim in the answer is supported by the retrieved sources, and the code check confirms that every citation points to a source that was retrieved.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Expedia Group's faithfulness judge rubric asks whether each claim in the answer is supported by the retrieved sources, and a code check confirms that every citation points to a retrieved source.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Large gaps between Global Faithfulness and Citation Faithfulness reveal a failure mode where grounded answers are produced but falsify or otherwise hallucinate the citation.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DS@GT ARC's Citation Faithfulness metric evaluates answer claims against only the documents the answer cites, so that large gaps from Global Faithfulness reveal hallucinated or falsified citations.",
+   "url": "https://arxiv.org/html/2607.14400",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A citation to a section of the asked version that the item does not list is printed as unlisted.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Citations to a section of the asked version that the item does not list are reported as 'unlisted' rather than wrong; deciding whether they are correct is left to a human reader, and a supporting section means the test set's list should be extended.",
+   "url": "https://rollingedition.com/evaluating-llm-applications/grounded-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Metrics include answer relevance, faithfulness, answer similarity, and unsuccessful requests.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "IBM's evaluate_answer_quality evaluator decorator computes answer quality metrics, including faithfulness, on an agentic tool.",
+   "url": "https://www.ibm.com/docs/en/watsonx/w-and-w/2.2.0?topic=sdk-agentic-ai-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the gold set is sufficient but not exhaustive.",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 5,
+   "text": "The EvidenT study uses human-annotated URLs sufficient to answer each test instance as the gold set, which is sufficient but not exhaustive because multiple documents may support the same answer.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It has to reject 6 answers that are fully sourced but answer the wrong question, and accept 5 correct ones.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The grounding judge is itself hard-gated with 11 direct cases: it must reject 6 fully sourced answers that address the wrong question and accept 5 correct ones, at temperature 0 with repeatable results.",
+   "url": "https://dev.to/akhorasi/testing-rag-in-ci-without-trusting-the-llm-judge-k4d",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "analysts wrote 119 questions about their own topics. Each question came with the answer they expected and the source it should come from.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Analysts wrote 119 questions on their own topics, each with an expected answer and the source it should come from, forming the first golden dataset.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is about whether the specific sentence a system generates is actually supported by the specific passage it points to.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The qatronic article argues that citation grounding testing should check whether the generated sentence is supported by the specific passage it cites, not merely whether the source exists or the link resolves.",
+   "url": "https://qatronic.com/blog/ai-citation-grounding-testing-for-rag-and-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Break expected answers into atomic, independently verifiable propositions.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The guide says answers should be split into atomic, independently verifiable claims, because an answer-level 'good' label hides mixed evidence such as supported, uncited and contradicted claims.",
+   "url": "https://qaskills.sh/blog/rag-testing-citation-accuracy-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The verifier reads only the cited source (canonical host plus path-prefix match, snippet fallback at token Jaccard $\\geq 0.5$); it does not fall back to the rest of the retrieved pool.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The L-MARS verifier is a different model family (gemini-2.5-flash) from the answering model (gpt-5.4-mini), and it checks each claim only against its cited source, not the wider retrieved pool.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every judge is calibrated against human labels before it gates anything.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Expedia Group calibrates every LLM judge against human labels before it gates anything, and the faithfulness judge's calibration is tracked with Cohen's kappa, true positive rate and true negative rate, each with a 95% lower bound.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "After generation, we use CiteFix to parse generated claims against cited document chunks. Citation lacking entailment to support the generated claims are pruned.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "DS@GT ARC applied CiteFix after generation to parse generated claims against cited document chunks and prune citations lacking entailment to the claims.",
+   "url": "https://arxiv.org/html/2607.14400",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Four checks sit beside the pass rate, and each has its own count over its own denominator.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The book uses four checks alongside the pass rate: citation accuracy, faithfulness, version-correctness, and outcome against path, each with its own count and denominator.",
+   "url": "https://rollingedition.com/evaluating-llm-applications/grounded-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "evaluator.evaluate_context_relevance\n: Computes the context relevance metric for your content retrieval tool.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "IBM's agentic AI evaluation module offers context relevance evaluation for the content retrieval tool, which can check retrieved content relevance.",
+   "url": "https://www.ibm.com/docs/en/watsonx/w-and-w/2.2.0?topic=sdk-agentic-ai-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the model assigns a ternary label of Yes, Partial, or No, depending on whether the cited source document fully supports, partially supports, or does not support the claim.",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 5,
+   "text": "The EvidenT study uses an LLM-as-a-judge that decomposes each answer into individual factual statements and labels each Yes, Partial, or No for whether the cited source document supports it.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They get written to a table in the GitHub Actions job summary on every run. But they never fail the build.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Three DeepEval metrics (Faithfulness, Contextual Precision, Contextual Relevancy) scored by Claude on Bedrock are tracked in the GitHub Actions job summary but never fail the build.",
+   "url": "https://dev.to/akhorasi/testing-rag-in-ci-without-trusting-the-llm-judge-k4d",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "3. A pass contract. The expected output states the metric, filters, and grain that a grader checks.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Each golden case's expected output is a pass contract stating the metric, filters, and grain that a grader checks, traceable back to its source.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most teams shipping AI products that cite sources, enterprise knowledge assistants, legal and compliance research tools, consumer AI search and research products, customer-support copilots that refere",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Most teams shipping AI products with citations test citation presence and format, and few test citation support.",
+   "url": "https://qatronic.com/blog/ai-citation-grounding-testing-for-rag-and-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "RAG testing citation accuracy scoring should evaluate each verifiable claim against the exact source span cited for it.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The guide says each claim should be evaluated against the exact source span cited for it, with penalties for missing, invalid, and misleading citations; a link count is not an accuracy metric.",
+   "url": "https://qaskills.sh/blog/rag-testing-citation-accuracy-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Unreachable URLs are scored as failures (not abstentions), so a fabricated citation cannot game the metric.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "L-MARS scored unreachable URLs as failures rather than abstentions, so that fabricated citations cannot game the metric.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "limitations: cannot judge claims that need knowledge outside the sources",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Expedia Group's faithfulness judge has a known limitation: it cannot judge claims that need knowledge outside the retrieved sources.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a lightweight cross-encoder (cross-encoder/ms-marco-MiniLM-L-6-v2) evaluates retrieved chunks. Chunks below the entailment threshold are dropped from the supplied context.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "DS@GT ARC used a cross-encoder (ms-marco-MiniLM-L-6-v2) before generation to evaluate retrieved chunks, dropping those below an entailment threshold from the context (CRAG).",
+   "url": "https://arxiv.org/html/2607.14400",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Faithfulness is the check that reads the sections, through a judge.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Faithfulness is the check that reads the cited sections, using a judge, to determine whether each claim follows from the sections the assistant was shown.",
+   "url": "https://rollingedition.com/evaluating-llm-applications/grounded-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "The evaluation result can be used immediately as a decision point to control the agent’s logic.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In-the-loop evaluations in IBM's agentic AI module run during agent execution, and the result can serve as a decision point controlling agent logic, such as stopping when retrieved context relevance is low.",
+   "url": "https://www.ibm.com/docs/en/watsonx/w-and-w/2.2.0?topic=sdk-agentic-ai-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We use a different off-the-shelf LLM for this assessment and report results using only the larger model (M2)",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 5,
+   "text": "The EvidenT study's entailment judge is a different off-the-shelf LLM from the one generating answers, and results are reported only for the larger model M2.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Faithfulness first pulls \"truths\" out of the context, then checks the answer against those truths, not against the original text.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "DeepEval's Faithfulness metric extracts \"truths\" from the context with an LLM call and checks the answer against those truths rather than the original text; the extraction dropped an exception clause and wrongly marked an accurate claim unsupported.",
+   "url": "https://dev.to/akhorasi/testing-rag-in-ci-without-trusting-the-llm-judge-k4d",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The first time we graded the agent, it had a correctness score of 15.1%. Four months later the correctness score was 91.4%.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grab's first exam of the agent passed 18 of 119 cases, a correctness score of 15.1%, and a later run reached 91.4% four months afterward.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Score 3: The source exists, resolves directly via a machine-checkable reference (a working link or a registry lookup), and its metadata matches exactly.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The qatronic article proposes a scored verification framework where the top score (3) requires the source to exist, resolve via a machine-checkable reference, and have exactly matching metadata.",
+   "url": "https://qatronic.com/blog/ai-citation-grounding-testing-for-rag-and-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Calibrate model-assisted evidence decisions against human-adjudicated claim pairs.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The guide says to calibrate model-assisted evidence judgments against human-adjudicated claim pairs, including lexical traps where claim and source share words but differ in negation or dates.",
+   "url": "https://qaskills.sh/blog/rag-testing-citation-accuracy-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We sample a stratified $n=100$ subset of Bar Exam (seed = 42) and run four conditions on gpt-5.4-mini",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The L-MARS audit ran four conditions (zero-shot, naive RAG, L-MARS-MT, L-MARS-FS) on a stratified n=100 Bar Exam subset.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An LLM judge uses a model at least one capability tier above the agent's own model, from a different model family.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Expedia Group's LLM judges use a model at least one capability tier above the agent's own model, from a different model family.",
+   "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our CRAG+CiteFix pipeline maximized faithfulness to the supplied context, achieving a Global Faithfulness of 0.784 and a Citation Faithfulness of 0.758.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The CRAG+CiteFix pipeline reached a Global Faithfulness of 0.784 and a Citation Faithfulness of 0.758, while frontier models (GPT-5.5 Thinking, Claude Opus 4.7 Thinking) had collapsed faithfulness despite highly relevant answers.",
+   "url": "https://arxiv.org/html/2607.14400",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Citation accuracy and faithfulness leave declines out, since a decline makes no claim to check.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Citation accuracy and faithfulness exclude declines because a decline makes no claim to check, while version-correctness and the retrieval table keep declines, as the pass rate does.",
+   "url": "https://rollingedition.com/evaluating-llm-applications/grounded-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Evaluate the entire agent flow after it completes, using test data or scenarios.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "IBM's agentic AI evaluation module supports offline evaluations during development and testing, including evaluating a single tool or an entire agent flow using test data or scenarios.",
+   "url": "https://www.ibm.com/docs/en/watsonx/w-and-w/2.2.0?topic=sdk-agentic-ai-evaluation",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "EvidenT achieves a 29% relative improvement in groundedness for M2, with zero instances of hallucination observed across the evaluated set.",
+   "quote_found": true,
+   "resolved_url": "https://lrec.elra.info/lrec2026-ws-fnp-04",
+   "source_index": 5,
+   "text": "The EvidenT study reports a 29% relative groundedness improvement for M2 with zero observed hallucinations on the evaluated set.",
+   "url": "https://doi.org/10.63317/25dqodqmcsa4",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Faithfulness came back with anywhere from 6 to 11 of 18 cases below threshold.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Faithfulness results were unstable: the number of the 18 cases falling below threshold varied between 6 and 11 on identical code and index.",
+   "url": "https://dev.to/akhorasi/testing-rag-in-ci-without-trusting-the-llm-judge-k4d",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A defective question is ruled out first, so nobody fixes the agent for a bad test.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Failed cases are triaged to a named owner who can fix them, and the test case itself is checked first so nobody fixes the agent for a bad test.",
+   "url": "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the published pattern does not include a verification step that checks whether the generated answer actually stayed within those sources.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Microsoft's Azure AI Search RAG quickstart relies on instruction-based grounding and does not include a step verifying that the generated answer stayed within the retrieved sources.",
+   "url": "https://qatronic.com/blog/ai-citation-grounding-testing-for-rag-and-llm-apps",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "QA needs separate measurements for citation entailment, citation completeness, source quality, and overall answer accuracy.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The guide recommends separate measurements for citation entailment, citation completeness, source quality, and overall answer accuracy, because citation correctness differs from answer correctness.",
+   "url": "https://qaskills.sh/blog/rag-testing-citation-accuracy-scoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a paired $\\Delta F_{1}=+0.123$ with 95% bootstrap CI $[+0.056,+0.191]$ that excludes zero",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The multi-turn judge loop (L-MARS-MT) raised strict citation F1 from 0.131 (naive RAG) to 0.254, a paired improvement of +0.123 with a bootstrap CI excluding zero.",
+   "url": "https://arxiv.org/html/2509.00761v5",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q20"
+}

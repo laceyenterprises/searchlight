@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "aec97d860ebe584d",
+ "resolved_url": "https://docs.glean.com/user-guide/knowledge/verification/how-verification-works",
+ "url": "https://docs.glean.com/user-guide/knowledge/verification/how-verification-works",
+ "verdicts": {
+  "Glean marks a document verified when a user has personally confirmed it is accurate and up to date.": 1,
+  "Glean shows verified search results with a green badge; hovering shows who verified the document and when.": 1
+ },
+ "version": "insight-verify-v4"
+}

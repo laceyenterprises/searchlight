@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "412ae798ee058516",
+ "resolved_url": "https://insights.reinventing.ai/articles/ai-agents-evaluation-reliability-2026-03-23",
+ "url": "https://insights.reinventing.ai/articles/ai-agents-evaluation-reliability-2026-03-23",
+ "verdicts": {
+  "Anthropic's engineering team structures agent evaluations around tasks, trials, graders, and transcripts (full execution records including tool calls and reasoning steps).": 1,
+  "Continuous production monitoring is used to detect agent decay as real-world conditions evolve, so evaluation continues after deployment.": 1,
+  "Platforms like Galileo AI and Arize offer integrated observability that feeds production data back into development evaluation loops.": 1,
+  "Small teams are advised to build reusable task libraries covering an agent's core workflows and to run each test 3-5 times to catch inconsistent behavior.": 1,
+  "Small teams can add chaos testing to eval suites by injecting random failures, timeouts, or malformed responses and verifying the agent handles them gracefully.": 1,
+  "The closed-loop approach to turning production cases into evals: capture production issues, add representative cases to eval suites, verify fixes don't cause regressions, and monitor deployment for similar failures.": 1
+ },
+ "version": "insight-verify-v4"
+}

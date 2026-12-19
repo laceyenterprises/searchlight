@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "16a1424f1f5c195a",
+ "resolved_url": "https://openai.com/index/chatham-financial/",
+ "url": "https://openai.com/index/chatham-financial/",
+ "verdicts": {
+  "Chatham Financial ran its Codex trade-validation workflow alongside the legacy process to validate results before expanding automation.": 1
+ },
+ "version": "insight-verify-v4"
+}

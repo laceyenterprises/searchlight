@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:52:23.517518Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 7628,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-18",
+   "sha256": null,
+   "sha256_kept": "49b672fbf7b8a4f8c516ded14073d4bddad3c6b27beebd4f518ef5195fc4261d",
+   "title": "The Token Tax of Epistemic Accuracy: Comparing RAG and Long-Context Architectures for Document-Grounded Generative AI Applications",
+   "url": "https://doi.org/10.48550/arxiv.2606.20898"
+  },
+  {
+   "chars_delivered": 12398,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-01",
+   "sha256": null,
+   "sha256_kept": "09699175ac1f7ab2ad865bc57e9e23f76d4bb0d3e02a775f78fa6b7b40d962dd",
+   "title": "Comparative Analysis of Direct Prompting and Retrieval- Augmented Generation for PL/SQL Educational Support",
+   "url": "https://doi.org/10.2478/picbe-2026-0180"
+  },
+  {
+   "chars_delivered": 6256,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-01-12",
+   "sha256": null,
+   "sha256_kept": "80d2cff2445ed78cf877d2887c4cafb99c8785651eedeedd6ff1f56f4d2793f5",
+   "title": "Is Agentic RAG worth it? An experimental comparison of RAG approaches",
+   "url": "https://arxiv.org/pdf/2601.07711"
+  },
+  {
+   "chars_delivered": 6252,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-06",
+   "sha256": null,
+   "sha256_kept": "769d1536f59938c197e96e6973793fe2d658a28dd48b0b703c845111681dc4fc",
+   "title": "Agentic Knowledge Curation Versus Full-Context Retrieval: An Empirical Study of Retrieval Failure Topology in Long-Context LLM Systems",
+   "url": "https://doi.org/10.3390/app16136793"
+  },
+  {
+   "chars_delivered": 4910,
+   "chars_kept": 2716,
+   "clip": true,
+   "published": "2026-07-10",
+   "sha256": null,
+   "sha256_kept": "232c7b4cceb1a4bb196589a9864f82f61dcf16c87621a76e2df9c826f2a6cea7",
+   "title": "Grounding Large Language Models (LLMs) in Agency Standards: A Controlled Comparison of Closed-Book, Retrieval-Augmented, and Full-Document Question Answering for Construction Inspection",
+   "url": "https://doi.org/10.31224/7545"
+  },
+  {
+   "chars_delivered": 6251,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-02",
+   "sha256": null,
+   "sha256_kept": "a65cdedea87e61afc72fc7df5467d9d7423a0fb85a54e5dad164ae2339ed904c",
+   "title": "When Retrieval Doesn't Help: A Large-Scale Study of Biomedical RAG",
+   "url": "https://doi.org/10.18653/v1/2026.bionlp-1.72"
+  },
+  {
+   "chars_delivered": 6252,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-19",
+   "sha256": null,
+   "sha256_kept": "02e123f7ba6ce72f1a6aefc68e8db07afdce96f5cf853a1be5254c598232b466",
+   "title": "Same Simulation, Different Evidence: Where Retrieved Tool Output Costs LLM Agents Accuracy",
+   "url": "https://arxiv.org/html/2610.26836"
+  },
+  {
+   "chars_delivered": 6252,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-02",
+   "sha256": null,
+   "sha256_kept": "c4e02c05bde3f494ddb6a71ee721c197dcfb8328969209637fc382afba56ac2e",
+   "title": "Evaluating the Retrieval Robustness ofLarge Language Models",
+   "url": "https://arxiv.org/html/2505.21870v2"
+  },
+  {
+   "chars_delivered": 6253,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-01",
+   "sha256": null,
+   "sha256_kept": "8e69d862e12ab279872cdd748bac10523552b70015be31124d28deeed897bca9",
+   "title": "Agentic Context Strategies for Multi-Format Document Understanding: When Should Language Models Use Tools?",
+   "url": "https://doi.org/10.18653/v1/2026.acl-industry.133"
+  },
+  {
+   "chars_delivered": 6245,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-14",
+   "sha256": null,
+   "sha256_kept": "0438a6bc65409d254ff2237f9ab61ec2ed96555b04ba3e6ee814f15f91adb37c",
+   "title": "Fine-Tuning, Retrieval-Augmented Generation, and Hybrid Large Language Models for Postoperative Decision Support: Comparative Analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13369304/"
+  }
+ ],
+ "latency_ms": 1875.4,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q19",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What differences in answer accuracy have evaluations found between retrieving reference material and putting it directly in an agent's prompt?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "2c84b36fab144df0b7b0653a39aedb9a",
+ "response": {
+  "chars": 95814,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:52:21.642099Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

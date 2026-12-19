@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "d96f65a335767960",
+ "resolved_url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-a-production-blueprint-with-strands-and-agentcore/",
+ "url": "https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-a-production-blueprint-with-strands-and-agentcore/",
+ "verdicts": {
+  "AgentCore Evaluations integrates with Strands Agents through OpenTelemetry instrumentation after deployment to AgentCore Runtime.": 1,
+  "AgentCore Evaluations on-demand evaluation lets teams select specific interaction spans from Amazon CloudWatch logs to debug issues or validate fixes.": 1,
+  "Amazon Bedrock AgentCore Evaluations online evaluation samples live traffic and applies evaluators in the background, providing continuous production monitoring.": 1,
+  "Motorway's agent evaluation suite grew from 50 cases to 150 in three months, with each case grounded in real user behavior.": 1,
+  "Motorway's evaluation approach turns production monitoring detections into new test cases: when monitoring finds an issue, that interaction is added to the suite.": 1,
+  "The recommended practice is to begin with a small suite of 20 to 50 cases and let production data expand it over time.": 1
+ },
+ "version": "insight-verify-v4"
+}

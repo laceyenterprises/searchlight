@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "262f10d2b3d920cf",
+ "resolved_url": "https://www.beebyclarkmeyler.com/what-we-think/content-engineering-human-in-loop-process",
+ "url": "https://www.beebyclarkmeyler.com/what-we-think/content-engineering-human-in-loop-process",
+ "verdicts": {
+  "After Futurism flagged an error, CNET issued a correction covering five separate problems in a single AI-assisted article, including a $10,300 claim and an APR/APY conflation.": 1,
+  "At least one CNET correction noted that phrases had been replaced because they were not entirely original, pointing to a plagiarism problem.": 1,
+  "CNET corrected 41 of its 77 AI-assisted stories after an audit, which is more than half (about 53%).": 1,
+  "CNET paused its AI tool after audits found that more than half of its 77 AI-assisted stories needed corrections.": 1,
+  "CNET's editors audited their own published AI output and corrected 41 of 77 stories after publication.": 1,
+  "Nearly all of CNET's AI-assisted pieces eventually carried an editors' note.": 1
+ },
+ "version": "insight-verify-v4"
+}

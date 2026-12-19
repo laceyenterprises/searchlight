@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "8826d1d227595aee",
+ "resolved_url": "https://www.reddit.com/r/LLMDevs/comments/1yfx535/stop_asking_llms_for_confidence_scores_how_we/",
+ "url": "https://www.reddit.com/r/LLMDevs/comments/1yfx535/stop_asking_llms_for_confidence_scores_how_we/",
+ "verdicts": {
+  "Mevra computes three separate states: epistemic_status, verification_status, and availability_status.": null,
+  "Mevra treats model SELF_ASSESSMENT as contextual, so three repetitions of the same claim add zero independent support.": null,
+  "Mevra's verification_status values are unverified, partially_verified, verified, and stale.": null
+ },
+ "version": "insight-verify-v4"
+}

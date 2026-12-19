@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "353787adb70aa8eb",
+ "resolved_url": "https://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+ "url": "http://www.arunbaby.com/ai-agents/0051-knowledge-graphs-for-agents/",
+ "verdicts": {
+  "Knowledge graphs ground agents on explicit, auditable facts that carry provenance, which records the source of each entry.": 1,
+  "Knowledge graphs use trust tiers so agents prefer authoritative sources over unreviewed tickets, tagging entries by source reliability.": 0,
+  "The Knowledge Graphs for Agents post says KG tools return structured data that includes a confidence field (service_id, team_id, confidence).": 1,
+  "The knowledge graph tool returns structured data for agents that includes a confidence field alongside service_id and team_id, which signals confidence level of the supplied facts.": 1,
+  "The post describes trust tiers as a mechanism so agents prefer authoritative sources over unreviewed tickets.": 1,
+  "The post lists source_doc_id and confidence as fields stored per triple in production for provenance.": 1,
+  "The post recommends higher confidence thresholds for high-impact relations such as OWNED_BY and APPROVED_VENDOR.": 1,
+  "The post recommends storing provenance and confidence as properties, alongside timestamps, on KG facts.": 1,
+  "The post says facts can be filtered by a trust threshold requiring provenance from approved sources.": 1,
+  "The post suggests ranking sources by trust tier, with the system of record winning when sources conflict.": 1,
+  "The post suggests showing confidence and source (e.g., from Terraform state) when explaining answers.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "d8910e56362eb891",
+ "resolved_url": "https://growthx.ai/learn/editorial-quality-standards",
+ "url": "https://growthx.ai/learn/editorial-quality-standards",
+ "verdicts": {
+  "GrowthX calibrates reviewers by having two score the same draft independently and recording disagreement decisions in the rubric.": 1,
+  "GrowthX describes the brief as the place where page type, the reader's job and the evidence bar are set, with reviewer rubric scores mapping to publish, revise or escalate decisions.": 1,
+  "GrowthX gives testable pass/fail rules: each H2 opens with its answer, sentences over 25 words are split, statistics name population and period, and link text is four words or fewer.": 1,
+  "GrowthX lists gate criteria that fail a draft on their own: accuracy, product claims, sourcing of consequential claims, required specialist review, and accessibility basics.": 1,
+  "GrowthX requires comparison pages to be supported by the competitor's current public pages, plus product marketing and legal review for numerical or superiority claims.": 1,
+  "GrowthX requires product claims to be compared with docs or release notes and signed off by the product owner.": 1,
+  "GrowthX says the brief sets page type, the reader's job, and the evidence bar, and recurring corrections are written back into the next brief.": 1,
+  "GrowthX sets accessibility criteria against WCAG 2.2 success criteria 2.4.6, 2.4.4, and 1.1.1.": 1,
+  "GrowthX sets evidence bars by page type, requiring health, finance, legal, or safety content to rely on established expert consensus and a credentialed SME every time.": 1,
+  "GrowthX's review loop begins with a brief setting page type, reader's job, and evidence bar, and recurring fixes become a rule, example, or source requirement for the next brief.": 1,
+  "GrowthX's sourcing check has reviewers click every link and find the claim on the page; accuracy is checked against each fact's source.": 1,
+  "GrowthX's testable sourcing rule is that every statistic links the page that states it and names population and period.": 1,
+  "GrowthX's weighted criteria include reader job 25%, structure 20%, clarity 20%, tone and voice 15%, terminology and formatting 10%, and search/AI visibility 10%.": 1
+ },
+ "version": "insight-verify-v4"
+}

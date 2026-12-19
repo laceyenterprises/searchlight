@@ -1,0 +1,557 @@
+{
+ "arm_id": "parallel.search.fast",
+ "cell_sha": "f544d09fba140e42",
+ "claims": [
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "3. Confirmation if Artificial Intelligence is\nused, and how;",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "RTÉ's commissioning briefs must include confirmation of whether AI is used and how, as one of the mandatory editorial requirements (Mandatory Obligation 4).",
+   "url": "https://about.rte.ie/wp-content/uploads/2026/08/RTE-Editorial-Content-Guidelines-2026.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "must include active human editorial oversight and approval, appropriate to the nature of its use and consistent with the Editorial Guidelines.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BBC guidance requires that any use of AI in creating, presenting or distributing content include active human editorial oversight and approval, appropriate to the nature of its use.",
+   "url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every piece of AI-assisted content will go through careful human review to ensure it meets the high standards readers expect from DAWN.",
+   "quote_found": true,
+   "resolved_url": "https://www.dawn.com/ai-policy/",
+   "source_index": 3,
+   "text": "DAWN's AI policy requires that every piece of AI-assisted content go through careful human review before publication.",
+   "url": "https://www.dawn.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "No publication or dissemination of content created by or with AI may take place without review, verification and editorial validation.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "FMM requires that AI-assisted content never be published without human review, verification and editorial validation (Human > Machine > Human model).",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For legally sensitive stories, journalists must disclose AI use to legal counsel.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CBC News requires journalists to disclose AI use to legal counsel for legally sensitive stories.",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Employees must verify and cross-reference all AI outputs, with a strong focus on fact-checking.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CBC/Radio-Canada requires employees to verify and cross-reference all AI outputs with a strong focus on fact-checking.",
+   "url": "https://www.cbc.ca/news/editorsblog/cbc-news-artificial-intelligence-guidelines-9.6990760",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any content produced that uses AI must go through the usual editorial checking and sign-off process",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BFBS Forces News requires any content produced using AI to go through the usual editorial checking and sign-off process.",
+   "url": "https://www.forcesnews.com/editorial-guidelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every story that appears under our masthead — regardless of how it was produced — has been reviewed, edited and approved by a member of our editorial team before publication.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "New England Times requires that every story published under its masthead, regardless of how it was produced, be reviewed, edited and approved by a member of its editorial team before publication.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every AI-assisted contribution begins with a dpa journalist who creates, checks and verifies an original contribution.",
+   "quote_found": true,
+   "resolved_url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "source_index": 9,
+   "text": "dpa requires that every AI-assisted contribution begins with a dpa journalist who creates, checks and verifies an original contribution.",
+   "url": "http://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An editor runs eight checks before an AI-assisted story is published. If any check cannot be completed, the story does not run.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "3News requires an editor to run eight checks before an AI-assisted story is published, and if any check cannot be completed the story does not run.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "must have clear editorial justification for use ahead of human-generated content, and be approved by a senior editorial figure;",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "RTÉ's guidelines require that AI-generated visual, audio or written content used as RTÉ output have clear editorial justification over human-generated content and be approved by a senior editorial figure.",
+   "url": "https://about.rte.ie/wp-content/uploads/2026/08/RTE-Editorial-Content-Guidelines-2026.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there must be a senior editorial figure who is responsible and accountable for overseeing its deployment and continuing use of AI.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BBC guidance requires a senior editorial figure to be responsible and accountable for overseeing the deployment and continuing use of AI for editorial purposes.",
+   "url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Using AI to generate or edit news stories",
+   "quote_found": true,
+   "resolved_url": "https://www.dawn.com/ai-policy/",
+   "source_index": 3,
+   "text": "DAWN's AI policy prohibits using AI to generate or edit news stories.",
+   "url": "https://www.dawn.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "texts were written mainly by AI, even if they are always editorially validated - texts were fully translated by AI, even if they are always editorially validated",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "FMM requires content to be labelled as AI-generated when texts were written mainly by AI, fully translated by AI, or when illustrative images or videos were created with AI, even if editorially validated.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Employees **must** **verify or cross-reference all AI outputs** , with a strong focus on fact-checking.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CBC News requires employees to verify or cross-reference all AI outputs, with a strong focus on fact-checking.",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Employees must use corporate AI accounts approved for internal use by CBC/Radio-Canada. Do not use personal AI tools to prevent sensitive data leaks and content being used as training data.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CBC News requires employees to use approved corporate AI accounts rather than personal AI tools, to prevent sensitive data leaks and content being used as training data.",
+   "url": "https://www.cbc.ca/news/editorsblog/cbc-news-artificial-intelligence-guidelines-9.6990760",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The human is responsible, not the AI tool",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BFBS Forces News holds the human, not the AI tool, responsible for AI-assisted content, and the use of AI must be flagged internally during the editorial process.",
+   "url": "https://www.forcesnews.com/editorial-guidelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We treat AI-generated content as unverified until our journalists have checked it. ... We do not publish material on the basis of AI output alone.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "New England Times treats AI-generated content as unverified until journalists have checked it, and does not publish on the basis of AI output alone.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every AI-assisted version derived from it - for example an audio script, FAQ piece or summary - must be editorially reviewed and factually verified by a journalist before publication.",
+   "quote_found": true,
+   "resolved_url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "source_index": 9,
+   "text": "dpa requires that AI-assisted versions derived from an original contribution (e.g., audio script, FAQ piece, summary) be editorially reviewed and factually verified by a journalist before publication.",
+   "url": "http://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check the hard facts. Every name, title, age, number, date and place, against the source.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "3News's editor checks require that every name, title, age, number, date and place be verified against the source.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "only with appropriate human oversight and fact- checking before use in final content or briefing material",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "RTÉ requires human oversight and fact-checking, including verification of source, meaning and context of information or quotations, before AI-assisted research is used in final content or briefing material.",
+   "url": "https://about.rte.ie/wp-content/uploads/2026/08/RTE-Editorial-Content-Guidelines-2026.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "must be transparent and clear to the audience.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BBC guidance requires AI use in content creation, presentation or distribution to be transparent and clear to the audience, and suggests explaining how and why AI was used.",
+   "url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Image illustrations (clearly labelled as AI-generated)",
+   "quote_found": true,
+   "resolved_url": "https://www.dawn.com/ai-policy/",
+   "source_index": 3,
+   "text": "DAWN requires that AI-generated images used as illustrations be clearly labelled as AI-generated.",
+   "url": "https://www.dawn.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "is permitted only for illustrative purposes and as a last resort, without the use of photorealism, which could be misleading.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "FMM states that AI-generated images and videos are permitted only for illustration, as a last resort, without photorealism, clearly labelled, and subject to editorial validation.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**AI-generated content should not be used in our journalism** without an overriding editorial reason to do so and must have prior approval from a manager or director.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CBC News prohibits AI-generated content in its journalism unless there is an overriding editorial reason, and requires prior approval from a manager or director.",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Drafts of content are permitted ONLY in the corporate AI accounts or in approved internal CBC applications.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CBC permits drafts of content only within corporate AI accounts or approved internal CBC applications.",
+   "url": "https://www.cbc.ca/news/editorsblog/cbc-news-artificial-intelligence-guidelines-9.6990760",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Where AI has been used to create or alter content it should be publicly labelled as being made with AI technology",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BFBS Forces News requires content where AI has been used to create or alter it to be publicly labelled as made with AI technology, in writing on digital platforms.",
+   "url": "https://www.forcesnews.com/editorial-guidelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All information will be verified by the journalist and the editorial team prior to publication, and the use of AI will be disclosed.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "New England Times requires that information AI finds in large datasets or documents be verified by the journalist and editorial team before publication, and that the AI use be disclosed.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI may and should be used to support, improve and accelerate dpa reporting.",
+   "quote_found": true,
+   "resolved_url": "https://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "source_index": 9,
+   "text": "dpa's editorial rules state that AI may and should be used to support, improve and accelerate its reporting.",
+   "url": "http://www.dpa.com/en/about-dpa/ai-rules-editorial-team",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check every quote word for word. Against the recording or the document it came from.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "3News requires every quote in an AI-assisted story to be checked word for word against the recording or document it came from.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "AI-generated text should not be included\nin RTÉ written online editorial content; AI should be used to rewrite or summarise content only where editorially justified.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "RTÉ states that AI-generated text should not be included in its written online editorial content, and AI should rewrite or summarise content only where editorially justified.",
+   "url": "https://about.rte.ie/wp-content/uploads/2026/08/RTE-Editorial-Content-Guidelines-2026.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Generative AI should not be used to directly create news content published or broadcast by BBC News/Nations, current affairs or factual journalism",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BBC guidance says generative AI should not be used to directly create news, current affairs or factual journalism content unless AI is the subject and its use is illustrative.",
+   "url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You must disclose any use of AI tools in your content creation process",
+   "quote_found": true,
+   "resolved_url": "https://www.dawn.com/ai-policy/",
+   "source_index": 3,
+   "text": "DAWN requires contributors to disclose any use of AI tools in their content creation process.",
+   "url": "https://www.dawn.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI must not be used to generate images, sounds, or videos whose realism could mislead the public or leave room for ambiguity.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "FMM prohibits using AI to generate images, sounds or videos whose realism could mislead the public or leave ambiguity.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This includes, and is not limited to, image and video generators, generative AI features in our suite of tools and generative AI content supplied by partners.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "CBC News's restriction on AI-generated content covers image and video generators, generative AI features in its tools, and generative AI content supplied by partners.",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "News division staff must not use AI to write articles or scripts.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "CBC News division staff are prohibited from using AI to write articles or scripts.",
+   "url": "https://www.cbc.ca/news/editorsblog/cbc-news-artificial-intelligence-guidelines-9.6990760",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Post-production AI tools used for efficiency rather than creation don’t need to be disclosed.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BFBS Forces News does not require disclosure for post-production AI tools used for efficiency rather than creation, such as audio clean-up, auto-captioning or colour correction.",
+   "url": "https://www.forcesnews.com/editorial-guidelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Both versions are reviewed by our journalists and editors before publication.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "New England Times requires localised versions of a story produced with AI to be reviewed by journalists and editors before publication.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Read the source in full. The statement, filing, data or recording itself, not an AI summary of it.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "3News requires the editor to read the source itself in full, not an AI summary of it, before publishing an AI-assisted story.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "AI-generated content must be clearly\nlabelled if failing to do so could materially mislead the audience, or reasonably be regarded as doing so;",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "RTÉ requires AI-generated content to be clearly labelled if failing to do so could materially mislead the audience, with labelling specific to the extent of AI use.",
+   "url": "https://about.rte.ie/wp-content/uploads/2026/08/RTE-Editorial-Content-Guidelines-2026.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "must not be manipulated beyond a sympathetic crop and minor adjustments to brightness and contrast.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BBC guidance says news, current affairs and factual journalism video and still images must not be manipulated beyond a sympathetic crop and minor brightness and contrast adjustments.",
+   "url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Request original, unedited drafts for review",
+   "quote_found": true,
+   "resolved_url": "https://www.dawn.com/ai-policy/",
+   "source_index": 3,
+   "text": "DAWN editors may ask contributors about AI usage, request original unedited drafts, and make the final decision on whether AI-assisted content is acceptable.",
+   "url": "https://www.dawn.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI must **never** be used to recreate the **voice or appearance** of public figures or journalists.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "FMM prohibits using AI to recreate the voice or appearance of public figures or journalists, and strictly prohibits synthetic voices for dubbing.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human editorial judgement can’t ever be delegated to AI tools.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BFBS Forces News states that human editorial judgement cannot be delegated to AI tools, which may be used for research or to explore weaknesses in an editorial approach.",
+   "url": "https://www.forcesnews.com/editorial-guidelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "final inclusion of any quotes is always a human journalist or editor’s decision.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "New England Times requires that the final decision to include any quote suggested by AI transcription tools be made by a human journalist or editor.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check the story says no more than the source. No added motives, background claims or adjectives that the source does not support.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "3News requires that an AI-assisted story say no more than its source, with no added motives, background claims or unsupported adjectives.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "First and final scripts should be written\nby a human, unless editorially justified; final published content must always have appropriate human oversight;",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "RTÉ requires first and final scripts to be written by a human unless editorially justified, with human oversight of final published content.",
+   "url": "https://about.rte.ie/wp-content/uploads/2026/08/RTE-Editorial-Content-Guidelines-2026.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "outcomes must be further assessed by human editorial oversight before it is employed in BBC content.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BBC guidance says AI output must be actively monitored and assessed by human editorial oversight before being used in BBC content, and AI should not be relied on as a research tool.",
+   "url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When substantial AI assistance is used in content creation, an editor’s note/label will be included",
+   "quote_found": true,
+   "resolved_url": "https://www.dawn.com/ai-policy/",
+   "source_index": 3,
+   "text": "DAWN includes an editor's note or label when substantial AI assistance is used in creating content.",
+   "url": "https://www.dawn.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For any professional use, it is necessary to use secure and dedicated platforms internal to FMM",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "FMM requires secure, dedicated internal platforms for professional AI use involving confidential or personal information, and prohibits inserting copyrighted content without rights holders' consent.",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any document classified as official sensitive or above must never be uploaded to any AI platform",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BFBS Forces News prohibits uploading any document classified as official sensitive or above to any AI platform, and bars confidential material such as FOIs from unsecure AI platforms.",
+   "url": "https://www.forcesnews.com/editorial-guidelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Where AI has been used to substantively generate content in a story — such as drawing key points out of a large report — we will include a note at the foot of that story",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "New England Times requires a disclosure note at the foot of any story where AI substantively generated content, but not where AI was used solely for editing assistance.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Anyone accused is described by the stage their case has reached. Where we asked for a response, the story says so.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "3News requires a fairness check: anyone accused is described by the stage their case has reached, and requests for response are noted in the story.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Personal data or information must never be\nentered into an unapproved AI system;",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "RTÉ prohibits entering personal data into an unapproved AI system.",
+   "url": "https://about.rte.ie/wp-content/uploads/2026/08/RTE-Editorial-Content-Guidelines-2026.pdf",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Any external AI tools used must normally be authorised in line with existing BBC software authorisation or procurement processes before being used.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "BBC guidance says external AI tools must normally be authorised under existing BBC software authorisation or procurement processes before use.",
+   "url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "How will you fact-check the results (where applicable)?",
+   "quote_found": true,
+   "resolved_url": "https://www.dawn.com/ai-policy/",
+   "source_index": 3,
+   "text": "DAWN encourages staff to consider how AI results will be fact-checked and whether prompts contain sensitive or private information, such as the identities of anonymous sources.",
+   "url": "https://www.dawn.com/ai-policy",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The use of AI for certain tasks must be known to everyone on the team, particularly the editorial manager.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "FMM requires that AI use for tasks be known to the whole team, particularly the editorial manager (internal transparency).",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This will be disclosed to the audience. The translation must be thoroughly checked and verified",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "BFBS Forces News requires that AI voice translation be disclosed to the audience and that the translation be thoroughly checked and verified.",
+   "url": "https://www.forcesnews.com/editorial-guidelines",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We do not use AI to fabricate quotes, invent sources, or create content designed to mislead.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "New England Times prohibits using AI to fabricate quotes or sources, or to create content designed to mislead.",
+   "url": "https://www.netimes.com.au/ai-usage-information/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check the legal risks. Defamation, contempt of court and identifying people the law protects.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "3News requires editors to check AI-assisted stories for legal risks, including defamation, contempt of court and identifying legally protected people.",
+   "url": "https://3news.com/ai-usage-policy",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "f821619589fd7ad8",
+ "resolved_url": "https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/",
+ "url": "https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here",
+ "verdicts": {
+  "69% of developers spent time in the past year learning new coding techniques or languages.": 1,
+  "Among developers who learned to code in the past year, technical documentation is the most-relied-on resource at 68%, with AI tools second at 44% in the Stack Overflow 2025 Developer Survey.": 0,
+  "Among the 69% of developers who learned something new, 44% used AI-enabled tools, up from 37% in 2024.": 1,
+  "Overall community platform use in the Stack Overflow 2025 survey: Stack Overflow 84%, GitHub 67%, YouTube 61%.": 1
+ },
+ "version": "insight-verify-v4"
+}

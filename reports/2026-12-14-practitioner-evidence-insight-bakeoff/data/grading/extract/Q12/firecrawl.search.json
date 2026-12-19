@@ -1,0 +1,554 @@
+{
+ "arm_id": "firecrawl.search",
+ "cell_sha": "d1ef5aba1212f691",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Break engagement down by format and posting time to find patterns worth testing.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The source recommends breaking engagement down by format and posting time to find patterns worth testing, treating a strong result at one time of day as a hypothesis for the next campaign.",
+   "url": "https://supermetrics.com/blog/social-media-analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The best engagement post ideas for social media fall into five repeatable formats",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Cloud Campaign's engagement-posts article groups engagement posts into five repeatable formats, including preference, expertise, and co-creation posts.",
+   "url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "LinkedIn posts with visual elements have the highest engagement levels, with video content performing best.",
+   "quote_found": true,
+   "resolved_url": "https://help.hootsuite.com/s/article/social-strategy-create",
+   "source_index": 3,
+   "text": "On LinkedIn, posts with visual elements have the highest engagement levels, with video content performing best.",
+   "url": "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Our study focuses specifically on _organic_ content, as it reflects brand-led but unpaid and publicly accessible material that is largely free from commercial incentive or artificial amplification.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The study (Krowinska et al., 2025) examines organic branded content, defined as brand-led but unpaid and publicly accessible material, on Facebook, which is a general social network rather than a professional one.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/0267257X.2025.2544808",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tom Noble** · 19,416 followers · 2025-11-03",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The source is a single LinkedIn post by Tom Noble, a creator with 19,416 followers, whose claims about viral content come from personal experience and analytics rather than a dataset of organic posts compared across formats.",
+   "url": "https://www.linkedin.com/posts/thomasnoble1992_controversial-opinion-and-smart-post-from-activity-7391125136323690496-fYwL",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "HubSpot collects post-specific data for the first 30 days after a post is published. Any data after the 30-day period will not appear in HubSpot.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "HubSpot's social reports only collect post-specific data (impressions, likes, reactions, replies, reposts, shares) for the first 30 days after a post is published.",
+   "url": "https://knowledge.hubspot.com/social/analyze-social-reports",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "This study aimed to determine which social media platform, LinkedIn, Instagram, or Facebook, would have the highest engagement, as measured by likes, comments, and shares.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study compared engagement across Facebook, Instagram, and LinkedIn, measuring engagement as likes, comments, and shares.",
+   "url": "https://www.researchgate.net/publication/381096993_Social_Media_Engagement_An_Analysis_of_the_Impact_of_Social_Media_Campaigns_on_Facebook_Instagram_and_LinkedIn",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Meta Platforms, which owns Facebook, Instagram, and WhatsApp, generated over 200 billion U.S. dollars in annual revenue in 2025, while LinkedIn brought in around 17.8 billion.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Statista page provides no data on engagement by post format for organic posts on professional social networks such as LinkedIn; it only reports LinkedIn annual revenue of about 17.8 billion U.S. dollars.",
+   "url": "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E961YTJtDgg_FrK72fjBtmyKvY2Oc9YQIT75yyMBBtdQFqpluLr9H",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "According to LinkedIn, Images typically result in a 2x higher comment rate and Video gets 5x more engagement on LinkedIn",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "According to LinkedIn, Video gets 5x more engagement on LinkedIn than other content.",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Carousels (document/PDF posts) earned a median engagement rate of 21.77% — roughly three times that of video and images.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On LinkedIn, carousels (document/PDF posts) earned a median engagement rate of 21.77% in Buffer's data, roughly three times that of video and images.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagements divided by reach or impressions, multiplied by 100. Use a consistent numerator and denominator when comparing results.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Engagement rate is calculated as engagements divided by reach or impressions, multiplied by 100, and the source advises using a consistent numerator and denominator when comparing results.",
+   "url": "https://supermetrics.com/blog/social-media-analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These posts invite advice, lessons, quick takes, and corrections. They work well on LinkedIn and in professional communities because people want to contribute something useful.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Cloud Campaign says expertise-format engagement posts, which invite advice, lessons, quick takes, and corrections, work well on LinkedIn and in professional communities.",
+   "url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Videos hosted directly on LinkedIn, rather than on an external site, are prioritized above other content types by LinkedIn’s algorithms.",
+   "quote_found": true,
+   "resolved_url": "https://help.hootsuite.com/s/article/social-strategy-create",
+   "source_index": 3,
+   "text": "LinkedIn's algorithms prioritize videos hosted directly on LinkedIn over videos hosted on external sites and other content types.",
+   "url": "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "This approach included the use of participant diaries to capture branded content on Facebook and the corresponding engagement, complemented by semi-structured interviews",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The study collected data using participant diaries capturing branded content in Facebook feeds and the corresponding engagement, complemented by semi-structured interviews, rather than using a large dataset of posts.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/0267257X.2025.2544808",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I get my biggest follower boosts from the viral posts always a clear step up.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Tom Noble reports that his biggest LinkedIn follower gains came from viral posts, shown in his own cumulative-follower graph over the past year.",
+   "url": "https://www.linkedin.com/posts/thomasnoble1992_controversial-opinion-and-smart-post-from-activity-7391125136323690496-fYwL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Social reports do not include data from boosted posts or social ad campaigns. These reports will only include organic social data.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "HubSpot's social reports cover organic social data only and exclude data from boosted posts and social ad campaigns.",
+   "url": "https://knowledge.hubspot.com/social/analyze-social-reports",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Facebook had the highest engagement per post (9.57).",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Facebook had the highest engagement per post in the study, at 9.57.",
+   "url": "https://www.researchgate.net/publication/381096993_Social_Media_Engagement_An_Analysis_of_the_Impact_of_Social_Media_Campaigns_on_Facebook_Instagram_and_LinkedIn",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "As of early 2026, Facebook was the platform most used among marketers, with 86 percent reporting they use it.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Facebook was the platform most used among marketers as of early 2026, with 86 percent of marketers reporting they use it.",
+   "url": "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E961YTJtDgg_FrK72fjBtmyKvY2Oc9YQIT75yyMBBtdQFqpluLr9H",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "According to LinkedIn, Images typically result in a 2x higher comment rate",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "According to LinkedIn, images typically produce a 2x higher comment rate on LinkedIn.",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Even a below-average carousel performs about as well as a typical video or image post on LinkedIn.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On LinkedIn, even a below-average carousel performs about as well as a typical video or image post in Buffer's data.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Look at historical performance to see which messages and formats earned the response you wanted.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The source says historical performance analysis shows which messages and formats earned the desired response, but it gives no format-specific engagement figures for professional networks such as LinkedIn.",
+   "url": "https://supermetrics.com/blog/social-media-analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These posts let the audience help shape a choice. Polls, naming prompts, caption contests, and “which version should we use?” posts all fit here.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Cloud Campaign describes co-creation posts (polls, naming prompts, caption contests, version-choice posts) as letting the audience help shape a choice.",
+   "url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Statistically, visual posts get consistently more clicks, shares, and comments than posts with text only.",
+   "quote_found": true,
+   "resolved_url": "https://help.hootsuite.com/s/article/social-strategy-create",
+   "source_index": 3,
+   "text": "Visual posts statistically get consistently more clicks, shares, and comments than text-only posts.",
+   "url": "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "organic media, such as brand-generated social media posts and content hosted on owned platforms; UGC, classified as earned media created or shared voluntarily by consumers; and sponsored media",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The literature divides digital content marketing into three formats: organic media, user-generated content (earned media), and sponsored media.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/0267257X.2025.2544808",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I literally copied and pasted my last viral post same format, same structure and it went viral again.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Tom Noble says that copying the format and structure of his previous viral LinkedIn post produced another viral post, which is anecdotal evidence that a repeated format can drive reach.",
+   "url": "https://www.linkedin.com/posts/thomasnoble1992_controversial-opinion-and-smart-post-from-activity-7391125136323690496-fYwL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "all comments from the user's account will be counted as interactions, and only direct comments to the posts will be counted. Nested comments will not be included.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "For LinkedIn in HubSpot social reports, only direct comments on posts count as interactions; nested comments are excluded.",
+   "url": "https://knowledge.hubspot.com/social/analyze-social-reports",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "post hoc analysis only showed statistically significant differences between Facebook and Instagram.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Welch's ANOVA showed a statistically significant difference in engagement between platforms, but post hoc analysis found significant differences only between Facebook and Instagram.",
+   "url": "https://www.researchgate.net/publication/381096993_Social_Media_Engagement_An_Analysis_of_the_Impact_of_Social_Media_Campaigns_on_Facebook_Instagram_and_LinkedIn",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Around 83 percent of professionals cited increased exposure as the leading benefit of social media marketing.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Around 83 percent of professionals cited increased exposure as the leading benefit of social media marketing.",
+   "url": "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E961YTJtDgg_FrK72fjBtmyKvY2Oc9YQIT75yyMBBtdQFqpluLr9H",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Live Video gets 24x more.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "According to LinkedIn, Live Video on LinkedIn gets 24x more engagement.",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Video led with a 5.55% median engagement rate, images at 4.55%, and text posts at 2.79%.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On Threads, video had the highest median engagement rate at 5.55%, followed by images at 4.55% and text posts at 2.79%.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Depending on the platform and format, you can track views, impressions, engagement, or how much of a video people watch.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Depending on the platform and format, performance reports can track views, impressions, engagement, or how much of a video people watch.",
+   "url": "https://supermetrics.com/blog/social-media-analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Do not collapse those into one generic engagement number and call the post successful. Different post formats should be judged by different outcomes.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Cloud Campaign says different post formats should be judged by different outcomes rather than one generic engagement number.",
+   "url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Posts that include video are fast becoming the best-performing X content.",
+   "quote_found": true,
+   "resolved_url": "https://help.hootsuite.com/s/article/social-strategy-create",
+   "source_index": 3,
+   "text": "Posts that include video are becoming the best-performing content on X.",
+   "url": "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "customer engagement behaviours on Facebook, such as likes, comments, and shares, may not always be consciously reflected upon by participants",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The engagement behaviours examined on Facebook are likes, comments, and shares, which participants may not consciously recall, motivating the diary method.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/0267257X.2025.2544808",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It turns your 1/100 chance into a 1/10 chance.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Tom Noble claims that imitating the structure of content that has already gone viral raises the chance of virality from about 1 in 100 to 1 in 10; this is an unsupported estimate, not a measured dataset result.",
+   "url": "https://www.linkedin.com/posts/thomasnoble1992_controversial-opinion-and-smart-post-from-activity-7391125136323690496-fYwL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "lists all the videos posted during the time period selected, along with the publish date and time, views, average percentage viewed",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "HubSpot's YouTube Post Engagement report lists per-video metrics including views, average percentage viewed, likes, dislikes, comments, and shares, sortable by column.",
+   "url": "https://knowledge.hubspot.com/social/analyze-social-reports",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "while Facebook may yield higher engagement than Instagram and LinkedIn, universities should consider all platforms when utilizing social media as a recruitment tool in higher education.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The study suggests Facebook may yield higher engagement than Instagram and LinkedIn, but universities should still consider all platforms for recruitment.",
+   "url": "https://www.researchgate.net/publication/381096993_Social_Media_Engagement_An_Analysis_of_the_Impact_of_Social_Media_Campaigns_on_Facebook_Instagram_and_LinkedIn",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Global social media advertising spending reached an estimated 276 billion U.S. dollars in 2025.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Global social media advertising spending reached an estimated 276 billion U.S. dollars in 2025.",
+   "url": "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E961YTJtDgg_FrK72fjBtmyKvY2Oc9YQIT75yyMBBtdQFqpluLr9H",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "We find a higher frequency on LinkedIn or Twitter tends to be more effective.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Smart Insights finds that a higher posting frequency tends to be more effective on LinkedIn or Twitter than on Facebook, where a single update tends to be more effective.",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there's enough variation within each format that a strong text post can outperform a mediocre video. Format matters less here than the quality of the conversation you start.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "On Threads there is enough variation within each format that a strong text post can outperform a mediocre video, so format matters less than conversation quality.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Comments show participation. Shares show that the post gave someone something worth passing along. Saves show utility.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Cloud Campaign says different engagement signals mean different things: comments show participation, shares show passing-along value, and saves show utility.",
+   "url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "carousel posts can be especially effective at driving engagement. If a user doesn’t engage with a carousel post the first time they see it, Instagram shows them a different image",
+   "quote_found": true,
+   "resolved_url": "https://help.hootsuite.com/s/article/social-strategy-create",
+   "source_index": 3,
+   "text": "Instagram carousel posts can be especially effective at driving engagement because the algorithm shows a different image from the post to users who did not engage the first time.",
+   "url": "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "revealing that desirable active engagement behaviours can emerge across various brand types and categories.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The authors report that desirable active engagement behaviours can emerge across various brand types and categories.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/0267257X.2025.2544808",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I spent the entire weekend doing research into TikTok, Instagram, YouTube, and all these other video platforms.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Tom Noble says his conclusion that creators should aim for virality rests on his own weekend of research into video platforms (TikTok, Instagram, YouTube), not on a described dataset of professional-network posts.",
+   "url": "https://www.linkedin.com/posts/thomasnoble1992_controversial-opinion-and-smart-post-from-activity-7391125136323690496-fYwL",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reports the number of likes, reactions (Facebook), and comments on your published social posts.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "HubSpot's Interactions report counts likes, reactions (Facebook), and comments on published social posts, with interactions varying by network.",
+   "url": "https://knowledge.hubspot.com/social/analyze-social-reports",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Engagement increased by the second week of the campaign, with the largest engagement occurring",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Engagement increased by the second week of the campaign.",
+   "url": "https://www.researchgate.net/publication/381096993_Social_Media_Engagement_An_Analysis_of_the_Impact_of_Social_Media_Campaigns_on_Facebook_Instagram_and_LinkedIn",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "internet users spending an average of 141 minutes per day on social platforms in 2025",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Internet users spent an average of 141 minutes per day on social platforms in 2025.",
+   "url": "https://www.statista.com/topics/1164/social-networks/?srsltid=AY6E961YTJtDgg_FrK72fjBtmyKvY2Oc9YQIT75yyMBBtdQFqpluLr9H",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Instagram, Pinterest, Linkedin, Reddit and Twitter users all report 'follow/find information about products/brands' in their top 3 motivations.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Instagram, Pinterest, LinkedIn, Reddit and Twitter users all list following or finding information about products/brands among their top 3 motivations for using these networks (GlobalWebIndex research).",
+   "url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn may be headed down a similar path as Instagram, where video drives reach but carousels drive engagement.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer theorizes LinkedIn may follow Instagram's path, where video drives reach but carousels drive engagement; LinkedIn is prioritizing video but engagement data has not yet reflected this.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "MoEngage reports that B2C marketers use at least five channels on average to run engagement campaigns",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "MoEngage reports that B2C marketers use at least five channels on average to run engagement campaigns.",
+   "url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Aim for headlines or captions between 10 and 20 words (or 138-150 characters) in length for the most best engagement.",
+   "quote_found": true,
+   "resolved_url": "https://help.hootsuite.com/s/article/social-strategy-create",
+   "source_index": 3,
+   "text": "Captions or headlines of 10 to 20 words (138-150 characters) are recommended for best engagement.",
+   "url": "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "ultimately, tangible business outcomes such as increased purchase intent, cross-buying, and profitability",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Branded content is linked to stronger brand attitudes, better customer experiences and loyalty, and business outcomes such as increased purchase intent, cross-buying, and profitability.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/0267257X.2025.2544808",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it's a tiny number causing this (individuals or accounts with large existing platforms or significant media attention)",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A commenter, Stephen White, says virality is driven by a small number of accounts with large existing platforms or media attention that share content, not by person-to-person multiplication.",
+   "url": "https://www.linkedin.com/posts/thomasnoble1992_controversial-opinion-and-smart-post-from-activity-7391125136323690496-fYwL",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This report does not include data from X, personal LinkedIn accounts, videos you've published on LinkedIn, or impressions from sponsored posts.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "HubSpot's impressions report does not include data from X, personal LinkedIn accounts, videos published on LinkedIn, or sponsored post impressions.",
+   "url": "https://knowledge.hubspot.com/social/analyze-social-reports",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Engagement was measured per post and was reported by engagement type (like,",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Engagement was measured per post and reported by engagement type (like, comment, share); some posts had a call to action or surveys.",
+   "url": "https://www.researchgate.net/publication/381096993_Social_Media_Engagement_An_Analysis_of_the_Impact_of_Social_Media_Campaigns_on_Facebook_Instagram_and_LinkedIn",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn (~6.2%), Facebook (~5.6%), Instagram (~5.5%), TikTok (~4.6%), Pinterest (~4.0%), Threads (~3.6%), and X (~2.5%).",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Buffer's median engagement rates by platform are LinkedIn ~6.2%, Facebook ~5.6%, Instagram ~5.5%, TikTok ~4.6%, Pinterest ~4.0%, Threads ~3.6%, and X ~2.5%.",
+   "url": "https://buffer.com/resources/social-media-engagement-guide/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These posts ask people what they like, choose, use, avoid, or recommend. They are easy to answer and useful for brands that want audience language.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The source describes preference posts, which ask what people like, choose, use, avoid, or recommend, as easy to answer and useful for gathering audience language.",
+   "url": "https://www.cloudcampaign.com/blog/social-media-engagement-posts",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Interactions on these posts (likes, comments, and shares) can quickly increase engagement and even affect algorithms that can help push your content to the top of users' feeds.",
+   "quote_found": true,
+   "resolved_url": "https://help.hootsuite.com/s/article/social-strategy-create",
+   "source_index": 3,
+   "text": "Posts that mention other businesses, organizations, contributors, and influencers can increase engagement through reshares and interactions, which may affect algorithms that push content up in feeds.",
+   "url": "https://help.hootsuite.com/hc/en-us/articles/4403597090459-Create-engaging-and-effective-social-media-content",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "much of the empirical research to date has centred on specific brands or industries",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The authors note that prior research has often centred on specific brands, industries, or individual brand pages, limiting broader applicability and giving isolated views of engagement.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/0267257X.2025.2544808",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Did it move the revenue needle? As its easy to get excited about impression numbers",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A commenter, Steven Haggerty, cautions that impression numbers from viral posts may not translate into leads, conversions or revenue growth.",
+   "url": "https://www.linkedin.com/posts/thomasnoble1992_controversial-opinion-and-smart-post-from-activity-7391125136323690496-fYwL",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q12"
+}

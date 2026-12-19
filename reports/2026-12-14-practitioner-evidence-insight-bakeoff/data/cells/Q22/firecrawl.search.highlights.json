@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:05:47.957829Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 155,
+   "chars_kept": 155,
+   "clip": false,
+   "published": null,
+   "sha256": "128542ee24aafd72eec552b02dce4bf415bfbe6eefebd390a90582c818910045",
+   "sha256_kept": "128542ee24aafd72eec552b02dce4bf415bfbe6eefebd390a90582c818910045",
+   "title": "A Git-Centered Development Flow for Teams Using AI Coding Agents",
+   "url": "https://dev.to/mattleads/agents-write-humans-own-a-git-centered-development-flow-for-teams-using-ai-coding-agents-2o3b"
+  },
+  {
+   "chars_delivered": 161,
+   "chars_kept": 161,
+   "clip": false,
+   "published": null,
+   "sha256": "1f473da1e059781072a51f77122a407b79f885d30fe5bb832ffbfe8cf24aa348",
+   "sha256_kept": "1f473da1e059781072a51f77122a407b79f885d30fe5bb832ffbfe8cf24aa348",
+   "title": "AI Agent Evaluation: Build Production-Grade Agents",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation"
+  },
+  {
+   "chars_delivered": 155,
+   "chars_kept": 155,
+   "clip": false,
+   "published": null,
+   "sha256": "2f104de2b2fd1f4329036095f56b44c052d281574785863688282e74f505284d",
+   "sha256_kept": "2f104de2b2fd1f4329036095f56b44c052d281574785863688282e74f505284d",
+   "title": "Demystifying evals for AI agents",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  },
+  {
+   "chars_delivered": 386,
+   "chars_kept": 245,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "0415508fe89092030620a7eb49cfa37647b286d736b569f56868a48df9e14d70",
+   "title": "How to set up manual review workflows for AI agent traces - Articles",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces"
+  },
+  {
+   "chars_delivered": 162,
+   "chars_kept": 162,
+   "clip": false,
+   "published": null,
+   "sha256": "734415c09757d35964181a9a354a97dd06439838303610aa36e03624245aff70",
+   "sha256_kept": "734415c09757d35964181a9a354a97dd06439838303610aa36e03624245aff70",
+   "title": "How to evaluate AI agents in production",
+   "url": "https://arize.com/ai-agents/agent-evaluation/"
+  },
+  {
+   "chars_delivered": 0,
+   "chars_kept": 0,
+   "clip": false,
+   "published": null,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_kept": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "title": "AI Agent Squad Architecture: Orchestrator, Researcher, Writer ...",
+   "url": "https://www.facebook.com/googlecloud/videos/moving-away-from-monolithic-prompts-to-a-squad-of-ai-agents-makes-your-system-ea/1360964615893134/"
+  },
+  {
+   "chars_delivered": 156,
+   "chars_kept": 156,
+   "clip": false,
+   "published": null,
+   "sha256": "d42b4fe64f5dfe1323c7314d04d44fc08ed37634562d7aa067d4ea4897d87687",
+   "sha256_kept": "d42b4fe64f5dfe1323c7314d04d44fc08ed37634562d7aa067d4ea4897d87687",
+   "title": "AI Orchestration: How to Coordinate AI Agents at Scale",
+   "url": "https://monday.com/blog/ai-agents/ai-orchestration/"
+  },
+  {
+   "chars_delivered": 140,
+   "chars_kept": 140,
+   "clip": false,
+   "published": null,
+   "sha256": "e0bc69f1deae1bdeefe82ddd380dd9a15fadc615d1a5fa7e2066c45df7aa7bfc",
+   "sha256_kept": "e0bc69f1deae1bdeefe82ddd380dd9a15fadc615d1a5fa7e2066c45df7aa7bfc",
+   "title": "Human-AI Team Operating Model: Roles, Agents, Workflow Design",
+   "url": "https://www.metacto.com/blogs/human-ai-agent-teams-operating-model"
+  },
+  {
+   "chars_delivered": 157,
+   "chars_kept": 157,
+   "clip": false,
+   "published": null,
+   "sha256": "8739b9bbf1504686c90028299476211e40c78f02f4ddc5c4e3afb2541c65d10f",
+   "sha256_kept": "8739b9bbf1504686c90028299476211e40c78f02f4ddc5c4e3afb2541c65d10f",
+   "title": "How I'd build an AI agent that actually survives production | by Fahim ul Haq",
+   "url": "https://medium.com/@fahimulhaq/how-id-build-an-ai-agent-that-actually-survives-production-8d4889f45a65"
+  },
+  {
+   "chars_delivered": 137,
+   "chars_kept": 137,
+   "clip": false,
+   "published": null,
+   "sha256": "5ff2ef245e855affb2ea048ae59b7390e9cb6db384b6fac98826010cc01fe6a5",
+   "sha256_kept": "5ff2ef245e855affb2ea048ae59b7390e9cb6db384b6fac98826010cc01fe6a5",
+   "title": "How to Build a Multi-Agent AI Team for Your Business (Without a Developer)",
+   "url": "https://launchlemonade.app/blog/build-a-multi-agent-ai-team-no-code-steps-for-smbs"
+  }
+ ],
+ "latency_ms": 2004.8,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q22",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "How have teams chosen which production agent outputs to send to human reviewers?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "b2227a77ca8a423c80be20a31d410bf8",
+ "response": {
+  "chars": 3695,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:05:45.952949Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

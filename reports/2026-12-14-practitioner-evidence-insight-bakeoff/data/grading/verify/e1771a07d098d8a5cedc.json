@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "7a011fd6580b3752",
+ "resolved_url": "https://www.channel.tel/blog/trace-to-dataset-loop-cx-agents",
+ "url": "https://www.channel.tel/blog/trace-to-dataset-loop-cx-agents",
+ "verdicts": {
+  "A typical hand-built approach is writing test cases before launch for the happy path and a few edge cases, which tends to produce suites that mostly cover past failures.": 1,
+  "Conversations escalated to a human agent are curated into the eval dataset because they exceeded the agent's current capability.": 1,
+  "Conversations with tool call errors or inconsistent tool outputs are curated because tool failures can be systematic in production due to messier data.": 1,
+  "Low-scoring production traces, found by running a quality metric such as task completion, intent resolution or an LLM-judge score, are one curation source, with failures concentrated in the bottom decile.": 1,
+  "Rare-path conversations are flagged for the dataset, with a suggested threshold of paths seen fewer than five times.": 1,
+  "The Chanl blog describes a trace-to-dataset loop in which production conversations continuously feed the eval dataset, instead of teams adding cases by hand after failures.": 1
+ },
+ "version": "insight-verify-v4"
+}

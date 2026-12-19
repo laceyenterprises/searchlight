@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "55f133a18ebb6a9e",
+ "resolved_url": "https://www.querynow.com/ai-agents/evaluation/acceptance-criteria-for-ai-agents",
+ "url": "https://www.querynow.com/ai-agents/evaluation/acceptance-criteria-for-ai-agents",
+ "verdicts": {
+  "The querynow acceptance-criteria guidance says an escalation criterion should send an invoice with a confidence score below 0.8 to the AP lead with the reason stated, and none should be auto-approved.": 0,
+  "The querynow guidance gives a grounding criterion in which every policy answer cites the policy section it came from, a source-citation approach rather than a named tag.": 1,
+  "The querynow guidance says a confidence-and-escalation criterion should define what the agent does when unsure, who receives the item, and that low-confidence items are never auto-approved.": 1,
+  "The querynow.com article on acceptance criteria for AI agents identifies 'confidence and escalation' as one of five common shapes of acceptance criteria for agents.": 1,
+  "The source describes a grounding criterion in which every policy answer cites the policy section it came from. This is source attribution for agent answers, not a tag on knowledge-base entries supplied to the agent.": 1,
+  "The source describes confidence and escalation criteria for AI agents, in which items below a confidence score of 0.8 are routed to the AP lead with the reason stated and none is auto-approved. This is a confidence threshold on agent outputs, not a tag on knowledge-base entries.": 1,
+  "The source says audit criteria are checked on the trace, which holds the tool calls, the sources and the approver for each case. This records provenance of agent actions, not tags on knowledge-base entries.": 1
+ },
+ "version": "insight-verify-v4"
+}

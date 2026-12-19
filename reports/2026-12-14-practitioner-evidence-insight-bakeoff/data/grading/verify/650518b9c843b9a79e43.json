@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "a3ad10ceddd3d5ea",
+ "resolved_url": "https://timbenniks.dev/writing/devrel-success-metrics-that-actually-matter",
+ "url": "https://timbenniks.dev/writing/devrel-success-metrics-that-actually-matter",
+ "verdicts": {
+  "Benniks names bounce rate on onboarding documentation and drop-off points in onboarding as metrics of where developers abandon the flow.": 1,
+  "Benniks proposes day-one and day-seven return rates, plus second session return rate, as behavioral signals of developer engagement and confidence.": 1,
+  "Benniks recommends measuring time to first API call or first deploy.": 1,
+  "Benniks suggests copy-paste success rate for getting-started examples as a metric for whether developers can act on documentation.": 1,
+  "Benniks suggests tracking the percentage of users who complete the quickstart without human help as a DevRel metric.": 1,
+  "Tim Benniks lists time to first meaningful success (signup to completing a first real task, not a toy example) as a key DevRel signal of whether developers act on content.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,114 @@
+{
+ "arm": "perplexity",
+ "async": {
+  "interval_s": 10,
+  "note": "Polling counts against Agent API QPS (Tier 0 = 1 QPS).",
+  "poll_endpoint": "GET https://api.perplexity.ai/v1/agent/{id}",
+  "timeout_s": 1800
+ },
+ "cost_model": "Tokens of the effort's model (high = openai/gpt-6.1-terra; xhigh = openai/gpt-6.2-sol at $2.00 in / $10.00 out per 1M tokens up to 272k context, read 2026-12-06) + tool calls: web_search fast $0.001, standard $0.0025, fetch_url $0.0005. Up to 40 steps. Response usage.total_cost is authoritative.",
+ "docs": [
+  {
+   "read_on": "2026-11-11",
+   "supports": "Sonar Chat Completions support ended 2026-09-27; model->effort mapping",
+   "url": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview.md"
+  },
+  {
+   "read_on": "2026-11-11",
+   "supports": "param mapping: search_context_size -> max_tokens, filters move into web_search tool",
+   "url": "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/how-to.md"
+  },
+  {
+   "read_on": "2026-11-11",
+   "supports": "effort table: high = gpt-6.1-terra, 40 steps, web_search+fetch_url",
+   "url": "https://docs.perplexity.ai/docs/agent-api/effort.md"
+  },
+  {
+   "read_on": "2026-11-11",
+   "supports": "web_search filters, max_tokens, presets default to fast search",
+   "url": "https://docs.perplexity.ai/docs/agent-api/tools/web-search.md"
+  },
+  {
+   "read_on": "2026-11-11",
+   "supports": "tool call prices",
+   "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md"
+  },
+  {
+   "read_on": "2026-11-11",
+   "supports": "Sep-Nov effort changes, preset->effort rename, ultra",
+   "url": "https://docs.perplexity.ai/docs/resources/changelog.md"
+  },
+  {
+   "read_on": "2026-12-06",
+   "supports": "high unchanged (gpt-6.1-terra); xhigh@2026-11-18.0 = openai/gpt-6.2-sol; preset deprecated alias of effort",
+   "url": "https://docs.perplexity.ai/changelog"
+  },
+  {
+   "read_on": "2026-12-06",
+   "supports": "openai/gpt-6.2-sol token prices; gpt-6.1-terra not listed",
+   "url": "https://docs.perplexity.ai/docs/agent-api/models.md"
+  },
+  {
+   "read_on": "2026-12-06",
+   "supports": "web_search $0.0025 standard / $0.001 fast; fetch_url $0.0005",
+   "url": "https://docs.perplexity.ai/docs/getting-started/pricing.md"
+  },
+  {
+   "read_on": "2026-12-06",
+   "supports": "request schema: effort, no preset or search_context_size",
+   "url": "https://docs.perplexity.ai/api-reference/agent-post.md"
+  }
+ ],
+ "endpoint": "POST https://api.perplexity.ai/v1/agent",
+ "est_cost_usd_per_question": 0.6,
+ "freshness_overlay": {
+  "tools": [
+   {
+    "filters": {
+     "search_after_date_filter": "{{AFTER_DATE_MDY}}"
+    },
+    "type": "web_search"
+   },
+   {
+    "type": "fetch_url"
+   }
+  ]
+ },
+ "headers": {
+  "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+ },
+ "operation": "research",
+ "pace_seconds": 1.0,
+ "params": {
+  "background": true,
+  "effort": "high",
+  "input": "{{RESEARCH_BRIEF}}"
+ },
+ "post_steps": [],
+ "query_transform": "research_brief",
+ "query_transform_notes": "High is a moving Agent preset. December High includes Code Mode.",
+ "rationale": {
+  "effort": "High includes Code Mode and may incur sandbox charges. Xhigh resolved to openai/gpt-6.2-sol in November. Ultra is a separate coverage variant.",
+  "request_field": "The request field is `effort`. `preset` is a deprecated alias that the vendor still accepts; the October 2026 changelog calls the rename 'a naming change only'."
+ },
+ "top_k": null,
+ "unverified": true,
+ "unverified_fields": {
+  "background": {
+   "note": "Background mode is documented for long runs (ultra) and Sonar async migration; not explicitly for 'high'.",
+   "unverified": true
+  },
+  "est_cost_usd_per_question": {
+   "note": "No per-effort price published; the Models page (2026-12-06) does not list openai/gpt-6.1-terra, so its token price is still not read. Estimate.",
+   "unverified": true
+  },
+  "freshness_overlay": {
+   "note": "Supplying a tools array alongside effort: docs only state that search_type on web_search overrides the preset; whether a filters-only tool entry merges with the preset's tool config is not documented.",
+   "unverified": true
+  },
+  "search_type": {
+   "note": "'high = Fast Search' is kept from the 2026-11-11 read. The Web Search page (2026-12-06) lists fast, low, medium and xhigh as defaulting to search_type fast and does not list high. The changelog's high@2026-12-01.0 entry says the model is unchanged, and that earlier search_type values do not apply when a request does not list web_search. This profile does not pin an effort version.",
+   "unverified": true
+  }
+ }
+}

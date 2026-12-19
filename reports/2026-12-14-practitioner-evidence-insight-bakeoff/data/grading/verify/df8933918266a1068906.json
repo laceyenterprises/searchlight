@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "d34fe2a00b6d1c4c",
+ "resolved_url": "https://www.developing.dev/p/100000",
+ "url": "https://www.developing.dev/p/100000",
+ "verdicts": {
+  "A collaboration with ByteByteGo drove about 2k subscribers to The Peterman Post, a 0.2% conversion rate, and was the only collaboration worth the effort.": 1,
+  "Based on the poll, Peterman decided to stop posting weekly on Fridays and instead publish less frequent, more interesting posts.": 1,
+  "Collaboration with ByteByteGo drove about 2k subscribers (0.2% conversion rate), while other guest posts for publications had underwhelming results relative to effort.": 1,
+  "Newsletter collaborations accounted for about 7.3% of The Peterman Post's total subscribers, and writing fresh cross-promotion content gave underwhelming results relative to effort.": 1,
+  "Peterman found that topic choice and attention management mattered more to readership than structure: posts with equal polish performed very differently, e.g. an LLM-assisted dev tooling post did unusually well.": 1,
+  "Peterman found that topic choice mattered more than polish: posts with equal effort performed very differently, e.g., a post on LLM-assisted dev tooling did unusually well.": 1,
+  "Peterman initially believed that focusing on quantity (a weekly publishing commitment) would improve quality, and he reports the quality improved between an old and a new post.": 1,
+  "Peterman initially theorized that focusing on quantity (weekly publishing) would improve quality, and reported that the quality improved between an old and new post.": 1,
+  "Peterman polled readers about the weekly cadence, and the results overwhelmingly favored not caring when the newsletter arrives as long as quality is high.": 1,
+  "Peterman's weekly publishing commitment worked as an accountability mechanism that kept him writing, including late nights, over two years to reach 100,000 subscribers.": 1,
+  "Ryan Peterman's The Peterman Post newsletter reached 100,000 subscribers after two years of writing, during which he committed to publishing weekly.": 1,
+  "Ryan Peterman's newsletter (The Peterman Post) polled readers about weekly cadence, and results overwhelmingly favored not caring when the newsletter arrives as long as quality is high.": 1,
+  "Ryan Peterman's newsletter The Peterman Post reached 100,000 readers (subscribers) after two years of writing, as of January 31, 2025.": 1,
+  "Social media posting accounted for about 20% of The Peterman Post's total subscribers.": 1,
+  "Substack recommendations drove about 69% of The Peterman Post's subscriber growth (~69k of 100k), making it the largest source.": 1,
+  "Substack recommendations were the largest source of Peterman's subscribers (about 69k of the total), followed by LinkedIn (~15.5k).": 1,
+  "The Peterman Post's subscriber sources were roughly: 69k Substack recommendations, 15.5k LinkedIn, 7.3k cross promotions/collaborations, 4k Twitter, 2.7k referrals, 1k Google searches, 0.5k Instagram/Threads.": 1
+ },
+ "version": "insight-verify-v4"
+}

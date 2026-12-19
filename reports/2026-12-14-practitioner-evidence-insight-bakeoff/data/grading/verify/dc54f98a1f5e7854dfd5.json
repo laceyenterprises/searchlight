@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "efd0ea3546097f87",
+ "resolved_url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies/",
+ "url": "https://docs.digitalocean.com/products/knowledge-bases/concepts/data-services-chunking-strategies",
+ "verdicts": {
+  "DigitalOcean advises that the chunking strategy affects retrieval accuracy, indexing cost, and how much context an agent receives, without quantifying the effect of any strategy.": 0,
+  "DigitalOcean describes section-based chunking as producing predictable, readable chunks, but gives no measured retrieval accuracy figure for it.": 1,
+  "DigitalOcean recommends measuring retrieval quality with metrics such as context relevance, response-context completeness, context adherence, and retrieved chunk usage, and adjusting chunking only when results show a clear issue.": 1,
+  "DigitalOcean's section-based chunking merges or splits adjacent sections according to the maximum chunk size (max_chunk_size).": 1,
+  "DigitalOcean's section-based chunking splits documents using structural elements such as headings, paragraphs, lists, tables, and callouts as natural boundaries.": 1
+ },
+ "version": "insight-verify-v4"
+}

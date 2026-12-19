@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "9c4758e26322a1be",
+ "resolved_url": "https://www.bland.ai/blog/ai-agent-challenge-in-customer-support",
+ "url": "https://www.bland.ai/blog/ai-agent-challenge-in-customer-support",
+ "verdicts": {
+  "Delta Air Lines achieved an 85% reduction in response times by connecting Twitter and Facebook directly into its support system with feedback loops and channel integration.": 1,
+  "Teams using Bland AI's integrated conversational voice agents report resolution times dropping by 40% or more when the AI can act on what it learns.": 1,
+  "The 40%-or-more resolution time reduction is attributed to a Pylon Customer Support Guide (2024), tied to AI that can act on what it learns.": 1
+ },
+ "version": "insight-verify-v4"
+}

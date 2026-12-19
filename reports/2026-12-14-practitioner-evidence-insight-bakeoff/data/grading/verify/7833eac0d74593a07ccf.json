@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "91a8f2e7cc540bc2",
+ "resolved_url": "https://traxy.ai/blog/linkedin-engagement-benchmarks",
+ "url": "https://traxy.ai/blog/linkedin-engagement-benchmarks",
+ "verdicts": {
+  "Traxy reports B2B company-page post-level medians of 0.56% (top-quarter 1.81%) under 10K followers, 0.26% (0.82%) at 10K–50K, and 0.04% (0.08%) over 100K, for September 4–November 30, 2026.": 1,
+  "Traxy reports company-page medians per 100 followers of 0.56 (under 10,000 followers), 0.26 (10,000–50,000), and 0.04 (over 100,000).": 1,
+  "Traxy reports median engagement per 100 followers for people of 0.31 (under 10,000 followers), 0.33 (10,000–50,000), 0.33 (50,000–100,000), and 0.10 (over 100,000).": 1,
+  "Traxy reports post-level medians for B2B people of 0.31% (<10K), 0.33% (10K–50K), 0.33% (50K–100K), and 0.10% (>100K).": 1,
+  "Traxy withholds its 50K–100K company-page band because it contains only two pages.": 1,
+  "Traxy's Q4 2026 B2B LinkedIn benchmark of 5,392 posts from 201 accounts reports an overall median of 0.25 engagements per 100 followers, with a top-quartile threshold of 0.61.": 1,
+  "traxy B2B company-page median rates per follower: 0.56% (<10K), 0.26% (10K–50K), 0.04% (>100K); the 50K–100K band was omitted for having only two pages.": 1,
+  "traxy B2B personal-profile median rates per follower: 0.31% (<10K), 0.33% (10K–50K), 0.33% (50K–100K), 0.10% (>100K).": 1,
+  "traxy's B2B sample shows a median rate near 0.3 per 100 followers up to 100k followers, falling to 0.10 above 100k.": 0,
+  "traxy's Q4 2026 B2B sample found a median of 0.25 engagements per 100 followers (people 0.26, company pages 0.24).": 1,
+  "traxy's Q4 company-page medians per 100 followers were 0.56 (<10K), 0.26 (10K–50K) and 0.04 (>100K).": 1,
+  "traxy's original sample of 1,965 posts from 48 profiles had median engagements per 100 followers of 0.64 below 10,000 followers and 0.09 above 100,000.": 1,
+  "traxy's people medians per 100 followers were 0.31 (<10K), 0.33 (10K–50K), 0.33 (50K–100K) and 0.10 (>100K).": 1,
+  "traxy's updated sample found an overall median of 0.25 engagements per 100 followers and a 75th percentile of 0.61, across 5,392 B2B posts from 201 accounts.": 1
+ },
+ "version": "insight-verify-v4"
+}

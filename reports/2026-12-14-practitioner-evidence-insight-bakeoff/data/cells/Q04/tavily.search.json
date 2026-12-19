@@ -1,0 +1,235 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:56:48.223566Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2037,
+   "chars_kept": 2054,
+   "clip": false,
+   "page_chars_delivered": 2039,
+   "page_chars_kept": 2032,
+   "page_clip": true,
+   "page_sha256_kept": "f8c31a5055ee2bba54023f174079b3ecd8a84f3290e27027c23d2c006490f0da",
+   "post_step": "fetched",
+   "published": "2026-07-10",
+   "sha256": null,
+   "sha256_kept": "1ab80ca198765a404acd878871b062a0890178275c975629c652da86dca26917",
+   "title": "Does AI Content Rank in Google? Research and Limits",
+   "url": "https://thestacc.com/blog/ai-vs-human-ranking-study"
+  },
+  {
+   "chars_delivered": 2473,
+   "chars_kept": 2478,
+   "clip": false,
+   "page_chars_delivered": 2200,
+   "page_chars_kept": 2185,
+   "page_clip": true,
+   "page_sha256_kept": "b0217f98372367f9571289c2ccccf139cd401b579849e8f0ff8587501ffc13bf",
+   "post_step": "fetched",
+   "published": "2026-10-22",
+   "sha256": null,
+   "sha256_kept": "f887d52a887314a715decf665865bcd0dece4a9ddc771bb8ba6a58e82b8d013c",
+   "title": "When Do AI Errors Require Research Record Corrections?",
+   "url": "https://manuelgarcia.info/guides/research/guide/ai-error-research-record-correction"
+  },
+  {
+   "chars_delivered": 1379,
+   "chars_kept": 1392,
+   "clip": false,
+   "page_chars_delivered": 2097,
+   "page_chars_kept": 2096,
+   "page_clip": true,
+   "page_sha256_kept": "05975c9c54903571a9153ba441682b7f7faa9acc378d4ce2038c76ac4d316a27",
+   "post_step": "fetched",
+   "published": "2025-11-17",
+   "sha256": null,
+   "sha256_kept": "4b7e9f60aad9422ff2dec23b8fd9596d627c01909e041234743c12e4999b409a",
+   "title": "Guide for Authors - Current Issues in Auditing | American Accounting Association",
+   "url": "https://aaahq.org/Research/Journals/Current-Issues-in-Auditing/Guide-for-Authors"
+  },
+  {
+   "chars_delivered": 2260,
+   "chars_kept": 2280,
+   "clip": false,
+   "page_chars_delivered": 2399,
+   "page_chars_kept": 2398,
+   "page_clip": true,
+   "page_sha256_kept": "c0e7c3d5c423a8b4b96b5ae9989df3fb3efaa4d5b8d3ee32c63ce45a569db6f7",
+   "post_step": "fetched",
+   "published": "2026-06-04",
+   "sha256": null,
+   "sha256_kept": "dcbc555173ef1fde3b7342b4c408ac953a66b0b674e43b07640656dd7e9fed95",
+   "title": "AI in peer review: the elephant in the editorial room | Evidence-Based Dentistry",
+   "url": "https://www.nature.com/articles/s41432-026-01227-x"
+  },
+  {
+   "chars_delivered": 1125,
+   "chars_kept": 1127,
+   "clip": false,
+   "page_chars_delivered": 1669,
+   "page_chars_kept": 1642,
+   "page_clip": true,
+   "page_sha256_kept": "900efa3281e566ca9500a82409c8471ae3d79b7f84cd8ce1f10dc1152196aaba",
+   "post_step": "fetched",
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "700a4beb4a609e604207a4d8fe03f8a985047526f12c45422ec9e133ba766af3",
+   "title": "Chuah Kee Man on Facebook: \"“What is the acceptable percentage of AI-generated text in a research manuscript?” This is one of th…\"",
+   "url": "https://www.facebook.com/keemanxp/posts/what-is-the-acceptable-percentage-of-ai-generated-text-in-a-research-manuscript/10163587731432039"
+  },
+  {
+   "chars_delivered": 2065,
+   "chars_kept": 2086,
+   "clip": false,
+   "page_chars_delivered": 2348,
+   "page_chars_kept": 2347,
+   "page_clip": true,
+   "page_sha256_kept": "78e578683f6f1946e2c3959a136964e41aad6536e4ef4e32c66cfb058c6b7800",
+   "post_step": "fetched",
+   "published": "2026-08-15",
+   "sha256": null,
+   "sha256_kept": "57ab66996c2db979c8b96dce5b7a70f784528f82c3cc67effcb0f4ba97106512",
+   "title": "Disclosure is not documentation: an open science framework for documenting generative AI use in scholarly research and publication workflows",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13483690"
+  },
+  {
+   "chars_delivered": 2176,
+   "chars_kept": 2188,
+   "clip": false,
+   "page_chars_delivered": 1929,
+   "page_chars_kept": 1916,
+   "page_clip": true,
+   "page_sha256_kept": "9fb418fcdcd17734c698790b890e290afc17d2741a0930fd6dc47b633c2872a9",
+   "post_step": "fetched",
+   "published": "2026-08-11",
+   "sha256": null,
+   "sha256_kept": "6b4baa2e8b1380229ffe9c81d7e1f02282d3e665b5072552b48a873a0ae68730",
+   "title": "Content Provenance for Publishers Using AI in Editorial Production - 3D Issue",
+   "url": "https://www.3dissue.com/content-provenance-for-publishers-using-ai-in-editorial-production"
+  },
+  {
+   "chars_delivered": 2459,
+   "chars_kept": 2479,
+   "clip": false,
+   "page_chars_delivered": 1899,
+   "page_chars_kept": 1897,
+   "page_clip": true,
+   "page_sha256_kept": "1476cddb6275ff48bd21f56e56f5c5ca85ab42cae8eda4aa08430fd346a6b34c",
+   "post_step": "fetched",
+   "published": "2025-06-10",
+   "sha256": null,
+   "sha256_kept": "0231b75a5ce10e60c9c97d326232f64fccc53190de90fae33a5349db9a1f56c3",
+   "title": "Defining the Boundaries of AI Use in Scientific Writing: A Comparative Review of Editorial Policies",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170296"
+  },
+  {
+   "chars_delivered": 1938,
+   "chars_kept": 1956,
+   "clip": false,
+   "page_chars_delivered": 1810,
+   "page_chars_kept": 1808,
+   "page_clip": true,
+   "page_sha256_kept": "56c5a51de349e19bc73d4bf11c83e0875affd94d24cf70736e9f161190c37152",
+   "post_step": "fetched",
+   "published": "2023-03-24",
+   "sha256": null,
+   "sha256_kept": "20ac1c499e3c2f40c11da91013f9979005190f6ec4e380a5116886006cd23a2c",
+   "title": "Generative AI Policies for Books and Commissioned Content | Elsevier",
+   "url": "https://www.elsevier.com/about/policies-and-standards/publishing-ethics-books/generative-ai-policies"
+  },
+  {
+   "chars_delivered": 1876,
+   "chars_kept": 1897,
+   "clip": false,
+   "page_chars_delivered": 2056,
+   "page_chars_kept": 2055,
+   "page_clip": true,
+   "page_sha256_kept": "0e98d4ed7f7f97b9bca23671fde3c0b3ebfd2f49b60d8d0d60c1a74e63044a20",
+   "post_step": "fetched",
+   "published": "2026-08-26",
+   "sha256": null,
+   "sha256_kept": "791abd3dd8b889b47c2f15af6c43d76adabe47ab258439443b8d0e4d0e38679e",
+   "title": "Identical errors, different responsibilities: epistemic duty in AI-assisted scientific writing | AI and Ethics | Springer Nature Link",
+   "url": "https://link.springer.com/article/10.1007/s43681-026-01330-w"
+  }
+ ],
+ "latency_ms": 3565.7,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q04",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What share of AI-assisted articles reviewed in public editorial audits required factual corrections?",
+   "search_depth": "advanced",
+   "start_date": "2022-12-15",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q04-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "0e9cb0171c8e4723988a13e5e396306a",
+ "response": {
+  "chars": 23600,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T06:56:44.657782Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

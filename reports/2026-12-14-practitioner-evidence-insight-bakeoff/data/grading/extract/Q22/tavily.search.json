@@ -1,0 +1,555 @@
+{
+ "arm_id": "tavily.search",
+ "cell_sha": "1b583fafcefbeb55",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "It is not practical to review every production interaction manually. Automated evaluations can assess traces at scale, and their results, together with other monitoring signals, help select cases for ",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Fiddler describes using automated evaluations to assess production traces at scale, with their results and other monitoring signals selecting cases for human review, since reviewing every interaction manually is impractical.",
+   "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every output goes to a domain expert before it is acted on",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production/",
+   "source_index": 2,
+   "text": "In proof-of-concept deployments, the Atlan guide says teams had every agent output go to a domain expert for review before it was acted on.",
+   "url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the Mind Moves team used Label Studio to coordinate 32 National Institutes of Health (NIH) subject matter experts.",
+   "quote_found": true,
+   "resolved_url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production/",
+   "source_index": 3,
+   "text": "The Mind Moves team used Label Studio to coordinate 32 NIH subject matter experts as human reviewers in a healthcare GenAI evaluation, running in parallel with GPT-4 judges.",
+   "url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Route human effort where it yields the most improvement; the HyPAC hybrid routing approach cut annotation cost by 78.51% on MATH-500 while holding annotation error under 5%.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The HyPAC hybrid routing approach directs human annotation effort to where it yields the most improvement, cutting annotation cost by 78.51% on MATH-500 while keeping annotation error under 5%.",
+   "url": "https://www.splunk.com/en_us/blog/learn/ai-production-ready-infrastructure.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "schedule periodic human review to keep your automated evals calibrated. Sample transcripts weekly.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Mastra recommends sampling agent transcripts for human review on a weekly schedule to keep automated evals calibrated.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Approval gates: High-stakes actions pause for human review before execution.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Domo's guidance says teams route high-stakes agent actions through approval gates, which pause the action for human review before execution.",
+   "url": "https://www.domo.com/learn/article/ai-agent-best-practices",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Check every output: Review before anything enters a system of record or leaves the company.",
+   "quote_found": true,
+   "resolved_url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members/",
+   "source_index": 7,
+   "text": "The ABC Ohio Valley article says teams should check every agent output before it enters a system of record or leaves the company, rather than sampling or selecting a subset.",
+   "url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Earlier-stage teams use eval failures as a triage mechanism. Failures queue interactions for human review",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Earlier-stage teams use eval failures as a triage mechanism, queuing the failed interactions for human review.",
+   "url": "https://www.arthur.ai/column/evaluating-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with traces or conversations from an agent that’s already running.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Microsoft Foundry's human-in-the-loop evaluation guidance has teams start from traces or conversations of an agent that is already running in production.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "products that add teams of agents to software review on the promise that agents find problems human reviewers miss, with approval left to the developer (Anthropic, 2026a)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Products now add teams of agents to software review on the promise that agents find problems human reviewers miss, with final approval left to the developer.",
+   "url": "https://arxiv.org/html/2612.09314v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "failed or inconclusive evaluation results",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Fiddler lists failed or inconclusive evaluation results as a signal for selecting production interactions for human review.",
+   "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an agent might generate thousands of outputs per day across dozens of teams. No human can review all of them.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production/",
+   "source_index": 2,
+   "text": "The Atlan guide says reviewing every output stops working in production because an agent can generate thousands of outputs per day across dozens of teams, which no human can review, so the review step becomes a bottleneck.",
+   "url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These domain experts proved more conservative than the GPT-4 judges running in parallel, catching subtle evidence support errors and clinical logic gaps the automated system missed.",
+   "quote_found": true,
+   "resolved_url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production/",
+   "source_index": 3,
+   "text": "In the Mind Moves healthcare evaluation, domain experts were more conservative than the parallel GPT-4 judges and caught evidence support errors and clinical logic gaps the automated system missed.",
+   "url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "structured expert-review queues \\[SME-REVIEW] group sessions, traces, and spans for review by subject matter experts.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Structured expert-review queues group sessions, traces, and spans so subject matter experts can review them.",
+   "url": "https://www.splunk.com/en_us/blog/learn/ai-production-ready-infrastructure.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dig into disagreements between your LLM judge and human reviewers.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Mastra recommends targeting human review at cases where the LLM judge and human reviewers disagree.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Human-in-the-loop is a design choice that determines which decisions require human judgment.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Domo advises that human-in-the-loop is a design choice that determines which decisions require human judgment, so reviewer selection is decided by decision type at design time.",
+   "url": "https://www.domo.com/learn/article/ai-agent-best-practices",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "never send agent-produced work to an owner, GC, or regulator without human checks.",
+   "quote_found": true,
+   "resolved_url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members/",
+   "source_index": 7,
+   "text": "The ABC Ohio Valley article says that agent-produced work should never be sent to an owner, GC, or regulator without human checks, so externally bound outputs always go to human reviewers.",
+   "url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the team analyzes clusters of failures to find common patterns and prioritize fixes.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Teams reviewing queued eval failures analyze clusters of failures to find common patterns and prioritize fixes.",
+   "url": "https://www.arthur.ai/column/evaluating-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use trace filters to identify representative scenarios, including successful interactions, recurring failures, and edge cases.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Teams are advised to use trace filters to pick representative scenarios, covering successful interactions, recurring failures, and edge cases, for human review.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The prevailing evaluation practice credits a team of agents for beating a single attempt",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The prevailing evaluation practice credits a team of agents for beating a single attempt, which is how multi-agent systems have been judged as worth using.",
+   "url": "https://arxiv.org/html/2612.09314v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "inaccurate final responses",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Fiddler lists inaccurate final responses as a selection signal for human review.",
+   "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "governs at the context layer rather than at the output layer",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production/",
+   "source_index": 2,
+   "text": "The Atlan guide says that, instead of reviewing outputs, teams that scale to production use an AI control plane that governs at the context layer rather than at the output layer.",
+   "url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human reviewers accepted only 50 percent of the early-stage system's outputs.",
+   "quote_found": true,
+   "resolved_url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production/",
+   "source_index": 3,
+   "text": "Human reviewers in the Mind Moves evaluation accepted only 50 percent of the early-stage system's outputs.",
+   "url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Do you have a structured governance queue for subject matter experts (SMEs) to review and override agent outputs?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Splunk's checklist recommends a structured governance queue where subject matter experts review and override agent outputs.",
+   "url": "https://www.splunk.com/en_us/blog/learn/ai-production-ready-infrastructure.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Real-world failures that humans catch during review should be converted into automated test cases.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Mastra advises that real-world failures caught by human reviewers be converted into automated test cases.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Define exactly which tools an agent can use and which actions require human approval before execution.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Domo recommends bounded autonomy: defining exactly which agent actions require human approval before execution.",
+   "url": "https://www.domo.com/learn/article/ai-agent-best-practices",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Every use case requires explicit human sign-off before information leaves the company.",
+   "quote_found": true,
+   "resolved_url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members/",
+   "source_index": 7,
+   "text": "The ABC Ohio Valley article says each bounded agent use case requires explicit human sign-off before information leaves the company.",
+   "url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Alert on high-confidence failures, or queue lower-confidence ones for human review",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Arthur's checklist advises queuing lower-confidence eval failures for human review, while alerting on high-confidence failures.",
+   "url": "https://www.arthur.ai/column/evaluating-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For multi-turn tasks, review the full conversation to capture enough context for evaluation.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For multi-turn tasks, reviewers are advised to examine the full conversation rather than a single output, so enough context is captured for evaluation.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In code review, human reviewers already give kinds of feedback that review agents do not (Zhong et al., 2026).",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In code review, human reviewers already give kinds of feedback that review agents do not, per Zhong et al. (2026), which suggests why human review is retained alongside agents.",
+   "url": "https://arxiv.org/html/2612.09314v1",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "customer corrections\n- negative feedback",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Customer corrections and negative feedback are listed by Fiddler as signals for selecting interactions for human review.",
+   "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "humans review changes to the definitions and policies that shape all agent outputs",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production/",
+   "source_index": 2,
+   "text": "Under the context-layer approach in the Atlan guide, humans review changes to the definitions and policies that shape agent outputs, not the individual outputs.",
+   "url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If you use crowdsourced labelers to evaluate medical or financial agents, you replace an LLM's hallucination with a layperson's guess.",
+   "quote_found": true,
+   "resolved_url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production/",
+   "source_index": 3,
+   "text": "Label Studio recommends that reviewers for specialized workflows (e.g., medical or financial agents) be domain experts rather than crowdsourced generalists, since reviewers must have the context the agent operates within.",
+   "url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Is there an audit trail that documents human-in-the-loop overrides for high-risk system parameters?",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Splunk's checklist recommends an audit trail documenting human-in-the-loop overrides for high-risk system parameters.",
+   "url": "https://www.splunk.com/en_us/blog/learn/ai-production-ready-infrastructure.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Calibrating LLM judges; subjective dimensions automated methods cannot capture; high-confidence edge case audits",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Mastra lists high-confidence edge case audits as a use for human evaluation, alongside calibrating LLM judges and judging subjective dimensions.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Compare agent outputs to human decisions to identify gaps before going live.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Domo recommends deploying in shadow mode, where agent outputs are logged but not acted upon, and comparing them to human decisions to identify gaps before going live.",
+   "url": "https://www.domo.com/learn/article/ai-agent-best-practices",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Never send external emails. Never commit a change order. Never interpret legal clauses unreviewed.",
+   "quote_found": true,
+   "resolved_url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members/",
+   "source_index": 7,
+   "text": "The ABC Ohio Valley article says to set non-negotiable limits on agents, such as never sending external emails, never committing a change order, and never interpreting legal clauses unreviewed, which keeps those actions under human control.",
+   "url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams with high-confidence, low-false-positive evals wire up alerts on failures.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Teams with high-confidence, low-false-positive evals alert on failures immediately rather than routing them to human reviewers first.",
+   "url": "https://www.arthur.ai/column/evaluating-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewers can capture four types of feedback directly on traces:",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Reviewers in Foundry can attach four kinds of feedback directly to traces: ratings, tags, comments, and expected outputs (ground truth).",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "oversees it by intervening after each hand-back in two ways: by reporting that the work does not work, and by redirecting it toward what the person wants.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The paper describes human oversight of delegated agent work as intervening after each hand-back in two ways: reporting that the work does not work (detection) and redirecting it toward what the person wants (direction).",
+   "url": "https://arxiv.org/html/2612.09314v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "unusual numbers of tool calls",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Fiddler lists unusual numbers of tool calls as a selection signal for human review.",
+   "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a definition changes, a domain expert certifies the change.",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production/",
+   "source_index": 2,
+   "text": "The Atlan guide says a domain expert certifies a change when a definition changes, and a governance workflow runs when a policy boundary needs updating.",
+   "url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Scaling human review requires transforming nested JSON trace data into readable visual trees.",
+   "quote_found": true,
+   "resolved_url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production/",
+   "source_index": 3,
+   "text": "Label Studio argues human review of agent outputs scales only if nested JSON trace data is transformed into readable visual trees.",
+   "url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Autotune tunes LLM-as-a-judge metrics with as few as five annotated records",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Human feedback is used to calibrate automated evaluators: Autotune tunes LLM-as-a-judge metrics with as few as five annotated records.",
+   "url": "https://www.splunk.com/en_us/blog/learn/ai-production-ready-infrastructure.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source tasks from real failures and production edge cases, not synthetic generation alone",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Mastra suggests golden datasets be sourced from real failures and production edge cases rather than synthetic generation alone.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Circuit breakers: If error rates exceed a threshold, halt the agent and alert operators.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Domo recommends circuit breakers that halt the agent and alert operators when error rates exceed a threshold, which escalates to humans based on error rate.",
+   "url": "https://www.domo.com/learn/article/ai-agent-best-practices",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "the action the agent takes (drafts, flags, routes), and what the human reviews.",
+   "quote_found": true,
+   "resolved_url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members/",
+   "source_index": 7,
+   "text": "The ABC Ohio Valley article says that each use case specifies the inputs, the action the agent takes (drafts, flags, routes), and what the human reviews.",
+   "url": "https://www.ovabc.org/ai-agents-in-construction-treating-digital-crews-like-real-team-members",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Your agent handled 10,000 conversations last week. Your team reviewed 50 and uncovered critical issues.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Teams review only a tiny sample of production volume; the example given is 50 reviewed out of 10,000 conversations in a week, which surfaced critical issues.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "attempts to take actions that are not permitted",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Fiddler lists attempts by the agent to take actions that are not permitted as a selection signal for human review.",
+   "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "at the point where context is created and certified — rather than at the point where outputs are produced",
+   "quote_found": true,
+   "resolved_url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production/",
+   "source_index": 2,
+   "text": "The Atlan guide places human judgment at the point where context is created and certified rather than where outputs are produced.",
+   "url": "https://atlan.com/know/ai-agent/ai-agent-scaling-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Teams naturally default to using automated large language model (LLM) judges to score these runs.",
+   "quote_found": true,
+   "resolved_url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production/",
+   "source_index": 3,
+   "text": "Label Studio notes teams naturally default to automated LLM judges to score long agent trajectories instead of human review, but such judges share the blind spots of the agents they evaluate, motivating human calibration.",
+   "url": "https://labelstud.io/blog/how-to-evaluate-ai-agents-in-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "Edge cases that automation can't handle safely still require human judgment.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Edge cases that automation cannot handle safely are the ones that still require human judgment, and EU AI Act Article 14 requires high-risk systems to be overseeable by people who can override or reverse outputs.",
+   "url": "https://www.splunk.com/en_us/blog/learn/ai-production-ready-infrastructure.html",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Expert review with annotation guidelines; inter-annotator agreement measurement | Expensive and slow; not scalable as a primary method",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Mastra describes human evaluation as expert review with annotation guidelines and inter-annotator agreement measurement, and notes it is too expensive and slow to be a primary method.",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Collect feedback on every interaction. Review failure cases weekly and update prompts, tools, or guardrails accordingly.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Domo recommends collecting feedback on every interaction and reviewing failure cases weekly to update prompts, tools, or guardrails.",
+   "url": "https://www.domo.com/learn/article/ai-agent-best-practices",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Valuable test cases are buried in production. Real-world failures, edge cases, and unexpected behaviors are hidden among thousands of traces.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Selection is difficult because valuable test cases (real-world failures, edge cases, unexpected behaviors) are hidden among thousands of production traces.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each selected interaction should retain its trace reference, agent configuration, relevant inputs and system state, and reason for selection.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Fiddler recommends that each selected interaction retain its trace reference, agent configuration, relevant inputs and system state, and reason for selection, and that near-identical cases be deduplicated so one incident is not overrepresented.",
+   "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_405",
+   "quote": "Output filtering: Check agent responses against policy rules before delivery.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Domo recommends output filtering, which checks agent responses against policy rules before delivery.",
+   "url": "https://www.domo.com/learn/article/ai-agent-best-practices",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A golden dataset is a small, intentionally curated collection of high-value examples that your team trusts as a benchmark for agent quality.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Reviewed examples can be curated into a small golden dataset grounded in production behavior and reviewed by domain experts, which serves as a trusted quality benchmark.",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-human-feedback-into-a-reusable-quality-bar-for-ai-agents/4574554",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Start with one high-impact task and a critical failure.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Fiddler suggests teams starting out focus selection on one high-impact task and a critical failure, such as a checkout agent submitting an order without approval or claiming a rejected order succeeded.",
+   "url": "https://www.fiddler.ai/blog/reliable-ai-agents-continuous-evaluation-loop",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q22"
+}

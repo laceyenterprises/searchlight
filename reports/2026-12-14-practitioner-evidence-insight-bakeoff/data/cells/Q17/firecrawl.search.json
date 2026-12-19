@@ -1,0 +1,182 @@
+{
+ "arm_id": "firecrawl.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 12.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 12
+    }
+   }
+  ],
+  "usd": 0.00996
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.4,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:43:37.297164Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 33471,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "bd1c30e5a6f57945b504c7309df7a75e5ae66a684039378a9661123851eea075",
+   "title": "Add knowledge sources to an agent in Agent Builder",
+   "url": "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge"
+  },
+  {
+   "chars_delivered": 40376,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-01",
+   "sha256": null,
+   "sha256_kept": "edbc503beb3ad040b96c28c6caf84bfb94a46cef44ff01c51ae1e755039953f6",
+   "title": "Knowledge Management System with AI Agents: 10 Best Platforms for 2027",
+   "url": "https://www.livepro.com/knowledge-management-system-ai-agents/"
+  },
+  {
+   "chars_delivered": 29804,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "18dd59619ec62d49e8c87f3985882c1e7e70ce2b20559eaaaf17fbc0e47c5186",
+   "title": "AI agent inventory and how to build one?",
+   "url": "https://www.vectra.ai/topics/ai-agent-inventory"
+  },
+  {
+   "chars_delivered": 14892,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-23",
+   "sha256": null,
+   "sha256_kept": "9f79bfcdb2fd67405ed42c83ee2f9642bb19adf3c16d9baa880a726507ed530f",
+   "title": "Enterprise Intelligence: How AI Agents Clean and Curate Internal Knowledge",
+   "url": "https://writer.com/blog/ai-agents-enterprise-intelligence-internal-knowledge/"
+  },
+  {
+   "chars_delivered": 44834,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-07",
+   "sha256": null,
+   "sha256_kept": "7832f79ca294cb490fad0fc28e1300465a9d835066fac1bdfc3c2c6290bab935",
+   "title": "AI Agent Use Cases for Knowledge Workers: What's Actually Working in ...",
+   "url": "https://www.mindstudio.ai/blog/ai-agent-use-cases-knowledge-workers-2026"
+  },
+  {
+   "chars_delivered": 75539,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-10-07",
+   "sha256": null,
+   "sha256_kept": "0bb0317fdcdd24fdfc4fbeb18346a35ab2630cac1c34621298e52f9994778f57",
+   "title": "AI Agent Evaluation: Metrics, Traces, Human Review, and Workflows",
+   "url": "https://www.confident-ai.com/blog/definitive-ai-agent-evaluation-guide"
+  },
+  {
+   "chars_delivered": 18487,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "6870361b65425b7ede78d1e66b7c1cbcc1e2518bbb23d9d637fb44c96aaf6405",
+   "title": "Connecting knowledge sources to power generative replies in AI agents",
+   "url": "https://support.zendesk.com/hc/en-us/articles/8357749301658-Connecting-knowledge-sources-to-power-generative-replies-in-AI-agents"
+  },
+  {
+   "chars_delivered": 12791,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "0d86b31f2d5fd60651ea20a98fba079760c47fcf5718ee6bfbbdc9c4a34a6fff",
+   "title": "Knowledge sources summary - Microsoft Copilot Studio",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio"
+  },
+  {
+   "chars_delivered": 23212,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "31d72216d291cc92303e2dc6878bb86c2fdbe801abc1dfbc7afa6adfe25a4054",
+   "title": "Complete Guide to AI Knowledge Bases in 2026",
+   "url": "https://www.freshworks.com/knowledge-base/ai/"
+  },
+  {
+   "chars_delivered": 17238,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1a287c7c70cfc8f82acff8eb6400d188f5983f40e56bedecb4a662dcbc4f417a",
+   "title": "Acceptance Criteria for AI Agents: Examples and Sign-off",
+   "url": "https://www.querynow.com/ai-agents/evaluation/acceptance-criteria-for-ai-agents"
+  }
+ ],
+ "latency_ms": 5368.2,
+ "notices": null,
+ "profile_sha256": "8e8ae6d695e515c2cf41f05cdda58e07139cfa99c6eb42df515b89046c87bd4f",
+ "question_id": "Q17",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What tags have teams used to show the source or confidence level of knowledge-base entries supplied to AI agents?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "b8e12d5a31904dbc985e14241427f4aa",
+ "response": {
+  "chars": 353296,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:43:31.928941Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

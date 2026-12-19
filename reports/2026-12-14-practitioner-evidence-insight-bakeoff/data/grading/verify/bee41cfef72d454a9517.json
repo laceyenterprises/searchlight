@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "34e51e121ee9e254",
+ "resolved_url": "https://www.mertozen.com/en/blog/rag-chunking-stratejileri-contextual-retrieval",
+ "url": "https://www.mertozen.com/en/blog/rag-chunking-stratejileri-contextual-retrieval",
+ "verdicts": {
+  "Adding Contextual Retrieval to header-based chunks did not improve recall@5 (25/30), slightly raised recall@1 to 18/30, and raised MRR to 0.697 while increasing context to 647 tokens.": 1,
+  "Header-based chunking achieved recall@5 of 25/30 and MRR of 0.668, with about 399 context tokens in the top 5.": 1,
+  "Header-based chunking's recall@1 (16) was lower than 64-token fixed windows with overlap, which ranked the right section first 19 times.": 1,
+  "Header-based chunks (399 prompt tokens at top 5) were far smaller in context cost than fixed 256-token chunks (1,122 tokens), which reached recall@5 of 28.": 1,
+  "In the benchmark of 30 Turkish questions, header-based chunking (one chunk per section, 53 chunks) ranked the correct section first in 16 of 30 questions (recall@1).": 1,
+  "The author cautions that with only 30 questions each question is worth 3.3 points, so small differences such as 18 vs 19 are noise.": 1
+ },
+ "version": "insight-verify-v4"
+}

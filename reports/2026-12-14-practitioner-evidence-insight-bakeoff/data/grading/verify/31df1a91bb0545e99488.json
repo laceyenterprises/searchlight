@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "ab236a69398a61e8",
+ "resolved_url": "https://kliver-analytics.com/linkedin-benchmark",
+ "url": "https://kliver-analytics.com/linkedin-benchmark",
+ "verdicts": {
+  "For the 100K+ follower bracket (n = 743), Kliver reports a median engagement rate of 1.6%, the lowest median among the brackets, with 0.9% low, 3.2% high and 7.3% top 10%.": 1,
+  "For the 10K-25K follower bracket (n = 6,252), Kliver reports a median engagement rate of 1.9%, with 0.8% low, 4.1% high and 7.5% top 10%.": 1,
+  "For the 1K-5K follower bracket (n = 10,149), Kliver reports engagement rates of 1.1% low, 2.3% median, 4.2% high and 6.9% top 10%.": 1,
+  "For the 50K-100K follower bracket (n = 1,580), Kliver reports a median engagement rate of 2.1%, with 1.0% low, 4.3% high and 6.9% top 10%.": 1,
+  "In Kliver's November 2026 LinkedIn benchmark, accounts with 1K-5K followers had a median engagement rate of 2.3%, counting (likes + comments) against impressions.": 1,
+  "Kliver Analytics reports a median engagement rate of 2.3% for LinkedIn accounts with 1K–5K followers, using likes+comments over impressions on 32,313 posts.": 0,
+  "Kliver Analytics reports a median engagement rate of 2.3% for accounts with 1K–5K followers.": 1,
+  "Kliver's November 2026 snapshot reports median impression-based rates of 2.5% at 0–1k followers and 1.6% at 100k+.": 1,
+  "Kliver's benchmark reports engagement rates for the 0-1K follower bracket of 1.1% (low), 2.5% (median), 4.5% (high) and 7.3% (top 10%).": 1,
+  "Kliver's median rates run 2.5%, 2.3%, 2.2%, 1.9%, 1.9%, 2.1%, 1.6% from 0–1K through 100K+ followers.": 1
+ },
+ "version": "insight-verify-v4"
+}

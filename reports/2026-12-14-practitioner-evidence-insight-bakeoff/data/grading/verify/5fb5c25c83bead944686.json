@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "3ef347fccfc457f1",
+ "resolved_url": "https://getfuzzy.ai/blog/linkedin-thought-leadership-examples",
+ "url": "https://getfuzzy.ai/blog/linkedin-thought-leadership-examples",
+ "verdicts": {
+  "A B2B SaaS founder selling to VP Sales personas booked 14 demos from DM conversations that began in the comment section of a single LinkedIn post that challenged a sales methodology.": 1,
+  "A B2B SaaS founder selling to VP Sales personas booked 14 demos from DM conversations that began in the comments of a single LinkedIn post.": 1,
+  "A B2B SaaS founder's LinkedIn post challenging a widely accepted sales methodology reached roughly 45,000 impressions.": 1,
+  "Prospects self-identified as qualified by engaging with comments such as \"we tried this exact thing and saw the same results\" on the founder's post.": 1,
+  "Prospects self-identified as qualified by engaging with the founder's polarising post, which generated qualifying conversations.": 1,
+  "The B2B SaaS founder's polarising LinkedIn post reached roughly 45,000 impressions.": 1,
+  "The sales team of a B2B SaaS founder attributed $380K in pipeline to outbound sequences that referenced the original research from their LinkedIn post.": 0,
+  "The sales team of the B2B SaaS founder attributed $380K in pipeline to outbound sequences that referenced the original research from the LinkedIn post.": 0,
+  "Three of the 14 demos booked from the B2B SaaS founder's LinkedIn post converted to paying customers within 60 days.": 1,
+  "Three of the 14 demos booked from the founder's LinkedIn post converted to paying customers within 60 days.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,23 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "3db064294ab3d54a",
+ "resolved_url": "https://blog.stateshift.com/best-practices-for-devrel-programs/",
+ "url": "https://blog.stateshift.com/best-practices-for-devrel-programs/",
+ "verdicts": {
+  "In a Stateshift case (Project Atlas), after shifting metrics from member count to time to first API call, seven-day return rate, and feature progression, activation rose from 4% to 14% within 90 days.": null,
+  "Stateshift also lists contribution quality in community spaces as a metric to track.": null,
+  "Stateshift argues that member count, page views, and event registrations do not show whether developers are succeeding with the product.": null,
+  "Stateshift calls member count, page views, and event registrations vanity metrics that do not show whether developers succeed with the product.": null,
+  "Stateshift contrasts high-performing DevRel programs, which track time to first API call, 7-day return rate, and feature progression, with stalled programs that track member counts, page views, and registrations.": null,
+  "Stateshift identifies three behavioral signals that predict developer adoption: time from signup to first successful product action, percentage of developers returning within seven days, and rate of progression from basic to advanced features.": null,
+  "Stateshift names time from signup to first successful product action as one of three behavioral signals that predict developer adoption.": null,
+  "Stateshift recommends linking engagement data to business outcomes, such as comparing conversion rates of developers who complete onboarding with those who do not.": null,
+  "Stateshift recommends tracking time to first successful API call or integration, percentage of developers who return within their first week, contribution quality in community spaces, and rate of feature adoption as key engagement metrics.": null,
+  "Stateshift says high-performing DevRel programs measure time to first API call, 7-day return rate, and feature progression, in contrast to stalled programs that track member counts, page views, and registrations.": null,
+  "Stateshift suggests DevRel prove ROI by comparing conversion of developers who complete onboarding against those who don't, linking engagement data to business outcomes.": null,
+  "Stateshift tracks the rate of progression from basic to advanced features as a predictive DevRel metric.": null,
+  "Stateshift uses the percentage of developers who return within seven days (7-day return rate) as a behavioral metric for DevRel success.": null,
+  "The State of Developer Relations 2024 report found 60.7% of practitioners said proving impact with data and metrics is their top challenge.": null
+ },
+ "version": "insight-verify-v4"
+}

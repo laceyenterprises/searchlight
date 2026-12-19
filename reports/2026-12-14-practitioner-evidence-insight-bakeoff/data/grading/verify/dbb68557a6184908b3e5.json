@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "22d421dd83691264",
+ "resolved_url": "https://business.daily.dev/resources/how-developers-consume-content-online/",
+ "url": "https://business.daily.dev/resources/how-developers-consume-content-online",
+ "verdicts": {
+  "API documentation remains a go-to resource for precise technical reference among developers.": 1,
+  "Articles are described as searchable, detailed, and easy to bookmark, but static and lacking visual demonstrations; best used for in-depth tutorials, API documentation, and troubleshooting guides.": 1,
+  "Developers favor tutorials as a cornerstone of written learning content, most effective when they address specific problems with clear examples and code snippets.": 1,
+  "Developers want written tutorials to explain not only how to do something but also why each step matters and how it differs across scenarios.": 1,
+  "Effective technical articles have a clear structure with a concise introduction, well-formatted code snippets, actionable next steps, related links, and coverage of common pitfalls.": 1,
+  "Interactive docs offer hands-on testing and immediate feedback but require frequent updates and are complex to maintain.": 1,
+  "Stack Overflow, GitHub, and Reddit dominate developers' search habits, with tutorials, videos, and API documentation as preferred formats.": 1
+ },
+ "version": "insight-verify-v4"
+}

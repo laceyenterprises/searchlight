@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "99f2a455eede24b6",
+ "resolved_url": "https://www.glean.com/perspectives/what-is-the-impact-of-ai-on-resolution-time-in-customer-support",
+ "url": "https://www.glean.com/perspectives/what-is-the-impact-of-ai-on-resolution-time-in-customer-support",
+ "verdicts": {
+  "A 2023 McKinsey analysis found AI reduces customer support resolution time by 30% to 50%, with gains varying by issue complexity, knowledge base quality, and workflow integration.": 1,
+  "A 2023 McKinsey analysis of AI in customer operations found AI reduces customer support resolution time by 30% to 50%, varying with issue complexity, knowledge base quality, and workflow integration.": 1,
+  "A 2024 Gartner survey found organizations deploying AI in support see a median 35% improvement in resolution time.": 1,
+  "A 2024 Gartner survey found that organizations deploying AI in support see a median 35% improvement in resolution time.": 1,
+  "A 2024 McKinsey study found support reps using AI assistants save up to two hours and 20 minutes each day on response drafting and knowledge retrieval.": 1,
+  "AkzoNobel reduced average response time from five hours and 42 minutes to 70 minutes within a single year, with measurable improvements in customer retention.": 1,
+  "AssemblyAI reported a 97% reduction in first response time in 2024 after deploying automated triage for its highest-volume ticket categories.": 1,
+  "For routine requests such as password resets, order status checks and policy lookups, AI can handle full resolution without human involvement.": 1,
+  "Klarna reported cutting average resolution time from 11 minutes to two minutes per ticket after deploying AI across its support operations in 2024.": 1,
+  "Klarna reported that after deploying AI across its support operations in 2024, average resolution time per ticket fell from 11 minutes to two minutes.": 1,
+  "McKinsey research (2023) found organizations see 25% to 40% productivity gains per agent from AI in support.": 1,
+  "Teams typically see measurable resolution time improvements within two to four weeks of going live with AI in high-volume, low-complexity ticket categories.": 1
+ },
+ "version": "insight-verify-v4"
+}

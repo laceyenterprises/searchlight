@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "7a11a8cd83f405b9",
+ "resolved_url": "https://www.freshworks.com/theworks/customer-experience/freshworks-20205-cx-benchmark-thriving-with-ai/",
+ "url": "https://www.freshworks.com/theworks/customer-experience/freshworks-20205-cx-benchmark-thriving-with-ai/",
+ "verdicts": {
+  "Agents using AI copilots spend 56% less time summarizing tickets.": 1,
+  "Early AI adopters have seen 35% ticket-volume reductions and 20% improvements in response times.": 1,
+  "For real-time conversations, the average resolution time is 2 minutes for companies using AI copilots, compared with 41 minutes for companies without AI assistance.": 1,
+  "Freshworks' 2025 Customer Service Benchmark Report found that companies using AI extensively resolve service tickets in an average of 32 minutes, versus 36 hours for companies without AI assistance.": 1,
+  "The most advanced AI-adopting teams have in some cases cut resolution times from 30 hours to 30 minutes.": 1,
+  "Trendsetters achieve resolution in under 2 minutes on WhatsApp, Facebook and Instagram, about 2 minutes 1 second on mobile apps, and 3 minutes 45 seconds on web widgets.": 1,
+  "Trendsetters see average first-response times under 20 seconds across messaging channels (e.g., Facebook Messenger 4 seconds, WhatsApp 18 seconds).": 1
+ },
+ "version": "insight-verify-v4"
+}

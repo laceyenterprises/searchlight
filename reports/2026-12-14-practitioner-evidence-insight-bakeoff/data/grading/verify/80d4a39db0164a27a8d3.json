@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "671dfda1b8e75e3f",
+ "resolved_url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+ "url": "https://www.rox.com/articles/living-evals-an-eval-suite-that-grows-from-production",
+ "verdicts": {
+  "A suite built from Rox's first automated sweep covered 72% of unseen conversations in the following two weeks, versus 43–57% for 142 hand-written evals, with 67 behaviors covered versus 34.": 1,
+  "A suite built from Rox's first sweep covered 72% of conversations in each of the next two weeks, versus 43–57% for 142 hand-written evals, and covered 67 behaviors versus 34.": 1,
+  "Rox grades evals with code when a request changes data (e.g., sending an email or updating a record), and otherwise uses an LLM judge to grade the reply against a written criterion.": 1,
+  "Rox groups production conversations into behaviors defined by four labels (goal, output, mutation, target), sampling about 350 conversations from Braintrust each week; every behavior gets at least one eval.": 1,
+  "Rox groups sampled production conversations into 'behaviors' defined by four labels (goal, output, mutation, target), sampling about 350 conversations weekly, with each behavior getting at least one eval.": 1,
+  "Rox replaced frozen snapshots replayed through a mocked data layer with preview environments, because mocks can hide bugs in the code they replace; each eval now runs on an isolated real copy of Rox.": 1,
+  "Rox runs each eval on a preview environment, a full isolated copy of Rox with its own backend and an empty organization, replacing an earlier approach of frozen snapshots replayed through a mocked data layer.": 1,
+  "Rox turns production traces stored in Braintrust into offline evals by having Devin pull the trace, write synthetic data emulating what the request touched, replay the user's message with the real agent, and compare the outcome to the production trace.": 1,
+  "Rox uses Devin, a coding agent, to read weekly production traces from Braintrust, turn them into evals, and open a pull request that engineers review, instead of hand-writing evals.": 1,
+  "Rox's Devin agent adjusts the synthetic data and replays until the replay matches the production trace, then freezes the data and commits the eval.": 1,
+  "Rox's first grouping approach (by exact request, output, and state changes) produced 1,214 groups from 1,337 conversations, so Devin proposed the four-label definition, which converged to 132 tracked behaviors.": 1,
+  "To convert a production trace into an eval, Rox's Devin writes synthetic data mimicking what the request touched, replays the user's message against a preview environment, and compares the outcome with the production trace to confirm the bug is reproduced.": 1
+ },
+ "version": "insight-verify-v4"
+}

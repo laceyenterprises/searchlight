@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4182383fda2edd18",
+ "resolved_url": "https://futureagi.com/blog/",
+ "url": "https://futureagi.com/blog/evaluating-llm-citation-attribution-2026",
+ "verdicts": {
+  "The article describes a three-rubric methodology for citation evaluation: structural, resolvability, and semantic.": 0,
+  "The resolvability rubric checks that URLs return 200, DOIs resolve, and chunk_ids exist in the retrieval log.": 0,
+  "The semantic rubric is designed to catch the failure where a citation points to a real, retrieved document that does not contain the attached claim.": 0,
+  "The semantic rubric tests support by decomposing an answer into one-fact-per-claim units and scoring each (claim, cited passage) pair with a calibrated judge.": 0,
+  "The semantic rubric's aggregate metric is the percentage of claims whose cited passage entails them at a calibrated threshold, not a mean score.": 0,
+  "The structural rubric forces the model into a schema where each claim carries a source_id and a quoted span, and the resolvability rubric checks the source_id against the retrieval log and verifies metadata.": 0
+ },
+ "version": "insight-verify-v4"
+}

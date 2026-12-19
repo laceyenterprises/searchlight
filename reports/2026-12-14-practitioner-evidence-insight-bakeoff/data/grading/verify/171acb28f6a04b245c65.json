@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "2c04b1132821a433",
+ "resolved_url": "https://fion.ac/jellyfish.pdf",
+ "url": "https://fion.ac/jellyfish.pdf",
+ "verdicts": {
+  "After agent adoption, time from review submission to merge rose 56.1%, and employment effects were not statistically distinguishable from zero.": 1,
+  "Chen and Stratton used Jellyfish telemetry covering 720,542 workers at 655 firms and staggered DiD based on firm adoption timing of AI coding tools.": 0,
+  "Twelve months after coding-agent adoption, lines of code were +44.0%, commits +36.0% and pull requests +35.7%, while Jira issues rose only 13.7% and epics 18.0%.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "276af90c881df5ac",
+ "resolved_url": "https://devrev.ai/blog/freshness-slas-owns-keeping-agent-current",
+ "url": "https://devrev.ai/blog/freshness-slas-owns-keeping-agent-current",
+ "verdicts": {
+  "Atlan's context freshness guide argues that staleness of data definitions is event-triggered rather than time-triggered.": null,
+  "In the example VPN domain, documented change triggers are VPN or identity tooling change, request-form retirement, and approval-chain change, alongside a 90-day review window.": null,
+  "Migrations, tool retirements, policy changes, reorganizations, and approval-chain changes are listed as the usual change triggers for knowledge review.": null,
+  "Periodic review windows are kept to catch unannounced changes and are tiered by rate of change; the fastest domains such as incident status may rely on event triggers alone.": null,
+  "The DevRev guide defines a change trigger as an event that forces a review of named domains regardless of the calendar.": null,
+  "The guide's practical test for change-triggered review is whether the change plan lists the knowledge domains it touches and whether each has an owner to notify.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b31cd8f28022d543",
+ "resolved_url": "https://www.linkpost.gg/en/playbooks/linkedin-algorithm-playbook-2026/study",
+ "url": "https://www.linkpost.gg/en/playbooks/linkedin-algorithm-playbook-2026/study",
+ "verdicts": {
+  "By average engagement, video led on likes (158) and image followed (115), while carousel had the most comments on average (12) and text-only had the lowest likes (59) and comments (3).": 1,
+  "Carousels reached about 2.3× more people than text-only posts at the median and 2.5× more than image posts, and produced 4× more comments at the median than text-only posts.": 1,
+  "Image posts were the most common format in the dataset (58.3%), followed by text-only (27.4%), video (8.2%) and carousel (6.0%).": 1,
+  "Impression data was available for only 8,376 of 438,413 posts (1.9%), so format reach findings rest on a small subset.": 1,
+  "In LinkPost's observational study of 438,413 LinkedIn posts, carousels had the highest median impressions (1,410) among formats, versus 622 for text-only, 569 for image and 551 for video, on the subset with impression data.": 1,
+  "Median likes were 34 for carousels and videos, 28 for images and 13 for text-only posts; median comments were 12 for carousels, 7 for images and videos, and 3 for text-only posts.": 1
+ },
+ "version": "insight-verify-v4"
+}

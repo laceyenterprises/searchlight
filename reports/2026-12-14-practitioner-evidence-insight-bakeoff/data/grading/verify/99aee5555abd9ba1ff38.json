@@ -1,0 +1,13 @@
+{
+ "capture": "capture_failed: capture_worker_failed",
+ "digest": "3424a239a09e6194",
+ "resolved_url": null,
+ "url": "https://www.preprints.org/manuscript/202610.0645",
+ "verdicts": {
+  "After the scheduled re-index, batch RAG reached 95.8% in the DASK experiment.": null,
+  "In a 48-edit experiment on 103 DASK records, vector RAG with batch re-indexing returned the new value in 0% of new conversations before the scheduled re-index, versus 95.8% for RAG with immediate upsert and 91.7% for a tool-calling agent.": null,
+  "The paper concludes a batch-refreshed vector index serves stale and revoked content until rebuilt, while immediate upsert closed the freshness gap in new conversations.": null,
+  "The paper found batch-indexed RAG disclosed every revoked canary until re-index, and an indexer ignoring gating flags disclosed gated content in 93 of 96 probes.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,348 @@
+{
+ "arm_id": "grok-native.search",
+ "cell_sha": "d3ae7a2e6e25c5a8",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "The brief is defined as seven fields: reader, question, useful outcome, evidence, format, boundaries (prohibited claims), and owner",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Guerrilla Growth defines an AI-assisted brief as seven fields: reader, question, useful outcome, evidence, format, boundaries (prohibited claims), and owner (editor, technical reviewer, and publication authorizer).",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "boundaries are no invented client results, guaranteed rankings, unsupported technical claims, or private customer information",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Guerrilla Growth's worked example sets boundaries of no invented client results, guaranteed rankings, unsupported technical claims, or private customer information.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It is instructed not to fill gaps with invented examples. Suggested references stay unverified until a person checks them.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In Guerrilla Growth's brief, AI may propose an outline, identify missing evidence and list claims needing verification, but must not fill gaps with invented examples; suggested references stay unverified until a person checks them.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A qualified person must approve the brief, verify sources, and review the finished piece before publication.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Guerrilla Growth requires a qualified person to approve the brief, verify sources, and review the finished piece before publication.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if a critical source cannot be verified, remove the claim or hold the article.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Guerrilla Growth's pre-publication checklist says that if a critical source cannot be verified, the claim is removed or the article held, and rejected claims and unresolved gaps are recorded.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 40-minute vs 15+20-minute comparison is stated as a fictional illustration, not actual agency results.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Guerrilla Growth names preparation time, reviewer time, number of material corrections, and whether the article answers the original question as measurement fields; its time comparison is fictional.",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The sample brief/checklist has seven editor-check fields: target query and search intent",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Single Grain's sample brief has seven editor-check fields: target query and intent, reader and stage, original angle, claim source, entity parity, voice and brand, and SME sign-off.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every statistic, quote, and named third-party claim has an opening source link, and wording matches the source",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Single Grain requires every statistic, quote, and named third-party claim to have an opening source link with wording matching the source.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "company names, product names, and figures match across title, body, FAQs, and the linked source",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Single Grain's entity-parity check requires company names, product names, and figures to match across title, body, FAQs, and the linked source.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the top rows are the brief and the bottom rows are the pre-publish check. A failed row sends the draft back with a note",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Single Grain treats top rows as the brief and bottom rows as the pre-publish check; a failed row sends the draft back with a note rather than an unrecorded fix.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Draft output is required to cite the brief id, claim ids, and source URLs a reviewer can open. Unsourced statistics do not move toward publish.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Single Grain requires draft output to cite the brief id, claim ids, and source URLs; unsourced statistics do not move toward publish, and drafts that paraphrase public facts without depth are rejected.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Publish rights stay with a person who signs off and records the approval.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Single Grain keeps publish rights with a person who signs off and records approval.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "pull a bad page within about fifteen minutes; practice that path about once a month",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Single Grain suggests pulling a bad page within about fifteen minutes and practicing that path about once a month.",
+   "url": "https://www.singlegrain.com/blog-posts/enterprise-ai-content-governance-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a direct answer in the first two or three sentences",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "ContentGrip's replacement brief requires the buyer-worded question, a direct answer in the first two or three sentences, named evidence for important claims, one thing competitors lack, and a subject-matter owner with a review date.",
+   "url": "https://www.contentgrip.com/content-brief-ai-answers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if a claim cannot be sourced, flag it for removal",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "ContentGrip says unsourceable claims should be flagged for removal and each important claim should name support from a study, documentation, customer data, or a named expert.",
+   "url": "https://www.contentgrip.com/content-brief-ai-answers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "specify at least one original element (own data, a worked client example, a product-team quote, or an unpublished comparison)",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "ContentGrip requires at least one original element, such as own data, a worked client example, a product-team quote, or an unpublished comparison.",
+   "url": "https://www.contentgrip.com/content-brief-ai-answers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "include five real buyer questions from sales, support, or demos",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "ContentGrip requires five real buyer questions from sales, support, or demos, with a note on which section answers each.",
+   "url": "https://www.contentgrip.com/content-brief-ai-answers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no instruction to hit a word count for its own sake",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "ContentGrip's editor checklist includes a rule that the brief gives no instruction to hit a word count for its own sake.",
+   "url": "https://www.contentgrip.com/content-brief-ai-answers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "if an existing brief fails three or more of those items, rewrite the template before the next batch",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "ContentGrip says to rewrite the template before the next batch if an existing brief fails three or more checklist items.",
+   "url": "https://www.contentgrip.com/content-brief-ai-answers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "track for at least two to three months whether new pieces appear or are cited in AI answers",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "ContentGrip's test method compares new-brief articles with an old-template set for at least two to three months, tracking AI-answer citations, organic visits, engagement, and sales/support sharing.",
+   "url": "https://www.contentgrip.com/content-brief-ai-answers/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The review loop starts with the brief setting page type, the reader’s job, and the evidence bar.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "GrowthX's review loop begins with a brief setting page type, reader's job, and evidence bar, and recurring fixes become a rule, example, or source requirement for the next brief.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "sourcing (click every link and find the claim on the page)",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "GrowthX's sourcing check has reviewers click every link and find the claim on the page; accuracy is checked against each fact's source.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "product claims (compare with docs or release notes; product-owner sign-off)",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "GrowthX requires product claims to be compared with docs or release notes and signed off by the product owner.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accessibility against WCAG 2.2 success criteria 2.4.6, 2.4.4, and 1.1.1",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "GrowthX sets accessibility criteria against WCAG 2.2 success criteria 2.4.6, 2.4.4, and 1.1.1.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "health, finance, legal, or safety topics need sources reflecting established expert consensus and a credentialed SME every time",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "GrowthX sets evidence bars by page type, requiring health, finance, legal, or safety content to rely on established expert consensus and a credentialed SME every time.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "comparison pages need support from the competitor’s current public pages, plus product marketing and legal for numerical or superiority claims",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "GrowthX requires comparison pages to be supported by the competitor's current public pages, plus product marketing and legal review for numerical or superiority claims.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each H2 opens with its answer; split any sentence over 25 words; every statistic names population and period; link text names the destination in four words or fewer",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "GrowthX gives testable pass/fail rules: each H2 opens with its answer, sentences over 25 words are split, statistics name population and period, and link text is four words or fewer.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "two reviewers score the same draft independently, agree how to handle disagreements, and record those decisions in the rubric",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "GrowthX calibrates reviewers by having two score the same draft independently and recording disagreement decisions in the rubric.",
+   "url": "https://growthx.ai/learn/editorial-quality-standards",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Workflow step 1 is to attach voice, terminology, metadata, and channel rules to the content brief before drafting.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "FlipBuilder attaches voice, terminology, metadata, and channel rules to the content brief before drafting.",
+   "url": "https://blog.flipbuilder.com/ai-assisted-editorial-style-guides-for-digital-publishers-keeping-every-channel-consistent/10346/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Required rules block publication when missed; editorial preferences may allow exceptions",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "FlipBuilder distinguishes required rules that block publication when missed from editorial preferences that allow exceptions, with escalation to legal, product, accessibility, or subject-matter review.",
+   "url": "https://blog.flipbuilder.com/ai-assisted-editorial-style-guides-for-digital-publishers-keeping-every-channel-consistent/10346/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "human review required for claims, legal language, statistics, product comparisons, and sensitive topics; owner and review date",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "FlipBuilder's brief fields include audience, voice, preferred terms, terms to avoid, structure, metadata, accessibility, channel variants, human review for claims, legal language, statistics, product comparisons and sensitive topics, and owner and review date.",
+   "url": "https://blog.flipbuilder.com/ai-assisted-editorial-style-guides-for-digital-publishers-keeping-every-channel-consistent/10346/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a clearly defined point of view; original insight from experience, research, or practice",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Learning News says articles must show a clearly defined point of view, original insight, practitioner experience, evidence-based analysis, and concrete examples.",
+   "url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Articles that are largely generic, descriptive, or formulaic",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Learning News says generic, descriptive, or formulaic articles are unlikely to be accepted, and AI-assisted drafting is permitted if content is shaped by substantial human editorial judgement.",
+   "url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "News submissions are assessed on accuracy, originality, timeliness, and news value",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Learning News assesses news submissions on accuracy, originality, timeliness, and news value, with all facts, claims, and sources verified.",
+   "url": "https://learningnews.com/about-learning-news/terms/editorial-guidance-on-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "digest copy is a headline plus a 250–300-character body",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Chen's AI news digest pipeline specifies digest copy as a headline plus a 250–300-character body, at most two items per topic, and only verified or qualified news first reported in the weekly window.",
+   "url": "https://arxiv.org/html/2612.10600",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verification states: verified, qualified, unresolved, contradicted, or ineligible.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Chen's pipeline uses verification states verified, qualified, unresolved, contradicted, or ineligible, with a second pass auditing the exact proposed copy.",
+   "url": "https://arxiv.org/html/2612.10600",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "structurally valid copy that still sounded “far too AI,”",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Chen reports that structurally valid copy still sounded far too AI, which led to explicit style rules, manually edited examples, and exact-copy review.",
+   "url": "https://arxiv.org/html/2612.10600",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02",
+ "render": {
+  "chars_in": 12359,
+  "chars_out": 12359,
+  "citations_mapped": 7,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "96a6bb6f0016900c"
+}

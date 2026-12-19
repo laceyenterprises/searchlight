@@ -1,0 +1,165 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 16
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:11:08.343861Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 3191,
+   "chars_kept": 3163,
+   "clip": true,
+   "published": "2025-06-13",
+   "sha256": null,
+   "sha256_kept": "d41b2dc9d0edae958a7e2562a2c836feee3e56c90dc44d5db21b64c1d3ca6201",
+   "title": "A Breakdown of All Your Website's Traffic Sources (What Means What?)",
+   "url": "https://blog.hubspot.com/blog/tabid/6307/bid/33986/a-breakdown-of-all-your-website-s-traffic-sources-what-means-what.aspx"
+  },
+  {
+   "chars_delivered": 499,
+   "chars_kept": 522,
+   "clip": false,
+   "published": "2025-08-02",
+   "sha256": null,
+   "sha256_kept": "806f597c3fc03134ffbbfa67d8f066118d9f8c4816a80ea6951af0741fcdb646",
+   "title": "Building GitHub-Style Contribution Grids for dev.to Articles with Kiro AI IDE",
+   "url": "https://gabrielkoo.com/blog/building-github-style-contribution-grids-for-devto-articles-with-ai-3fpn/"
+  },
+  {
+   "chars_delivered": 1760,
+   "chars_kept": 1767,
+   "clip": false,
+   "published": "2025-12-15",
+   "sha256": null,
+   "sha256_kept": "8f6a955435ecd6235ed4c1934c06f2628a13e394531eedec69bf010f99a2fbea",
+   "title": "The 2025 Cloudflare Radar Year in Review: The rise of AI, post-quantum, and record-breaking DDoS attacks",
+   "url": "https://blog.cloudflare.com/radar-2025-year-in-review/"
+  },
+  {
+   "chars_delivered": 1509,
+   "chars_kept": 1508,
+   "clip": true,
+   "published": "2025-12-23",
+   "sha256": null,
+   "sha256_kept": "31ff2b7e41af164d715ef304f764423ffd3d1eb6b3ced616164e9d8d9416eafc",
+   "title": "My stats and more in 2025: a year in review",
+   "url": "https://dannb.org/blog/2025/best-of-2025/"
+  },
+  {
+   "chars_delivered": 652,
+   "chars_kept": 671,
+   "clip": false,
+   "published": "2026-05-19",
+   "sha256": null,
+   "sha256_kept": "a32aa6c7de94e1cd55cea225b0f45b8f5fa8b2d9c32363e4a5ba37a63899fc24",
+   "title": "I/O 2026: What's new in Google Play",
+   "url": "https://android-developers.googleblog.com/2026/05/io-2026-whats-new-in-google-play.html"
+  },
+  {
+   "chars_delivered": 744,
+   "chars_kept": 763,
+   "clip": false,
+   "published": "2026-09-30",
+   "sha256": null,
+   "sha256_kept": "d5f90d227a4761ae8a254aca1f3be183d6313c2ade258138611fc29c36d3e3f7",
+   "title": "Thirteen years of blogging - Vlad Mihalcea",
+   "url": "https://vladmihalcea.com/thirteen-years-of-blogging/"
+  },
+  {
+   "chars_delivered": 520,
+   "chars_kept": 539,
+   "clip": false,
+   "published": "2026-02-01",
+   "sha256": null,
+   "sha256_kept": "d04111ab5b9dcea1250bea8e45f43affe234789d8e6c3e2a68e305476e2e309f",
+   "title": "blog.angular.dev Website Analysis for February 2026 - Similarweb",
+   "url": "https://www.similarweb.com/website/blog.angular.dev/"
+  },
+  {
+   "chars_delivered": 1380,
+   "chars_kept": 1391,
+   "clip": false,
+   "published": "2026-05-13",
+   "sha256": null,
+   "sha256_kept": "cfec8c49275f192d148d09d3f28b6cd895ad1555765b16bf4970758aa25a8646",
+   "title": "Developer docs metrics that matter Jan 2026",
+   "url": "https://buildwithfern.com/post/developer-documentation-metrics"
+  },
+  {
+   "chars_delivered": 826,
+   "chars_kept": 805,
+   "clip": true,
+   "published": "2025-01-03",
+   "sha256": null,
+   "sha256_kept": "4b70f9f2be03a3a7a92ef7765840ef68396439d42aecf57adb861bce25e84b60",
+   "title": "My 2024 in Review: Ups and Downs",
+   "url": "https://codewithandrea.com/meta/my-2024-retro/"
+  },
+  {
+   "chars_delivered": 931,
+   "chars_kept": 934,
+   "clip": false,
+   "published": "2025-08-30",
+   "sha256": null,
+   "sha256_kept": "23681a4e6934f9a6b68920afaf28e66b38a48e4a4ccc4c07deed3c65159b854b",
+   "title": "A blog does not need “analytics” • Hacker News Board",
+   "url": "https://hn.bitsplea.se/viewtopic.php?t=45073791&start=50"
+  }
+ ],
+ "latency_ms": 404.8,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q09",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "developer blog traffic sources breakdown",
+    "developer blog analytics referrals Hacker News search",
+    "developer blog traffic report year review"
+   ],
+   "search_after_date_filter": "12/14/2024",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "aaee0410f1b34b39a5e0338fd253a31a",
+ "response": {
+  "chars": 19760,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:11:07.939023Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

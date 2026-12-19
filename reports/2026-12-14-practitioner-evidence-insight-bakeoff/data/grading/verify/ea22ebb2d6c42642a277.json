@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "c69f77670df90edb",
+ "resolved_url": "https://posthog.com/blog/posthog-marketing",
+ "url": "https://posthog.com/blog/posthog-marketing",
+ "verdicts": {
+  "PostHog's marketing team dashboard tracks total website users, organic SEO users, unique blog readers, most read pages per section, and a country map.": 1
+ },
+ "version": "insight-verify-v4"
+}

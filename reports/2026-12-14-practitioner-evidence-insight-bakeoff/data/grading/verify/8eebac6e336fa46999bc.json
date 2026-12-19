@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "d7c66841b7788045",
+ "resolved_url": "https://www.academicjobs.com/research-publication-news/ai-boosts-academic-paper-submissions-and-reshapes-publishing-trends-academicjobs-26177",
+ "url": "https://www.academicjobs.com/research-publication-news/ai-boosts-academic-paper-submissions-and-reshapes-publishing-trends-academicjobs-26177",
+ "verdicts": {
+  "In computer science, up to one-fifth of sentences in recent papers may bear AI influence, based on linguistic markers.": null,
+  "Leading journals have observed submission increases ranging from modest single-digit percentages to jumps approaching 50 percent in certain disciplines.": null,
+  "Organization Science saw submission volumes rise 42 percent following the introduction of advanced language models.": null,
+  "Some journals documented submission growth exceeding 40 percent in the years after late 2022, when generative AI adoption became widespread.": null,
+  "Studies indicate productivity gains of one-third or more on preprint servers such as arXiv, with higher increases on bioRxiv and SSRN.": null,
+  "The increase in Organization Science submissions coincided with measurable declines in writing quality metrics such as readability scores.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "d10b59a2059c9d55",
+ "resolved_url": "https://arxiv.org/html/2610.07003",
+ "url": "https://arxiv.org/html/2610.07003#S3.SS2",
+ "verdicts": {
+  "The two main micro1 reviewers differed by 0.79 standard deviations on the same batches.": 1,
+  "micro1's trainers reviewed 2,611 completed production interview recordings from March 26 to August 24 in 14 roughly fortnightly batches using a nine-part rubric.": 1
+ },
+ "version": "insight-verify-v4"
+}

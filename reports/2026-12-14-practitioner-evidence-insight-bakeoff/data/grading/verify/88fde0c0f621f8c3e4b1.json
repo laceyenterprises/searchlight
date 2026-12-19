@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "754b53728cbf174d",
+ "resolved_url": "https://linkediq.app/blog/linkedin-content-strategy-no-burnout",
+ "url": "https://linkediq.app/blog/linkedin-content-strategy-no-burnout",
+ "verdicts": {
+  "Creator's 2026 data reportedly shows performance plateauing around 7 posts per week and declining beyond that, with daily posting estimated to reduce engagement rates by 30 to 40%.": 1,
+  "In LinkedIQ's tracking of 50 LinkedIn creators, average engagement rate fell as posting frequency rose: 3.2% at 1–2 posts/week, 2.8% at 3–5/week, 1.9% daily, and 1.1% at twice daily.": 1,
+  "LinkedGrow found that posting more than once per day frequently reduces per-post reach.": 1,
+  "Per-post reach declines as frequency increases (high at 3/week, much lower at 14/week), even though weekly total reach is higher at 5 and 7 posts per week and often plateaus at 14.": 1,
+  "Reach cannibalization is offered as the cause of lower per-post performance at high frequency: a new post goes live while the previous one is still gathering engagement, so the earlier post loses momentum.": 1,
+  "The LinkedIQ analysis found burnout within 3 months rose with frequency, from 12% at 1–2 posts/week to 47% for daily posting and 71% for two posts per day.": 1
+ },
+ "version": "insight-verify-v4"
+}

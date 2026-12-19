@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "bd04e68c7b70d8a0",
+ "resolved_url": "https://libguides.princeton.edu/generativeAI/disclosure",
+ "url": "https://libguides.princeton.edu/generativeAI/disclosure",
+ "verdicts": {
+  "Elsevier requires authors to document their AI use, including the name of the AI tool, the purpose of the use, and the extent of their oversight.": 1,
+  "Elsevier requires that AI tools used be disclosed in a statement placed at the end of the manuscript, immediately above the references, titled 'Declaration of Generative AI and AI-assisted technologies in the writing process.'": 1,
+  "Science does not accept AI-authored or co-authored sources as citable and prohibits AI-generated images.": 1,
+  "Science holds authors accountable for the accuracy of AI-assisted work and for ensuring there is no plagiarism.": 1,
+  "Science requires authors who use AI-assisted technologies in research or in writing/presentation to note this in the cover letter and in the methods or acknowledgments section of the manuscript.": 1,
+  "Science requires that all sources be appropriately cited and that authors review the work for bias introduced by AI; editors may decline manuscripts where AI is used inappropriately.": 1
+ },
+ "version": "insight-verify-v4"
+}

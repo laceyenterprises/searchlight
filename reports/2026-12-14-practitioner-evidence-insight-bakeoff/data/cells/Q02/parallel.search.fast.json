@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.5,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:21:29.485602Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6820,
+   "chars_kept": 5999,
+   "clip": true,
+   "page_chars_delivered": 139508,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "cf683992eb5d7380fe7d7d98eabac50976027696bf62d1b081db9aec321fb9f7",
+   "post_step": "fetched",
+   "published": "2026-08-27",
+   "sha256": null,
+   "sha256_kept": "1bcb7a8debdefc5da3e5621ddfef756d7643e98ed5b0c7472419f060170a129b",
+   "title": "RTÉ Editorial & Content Guidelines",
+   "url": "https://about.rte.ie/wp-content/uploads/2026/08/RTE-Editorial-Content-Guidelines-2026.pdf"
+  },
+  {
+   "chars_delivered": 6852,
+   "chars_kept": 6000,
+   "clip": true,
+   "page_chars_delivered": 16818,
+   "page_chars_kept": 16128,
+   "page_clip": true,
+   "page_sha256_kept": "caae5e7c2781b6732a9bb68456ac45d48bf24a79269e3c92a060f96947a100dc",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "06c888e8485c2cf747b48b5e4f0a85146f293f5d8dda9a29617f5a3863de8d76",
+   "title": "Guidance: The use of Artificial Intelligence",
+   "url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence"
+  },
+  {
+   "chars_delivered": 6918,
+   "chars_kept": 6000,
+   "clip": true,
+   "page_chars_delivered": 10773,
+   "page_chars_kept": 6408,
+   "page_clip": true,
+   "page_sha256_kept": "8eb3687748824396fcc6b14e638328680cd8e718ff82b00674ddaea7cac867d8",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "97d1b10b6e0bd3c82bc033cd994a0660a2124141ca157a2ab8a1bf006093ecc7",
+   "title": "AI Policy - DAWN.COM",
+   "url": "https://www.dawn.com/ai-policy"
+  },
+  {
+   "chars_delivered": 6979,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-19",
+   "sha256": null,
+   "sha256_kept": "f63ad1ee149d51800e0d94c11a56a8b9faa81bbd182f51759f33132e6548b79f",
+   "title": "Guide to Best Practices for the Use of Artificial Intelligence in Editorial Activities at FMM Adopted in November 2023, revised",
+   "url": "https://www.francemediasmonde.com/en/wp-content/uploads/sites/2/2025/12/202512-AI-BEST-PRACTICES.pdf"
+  },
+  {
+   "chars_delivered": 518,
+   "chars_kept": 538,
+   "clip": false,
+   "published": "2026-05-21",
+   "sha256": null,
+   "sha256_kept": "a652faa2a78a6c40315a8d111a52cf00389f6883b09979c9f77296edd9659402",
+   "title": "CBC News AI Principles and Practices | CBC News",
+   "url": "https://www.cbc.ca/news/ai-principles-practices-cbc-news-9.7205947"
+  },
+  {
+   "chars_delivered": 548,
+   "chars_kept": 544,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "a18e8914b7acd4c8441b720a54524818634dee13c5dd48001f122d89db1ed381",
+   "title": "How CBC News will use AI responsibly to benefit our journalism — and keep your trust | CBC News",
+   "url": "https://www.cbc.ca/news/editorsblog/cbc-news-artificial-intelligence-guidelines-9.6990760"
+  },
+  {
+   "chars_delivered": 6825,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "d442e65b3ab0c09fa484bceb0d644e44e4e38b02e6ab67aa66a3e372028da629",
+   "title": "Editorial guidelines",
+   "url": "https://www.forcesnews.com/editorial-guidelines"
+  },
+  {
+   "chars_delivered": 6514,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-14",
+   "sha256": null,
+   "sha256_kept": "48a1ab4f915030a51812332722a06b025f403f36d3511fe58956a7aa41c41afb",
+   "title": "AI Policy | New England Times",
+   "url": "https://www.netimes.com.au/ai-usage-information/"
+  },
+  {
+   "chars_delivered": 379,
+   "chars_kept": 401,
+   "clip": false,
+   "published": "2026-06-22",
+   "sha256": null,
+   "sha256_kept": "22fc885ce6f5fc6c8cd7a4673037b6d09e116e7e2b321404b791a52f1bafb31a",
+   "title": "dpa German Press Agency ",
+   "url": "http://www.dpa.com/en/about-dpa/ai-rules-editorial-team"
+  },
+  {
+   "chars_delivered": 6846,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "b48629e02f94a31c5b070db769cc11322aa9e5277467d5be18e8636e5b23c770",
+   "title": "AI Usage Policy | 3News",
+   "url": "https://3news.com/ai-usage-policy"
+  }
+ ],
+ "latency_ms": 1922.3,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q02",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Identify what acceptance criteria editorial teams have documented in content briefs, guidelines, or policies for AI-assisted articles. Prioritize primary sources such as newsroom AI policies, published editorial standards, style guides, and content brief templates from news organizations, publishers, and content agencies, plus credible reporting or analysis of them. Pages should contain verifiable details such as required human review and editor sign-off, fact-checking and source verification rules, disclosure or labeling requirements, plagiarism and originality checks, bias and tone checks, prohibited uses, and accountability or approval steps.",
+   "search_queries": [
+    "editorial brief AI-assisted articles acceptance criteria",
+    "newsroom AI-assisted content brief checklist requirements",
+    "AI-assisted article editorial guidelines human review sign-off"
+   ],
+   "session_id": "sl-parallel.search.fast-Q02-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "8edf5a1ca2034c2bafc8633d3aa6d108",
+ "response": {
+  "chars": 52343,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:21:27.563243Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

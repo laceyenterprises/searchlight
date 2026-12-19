@@ -1,0 +1,17 @@
+{
+ "capture": "captured",
+ "digest": "9f20f23faaa812e4",
+ "resolved_url": "https://www.princetekki.com/blog/cag-vs-rag",
+ "url": "https://www.princetekki.com/blog/cag-vs-rag",
+ "verdicts": {
+  "On the En.MC benchmark, whose contexts average 147k words, RAG scored 43.67 versus 34.50 for long context with GPT-3.5-Turbo (16k window), a 9.17-point accuracy advantage for retrieval.": 1,
+  "On the En.MC benchmark, whose contexts average 147k words, RAG scored 43.67 versus 34.50 for long context with GPT-3.5-Turbo (16k window), a gain of about 9 points.": 1,
+  "On the En.QA benchmark, whose contexts average 147k words, RAG scored 15.39 versus 14.73 for long context with GPT-3.5-Turbo, a small 0.66-point advantage for retrieval.": 1,
+  "On the En.QA benchmark, whose contexts average 147k words, RAG scored 15.39 versus 14.73 for long context with GPT-3.5-Turbo, a small advantage.": 1,
+  "RAG outperformed long context when the collection was far larger than the model's context window (GPT-3.5-Turbo has a 16k window).": 1,
+  "Retrieval won when the document collection was far larger than the model's context window; GPT-3.5-Turbo has a 16k window.": 1,
+  "The authors identify large collections that exceed the context window as the specific use case for RAG.": 1,
+  "The authors of the evaluated paper identify very large collections exceeding the context window as the specific use case for RAG.": 1
+ },
+ "version": "insight-verify-v4"
+}

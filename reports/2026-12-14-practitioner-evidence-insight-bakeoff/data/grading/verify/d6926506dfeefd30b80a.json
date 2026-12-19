@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "270a7f8dbfb5fb50",
+ "resolved_url": "https://newsroom.submitmypressrelease.com/2023/01/25/cnet-found-errors-in-more-than-half-of-its-ai-written-stories-the-verge_505368.html",
+ "url": "https://newsroom.submitmypressrelease.com/2023/01/25/cnet-found-errors-in-more-than-half-of-its-ai-written-stories-the-verge_505368.html",
+ "verdicts": {
+  "CNET added a disclaimer to the top of all its AI-written stories saying they were under review for accuracy and would be corrected if errors were found.": 1,
+  "CNET editor-in-chief Connie Guglielmo said an internal review of the AI-written stories uncovered numerous errors in the articles.": 1,
+  "CNET editor-in-chief Connie Guglielmo said an internal review of the AI-written stories uncovered numerous errors.": 1,
+  "CNET issued corrections on 41 of the 77 AI-written stories it published, about 53%.": 1,
+  "CNET issued corrections on 41 of the 77 stories it published that were written using an AI tool, roughly 53%, i.e. more than half.": 1,
+  "CNET's corrected AI-written articles included explainers such as \"What Is Compound Interest?\" and \"How Much Should You Keep in a CD?\".": 1,
+  "Corrected CNET AI-written articles included personal finance explainers such as \"What Is Compound Interest?\"": 1
+ },
+ "version": "insight-verify-v4"
+}

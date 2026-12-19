@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "d7f371d9e5cecab8",
+ "resolved_url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/",
+ "url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/",
+ "verdicts": {
+  "At TUKO's Human Interest desk, processing an article that formerly took an hour now takes about 30 minutes, sometimes 20.": 1,
+  "At the Tuko.co.ke Human Interest Desk, the daily article target per journalist rose from six to ten after the AI tool was introduced, a 66.7% increase in expected daily output.": 1,
+  "TUKO's Human Interest desk cut article processing time from about an hour to about 30 minutes, and sometimes 20.": 1,
+  "TUKO's Human Interest desk had second-quarter pageviews 35% higher than in the first quarter.": 1,
+  "TUKO's Human Interest desk raised its daily target from 6 to 10 articles per journalist, a 66.7% increase in expected output.": 1,
+  "TUKO's Human Interest desk raised its target (not a measured average) from 6 to 10 articles per journalist per day.": 1,
+  "TUKO's human-interest desk described a target rising from six to ten stories per reporter per day, a target rather than a demonstrated achievement.": 1,
+  "The AI tool at the Human Interest desk generates story ideas, summarises reports, helps draft articles and handles manual tasks, though journalists still must verify information and interview sources.": 1,
+  "The Human Interest desk recorded a 35% increase in pageviews in the second quarter compared to the first quarter, which the author links to increased publishing capacity from the AI tool.": 1,
+  "The Human Interest desk recorded a 35% increase in pageviews in the second quarter compared with the first quarter, which the author links to increased publishing capacity.": 1,
+  "The Tuko Human Interest desk raised its daily article target from six to ten articles per journalist after introducing a custom AI tool, a 66.7% increase in expected daily output.": 1,
+  "The author says increased publishing capacity from the AI tool let the desk put more stories before readers, creating more opportunities to attract traffic.": 1,
+  "The author says the increased publishing capacity let the desk put more stories before readers, creating more opportunities to attract traffic.": 1,
+  "The custom-built AI tool at the Human Interest Desk generates story ideas, summarises reports, helps draft articles and handles manual tasks.": 1,
+  "With the AI tool, an article that previously took about an hour to process can take as little as 30 minutes, sometimes 20 minutes.": 1,
+  "With the AI tool, an article that previously took about an hour to process takes as little as 30 minutes, sometimes 20.": 1
+ },
+ "version": "insight-verify-v4"
+}

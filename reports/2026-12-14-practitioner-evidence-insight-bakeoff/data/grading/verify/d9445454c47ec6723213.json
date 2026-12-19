@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "325b1e255fc5e6c2",
+ "resolved_url": "https://docs.kapa.ai/knowledge-sources/data-ingestion",
+ "url": "https://docs.kapa.ai/knowledge-sources/data-ingestion",
+ "verdicts": {
+  "A large spike in new pages relative to existing ones also triggers the human-review gate, since it usually indicates a restructure or crawl configuration problem.": 1,
+  "For Slack, which cannot report what changed and has tight rate limits, Kapa re-scans the last seven days of threads on a rolling basis.": 1,
+  "Kapa detects deletions in a separate, less frequent pass that compares what exists upstream against what is in the knowledge base, because most APIs cannot report removals.": 1,
+  "Kapa picks up new and updated content from most sources every few minutes, because such changes can usually be queried cheaply.": 1,
+  "Kapa re-crawls websites daily and classifies each page as new, modified, unchanged, or deleted by comparing current content to what is indexed, ignoring cosmetic HTML changes.": 1,
+  "Kapa withholds a web crawl and routes it to human review when a large share of a site's pages changed or disappeared in one crawl.": 1
+ },
+ "version": "insight-verify-v4"
+}

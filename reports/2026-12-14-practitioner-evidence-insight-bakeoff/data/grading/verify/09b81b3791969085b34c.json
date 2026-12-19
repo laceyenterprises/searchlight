@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "b7871771c37f2885",
+ "resolved_url": "https://github.com/AyanArshad02/csr-mcp-benchmark",
+ "url": "https://github.com/AyanArshad02/csr-mcp-benchmark#what-csr-measures",
+ "verdicts": {
+  "The FastAPI benchmark evaluator decomposed answers into atomic claims, checked whether each cited chunk supported its claim, and checked tool logs to confirm the agent had retrieved the URL.": 1,
+  "The FastAPI citation benchmark used 127 human-verified questions: 82 single-source, 29 multi-source, and 16 unanswerable.": 1
+ },
+ "version": "insight-verify-v4"
+}

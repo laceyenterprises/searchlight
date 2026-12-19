@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "62a3c82a6d837fe7",
+ "resolved_url": "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+ "url": "https://saasdash.ai/blog/time-to-first-api-call-conversion-lever",
+ "verdicts": {
+  "API key creation should not be used as the TTFAC trigger, because creating a key is not the same as using it.": 1,
+  "OpenView Partners' 2023 Developer-Led Growth survey found developer products with median TTFAC under 15 minutes converted free signups at 2.4x the rate of products with median TTFAC over 45 minutes.": 1,
+  "TTFAC instrumentation should exclude health check calls such as /health and /ping, because they do not indicate a developer understands the product.": 1,
+  "TTFAC is computed as the timestamp of the first authenticated API call minus the signup timestamp, filtered to calls returning a 2xx status code to exclude setup/validation calls.": 1,
+  "The SaasDash.ai article recommends tracking the full TTFAC distribution (p25, p50, p75, p90) rather than only the median, since a low median can hide a long tail of struggling developers.": 1,
+  "Time-to-First-API-Call (TTFAC) is defined as the elapsed time between account creation and the first successful, authenticated API request.": 1
+ },
+ "version": "insight-verify-v4"
+}

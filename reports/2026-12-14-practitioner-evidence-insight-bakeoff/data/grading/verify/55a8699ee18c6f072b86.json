@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "46a46b0f3e055495",
+ "resolved_url": "https://alignbase.com/blogs/ai-agent-context-freshness/",
+ "url": "https://alignbase.com/blogs/ai-agent-context-freshness/",
+ "verdicts": {
+  "A new approval policy should go through review before the next affected workflow runs, while a code style convention can wait for a normal owner review.": 1,
+  "A review date on a document is only a reminder and does not prove agents received an update; an expiry label needs an enforcement path if the workflow must stop using old content.": 1,
+  "After a material update, the blog recommends testing with an affected and an unaffected agent to confirm the new version appears only where routed.": 1,
+  "For each maintained item, teams should record the event or date that triggers review.": 1,
+  "Live facts such as order status or account balance should be read from the source when needed, not refreshed from a copied value, because a copy ages once the source changes.": 1,
+  "The Alignbase blog says each maintained input should have an owner and a review trigger, such as a source change or a date.": 1
+ },
+ "version": "insight-verify-v4"
+}

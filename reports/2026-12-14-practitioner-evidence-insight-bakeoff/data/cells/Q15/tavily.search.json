@@ -1,0 +1,231 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 3.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 9,
+     "usage": {
+      "credits": 1
+     }
+    }
+   }
+  ],
+  "usd": 0.024
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:37:31.271771Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2093,
+   "chars_kept": 2107,
+   "clip": false,
+   "page_chars_delivered": 1960,
+   "page_chars_kept": 1952,
+   "page_clip": true,
+   "page_sha256_kept": "90416fcac2a01b2f5a7135db0857620771841c875f098cb1fd2e1062e1113459",
+   "post_step": "fetched",
+   "published": "2026-07-11",
+   "sha256": null,
+   "sha256_kept": "659ca0684cf152e863a86924a07ce70a49488421d9f57232ce6fbf19b8ac3912",
+   "title": "LinkedIn Thought Leader Ads: Turn CEO Posts into Pipeline",
+   "url": "https://www.fillmyfunnel.co.uk/turning-your-ceos-posts-into-thought-leader-ads"
+  },
+  {
+   "chars_delivered": 685,
+   "chars_kept": 699,
+   "clip": false,
+   "page_chars_delivered": 2221,
+   "page_chars_kept": 2159,
+   "page_clip": true,
+   "page_sha256_kept": "b1202d627683a5b416b6d53cffdc4db70e0a4245ce654f214108a294f8aaa4cc",
+   "post_step": "fetched",
+   "published": "2026-03-03",
+   "sha256": null,
+   "sha256_kept": "3ce2d402fde6efac71eaae66ce758ad4ab5abddf8ed2097a1409c50943a164e7",
+   "title": "B2B Thought Leadership Strategy: Complete Playbook for 2026",
+   "url": "https://thoughtleadership.app/blog/b2b-thought-leadership"
+  },
+  {
+   "chars_delivered": 151,
+   "chars_kept": 151,
+   "clip": false,
+   "post_step": "fetch_failed",
+   "published": null,
+   "sha256": "179a033f102cef391bb03bf3b6c9b58d6fe5930546067bb01c8be47f44c3dbab",
+   "sha256_kept": "179a033f102cef391bb03bf3b6c9b58d6fe5930546067bb01c8be47f44c3dbab",
+   "title": "How a b2b firm drove 90% of social conversions",
+   "url": "https://www.facebook.com/oktopost/posts/most-of-your-team-is-on-linkedin-most-never-post-one-b2b-firms-experts-said-they/1782115147257858"
+  },
+  {
+   "chars_delivered": 725,
+   "chars_kept": 746,
+   "clip": false,
+   "page_chars_delivered": 2052,
+   "page_chars_kept": 2033,
+   "page_clip": true,
+   "page_sha256_kept": "db3adafc00a2a851bf43f0eefc01571159b59061993cae23cbf26a583ac88ee0",
+   "post_step": "fetched",
+   "published": "2026-05-09",
+   "sha256": null,
+   "sha256_kept": "6f794cfdf553e8f6e3779258b426813b8ebd802503b63ea0464366e02dce1039",
+   "title": "B2B Lead Generation LinkedIn: The 2026 Growth Playbook | Breaker Blog",
+   "url": "https://joinbreaker.ai/blog-posts/b-2-b-lead-generation-linkedin"
+  },
+  {
+   "chars_delivered": 878,
+   "chars_kept": 901,
+   "clip": false,
+   "page_chars_delivered": 2188,
+   "page_chars_kept": 2186,
+   "page_clip": true,
+   "page_sha256_kept": "da47b477fe5e1b49731710a027bec77a8d90fc27e4a4a982e57a19e3ac22491a",
+   "post_step": "fetched",
+   "published": "2026-08-21",
+   "sha256": null,
+   "sha256_kept": "90df17a565ffc5eb71d30f1f979572f71354f3c6cc35c59f65560452a6755ae0",
+   "title": "10 Best B2B Thought Leadership Agencies for 2026",
+   "url": "https://www.poweredbysearch.com/learn/best-b2b-thought-leadership-agencies"
+  },
+  {
+   "chars_delivered": 1756,
+   "chars_kept": 1778,
+   "clip": false,
+   "page_chars_delivered": 2396,
+   "page_chars_kept": 2395,
+   "page_clip": true,
+   "page_sha256_kept": "91396d7cfb667f4b63ad9321cd91124cc790441b6fb9a7ee2659f7b4bc9bba10",
+   "post_step": "fetched",
+   "published": "2025-12-16",
+   "sha256": null,
+   "sha256_kept": "21b4f895970b29dccbfbd1aafd903b37fdbc873f8eb4fff81bd803c90bb9a0be",
+   "title": "Your Ultimate Guide to B2B Thought Leadership 2025",
+   "url": "https://upmyinfluence.com/umi-blog/ultimate-guide-to-b2b-thought-leadership-turning-authority-into-sales"
+  },
+  {
+   "chars_delivered": 1820,
+   "chars_kept": 1838,
+   "clip": false,
+   "page_chars_delivered": 2313,
+   "page_chars_kept": 2305,
+   "page_clip": true,
+   "page_sha256_kept": "48d09d15968d579d184c1c2ca69aceffad069ff914ff3fee8b979bf19e4cddff",
+   "post_step": "fetched",
+   "published": "2026-05-12",
+   "sha256": null,
+   "sha256_kept": "ccb7a6e88de86987a9ecc56acd4dd2d9f15bc1908beee1640cf86ca59f0d36c9",
+   "title": "How to Generate Qualified Leads for B2B SaaS: Full Guide",
+   "url": "https://www.revvgrowth.com/saas-demand-generation/how-to-generate-qualified-leads"
+  },
+  {
+   "chars_delivered": 1858,
+   "chars_kept": 1876,
+   "clip": false,
+   "page_chars_delivered": 2069,
+   "page_chars_kept": 2065,
+   "page_clip": true,
+   "page_sha256_kept": "bce8d8416058b437605c0c7e09736c4c72396508586c29e07d6b5324e5e11e9b",
+   "post_step": "fetched",
+   "published": "2026-05-19",
+   "sha256": null,
+   "sha256_kept": "8a8d49382c44b2a5abd2863e5e4c24509dad70b0d6f8bef602ac35b2b16134e8",
+   "title": "B2B SEO Statistics 2026: Why Organic Search Still Powers B2B Lead Gen & Growth • SEO SHERPA™",
+   "url": "https://seosherpa.com/b2b-seo-statistics"
+  },
+  {
+   "chars_delivered": 530,
+   "chars_kept": 553,
+   "clip": false,
+   "page_chars_delivered": 1928,
+   "page_chars_kept": 1911,
+   "page_clip": true,
+   "page_sha256_kept": "226c8738d332af7a7665cb6fc721ede5859c3422319a80658ed4bcd6da455e94",
+   "post_step": "fetched",
+   "published": "2026-07-15",
+   "sha256": null,
+   "sha256_kept": "0680e3d26f069013429c783025df9ed1979dfefaf3bd79a95e08f5b3c643cfe4",
+   "title": "B2B Lead Generation: Why Channel ROI Depends on Your Timeline",
+   "url": "https://www.salesfocusinc.com/b2b-lead-generation"
+  },
+  {
+   "chars_delivered": 1773,
+   "chars_kept": 1787,
+   "clip": false,
+   "page_chars_delivered": 2188,
+   "page_chars_kept": 2175,
+   "page_clip": true,
+   "page_sha256_kept": "dc95e9d10415624f753dfaf4e62c8675edab50fb762b312afa2d40b1e84c57b3",
+   "post_step": "fetched",
+   "published": "2026-08-18",
+   "sha256": null,
+   "sha256_kept": "e819ba2f93ca28b3e06a6921790add2241786991876f36de3a46a7a8d603a4f0",
+   "title": "LinkedIn Thought Leader Ads vs Organic Inbound 2026",
+   "url": "https://connectsafely.ai/articles/linkedin-thought-leader-ads-vs-organic-inbound-2026"
+  }
+ ],
+ "latency_ms": 9694.8,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q15",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What have B2B teams reported about qualified leads attributable to organic thought-leadership posts?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q15-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "4a42526adfbe4d319cd42e62087f490d",
+ "response": {
+  "chars": 15759,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:37:21.576856Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

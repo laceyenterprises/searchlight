@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "9803566327af9d3a",
+ "resolved_url": "https://github.com/vlytvynchyk/rag-vs-long-context",
+ "url": "https://github.com/vlytvynchyk/rag-vs-long-context",
+ "verdicts": {
+  "In the benchmark, RAG used 42x fewer tokens than Long Context and was 13x faster, making it the fastest and cheapest approach.": 1,
+  "In the same benchmark, Long Context (putting the documentation directly in the prompt) handled hard questions better than RAG, but at much higher compute cost.": 1,
+  "In the vlytvynchyk rag-vs-long-context benchmark on FastAPI docs, RAG struggled with hard questions because top-5 chunk retrieval could not gather information scattered across dozens of sections.": 1,
+  "In the vlytvynchyk/rag-vs-long-context benchmark on FastAPI docs, RAG used 42x fewer tokens than Long Context and was 13x faster, making it the fastest and cheapest approach.": 1,
+  "In the vlytvynchyk/rag-vs-long-context benchmark, RAG struggled with hard questions because retrieving the top-5 chunks could not gather information scattered across dozens of documentation sections.": 1,
+  "In the vlytvynchyk/rag-vs-long-context benchmark, putting the full documentation in context (Long Context) handled hard questions better than RAG, but at much higher compute cost.": 1
+ },
+ "version": "insight-verify-v4"
+}

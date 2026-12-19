@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "aebc80d72e4ee47b",
+ "resolved_url": "https://www.databricks.com/blog/how-i-built-agent-based-security-reviews-databricks",
+ "url": "https://www.databricks.com/blog/how-i-built-agent-based-security-reviews-databricks",
+ "verdicts": {
+  "Databricks lets eligible low- and medium-risk security requests finish automatically only after specified criteria and validations are met.": 1,
+  "Databricks routes novel, high-risk, critical or ambiguous security requests to reviewers, and missing or contradictory evidence triggers clarification, a more conservative tier or escalation.": 1
+ },
+ "version": "insight-verify-v4"
+}

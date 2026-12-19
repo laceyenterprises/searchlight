@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e55f2db03702c619",
+ "resolved_url": "https://proseandconsonants.co/ai-content-governance/",
+ "url": "https://proseandconsonants.co/ai-content-governance/",
+ "verdicts": {
+  "A risk screen at the brief stage determines whether a draft needs closer review, triggered by items such as legal, medical or financial guidance, product claims, new research findings, or confidential information.": 1,
+  "For high-risk material, the framework suggests a second reviewer may be needed to cover points outside the first reviewer's expertise.": 1,
+  "Low-risk content, such as a product update based on approved release notes, may need only one editorial review rather than subject-matter review.": 1,
+  "The AI content governance framework from Prose and Consonants assigns the subject-matter expert to check technical substance and missing context in AI-assisted drafts.": 1,
+  "The framework gives each reviewer a defined lane (writer, subject-matter expert, legal/privacy reviewer, editor), with one publication owner accepting the final version.": 1,
+  "The framework ties subject-matter review to risk tier: medium-risk content may need editorial and subject-matter review, while high-risk content may need a subject expert plus source verification, privacy or legal input, and a named final approver.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "089fe43c52e021bf",
+ "resolved_url": "https://rockstardeveloperuniversity.com/software-documentation-statistics/",
+ "url": "https://rockstardeveloperuniversity.com/software-documentation-statistics",
+ "verdicts": {
+  "According to Cherryleaf's summary of the Stack Overflow 2024 survey, 84% of developers used technical documentation for learning.": 1,
+  "In the Stack Overflow 2025 survey, 69% of developers spent time in the last year learning new coding techniques or a new programming language.": 1,
+  "Per Cherryleaf's summary of the Stack Overflow 2024 survey, 90% of developers who used technical documentation for learning relied on API and SDK package documentation.": 1,
+  "Technical documentation was the most used learning resource among respondents in the Stack Overflow 2025 Developer Survey, with nearly 68% using it in the past year.": 1,
+  "The Stack Overflow 2024 survey found online resources were the top choice for learning to code, selected by 82% of responses.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "4f8f0afadf701699",
+ "resolved_url": "https://www.agentcenter.cloud/blogs/how-to-review-agent-deliverables-at-scale",
+ "url": "https://www.agentcenter.cloud/blogs/how-to-review-agent-deliverables-at-scale",
+ "verdicts": {
+  "AgentCenter treats a healthy sampled rejection rate as 3–8% and an unhealthy one as a task type above 25% or a sudden spike.": 1,
+  "AgentCenter's pattern is 100% automated checks, a 10–20% random human sample, and triggered full review for cost outliers, near-miss flags, sensitive topics, and new task types.": 1
+ },
+ "version": "insight-verify-v4"
+}

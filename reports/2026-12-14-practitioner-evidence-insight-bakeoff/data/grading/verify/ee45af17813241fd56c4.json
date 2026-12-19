@@ -1,0 +1,12 @@
+{
+ "capture": "capture_failed: http_401",
+ "digest": "9a2aa7b23350c98a",
+ "resolved_url": "https://www.wsj.com/business/media/an-ai-upheaval-is-coming-for-media-this-journalist-is-already-all-in-3511d951",
+ "url": "https://www.wsj.com/business/media/an-ai-upheaval-is-coming-for-media-this-journalist-is-already-all-in-3511d951",
+ "verdicts": {
+  "Fortune reporter Nick Lichtenberg produced more than 600 AI-assisted stories in roughly six months, more than any Fortune colleague produced in a year.": null,
+  "Fortune's Nick Lichtenberg wrote more than 600 stories since returning in July 2025, including seven on one February Wednesday.": null,
+  "Lichtenberg said a straightforward story about Disney's new CEO took 10 minutes to get online.": null
+ },
+ "version": "insight-verify-v4"
+}

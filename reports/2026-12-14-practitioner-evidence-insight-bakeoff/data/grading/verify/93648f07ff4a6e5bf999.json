@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "3206cc43ab52e2d3",
+ "resolved_url": "https://app.cochat.ai/papers/10.2139/ssrn.3435635",
+ "url": "https://app.cochat.ai/papers/10.2139/ssrn.3435635",
+ "verdicts": {
+  "A 2019 financial-services field experiment randomized over 6,200 customers to chatbot or human calls; disclosing the bot's identity beforehand reduced purchases by more than 79.7%.": 1
+ },
+ "version": "insight-verify-v4"
+}

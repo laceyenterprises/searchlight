@@ -1,0 +1,553 @@
+{
+ "arm_id": "tavily.search.split",
+ "cell_sha": "95bc95ae469191d4",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A flat random sample spends most of its review budget on the agent's easiest, highest-volume work.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The iSimplifyMe article argues against flat random sampling of closed agent work because it spends most review effort on the agent's easiest, highest-volume items, leaving too few items in high-risk strata such as large refunds.",
+   "url": "https://isimplifyme.com/blog/agent-qa-sampling",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Low-confidence outputs flaggedLow-confidence outputs flagged",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "One pattern runs an LLM judge at scale and flags low-confidence outputs, which are routed to human review; the new human labels are then used to recalibrate the judge.",
+   "url": "https://uatgpt.com/llm-as-judge-vs-human-review",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "classifying each AI agent task by business risk, policy sensitivity, data sensitivity, model confidence, channel, audience, and reversibility",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "FlickBloom recommends routing each AI agent task to a review path by classifying it on business risk, policy sensitivity, data sensitivity, model confidence, channel, audience, and reversibility.",
+   "url": "https://flickbloom.com/blog/routing-agent-work-through-human-review-based-on-risk-and-policy-with-private-llm-inference",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Automated scorers, such as LLM-as-a-judge or deterministic checks, flag traces below a quality threshold and send them to review",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Score-based routing sends traces to human review when automated scorers (LLM-as-a-judge or deterministic checks) flag them below a quality threshold, typically covering 5-15% of production traces depending on the threshold.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Most production agents we inspect have a human-in-the-loop gate wired to the model's own confidence — a self-reported score, or a logprob average dressed up as one.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "USQRD reports that many production agents gate human review on the model's own confidence, using a self-reported score or an averaged logprob presented as a confidence score.",
+   "url": "https://usqrd.com/insights/llm-confidence-calibration-human-in-the-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tier 2 covers work that may become externally visible or influence active operations but can be reviewed before release.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "FlickBloom describes a tiered approval model in which Tier 2 production work, which may become externally visible or influence active operations, is routed to a designated owner who approves, revises, or rejects what the agent drafts or stages.",
+   "url": "https://flickbloom.com/blog/human-approval-thresholds-for-ai-agent-work-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We sample 10% of production outputs for human review, with higher sampling rates (25%) for client-facing workflows.",
+   "quote_found": true,
+   "resolved_url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production/",
+   "source_index": 7,
+   "text": "The Thinking Company samples 10% of production outputs for human review, and raises the sampling rate to 25% for client-facing workflows.",
+   "url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "high-confidence predictions are processed automatically while uncertain cases are flagged for human review",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The study proposes selective automation for LLM grading, in which high-confidence predictions are processed automatically and uncertain cases are flagged for human review.",
+   "url": "https://arxiv.org/html/2603.29559v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "sends low-risk cases through an automated path and escalates higher-risk cases for human review.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Risk-based routing sends low-risk cases through an automated path and escalates higher-risk cases for human review.",
+   "url": "https://nhimg.org/glossary/risk-based-routing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "judges score confidence for each response, routing low-confidence cases to experts",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Case study teams using LLM-as-a-judge have the judge score confidence for each response, and route low-confidence cases to human experts.",
+   "url": "https://arxiv.org/html/2512.04123v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A 300-item flat draw then gives you about six refunds, far too few to say anything about the stratum that can actually cost money.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article gives an example where a 300-item flat draw yields only about six refunds over $500, too few to assess the costliest stratum.",
+   "url": "https://isimplifyme.com/blog/agent-qa-sampling",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "flagging outputs that mention medications, contraindications, or treatment protocols — while routing every flagged output to qualified human reviewers",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In a healthcare implementation, an LLM judge acts as a first-pass screen that flags outputs mentioning medications, contraindications, or treatment protocols, and every flagged output is routed to qualified human reviewers.",
+   "url": "https://uatgpt.com/llm-as-judge-vs-human-review",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "sending it to the right review path: lightweight checks, targeted review, formal approval, escalation, or restricted execution.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "FlickBloom describes the review paths agent work can be routed to as lightweight checks, targeted review, formal approval, escalation, or restricted execution.",
+   "url": "https://flickbloom.com/blog/routing-agent-work-through-human-review-based-on-risk-and-policy-with-private-llm-inference",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces that involve financial transactions, data changes, user-facing escalations, or compliance-sensitive actions, regardless of automated scores",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "High-stakes sampling routes to human review all traces involving financial transactions, data changes, user-facing escalations, or compliance-sensitive actions, regardless of automated scores.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you build a review process that escalates the easy cases and waves the dangerous ones through. The gate feels like a safety control. It's mostly theatre.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "USQRD argues that gating human review on miscalibrated LLM confidence escalates easy cases and lets dangerous ones through, making the gate largely ineffective as a safety control.",
+   "url": "https://usqrd.com/insights/llm-confidence-calibration-human-in-the-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Approval should be tied to the specific version reviewed. If the audience, claim, budget, source data, or execution date changes materially, the approval should expire",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In FlickBloom's model, approval is tied to the specific version reviewed and expires if the audience, claim, budget, source data, or execution date changes materially, sending the revised action back for review.",
+   "url": "https://flickbloom.com/blog/human-approval-thresholds-for-ai-agent-work-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We use this as our primary quality signal for high-stakes workflows.",
+   "quote_found": true,
+   "resolved_url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production/",
+   "source_index": 7,
+   "text": "The Thinking Company uses random-sample review by quality analysts against detailed rubrics as its primary quality signal for high-stakes workflows.",
+   "url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We compare three confidence estimation methods (self-reported confidence, self-consistency voting, and token probability) across seven LLMs",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The paper compared three confidence estimation methods for deciding which LLM grader outputs to route to humans: self-reported confidence, self-consistency voting, and token probability.",
+   "url": "https://arxiv.org/html/2603.29559v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "uses identity, behavioural, and context signals to decide whether a request should remain on an automated path or be escalated for review.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Risk-based routing uses identity, behavioural, and context signals to decide whether a request stays automated or is escalated for review.",
+   "url": "https://nhimg.org/glossary/risk-based-routing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "randomly sampling some percentages of high-confidence outputs for ongoing validation (C01, C15)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Case study teams (C01, C15) also randomly sample some percentage of high-confidence agent outputs for human review as ongoing validation.",
+   "url": "https://arxiv.org/html/2512.04123v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Stratification splits closed work into risk tiers and sizes each tier separately. When you report an overall rate, you weight each tier's results back by its share of total volume.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Teams stratify closed work into risk tiers, size each tier's sample separately, and weight each tier's results by its share of total volume when reporting an overall rate.",
+   "url": "https://isimplifyme.com/blog/agent-qa-sampling",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "cases where the customer disputes the response, where the judge scores below threshold, or where the query touches sensitive account actions",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In customer support, human reviewers handle escalations: disputed customer responses, outputs the judge scores below threshold, and queries touching sensitive account actions.",
+   "url": "https://uatgpt.com/llm-as-judge-vs-human-review",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A low-risk internal summary does not need the same process as a regulated claim, a high-spend budget shift, or a public-facing campaign targeting a sensitive audience.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In marketing operations, FlickBloom says low-risk internal summaries need less review than regulated claims, high-spend budget shifts, or public-facing campaigns targeting sensitive audiences.",
+   "url": "https://flickbloom.com/blog/routing-agent-work-through-human-review-based-on-risk-and-policy-with-private-llm-inference",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review a fixed percentage of production traces to catch drift and failure patterns that automated scorers miss",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Random production sampling sends a fixed 1-5% of total traffic to human reviewers to catch drift and failure patterns that automated scorers miss.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the raw curve was a flat line hovering near 75% accuracy across every confidence bucket from 60 to 99",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In USQRD's extraction agent example, accuracy stayed near 75% across all confidence buckets from 60 to 99, with Expected Calibration Error above 0.2, so confidence carried almost no information about correctness.",
+   "url": "https://usqrd.com/insights/llm-confidence-calibration-human-in-the-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It means the action is bounded, observable, and readily correctable. If required context is missing or an unusual output appears, the work should move to a higher review path.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "FlickBloom's Tier 1 covers bounded, observable, readily correctable actions, but work escalates to a higher review path if required context is missing or an unusual output appears.",
+   "url": "https://flickbloom.com/blog/human-approval-thresholds-for-ai-agent-work-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quality analysts review a random sample (5–10%) of agent outputs against detailed rubrics. More reliable than inline ratings but resource-intensive.",
+   "quote_found": true,
+   "resolved_url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production/",
+   "source_index": 7,
+   "text": "Sampled review has quality analysts review a random sample (5–10%) of agent outputs against detailed rubrics, and is more reliable than inline ratings but resource-intensive.",
+   "url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "simply asking LLMs to report their confidence provides a practical approach for identifying reliable grading predictions",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The paper reports that self-reported confidence gave the best calibration across the settings tested, so asking the LLM to report its confidence is a practical way to identify reliable grading predictions.",
+   "url": "https://arxiv.org/html/2603.29559v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "approves a standard laptop and low-risk role automatically, while a high-privilege finance request is routed to a human reviewer.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "An example of risk-based routing is an onboarding flow that auto-approves a standard laptop and low-risk role while routing a high-privilege finance request to a human reviewer.",
+   "url": "https://nhimg.org/glossary/risk-based-routing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All case study teams using LLM-as-a-judge pair them with human review",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "All case study teams that use LLM-as-a-judge pair it with human review.",
+   "url": "https://arxiv.org/html/2512.04123v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Informational replies get 150 items, enough to catch a 2% defect with 95% probability.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the article's example, informational replies get 150 sampled items, enough to catch a 2% defect with 95% probability.",
+   "url": "https://isimplifyme.com/blog/agent-qa-sampling",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "Human moderators handle the appeals process and review borderline cases where the LLM judge’s confidence is low.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In content moderation, human moderators handle appeals and borderline cases where the LLM judge's confidence is low.",
+   "url": "https://uatgpt.com/llm-as-judge-vs-human-review",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If every agent output requires full review, teams may simply move the bottleneck from content creation to approval queues.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "FlickBloom warns that requiring full human review of every agent output can move the bottleneck from content creation to approval queues.",
+   "url": "https://flickbloom.com/blog/routing-agent-work-through-human-review-based-on-risk-and-policy-with-private-llm-inference",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces tied to errors, timeouts, or user complaints first so teams can address the most visible problems quickly",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Failure-first prioritization sends traces tied to errors, timeouts, or user complaints to reviewers first so teams can address the most visible problems quickly.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "any threshold you pick routes a near-random sample of errors to humans.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "USQRD states that with flat accuracy across confidence levels, any confidence threshold sends a near-random sample of errors to human reviewers and wastes reviewer time on correct outputs.",
+   "url": "https://usqrd.com/insights/llm-confidence-calibration-human-in-the-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A team might allow an agent to generate many variations inside established brand constraints while requiring a human to approve:",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "FlickBloom suggests teams may let an agent generate many variations within established brand constraints while requiring human approval for certain other items, separating bulk generation from approval.",
+   "url": "https://flickbloom.com/blog/human-approval-thresholds-for-ai-agent-work-workflow",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Users rate each agent output on a 1–5 scale. Simple to implement but suffers from low response rates (typically 5–15%) and selection bias",
+   "quote_found": true,
+   "resolved_url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production/",
+   "source_index": 7,
+   "text": "Inline rating lets users choose which outputs get rated on a 1–5 scale, but it has low response rates (typically 5–15%) and selection bias toward extreme outputs.",
+   "url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "thresholds should be set relative to each model/method’s observed scores rather than an intuitive midpoint",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Confidence scores in the study were concentrated at high values, creating practical confidence floors, so review thresholds should be set relative to each model/method's observed score distribution rather than at an intuitive midpoint.",
+   "url": "https://arxiv.org/html/2603.29559v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "An AI agent requesting production tool access is allowed to continue only after higher assurance checks",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "An AI agent requesting production tool access is allowed to continue only after higher assurance checks.",
+   "url": "https://nhimg.org/glossary/risk-based-routing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "survey data shows 39% combine it with human verification (Figure 10(b))",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In the survey, 39% of respondents combine model-based evaluation with human verification.",
+   "url": "https://arxiv.org/html/2512.04123v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Account changes get about 200, enough to catch a 1.5% defect at the same confidence. Refunds and credits are reviewed in full.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In the example, account changes get about 200 sampled items to catch a 1.5% defect at the same confidence, while refunds and credits are reviewed in full.",
+   "url": "https://isimplifyme.com/blog/agent-qa-sampling",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "LLM judges serve as first-pass safety classifiers while humans adjudicate edge cases and appeals",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "For safety-critical applications, LLM judges serve as first-pass safety classifiers while humans adjudicate edge cases and appeals.",
+   "url": "https://uatgpt.com/llm-as-judge-vs-human-review",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If too many tasks bypass review, teams may discover policy issues only after publication, campaign launch, or customer impact.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "FlickBloom warns that letting too many tasks bypass review can mean policy issues are found only after publication, campaign launch, or customer impact.",
+   "url": "https://flickbloom.com/blog/routing-agent-work-through-human-review-based-on-risk-and-policy-with-private-llm-inference",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The strongest review workflow combines all four strategies.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Braintrust recommends combining all four selection strategies: score-based routing for quality-driven review, high-stakes sampling for risk, random sampling for blind spots, and failure-first prioritization for urgent problems.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Irreversible + high-cost (payments, external sends, deletes): require very low calibrated error; default to human review.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "USQRD recommends that irreversible, high-cost actions (payments, external sends, deletes) require very low calibrated error and default to human review.",
+   "url": "https://usqrd.com/insights/llm-confidence-calibration-human-in-the-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A high-confidence output can still be inappropriate if the underlying context is stale, the request conflicts with policy, or the action carries significant financial or reputational impact.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "FlickBloom argues that agent confidence scores should not be the routing criterion, since a high-confidence output can still be inappropriate when context is stale, policy is conflicted, or financial or reputational impact is significant.",
+   "url": "https://flickbloom.com/blog/human-approval-thresholds-for-ai-agent-work-workflow",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human evaluators pick the better output without knowing which is which (blind A/B testing). This detects improvements and regressions that absolute scoring misses.",
+   "quote_found": true,
+   "resolved_url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production/",
+   "source_index": 7,
+   "text": "Comparative evaluation periodically generates outputs from the current and a candidate agent version on the same inputs, and human evaluators blind-pick the better one, detecting improvements and regressions that absolute scoring misses.",
+   "url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "With GPT-OSS-120B on SciEntsBank, Coverage@10%Risk is about 20% and Coverage@5%Risk is 11.5%",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "With GPT-OSS-120B on SciEntsBank, about 20% of predictions qualified at 10% risk and 11.5% at 5% risk under confidence-based selection.",
+   "url": "https://arxiv.org/html/2603.29559v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "friction should rise only when the potential blast radius is meaningful.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Friction (extra checks or review) should rise only when the potential blast radius is meaningful, such as in onboarding, credential issuance, API access, and autonomous agent approvals.",
+   "url": "https://nhimg.org/glossary/risk-based-routing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In production, humans serve as final verifiers—agents suggest actions, experts approve execution",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "In some production deployments, humans review every agent suggestion as final verifiers: agents suggest actions and experts approve execution (e.g., C10 SRE agent).",
+   "url": "https://arxiv.org/html/2512.04123v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That adds up to 500 reviewed items a week. At four minutes per item, it costs about 33 reviewer-hours.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The example sampling plan totals 500 reviewed items per week, costing about 33 reviewer-hours at four minutes per item.",
+   "url": "https://isimplifyme.com/blog/agent-qa-sampling",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_404",
+   "quote": "This three-layer approach (tests, LLM judge, human) is the most reliable pattern for code evaluation because each layer catches failures the others miss.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "For code evaluation, a three-layer approach of tests, an LLM judge, and human review is described as the most reliable pattern because each layer catches failures the others miss.",
+   "url": "https://uatgpt.com/llm-as-judge-vs-human-review",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Control review cost with telemetry, thresholds, and feedback loops",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "FlickBloom advises using operational telemetry, thresholds, and feedback loops to keep human review proportional and control its cost.",
+   "url": "https://flickbloom.com/blog/routing-agent-work-through-human-review-based-on-risk-and-policy-with-private-llm-inference",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A scalable workflow scores production traffic automatically and reserves human review for flagged traces, high-stakes actions, and a small random sample.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "A scalable workflow scores production traffic automatically and reserves human review for flagged traces, high-stakes actions, and a small random sample, rather than reviewing every trace.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reversible + low-cost (internal drafts, suggestions): tolerate higher error; default to autonomous with sampling.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "USQRD recommends that reversible, low-cost outputs (internal drafts, suggestions) tolerate higher error and default to autonomous operation with sampling.",
+   "url": "https://usqrd.com/insights/llm-confidence-calibration-human-in-the-loop",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviews follow a structured rubric with 8 quality dimensions scored on a 1–5 scale.",
+   "quote_found": true,
+   "resolved_url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production/",
+   "source_index": 7,
+   "text": "The Thinking Company's reviews follow a structured rubric of 8 quality dimensions scored 1–5, with aggregated scores tracked monthly.",
+   "url": "https://thinking.inc/en/blue-ocean/agentic/ai-agent-evaluation-production",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the highest Coverage@5%Risk we observe is 19.5% (Llama-3.3-70B-Instruct, self-reported, SciEntsBank)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The highest Coverage@5%Risk observed was 19.5%, for Llama-3.3-70B-Instruct with self-reported confidence on SciEntsBank.",
+   "url": "https://arxiv.org/html/2603.29559v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "A system can be technically allowed to act while still being routed into additional checks because the risk signal is elevated.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A system can be technically allowed to act while still being routed into additional checks because the risk signal is elevated.",
+   "url": "https://nhimg.org/glossary/risk-based-routing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Seventy-four percent rely on human-in-the-loop, where domain experts, operators, or end-users validate the outputs for correctness",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Human-in-the-loop is the most common evaluation approach in the survey, used by 74% of respondents, with domain experts, operators, or end-users validating outputs.",
+   "url": "https://arxiv.org/html/2512.04123v2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "you can hash each record ID with a weekly salt and select items that fall below a threshold.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The article recommends drawing the sample randomly within each stratum, reproducibly, and hidden from the agent and its tuners, for example by hashing the record ID with a weekly salt and selecting items below a threshold.",
+   "url": "https://isimplifyme.com/blog/agent-qa-sampling",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q22"
+}

@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:04:40.162815Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 155,
+   "chars_kept": 155,
+   "clip": false,
+   "published": null,
+   "sha256": "c7a17ea37c9b9e423035b4ccf4f9fcfa436e3cb227ad850b9bc5a2770cf68c9b",
+   "sha256_kept": "c7a17ea37c9b9e423035b4ccf4f9fcfa436e3cb227ad850b9bc5a2770cf68c9b",
+   "title": "What Is Content Engineering? Definition, Role and Framework",
+   "url": "https://slatehq.com/blog/content-engineering"
+  },
+  {
+   "chars_delivered": 154,
+   "chars_kept": 154,
+   "clip": false,
+   "published": null,
+   "sha256": "49b86b5a77b6e1f574227ede79bac1275b33dd0a0abe4e1ee5396b72965ae6a5",
+   "sha256_kept": "49b86b5a77b6e1f574227ede79bac1275b33dd0a0abe4e1ee5396b72965ae6a5",
+   "title": "What a Content Engineer Actually Does",
+   "url": "https://www.linkedin.com/posts/moses-a-132107193_google-says-content-engineering-is-an-emerging-activity-7479893184513294338-_lID"
+  },
+  {
+   "chars_delivered": 146,
+   "chars_kept": 146,
+   "clip": false,
+   "published": null,
+   "sha256": "bb832dbcf0b38ff376fb1e3701fa465d8e657a2c5a3890e671a2363f71125eb6",
+   "sha256_kept": "bb832dbcf0b38ff376fb1e3701fa465d8e657a2c5a3890e671a2363f71125eb6",
+   "title": "The best engineering blogs to follow in 2026",
+   "url": "https://daily.dev/blog/best-engineering-blogs-to-follow/"
+  },
+  {
+   "chars_delivered": 150,
+   "chars_kept": 150,
+   "clip": false,
+   "published": null,
+   "sha256": "c898e974ae1cf6e841a4fbf69e68b3fcaa88f1f3a1dee04edf0373e7f75346d7",
+   "sha256_kept": "c898e974ae1cf6e841a4fbf69e68b3fcaa88f1f3a1dee04edf0373e7f75346d7",
+   "title": "An Indie Publisher's Playbook for ARC, Beta, and Street Readers",
+   "url": "https://calianapress.com/resources/launch-team-guide/"
+  },
+  {
+   "chars_delivered": 148,
+   "chars_kept": 148,
+   "clip": false,
+   "published": null,
+   "sha256": "74abcb16933a1d450bf9cb1fda3f20f1c24351e746bf14e75f1da950514c8986",
+   "sha256_kept": "74abcb16933a1d450bf9cb1fda3f20f1c24351e746bf14e75f1da950514c8986",
+   "title": "Medium versus Substack: Six reasons writers pick Medium",
+   "url": "https://medium.com/blog/medium-versus-substack-six-reasons-writers-pick-medium-4c27b0501669"
+  },
+  {
+   "chars_delivered": 155,
+   "chars_kept": 155,
+   "clip": false,
+   "published": null,
+   "sha256": "21f110b7d505178a3ed59284784a032fd6726bfc041dd4f3d59025bd532862e6",
+   "sha256_kept": "21f110b7d505178a3ed59284784a032fd6726bfc041dd4f3d59025bd532862e6",
+   "title": "3 warning signs your content publishing stack may be holding ...",
+   "url": "https://www.facebook.com/SearchEngineJournal/posts/3-warning-signs-your-content-publishing-stack-may-be-holding-your-team-back1-eng/1444172621086517/"
+  },
+  {
+   "chars_delivered": 0,
+   "chars_kept": 0,
+   "clip": false,
+   "published": null,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_kept": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "title": "Struggling to stay consistent across platforms?  Emplifi's AI-driven ...",
+   "url": "https://www.facebook.com/Emplifi/videos/struggling-to-stay-consistent-across-platforms-emplifis-ai-driven-publisher-keep/2723200658018305/"
+  },
+  {
+   "chars_delivered": 129,
+   "chars_kept": 129,
+   "clip": false,
+   "published": null,
+   "sha256": "b8887b2e01a1834e5105464ceb93931685d9a67efaead818346d4b4b30d028c0",
+   "sha256_kept": "b8887b2e01a1834e5105464ceb93931685d9a67efaead818346d4b4b30d028c0",
+   "title": "You Don't Have to Be an Engineer to Think Like One: AI Strategies",
+   "url": "https://retool.com/blog/engineering-mindset-ai-onboarding-strategies"
+  },
+  {
+   "chars_delivered": 160,
+   "chars_kept": 160,
+   "clip": false,
+   "published": null,
+   "sha256": "76cdf6d142a1bea16966b03e94b21f3736931186ae2fd3305a960549997498de",
+   "sha256_kept": "76cdf6d142a1bea16966b03e94b21f3736931186ae2fd3305a960549997498de",
+   "title": "Communicating engineering metrics for business leaders",
+   "url": "https://www.harness.io/blog/the-executive-playbook-communicating-engineering-metrics-for-maximum-business-impact"
+  },
+  {
+   "chars_delivered": 151,
+   "chars_kept": 151,
+   "clip": false,
+   "published": null,
+   "sha256": "0dad9634787cb91909c3a439fc3d3d6918aaafddba20746df4b3384ca2e5dad9",
+   "sha256_kept": "0dad9634787cb91909c3a439fc3d3d6918aaafddba20746df4b3384ca2e5dad9",
+   "title": "How To Build An Effective Operating Cadence & Rhythm - Cascade",
+   "url": "https://www.cascade.app/blog/operating-cadence-and-rhythm"
+  }
+ ],
+ "latency_ms": 2039.2,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q06",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What have engineering blog teams reported about readership after changing their publishing cadence?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "7d4ae2e4cf6b41d8ada7ca61b5e474ad",
+ "response": {
+  "chars": 3538,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:04:38.123540Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

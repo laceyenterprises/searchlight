@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "c6c8ee8703306171",
+ "resolved_url": "https://arxiv.org/html/2510.02408v2",
+ "url": "https://arxiv.org/html/2510.02408v2",
+ "verdicts": {
+  "Across alternative specifications, the estimated increase in publication output for GenAI-assisted writers ranges from roughly 52% to 88%.": 1,
+  "Across alternative specifications, the estimated increase in publication output ranges from roughly 52% to 88%.": 1,
+  "An academic study of 107,418 social and behavioral science authors found publication output among GenAI-assisted writers rose about 19% in 2023, 42% in 2024 and 72% in 2025.": 1,
+  "Mean journal placement (SJR) improved only by roughly 1% among GenAI-assisted writers, and this was less consistent across specifications.": 1,
+  "Productivity gains were largest among early-career researchers and authors from countries linguistically distant from English.": 1,
+  "The authors suggest GenAI-assisted writing may lower barriers and increase researchers' capacity to bring more projects to publication, framed as an association rather than proven causation.": 1,
+  "The data are author-level records from social and behavioral sciences, not editorial teams; GenAI-assisted writing is inferred from lexical markers and the estimates are observational, so they cannot separate adoption growth from publication lags.": 1,
+  "The estimated GenAI-assisted writer publication output advantage grew over time: about 19% in 2023, 42% in 2024, and 72% in 2025 relative to matched comparison authors.": 1,
+  "The estimated productivity gain grew over time: about 19% in 2023, 42% in 2024 and 72% in 2025 relative to matched comparison authors.": 1,
+  "The output increase was accompanied by expanded collaboration networks and more single-authored publications.": 1,
+  "The study estimates a 72% increase in publication output in 2025 among GenAI-assisted writers relative to matched comparison authors in social and behavioral sciences.": 1,
+  "The study estimates that publication output among GenAI-assisted writers was about 72% higher than matched comparison authors in 2025, using a difference-in-differences design.": 1,
+  "The study identifies GenAI-assisted authors by a rise in the share of post-ChatGPT lexical markers in their titles and abstracts relative to their own pre-release baseline, and uses a matched author-level difference-in-differences design.": 1,
+  "The study uses a matched author-level panel of peer-reviewed publications from 2019 to 2025; it measures individual authors, not editorial teams.": 1,
+  "Within authors' annual portfolios, the highest journal placement improved by 5% while the lowest declined by 3%; only the top improvement persisted once annual publication count was held constant.": 1
+ },
+ "version": "insight-verify-v4"
+}

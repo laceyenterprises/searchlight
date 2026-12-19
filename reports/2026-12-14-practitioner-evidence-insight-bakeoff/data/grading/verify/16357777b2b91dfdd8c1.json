@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "7903e6d61e07ea7e",
+ "resolved_url": "https://www.getcreator.io/stats/linkedin-engagement-by-post-type",
+ "url": "https://www.getcreator.io/stats/linkedin-engagement-by-post-type",
+ "verdicts": {
+  "Median comments rise with media count: 3 for text-only, 7 for a single media item and 12 for multi-media posts, so the format lift is conversational rather than just extra reactions.": 1,
+  "On LinkedIn, posts with more than one media item had a median engagement of 99.8 reactions and comments per post, versus 43 for a single media item and 24 for text-only posts.": 1,
+  "Posts with any media attached had a median engagement of 57 versus 27.8 for posts with no media, against 34 for all posts.": 1,
+  "Reposts had a median engagement of 86 and the highest median comments (14), but a repost inherits the counters of the original post, so the figure reflects the original author's audience.": 1,
+  "The multi-media figures come from 66,085 posts across 449 accounts, with each account's own median taken first, and the gap between the top and bottom post type is roughly 4 times.": 1,
+  "The multi-media row rests on a narrow sample (2,275 posts from 90 accounts) and is partly confounded by account quality, since accounts that build multi-image posts tend to invest more in production.": 1
+ },
+ "version": "insight-verify-v4"
+}

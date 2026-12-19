@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e4e6e7261899982b",
+ "resolved_url": "https://www.zendesk.com/customer/techsmith/",
+ "url": "https://www.zendesk.com/customer/techsmith/",
+ "verdicts": {
+  "Before the change, TechSmith's human agents spent time on repeat questions such as product version, system type, or issue summary, leaving less time for resolution.": 1,
+  "TechSmith completed the migration to Zendesk Messaging with AI agents in six weeks.": 1,
+  "TechSmith saw a 94 percent decrease in first response time after migrating to Zendesk Messaging with AI agents.": 1,
+  "TechSmith used an AI agent to handle routine data collection, freeing human agents to focus on complex customer problems, which contributed to faster resolution.": 1,
+  "TechSmith's customer satisfaction (CSAT) reached 89 percent after deploying AI agents and Messaging, exceeding the company's goal.": 1,
+  "TechSmith's full resolution time fell by 54 percent within two months of moving to Zendesk AI agents and Messaging.": 1
+ },
+ "version": "insight-verify-v4"
+}

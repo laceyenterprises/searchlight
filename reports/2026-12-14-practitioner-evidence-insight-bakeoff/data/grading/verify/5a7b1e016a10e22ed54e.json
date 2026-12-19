@@ -1,0 +1,33 @@
+{
+ "capture": "captured",
+ "digest": "a82eab19e0c9fecb",
+ "resolved_url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+ "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean",
+ "verdicts": {
+  "Auma argues that common docs metrics (page views, time on page, thumbs up/down widgets, search volume) measure attention rather than outcomes and so mislead.": 1,
+  "Auma says success must be defined narrowly because a failed API call (such as a 401) still counts as a call under a loose definition.": 1,
+  "Auma's second metric, time to first successful request (TTFSR), measures the time from a developer's first page view to their first successful API call, and is intended to reveal friction between reading and working.": 1,
+  "Auma's third metric, support ticket volume, counts tickets tagged to the documented product, normalised per 1,000 active developers, and served as a lagging guardrail confirming that an experiment win held up.": 1,
+  "Daisy Auma, a developer relations engineer, used task completion rate as the primary metric for API documentation, defined as the share of sessions reaching a defined success event such as a 200 response from the model endpoint after viewing the page.": 0,
+  "In Auma's measurement query, success is a 200 status code within a 24-hour window after the developer's first page view, and TTFSR is reported as a median rather than a mean.": 1,
+  "Success should be defined narrowly as the specific outcome the page promises, because a failed API call (e.g., a 401) would otherwise still count as a call.": 1,
+  "Support ticket volume was used as a metric, defined as tickets tagged to the documented product, normalised per 1,000 active developers.": 1,
+  "Support ticket volume, normalised per 1,000 active developers and tagged to the documented product, was used as a lagging guardrail metric.": 1,
+  "Support ticket volume, tagged to the documented product and normalised per 1,000 active developers, was used as a lagging guardrail metric to confirm that an experiment win held up in the real world.": 1,
+  "TTFSR was used to catch docs where developers eventually succeeded only after trial and error.": 1,
+  "Task completion rate is defined as the share of sessions reaching a defined success event, such as a 200 response from the model endpoint, after viewing the page.": 1,
+  "Task completion was chosen as the primary metric because it most directly reflects the purpose of the page, while TTFSR caught docs where people succeeded only after trial and error.": 1,
+  "The author argues success must be defined narrowly as the specific outcome the page promises, since a failed API call such as a 401 would otherwise still count as a call.": 1,
+  "The author argues that common docs metrics (page views, time on page, thumbs up/down widgets, search volume) measure attention rather than outcomes and mislead.": 1,
+  "The author argues that common documentation metrics such as page views, time on page, feedback widgets and search volume measure attention rather than outcomes.": 1,
+  "The author of the DEV Community article used task completion rate as the primary metric, defined as the share of sessions that reach a defined success event after viewing the page.": 0,
+  "The author used task completion rate as the primary docs metric, defined as the share of sessions that reach a defined success event (e.g., a 200 response from the model endpoint) after viewing the page.": 1,
+  "The author used task completion rate as the primary documentation metric, defined as the share of sessions reaching a defined success event (e.g., a 200 response from the model endpoint) after viewing the page.": 1,
+  "The method used a 24-hour window to define what counts as success 'after reading the docs', and the median rather than the mean for TTFSR to avoid distortion from outliers.": 1,
+  "Ticket volume served as a lagging guardrail to confirm that an experiment win held up in the real world.": 1,
+  "Time to first successful request (TTFSR) measures the time from a developer's first page view to their first successful API call, and the desired direction is down.": 1,
+  "Time to first successful request (TTFSR) measures the time from a developer's first page view to their first successful API call, and the goal is to reduce it.": 1,
+  "Time to first successful request (TTFSR) measures the time from a developer's first page view to their first successful API call, and the team wanted it to go down.": 1
+ },
+ "version": "insight-verify-v4"
+}

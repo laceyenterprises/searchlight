@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "32d72f16a8b75568",
+ "resolved_url": "https://aws.amazon.com/blogs/architecture/how-agentflo-built-ai-sales-agents-with-amazon-bedrock-agentcore-part-2/",
+ "url": "https://aws.amazon.com/blogs/architecture/how-agentflo-built-ai-sales-agents-with-amazon-bedrock-agentcore-part-2/",
+ "verdicts": {
+  "AgentFlo/Salesflo compared agent-assisted customer journeys with a control group over 90 days, reporting +12% net revenue, +15% conversion, and +8% average order value.": 1,
+  "The AgentFlo write-up does not disclose whether its control group was randomized or how customers were assigned.": 1
+ },
+ "version": "insight-verify-v4"
+}

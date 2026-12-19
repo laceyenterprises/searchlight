@@ -1,0 +1,28 @@
+{
+ "capture": "captured",
+ "digest": "c6e2d7c75c2e3fdb",
+ "resolved_url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+ "url": "https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group",
+ "verdicts": {
+  "At Expedia Group, individual low-scoring sampled production traces enter a LangSmith annotation queue where a reviewer confirms the failure and the trace is added to the development dataset.": 1,
+  "Expedia Group applies evaluators to sampled production traffic, and the production evaluators are a subset of those run offline.": 1,
+  "Expedia Group builds one small, focused dataset per failure mode, grouped into functional behavior, reliability under repeated runs, red-team and safety, and brand and tone.": 1,
+  "Expedia Group calibrates every LLM judge against human labels before it gates anything, and the faithfulness judge's calibration is tracked with Cohen's kappa, true positive rate and true negative rate, each with a 95% lower bound.": 1,
+  "Expedia Group keeps evaluations as code and configuration in each team's repository, so they are reviewed in pull requests and runnable in CI, with the LangSmith UI used for reading and comparing results.": 1,
+  "Expedia Group requires every LLM judge to be calibrated against human labels before it is allowed to gate anything.": 1,
+  "Expedia Group routes low-scoring production traces to a LangSmith annotation queue, where a reviewer confirms the failure before the trace is added as a new example to the development dataset.": 1,
+  "Expedia Group samples recent production traces with a scheduled Kubernetes job, scores them with online evaluators, and sends low-scoring traces to a LangSmith annotation queue for reviewer confirmation.": 1,
+  "Expedia Group splits every evaluation dataset into a development set and a held-out test set so that teams never tune against the test set.": 1,
+  "Expedia Group uses an LLM judge named answer_faithfulness that checks whether an answer makes only claims supported by the retrieved sources, returning PASS or FAIL and quoting the unsupported claim.": 1,
+  "Expedia Group uses human review to calibrate LLM judges rather than to grade production traffic.": 1,
+  "Expedia Group writes evaluators once as plain functions of an agent's inputs and outputs, and runs them on developer machines, in the CI gate on every pull request, and on sampled production traffic.": 1,
+  "Expedia Group's LLM judges use a model at least one capability tier above the agent's own model, from a different model family.": 1,
+  "Expedia Group's evaluation lifecycle starts from product requirements: each way the agent can fail becomes a metric, so requirements are written into the evaluation suite.": 1,
+  "Expedia Group's faithfulness judge has a known limitation: it cannot judge claims that need knowledge outside the retrieved sources.": 1,
+  "Expedia Group's faithfulness judge rubric asks whether each claim in the answer is supported by the retrieved sources, and a code check confirms that every citation points to a retrieved source.": 1,
+  "Expedia Group's faithfulness judge takes the question, the answer and the retrieved sources as inputs, and uses structured output with reasoning before the verdict.": 1,
+  "Expedia Group's seven-step evaluation loop runs from product requirements through to production traffic feeding back into the datasets.": 1,
+  "Expedia's judges use a different model family at least one capability tier above the agent's model and are calibrated against human labels.": 1
+ },
+ "version": "insight-verify-v4"
+}

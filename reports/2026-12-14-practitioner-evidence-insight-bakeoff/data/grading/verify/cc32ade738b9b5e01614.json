@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "0634fa3872775863",
+ "resolved_url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+ "url": "https://agentgrading.ai/guides/how-to-eval-a-rag-agent-groundedness",
+ "verdicts": {
+  "agentgrading.ai lists failure modes including nonexistent but real-looking citations, true claims attributed to the wrong document, outdated sources, and test sets limited to answerable questions.": 1,
+  "agentgrading.ai recommends abstention testing with questions the corpus cannot answer, targeting near-100% abstention on out-of-scope questions.": 1,
+  "agentgrading.ai recommends confirming that each cited source is in the retrieved set and contains the attributed information.": 1,
+  "agentgrading.ai says RAGAS faithfulness is a reasonable sub-check but does not test abstention or citation accuracy.": 1,
+  "agentgrading.ai says a groundedness eval that skips abstention testing will miss the agent's most common and most dangerous failure mode.": 1,
+  "agentgrading.ai says a single answer-level verdict can hide an answer that is about 80% grounded and 20% fabricated, so answers should be split into claims and each checked against retrieved passages.": 1,
+  "agentgrading.ai suggests running deterministic checks such as citation existence and valid page numbers as code on every commit, and the full claim-level LLM-judge pass pre-release.": 1,
+  "agentgrading.ai suggests validating the eval with a reference panel of known-good, known-broken (loose citations) and known-sabotaged (fabricated citations) agents.": 1,
+  "agentgrading.ai warns that if the eval cannot separate the reference agents, it may be measuring length or fluency.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "4ea3eee59041a06d",
+ "resolved_url": "https://artifio.ai/blog/ai-content-workflow-automation",
+ "url": "https://artifio.ai/blog/ai-content-workflow-automation",
+ "verdicts": {
+  "AI directly affects research synthesis, outline generation, and first draft creation, which together make up roughly 60% of total content creation time.": 1,
+  "AI-assisted research synthesis can compress research from about 45 minutes of manual work to 10-15 minutes.": 1,
+  "Artifio claims AI typically saves 40-60% of total content production time, with research and drafting seeing the largest savings.": 1,
+  "Artifio reports that simple CMS formatting automation saves 5-10 minutes per piece of content.": 1,
+  "Artifio says AI directly affects research synthesis, outlining and first-draft creation, which make up roughly 60% of total content creation time.": 1,
+  "Artifio states that AI-assisted research synthesis can cut research time from about 45 minutes of manual work to 10-15 minutes.": 1,
+  "Artifio states that editing AI-generated drafts takes longer than editing a draft written manually, which offsets some of the time saved in drafting.": 1,
+  "Artifio states that first draft generation time drops from about 90 minutes of manual writing to 10-15 minutes of prompting and AI generation.": 1,
+  "Artifio states that outlining time drops from 15 minutes of manual structuring to 3-5 minutes of prompt-and-review with AI.": 1,
+  "Editing AI-generated drafts takes longer than editing a manually written draft, partly offsetting the drafting time savings.": 1,
+  "First draft generation drops from about 90 minutes of manual writing to 10-15 minutes of prompting and AI generation.": 1,
+  "Outlining time drops from 15 minutes of manual structuring to 3-5 minutes of prompt-and-review with AI.": 1
+ },
+ "version": "insight-verify-v4"
+}

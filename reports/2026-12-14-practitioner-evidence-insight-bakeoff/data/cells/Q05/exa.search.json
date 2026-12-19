@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T07:00:12.540655Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 8930,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-25",
+   "sha256": null,
+   "sha256_kept": "0a4df26d29690b90395c4d0819b15dba95fe763b5b163806066d616ac26fa43c",
+   "title": "Full Disclosure, Less Trust? How the Level of Detail about AI Use in News Writing Affects Readers' Trust | Proceedings of the 2026 ACM Conference on Fairness, Accountability, and Transparency",
+   "url": "https://dl.acm.org/doi/abs/10.1145/3805689.3812386"
+  },
+  {
+   "chars_delivered": 7607,
+   "chars_kept": 5356,
+   "clip": true,
+   "published": "2026-09-22",
+   "sha256": null,
+   "sha256_kept": "176001e456e1a5e98c2b1c8848ff71db2b580e370114672e5684ccc30d2ee72a",
+   "title": "Seeing AI in the Byline: Disclosure Labels, Visual Scrutiny, and Trust in AI‐Attributed News - Zheng - 2026 - Journal of Applied Social Psychology - Wiley Online Library",
+   "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jasp.70084"
+  },
+  {
+   "chars_delivered": 6993,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-01",
+   "sha256": null,
+   "sha256_kept": "9bb18d26b1c50ca0e0e1d929e9bcd0e20696ae27fcaddd7453bfbec3c892fbaa",
+   "title": "Does labelling AI-generated content build or erode trust? A national experiment on label intensity, credibility, policy support, and willingness to pay",
+   "url": "https://doi.org/10.2139/ssrn.7086474"
+  },
+  {
+   "chars_delivered": 8864,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-05",
+   "sha256": null,
+   "sha256_kept": "acd9a657863a1d8a28ed257b9e37d2b24e778fb339a80cff0d95dd0d3823d402",
+   "title": "When news is “written by artificial intelligence”: a systematic review of provenance and disclosure cues in journalism and their effects on credibility and trust",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13183635/"
+  },
+  {
+   "chars_delivered": 6249,
+   "chars_kept": 5583,
+   "clip": true,
+   "published": "2026-03-25",
+   "sha256": null,
+   "sha256_kept": "392481245c20cacd4979c1d1a5f164345ef92aa0a35c5968e047716272ccabb7",
+   "title": "Man vs. machine: Multi-country experimental evidence on the quality and perceptions of AI-generated research blog content | PLOS One",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0342852"
+  },
+  {
+   "chars_delivered": 7686,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "2c6d351225fcc3895eac95a79a83931c1286dfe9284bf492bbe3f3ec38d894ff",
+   "title": "Label or not: AI-generated news labels and perceived credibility among Chinese readers",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789970/"
+  },
+  {
+   "chars_delivered": 6253,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-29",
+   "sha256": null,
+   "sha256_kept": "e51405497f620bd6fb51c2f50981fe34b6d447ea9c4b64f82842fbf9f47cfab4",
+   "title": "Quality perceptions and intended engagement in response to AI-generated and AI-assisted news | Scientific Reports",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0"
+  },
+  {
+   "chars_delivered": 3323,
+   "chars_kept": 3329,
+   "clip": false,
+   "published": "2026-03-30",
+   "sha256": null,
+   "sha256_kept": "8dcb08928acee95560f4205a956c52f7f5bb9a819426765f1e5a5280a3c29d0a",
+   "title": "Authorship Attribution and Trust in AI-Generated Scientific Texts: An Experimental Study\n\t\t\t\t\t\t\t| Psychology. Journal of the Higher School of Economics",
+   "url": "https://psy-journal.hse.ru/en/article/view/40695"
+  },
+  {
+   "chars_delivered": 6251,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-22",
+   "sha256": null,
+   "sha256_kept": "7ea32ff6093d5a7947a4dc28886fec450cc7656f3c7a6118489be7777c3d51cc",
+   "title": "Understanding Reader Perception Shifts upon Disclosure of AI Authorship",
+   "url": "https://arxiv.org/html/2510.24011"
+  },
+  {
+   "chars_delivered": 6250,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-14",
+   "sha256": null,
+   "sha256_kept": "5ad6990cbb025c7f982c5c04f30b64c9264a8ebb066009eeeb12f69a52b182b6",
+   "title": "Full Disclosure, Less Trust? How the Level of Detail about AI Use in News Writing Affects Readers’ Trust",
+   "url": "https://arxiv.org/html/2601.09620"
+  }
+ ],
+ "latency_ms": 1733.8,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q05",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What have publishers or researchers measured about reader trust when an article is disclosed as AI-assisted?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "24afbb1732414a6f98b6a57c74248692",
+ "response": {
+  "chars": 88591,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T07:00:10.806834Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

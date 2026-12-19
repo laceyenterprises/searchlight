@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "67842a08896c01bf",
+ "resolved_url": "https://latitude.so/blog/how-to-generate-ai-evaluations-from-production-data",
+ "url": "https://latitude.so/blog/how-to-generate-ai-evaluations-from-production-data",
+ "verdicts": {
+  "Latitude argues random sampling wastes reviewer time and recommends reviewing traces with warning signs such as long sessions, high token use, resubmitted requests, unexpected tool-call sequences, or hedging.": 1,
+  "Latitude claims targeted queues give 5–10x more signal and suggests running evaluators on 10–30% of traces, 100% for high-severity failures.": 1
+ },
+ "version": "insight-verify-v4"
+}

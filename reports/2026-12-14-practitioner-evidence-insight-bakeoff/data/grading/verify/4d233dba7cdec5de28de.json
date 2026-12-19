@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "10b6f132da6588c6",
+ "resolved_url": "https://stateofdocs.com/blog/open-source-documentation-at-scale-a-conversation-with-dbt-labs-mirna-wong-and-matt-shaver",
+ "url": "https://stateofdocs.com/blog/open-source-documentation-at-scale-a-conversation-with-dbt-labs-mirna-wong-and-matt-shaver",
+ "verdicts": {
+  "dbt Labs is experimenting with comparing a particular feature's adoption rate against docs views to see how the docs contribute to adoption of that feature, though it is tricky because of many variables.": 1,
+  "dbt Labs monitors GitHub repository health metrics: PRs opened per month, new contributors, and issues opened and closed.": 1,
+  "dbt Labs tracks conversions, measuring how many people who read the docs have signed up for its dbt Cloud SaaS product.": 1,
+  "dbt Labs tracks whether docs readers arrive from the dbt Cloud SaaS product, to understand their journey.": 1,
+  "dbt Labs uses on-page behavior tools that show rage quits, quick entry and exit, scroll depth, and time spent lingering in particular sections.": 1,
+  "dbt Labs uses standard documentation analytics: page views, engagement sessions, referrals, and search data.": 1
+ },
+ "version": "insight-verify-v4"
+}

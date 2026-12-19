@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "0fb71876b1ade9f0",
+ "resolved_url": "https://protolabsai.github.io/protoAgent/reference/knowledge.html",
+ "url": "https://protolabsai.github.io/protoAgent/reference/knowledge.html",
+ "verdicts": {
+  "In protoAgent, memory review state depends on who wrote it: operator writes start confirmed, while agent and extracted memories start pending.": 1,
+  "protoAgent memories carry a `provenance` field and a `review_state` field (pending, confirmed, rejected) to indicate origin and confidence/vetting.": 1,
+  "protoAgent sorts automatically injected knowledge hits by trust tier after retrieval, keeping relevance order within each tier.": 1,
+  "protoAgent's knowledge settings use a numeric trust tier (`knowledge.inject_min_trust`, default 1 for external/unknown sources) to gate which knowledge sources are automatically injected into the agent.": 1,
+  "protoAgent's knowledge_search results expose the source's trust tier in citations, along with collection and source, though the trust floor does not affect knowledge_search itself.": 1,
+  "protoAgent's trust floor can be set to 2 to admit agent-derived and operator-authored content, or to 3 to admit operator content only.": 1
+ },
+ "version": "insight-verify-v4"
+}

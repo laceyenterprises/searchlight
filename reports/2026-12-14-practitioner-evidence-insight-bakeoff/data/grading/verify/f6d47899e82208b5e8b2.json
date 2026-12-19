@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "40e61573f3fd6e7d",
+ "resolved_url": "https://surrealdb.com/docs/agent-memory/welcome/accuracy-promise",
+ "url": "https://surrealdb.com/docs/agent-memory/welcome/accuracy-promise",
+ "verdicts": {
+  "In SurrealDB Agent Memory, `source.derived_from` records lineage for reflections, elaborations, consolidations and collective promotion.": 1,
+  "In SurrealDB Agent Memory, `source.ref` identifies the originating turn, document, or trace, and `source.span` gives character positions for quoting the originating passage.": 1,
+  "SurrealDB Agent Memory attaches a `source` object to fact-bearing records, with fields including `source.kind`, `source.ref`, `source.span`, `source.trust` and `source.derived_from`.": 1,
+  "SurrealDB Agent Memory gives model-derived facts (reflection, elaboration, consolidation) their own `source.kind`, a `source.derived_from` link and a lower default trust than human turns or authoritative documents.": 1,
+  "SurrealDB Agent Memory stores confidence as `attribute.confidence` (the reconciler posterior), kept separate from `source.trust`.": 1,
+  "SurrealDB Agent Memory's `source.kind` field labels the origin type of a record, with values such as turn, document, reflect, elaboration and consolidation.": 1,
+  "SurrealDB Agent Memory's `source.trust` field sets a default weight for how authoritative a source stream is, such as a curated document versus a casual turn.": 1
+ },
+ "version": "insight-verify-v4"
+}

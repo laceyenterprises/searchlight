@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "70bbaf4fe3899bf0",
+ "resolved_url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa",
+ "url": "https://5star-articles.com/editorial-qa-for-ai-optimized-content-new-checkpoints-for-fa/",
+ "verdicts": {
+  "Article schema must include headline, author, datePublished, dateModified, and mainEntityOfPage.": 1,
+  "Every factual assertion must be mapped to a source via an inline reference ID linking to a source record in the CMS or fact-log.": 1,
+  "Fact-checking must use a two-pass verification, with an independent pass re-tracing every reference.": 1,
+  "Quotes require provenance metadata (speaker, role, organization, timestamp), a context line, and paraphrases must be explicitly labeled with the original phrasing recorded.": 1,
+  "The checklist requires ClaimReview markup for contentious claims or research critiques.": 1,
+  "The editorial QA checklist requires JSON-LD Article schema to be present and to validate against schema.org and Google's structured data testing tool.": 1
+ },
+ "version": "insight-verify-v4"
+}

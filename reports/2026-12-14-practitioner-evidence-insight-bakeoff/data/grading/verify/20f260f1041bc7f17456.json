@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "835b667149558fa1",
+ "resolved_url": "https://habr.com/ru/articles/1102936/",
+ "url": "https://habr.com/ru/articles/1102936/",
+ "verdicts": {
+  "After launch, the Habr-reported agent resolved 1,647 requests (53.5%) with a median of 12 minutes.": 1,
+  "In a Habr-reported distribution-software support queue, the median time to a substantive solution or agreed incident update fell from 21h 52m to 22m after the AI agent launch.": 1,
+  "In the Habr-reported queue, 743 requests escalated to engineers had a median of 6h 46m, and 688 requests that bypassed the agent took about 19h.": 1,
+  "In the same queue, median time to formal CRM closure fell from 70h 18m to 49h 02m.": 1,
+  "In the same queue, the 90th percentile time to a substantive solution or agreed incident update fell from 211h 41m to 76h 36m.": 1,
+  "In the same queue, the 90th percentile time to formal CRM closure fell from 307h 50m to 188h 29m.": 1,
+  "The Habr comparison used 1,876 closed requests before launch and 3,078 after, excluding the July 16 launch day.": 1
+ },
+ "version": "insight-verify-v4"
+}

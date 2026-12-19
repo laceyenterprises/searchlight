@@ -1,0 +1,547 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "cell_sha": "fedda797e7ea17a7",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "higher AI adoption is associated with an increase in both software delivery throughput and software delivery instability.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The 2025 DORA report associates higher AI adoption with increases in both software delivery throughput and software delivery instability (this concerns software delivery, not editorial publication throughput).",
+   "url": "https://dora.dev/insights/balancing-ai-tensions/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the aggregate effect — hours saved per title, consistency improvements, faster time-to-market — is substantial.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The edtek.ai survey says AI assistance across copy editing, metadata generation, index creation, translation and formatting has produced substantial aggregate gains in hours saved per title and faster time-to-market at most publishers.",
+   "url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they can produce drafts faster than they can review them, which means the backlog grows and nothing gets published in a timely way.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The geoseolab article states that teams scaling AI content without planning for expert review can produce drafts faster than they can review them, causing the backlog to grow and publication to be delayed.",
+   "url": "https://geoseolab.com/blog/ai-content-is-cheap-to-produce-why-is-it-still-expensive-to-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The quantity of posts stayed about the same, but posts were getting longer, more detailed, and more demanding to produce.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "After reviewing time tracking data a couple of months after adopting AI, the HubSpot blog team found the quantity of posts stayed about the same.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This can reduce manual first-pass drafting work, but the net benefit depends on the time required for research, verification and editing.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The AI Workforce guide says the net productivity benefit of AI-assisted drafting depends on the time needed for research, verification and editing, so faster generation does not automatically mean a productivity gain.",
+   "url": "https://www.aiworkforce.co.uk/blogs/best-ai-tools-for-content-creation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "the number of submissions to _Organization Science_ has increased by 42% since November 2022, when ChatGPT was launched.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Submissions to the journal Organization Science have increased by 42% since ChatGPT's launch in November 2022.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A single headline like \"40 percent faster to publish with quality scores flat within margin\" is worth more than any raw throughput number",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The guide gives an illustrative example headline of '40 percent faster to publish with quality scores flat within margin' as the kind of combined speed-and-quality result worth reporting, rather than a measured result from a specific editorial team.",
+   "url": "https://www.llmcms.org/guides/how-to-measure-the-impact-of-ai-on-content-production-time-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Marketing AI users report saving an average of 11 hours per week (ZoomInfo)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Marketing AI users report saving an average of 11 hours per week, according to ZoomInfo.",
+   "url": "https://askylabs.com/learn/agentic-content-automation/ai-first-editorial-strategy-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "With the assistance of AI tools, they can independently handle editing, marketing and distribution.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Grundy (2026) reports that with AI tools, authors can independently handle editing, marketing and distribution, and no longer need a completed manuscript to pitch to agents or publishers; this is qualitative, not a measured throughput change.",
+   "url": "https://www.emerald.com/aiie/article/2/2/247/1365521/Guest-editorial-AI-assisted-academic-writing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "a phenomenon where individual developer efficiency gains fail to translate into measurable organizational throughput",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The GitHub Copilot field study (a single-company study of software engineers, not editorial teams) found that individual developer efficiency gains did not translate into measurable organizational throughput, which the authors call the efficiency-throughput gap.",
+   "url": "https://cacm.acm.org/research/beyond-the-hype-the-efficiency-throughput-gap-with-github-copilot/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the time saved in creation is frequently re-allocated to auditing and verification.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "DORA's qualitative analysis found that time saved in initial code generation is frequently re-allocated to auditing and verification.",
+   "url": "https://dora.dev/insights/balancing-ai-tensions/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "dramatically reducing copy editor time per manuscript while maintaining or improving quality.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "AI-assisted copy editing against house style guides is reported to dramatically reduce copy editor time per manuscript while maintaining or improving quality.",
+   "url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When production outpaces review, articles pile up waiting for approval, and the work-in-progress becomes its own cost. Drafts go stale before they're published.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The geoseolab article states that when AI content production outpaces editorial review, articles pile up awaiting approval and drafts go stale before publication.",
+   "url": "https://geoseolab.com/blog/ai-content-is-cheap-to-produce-why-is-it-still-expensive-to-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posts were getting longer, more detailed, and more demanding to produce",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HubSpot's blog posts became longer, more detailed, and more demanding to produce after AI adoption, rather than output volume increasing.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Measure the complete workflow, including review and correction time, rather than assuming faster generation automatically produces a productivity gain.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The AI Workforce guide advises measuring the complete workflow, including review and correction time, rather than assuming faster generation produces a productivity gain. It reports no measured throughput figures.",
+   "url": "https://www.aiworkforce.co.uk/blogs/best-ai-tools-for-content-creation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "The authors analyzed **6,957 manuscript submissions** and **10,389 peer reviews** entered directly into the journal’s editorial system between January 2021 and February 2026",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The study analyzed 6,957 manuscript submissions and 10,389 peer reviews from Organization Science's editorial system between January 2021 and February 2026.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A team that tracks only \"time to first draft\" will celebrate a metric that improved while the metric that pays the bills, time from brief to published, quietly regressed.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The guide says that tracking only time to first draft can show an improvement while the time from brief to published, the metric that matters for cost, quietly gets worse.",
+   "url": "https://www.llmcms.org/guides/how-to-measure-the-impact-of-ai-on-content-production-time-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only 7% of marketers publish AI-generated content without editing, while 56% significantly revise it (ColorWhistle).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Only 7% of marketers publish AI-generated content without editing, while 56% significantly revise it, per ColorWhistle.",
+   "url": "https://askylabs.com/learn/agentic-content-automation/ai-first-editorial-strategy-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "GenAI serves as a co-creation avatar in writing literary pieces, self-publishing and marketing (Grundy, 2026).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The guest editorial describes GenAI as a co-creation tool in writing, self-publishing and marketing, but gives no measured publication throughput figures for editorial teams.",
+   "url": "https://www.emerald.com/aiie/article/2/2/247/1365521/Guest-editorial-AI-assisted-academic-writing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "our subsequent monitoring of PRs and LOC for participants from December 2024 to May 2025 showed no statistical improvements",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Follow-up monitoring of participants' pull requests (PRs) and lines of code (LOC) from December 2024 to May 2025 showed no statistical improvements after Copilot adoption.",
+   "url": "https://cacm.acm.org/research/beyond-the-hype-the-efficiency-throughput-gap-with-github-copilot/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "90% of technology professionals now use AI at work, and over 80% believe it has increased their productivity.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The 2025 DORA State of AI-assisted Software Development report found 90% of technology professionals use AI at work and over 80% believe it has increased their productivity.",
+   "url": "https://dora.dev/insights/balancing-ai-tensions/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Quality is equivalent and time savings are significant.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Metadata and classification generation (BISAC codes, keywords, descriptions, subject tags) is now largely automated with editorial review, with equivalent quality and significant time savings.",
+   "url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Publishing forty articles a month sounds impressive, but if twenty of them need major rework, eight are never used, and five have to be pulled after publication",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The geoseolab article gives a hypothetical example in which publishing forty articles a month yields much smaller real output because many need rework, go unused or are pulled after publication.",
+   "url": "https://geoseolab.com/blog/ai-content-is-cheap-to-produce-why-is-it-still-expensive-to-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The time AI saved in drafting was being absorbed by everything else a competitive post requires.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "At HubSpot's blog, time saved by AI in drafting was absorbed by other work required for a competitive post, such as testing software, sourcing expert quotes, and in-depth reviews.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "As production becomes easier to automate, review capacity becomes an increasingly important part of the workflow.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The AI Workforce guide says that as production becomes easier to automate, review capacity becomes a more important part of the workflow.",
+   "url": "https://www.aiworkforce.co.uk/blogs/best-ai-tools-for-content-creation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "the writing quality in manuscripts submitted in January 2026 was 1.28 standard deviations lower than that of those submitted in January 2021.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Writing readability of manuscripts submitted to Organization Science in January 2026 was 1.28 standard deviations lower (Flesch Reading Ease) than in January 2021.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If AI shifts effort from drafting into checking, you can feel faster while your actual cycle time gets worse.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The guide states that AI can make editors feel faster while actual cycle time worsens, because AI shifts effort from drafting into checking.",
+   "url": "https://www.llmcms.org/guides/how-to-measure-the-impact-of-ai-on-content-production-time-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Companies using AI in marketing see 22% higher ROI and 32% more conversions when they get this balance right (Arvow).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Companies using AI in marketing see 22% higher ROI and 32% more conversions when they balance human review and automation well, per Arvow.",
+   "url": "https://askylabs.com/learn/agentic-content-automation/ai-first-editorial-strategy-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "highly cited studies are concentrating on GenAI while indicating a thematic shift towards its literacy, academic integrity and ethics in academic research.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A bibliometric analysis by Mittal et al. (2026) of 2015-2024 research found highly cited studies concentrating on GenAI, with a thematic shift toward literacy, academic integrity and ethics, rather than reporting throughput measurements.",
+   "url": "https://www.emerald.com/aiie/article/2/2/247/1365521/Guest-editorial-AI-assisted-academic-writing",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the objective output metrics we used (e.g., monthly PR count and monthly LOC) are, at best, proxies for engineering productivity",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The study used monthly PR count and monthly LOC as objective output metrics, which the authors describe as imperfect proxies for engineering productivity.",
+   "url": "https://cacm.acm.org/research/beyond-the-hype-the-efficiency-throughput-gap-with-github-copilot/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "30% of developers currently report little to no trust in the code generated by AI.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The 2025 DORA report found that 30% of developers report little to no trust in AI-generated code.",
+   "url": "https://dora.dev/insights/balancing-ai-tensions/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "publishers adopting AI thoughtfully tend to produce more titles at higher quality with similar staff, rather than shrinking operations.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Publishers adopting AI thoughtfully tend to produce more titles at higher quality with similar staff, rather than shrinking operations.",
+   "url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "verification is usually the largest single block of hours in an AI-assisted workflow",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The geoseolab article says verification is usually the largest single block of hours in an AI-assisted workflow.",
+   "url": "https://geoseolab.com/blog/ai-content-is-cheap-to-produce-why-is-it-still-expensive-to-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In some cases, AI drafting took longer than manual drafting because writers had to spend time verifying what the AI got wrong.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HubSpot's blog team reported that in some cases AI drafting took longer than manual drafting because writers had to verify AI errors.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A team publishing twice as much content that converts at half the rate, or that generates four times as many factual corrections after publication, has not actually gained anything.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The AI Workforce guide says articles published per month is a poor measure of success. Publishing twice as much content that converts at half the rate, or that draws four times as many post-publication factual corrections, is not a gain. This is an illustrative scenario, not a measured result.",
+   "url": "https://www.aiworkforce.co.uk/blogs/best-ai-tools-for-content-creation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "AI has led to a deterioration of prose in submitted manuscripts and reviews",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The authors report that AI has worsened prose quality in both submitted manuscripts and reviews, rather than improving it.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A healthy AI workflow reduces revision rounds over time as prompts, schemas, and editor habits mature.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The guide says a healthy AI workflow reduces revision rounds over time as prompts, schemas, and editor habits mature.",
+   "url": "https://www.llmcms.org/guides/how-to-measure-the-impact-of-ai-on-content-production-time-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "teams relying solely on manual prompting hit a ceiling. Each new piece of content requires a new prompt.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Teams relying solely on manual prompting hit a ceiling at scale because each new piece of content requires a new prompt and consistency depends on the prompt writer.",
+   "url": "https://askylabs.com/learn/agentic-content-automation/ai-first-editorial-strategy-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The largest time savings were reported in coding (1.06 hours per week) and testing (1.56 hours per week).",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "After Copilot adoption, participants reported time savings of 1.06 hours per week in coding and 1.56 hours per week in testing.",
+   "url": "https://cacm.acm.org/research/beyond-the-hype-the-efficiency-throughput-gap-with-github-copilot/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "thematic deep dive into 1,110 open-ended survey responses from Google software engineers in Q3 2025.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The DORA thematic analysis covered 1,110 open-ended survey responses from Google software engineers in Q3 2025.",
+   "url": "https://dora.dev/insights/balancing-ai-tensions/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This is the most mature application of AI in publishing and the one producing clearest ROI.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Production workflows (not drafting) are described as the most mature AI application in publishing and the one producing the clearest ROI.",
+   "url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Time from brief to publication shows whether the process is moving or getting stuck in review.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The geoseolab article recommends tracking time from brief to publication to show whether the AI-assisted process is moving or stuck in review.",
+   "url": "https://geoseolab.com/blog/ai-content-is-cheap-to-produce-why-is-it-still-expensive-to-scale/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "these so-called AI hallucinations turned fact-checking from a light final step into one of the most time-consuming parts of the process.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "AI hallucinations turned fact-checking at HubSpot's blog from a light final step into one of the most time-consuming parts of the process.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If output rises while factual correction burden also rises sharply, measure the net effect rather than assuming increased publishing volume represents a productivity gain.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The AI Workforce guide says that if output rises while the factual correction burden also rises sharply, teams should measure the net effect rather than assume higher publishing volume is a productivity gain.",
+   "url": "https://www.aiworkforce.co.uk/blogs/best-ai-tools-for-content-creation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "The quality of peer review reports also deteriorated sharply after ChatGPT was released, driven by an increase in reviews written largely with the assistance of generative AI.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Peer review report quality declined sharply after ChatGPT's release, driven by more reviews written largely with generative AI assistance.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Track time from brief created to first draft, first draft to review-ready, review-ready to approved, and approved to published.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The guide recommends measuring cycle time across four lifecycle intervals: brief to first draft, first draft to review-ready, review-ready to approved, and approved to published.",
+   "url": "https://www.llmcms.org/guides/how-to-measure-the-impact-of-ai-on-content-production-time-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Of executives adopting AI agents, two-thirds say they are delivering measurable value through increased productivity (PwC).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Two-thirds of executives adopting AI agents say they deliver measurable value through increased productivity, per PwC.",
+   "url": "https://askylabs.com/learn/agentic-content-automation/ai-first-editorial-strategy-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "average weekly work hours decreasing from 44.77 to 40.83",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Participants' self-reported average weekly work hours decreased from 44.77 to 40.83 after Copilot adoption.",
+   "url": "https://cacm.acm.org/research/beyond-the-hype-the-efficiency-throughput-gap-with-github-copilot/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the substantive work of shaping a manuscript — argument, structure, voice, pacing — is not being done well by AI in 2026.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "AI is not doing developmental editing (argument, structure, voice, pacing) well in 2026, and tools claiming to replace developmental editors have not met their claims.",
+   "url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "QA time grew too, for reasons beyond what fact-checking was already catching.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HubSpot's blog team reported that QA time grew after AI adoption, beyond what fact-checking already covered.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "these reports have become narrower in scope, focusing more heavily on theoretical discussions and less on the assessment of data and empirical evidence.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "AI-assisted reviews have become narrower, focusing more on theory and less on assessing data and empirical evidence.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "throughput (assets shipped per person per period, or total cycle time), the rework tax (revision rounds and bounce-back rate), and quality (the blind-scored composite)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The guide recommends a dashboard that shows throughput (assets shipped per person per period, or total cycle time), rework tax, and quality for AI cohorts against a control and the pre-AI baseline.",
+   "url": "https://www.llmcms.org/guides/how-to-measure-the-impact-of-ai-on-content-production-time-and-quality",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "time from brief to publication, cost per content asset, agent output quality scores, and human revision rate.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The guide recommends tracking operational metrics such as time from brief to publication, cost per content asset, and human revision rate.",
+   "url": "https://askylabs.com/learn/agentic-content-automation/ai-first-editorial-strategy-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Statistically significant reductions (p ≤ 0.05) were observed in time spent on context shifting, coding, documentation, testing, and total working hours.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Statistically significant reductions in time spent were reported for context shifting, coding, documentation, testing, and total working hours.",
+   "url": "https://cacm.acm.org/research/beyond-the-hype-the-efficiency-throughput-gap-with-github-copilot/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Significant time savings for rights and legal teams.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Contract drafting and review with AI yields significant time savings for rights and legal teams.",
+   "url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For a standard blog post, you’re easily looking at a full day’s work, usually longer.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "HubSpot's blog team formally adopted an AI-first writing model in June 2025, before which a standard post took a full day's work or longer, mostly in drafting.",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "we view the current system as unsustainable.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The editors describe the growing volume of low-quality AI-driven submissions as making the current system unsustainable.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "with 7% reporting no usage during the three months following Copilot deployment",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "7% of participants reported no Copilot usage in the three months after deployment, and self-reported usage correlated moderately-to-strongly with measured usage (Pearson's r = 0.48).",
+   "url": "https://cacm.acm.org/research/beyond-the-hype-the-efficiency-throughput-gap-with-github-copilot/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_403",
+   "quote": "It then produces an “AI assistance score,” which ranges from 0 to 1 and determines the **extent to which AI was used in the analyzed text**.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The researchers used the Pangram tool to produce an AI assistance score from 0 to 1 indicating the extent of AI use in a text.",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the research was conducted within a single company and involved a moderate number of participants, potentially limiting the generalizability of the results",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The authors note the study was within a single company with a moderate sample size, limiting generalizability and statistical power.",
+   "url": "https://cacm.acm.org/research/beyond-the-hype-the-efficiency-throughput-gap-with-github-copilot/",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q01"
+}

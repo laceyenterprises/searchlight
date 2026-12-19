@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "092ee688bb431134",
+ "resolved_url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+ "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+ "verdicts": {
+  "For agent evaluation, the context field is optional when the response contains tool call messages, because the evaluator can extract context from tool call results.": 1,
+  "For multi-chunk retrieval, retrieved context is passed to the evaluators as a single string with chunks concatenated using a separator such as a blank line.": 1,
+  "Groundedness Pro requires query, response and context as inputs and needs no deployment parameter.": 1,
+  "Groundedness Pro uses the Azure AI Content Safety service to detect whether a response is strictly consistent with the context, returning True/False.": 1,
+  "Microsoft Foundry's Groundedness evaluator measures how well a generated response aligns with the given context without fabricating content, scored as Pass/Fail against a threshold on a 1-5 scale.": 1,
+  "The Groundedness evaluator takes the response and context as inputs, with query optional for enhanced scoring, and requires a deployment_name (bring-your-own GPT model as LLM judge).": 1
+ },
+ "version": "insight-verify-v4"
+}

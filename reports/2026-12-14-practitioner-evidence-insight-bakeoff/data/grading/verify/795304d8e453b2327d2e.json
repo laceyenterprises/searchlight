@@ -1,0 +1,27 @@
+{
+ "capture": "captured",
+ "digest": "9d48a0c9d42d6cbf",
+ "resolved_url": "https://verdice.news/article/the-transparency-spectrum-why-reader-trust-depends-on-what-newsrooms-say-about-a-20260515",
+ "url": "https://verdice.news/article/the-transparency-spectrum-why-reader-trust-depends-on-what-newsrooms-say-about-a-20260515",
+ "verdicts": {
+  "A 2024 Trusting News survey of 4,500 American news consumers found 94% said news organizations should disclose when AI is used to produce content.": 1,
+  "A 2024 University of Minnesota Hubbard School study (Toff and Simon) found readers rated an article labeled \"AI-assisted, edited by human journalist\" as 23% more trustworthy than the identical article with no disclosure.": 1,
+  "A 2024 University of Minnesota Hubbard School study (Toff and Simon) found readers rated an article labeled AI-assisted and human-edited as 41% more trustworthy than the same article when AI use was disclosed only after a separate prompt revealed it.": 1,
+  "A March 2025 Reuters Institute survey of 292 news executives found 80% used generative AI in editorial workflows while only 36% had a public-facing policy explaining that use to readers.": 1,
+  "A University of Minnesota Hubbard School study (Toff and Simon, 2024) found readers rated an article labeled \"AI-assisted, edited by human journalist\" as 23% more trustworthy than the identical article with no disclosure.": 1,
+  "Late 2024 Reuters Institute research across the UK, US, Germany, and Brazil found pre-disclosed AI use produced a modest trust discount, with AI-assisted articles rated roughly 10-15% less trustworthy than human-only articles.": 1,
+  "Late-2024 Reuters Institute research across the UK, US, Germany and Brazil found pre-disclosed AI use produced a modest trust discount, with readers rating AI-assisted articles roughly 10-15% less trustworthy than human-only articles.": 1,
+  "Reuters Institute research from late 2024 (UK, US, Germany, Brazil) found that readers who learned of AI involvement after the fact discounted trust by between 35% and 50%.": 1,
+  "Reuters Institute research from late 2024 found pre-disclosed AI use produced a modest trust discount, with readers rating AI-assisted articles roughly 10-15% less trustworthy than human-only articles.": 1,
+  "The Trusting News survey found reader demand for disclosure varied by AI use: 89% wanted disclosure for AI-generated text, 82% for AI-generated images, 71% for translation or transcription, and 43% for spell-check or grammar.": 1,
+  "The Trusting News survey found reader demand for disclosure varied by AI use: 89% wanted to know about AI-generated text, 82% about AI-generated images, 71% about translation or transcription, and 43% about spell-check or grammar.": 1,
+  "The Trusting News survey found reader demand for disclosure varied by use: 89% wanted to know about AI-generated text, 82% AI-generated images, 71% translation or transcription, and 43% spell-check or grammar.": 1,
+  "The Trusting News survey's 94% support for AI disclosure was essentially unchanged across age, political affiliation, and news consumption habits.": 1,
+  "The University of Minnesota study (Toff and Simon, 2024) found an article labeled \"AI-assisted, edited by human journalist\" was rated 23% more trustworthy than the identical article with no disclosure.": 1,
+  "The same Reuters Institute research found post-disclosed AI use, where readers learned of AI involvement after the fact, produced a much larger trust discount of 35% to 50%.": 1,
+  "The same Reuters Institute research found that when readers learned of AI involvement after the fact, the trust discount was between 35% and 50%.": 1,
+  "The same Toff and Simon study found the labeled article was rated 41% more trustworthy than the same article when AI use was disclosed only after a separate prompt revealed it.": 1,
+  "The same University of Minnesota study found the labeled article was rated 41% more trustworthy than the same article when AI use was disclosed only after a separate prompt revealed it.": 1
+ },
+ "version": "insight-verify-v4"
+}

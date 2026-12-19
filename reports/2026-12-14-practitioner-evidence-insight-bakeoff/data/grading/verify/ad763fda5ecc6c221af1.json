@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: near_empty",
+ "digest": "288efaa62b73e7d7",
+ "resolved_url": "https://trysapience.com/blog",
+ "url": "https://trysapience.com/blog/thought-leadership-content-guide",
+ "verdicts": {
+  "A founder's LinkedIn post is reported to generate 7x more impressions and 4x more engagement than the same content posted from a company brand account.": null,
+  "An example results post described a B2B logistics client campaign in which 847 LinkedIn connection requests over 28 days led to 63 replies, 8 booked calls, and 2 deals closed within 30 days.": null,
+  "B2B thought leadership is reported to produce 156% ROI versus 9-10% for typical marketing content.": null,
+  "One founder-operator duo reported that 75% of their pipeline came directly from LinkedIn by the end of a year in which they reached 10 million impressions treating content as a system.": null,
+  "The 2025 Edelman-LinkedIn report found 54% of B2B decision-makers said thought leadership prompted them to research products they weren't previously considering.": null,
+  "The 2025 Edelman-LinkedIn report found 79% of decision-makers are more likely to advocate for a vendor during an RFP if that vendor produces consistent, high-quality thought leadership.": null
+ },
+ "version": "insight-verify-v4"
+}

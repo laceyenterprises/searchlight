@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search.fast",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "fast",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.004
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.8,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:06:50.529484Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 5060,
+   "chars_kept": 4646,
+   "clip": true,
+   "page_chars_delivered": 21771,
+   "page_chars_kept": 17058,
+   "page_clip": true,
+   "page_sha256_kept": "24e0277070f16979a34571c701d1c9ef8e656a082330ae0a8084eccefc2acf0e",
+   "post_step": "fetched",
+   "published": "2026-04-09",
+   "sha256": null,
+   "sha256_kept": "304ff49b0eae4199f86caeeb30795a56a385236fa4a2a4dd345c731293813ef8",
+   "title": "How to set up manual review workflows for AI agent traces - Articles - Braintrust",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces"
+  },
+  {
+   "chars_delivered": 5141,
+   "chars_kept": 4606,
+   "clip": true,
+   "page_chars_delivered": 7956,
+   "page_chars_kept": 6834,
+   "page_clip": true,
+   "page_sha256_kept": "fc68d588215f55b1ca13e4a4d80e95226784c64314bd2b18e0a3c91585f2d9fa",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "999f98990f3ad10fb8766fc50362b87e28d8ebb5ab132c5382e12f42acd41a7c",
+   "title": "Human annotation workflows for reviewing LLM outputs",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs"
+  },
+  {
+   "chars_delivered": 4912,
+   "chars_kept": 4263,
+   "clip": true,
+   "page_chars_delivered": 11074,
+   "page_chars_kept": 7944,
+   "page_clip": true,
+   "page_sha256_kept": "8c2f70d0be6702acd8349b3dc85a31766f5b0d97b60e4d2799632028e58d263c",
+   "post_step": "fetched",
+   "published": "2026-03-23",
+   "sha256": null,
+   "sha256_kept": "bb1cd4bdc58fe85cf40003268854f9da000a4069181ae8a5256bbcb55ae11a47",
+   "title": "Annotate traces to improve LLM quality with Datadog Agent Observability | Datadog",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues"
+  },
+  {
+   "chars_delivered": 3649,
+   "chars_kept": 3296,
+   "clip": true,
+   "published": "2026-10-02",
+   "sha256": null,
+   "sha256_kept": "54fd238106fdf9a1dcc7e541febf13693aa344b09e6a4a46bdee2e8f18f9e633",
+   "title": "Annotation Queues",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues"
+  },
+  {
+   "chars_delivered": 3231,
+   "chars_kept": 2681,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "68cc9a33af6f77d4d16b16556037ae9d06e52b5521e68f92ae2e7c14cc201edc",
+   "title": "Enable experts and collaborators to label traces | Databricks on AWS",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/human-feedback/expert-feedback/label-existing-traces"
+  },
+  {
+   "chars_delivered": 5115,
+   "chars_kept": 4922,
+   "clip": true,
+   "published": "2026-10-07",
+   "sha256": null,
+   "sha256_kept": "373a12bcff71243e26a57032cf90440f4bde4aab349aac5b77ddfe92c2f02071",
+   "title": "Agent-as-a-Judge: Guide, Examples & Best Practices | Arize AI",
+   "url": "https://arize.com/guides/agent-as-a-judge/"
+  },
+  {
+   "chars_delivered": 6294,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "61566ca9660e8bace884bbac4aa9d1527447cf4ad0a98e38330afe1cf7d929a7",
+   "title": "Human review in Agent Observability: new functionality for when a judge isn't enough | Grafana Labs",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/?pg=blog&plcmt=featured-ai"
+  },
+  {
+   "chars_delivered": 6174,
+   "chars_kept": 5975,
+   "clip": true,
+   "published": "2026-10-23",
+   "sha256": null,
+   "sha256_kept": "75656d2794a665740da3187a982dd4fca98c0b1edeef77755b8c170c511b6ea3",
+   "title": "What Is an Annotation Queue | Arize AI",
+   "url": "https://arize.com/glossary/annotation-queue/"
+  },
+  {
+   "chars_delivered": 804,
+   "chars_kept": 823,
+   "clip": false,
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "3a2548c3805d6c15443b4eabfbe0111c8af23892874d8e1b7edfaf01f4be22f0",
+   "title": "Human review in Agent Observability: new functionality for when a judge isn't enough | Grafana Labs",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough?pg=blog"
+  },
+  {
+   "chars_delivered": 4323,
+   "chars_kept": 4069,
+   "clip": true,
+   "published": "2026-02-26",
+   "sha256": null,
+   "sha256_kept": "f97d47b0cfe091e4a732a4caf8cf63d156809115412a130c4c6b0da00edf37bd",
+   "title": "You don't know what your agent will do until it's in production",
+   "url": "https://www.langchain.com/blog/production-monitoring"
+  }
+ ],
+ "latency_ms": 1717.3,
+ "notices": null,
+ "profile_sha256": "7ce93e8b5ea9ffeb4b4ea3b014f78b28e6d42aabd9361eed6578d14d6fbdd70c",
+ "question_id": "Q22",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "fast",
+   "objective": "Find how teams select which production AI agent outputs (traces, responses, actions) get routed to human reviewers, including sampling strategies, confidence or uncertainty thresholds, risk-based triage, LLM-as-judge flagging, user feedback signals, and active-learning prioritization. Best sources are engineering blogs, case studies, vendor documentation (e.g., LangSmith, Arize, Braintrust, Langfuse, Humanloop), and academic or industry papers describing human-in-the-loop review of agent outputs. Pages should include concrete details: selection criteria, sampling rates, thresholds, reviewer queue design, tooling, and measured outcomes like cost, coverage, or error-detection rates.",
+   "search_queries": [
+    "production agent outputs human review sampling",
+    "human-in-the-loop agent output triage criteria",
+    "selecting agent traces for human annotation queue"
+   ],
+   "session_id": "sl-parallel.search.fast-Q22-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "5794b8341f8847bdab4443e53ae527bd",
+ "response": {
+  "chars": 47843,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:06:48.812100Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

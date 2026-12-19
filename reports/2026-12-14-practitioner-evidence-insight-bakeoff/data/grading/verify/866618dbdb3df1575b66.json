@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "286a5d62d89738f0",
+ "resolved_url": "https://www.hexbrief.com/blog/why-company-blogs-go-quiet-after-launch",
+ "url": "https://www.hexbrief.com/blog/why-company-blogs-go-quiet-after-launch",
+ "verdicts": {
+  "Hexbrief argues that a blog going silent after a strong post is a weak signal of engineering health and a stronger signal of publishing incentives.": 1,
+  "Hexbrief recommends readers diversify sources and periodically revisit blogs that went quiet rather than writing them off.": 1,
+  "Hexbrief recommends that readers diversify sources and revisit blogs that went quiet every few months instead of writing them off permanently.": 1,
+  "Hexbrief says a blog's archive retains its value after posting stops, since old posts do not become less true when the feed goes quiet.": 1,
+  "Hexbrief says a company engineering blog's cadence drops immediately when the one or two engineers who champion it change teams, get pulled onto other priorities, or leave, so output reflects staffing as much as engineering quality.": 1,
+  "Hexbrief says cadence drops when the one or two engineers who champion a company engineering blog change teams, get reassigned, or leave.": 1,
+  "Hexbrief says silence after a strong post is a weak signal about engineering health and a much stronger signal about publishing incentives.": 1,
+  "Hexbrief states that a quiet blog's archive keeps its value after posting stops.": 1,
+  "The Hexbrief article reports no readership data from engineering blog teams who changed their publishing cadence; it only says cadence is loosely correlated with underlying engineering quality.": 0,
+  "The Hexbrief post says a quiet engineering blog is not necessarily a dead one and a loud blog is not necessarily a healthy one, because publishing cadence and engineering quality are only loosely correlated.": 1
+ },
+ "version": "insight-verify-v4"
+}

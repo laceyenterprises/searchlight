@@ -1,0 +1,603 @@
+{
+ "arm_id": "parallel.search",
+ "cell_sha": "4053a3ab2c09bbc4",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "By 1 August 2026, the blog had accumulated **463,362 recorded pageviews** .",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 1,
+   "text": "Sahan Serasinghe's engineering blog (sahansera.dev) accumulated 463,362 recorded pageviews between its December 2019 launch and 1 August 2026.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "According to SimilarWeb, the TechBlog gets just over 250,000 pageviews per month .",
+   "quote_found": true,
+   "resolved_url": "https://revision.cool/author/herbertlui/",
+   "source_index": 2,
+   "text": "The Netflix TechBlog gets just over 250,000 pageviews per month according to SimilarWeb.",
+   "url": "https://revision.cool/author/herbertlui",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By October 24, GoatCounter had recorded 4,818 visits to it.",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 3,
+   "text": "Jake Goldsborough's blog post 'Goodbye to the Hard Parts That Never Mattered' recorded 4,818 GoatCounter visits between its September 26 publication and October 24, 2026.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On the 12th October we can see a spike of 15507 views, and on the 13th October we can see a spike of 7373 views",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/posts/2022/10/14/blog-viral/",
+   "source_index": 4,
+   "text": "Jamie Tanna's blog showed a spike of 15,507 views on 12 October 2022 and 7,373 views on 13 October 2022 after his salary-history lessons post was picked up by The Changelog and Hacker News.",
+   "url": "https://www.jvt.me/posts/2022/10/14/blog-viral",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we published 35 technical articles on Zenn over roughly six weeks.",
+   "quote_found": true,
+   "resolved_url": "https://storyie.com/blog",
+   "source_index": 5,
+   "text": "Storyie's engineering team published 35 technical articles on Zenn over roughly six weeks while building their Next.js + Expo diary app, and used the resulting like and bookmark data to analyze what readers engaged with.",
+   "url": "https://storyie.com/blog/zenn-tech-blog-35-articles-learnings",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the result reached the front page of Hacker News and received roughly 80,000 page views in its first week or two.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Ben Dicken's first interactive PlanetScale article (on B-trees with D3 visualizations) received roughly 80,000 page views in its first week or two.",
+   "url": "https://scalingdevtools.com/podcast/episodes/creating-developer-content-that-actually-works-with-planetscale",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Number of visits |270286 |389052 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 7,
+   "text": "Jamie Tanna's site had 270,286 visits in 2024, down from 389,052 in 2023, even though the number of articles stayed at 83 in both years.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "we'll start to get initial insights via an n=1 review of a front page HackerNews post's engagement metrics and see how it performed across time.",
+   "quote_found": true,
+   "resolved_url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "source_index": 8,
+   "text": "The lucalp.dev author reviewed engagement metrics for a single front-page HackerNews post (an n=1 review) to see how it performed over time.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "That submission is now my highest voted submission on HN _by far_ .",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "Luke Hsiao's blog post earned 722 points on Hacker News, and it became his highest-voted HN submission by far.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Mobile |8,700 |51\\.7% |95% |14s |",
+   "quote_found": true,
+   "resolved_url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "source_index": 10,
+   "text": "Vincent Schmalbach's blog analysis, based on a year of Plausible Analytics data covering multiple Hacker News front-page appearances, found mobile visitors numbered 8,700, or 51.7% of the traffic.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just five articles account for roughly 46% of all the pageviews the blog has recorded since launch.",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 1,
+   "text": "The blog's top five articles account for roughly 46% of all pageviews recorded since launch.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "4.62% of those people end up going to the Jobs page—11,550 organic visits each month.",
+   "quote_found": true,
+   "resolved_url": "https://revision.cool/author/herbertlui/",
+   "source_index": 2,
+   "text": "About 4.62% of Netflix TechBlog visitors go to the Jobs page, equating to 11,550 organic visits each month.",
+   "url": "https://revision.cool/author/herbertlui",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On September 28\nalone, it recorded 3,229.",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 3,
+   "text": "Goldsborough's post received 3,229 visits on a single day, September 28, its peak day.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On the 8th May, we can see a spike of 12140 views.",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/posts/2022/10/14/blog-viral/",
+   "source_index": 4,
+   "text": "Jamie Tanna's blog had a spike of 12,140 views on 8 May (2022), one of three popular-post spikes in a five-month analytics window.",
+   "url": "https://www.jvt.me/posts/2022/10/14/blog-viral",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The clear #1 by bookmarks was our multi-tenant feature gate post — 2 ❤️ and 4 🔖 on the day it published.",
+   "quote_found": true,
+   "resolved_url": "https://storyie.com/blog",
+   "source_index": 5,
+   "text": "Storyie's multi-tenant feature gate post was the top post by bookmarks, earning 2 likes and 4 bookmarks on its publication day.",
+   "url": "https://storyie.com/blog/zenn-tech-blog-35-articles-learnings",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It reached the front page of Hacker News and brought many tens of thousands of visits in its first days.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "PlanetScale's interactive article on IO devices and latency, which supported the Metal launch, reached the Hacker News front page and brought many tens of thousands of visits in its first days.",
+   "url": "https://scalingdevtools.com/podcast/episodes/creating-developer-content-that-actually-works-with-planetscale",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Number of blogumentation articles |65 |44 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 7,
+   "text": "Jamie Tanna published 65 blogumentation articles in 2024 versus 44 in 2023.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "started with tracking the scroll depth % of readers and defined `Completion Rate` as a crude \"reached 80-85% of page length\".",
+   "quote_found": true,
+   "resolved_url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "source_index": 8,
+   "text": "The lucalp.dev author tracked reader scroll depth percentage and defined 'Completion Rate' as a reader reaching roughly 80-85% of page length.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "My page views before the spike ranged from about 80 to 200 views.",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "Luke Hsiao's pre-spike page views ranged from about 80 to 200 views per day.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Desktop |7,900 |47\\.1% |94% |19s |",
+   "quote_found": true,
+   "resolved_url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "source_index": 10,
+   "text": "In Vincent Schmalbach's Hacker News traffic data, desktop visitors numbered 7,900 (47.1%), with a 94% bounce rate and an average visit duration of 19 seconds.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|[Simple In-Memory Caching in .NET with `IMemoryCache`](https://sahansera.dev/in-memory-caching-aspcore-dotnet/) |86,975 |",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 1,
+   "text": "The most-viewed article on sahansera.dev, 'Simple In-Memory Caching in .NET with IMemoryCache', had 86,975 lifetime pageviews.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Over 24,000 different people visited the blog in January 2021. The blog served up 30,000 pageviews.",
+   "quote_found": true,
+   "resolved_url": "https://revision.cool/author/herbertlui/",
+   "source_index": 2,
+   "text": "The Shopify Engineering blog had over 24,000 different visitors and 30,000 pageviews in January 2021.",
+   "url": "https://revision.cool/author/herbertlui",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|TLDR Newsletter |2,277 |",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 3,
+   "text": "The TLDR Newsletter was the largest referral source for Goldsborough's post, with 2,277 visits.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On the 17th August, we can see a spike of 6697 views.",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/posts/2022/10/14/blog-viral/",
+   "source_index": 4,
+   "text": "Jamie Tanna's blog had a spike of 6,697 views on 17 August (2022).",
+   "url": "https://www.jvt.me/posts/2022/10/14/blog-viral",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The two articles that reached 3 ❤️ fastest were both about concrete numbers:",
+   "quote_found": true,
+   "resolved_url": "https://storyie.com/blog",
+   "source_index": 5,
+   "text": "Storyie's two fastest posts to reach 3 likes were both about concrete numbers: a solo dev cost breakdown (AWS, Supabase, Cloudflare per month) and a solo dev infrastructure design post.",
+   "url": "https://storyie.com/blog/zenn-tech-blog-35-articles-learnings",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the result reached the front page of Hacker News and received roughly 80,000 page views",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Ben Dicken's first interactive PlanetScale article reached the front page of Hacker News.",
+   "url": "https://scalingdevtools.com/podcast/episodes/creating-developer-content-that-actually-works-with-planetscale",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|[/posts/2022/03/10/spring-failed-applicationcontext/](https://jvt.me/posts/2022/03/10/spring-failed-applicationcontext/) |19370 |18536 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 7,
+   "text": "The most popular page on Jamie Tanna's site in 2024 was a 2022 post on Spring's failed ApplicationContext, with 19,370 pageviews (18,536 unique).",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "1) the analytics respect user privacy and 2) events don't re-trigger if a reader jumps to and from different sections",
+   "quote_found": true,
+   "resolved_url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "source_index": 8,
+   "text": "The lucalp.dev analytics respect user privacy, and scroll events do not re-trigger if a reader jumps between sections.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "There was a sharp drop, and then a slow decline down to about 650 views yesterday.",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "After the HN spike, Luke Hsiao's traffic dropped sharply and then declined slowly to about 650 views per day within roughly two weeks.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Mobile |8,700 |51\\.7% |95% |14s |",
+   "quote_found": true,
+   "resolved_url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "source_index": 10,
+   "text": "Mobile visitors in Schmalbach's Hacker News traffic data had a 95% bounce rate and an average visit duration of 14 seconds.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|[Understanding WebSockets with ASP.NET](https://sahansera.dev/understanding-websockets-with-aspnetcore-5/) |43,272 |",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 1,
+   "text": "The blog's second-most-viewed article, 'Understanding WebSockets with ASP.NET', had 43,272 lifetime pageviews.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Under Clarke’s editorial guidance, the blog now reaches more than 120,000 people each year.",
+   "quote_found": true,
+   "resolved_url": "https://revision.cool/author/herbertlui/",
+   "source_index": 2,
+   "text": "The Shopify Engineering blog reaches more than 120,000 people each year under Anita Clarke's editorial guidance.",
+   "url": "https://revision.cool/author/herbertlui",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Hacker News |978 |",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 3,
+   "text": "Hacker News was the second-largest referrer for the post, sending 978 visits.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On a weekday, we can see an average of 1200 views per day, and 400 views on a weekend.",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/posts/2022/10/14/blog-viral/",
+   "source_index": 4,
+   "text": "Jamie Tanna's baseline traffic averages about 1,200 views per weekday and 400 per weekend day, mostly from search engines.",
+   "url": "https://www.jvt.me/posts/2022/10/14/blog-viral",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts with no reaction after three days almost never recovered",
+   "quote_found": true,
+   "resolved_url": "https://storyie.com/blog",
+   "source_index": 5,
+   "text": "Storyie found that posts with a reaction within the first two days kept accumulating engagement, while posts with no reaction after three days almost never recovered.",
+   "url": "https://storyie.com/blog/zenn-tech-blog-35-articles-learnings",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "These posts do not appear every week; each takes many hours spread over a month or two.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Each of PlanetScale's interactive articles takes many hours spread over a month or two, so they are not published weekly.",
+   "url": "https://scalingdevtools.com/podcast/episodes/creating-developer-content-that-actually-works-with-planetscale",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|[/posts/2024/04/12/use-renovate/](https://jvt.me/posts/2024/04/12/use-renovate/) |12476 |11450 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 7,
+   "text": "The 2024 post recommending Renovate over other dependency update tools drew 12,476 pageviews (11,450 unique), the second most popular page on Jamie Tanna's site.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "completion rate isn't \"comprehensive\" in that it would require readers to go from start to end in it's entirety",
+   "quote_found": true,
+   "resolved_url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "source_index": 8,
+   "text": "The lucalp.dev completion rate is not comprehensive: it misses readers who skip sections due to prior knowledge or lack of interest, since it assumes reading from start to end.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Netlify Analytics keeps a backlog of 30 days of history, meaning that even though I didn’t have analytics enabled before it hit the front page",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "Netlify Analytics, which Luke Hsiao's site used, keeps a 30-day backlog, allowing him to retroactively see the HN traffic impact despite not having analytics enabled beforehand.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Tablet |193 |1\\.1% |91% |11s |",
+   "quote_found": true,
+   "resolved_url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "source_index": 10,
+   "text": "Tablet visitors in Schmalbach's Hacker News traffic data numbered 193 (1.1%), with a 91% bounce rate and an 11-second visit duration.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reaching 307,476 pageviews in its first three and a half years, then adding 155,886 views over the next three years for a total of 463,362 recorded pageviews",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 1,
+   "text": "The blog reached 307,476 pageviews in its first three and a half years, then added 155,886 views over the next three years.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "“Since 2018, the blog’s growth has more than doubled on a yearly basis,” she says.",
+   "quote_found": true,
+   "resolved_url": "https://revision.cool/author/herbertlui/",
+   "source_index": 2,
+   "text": "Shopify Engineering's blog growth has more than doubled yearly since 2018, according to Anita Clarke.",
+   "url": "https://revision.cool/author/herbertlui",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TLDR and Hacker News account for about two-thirds of the article's counted\nvisits.",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 3,
+   "text": "TLDR and Hacker News together accounted for about two-thirds of the post's counted visits.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I've measured at least 35k hits this month",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/posts/2022/10/14/blog-viral/",
+   "source_index": 4,
+   "text": "Jamie Tanna reports measuring at least 35k hits in a month, noting this undercounts because privacy-protecting browsers and extensions block his analytics.",
+   "url": "https://www.jvt.me/posts/2022/10/14/blog-viral",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "our Supabase RLS multi-tenant isolation post received a like and bookmark on day 6",
+   "quote_found": true,
+   "resolved_url": "https://storyie.com/blog",
+   "source_index": 5,
+   "text": "One exception to Storyie's early-engagement rule was its Supabase RLS multi-tenant isolation post, which received a like and a bookmark on day 6, likely from search traffic.",
+   "url": "https://storyie.com/blog/zenn-tech-blog-35-articles-learnings",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|Search Engines |180324 |\n|Websites |7653 |\n|Direct Entry |53530 |\n|Social Networks |23566 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 7,
+   "text": "Search engines were the largest source of traffic to Jamie Tanna's site in 2024 with 180,324 visits, followed by direct entry with 53,530 and social networks with 23,566.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By only considering web readers and not those who would use clippers",
+   "quote_found": true,
+   "resolved_url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "source_index": 8,
+   "text": "The lucalp.dev measurement covers only web readers, not those who use clippers.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Netlify Analytics are server-side, not client-side, so the results should be a more accurate, complete picture of traffic (they do not use sampling).",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "Netlify Analytics is server-side and does not use sampling, so Luke Hsiao considered its traffic results more accurate and complete than client-side analytics.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In 2025, 73k people read the blog.",
+   "quote_found": true,
+   "resolved_url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "source_index": 10,
+   "text": "Vincent Schmalbach reported that his blog was read by 73,000 people in 2025.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "it has reached readers in **at least 184 countries and territories** .",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 1,
+   "text": "The blog has reached readers in at least 184 countries and territories, though earlier geography data is not included.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "24.12% of its traffic is through search , with most being long tail keywords",
+   "quote_found": true,
+   "resolved_url": "https://revision.cool/author/herbertlui/",
+   "source_index": 2,
+   "text": "Netflix TechBlog traffic breakdown (SimilarWeb): 50.48% direct, 13% referrals, 24.12% search, mostly long-tail keywords like \"netflix engineering blog\".",
+   "url": "https://revision.cool/author/herbertlui",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Another 1,155 visits had no recorded referrer.",
+   "quote_found": true,
+   "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+   "source_index": 3,
+   "text": "1,155 visits to the post had no recorded referrer, so their origin (bookmarks, email, private messages, or stripped referrers) is unknown.",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I've been on the front page of Hacker News , /r/programming on reddit , and The Changelog , as well as being featured in several popular newsletters.",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/posts/2022/10/14/blog-viral/",
+   "source_index": 4,
+   "text": "Jamie Tanna's posts have reached the front page of Hacker News and /r/programming, and been featured in The Changelog and several newsletters.",
+   "url": "https://www.jvt.me/posts/2022/10/14/blog-viral",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "two posts with 3+ likes, one post with 4 bookmarks",
+   "quote_found": true,
+   "resolved_url": "https://storyie.com/blog",
+   "source_index": 5,
+   "text": "Storyie's overall hit rate across 35 posts was low: two posts with 3+ likes and one post with 4 bookmarks.",
+   "url": "https://storyie.com/blog/zenn-tech-blog-35-articles-learnings",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "|My RSS Feed |2359 |",
+   "quote_found": true,
+   "resolved_url": "https://www.jvt.me/site-in-review/2024/",
+   "source_index": 7,
+   "text": "Jamie Tanna's RSS feed accounted for 2,359 visits in 2024.",
+   "url": "https://www.jvt.me/site-in-review/2024",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tracking scroll rates to inform on: skipped sections full post-skippers",
+   "quote_found": false,
+   "resolved_url": "https://lucalp.dev/do-long-technical-posts-work/",
+   "source_index": 8,
+   "text": "The lucalp.dev author plans to extend metrics with scroll rate tracking to identify skipped sections and readers who skip the full post, and footnote click tracking.",
+   "url": "https://lucalp.dev/do-long-technical-posts-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Netlify was able to serve all the traffic without any downtime or me needing to pay extra to scale up or out (though I almost had to pay for more bandwidth).",
+   "quote_found": true,
+   "resolved_url": "https://luke.hsiao.dev/blog/2023-hn-traffic/",
+   "source_index": 9,
+   "text": "Luke Hsiao's static site on Netlify's free tier served all the HN traffic without downtime or extra scaling payments, though he nearly had to pay for more bandwidth.",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "241 published posts\n919 comments",
+   "quote_found": true,
+   "resolved_url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic/",
+   "source_index": 10,
+   "text": "Schmalbach's blog had 241 published posts and 919 comments.",
+   "url": "https://www.vincentschmalbach.com/analyzing-a-year-of-hacker-news-traffic",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The historical reports showed that most visitors left after reading a single page.",
+   "quote_found": true,
+   "resolved_url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "source_index": 1,
+   "text": "Historical reports showed most visitors to the blog left after reading a single page.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "13% of its traffic is referrals , from which Hacker News provides 36.43%, and 23.28% from Medium.",
+   "quote_found": true,
+   "resolved_url": "https://revision.cool/author/herbertlui/",
+   "source_index": 2,
+   "text": "Within Netflix TechBlog referrals, Hacker News provides 36.43% and Medium 23.28%.",
+   "url": "https://revision.cool/author/herbertlui",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q08"
+}

@@ -1,0 +1,1291 @@
+{
+ "digest": "e3b56ac1c6068629",
+ "text_digests": {
+  "Q07-k1": "27ceacf16ce102dc",
+  "Q07-k10": "403f7f35ccd3b60b",
+  "Q07-k100": "29e8dc90d45dc85a",
+  "Q07-k101": "e0cb0652f12abc48",
+  "Q07-k102": "a630e55fe7290d3c",
+  "Q07-k103": "e9a0dc1f4876c4a9",
+  "Q07-k104": "c1f1f69c7f82f203",
+  "Q07-k106": "06206bebad24600c",
+  "Q07-k107": "02484b6c8575fe9d",
+  "Q07-k108": "63e9f8d338a93d15",
+  "Q07-k11": "ca19a17cbc438ee7",
+  "Q07-k111": "9cb950170364e1ce",
+  "Q07-k112": "4b89ef4f5c99f01a",
+  "Q07-k113": "f85096ffdcd28ffe",
+  "Q07-k114": "44dc4694c43ac06e",
+  "Q07-k117": "16a4f45459352601",
+  "Q07-k118": "c1fc55cc9a04d833",
+  "Q07-k12": "b660d25fafb5396b",
+  "Q07-k120": "f67cd3eaba6fea97",
+  "Q07-k122": "e44edd652bb46921",
+  "Q07-k123": "646c6df5b420de2a",
+  "Q07-k124": "4bf9799b6f8d2b14",
+  "Q07-k125": "6e6db7743c71d078",
+  "Q07-k126": "0db4bc637340776c",
+  "Q07-k129": "226def4c33d94e17",
+  "Q07-k13": "0a57b3f37c920d00",
+  "Q07-k131": "5bf3001666ec2e83",
+  "Q07-k133": "4d7819f8864f32ad",
+  "Q07-k134": "d14daf91f723f2c3",
+  "Q07-k135": "1aca5313b07cf2de",
+  "Q07-k136": "59be4452680f83dd",
+  "Q07-k138": "d59ee9e54ad2e4b6",
+  "Q07-k139": "f65f2bd4e2d74461",
+  "Q07-k14": "907f27da33916c51",
+  "Q07-k140": "bdfaea6131d55aa8",
+  "Q07-k142": "6ff41cd28eb4b2f7",
+  "Q07-k143": "e1ff3fa4dd6c06e6",
+  "Q07-k145": "d63fe8acb63ffabb",
+  "Q07-k146": "eb2a29f45d6808ce",
+  "Q07-k147": "bb5eda40efdffec4",
+  "Q07-k148": "955f51830d414aa0",
+  "Q07-k149": "3af36c5b8346a004",
+  "Q07-k15": "7881ba0ec6778fb1",
+  "Q07-k151": "8552f3a013c275ca",
+  "Q07-k152": "2476530e5a0f54bc",
+  "Q07-k155": "ec44de7f2ba3cf3d",
+  "Q07-k156": "a9f5d8059bcab19a",
+  "Q07-k157": "49a55a01dec48b73",
+  "Q07-k159": "2f5d1e50fa217bed",
+  "Q07-k161": "a87837c14614d33d",
+  "Q07-k162": "916bafe6ad496b3f",
+  "Q07-k163": "d8b9af117bf252ef",
+  "Q07-k164": "ef302f61201cfb07",
+  "Q07-k167": "3531e365d0e43483",
+  "Q07-k17": "224ff9f0b216a027",
+  "Q07-k170": "cbe0a1290eac7056",
+  "Q07-k172": "bf47ef4437bd8494",
+  "Q07-k174": "39c0d39722ae3082",
+  "Q07-k177": "4798e967cd26a67c",
+  "Q07-k178": "75e1a3aca6273ff0",
+  "Q07-k179": "2ccdb86688425d32",
+  "Q07-k18": "fc19d0c1660a8d22",
+  "Q07-k180": "c348f35a09fc64fc",
+  "Q07-k181": "be431ab915b2f542",
+  "Q07-k182": "d7371f758c07220a",
+  "Q07-k185": "8af6dc496cd13970",
+  "Q07-k186": "3030ba724ca8070e",
+  "Q07-k187": "77da8a7f875e5f34",
+  "Q07-k188": "bed4c2eafe6efc6b",
+  "Q07-k189": "74b3048acad603c2",
+  "Q07-k19": "8b265a2c9b6f07d2",
+  "Q07-k190": "3c5f009b564f179d",
+  "Q07-k191": "bc0082ce4398f941",
+  "Q07-k193": "7325ad82c122f7e7",
+  "Q07-k194": "7144a57c241223fe",
+  "Q07-k195": "e19e260503a07878",
+  "Q07-k196": "0069781c5d624d2f",
+  "Q07-k198": "545ef4d21000d5c4",
+  "Q07-k199": "38d5f476a30c354d",
+  "Q07-k2": "b9a75f7f92ca1914",
+  "Q07-k20": "40f406b5d5a29866",
+  "Q07-k202": "3c353ed55234447f",
+  "Q07-k203": "e4fec4c3f024d08d",
+  "Q07-k205": "b14a12987dfe054c",
+  "Q07-k206": "29dde27151e60190",
+  "Q07-k207": "a359d44a3e8ba31e",
+  "Q07-k208": "ff88a9f506615577",
+  "Q07-k209": "496e7c6a12386aa1",
+  "Q07-k210": "5f60d6447da6cf82",
+  "Q07-k211": "0d7a7e385328909a",
+  "Q07-k212": "01e9bd1a7b47d768",
+  "Q07-k213": "6bfd711fb26a9817",
+  "Q07-k214": "9bcd5af81166b235",
+  "Q07-k215": "e532bbe146f2e9e9",
+  "Q07-k216": "b3170ced02070190",
+  "Q07-k217": "9ec2248cec12ada5",
+  "Q07-k218": "bbcb2efb4b9b6506",
+  "Q07-k219": "883b81fbcf9f4bc0",
+  "Q07-k22": "af39445f1541b6c8",
+  "Q07-k220": "34a6706c011b339a",
+  "Q07-k222": "56e227c65986a742",
+  "Q07-k223": "4aae1870af6fcf11",
+  "Q07-k224": "ba162abb51bb538c",
+  "Q07-k225": "cde1c9319179541c",
+  "Q07-k226": "192602cc7cdb44bd",
+  "Q07-k227": "6f98d39e081bda1a",
+  "Q07-k229": "cd2b4ac157ced237",
+  "Q07-k23": "18dab2f22378543c",
+  "Q07-k230": "85351526d3412bd8",
+  "Q07-k231": "2e70060556a546b8",
+  "Q07-k232": "a714f572164ff44d",
+  "Q07-k234": "67a97a8ccf04dbd1",
+  "Q07-k237": "c44b83544a605c93",
+  "Q07-k238": "b2e9240a0a7ea8ec",
+  "Q07-k239": "6193502689d30d64",
+  "Q07-k242": "0a93b63440ac4223",
+  "Q07-k243": "ace8536eb0eb4ec2",
+  "Q07-k246": "e87f1129d8218db5",
+  "Q07-k248": "1b38d64075ec6f7a",
+  "Q07-k249": "e2347b74a6536c06",
+  "Q07-k25": "83f427648ee97554",
+  "Q07-k251": "9610da4d594d87fe",
+  "Q07-k253": "2d97e6d92934fd1a",
+  "Q07-k254": "02d523c58e8f5e52",
+  "Q07-k259": "388a27999b1fc7a1",
+  "Q07-k26": "a358af845bcf0c0a",
+  "Q07-k262": "ae93c900d2ae7829",
+  "Q07-k264": "75d395bea600c0ca",
+  "Q07-k266": "49ccdf193b0724f5",
+  "Q07-k267": "fc41824a1dd48d7a",
+  "Q07-k269": "42846de2f9ec936c",
+  "Q07-k27": "548efaf8eaa00bc1",
+  "Q07-k272": "31019ce0d585bc1f",
+  "Q07-k273": "1e94c247c88e4931",
+  "Q07-k275": "83891a41e85117d4",
+  "Q07-k276": "ecc2b29cc814f5aa",
+  "Q07-k278": "f02f76aa53354669",
+  "Q07-k279": "384727f70a5e1ff9",
+  "Q07-k28": "dab4e0a45fd56661",
+  "Q07-k280": "c0853db47599894a",
+  "Q07-k281": "6dda01c316c9681b",
+  "Q07-k283": "eb38ad78a37fb79c",
+  "Q07-k284": "39301ebfe3fcc506",
+  "Q07-k286": "2441a590ae4475d8",
+  "Q07-k288": "4a2581d5bfad150b",
+  "Q07-k29": "5013ae0f8bb085d0",
+  "Q07-k3": "c2928a3c501066b9",
+  "Q07-k30": "e27f95956b4775e6",
+  "Q07-k31": "8e9fbfd86624f3a9",
+  "Q07-k32": "7ccdbda5ef0a3944",
+  "Q07-k33": "b6aec2f85268f36d",
+  "Q07-k34": "67ea647c67b84463",
+  "Q07-k35": "cfb39672a5da2e23",
+  "Q07-k36": "8a53f69300b2eadc",
+  "Q07-k37": "e9847e90cd3d009e",
+  "Q07-k38": "687c705502c1f12a",
+  "Q07-k39": "03f23606d2300e6e",
+  "Q07-k4": "cc1b4f48144134d9",
+  "Q07-k40": "ccdfcf89751e7973",
+  "Q07-k41": "a5c8f92668be3e11",
+  "Q07-k42": "909bee1da0a4d9bb",
+  "Q07-k43": "491eb30b8d9ceb59",
+  "Q07-k44": "37016c3d515f705b",
+  "Q07-k45": "1c08355485fffccb",
+  "Q07-k46": "02d792fcc63b4e5f",
+  "Q07-k47": "08e598d4a7a66a37",
+  "Q07-k48": "f9fa223e6fbb5951",
+  "Q07-k49": "426c2b4905a3afad",
+  "Q07-k5": "2b5c7eb5f5555c45",
+  "Q07-k51": "b9d9028993ebcd8a",
+  "Q07-k52": "452ec62f90abfabb",
+  "Q07-k53": "c0e515b3ea328b63",
+  "Q07-k55": "fbeba6247a94a8f5",
+  "Q07-k56": "23b3dd4f4bc0e12c",
+  "Q07-k57": "ac9d195c2237f1db",
+  "Q07-k58": "bb23478c916fa669",
+  "Q07-k6": "9a9635267e12ece0",
+  "Q07-k60": "50186c415845acd5",
+  "Q07-k61": "07f49ab4fe4d72e6",
+  "Q07-k62": "e63d4ca7a3d27968",
+  "Q07-k63": "0d10d436e8846359",
+  "Q07-k64": "fddfef2a8c9c273e",
+  "Q07-k65": "74e6094b2fbc4b49",
+  "Q07-k66": "f600ab3a9bcf1cbe",
+  "Q07-k67": "2e7ed94be9d6cc9b",
+  "Q07-k68": "00bf1b8038777b2f",
+  "Q07-k69": "8ab1a96a162dca43",
+  "Q07-k7": "4c29838dad4ba880",
+  "Q07-k70": "cd02ff9ad72416a7",
+  "Q07-k71": "046a2cbf3d248fe4",
+  "Q07-k72": "60c3ea7d4e4237b1",
+  "Q07-k73": "182f952338c63a87",
+  "Q07-k75": "7d93b7692e271768",
+  "Q07-k76": "f7c4f78124b722d1",
+  "Q07-k78": "e55e09a9161461f0",
+  "Q07-k8": "e7a9f16fd93db024",
+  "Q07-k82": "c6200baa865f15af",
+  "Q07-k83": "bc8f6fe664cecc96",
+  "Q07-k84": "889d7e05a46e86d9",
+  "Q07-k85": "b61d5a49a98f0d3f",
+  "Q07-k86": "3338752d88804443",
+  "Q07-k87": "64e12d514dc16d52",
+  "Q07-k88": "c157782129381575",
+  "Q07-k89": "d029949b286b1275",
+  "Q07-k9": "026073c0e543fe30",
+  "Q07-k90": "a41c2ac62c402eb2",
+  "Q07-k91": "7ea684254c8359dc",
+  "Q07-k92": "d46bc66ba663cbf1",
+  "Q07-k93": "1c14fe80498b3a2e",
+  "Q07-k95": "47d1afd6a34041d5",
+  "Q07-k96": "9bf25a835bcdece7",
+  "Q07-k97": "9c919ca3e7253c4d",
+  "Q07-k98": "19355e07e32ce216",
+  "Q07-k99": "bdcdf229bbf99328"
+ },
+ "values": {
+  "Q07-k1": {
+   "position": 103,
+   "reason": "It pairs a specific developer ranking of docs (59%) with marketing teams' lower rating of docs, a gap that could shift content investment.",
+   "score": 3
+  },
+  "Q07-k10": {
+   "position": 159,
+   "reason": "A specific 2026 measurement showing technical docs lead learning resources ahead of AI tools and video, which directly answers the question and could shape investment priorities.",
+   "score": 3
+  },
+  "Q07-k100": {
+   "position": 35,
+   "reason": "Methodology detail only.",
+   "score": 0
+  },
+  "Q07-k101": {
+   "position": 110,
+   "reason": "Sample methodology for the Carbon Ads survey is useful for weighting it, but it carries no result.",
+   "score": 1
+  },
+  "Q07-k102": {
+   "position": 140,
+   "reason": "A full breakdown of written sources for learning new tools in a defined survey directly answers the question.",
+   "score": 2
+  },
+  "Q07-k103": {
+   "position": 104,
+   "reason": "Prior-year baseline figures for written learning sources allow trend comparison and corroborate k41.",
+   "score": 1
+  },
+  "Q07-k104": {
+   "position": 40,
+   "reason": "Measured growth in AI use for learning new tools (19% to 27%) is relevant to AI-agent planning.",
+   "score": 2
+  },
+  "Q07-k106": {
+   "position": 36,
+   "reason": "A specific measure of first action with a new tool (tutorials equal to quickstart at 36.6%), though the sample is small and from one conference.",
+   "score": 2
+  },
+  "Q07-k107": {
+   "position": 131,
+   "reason": "Developers rating code and docs as the best trusted context for AI (73%) is directly relevant to grounding production agents.",
+   "score": 2
+  },
+  "Q07-k108": {
+   "position": 97,
+   "reason": "A measured 56% vs 21% preference for structured over peer content in setup and security categories is a specific detail that could guide which topics get official written docs.",
+   "score": 2
+  },
+  "Q07-k11": {
+   "position": 47,
+   "reason": "A specific measure of newsletters/blogs versus podcasts for choosing what to learn, which is relevant but about discovery rather than learning.",
+   "score": 2
+  },
+  "Q07-k111": {
+   "position": 163,
+   "reason": "A measured 60% share naming documentation as a place for specific answers directly supports investing in reference docs.",
+   "score": 2
+  },
+  "Q07-k112": {
+   "position": 52,
+   "reason": "A measured result that only 12.9% read docs first is a counterintuitive finding that could change how entry points like quickstarts are designed.",
+   "score": 3
+  },
+  "Q07-k113": {
+   "position": 212,
+   "reason": "Sources of trusted context for project goals are not about written formats for learning a tool, so this is off-topic.",
+   "score": 0
+  },
+  "Q07-k114": {
+   "position": 207,
+   "reason": "Structured learning leads in every category except troubleshooting, where peer content narrowly wins, which is a specific signal about where community-style content fits.",
+   "score": 2
+  },
+  "Q07-k117": {
+   "position": 141,
+   "reason": "Most developers (73.2%) wanting hands-on use before reading docs could change how onboarding content is designed.",
+   "score": 2
+  },
+  "Q07-k118": {
+   "position": 10,
+   "reason": "Gives the relative ranking of learning channels (docs, AI tools, videos ahead of Stack Overflow) in the 2026 survey, but only modest detail.",
+   "score": 2
+  },
+  "Q07-k12": {
+   "position": 3,
+   "reason": "Recommendation-list demand across age groups is only tangential to written learning formats and comes via secondary analysis.",
+   "score": 1
+  },
+  "Q07-k120": {
+   "position": 87,
+   "reason": "It confirms documentation as the top 2026 learning method with a definition, but largely duplicates k29.",
+   "score": 1
+  },
+  "Q07-k122": {
+   "position": 65,
+   "reason": "A comparative effectiveness perception of written docs versus community and experiential formats could change investment priorities between format types.",
+   "score": 3
+  },
+  "Q07-k123": {
+   "position": 92,
+   "reason": "A segment-specific measurement (49.3% of a 34.2% segment going straight to quickstart) is a specific new design detail for entry-point content.",
+   "score": 2
+  },
+  "Q07-k124": {
+   "position": 2,
+   "reason": "A specific survey measurement (54%) with a year-over-year trend showing blogs lead tool discovery among IT professionals, which is directly relevant.",
+   "score": 3
+  },
+  "Q07-k125": {
+   "position": 115,
+   "reason": "Strong demand for source attribution (93%) bears directly on how production AI agents should cite docs.",
+   "score": 2
+  },
+  "Q07-k126": {
+   "position": 49,
+   "reason": "Reflects vendor practitioners' views rather than developers' own reports, with no results given.",
+   "score": 0
+  },
+  "Q07-k129": {
+   "position": 78,
+   "reason": "It gives the sample size, the multi-select design, and the result that tool documentation led all resources including AI, which is a high-value measurement in context.",
+   "score": 3
+  },
+  "Q07-k13": {
+   "position": 70,
+   "reason": "Usage rates of 83.9% for technical documentation and 80.3% for Stack Overflow are directly relevant measurements, though this is a secondary summary of a 2024 survey.",
+   "score": 2
+  },
+  "Q07-k131": {
+   "position": 12,
+   "reason": "Measured trust and abandonment signals tied to documentation quality are useful, though not strictly about learning formats.",
+   "score": 2
+  },
+  "Q07-k133": {
+   "position": 32,
+   "reason": "A useful methodological caveat limiting interpretation of the 2026 learning-method data.",
+   "score": 1
+  },
+  "Q07-k134": {
+   "position": 20,
+   "reason": "Independent research showing text is used for quick retrieval while video is preferred for new content, a nuanced format distinction useful for content design.",
+   "score": 2
+  },
+  "Q07-k135": {
+   "position": 16,
+   "reason": "A large-sample measurement that well-organized, logical format is the top trust factor (59.1%), which directly informs content structure.",
+   "score": 3
+  },
+  "Q07-k136": {
+   "position": 121,
+   "reason": "An old (2017) figure on incomplete or outdated docs is corroborating context only.",
+   "score": 1
+  },
+  "Q07-k138": {
+   "position": 89,
+   "reason": "Python survey ranking documentation first offers independent ecosystem-specific corroboration.",
+   "score": 1
+  },
+  "Q07-k139": {
+   "position": 165,
+   "reason": "A measured ranking of learning resources with year-over-year context that is relevant though broad in category.",
+   "score": 2
+  },
+  "Q07-k14": {
+   "position": 60,
+   "reason": "Authoring-tool shares describe producers, not developers' learning formats.",
+   "score": 0
+  },
+  "Q07-k140": {
+   "position": 192,
+   "reason": "An author's interpretive claim that documentation is preferred, given without figures.",
+   "score": 1
+  },
+  "Q07-k142": {
+   "position": 105,
+   "reason": "It ranks written tutorials and blogs among the top resources behind documentation and Stack Overflow, which is moderately useful but lacks percentages.",
+   "score": 1
+  },
+  "Q07-k143": {
+   "position": 93,
+   "reason": "Comparing expert panel views with survey data shows a gap on YouTube use, a useful nuance but secondary.",
+   "score": 1
+  },
+  "Q07-k145": {
+   "position": 21,
+   "reason": "AI tool use for learning AI is tangential to written formats for learning a new tool.",
+   "score": 1
+  },
+  "Q07-k146": {
+   "position": 61,
+   "reason": "A measured AI usage rate and rank among learning resources is useful context on documentation's competition, but secondary to written formats.",
+   "score": 1
+  },
+  "Q07-k147": {
+   "position": 1,
+   "reason": "Concerns activity on Stack Overflow rather than which written formats developers use to learn a new tool.",
+   "score": 1
+  },
+  "Q07-k148": {
+   "position": 44,
+   "reason": "Author opinion without data.",
+   "score": 0
+  },
+  "Q07-k149": {
+   "position": 59,
+   "reason": "It concerns fallback after AI failures rather than written formats used to learn a tool, so it is only tangential.",
+   "score": 1
+  },
+  "Q07-k15": {
+   "position": 51,
+   "reason": "Quantified usage ratios by seniority (YouTube 5.5x, Stack Overflow 4x, Slack 5.6x) are segment-specific measurements that could shape format targeting, though they concern non-written formats more than written ones.",
+   "score": 2
+  },
+  "Q07-k151": {
+   "position": 155,
+   "reason": "Demographic context for one survey, which is minor background.",
+   "score": 1
+  },
+  "Q07-k152": {
+   "position": 157,
+   "reason": "A measured age-segment difference in content preferences that is moderately relevant to format choice.",
+   "score": 2
+  },
+  "Q07-k155": {
+   "position": 94,
+   "reason": "A sampling-bias caveat is relevant to interpreting Stack Overflow results but is a generic methodological point.",
+   "score": 1
+  },
+  "Q07-k156": {
+   "position": 88,
+   "reason": "It explicitly concerns AI writing docs, not learning from them.",
+   "score": 0
+  },
+  "Q07-k157": {
+   "position": 82,
+   "reason": "An age split in preference for people chat is specific but concerns a non-written format, so it is minor.",
+   "score": 1
+  },
+  "Q07-k159": {
+   "position": 41,
+   "reason": "AI effectiveness for explaining code is tangential to the question.",
+   "score": 1
+  },
+  "Q07-k161": {
+   "position": 177,
+   "reason": "A vague vendor-survey characterization with no numbers.",
+   "score": 0
+  },
+  "Q07-k162": {
+   "position": 113,
+   "reason": "A generic AI usage figure that is not about written learning formats.",
+   "score": 0
+  },
+  "Q07-k163": {
+   "position": 151,
+   "reason": "A segment comparison about YouTube community use that is video-focused and only tangential to written formats.",
+   "score": 1
+  },
+  "Q07-k164": {
+   "position": 130,
+   "reason": "A 2026 measurement of video use (41.1%) ranked below docs and AI, with sample size given, supports format prioritization.",
+   "score": 2
+  },
+  "Q07-k167": {
+   "position": 169,
+   "reason": "A non-finding noting that the source lacks format data.",
+   "score": 0
+  },
+  "Q07-k17": {
+   "position": 11,
+   "reason": "Precise count that largely duplicates k11.",
+   "score": 1
+  },
+  "Q07-k170": {
+   "position": 136,
+   "reason": "Age-segmented format preferences give some specific detail for audience targeting.",
+   "score": 1
+  },
+  "Q07-k172": {
+   "position": 45,
+   "reason": "Learning for AI is tangential to formats for learning a new tool.",
+   "score": 1
+  },
+  "Q07-k174": {
+   "position": 144,
+   "reason": "This only describes the survey's scope.",
+   "score": 0
+  },
+  "Q07-k177": {
+   "position": 171,
+   "reason": "Tool admiration and desire trends that are about collaboration tooling, not learning formats.",
+   "score": 1
+  },
+  "Q07-k178": {
+   "position": 198,
+   "reason": "Measured AI learning and agent-use prevalence that is relevant to production AI agents as a content channel, though partly duplicative of k10.",
+   "score": 2
+  },
+  "Q07-k179": {
+   "position": 205,
+   "reason": "Publication date and country reach are survey metadata, and the representativeness caveat is useful for context but minor.",
+   "score": 1
+  },
+  "Q07-k18": {
+   "position": 161,
+   "reason": "A measured note-keeping habit that is tangential to learning formats, though possibly relevant to agent context design.",
+   "score": 1
+  },
+  "Q07-k180": {
+   "position": 122,
+   "reason": "It quantifies internal docs (60.1%) versus official docs (30.5%) as the most-used work resources, which could shape content investment.",
+   "score": 2
+  },
+  "Q07-k181": {
+   "position": 114,
+   "reason": "This measurement caveat about the blogs/podcasts category affects how the format data should be read.",
+   "score": 1
+  },
+  "Q07-k182": {
+   "position": 125,
+   "reason": "This duplicates the blog figure already included in k41.",
+   "score": 1
+  },
+  "Q07-k185": {
+   "position": 37,
+   "reason": "Specific onboarding-resource measurement that complements k25.",
+   "score": 2
+  },
+  "Q07-k186": {
+   "position": 33,
+   "reason": "A specific measurement of Stack Overflow use for learning new tools among Python developers, with a year-over-year baseline.",
+   "score": 2
+  },
+  "Q07-k187": {
+   "position": 111,
+   "reason": "A measured year-over-year decline in book use for learning new tools (28% to 22%) is a concrete format trend.",
+   "score": 2
+  },
+  "Q07-k188": {
+   "position": 34,
+   "reason": "A claim that only about 3% prefer text-only is relevant but comes from vaguely cited populations.",
+   "score": 2
+  },
+  "Q07-k189": {
+   "position": 180,
+   "reason": "Measured learning-resource preferences for blogs and podcasts, moderately relevant to format choice.",
+   "score": 2
+  },
+  "Q07-k19": {
+   "position": 76,
+   "reason": "A specific measurement shows 84% of non-Stack Overflow users rely on technical documentation, which strengthens the case for documentation in a segment outside the survey's core audience.",
+   "score": 2
+  },
+  "Q07-k190": {
+   "position": 71,
+   "reason": "A specific measured share (28.9%) for sample projects as an onboarding resource is a useful design detail for content formats.",
+   "score": 2
+  },
+  "Q07-k191": {
+   "position": 182,
+   "reason": "A measured, trended share for an official-site learning channel, which is minor corroboration.",
+   "score": 1
+  },
+  "Q07-k193": {
+   "position": 174,
+   "reason": "A measured 40% reporting poor documentation as a top struggle, which supports investing in doc quality.",
+   "score": 2
+  },
+  "Q07-k194": {
+   "position": 156,
+   "reason": "Measured shares for getting-started guides and code snippets as onboarding resources directly inform which written formats to prioritize.",
+   "score": 3
+  },
+  "Q07-k195": {
+   "position": 186,
+   "reason": "A measured 54% of learners mixing content types, which supports multi-format content strategy.",
+   "score": 2
+  },
+  "Q07-k196": {
+   "position": 204,
+   "reason": "The 16.3% figure names a measured gap in vendor docs, missing examples at the reader's skill level, which can directly guide how content is designed.",
+   "score": 2
+  },
+  "Q07-k198": {
+   "position": 178,
+   "reason": "A specific measured pain point (jargon at 11.5%) for first-time vendor-doc users that is actionable for writing style.",
+   "score": 2
+  },
+  "Q07-k199": {
+   "position": 15,
+   "reason": "An interpretive conclusion without numbers, though it corroborates a blended-resource strategy.",
+   "score": 1
+  },
+  "Q07-k2": {
+   "position": 209,
+   "reason": "The 27.6% figure is specific but merges blogs with podcasts, which limits how useful it is for format decisions, and that caveat is itself worth knowing.",
+   "score": 2
+  },
+  "Q07-k20": {
+   "position": 56,
+   "reason": "A general learning-activity rate that says nothing about formats is trivia for this question.",
+   "score": 0
+  },
+  "Q07-k202": {
+   "position": 24,
+   "reason": "Directly measures documentation as the most valuable onboarding resource for a new technology or tool (39.3%) in an independent survey.",
+   "score": 3
+  },
+  "Q07-k203": {
+   "position": 188,
+   "reason": "Study design description without results.",
+   "score": 1
+  },
+  "Q07-k205": {
+   "position": 211,
+   "reason": "This small independent study (56 respondents) separates text for conceptual tasks from code examples for deeper comprehension, which helps in designing content structure.",
+   "score": 2
+  },
+  "Q07-k206": {
+   "position": 190,
+   "reason": "Notes that the question was asked and which options were listed, but gives no results.",
+   "score": 1
+  },
+  "Q07-k207": {
+   "position": 23,
+   "reason": "Methodology detail about the question type and response count.",
+   "score": 1
+  },
+  "Q07-k208": {
+   "position": 193,
+   "reason": "Specific rank data showing API docs rank low for learning and serve as reference, which could reshape how API docs are positioned versus tutorials.",
+   "score": 3
+  },
+  "Q07-k209": {
+   "position": 189,
+   "reason": "An independent research finding that preferences conflict, supporting offering multiple modalities, a specific design implication.",
+   "score": 2
+  },
+  "Q07-k210": {
+   "position": 120,
+   "reason": "An experimental result that text tutorials were completed faster than video is directly relevant to format choice.",
+   "score": 2
+  },
+  "Q07-k211": {
+   "position": 172,
+   "reason": "A specific rank-distribution measurement for written tutorials that directly addresses a written format's standing, though it shows only moderate preference.",
+   "score": 2
+  },
+  "Q07-k212": {
+   "position": 124,
+   "reason": "An experimental finding that video learners applied content faster with similar outcomes is a useful nuance to the format tradeoff.",
+   "score": 2
+  },
+  "Q07-k213": {
+   "position": 200,
+   "reason": "This is independent research with a stated sample of 205 people, and it ties format preference to task complexity, so it can directly shape which formats a team produces for which tasks.",
+   "score": 3
+  },
+  "Q07-k214": {
+   "position": 148,
+   "reason": "Tutorials and code examples as the dominant learning format is relevant, but the claim is vague about its sources.",
+   "score": 1
+  },
+  "Q07-k215": {
+   "position": 134,
+   "reason": "This describes survey options and contains no result.",
+   "score": 0
+  },
+  "Q07-k216": {
+   "position": 176,
+   "reason": "An independent experimental conclusion favoring text over passive video tutorials that could guide format choice.",
+   "score": 2
+  },
+  "Q07-k217": {
+   "position": 107,
+   "reason": "This describes the study design, comparing text, tables and code-example variants, but gives no results.",
+   "score": 1
+  },
+  "Q07-k218": {
+   "position": 38,
+   "reason": "Survey metadata from an old 2018 study with no results.",
+   "score": 0
+  },
+  "Q07-k219": {
+   "position": 86,
+   "reason": "Unattributed methodology description provides no result.",
+   "score": 0
+  },
+  "Q07-k22": {
+   "position": 213,
+   "reason": "Online resources (82%) versus school (49%) is broad corroboration and does not distinguish written formats.",
+   "score": 1
+  },
+  "Q07-k220": {
+   "position": 81,
+   "reason": "Survey sample metadata with no format result is trivia.",
+   "score": 0
+  },
+  "Q07-k222": {
+   "position": 199,
+   "reason": "A directional consolidation trend without figures that is modestly relevant.",
+   "score": 1
+  },
+  "Q07-k223": {
+   "position": 116,
+   "reason": "This counts company practice rather than developer learning, so it is a minor supporting point.",
+   "score": 1
+  },
+  "Q07-k224": {
+   "position": 139,
+   "reason": "Stack Overflow use (51%) as the third-ranked written learning resource is corroborating and specific.",
+   "score": 1
+  },
+  "Q07-k225": {
+   "position": 106,
+   "reason": "Docker's report shows documentation as the most preferred learning method in two consecutive years, which corroborates the other surveys.",
+   "score": 1
+  },
+  "Q07-k226": {
+   "position": 63,
+   "reason": "A generic vendor statement that developers use multiple sources carries no data.",
+   "score": 0
+  },
+  "Q07-k227": {
+   "position": 96,
+   "reason": "Comparing effectiveness with adoption of hands-on training versus written docs is relevant, but it comes from a vendor report promoting hands-on labs.",
+   "score": 1
+  },
+  "Q07-k229": {
+   "position": 203,
+   "reason": "This describes what the survey asks but reports no results, so it is generic.",
+   "score": 0
+  },
+  "Q07-k23": {
+   "position": 183,
+   "reason": "An authoring-tool usage stat among technical communicators, not a measure of learner format.",
+   "score": 1
+  },
+  "Q07-k230": {
+   "position": 145,
+   "reason": "Company use of video for enablement is vendor context, not developer learning behavior.",
+   "score": 1
+  },
+  "Q07-k231": {
+   "position": 19,
+   "reason": "Notes a data gap with no actual finding.",
+   "score": 0
+  },
+  "Q07-k232": {
+   "position": 196,
+   "reason": "Generic vendor guidance on DevEx surveys without data.",
+   "score": 0
+  },
+  "Q07-k234": {
+   "position": 39,
+   "reason": "Explicitly provides no data on written formats.",
+   "score": 0
+  },
+  "Q07-k237": {
+   "position": 74,
+   "reason": "This is a generic methodological caveat about survey segmentation.",
+   "score": 1
+  },
+  "Q07-k238": {
+   "position": 194,
+   "reason": "An AI test-generation effectiveness stat that is off-topic for learning formats.",
+   "score": 0
+  },
+  "Q07-k239": {
+   "position": 123,
+   "reason": "Low trust in AI accuracy is context for agent design but does not address written learning formats.",
+   "score": 1
+  },
+  "Q07-k242": {
+   "position": 46,
+   "reason": "AI use cases without format data, so it only tangentially relates.",
+   "score": 1
+  },
+  "Q07-k243": {
+   "position": 54,
+   "reason": "It explicitly says the source does not answer the question and only describes the survey's reach.",
+   "score": 0
+  },
+  "Q07-k246": {
+   "position": 181,
+   "reason": "Survey methodology details without results.",
+   "score": 1
+  },
+  "Q07-k248": {
+   "position": 30,
+   "reason": "Tool-usage trivia unrelated to learning formats.",
+   "score": 0
+  },
+  "Q07-k249": {
+   "position": 57,
+   "reason": "An anecdotal guide observation that experienced devs revisit docs is minor corroboration.",
+   "score": 1
+  },
+  "Q07-k25": {
+   "position": 84,
+   "reason": "Attribution importance at 78.7% is relevant to AI agent design citing docs but tangential to learning formats.",
+   "score": 1
+  },
+  "Q07-k251": {
+   "position": 48,
+   "reason": "Generic authoring-tool practice unrelated to developer learning.",
+   "score": 0
+  },
+  "Q07-k253": {
+   "position": 170,
+   "reason": "A minor measured tool-usage share for wikis.",
+   "score": 1
+  },
+  "Q07-k254": {
+   "position": 62,
+   "reason": "Methodology metadata about timing and weighting is minor context for interpreting results.",
+   "score": 1
+  },
+  "Q07-k259": {
+   "position": 90,
+   "reason": "Note-taking tool usage shares do not address learning formats for new tools.",
+   "score": 0
+  },
+  "Q07-k26": {
+   "position": 128,
+   "reason": "Docs source-format data concerns authoring tooling, not learning, and dates from 2020.",
+   "score": 0
+  },
+  "Q07-k262": {
+   "position": 184,
+   "reason": "A minor documentation-tool usage share.",
+   "score": 1
+  },
+  "Q07-k264": {
+   "position": 55,
+   "reason": "This is a writer-side output estimate rather than developer learning behavior, so it is only tangential context.",
+   "score": 1
+  },
+  "Q07-k266": {
+   "position": 187,
+   "reason": "A measured trust-conditional-on-verification result that is relevant to designing AI agent outputs with verifiable sources.",
+   "score": 2
+  },
+  "Q07-k267": {
+   "position": 9,
+   "reason": "A single blogger's generic suggestion with no survey data.",
+   "score": 0
+  },
+  "Q07-k269": {
+   "position": 22,
+   "reason": "Generic docs-as-code tooling practice, not about developer learning formats.",
+   "score": 0
+  },
+  "Q07-k27": {
+   "position": 150,
+   "reason": "A measured survey ranking of community resources with a clear sample, though these are community channels rather than written formats specifically.",
+   "score": 2
+  },
+  "Q07-k272": {
+   "position": 152,
+   "reason": "Markdown usage as a documentation tool is a measured result that bears on authoring-format choices, but it measures tool use, not learning format.",
+   "score": 1
+  },
+  "Q07-k273": {
+   "position": 68,
+   "reason": "This is survey-wording advice, not a finding about developer behavior.",
+   "score": 0
+  },
+  "Q07-k275": {
+   "position": 202,
+   "reason": "A count of GitHub pushes is code-activity trivia and says nothing about learning formats.",
+   "score": 0
+  },
+  "Q07-k276": {
+   "position": 28,
+   "reason": "About docs-team practice rather than developer learning formats, and the sample is unclear.",
+   "score": 1
+  },
+  "Q07-k278": {
+   "position": 168,
+   "reason": "A vendor recommendation that the finding itself flags as not survey data.",
+   "score": 0
+  },
+  "Q07-k279": {
+   "position": 135,
+   "reason": "Output-format data for docs is about publishing, not learning, and is dated.",
+   "score": 0
+  },
+  "Q07-k28": {
+   "position": 126,
+   "reason": "Courses, school and bootcamp shares are minor context and not about written formats.",
+   "score": 1
+  },
+  "Q07-k280": {
+   "position": 79,
+   "reason": "PDF production rates are writer-side practice, minor for learner format choice.",
+   "score": 1
+  },
+  "Q07-k281": {
+   "position": 85,
+   "reason": "Producer-side video creation rates are tangential to written formats developers use.",
+   "score": 1
+  },
+  "Q07-k283": {
+   "position": 99,
+   "reason": "Localization rates are producer-side and do not answer which formats developers learn from.",
+   "score": 0
+  },
+  "Q07-k284": {
+   "position": 13,
+   "reason": "Sample-size context only.",
+   "score": 1
+  },
+  "Q07-k286": {
+   "position": 197,
+   "reason": "A methodological caveat about category aggregation that helps interpret the online-resources figures.",
+   "score": 1
+  },
+  "Q07-k288": {
+   "position": 179,
+   "reason": "A non-finding about the absence of survey data, plus generic advice.",
+   "score": 0
+  },
+  "Q07-k29": {
+   "position": 72,
+   "reason": "Team documentation practice rates are producer-side and do not address what developers learn from.",
+   "score": 0
+  },
+  "Q07-k3": {
+   "position": 167,
+   "reason": "A direct measurement of the most-wanted written content formats (recommendation lists 47.6%, long-form 40.8%) that could change a content-team format strategy.",
+   "score": 3
+  },
+  "Q07-k30": {
+   "position": 8,
+   "reason": "A specific split between new and experienced developers on introductory guides versus technical detail, which could shape content-tiering decisions.",
+   "score": 3
+  },
+  "Q07-k31": {
+   "position": 91,
+   "reason": "A general learning-activity rate without format data is trivia here.",
+   "score": 0
+  },
+  "Q07-k32": {
+   "position": 6,
+   "reason": "Large-sample data on where developers turn first when stuck (search 83%, AI 70%, repositories 44%) is relevant to channel priorities for content and agents.",
+   "score": 2
+  },
+  "Q07-k33": {
+   "position": 118,
+   "reason": "A measured gap in where project context lives (60.9% in colleagues' heads) is relevant to content teams and agents, though it concerns internal context rather than learning a tool.",
+   "score": 2
+  },
+  "Q07-k34": {
+   "position": 117,
+   "reason": "Specific measured reliance on source code (74%) over official SDK docs (69%) for a defined developer population is a decision-relevant format finding.",
+   "score": 3
+  },
+  "Q07-k35": {
+   "position": 119,
+   "reason": "An important caveat that the usage data does not rank quality or trust, which affects how the results should be interpreted.",
+   "score": 2
+  },
+  "Q07-k36": {
+   "position": 129,
+   "reason": "The gap between video use for learning and stated desire for video content is a useful measured nuance on formats.",
+   "score": 2
+  },
+  "Q07-k37": {
+   "position": 149,
+   "reason": "An anecdotal authoring practice that is not about how developers learn.",
+   "score": 0
+  },
+  "Q07-k38": {
+   "position": 127,
+   "reason": "It shows experienced developers prioritize technical depth and API comments, with specific percentages, which is a concrete content-design detail.",
+   "score": 2
+  },
+  "Q07-k39": {
+   "position": 133,
+   "reason": "An incomplete-information pain point without clear source detail is a minor finding.",
+   "score": 1
+  },
+  "Q07-k4": {
+   "position": 142,
+   "reason": "API and SDK docs dominating among doc users (90%) is a specific format detail, though it comes via a secondary summary.",
+   "score": 2
+  },
+  "Q07-k40": {
+   "position": 109,
+   "reason": "Hacker News and Substack activity figures are confounded with non-learning activity, so they say little about learning formats.",
+   "score": 0
+  },
+  "Q07-k41": {
+   "position": 31,
+   "reason": "Generic authoring-format observation, not about learning.",
+   "score": 0
+  },
+  "Q07-k42": {
+   "position": 173,
+   "reason": "A measured result that half of plugin developers learn from open-source code, a concrete written-artifact learning format in a niche sample.",
+   "score": 2
+  },
+  "Q07-k43": {
+   "position": 138,
+   "reason": "A specific measurement that technical documentation (68%) leads among recent learners directly answers the question.",
+   "score": 2
+  },
+  "Q07-k44": {
+   "position": 112,
+   "reason": "Time spent searching for information lacks source and format detail and is tangential to the question.",
+   "score": 1
+  },
+  "Q07-k45": {
+   "position": 108,
+   "reason": "An analyst opinion that docs help counter AI hallucinations is relevant to agent practices but is not a measurement.",
+   "score": 1
+  },
+  "Q07-k46": {
+   "position": 206,
+   "reason": "Plugin developers favor API docs (73%) and source code (58%), a concrete measured result that would favor reference docs plus real code samples, though the population is narrow.",
+   "score": 2
+  },
+  "Q07-k47": {
+   "position": 210,
+   "reason": "Stack Overflow at 51.4% ranking below technical documentation corroborates that docs are the primary written learning resource.",
+   "score": 2
+  },
+  "Q07-k48": {
+   "position": 50,
+   "reason": "This is a qualitative preference for explanatory depth with no measurement attached, so it is minor corroboration for content design.",
+   "score": 1
+  },
+  "Q07-k49": {
+   "position": 132,
+   "reason": "It corroborates the docs-first ranking with a figure for online resources.",
+   "score": 1
+  },
+  "Q07-k5": {
+   "position": 98,
+   "reason": "Docs-as-code adoption is producer workflow, not developer learning format.",
+   "score": 1
+  },
+  "Q07-k51": {
+   "position": 73,
+   "reason": "A measured 51.7% for search, forums, and communities provides context on non-doc written sources, corroborating other findings.",
+   "score": 1
+  },
+  "Q07-k52": {
+   "position": 175,
+   "reason": "A measured AI distrust figure that is relevant to agent design but not to written formats.",
+   "score": 1
+  },
+  "Q07-k53": {
+   "position": 7,
+   "reason": "Generic summary of platforms and formats with no measurements.",
+   "score": 1
+  },
+  "Q07-k55": {
+   "position": 208,
+   "reason": "An 87% versus 23% split between in-depth docs and video is a strong measured contrast that could decide format investment, though the sample is limited to plugin developers.",
+   "score": 3
+  },
+  "Q07-k56": {
+   "position": 101,
+   "reason": "Broad AI adoption figures provide context but do not address which written formats developers use to learn a tool.",
+   "score": 1
+  },
+  "Q07-k57": {
+   "position": 147,
+   "reason": "A generic description of article pros and cons without data.",
+   "score": 0
+  },
+  "Q07-k58": {
+   "position": 42,
+   "reason": "A minor contextual stat about formal education.",
+   "score": 1
+  },
+  "Q07-k6": {
+   "position": 83,
+   "reason": "A measured gap (54% vs 16%) in reading source code as a learning format by experience is a specific new detail for segmenting content.",
+   "score": 2
+  },
+  "Q07-k60": {
+   "position": 143,
+   "reason": "A shift away from Stack Overflow for simple questions because of AI is relevant to how written Q&A content is planned.",
+   "score": 2
+  },
+  "Q07-k61": {
+   "position": 195,
+   "reason": "A measured share for books with sample size, a minor but relevant written-format data point.",
+   "score": 2
+  },
+  "Q07-k62": {
+   "position": 66,
+   "reason": "Verification of AI output is tangential to which written formats developers learn from.",
+   "score": 1
+  },
+  "Q07-k63": {
+   "position": 137,
+   "reason": "A generic statement with no data.",
+   "score": 0
+  },
+  "Q07-k64": {
+   "position": 102,
+   "reason": "This is a generic editorial observation without measurement.",
+   "score": 0
+  },
+  "Q07-k65": {
+   "position": 75,
+   "reason": "It explicitly provides no survey data and lists generic limitations.",
+   "score": 0
+  },
+  "Q07-k66": {
+   "position": 146,
+   "reason": "Measured trust signals, recency (73%) and consistency (46%), give concrete guidance for content and agent sources.",
+   "score": 2
+  },
+  "Q07-k67": {
+   "position": 153,
+   "reason": "A useful scope caveat that the sources don't measure news habits, but it is minor for this question.",
+   "score": 1
+  },
+  "Q07-k68": {
+   "position": 164,
+   "reason": "Generic article-structure advice without survey data.",
+   "score": 0
+  },
+  "Q07-k69": {
+   "position": 166,
+   "reason": "A high-level corroborating statement that online resources and docs dominate, given without new figures.",
+   "score": 1
+  },
+  "Q07-k7": {
+   "position": 158,
+   "reason": "A directional decline in docs and online-resource use for learning, without numbers in this finding.",
+   "score": 1
+  },
+  "Q07-k70": {
+   "position": 18,
+   "reason": "Survey methodology metadata only.",
+   "score": 1
+  },
+  "Q07-k71": {
+   "position": 4,
+   "reason": "A specific measurement that video is rarely used in one niche (plugin development), indirectly supporting written formats, but with unclear sample context.",
+   "score": 2
+  },
+  "Q07-k72": {
+   "position": 160,
+   "reason": "A generic trade-off statement about interactive docs with no data.",
+   "score": 0
+  },
+  "Q07-k73": {
+   "position": 0,
+   "reason": "Generic statement about tutorial effectiveness without a measured result or sample.",
+   "score": 1
+  },
+  "Q07-k75": {
+   "position": 154,
+   "reason": "A measured year-over-year rise in AI-assisted learning (37% to 44%) that matters for agent-delivered content, though it is not about written formats.",
+   "score": 2
+  },
+  "Q07-k76": {
+   "position": 17,
+   "reason": "Community platform usage shares are relevant context but are about platforms, not written formats for learning tools.",
+   "score": 2
+  },
+  "Q07-k78": {
+   "position": 185,
+   "reason": "A single anecdotal request about deprecation notes that is a small but concrete doc practice.",
+   "score": 1
+  },
+  "Q07-k8": {
+   "position": 77,
+   "reason": "Measured 2026 shares show AI code tools (52.7%) slightly edging other online resources among skill learners, which is relevant to documentation's role versus AI agents.",
+   "score": 2
+  },
+  "Q07-k82": {
+   "position": 29,
+   "reason": "An age difference in interest in chatting is tangential to written formats.",
+   "score": 1
+  },
+  "Q07-k83": {
+   "position": 64,
+   "reason": "It measures 66% naming documentation sites as a primary learning place, a specific result directly on written formats, though from an ad-network reader sample.",
+   "score": 2
+  },
+  "Q07-k84": {
+   "position": 201,
+   "reason": "Blogs at 23% is a specific survey figure, but it measures how developers discover tools rather than how they learn them, so it bears only partly on the question.",
+   "score": 1
+  },
+  "Q07-k85": {
+   "position": 27,
+   "reason": "Full breakdown of tool-discovery channels that adds detail beyond k3.",
+   "score": 2
+  },
+  "Q07-k86": {
+   "position": 69,
+   "reason": "Survey sample metadata with no learning-format result is trivia here.",
+   "score": 0
+  },
+  "Q07-k87": {
+   "position": 14,
+   "reason": "A direct measurement of format preference (technical docs 82%, written tutorials and videos 66%, blogs 63%) answers the question squarely.",
+   "score": 3
+  },
+  "Q07-k88": {
+   "position": 25,
+   "reason": "A measured ranking of preferred learning methods with docs narrowly ahead of video, which is relevant but shows small margins.",
+   "score": 2
+  },
+  "Q07-k89": {
+   "position": 58,
+   "reason": "It gives a measured share (25%) for books as a written learning format from a large survey, which is a modest but specific data point.",
+   "score": 1
+  },
+  "Q07-k9": {
+   "position": 5,
+   "reason": "This is about AI use for documenting code, not about formats used to learn tools.",
+   "score": 1
+  },
+  "Q07-k90": {
+   "position": 80,
+   "reason": "Specific shares for blogs (32%) and newsletters (15%) as written learning channels are relevant comparative data, though from a niche sample.",
+   "score": 2
+  },
+  "Q07-k91": {
+   "position": 95,
+   "reason": "A 64% top priority for more docs and tutorials is a measured demand signal that corroborates investing in written content.",
+   "score": 2
+  },
+  "Q07-k92": {
+   "position": 67,
+   "reason": "Measured demand for depth (45%) and non-trivial examples (37%) over introductory guides (18%) is a specific result that could reshape content mix.",
+   "score": 3
+  },
+  "Q07-k93": {
+   "position": 53,
+   "reason": "Satisfaction split by experience (27% newcomers vs 62% experienced) is a specific measurement showing docs underserve newcomers, which is relevant to audience design.",
+   "score": 2
+  },
+  "Q07-k95": {
+   "position": 191,
+   "reason": "Measured learning channels for new tools, but mostly non-written formats.",
+   "score": 1
+  },
+  "Q07-k96": {
+   "position": 26,
+   "reason": "Shows experienced developers splitting nearly evenly between docs-first and AI-first, a specific result that matters for AI-agent and docs strategy.",
+   "score": 3
+  },
+  "Q07-k97": {
+   "position": 162,
+   "reason": "A measured result that AI is the first step for roughly a third or more of developers, which is relevant to agent-mediated content delivery.",
+   "score": 2
+  },
+  "Q07-k98": {
+   "position": 100,
+   "reason": "Measured overlap showing developers combine AI with docs and Stack Overflow rather than relying on AI alone is directly useful for content and agent design, though the sample size is not stated.",
+   "score": 2
+  },
+  "Q07-k99": {
+   "position": 43,
+   "reason": "Sample-size metadata only.",
+   "score": 1
+  }
+ }
+}

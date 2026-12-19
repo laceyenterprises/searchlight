@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "c8f5ad758d43a745",
+ "resolved_url": "https://arxiv.org/html/2611.34341",
+ "url": "https://arxiv.org/html/2611.34341",
+ "verdicts": {
+  "In T-Tech's separate A/B test, the selected agent raised automation from 63.3% to 80.8% and cut operator time per customer by 30.4%.": 1,
+  "T-Tech's five-arm customer-randomized trial of 19,118 customers compared a procedural bot (63.30% automation) with trained agents and GPT-5.5 (85.21%).": 0
+ },
+ "version": "insight-verify-v4"
+}

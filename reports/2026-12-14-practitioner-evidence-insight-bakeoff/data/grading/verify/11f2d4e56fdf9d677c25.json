@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "74b5c91471a69fe8",
+ "resolved_url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles/",
+ "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles",
+ "verdicts": {
+  "Moesif defines DevRel activation rate as the share of signups that reach a first API call within seven days.": 1,
+  "Moesif defines activation rate as signups that hit their first API call within seven days.": 1,
+  "Moesif lists content engagement metrics for DevRel community and content work: time on page, scroll depth, and repeat visits.": 1,
+  "Moesif lists content engagement metrics such as time on page, scroll depth and repeat visits as ways to measure community and content performance.": 1,
+  "Moesif lists developer marketing KPIs including signups, activation rate from signup to first call, and content-attributed pipeline.": 1,
+  "Moesif lists reach metrics for DevRel content: talks delivered, audience size, and content views.": 1,
+  "Moesif lists time-to-first-call, the median minutes from signup to first successful API request, as a DevRel activation metric.": 1,
+  "Moesif recommends 30/60/90-day retention curves and API call volume per active developer to see whether developers keep using the product after the first call.": 1,
+  "Moesif recommends tracking time-to-first-call, the median minutes from signup to first successful API request, to see whether docs and onboarding work.": 1,
+  "Moesif recommends tracking unique visitors to developer content and organic search traffic on target queries as awareness signals.": 1,
+  "Moesif says DevRel teams should track sourced pipeline (opportunities that began with DevRel engagement) and influenced pipeline (opportunities that touched DevRel content or events).": 1,
+  "Moesif suggests funnel reports from first docs visit through activation to measure whether developers act after reading content.": 1
+ },
+ "version": "insight-verify-v4"
+}

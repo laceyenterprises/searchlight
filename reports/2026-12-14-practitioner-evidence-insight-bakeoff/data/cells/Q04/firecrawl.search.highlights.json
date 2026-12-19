@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:56:22.092789Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 164,
+   "chars_kept": 164,
+   "clip": false,
+   "published": null,
+   "sha256": "c560f522f2f8f8917ebff99f3b4710c117e060965fe03582aad90a1fb29ce2d9",
+   "sha256_kept": "c560f522f2f8f8917ebff99f3b4710c117e060965fe03582aad90a1fb29ce2d9",
+   "title": "Guide for Authors - Current Issues in Auditing",
+   "url": "https://aaahq.org/Research/Journals/Current-Issues-in-Auditing/Guide-for-Authors"
+  },
+  {
+   "chars_delivered": 146,
+   "chars_kept": 146,
+   "clip": false,
+   "published": null,
+   "sha256": "d6e761686c8261d232e90cdd86d4830fa8d8a66f01276210b1eeadf82a648d68",
+   "sha256_kept": "d6e761686c8261d232e90cdd86d4830fa8d8a66f01276210b1eeadf82a648d68",
+   "title": "Assessing AI in Action: A Case Study on the Use of AI-Powered Classification ...",
+   "url": "https://counciloncj.org/assessing-ai-in-action-a-case-study-on-the-use-of-ai-powered-classification-tools-in-state-corrections/"
+  },
+  {
+   "chars_delivered": 197,
+   "chars_kept": 197,
+   "clip": false,
+   "published": null,
+   "sha256": "c32ec10339a55974df81573e6a6defa7751166d02576f04c1e7baf0e45ec00f1",
+   "sha256_kept": "c32ec10339a55974df81573e6a6defa7751166d02576f04c1e7baf0e45ec00f1",
+   "title": "Evaluating accountability, transparency, and bias in AI ... - PMC",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12235780/"
+  },
+  {
+   "chars_delivered": 160,
+   "chars_kept": 160,
+   "clip": false,
+   "published": null,
+   "sha256": "9f206a686f773ddfb88198b7836bac7e4bbd09b0bfe28666e57bb4912a18aeaf",
+   "sha256_kept": "9f206a686f773ddfb88198b7836bac7e4bbd09b0bfe28666e57bb4912a18aeaf",
+   "title": "AI-assisted audit finds fake citations in biomedical papers",
+   "url": "https://www.facebook.com/physorg/posts/an-ai-assisted-audit-of-25-million-biomedical-papers-identified-nearly-3000-publ/1450692367086147/"
+  },
+  {
+   "chars_delivered": 339,
+   "chars_kept": 339,
+   "clip": false,
+   "published": null,
+   "sha256": "7c422084ff46a9c4a1bf51ec8d433e0e86db516fc24ff7c27f027e7e711c447f",
+   "sha256_kept": "7c422084ff46a9c4a1bf51ec8d433e0e86db516fc24ff7c27f027e7e711c447f",
+   "title": "When Do AI Errors Require Research Record Corrections?",
+   "url": "https://manuelgarcia.info/guides/research/guide/ai-error-research-record-correction"
+  },
+  {
+   "chars_delivered": 164,
+   "chars_kept": 164,
+   "clip": false,
+   "published": null,
+   "sha256": "f3ff5754eeb7032abb8165ff9904b97615243d692714ba1752f1f004c0d97774",
+   "sha256_kept": "f3ff5754eeb7032abb8165ff9904b97615243d692714ba1752f1f004c0d97774",
+   "title": "Report: AI Use in Newspapers Is Widespread, Uneven…",
+   "url": "https://today.umd.edu/report-ai-use-in-newspapers-is-widespread-uneven-and-rarely-disclosed"
+  },
+  {
+   "chars_delivered": 260,
+   "chars_kept": 260,
+   "clip": false,
+   "published": null,
+   "sha256": "25124e8f1794945d793e2c6b2bafd833d39cd517298d83d21f7eec49f206abbe",
+   "sha256_kept": "25124e8f1794945d793e2c6b2bafd833d39cd517298d83d21f7eec49f206abbe",
+   "title": "The Ethical Use of AI",
+   "url": "https://www.prsa.org/docs/default-source/about/ethics/ethicaluseofai.pdf"
+  },
+  {
+   "chars_delivered": 151,
+   "chars_kept": 151,
+   "clip": false,
+   "published": null,
+   "sha256": "cecf70ab6144351f30c67da08de247112f15d856750bdfb57f8d98a30b438675",
+   "sha256_kept": "cecf70ab6144351f30c67da08de247112f15d856750bdfb57f8d98a30b438675",
+   "title": "New York State Artificial Intelligence Governance",
+   "url": "https://www.osc.ny.gov/files/state-agencies/audits/pdf/sga-2025-23s50.pdf"
+  },
+  {
+   "chars_delivered": 277,
+   "chars_kept": 277,
+   "clip": false,
+   "published": null,
+   "sha256": "8409bd2c648e0a723d58c57ea18abd1859a1617965ed1cde4a0c72e57f4bbd4f",
+   "sha256_kept": "8409bd2c648e0a723d58c57ea18abd1859a1617965ed1cde4a0c72e57f4bbd4f",
+   "title": "Recommendations for the Conduct, Reporting, Editing, and Publication ...",
+   "url": "https://www.icmje.org/icmje-recommendations.pdf"
+  },
+  {
+   "chars_delivered": 298,
+   "chars_kept": 298,
+   "clip": false,
+   "published": null,
+   "sha256": "9ab8dab5e068fb8500057bad6d510856baea297009836e70c3f6350213763a1a",
+   "sha256_kept": "9ab8dab5e068fb8500057bad6d510856baea297009836e70c3f6350213763a1a",
+   "title": "A news site used AI to write articles. It was a journalistic disaster.",
+   "url": "https://www.washingtonpost.com/media/2023/01/17/cnet-ai-articles-journalism-corrections/"
+  }
+ ],
+ "latency_ms": 2285.4,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q04",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What share of AI-assisted articles reviewed in public editorial audits required factual corrections?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/15/2022,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "d845952ab7754aefb92f7409e8b78bf9",
+ "response": {
+  "chars": 4313,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T06:56:19.807376Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

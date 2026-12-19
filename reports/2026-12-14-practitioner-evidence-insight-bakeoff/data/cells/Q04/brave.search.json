@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:54:27.515098Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6880,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-08-22",
+   "sha256": null,
+   "sha256_kept": "8ba8e9732ab44a46315c88977872740d856435a023f25a2066c9b352153831cb",
+   "title": "CNET mass-corrects AI-written finance explainers | Vibe Graveyard",
+   "url": "https://vibegraveyard.ai/story/cnet-ai-articles-corrections/"
+  },
+  {
+   "chars_delivered": 5416,
+   "chars_kept": 5435,
+   "clip": false,
+   "published": "2026-06-20",
+   "sha256": null,
+   "sha256_kept": "17280dc60155571c4eb282b14430cb0ced9d2d7dc98a60edea02a7a77802b8e8",
+   "title": "CNET Published 77 AI-Written Articles. More Than Half Needed Corrections. · Headlights",
+   "url": "https://useheadlights.com/library/HD-INC-037/"
+  },
+  {
+   "chars_delivered": 9769,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-26",
+   "sha256": null,
+   "sha256_kept": "627a3f6d3d5603d672d37dc52de6eab829a2c0c5e9e043a13974f2635766338c",
+   "title": "AI use in American newspapers is widespread, uneven, and rarely disclosed | alphaXiv",
+   "url": "https://www.alphaxiv.org/abs/2510.18774"
+  },
+  {
+   "chars_delivered": 8434,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-10-22",
+   "sha256": null,
+   "sha256_kept": "40e36022feedcc107f39fdab65b8f593e661d56fdda740fb80bece7ead012d31",
+   "title": "AI News Summaries Under Scrutiny: 45% Misrepresentation in Public Audits | Windows Forum",
+   "url": "https://windowsforum.com/threads/ai-news-summaries-under-scrutiny-45-misrepresentation-in-public-audits.385812/"
+  },
+  {
+   "chars_delivered": 9738,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-10-25",
+   "sha256": null,
+   "sha256_kept": "765a40cfcb70b35bb3d4c5b3c520fb12ce7af55f94205ec7c154452af3190c66",
+   "title": "EU Study Finds 45% of AI News Answers Contain Major Errors",
+   "url": "https://windowsforum.com/news/eu-study-finds-45-of-ai-news-answers-contain-major-errors.386459/"
+  },
+  {
+   "chars_delivered": 14956,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-10-22",
+   "sha256": null,
+   "sha256_kept": "c09e4f25c77358b2ffaf96f2fd7341bc8944ba5747fc4d5a8abbc47542b6c61c",
+   "title": "Public Broadcasters Audit: AI News Answers Fail 45% of the Time | Windows Forum",
+   "url": "https://windowsforum.com/threads/public-broadcasters-audit-ai-news-answers-fail-45-of-the-time.385807/"
+  },
+  {
+   "chars_delivered": 874,
+   "chars_kept": 895,
+   "clip": false,
+   "published": "2026-11-26",
+   "sha256": null,
+   "sha256_kept": "fdb28430da2a7e8333928bf0a94235faeb21e8023096ab533b20113b27eb3b72",
+   "title": "The State of AI in Journalism: 1 in 9 Articles in Our Audit Triggered an AI-Writing Flag",
+   "url": "https://runtimewire.com/article/the-state-of-ai-in-journalism-1-in-9-articles-in-our-audit-triggered-an-ai"
+  },
+  {
+   "chars_delivered": 2424,
+   "chars_kept": 2446,
+   "clip": false,
+   "published": "2023-01-25",
+   "sha256": null,
+   "sha256_kept": "72780eee90df87fc86527ecd23be688754c2d78cc8c1fab1c7d997855e07894d",
+   "title": "CNET had to correct most of its AI-written articles - Engadget",
+   "url": "https://www.engadget.com/cnet-corrected-41-of-its-77-ai-written-articles-201519489.html"
+  },
+  {
+   "chars_delivered": 3504,
+   "chars_kept": 3525,
+   "clip": false,
+   "published": "2023-01-25",
+   "sha256": null,
+   "sha256_kept": "4971f50597d1437fbbc5d450d8bd47d4c5eb9a051389216fd56d5b5b0c1fa00b",
+   "title": "Plagued with errors: A news outlet's decision to write stories with AI backfires | News Channel 3-12",
+   "url": "https://keyt.com/news/2023/01/25/one-news-publication-had-an-ai-tool-write-articles-it-didnt-go-well/"
+  },
+  {
+   "chars_delivered": 10531,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-30",
+   "sha256": null,
+   "sha256_kept": "98966e53e46b0bebf0f51002754d7c97b3837ce73c5c9215ed2576a9371765ca",
+   "title": "How We Fact-Check AI-Written Content — Ashita Orbis",
+   "url": "https://raw.ashitaorbis.com/posts/039-how-we-fact-check-ai-written-content"
+  }
+ ],
+ "latency_ms": 823.5,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q04",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2022-12-15to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What share of AI-assisted articles reviewed in public editorial audits required factual corrections?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "7c8202c0a9f84e5389b18ab1c83ee06c",
+ "response": {
+  "chars": 81518,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T06:54:26.691477Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

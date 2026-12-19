@@ -1,0 +1,547 @@
+{
+ "arm_id": "brave.search",
+ "cell_sha": "b6de1eda40a6e59f",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Similar chunk, weak source | source\\_type, source\\_url, owner, confidence\\_notes | Answers can cite trusted sources",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The guide lists source_type, source_url, owner, and confidence_notes as metadata fields that let AI answers cite trusted sources and address similar chunks from weak sources.",
+   "url": "https://knowledge-base.software/guides/knowledge-base-metadata-ai-search/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Version numbers and last-updated timestamps",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Cited.md article lists version numbers and last-updated timestamps as tags that can mark knowledge content as current.",
+   "url": "https://cited.md/article/can-i-train-or-tag-my-content-so-ai-models-know-it-s-the-official",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Source information:** Where did this finding come from, and how authoritative is that source",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "AI research knowledge-base entries are tagged with source information, describing where the finding came from and how authoritative that source is.",
+   "url": "https://www.aiappsapi.com/articles/airesearch/organizesknowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "what type of knowledge it is, when it was created, which agent created it, how confident the system is in its accuracy, and tags that make it searchable in context.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Each knowledge-base entry carries metadata including the knowledge type, creation time, the agent that created it (source), and the system's confidence in its accuracy.",
+   "url": "https://www.aiappsapi.com/articles/multiagentai/sharedknowledge.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tags: Serve as labels assigned to articles within a knowledge source. Tags make it easier to organize and retrieve content efficiently.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Ada's Knowledge API defines Tags as labels assigned to articles within a knowledge source, which can be used to organize and retrieve content.",
+   "url": "https://developers.ada.cx/reference/knowledge/overview",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "they still need a last-reviewed date and a clear status such as draft, approved or deprecated.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Prismocode knowledge-base guide says pages should carry a last-reviewed date and a status label of draft, approved or deprecated, which tells agents how current and authoritative an entry is.",
+   "url": "https://www.prismocode.io/internal-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "OKF v0.2 aggregates **signals for making judgments before using a concept** into the front matter.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Open Knowledge Format (OKF) v0.2 adds trust-signal fields to the YAML front matter of concepts so consumers can judge a concept before using it.",
+   "url": "https://note.com/masa_cloud/n/n9ab01e885523?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "mark which sources are authoritative (the published policy site) and which are supporting (a team's notes). When they disagree, the agent prefers the authoritative source",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Vertex Cyber Tech describes marking each knowledge source with an authority tier (authoritative vs supporting) so the agent prefers the authoritative source when sources conflict.",
+   "url": "https://www.vertexcybertech.com/blog/ai-agents-for-knowledge-management",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Provenance (field: sources)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Google's Open Knowledge Format (OKF) v0.2 adds a 'sources' field that records where a concept's information came from (provenance).",
+   "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This key defines Knowledge Source Tags. To add more than Knowledge Source Tag, use an array.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Cognigy Knowledge Sources support a Source metadata 'tags' key that defines Knowledge Source Tags, which can be used to label knowledge entries supplied to AI Agents.",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/overview",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Similar answer, outdated source | last\\_updated, version, lifecycle\\_stage | Retrieval can prefer current documentation",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The guide recommends last_updated, version, and lifecycle_stage metadata so retrieval can prefer current documentation over outdated sources.",
+   "url": "https://knowledge-base.software/guides/knowledge-base-metadata-ai-search/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ownership fields",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article lists ownership fields as a tag type for marking the source of content.",
+   "url": "https://cited.md/article/can-i-train-or-tag-my-content-so-ai-models-know-it-s-the-official",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Confidence score:** How well-verified is this finding, based on the number of corroborating sources",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Knowledge-base entries carry a confidence score tag indicating how well-verified a finding is, based on the number of corroborating sources.",
+   "url": "https://www.aiappsapi.com/articles/airesearch/organizesknowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The knowledge base tracks confidence levels for every entry, allowing agents to make appropriate decisions based on how reliable the information is.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The shared knowledge base tracks a confidence level for every entry so agents can decide how reliable the information is.",
+   "url": "https://www.aiappsapi.com/articles/multiagentai/sharedknowledge.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In Ada, every article must be associated with a source.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Ada's Knowledge API, Sources represent external knowledge sources and every article must be associated with a source, which is a way to record where content came from.",
+   "url": "https://developers.ada.cx/reference/knowledge/overview",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "define four things: the approved source, the freshness requirement, the audience boundary and the allowed level of confidence.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The guide recommends defining, for each query family, an approved source and an allowed level of confidence, which gives agents a source and confidence designation per entry type.",
+   "url": "https://www.prismocode.io/internal-knowledge-base/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each entry possesses objective reliability signals such as id, resource (URL or relative path within the bundle), author, usage\\_count, and last\\_modified.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "OKF v0.2 uses a `sources` front-matter field listing the source materials a concept was created from, with objective signals such as id, resource, author, usage_count and last_modified, and no subjective scores.",
+   "url": "https://note.com/masa_cloud/n/n9ab01e885523?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "every authoritative document should have a named owner and a review date in its metadata. The agent can show both next to each citation.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Authoritative documents carry metadata tags for a named owner and a review date, which the agent can display next to each citation.",
+   "url": "https://www.vertexcybertech.com/blog/ai-agents-for-knowledge-management",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an entry can carry objective credibility signals: author, usage_count, last_modified.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "OKF source entries can carry objective credibility signals such as author, usage_count, and last_modified rather than a credibility score.",
+   "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You can add up to 10 Knowledge Source Tags.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A Cognigy Knowledge Source can carry up to 10 Knowledge Source Tags, for example [cognigy, xapps, architecture].",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/overview",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "document\\_id, title, source\\_url, source\\_type, owner, last\\_updated | Citation, governance, freshness, ownership",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Document-level metadata for governance, citation, and freshness includes document_id, title, source_url, source_type, owner, and last_updated.",
+   "url": "https://knowledge-base.software/guides/knowledge-base-metadata-ai-search/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source citations that point back to raw sources",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article lists source citations pointing back to raw sources as a marker of provenance.",
+   "url": "https://cited.md/article/can-i-train-or-tag-my-content-so-ai-models-know-it-s-the-official",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tagging each entry with metadata like topic, source, date, and confidence level",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Each knowledge entry is tagged with structured metadata such as topic, source, date, and confidence level, making it filterable and sortable.",
+   "url": "https://www.aiappsapi.com/articles/airesearch/organizesknowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human-confirmed knowledge, like rules you explicitly set or facts you verified, carries the highest confidence.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Human-confirmed knowledge, such as rules explicitly set or facts verified by a person, carries the highest confidence level.",
+   "url": "https://www.aiappsapi.com/articles/multiagentai/sharedknowledge.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The API exposes three main resources: Sources, Articles, and Tags.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Ada's Knowledge API exposes three main resources: Sources, Articles, and Tags.",
+   "url": "https://developers.ada.cx/reference/knowledge/overview",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If you mix draft playbooks with approved procedures, the agent will treat both as equally valid.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The guide says drafts should be kept out of production retrieval, because mixing draft and approved content makes the agent treat both as equally valid; status tags separate them.",
+   "url": "https://www.prismocode.io/internal-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**generated**: Who (by) and when (at) the content was generated.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "OKF v0.2 uses a `generated` field recording who (by) generated the concept and when (at).",
+   "url": "https://note.com/masa_cloud/n/n9ab01e885523?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "combine last-modified date, review date, references to retired products or systems, and how often answers from a page receive negative feedback.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Staleness signals used to indicate reliability of entries combine last-modified date, review date, references to retired products or systems, and negative user feedback rates.",
+   "url": "https://www.vertexcybertech.com/blog/ai-agents-for-knowledge-management",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "OKF records the signals, not a credibility score.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "OKF deliberately records credibility signals instead of a score, leaving consumers to infer credibility themselves.",
+   "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a user requests the information source, the AI Agent can provide the link to the document’s source in the response message.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Cognigy Source metadata includes optional 'title' and 'url' keys, which let an AI Agent state the document name or link when users ask for the information source.",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/overview",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "rank official docs above community posts, exclude deprecated policies, or retrieve only chunks the user is allowed to see.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "An internal AI search system can rank official docs above community posts and exclude deprecated policies using metadata.",
+   "url": "https://knowledge-base.software/guides/knowledge-base-metadata-ai-search/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Clear labels such as approved, current, or archived",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article suggests status labels such as approved, current, or archived to signal the state of content.",
+   "url": "https://cited.md/article/can-i-train-or-tag-my-content-so-ai-models-know-it-s-the-official",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Date collected:** When was this information gathered, which affects how current it is",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Entries are tagged with a date-collected tag, which indicates how current the information is.",
+   "url": "https://www.aiappsapi.com/articles/airesearch/organizesknowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Single-source findings, preliminary observations, and AI-generated patterns carry lower confidence.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Verified multi-source research ranks next in confidence, while single-source findings, preliminary observations, and AI-generated patterns carry lower confidence.",
+   "url": "https://www.aiappsapi.com/articles/multiagentai/sharedknowledge.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each content type has one approved source system and one named owner.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The guide recommends that each content type have one approved source system and a named owner, so that entries can be traced to a canonical source.",
+   "url": "https://www.prismocode.io/internal-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "no verified → **unverified** - machine only → **machine-confirmed** - includes human:<id> → **human-reviewed**",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "OKF v0.2 uses a `verified` field listing independent verifiers (human or machine), from which trust tiers are derived: unverified, machine-confirmed, human-reviewed.",
+   "url": "https://note.com/masa_cloud/n/n9ab01e885523?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "exclude drafts and superseded versions from retrieval, or label them clearly.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Drafts and superseded versions are either excluded from retrieval or clearly labeled to avoid wrong answers from conflicting versions.",
+   "url": "https://www.vertexcybertech.com/blog/ai-agents-for-knowledge-management",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The “generated” field records who created a concept, while the “verified” field records who independently confirmed it.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "OKF uses 'generated' and 'verified' fields to record who created a concept and who independently confirmed it, supporting trust filtering.",
+   "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You can add any Source metadata to a Knowledge Source and give AI Agents access to the Source metadata through input.knowledgeSearch.topK[0].sourceMetaData.{key}.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Cognigy Source metadata can hold arbitrary key-value pairs (e.g. author: Cognigy), so teams can add custom source-attribution fields, accessible to AI Agents via the Input object.",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/overview",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Canonical URLs",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article lists canonical URLs as a tag that helps identify the authoritative page.",
+   "url": "https://cited.md/article/can-i-train-or-tag-my-content-so-ai-models-know-it-s-the-official",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Topic tags:** What subject area does this finding relate to (competitive intelligence, market research, regulatory, technical)",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Entries also carry topic tags (e.g., competitive intelligence, market research, regulatory, technical) identifying the subject area.",
+   "url": "https://www.aiappsapi.com/articles/airesearch/organizesknowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Entries that are re-verified get refreshed timestamps and confidence scores.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Entries that are re-verified get refreshed timestamps and confidence scores, while those that cannot be re-verified are flagged for human review or downgraded in confidence.",
+   "url": "https://www.aiappsapi.com/articles/multiagentai/sharedknowledge.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each owner should control review dates, status labels and retirement rules.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The guide says owners should control review dates, status labels and retirement rules for their content, so these metadata tags are owner-managed.",
+   "url": "https://www.prismocode.io/internal-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While tiers are 'advisory signals' rather than access controls, they allow for filtering",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "OKF v0.2 trust tiers are advisory signals rather than access controls, but allow filtering such as showing only human-reviewed metrics on an executive dashboard.",
+   "url": "https://note.com/masa_cloud/n/n9ab01e885523?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A generated answer with clickable citations, dates and owners",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Knowledge management agents present answers with clickable citations, dates and owners, and warn when sources are stale.",
+   "url": "https://www.vertexcybertech.com/blog/ai-agents-for-knowledge-management",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "filter concepts based on whether they are unverified, machine-confirmed, or human-reviewed.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Consumers can filter OKF concepts by whether they are unverified, machine-confirmed, or human-reviewed using the verification information.",
+   "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This way, AI Agents can provide relevant information about the source of their replies to users.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Cognigy Source metadata is exposed to AI Agents in the Input or Context object so they can give users relevant information about the source of their replies.",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/overview",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Schema markup for articles, FAQs, products, and organizations",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article lists schema markup for articles, FAQs, products, and organizations as a machine-readable tag type.",
+   "url": "https://cited.md/article/can-i-train-or-tag-my-content-so-ai-models-know-it-s-the-official",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Entity tags:** What companies, products, people, or technologies does this finding reference",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Entries carry entity tags naming the companies, products, people, or technologies referenced, and research-context tags recording the question that generated the finding.",
+   "url": "https://www.aiappsapi.com/articles/airesearch/organizesknowledge",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agents use these levels to decide how much weight to give a piece of information when making decisions, especially for customer-facing work where accuracy matters most.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Agents use confidence levels to decide how much weight to give information, especially for customer-facing work.",
+   "url": "https://www.aiappsapi.com/articles/multiagentai/sharedknowledge.php",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "High-risk pages need an approval step before they enter the index.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The guide says high-risk pages need an approval step before entering the index, while lower-risk pages can move faster.",
+   "url": "https://www.prismocode.io/internal-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**status**: draft → stable → deprecated (defaults to stable if omitted)",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "OKF v0.2 uses `status` (draft, stable, deprecated; default stable) and `stale_after` (a single absolute date) to signal lifecycle and freshness.",
+   "url": "https://note.com/masa_cloud/n/n9ab01e885523?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "store their access control lists (the users and groups allowed to read them) alongside the text chunks and embeddings. Each chunk inherits the permissions of its source document.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Access control lists are stored with each chunk as permission metadata, which chunks inherit from their source document.",
+   "url": "https://www.vertexcybertech.com/blog/ai-agents-for-knowledge-management",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It signals whether a concept is a draft, stable, or is deprecated.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The OKF 'status' field marks a concept's lifecycle stage as draft, stable, or deprecated.",
+   "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You can add up to 20 Source metadata pairs per Knowledge Source.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Each Cognigy Knowledge Source can have up to 20 Source metadata pairs, each up to 1000 characters.",
+   "url": "https://docs.cognigy.com/ai/agents/develop/knowledge-ai/knowledge-source/overview",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tags help the system understand what the page is. They do not create authority by themselves.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article states that tags are only a signal and do not create authority by themselves.",
+   "url": "https://cited.md/article/can-i-train-or-tag-my-content-so-ai-models-know-it-s-the-official",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A floating exception document, with no scope or expiry date, is a common cause of wrong answers.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The guide says policy exceptions should be stored with or linked to the parent policy, since an exception with no scope or expiry date causes wrong answers.",
+   "url": "https://www.prismocode.io/internal-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In the body text, sources are linked via footnotes like \\[^warehouse-schema\\], making the attribution of claims clear.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "OKF v0.2 body text links claims to sources via footnotes such as [^warehouse-schema], making attribution clear.",
+   "url": "https://note.com/masa_cloud/n/n9ab01e885523?hl=en",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The stale_after field specifies the date after which the concept should be re-verified before being used.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The OKF 'stale_after' field gives the date after which a concept should be re-verified before use (freshness).",
+   "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every answer traces back to a specific verified source.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Senso compiles raw sources into a version-controlled knowledge base where every answer traces back to a specific verified source.",
+   "url": "https://cited.md/article/can-i-train-or-tag-my-content-so-ai-models-know-it-s-the-official",
+   "verdict": "unsupported"
+  }
+ ],
+ "question_id": "Q17"
+}

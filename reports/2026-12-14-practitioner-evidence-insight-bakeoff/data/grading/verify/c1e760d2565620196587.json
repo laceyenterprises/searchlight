@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "97479eb4d8ec346b",
+ "resolved_url": "https://i10x.ai/news/new-atlantis-ai-policy-bans-ai-grammar-fixes-pangram",
+ "url": "https://i10x.ai/news/new-atlantis-ai-policy-bans-ai-grammar-fixes-pangram",
+ "verdicts": {
+  "i10X reports Pangram found an AI signal in about three in four of The New Atlantis's July 2026 submissions.": 1
+ },
+ "version": "insight-verify-v4"
+}

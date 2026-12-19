@@ -1,0 +1,21 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "4ab8b2ecf1c2cdc2",
+ "resolved_url": "https://dl.acm.org/doi/10.1145/3805689.3812386",
+ "url": "https://dl.acm.org/doi/10.1145/3805689.3812386",
+ "verdicts": {
+  "About two-thirds of participants in the Prajod et al. study preferred detailed AI disclosures, and most who preferred one-line disclosures wanted detail-on-demand formats.": null,
+  "About two-thirds of participants preferred detailed disclosures, and most who preferred one-line disclosures wanted detail-on-demand formats.": null,
+  "In the Prajod et al. study, questionnaire responses and subscription rates showed a trust decline only for detailed AI disclosures, not for one-line disclosures.": null,
+  "Interviews in the Prajod et al. study suggested source-checking was driven mainly by topic interest and then trust, while subscription decisions were driven mainly by trust.": null,
+  "Interviews indicated that source-checking was driven mainly by topic interest, then trust, while trust was the main factor in subscription decisions.": null,
+  "Questionnaire responses and subscription rates showed a decline in trust only for detailed AI disclosures, not for one-line disclosures.": null,
+  "Source-checking behavior increased for both one-line and detailed AI disclosures in the Prajod et al. study, with a larger increase for detailed disclosures.": null,
+  "Source-checking increased for both one-line and detailed AI disclosures, and the increase was larger for detailed disclosures.": null,
+  "The FAccT '26 study by Prajod et al. used a 3×2×2 mixed factorial design with 40 participants, varying AI disclosure level (none, one-line, detailed), news type (politics, lifestyle) and AI involvement (low, high) to test effects on news readers' trust.": null,
+  "The FAccT '26 study by Prajod et al. used a 3×2×2 mixed factorial design with 40 participants, varying AI disclosure level (none, one-line, detailed), news type (politics, lifestyle) and AI involvement (low, high).": null,
+  "The Prajod et al. study measured trust with the News Media Trust questionnaire plus two decision behaviors: source-checking and subscription decisions.": null,
+  "The study measured reader trust with the News Media Trust questionnaire plus two behaviors: source-checking and subscription decisions.": null
+ },
+ "version": "insight-verify-v4"
+}

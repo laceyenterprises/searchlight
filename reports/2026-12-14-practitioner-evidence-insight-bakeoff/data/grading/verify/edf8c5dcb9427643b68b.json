@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_402",
+ "digest": "bf7d090ececfabca",
+ "resolved_url": "https://linkboost-blog.ghost.io/linkedin-carousel-posts-guide-2026",
+ "url": "https://linkboost-blog.ghost.io/linkedin-carousel-posts-guide-2026",
+ "verdicts": {
+  "Based on Q1 2026 data, LinkedIn format engagement rates were: Collaborative Articles 12.3%, Polls 8.9%, Carousel/Document 6.60%, native Video 5.1%, and Image posts 2-3%.": null,
+  "Buffer's 2026 State of Social Media Engagement, analyzing 52M+ posts across 10 platforms, reports a median engagement rate of 21.77% for LinkedIn carousels.": null,
+  "Buffer's data reports LinkedIn carousels outperform video by 278%, images by 303%, and text-only posts by 596% in engagement.": null,
+  "In the Socialinsider LinkedIn dataset, native documents (7.00%) ranked ahead of multi-image posts (6.45%) and video (6.00%).": null,
+  "Richard van der Blom's Algorithm Insights 2025 Report found platform-wide LinkedIn declines (views down 50%, engagement down 25%, follower growth down 59%), yet document posts reached 6.60% engagement while standard text posts struggled to break 2%.": null,
+  "Socialinsider's 2026 LinkedIn Organic Benchmarks, covering 1.3 million posts across 16,645 business pages, found native documents had the highest average engagement at 7.00%, up 14% year-over-year.": null
+ },
+ "version": "insight-verify-v4"
+}

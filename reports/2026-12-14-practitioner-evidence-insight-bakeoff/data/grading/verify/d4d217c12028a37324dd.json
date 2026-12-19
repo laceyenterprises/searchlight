@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "12edf8727eefedfa",
+ "resolved_url": "https://contentpen.ai/blog/what-is-a-blog",
+ "url": "https://contentpen.ai/blog/what-is-a-blog",
+ "verdicts": {
+  "Contentpen's integration with ContentStudio lets blog posts be sent to social platforms such as LinkedIn, X, Facebook and Instagram, suggesting social distribution as a channel.": 1,
+  "Contentpen's integration with ContentStudio lets users distribute blog posts to social platforms including LinkedIn, X, Facebook and Instagram, which is a distribution feature rather than traffic data.": 1,
+  "The source describes Usermaven's blog as focused on traffic attribution and AI analytics, but gives no traffic channel breakdown for it.": 1,
+  "The source recommends checking Google Search Console or Google Analytics to see whether organic traffic and sessions are growing as a measure of SEO performance, without providing any actual traffic-channel figures.": 1,
+  "The source says organic search traffic can be tracked in Google Search Console or Google Analytics, but it provides no actual channel percentages for developer blogs.": 1,
+  "The source says search engine traffic is a metric showing how many people find a blog through search engines, with no specific developer-blog figures.": 1,
+  "The source says that tracking how many people find a blog through search engines is a key metric, indicating search is treated as a primary channel, but gives no percentages.": 0,
+  "Usermaven, a SaaS/technology blog, is cited as an example of a blog focused on traffic attribution and AI analytics topics, but the source gives no channel breakdown for it.": 1,
+  "Well-optimized blog posts can keep attracting readers for months or years after publication, in contrast to social media posts that quickly disappear from feeds.": 1
+ },
+ "version": "insight-verify-v4"
+}

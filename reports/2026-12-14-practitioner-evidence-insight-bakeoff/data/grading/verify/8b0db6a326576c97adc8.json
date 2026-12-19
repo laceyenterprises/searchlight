@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "4c91ba62c205331d",
+ "resolved_url": "https://thesuperskills.com/research/how-will-ai-change-customer-service",
+ "url": "https://thesuperskills.com/research/how-will-ai-change-customer-service",
+ "verdicts": {
+  "AI-assisted agents with two months' tenure performed as well as unassisted agents with more than six months' tenure.": 1,
+  "Agents with under a year of tenure improved while agents beyond a year showed no effect.": 1,
+  "During tool outages, agents with AI exposure still handled chats faster than their pre-AI baseline, equivalent to 15 to 25 per cent declines in chat duration, with the effect growing with exposure time.": 1,
+  "In Brynjolfsson, Li and Raymond's study of a GPT-3-based assistant across 5,172 customer-support agents at one Fortune 500 firm, resolutions per hour rose 15 per cent on average.": 1,
+  "Less skilled and less experienced agents saw a 30 per cent increase in issues resolved per hour, and the lowest skill quintile saw 36 per cent.": 1,
+  "The most skilled agents showed no significant productivity change, and small but statistically significant declines in resolution rates and customer satisfaction.": 1
+ },
+ "version": "insight-verify-v4"
+}

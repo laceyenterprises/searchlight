@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "abdf21cedc2e0a62",
+ "resolved_url": "https://slashdev.io/playbooks/human-on-the-loop-approval-queues-scale",
+ "url": "https://slashdev.io/playbooks/human-on-the-loop-approval-queues-scale",
+ "verdicts": {
+  "Slashdev maps each tool to one of five risk tiers, with Tier 4 acting outside requiring HITL and Tier 5 high-impact actions (payments, legal/clinical/HR, deletes) requiring strict, often two-person, HITL and never auto-promoted.": 1,
+  "Slashdev's example policy for send_customer_email uses HITL with a 15% weekly sample rate and a 2% auto-revert error rate, and does not use the model's self-reported uncertainty as a trigger.": 1
+ },
+ "version": "insight-verify-v4"
+}

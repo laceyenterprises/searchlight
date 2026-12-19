@@ -1,0 +1,553 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "5dd226faa46990a2",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Klarna’s AI agent resolves in under 2 minutes (82% improvement).",
+   "quote_found": true,
+   "resolved_url": "https://case-studies.ai/case-studies/customer-engagement/CE-001-customer-service-resolution/",
+   "source_index": 1,
+   "text": "Klarna's AI agent resolves customer interactions in under 2 minutes, an 82% improvement over human agents.",
+   "url": "https://case-studies.ai/use-cases/customer-engagement/CE-001-customer-service-resolution/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2 vs 12 min | Average time to resolve a customer query at Klarna: AI assistant versus human agents, as of September 2024",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Klarna reported that, as of September 2024, its AI assistant resolved the average customer query in 2 minutes versus 12 minutes for human agents, per its service chat logs.",
+   "url": "https://www.digitalapplied.com/blog/ai-agent-productivity-statistics-2026-roi-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Avg first response time | 4.1 hours | 6.7 minutes | −73% |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In a Twarx case study of one e-commerce retailer's production LangGraph deployment, average first response time fell from 4.1 hours at baseline to 6.7 minutes, a 73% reduction.",
+   "url": "https://twarx.com/research/how-we-automated-customer-support-with-ai-agents-and-cut-response-time-by-73-ms1ilfa2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Resolution times** fell from 32 hours to 32 minutes in top implementations",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In top implementations, resolution times fell from 32 hours to 32 minutes, per the Freshworks Customer Service Benchmark Report 2025.",
+   "url": "https://aiagentslist.com/blog/ai-agents-for-customer-support-real-implementations-and-what-actually-works",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Chat duration down 16.8% on AI-eligible chats, and 64.6% on chats the AI handled alone",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Alibaba's Taobao agentic AI experiment (647 workers, 680,676 chats), chat duration fell 64.6% on chats the AI handled alone.",
+   "url": "https://www.getmacha.com/blog/customer-service-response-time-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "both waiting the same average of 45 minutes before any human touched them",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Before AI agents, the SaaS client's support queue had an average 45-minute wait before any human touched a ticket, because all tickets shared a single arrival-ordered queue.",
+   "url": "https://agenticaifirst.com/case-studies/customer-support-transformation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "an 87% reduction in average resolution time, with more than half of customer and driver support requests handled in under three minutes",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Lyft's agentic AI system for customer and driver support (built with Anthropic and AWS) reduced average resolution time by 87%.",
+   "url": "https://alexberman.com/what-companies-use-ai-for-customer-service",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agents spent about 9% less time per chat, handled about 14% more chats per hour, and improved their successful resolution rate by 1.3% (NBER, June 2023).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the NBER field study, AI-assisted customer support agents spent about 9% less time per chat than agents without the tool.",
+   "url": "https://stealthagents.com/research/ai-human-customer-support-resolution-statistics-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Average response time | 4 hours | 45 minutes | -79% |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "FlowBridge Inc., a SaaS company, cut average customer response time from 4 hours to 45 minutes after deploying AI agents in its support workflows (a 79% reduction).",
+   "url": "https://www.neura.market/blog/deploying-enterprise-ai-agents-a-case-study-in-customer-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TheScore's Zendesk customer story says the company achieved a 90% reduction in first reply time and a 92% reduction in resolution time.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "TheScore, a Zendesk customer, achieved a 90% reduction in first reply time and a 92% reduction in resolution time.",
+   "url": "https://neuwark.com/blog/ai-workflow-automation-time-to-resolution-case-studies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sierra/Ramp achieves 90% resolution without human handoff, eliminating queue wait times entirely.",
+   "quote_found": true,
+   "resolved_url": "https://case-studies.ai/case-studies/customer-engagement/CE-001-customer-service-resolution/",
+   "source_index": 1,
+   "text": "Sierra/Ramp achieves 90% resolution without human handoff, eliminating queue wait times entirely.",
+   "url": "https://case-studies.ai/use-cases/customer-engagement/CE-001-customer-service-resolution/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Increase in customer-support issues resolved per hour after agents got a generative AI assistant, measured across 5,179 support agents at one company",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "A field study of 5,179 customer-support agents at one company found that a generative AI assistant increased issues resolved per hour by 14%.",
+   "url": "https://www.digitalapplied.com/blog/ai-agent-productivity-statistics-2026-roi-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Baseline: 4.1-hour average first response, 2.3 human touches per ticket, and a CSAT of 3.6 out of 5.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The pre-deployment baseline average first response time for the retailer's support team was 4.1 hours, with 2.3 human touches per ticket.",
+   "url": "https://twarx.com/research/how-we-automated-customer-support-with-ai-agents-and-cut-response-time-by-73-ms1ilfa2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**First response times** dropped from over 6 hours to under 4 minutes with AI",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Freshworks' benchmark found first response times dropped from over 6 hours to under 4 minutes with AI.",
+   "url": "https://aiagentslist.com/blog/ai-agents-for-customer-support-real-implementations-and-what-actually-works",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Chat duration down 16.8% on AI-eligible chats",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In Alibaba's agentic AI experiment, chat duration fell 16.8% on AI-eligible chats.",
+   "url": "https://www.getmacha.com/blog/customer-service-response-time-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Acknowledges every incoming ticket within 30 seconds of submission",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The case study's AI agent system acknowledges every incoming ticket within 30 seconds of submission, with a categorized, intelligent response rather than a generic auto-reply.",
+   "url": "https://agenticaifirst.com/case-studies/customer-support-transformation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "more than half of customer and driver support requests handled in under three minutes",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "More than half of Lyft's customer and driver support requests were handled in under three minutes after deploying the AI system.",
+   "url": "https://alexberman.com/what-companies-use-ai-for-customer-service",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The NBER study found that access to AI increased issues resolved per hour by 13.8%.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the NBER study, access to AI increased the number of issues resolved per hour by 13.8%.",
+   "url": "https://stealthagents.com/research/ai-human-customer-support-resolution-statistics-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Internal IT request resolution time | 8 hours | 1.5 hours | -81% |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "FlowBridge's internal IT request resolution time fell from 8 hours to 1.5 hours (an 81% reduction) after deploying AI agents with an n8n self-service portal.",
+   "url": "https://www.neura.market/blog/deploying-enterprise-ai-agents-a-case-study-in-customer-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Freshworks' Bridgestone case study says the company cut first response time from 15 hours to 8 seconds",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Bridgestone, in a Freshworks case study, cut first response time from 15 hours to 8 seconds.",
+   "url": "https://neuwark.com/blog/ai-workflow-automation-time-to-resolution-case-studies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average resolution time for human agents is 11-15 minutes per interaction.",
+   "quote_found": true,
+   "resolved_url": "https://case-studies.ai/case-studies/customer-engagement/CE-001-customer-service-resolution/",
+   "source_index": 1,
+   "text": "Human agents' baseline average resolution time is 11-15 minutes per interaction, against which AI resolution is compared.",
+   "url": "https://case-studies.ai/use-cases/customer-engagement/CE-001-customer-service-resolution/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "34% for novice and low-skilled agents; minimal effect for the most experienced and skilled",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the same 5,179-agent study, the gain in issues resolved per hour was 34% for novice and low-skilled agents, with minimal effect for the most experienced and skilled agents.",
+   "url": "https://www.digitalapplied.com/blog/ai-agent-productivity-statistics-2026-roi-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "came almost entirely from the 61% known-issue slice being resolved autonomously in near real time.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Twarx case study attributes the 73% first-response reduction almost entirely to autonomous near-real-time resolution of the 61% known-issue slice of tickets.",
+   "url": "https://twarx.com/research/how-we-automated-customer-support-with-ai-agents-and-cut-response-time-by-73-ms1ilfa2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "resolution times dropped from 11 minutes to under 2",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Klarna's AI assistant reduced resolution times from 11 minutes to under 2 minutes, though quality later suffered.",
+   "url": "https://aiagentslist.com/blog/ai-agents-for-customer-support-real-implementations-and-what-actually-works",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "cut in half after AI Agent enablement,\" comparing the 30 days before with days 60 to 120 after",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Gorgias found median first response time was cut in half after AI Agent enablement, comparing the 30 days before with days 60 to 120 after.",
+   "url": "https://www.getmacha.com/blog/customer-service-response-time-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "could resolve them in 3–8 minutes — but the queue meant customers waited 45 minutes to receive a 4-minute resolution",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Before deployment, human agents could resolve common tickets in 3–8 minutes, yet customers waited 45 minutes for those resolutions.",
+   "url": "https://agenticaifirst.com/case-studies/customer-support-transformation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Customer resolution times dropped from an average of 11 minutes to just under two.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Klarna's AI assistant cut average customer resolution time from 11 minutes to just under two minutes.",
+   "url": "https://alexberman.com/what-companies-use-ai-for-customer-service",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "handled about 14% more chats per hour",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The NBER study of 5,179 customer support agents at a Fortune 500 enterprise software company found AI-assisted agents handled about 14% more chats per hour.",
+   "url": "https://stealthagents.com/research/ai-human-customer-support-resolution-statistics-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| First-level ticket resolution rate | 35% | 75% | +40% |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "FlowBridge's first-level ticket resolution rate rose from 35% to 75% after AI agent deployment.",
+   "url": "https://www.neura.market/blog/deploying-enterprise-ai-agents-a-case-study-in-customer-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "improved SLA compliance from 75% to 97%",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Bridgestone improved SLA compliance from 75% to 97% in the Freshworks case study.",
+   "url": "https://neuwark.com/blog/ai-workflow-automation-time-to-resolution-case-studies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Queue wait times average 3-10 minutes before an agent even picks up. Complex escalations add another 24-48 hours.",
+   "quote_found": true,
+   "resolved_url": "https://case-studies.ai/case-studies/customer-engagement/CE-001-customer-service-resolution/",
+   "source_index": 1,
+   "text": "Human-agent queues average 3-10 minutes of wait before an agent picks up, and complex escalations add 24-48 hours.",
+   "url": "https://case-studies.ai/use-cases/customer-engagement/CE-001-customer-service-resolution/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "its AI assistant handled 80% of customer service chats in 2025, does the work Klarna estimates at more than 700 full-time agents",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Klarna's AI assistant handled 80% of its customer service chats in 2025, doing work Klarna estimates equals more than 700 full-time agents.",
+   "url": "https://www.digitalapplied.com/blog/ai-agent-productivity-statistics-2026-roi-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Autonomous resolution rate | 19% | 68% | +49 pts |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Autonomous resolution rate rose from 19% at baseline to 68% after 90 days in production, a gain of 49 points.",
+   "url": "https://twarx.com/research/how-we-automated-customer-support-with-ai-agents-and-cut-response-time-by-73-ms1ilfa2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Unity** — deflected ~8,000 tickets, 83% faster first response, 93% CSAT, saving ~$1.3M",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Unity saw 83% faster first response with Zendesk's AI agent.",
+   "url": "https://aiagentslist.com/blog/ai-agents-for-customer-support-real-implementations-and-what-actually-works",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a 3.8 minute decrease in the average duration of customer chats, a 9% decline",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the NBER study of 5,179 chat agents using an AI suggestion tool, average chat duration decreased 3.8 minutes, a 9% decline.",
+   "url": "https://www.getmacha.com/blog/customer-service-response-time-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Post-resolution surveys showed 30% satisfaction — below the industry average of 75%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The client's pre-deployment CSAT was 30%, versus an industry average of 75%.",
+   "url": "https://agenticaifirst.com/case-studies/customer-support-transformation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in its first month live, it managed 2.3 million conversations - the equivalent workload of 700 human agents",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Klarna's AI assistant managed 2.3 million conversations in its first month, equivalent to the workload of 700 human agents.",
+   "url": "https://alexberman.com/what-companies-use-ai-for-customer-service",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Less experienced and lower-skilled agents improved by 35%, while the most experienced agents saw little or no benefit (NBER, June 2023).",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The NBER time and productivity gains were uneven: less experienced and lower-skilled agents improved by 35%, while the most experienced agents saw little or no benefit.",
+   "url": "https://stealthagents.com/research/ai-human-customer-support-resolution-statistics-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reduced first-level support ticket volume by 40%, dropped average response time from 4 hours to 45 minutes",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Within three months of deploying AI voice and chat agents, FlowBridge reduced first-level support ticket volume by 40% and dropped average response time from 4 hours to 45 minutes.",
+   "url": "https://www.neura.market/blog/deploying-enterprise-ai-agents-a-case-study-in-customer-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Zendesk explains that its AI agents can resolve customer issues autonomously for common support requests",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Zendesk says its AI agents can autonomously resolve customer issues for common support requests.",
+   "url": "https://neuwark.com/blog/ai-workflow-automation-time-to-resolution-case-studies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Klarna’s AI assistant handled 2.3 million conversations in its first month - two-thirds of all customer chats.",
+   "quote_found": true,
+   "resolved_url": "https://case-studies.ai/case-studies/customer-engagement/CE-001-customer-service-resolution/",
+   "source_index": 1,
+   "text": "Klarna's AI assistant handled 2.3 million conversations in its first month, two-thirds of all customer chats.",
+   "url": "https://case-studies.ai/use-cases/customer-engagement/CE-001-customer-service-resolution/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "31 million conversations since the February 2024 launch",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Klarna reported its AI assistant had handled 31 million conversations since its February 2024 launch, based on its service chat logs.",
+   "url": "https://www.digitalapplied.com/blog/ai-agent-productivity-statistics-2026-roi-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average handle time for *escalated* tickets rose 18%. Selection bias.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Average handle time for escalated tickets (those reaching humans) became 18% longer after deployment, because the agent resolves easy tickets and humans receive harder ones.",
+   "url": "https://twarx.com/research/how-we-automated-customer-support-with-ai-agents-and-cut-response-time-by-73-ms1ilfa2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Esusu** — 64% faster first replies, 34% shorter resolution times across 10,000 monthly tickets",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Esusu achieved 64% faster first replies and 34% shorter resolution times across 10,000 monthly tickets using Zendesk AI.",
+   "url": "https://aiagentslist.com/blog/ai-agents-for-customer-support-real-implementations-and-what-actually-works",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "\"22% Drop in response times\" (agent response time, not chat length); 70% for less-experienced agents",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Zhang and Narayandas found a 22% drop in agent response times among 138 meal delivery agents, and 70% for less-experienced agents.",
+   "url": "https://www.getmacha.com/blog/customer-service-response-time-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Resolves the 78% of tickets that have deterministic procedures",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The AI Tier-1 agent resolves the 78% of tickets with deterministic procedures end-to-end without human involvement.",
+   "url": "https://agenticaifirst.com/case-studies/customer-support-transformation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reduced average handling time across the board",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Amtrak's AI assistant Julie reduced average handling time across the board.",
+   "url": "https://alexberman.com/what-companies-use-ai-for-customer-service",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The study found faster issue identification and shorter chats, better customer ratings, and lower dissatisfaction",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the February 2026 Alibaba ecommerce after-sales field experiment, human agents randomly given AI diagnosis and response suggestions identified issues faster and had shorter chats.",
+   "url": "https://stealthagents.com/research/ai-human-customer-support-resolution-statistics-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average handle time was 12 minutes per ticket, and 65% of tickets were simple requests",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Before AI deployment, FlowBridge's average handle time was 12 minutes per ticket, and 65% of tickets were simple requests such as password resets, order status checks, or FAQ lookups.",
+   "url": "https://www.neura.market/blog/deploying-enterprise-ai-agents-a-case-study-in-customer-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "OpenAI's December 2025 enterprise report says users save 40 to 60 minutes per day",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "OpenAI's December 2025 enterprise report says users save 40 to 60 minutes per day.",
+   "url": "https://neuwark.com/blog/ai-workflow-automation-time-to-resolution-case-studies",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Klarna reported a 25% drop in repeat inquiries after AI deployment, indicating higher first-contact resolution quality.",
+   "quote_found": true,
+   "resolved_url": "https://case-studies.ai/case-studies/customer-engagement/CE-001-customer-service-resolution/",
+   "source_index": 1,
+   "text": "Klarna saw a 25% drop in repeat inquiries after AI deployment, indicating higher first-contact resolution quality.",
+   "url": "https://case-studies.ai/use-cases/customer-engagement/CE-001-customer-service-resolution/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Range of average productivity gains in experimental studies of generative AI among customer-support, software-development and consulting workers",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The OECD's review of experimental studies of generative AI among customer-support, software-development and consulting workers found average productivity gains ranging from 5% to 25% or more.",
+   "url": "https://www.digitalapplied.com/blog/ai-agent-productivity-statistics-2026-roi-data-points",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Cost per resolved ticket | $8.40 | $2.10 | −75% |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Cost per resolved ticket fell from $8.40 to $2.10 (−75%) in the same deployment.",
+   "url": "https://twarx.com/research/how-we-automated-customer-support-with-ai-agents-and-cut-response-time-by-73-ms1ilfa2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Compass** — 65% one-touch resolution rate, 98% CSAT",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Compass reached a 65% one-touch resolution rate with Zendesk's AI agent.",
+   "url": "https://aiagentslist.com/blog/ai-agents-for-customer-support-real-implementations-and-what-actually-works",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Issue identification time down 8.2% and chat duration down 1.1% for agents given access",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Alibaba's AI drafting assistant reduced issue identification time by 8.2% and chat duration by only 1.1% for agents with access.",
+   "url": "https://www.getmacha.com/blog/customer-service-response-time-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "spent 2–3 minutes categorizing and prioritizing it before beginning resolution — for a password reset that took 90 seconds",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Before deployment, agents spent 2–3 minutes categorizing and prioritizing each ticket, even for a password reset that took about 90 seconds to complete.",
+   "url": "https://agenticaifirst.com/case-studies/customer-support-transformation/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reduces average in-store visit time by seven minutes per customer through this system",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Verizon's AI call-prediction and routing system reduces average in-store visit time by seven minutes per customer.",
+   "url": "https://alexberman.com/what-companies-use-ai-for-customer-service",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Top-performing agents experienced declines in subjective and objective service quality, which the researchers associate with more multitasking and slower responses",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the Alibaba experiment, top-performing agents saw declines in service quality, which researchers linked to more multitasking and slower responses.",
+   "url": "https://stealthagents.com/research/ai-human-customer-support-resolution-statistics-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "This kept token usage low and response times under 3 seconds.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "FlowBridge's AI responses were generated in under 3 seconds because the agent received only the last five orders and current subscription status, keeping token usage low.",
+   "url": "https://www.neura.market/blog/deploying-enterprise-ai-agents-a-case-study-in-customer-workflow-automation",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ServiceNow customer stories repeatedly emphasize faster case routing, shorter service turnaround, and more consistent handling",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "ServiceNow customer stories emphasize faster case routing and shorter service turnaround, though exact results vary by organization.",
+   "url": "https://neuwark.com/blog/ai-workflow-automation-time-to-resolution-case-studies",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q23"
+}

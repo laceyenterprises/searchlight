@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "c5f2d2fe65d8e6b1",
+ "resolved_url": "https://openai.com/index/how-agents-are-transforming-work/",
+ "url": "https://openai.com/index/how-agents-are-transforming-work/",
+ "verdicts": {
+  "OpenAI's Codex study used an LLM-as-judge to estimate the time an experienced human would need for the same request as the counterfactual baseline.": 1
+ },
+ "version": "insight-verify-v4"
+}

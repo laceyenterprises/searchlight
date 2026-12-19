@@ -1,0 +1,414 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 30.0,
+  "usd": 0.0249
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.4,
+ "duplicates_merged": 1,
+ "ended_at": "2026-12-14T11:37:13.890329Z",
+ "error_class": null,
+ "gap_call": {
+  "cost": {
+   "basis": "subscription",
+   "usd": 0.0
+  },
+  "model": "claude-sonnet-5-5",
+  "model_calls": 1,
+  "queries": [
+   "B2B LinkedIn organic thought leadership posts case study pipeline generated qualified leads numbers founder-led content",
+   "B2B buyers self-reported attribution 'how did you hear about us' dark social thought leadership LinkedIn pipeline measurement"
+  ],
+  "status": "ok",
+  "usage": {
+   "cache_write": 4503,
+   "cache_write_1h": 0,
+   "cache_write_5m": 4503,
+   "cached_input": 649,
+   "input": 4505,
+   "output": 95,
+   "reasoning": 0,
+   "total_billable": 5249
+  }
+ },
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 145,
+   "chars_kept": 145,
+   "clip": false,
+   "published": null,
+   "sha256": "e004d42a97c38a254e0ed63a57e90ee14a5927a03301d9ea5f88b759c9e5a466",
+   "sha256_kept": "e004d42a97c38a254e0ed63a57e90ee14a5927a03301d9ea5f88b759c9e5a466",
+   "title": "How to Develop B2B Thought Leadership Strategies",
+   "url": "https://www.linkedin.com/top-content/sales/b2b-sales-strategies/how-to-develop-b2b-thought-leadership-strategies/"
+  },
+  {
+   "chars_delivered": 53811,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "df5992ffd1d33098d153d2ffe133772564ed24d3e5234e927ccd2f514553ddf6",
+   "title": "Strategies and Best Practices for Organic B2B Lead Generation",
+   "url": "https://infuse.com/insight/mastering-organic-b2b-lead-generation/"
+  },
+  {
+   "chars_delivered": 46500,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "da8f21d005b74372e006fa6ef4f8671c695405d5089a9e55c5c2e9b08d1ea602",
+   "title": "8 Executive Thought Leadership Examples to Learn From",
+   "url": "https://inbeat.agency/blog/executive-thought-leadership-examples"
+  },
+  {
+   "chars_delivered": 36707,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-05",
+   "sha256": null,
+   "sha256_kept": "d5546a9ee61ba3a05df6dd2c4a14438c8241fef9982e4d7d641d673beceb3ce6",
+   "title": "B2B SEO Strategy: 9 Best Practices, Tools & Tactics for Lead Generation",
+   "url": "https://www.intelegencia.com/blog/seo/b2b-seo-strategies-for-lead-generation"
+  },
+  {
+   "chars_delivered": 31307,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "caa8d901a87d776eb497afaf82a3da84fbfbb3e431cd8d1f19e57d0af6dc13be",
+   "title": "Thought Leadership Survey Report: The B2B Buyer's Guide",
+   "url": "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide"
+  },
+  {
+   "chars_delivered": 16884,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-11",
+   "sha256": null,
+   "sha256_kept": "39e7b67e75e804b0c6dff8fb0d2958f8936cc4c4bd9999bb6239fc0935a59824",
+   "title": "What Is Thought Leadership Content? (And Why Most B2B Companies Get It ...",
+   "url": "https://shareyourgenius.com/b2b-thought-leadership-content/"
+  },
+  {
+   "chars_delivered": 156,
+   "chars_kept": 156,
+   "clip": false,
+   "published": null,
+   "sha256": "dc4e2efbc071627624a69ae2e10367ebfbb84df462ccc77f09e04c5e315285b9",
+   "sha256_kept": "dc4e2efbc071627624a69ae2e10367ebfbb84df462ccc77f09e04c5e315285b9",
+   "title": "Is B2B thought leadership just content marketing with a fancier name at this ...",
+   "url": "https://www.reddit.com/r/b2bmarketing/comments/1uso6by/is_b2b_thought_leadership_just_content_marketing/"
+  },
+  {
+   "chars_delivered": 3414,
+   "chars_kept": 3401,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "bc3f6ccba041ac520bebf7e32ddcdb9a741a9b10376b21709e50d28291b0a73c",
+   "title": "B2B Campaign Measurement: View-Throughs Matter | Dan Rosenberg ...",
+   "url": "https://www.linkedin.com/posts/drosenberg_b2bmarketers-b2b-b2bmarketing-activity-7516134417128456192-5qUs"
+  },
+  {
+   "chars_delivered": 16906,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-08-28",
+   "sha256": null,
+   "sha256_kept": "a49a3511c4f0c67fd456516bc3d7e2fdd4be70538f5c5951276fce17af444bdd",
+   "title": "The Free, Organic Myth: What B2B Demand Generation Marketers ...",
+   "url": "https://www.demandgenreport.com/demanding-views/the-free-organic-myth-what-b2b-demand-generation-marketers-keep-getting-wrong-about-pipeline-acquisition-costs/54196/"
+  },
+  {
+   "chars_delivered": 58366,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-05",
+   "sha256": null,
+   "sha256_kept": "1ff0a4bee793348ef8e586a13f5ae1e99b795065b8ce20fd76203fe567ef9c5f",
+   "title": "B2B Marketing Campaign Strategies 2026: How to Stand Out and Actually ...",
+   "url": "https://www.geisheker.com/b2b-marketing-campaign-strategies/"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 20485.7,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "15f8aa1cf894c300cdd1d16e7b903d204aa07d66565600cbd8904c5604a26a5b",
+ "question_id": "Q15",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What have B2B teams reported about qualified leads attributable to organic thought-leadership posts?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "76c823d0272749c7949be8c06ea8e908",
+ "response": {
+  "chars": 1037407,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 10.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 10
+       }
+      }
+     ],
+     "usd": 0.0083
+    },
+    "error_class": null,
+    "query": "What have B2B teams reported about qualified leads attributable to organic thought-leadership posts?",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "What have B2B teams reported about qualified leads attributable to organic thought-leadership posts?",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://www.linkedin.com/top-content/sales/b2b-sales-strategies/how-to-develop-b2b-thought-leadership-strategies/",
+     "https://infuse.com/insight/mastering-organic-b2b-lead-generation/",
+     "https://inbeat.agency/blog/executive-thought-leadership-examples",
+     "https://www.intelegencia.com/blog/seo/b2b-seo-strategies-for-lead-generation",
+     "https://www.trendcandy.io/blog/thought-leadership-survey-report-b2b-guide",
+     "https://shareyourgenius.com/b2b-thought-leadership-content/",
+     "https://www.reddit.com/r/b2bmarketing/comments/1uso6by/is_b2b_thought_leadership_just_content_marketing/",
+     "https://www.linkedin.com/posts/drosenberg_b2bmarketers-b2b-b2bmarketing-activity-7516134417128456192-5qUs",
+     "https://www.demandgenreport.com/demanding-views/the-free-organic-myth-what-b2b-demand-generation-marketers-keep-getting-wrong-about-pipeline-acquisition-costs/54196/",
+     "https://www.geisheker.com/b2b-marketing-campaign-strategies/"
+    ],
+    "status": "ok"
+   }
+  ],
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 10.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 10
+       }
+      }
+     ],
+     "usd": 0.0083
+    },
+    "error_class": null,
+    "query": "B2B LinkedIn organic thought leadership posts case study pipeline generated qualified leads numbers founder-led content",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "B2B LinkedIn organic thought leadership posts case study pipeline generated qualified leads numbers founder-led content",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://www.linkedin.com/top-content/marketing/linkedin-marketing-guide/organic-linkedin-marketing-for-b2b/",
+     "https://startupgtm.substack.com/p/5-linkedin-systems-generating-8-figure",
+     "https://www.stackmatix.com/blog/linkedin-content-strategy-b2b",
+     "https://www.linkedin.com/posts/gabrieletovar_a-common-question-i-hear-from-b2b-founders-activity-7353849274226339840-M_BM",
+     "https://inbeat.agency/blog/executive-thought-leadership-examples",
+     "https://www.linkedin.com/business/marketing/blog/linkedin-ads/b2b-creator-thought-leadership",
+     "https://www.mrrunlocked.com/p/founder-led-linkedin-guide",
+     "https://www.tripledart.com/blog/b2b-saas-linkedin-playbook",
+     "https://martal.ca/lead-generation-statistics-lb/",
+     "https://theb2bplaybook.com/founder-led-marketing-strategy"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 10.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 10
+       }
+      }
+     ],
+     "usd": 0.0083
+    },
+    "error_class": null,
+    "query": "B2B buyers self-reported attribution 'how did you hear about us' dark social thought leadership LinkedIn pipeline measurement",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "B2B buyers self-reported attribution 'how did you hear about us' dark social thought leadership LinkedIn pipeline measurement",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2024,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://theb2bplaybook.com/b2b-attribution",
+     "https://traxy.ai/blog/linkedin-attribution-broken-measure-social-selling-roi-2026",
+     "https://www.linkedin.com/posts/pc4media_over-the-last-20-years-marketing-and-sales-activity-7394356551714701312-t0WO",
+     "https://www.linkedin.com/business/marketing/blog/measurement/b2b-attribution-directional-signals",
+     "https://sharpahead.com/blog/b2b-content-marketing-strategy/",
+     "https://pipeline.zoominfo.com/marketing/b2b-marketing-attribution-modeling",
+     "https://www.linkedin.com/posts/linkedin-for-mktg_how-b2b-marketers-prove-pipeline-and-revenue-activity-7518687544071340032-HH_n",
+     "https://www.reddit.com/r/b2bmarketing/comments/1xxn4g9/our_crm_says_most_of_our_leads_come_from_other/",
+     "https://kiin.co/research/b2b-marketing-statistics",
+     "https://cxl.com/blog/three-pillar-framework-b2b-marketing-attribution/"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:36:53.404566Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

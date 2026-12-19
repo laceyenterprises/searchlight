@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "f1baf0f08d98d782",
+ "resolved_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+ "url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+ "verdicts": {
+  "Zendesk customer Qualia reported a 30 percent decrease in daily ticket volume after improving self-service (a volume change, not a resolution-time change).": 1,
+  "Zendesk customer Qualia reported first response time reductions of up to 75 percent after improving self-service.": 1
+ },
+ "version": "insight-verify-v4"
+}

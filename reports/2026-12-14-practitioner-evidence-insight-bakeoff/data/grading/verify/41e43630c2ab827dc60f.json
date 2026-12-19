@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "fc8ccd8fba48ea37",
+ "resolved_url": "https://www.carbonads.net/audience",
+ "url": "https://www.carbonads.net/audience",
+ "verdicts": {
+  "In the Carbon Ads 2026 reader survey, 66% of respondents said documentation sites were a primary place to learn about new tools, frameworks, or best practices.": 1,
+  "In the Carbon Ads 2026 reader survey, blogs were selected by 32% and newsletters by 15% as primary places to learn about new tools.": 1,
+  "The Carbon Ads survey question allowed multiple answers and had 448 respondents.": 1,
+  "The Carbon Ads survey reported YouTube at 55%, communities such as Reddit and Discord at 33%, and conferences at 14% for learning about new tools.": 1,
+  "The Carbon Ads survey was self-selected and unweighted, with 473 complete responses across 105 countries, run April 2–July 6, 2026.": 1
+ },
+ "version": "insight-verify-v4"
+}

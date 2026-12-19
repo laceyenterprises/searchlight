@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "8b2158e4e562cb19",
+ "resolved_url": "https://www.elsevier.com/about/policies-and-standards/publishing-ethics-books/generative-ai-policies",
+ "url": "https://www.elsevier.com/about/policies-and-standards/publishing-ethics-books/generative-ai-policies",
+ "verdicts": {
+  "Elsevier may ask authors for pre-AI-adjusted versions of images or the composite raw images used to create the final versions, for editorial assessment.": 1,
+  "Elsevier's book policy does not permit generative AI or AI-assisted tools in producing artwork such as book or commissioned content covers or graphical abstracts.": 1,
+  "Elsevier's policy says authors can use AI tools to help organize literature and suggest sources, but must verify the accuracy of AI output because AI-generated references and citations can be incorrect, hallucinated, or fabricated.": 1,
+  "Elsevier's policy states that editors should not use generative AI to evaluate manuscripts, because the technology risks generating incorrect, incomplete or biased conclusions.": 1,
+  "Elsevier's policy states that reviewers should not use generative AI to assist in reviewing manuscripts, because of the risk of incorrect, incomplete or biased conclusions.": 1
+ },
+ "version": "insight-verify-v4"
+}

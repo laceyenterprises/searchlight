@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "b9eb8a545ee08631",
+ "resolved_url": "https://www.gorgias.com/customers-legacy/caitlyn-minimalist",
+ "url": "https://gorgias.com/customers-legacy/caitlyn-minimalist",
+ "verdicts": {
+  "Caitlyn Minimalist handled a 160% increase in tickets without adding headcount after deploying AI Agent.": 1,
+  "Caitlyn Minimalist measured a 58.96% decrease in resolution time after deploying Gorgias AI Agent, from about 3 hours to 1 hour 14 minutes (Q4 2024 vs Q3 2023).": 1,
+  "Caitlyn Minimalist's customer story headline figures report a 59% decrease in resolution time and 99% decrease in first response time.": 1,
+  "Caitlyn Minimalist's first response time fell 99.37% with AI Agent, from 1 hour 1 minute to 23 seconds (Q4 2024 vs Q3 2023).": 1,
+  "Caitlyn Minimalist's one-touch tickets rose 303.88% with AI Agent, from 4.89% to 19.73% of tickets.": 1
+ },
+ "version": "insight-verify-v4"
+}

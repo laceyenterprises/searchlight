@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "761febe62646813a",
+ "resolved_url": "https://btrgrowth.com/blog/developer-marketing-in-2026-how-developers-discover-tools",
+ "url": "https://btrgrowth.com/blog/developer-marketing-in-2026-how-developers-discover-tools",
+ "verdicts": {
+  "In the 2025 Stack Overflow Developer Survey, Stack Overflow itself was used as a learning resource by 51.4 percent of respondents, below technical documentation.": 1,
+  "In the 2025 Stack Overflow Developer Survey, technical documentation ranked at the top of the resources people use while learning to code, at 67.8 percent.": 1,
+  "The 2025 Stack Overflow Developer Survey found more developers distrust the accuracy of AI tools (46 percent) than trust it (33 percent).": 1,
+  "The 2025 Stack Overflow Developer Survey reports 84 percent of respondents are using or planning to use AI tools in their development process, and 51 percent of professional developers use them daily.": 1
+ },
+ "version": "insight-verify-v4"
+}

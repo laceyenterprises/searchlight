@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "74807d535550e859",
+ "resolved_url": "https://www.breitbart.com/policy-information/",
+ "url": "https://www.breitbart.com/policy-information/",
+ "verdicts": {
+  "Breitbart permits AI for support tasks only with human review and verification, since accuracy is not assumed.": 1,
+  "Breitbart will not publish news content substantially created by AI without disclosure.": 1,
+  "Breitbart will not use AI to create realistic news photographs and will disclose AI-generated images or video purporting to represent reality.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "77a616bdcf3e57a4",
+ "resolved_url": "https://completeaitraining.com/news/ai-quietly-rewrites-glasgows-local-news-as-publishers.md",
+ "url": "https://completeaitraining.com/news/ai-quietly-rewrites-glasgows-local-news-as-publishers.md",
+ "verdicts": {
+  "Newsquest has 36 AI-assisted reporters producing about 9,000 stories a month.": 1,
+  "Reach's Guten tool reportedly cut publishing time for breaking news from 9 minutes to 90 seconds.": 1
+ },
+ "version": "insight-verify-v4"
+}

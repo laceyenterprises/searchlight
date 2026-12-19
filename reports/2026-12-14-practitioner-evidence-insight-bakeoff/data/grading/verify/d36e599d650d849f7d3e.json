@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "efbba61f1606819d",
+ "resolved_url": "https://marcusbattle.com/work/developer-blog",
+ "url": "https://marcusbattle.com/work/developer-blog",
+ "verdicts": {
+  "A March 2026 cross-team audit of the Twilio Developer Blog found 29 articles with fewer than 100 page views and no signups over approximately six months, which were reviewed for rewriting or archiving.": 1,
+  "A March 2026 cross-team audit of the Twilio Developer Blog identified 29 articles with fewer than 100 page views and no signups over about six months for review, to be rewritten or archived.": 1,
+  "By May 2026 the Twilio Developer Blog team expanded activity reporting to include maintained and updated posts alongside newly published content.": 1,
+  "The Twilio Developer Blog team concluded that publishing activity and audience outcomes should be evaluated separately, allowing time to observe performance rather than assuming more output immediately produces more traffic.": 1,
+  "Twilio Developer Blog signup intents were up 153% year over year in May 2026, according to internal reporting.": 1,
+  "Twilio's Developer Blog organic views grew approximately 900% within the first 18 months after the founding developer content member joined in September 2018.": 1,
+  "Twilio's Developer Blog organic views grew approximately 900% within the first 18 months of the author's tenure starting September 2018, when the developer content function was founded.": 1,
+  "Twilio's Developer Blog recorded 9,831 organic views in the week of May 10, 2026, up 103% week over week, while its reported conversion rate fell from 2% to 1%.": 1,
+  "Twilio's Developer Blog reported that at times the team published an average of 20 monthly blog posts while monthly traffic remained flat.": 1,
+  "Twilio's Developer Blog team reported that at times it published an average of 20 blog posts per month while monthly traffic stayed flat, showing that higher publishing volume did not guarantee immediate traffic growth.": 1
+ },
+ "version": "insight-verify-v4"
+}

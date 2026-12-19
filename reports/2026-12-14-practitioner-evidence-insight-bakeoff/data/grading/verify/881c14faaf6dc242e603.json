@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "cec494f90b0ac369",
+ "resolved_url": "https://www.outrank.so/blog/what-is-long-form-content",
+ "url": "https://www.outrank.so/blog/what-is-long-form-content",
+ "verdicts": {
+  "Ahrefs found 53.4% of pages cited in Google AI Overviews are under 1,000 words.": 1,
+  "Backlinko's analysis of 912 million blog posts found content over 3,000 words earned 77.2% more referring domains than content under 1,000 words (a correlation, not a cause).": 1,
+  "Backlinko's study found 94% of posts had no external links at all.": 1,
+  "Orbit Media's 2026 survey notes that spending more time on longer posts has historically been associated with stronger reported results.": 1,
+  "Orbit Media's 2026 survey of 1,042 content marketers put the average blog post at 1,312 words, down from a 2023 peak of 1,427 words.": 1,
+  "Orbit Media's survey puts the average blog post at 3 hours and 20 minutes of writing time.": 1,
+  "Semrush reported that blog posts of 3,000+ words got 138% more page views than posts under 500 words.": 1
+ },
+ "version": "insight-verify-v4"
+}

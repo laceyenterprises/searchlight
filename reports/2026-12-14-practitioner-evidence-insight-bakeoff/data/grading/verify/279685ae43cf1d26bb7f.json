@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "1723781cf2f2edaf",
+ "resolved_url": "https://gerardo.dev/en/chunking-benchmark.html",
+ "url": "https://gerardo.dev/en/chunking-benchmark.html",
+ "verdicts": {
+  "Fixed-size chunking (512 tokens, 20% overlap) achieves about 94% of the custom chunker's result without the Lambda cost or extra IAM and debugging complexity.": 1,
+  "Helpfulness varied little across chunking strategies (range 0.30) versus Correctness (0.78) and Faithfulness (0.68), so it is a poor metric for comparing chunking.": 1,
+  "In the Bedrock Knowledge Bases benchmark, the HIERARCHICAL strategy (which uses the document's real heading/section structure) gave a small but measurable margin over FIXED_SIZE chunking.": 1,
+  "The benchmark found a score cliff between the top group (Custom, Hierarchical, Fixed) and the bottom group (None, Semantic), attributed to ingestion failures rather than intrinsic chunking quality.": 1,
+  "The benchmark used 25 ground-truth questions across 5 Knowledge Bases, with Claude Sonnet 4.6 as generator and Nova Pro as evaluator.": 1,
+  "The custom markdown-aware recursive splitter beat Fixed chunking by a 0.06 margin, with Fixed delivering about 94% of the custom chunker's result.": 1
+ },
+ "version": "insight-verify-v4"
+}

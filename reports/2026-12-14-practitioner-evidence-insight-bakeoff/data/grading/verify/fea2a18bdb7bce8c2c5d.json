@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "8d23c7218dd38bd8",
+ "resolved_url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+ "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+ "verdicts": {
+  "A 2026 Journal of Science Communication study with 433 participants found that AI disclosure lowered the perceived credibility of information that was actually correct.": 1,
+  "A 2026 experimental review of AI disclosure labels found content labeled \"AI-generated\" was the least credible option, while \"AI-assisted\" or \"AI-influenced\" labels were received more favorably.": 1,
+  "A 2026 experimental review of AI disclosure labels found message credibility varied substantially by wording, with \"AI-generated\" labeled content being the least credible option.": 1,
+  "A 2026 experimental review of AI disclosure labels found that content labeled 'AI-generated' had the lowest message credibility, while 'AI-assisted' or 'AI-influenced' labels were received more favorably.": 1,
+  "A Bynder survey of 2,000 people in the US and UK found 63% preferred AI-generated content to be disclosed, with 69% in the US and 56% in the UK.": 1,
+  "A Trusting News cohort survey reported in September 2024 found 93.8% of newsroom audience respondents wanted journalists to disclose AI use.": 1,
+  "A preregistered Swiss experiment with 599 German-speaking participants found AI-generated and human-written news excerpts were rated similarly on quality, and disclosure briefly increased interest but did not change broader reading intentions.": 1,
+  "In the same 2026 review, content labeled \"AI-assisted\" or \"AI-influenced\" was received more favorably than content labeled \"AI-generated\".": 1,
+  "Reuters Institute's 2024 Digital News Report found only 36% of people were comfortable with news made by humans with AI help.": 1,
+  "Reuters Institute's 2025 report found comfort with news fell as AI took more control: 62% were comfortable with fully human-made news, 43% with human-led news with some AI help, 21% when AI played a bigger role with a human in the loop, and 12% with news made entirely by AI.": 1,
+  "Reuters Institute's 2025 report found comfort with news fell as AI's role grew: 62% for fully human-made news, 43% for human-led with some AI help, 21% for bigger AI role with a human in the loop, and 12% for entirely AI-made news.": 1,
+  "Reuters Institute's 2025 report found reader comfort with news fell as AI control increased: 62% for fully human-made, 43% for human-led with some AI help, 21% for bigger AI role with human in the loop, and 12% for entirely AI-made.": 1,
+  "Schilke and Reimann's 2025 paper \"The Transparency Dilemma\" ran 13 experiments and a meta-analysis and found that people who disclosed AI use were trusted less than people who did not disclose it.": 1,
+  "Schilke and Reimann's 2025 paper, based on 13 experiments and a meta-analysis, found that people who disclosed AI use were trusted less than people who did not disclose it.": 1,
+  "Trusting News found in its 2025 newsroom experiments (live reporting and A/B tests) that AI disclosures often reduced trust in specific stories, with the size of the effect depending on how the AI use was framed.": 1,
+  "Trusting News's 2025 newsroom experiments found AI disclosures often reduced trust in specific stories, in both live reporting and A/B tests, with the size of the effect depending on how the AI use was framed.": 1,
+  "Trusting News's 2025 newsroom experiments, including A/B tests, found AI disclosures often reduced trust in specific stories, with the size of the effect depending on how the AI use was framed.": 1
+ },
+ "version": "insight-verify-v4"
+}

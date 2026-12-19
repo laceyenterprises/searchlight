@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "aab8faf1b7dab41f",
+ "resolved_url": "https://ones.com/blog/engineering-rag-knowledge-base-source-review-and-ownership-template-what-to-include/",
+ "url": "https://ones.com/blog/engineering-rag-knowledge-base-source-review-and-ownership-template-what-to-include/",
+ "verdicts": {
+  "ONES.com's template uses review status values Proposed, In review, Approved, Needs update, or Retired.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "eb298b111a7dc850",
+ "resolved_url": "https://corvolabs.com/blog/2026-04-11-building-a-robust-redundant-editorial-agent-team",
+ "url": "https://www.corvolabs.com/blog/2026-04-11-building-a-robust-redundant-editorial-agent-team",
+ "verdicts": {
+  "Corvo Labs reports moving from a single end-of-pipeline approve/reject button to stage-targeted review and replay with traceability.": 1
+ },
+ "version": "insight-verify-v4"
+}

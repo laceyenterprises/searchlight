@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "9853c02106276a08",
+ "resolved_url": "https://ligosocial.com/research/methodology",
+ "url": "https://ligosocial.com/research/methodology",
+ "verdicts": {
+  "LigoSocial's personal-profile study used 134,522 public original posts from 1,499 personal LinkedIn profiles (January 2023–September 2026), comparing posts within the same author.": null
+ },
+ "version": "insight-verify-v4"
+}

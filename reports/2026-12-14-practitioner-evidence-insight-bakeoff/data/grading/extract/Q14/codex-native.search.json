@@ -1,0 +1,231 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "83d66c3bf3aea4b7",
+ "claims": [
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "LigoSocial reported **0.96% below 1,000 followers and 0.12% at 10,000+** for personal profiles",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LigoSocial reported a median follower-based engagement rate of 0.96% for personal LinkedIn profiles with under 1,000 followers.",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "LigoSocial reported **0.96% below 1,000 followers and 0.12% at 10,000+** for personal profiles",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LigoSocial reported a median follower-based engagement rate of 0.12% for personal LinkedIn profiles with 10,000+ followers.",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "innernote reported **0.77% below 1,000 and 0.015% above 250,000** for company pages",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "innernote reported a median engagement rate of 0.77% for company pages under 1,000 followers and 0.015% for pages over 250,000 followers, using likes plus comments divided by followers.",
+   "url": "https://www.innernote.space/blog/linkedin-company-page-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Socialinsider explicitly used only organic posts and reported a **5.20% average** for LinkedIn company pages in 2025",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Socialinsider used only organic posts and reported a 5.20% average engagement rate for LinkedIn company pages in 2025, calculated as reactions, comments and shares divided by impressions.",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin?pp=env",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Metricool’s 2026 glossary expressly mentions Direct Sponsored Content in its definition of interactions.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Metricool's 2026 glossary expressly mentions Direct Sponsored Content in its definition of interactions, so its figures may include paid amplification.",
+   "url": "https://metricool.com/wp-content/uploads/Linkedin-Study-2026-EN.pdf?ct=YTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjU5Mzk7fXM6NToiZW1haWwiO2k6NDg0NTtzOjQ6InN0YXQiO3M6MjI6IjZhZWIxN2I0MWNiMDgzNTc1MTAwMDYiO3M6NDoibGVhZCI7czo3OiI5NzA5MTY3IjtzOjc6ImNoYW5uZWwiO2E6MTp7czo1OiJlbWFpbCI7aTo0ODQ1O319#page=41",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The company table covers the last 12 months of a 5,530-post study of 200 selected pages.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "LigoSocial's company-page study covered 5,530 posts from 200 selected pages, requiring at least 100 followers and 10 original English posts.",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The personal-profile table covers September 2025 through September 2026 and requires at least five posts per author.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "LigoSocial's personal-profile table covers September 2025 through September 2026 and requires at least five posts per author.",
+   "url": "https://ligosocial.com/research/linkedin-engagement-benchmarks",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Below 1,000 followers they were **0.77% vs. 0.96%**.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "LigoSocial found company pages and personal profiles had matched-size median rates of 0.77% vs. 0.96% below 1,000 followers.",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "**0.32% and 0.83%** for personal profiles and **0.10% and 0.32%** for company pages",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "LigoSocial's overall median and 75th-percentile rates were 0.32% and 0.83% for personal profiles and 0.10% and 0.32% for company pages.",
+   "url": "https://ligosocial.com/research/linkedin-company-page-engagement-rate",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The overall median was **0.25** per 100 followers and the 75th percentile was **0.61**.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "traxy's updated sample found an overall median of 0.25 engagements per 100 followers and a 75th percentile of 0.61, across 5,392 B2B posts from 201 accounts.",
+   "url": "https://traxy.ai/blog/linkedin-engagement-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**0.64 / 2.07** below 10,000, **0.32 / 0.62** at 10,000–50,000, **0.27 / 0.57** at 50,000–100,000, and **0.09 / 0.17** above 100,000",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "traxy's original sample of 1,965 posts from 48 profiles had median engagements per 100 followers of 0.64 below 10,000 followers and 0.09 above 100,000.",
+   "url": "https://traxy.ai/blog/linkedin-engagement-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 1,000–10,000 | 6,161 | 13 | 0 | 0.39% |",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "innernote's median company-page rate was 0.39% for 1,000–10,000 followers, 0.13% for 10,000–50,000, and 0.047% for 50,000–250,000 followers.",
+   "url": "https://www.innernote.space/blog/linkedin-company-page-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Its library favored active pages and pages already performing well for their size, which the publisher says raises the medians.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "innernote's library favored active, well-performing pages, which the publisher says raises the medians.",
+   "url": "https://www.innernote.space/blog/linkedin-company-page-benchmarks",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 1,001–5,000 | 132,021 | 2.68% | 3.30% | 1.56%–4.29% |",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "AuthoredUp reported impression-based median engagement of 2.56% for personal profiles with 0–1,000 followers and 2.68% for 1,001–5,000 (the highest band), across 372,812 posts.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 100,001+ | 7,906 | 1.53% | 1.99% | 0.92%–2.53% |",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "AuthoredUp reported a median impression-based engagement rate of 1.53% for personal profiles with 100,001+ followers and 2.50% overall.",
+   "url": "https://authoredup.com/blog/how-to-calculate-engagement-rate-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the median was **2.29%**, the mean **3.62%**, and the 90th percentile **7.65%**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "ContentIn reported a median impression-based rate of 2.29% across 93,696 personal-profile posts.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 2,500–4,999 | 8,933 | 160 | 9 | 2.42% |",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "ContentIn reported median rates of 2.17% for personal profiles under 1,000 followers, 2.42% for 2,500–4,999, and 1.77% for 10,000+.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "because **32%** of posts in its corpus had an all-zero latest reading despite an earlier nonzero reading",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "ContentIn noted 32% of posts had an all-zero latest reading despite an earlier nonzero reading, so it used the maximum recorded value for each metric.",
+   "url": "https://contentin.io/blog/linkedin-engagement-benchmarks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**673,658 posts from 63,108 accounts**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Metricool's 2026 study analyzed 673,658 posts from 63,108 accounts and its company-page rates include clicks.",
+   "url": "https://metricool.com/wp-content/uploads/Linkedin-Study-2026-EN.pdf?ct=YTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjU5Mzk7fXM6NToiZW1haWwiO2k6NDg0NTtzOjQ6InN0YXQiO3M6MjI6IjZhZWIxN2I0MWNiMDgzNTc1MTAwMDYiO3M6NDoibGVhZCI7czo3OiI5NzA5MTY3IjtzOjc6ImNoYW5uZWwiO2E6MTp7czo1OiJlbWFpbCI7aTo0ODQ1O319#page=13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Under 2,000 | 15.09% | 2.61% |",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Metricool's 2026 average rates were 15.09% for company pages and 2.61% for personal profiles under 2,000 followers.",
+   "url": "https://metricool.com/wp-content/uploads/Linkedin-Study-2026-EN.pdf?ct=YTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjU5Mzk7fXM6NToiZW1haWwiO2k6NDg0NTtzOjQ6InN0YXQiO3M6MjI6IjZhZWIxN2I0MWNiMDgzNTc1MTAwMDYiO3M6NDoibGVhZCI7czo3OiI5NzA5MTY3IjtzOjc6ImNoYW5uZWwiO2E6MTp7czo1OiJlbWFpbCI7aTo0ODQ1O319#page=13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| 10,000–100,000 | 13.90% | 1.42% |",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Metricool's 2026 average rates for accounts with 10,000–100,000 followers were 13.90% for company pages and 1.42% for personal profiles.",
+   "url": "https://metricool.com/wp-content/uploads/Linkedin-Study-2026-EN.pdf?ct=YTo1OntzOjY6InNvdXJjZSI7YToyOntpOjA7czoxNDoiY2FtcGFpZ24uZXZlbnQiO2k6MTtpOjU5Mzk7fXM6NToiZW1haWwiO2k6NDg0NTtzOjQ6InN0YXQiO3M6MjI6IjZhZWIxN2I0MWNiMDgzNTc1MTAwMDYiO3M6NDoibGVhZCI7czo3OiI5NzA5MTY3IjtzOjc6ImNoYW5uZWwiO2E6MTp7czo1OiJlbWFpbCI7aTo0ODQ1O319#page=13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**−5.08%** below 1,000 followers, **+13.22%** at 1,000–10,000, **+13.62%** at 10,000–100,000, and **+32.62%** above 100,000",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "Metricool's 2025 study showed engagement changing by −5.08% below 1,000 followers and +32.62% above 100,000 followers from 2024 to 2025.",
+   "url": "https://marketingai.mediacdn.vn/603488451643117568/2025/4/28/linkedin-study-2025-en-1745805938617236944819.pdf#page=12",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**5.30% median, 9.49% at the 75th percentile, and 26.24% at the 90th**",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Oktopost's Q1 2026 data for technology companies with 201–500 employees in March 2026 gave a 5.30% median, 9.49% at the 75th percentile and 26.24% at the 90th.",
+   "url": "https://www.oktopost.com/linkedin-benchmark-report/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **5,001–10,000 employee** band had no publishable engagement-rate cells",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Oktopost's 5,001–10,000 employee band had no publishable engagement-rate cells under its minimum of 10 companies per cell.",
+   "url": "https://www.oktopost.com/linkedin-benchmark-report/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q14",
+ "render": {
+  "chars_in": 9248,
+  "chars_out": 9248,
+  "citations_mapped": 17,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "b69edd10eda2491c"
+}

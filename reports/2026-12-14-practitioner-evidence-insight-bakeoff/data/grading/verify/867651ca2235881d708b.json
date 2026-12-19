@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "43a78f221d208c66",
+ "resolved_url": "https://psy-journal.hse.ru/en/article/view/40695",
+ "url": "https://psy-journal.hse.ru/en/article/view/40695",
+ "verdicts": {
+  "Appending \"human-edited\" to the AI label eliminated the trust penalty: responses in the \"AI+Human\" condition were statistically indistinguishable from the control group.": 1,
+  "Authorship labels (none, \"AI-generated\", \"AI-generated, human-edited\") produced no statistically significant differences in reader comprehension scores of an AI-generated science text.": 1,
+  "In a between-subjects online experiment, Matveev and Matveeva found that the \"AI-generated\" label sharply reduced both trust and intended use of a science text compared with a no-label control, with an effect size (Hedges' g) above 1.1, indicating an aversion effect.": 1,
+  "The authors conclude that emphasizing human oversight through transparent labeling can mitigate skepticism and foster appropriate trust even when content is AI-generated.": 1,
+  "The experiment had 183 university students who read the same AI-generated text about superconductors under one of three authorship cues, between-subjects.": 1,
+  "Trust was measured with a semantic differential scale, comprehension with a five-item multiple-choice quiz, and intended use/sharing with a self-report behavioral intention measure.": 1
+ },
+ "version": "insight-verify-v4"
+}

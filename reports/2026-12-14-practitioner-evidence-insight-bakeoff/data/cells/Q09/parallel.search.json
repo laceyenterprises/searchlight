@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "advanced",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.7,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:11:05.845863Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4494,
+   "chars_kept": 4332,
+   "clip": true,
+   "page_chars_delivered": 7921,
+   "page_chars_kept": 6035,
+   "page_clip": true,
+   "page_sha256_kept": "423c5e7ab06ff9d82e53fb3f322a26575ee1daab447ea17f07974640fc36c415",
+   "post_step": "fetched",
+   "published": "2026-10-24",
+   "sha256": null,
+   "sha256_kept": "a4e01ddff7e77358210b604f7cd0c8de53b46789e8523efdf73531f9100012ff",
+   "title": "Where a Blog Post Goes - Jake Goldsborough",
+   "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes"
+  },
+  {
+   "chars_delivered": 5701,
+   "chars_kept": 4679,
+   "clip": true,
+   "page_chars_delivered": 13796,
+   "page_chars_kept": 11535,
+   "page_clip": true,
+   "page_sha256_kept": "e8937df6e243765fb559f21a1d762d1a3180f79b10831fe4c636c9d7af087358",
+   "post_step": "fetched",
+   "published": "2026-01-02",
+   "sha256": null,
+   "sha256_kept": "16b246e9e72949113f62f5d9bc57bf0267cb4927365f7caf133767a4bee6efcc",
+   "title": "2025's Site In Review · Jamie Tanna | Software Engineer",
+   "url": "https://www.jvt.me/site-in-review/2025"
+  },
+  {
+   "chars_delivered": 6693,
+   "chars_kept": 5872,
+   "clip": true,
+   "page_chars_delivered": 18341,
+   "page_chars_kept": 14089,
+   "page_clip": true,
+   "page_sha256_kept": "e1459ebd04b3b9ec8bd7f978eb499370692ac3006981c198d83da9a33a7d167f",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "3fe5084535a10e73e700390ade37fa8fed8417246b62cd949fa66df5c825f117",
+   "title": "Traffic impact of 722 points on Hacker News - luke.hsiao.dev",
+   "url": "https://luke.hsiao.dev/blog/2023-hn-traffic"
+  },
+  {
+   "chars_delivered": 2264,
+   "chars_kept": 2195,
+   "clip": true,
+   "published": "2026-01-24",
+   "sha256": null,
+   "sha256_kept": "c9e77de0cfa0bde67eda3d99141ba7450ea9bd96ea654091a83942a13c930dc6",
+   "title": "2025 blog stats | amanhimself.dev",
+   "url": "https://amanhimself.dev/blog/2025-blog-stats"
+  },
+  {
+   "chars_delivered": 6576,
+   "chars_kept": 5384,
+   "clip": true,
+   "published": "2025-04-25",
+   "sha256": null,
+   "sha256_kept": "9831ff3232d7ab3d6c515c368ce15a9e2f0600fd76061f2699116c07c855ce5d",
+   "title": "The Analytics of This Site | Vale.Rocks",
+   "url": "https://vale.rocks/posts/traffic-analysis"
+  },
+  {
+   "chars_delivered": 4424,
+   "chars_kept": 3624,
+   "clip": true,
+   "published": "2025-01-01",
+   "sha256": null,
+   "sha256_kept": "7a7382d7dae0b22bc7faed40866a05bf1e1de0b6fea5afe6ec9b9c5f1858dfd6",
+   "title": "2024's Site In Review · Jamie Tanna | Software Engineer",
+   "url": "https://www.jvt.me/site-in-review/2024"
+  },
+  {
+   "chars_delivered": 3176,
+   "chars_kept": 2259,
+   "clip": true,
+   "published": "2026-01-03",
+   "sha256": null,
+   "sha256_kept": "adde4a0c67a48e958e4837d9ba8ee37b9f44487a6a5db7a7db643ac3757713a6",
+   "title": "Site Traffic in 2025",
+   "url": "https://www.joshbeckman.org/blog/practicing/site-traffic-in-2025"
+  },
+  {
+   "chars_delivered": 5418,
+   "chars_kept": 5136,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "fda6e654980f63d5c849fc24b4f52753ed873d497061b9c265a2db61808469fc",
+   "title": "Phew, that's a lot of traffic 😅 What happens when a blog post goes viral? · Jamie Tanna | Software Engineer",
+   "url": "https://www.jvt.me/posts/2022/10/14/blog-viral"
+  },
+  {
+   "chars_delivered": 6052,
+   "chars_kept": 5842,
+   "clip": true,
+   "published": "2025-12-06",
+   "sha256": null,
+   "sha256_kept": "f59cf6a84cec8ef35ba9097343647f0c95354ada529c1b443b70b2a006f13fa0",
+   "title": "Open source site analytics · guisso.dev",
+   "url": "https://guisso.dev/en/blog/tianji-2025"
+  },
+  {
+   "chars_delivered": 4963,
+   "chars_kept": 3812,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "5d21baacf772c02168564f37d384cebba27d5a658f98c0d1eb016775f593b05c",
+   "title": "Analytics: Hacker News v.s. a tweet from Elon Musk",
+   "url": "https://simonwillison.net/2023/Feb/17/analytics/"
+  }
+ ],
+ "latency_ms": 2762.8,
+ "notices": null,
+ "profile_sha256": "88308d01ed23b49ec569daa2ee71d3c899468937cb93d84db6f9d9f9cebfd885",
+ "question_id": "Q09",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2024-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "advanced",
+   "objective": "Find which traffic channels (search engines, social media, Hacker News, Reddit, newsletters, direct, referrals) send readers to developer blog articles, based on publicly shared traffic breakdowns. Top results should be primary sources such as developer blog posts or retrospectives that publish their own analytics (Google Analytics, Plausible, Fathom, Simple Analytics, Cloudflare) and credible reporting or analyses of those. Pages should contain verifiable details: percentage or visitor counts per channel, the time period covered, the analytics tool used, the blog's size and topic, and any notes on traffic spikes from Hacker News or Reddit versus steady search or direct traffic.",
+   "search_queries": [
+    "developer blog traffic sources breakdown",
+    "developer blog analytics referrals Hacker News search",
+    "developer blog traffic report year review"
+   ],
+   "session_id": "sl-parallel.search-Q09-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "e16db42bc6d24593a294bd40063e1435",
+ "response": {
+  "chars": 52970,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:11:03.083014Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

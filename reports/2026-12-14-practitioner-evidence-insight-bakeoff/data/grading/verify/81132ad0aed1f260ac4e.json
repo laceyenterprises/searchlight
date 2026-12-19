@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "932033384b4dbe0f",
+ "resolved_url": "https://10decoders.com/blog/how-to-keep-your-enterprise-rag-knowledge-base-current-the-5-data-freshness-decisions-that-prevent-stale-retrieval-from-reaching-users",
+ "url": "https://10decoders.com/blog/how-to-keep-your-enterprise-rag-knowledge-base-current-the-5-data-freshness-decisions-that-prevent-stale-retrieval-from-reaching-users",
+ "verdicts": {
+  "10decoders classifies document categories as daily/weekly/monthly/static and assigns matching refresh cadences, with example retrieval staleness thresholds of 18 months for clinical guidelines and 90 days for compliance FAQs.": 1,
+  "10decoders describes 'silent staleness' with no error message as a RAG production failure mode.": 1,
+  "10decoders documents event-triggered re-ingestion for high-velocity categories via file watchers, webhooks, or Change Data Capture, re-embedding only the changed document.": 1,
+  "10decoders says a gap over two weeks between source update date and index ingestion date for a high-velocity category indicates stale content in production.": 1
+ },
+ "version": "insight-verify-v4"
+}

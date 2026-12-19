@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "92c517b481fc45e8",
+ "resolved_url": "https://www.alphaxiv.org/abs/2603.22633",
+ "url": "https://www.alphaxiv.org/abs/2603.22633",
+ "verdicts": {
+  "GraLC-RAG was evaluated on six strategies using 2,359 IMRaD-filtered PubMed Central articles and 2,033 cross-section questions, with both ranking metrics (MRR, Recall@k) and structural coverage metrics (SecCov@k, CS Recall).": 1,
+  "In generation experiments, KG-infused retrieval narrowed the answer-quality gap to delta-F1 = 0.009 while maintaining 4.6x section diversity.": 1,
+  "In the GraLC-RAG study, content-similarity retrieval methods achieved the highest MRR (0.517) but always retrieved from only a single section.": 1,
+  "In the GraLC-RAG study, structure-aware retrieval methods retrieved from up to 15.6x more document sections than content-similarity methods, showing a divergence between ranking accuracy and structural breadth.": 1,
+  "The GraLC-RAG authors argue that standard ranking metrics such as MRR systematically undervalue structure-aware retrieval, since they reward precision while ignoring breadth across sections.": 1,
+  "The GraLC-RAG framework combines structure-aware chunk boundary detection, UMLS knowledge graph infusion, and graph-guided hybrid retrieval with late chunking.": 1
+ },
+ "version": "insight-verify-v4"
+}

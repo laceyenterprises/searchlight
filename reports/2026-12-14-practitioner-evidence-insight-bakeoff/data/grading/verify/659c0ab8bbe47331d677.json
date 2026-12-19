@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "1cd15b2adf16b62a",
+ "resolved_url": "https://arxiv.org/abs/2512.04123",
+ "url": "https://arxiv.org/abs/2512.04123",
+ "verdicts": {
+  "MAP found that 74% of surveyed deployed agent systems primarily rely on human evaluation, while 68% execute at most 10 steps before human intervention.": 1
+ },
+ "version": "insight-verify-v4"
+}

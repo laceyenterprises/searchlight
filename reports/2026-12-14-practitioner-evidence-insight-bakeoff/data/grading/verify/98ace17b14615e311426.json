@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "abc8646bf74bc0c7",
+ "resolved_url": "https://feedly.com/i/top/engineering-blogs",
+ "url": "https://feedly.com/i/top/engineering-blogs",
+ "verdicts": {
+  "Feedly ranks Meta's and LinkedIn's engineering blogs by follower popularity only, not per-post readership.": 0
+ },
+ "version": "insight-verify-v4"
+}

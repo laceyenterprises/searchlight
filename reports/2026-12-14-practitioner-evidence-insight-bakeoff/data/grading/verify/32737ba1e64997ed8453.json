@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "8a5adabc01acf329",
+ "resolved_url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/",
+ "url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/",
+ "verdicts": {
+  "An editor spent more than eight minutes removing false allegations that Gemini invented in a draft about Sheriff Christina Corpus (Aug. 22, 2025).": 1,
+  "Bay City News/Local News Matters' Datebook experiment found that the accuracy required for fact-checking and verification led to little or no time saved when using AI-assisted drafting.": 1,
+  "Gemini worked well for more than half of Datebook items, mainly sports and community content, but the remainder required strict human review.": 1,
+  "In the Datebook experiment, Gemini-drafted sports and community event briefs took under 5 minutes to write and fact-check.": 1,
+  "Infrastructure or science briefs drafted by Gemini required about 10 minutes of checking technical claims for accuracy.": 1,
+  "Politics or legal briefs drafted by Gemini took at least 10 minutes to polish because they needed the most scrutiny.": 1,
+  "The experiment ran from August to October 2025, and the resulting briefs were not published; it was only a test.": 1
+ },
+ "version": "insight-verify-v4"
+}

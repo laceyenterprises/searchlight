@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "f71f6cc52161733e",
+ "resolved_url": "https://www.theedadvocate.org/why-publishing-just-4-blog-posts-a-month-is-better-than-20-the-content-quantity-myth-explained/",
+ "url": "https://www.theedadvocate.org/why-publishing-just-4-blog-posts-a-month-is-better-than-20-the-content-quantity-myth-explained",
+ "verdicts": {
+  "An unnamed \"Company A\" reported a 35% increase in organic traffic after cutting output to four high-quality blog posts per month.": 1,
+  "An unnamed \"Company A\" reported a 35% increase in organic traffic and a 50% increase in engagement metrics after cutting output to four high-quality blog posts per month.": 1,
+  "Company A reported a 50% increase in engagement metrics after reducing its output to four high-quality blog posts per month.": 1,
+  "The article says experts now recommend about four well-researched, intentional posts per month instead of 20.": 1,
+  "The article says experts now recommend roughly four well-researched, intentional posts per month instead of 20.": 1,
+  "The article says low-quality, generic high-volume content can lead to higher bounce rates and lower overall site performance.": 1,
+  "The article warns that low-quality, generic content leads to decreased reader engagement, with higher bounce rates and lower overall site performance.": 1
+ },
+ "version": "insight-verify-v4"
+}

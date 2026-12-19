@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "afd3153220849f0c",
+ "resolved_url": "https://smartmobilehouse.com/blog/rag-knowledge-base-maintenance-versions-duplicates-staleness/",
+ "url": "https://smartmobilehouse.com/blog/rag-knowledge-base-maintenance-versions-duplicates-staleness/",
+ "verdicts": {
+  "A differing content hash with an unchanged pipeline version is classified as Changed, which triggers versioning, swapping and deleting the old chunks.": 1,
+  "A differing hash combined with a differing pipeline version is undetermined because the parser may be the cause. The guide treats it as a planned migration and re-hashes the stored version with the new pipeline before deciding.": 1,
+  "An indexed ID missing from the crawl list, redirected to a different page, or served a not-found template triggers a Removed classification, so the chunk is marked deleted and then deleted.": 1,
+  "If robots.txt now disallows the crawler, the guide classes the source as opted out. Fetching stops and removal follows policy.": 1,
+  "If robots.txt now disallows the crawler, the source is classified as opted out. Fetching stops and content is removed according to policy.": 1,
+  "The RAG knowledge base maintenance guidance treats a source ID missing from the index as a trigger to classify content as New, which is then versioned and swapped in.": 1,
+  "The RAG knowledge-base maintenance guide classifies a source as Changed, and triggers a version-swap-delete update, when the content hash differs while the pipeline version is equal.": 1,
+  "The guide treats a source ID not yet in the index as New, which triggers versioning and then a swap.": 1,
+  "The guide treats an indexed ID missing from the crawl list, a redirect to a different page, or a not-found template as a removal trigger, which means marking the content deleted and then deleting it.": 1,
+  "When hash and pipeline version are both unchanged, the content is Unchanged. Only fetched_at is updated and no embedding call is made.": 1,
+  "When the hash and pipeline version are both unchanged, the guide says to only update fetched_at and make no embedding call, so no refresh is triggered.": 1,
+  "When the hash and the pipeline version both differ, the guidance classifies the content as undetermined because the parser may be the cause. It is treated as a planned migration, and the stored version is re-hashed with the new pipeline before deciding.": 1
+ },
+ "version": "insight-verify-v4"
+}

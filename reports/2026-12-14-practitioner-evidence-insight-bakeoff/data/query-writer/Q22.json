@@ -1,0 +1,24 @@
+{
+ "facets": [
+  "What sampling strategies do teams use to select production agent outputs for human review?",
+  "How do confidence thresholds or LLM-as-judge scores determine which production agent outputs go to human reviewers?",
+  "How do risk-based or action-sensitivity rules route production agent outputs to human approval or review?",
+  "How do annotation queue tools support selecting production agent traces for human reviewers, and what results have teams reported?"
+ ],
+ "keyword_queries": [
+  "production agent outputs human review sampling",
+  "human-in-the-loop agent output triage criteria",
+  "selecting agent traces for human annotation queue"
+ ],
+ "model": {
+  "harness": "claude-code",
+  "model": "claude-sonnet-5-5",
+  "reported_models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "objective": "Find how teams select which production AI agent outputs (traces, responses, actions) get routed to human reviewers, including sampling strategies, confidence or uncertainty thresholds, risk-based triage, LLM-as-judge flagging, user feedback signals, and active-learning prioritization. Best sources are engineering blogs, case studies, vendor documentation (e.g., LangSmith, Arize, Braintrust, Langfuse, Humanloop), and academic or industry papers describing human-in-the-loop review of agent outputs. Pages should include concrete details: selection criteria, sampling rates, thresholds, reviewer queue design, tooling, and measured outcomes like cost, coverage, or error-detection rates.",
+ "question_id": "Q22",
+ "shared_sha256": "506f2adc65a188081eb6329ba7de3f80c4780e922acba0a405e69969f69c79bb",
+ "writer_version": "writer-v3"
+}

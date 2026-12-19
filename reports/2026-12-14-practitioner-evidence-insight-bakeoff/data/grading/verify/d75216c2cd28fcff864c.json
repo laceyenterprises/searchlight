@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "f0b3a64bcd57bf6c",
+ "resolved_url": "https://lab.imedd.org/en/inside-the-rise-of-ai-native-newsrooms-run-by-autonomous-agents/",
+ "url": "https://lab.imedd.org/en/inside-the-rise-of-ai-native-newsrooms-run-by-autonomous-agents/",
+ "verdicts": {
+  "At Journal Métro, editor-in-chief Olivier Robichaud verifies facts, adds context, and approves stories before publication.": 1,
+  "At Redazione Zero, separate AI verifiers fact-check drafts and can block publication, while publisher Emilio Salmeri decides corrections and withdrawals.": 1,
+  "At Tucson Daily Brief, Nicholas De Leon manually edits and fact-checks every draft from town-hall transcripts, while routine RSS aggregation and simple directory logs publish automatically.": 1,
+  "Moj Kraj uses automated checks, with a neutrality score below 80% blocking publication, and no human subject-matter reviewer is identified.": 1
+ },
+ "version": "insight-verify-v4"
+}

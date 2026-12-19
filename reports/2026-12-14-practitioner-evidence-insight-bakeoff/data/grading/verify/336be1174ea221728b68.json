@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e5d49806dc22625b",
+ "resolved_url": "https://built-for-devs.ghost.io/devrel-playbook/",
+ "url": "https://built-for-devs.ghost.io/devrel-playbook",
+ "verdicts": {
+  "For the Evaluate stage, the playbook recommends tracking getting-started docs page views, pricing page engagement, sandbox or playground usage, and competitor comparison page visits.": 0,
+  "For the Learn stage, the playbook recommends tracking tutorial completion rates, time-in-docs, quickstart completion rates, and community questions asked and answered.": 0,
+  "The DevRel playbook names growing developer active users (not signups) as a top-level metric for DevRel programs, treating it as the measure of adoption.": 1,
+  "The playbook names decreasing time-to-value (TTV), the time from a developer's first interaction to first real value, as a top-level DevRel metric.": 1,
+  "The playbook names measurable revenue influence as a top-level DevRel metric, noting that a developer reading a tutorial and later becoming a paying customer is DevRel-driven pipeline.": 1,
+  "The playbook says a low quickstart completion rate (30% example) signals something is broken, and the drop-off point shows where.": 1
+ },
+ "version": "insight-verify-v4"
+}

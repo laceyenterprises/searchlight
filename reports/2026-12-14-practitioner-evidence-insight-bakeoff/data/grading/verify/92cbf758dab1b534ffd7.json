@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "27f4ac2b080d4c30",
+ "resolved_url": "https://unitedfarmersmarket.com/sourcing-and-fact-checking",
+ "url": "https://unitedfarmersmarket.com/sourcing-and-fact-checking",
+ "verdicts": {
+  "United Farmers Market checks numbers, statutory citations, agency names, and dates character by character.": 1,
+  "United Farmers Market treats pending or flagged fact-checks as blocking publication.": 1
+ },
+ "version": "insight-verify-v4"
+}

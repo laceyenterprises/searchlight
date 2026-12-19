@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "e99e7b010c13f9f7",
+ "resolved_url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf",
+ "url": "https://www.edelman.com/sites/g/files/aatuss191/files/2026-11/2026%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_0.pdf#page=25",
+ "verdicts": {
+  "74% said an independent B2B creator with relevant expertise would substantially increase credibility, and 72% said the same of an independent subject-matter expert, academic, or researcher.": null,
+  "78% of respondents said a customer or client with firsthand experience involved in developing thought leadership would increase credibility substantially.": null
+ },
+ "version": "insight-verify-v4"
+}

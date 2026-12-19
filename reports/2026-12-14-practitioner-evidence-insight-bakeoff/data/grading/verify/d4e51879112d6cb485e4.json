@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "ae580cbfb18bf3bc",
+ "resolved_url": "https://arxiv.org/html/2512.04123v2",
+ "url": "https://arxiv.org/html/2512.04123v2#S5.SS4",
+ "verdicts": {
+  "MAP found 26% of deployed-agent respondents reported that no meaningful baseline existed, and comparisons are often against a heterogeneous process mixing human procedures, legacy software, and document systems.": 1
+ },
+ "version": "insight-verify-v4"
+}

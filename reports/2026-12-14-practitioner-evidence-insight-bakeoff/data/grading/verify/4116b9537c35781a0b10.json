@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "44f9191b09665b7e",
+ "resolved_url": "https://brahimbouine.com/blog/building-engineering-brand-hiring/",
+ "url": "https://brahimbouine.com/blog/building-engineering-brand-hiring/",
+ "verdicts": {
+  "Bouine reported a post about cutting p99 latency by 80% still generated 15 applications per month at 14 months old.": 1,
+  "Bouine reported average time on page of 2.1 / 4.8 / 5.4 / 5.6 minutes and 3 / 24 / 85 / 142 applications from blog readers over the same months.": 1,
+  "Brahim Bouine reported monthly unique readers of 800 / 8,400 / 28,000 / 52,000 at months 1, 6, 12 and 18.": 1
+ },
+ "version": "insight-verify-v4"
+}

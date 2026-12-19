@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "ab317d08bd2ffd41",
+ "resolved_url": "https://github.com/JanYork/llm-wiki-cli/wiki/Basic-Concepts",
+ "url": "https://github.com/JanYork/llm-wiki-cli/wiki/Basic-Concepts",
+ "verdicts": {
+  "llm-wiki-cli distinguishes source-grounded, user-provided, agent-observed, and hypothesis pages.": 1
+ },
+ "version": "insight-verify-v4"
+}

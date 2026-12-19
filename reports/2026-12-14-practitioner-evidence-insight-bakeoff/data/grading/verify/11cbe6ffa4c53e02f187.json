@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "c4544e1badfb333b",
+ "resolved_url": "https://www.usefini.com/guides/ai-support-response-time-benchmarks",
+ "url": "https://www.usefini.com/guides/ai-support-response-time-benchmarks",
+ "verdicts": {
+  "Fini says stale or conflicting knowledge-base articles drop AI resolution rates to 50–60%.": 1,
+  "Fini states live-chat first replies come in under 3 seconds.": 1,
+  "Fini states production email resolutions take 2 to 10 minutes versus hours for human queues.": 1,
+  "Training Peaks reported a 70% support-queue reduction, CSAT +12 points, and 26s average response time with Fini.": 0,
+  "Wefunder's support queue ran 7 hours before Fini and 15 minutes after, with the same headcount handling twice the volume.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "36781a18a0071c0a",
+ "resolved_url": "https://endorphinmd.com/editorial-policy/",
+ "url": "https://endorphinmd.com/editorial-policy/",
+ "verdicts": {
+  "EndorphinMD assigns every article with clinical content to a qualified medical-panel member who did not write it, before publication.": 1,
+  "EndorphinMD reassigns review or publicly discloses when a relevant conflict arises.": 1,
+  "EndorphinMD's reviewer credit includes the reviewer's full name, qualification, medical registration number, specialty or subspecialty, profile link, and review date.": 1
+ },
+ "version": "insight-verify-v4"
+}

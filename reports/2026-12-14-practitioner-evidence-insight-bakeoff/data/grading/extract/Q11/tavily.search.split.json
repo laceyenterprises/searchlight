@@ -1,0 +1,553 @@
+{
+ "arm_id": "tavily.search.split",
+ "cell_sha": "d2b7c17fdbbfb509",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "analysed over 2 million LinkedIn posts from 94,000+ accounts to understand how posting frequency impacts performance",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Buffer data scientist Julian Winternheimer analysed over 2 million LinkedIn posts from more than 94,000 accounts to study how posting frequency affects post performance.",
+   "url": "https://www.linkedin.com/posts/katiestreet_have-you-noticed-your-linkedin-posts-are-activity-7368899805076566018-oGry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "moving from one post per week to two to four adds approximately 1,234 impressions per post on average - not total, per post.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "According to the analyses reviewed by Melanie Goodman, moving from one LinkedIn post per week to two to four per week adds approximately 1,234 impressions per post on average.",
+   "url": "https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "TheShieldIndex looked at 50,000 posts and found that people posting 16+ times per month had only a 5.55% reach rate per post.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "TheShieldIndex's analysis of 50,000 LinkedIn posts found that accounts posting 16+ times per month had only a 5.55% reach rate per post.",
+   "url": "https://www.linkedin.com/posts/rockykeller_ive-always-assumed-posting-more-on-linkedin-activity-7457368628221423616-RJaM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "11+ posts frequency: Impressions lift (per post): ~+17,000 per post | Engagement rate change:+1.4 percentage points",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Buffer's analysis of over 2 million posts across 94,000+ accounts found that LinkedIn accounts posting 11+ times per week had roughly 17,000 more impressions per post and a 1.4-percentage-point higher engagement rate than accounts posting once weekly.",
+   "url": "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts that publish two or more posts in the same day see a median reach drop of over 40 percent per post compared to their single-post days.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LinkedIn accounts that publish two or more posts in the same day see a median reach drop of over 40 percent per post compared to their single-post days.",
+   "url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "11+ posts per week → On average 17,000 extra impressions per post, engagement climbing by +1.4 percentage points, and interactions tripling.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The Medium article reports that LinkedIn users posting 11+ times per week gain on average about 17,000 extra impressions per post, with engagement up 1.4 percentage points and interactions tripling.",
+   "url": "https://medium.com/@michael.taylor_89349/consistency-vs-capacity-finding-your-best-linkedin-posting-rhythm-ede4f98ea803",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rocksalt analyzed 6,700 posts from 31 influencers — controlling for topic and author",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Rocksalt analyzed 6,700 posts from 31 LinkedIn influencers to study the relationship between posting frequency and engagement.",
+   "url": "https://www.linkedin.com/posts/amoorthy_good-news-for-founders-and-non-influencers-activity-7437636599976214529-D16k",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engagement rate stays flat (1.81% to 1.88%) from 1x to 6x per week on personal profiles, so posting more doesn't dilute performance",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Ordinal's data shows engagement rate on personal LinkedIn profiles stays essentially flat (1.81% to 1.88%) from 1 to 6 posts per week, so higher frequency does not dilute per-post engagement rate.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rocksalt analyzed 6,700 posts from 31 influencers — controlling for topic and author",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Rocksalt analyzed 6,700 posts from 31 LinkedIn influencers, controlling for topic and author, to study the relationship between posting frequency and engagement.",
+   "url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Analysis of more than two million LinkedIn posts confirms the optimal cadence is 2 to 5 posts per week, with 3 to 4 posts per week delivering the best combination of reach and lead quality.",
+   "quote_found": true,
+   "resolved_url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions/",
+   "source_index": 10,
+   "text": "An analysis of more than two million LinkedIn posts found the optimal posting cadence is 2 to 5 posts per week, with 3 to 4 posts per week giving the best combination of reach and lead quality.",
+   "url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "He focused on three key metrics: - Impressions per post - Engagements per post - Engagement rate per post",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The Buffer analysis of LinkedIn posts measured three metrics: impressions per post, engagements per post, and engagement rate per post.",
+   "url": "https://www.linkedin.com/posts/katiestreet_have-you-noticed-your-linkedin-posts-are-activity-7368899805076566018-oGry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Daily posting tells a different story: a modest increase in total reach but a 26% drop in average reach per post",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Posting daily on LinkedIn produces a 26% drop in average reach per post, despite a modest increase in total reach.",
+   "url": "https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "those posting 1-3 times per month? 16.3% reach rate.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "TheShieldIndex found that accounts posting 1-3 times per month had a 16.3% reach rate per post, much higher than the heavy posters.",
+   "url": "https://www.linkedin.com/posts/rockykeller_ive-always-assumed-posting-more-on-linkedin-activity-7457368628221423616-RJaM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6–10 posts frequency: Impressions lift (per post): ~+5,001 per post| Engagement rate change: +0.76 percentage points",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Buffer found that accounts posting 6–10 times per week gained about 5,001 impressions per post and a 0.76-percentage-point higher engagement rate versus accounts posting once weekly.",
+   "url": "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Three to five times per week is the optimal range for most LinkedIn users based on analysis of over 1.8 million posts.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "An analysis of over 1.8 million LinkedIn posts found three to five posts per week to be the optimal frequency range for most users.",
+   "url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6–10 posts per week → Roughly 5,001 more impressions per post and an engagement increase of +0.76 percentage points.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article reports that posting 6–10 times per week on LinkedIn is associated with roughly 5,001 more impressions per post and an engagement increase of 0.76 percentage points.",
+   "url": "https://medium.com/@michael.taylor_89349/consistency-vs-capacity-finding-your-best-linkedin-posting-rhythm-ede4f98ea803",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the data suggests average engagement per post may decline as posting frequency increases.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Rocksalt's analysis of LinkedIn influencers found that average engagement per post may decline as posting frequency increases.",
+   "url": "https://www.linkedin.com/posts/amoorthy_good-news-for-founders-and-non-influencers-activity-7437636599976214529-D16k",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn's republished analysis shows engagement rate rising 0.76 percentage points at 6 to 10 posts per week versus once weekly.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LinkedIn's republished analysis shows engagement rate rising 0.76 percentage points at 6 to 10 posts per week compared with posting once weekly.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the data suggests average engagement per post may decline as posting frequency increases.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Rocksalt's data suggests average engagement per post on LinkedIn may decline as posting frequency increases.",
+   "url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting more frequently does not increase LinkedIn impressions past a certain point.",
+   "quote_found": true,
+   "resolved_url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions/",
+   "source_index": 10,
+   "text": "On LinkedIn, posting more frequently does not increase impressions beyond a certain point.",
+   "url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "11+ posts per week → Nearly +17,000 impressions per post → 3× more engagements → +1.4 percentage points in engagement rate",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Posting 11 or more times per week on LinkedIn was associated with nearly 17,000 more impressions per post, about 3× more engagements, and a 1.4 percentage point higher engagement rate.",
+   "url": "https://www.linkedin.com/posts/katiestreet_have-you-noticed-your-linkedin-posts-are-activity-7368899805076566018-oGry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the content fatigue that daily posting accelerates, which the research puts at a negative 45% reach impact over time.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The research cited puts the long-term reach impact of content fatigue from daily LinkedIn posting at negative 45%.",
+   "url": "https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "posting 2-5 times per week gets you about 1,182 more impressions per post compared to posting once a week.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Buffer's analysis of over 2 million LinkedIn posts from 94,000+ accounts found that posting 2-5 times per week yields about 1,182 more impressions per post than posting once a week.",
+   "url": "https://www.linkedin.com/posts/rockykeller_ive-always-assumed-posting-more-on-linkedin-activity-7457368628221423616-RJaM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts publishing two to five times per week earned 1,182 more impressions per post and a 0.23-percentage-point higher engagement rate than accounts posting once weekly.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Buffer found that accounts posting two to five times per week earned 1,182 more impressions per post and a 0.23-percentage-point higher engagement rate than accounts posting once weekly.",
+   "url": "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Publishing two or more posts within the same 24-hour window typically reduces reach per post because the algorithm avoids showing multiple posts from the same creator to the same user.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Publishing two or more LinkedIn posts within 24 hours typically reduces reach per post because the algorithm avoids showing multiple posts from the same creator to the same user.",
+   "url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2–5 posts per week → Around 1,182 additional impressions per post and a modest lift in engagement of +0.23 percentage points.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article reports that posting 2–5 times per week on LinkedIn is associated with around 1,182 additional impressions per post and a modest engagement lift of 0.23 percentage points.",
+   "url": "https://medium.com/@michael.taylor_89349/consistency-vs-capacity-finding-your-best-linkedin-posting-rhythm-ede4f98ea803",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The sweet spot? 1-2 posts per week.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Rocksalt's analysis identified 1-2 posts per week as the sweet spot for LinkedIn posting frequency.",
+   "url": "https://www.linkedin.com/posts/amoorthy_good-news-for-founders-and-non-influencers-activity-7437636599976214529-D16k",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "accounts publishing 11+ times per week earn nearly 3x the engagements per post versus once-a-week posters (LinkedIn Marketing Solutions, 2026)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "LinkedIn Marketing Solutions data (2026) shows accounts publishing 11+ times per week earn nearly 3x the engagements per post compared with accounts posting once a week.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The sweet spot? 1-2 posts per week.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Rocksalt identified 1-2 posts per week as the sweet spot for LinkedIn posting frequency.",
+   "url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting more than once per day cannibalizes reach, your second post interrupts the algorithmic distribution of your first.",
+   "quote_found": true,
+   "resolved_url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions/",
+   "source_index": 10,
+   "text": "Posting more than once per day on LinkedIn cannibalizes reach because the second post interrupts the algorithmic distribution of the first.",
+   "url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "6–10 posts per week +5,001 impressions per post +0.76 percentage points in engagement rate",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Posting 6–10 times per week on LinkedIn was associated with about 5,001 more impressions per post and a 0.76 percentage point higher engagement rate than posting once a week.",
+   "url": "https://www.linkedin.com/posts/katiestreet_have-you-noticed-your-linkedin-posts-are-activity-7368899805076566018-oGry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Two to four posts per week is the current sweet spot for most creators.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Two to four posts per week is described as the current sweet spot for LinkedIn posting frequency for most creators in 2026.",
+   "url": "https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "analyzed over 2 million LinkedIn posts from 94,000+ accounts.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Buffer's study covered over 2 million LinkedIn posts from more than 94,000 accounts.",
+   "url": "https://www.linkedin.com/posts/rockykeller_ive-always-assumed-posting-more-on-linkedin-activity-7457368628221423616-RJaM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the curve doesn't turn over. Engagement rate keeps climbing at 11+ posts a week rather than collapsing under its own volume, and Buffer found this holds across every follower count, from 500 to 50,000",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Buffer's data shows engagement rate continues to rise at 11+ posts per week rather than declining, and this holds across follower counts from 500 to 50,000.",
+   "url": "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts under 5,000 followers tend to do well with three posts per week, while larger accounts with engaged audiences can benefit from four to five.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "LinkedIn accounts under 5,000 followers tend to do well with three posts per week, while larger accounts with engaged audiences can benefit from four to five.",
+   "url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "(Source: aggregated from Buffer and Social Media Today)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article attributes its frequency figures to an aggregation of Buffer and Social Media Today sources, rather than presenting original data.",
+   "url": "https://medium.com/@michael.taylor_89349/consistency-vs-capacity-finding-your-best-linkedin-posting-rhythm-ede4f98ea803",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in this dataset, more volume didn't translate into better results.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "In the Rocksalt dataset, higher posting volume did not translate into better engagement results.",
+   "url": "https://www.linkedin.com/posts/amoorthy_good-news-for-founders-and-non-influencers-activity-7437636599976214529-D16k",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Company pages break the pattern entirely, peaking at 6 to 15 posts per month and declining above that",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Company pages on LinkedIn do not follow the personal-profile pattern: they peak at 6 to 15 posts per month and decline above that.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "in this dataset, more volume didn’t translate into better results.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In the Rocksalt dataset, higher posting volume did not translate into better results on LinkedIn.",
+   "url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn’s algorithm suppresses your newer post while the previous one is still in distribution (ConnectSafely posting frequency guide 2026).",
+   "quote_found": true,
+   "resolved_url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions/",
+   "source_index": 10,
+   "text": "LinkedIn's algorithm suppresses a newer post while the previous one is still in distribution, per the cited ConnectSafely 2026 posting frequency guide.",
+   "url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "2–5 posts per week +1,182 impressions per post +0.23 percentage points in engagement rate \\Compared to posting just once a week.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Posting 2–5 times per week on LinkedIn was associated with about 1,182 more impressions per post and a 0.23 percentage point higher engagement rate than posting once a week.",
+   "url": "https://www.linkedin.com/posts/katiestreet_have-you-noticed-your-linkedin-posts-are-activity-7368899805076566018-oGry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A single well-constructed post that sits clearly within your topic cluster will outperform three scattered posts that dilute your fingerprint.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "LinkedIn now rewards topic clarity over volume: one well-constructed post within a topic cluster is claimed to outperform three scattered posts.",
+   "url": "https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "More posts = more total eyeballs. But each individual post gets less love.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Rocky Keller's summary of the studies is that more posts increase total reach, but each individual post gets less reach.",
+   "url": "https://www.linkedin.com/posts/rockykeller_ive-always-assumed-posting-more-on-linkedin-activity-7457368628221423616-RJaM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the jump from 1 post a week to 2–5 is the single biggest step you can take.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The largest single gain in Buffer's data comes from moving from one post per week to two to five posts per week.",
+   "url": "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A strong LinkedIn post can continue reaching new people for 48 to 72 hours after publishing, but that distribution window closes the moment you push a new post into the feed",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Publishing a new LinkedIn post early cuts off distribution of the previous post, which can otherwise keep reaching new people for 48 to 72 hours.",
+   "url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Wider starting distribution. Each new post begins with a larger test audience, because the system assumes you are worth surfacing.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article argues that LinkedIn assesses each post in the context of recent activity, so frequent posters get a larger starting test audience for each new post.",
+   "url": "https://medium.com/@michael.taylor_89349/consistency-vs-capacity-finding-your-best-linkedin-posting-rhythm-ede4f98ea803",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the line of best fit has a low r^2. [...] The conclusion is more that increasing your posting frequency does not appear to correlate to higher engagement.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Rocksalt analysis's line of best fit has a low r^2, so the conclusion is that higher posting frequency does not appear to correlate with higher engagement, rather than a strong inverse relationship.",
+   "url": "https://www.linkedin.com/posts/amoorthy_good-news-for-founders-and-non-influencers-activity-7437636599976214529-D16k",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts published within 12 hours of each other see 17% lower engagement in Ordinal's data. Anything more than 24 hours apart performs normally.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Ordinal's data shows posts published within 12 hours of each other see 17% lower engagement, while posts more than 24 hours apart perform normally.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the line of best fit has a low r^2. The conclusion is more that increasing your posting frequency does not appear to correlate to higher engagement.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The Rocksalt line of best fit has a low r^2, so the conclusion is that increased posting frequency does not appear to correlate with higher engagement, rather than that it strongly reduces it.",
+   "url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Space posts at least 18 to 24 hours apart.",
+   "quote_found": true,
+   "resolved_url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions/",
+   "source_index": 10,
+   "text": "The recommended spacing between LinkedIn posts is at least 18 to 24 hours.",
+   "url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "these improvements hold regardless of audience size. Whether you’ve got 500 or 50,000 followers.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Per-post gains from higher posting frequency on LinkedIn reportedly hold regardless of audience size, from 500 to 50,000 followers.",
+   "url": "https://www.linkedin.com/posts/katiestreet_have-you-noticed-your-linkedin-posts-are-activity-7368899805076566018-oGry",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Topic consistency matters more than posting cadence.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Creators who went quiet for weeks and returned without re-anchoring their subject matter were reportedly deprioritised by LinkedIn's Interest Graph, so topic consistency matters more than cadence.",
+   "url": "https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-algorithm-2026-reach-topic-authority",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The sweet spot? 3-5 posts per week.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Rocky Keller concludes the optimal LinkedIn posting frequency is 3-5 posts per week.",
+   "url": "https://www.linkedin.com/posts/rockykeller_ive-always-assumed-posting-more-on-linkedin-activity-7457368628221423616-RJaM",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Metricool's 2026 Study found that while Company Pages averaged 2.34 posts per week and Personal Profiles averaged 3.05.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Metricool's 2026 study found LinkedIn personal profiles averaged 3.05 posts per week versus 2.34 for company pages, and personal profiles outperform company pages at every frequency level across the sources.",
+   "url": "https://meetedgar.com/blog/how-often-should-you-post-on-linkedin",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Accounts above 25,000 followers can sustain three to five posts per week but the per-post engagement rate will naturally decrease as the audience grows.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "For LinkedIn accounts above 25,000 followers, per-post engagement rate naturally decreases as the audience grows, even when posting three to five times per week.",
+   "url": "https://linkedgrow.ai/blog/linkedin-posting-frequency-guide",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Strong engagement on one post increases the reach of the next, creating a chain effect where performance compounds.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article claims strong engagement on one LinkedIn post increases the reach of the next, so performance compounds.",
+   "url": "https://medium.com/@michael.taylor_89349/consistency-vs-capacity-finding-your-best-linkedin-posting-rhythm-ede4f98ea803",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reach and follower growth do scale with volume, rising from about +163 followers/month at 1 to 4 posts to +729/month at 21+",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Follower growth and reach scale with posting volume, from about +163 followers per month at 1 to 4 posts to +729 per month at 21+ posts.",
+   "url": "https://www.tryordinal.com/blog/linkedin-posting-frequency",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there seems to be correlation between posting more (even twice per day) lowering the reach per post",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "A commenter reported that data from various sources shows a correlation between posting more (even twice per day) and lower reach per post on LinkedIn.",
+   "url": "https://www.linkedin.com/posts/arjunmoorthy_posting-more-often-on-linkedin-may-actually-activity-7437626609097994240-HWy-",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posting frequency | More frequent = more reach, up to daily | 2–5 posts/week optimal; daily cannibalizes previous post reach",
+   "quote_found": true,
+   "resolved_url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions/",
+   "source_index": 10,
+   "text": "Under the 2026 360Brew algorithm, daily posting cannibalizes the reach of the previous post, whereas the old pre-2025 algorithm rewarded more frequent posting up to daily.",
+   "url": "https://www.geisheker.com/why-are-my-linkedin-posts-getting-so-few-impressions",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "LinkedIn is rewarding activity. The more you show up, the more you’re surfaced.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The post's author interprets the data as LinkedIn rewarding activity, and reports their own engagement dropped after they posted less (an anecdotal observation).",
+   "url": "https://www.linkedin.com/posts/katiestreet_have-you-noticed-your-linkedin-posts-are-activity-7368899805076566018-oGry",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q11"
+}

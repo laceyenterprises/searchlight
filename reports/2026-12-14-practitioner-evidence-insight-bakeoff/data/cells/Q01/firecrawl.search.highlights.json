@@ -1,0 +1,168 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/v2/search"
+    },
+    "response": {
+     "creditsUsed": 2
+    }
+   }
+  ],
+  "usd": 0.00166
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:17:30.543105Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 121,
+   "chars_kept": 121,
+   "clip": false,
+   "published": null,
+   "sha256": "243066647480244555bfebf6b2d8c9abcc18cfdbd3458a92947300a47972cefb",
+   "sha256_kept": "243066647480244555bfebf6b2d8c9abcc18cfdbd3458a92947300a47972cefb",
+   "title": "Balancing AI tensions: Moving from AI adoption to effective SDLC use",
+   "url": "https://dora.dev/insights/balancing-ai-tensions/"
+  },
+  {
+   "chars_delivered": 156,
+   "chars_kept": 156,
+   "clip": false,
+   "published": null,
+   "sha256": "7c8de963d6c014738ef38d0899dc2a23bd352ff96da42f46c6d11cfef26c287f",
+   "sha256_kept": "7c8de963d6c014738ef38d0899dc2a23bd352ff96da42f46c6d11cfef26c287f",
+   "title": "AI in Publishing Workflows 2026: Tools & Reader Engagement",
+   "url": "https://edtek.ai/kb/ai-book-publishing-tools-2026/"
+  },
+  {
+   "chars_delivered": 155,
+   "chars_kept": 155,
+   "clip": false,
+   "published": null,
+   "sha256": "c2fb720789adceb8e49053ab08c4cc9122e3c0b46bb48b98034940a43ec7f645",
+   "sha256_kept": "c2fb720789adceb8e49053ab08c4cc9122e3c0b46bb48b98034940a43ec7f645",
+   "title": "AI Content Is Cheap to Produce. Why Is It Still Expensive to Scale in 2026",
+   "url": "https://geoseolab.com/blog/ai-content-is-cheap-to-produce-why-is-it-still-expensive-to-scale/"
+  },
+  {
+   "chars_delivered": 161,
+   "chars_kept": 161,
+   "clip": false,
+   "published": null,
+   "sha256": "406579fecdf46321044c85f7b542e1265fcfccc1bfe74bd9068462113dc4e4ab",
+   "sha256_kept": "406579fecdf46321044c85f7b542e1265fcfccc1bfe74bd9068462113dc4e4ab",
+   "title": "What actually happened when our blog went AI-first: A manager's account",
+   "url": "https://blog.hubspot.com/marketing/how-ai-changed-our-editorial-process"
+  },
+  {
+   "chars_delivered": 173,
+   "chars_kept": 173,
+   "clip": false,
+   "published": null,
+   "sha256": "8050d02dc8ed35400c33356f88d7655f4555602dd920372c8019460fa3f302a2",
+   "sha256_kept": "8050d02dc8ed35400c33356f88d7655f4555602dd920372c8019460fa3f302a2",
+   "title": "AI Content Creation UK: How It Works, Uses & Risks",
+   "url": "https://www.aiworkforce.co.uk/blogs/best-ai-tools-for-content-creation"
+  },
+  {
+   "chars_delivered": 147,
+   "chars_kept": 147,
+   "clip": false,
+   "published": null,
+   "sha256": "12e72d569398a9fddca80418a12f8182d85383306346a7a0edc5f03a43061647",
+   "sha256_kept": "12e72d569398a9fddca80418a12f8182d85383306346a7a0edc5f03a43061647",
+   "title": "AI fuels surge in manuscript submissions, increasing strain on ...",
+   "url": "https://www.sciencearena.org/en/news/ai-fuels-surge-in-manuscript-submissions-increasing-strain-on-peer-review/"
+  },
+  {
+   "chars_delivered": 153,
+   "chars_kept": 153,
+   "clip": false,
+   "published": null,
+   "sha256": "19c0dcf4f4ca0a4ec26be71ea352e0c7c952b2c1e3d3aa30200ac1f5750d9cce",
+   "sha256_kept": "19c0dcf4f4ca0a4ec26be71ea352e0c7c952b2c1e3d3aa30200ac1f5750d9cce",
+   "title": "How to Measure the Impact of AI on Content Production Time and Quality",
+   "url": "https://www.llmcms.org/guides/how-to-measure-the-impact-of-ai-on-content-production-time-and-quality"
+  },
+  {
+   "chars_delivered": 133,
+   "chars_kept": 133,
+   "clip": false,
+   "published": null,
+   "sha256": "5887e5d0ffb582e93ac0c3c241177473d8491fdeccad5089fb37bdc013899a97",
+   "sha256_kept": "5887e5d0ffb582e93ac0c3c241177473d8491fdeccad5089fb37bdc013899a97",
+   "title": "AI-first editorial strategy: a complete guide - Asky",
+   "url": "https://askylabs.com/learn/agentic-content-automation/ai-first-editorial-strategy-guide"
+  },
+  {
+   "chars_delivered": 163,
+   "chars_kept": 163,
+   "clip": false,
+   "published": null,
+   "sha256": "41b0d144181b2fbdf00b4c16ccace923b9f716d28d48bd6be999ce0b39d32d82",
+   "sha256_kept": "41b0d144181b2fbdf00b4c16ccace923b9f716d28d48bd6be999ce0b39d32d82",
+   "title": "Guest editorial: AI-assisted academic writing, translation, and literacy for ...",
+   "url": "https://www.emerald.com/aiie/article/2/2/247/1365521/Guest-editorial-AI-assisted-academic-writing"
+  },
+  {
+   "chars_delivered": 0,
+   "chars_kept": 0,
+   "clip": false,
+   "published": null,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256_kept": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "title": "Beyond the Hype: The Efficiency-Throughput Gap with GitHub Copilot",
+   "url": "https://cacm.acm.org/research/beyond-the-hype-the-efficiency-throughput-gap-with-github-copilot/"
+  }
+ ],
+ "latency_ms": 2197.2,
+ "notices": null,
+ "profile_sha256": "eef1019c19abd8485eb1724f11e23f1786b90789b7ef4f841c1e5747e8b9dd55",
+ "question_id": "Q01",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What changes in publication throughput have editorial teams measured after adopting AI-assisted drafting?",
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "7a20ba075ffe45cda4dc7abf81994d9b",
+ "response": {
+  "chars": 3551,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:17:28.345833Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "23a24fa429cbec31",
+ "resolved_url": "https://arstechnica.com/ai-policy/",
+ "url": "https://arstechnica.com/ai-policy/",
+ "verdicts": {
+  "Ars Technica's AI policy requires that AI has not invented quotes, sources, or other material, and that a named person's quote come from direct engagement, a transcript, published statement or reviewed document rather than an AI summary.": 1
+ },
+ "version": "insight-verify-v4"
+}

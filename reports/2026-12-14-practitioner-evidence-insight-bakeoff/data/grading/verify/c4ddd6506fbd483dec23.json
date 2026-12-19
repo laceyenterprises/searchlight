@@ -1,0 +1,24 @@
+{
+ "capture": "captured",
+ "digest": "a30f57206fe27173",
+ "resolved_url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence",
+ "url": "https://www.bbc.co.uk/editorialguidelines/guidance/use-of-artificial-intelligence",
+ "verdicts": {
+  "BBC guidance requires AI use in content creation, presentation or distribution to be transparent and clear to the audience, and suggests explaining how and why AI was used.": 1,
+  "BBC guidance requires a senior editorial figure to be responsible and accountable for overseeing the deployment and continuing use of AI for editorial purposes.": 1,
+  "BBC guidance requires that any use of AI in creating, presenting or distributing content include active human editorial oversight and approval, appropriate to the nature of its use.": 1,
+  "BBC guidance says AI output must be actively monitored and assessed by human editorial oversight before being used in BBC content, and AI should not be relied on as a research tool.": 1,
+  "BBC guidance says external AI tools must normally be authorised under existing BBC software authorisation or procurement processes before use.": 1,
+  "BBC guidance says generative AI should not be used to directly create news, current affairs or factual journalism content unless AI is the subject and its use is illustrative.": 1,
+  "BBC guidance says news, current affairs and factual journalism video and still images must not be manipulated beyond a sympathetic crop and minor brightness and contrast adjustments.": 1,
+  "The BBC guidance requires consideration of algorithmic bias in the algorithm and training data when deciding whether an AI tool is appropriate.": 1,
+  "The BBC guidance requires consideration of plagiarism and mimicry risk, and of the rights of talent and contributors.": 1,
+  "The BBC guidance requires that proposed AI use consider hallucination risk, i.e. that content presented as accurate may be fabricated.": 1,
+  "The BBC requires AI-assisted content to be consistent with the Editorial Guidelines, including impartiality, accuracy, fairness and privacy.": 1,
+  "The BBC requires external AI tools to normally be authorised under existing software authorisation or procurement processes before use.": 1,
+  "The BBC requires that AI use in content creation, presentation or distribution be transparent and clear to the audience, and suggests explaining how and why AI was used.": 1,
+  "The BBC requires that a senior editorial figure be responsible and accountable for overseeing the deployment and continuing use of AI for editorial purposes.": 1,
+  "The BBC requires that any use of AI in creating, presenting or distributing content include active human editorial oversight and approval, appropriate to the nature of its use.": 1
+ },
+ "version": "insight-verify-v4"
+}

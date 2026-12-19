@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "9f8befd6306f39c2",
+ "resolved_url": "https://aclanthology.org/2026.acl-long.663/",
+ "url": "https://doi.org/10.18653/v1/2026.acl-long.663",
+ "verdicts": {
+  "About 9% of newly published U.S. newspaper articles in the 186K-article, 1.5K-newspaper dataset were detected by Pangram as partially or fully AI-generated.": 1,
+  "Articles flagged as AI-generated were 8.2 times more likely to contain hallucinated claims than human-labeled news articles.": 1,
+  "In a manual review of 100 AI-generated and 100 human-written articles, the audit found that 41% of articles labeled as AI-generated contained hallucinations.": 0,
+  "In the manual audit of 200 AI-flagged articles, 96.5% of authors and 94.0% of publishers did not disclose AI use.": 0,
+  "Only 7 of the 200 manually analyzed AI-flagged articles disclosed AI use, and only 12 newspapers had public AI policies.": 0,
+  "The audit does not report a share of AI-assisted articles requiring formal factual corrections; it reports hallucination rates, and notes that AI-generated information is not corrected by human revision.": 0,
+  "The manual factuality review covered 100 AI-generated and 100 human-written articles, and found AI-labeled articles 8.2x more likely to contain hallucinations (26 41% as extracted).": 0
+ },
+ "version": "insight-verify-v4"
+}

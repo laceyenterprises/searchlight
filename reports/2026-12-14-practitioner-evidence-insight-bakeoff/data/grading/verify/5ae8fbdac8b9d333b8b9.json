@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "10aecf885c95657e",
+ "resolved_url": "https://levystreet.com/engineering/human-review-queues/",
+ "url": "https://levystreet.com/engineering/human-review-queues/",
+ "verdicts": {
+  "Levy Street advises setting confidence thresholds on a labelled holdout set rather than on the model's self-reported certainty, because a prompted confidence score such as 0.9 is not a probability.": 1,
+  "Levy Street includes a random audit sample from the auto-approved lane in the review process to measure the error rate that would otherwise go unseen.": 1,
+  "Levy Street lists failed deterministic validation, such as a schema check or business rule like line items not summing to the invoice total, as a trigger for human review.": 1,
+  "Levy Street recommends routing agent or AI outputs to human review on consequence first and confidence second, so irreversible, external or money-related actions go to review regardless of model confidence until audits show the automatic path is safe.": 1,
+  "Levy Street recommends routing items to human review on consequence first and confidence second, so actions that send money, contact a customer or delete data go to review regardless of model confidence until audited evidence shows the automatic path is safe.": 1,
+  "Levy Street recommends sending items to review when a calibrated confidence score falls below a threshold set on labelled data, rather than relying on the model's self-reported certainty.": 1,
+  "Levy Street recommends sending novel inputs (new supplier, new document layout, new customer segment) to review because accuracy measured on old data says little about unseen inputs.": 1,
+  "Levy Street routes novel inputs (new supplier, new document layout, new customer segment) to review because accuracy measured on old data says little about unseen inputs.": 1,
+  "Levy Street says agent tool calls that write to systems of record should sit behind an approval step.": 1,
+  "Levy Street says to send items to review when a deterministic validation fails, such as line items not summing to the invoice total.": 1,
+  "Levy Street sends policy-sensitive topics such as complaints, legal threats, and health or safety content to human review whatever the model says.": 1,
+  "Levy Street suggests using calibratable scores for routing, such as classifier probability, agreement between two independent extractions, validator pass count, or log probabilities.": 1,
+  "Levy Street's example threshold function returns the lowest score whose auto-lane precision meets a target (default 0.98) with a minimum support of 200 examples, and returns None (review everything) if no safe auto lane exists.": 1
+ },
+ "version": "insight-verify-v4"
+}

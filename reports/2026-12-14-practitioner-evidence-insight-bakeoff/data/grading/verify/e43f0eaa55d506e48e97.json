@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "275b8eb842e30e1e",
+ "resolved_url": "https://arxiv.org/html/2611.34341v1",
+ "url": "https://arxiv.org/html/2611.34341v1",
+ "verdicts": {
+  "T-Tech checked 8,680 claims from 2,760 historical operator replies against its knowledge base and tool records, finding about a quarter lacked full support.": 1,
+  "T-Tech's combined flag rate was 8.6% for the agent trained with claim-level rewards versus 13.6% for its supervised baseline.": 1
+ },
+ "version": "insight-verify-v4"
+}

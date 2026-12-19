@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "9e3c0c1c403146cf",
+ "resolved_url": "https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality",
+ "url": "https://docs.databricks.com/aws/en/mlflow3/genai/agent-observability-and-quality",
+ "verdicts": {
+  "After curating a dataset, teams write a scorer (an LLM judge or code-based check) that automatically catches the identified issue.": 1,
+  "After curating a dataset, the loop continues by writing a scorer (an LLM judge or code-based check) that automatically catches the issue.": 1,
+  "Agent traces record the input, output, and every intermediate step (model calls, tool calls, retrieval) with inputs, outputs, latency, token usage, and cost, which provides the evidence for diagnosing failures that become evaluation cases.": 1,
+  "Databricks documents a quality loop in which teams review failing traces and then turn representative failures and known-good examples into an evaluation or golden dataset.": 1,
+  "Databricks documents a workflow where teams turn representative production failures and known-good examples into evaluation or golden datasets, after reviewing failing traces.": 1,
+  "Databricks lists building evaluation and golden datasets from representative production failures as a use of agent traces.": 1,
+  "Failing traces are reviewed by developers, domain experts, or users as the step that precedes dataset curation.": 1,
+  "Fixes are validated by re-running evaluation against the dataset to confirm the fix and check for regressions, then the scorers are run on live production traffic.": 1,
+  "Fixes are validated by re-running evaluation against the dataset to confirm the fix works and that nothing else broke.": 1,
+  "In MLflow on Databricks, feedback from developers, domain experts, or users is recorded on the trace itself, so it stays connected to the execution being reviewed before a dataset is curated.": 1,
+  "In the MLflow quality loop on Databricks, feedback is recorded on the trace itself so it stays tied to the execution being reviewed before a dataset is curated.": 1,
+  "The same scorers are then run against live production traffic to prevent recurrence and surface the next issue, closing the loop from production back to evaluation.": 1,
+  "Traces capture each intermediate step (model calls, tool calls, retrieval) with inputs, outputs, latency, token usage and cost, which gives the evidence needed to diagnose failures and build datasets.": 1
+ },
+ "version": "insight-verify-v4"
+}

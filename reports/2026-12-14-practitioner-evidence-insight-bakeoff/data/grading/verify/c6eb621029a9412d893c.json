@@ -1,0 +1,23 @@
+{
+ "capture": "captured",
+ "digest": "050657eed1590c90",
+ "resolved_url": "https://ones.com/blog/how-to-design-a-human-review-and-approval-workflow-for-ai-generated-content-before-publication/",
+ "url": "https://ones.com/blog/how-to-design-a-human-review-and-approval-workflow-for-ai-generated-content-before-publication/",
+ "verdicts": {
+  "In the ONES example of an AI-prepared product feature article, a product specialist is assigned to check the accuracy of the feature description while an editor checks clarity, tone and audience fit.": 1,
+  "In the ONES example, the product specialist flagged an unconfirmed availability claim, and after revision the specialist rechecked the revised availability wording.": 1,
+  "In the ONES guidance, the level of subject-matter review scales with content risk: general marketing may need editorial and subject matter review, while health advice may also require a qualified expert and additional policy checks.": 1,
+  "In the ONES guide's example, a product specialist checks the accuracy of an AI-prepared feature article, flagging an unconfirmed availability claim, and rechecks the revised availability wording.": 1,
+  "ONES specifies assigning a content owner, named reviewers, SMEs for specialist claims, an editor for clarity and tone, and an explicit final approver.": 1,
+  "ONES states that silence, a meeting conversation, or an earlier approval does not count as approval of a changed version.": 1,
+  "The ONES guidance requires another subject matter review when a revision changes a factual claim, legal meaning, or safety guidance, and sends changed sections to the reviewer whose check is affected.": 1,
+  "The ONES guidance says each review check (subject matter, editorial quality, policy, final approval) should be assigned to a named reviewer, with one person allowed to cover multiple roles for low-risk content but final approval authority kept explicit.": 1,
+  "The ONES guide recommends naming a specific reviewer for each check (subject matter, editorial quality, policy, final approval), allowing one person to cover multiple roles for low-risk content while keeping final approval authority explicit.": 1,
+  "The ONES guide recommends that revised sections be sent only to the reviewer whose check is affected.": 0,
+  "The ONES guide requires another subject matter review when a revision changes a factual claim, legal meaning, or safety guidance.": 1,
+  "The ONES guide ties the level of expert review to content risk: health advice may need a qualified expert and additional policy checks beyond editorial and subject matter review.": 1,
+  "The ONES workflow guidance assigns subject matter experts to check specialist claims, an editor to check clarity and tone, and a final approver to authorize publication.": 1,
+  "The ONES workflow guide says subject matter experts should be assigned to check specialist claims, an editor to check clarity and tone, and a final approver to authorize publication.": 1
+ },
+ "version": "insight-verify-v4"
+}

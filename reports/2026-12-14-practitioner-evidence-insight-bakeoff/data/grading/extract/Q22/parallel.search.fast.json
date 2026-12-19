@@ -1,0 +1,565 @@
+{
+ "arm_id": "parallel.search.fast",
+ "cell_sha": "be527db7fa6da3f0",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Automated scorers, such as LLM-as-a-judge or deterministic checks, flag traces below a quality threshold and send them to review",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust describes score-based routing, where automated scorers such as LLM-as-a-judge or deterministic checks flag traces below a quality threshold and send them to human review, typically covering 5-15% of production traces.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewer time is the constraint, so each item should have a reason to be in the queue:",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Langfuse's guide says reviewer time is the constraint, so each item sent to the human review queue should have a specific reason for being there.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Automations route production traces to datasets or annotation queues based on configurable rules and sampling strategies.",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Datadog Agent Observability Automations route production traces to datasets or annotation queues for human review based on configurable rules and sampling strategies.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Apply filters to identify traces you want to route (evaluation failures, latency thresholds, specific applications).",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 4,
+   "text": "Datadog LLM Observability teams can route traces to annotation queues automatically via Automation Rules, using filters such as evaluation failures, latency thresholds, or specific applications.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Traces with ambiguous or borderline quality",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Databricks MLflow guidance recommends sending traces with ambiguous or borderline quality to domain experts for review in the Review App.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/human-feedback/expert-feedback/label-existing-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For your first run, choose a bounded set of examples you have reviewed.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Arize's guide recommends that a team's first online evaluation run use a bounded set of examples that humans have already reviewed, expanding coverage only after the results are checked.",
+   "url": "https://arize.com/guides/agent-as-a-judge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Two agronomists each review 15 random conversations, each in a queue of their own.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In Grafana's field-advisor example, two agronomists each reviewed 15 randomly selected conversations, each in a separate review queue of their own.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/?pg=blog&plcmt=featured-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "all 40 traces from the newest prompt version",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Arize describes a worked failure-review queue that spends limited reviewer capacity (about 150 of 400 evaluator-flagged traces) by including all traces from the newest prompt version.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one adds every conversation the judge fails",
+   "quote_found": true,
+   "resolved_url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+   "source_index": 9,
+   "text": "In Grafana's example, a review queue for agronomists is populated by a rule that adds every conversation the LLM judge fails.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough?pg=blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Instead of reviewing everything, send particular subsets to the queue (runs with negative feedback, high-cost interactions, or queries from a specific time window)",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LangChain's annotation queues let teams route specific subsets of production traces to human reviewers, such as runs with negative feedback, high-cost interactions, or queries from a specific time window, instead of reviewing everything.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces that involve financial transactions, data changes, user-facing escalations, or compliance-sensitive actions, regardless of automated scores",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust recommends high-stakes sampling, in which all traces involving financial transactions, data changes, user-facing escalations, or compliance-sensitive actions are reviewed regardless of automated scores.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Flagged by users:** traces with negative user feedback.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "One selection rule in the Langfuse guide is to send traces that received negative user feedback to human reviewers.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Evaluation failures or low evaluation scores (for example, `score < 0.5` )",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Teams can select traces for routing based on evaluation failures or low evaluation scores, such as a score below 0.5.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Configure sampling rate (up to 5% for annotation queues; for example, 2% of matching traces).",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 4,
+   "text": "Automation Rules for annotation queues apply a sampling rate of up to 5% of matching traces (for example, 2%).",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Edge cases not covered by automated judges",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Databricks MLflow guidance recommends selecting edge cases that automated judges do not cover for expert labeling.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/human-feedback/expert-feedback/label-existing-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You can validate an agent judge by testing it on examples people have already checked, then comparing its labels and explanations with their findings.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Arize's guide suggests validating an agent judge by testing it on examples people have already checked and comparing the judge's labels and explanations with the human findings.",
+   "url": "https://arize.com/guides/agent-as-a-judge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Failed and random conversations go to a review queue, where experts answer questions about them.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grafana's recommended workflow sends failed conversations as well as random ones to a review queue where experts answer questions about them.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/?pg=blog&plcmt=featured-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "random 80 of the remaining failures",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the Arize example, the queue also includes a random sample of the remaining flagged failures.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the other adds a small random sample, so the agronomists also see answers the judge passes.",
+   "quote_found": true,
+   "resolved_url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+   "source_index": 9,
+   "text": "In Grafana's example, a second rule adds a small random sample of conversations to the human review queue, so reviewers also see answers the judge passes.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough?pg=blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We've found they work best when focused on specific high-value traces rather than attempting comprehensive coverage.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LangChain reports that annotation queues work best when focused on specific high-value traces rather than attempting comprehensive coverage, because they require dedicated reviewer time and can add latency to the improvement cycle.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review a fixed percentage of production traces to catch drift and failure patterns that automated scorers miss",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust describes random production sampling of about 1-5% of total traffic to catch drift and failure patterns that automated scorers miss.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Flagged by evaluators:** traces where an automated evaluator scored low, or where two evaluators disagree.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Another selection rule is to send traces where an automated evaluator scored low, or where two evaluators disagree.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "User feedback such as a thumbs-down rating or a negative sentiment",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Teams can route traces that received user feedback such as a thumbs-down rating or negative sentiment.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Filter traces using available facets (evaluation results, error status, application, time range)",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 4,
+   "text": "Teams can manually select traces in Trace Explorer, filtering by facets such as evaluation results, error status, application, and time range, then flag them for annotation.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Examples where automated metrics disagree with expected quality",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Databricks MLflow guidance recommends selecting traces where automated metrics disagree with expected quality for human review.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/human-feedback/expert-feedback/label-existing-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Configure its data window, filters, and sampling rate, then attach the evaluator.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In Arize AX, an online evaluation task selects which production traces get evaluated through a configured data window, filters, and a sampling rate.",
+   "url": "https://arize.com/guides/agent-as-a-judge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Have an expert review 20 to 30 of the agent's conversations.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grafana recommends starting with an expert reviewing a small sample of 20 to 30 of an agent's conversations using a single Yes/No sign-off question.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/?pg=blog&plcmt=featured-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "30 unflagged random traces (control sample)",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Arize example adds a control sample of unflagged random traces, which lets teams assess evaluator misses; teams most often skip this part.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The judge is new, though, so the team doesn't trust it until the agronomists confirm it",
+   "quote_found": true,
+   "resolved_url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+   "source_index": 9,
+   "text": "Grafana's team routes conversations to agronomists to validate a newly built growth-stage judge, because they do not trust its scores until humans confirm them.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough?pg=blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "especially valuable when you're trying to understand a new failure mode, build up training data for evaluators, or get expert domain feedback on specialized queries.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Annotation queues are especially valuable for understanding a new failure mode, building training data for evaluators, or getting expert domain feedback on specialized queries.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review traces tied to errors, timeouts, or user complaints first so teams can address the most visible problems quickly",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust describes failure-first prioritization, where traces tied to errors, timeouts, or user complaints are reviewed first, with volume varying by incident volume.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Random sample:** a small share of all traffic, so you catch failures nothing flagged.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Langfuse guide recommends a small random sample of all traffic for human review so that failures nothing else flagged are still caught.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Error status and retries\n* Latency thresholds",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Teams can route traces based on error status and retries, as well as latency thresholds.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sample evaluation results: all results, or a given score/threshold",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 4,
+   "text": "To validate LLM-as-a-Judge evaluations, teams sample evaluation results (all results, or those at a given score/threshold) and add them to an annotation queue for human scoring.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Representative samples of different user interaction patterns",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Databricks MLflow guidance recommends sampling representative traces across different user interaction patterns for expert review.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/human-feedback/expert-feedback/label-existing-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Check explanations against the recorded evidence rather than accepting plausible wording as proof.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Arize's guide advises that humans check agent-judge explanations against the recorded evidence instead of accepting plausible wording as proof.",
+   "url": "https://arize.com/guides/agent-as-a-judge/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "People review samples; judges and code score traffic",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Human reviewers are meant to review samples rather than all traffic, whereas judges and code score all traffic.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/?pg=blog&plcmt=featured-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Common choices are a random sample, all failures flagged by an evaluator, low-confidence cases, high-traffic slices, or a mix.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Common selection approaches for queues include random samples, all evaluator-flagged failures, low-confidence cases, high-traffic slices, or a mix.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "asks the agronomists the judge's own question, \"Did the agent ask for crop, country and growth stage before giving a dose?\"",
+   "quote_found": true,
+   "resolved_url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+   "source_index": 9,
+   "text": "The human review queue asks agronomists the same question the judge evaluates (whether the agent asked for crop, country and growth stage before giving a dose), allowing direct comparison of judge and human answers.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough?pg=blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Rather than asking reviewers to hunt through production logs, an annotation queue presents specific runs in a structured format with a predefined rubric.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Annotation queues present runs to reviewers in a structured format with a predefined rubric, rather than having reviewers hunt through production logs.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The strongest review workflow combines all four strategies.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust states that the strongest review workflow combines all four selection strategies, each serving a distinct purpose.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**New surface:** every output of a new feature or prompt version for its first days.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Langfuse guide recommends reviewing every output of a new feature or prompt version during its first days.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Sampling rates (for example, capture 10% of matching traces)",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Teams can apply sampling rates to matching traces, for example capturing 10%, to limit how many traces go to reviewers.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Existing traces matching the filter are not added retroactively.",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 4,
+   "text": "Automation rules route only new traces as they arrive; existing matching traces are not added retroactively.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Focus on cases requiring human judgment:",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Databricks MLflow guidance says to focus expert review on cases that require human judgment, identifying these traces before creating a labeling session.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/human-feedback/expert-feedback/label-existing-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Across both queues, six of 30 answers got a **No** . The helpfulness judge had passed all six.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the field-advisor example, random sampling of 30 conversations exposed six answers that experts rejected even though the helpfulness judge had passed all six, revealing failure modes the judge missed.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/?pg=blog&plcmt=featured-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Labels from flagged cases describe flagged cases, not production as a whole.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Selection determines what population the labels describe; labels from flagged cases describe flagged cases, not production overall.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "plus the sign-off and registration questions.",
+   "quote_found": true,
+   "resolved_url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+   "source_index": 9,
+   "text": "The review queue also asks agronomists sign-off and registration questions in addition to the judge's question.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough?pg=blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All traces, sampled percentages (typically 10-20%), or specific filtered subsets",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Online evaluators can select which production traces to evaluate: all traces, a sampled percentage (typically 10-20%), or specific filtered subsets.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Reviewing every production trace is impractical for any agent handling real traffic.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust says reviewing every production trace is impractical, so the aim is to direct human reviewers to traces where review adds the most value.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Review a small, targeted sample every week instead of a large batch once.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The guide advises a small, targeted human review sample every week rather than one large batch.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Configurable sampling rates control how many traces are routed, helping you focus on high-signal requests without overwhelming reviewers.",
+   "quote_found": true,
+   "resolved_url": "https://www.datadoghq.com/blog/automations-annotation-queues/",
+   "source_index": 3,
+   "text": "Configurable sampling rates in Datadog Automations are meant to focus reviewers on high-signal requests without overwhelming them.",
+   "url": "https://www.datadoghq.com/blog/automations-annotation-queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Annotation queues hold up to 1,000 records; the automation pauses when the queue reaches that limit.",
+   "quote_found": true,
+   "resolved_url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues/",
+   "source_index": 4,
+   "text": "Annotation queues hold up to 1,000 records, and automated routing pauses when the limit is reached.",
+   "url": "https://docs.datadoghq.com/llm_observability/investigate/annotation_queues",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You can filter traces in the MLflow UI by status, tags, or time range.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the MLflow UI, traces can be filtered by status, tags, or time range to pick candidates for expert review; programmatic selection with advanced filters is done via the SDK.",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/human-feedback/expert-feedback/label-existing-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before you trust a new judge, ask your expert the judge's question on a sample, and check that they agree.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Grafana suggests sending samples to human review to check whether an LLM judge agrees with experts before alerting or acting on its scores, by asking the expert the judge's question on a sample.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/?pg=blog&plcmt=featured-ai",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "To estimate production failure rates, you need a random sample. To fix failures, you need flagged cases oversampled.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Selection should depend on the decision the labels support: random samples to estimate production failure rates, oversampled flagged cases to fix failures, and both flagged and unflagged cases to validate an evaluator.",
+   "url": "https://arize.com/glossary/annotation-queue/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the two problems no longer depend on an agronomist reading each answer, because code and a judge now check them automatically.",
+   "quote_found": true,
+   "resolved_url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough/",
+   "source_index": 9,
+   "text": "Grafana's team relies on automated checks (code and a judge) for some problems, so human reading of each answer is no longer needed for those, which lets review scale.",
+   "url": "https://grafana.com/blog/human-review-in-agent-observability-new-functionality-for-when-a-judge-isn-t-enough?pg=blog",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "which is why we typically recommend sampling 10-20% of traffic",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "LangChain typically recommends sampling 10-20% of traffic for LLM-based evaluation to manage inference costs.",
+   "url": "https://www.langchain.com/blog/production-monitoring",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A scalable workflow scores production traffic automatically and reserves human review for flagged traces, high-stakes actions, and a small random sample.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Braintrust's scalable approach scores production traffic automatically and reserves human review for flagged traces, high-stakes actions, and a small random sample.",
+   "url": "https://www.braintrust.dev/articles/manual-review-workflows-ai-agent-traces",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "filter the table by the rules above and add the selection in bulk, or add items through the API from a script.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In Langfuse, items are selected by filtering the trace table with these rules and adding the selection to an annotation queue in bulk, or by adding items via the API from a script.",
+   "url": "https://langfuse.com/resources/engineering/human-annotation-llm-outputs",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q22"
+}

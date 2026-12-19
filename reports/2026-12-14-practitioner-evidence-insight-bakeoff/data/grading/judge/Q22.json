@@ -1,0 +1,4057 @@
+{
+ "digest": "82f604096e3eef45",
+ "text_digests": {
+  "Q22-k1": "f45b9f8a7ff8249f",
+  "Q22-k10": "28d8934d27b8c01b",
+  "Q22-k100": "365445d2c6c74df5",
+  "Q22-k101": "78c8824c700e3c98",
+  "Q22-k102": "e3b2469ea667cdf8",
+  "Q22-k103": "c91e18a3cd458702",
+  "Q22-k104": "07b2d0ae9594e53f",
+  "Q22-k106": "339ad65190875d56",
+  "Q22-k107": "ee3c242e3afc8b1a",
+  "Q22-k108": "bfa60bd70843965c",
+  "Q22-k109": "7e1a1fadc7b9949a",
+  "Q22-k11": "6e2ed0ee7df05fa8",
+  "Q22-k110": "10172229081685c1",
+  "Q22-k111": "a2d31dcbdae8f91c",
+  "Q22-k112": "81db8b5b0ab4ff54",
+  "Q22-k113": "5f9eb7d42aa58f46",
+  "Q22-k114": "939d39ac5bdfe0f5",
+  "Q22-k115": "7fc0b078181057b6",
+  "Q22-k116": "505c05eea6261858",
+  "Q22-k117": "64816ecf28ed7b20",
+  "Q22-k118": "f62e437aeb40d70a",
+  "Q22-k119": "57998ed4ea244657",
+  "Q22-k12": "76dbd6a41051285a",
+  "Q22-k120": "04751978146dce80",
+  "Q22-k121": "9fc29d618f43f786",
+  "Q22-k122": "f73cb8a0abb4226e",
+  "Q22-k123": "f0e48d945ac944e3",
+  "Q22-k124": "0b1359da72053da6",
+  "Q22-k125": "f695972f8168cd40",
+  "Q22-k127": "8a0f6d4a95d3644f",
+  "Q22-k128": "003125a5907f8dac",
+  "Q22-k129": "c1a6a66189bafa24",
+  "Q22-k13": "b57d509f2794c603",
+  "Q22-k130": "415b569dea295736",
+  "Q22-k131": "faad0420422ace5b",
+  "Q22-k133": "04afc061347de758",
+  "Q22-k134": "799c7539a92838a9",
+  "Q22-k135": "c2e025c57de53f26",
+  "Q22-k136": "f093e5fbbf9c9b35",
+  "Q22-k137": "656396d68ef38cc8",
+  "Q22-k138": "4a7ef729ca51657e",
+  "Q22-k139": "30f79767a95f5808",
+  "Q22-k14": "98c017be7d9491a4",
+  "Q22-k140": "e96c614c82083355",
+  "Q22-k141": "a728367662e434e9",
+  "Q22-k143": "1bbca7121280b13b",
+  "Q22-k144": "51e393cb9d8f7746",
+  "Q22-k146": "8220caa81f4b180b",
+  "Q22-k147": "bae666d70143d202",
+  "Q22-k148": "cea0858ebe338ef6",
+  "Q22-k149": "21348c6fe498a08b",
+  "Q22-k15": "9dcfdf3219f2ccd8",
+  "Q22-k150": "14a0ed4ad87d4133",
+  "Q22-k151": "a3b431745e13e389",
+  "Q22-k152": "af9c70ebcdb5a0f9",
+  "Q22-k157": "0fb6370dd8dc1af1",
+  "Q22-k158": "9fe8c589ab517360",
+  "Q22-k159": "1d85ae14d4902970",
+  "Q22-k16": "4e3434b726f6ac87",
+  "Q22-k161": "88b2b7797a78f02d",
+  "Q22-k162": "421d7bf2c40e0f98",
+  "Q22-k164": "6388132f99c5509a",
+  "Q22-k165": "8d298671e19fe68c",
+  "Q22-k166": "199ee3d594da98ee",
+  "Q22-k168": "7ae18026187f4a3f",
+  "Q22-k169": "dfcc5c747820b028",
+  "Q22-k17": "d3328be6185e6aea",
+  "Q22-k170": "4cf126594695993c",
+  "Q22-k171": "9ba75f5b9059a3bb",
+  "Q22-k173": "d166a33432ef8604",
+  "Q22-k174": "0245f20a0a41e22f",
+  "Q22-k175": "7a6ca98b8604f072",
+  "Q22-k176": "2f72ce33576c5c48",
+  "Q22-k177": "28eceea4ee00c0f7",
+  "Q22-k178": "c6c29eb2f78fb93d",
+  "Q22-k179": "fac08f170b2f4df2",
+  "Q22-k18": "c718f7dcc21d1fcc",
+  "Q22-k180": "4a4fa69a5dff51bd",
+  "Q22-k181": "7c96d8906c081469",
+  "Q22-k182": "93bb2f39f39efe6d",
+  "Q22-k184": "5e9789fc5ca36b56",
+  "Q22-k185": "d70e23628e8cfe4b",
+  "Q22-k186": "197102f93f228801",
+  "Q22-k187": "edebc239e4397855",
+  "Q22-k188": "c14b618d2392e4b2",
+  "Q22-k189": "61476fff5ee43aaf",
+  "Q22-k19": "1b47458ddebb8182",
+  "Q22-k190": "846302106b3a1169",
+  "Q22-k191": "901e1487afc8fb05",
+  "Q22-k195": "417e3787ba3814ca",
+  "Q22-k196": "4d6b7bca53bd1dc9",
+  "Q22-k197": "56e869a8c51bd5e6",
+  "Q22-k198": "05ca58e0ac6abc86",
+  "Q22-k199": "a39a5ce0ee256109",
+  "Q22-k2": "43bbafb26082af55",
+  "Q22-k20": "6ec6c03d86210374",
+  "Q22-k200": "1d58e486628b02be",
+  "Q22-k201": "bf2f36b8de471510",
+  "Q22-k202": "87e5bc774a8d179a",
+  "Q22-k203": "1e0927a8e798e0c5",
+  "Q22-k204": "04b612fe5b9c80ba",
+  "Q22-k206": "ca7782385f62c8b6",
+  "Q22-k207": "805e1de65072fb09",
+  "Q22-k208": "0ba5cd9e2db376f0",
+  "Q22-k209": "359cc6c2777c7cb4",
+  "Q22-k21": "0fb5e4664483b9b5",
+  "Q22-k210": "19ec07bd6d2069f2",
+  "Q22-k211": "e91306c7960df1e0",
+  "Q22-k212": "17acff8a700ad690",
+  "Q22-k213": "791c96941405281f",
+  "Q22-k214": "2eaee7231818dceb",
+  "Q22-k215": "8fcc031a57666107",
+  "Q22-k216": "fb02023634e5867d",
+  "Q22-k217": "fe22bebc9edb4e23",
+  "Q22-k218": "bef8c8745abccf72",
+  "Q22-k219": "2fe0326eddf2f71f",
+  "Q22-k22": "f2caceb2ccc7939b",
+  "Q22-k220": "a7e415862cb791d5",
+  "Q22-k221": "036752d44147075b",
+  "Q22-k222": "b8a435b0e5131cc7",
+  "Q22-k223": "4b536bc317c03b83",
+  "Q22-k224": "9814aa0223fa82d8",
+  "Q22-k225": "90174501d45820cf",
+  "Q22-k226": "a6f239af9ecc7b6c",
+  "Q22-k227": "49d6d7bb19932af3",
+  "Q22-k228": "c1ac2934c2164ca7",
+  "Q22-k229": "7abce7deda234308",
+  "Q22-k23": "10f9567267b6e5ca",
+  "Q22-k230": "2678891b6dd3fda3",
+  "Q22-k231": "a190b0df15665dac",
+  "Q22-k232": "2cd0bd424676fc80",
+  "Q22-k233": "9e397733cb54ff26",
+  "Q22-k234": "7f9e9539e1e37b6e",
+  "Q22-k235": "732e64a261fe439c",
+  "Q22-k236": "b2ce752f01319bbf",
+  "Q22-k237": "8cb3dfcbdb263f19",
+  "Q22-k238": "7434fd1fc73831a3",
+  "Q22-k239": "067700f0f0a82d90",
+  "Q22-k24": "4ac2fb2afd3e6e6c",
+  "Q22-k240": "c2991ad9a0ef00b3",
+  "Q22-k241": "10f7c68318cf3172",
+  "Q22-k242": "15fc121a610dbc2e",
+  "Q22-k243": "4c4700f1212b7078",
+  "Q22-k244": "8d483c0235c1c88b",
+  "Q22-k245": "4552c0436f35c323",
+  "Q22-k246": "0f1623f3a1f0d22a",
+  "Q22-k247": "9ba44862ebde35a3",
+  "Q22-k248": "f89ba51a464235c6",
+  "Q22-k249": "42c13d360d0bcc05",
+  "Q22-k25": "f6c2bddfb8fa605a",
+  "Q22-k250": "a362a6af9dc67dd8",
+  "Q22-k251": "514b4df9582a4fab",
+  "Q22-k252": "e98ad16d5caddb5e",
+  "Q22-k253": "eaae6022bcc89e55",
+  "Q22-k254": "81c8ea8fdadb7698",
+  "Q22-k255": "448d9578b4220aeb",
+  "Q22-k256": "2590ad7e7b840465",
+  "Q22-k257": "5866ab571156d0b7",
+  "Q22-k258": "084113f830e880c4",
+  "Q22-k259": "f150cc6ae5fbb3cc",
+  "Q22-k26": "f2c34f75552e09ea",
+  "Q22-k260": "0070c2571965b361",
+  "Q22-k261": "a1db5a745c7bdf5f",
+  "Q22-k262": "d3389360eb7fcce5",
+  "Q22-k263": "67ddfe70adefe335",
+  "Q22-k264": "ed2de1e304f822ab",
+  "Q22-k265": "bc9b00f5e09e248c",
+  "Q22-k267": "01c570b75ff0c8f0",
+  "Q22-k268": "e34a2c19a1b7fed4",
+  "Q22-k269": "31613513c15c65a8",
+  "Q22-k27": "bfc281ca4efe04d9",
+  "Q22-k270": "e07c7d149e0b4544",
+  "Q22-k271": "ac8902b4ba26e079",
+  "Q22-k272": "dbc3439aa32f04ef",
+  "Q22-k273": "314941627afe98d8",
+  "Q22-k274": "c78f82719631f7ad",
+  "Q22-k275": "ca27893ed7b02e16",
+  "Q22-k277": "592935bfcf4154b5",
+  "Q22-k278": "1396a8dbf3a73f73",
+  "Q22-k279": "408e703d28d3bf05",
+  "Q22-k28": "7a989847a7d46022",
+  "Q22-k280": "bb97a1faa5572690",
+  "Q22-k281": "1e280dd225d86a25",
+  "Q22-k282": "99b0cbb8db038066",
+  "Q22-k283": "3efedbec0d7014f1",
+  "Q22-k284": "2276367c94670ed9",
+  "Q22-k285": "8a100a40c433b26a",
+  "Q22-k286": "61b5a26010992fa6",
+  "Q22-k287": "6160e225d8b2279c",
+  "Q22-k288": "80e36b6e71a46a4e",
+  "Q22-k289": "5b668533c9dfbcbc",
+  "Q22-k29": "67e512a7ba746894",
+  "Q22-k290": "5e20498cc70513ac",
+  "Q22-k291": "91829c1e9fc007ee",
+  "Q22-k292": "9017a2b7f8a416d9",
+  "Q22-k293": "4f4adb133d35cf3c",
+  "Q22-k294": "9eab68703ac4864b",
+  "Q22-k295": "5697b8c29b233061",
+  "Q22-k296": "7d000809a4ce759b",
+  "Q22-k297": "1ba928be0de37359",
+  "Q22-k298": "2e7810f4bc25397b",
+  "Q22-k299": "6444a4fd35c46ab5",
+  "Q22-k3": "ec0d6cef4faa00a2",
+  "Q22-k30": "98c23b713021ab18",
+  "Q22-k300": "2509de8ce683fb01",
+  "Q22-k301": "3321ca1683031b25",
+  "Q22-k302": "6810d162b9466248",
+  "Q22-k303": "802c27f3646913d3",
+  "Q22-k304": "798a54bdb3455ebe",
+  "Q22-k305": "32bd28d8a0d467da",
+  "Q22-k306": "d67c07e7005bbea9",
+  "Q22-k307": "5b6f4aa7cf5254fa",
+  "Q22-k308": "5032f3c51d67be45",
+  "Q22-k309": "89c19ef0da0151b5",
+  "Q22-k31": "ce6dd97c85f4a0c8",
+  "Q22-k310": "3a9818fdf01108b8",
+  "Q22-k311": "3777ae6bd569c56d",
+  "Q22-k312": "60f14284eda5a3d4",
+  "Q22-k313": "f3d5abf6b37c9785",
+  "Q22-k314": "8e4237aeb379d31f",
+  "Q22-k315": "58eb3a62229017c4",
+  "Q22-k316": "d524ea46f9a3d006",
+  "Q22-k317": "63cbb0ba169472ee",
+  "Q22-k318": "107cfb2105a3caf9",
+  "Q22-k319": "f3060e0cf6c219d2",
+  "Q22-k32": "95e299bcf58fde95",
+  "Q22-k320": "65a6cb56ce1246a8",
+  "Q22-k321": "d1ad7819ab05c991",
+  "Q22-k322": "70b6c7517c5c9d39",
+  "Q22-k323": "9b0af9f85e4bc035",
+  "Q22-k324": "2e70f678db09e4ad",
+  "Q22-k325": "a73ab6c4c4d20ccf",
+  "Q22-k326": "5ed6d45144ba9a61",
+  "Q22-k327": "bbc03745c6f0b8e9",
+  "Q22-k328": "bfe5776e5a5c5503",
+  "Q22-k329": "f2b2c073f99bdc97",
+  "Q22-k33": "2fe442712e01a764",
+  "Q22-k330": "046ed62da6e06675",
+  "Q22-k331": "bde9d3681d2cc308",
+  "Q22-k332": "4dfd566dae46d7b7",
+  "Q22-k333": "cce0b09af3301183",
+  "Q22-k334": "4534c703ab287a68",
+  "Q22-k335": "fbdecd09eeb376fb",
+  "Q22-k336": "6060114fd2f35612",
+  "Q22-k337": "731a1a169c6af806",
+  "Q22-k338": "65b01ca2052e22a6",
+  "Q22-k339": "74522d9524f54e7e",
+  "Q22-k34": "6c5d74ce6847f6fd",
+  "Q22-k340": "7516b9dc1f159265",
+  "Q22-k341": "a9d25d745d26fc0d",
+  "Q22-k342": "db56808772e48075",
+  "Q22-k343": "9f32f5e41da06090",
+  "Q22-k344": "e7aafdd33c67f643",
+  "Q22-k345": "a9d5a595f9aa4448",
+  "Q22-k346": "6b6476fa42da738b",
+  "Q22-k347": "0c5c6bb1be891dc5",
+  "Q22-k348": "354c324937a81207",
+  "Q22-k349": "6961c2fb4c7bf5d7",
+  "Q22-k35": "0be6983e5e39b0e8",
+  "Q22-k350": "9218e512a9c2e94b",
+  "Q22-k351": "a68ee8b93a7fbf75",
+  "Q22-k352": "ac3fcc734aa69aef",
+  "Q22-k353": "16e69438e0a9dcb6",
+  "Q22-k354": "c9d3218ec3dbe79a",
+  "Q22-k355": "ee953c97e8c5c12f",
+  "Q22-k358": "f73c5340c0b02536",
+  "Q22-k359": "8834742aa1447a1d",
+  "Q22-k36": "700226dc3a968733",
+  "Q22-k360": "45c01c4c6c353ed2",
+  "Q22-k361": "6c8f74002c0965d9",
+  "Q22-k362": "2e8b5ae42d83bd40",
+  "Q22-k363": "ff3106c1963d4cfd",
+  "Q22-k364": "9d50fe63a13797c5",
+  "Q22-k365": "8e189989072a052f",
+  "Q22-k366": "9f1afaed3cefc7fd",
+  "Q22-k367": "33b44cf1390a640e",
+  "Q22-k368": "4bb173d865390656",
+  "Q22-k369": "21294c32e55642af",
+  "Q22-k37": "a2dfd3e54f021aec",
+  "Q22-k370": "95c0d77be56a4a79",
+  "Q22-k371": "642594ff9fd06b03",
+  "Q22-k372": "e5f4bdd6cbb31fbc",
+  "Q22-k373": "12ea27aca0008d4e",
+  "Q22-k374": "ed77c4e1d28560c2",
+  "Q22-k375": "16b4b924fe9d2d8a",
+  "Q22-k376": "b526a41fed898137",
+  "Q22-k377": "6bf912729b6f46a2",
+  "Q22-k378": "fc775c4bf5b2d5db",
+  "Q22-k379": "8c44036df466554d",
+  "Q22-k38": "5a2fff8d6675e2ae",
+  "Q22-k380": "b7ce3bfb19b71e00",
+  "Q22-k381": "a480c9f41be67141",
+  "Q22-k382": "569d068487a22054",
+  "Q22-k383": "7cd7d86337cb2fd7",
+  "Q22-k384": "31768b81a2017c07",
+  "Q22-k385": "bdd5df8051cba0c5",
+  "Q22-k386": "508c1e2d6b1ab87a",
+  "Q22-k387": "395488fa7b273667",
+  "Q22-k388": "cc650353aaaf81d3",
+  "Q22-k389": "b09088dd5473b619",
+  "Q22-k39": "00e4f22175081209",
+  "Q22-k391": "fd40105f0f313708",
+  "Q22-k392": "cd584d3c4e31fe3a",
+  "Q22-k393": "1048e5205822fb64",
+  "Q22-k394": "cf13dc208e62d253",
+  "Q22-k395": "a9424a38f1b3b093",
+  "Q22-k396": "e0675c96891b4bd1",
+  "Q22-k397": "edfd9b9220a82975",
+  "Q22-k398": "5b92791adc420b87",
+  "Q22-k399": "407be6ef10d4170c",
+  "Q22-k4": "9c6024e8beb3871d",
+  "Q22-k40": "d44b381eef01417f",
+  "Q22-k400": "f40c59316a326204",
+  "Q22-k401": "ff4fd1cc7b9d0e77",
+  "Q22-k402": "47aa2b998b54c916",
+  "Q22-k404": "b83dbec9e9566dd9",
+  "Q22-k405": "bb7124b48bbe51d3",
+  "Q22-k406": "0ad39ff76b6bf866",
+  "Q22-k407": "463c09a8a32a23e3",
+  "Q22-k408": "fca352f4ec591a34",
+  "Q22-k409": "fcc36bc918b87a21",
+  "Q22-k41": "9db2aa6ef5c648e2",
+  "Q22-k411": "3d0350e3044e5c1e",
+  "Q22-k412": "c376b72e9a5ebd99",
+  "Q22-k413": "e281141385d158a6",
+  "Q22-k414": "8acaf3f92dc36d95",
+  "Q22-k415": "b6628d513c416eca",
+  "Q22-k416": "30695f19fda7fc48",
+  "Q22-k417": "193b5e04e1060b44",
+  "Q22-k418": "562fdd1ad90c9219",
+  "Q22-k419": "e407fc6c097f9398",
+  "Q22-k42": "4062a28f9ae274cd",
+  "Q22-k420": "384ffe4c555da260",
+  "Q22-k421": "cfe7334be9c5d7f1",
+  "Q22-k422": "6355b4ae3c6d8afd",
+  "Q22-k423": "709e2eaafd1bc0cd",
+  "Q22-k424": "b1001c1a17e8cbef",
+  "Q22-k425": "2b7e385466084d4f",
+  "Q22-k426": "a818e00eb45e5a1a",
+  "Q22-k427": "27aa14781814ddcb",
+  "Q22-k429": "3f1e1de1f862e771",
+  "Q22-k43": "b3b34a0f7f243cf7",
+  "Q22-k430": "5ae0a37c335c6a2d",
+  "Q22-k431": "a75f78c224f3810f",
+  "Q22-k432": "bf5610bca9cd230f",
+  "Q22-k433": "a6cc27eecc6ff78d",
+  "Q22-k434": "a1447cdafe115b75",
+  "Q22-k435": "cbb40906a1253288",
+  "Q22-k436": "62201ef36358e244",
+  "Q22-k437": "af4f42632c9a3a3a",
+  "Q22-k438": "1ef0e8af898621fc",
+  "Q22-k439": "05d979ffe32459f1",
+  "Q22-k44": "313c218ea43198eb",
+  "Q22-k440": "ca22b2a54d2ca426",
+  "Q22-k441": "fb98c6c4870bd655",
+  "Q22-k442": "a04bd578fc076e54",
+  "Q22-k443": "8e1e4102abf3314f",
+  "Q22-k444": "1acbf3be40322214",
+  "Q22-k445": "8e2dead088b9b4b2",
+  "Q22-k446": "e2b3c2b3f804c29e",
+  "Q22-k447": "4820fa2d9ac8db03",
+  "Q22-k448": "b615a26b4c6a1df3",
+  "Q22-k449": "55658dfea60f5400",
+  "Q22-k45": "f460643776091cd9",
+  "Q22-k450": "6fb14fef9a2cf00b",
+  "Q22-k451": "d98cbbb0a3e6079d",
+  "Q22-k452": "9b2d9b5d94f57e27",
+  "Q22-k453": "38692f7844e8e86a",
+  "Q22-k454": "c29cd4ac993c69a8",
+  "Q22-k455": "73e9679b50b6a42c",
+  "Q22-k456": "675a859a603432ca",
+  "Q22-k457": "7e4c1fd62452ca68",
+  "Q22-k458": "25793d00e2c9cdcb",
+  "Q22-k459": "13166542d5da1747",
+  "Q22-k46": "3975dc185f1a518a",
+  "Q22-k460": "12faf42f2388b09e",
+  "Q22-k461": "2cae73fe24d25380",
+  "Q22-k462": "1440fc75519197bc",
+  "Q22-k463": "d5fda7e7cae4fcb9",
+  "Q22-k464": "32c3eab0e725756c",
+  "Q22-k465": "a8e263e5f12566f9",
+  "Q22-k466": "89a1b2122c3d466f",
+  "Q22-k467": "3e515fe5e7d48ffc",
+  "Q22-k468": "b793d2061c610b09",
+  "Q22-k469": "412067bbce926adb",
+  "Q22-k47": "5248ffc18fe1cd28",
+  "Q22-k470": "c2f8afa0fad3c6da",
+  "Q22-k471": "32c3d41d61fa1c02",
+  "Q22-k472": "b67d1650e129c8e7",
+  "Q22-k473": "e6e8b7935981ec46",
+  "Q22-k474": "cc74a8eeabdd53f5",
+  "Q22-k475": "a09f37f47e5874f5",
+  "Q22-k476": "e627a9c6e84a0043",
+  "Q22-k478": "b6e138b2ee668fdc",
+  "Q22-k479": "a865ac36b4360462",
+  "Q22-k48": "396444e8f9a9403a",
+  "Q22-k480": "19049b3e14521f26",
+  "Q22-k481": "353439884a77fa41",
+  "Q22-k482": "4487c386d31a2882",
+  "Q22-k483": "526143ad9ed6b050",
+  "Q22-k484": "03b046e250e13be9",
+  "Q22-k485": "23bab6f339ab16e7",
+  "Q22-k486": "72ae5a9a05f9a879",
+  "Q22-k487": "37c662e018ba62b6",
+  "Q22-k488": "3f7d5725276c981c",
+  "Q22-k489": "409fbc5aed81ddcf",
+  "Q22-k49": "6855e8833b84d759",
+  "Q22-k490": "da47410b084450d9",
+  "Q22-k491": "fc0ec6edc7e7d6fd",
+  "Q22-k492": "d4c90755584f2af2",
+  "Q22-k493": "be80fd168fe3a991",
+  "Q22-k494": "e4d868cb5a16631b",
+  "Q22-k495": "350842920b19465f",
+  "Q22-k496": "62f2b418eed589a8",
+  "Q22-k497": "dea01f759070c6f1",
+  "Q22-k498": "6620565622627f4b",
+  "Q22-k499": "65b8f214ad44f26e",
+  "Q22-k50": "1b63988baaa09b39",
+  "Q22-k500": "37e2f07f587947d4",
+  "Q22-k501": "e6a81e1c98f47789",
+  "Q22-k502": "36f7dc8f99e255f4",
+  "Q22-k503": "7007fd4512e554a8",
+  "Q22-k504": "8cb842b0c9171282",
+  "Q22-k505": "2a4a1efa1a7cbc66",
+  "Q22-k506": "04bf7d595403c190",
+  "Q22-k507": "bebca7575969bbd0",
+  "Q22-k508": "045da70366405dbd",
+  "Q22-k509": "d7ced8d13c46188a",
+  "Q22-k51": "efc2262b53aa6d16",
+  "Q22-k510": "4fca8da35875a5a9",
+  "Q22-k511": "759ad87fb3591bf8",
+  "Q22-k512": "d4caff2b34a82d54",
+  "Q22-k513": "22a6001b7edf0d45",
+  "Q22-k514": "ec9646ca328bb0f3",
+  "Q22-k515": "3372dd5c0cfaa767",
+  "Q22-k516": "d2fa8084a9057493",
+  "Q22-k517": "3599d8f123db77ef",
+  "Q22-k518": "3e21aa8a61208ddf",
+  "Q22-k519": "12b833f90345263e",
+  "Q22-k52": "363b9c38c8add524",
+  "Q22-k520": "327472bb8670e3b4",
+  "Q22-k521": "72e64779254cca7d",
+  "Q22-k522": "5777af85ce250a8e",
+  "Q22-k523": "dc9e3ba7dcb25810",
+  "Q22-k524": "48a51dd65820d082",
+  "Q22-k525": "065ee1b103b3ad4b",
+  "Q22-k526": "1b57dfa6d8bb8072",
+  "Q22-k527": "c6b0edf59f742f6e",
+  "Q22-k528": "ecebc32530883837",
+  "Q22-k529": "2a59ee94e7aa9888",
+  "Q22-k53": "ce59f92acd295966",
+  "Q22-k530": "5579b9d661004890",
+  "Q22-k531": "1fd3190f2d43f040",
+  "Q22-k532": "65f1dfa3e484ae90",
+  "Q22-k533": "0aeb9750dd0020dc",
+  "Q22-k534": "23465c018d0837d4",
+  "Q22-k535": "e7ead1d49a52013f",
+  "Q22-k536": "48a0f023cbb5fa69",
+  "Q22-k537": "4fbe98e3a0f941ba",
+  "Q22-k538": "8c93dcfffc8fe6fa",
+  "Q22-k539": "84783b24722c5354",
+  "Q22-k54": "190106e11031a9b5",
+  "Q22-k540": "3dcda922e0fe341f",
+  "Q22-k541": "21e06dad8be35f61",
+  "Q22-k542": "378b60422376ba5f",
+  "Q22-k543": "625f712b2b4d37f1",
+  "Q22-k544": "9727a45dbb3b1ef8",
+  "Q22-k545": "df5928007818122b",
+  "Q22-k546": "8737f64e3b85cf19",
+  "Q22-k547": "0005d13a0f1f8e96",
+  "Q22-k548": "1f215e216b928a15",
+  "Q22-k549": "13956ac7b44845e0",
+  "Q22-k55": "50aa7aca963871e0",
+  "Q22-k550": "065521cf42ff7202",
+  "Q22-k551": "33a0ef66d513c7ee",
+  "Q22-k552": "f16f97992c8d9f68",
+  "Q22-k553": "8e06c107541f4042",
+  "Q22-k554": "984acc3e437f3515",
+  "Q22-k555": "b44c76f93f507e9f",
+  "Q22-k556": "66d54808dd820ed9",
+  "Q22-k557": "c4e5d336a365f2c2",
+  "Q22-k558": "f2b1be2d70a82d4c",
+  "Q22-k559": "68fd1d79a9e601ad",
+  "Q22-k56": "89702c1b88784b27",
+  "Q22-k560": "e1c11d026398e7b2",
+  "Q22-k561": "e57038c1cd303be6",
+  "Q22-k562": "ee248a3b9d9f23a9",
+  "Q22-k563": "7a5b44b8429a8425",
+  "Q22-k564": "a220f7385cc67ddd",
+  "Q22-k565": "736a0e4675ecd55e",
+  "Q22-k566": "d375560679f09465",
+  "Q22-k567": "7de1955832880b28",
+  "Q22-k568": "0549f0a88bba34f2",
+  "Q22-k569": "fe721edcb19d1b9d",
+  "Q22-k57": "ec2cf68c90edcf10",
+  "Q22-k570": "6eedfefd72eec457",
+  "Q22-k571": "d85777ee0cadb7cb",
+  "Q22-k572": "4fd7448855959277",
+  "Q22-k573": "7a59faf413064761",
+  "Q22-k574": "bdcc6caa90b664d3",
+  "Q22-k576": "e64c22767df64786",
+  "Q22-k577": "237c9a6f876a8d10",
+  "Q22-k578": "175cf6c3d145472a",
+  "Q22-k579": "2e921175036354ec",
+  "Q22-k58": "8207461e8925451d",
+  "Q22-k580": "73056eff2f83b066",
+  "Q22-k581": "a63ee024703dc53e",
+  "Q22-k582": "872b28f5f2d5ded9",
+  "Q22-k583": "1c6ec8ed82004342",
+  "Q22-k584": "09cff17c3af9683c",
+  "Q22-k585": "d326e9cf8a387d9f",
+  "Q22-k586": "a7943ff12474f96a",
+  "Q22-k587": "f580b942925b786c",
+  "Q22-k588": "ee1ba71e477f0cd7",
+  "Q22-k59": "82052f33255a768e",
+  "Q22-k590": "1d69d50a3e039277",
+  "Q22-k591": "4d740df791c5d339",
+  "Q22-k592": "8dd5752779e8c3ae",
+  "Q22-k593": "5b2ea0e435c56511",
+  "Q22-k594": "f1f59e65da3e8cfb",
+  "Q22-k595": "486504982a7d7921",
+  "Q22-k596": "1f1ff5dc3525ef00",
+  "Q22-k598": "6211afa776d56494",
+  "Q22-k599": "c08be7df887e661e",
+  "Q22-k6": "aea10ed1d1651908",
+  "Q22-k604": "81b901c09cb70f7f",
+  "Q22-k605": "ddf2eebc44572a3d",
+  "Q22-k607": "76e2621b5818d1dd",
+  "Q22-k609": "9b268a058344f50a",
+  "Q22-k61": "438dd5c527cf0f49",
+  "Q22-k610": "30d8f47f1e9d05f0",
+  "Q22-k612": "4aa775f9e001b358",
+  "Q22-k613": "0c202dd53a1293cb",
+  "Q22-k614": "148aa3baefb16aa2",
+  "Q22-k615": "cfd997cbe59c5494",
+  "Q22-k616": "b7cd57e1286ffcde",
+  "Q22-k617": "f26359fb4722ec4f",
+  "Q22-k618": "786ca27f92d32e87",
+  "Q22-k619": "6d4090d64aadd600",
+  "Q22-k62": "46d41c6fb64fbeb9",
+  "Q22-k620": "65e9ea380185f2cf",
+  "Q22-k621": "52afea5b644f5022",
+  "Q22-k622": "bffa4ff8984a39f5",
+  "Q22-k623": "2b9644baa36e974f",
+  "Q22-k625": "eaae1fda1185fb5c",
+  "Q22-k628": "3b63b2deaa466907",
+  "Q22-k629": "bc134c0e789f0847",
+  "Q22-k63": "75b27161fdd0f9c3",
+  "Q22-k630": "8748e535b36adcf9",
+  "Q22-k631": "93c4ddd23c49f334",
+  "Q22-k632": "e839b340ddb15551",
+  "Q22-k633": "cce467212dd07ef1",
+  "Q22-k635": "32fe8bc1c714807d",
+  "Q22-k637": "563a4a90ddcdbe22",
+  "Q22-k638": "b591b8f6b4f7c88f",
+  "Q22-k639": "7004e821929c3ce8",
+  "Q22-k64": "ced5e832bf2a0880",
+  "Q22-k641": "12ec3c9643cbd369",
+  "Q22-k642": "ea6b653c613b616d",
+  "Q22-k643": "fedd7ca8be52dd1d",
+  "Q22-k647": "ade0b5162c9a140f",
+  "Q22-k648": "517ded42194d3a1a",
+  "Q22-k65": "4dca4fea196ccddf",
+  "Q22-k650": "b28f70e9c8684bf1",
+  "Q22-k651": "f51956ae39691fc7",
+  "Q22-k652": "3bc67069f7fdc985",
+  "Q22-k653": "ecb05d2a34cf8c2e",
+  "Q22-k655": "164aaffc70177e7a",
+  "Q22-k658": "4fd7e634cf375a17",
+  "Q22-k659": "24d577070b56a1f5",
+  "Q22-k66": "c47f08add20467f1",
+  "Q22-k660": "868570eb95eb9741",
+  "Q22-k661": "479f91db031dc7f4",
+  "Q22-k664": "ff3d882190294ef6",
+  "Q22-k665": "927ae9446f06eda0",
+  "Q22-k667": "9c4856631c8c4c69",
+  "Q22-k668": "849b04e692f81f21",
+  "Q22-k669": "f53b738f53820b17",
+  "Q22-k67": "6f0f386392c6f6a0",
+  "Q22-k670": "0ce98869a64d0b03",
+  "Q22-k671": "06431e5ca42f2e1f",
+  "Q22-k672": "46fff5f7683ac3fe",
+  "Q22-k673": "947139bb974ee4f3",
+  "Q22-k674": "478692cd14aa7cff",
+  "Q22-k675": "2d9c6c74c713f6ca",
+  "Q22-k677": "054429c71ea62de1",
+  "Q22-k678": "17e3aa55bbd501f2",
+  "Q22-k679": "b5e288e730fc1ae0",
+  "Q22-k68": "345970b66561998a",
+  "Q22-k680": "6109184498a46536",
+  "Q22-k681": "58820d5a882d919e",
+  "Q22-k682": "42071e0a3149e58f",
+  "Q22-k684": "b7e8d14d68a937cc",
+  "Q22-k685": "fa29f68c5e6810ec",
+  "Q22-k686": "844d6dd685309a4e",
+  "Q22-k687": "7aa2dd8c7c547ef7",
+  "Q22-k688": "9b434b49c55eba3f",
+  "Q22-k689": "bc672463e8ee894a",
+  "Q22-k69": "09d83deca2a605a5",
+  "Q22-k691": "eeb35cba1093b2dc",
+  "Q22-k692": "08d9a2d02f84a6ff",
+  "Q22-k693": "9eefa6a3ba7802d0",
+  "Q22-k694": "c6f67f9c80541e28",
+  "Q22-k695": "87ec59c1c867f662",
+  "Q22-k696": "02b5df10a8176654",
+  "Q22-k698": "ee965911e84cfa53",
+  "Q22-k699": "2ca6b35ba42999b9",
+  "Q22-k7": "9a89d315dd494c48",
+  "Q22-k70": "897765e8f237d303",
+  "Q22-k700": "edef158eecd30249",
+  "Q22-k701": "d1d3c84fa1f5e499",
+  "Q22-k702": "02e78961b613ecb1",
+  "Q22-k704": "555d8cbb503f8f18",
+  "Q22-k705": "f51e3268cb131199",
+  "Q22-k706": "3add2e3ce28bef84",
+  "Q22-k708": "0b17440d1db38952",
+  "Q22-k709": "7576793a90b4f5bc",
+  "Q22-k71": "5fc28b2c115f0edd",
+  "Q22-k711": "b2e8889edca4c2eb",
+  "Q22-k712": "584c7da29b8f5288",
+  "Q22-k713": "d2f47cfc62653bc7",
+  "Q22-k714": "3b0025eebdc6fd3f",
+  "Q22-k716": "bf30f2b9d6b5a0a6",
+  "Q22-k718": "9a10cddb5d94a77d",
+  "Q22-k719": "c6cacb69a2cf5483",
+  "Q22-k72": "b6574c19ce6a0036",
+  "Q22-k720": "cd154bea366503c0",
+  "Q22-k722": "af1c052a1ec4c323",
+  "Q22-k723": "1b251670e5be82b6",
+  "Q22-k725": "355baf552a5b76b3",
+  "Q22-k726": "c220d7d70d4fb399",
+  "Q22-k727": "67cac4e08f624903",
+  "Q22-k729": "deebe2de4b383ce9",
+  "Q22-k73": "e151e61537f6c6bc",
+  "Q22-k731": "369c353ad9018e41",
+  "Q22-k732": "b65063665219e08e",
+  "Q22-k734": "a19badf821499a30",
+  "Q22-k736": "e88773ff929db2c6",
+  "Q22-k737": "149b7640203614cf",
+  "Q22-k738": "d14f7fb886e28020",
+  "Q22-k74": "53ad5053110007b4",
+  "Q22-k740": "efe47c956be16d26",
+  "Q22-k741": "3407f32fa4366c2c",
+  "Q22-k742": "8cdd3c86575092e8",
+  "Q22-k743": "1b19605eafdf8c1e",
+  "Q22-k745": "6222374cbdb10820",
+  "Q22-k746": "70788fa196908f65",
+  "Q22-k747": "6f5163df57c50e3e",
+  "Q22-k75": "83261de996e3cb1a",
+  "Q22-k76": "e25f8309734eed67",
+  "Q22-k77": "9a1180a868d4ca62",
+  "Q22-k78": "71935989a380da60",
+  "Q22-k79": "622b9918242c7a16",
+  "Q22-k8": "73afa37a260a5194",
+  "Q22-k80": "da1b13feb52f5c9a",
+  "Q22-k81": "89d7d48d53909f06",
+  "Q22-k82": "05c6d7ec837812e5",
+  "Q22-k83": "03cb74fa8ea50417",
+  "Q22-k84": "51dcedcbbb04b254",
+  "Q22-k85": "d3a884671cb45fde",
+  "Q22-k86": "0b226f052efae23b",
+  "Q22-k87": "8de4f7fecce38c9a",
+  "Q22-k88": "4257646df6bcdcdf",
+  "Q22-k89": "8c5074edba51afed",
+  "Q22-k9": "dbecde5a40b5834d",
+  "Q22-k90": "24f88e099e373c7a",
+  "Q22-k91": "008857efade89f5a",
+  "Q22-k92": "64a4633158ca4226",
+  "Q22-k93": "2b4a2d46e28ab532",
+  "Q22-k94": "1338865b54fcf61c",
+  "Q22-k95": "f8ff9b5fde827229",
+  "Q22-k96": "b4d895392029073d",
+  "Q22-k97": "3e75303c4bfa3394",
+  "Q22-k98": "1c56c4caf1e31cf7",
+  "Q22-k99": "3107fcd181f8b59d"
+ },
+ "values": {
+  "Q22-k1": {
+   "position": 520,
+   "reason": "Low/medium/high risk scoring with auto-approval of low-risk items corroborates the risk-tiering pattern.",
+   "score": 1
+  },
+  "Q22-k10": {
+   "position": 22,
+   "reason": "A three-bucket triage design is relevant but common and lacks thresholds or data.",
+   "score": 1
+  },
+  "Q22-k100": {
+   "position": 560,
+   "reason": "Specific triggers (more than two retries, a prompt deployed within 24 hours) are concrete, new routing design details.",
+   "score": 2
+  },
+  "Q22-k101": {
+   "position": 270,
+   "reason": "A generic statement about feeding human feedback back into the judge.",
+   "score": 1
+  },
+  "Q22-k102": {
+   "position": 56,
+   "reason": "Example approval triggers (production records, restricted data, out-of-scope) are reasonable but fairly generic.",
+   "score": 1
+  },
+  "Q22-k103": {
+   "position": 444,
+   "reason": "A first-hand measurement showing that self-rated confidence was unreliable (about a quarter wrong among outputs rated above 90), which could change confidence-based routing designs.",
+   "score": 3
+  },
+  "Q22-k104": {
+   "position": 175,
+   "reason": "Generic vendor-guide percentages with no supporting data.",
+   "score": 1
+  },
+  "Q22-k106": {
+   "position": 333,
+   "reason": "Treating abstention as an escalation path is a useful design idea but generic.",
+   "score": 1
+  },
+  "Q22-k107": {
+   "position": 634,
+   "reason": "A specific list of context-based escalation triggers beyond tool name is a useful new design detail.",
+   "score": 2
+  },
+  "Q22-k108": {
+   "position": 44,
+   "reason": "A concrete list of heuristic flags, including per-intent P5/P95 length bounds.",
+   "score": 2
+  },
+  "Q22-k109": {
+   "position": 549,
+   "reason": "Calibrated-band routing is stated generically.",
+   "score": 1
+  },
+  "Q22-k11": {
+   "position": 66,
+   "reason": "Auditing both automated passes and failures to catch evaluator drift and confident errors is a useful design detail that complements disagreement-based routing.",
+   "score": 2
+  },
+  "Q22-k110": {
+   "position": 334,
+   "reason": "The concrete per-action rules ($500 refunds, a seven-day field-change window) are specific design details.",
+   "score": 2
+  },
+  "Q22-k111": {
+   "position": 224,
+   "reason": "Using uncertainty phrases in output text as a review trigger is a specific, cheap heuristic.",
+   "score": 2
+  },
+  "Q22-k112": {
+   "position": 378,
+   "reason": "A specific calibration-set size and correlation threshold for triggering judge review is an actionable design detail.",
+   "score": 2
+  },
+  "Q22-k113": {
+   "position": 219,
+   "reason": "Routing incomplete or contradictory actions upward and re-evaluating on anomalies is a reasonable but generic recommendation.",
+   "score": 1
+  },
+  "Q22-k114": {
+   "position": 339,
+   "reason": "Three-tier risk routing is a common pattern from a blog, without data.",
+   "score": 1
+  },
+  "Q22-k115": {
+   "position": 185,
+   "reason": "A generic vendor starting point for low-risk review rates.",
+   "score": 1
+  },
+  "Q22-k116": {
+   "position": 193,
+   "reason": "Vendor-guide review rates by risk tier without supporting data.",
+   "score": 1
+  },
+  "Q22-k117": {
+   "position": 271,
+   "reason": "Defines a specific trigger, high score variance or conflicting verdicts, for routing judge cases to humans, though from a generic source.",
+   "score": 2
+  },
+  "Q22-k118": {
+   "position": 37,
+   "reason": "Specific architectural recommendation to enforce approval in deterministic code or at the tool boundary rather than letting the agent decide.",
+   "score": 2
+  },
+  "Q22-k119": {
+   "position": 423,
+   "reason": "Describes the configuration of an automated monitor, which is not a human-review selection method.",
+   "score": 1
+  },
+  "Q22-k12": {
+   "position": 243,
+   "reason": "Filter-based routing into annotation queues is a vendor feature description.",
+   "score": 1
+  },
+  "Q22-k120": {
+   "position": 592,
+   "reason": "A minor tooling behavior that automation rules are not retroactive.",
+   "score": 1
+  },
+  "Q22-k121": {
+   "position": 620,
+   "reason": "Concrete guidance on 10–20% online eval coverage plus negative-feedback and expensive traces gives specific selection parameters, albeit as vendor advice.",
+   "score": 2
+  },
+  "Q22-k122": {
+   "position": 322,
+   "reason": "A quantified reviewer throughput of 50-100 traces per hour constrains capacity planning and could shape the architecture.",
+   "score": 3
+  },
+  "Q22-k123": {
+   "position": 98,
+   "reason": "Vendor recommendation to focus queues on high-value traces, corroborating but generic.",
+   "score": 1
+  },
+  "Q22-k124": {
+   "position": 455,
+   "reason": "Concrete warning-sign selection criteria offered as an alternative to random sampling, though vendor-authored and without data.",
+   "score": 2
+  },
+  "Q22-k125": {
+   "position": 57,
+   "reason": "Vendor claim of 5–10x signal without stated methodology, though the suggested 10–30% / 100% coverage gives some concrete parameters.",
+   "score": 1
+  },
+  "Q22-k127": {
+   "position": 338,
+   "reason": "This measured result is significant: a 5% sample sent to two domain reviewers found 73 mismatches in two weeks that generic evaluators scoring 0.95-1.00 had missed.",
+   "score": 3
+  },
+  "Q22-k128": {
+   "position": 666,
+   "reason": "Measured agreement of 0.91 from an evaluator built on 73 failures and 200 passes gives a concrete data point on how labeled review samples feed judge quality.",
+   "score": 2
+  },
+  "Q22-k129": {
+   "position": 331,
+   "reason": "Matching the selection strategy to the decision the labels support is a specific, decision-relevant framework.",
+   "score": 2
+  },
+  "Q22-k13": {
+   "position": 606,
+   "reason": "This is a generic recommendation with no specific selection criteria.",
+   "score": 0
+  },
+  "Q22-k130": {
+   "position": 372,
+   "reason": "Category-and-severity flagging with escalation to security teams is a concrete practice from a major deployer.",
+   "score": 2
+  },
+  "Q22-k131": {
+   "position": 668,
+   "reason": "Worked example allocating limited review slots across newest-version traces, random failures and unflagged controls is a specific, reusable selection design.",
+   "score": 2
+  },
+  "Q22-k133": {
+   "position": 8,
+   "reason": "Weekly transcript sampling, plus the point that user feedback skews toward severe issues, is a concrete, practical selection consideration.",
+   "score": 2
+  },
+  "Q22-k134": {
+   "position": 484,
+   "reason": "Specific production design that exempts read-only and in-project actions and classifies the rest with a two-stage classifier.",
+   "score": 2
+  },
+  "Q22-k135": {
+   "position": 460,
+   "reason": "Specific escalation thresholds (3 consecutive or 20 total denials) for bringing in a human in a deployed system.",
+   "score": 2
+  },
+  "Q22-k136": {
+   "position": 579,
+   "reason": "Measured classifier results (0.4% false positives on 10,000 actions, 17% missed of 52 overeager actions) quantify the limits of automated gating and could inform architecture.",
+   "score": 3
+  },
+  "Q22-k137": {
+   "position": 627,
+   "reason": "Measured results showing 93% approval rates and humans catching only 13.6% of harmful actions versus 89% for a classifier could strongly change gating design.",
+   "score": 3
+  },
+  "Q22-k138": {
+   "position": 102,
+   "reason": "A specific design where a deterministic risk-grading engine plus a protected policy file forces human review for sensitive areas regardless of grade.",
+   "score": 2
+  },
+  "Q22-k139": {
+   "position": 354,
+   "reason": "Measured practitioner outcome (40% auto-approved, 99% human agreement, zero reverts) is evidence that risk-based bypass of human review works.",
+   "score": 3
+  },
+  "Q22-k14": {
+   "position": 74,
+   "reason": "A specific risk map example placing medium-risk updates under logging and monitoring rather than approval, a moderate design detail.",
+   "score": 2
+  },
+  "Q22-k140": {
+   "position": 658,
+   "reason": "First-hand practitioner account with specific volume (about 300 weekly, three or more raters each) for judge validation sampling, useful for sizing review.",
+   "score": 3
+  },
+  "Q22-k141": {
+   "position": 41,
+   "reason": "Measured scale and latency of automated monitoring that covers nearly all traffic, a useful comparison point for selecting what reaches humans.",
+   "score": 2
+  },
+  "Q22-k143": {
+   "position": 477,
+   "reason": "Measured result from a deployed agent shows automated judges missed most human-confirmed defects (0/100 flagged vs 23 found), which strongly affects reliance on judge-based gating.",
+   "score": 3
+  },
+  "Q22-k144": {
+   "position": 192,
+   "reason": "A study finding that the judge missed cross-turn problems because of a rubric gap, which argues for keeping human review beyond the automated judge.",
+   "score": 2
+  },
+  "Q22-k146": {
+   "position": 323,
+   "reason": "This deployed practice has an LLM judge screen every conversation to surface those needing attention, with its reasoning attached.",
+   "score": 2
+  },
+  "Q22-k147": {
+   "position": 182,
+   "reason": "A first-hand practice of building monitors from hand-picked conversations and checking several models against team labels; it concerns flagging but is indirect.",
+   "score": 2
+  },
+  "Q22-k148": {
+   "position": 464,
+   "reason": "Vendor feature list of trigger-based routing to annotation queues, corroborating common selection signals.",
+   "score": 1
+  },
+  "Q22-k149": {
+   "position": 381,
+   "reason": "A vendor claim on annotation volume, only tangential to choosing outputs.",
+   "score": 1
+  },
+  "Q22-k15": {
+   "position": 463,
+   "reason": "Reserving review for ambiguous or high-risk judgments is a fairly generic principle with domain examples.",
+   "score": 1
+  },
+  "Q22-k150": {
+   "position": 386,
+   "reason": "Product limits on sampling rate and queue size are minor operational constraints.",
+   "score": 1
+  },
+  "Q22-k151": {
+   "position": 246,
+   "reason": "Kappa 0.6 threshold for reviewer agreement is a specific quality gate for review labels, adjacent to selection.",
+   "score": 2
+  },
+  "Q22-k152": {
+   "position": 631,
+   "reason": "Concrete calibration targets of about 200 examples and 85–90% agreement are a useful specific detail.",
+   "score": 2
+  },
+  "Q22-k157": {
+   "position": 415,
+   "reason": "A specific and non-obvious selection heuristic: correct outputs that used unusually many tokens or took unusually long are likely recoverable failures.",
+   "score": 2
+  },
+  "Q22-k158": {
+   "position": 637,
+   "reason": "A vendor's criteria for full trace review corroborates risk-based selection without data.",
+   "score": 1
+  },
+  "Q22-k159": {
+   "position": 48,
+   "reason": "Generic vendor recommendation.",
+   "score": 1
+  },
+  "Q22-k16": {
+   "position": 155,
+   "reason": "Generic advice to require approval before expensive, irreversible or externally visible actions.",
+   "score": 1
+  },
+  "Q22-k161": {
+   "position": 309,
+   "reason": "Independent research on correctness predictors for routing answers to humans is relevant, but no results are reported here.",
+   "score": 2
+  },
+  "Q22-k162": {
+   "position": 600,
+   "reason": "Independent research showing self-reported confidence lacks resolution for thresholding directly affects whether confidence-based routing to humans is viable.",
+   "score": 3
+  },
+  "Q22-k164": {
+   "position": 0,
+   "reason": "Concerns transfer of a confidence-gating method to unseen datasets, which bears only indirectly on choosing outputs for review and gives no figures.",
+   "score": 1
+  },
+  "Q22-k165": {
+   "position": 163,
+   "reason": "A measured finding that human review rated verification labels least reliable (κ = 0.29), which bears on whether to trust that label category when routing.",
+   "score": 2
+  },
+  "Q22-k166": {
+   "position": 218,
+   "reason": "Study scope without any result is trivia for this question.",
+   "score": 0
+  },
+  "Q22-k168": {
+   "position": 456,
+   "reason": "Vendor product description of flagging scorers feeding a review queue, minor corroboration.",
+   "score": 1
+  },
+  "Q22-k169": {
+   "position": 318,
+   "reason": "A specific 1-5% review slice with a defined biasing scheme is a concrete design detail.",
+   "score": 2
+  },
+  "Q22-k17": {
+   "position": 285,
+   "reason": "A concrete exception-report workflow in which only unmatched items (12 of 400) go to humans with a best guess and evidence, and clean matches appear only as a count.",
+   "score": 2
+  },
+  "Q22-k170": {
+   "position": 452,
+   "reason": "Describes a specific two-stage design where human subsamples are weighted toward inputs with the least predictable LLM ratings.",
+   "score": 2
+  },
+  "Q22-k171": {
+   "position": 655,
+   "reason": "Specific design detail of clustering traces before sampling to avoid near-duplicates, though stated as advice without measurement.",
+   "score": 2
+  },
+  "Q22-k173": {
+   "position": 136,
+   "reason": "Measured reviewer correction rates of 45% and 83% on specific output types are strong evidence that could decide whether those outputs keep mandatory review.",
+   "score": 3
+  },
+  "Q22-k174": {
+   "position": 14,
+   "reason": "Specific practice of recording edited fields and escalation reasons to decide where to move toward automatic execution.",
+   "score": 2
+  },
+  "Q22-k175": {
+   "position": 435,
+   "reason": "A first-hand workflow that returns code to a human after bounded CI rounds, which is tangential to output selection.",
+   "score": 1
+  },
+  "Q22-k176": {
+   "position": 601,
+   "reason": "A notable volume metric, but it does not explain how outputs were selected for human review since all PRs were reviewed.",
+   "score": 1
+  },
+  "Q22-k177": {
+   "position": 522,
+   "reason": "Uber's first-hand practice of reaching a human only after all automated checks pass is a concrete gating architecture that could shape design.",
+   "score": 3
+  },
+  "Q22-k178": {
+   "position": 359,
+   "reason": "First-hand risk-tiered workflow combining AI approval, human review, and code-owner sign-off for critical areas is decision-relevant.",
+   "score": 3
+  },
+  "Q22-k179": {
+   "position": 638,
+   "reason": "A measured human objection rate of about 1.5% across 977 AI-approved PRs over two months informs how much value post-approval review adds.",
+   "score": 3
+  },
+  "Q22-k18": {
+   "position": 449,
+   "reason": "A vendor recommendation of full review for high-stakes categories, without data.",
+   "score": 1
+  },
+  "Q22-k180": {
+   "position": 215,
+   "reason": "Contrasting mandatory versus optional human review of agent PRs at two real organizations shows a real decision point, though without outcome data.",
+   "score": 2
+  },
+  "Q22-k181": {
+   "position": 126,
+   "reason": "A major lab's practice of sending a random 5% of unflagged traffic onward to catch misses is a specific design for measuring false negatives.",
+   "score": 2
+  },
+  "Q22-k182": {
+   "position": 388,
+   "reason": "A specific detail on where model-based checks run for internal traffic, of limited relevance to human review selection.",
+   "score": 1
+  },
+  "Q22-k184": {
+   "position": 2,
+   "reason": "Measures alert response time, not how outputs are chosen for human review.",
+   "score": 1
+  },
+  "Q22-k185": {
+   "position": 352,
+   "reason": "Specific targeting signals (low CX scores, repeated escalations, answer quality) alongside random sampling give a concrete selection design.",
+   "score": 2
+  },
+  "Q22-k186": {
+   "position": 119,
+   "reason": "Specific review volumes (20–50 flagged conversations, 10–15 per week) give content teams concrete sizing guidance.",
+   "score": 2
+  },
+  "Q22-k187": {
+   "position": 47,
+   "reason": "First-hand practice of turn-level scoring against evidence to tune a judge, which is more about review method than selection.",
+   "score": 1
+  },
+  "Q22-k188": {
+   "position": 320,
+   "reason": "This measured adoption figure (about 20% of 60-plus products) from a named enterprise is concrete practitioner evidence.",
+   "score": 2
+  },
+  "Q22-k189": {
+   "position": 221,
+   "reason": "Measured judge recall, precision and accuracy against 172 human-reviewed production sessions quantifies how reliable automated selection is and could change whether to trust a judge for routing.",
+   "score": 3
+  },
+  "Q22-k19": {
+   "position": 45,
+   "reason": "Generic description of escalation on exception.",
+   "score": 1
+  },
+  "Q22-k190": {
+   "position": 434,
+   "reason": "A first-hand review program with a concrete sample size, period, and batch cadence, though the selection criteria are unclear.",
+   "score": 2
+  },
+  "Q22-k191": {
+   "position": 5,
+   "reason": "A reliability measurement that does not address selection of outputs for review.",
+   "score": 1
+  },
+  "Q22-k195": {
+   "position": 612,
+   "reason": "A first-hand case of gating all customer-facing actions in an insurance agent is a specific workflow, though it corroborates common practice.",
+   "score": 2
+  },
+  "Q22-k196": {
+   "position": 101,
+   "reason": "A first-hand workflow detail where a deterministic facts layer defines allowed actions, the LLM is called only for ambiguous input, and the default is escalation.",
+   "score": 2
+  },
+  "Q22-k197": {
+   "position": 83,
+   "reason": "A first-hand failure case where a reviewer approved an email with an unresolved placeholder, leading to an added hard check, a concrete lesson about review gaps.",
+   "score": 2
+  },
+  "Q22-k198": {
+   "position": 366,
+   "reason": "Measured reviewer outcomes over six weeks (60/35/5) show how much reviewed output needs correction.",
+   "score": 2
+  },
+  "Q22-k199": {
+   "position": 213,
+   "reason": "Monzo reviewing every message at launch is a first-hand data point on starting with full review before narrowing.",
+   "score": 2
+  },
+  "Q22-k2": {
+   "position": 248,
+   "reason": "Case studies of low-confidence routing plus random sampling of high-confidence outputs corroborate known patterns without percentages.",
+   "score": 1
+  },
+  "Q22-k20": {
+   "position": 87,
+   "reason": "A concrete list of anomaly triage signals (token spikes, out-of-order tool calls, retries, failure templates, low evaluator confidence), useful design detail.",
+   "score": 2
+  },
+  "Q22-k200": {
+   "position": 640,
+   "reason": "Expedia's practice of using a different, stronger model family for judges is a specific first-hand design detail, though it concerns judging rather than selection.",
+   "score": 2
+  },
+  "Q22-k201": {
+   "position": 556,
+   "reason": "A cross-case observation that every LLM-judge team also uses human review corroborates the hybrid pattern without specifics.",
+   "score": 1
+  },
+  "Q22-k202": {
+   "position": 263,
+   "reason": "Independent survey figures on how common human and judge evaluation are, including 39% combining the two, which gives useful context.",
+   "score": 2
+  },
+  "Q22-k203": {
+   "position": 170,
+   "reason": "A first-hand production case where every message is screened for crisis and escalated to a human, but with little detail.",
+   "score": 1
+  },
+  "Q22-k204": {
+   "position": 653,
+   "reason": "Notes who defines rubrics but says nothing about how outputs are selected for review.",
+   "score": 0
+  },
+  "Q22-k206": {
+   "position": 154,
+   "reason": "A named production deployment where experts annotate traces, but it does not explain how outputs are chosen for review.",
+   "score": 1
+  },
+  "Q22-k207": {
+   "position": 429,
+   "reason": "A first-hand account of outcome-blind random sampling with identical inclusion rules across arms, which is a specific methodology detail.",
+   "score": 2
+  },
+  "Q22-k208": {
+   "position": 133,
+   "reason": "A first-hand account of starting with full conversation review and tapering the sample as confidence grew.",
+   "score": 2
+  },
+  "Q22-k209": {
+   "position": 296,
+   "reason": "Specific review-protocol rigor (blinding and a three-of-five agreement rule), though it concerns how reviews are run rather than what is selected.",
+   "score": 2
+  },
+  "Q22-k21": {
+   "position": 350,
+   "reason": "Generic advice to route uncertain cases to humans with no specific mechanism or data.",
+   "score": 0
+  },
+  "Q22-k210": {
+   "position": 561,
+   "reason": "A measured error-rate comparison over 747 interactions informs the value of the agent but does not address how outputs were selected for review.",
+   "score": 1
+  },
+  "Q22-k211": {
+   "position": 172,
+   "reason": "A first-hand handoff rule (human requested, unresolved dispute, out-of-authority action) is a specific but modest routing criterion.",
+   "score": 2
+  },
+  "Q22-k212": {
+   "position": 357,
+   "reason": "A specific two-stage cascade where a small screening model escalates suspected unsafe cycles to a larger model is a useful design detail.",
+   "score": 2
+  },
+  "Q22-k213": {
+   "position": 585,
+   "reason": "Cluster-center sampling plus extra samples from the confirmed-unsafe cluster is a specific, first-hand selection technique.",
+   "score": 2
+  },
+  "Q22-k214": {
+   "position": 607,
+   "reason": "A first-hand finding that flagged-only screening cannot estimate missed failures is a concrete argument for adding random samples.",
+   "score": 3
+  },
+  "Q22-k215": {
+   "position": 645,
+   "reason": "A first-hand calibration sample of 479 replies stratified across random, agreement, disagreement, and borderline cases is a concrete, reusable sampling design.",
+   "score": 3
+  },
+  "Q22-k216": {
+   "position": 563,
+   "reason": "Deliberately including agreed-upon judge outputs to catch shared mistakes is a specific, non-obvious sampling design detail.",
+   "score": 2
+  },
+  "Q22-k217": {
+   "position": 590,
+   "reason": "A measured precision gain from 36.2% to 63.0% at 76.3% sensitivity by narrowing a flagging rule shows the effect of tuning routing rules.",
+   "score": 3
+  },
+  "Q22-k218": {
+   "position": 356,
+   "reason": "First-hand case of guardrail trips triggering human handoff is a concrete but fairly common routing trigger.",
+   "score": 2
+  },
+  "Q22-k219": {
+   "position": 266,
+   "reason": "A measured result showing operational notes were misrouted to the brand-voice category and never reached the operational gate, a routing failure that could change how reviews are categorized.",
+   "score": 3
+  },
+  "Q22-k22": {
+   "position": 321,
+   "reason": "Requiring review for high-consequence actions is a generic principle.",
+   "score": 0
+  },
+  "Q22-k220": {
+   "position": 297,
+   "reason": "A first-hand finding that human reviewers catch cross-turn failures, which suggests sampling whole conversations rather than single turns.",
+   "score": 2
+  },
+  "Q22-k221": {
+   "position": 458,
+   "reason": "First-hand Monzo account of triaging QA failures and low CSAT with a fast fix loop, a specific practitioner workflow.",
+   "score": 2
+  },
+  "Q22-k222": {
+   "position": 537,
+   "reason": "A first-hand shadow period catching 17 issues in two weeks is a concrete outcome, though it lacks a baseline.",
+   "score": 2
+  },
+  "Q22-k223": {
+   "position": 667,
+   "reason": "Concrete tiered split (65/22/13) for autonomous, approve-draft, and human-handled tickets is a specific first-hand design that could shape routing architecture.",
+   "score": 3
+  },
+  "Q22-k224": {
+   "position": 588,
+   "reason": "A concrete deployment with a $200 refund threshold and a 90-day repeat rule is a specific first-hand routing rule.",
+   "score": 2
+  },
+  "Q22-k225": {
+   "position": 153,
+   "reason": "A first-hand practice that routes novel tickets to humans regardless of self-reported confidence, which bears on whether confidence alone can gate review.",
+   "score": 2
+  },
+  "Q22-k226": {
+   "position": 591,
+   "reason": "A detailed first-hand pipeline (scheduled sampling job, online evaluators, low-score traces to an annotation queue) is a concrete workflow.",
+   "score": 2
+  },
+  "Q22-k227": {
+   "position": 99,
+   "reason": "Describes configurable approval policies in a product, a minor design detail.",
+   "score": 1
+  },
+  "Q22-k228": {
+   "position": 286,
+   "reason": "Concerns documentation re-indexing, not review selection.",
+   "score": 0
+  },
+  "Q22-k229": {
+   "position": 533,
+   "reason": "The argument that correct answers can follow broken paths could change whether review selects traces versus outputs.",
+   "score": 2
+  },
+  "Q22-k23": {
+   "position": 201,
+   "reason": "Tool feature for judge calibration is vendor product description and only tangential to choosing outputs for review.",
+   "score": 1
+  },
+  "Q22-k230": {
+   "position": 531,
+   "reason": "Span-level tagging with fixed failure categories is a specific design detail, though it concerns review granularity more than selection.",
+   "score": 1
+  },
+  "Q22-k231": {
+   "position": 58,
+   "reason": "A specific first-party design detail that money-moving agent actions require a human by default at Stripe.",
+   "score": 2
+  },
+  "Q22-k232": {
+   "position": 467,
+   "reason": "Small example of two experts reviewing 15 random conversations each, minor trivia.",
+   "score": 1
+  },
+  "Q22-k233": {
+   "position": 671,
+   "reason": "Shows random sampling caught six expert-rejected answers the judge passed out of 30, evidence that random sampling catches judge blind spots and should be kept alongside judge-flagged routing.",
+   "score": 3
+  },
+  "Q22-k234": {
+   "position": 97,
+   "reason": "A first-hand result showing expert review surfaced two unmodeled domain failure modes, evidence for the value of expert review beyond automated checks.",
+   "score": 2
+  },
+  "Q22-k235": {
+   "position": 298,
+   "reason": "A specific design detail: random samples of judge-passed answers are added to the queue to catch false negatives.",
+   "score": 2
+  },
+  "Q22-k236": {
+   "position": 240,
+   "reason": "Grafana's first-hand finding that the judge read only the latest message shows a concrete failure mode in automated selection and its fix.",
+   "score": 2
+  },
+  "Q22-k237": {
+   "position": 554,
+   "reason": "A concrete practitioner split of checks by type (code, LLM judge, human for expertise) gives a specific routing design detail.",
+   "score": 2
+  },
+  "Q22-k238": {
+   "position": 503,
+   "reason": "The rationale of sampling over full scoring because of judge cost is modestly corroborative.",
+   "score": 1
+  },
+  "Q22-k239": {
+   "position": 52,
+   "reason": "Describes a concrete workflow combining confidence-threshold diversion with forced every-Nth-run review regardless of score, a useful design detail.",
+   "score": 2
+  },
+  "Q22-k24": {
+   "position": 86,
+   "reason": "Generic recommendation to map actions to risk levels and gate high-risk ones.",
+   "score": 1
+  },
+  "Q22-k240": {
+   "position": 387,
+   "reason": "Concrete routing knobs, including score thresholds, sample rate, and forced review every N, are a specific design detail.",
+   "score": 2
+  },
+  "Q22-k241": {
+   "position": 660,
+   "reason": "Product feature list of approval insertion points with little evidence of selection practice or outcomes.",
+   "score": 1
+  },
+  "Q22-k242": {
+   "position": 284,
+   "reason": "A specific design detail: amount thresholds decide whether a transfer is auto-processed or routed for approval.",
+   "score": 2
+  },
+  "Q22-k243": {
+   "position": 395,
+   "reason": "Action-specific confidence thresholds (0.95 vs 0.99, email disabled) are a specific design detail, though only an example.",
+   "score": 2
+  },
+  "Q22-k244": {
+   "position": 3,
+   "reason": "Lists queue failure modes that are useful caveats but are generic and unmeasured.",
+   "score": 1
+  },
+  "Q22-k245": {
+   "position": 459,
+   "reason": "Real incident showing that excessive operator permissions bypassed two-human sign-off and contributed to a 13-hour outage, which could change gating architecture.",
+   "score": 3
+  },
+  "Q22-k246": {
+   "position": 523,
+   "reason": "This first-hand deployment lists explicit routing triggers, including a 0.8 confidence floor and tool errors, which makes it specific and actionable.",
+   "score": 3
+  },
+  "Q22-k247": {
+   "position": 198,
+   "reason": "A first-hand routing design with hard gates (retrieval below 0.72, tool errors) and confidence treated only as a soft signal because it overclaims.",
+   "score": 2
+  },
+  "Q22-k248": {
+   "position": 487,
+   "reason": "Practical known-bad list hard-routing hallucination-prone questions regardless of confidence is a specific, useful practice.",
+   "score": 2
+  },
+  "Q22-k249": {
+   "position": 414,
+   "reason": "A pre-send validation gate that is not about selecting outputs for human review.",
+   "score": 0
+  },
+  "Q22-k25": {
+   "position": 310,
+   "reason": "The listed runtime risk signals are useful but commonly cited, and no data is given.",
+   "score": 1
+  },
+  "Q22-k250": {
+   "position": 385,
+   "reason": "An escalation-rate measurement with volume, but lacking context on criteria or outcome.",
+   "score": 1
+  },
+  "Q22-k251": {
+   "position": 632,
+   "reason": "These cost and time numbers concern escalation economics rather than how outputs were selected for review.",
+   "score": 1
+  },
+  "Q22-k252": {
+   "position": 628,
+   "reason": "This is an abstract framework definition without a concrete selection method.",
+   "score": 1
+  },
+  "Q22-k253": {
+   "position": 371,
+   "reason": "A common three-tier confidence routing pattern from a blog without data.",
+   "score": 1
+  },
+  "Q22-k254": {
+   "position": 396,
+   "reason": "An explicit expected-cost formula for when review is warranted is a specific decision rule.",
+   "score": 2
+  },
+  "Q22-k255": {
+   "position": 29,
+   "reason": "Specific trigger: route to review when a deterministic validation such as a schema check or business rule fails.",
+   "score": 2
+  },
+  "Q22-k256": {
+   "position": 507,
+   "reason": "Tuning thresholds on precision and recall is generic.",
+   "score": 1
+  },
+  "Q22-k257": {
+   "position": 91,
+   "reason": "A specific routing idea combining confidence with decision value, sending even moderately confident high-stakes outputs to experts.",
+   "score": 2
+  },
+  "Q22-k258": {
+   "position": 111,
+   "reason": "A concrete calibration-check method showing a 90% score was really 85% accurate gives a specific way to detect thresholds that are too loose.",
+   "score": 2
+  },
+  "Q22-k259": {
+   "position": 497,
+   "reason": "Standard threshold-escalation policy, minor corroboration.",
+   "score": 1
+  },
+  "Q22-k26": {
+   "position": 582,
+   "reason": "Blast-radius routing that gives irreversible, external or regulated actions full human review is a specific, actionable tiering principle.",
+   "score": 2
+  },
+  "Q22-k260": {
+   "position": 210,
+   "reason": "A concrete random baseline of 4 outputs per agent per day to catch drift is a specific, adoptable design detail.",
+   "score": 2
+  },
+  "Q22-k261": {
+   "position": 292,
+   "reason": "Lists specific model-derived uncertainty signals that can be used as routing inputs.",
+   "score": 2
+  },
+  "Q22-k262": {
+   "position": 112,
+   "reason": "A specific routing rule (consequence before confidence, with named action types reviewed until audited evidence shows the automatic path is safe) is a clear design detail.",
+   "score": 2
+  },
+  "Q22-k263": {
+   "position": 324,
+   "reason": "This is an illustrative auto-approve threshold from an example, not a measurement.",
+   "score": 1
+  },
+  "Q22-k264": {
+   "position": 227,
+   "reason": "Severity factor tied to reversibility for setting thresholds by error type is a specific formal design detail.",
+   "score": 2
+  },
+  "Q22-k265": {
+   "position": 622,
+   "reason": "Setting thresholds on a labelled holdout rather than self-reported confidence is a specific, actionable design detail that corroborates k1.",
+   "score": 2
+  },
+  "Q22-k267": {
+   "position": 208,
+   "reason": "Three-tier confidence routing with example scores and distinct reviewer roles is a specific design detail, though the example values are illustrative.",
+   "score": 2
+  },
+  "Q22-k268": {
+   "position": 220,
+   "reason": "Practitioner's rule set including per-action thresholds, cross-model disagreement, failed evidence verification and a never-automate list gives specific new routing triggers.",
+   "score": 2
+  },
+  "Q22-k269": {
+   "position": 397,
+   "reason": "A cost-minimization framing of escalation is fairly generic without specifics.",
+   "score": 1
+  },
+  "Q22-k27": {
+   "position": 61,
+   "reason": "Failure-first prioritization (errors, timeouts, complaints) is a common vendor recommendation without data.",
+   "score": 1
+  },
+  "Q22-k270": {
+   "position": 488,
+   "reason": "Specific 0.7 self-confidence sampling rule, though contradicted by evidence on miscalibration.",
+   "score": 1
+  },
+  "Q22-k271": {
+   "position": 348,
+   "reason": "Using structural checks such as schema validation and allow-lists as fluency-independent routing signals is a specific design detail.",
+   "score": 2
+  },
+  "Q22-k272": {
+   "position": 128,
+   "reason": "The common confidence-threshold pattern with an example cutoff is generic.",
+   "score": 1
+  },
+  "Q22-k273": {
+   "position": 305,
+   "reason": "This is an illustrative threshold band from an example rather than a measured or deployed value.",
+   "score": 1
+  },
+  "Q22-k274": {
+   "position": 256,
+   "reason": "A concrete worked example of choosing review by severity, based on whether a downstream process catches the error, which could reshape how review is allocated.",
+   "score": 3
+  },
+  "Q22-k275": {
+   "position": 494,
+   "reason": "List of calibratable routing signals is a useful but non-measured design detail.",
+   "score": 2
+  },
+  "Q22-k277": {
+   "position": 288,
+   "reason": "A specific design point that thresholds should vary by value and risk rather than being set globally.",
+   "score": 2
+  },
+  "Q22-k278": {
+   "position": 639,
+   "reason": "Using model disagreement as a hand-off signal while never treating agreement as a bypass, because of shared blind spots, is a specific and useful design principle.",
+   "score": 2
+  },
+  "Q22-k279": {
+   "position": 564,
+   "reason": "A research meta-model predicting LLM performance from logprobs and entropy is a possible routing signal but is indirect to production practice.",
+   "score": 1
+  },
+  "Q22-k28": {
+   "position": 342,
+   "reason": "This is a generic description of sample-based review.",
+   "score": 1
+  },
+  "Q22-k280": {
+   "position": 308,
+   "reason": "Sampling 100% of irreversible high-impact actions is a specific rule with enumerated categories.",
+   "score": 2
+  },
+  "Q22-k281": {
+   "position": 158,
+   "reason": "A specific RAG routing criterion: whether retrieved chunks support the claims, not merely whether chunks exist.",
+   "score": 2
+  },
+  "Q22-k282": {
+   "position": 103,
+   "reason": "A sensible but general recommendation about calibration drift that corroborates other findings without data.",
+   "score": 1
+  },
+  "Q22-k283": {
+   "position": 140,
+   "reason": "Weighing confidence together with error cost is a generic principle that corroborates other findings.",
+   "score": 1
+  },
+  "Q22-k284": {
+   "position": 327,
+   "reason": "Rerunning low scorers with a different prompt is an illustrative example detail of minor value.",
+   "score": 1
+  },
+  "Q22-k285": {
+   "position": 76,
+   "reason": "A specific design insight to set lower review thresholds for silent, hard-to-detect errors than for reversible ones.",
+   "score": 2
+  },
+  "Q22-k286": {
+   "position": 499,
+   "reason": "Concrete threshold selection procedure with a 0.98 precision target, a 200-example minimum, and a review-all fallback is a specific, actionable design.",
+   "score": 2
+  },
+  "Q22-k287": {
+   "position": 347,
+   "reason": "This hypothetical calculation of how a threshold change affects review share and reviewer utilization illustrates capacity trade-offs but is not measured.",
+   "score": 2
+  },
+  "Q22-k288": {
+   "position": 651,
+   "reason": "Specific design detail of step-level confidence scoring with below-threshold routing before action, but presented as a vendor recommendation without measured results.",
+   "score": 2
+  },
+  "Q22-k289": {
+   "position": 448,
+   "reason": "Hiding the proposed label on about 1 in 10 items to measure independent judgment is a specific design detail, though it concerns review design more than selection.",
+   "score": 2
+  },
+  "Q22-k29": {
+   "position": 404,
+   "reason": "Generic description of confidence-threshold routing with no specifics or data.",
+   "score": 1
+  },
+  "Q22-k290": {
+   "position": 150,
+   "reason": "A general argument about uncertainty metrics in content moderation with no specific routing practice or measurement.",
+   "score": 0
+  },
+  "Q22-k291": {
+   "position": 64,
+   "reason": "A first-hand account of tuning thresholds from experience (2→4 samples per agent per day after a missed issue, confidence 0.6→0.7 due to over-flagging), giving concrete calibration evidence.",
+   "score": 3
+  },
+  "Q22-k292": {
+   "position": 570,
+   "reason": "Routing on transaction amount, regulated data class and customer tier gives specific business-risk routing factors.",
+   "score": 2
+  },
+  "Q22-k293": {
+   "position": 230,
+   "reason": "Generic claim that best teams adjust oversight dynamically.",
+   "score": 0
+  },
+  "Q22-k294": {
+   "position": 462,
+   "reason": "Practitioner-specific design that replaces self-stated confidence with checkable signals for routing, a concrete and decision-relevant detail.",
+   "score": 2
+  },
+  "Q22-k295": {
+   "position": 326,
+   "reason": "The author's own caveat that savings depend on score distribution is minor and not quantified.",
+   "score": 1
+  },
+  "Q22-k296": {
+   "position": 659,
+   "reason": "Specific prioritization rule ranking by expected loss under fixed capacity, a concrete design that could change how review thresholds are set.",
+   "score": 2
+  },
+  "Q22-k297": {
+   "position": 174,
+   "reason": "A specific rationale for routing novel inputs to review because accuracy on old data does not transfer, though the source is advice rather than measurement.",
+   "score": 2
+  },
+  "Q22-k298": {
+   "position": 130,
+   "reason": "Queueing figures show reviewer wait times rising sharply past 80–90% utilization, which is a concrete capacity-planning detail for review queues.",
+   "score": 2
+  },
+  "Q22-k299": {
+   "position": 412,
+   "reason": "Calibrating confidence against measured production error rates is a useful design detail, though it is stated without data.",
+   "score": 2
+  },
+  "Q22-k3": {
+   "position": 595,
+   "reason": "Using persisted field-level citations to auto-flag uncited or contradictory values into review is a specific, new design detail.",
+   "score": 2
+  },
+  "Q22-k30": {
+   "position": 450,
+   "reason": "Generic statement that mature programs mix human calibration with automated methods, without specifics on selection.",
+   "score": 1
+  },
+  "Q22-k300": {
+   "position": 27,
+   "reason": "Measured method of seeding known-wrong items, with an explicit confidence interval showing what 20 seeds can and cannot tell you, which informs how to audit review quality.",
+   "score": 3
+  },
+  "Q22-k301": {
+   "position": 95,
+   "reason": "Background on prior uncertainty methods, minor for selection decisions.",
+   "score": 1
+  },
+  "Q22-k302": {
+   "position": 264,
+   "reason": "A concrete first-hand rule that any action not undoable with one click is sampled at 100% while internal actions are not, which is directly usable as a design decision.",
+   "score": 3
+  },
+  "Q22-k303": {
+   "position": 365,
+   "reason": "A four-outcome routing framing that includes draft-for-human-send is a specific new design detail.",
+   "score": 2
+  },
+  "Q22-k304": {
+   "position": 71,
+   "reason": "A first-hand incident outcome where approving every action produced 14,000+ pending items within 48 hours, strong evidence against blanket review.",
+   "score": 3
+  },
+  "Q22-k305": {
+   "position": 53,
+   "reason": "Independent research framing escalation as uncertainty estimation, conceptually relevant but not actionable on its own.",
+   "score": 1
+  },
+  "Q22-k306": {
+   "position": 411,
+   "reason": "A specific argument against using token logprobs as the escalation signal, which could change the choice of routing signal.",
+   "score": 2
+  },
+  "Q22-k307": {
+   "position": 79,
+   "reason": "Describes a specific scheme in which a verification agent samples outputs and routes the bottom of the score distribution to humans, a concrete design detail.",
+   "score": 2
+  },
+  "Q22-k308": {
+   "position": 59,
+   "reason": "A measured practitioner result that the average confidence on incorrect actions was 0.87, showing confidence-only gating is unreliable, which could change architecture.",
+   "score": 3
+  },
+  "Q22-k309": {
+   "position": 302,
+   "reason": "A concrete 10-20% sampling guideline tied to inference cost is useful, but it is a vendor recommendation, not a measurement.",
+   "score": 1
+  },
+  "Q22-k31": {
+   "position": 517,
+   "reason": "Routing ambiguous or high-risk failures to humans before dataset promotion is a specific selection rule.",
+   "score": 2
+  },
+  "Q22-k310": {
+   "position": 106,
+   "reason": "A vendor list of review triggers that corroborates common signal-based selection without evidence of results.",
+   "score": 1
+  },
+  "Q22-k311": {
+   "position": 329,
+   "reason": "Gating writes to systems of record is a sensible but generic recommendation.",
+   "score": 1
+  },
+  "Q22-k312": {
+   "position": 159,
+   "reason": "A tool's example triage rule that prioritizes errored traces is a minor, fairly obvious detail.",
+   "score": 1
+  },
+  "Q22-k313": {
+   "position": 392,
+   "reason": "Independent research showing selective review of uncertain rows matches full human annotation at 6–7% effort could change review-allocation decisions.",
+   "score": 3
+  },
+  "Q22-k314": {
+   "position": 586,
+   "reason": "A first-hand case of using humans only to calibrate judges, not to grade traffic, is a notable architectural choice.",
+   "score": 2
+  },
+  "Q22-k315": {
+   "position": 222,
+   "reason": "Targeted pulls such as first week after a new tool, complaint follow-ups, spending anomalies and handoffs are specific, practical selection criteria.",
+   "score": 2
+  },
+  "Q22-k316": {
+   "position": 304,
+   "reason": "Listing tool errors, retrieval misses and retries as review triggers is a specific design detail, though it comes from vendor guidance.",
+   "score": 1
+  },
+  "Q22-k317": {
+   "position": 121,
+   "reason": "A specific priority ordering placing negative user feedback below agent errors is a minor design detail from an example.",
+   "score": 1
+  },
+  "Q22-k318": {
+   "position": 485,
+   "reason": "Specific design detail of using implicit negatives with a high prior and per-user rate caps.",
+   "score": 2
+  },
+  "Q22-k319": {
+   "position": 39,
+   "reason": "First-hand policy requiring judges to be calibrated against human labels before gating anything.",
+   "score": 2
+  },
+  "Q22-k32": {
+   "position": 391,
+   "reason": "A vendor feature description of online evaluators used to pick traces.",
+   "score": 1
+  },
+  "Q22-k320": {
+   "position": 107,
+   "reason": "Vendor advice to prioritize high-signal cases with random sampling as a backstop is useful but corroborative.",
+   "score": 1
+  },
+  "Q22-k321": {
+   "position": 206,
+   "reason": "Generic caveat that off-the-shelf evaluators may miss app-specific quality.",
+   "score": 1
+  },
+  "Q22-k322": {
+   "position": 31,
+   "reason": "Specific calibration practice of pulling passed items, with a ~20% issue rate given as a threshold signal.",
+   "score": 2
+  },
+  "Q22-k323": {
+   "position": 593,
+   "reason": "Reviewing outputs that pass metrics but look wrong is a useful selection heuristic, though from vendor advice without data.",
+   "score": 1
+  },
+  "Q22-k324": {
+   "position": 237,
+   "reason": "Concrete default priority weights for error, negative feedback and low scores give a specific triage ordering.",
+   "score": 2
+  },
+  "Q22-k325": {
+   "position": 382,
+   "reason": "A specific budget floor (10–30%) for random sampling with a rationale is a new allocation detail.",
+   "score": 2
+  },
+  "Q22-k326": {
+   "position": 498,
+   "reason": "Expedia detail that production evaluators are a subset of offline ones on sampled traffic is a minor practitioner detail.",
+   "score": 1
+  },
+  "Q22-k327": {
+   "position": 469,
+   "reason": "Generic tradeoff note about latency of automated evaluators.",
+   "score": 0
+  },
+  "Q22-k328": {
+   "position": 605,
+   "reason": "Reviewing novel topics outside dataset coverage is a reasonable but generic vendor suggestion.",
+   "score": 1
+  },
+  "Q22-k329": {
+   "position": 500,
+   "reason": "A first-hand two-disposition routing design is described, but it gives little detail on how cases are selected for escalation.",
+   "score": 1
+  },
+  "Q22-k33": {
+   "position": 268,
+   "reason": "A vendor recommendation about judge alignment, not about selecting outputs for review.",
+   "score": 0
+  },
+  "Q22-k330": {
+   "position": 67,
+   "reason": "A specific tool detail that triage uses the highest matching rule priority, which is a minor implementation detail.",
+   "score": 1
+  },
+  "Q22-k331": {
+   "position": 234,
+   "reason": "Stratified sampling within error categories so long-tail categories get annotation time is a specific selection technique.",
+   "score": 2
+  },
+  "Q22-k332": {
+   "position": 42,
+   "reason": "About promoting cases into the evaluation dataset rather than about review selection.",
+   "score": 1
+  },
+  "Q22-k333": {
+   "position": 127,
+   "reason": "Named policy-sensitive topics that always go to humans corroborate the consequence-first rule.",
+   "score": 1
+  },
+  "Q22-k334": {
+   "position": 300,
+   "reason": "Risk-adjusted confidence thresholds are a useful principle, but the finding is stated generically and gives no specific numbers or case.",
+   "score": 1
+  },
+  "Q22-k335": {
+   "position": 147,
+   "reason": "Uncertainty-based routing at rubric boundaries, with reported 50–80% budget savings and a noted edge-case bias, is a specific tradeoff for selection design.",
+   "score": 2
+  },
+  "Q22-k336": {
+   "position": 587,
+   "reason": "Concrete starting rates (5% for two weeks, landing at 5-15%) with named oversampling strata are specific, actionable design details.",
+   "score": 2
+  },
+  "Q22-k337": {
+   "position": 122,
+   "reason": "A generic vendor description of feedback sources and review scope.",
+   "score": 0
+  },
+  "Q22-k338": {
+   "position": 532,
+   "reason": "Randomly auditing the auto-approved lane to measure its hidden error rate is a specific practice that closes a key blind spot.",
+   "score": 2
+  },
+  "Q22-k339": {
+   "position": 619,
+   "reason": "Priority-ordering the queue by a quality signal instead of FIFO is a specific design detail, though tool-described.",
+   "score": 2
+  },
+  "Q22-k34": {
+   "position": 325,
+   "reason": "Blocking certain categories outright is a common, generic policy.",
+   "score": 1
+  },
+  "Q22-k340": {
+   "position": 156,
+   "reason": "A concrete sampling mix with percentages and a quarterly retuning rule, though it is the author's recommendation rather than a measured result.",
+   "score": 2
+  },
+  "Q22-k341": {
+   "position": 430,
+   "reason": "Survey measurements of reliance on human evaluation and step limits before intervention, useful context from independent research.",
+   "score": 2
+  },
+  "Q22-k342": {
+   "position": 373,
+   "reason": "Survey percentages on evaluation methods give context, but say little about selection criteria.",
+   "score": 1
+  },
+  "Q22-k343": {
+   "position": 134,
+   "reason": "Survey figures on regression detection give useful context but do not directly address how outputs are chosen for review.",
+   "score": 1
+  },
+  "Q22-k344": {
+   "position": 162,
+   "reason": "Vendor advice to sample full traces rather than final answers and feed labels back to the judge; useful but generic.",
+   "score": 1
+  },
+  "Q22-k345": {
+   "position": 636,
+   "reason": "An evaluation finding that experts caught errors GPT-4 judges missed supports routing high-stakes domain outputs to experts.",
+   "score": 2
+  },
+  "Q22-k346": {
+   "position": 476,
+   "reason": "Amazon practice of rule-based degradation alerts plus periodic human audits of trace subsets is a first-hand corroborating account.",
+   "score": 2
+  },
+  "Q22-k347": {
+   "position": 502,
+   "reason": "It covers human labeling for golden sets and judge calibration rather than production output selection.",
+   "score": 1
+  },
+  "Q22-k348": {
+   "position": 131,
+   "reason": "A vendor list of trace types to prioritize corroborates risk-based selection over uniform sampling.",
+   "score": 1
+  },
+  "Q22-k349": {
+   "position": 625,
+   "reason": "Concrete sampling rates of 10% overall and 25% for client-facing work with a defined rubric give a specific in-use practice.",
+   "score": 2
+  },
+  "Q22-k35": {
+   "position": 555,
+   "reason": "Matching reviewer roles to decision types is a specific design detail about routing to the right reviewer, though from vendor guidance.",
+   "score": 1
+  },
+  "Q22-k350": {
+   "position": 173,
+   "reason": "Independent research with a measured result: at a 0.90 consistency threshold, 49.4% of cases were handled autonomously at 98.9% accuracy and the rest deferred, directly informing confidence-based routing.",
+   "score": 3
+  },
+  "Q22-k351": {
+   "position": 401,
+   "reason": "Interview-based research showing deployment patterns where humans act as final verifiers, which is relevant context but not specific to how outputs are selected for review.",
+   "score": 1
+  },
+  "Q22-k352": {
+   "position": 493,
+   "reason": "Independent research finding that behavioral consistency beats likelihood as a routing signal could change routing-signal choice.",
+   "score": 3
+  },
+  "Q22-k353": {
+   "position": 443,
+   "reason": "A large-scale study on what AI versus human reviewers focus on, which is only tangential to selecting outputs for review.",
+   "score": 1
+  },
+  "Q22-k354": {
+   "position": 567,
+   "reason": "Measured adoption rates of AI versus human code-review suggestions concern the quality of AI reviewers rather than selection for human review.",
+   "score": 1
+  },
+  "Q22-k355": {
+   "position": 55,
+   "reason": "A measured result showing conversations ending at an agent response are rejected far more often (7.1–25.8% vs 0.9–7.8%), a concrete signal that could inform selection criteria.",
+   "score": 3
+  },
+  "Q22-k358": {
+   "position": 361,
+   "reason": "Survey data showing 47% of agents run fewer than 5 steps before intervention gives an independent measurement of bounded autonomy.",
+   "score": 2
+  },
+  "Q22-k359": {
+   "position": 254,
+   "reason": "An independent research measurement showing most teams rely on production signals like user feedback and monitoring rather than benchmarks, which bears on where review candidates come from.",
+   "score": 2
+  },
+  "Q22-k36": {
+   "position": 509,
+   "reason": "It is a specific recommendation for dual review of the top 10% by risk, but it is a recommendation rather than a measured practice.",
+   "score": 2
+  },
+  "Q22-k360": {
+   "position": 49,
+   "reason": "A research observation that lack of fast correctness signals drives heavy human evaluation; relevant context but minor.",
+   "score": 1
+  },
+  "Q22-k361": {
+   "position": 225,
+   "reason": "Anthropic guidance on reserving systematic human studies for judge calibration while doing weekly sampling is useful framing but general.",
+   "score": 1
+  },
+  "Q22-k362": {
+   "position": 316,
+   "reason": "This first-hand shift from manual grading to LLM graders with periodic human calibration is an architecture-relevant practice.",
+   "score": 2
+  },
+  "Q22-k363": {
+   "position": 438,
+   "reason": "Concerns an automated fresh-agent first reviewer rather than selecting outputs for humans.",
+   "score": 1
+  },
+  "Q22-k364": {
+   "position": 663,
+   "reason": "Describes scoping of an automated code reviewer, not selection of production outputs for human review.",
+   "score": 0
+  },
+  "Q22-k365": {
+   "position": 148,
+   "reason": "A generic definition of human review.",
+   "score": 0
+  },
+  "Q22-k366": {
+   "position": 630,
+   "reason": "Judge calibration against human labels is a standard practice and only tangential to selection.",
+   "score": 1
+  },
+  "Q22-k367": {
+   "position": 20,
+   "reason": "Generic description of a blocking approval gate in a content workflow, with little specificity.",
+   "score": 1
+  },
+  "Q22-k368": {
+   "position": 626,
+   "reason": "Threshold-based escalation on confidence, policy, or impact is a generic operating model.",
+   "score": 1
+  },
+  "Q22-k369": {
+   "position": 594,
+   "reason": "A draft-then-human-edit pattern for support responses is a common, generic example.",
+   "score": 1
+  },
+  "Q22-k37": {
+   "position": 577,
+   "reason": "A specific tier of an eight-minute review plus a hard gate on agent-flagged items for reversible external outputs is a concrete design detail.",
+   "score": 2
+  },
+  "Q22-k370": {
+   "position": 375,
+   "reason": "A product feature for flagging specific actions that need review, minor vendor detail.",
+   "score": 1
+  },
+  "Q22-k371": {
+   "position": 419,
+   "reason": "Concerns triaging an automated pass's findings by concreteness, which is tangential to choosing outputs for human review.",
+   "score": 1
+  },
+  "Q22-k372": {
+   "position": 447,
+   "reason": "A generic positioning of when human evaluation is appropriate.",
+   "score": 1
+  },
+  "Q22-k373": {
+   "position": 81,
+   "reason": "Generic statement that human evaluation is expensive and slow.",
+   "score": 0
+  },
+  "Q22-k374": {
+   "position": 69,
+   "reason": "Concerns building evaluation task sets rather than selecting outputs for review, so it is only tangential.",
+   "score": 1
+  },
+  "Q22-k375": {
+   "position": 650,
+   "reason": "Generic vendor recommendation to gate customer-facing publication behind human review, with no data or specific selection mechanism.",
+   "score": 1
+  },
+  "Q22-k376": {
+   "position": 478,
+   "reason": "Pre-action review of customer-facing actions is a generic rule.",
+   "score": 1
+  },
+  "Q22-k377": {
+   "position": 132,
+   "reason": "A generic description of a resilient agent with no specifics.",
+   "score": 0
+  },
+  "Q22-k378": {
+   "position": 142,
+   "reason": "A generic description of approve/reject before execution.",
+   "score": 0
+  },
+  "Q22-k379": {
+   "position": 233,
+   "reason": "Constant feedback triage and weekly transcript reading corroborate k26 with little new detail.",
+   "score": 1
+  },
+  "Q22-k38": {
+   "position": 644,
+   "reason": "The mix of flagged, high-stakes, and random-sample review is common vendor advice.",
+   "score": 1
+  },
+  "Q22-k380": {
+   "position": 515,
+   "reason": "This is generic advice about judge calibration that reduces human review, with no selection specifics.",
+   "score": 0
+  },
+  "Q22-k381": {
+   "position": 669,
+   "reason": "Vendor example of routing negative-sentiment interactions to senior staff with drafts is a specific but unmeasured workflow detail.",
+   "score": 1
+  },
+  "Q22-k382": {
+   "position": 475,
+   "reason": "Routing external or sensitive drafts to humans is a generic, content-relevant rule.",
+   "score": 1
+  },
+  "Q22-k383": {
+   "position": 611,
+   "reason": "This is a generic opinion about allocating human attention, with no specific criteria.",
+   "score": 0
+  },
+  "Q22-k384": {
+   "position": 519,
+   "reason": "It is a minor example item list from a guide.",
+   "score": 1
+  },
+  "Q22-k385": {
+   "position": 21,
+   "reason": "About how reviewers read outputs, not which outputs get selected.",
+   "score": 1
+  },
+  "Q22-k386": {
+   "position": 454,
+   "reason": "Generic observation that human evaluation is expensive and does not scale.",
+   "score": 0
+  },
+  "Q22-k387": {
+   "position": 40,
+   "reason": "Generic workflow logic for rejection and retry.",
+   "score": 1
+  },
+  "Q22-k388": {
+   "position": 80,
+   "reason": "A specific but minor rule requiring approval of research findings used in decisions, relevant to content teams.",
+   "score": 1
+  },
+  "Q22-k389": {
+   "position": 580,
+   "reason": "A generic analogy arguing for boundary checks.",
+   "score": 0
+  },
+  "Q22-k39": {
+   "position": 377,
+   "reason": "Generic list of considerations.",
+   "score": 0
+  },
+  "Q22-k391": {
+   "position": 124,
+   "reason": "CI checks as a reviewer apply to code PR workflows and are only tangential to choosing agent outputs for human review.",
+   "score": 1
+  },
+  "Q22-k392": {
+   "position": 451,
+   "reason": "Generic advice to start with assistive agents and increase autonomy, not specific to choosing outputs for review.",
+   "score": 0
+  },
+  "Q22-k393": {
+   "position": 543,
+   "reason": "This example gives specific approval and escalation triggers for customer support.",
+   "score": 2
+  },
+  "Q22-k394": {
+   "position": 211,
+   "reason": "Structured failure reporting to the orchestrator concerns error handling rather than choosing outputs for human review.",
+   "score": 0
+  },
+  "Q22-k395": {
+   "position": 552,
+   "reason": "A generic example-team constraint about drafts and responsibility that says little about how outputs are selected for review.",
+   "score": 0
+  },
+  "Q22-k396": {
+   "position": 524,
+   "reason": "It concerns making review easier rather than choosing what to review.",
+   "score": 1
+  },
+  "Q22-k397": {
+   "position": 389,
+   "reason": "Seeding evals from a handful of failing traces is a minor practice, not a production selection policy.",
+   "score": 1
+  },
+  "Q22-k398": {
+   "position": 328,
+   "reason": "This generic characterization of human oversight says nothing about how outputs are selected.",
+   "score": 0
+  },
+  "Q22-k399": {
+   "position": 470,
+   "reason": "Specific finance-ops approval categories and escalation triggers, a concrete but consultancy-model design detail.",
+   "score": 2
+  },
+  "Q22-k4": {
+   "position": 197,
+   "reason": "A concrete adjudication trigger (reviewer disagreement above 20 points), but minor for selection.",
+   "score": 1
+  },
+  "Q22-k40": {
+   "position": 166,
+   "reason": "A specific design detail: auditing auto-accepted outputs weekly, stratified by output type, tool sequence and time of day, to check triage calibration.",
+   "score": 2
+  },
+  "Q22-k400": {
+   "position": 589,
+   "reason": "Generic rollout advice unrelated to selecting outputs for review.",
+   "score": 0
+  },
+  "Q22-k401": {
+   "position": 508,
+   "reason": "Reserving outward actions for humans is a specific gate on what enters the shared record.",
+   "score": 2
+  },
+  "Q22-k402": {
+   "position": 442,
+   "reason": "A concrete review cadence structure, though it comes from vendor guidance.",
+   "score": 1
+  },
+  "Q22-k404": {
+   "position": 108,
+   "reason": "Generic vendor guidance that high-stakes actions need approval, adding little beyond common practice.",
+   "score": 1
+  },
+  "Q22-k405": {
+   "position": 77,
+   "reason": "Generic risk-based routing of write-backs from a consulting model.",
+   "score": 1
+  },
+  "Q22-k406": {
+   "position": 623,
+   "reason": "Exception and low-confidence routing is a common pattern stated without data.",
+   "score": 1
+  },
+  "Q22-k407": {
+   "position": 514,
+   "reason": "It is a generic list of high-impact action categories requiring approval.",
+   "score": 1
+  },
+  "Q22-k408": {
+   "position": 510,
+   "reason": "This is a scenario about review burden and does not address how outputs are selected for review.",
+   "score": 0
+  },
+  "Q22-k409": {
+   "position": 613,
+   "reason": "This is a customer name list that explicitly lacks any review-selection information.",
+   "score": 0
+  },
+  "Q22-k41": {
+   "position": 261,
+   "reason": "A generic statement about judge ensemble composition that does not address how outputs are selected for review.",
+   "score": 0
+  },
+  "Q22-k411": {
+   "position": 177,
+   "reason": "A sound but generic point that average success rates hide rare severe failures.",
+   "score": 1
+  },
+  "Q22-k412": {
+   "position": 439,
+   "reason": "A generic statement about production monitoring.",
+   "score": 0
+  },
+  "Q22-k413": {
+   "position": 337,
+   "reason": "A2I activation conditions are a product documentation detail, useful only as corroboration.",
+   "score": 1
+  },
+  "Q22-k414": {
+   "position": 646,
+   "reason": "Sampling 5% of high-confidence outputs alongside low-confidence routing is a specific design for auditing confident errors.",
+   "score": 2
+  },
+  "Q22-k415": {
+   "position": 547,
+   "reason": "A three-lane routing design driven by confidence and risk, where failed deterministic checks force manual review, is a concrete architecture.",
+   "score": 2
+  },
+  "Q22-k416": {
+   "position": 504,
+   "reason": "Routing on the weakest consequential field instead of averaged confidence is a specific insight that could change routing design.",
+   "score": 3
+  },
+  "Q22-k417": {
+   "position": 540,
+   "reason": "Combining confidence, risk tier and customer tier, with gates on irreversible actions, is a specific multi-factor routing design.",
+   "score": 2
+  },
+  "Q22-k418": {
+   "position": 511,
+   "reason": "Concrete sampling-rate ranges (1–10% versus 100% for critical flows) plus flagged-trace assignment could inform sampling architecture, though they come from a vendor.",
+   "score": 2
+  },
+  "Q22-k419": {
+   "position": 642,
+   "reason": "Selection by errors, unusual behavior, silent failures, and feedback is a product description that corroborates others.",
+   "score": 1
+  },
+  "Q22-k42": {
+   "position": 473,
+   "reason": "Describes the standard pre-deployment calibration process, corroborating rather than new.",
+   "score": 1
+  },
+  "Q22-k420": {
+   "position": 255,
+   "reason": "A generic statement that spot-checks and humans are the gold standard for calibrating graders.",
+   "score": 1
+  },
+  "Q22-k421": {
+   "position": 518,
+   "reason": "A five-tier tool risk mapping with two-person HITL for Tier 5 is a concrete, actionable design detail.",
+   "score": 2
+  },
+  "Q22-k422": {
+   "position": 223,
+   "reason": "Example policy with a 15% weekly sample rate, 2% auto-revert rate and explicit exclusion of self-reported uncertainty is a concrete design detail, though illustrative.",
+   "score": 2
+  },
+  "Q22-k423": {
+   "position": 118,
+   "reason": "Three named enterprise review patterns, each paired with its characteristic failure mode, give a useful design framework.",
+   "score": 2
+  },
+  "Q22-k424": {
+   "position": 513,
+   "reason": "Stratified sampling with oversampling of low-confidence outputs is a useful specific design detail.",
+   "score": 2
+  },
+  "Q22-k425": {
+   "position": 384,
+   "reason": "A tool-level approval pause on side-effecting tools is a concrete implementation pattern.",
+   "score": 2
+  },
+  "Q22-k426": {
+   "position": 360,
+   "reason": "Measured result of a reviewer agent replacing synchronous human approval (200x fewer stops, ~99% approved) could change escalation architecture.",
+   "score": 3
+  },
+  "Q22-k427": {
+   "position": 362,
+   "reason": "A concrete turn-count escalation rule (two unresolved turns) is a specific trigger design.",
+   "score": 2
+  },
+  "Q22-k429": {
+   "position": 569,
+   "reason": "An analyst's list of trigger types is a useful taxonomy but generic, without data.",
+   "score": 1
+  },
+  "Q22-k43": {
+   "position": 633,
+   "reason": "Routing domain-specific failures to experts is a reasonable but generic vendor rationale.",
+   "score": 1
+  },
+  "Q22-k430": {
+   "position": 151,
+   "reason": "A measured breakdown of human stops (120 across 108 PRs, by type) on a production project shows where human intervention actually concentrates.",
+   "score": 3
+  },
+  "Q22-k431": {
+   "position": 608,
+   "reason": "A specific design moving reversible actions to a 5% post-hoc sample while still gating low-confidence ones is a useful concrete detail.",
+   "score": 2
+  },
+  "Q22-k432": {
+   "position": 239,
+   "reason": "Planting 1–2% known-bad items and demoting to sampling after a month above 95% approval are specific, actionable thresholds.",
+   "score": 2
+  },
+  "Q22-k433": {
+   "position": 417,
+   "reason": "A concrete design that reviews triggered sessions at probability 1, then applies stratified random sampling via a session-id hash.",
+   "score": 2
+  },
+  "Q22-k434": {
+   "position": 542,
+   "reason": "Concrete per-agent sampling rates (5% base, 50% refunds, 3% chat) show risk-differentiated sampling, though they are examples only.",
+   "score": 2
+  },
+  "Q22-k435": {
+   "position": 566,
+   "reason": "Reweighting by inverse inclusion probability to correct biased pass rates from oversampling is a specific, important design detail.",
+   "score": 2
+  },
+  "Q22-k436": {
+   "position": 670,
+   "reason": "Specific multi-route sampling design with concrete thresholds (2% random, P95 cost, more than 8 tool calls) that could be adopted directly.",
+   "score": 2
+  },
+  "Q22-k437": {
+   "position": 307,
+   "reason": "A concrete tier scheme with sampling rates per tier is a specific design detail that the reader could adopt.",
+   "score": 2
+  },
+  "Q22-k438": {
+   "position": 453,
+   "reason": "Specific tiering rule where worst-case consequence sets the tier and incidents trigger downgrade, a concrete routing design detail.",
+   "score": 2
+  },
+  "Q22-k439": {
+   "position": 282,
+   "reason": "A first-hand acceptance rate (45 of 55) that gives some context on override frequency but says little about selection.",
+   "score": 1
+  },
+  "Q22-k44": {
+   "position": 236,
+   "reason": "Vague statement about stakeholder feedback influencing context engineering.",
+   "score": 0
+  },
+  "Q22-k440": {
+   "position": 610,
+   "reason": "Concrete detection math shows small random samples miss rare failures, which directly informs sample sizing decisions.",
+   "score": 3
+  },
+  "Q22-k441": {
+   "position": 109,
+   "reason": "A concrete tiered pattern with a specific 10–20% random sample and named triggers for full review is a usable design detail.",
+   "score": 2
+  },
+  "Q22-k442": {
+   "position": 599,
+   "reason": "Concrete benchmarks for healthy (3-8%) versus unhealthy (above 25% or spiking) sampled rejection rates help tune sampling, though from a vendor.",
+   "score": 2
+  },
+  "Q22-k443": {
+   "position": 7,
+   "reason": "Measured incident rate (3 of 141,006 runs) shows that low-percentage random sampling will miss rare severe failures, which could change a sampling design.",
+   "score": 3
+  },
+  "Q22-k444": {
+   "position": 390,
+   "reason": "The statistical point that low failure rates make random sampling ineffective could change sampling design toward targeting.",
+   "score": 2
+  },
+  "Q22-k445": {
+   "position": 440,
+   "reason": "A measured decay in reviewer vigilance that could change how review volume and the defect mix shown to reviewers are designed.",
+   "score": 3
+  },
+  "Q22-k446": {
+   "position": 413,
+   "reason": "A first-hand deployment pattern where humans release payments, but it concerns approval gating rather than selecting outputs for review.",
+   "score": 1
+  },
+  "Q22-k447": {
+   "position": 647,
+   "reason": "Gating on irreversibility plus external visibility, with two-person review at the top tier, is a specific gating test.",
+   "score": 2
+  },
+  "Q22-k448": {
+   "position": 190,
+   "reason": "A first-hand practice at named firms that keeps a human on every financial-crime alert, with the agent proposing and the analyst deciding.",
+   "score": 2
+  },
+  "Q22-k449": {
+   "position": 558,
+   "reason": "A first-hand case of a three-model vision jury whose consensus decides auto-approval versus human review is a specific, novel routing design.",
+   "score": 2
+  },
+  "Q22-k45": {
+   "position": 461,
+   "reason": "Tutorial-level example of risk-based conditional routing, minor.",
+   "score": 1
+  },
+  "Q22-k450": {
+   "position": 583,
+   "reason": "A first-hand 80-90% judge-human agreement figure gives a concrete calibration benchmark.",
+   "score": 2
+  },
+  "Q22-k451": {
+   "position": 110,
+   "reason": "A first-hand but minor account of manually checking every escalated case, with no outcome described.",
+   "score": 1
+  },
+  "Q22-k452": {
+   "position": 662,
+   "reason": "Small comparison on seven tickets with escalation misses is a specific but tiny-sample result about escalation decisions rather than reviewer selection.",
+   "score": 1
+  },
+  "Q22-k453": {
+   "position": 10,
+   "reason": "First-hand case of routing thumbs-down drafts to review, including the observed outcome that reactions faded once staff trusted the bot.",
+   "score": 2
+  },
+  "Q22-k454": {
+   "position": 315,
+   "reason": "The approach of comparing drafts with replies actually sent is specific, and the 40-per-month figure gives useful context on volume constraints.",
+   "score": 2
+  },
+  "Q22-k455": {
+   "position": 184,
+   "reason": "A first-hand practice of sampling both safe and flagged mail, with a labeling throughput of about 1,000 emails a day across three analysts.",
+   "score": 2
+  },
+  "Q22-k456": {
+   "position": 277,
+   "reason": "A measured judge instability of 15–18% on borderline cases, which affects how far judge-based routing can be trusted.",
+   "score": 3
+  },
+  "Q22-k457": {
+   "position": 280,
+   "reason": "A first-hand measured agreement result on live calls (68% exact, 89% within one point) that exposed systematic judge defects.",
+   "score": 3
+  },
+  "Q22-k458": {
+   "position": 427,
+   "reason": "A first-hand case of ranking failures by frequency × severity, routing high-risk actions to review, and pausing auto-launch after an observed failure.",
+   "score": 3
+  },
+  "Q22-k459": {
+   "position": 200,
+   "reason": "First-hand case of category-specific confidence thresholds routing classifications to a person who confirms or edits the suggestion is a concrete routing design.",
+   "score": 2
+  },
+  "Q22-k46": {
+   "position": 306,
+   "reason": "This first-hand workflow turns user corrections into golden regression cases, using real corrections as the selection signal.",
+   "score": 2
+  },
+  "Q22-k460": {
+   "position": 113,
+   "reason": "A practitioner measurement of critical errors falling from about 9% to below 3.5% of weekly actions over two months is useful, but it is explicitly uncontrolled.",
+   "score": 2
+  },
+  "Q22-k461": {
+   "position": 214,
+   "reason": "Arize sampling a mix of successes, failures and ambiguous sessions is a first-hand but fairly standard selection practice.",
+   "score": 2
+  },
+  "Q22-k462": {
+   "position": 551,
+   "reason": "Independent research showing LLM code judges are swayed by superficial variations supports not trusting judges alone for routing, but is indirect to selection.",
+   "score": 1
+  },
+  "Q22-k463": {
+   "position": 656,
+   "reason": "Automatic routing rate without context on how the review set was chosen or what baseline it compares against offers little for selection design.",
+   "score": 1
+  },
+  "Q22-k464": {
+   "position": 544,
+   "reason": "Databricks routes novel or ambiguous requests and handles missing evidence in a specific way, a practitioner design detail.",
+   "score": 2
+  },
+  "Q22-k465": {
+   "position": 115,
+   "reason": "A first-hand practice where low- and medium-risk requests auto-complete only after defined validations, which is a concrete risk-tier gating design.",
+   "score": 2
+  },
+  "Q22-k466": {
+   "position": 295,
+   "reason": "A first-hand case routing ambiguous findings to specialists with evidence, together with a hard constraint that agents cannot reject claimants.",
+   "score": 2
+  },
+  "Q22-k467": {
+   "position": 291,
+   "reason": "A named case of moving from comprehensive review to risk-based sampling with a dedicated edge-case team, though with no figures.",
+   "score": 2
+  },
+  "Q22-k468": {
+   "position": 393,
+   "reason": "First-hand stratification criteria for production evaluation samples are a specific selection design.",
+   "score": 2
+  },
+  "Q22-k469": {
+   "position": 75,
+   "reason": "A practitioner measurement where an 18–20% sample (~14,400 traces/day) captured 45–60% of edge cases, quantifying sampling coverage tradeoffs.",
+   "score": 3
+  },
+  "Q22-k47": {
+   "position": 581,
+   "reason": "Routing on evaluator disagreement, abstention or incompatible rationales, with the adjudicated verdict becoming the authoritative label, is a specific design detail.",
+   "score": 2
+  },
+  "Q22-k470": {
+   "position": 84,
+   "reason": "A specific practice of sampling conversations with and without tool errors and judging verdict-reasoning consistency, a new design detail.",
+   "score": 2
+  },
+  "Q22-k471": {
+   "position": 272,
+   "reason": "A measured comparison of informativeness (82% signal-based vs 74% heuristic vs 54% random) that could change how a team samples for review.",
+   "score": 3
+  },
+  "Q22-k472": {
+   "position": 265,
+   "reason": "Describes automatic routing of errors or low user scores into a queue, a common product feature with little new detail.",
+   "score": 1
+  },
+  "Q22-k473": {
+   "position": 420,
+   "reason": "A vendor feature for automated rule-based routing into annotation queues.",
+   "score": 1
+  },
+  "Q22-k474": {
+   "position": 409,
+   "reason": "Explains why an unflagged control sample is needed to estimate evaluator misses and notes that teams often skip it, which is a substantive design point.",
+   "score": 2
+  },
+  "Q22-k475": {
+   "position": 253,
+   "reason": "Names three concrete prioritization criteria from a named case, but gives no data on outcomes.",
+   "score": 2
+  },
+  "Q22-k476": {
+   "position": 260,
+   "reason": "Independent research proposing a specific selection method that combines cheap interaction and execution signals into a composite triage score.",
+   "score": 2
+  },
+  "Q22-k478": {
+   "position": 245,
+   "reason": "Conversation length of 10+ user messages as a first-pass review filter is a specific, practical heuristic.",
+   "score": 2
+  },
+  "Q22-k479": {
+   "position": 369,
+   "reason": "Restates common advice to keep a random sample for unknown failures.",
+   "score": 1
+  },
+  "Q22-k48": {
+   "position": 643,
+   "reason": "Specific review time and sampling audits for reversible drafts is a modest concrete detail relevant to content teams.",
+   "score": 2
+  },
+  "Q22-k480": {
+   "position": 176,
+   "reason": "A tool feature for automatic routing by eval failure or latency, which is product documentation.",
+   "score": 1
+  },
+  "Q22-k481": {
+   "position": 335,
+   "reason": "This generic list of selection strategies corroborates other findings.",
+   "score": 1
+  },
+  "Q22-k482": {
+   "position": 238,
+   "reason": "Prioritizing high-confidence rejections and low-confidence approvals to detect miscalibrated thresholds is a specific, useful design detail.",
+   "score": 2
+  },
+  "Q22-k483": {
+   "position": 205,
+   "reason": "Sentry's first-hand practice of flagging long-tail runs by cost and tool-call count is a concrete selection criterion in use.",
+   "score": 2
+  },
+  "Q22-k484": {
+   "position": 336,
+   "reason": "Using random sampling as the unbiased baseline is a standard, generic point.",
+   "score": 1
+  },
+  "Q22-k485": {
+   "position": 35,
+   "reason": "Product routing on error status, retries and latency; a minor feature detail.",
+   "score": 1
+  },
+  "Q22-k486": {
+   "position": 104,
+   "reason": "A vendor recommendation for full review at launch that corroborates similar ramp-up guidance.",
+   "score": 1
+  },
+  "Q22-k487": {
+   "position": 33,
+   "reason": "A product configuration limit on sampling rate; minor.",
+   "score": 1
+  },
+  "Q22-k488": {
+   "position": 314,
+   "reason": "This important statistical caveat, that flagged-only labels cannot estimate production-wide rates, could change how review data is used.",
+   "score": 2
+  },
+  "Q22-k489": {
+   "position": 422,
+   "reason": "Embedding-based novelty detection used to prioritize rare request types is a specific selection technique.",
+   "score": 2
+  },
+  "Q22-k49": {
+   "position": 400,
+   "reason": "A vendor recommendation that combines strategies, with no data or first-hand account behind it.",
+   "score": 1
+  },
+  "Q22-k490": {
+   "position": 144,
+   "reason": "A generic statement about when annotation queues are useful.",
+   "score": 0
+  },
+  "Q22-k491": {
+   "position": 481,
+   "reason": "Negative-feedback routing is a common, generic selection rule.",
+   "score": 1
+  },
+  "Q22-k492": {
+   "position": 602,
+   "reason": "A first-hand practice of sampling apparently good conversations to verify them is a specific, useful selection design detail.",
+   "score": 2
+  },
+  "Q22-k493": {
+   "position": 471,
+   "reason": "General cost argument against judging or reviewing every trajectory, minor corroboration.",
+   "score": 1
+  },
+  "Q22-k494": {
+   "position": 425,
+   "reason": "A generic vendor statement about the purpose of sampling rates.",
+   "score": 0
+  },
+  "Q22-k495": {
+   "position": 30,
+   "reason": "A sensible principle that each queued item needs a specific reason, but it is generic.",
+   "score": 1
+  },
+  "Q22-k496": {
+   "position": 273,
+   "reason": "Generic advice to size the review queue to the reviewer budget.",
+   "score": 1
+  },
+  "Q22-k497": {
+   "position": 535,
+   "reason": "Predefined rubrics is generic advice not about selection.",
+   "score": 0
+  },
+  "Q22-k498": {
+   "position": 410,
+   "reason": "Describes product UI filtering features, which amounts to vendor tooling detail.",
+   "score": 1
+  },
+  "Q22-k499": {
+   "position": 28,
+   "reason": "First-hand finding that successful conversations must also be sampled because silent wrong conclusions are not caught by error-based triggers, which could change selection design.",
+   "score": 3
+  },
+  "Q22-k50": {
+   "position": 116,
+   "reason": "Confidence thresholds plus risky-action mapping corroborates common practice without specifics.",
+   "score": 1
+  },
+  "Q22-k500": {
+   "position": 161,
+   "reason": "Measured comparison of sampling strategies showing that the length heuristic skews toward failures while signal sampling yields more informative successful trajectories, which informs sampler choice.",
+   "score": 3
+  },
+  "Q22-k501": {
+   "position": 274,
+   "reason": "Generic cadence advice to review small samples weekly.",
+   "score": 1
+  },
+  "Q22-k502": {
+   "position": 299,
+   "reason": "Generic tool workflow for sampling judge results into a queue.",
+   "score": 1
+  },
+  "Q22-k503": {
+   "position": 123,
+   "reason": "Deliberately mixing selection groups and recording each item's source is a specific design detail that enables unbiased quality estimates.",
+   "score": 2
+  },
+  "Q22-k504": {
+   "position": 446,
+   "reason": "A specific weighted priority formula with stated weights and a top-20% cutoff.",
+   "score": 2
+  },
+  "Q22-k505": {
+   "position": 6,
+   "reason": "Generic secondhand description of spot-check sampling and agreement checks with no specifics.",
+   "score": 1
+  },
+  "Q22-k506": {
+   "position": 528,
+   "reason": "Tool feature about using annotations downstream, not about selection.",
+   "score": 0
+  },
+  "Q22-k507": {
+   "position": 559,
+   "reason": "A concrete 8-12% escalation rate, showing human feedback covers only a sparse subset, is a useful measured fact for planning feedback loops.",
+   "score": 2
+  },
+  "Q22-k508": {
+   "position": 283,
+   "reason": "Generic advice to focus experts on traces that need judgment.",
+   "score": 1
+  },
+  "Q22-k509": {
+   "position": 281,
+   "reason": "A generic validation recommendation.",
+   "score": 1
+  },
+  "Q22-k51": {
+   "position": 167,
+   "reason": "A generic warning against flat random sampling.",
+   "score": 1
+  },
+  "Q22-k510": {
+   "position": 568,
+   "reason": "Selecting traces where automated metrics disagree with expected quality is a specific selection criterion from vendor guidance.",
+   "score": 2
+  },
+  "Q22-k511": {
+   "position": 664,
+   "reason": "Documents a selection mechanism of data window, filters and sampling rate, a minor tooling detail.",
+   "score": 1
+  },
+  "Q22-k512": {
+   "position": 141,
+   "reason": "A concrete starting method of an expert reviewing 20–30 conversations with a single Yes/No question is a specific design detail.",
+   "score": 2
+  },
+  "Q22-k513": {
+   "position": 303,
+   "reason": "This first-hand account shows a team routing conversations to domain experts specifically to validate a new judge before trusting it.",
+   "score": 2
+  },
+  "Q22-k514": {
+   "position": 90,
+   "reason": "Generic guidance to sample representative traces across interaction patterns.",
+   "score": 0
+  },
+  "Q22-k515": {
+   "position": 143,
+   "reason": "Useful reviewer guidance, but it concerns how to review rather than which outputs to select.",
+   "score": 1
+  },
+  "Q22-k516": {
+   "position": 199,
+   "reason": "A generic division of labor in which humans sample and judges or code score all traffic.",
+   "score": 1
+  },
+  "Q22-k517": {
+   "position": 657,
+   "reason": "Concrete workflow detail of asking human reviewers the identical question as the judge to enable direct agreement measurement.",
+   "score": 2
+  },
+  "Q22-k518": {
+   "position": 374,
+   "reason": "Describes the annotation queue format rather than how outputs are selected.",
+   "score": 1
+  },
+  "Q22-k519": {
+   "position": 1,
+   "reason": "A minor detail about what the review queue asks, not about how outputs are selected for review.",
+   "score": 1
+  },
+  "Q22-k52": {
+   "position": 536,
+   "reason": "This is an example sample size for a metric with no real measurement context.",
+   "score": 1
+  },
+  "Q22-k520": {
+   "position": 673,
+   "reason": "Generic vendor guidance to send borderline traces to experts without thresholds or data.",
+   "score": 1
+  },
+  "Q22-k521": {
+   "position": 54,
+   "reason": "Tool UI feature description of filtering traces, minor and generic.",
+   "score": 1
+  },
+  "Q22-k522": {
+   "position": 279,
+   "reason": "Generic advice to check judge agreement against experts on a sample.",
+   "score": 1
+  },
+  "Q22-k523": {
+   "position": 312,
+   "reason": "This first-hand account shows automated checks replacing human reading for some problem types so that review can scale.",
+   "score": 2
+  },
+  "Q22-k524": {
+   "position": 17,
+   "reason": "Specific rollout detail: start online evaluation on human-reviewed examples and expand only after checking.",
+   "score": 2
+  },
+  "Q22-k525": {
+   "position": 259,
+   "reason": "Describes tool mechanics for filtering and bulk-adding items to a queue, with no selection strategy.",
+   "score": 1
+  },
+  "Q22-k526": {
+   "position": 15,
+   "reason": "A concrete case of routing low-confidence evaluation labels to human validation.",
+   "score": 2
+  },
+  "Q22-k527": {
+   "position": 137,
+   "reason": "A large reduction in validation time per label is a measurement, but it concerns review efficiency rather than selection, and its context is thin.",
+   "score": 1
+  },
+  "Q22-k528": {
+   "position": 212,
+   "reason": "First-hand LangChain workflow routing drafts with rationale and sources to reps in Slack, with actions logged to traces, is a specific review design in use.",
+   "score": 2
+  },
+  "Q22-k529": {
+   "position": 32,
+   "reason": "Specific first-hand design detail: a 48-hour auto-send timeout for a lower-tier lead segment.",
+   "score": 2
+  },
+  "Q22-k53": {
+   "position": 576,
+   "reason": "Escalating when evidence cannot support an automated verdict is a reasonable but generic criterion.",
+   "score": 1
+  },
+  "Q22-k530": {
+   "position": 405,
+   "reason": "A specific product mechanism that combines rule matching (for example, refunds) with a confidence threshold to hold drafts for review.",
+   "score": 2
+  },
+  "Q22-k531": {
+   "position": 38,
+   "reason": "Product detail on timeout auto-send and on handover bypassing answer review; a minor design note.",
+   "score": 1
+  },
+  "Q22-k532": {
+   "position": 353,
+   "reason": "Concrete tiered review percentages by risk stratum (100%/50%/1–5%) could directly shape a sampling architecture.",
+   "score": 3
+  },
+  "Q22-k533": {
+   "position": 572,
+   "reason": "Routing query-embedding outliers beyond 3 standard deviations is a specific, concrete selection rule.",
+   "score": 2
+  },
+  "Q22-k534": {
+   "position": 489,
+   "reason": "Lyft first-hand rollout at 5–10% traffic with sampling that tapers as confidence grows is a concrete practitioner workflow.",
+   "score": 2
+  },
+  "Q22-k535": {
+   "position": 278,
+   "reason": "A concrete sample-size figure (about 600 reviews to catch a 0.5% failure with 95% probability) that directly informs how review volume is sized.",
+   "score": 3
+  },
+  "Q22-k536": {
+   "position": 505,
+   "reason": "Intercom's random or targeted sampling, round-robin assignment and escalation of uncertain auto-reviews form a detailed production selection mechanism.",
+   "score": 2
+  },
+  "Q22-k537": {
+   "position": 546,
+   "reason": "Exclusion rules for short conversations and reopened ones are specific selection details.",
+   "score": 2
+  },
+  "Q22-k538": {
+   "position": 506,
+   "reason": "It concerns golden set composition, not production output selection.",
+   "score": 1
+  },
+  "Q22-k539": {
+   "position": 267,
+   "reason": "A first-hand account from a named company that routes failed production traces to PMs and quality reviewers to describe failure modes.",
+   "score": 2
+  },
+  "Q22-k54": {
+   "position": 26,
+   "reason": "A common practice of using reviewer-judge disagreements to tune the grader; corroborating.",
+   "score": 1
+  },
+  "Q22-k540": {
+   "position": 495,
+   "reason": "Lyft found offline pass rates above 90% misrepresented production, a measured caveat that justifies production sampling.",
+   "score": 2
+  },
+  "Q22-k541": {
+   "position": 672,
+   "reason": "First-hand production case where reviewing out-of-scope-classified traces found 95% were legitimate needs, a measured result showing the value of reviewing a specific classifier bucket.",
+   "score": 3
+  },
+  "Q22-k542": {
+   "position": 432,
+   "reason": "An out-of-scope rate outcome unrelated to how outputs are selected for review.",
+   "score": 0
+  },
+  "Q22-k543": {
+   "position": 548,
+   "reason": "HubSpot's first-hand practice of routing negative feedback to PMs, who turn it into test cases, is a specific, feedback-driven selection workflow.",
+   "score": 3
+  },
+  "Q22-k544": {
+   "position": 603,
+   "reason": "A concrete first-hand cascade where model-panel disagreement escalates to a second panel and then to humans is a specific routing design.",
+   "score": 2
+  },
+  "Q22-k545": {
+   "position": 85,
+   "reason": "Dataset size counts are trivia without bearing on selection practice.",
+   "score": 0
+  },
+  "Q22-k546": {
+   "position": 424,
+   "reason": "Product UI filtering used to add traces to a queue, which is vendor tooling detail.",
+   "score": 1
+  },
+  "Q22-k547": {
+   "position": 301,
+   "reason": "Manual row selection in a tool UI is a minor product feature detail rather than a selection strategy.",
+   "score": 1
+  },
+  "Q22-k548": {
+   "position": 207,
+   "reason": "Vendor listing of production sampling as a use case is generic.",
+   "score": 1
+  },
+  "Q22-k549": {
+   "position": 19,
+   "reason": "UI how-to for manually sending a run to a queue; trivia.",
+   "score": 0
+  },
+  "Q22-k55": {
+   "position": 120,
+   "reason": "A generic statement about production deployment that does not address review selection.",
+   "score": 0
+  },
+  "Q22-k550": {
+   "position": 539,
+   "reason": "A 10–20% sampling rate for high-risk agents is a specific number, though it is a vendor recommendation.",
+   "score": 2
+  },
+  "Q22-k551": {
+   "position": 573,
+   "reason": "Product documentation about who can create annotation queues is tooling trivia.",
+   "score": 0
+  },
+  "Q22-k552": {
+   "position": 330,
+   "reason": "The span-to-labeling-queue mechanics are a minor tooling detail.",
+   "score": 1
+  },
+  "Q22-k553": {
+   "position": 203,
+   "reason": "Notes that tracing tools include annotation queues, which is generic tooling information without a selection practice.",
+   "score": 1
+  },
+  "Q22-k554": {
+   "position": 251,
+   "reason": "Covers which fields reviewers see rather than which outputs get selected, so it is only a minor design detail.",
+   "score": 1
+  },
+  "Q22-k555": {
+   "position": 72,
+   "reason": "Vendor guidance distinguishing manual and rule-based selection is sensible but generic.",
+   "score": 1
+  },
+  "Q22-k556": {
+   "position": 526,
+   "reason": "This is a product UI procedure with minimal design value.",
+   "score": 0
+  },
+  "Q22-k557": {
+   "position": 351,
+   "reason": "Describes a tool UI feature for manual selection, minor relevance to how teams choose outputs.",
+   "score": 1
+  },
+  "Q22-k558": {
+   "position": 553,
+   "reason": "Generic vendor advice to use rubrics concerns how to review rather than which outputs to select.",
+   "score": 0
+  },
+  "Q22-k559": {
+   "position": 597,
+   "reason": "Tooling trivia about annotation queue access.",
+   "score": 0
+  },
+  "Q22-k56": {
+   "position": 139,
+   "reason": "A framing statement with no new information.",
+   "score": 0
+  },
+  "Q22-k560": {
+   "position": 250,
+   "reason": "Describes a basic tool feature for manually pushing datapoints to a queue, without any selection criteria.",
+   "score": 0
+  },
+  "Q22-k561": {
+   "position": 169,
+   "reason": "A trivial product feature with no selection logic.",
+   "score": 0
+  },
+  "Q22-k562": {
+   "position": 105,
+   "reason": "Feature area as a filter criterion is a generic, minor point.",
+   "score": 0
+  },
+  "Q22-k563": {
+   "position": 574,
+   "reason": "A generic description of annotation queues for manual scoring.",
+   "score": 0
+  },
+  "Q22-k564": {
+   "position": 179,
+   "reason": "Product UI views with no selection logic.",
+   "score": 0
+  },
+  "Q22-k565": {
+   "position": 262,
+   "reason": "Describes product features for queue organization, not selection criteria.",
+   "score": 0
+  },
+  "Q22-k566": {
+   "position": 674,
+   "reason": "Minor tooling option of run versus thread granularity for queue items.",
+   "score": 1
+  },
+  "Q22-k567": {
+   "position": 18,
+   "reason": "Product feature mention with no detail on selection.",
+   "score": 0
+  },
+  "Q22-k568": {
+   "position": 60,
+   "reason": "Vendor workflow description of SQL filtering into queues, a minor design detail.",
+   "score": 1
+  },
+  "Q22-k569": {
+   "position": 530,
+   "reason": "It is a tool UI detail unrelated to selection.",
+   "score": 0
+  },
+  "Q22-k57": {
+   "position": 294,
+   "reason": "Generic advice about the role of human review.",
+   "score": 1
+  },
+  "Q22-k570": {
+   "position": 541,
+   "reason": "Tool feature description without selection insight.",
+   "score": 0
+  },
+  "Q22-k571": {
+   "position": 624,
+   "reason": "This is a product UI feature with little decision value.",
+   "score": 0
+  },
+  "Q22-k572": {
+   "position": 486,
+   "reason": "Vendor annotation-level feature, trivia for selection decisions.",
+   "score": 0
+  },
+  "Q22-k573": {
+   "position": 209,
+   "reason": "Queue seeding sources is a product feature with little bearing on selection policy.",
+   "score": 1
+  },
+  "Q22-k574": {
+   "position": 571,
+   "reason": "A 2-5% sampling-rate claim from vendor advice offers some guidance but is unsupported.",
+   "score": 1
+  },
+  "Q22-k576": {
+   "position": 406,
+   "reason": "A generic vendor recommendation to sample diverse good and bad traces.",
+   "score": 1
+  },
+  "Q22-k577": {
+   "position": 641,
+   "reason": "This is a product feature describing annotate-all as an alternative to queues, with minor value.",
+   "score": 1
+  },
+  "Q22-k578": {
+   "position": 146,
+   "reason": "A tool workflow description that does not address selection.",
+   "score": 0
+  },
+  "Q22-k579": {
+   "position": 70,
+   "reason": "Product feature description of annotation queues, generic.",
+   "score": 0
+  },
+  "Q22-k58": {
+   "position": 398,
+   "reason": "Example routing subsets (negative feedback, high cost, time window) corroborate other findings.",
+   "score": 1
+  },
+  "Q22-k580": {
+   "position": 344,
+   "reason": "This is terminology trivia.",
+   "score": 0
+  },
+  "Q22-k581": {
+   "position": 468,
+   "reason": "Vendor feature of filtering on user feedback, corroborating a common signal.",
+   "score": 1
+  },
+  "Q22-k582": {
+   "position": 445,
+   "reason": "A specific queue design that routes thumbs-down runs into both single-run and pairwise queues.",
+   "score": 2
+  },
+  "Q22-k583": {
+   "position": 521,
+   "reason": "Building queues from concrete evaluator-score thresholds is a specific mechanism for selecting outputs.",
+   "score": 2
+  },
+  "Q22-k584": {
+   "position": 358,
+   "reason": "A minor vendor feature for metadata filtering on queues.",
+   "score": 1
+  },
+  "Q22-k585": {
+   "position": 187,
+   "reason": "A tool feature description with no selection criteria.",
+   "score": 0
+  },
+  "Q22-k586": {
+   "position": 317,
+   "reason": "Filtering by duration or cost is a minor product feature.",
+   "score": 1
+  },
+  "Q22-k587": {
+   "position": 472,
+   "reason": "Thread-level selection for multi-turn review is a minor design detail.",
+   "score": 1
+  },
+  "Q22-k588": {
+   "position": 63,
+   "reason": "Tool documentation of failure-mode annotation use cases, minor.",
+   "score": 1
+  },
+  "Q22-k59": {
+   "position": 152,
+   "reason": "A specific design where an adversarial critic turns review into adjudicating a short dispute list rather than reading the full output.",
+   "score": 2
+  },
+  "Q22-k590": {
+   "position": 189,
+   "reason": "A generic product use case.",
+   "score": 0
+  },
+  "Q22-k591": {
+   "position": 100,
+   "reason": "Generic vendor feature description of routing low-confidence or edge cases, with no data or distinctive mechanism.",
+   "score": 0
+  },
+  "Q22-k592": {
+   "position": 652,
+   "reason": "Tool-specific feature description of adding experiment outputs to queues, mostly about offline experiments rather than production selection.",
+   "score": 1
+  },
+  "Q22-k593": {
+   "position": 376,
+   "reason": "A minor vendor feature detail about queue automation.",
+   "score": 0
+  },
+  "Q22-k594": {
+   "position": 616,
+   "reason": "This is a product feature detail about queueing proposed examples, minor for selection strategy.",
+   "score": 1
+  },
+  "Q22-k595": {
+   "position": 496,
+   "reason": "Generic vendor use case for compliance flagging.",
+   "score": 1
+  },
+  "Q22-k596": {
+   "position": 89,
+   "reason": "A tool batch limit of 100 runs is an operational trivia detail.",
+   "score": 0
+  },
+  "Q22-k598": {
+   "position": 480,
+   "reason": "Specific Airbnb practice of sampling 5% of daily traffic for automated checks and surfacing flagged outputs to humans, a concrete practitioner number.",
+   "score": 3
+  },
+  "Q22-k599": {
+   "position": 149,
+   "reason": "A vendor recommendation for risk tiers over confidence alone that corroborates the consequence-first findings.",
+   "score": 1
+  },
+  "Q22-k6": {
+   "position": 96,
+   "reason": "Score-based routing with a stated typical coverage of 5–15% of production traces gives a useful though vendor-sourced parameter.",
+   "score": 2
+  },
+  "Q22-k604": {
+   "position": 483,
+   "reason": "Generic listing of exception-triggered flags framed by severity and frequency.",
+   "score": 1
+  },
+  "Q22-k605": {
+   "position": 428,
+   "reason": "Concerns review interface design rather than which outputs are selected for review.",
+   "score": 0
+  },
+  "Q22-k607": {
+   "position": 249,
+   "reason": "AWS's field-level confidence threshold routing is a concrete but vendor-example design detail.",
+   "score": 1
+  },
+  "Q22-k609": {
+   "position": 34,
+   "reason": "A measured result that doubled auto-pass while slightly lowering estimated miss rate, showing the trade-off can be improved.",
+   "score": 3
+  },
+  "Q22-k61": {
+   "position": 421,
+   "reason": "Stratified sampling across file types, disciplines, and risk, including abstention cases, is a specific design detail.",
+   "score": 2
+  },
+  "Q22-k610": {
+   "position": 661,
+   "reason": "Characterizes confidence-gated escalation as dominant, which corroborates common practice but is general.",
+   "score": 1
+  },
+  "Q22-k612": {
+   "position": 168,
+   "reason": "A tool feature describing queue statuses, which is product documentation and does not say how outputs are selected.",
+   "score": 0
+  },
+  "Q22-k613": {
+   "position": 13,
+   "reason": "Product feature note that explicitly lacks automatic selection of outputs for review.",
+   "score": 0
+  },
+  "Q22-k614": {
+   "position": 276,
+   "reason": "Gives concrete confidence-band thresholds, with the caveat that they should be tuned on the team's own data.",
+   "score": 2
+  },
+  "Q22-k615": {
+   "position": 343,
+   "reason": "Research on escalation triggered by the entropy of self-consistency outputs is a specific, transferable uncertainty mechanism.",
+   "score": 2
+  },
+  "Q22-k616": {
+   "position": 244,
+   "reason": "Simulation showing up to 61% risk reduction while routing under a quarter of documents quantifies the thresholded-review tradeoff, though preliminary and simulated.",
+   "score": 3
+  },
+  "Q22-k617": {
+   "position": 501,
+   "reason": "Combining a random slice for baseline quality with a risk-targeted slice is a clear, specific selection design.",
+   "score": 2
+  },
+  "Q22-k618": {
+   "position": 129,
+   "reason": "A specific operational rule to reduce sampling when backlog forms, since unread queues give no oversight, is a useful design detail.",
+   "score": 2
+  },
+  "Q22-k619": {
+   "position": 196,
+   "reason": "A specific reviewer-selection detail: use reviewers who did not tune the agent, to avoid overgrading.",
+   "score": 2
+  },
+  "Q22-k62": {
+   "position": 341,
+   "reason": "A firm's practice of using a random 5-10% rubric-based sample as its primary signal for high-stakes workflows is a concrete practice.",
+   "score": 2
+  },
+  "Q22-k620": {
+   "position": 258,
+   "reason": "A vendor's generic description of using automated evals and monitoring signals to pick traces for human review.",
+   "score": 1
+  },
+  "Q22-k621": {
+   "position": 16,
+   "reason": "General industry trend claim that does not address selection.",
+   "score": 0
+  },
+  "Q22-k622": {
+   "position": 604,
+   "reason": "Listing failed or inconclusive evals as a review signal is a vendor recommendation that corroborates common practice.",
+   "score": 1
+  },
+  "Q22-k623": {
+   "position": 217,
+   "reason": "Generic argument that reviewing every output does not scale.",
+   "score": 1
+  },
+  "Q22-k625": {
+   "position": 313,
+   "reason": "Targeting cases where the judge and humans disagree is a specific selection idea, but it is a vendor recommendation without data.",
+   "score": 1
+  },
+  "Q22-k628": {
+   "position": 534,
+   "reason": "Clustering failures is generic post-review analysis.",
+   "score": 0
+  },
+  "Q22-k629": {
+   "position": 88,
+   "reason": "Generic advice to pick representative scenarios with trace filters.",
+   "score": 0
+  },
+  "Q22-k63": {
+   "position": 138,
+   "reason": "A specific ramp-up rule of 100% review for the first 50–100 outputs of new agents or task types, then tapering.",
+   "score": 2
+  },
+  "Q22-k630": {
+   "position": 145,
+   "reason": "Full expert review during proof-of-concept corroborates the common ramp-up pattern.",
+   "score": 1
+  },
+  "Q22-k631": {
+   "position": 186,
+   "reason": "About multi-agent evaluation practice and unrelated to choosing outputs for human review.",
+   "score": 0
+  },
+  "Q22-k632": {
+   "position": 82,
+   "reason": "Lists inaccurate final responses as a selection signal, generic.",
+   "score": 0
+  },
+  "Q22-k633": {
+   "position": 92,
+   "reason": "Vendor positioning for a control plane rather than an output review practice.",
+   "score": 0
+  },
+  "Q22-k635": {
+   "position": 229,
+   "reason": "Turning reviewer-caught failures into test cases is standard advice not about selection.",
+   "score": 1
+  },
+  "Q22-k637": {
+   "position": 618,
+   "reason": "The split of queueing low-confidence failures versus alerting on high-confidence failures is a specific, somewhat new routing detail.",
+   "score": 2
+  },
+  "Q22-k638": {
+   "position": 512,
+   "reason": "This concerns the review unit for multi-turn tasks rather than selection, and the advice is fairly generic.",
+   "score": 1
+  },
+  "Q22-k639": {
+   "position": 399,
+   "reason": "A first-hand account of SME reviewers alongside LLM judges, but it does not describe how outputs were selected.",
+   "score": 1
+  },
+  "Q22-k64": {
+   "position": 466,
+   "reason": "Specific threshold-tuning practice of starting high and lowering per slice after calibration, a useful design detail.",
+   "score": 2
+  },
+  "Q22-k641": {
+   "position": 665,
+   "reason": "Lists customer corrections and negative feedback as review triggers, a corroborating and commonly stated signal.",
+   "score": 1
+  },
+  "Q22-k642": {
+   "position": 191,
+   "reason": "An alternative design in which humans review the definitions and policies that shape outputs rather than the outputs themselves; a distinct idea from a vendor guide.",
+   "score": 2
+  },
+  "Q22-k643": {
+   "position": 241,
+   "reason": "Domain-expert reviewers for specialized workflows is sensible but generic advice.",
+   "score": 1
+  },
+  "Q22-k647": {
+   "position": 457,
+   "reason": "A useful design point that high-precision evals trigger alerts directly instead of human review, but stated generically.",
+   "score": 1
+  },
+  "Q22-k648": {
+   "position": 492,
+   "reason": "Vendor feature list of feedback types, not about selection.",
+   "score": 0
+  },
+  "Q22-k65": {
+   "position": 527,
+   "reason": "The human-on-exception pattern is described generically.",
+   "score": 1
+  },
+  "Q22-k650": {
+   "position": 346,
+   "reason": "This conceptual framing of oversight does not address how outputs are selected for review.",
+   "score": 0
+  },
+  "Q22-k651": {
+   "position": 46,
+   "reason": "A single selection signal from a vendor list; minor.",
+   "score": 1
+  },
+  "Q22-k652": {
+   "position": 578,
+   "reason": "Certification and governance workflows for definition and policy changes are tangential to selecting agent outputs.",
+   "score": 0
+  },
+  "Q22-k653": {
+   "position": 235,
+   "reason": "Concerns trace presentation for reviewers rather than which outputs to select.",
+   "score": 1
+  },
+  "Q22-k655": {
+   "position": 408,
+   "reason": "Concerns where golden datasets are sourced from, not how outputs are selected for human review.",
+   "score": 0
+  },
+  "Q22-k658": {
+   "position": 562,
+   "reason": "A tiny sample (50 of 10,000 weekly) that still surfaced critical issues is a concrete data point supporting low-rate sampling.",
+   "score": 2
+  },
+  "Q22-k659": {
+   "position": 332,
+   "reason": "Using attempted impermissible actions as a review signal is a minor vendor-listed trigger.",
+   "score": 1
+  },
+  "Q22-k66": {
+   "position": 545,
+   "reason": "Sending items below the judge threshold or with categorical flags to humans to confirm or overturn them is a specific tiered selection rule.",
+   "score": 2
+  },
+  "Q22-k660": {
+   "position": 25,
+   "reason": "Generic weekly sampling advice that corroborates k9.",
+   "score": 1
+  },
+  "Q22-k661": {
+   "position": 584,
+   "reason": "The observation that judges share the agents' blind spots motivates human calibration but is general.",
+   "score": 1
+  },
+  "Q22-k664": {
+   "position": 231,
+   "reason": "Restates the problem that valuable traces are hidden among many without a method.",
+   "score": 0
+  },
+  "Q22-k665": {
+   "position": 252,
+   "reason": "Gives specific design details for selected cases: keep the trace reference, config, state and reason for selection, and deduplicate near-identical incidents.",
+   "score": 2
+  },
+  "Q22-k667": {
+   "position": 403,
+   "reason": "Describes golden dataset curation, which is about using reviewed outputs rather than choosing which ones to review.",
+   "score": 0
+  },
+  "Q22-k668": {
+   "position": 465,
+   "reason": "Generic vendor advice to start with one high-impact task and critical failure.",
+   "score": 1
+  },
+  "Q22-k669": {
+   "position": 629,
+   "reason": "Using eval failures as triage corroborates other findings without specifics.",
+   "score": 1
+  },
+  "Q22-k67": {
+   "position": 575,
+   "reason": "A measured flat reliability diagram (about 75% accuracy, ECE above 0.2) shows raw confidence thresholds route near-random errors, which could change the routing architecture.",
+   "score": 3
+  },
+  "Q22-k670": {
+   "position": 407,
+   "reason": "Vendor guidance to start from production traces, which is generic and minor.",
+   "score": 0
+  },
+  "Q22-k671": {
+   "position": 73,
+   "reason": "Generic tiered-review recommendation from a vendor without data.",
+   "score": 0
+  },
+  "Q22-k672": {
+   "position": 491,
+   "reason": "Tooling-specific recommendation about approval routing, not about selection.",
+   "score": 0
+  },
+  "Q22-k673": {
+   "position": 370,
+   "reason": "Generic advice to gate outputs by cost.",
+   "score": 0
+  },
+  "Q22-k674": {
+   "position": 188,
+   "reason": "Generic advice to match the reviewer to the downstream function.",
+   "score": 1
+  },
+  "Q22-k675": {
+   "position": 181,
+   "reason": "A generic recommendation about what a reviewer receives with a flagged output.",
+   "score": 1
+  },
+  "Q22-k677": {
+   "position": 117,
+   "reason": "A vendor guide's output-type classification is a minor design idea about delivery mechanisms more than review selection.",
+   "score": 1
+  },
+  "Q22-k678": {
+   "position": 12,
+   "reason": "Vendor tier example of auto-approving high-confidence, low-stakes outputs; minor and generic.",
+   "score": 1
+  },
+  "Q22-k679": {
+   "position": 311,
+   "reason": "Audit logging of approvals is tangential to how outputs are selected for review.",
+   "score": 0
+  },
+  "Q22-k68": {
+   "position": 247,
+   "reason": "Always requiring human approval for external, irreversible, financial and production actions is common practice stated generically.",
+   "score": 1
+  },
+  "Q22-k680": {
+   "position": 194,
+   "reason": "A common warning about rubber-stamping when approval is required for everything.",
+   "score": 1
+  },
+  "Q22-k681": {
+   "position": 293,
+   "reason": "Covers reviewer assignment rather than output selection, and is minor.",
+   "score": 1
+  },
+  "Q22-k682": {
+   "position": 68,
+   "reason": "A concrete example workflow where an access change is routed to an authorized reviewer who records the decision, a modest specific detail.",
+   "score": 1
+  },
+  "Q22-k684": {
+   "position": 525,
+   "reason": "Asking about the cost of an unreviewed error is a generic heuristic.",
+   "score": 0
+  },
+  "Q22-k685": {
+   "position": 226,
+   "reason": "Random spot-checking of medium-confidence or medium-stakes items is a common tiering idea without data.",
+   "score": 1
+  },
+  "Q22-k686": {
+   "position": 615,
+   "reason": "This is a delivery-mechanism detail about review UIs, not about how outputs are selected.",
+   "score": 1
+  },
+  "Q22-k687": {
+   "position": 94,
+   "reason": "Generic advice to apply review gates only where failures have real cost.",
+   "score": 0
+  },
+  "Q22-k688": {
+   "position": 516,
+   "reason": "A monthly rotating cold-read of a fresh sample by an unexposed reviewer is a distinctive, specific practice.",
+   "score": 2
+  },
+  "Q22-k689": {
+   "position": 125,
+   "reason": "Naming primary and backup reviewers per category is an organizational detail rather than a selection method.",
+   "score": 1
+  },
+  "Q22-k69": {
+   "position": 23,
+   "reason": "Gives a specific 5-10% sampling rate tied to a medium-risk tier, a concrete design parameter.",
+   "score": 2
+  },
+  "Q22-k691": {
+   "position": 202,
+   "reason": "Treating slow or expensive runs as review-worthy failures even when output looks fine is a specific, non-obvious selection criterion.",
+   "score": 2
+  },
+  "Q22-k692": {
+   "position": 257,
+   "reason": "A blog recommendation about who should review rather than what gets reviewed, with an unquantified claim.",
+   "score": 1
+  },
+  "Q22-k693": {
+   "position": 635,
+   "reason": "Low-confidence, high-stakes, or novel review criteria corroborate common tiering.",
+   "score": 1
+  },
+  "Q22-k694": {
+   "position": 269,
+   "reason": "Describes a delivery channel for informational outputs that need no response, which is only marginally related to review selection.",
+   "score": 1
+  },
+  "Q22-k695": {
+   "position": 171,
+   "reason": "A vendor mechanism for holding flagged tasks in pending review is a minor implementation detail.",
+   "score": 1
+  },
+  "Q22-k696": {
+   "position": 614,
+   "reason": "A first-hand observation that end users catch substantive errors while builders catch superficial ones could change who is used as a review source.",
+   "score": 3
+  },
+  "Q22-k698": {
+   "position": 364,
+   "reason": "Routing cases to reviewer types by failure category is a specific design detail, though it is vendor-described.",
+   "score": 2
+  },
+  "Q22-k699": {
+   "position": 433,
+   "reason": "A generic recommendation to prioritize high-stakes items in the review queue.",
+   "score": 1
+  },
+  "Q22-k7": {
+   "position": 114,
+   "reason": "A specific mechanism where the agent self-labels uncertain items with reasons, so humans review the roughly 5% flagged and sample the rest.",
+   "score": 2
+  },
+  "Q22-k70": {
+   "position": 195,
+   "reason": "A specific uncertainty signal: score variance across judge runs with slight prompt variations is used to route outputs to humans.",
+   "score": 2
+  },
+  "Q22-k700": {
+   "position": 490,
+   "reason": "Generic advice on a visually distinct channel for exceptions.",
+   "score": 0
+  },
+  "Q22-k701": {
+   "position": 379,
+   "reason": "Generic advice to assign reviewers by domain.",
+   "score": 1
+  },
+  "Q22-k702": {
+   "position": 216,
+   "reason": "Case showing a 7% internal error rate over six weeks masked problems that outside reviewers found argues directly for who reviews, which could change review design.",
+   "score": 3
+  },
+  "Q22-k704": {
+   "position": 232,
+   "reason": "Reviewing already-scored cases for metric alignment is a minor, common practice.",
+   "score": 1
+  },
+  "Q22-k705": {
+   "position": 529,
+   "reason": "Generic list of review triggers.",
+   "score": 1
+  },
+  "Q22-k706": {
+   "position": 204,
+   "reason": "Feedback loop moving consistently approved classes to auto-approve is a useful design detail but stated generically without a measured case.",
+   "score": 2
+  },
+  "Q22-k708": {
+   "position": 394,
+   "reason": "An argument for stratified over flat random sampling, without data.",
+   "score": 1
+  },
+  "Q22-k709": {
+   "position": 183,
+   "reason": "A concrete illustration that a 300-item flat draw yields only about six high-value refunds, which shows why stratification is needed.",
+   "score": 2
+  },
+  "Q22-k71": {
+   "position": 65,
+   "reason": "Generic risk/reversibility routing guidance without specifics.",
+   "score": 1
+  },
+  "Q22-k711": {
+   "position": 648,
+   "reason": "This is a generic taxonomy of review paths.",
+   "score": 1
+  },
+  "Q22-k712": {
+   "position": 479,
+   "reason": "Argument that confidence-gated review is ineffective is important but presented as argument without data here.",
+   "score": 2
+  },
+  "Q22-k713": {
+   "position": 383,
+   "reason": "Version-bound approvals that expire on material change are a specific new design detail.",
+   "score": 2
+  },
+  "Q22-k714": {
+   "position": 609,
+   "reason": "This describes the study's methods comparison but gives no results on its own.",
+   "score": 1
+  },
+  "Q22-k716": {
+   "position": 319,
+   "reason": "Stratified sampling with volume-weighted reporting is a specific method for producing unbiased overall rates.",
+   "score": 2
+  },
+  "Q22-k718": {
+   "position": 93,
+   "reason": "Content-relevant but generic tiering of marketing outputs by risk.",
+   "score": 1
+  },
+  "Q22-k719": {
+   "position": 416,
+   "reason": "Escalation triggers based on missing context or unusual output, offered as tiering guidance without data.",
+   "score": 1
+  },
+  "Q22-k72": {
+   "position": 340,
+   "reason": "Setting per-slice thresholds from calibration data with a conservative default is a specific design detail.",
+   "score": 2
+  },
+  "Q22-k720": {
+   "position": 178,
+   "reason": "A research finding that self-reported confidence gave the best calibration across the settings tested, which directly affects the choice of routing signal.",
+   "score": 3
+  },
+  "Q22-k722": {
+   "position": 431,
+   "reason": "A multi-factor classification list for routing tasks, offered as generic guidance without data.",
+   "score": 1
+  },
+  "Q22-k723": {
+   "position": 164,
+   "reason": "A concrete sample-size calculation (150 items catches a 2% defect with 95% probability) for sizing per-stratum review.",
+   "score": 2
+  },
+  "Q22-k725": {
+   "position": 596,
+   "reason": "A generic warning that full review creates bottlenecks.",
+   "score": 1
+  },
+  "Q22-k726": {
+   "position": 482,
+   "reason": "Vague suggestion to separate bulk generation from approval, with little specificity.",
+   "score": 1
+  },
+  "Q22-k727": {
+   "position": 565,
+   "reason": "Finding that confidence scores cluster high, so thresholds must be set relative to observed distributions, could change how confidence-based routing is designed.",
+   "score": 3
+  },
+  "Q22-k729": {
+   "position": 426,
+   "reason": "A concrete sample-size calculation (about 200 items to catch a 1.5% defect) alongside full review of refunds, which could directly shape review budgets.",
+   "score": 3
+  },
+  "Q22-k73": {
+   "position": 367,
+   "reason": "A generic random-sampling percentage suggestion from a guide, without data.",
+   "score": 1
+  },
+  "Q22-k731": {
+   "position": 355,
+   "reason": "A generic warning about over-bypassing review, without data.",
+   "score": 1
+  },
+  "Q22-k732": {
+   "position": 617,
+   "reason": "A generic recommendation to default irreversible actions to human review, which is widely stated.",
+   "score": 1
+  },
+  "Q22-k734": {
+   "position": 157,
+   "reason": "A measured selective-prediction result showing that only 11.5-20% of outputs qualify for autonomy at 5-10% risk, which affects how much must go to human review.",
+   "score": 3
+  },
+  "Q22-k736": {
+   "position": 135,
+   "reason": "An observation that many agents gate on self-reported confidence is corroborative context without measured outcomes.",
+   "score": 1
+  },
+  "Q22-k737": {
+   "position": 474,
+   "reason": "Notes that some deployments have humans approve every suggestion, a minor corroborating observation.",
+   "score": 1
+  },
+  "Q22-k738": {
+   "position": 538,
+   "reason": "Concrete review-capacity arithmetic (500 items, about 33 hours) is useful for sizing a sampling plan, though it is only an example.",
+   "score": 2
+  },
+  "Q22-k74": {
+   "position": 287,
+   "reason": "Gives specific response-rate figures (5–15%) and an extremity bias that weaken user-rating-driven selection, which is decision-relevant.",
+   "score": 2
+  },
+  "Q22-k740": {
+   "position": 9,
+   "reason": "Generic recommendation with no specifics or data.",
+   "score": 0
+  },
+  "Q22-k741": {
+   "position": 621,
+   "reason": "This is a generic recommendation mirroring k18 for reversible outputs.",
+   "score": 1
+  },
+  "Q22-k742": {
+   "position": 4,
+   "reason": "Describes a review rubric, not how outputs are selected for review.",
+   "score": 1
+  },
+  "Q22-k743": {
+   "position": 654,
+   "reason": "Research measurement of selective prediction coverage at a risk level shows confidence gating may cover only a small share of outputs at low risk, which could inform whether to rely on confidence thresholds.",
+   "score": 2
+  },
+  "Q22-k745": {
+   "position": 24,
+   "reason": "Specific risk-tier routing in which externally visible or operational work goes to a designated owner, though vendor-sourced.",
+   "score": 2
+  },
+  "Q22-k746": {
+   "position": 437,
+   "reason": "A specific reproducible, hidden sampling method using a salted hash of the record ID to prevent gaming by the agent or its tuners.",
+   "score": 2
+  },
+  "Q22-k747": {
+   "position": 349,
+   "reason": "This research on selective automation corroborates k10 but reports no results here.",
+   "score": 1
+  },
+  "Q22-k75": {
+   "position": 275,
+   "reason": "A specific routing rule: any disagreement from an independent judge model sends the decision to a human.",
+   "score": 2
+  },
+  "Q22-k76": {
+   "position": 418,
+   "reason": "A human-after-action pattern with sampling for low-risk work, which is a moderately specific design detail.",
+   "score": 2
+  },
+  "Q22-k77": {
+   "position": 441,
+   "reason": "Empirical tuning of abstention thresholds on a reliability diagram, which is a modest design detail with no numbers given.",
+   "score": 2
+  },
+  "Q22-k78": {
+   "position": 345,
+   "reason": "Auto-executing low-risk actions is a generic tiering detail.",
+   "score": 1
+  },
+  "Q22-k79": {
+   "position": 402,
+   "reason": "A concrete sampling-rate figure for low-risk agents that could inform how review budgets are sized.",
+   "score": 2
+  },
+  "Q22-k8": {
+   "position": 36,
+   "reason": "Gives a specific 1-5% random sampling rate for catching drift, though it is vendor guidance.",
+   "score": 2
+  },
+  "Q22-k80": {
+   "position": 290,
+   "reason": "Gives a specific escalation trigger: verdicts that conflict when A/B order is swapped.",
+   "score": 2
+  },
+  "Q22-k81": {
+   "position": 160,
+   "reason": "A generic four-tier risk scheme with approval at the high tier.",
+   "score": 1
+  },
+  "Q22-k82": {
+   "position": 62,
+   "reason": "A generic description of the human-before-action approval pattern.",
+   "score": 1
+  },
+  "Q22-k83": {
+   "position": 165,
+   "reason": "A generic description of stratified oversampling of high-risk categories from a vendor guide.",
+   "score": 1
+  },
+  "Q22-k84": {
+   "position": 289,
+   "reason": "Describes selecting human overrides and clustering them by cause as a high-signal channel, a useful design detail without data.",
+   "score": 2
+  },
+  "Q22-k85": {
+   "position": 228,
+   "reason": "Composing confidence from verification, judge and historical accuracy while down-weighting self-report is a specific design detail.",
+   "score": 2
+  },
+  "Q22-k86": {
+   "position": 363,
+   "reason": "Screening questions for checkpoints are useful but mostly generic advice.",
+   "score": 1
+  },
+  "Q22-k87": {
+   "position": 180,
+   "reason": "A concrete starting escalation threshold (score below 2.5/5 or any zero on a dimension) for judge-to-human routing.",
+   "score": 2
+  },
+  "Q22-k88": {
+   "position": 43,
+   "reason": "Specific method: derive per-task-class error tolerance, take the matching calibrated confidence band from a reliability diagram, and route everything else to a human.",
+   "score": 2
+  },
+  "Q22-k89": {
+   "position": 380,
+   "reason": "Routing medium-risk actions through a deterministic policy engine instead of humans is a specific design detail.",
+   "score": 2
+  },
+  "Q22-k9": {
+   "position": 598,
+   "reason": "Defining concrete failures first is reasonable but generic guidance.",
+   "score": 1
+  },
+  "Q22-k90": {
+   "position": 50,
+   "reason": "A specific, concrete trigger rule (length dropping more than 40% below the agent's rolling average) that adds a new design detail beyond score-based sampling.",
+   "score": 2
+  },
+  "Q22-k91": {
+   "position": 557,
+   "reason": "A specific quantitative threshold (Krippendorff's alpha below 0.80) for when a judge must route to human review could directly shape architecture.",
+   "score": 3
+  },
+  "Q22-k92": {
+   "position": 242,
+   "reason": "Classifying operations by sensitivity, blast radius, reversibility and similar fields before tiering is a useful but fairly generic checklist.",
+   "score": 1
+  },
+  "Q22-k93": {
+   "position": 51,
+   "reason": "Generic vendor description of threshold-triggered review that corroborates other findings without data.",
+   "score": 1
+  },
+  "Q22-k94": {
+   "position": 550,
+   "reason": "Describes a periodic blind pairwise comparison practice that is a selection design but lacks a named practitioner or measured outcome.",
+   "score": 1
+  },
+  "Q22-k95": {
+   "position": 78,
+   "reason": "Notes judge review doubles model cost, motivating sampling, a minor but relevant cost point.",
+   "score": 1
+  },
+  "Q22-k96": {
+   "position": 649,
+   "reason": "A concrete four-tier action classification with examples is a useful design detail, though it is advisory.",
+   "score": 2
+  },
+  "Q22-k97": {
+   "position": 436,
+   "reason": "A specific overturn-rate threshold (30%) for recalibrating escalation, which is an actionable design detail.",
+   "score": 2
+  },
+  "Q22-k98": {
+   "position": 368,
+   "reason": "A specific grounding-check gate that overrides model confidence for RAG outputs is a useful design detail.",
+   "score": 2
+  },
+  "Q22-k99": {
+   "position": 11,
+   "reason": "Specific design detail: layered policy evaluation where any single escalating layer forces human review.",
+   "score": 2
+  }
+ }
+}

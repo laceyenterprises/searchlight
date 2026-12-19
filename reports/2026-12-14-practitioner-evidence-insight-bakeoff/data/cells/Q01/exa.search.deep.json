@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search.deep",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "total": 0.012
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.012
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:17:20.755954Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 9743,
+   "chars_kept": 5505,
+   "clip": true,
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "a140b396080499e34088c2a91d2e236bb0221d592650dabcfbe2192f9ff2e493",
+   "title": "How Stuff uses AI to draft and help fact-check news - WAN-IFRA",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/"
+  },
+  {
+   "chars_delivered": 6429,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-23",
+   "sha256": null,
+   "sha256_kept": "69eff87591f9a9b7c3fa6538013e5ccef21c6b47f916ebec05fe11395581bac3",
+   "title": "How KosovaPress made AI actually work for their newsroom – ipi.media",
+   "url": "https://ipi.media/how-kosovapress-made-ai-actually-work-for-their-newsroom/"
+  },
+  {
+   "chars_delivered": 7528,
+   "chars_kept": 5988,
+   "clip": true,
+   "published": "2026-12-12",
+   "sha256": null,
+   "sha256_kept": "a6ac261e45503cf1b5fbe24bf12b95abe12e57cd176dcd694e3b6ccb2eb75c12",
+   "title": "What AI Adoption in a Kenyan Newsroom Has Taught Me About Leadership During Change - Tuko.co.ke",
+   "url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/"
+  },
+  {
+   "chars_delivered": 8563,
+   "chars_kept": 5992,
+   "clip": true,
+   "published": "2026-05-20",
+   "sha256": null,
+   "sha256_kept": "41ee63fde7dd163853e0a7c8af0a454660561be0737c1e73007fde3e2860faf0",
+   "title": "INMA: Briefly News’ custom-built editorial GPT increases output while safeg...",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity"
+  },
+  {
+   "chars_delivered": 9252,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-28",
+   "sha256": null,
+   "sha256_kept": "9f55eff0a5fa317f4f41237c3512524d394a18dc5703d9580e72d213b30268e2",
+   "title": "Dans le Loir-et-Cher, un magazine régional fait de l’IA le pilier de sa transformation numérique - francenum.gouv.fr",
+   "url": "https://www.francenum.gouv.fr/guides-et-conseils/intelligence-artificielle/automatisation-et-optimisation-des-processus/dans-le"
+  },
+  {
+   "chars_delivered": 6865,
+   "chars_kept": 4719,
+   "clip": true,
+   "published": "2026-10-16",
+   "sha256": null,
+   "sha256_kept": "6a8bad4c0e9c77949449914236a17cb9f63cb77cb9d2adc7fcd9528aef3364a1",
+   "title": "How Nikkei uses AI-assisted drafts to expand corporate coverage - WAN-IFRA",
+   "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/"
+  },
+  {
+   "chars_delivered": 8516,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-25",
+   "sha256": null,
+   "sha256_kept": "9805381b74f33096233c6ca00dd87b75e026f191a19fa82d3d443e2a01840f1c",
+   "title": "In This Cleveland Newsroom, AI Is Writing (But Not Reporting) the News - Columbia Journalism Review",
+   "url": "https://www.cjr.org/news/cleveland-newsroom-ai-rewrite-desk-chris-quinn-plain-dealer.php"
+  },
+  {
+   "chars_delivered": 10199,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-11",
+   "sha256": null,
+   "sha256_kept": "a8fa1867b9453b69b107f17b1ec524b377aaad07da078418989e652dc14a5a03",
+   "title": "The Datebook Experiment: How AI speeds up drafting but slows down trust  - Local News Matters",
+   "url": "https://localnewsmatters.org/2026/02/10/the-datebook-experiment-how-ai-speeds-up-drafting-but-slows-down-trust/"
+  },
+  {
+   "chars_delivered": 8342,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-24",
+   "sha256": null,
+   "sha256_kept": "893fbdaa8777cd0fd7cae4494f573b8c14f133b1af269b46df37bd018b21eb4a",
+   "title": "GenAI Tripled Publishing Content Output | Emerson | Emerson Technology",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing"
+  },
+  {
+   "chars_delivered": 6591,
+   "chars_kept": 4854,
+   "clip": true,
+   "published": "2026-06-01",
+   "sha256": null,
+   "sha256_kept": "360ba8486aafd704d18d98316519e8f3cce08031369e24ef517faeefefa221dd",
+   "title": "How the Haitian Times built a custom GPT editor that cut story production time nearly 67% — Newspack",
+   "url": "https://newspack.com/haitian-times-built-custom-gpt-editor/"
+  }
+ ],
+ "latency_ms": 12744.8,
+ "notices": null,
+ "profile_sha256": "18b3a08c0d3ea8b8458af3dfaf52d4ddf05df3830027d11280525958d79f414d",
+ "question_id": "Q01",
+ "request": {
+  "body": {
+   "additionalQueries": [
+    "editorial team AI-assisted drafting publication throughput",
+    "newsroom AI drafting articles published per week",
+    "AI-assisted writing editorial output productivity study"
+   ],
+   "contents": {
+    "highlights": true,
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "objective": "Find measured changes in publication throughput (articles published per editor or per period, drafting time, turnaround time) at newsrooms and editorial teams after adopting AI-assisted drafting tools. Prioritize primary sources such as publisher case studies, newsroom or industry reports (Reuters Institute, WAN-IFRA, Poynter, Nieman Lab), academic studies, and credible reporting on named organizations. Pages should include specific metrics (percent change in output, articles per week, time saved per article), the sample or organization, the time period, the AI tools used, and any caveats such as quality, editing overhead, or error rates.",
+   "query": "What changes in publication throughput have editorial teams measured after adopting AI-assisted drafting?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "deep"
+  },
+  "headers": {
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "50956d620a9548858a6b00ba1e726171",
+ "response": {
+  "chars": 91440,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:17:08.011100Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

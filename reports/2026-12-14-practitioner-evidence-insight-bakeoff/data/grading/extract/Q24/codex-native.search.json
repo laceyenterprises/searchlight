@@ -1,0 +1,393 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "4915a9bba907e799",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "One retailer measured a **16.3% sales lift** for its chatbot against an automated message saying support was unavailable.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "A cross-border retailer's chatbot showed a 16.3% sales lift against an automated message saying support was unavailable.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=47",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Against staffed support, the estimated lift was **3.7%** and statistically inconclusive.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Against staffed (human-only) support, the retailer chatbot's estimated sales lift was 3.7% and statistically inconclusive.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=47",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**14.8 million visitors across 100 live websites and 14 industries**, May 1\\u2013September 30, 2026.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Javo's field study covered 14.8 million visitors across 100 live websites in 14 industries, May 1–September 30, 2026.",
+   "url": "https://arxiv.org/html/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 80 standard sites split traffic **20% unchanged / 40% Javo / 40% GPT\\u20115.2**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On the 80 standard Javo sites, traffic was split 20% unchanged, 40% Javo, 40% GPT-5.2.",
+   "url": "https://arxiv.org/html/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The 20 staffed sites used **10% unchanged / 30% human / 30% Javo / 30% GPT\\u20115.2**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On the 20 staffed Javo sites, traffic was split 10% unchanged, 30% human, 30% Javo, 30% GPT-5.2.",
+   "url": "https://arxiv.org/html/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Javo increased net revenue per assigned visitor **10.0%** across 85 transactional sites (95% CI **5.1%\\u201314.9%**)",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Against unchanged traffic, Javo increased net revenue per assigned visitor by 10.0% across 85 transactional sites (95% CI 5.1%–14.9%).",
+   "url": "https://arxiv.org/html/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Against GPT\\u20115.2, engaged conversion rose **21.6%** and revenue per assigned visitor **16.9%**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Against GPT-5.2, Javo raised engaged conversion 21.6% and revenue per assigned visitor 16.9%.",
+   "url": "https://arxiv.org/html/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Engaged conversion was **11.26% for Javo vs. 11.20% for humans**, with no statistically significant superiority.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Javo's engaged conversion was 11.26% versus 11.20% for human associates, with no statistically significant superiority.",
+   "url": "https://arxiv.org/html/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Cost per engaged conversation was **$0.06 for Javo, $0.14 for GPT\\u20115.2, and $3.40 for humans**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Cost per engaged conversation was $0.06 for Javo, $0.14 for GPT-5.2, and $3.40 for humans.",
+   "url": "https://arxiv.org/html/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The author is affiliated with Javo.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The Javo study's author is affiliated with Javo.",
+   "url": "https://arxiv.org/html/2610.25461",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Chatbot vs. unavailability message** yielded **+16.3% sales and +21.7% conversion**.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The retailer's chatbot vs. unavailability message comparison yielded +16.3% sales and +21.7% conversion; vs. human-only yielded +3.7% sales and −1.0% conversion, both inconclusive.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=46",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Chatbot with human escalation vs. unavailability message** yielded **+25.0% sales and +29.0% conversion**.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The retailer's chatbot with human escalation vs. the unavailability message yielded +25.0% sales and +29.0% conversion.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=46",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Chatbot with escalation vs. human-only** yielded **+11.5% sales** at the 10% significance level",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Chatbot with escalation vs. human-only yielded +11.5% sales at the 10% significance level.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=46",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a September\\u2013October 2023 randomized experiment with **44,614 observations** in the main comparison.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "The retailer's main comparison had 44,614 observations from a September–October 2023 randomized experiment.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=46",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the retailer randomized more than **30,000 consumers who initiated chargebacks**.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The retailer's chargeback agent was tested against outsourced human follow-up on more than 30,000 consumers initiating chargebacks.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=16",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The platform\\u2019s internal team reported a **15% increase in defense success**.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "The platform's internal team reported a 15% increase in defense success from the chargeback agent, with no significance test given.",
+   "url": "https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2026/MSI_Report_26-112.pdf#page=16",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "randomization by employee ID, with **345 human-only workers**, **302 treatment workers**, and **680,676 chats**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Taobao randomized by employee ID: 345 human-only workers, 302 treatment workers, 680,676 chats.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=12",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Chat duration fell **3.2% overall**, **16.8% for eligible chats**, and **1.8% for ineligible chats**.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "In Taobao's experiment, chat duration fell 3.2% overall and 16.8% for eligible chats.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=12",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ratings fell **0.412 points** for eligible chats and rose **0.091 points** for ineligible chats.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Taobao ratings fell 0.412 points for eligible chats and rose 0.091 for ineligible chats.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=12",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "one-to-one matching on 12 characteristics for **11,069 AI-handled chats**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Taobao matched 11,069 AI-handled chats one-to-one on 12 characteristics to human-only chats.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=14",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Emotional escalations (**8.6%**) took **40.8% longer**, increased repeat contacts **6 percentage points**, and lowered ratings **0.928 points**.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Taobao emotional escalations (8.6%) took 40.8% longer, raised repeat contacts 6 points, and lowered ratings 0.928 points.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=14",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-only resolutions (**35.0%**) were **64.6% shorter**, with ratings down **0.858 points**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Taobao AI-only resolutions (35.0%) were 64.6% shorter, with ratings down 0.858 points.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=14",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**14-day concurrent A/B test, August 14\\u201327**, using equal user-level hash buckets and nearly **two million users per arm**.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Meituan ran a 14-day concurrent A/B test of its ATLAS-guided agent against the incumbent production agent with nearly two million users per arm.",
+   "url": "https://arxiv.org/html/2608.30685#S4.SS5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Read-through increased **2.84%**, effective queries **0.89%**, merchant-card exposures **4.23%**, and paid orders **6.13%**.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Meituan's agent raised paid orders 6.13% and read-through 2.84%, with p < 0.0001.",
+   "url": "https://arxiv.org/html/2608.30685#S4.SS5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paid transaction value rose an estimated **4.51%**, with **p = 0.1355**.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Meituan's estimated paid transaction value rose 4.51% but was not significant (p = 0.1355).",
+   "url": "https://arxiv.org/html/2608.30685#S4.SS5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Card Management lifted self-service **4.90 percentage points** (95% CI **4.08\\u20135.71**, **n = 27,800**)",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Nubank's Card Management agent lifted self-service 4.90 percentage points (n = 27,800) in a live A/B test versus Card Delivery.",
+   "url": "https://arxiv.org/html/2609.30137#S5.SS2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "self-service rose **8.82 points**, p95 latency fell **25%**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Nubank's replacement model, in a live test against the incumbent Card Management model, raised self-service 8.82 points and cut p95 latency 25%.",
+   "url": "https://arxiv.org/html/2609.30137#S5.SS2",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The paper gives no calendar dates or traffic splits for the live tests.",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Nubank's live tests had no calendar dates or traffic splits reported.",
+   "url": "https://arxiv.org/html/2609.30137#S5.SS2",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**28-day** trial with **29,526 merchants**, **30 representatives**, and **9,842 merchants per arm**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "MAS4BE's 28-day trial with 29,526 merchants used three arms: existing propensity ranker, ranker plus contact recency, and full system.",
+   "url": "https://arxiv.org/html/2611.36894#S4.SS5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "rose from **1.85% to 2.43%** for full vs. incumbent (**+0.58 percentage points**, **p = 0.018**)",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "MAS4BE first paid annual subscription purchases rose from 1.85% to 2.43% for full system vs. incumbent (p = 0.018).",
+   "url": "https://arxiv.org/html/2611.36894#S4.SS5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Full vs. no sandbox yielded **+0.54 points** in the secondary comparison and again in a preregistered replication",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Full MAS4BE vs. a version without sandbox signals yielded +0.54 points, replicated in a preregistered replication.",
+   "url": "https://arxiv.org/html/2611.36894#S4.SS5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a **48-portfolio factorial trial** independently toggled the ranking signal and the agent state shown to reps.",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "MAS4BE ran a 48-portfolio factorial trial toggling the ranking signal and agent state independently.",
+   "url": "https://arxiv.org/html/2611.36894",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "observed first-purchase gains at caps of **5, 10, 15, and 20** were **11.7%, 17.3%, 17.0%, and 16.4%**",
+   "quote_found": false,
+   "source_index": 10,
+   "text": "MAS4BE tested daily contact caps against a cap of three, with gains of 11.7%, 17.3%, 17.0%, and 16.4% at caps 5, 10, 15, 20.",
+   "url": "https://arxiv.org/html/2611.36894",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "each round used **10% of live traffic against an equally sized control**.",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Kuaishou ran each round on 10% of live traffic against an equally sized control.",
+   "url": "https://arxiv.org/html/2608.04625#S5.SS3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The agent took **five iterations over eight days** and reached **+4.829% cart GMV**",
+   "quote_found": false,
+   "source_index": 11,
+   "text": "Kuaishou's experts needed 10 iterations over 14 days to reach +2.679% cart GMV, while the agent needed five iterations over eight days to reach +4.829%.",
+   "url": "https://arxiv.org/html/2608.04625#S5.SS3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The author reports maintained cycle time and **99% fewer escalations**.",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "A Harvard Data Science Review supply-chain case compared manual tracking before deployment with the SCOM agent after deployment, reporting 99% fewer escalations.",
+   "url": "https://hdsr.mitpress.mit.edu/pub/fdzqkh85/download/pdf#page=9",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Sample size, measurement dates, and a parallel control are undisclosed.",
+   "quote_found": false,
+   "source_index": 12,
+   "text": "The supply-chain case did not disclose sample size, measurement dates, or a parallel control.",
+   "url": "https://hdsr.mitpress.mit.edu/pub/fdzqkh85/download/pdf#page=9",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "approximately **40% of all Q3 support issues** were resolved without a human, up from **about one-third in Q2**",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "Airbnb reported about 40% of Q3 support issues resolved without a human, up from about one-third in Q2.",
+   "url": "https://s26.q4cdn.com/656283129/files/content_files/Airbnb-Q3-2026-Earnings-Call-Transcript.pdf#page=5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**support cost per booking fell more than 17% year over year**",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "Airbnb reported support cost per booking fell more than 17% year over year.",
+   "url": "https://s26.q4cdn.com/656283129/files/content_files/Airbnb-Q3-2026-Earnings-Call-Transcript.pdf#page=5",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The call did not disclose a randomized holdout, a matched comparison, or the assistant\\u2019s isolated contribution to the cost change.",
+   "quote_found": false,
+   "source_index": 13,
+   "text": "Airbnb did not disclose a randomized holdout or matched comparison for the assistant's contribution.",
+   "url": "https://s26.q4cdn.com/656283129/files/content_files/Airbnb-Q3-2026-Earnings-Call-Transcript.pdf#page=5",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**38.7%** of respondents answering the baseline question compared their agent with existing software, traditional automation, or human execution. **26%** said no meaningful baseline existed.",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "In a survey of 86 deployments, 38.7% of respondents compared agents with existing software, traditional automation, or human execution; 26% said no meaningful baseline existed.",
+   "url": "https://arxiv.org/html/2512.04123v4#S6.SS1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**75%** of the interviewed cases used no formal benchmark set",
+   "quote_found": false,
+   "source_index": 14,
+   "text": "75% of interviewed production cases used no formal benchmark set.",
+   "url": "https://arxiv.org/html/2512.04123v4#S6.SS1",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q24",
+ "render": {
+  "chars_in": 12903,
+  "chars_out": 12903,
+  "citations_mapped": 15,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "1fa67623d9c1cb2d"
+}

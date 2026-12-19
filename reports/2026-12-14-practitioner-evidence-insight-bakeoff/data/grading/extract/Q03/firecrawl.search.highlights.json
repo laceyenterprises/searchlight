@@ -1,0 +1,160 @@
+{
+ "arm_id": "firecrawl.search.highlights",
+ "cell_sha": "8d6156020cbbf520",
+ "claims": [
+  {
+   "capture_status": "capture_failed: near_empty",
+   "quote": "Editorial teams must review AI-processed drafts carefully to confirm that clarity, tone, and disciplinary expectations are preserved.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Apex CoVantage states that editorial teams must carefully review AI-processed drafts to confirm that clarity, tone, and disciplinary expectations are preserved.",
+   "url": "https://www.apexcovantage.com/resources/blog/rethinking-editorial-workflows-in-the-age-of-ai",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "has formalized AI as a first-pass sensitivity flag in its workflow documentation",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "An unnamed imprint, placed by sources within the Hachette Book Group umbrella, has formalized AI as a first-pass sensitivity flag in its workflow documentation.",
+   "url": "https://publishingpost.com/the-ai-assist-reckoning-inside-big-five-editorial-departments-2/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The New Zealand publisher built four AI workflows to draft and fact-check stories from live feeds, including court decisions and police releases.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Stuff, a New Zealand publisher, built four AI workflows to draft and fact-check stories from live feeds such as court decisions and police releases.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The person assigned responsibility for that editorial stage.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The article's FAQ on AI in publishing workflows states that the person assigned responsibility for a given editorial stage is the one accountable for that stage.",
+   "url": "https://publishingdigitaldaily.com/ai-in-publishing-workflows/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Association of American Publishers has not issued guidance on AI use in editorial workflows.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Association of American Publishers has not issued guidance on AI use in editorial workflows.",
+   "url": "https://publishingpost.com/ai-in-the-editorial-room-whos-using-it-whos-lying-about-it/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One article from assignment to publish, gated by a single editor.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Sanity's workflow cookbook describes an 'Editorial review' example in which a single article moves from assignment to publish, gated by a single editor.",
+   "url": "https://www.sanity.io/docs/workflows/cookbook",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A manuscript under review is seen by the Editorial Team, the reviewers assigned to it, and — where their subject expertise is needed",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Stacks Journal's editorial policy states that a manuscript under review is seen by the Editorial Team and the reviewers assigned to it, and by a Section Editor or Editorial Board member where subject expertise is needed.",
+   "url": "https://stacksjournal.org/editorial-policies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "with human readers engaged subsequently on a manuscript-by-manuscript editorial judgment call",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "At that imprint, human readers are engaged after the AI first pass, with the decision made on a manuscript-by-manuscript editorial judgment call.",
+   "url": "https://publishingpost.com/the-ai-assist-reckoning-inside-big-five-editorial-departments-2/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In eight weeks, they sent 414 drafts to its publishing system, with journalists deciding what to publish.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In eight weeks, Stuff's AI workflows sent 414 drafts to its publishing system, with journalists deciding what to publish.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The Authors Guild’s updated model contract language, released in April 2026, addresses AI use in manuscript production and cover design",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Authors Guild's updated model contract language, released in April 2026, addresses AI use in manuscript production and cover design.",
+   "url": "https://publishingpost.com/ai-in-the-editorial-room-whos-using-it-whos-lying-about-it/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Assignment**: a writer takes the open commission.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In Sanity's editorial review workflow, the assignment stage has a writer take the open commission.",
+   "url": "https://www.sanity.io/docs/workflows/cookbook",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "for an ethics evaluation, a conflicting set of reviews, or an appeal — a Section Editor or Editorial Board member.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Stacks Journal brings in a Section Editor or Editorial Board member for subject expertise in three situations: an ethics evaluation, a conflicting set of reviews, or an appeal.",
+   "url": "https://stacksjournal.org/editorial-policies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A five-person team from editorial, product, engineering and design built the workflows through the WAN-IFRA and OpenAI AI Futures Lab.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Stuff's workflows were built by a five-person team drawn from editorial, product, engineering and design through the WAN-IFRA and OpenAI AI Futures Lab.",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "but does not speak to AI-assisted acquisition or editorial assessment.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The Authors Guild's model contract language does not address AI-assisted acquisition or editorial assessment, so it gives no guidance on assigning subject-matter review of AI-assisted drafts.",
+   "url": "https://publishingpost.com/ai-in-the-editorial-room-whos-using-it-whos-lying-about-it/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Drafting**: the assigned writer writes, then submits for review.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In Sanity's editorial review workflow, the assigned writer drafts and then submits the article for review.",
+   "url": "https://www.sanity.io/docs/workflows/cookbook",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the “Editorial Team” includes the Editor-in-Chief and Stacks Journal’s editorial staff.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Stacks Journal defines its Editorial Team as the Editor-in-Chief together with the journal's editorial staff.",
+   "url": "https://stacksjournal.org/editorial-policies/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Subworkflows give each document in a release its own review.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Sanity's workflows feature, in early access, includes subworkflows that give each document in a release its own review.",
+   "url": "https://www.sanity.io/docs/workflows/cookbook",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q03"
+}

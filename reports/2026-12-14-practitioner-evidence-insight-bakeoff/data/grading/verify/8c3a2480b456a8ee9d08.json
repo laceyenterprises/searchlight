@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "da5a4b393774761f",
+ "resolved_url": "https://arize.com/blog/ai-agent-observability-why-production-systems-need-a-reasoning-layer/",
+ "url": "https://arize.com/blog/ai-agent-observability-why-production-systems-need-a-reasoning-layer/",
+ "verdicts": {
+  "Arize recommends prioritizing traces for review that involve sensitive tools, policy decisions, long loops, anomalous cost, repeated retries or high-value business actions, since uniform sampling can miss rare consequential trajectories.": 1
+ },
+ "version": "insight-verify-v4"
+}

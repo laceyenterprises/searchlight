@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "c88f62800f58efff",
+ "resolved_url": "https://www.human-i-t.org/ai-disclosure/",
+ "url": "https://www.human-i-t.org/ai-disclosure/",
+ "verdicts": {
+  "Human-I-T requires AI-assisted content to pass a non-negotiable four-stage editorial review process, even if AI contributed only minimally.": 1,
+  "Human-I-T requires AI-assisted content with a significant AI role to carry a clear, prominent label such as \"AI-Assisted Content\" at the point of publication.": 1,
+  "Human-I-T requires Organizational-Critical Content to be formally signed off by an appropriately licensed professional, even if only partially drafted by AI.": 1,
+  "Human-I-T requires all content where AI contributed, even minimally, to pass a non-negotiable four-stage editorial review process.": 1,
+  "Human-I-T requires final content, even if partially AI-drafted, to be reviewed and formally signed off by an appropriately licensed professional.": 0,
+  "Human-I-T requires high-value content to use original images, videos, or audio showing direct engagement with its work.": 1,
+  "Human-I-T requires high-value content to use original images, videos, or audio showing direct engagement, such as photos of refurbishment facilities.": 1,
+  "Human-I-T requires personal narratives and testimonials to be provided and verified by human contributors with clear consent and fair compensation.": 1,
+  "Human-I-T requires proprietary impact metrics to be reverse fact-checked against internal, non-public data ledgers.": 1,
+  "Human-I-T requires proprietary impact metrics, such as the 57% social services metric, to be reverse fact-checked against internal, non-public data ledgers.": 1,
+  "Human-I-T's Stage 1 requires a human editor to review AI-assisted drafts for robotic tone, unnecessary length, or generic content, and to ensure brand voice alignment.": 1,
+  "Human-I-T's Stage 1 review has a human editor check AI drafts for robotic tone, unnecessary length, or generic fluff, and for brand voice alignment.": 1,
+  "Human-I-T's Stage 2 acceptance criterion is that a dedicated fact-checker verifies every claim, quote, and statistic using multiple authoritative external sources.": 1,
+  "Human-I-T's Stage 2 requires a dedicated fact-checker to verify every claim, quote, and statistic using multiple authoritative external sources.": 1,
+  "Human-I-T's Stage 3 requires integration of non-replicable human elements such as original media, first-hand stories, and unique insights.": 1,
+  "Human-I-T's Stage 4 requires formal sign-off by a Content Manager or licensed professional confirming the content passed all editorial, accuracy, and ethical stages.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "f68002128dfd6b0c",
+ "resolved_url": "https://www.spikefrost.com/en/blog/reduce-support-response-time-with-ai-agents",
+ "url": "https://www.spikefrost.com/en/blog/reduce-support-response-time-with-ai-agents",
+ "verdicts": {
+  "Spikefrost recommends judging success by whether resolution time drops without CSAT falling, tracked alongside first-response time, deflection-that-actually-resolved and escalation rate. It gives no measured figures.": 1,
+  "Spikefrost states that AI agents can reduce first-response time to seconds for routine support questions, which it describes as the biggest gain.": 1,
+  "Spikefrost states that resolution time falls when the AI agent can take actions such as refunds and updates itself rather than routing the customer onward.": 1
+ },
+ "version": "insight-verify-v4"
+}

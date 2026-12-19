@@ -1,0 +1,502 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "ff032fdcf30d218a",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "While I was not publishing, the existing articles continued answering questions, appearing in search results, and bringing new readers to the site.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The sahansera.dev engineering blog continued to attract readers during a long publishing break, as its existing articles kept appearing in search results and bringing in new readers.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We tried increasing output from 4 posts/month to 10 posts/month for a 6-week period. Traffic didn't increase proportionally.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The sodio.tech team found that raising output from 4 to 10 posts per month for six weeks did not raise traffic proportionally, because the higher-frequency posts were thinner, ranked poorly, and created more consolidation work later.",
+   "url": "https://sodio.tech/blogs/we-published-600-blog-posts-nobody-read-here-is-the-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When we cut our own cadence from five posts a week to two, total impressions dropped about 20% in month one and recovered by month three.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "TechTide AI (Alex Cinovoj) reported that cutting its own LinkedIn cadence from five posts a week to two dropped total impressions about 20% in month one, with recovery by month three.",
+   "url": "https://clawli.ai/blog/stop-posting-daily",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I published two posts in 2023, none in 2024, and returned with seven posts in 2025.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Sahan Serasinghe's engineering blog published two posts in 2023, none in 2024, and seven in 2025, and during the gap the existing articles kept answering questions and bringing new readers.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Eleven of the 42 portfolios in our study replaced human freelancers with semi-automated AI workflows in late 2025, dropping their direct cost per article from $1,140 down to $185",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Eleven of the 42 audited portfolios that replaced human freelancers with semi-automated AI workflows and tripled output to sixty posts a month saw direct cost per article fall from $1,140 to $185.",
+   "url": "https://press.farm/we-audited-42-publishing-portfolios-on-building-a-high-traffic-blog-in/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "strong writing that only lives on the blog rewards the people who already found us and does almost nothing to create new finders no matter the platform",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The PAICE blog's authors state that its roughly 170-post daily corpus showed that strong writing living only on the blog rewards people who already found it and does almost nothing to create new readers.",
+   "url": "https://paice.substack.com/p/from-daily-to-deliberate-the-paice",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Weekly reviews are useful for catching problems early, but they are usually too short for judging search performance.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The source describes weekly reviews as useful for catching early problems but usually too short to judge search performance, and does not report any engineering blog's readership changes after a cadence change.",
+   "url": "https://feedroad.com/how-to-measure-blog-content-performance-without-getting-lost-in-analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Daily visits grew from 92 (October) to 119 (February) — a **29% increase with no new content.**",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "inblog's B2B blog published zero posts for four consecutive months (Nov 2025–Feb 2026), yet its average daily visits rose from 92 in October to 119 in February, a 29% increase.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The first three months saw almost no change in inbound volume.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Pravin Kumar's solo blog saw almost no change in inbound volume during the first three months of daily publishing, with a small uptick in month four.",
+   "url": "https://www.pravinkumar.co/blog/six-months-daily-webflow-publishing-inbound-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "I published two posts in 2023, none in 2024, and returned with seven posts in 2025.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The sahansera.dev author published two posts in 2023, none in 2024, and seven posts in 2025, so the cadence was irregular rather than consistent.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The top 8% of posts drove 71% of organic traffic. The bottom 60% of posts received fewer than 50 sessions over their entire lifetime.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "After an audit of about 600 posts, the sodio.tech team found the top 8% of posts drove 71% of organic traffic, while the bottom 60% received fewer than 50 sessions over their lifetime.",
+   "url": "https://sodio.tech/blogs/we-published-600-blog-posts-nobody-read-here-is-the-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Comments per post roughly doubled.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "After TechTide AI reduced its posting cadence, comments per post roughly doubled.",
+   "url": "https://clawli.ai/blog/stop-posting-daily",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "While I was not publishing, the existing articles continued answering questions, appearing in search results, and bringing new readers to the site.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "While the blog was not publishing, its existing articles continued to appear in search results and bring new readers to the site.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "nine of those eleven domains experienced a site-wide crawl-budget contraction and a 44% drop in average impressions per newly indexed page.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Within ninety days of scaling automated drafts, nine of the eleven AI-workflow domains had a site-wide crawl-budget contraction and a 44% drop in average impressions per newly indexed page.",
+   "url": "https://press.farm/we-audited-42-publishing-portfolios-on-building-a-high-traffic-blog-in/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A post that travels is worth more than three posts that don’t. Fewer, stronger, built to leave the property.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The PAICE blog moved from a weekday post to two posts a week (Tuesdays and Thursdays), arguing that a post that travels is worth more than several that don't.",
+   "url": "https://paice.substack.com/p/from-daily-to-deliberate-the-paice",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Publishing consistency:** are you actually maintaining your intended cadence?",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The source suggests tracking publishing consistency (whether a blog maintains its intended cadence) as a content-health check, without reporting readership outcomes of cadence changes.",
+   "url": "https://feedroad.com/how-to-measure-blog-content-performance-without-getting-lost-in-analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Total monthly visits climbed from 2,854 to 3,328.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "During inblog's four-month publishing gap, total monthly visits climbed from 2,854 to 3,328.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "monthly qualified inbound moving from the historical two to four range up to the six to nine range.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "After about five to six months of daily publishing, Pravin Kumar's monthly qualified inbound conversations rose from a historical two to four to six to nine.",
+   "url": "https://www.pravinkumar.co/blog/six-months-daily-webflow-publishing-inbound-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The growth was not driven by a perfectly consistent publishing schedule.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The sahansera.dev blog's growth was not driven by a consistent publishing schedule.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average position improved by 6.3 places for consolidated posts versus 0.8 places for a control group of untouched posts over the same period.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Consolidating 74 overlapping posts into 18 longer pieces with 301 redirects improved average ranking position by 6.3 places, compared with 0.8 places for an untouched control group.",
+   "url": "https://sodio.tech/blogs/we-published-600-blog-posts-nobody-read-here-is-the-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Inbound conversations (the only metric that pays) went up, and the quality shifted",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "TechTide AI reported that inbound conversations increased after the cadence cut, and their quality shifted toward more substantive replies.",
+   "url": "https://clawli.ai/blog/stop-posting-daily",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By 1 August 2026, the blog had accumulated **463,362 recorded pageviews**.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The blog recorded 155,886 additional pageviews over roughly its last three years, after 307,476 in its first three and a half years, for a lifetime total of 463,362 pageviews by 1 August 2026.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Dividing $185 by the 14 monthly visits those AI-assisted posts actually averaged still yielded an effective cost of $1.10 per visit, and the bounce rate on those sessions averaged 86.4%.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "AI-assisted posts averaged only 14 monthly visits, with an 86.4% bounce rate on those sessions.",
+   "url": "https://press.farm/we-audited-42-publishing-portfolios-on-building-a-high-traffic-blog-in/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there’s a strong corpus that gets read by professionals, cited in conversations, and increasingly parsed by AI agents",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The PAICE blog says its daily run built a body of work that is now read by professionals, cited in conversations, and increasingly parsed by AI agents.",
+   "url": "https://paice.substack.com/p/from-daily-to-deliberate-the-paice",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They are frequent enough to support course correction and slow enough to show real movement.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The source recommends monthly reviews as the most practical baseline for most creators because they are frequent enough for course correction yet slow enough to show real movement.",
+   "url": "https://feedroad.com/how-to-measure-blog-content-performance-without-getting-lost-in-analytics",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Organic visits did decline slightly (846 → 727), but total traffic more than compensated.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "inblog's organic visits declined slightly during the publishing gap (846 to 727) even though total traffic grew.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Prospects arrived having read three or four posts, with specific questions",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Prospects arriving after month four were more pre-qualified, having read several posts, and conversion from conversation to engagement rose alongside volume.",
+   "url": "https://www.pravinkumar.co/blog/six-months-daily-webflow-publishing-inbound-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "By 1 August 2026, the blog had accumulated **463,362 recorded pageviews**.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The sahansera.dev blog recorded 463,362 pageviews between its December 2019 launch and 1 August 2026, with 307,476 in the first three and a half years and 155,886 over the following three years.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Pages with >100 monthly sessions | 31 | 67 |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "After moving to keyword-driven topic clusters, the number of sodio.tech pages with over 100 monthly sessions rose from 31 to 67 between Q3 2023 and Q1 2024.",
+   "url": "https://sodio.tech/blogs/we-published-600-blog-posts-nobody-read-here-is-the-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Two well-evidenced posts a week beat five observations, on every metric we track.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The author reports that two well-evidenced posts a week beat five observations on every metric TechTide AI tracks.",
+   "url": "https://clawli.ai/blog/stop-posting-daily",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just five articles account for roughly 46% of all the pageviews the blog has recorded since launch.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Five articles account for roughly 46% of all pageviews since launch, and the top article (an in-memory caching introduction from January 2020) remains the site's largest entry point years later.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Those same articles generated a median of just 47 non-branded organic clicks per month at the six-month mark, down from 310 clicks for comparable keywords two years earlier.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The 29 high-volume portfolios publishing three or more informational posts weekly saw a median of 47 non-branded organic clicks per month per article at six months, down from 310 for comparable keywords two years earlier.",
+   "url": "https://press.farm/we-audited-42-publishing-portfolios-on-building-a-high-traffic-blog-in/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We published 38 posts in March-April 2026 (including 29 programmatic SEO comparison posts). Daily visits surged from 119 to 177 (+49%).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "After inblog published 38 posts in March–April 2026 (including 29 programmatic SEO comparison posts), daily visits rose from 119 to 177, a 49% increase.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Personal posts about how I run the practice consistently produced the most direct conversations",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Personal posts about how Pravin Kumar runs the practice (pricing, client screening, time management) produced the most direct conversations, though not the most traffic.",
+   "url": "https://www.pravinkumar.co/blog/six-months-daily-webflow-publishing-inbound-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Just five articles account for roughly 46% of all the pageviews the blog has recorded since launch.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Five articles account for roughly 46% of all pageviews recorded by sahansera.dev since launch.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Average session duration | 1m 42s | 2m 19s |",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "After the cluster approach, average session duration at sodio.tech rose from 1m 42s to 2m 19s.",
+   "url": "https://sodio.tech/blogs/we-published-600-blog-posts-nobody-read-here-is-the-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Total impressions usually dip for a few weeks and then recover as engagement quality rises.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The blog says total impressions usually dip for a few weeks after posting less, then recover as engagement quality rises.",
+   "url": "https://clawli.ai/blog/stop-posting-daily",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An article published last month should not be compared directly with one that has accumulated search traffic for six years. Lifetime totals reward age.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The author notes newer articles have far fewer lifetime views than 2020-2021 posts, but argues lifetime totals reward age, so recent posts should not be compared directly with older ones.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "organic non-branded pipeline had fallen by 38% year over year while his blended editorial cost per qualified demo had spiked from $610 to $2,140.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "A Series B software founder's team publishing twenty-two posts a week grew the blog from 340 to 1,760 URLs, while organic non-branded pipeline fell 38% year over year.",
+   "url": "https://press.farm/we-audited-42-publishing-portfolios-on-building-a-high-traffic-blog-in/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We published 16 posts in May 2025 — our highest single month. Daily visits jumped from 70 to 93 (+33%).",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "inblog's highest-volume month, May 2025 with 16 posts, saw daily visits jump from 70 to 93 (+33%).",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The categories that drove the least direct inbound were Industry News and Design.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Industry News and Design posts drove the least direct inbound; they brought traffic and AI-engine citations from early-journey visitors and supported topical authority.",
+   "url": "https://www.pravinkumar.co/blog/six-months-daily-webflow-publishing-inbound-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The break had not erased the audience.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The author reports that the sahansera.dev audience was not lost after the publishing break, and the return to writing in 2025 brought new topics.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Zero measurable impact on search traffic, minimal social engagement.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The sodio.tech team reports that repurposing posts as LinkedIn articles had no measurable effect on search traffic and minimal social engagement.",
+   "url": "https://sodio.tech/blogs/we-published-600-blog-posts-nobody-read-here-is-the-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Search impressions and clicks during the first 28 and 90 days",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The author plans to move to time-normalised measures for new posts, such as search impressions and clicks over the first 28 and 90 days and views per 30 days since publication.",
+   "url": "https://sahansera.dev/what-i-learned-growing-engineering-blog-463000-pageviews/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "average organic clicks across those 60 rewritten pages had risen by only 6.2%, nowhere near enough to pay back the $108,000 spent on the overhaul.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Rewriting 60 declining informational guides into 4,500-word pillars raised average organic clicks only 6.2%, not enough to repay the $108,000 spent.",
+   "url": "https://press.farm/we-audited-42-publishing-portfolios-on-building-a-high-traffic-blog-in/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Mar 2026 (resumed) | 923 | Recovery |",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "inblog's organic visits recovered to 923 in March 2026 after publishing resumed, from a plateau of 727–845 during the gap and a 979 peak in September 2025.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a meaningful share of new inbound conversations were referencing posts they found through ChatGPT or Perplexity rather than Google.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "By month five, a meaningful share of new inbound conversations at Pravin Kumar's blog referenced posts found via ChatGPT or Perplexity rather than Google.",
+   "url": "https://www.pravinkumar.co/blog/six-months-daily-webflow-publishing-inbound-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Years later, it is still the largest entry point to the site.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The sahansera.dev author's top article, an in-memory caching introduction published in January 2020, remains the site's largest entry point years later.",
+   "url": "https://dev.to/sahan/i-grew-an-engineering-blog-from-0-to-463000-pageviews-heres-what-worked-gmj",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The thin posts dilute your crawl budget, fragment your authority, and eventually need to be cleaned up anyway.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The sodio.tech team concludes that quality per post matters more than volume, and that thin posts dilute crawl budget and fragment authority.",
+   "url": "https://sodio.tech/blogs/we-published-600-blog-posts-nobody-read-here-is-the-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Yet those exact articles generated 61.8% of all net-new referring domains, 54.3% of all organic product signups, and 73.1% of all clickable citations",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Proprietary-data articles were 9.4% of URLs but generated 54.3% of organic product signups and 73.1% of clickable AI-engine citations.",
+   "url": "https://press.farm/we-audited-42-publishing-portfolios-on-building-a-high-traffic-blog-in/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Our data shows that 3-8 posts per month maintained growth momentum.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "inblog reported that its 3–8 posts per month maintained growth momentum, and it recommends a minimum of 2–4 posts per month to maintain crawl freshness and topical signals.",
+   "url": "https://inblog.ai/blog/publishing-frequency-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Posts with strong answer-first structure and proper schema markup were getting cited disproportionately",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Posts with answer-first structure and schema markup were cited disproportionately by AI engines, even when Google traffic to them was modest.",
+   "url": "https://www.pravinkumar.co/blog/six-months-daily-webflow-publishing-inbound-2026",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content starts paying out at the 6-12 month mark for a domain in the DR 20-40 range",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The sodio.tech team says content typically starts paying out at 6-12 months for a DR 20-40 domain, so it is the wrong channel for traffic within 30 days.",
+   "url": "https://sodio.tech/blogs/we-published-600-blog-posts-nobody-read-here-is-the-data",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "34 of the 42 teams were actively losing money on their content budgets because they were still fighting a volume war",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "34 of the 42 teams were losing money on content budgets while competing on volume.",
+   "url": "https://press.farm/we-audited-42-publishing-portfolios-on-building-a-high-traffic-blog-in/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The fatigue cost was the one that nearly stopped the cadence.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Daily publishing caused fatigue that nearly stopped the cadence around day 110; adding shorter, lighter and roundup post formats preserved it.",
+   "url": "https://www.pravinkumar.co/blog/six-months-daily-webflow-publishing-inbound-2026",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q06"
+}

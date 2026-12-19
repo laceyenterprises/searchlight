@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "fd2b3a87188ed909",
+ "resolved_url": "https://www.bulkpublish.com/blog/linkedin-engagement-rate-benchmarks/",
+ "url": "https://www.bulkpublish.com/blog/linkedin-engagement-rate-benchmarks/",
+ "verdicts": {
+  "By format, LinkedIn company page engagement rates (by impressions) are: multi-image 6.45%, video 6.00%, image 5.30%, text only 4.50%, poll 4.20%, link post 3.25%.": 1,
+  "LinkedIn native document (carousel PDF) posts have the highest engagement rate by format at 7.00% (by impressions), up 14% year on year.": 1,
+  "LinkedIn's 5.20% average is calculated against impressions, not followers, whereas the same study's Instagram figure of 0.48% is calculated against followers.": 1,
+  "Socialinsider's 2026 LinkedIn benchmark reports an average company page engagement rate of 5.20%, up 8% year on year, across 1.3 million posts from 16,645 business pages.": 1,
+  "The benchmark covers business pages only and does not provide a number for personal profiles, as no comparable large-sample 2026 study with a stated methodology was found.": 1,
+  "The same LinkedIn post can measure 6.25% by impressions, 8.06% by reach, or 2.08% by followers, so the denominator changes the rate substantially.": 1
+ },
+ "version": "insight-verify-v4"
+}

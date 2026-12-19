@@ -1,0 +1,240 @@
+{
+ "arm_id": "codex-native.search",
+ "cell_sha": "ad69153a80a65538",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "the median to a substantive solution or agreed incident update fell from **21h 52m to 22m**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In a Habr-reported distribution-software support queue, the median time to a substantive solution or agreed incident update fell from 21h 52m to 22m after the AI agent launch.",
+   "url": "https://habr.com/ru/articles/1102936/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the 90th percentile from **211h 41m to 76h 36m**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the same queue, the 90th percentile time to a substantive solution or agreed incident update fell from 211h 41m to 76h 36m.",
+   "url": "https://habr.com/ru/articles/1102936/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the median fell from **70h 18m to 49h 02m**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the same queue, median time to formal CRM closure fell from 70h 18m to 49h 02m.",
+   "url": "https://habr.com/ru/articles/1102936/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the 90th percentile from **307h 50m to 188h 29m**",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the same queue, the 90th percentile time to formal CRM closure fell from 307h 50m to 188h 29m.",
+   "url": "https://habr.com/ru/articles/1102936/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the agent resolved 1,647 requests (**53.5%**, median **12m**)",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "After launch, the Habr-reported agent resolved 1,647 requests (53.5%) with a median of 12 minutes.",
+   "url": "https://habr.com/ru/articles/1102936/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "escalated 743 to engineers (**6h 46m**), and 688 bypassed it (**about 19h**)",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the Habr-reported queue, 743 requests escalated to engineers had a median of 6h 46m, and 688 requests that bypassed the agent took about 19h.",
+   "url": "https://habr.com/ru/articles/1102936/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "compared 1,876 unique closed requests from June 16–July 15 with 3,078 from July 17–August 15",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The Habr comparison used 1,876 closed requests before launch and 3,078 after, excluding the July 16 launch day.",
+   "url": "https://habr.com/ru/articles/1102936/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**average resolution time fell from more than 8 hours to 5 minutes**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Cocoatech's average resolution time fell from more than 8 hours to 5 minutes within two months of launch, per SupportYourApp.",
+   "url": "https://supportyourapp.com/case-studies/ai-customer-service-cocoatech/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "CoSupport AI handled **81% of chat volume**",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "CoSupport AI handled 81% of Cocoatech's chat volume.",
+   "url": "https://supportyourapp.com/case-studies/ai-customer-service-cocoatech/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**greater than 87% drop in customer-support resolution time**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Anthropic reported Lyft saw a greater than 87% drop in customer-support resolution time.",
+   "url": "https://assets.claude.com/facbb36f20bcded62b3295402d5ba517a4eac900.pdf#page=10",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**greater than 30% improvement in decision accuracy**",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Anthropic reported a greater than 30% improvement in decision accuracy at Lyft.",
+   "url": "https://assets.claude.com/facbb36f20bcded62b3295402d5ba517a4eac900.pdf#page=10",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "median full resolution of **4m 12s for autonomous tickets** and **38m for tickets a human touched**",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Northwind's median full resolution was 4m 12s for autonomous tickets and 38m for tickets a human touched in the first six live weeks.",
+   "url": "https://oldara.com/blogs/blog/case-study-ai-agent-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The agent resolved **71%** autonomously and escalated **13%**.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Northwind's agent resolved 71% of tickets autonomously and escalated 13%.",
+   "url": "https://oldara.com/blogs/blog/case-study-ai-agent-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Median first response, a separate measure, fell from **6h 40m to 47s**.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "Northwind's median first response time fell from 6h 40m to 47s.",
+   "url": "https://oldara.com/blogs/blog/case-study-ai-agent-customer-support",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**30% of customer questions resolved by AI alone** and described AI-handled tickets as resolving **“429% faster.”**",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Wall Art Brand had 30% of customer questions resolved by AI alone one month after go-live, with AI-handled tickets described as resolving 429% faster.",
+   "url": "https://supportyourapp.com/case-studies/faster-resolution-ai-customer-service-case-study/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Average post-sales case resolution fell from **2.28 days to 1.76 days**",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Italiaonline's average post-sales case resolution time fell from 2.28 days to 1.76 days after the live Salesforce email-triage rollout.",
+   "url": "https://dam.nttdata.com/api/public/content/4499149895_Italiaonline-Agentforce-case-study?v=93d9367a#page=3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "about **70%** were correctly assigned and **14%** were answered and closed automatically",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "Within a few months at Italiaonline, about 70% of cases were correctly assigned and 14% were answered and closed automatically.",
+   "url": "https://dam.nttdata.com/api/public/content/4499149895_Italiaonline-Agentforce-case-study?v=93d9367a#page=3",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**647 workers and 680,676 chats**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Alibaba's randomized deployment involved 647 workers and 680,676 chats.",
+   "url": "https://arxiv.org/pdf/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It fell **3.2% overall**, **16.8% for AI-eligible chats**, and **1.8% for ineligible chats**.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Alibaba's experiment, chat duration fell 3.2% overall, 16.8% for AI-eligible chats and 1.8% for ineligible chats.",
+   "url": "https://arxiv.org/pdf/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ratings fell **0.412 points** for eligible chats and rose **0.091 points** for ineligible chats.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In Alibaba's experiment, ratings fell 0.412 points for eligible chats and rose 0.091 points for ineligible chats.",
+   "url": "https://arxiv.org/pdf/2605.14830",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**35.0%** had no escalation and were **64.6% shorter** than matched human-only chats",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Among 11,069 Alibaba AI-handled chats, the 35.0% with no escalation were 64.6% shorter than matched human-only chats.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **44.1%** with algorithm-triggered technical escalation were **19.1% longer**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Alibaba chats with algorithm-triggered technical escalation (44.1%) were 19.1% longer than matched human-only chats.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **8.6%** flagged for customer frustration or doubt were **40.8% longer**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Alibaba chats flagged for customer frustration or doubt (8.6%) were 40.8% longer, with 6 percentage points more recontacts and ratings 0.928 points lower.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The **12.3%** with proactive human takeover were **9.5% longer**",
+   "quote_found": false,
+   "source_index": 8,
+   "text": "Alibaba chats with proactive human takeover (12.3%) were 9.5% longer, with ratings 0.524 points lower.",
+   "url": "https://arxiv.org/pdf/2605.14830#page=13",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "failures across all pods from **10:20 to 15:30 UTC**",
+   "quote_found": false,
+   "source_index": 9,
+   "text": "Zendesk's AI Agents outage on November 3, 2026 ran from 10:20 to 15:30 UTC across all pods, including failed human handoffs.",
+   "url": "https://support.zendesk.com/hc/en-us/articles/11498997023386-Service-Incident-November-3-2026-AI-Agents-AI-agents-are-unresponsive",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q23",
+ "render": {
+  "chars_in": 7526,
+  "chars_out": 7526,
+  "citations_mapped": 11,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "a92c33592d3dae40"
+}

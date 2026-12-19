@@ -1,0 +1,26 @@
+{
+ "capture": "captured",
+ "digest": "e0b9c127f4c39fb0",
+ "resolved_url": "https://www.favikon.com/favlab/linkedin-engagement-rate-benchmark",
+ "url": "https://www.favikon.com/favlab/linkedin-engagement-rate-benchmark",
+ "verdicts": {
+  "Favikon calls a 2% LinkedIn engagement rate excellent almost everywhere and extraordinary above 50,000 followers.": 1,
+  "Favikon median creator-profile rates per follower: 0.93% (1K–10K), 0.29% (10K–50K), 0.13% (50K–100K), 0.05% (100K–500K), 0.02% (500K+).": 1,
+  "Favikon reports a median follower-based rate of 0.93% for 1k–10k followers, 0.29% for 10k–50k, 0.13% for 50k–100k, 0.05% for 100k–500k, and 0.02% for 500k+.": 1,
+  "Favikon reports median follower-based rates for indexed creators of 0.93% (1K–10K), 0.29% (10K–50K), 0.13% (50K–100K), 0.05% (100K–500K), and 0.02% (500K+).": 1,
+  "Favikon's LinkedIn benchmark is based on 499 profiles, about 100 per follower tier.": 1,
+  "Favikon's September 2026 spot check of 499 creator profiles found a median engagement rate of 0.93% for 1,000–10,000 followers.": 1,
+  "Favikon's median LinkedIn creator engagement rates against followers are 0.93% (1K–10K), 0.29% (10K–50K), 0.13% (50K–100K), 0.05% (100K–500K) and 0.02% (500K+).": 1,
+  "Favikon's median LinkedIn engagement rate for creator profiles with 1K–10K followers is 0.93%.": 1,
+  "Favikon's median LinkedIn engagement rate for profiles with 100K–500K followers is 0.05%.": 1,
+  "Favikon's median LinkedIn engagement rate for profiles with 10K–50K followers is 0.29%.": 1,
+  "Favikon's median LinkedIn engagement rate for profiles with 500K+ followers is 0.02%.": 1,
+  "Favikon's median LinkedIn engagement rate for profiles with 50K–100K followers is 0.13%.": 1,
+  "Favikon's middle half of profiles fell between 0.51% and 2.49% in the 1K–10K band and 0.12% and 0.59% in the 10K–50K band.": 0,
+  "Favikon's sample was 499 LinkedIn creator profiles, roughly 100 per band, from September 2026.": 1,
+  "Favikon's spot check found a median engagement rate of 0.02% for creators with 500,000+ followers.": 1,
+  "Favikon's spot check found a median engagement rate of 0.05% for creators with 100,000–500,000 followers.": 1,
+  "Favikon's spot check found a median engagement rate of 0.29% for 10,000–50,000 followers.": 1
+ },
+ "version": "insight-verify-v4"
+}

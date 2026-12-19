@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "729b9e7b8eae8b7a",
+ "resolved_url": "https://postinstantly.com/guides/how-often-to-post-on-linkedin",
+ "url": "https://postinstantly.com/guides/how-often-to-post-on-linkedin",
+ "verdicts": {
+  "AuthoredUp's personal-profile data showed median impressions per post rising from 679 at 1 post a week to 959 at 6 to 7 posts a week, then falling to 586 at 8 or more, with engagement rate dropping to 1.79%.": 1,
+  "Buffer found that, versus posting once a week, 2 to 5 posts a week brought about 1,182 more impressions per post, 6 to 10 brought 5,001 more, and 11 or more brought 16,946 more.": 1,
+  "Buffer's analysis of 2M+ posts from 94,000+ accounts, comparing each account against itself, found that posting more per week was associated with more impressions per post.": 1,
+  "MagicPost's comparison of 26,428 creators (1,000 to 10,000 followers) found median likes per post fell from 29 to 8 as posting frequency rose, while likes per week rose from 11 to 114; it shows correlation, not cause.": 1,
+  "Vista Social found that brands already posting 14+ times a week who tripled their pace saw 22% fewer impressions per post, though that group was only 63 to 87 profiles.": 1,
+  "Vista Social's within-profile analysis of LinkedIn brand profiles found 3% fewer impressions per post in weeks with 1.25 to 2 times the usual posting volume, and 7% fewer at 3 times or more.": 1
+ },
+ "version": "insight-verify-v4"
+}

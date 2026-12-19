@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "c9c573511ea10631",
+ "resolved_url": "https://aitopics.org/doc/news:046166ED",
+ "url": "https://aitopics.org/doc/news:046166ED",
+ "verdicts": {
+  "CNET added an editor's note to its AI-written articles saying they were being reviewed for accuracy, with corrections to be issued if errors were found.": 1,
+  "CNET added an editor's note to its AI-written articles saying they were under review for accuracy, with corrections to be issued if errors were found.": 1,
+  "CNET added the review note after being notified of major errors in at least one of its machine-written financial explainers.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "4f8dd07c11f64234",
+ "resolved_url": "https://medium.com/@chandi.academic/ai-agents-arent-a-business-case-until-you-can-measure-what-they-change-c58b48d1d112",
+ "url": "https://medium.com/@chandi.academic/ai-agents-arent-a-business-case-until-you-can-measure-what-they-change-c58b48d1d112",
+ "verdicts": {
+  "TSIA instructs customer success teams to isolate retention gains from AI agents using a holdout group of accounts.": 0,
+  "TSIA measures AI agent ROI over 12 months against a baseline taken before the agent goes live.": 0,
+  "TSIA says freed agent hours count as savings only when headcount or contractor spend goes down.": 0,
+  "TSIA's customer value management research holds that a pre-change measurement is needed to prove any change.": 0
+ },
+ "version": "insight-verify-v4"
+}

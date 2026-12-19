@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "047a1fd53146cb81",
+ "resolved_url": "https://proedit.com/ai-content-review-and-validation/",
+ "url": "https://proedit.com/ai-content-review-and-validation",
+ "verdicts": {
+  "ProEdit asks clients to name the stakeholders responsible for final decisions, and it does not replace the organization's accountable decision-makers.": 1,
+  "ProEdit delivers a list of unresolved questions requiring client or subject-matter review as part of its AI content review deliverables.": 1,
+  "ProEdit describes a responsible AI content workflow as one that establishes who owns the content, who reviews it, which sources are authoritative, and who makes the final publication decision.": 1,
+  "ProEdit describes a responsible workflow as one that establishes content ownership, reviewers, authoritative sources, and who makes the final publication decision.": 1,
+  "ProEdit evaluates important information against approved sources or refers it to the appropriate subject-matter expert, rather than treating unsupported AI output as its own proof.": 1,
+  "ProEdit flags items needing decisions from the client's subject-matter experts, legal counsel, compliance professionals, or other responsible stakeholders as part of the editorial workflow.": 1,
+  "ProEdit incorporates checks into the editorial workflow and flags items needing decisions from the client's subject-matter experts, legal counsel, compliance professionals, or other responsible stakeholders.": 1,
+  "ProEdit's content validation checks important claims against approved sources and can identify information that needs confirmation from a subject-matter expert, legal team, compliance reviewer, or other responsible stakeholder.": 1,
+  "ProEdit's high-risk review support applies enhanced review criteria and identifies content requiring approval from subject-matter, legal, regulatory, compliance, or safety specialists.": 1,
+  "ProEdit's high-risk review support identifies AI-assisted content that requires approval from subject-matter, legal, regulatory, compliance, or safety specialists.": 1,
+  "ProEdit's reviewers escalate decisions to the appropriate client stakeholders.": 1,
+  "ProEdit's reviewers verify important information against approved sources and determine when additional subject-matter expertise is required.": 1
+ },
+ "version": "insight-verify-v4"
+}

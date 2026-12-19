@@ -1,0 +1,547 @@
+{
+ "arm_id": "brave.search.split",
+ "cell_sha": "c4a52c411c5c6aa6",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A 2 × 2 laboratory experiment with a university-community sample (*N* = 412) compared AI-attributed and human-attributed closely matched article versions",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "In a 2×2 lab experiment (N=412, university-community sample) with Tobii Pro eye-tracking, AI-attributed article versions were compared with human-attributed, closely matched versions across high- and low-salience topics.",
+   "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/jasp-70084/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Only 33% believe journalists routinely check AI outputs before publication, which suggests the discomfort is substantially about perceived diligence rather than about the tool.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In the Reuters Institute's global panel, only 33% believe journalists routinely check AI outputs before publication, which suggests discomfort with AI news is substantially about perceived diligence rather than the tool itself.",
+   "url": "https://noah-news.com/never-ask-a-reader-what-they-want/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "there wasn’t one consistent audience reaction to AI disclosure",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "Nielsen Norman Group's review found that reactions to AI disclosure are not uniform: in some studies disclosure lowered ratings of trustworthiness, authenticity, or quality, while in others it had no measurable effect.",
+   "url": "https://www.nngroup.com/articles/disclose-ai-paced/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the mild label significantly lowered credibility relative to no label (4.55 versus 4.75 on a seven-point scale; p = 0.01)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "In a Korean national quota-sampled survey experiment (n = 923), a mild \"AI-assisted, editorially reviewed\" label significantly lowered perceived credibility of the same news article relative to no label (4.55 vs 4.75 on a seven-point scale, p = 0.01).",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "45% of respondents felt comfortable with news produced mostly by a person with AI assistance.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In a Reuters Institute online survey across nine countries (published 29 October 2026), 45% of respondents felt comfortable with news produced mostly by a person with AI assistance.",
+   "url": "https://www.aup.com.ua/en/novostien/ai-journalism-authorship-trust-yurychko/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "disclosing AI authorship triggers feelings of betrayal among readers, negatively affecting perceptions of employer attractiveness.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Haupt, Wannow and Freidank (2026) found that readers perceive AI-generated employer-branding image text as equal to human-generated text when the author remains unknown, but disclosing AI authorship triggers feelings of betrayal that lower perceived employer attractiveness.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23409444261496297",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI disclosure significantly reduced the perceived credibility of correct information while unexpectedly increasing the perceived credibility of misinformation.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "A within-subjects experiment (N = 433) found a truth-falsity crossover effect: AI disclosure reduced perceived credibility of correct science information but increased perceived credibility of misinformation.",
+   "url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the headline finding across them was that people who disclosed AI use were trusted less than people who didn't disclose it.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Schilke and Reimann's 2025 paper, based on 13 experiments and a meta-analysis, found that people who disclosed AI use were trusted less than people who did not disclose it.",
+   "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In this 3×2×2 mixed factorial study with 40 participants, we investigate how three levels of AI disclosures (none, one-line, detailed)",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "In a 3×2×2 mixed factorial study with 40 participants, the researchers measured news reader trust across three AI disclosure levels (none, one-line, detailed), two news types (politics, lifestyle) and two AI involvement levels (low, high).",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "A 2 × 2 laboratory experiment with a university-community sample (*N* = 412) compared AI-attributed and human-attributed closely matched article versions",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "A 2×2 laboratory eye-tracking experiment (N = 412, university-community sample) compared AI-attributed and human-attributed closely matched news articles across high- and low-salience topics.",
+   "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-attributed versions received lower overall credibility and media-trust ratings, higher production–process trust",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "AI-attributed articles received lower overall credibility and media-trust ratings but higher production–process trust than human-attributed versions.",
+   "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/jasp-70084/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "found 12% comfortable with news produced entirely by AI, against 62% comfortable with news made entirely by humans.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The Reuters Institute found 12% of respondents comfortable with news produced entirely by AI, versus 62% comfortable with news made entirely by humans.",
+   "url": "https://noah-news.com/never-ask-a-reader-what-they-want/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "reviewed 47 studies of how readers react to AI authorship and disclosure in news",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Licenji and Hoxha reviewed 47 studies of reader reactions to AI authorship and disclosure in news and found no consistent reaction, with results varying by news type, publisher credibility, and audience characteristics.",
+   "url": "https://www.nngroup.com/articles/disclose-ai-paced/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "whereas the strong label did not (4.71; ≈ no label)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The strong \"AI-generated, editorially reviewed\" label did not reduce perceived credibility relative to no label (4.71, approximately equal to no label), so the effect of label intensity was not monotonic.",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For news produced mostly by AI with some human oversight, the figure was 19%.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "In the same Reuters Institute survey, only 19% of respondents felt comfortable with news produced mostly by AI with some human oversight.",
+   "url": "https://www.aup.com.ua/en/novostien/ai-journalism-authorship-trust-yurychko/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "AI authorship disclosure reduces PWOM and loyalty; effect mediated by reduced perceived authenticity and moral disgust",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Kirk and Givi (2025) found that AI authorship disclosure reduces positive word-of-mouth and customer loyalty, mediated by reduced perceived authenticity and increased moral disgust, with the effect weaker for factual content and when AI only edits.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23409444261496297",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Negative attitudes towards AI significantly moderated these effects, whereas audience involvement exerted only limited influence.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In the study, readers' negative attitudes towards AI significantly moderated the disclosure effects, while audience involvement had only limited influence.",
+   "url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "93.8% wanted journalists to disclose AI use, and 91.5% said it mattered a lot to know whether and how a human was involved",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A Trusting News cohort survey reported in September 2024 found 93.8% of newsroom audience respondents wanted journalists to disclose AI use.",
+   "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We evaluated readers’ trust through the News Media Trust questionnaire (Strömbäck et al., 2020) at both article and outlet levels, source-checking behavior, and subscription behavior.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Trust was measured with the News Media Trust questionnaire at article and outlet levels, plus source-checking and subscription behaviors, and supplemented by semi-structured interviews.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "AI-attributed versions received lower overall credibility and media-trust ratings, higher production–process trust",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "AI-attributed article versions received lower overall credibility and media-trust ratings but higher production–process trust than human-attributed versions.",
+   "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "longer fixations and more re-fixations on factual-claim regions",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Readers of AI-attributed articles showed longer fixations and more re-fixations on factual-claim regions.",
+   "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/jasp-70084/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Spelling and grammar: 55%. Translation: 53%. Rewriting for different audiences: 30%. Generating a realistic image where no photograph exists: 26%.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Reuters Institute respondents' comfort with AI in news varied by task: 55% for spelling and grammar, 53% for translation, 30% for rewriting for different audiences, 26% for generating realistic images, and 19% for artificial presenters.",
+   "url": "https://noah-news.com/never-ask-a-reader-what-they-want/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "found no consistent effect on trust or credibility penalty.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Of the 47 studies, only 10 explicitly told readers AI was involved and isolated the effect of disclosure; these found no consistent trust or credibility penalty.",
+   "url": "https://www.nngroup.com/articles/disclose-ai-paced/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The effect, though small (η² = 0.01), is robust and concentrated on trust, accuracy, and fairness judgments.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The credibility effect of AI labelling was small (η² = 0.01) but robust, and was concentrated on trust, accuracy, and fairness judgments.",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Among those who had used AI for news in the preceding week, 72% reported trusting its answers. Ukraine was not included.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Among Reuters Institute survey respondents who had used AI for news in the preceding week, 72% reported trusting its answers; Ukraine was not included in the survey.",
+   "url": "https://www.aup.com.ua/en/novostien/ai-journalism-authorship-trust-yurychko/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Use of AI-generated social media posts led to significantly lower credibility of the post, eWOM intentions, and brand loyalty.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Brüns and Meißner (2024) found that AI-generated social media posts had significantly lower credibility, eWOM intentions and brand loyalty, with the effect mediated by brand authenticity.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23409444261496297",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In journalism, it can paradoxically undermine public trust and reduce perceived accuracy [Toff & Simon, 2025; Altay & Gilardi, 2024].",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Some prior studies in journalism found that AI disclosure can reduce public trust and perceived accuracy (Toff & Simon, 2025; Altay & Gilardi, 2024).",
+   "url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "62% were fine with fully human-made news, 43% when a human led with some AI help, 21% when AI played a bigger role with a human still in the loop, and only 12%",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Reuters Institute's 2025 report found reader comfort with news fell as AI control increased: 62% for fully human-made, 43% for human-led with some AI help, 21% for bigger AI role with human in the loop, and 12% for entirely AI-made.",
+   "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "detailed disclosures led to lower trust questionnaire scores and lower subscription rates, whereas one-line and no disclosure conditions yielded similar trust scores and subscription rates.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Detailed AI disclosures lowered trust questionnaire scores and subscription rates, while one-line and no-disclosure conditions yielded similar trust scores and subscription rates.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "longer fixations and more re-fixations on factual-claim regions",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Readers of AI-attributed articles showed longer fixations and more re-fixations on factual-claim regions, indicating more visual scrutiny of claims.",
+   "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Readers also spent more time on the AI disclosure zone and returned to it more often, while supplementary-link clicking did not decline.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Readers spent more time on the AI disclosure zone and returned to it more often, while supplementary-link clicking did not decline.",
+   "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/jasp-70084/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "less transparent at minus 8, less accurate at minus 8 and less trustworthy at minus 18.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Audiences expect AI to make news cheaper (net +29) and more up to date (+16), but less transparent (-8), less accurate (-8) and less trustworthy (-18).",
+   "url": "https://noah-news.com/never-ask-a-reader-what-they-want/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The AI disclosure did not reduce either how much money message recipients sent or their rating of the other person’s trustworthiness.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In Purcell and colleagues' trust game with real money, labeling messages as AI-assisted did not reduce the amount of money recipients sent or their trustworthiness ratings of the other player.",
+   "url": "https://www.nngroup.com/articles/disclose-ai-paced/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "a three-arm experiment embedded in a nationally quota-sampled survey of Korean adults (n = 923)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The study was a three-arm experiment in which the same news article carried no label, a mild label, or a strong label, embedded in a nationally quota-sampled survey of 923 Korean adults.",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nor do they prove that a technology disclosure alone increases trust in a newsroom.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Yurychko cautions that the Reuters Institute figures do not prove that a technology disclosure alone increases trust in a newsroom; they describe attitudes toward how news is produced, not general acceptance or rejection of AI.",
+   "url": "https://www.aup.com.ua/en/novostien/ai-journalism-authorship-trust-yurychko/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "News attributed to AI (vs. human) is perceived as less credible, effect is mediated by source anthropomorphism and subsequently negative expectancies",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Waddell (2018) found that news attributed to AI was perceived as less credible than news attributed to a human, mediated by source anthropomorphism and negative expectancies.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23409444261496297",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "disclosure does not necessarily reduce authenticity and can even enhance credibility [Kirkby et al., 2023; Cheng et al., 2022].",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Studies in marketing and consumer contexts have found that AI disclosure does not necessarily reduce authenticity and can even enhance credibility.",
+   "url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A Bynder survey of 2,000 people in the US and UK found 63% preferred ai-generated content to be disclosed, with a split by country: 69% in the US and 56% in the UK.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A Bynder survey of 2,000 people in the US and UK found 63% preferred AI-generated content to be disclosed, with 69% in the US and 56% in the UK.",
+   "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "participants checked sources the least in the no disclosure condition, followed by one-line disclosure, and the most in the detailed disclosure condition.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Source-checking was least frequent with no disclosure, higher with one-line disclosure, and highest with detailed disclosure.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Readers also spent more time on the AI disclosure zone and returned to it more often, while supplementary-link clicking did not decline.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Readers spent more time on the AI disclosure zone and returned to it more often, while supplementary-link clicking did not decline.",
+   "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Topic salience amplified the credibility and media-trust deficits.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Topic salience amplified the credibility and media-trust deficits for AI-attributed articles.",
+   "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/jasp-70084/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Comfort with AI-generated news runs from 44% in India to 11% in the UK.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "Comfort with AI-generated news varies sharply by country, from 44% in India to 11% in the UK.",
+   "url": "https://noah-news.com/never-ask-a-reader-what-they-want/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "telling readers that AI had *generated* *the content* lowered how they rated the quality of both argumentative essays and creative stories.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In Li and team's experiment, disclosing that AI generated content lowered quality ratings for both argumentative essays and creative stories, while disclosing AI only edited the text lowered ratings for creative stories but not essays.",
+   "url": "https://www.nngroup.com/articles/disclose-ai-paced/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Support for a mandatory-labelling policy was high in every arm (about 5.7 of 7) and only marginally responsive to the label shown",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Support for a mandatory AI-labelling policy was high in every arm (about 5.7 of 7) and only marginally responsive to the label shown.",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "At least one significant issue appeared in 45% of assessed responses; 31% had serious sourcing issues.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "An EBU and BBC study, in which journalists from 22 public service media organisations in 18 countries assessed four AI assistants in 14 languages, found at least one significant issue in 45% of responses and serious sourcing issues in 31%. This measures accuracy of AI news answers, not disclosure effects on trust.",
+   "url": "https://www.aup.com.ua/en/novostien/ai-journalism-authorship-trust-yurychko/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Disclosure of AI authorship led to lower evaluations but did not alter message rankings.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Lim and Schmälzle (2024) found that disclosing AI authorship of health prevention messages lowered evaluations but did not change message rankings; negative attitudes toward AI reduced preference for AI-generated messages.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23409444261496297",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "disclosure has been shown to consistently lower audience evaluations on measures like perceived effectiveness, argument strength, and perceived quality",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "In science communication (vaccines, vaping, medical advice), prior research consistently found AI disclosure lowered audience evaluations such as perceived effectiveness, argument strength, and quality.",
+   "url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "content labeled \"AI-generated\" landing as the least credible option. Content labeled \"AI-assisted\" or \"AI-influenced\" was received more favorably",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "A 2026 experimental review of AI disclosure labels found that content labeled 'AI-generated' had the lowest message credibility, while 'AI-assisted' or 'AI-influenced' labels were received more favorably.",
+   "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI involvement did not show considerable differences in trust questionnaire responses, high AI involvement often led to more source-checking and lower subscription",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "High AI involvement did not considerably change trust questionnaire responses, but often led to more source-checking and lower subscription.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Topic salience amplified the credibility and media-trust deficits.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "Topic salience amplified the credibility and media-trust deficits for AI-attributed articles.",
+   "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "is consistent with selective scrutiny, although it does not demonstrate successful verification.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The gaze pattern is consistent with selective scrutiny of factual claims, but it does not demonstrate successful verification.",
+   "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/jasp-70084/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "In Germany, 54% are uncomfortable with news produced primarily by AI while 34% accept human-led AI-assisted news",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "In Germany, 54% are uncomfortable with news produced primarily by AI, while 34% accept human-led AI-assisted news.",
+   "url": "https://noah-news.com/never-ask-a-reader-what-they-want/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "ratings decreased as the** **disclosed** **percentage of** **AI involvement increased",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Nakano and team found that readers' ratings of an author decreased as the disclosed percentage of AI involvement increased.",
+   "url": "https://www.nngroup.com/articles/disclose-ai-paced/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "did not differ across arms once a non-orthogonal bid assignment was controlled (p = 0.18)",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Willingness to pay an annual levy to fund labelling regulation did not differ across label arms once the non-orthogonal bid assignment was controlled (p = 0.18).",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Visits to Google pages with an AI summary produced clicks on ordinary search results in 8% of cases, compared with 15% without one.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "A Pew Research Center analysis of 900 US adults' search activity (March 2025) found clicks on ordinary results in 8% of visits to pages with an AI summary versus 15% without; it measures user behaviour, not disclosure or trust, and does not prove causation.",
+   "url": "https://www.aup.com.ua/en/novostien/ai-journalism-authorship-trust-yurychko/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "AI (vs. human) written and combined content are evaluated equally credible.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "Wölker and Powell (2021) found that AI-written, human-written and combined news content were evaluated as equally credible, and message credibility did not mediate news selection.",
+   "url": "https://journals.sagepub.com/doi/10.1177/23409444261496297",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI disclosure may decrease audiences’ perceptions of the reliability and persuasiveness of the content, their empathy and their willingness to follow health advice",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "Prior work suggests AI disclosure may decrease perceived reliability and persuasiveness of content, empathy, and willingness to follow health advice.",
+   "url": "https://jcom.sissa.it/article/pubid/JCOM_2501_2026_A09/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI disclosures often reduced trust in specific stories, both in live reporting and in A/B tests, though how much depended on how the AI use was framed.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "Trusting News's 2025 newsroom experiments, including A/B tests, found AI disclosures often reduced trust in specific stories, with the size of the effect depending on how the AI use was framed.",
+   "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "source-checking behavior was primarily driven by interest in the topic, followed by trust, whereas trust was the main factor influencing subscription decisions.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "Interviews suggested source-checking was driven mainly by topic interest then trust, whereas trust was the main factor in subscription decisions; about two-thirds preferred detailed disclosures.",
+   "url": "https://arxiv.org/html/2601.09620v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "is consistent with selective scrutiny, although it does not demonstrate successful verification.",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The gaze pattern is consistent with selective scrutiny of factual claims but does not demonstrate that verification succeeded.",
+   "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jasp.70084",
+   "verdict": "unverifiable"
+  }
+ ],
+ "question_id": "Q05"
+}

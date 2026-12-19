@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "9415262c6edbba41",
+ "resolved_url": "https://blog.box.com/content-workflow-automation",
+ "url": "https://blog.box.com/content-workflow-automation",
+ "verdicts": {
+  "Box Relay supports assigning content to the right reviewer and advancing it automatically from draft to approved to published through rule-driven and status-based workflows.": 1,
+  "Box Shield and Box Governance support the review and approval roles of legal, compliance, and brand stakeholders by applying access controls, threat detection, and retention policies to drafts and final assets.": 1,
+  "Box describes final approval as potentially involving stakeholders outside the content team, such as department leaders, legal reviewers, compliance teams, product owners, and brand or marketing leaders.": 1,
+  "Box describes subject-matter experts as confirming accuracy for technical or specialized content, alongside editors and proofreaders who improve language, structure, tone, clarity and consistency.": 1,
+  "Box notes that status-based workflows need defined owners and transition rules for each status label, otherwise work can remain in one stage indefinitely.": 1,
+  "Box says automation can route drafts, notify reviewers and update statuses, but should not bypass required editorial, subject-matter, legal, compliance, or brand reviews.": 1,
+  "Box says structured sign-off makes review mandatory and creates a record of what was reviewed, what changed, and who authorized publication.": 1,
+  "Box says workflow automation can route drafts, notify reviewers and update statuses but should not bypass required editorial, subject-matter, legal, compliance, or brand reviews.": 1,
+  "Box states that AI-assisted drafts and summaries still require editorial, brand, legal, or compliance review before advancing in a content workflow.": 1,
+  "Box states that AI-assisted drafts and summaries still require editorial, brand, legal, or compliance review before advancing, so automation should not bypass required checkpoints.": 1,
+  "Box's AI product management director describes Box AI review-stage tools as operating with a human in the loop.": 1,
+  "Box's Relay feature routes content for review, assigns it to the right reviewer, and advances it automatically from draft to approved to published using rule-driven, status-based automation.": 1,
+  "In a Box managed workflow, marking a draft as ready can route it to an editor, notify required reviewers, update the asset's status and make progress visible to the project manager.": 1
+ },
+ "version": "insight-verify-v4"
+}

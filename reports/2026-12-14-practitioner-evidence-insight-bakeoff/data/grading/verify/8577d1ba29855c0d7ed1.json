@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "c69180ac79adef19",
+ "resolved_url": "https://winder.ai/ai-agent-evaluation-testing-guide/",
+ "url": "https://winder.ai/ai-agent-evaluation-testing-guide/",
+ "verdicts": {
+  "The guide describes an adversarial set that grows from failures: a model is asked to generate more examples the system will fail on, and these are kept, turning one bug into a family of cases.": 1,
+  "The guide recommends starting with twenty to fifty hand-written cases drawn from real failures, citing Anthropic's number.": 1,
+  "The guide says Anthropic makes the same point: converting user-reported failures into test cases keeps the suite pointed at real usage.": 1,
+  "The guide says synthetic cases should be generated from the shapes of real traffic rather than imagination, with first-party cookbooks from Databricks and Langfuse.": 1,
+  "The guide says user feedback makes good cases because a thumbs-down plus an answer to what would have made it a thumbs up gives both an eval case and its rubric.": 1,
+  "The winder.ai guide says every production incident should become a permanent eval case, prioritised by user impact.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "186525d757c4366e",
+ "resolved_url": "https://blacksigsystems.com/resources/how-much-of-our-customer-support-can-ai-handle",
+ "url": "https://blacksigsystems.com/resources/how-much-of-our-customer-support-can-ai-handle",
+ "verdicts": {
+  "A study of the staggered rollout of a generative AI assistant to 5,172 customer support agents (Brynjolfsson, Li and Raymond, QJE, May 2025) found access raised issues resolved per hour by 15% on average.": 1,
+  "In the generative AI assistant study, gains were concentrated among less experienced and lower-skilled agents, who improved both speed and quality, while the most experienced agents saw small speed gains and small quality declines.": 1
+ },
+ "version": "insight-verify-v4"
+}

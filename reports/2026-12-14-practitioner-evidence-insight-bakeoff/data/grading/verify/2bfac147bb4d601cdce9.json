@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "c2e4c095ef160b0e",
+ "resolved_url": "https://github.com/lao-tseu-is-alive/Talunor/blob/main/docs/decisions/0002-provenance-from-source.md",
+ "url": "https://github.com/lao-tseu-is-alive/Talunor/blob/main/docs/decisions/0002-provenance-from-source.md",
+ "verdicts": {
+  "Talunor treats an LLM's interpretation of tool output as `model_inferred` and reserves `tool_observed` for verified tools asserting deterministic structured facts.": 1,
+  "Talunor's model_inferred web-page facts have a 0.5 base confidence.": 1
+ },
+ "version": "insight-verify-v4"
+}

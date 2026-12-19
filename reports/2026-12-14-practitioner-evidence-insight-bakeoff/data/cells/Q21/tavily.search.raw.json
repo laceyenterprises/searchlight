@@ -1,0 +1,174 @@
+{
+ "arm_id": "tavily.search.raw",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 2.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.016
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.7,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:02:36.810200Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2453,
+   "chars_kept": 2453,
+   "clip": false,
+   "published": null,
+   "sha256": "cee02aafb1f61ee926ac8974cdb5f15147e31e9b324f3663479879fb0855d667",
+   "sha256_kept": "cee02aafb1f61ee926ac8974cdb5f15147e31e9b324f3663479879fb0855d667",
+   "title": "Evaluation Harness for Production AI Agents",
+   "url": "https://globalnodes.com/blogs/how-to-build-an-evaluation-harness-for-production-ai-agents"
+  },
+  {
+   "chars_delivered": 16966,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-18",
+   "sha256": null,
+   "sha256_kept": "b4c741de13f003d31df6a324a50ea9fd11c3ed3366a40524e7f31596c4862f37",
+   "title": "Agent eval cold starts are breaking production readiness for AI teams",
+   "url": "https://nhimg.org/articles/agent-eval-cold-starts-are-breaking-production-readiness-for-ai-teams"
+  },
+  {
+   "chars_delivered": 46041,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-10",
+   "sha256": null,
+   "sha256_kept": "a7bb4fb5ebce28463872d44823550c812facfece6506ac67b55a51ea6207fda7",
+   "title": "AI Agent Evaluation in Production: Traces to Test Suites",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites"
+  },
+  {
+   "chars_delivered": 20595,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-04",
+   "sha256": null,
+   "sha256_kept": "350c4ada1f39bb4c72d2a4e5dbdc6f14b95085fcd1b5328559e5e51e2b0bccc2",
+   "title": "Online Evaluation for AI Agents: Monitor Production Quality",
+   "url": "https://getnetra.ai/blog/online-evaluation-for-ai-agents-how-to-monitor-production-quality"
+  },
+  {
+   "chars_delivered": 5714,
+   "chars_kept": 3807,
+   "clip": true,
+   "published": "2026-06-26",
+   "sha256": null,
+   "sha256_kept": "b28597eeab32904476a714869a742ff3c77876f3b421b570cb815ac9baaf0e39",
+   "title": "AgentX Launches an Evaluation Framework for AI Agents – Blog | LinkLoot",
+   "url": "https://linkloot.io/blog/agentx-ai-agent-evaluation-framework"
+  },
+  {
+   "chars_delivered": 42953,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-10",
+   "sha256": null,
+   "sha256_kept": "a061c1aa92452a123a0355d6bf6e7cc4d85c374b3616d78aadbc95fc5e996e2b",
+   "title": "AI Agent Evaluation in Production: Traces to Test Suites",
+   "url": "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites"
+  },
+  {
+   "chars_delivered": 74,
+   "chars_kept": 74,
+   "clip": false,
+   "published": null,
+   "sha256": "76bdd64e7f9fe456b3a4e16eddf6008bb46c3ba0c68565ec040695d49ee0ed17",
+   "sha256_kept": "76bdd64e7f9fe456b3a4e16eddf6008bb46c3ba0c68565ec040695d49ee0ed17",
+   "title": "AI agent evaluation at production scale: what governance teams miss",
+   "url": "https://nhimg.org/community/ai-beyond-identity/ai-agent-evaluation-at-production-scale-what-governance-teams-miss"
+  },
+  {
+   "chars_delivered": 63,
+   "chars_kept": 63,
+   "clip": false,
+   "published": null,
+   "sha256": "a443a943f05aabaf3918e0ab6f5dd5ee91fa34425c000fdeeb448b2fd065b692",
+   "sha256_kept": "a443a943f05aabaf3918e0ab6f5dd5ee91fa34425c000fdeeb448b2fd065b692",
+   "title": "AI Agents in Production: Evaluation Framework | appamass",
+   "url": "https://appamass.com/en/blog/moving-ai-agents-to-production-evaluation-framework-1h95w5hzp9hmoy8hnsxo"
+  },
+  {
+   "chars_delivered": 42828,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-09",
+   "sha256": null,
+   "sha256_kept": "cbd152101ddc89a483d62f811d0345052fd0dfcffcab3b117f053b339b748574",
+   "title": "Demystifying evals for AI agents \\ Anthropic",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  },
+  {
+   "chars_delivered": 265085,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-19",
+   "sha256": null,
+   "sha256_kept": "2bb309025fb8d796f414a813585769617de03c044081e49586d8da6bd0e5ef58",
+   "title": "Emerging Trends in AI Agent Evaluation",
+   "url": "https://sage.cs.princeton.edu/trends/emerging-trends-paper.pdf"
+  }
+ ],
+ "latency_ms": 4239.6,
+ "notices": null,
+ "profile_sha256": "a676f6ea1b4df4ac6b8e3976dc0b750ae005f85fa5f04505077272673b18cca8",
+ "question_id": "Q21",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": "markdown",
+   "include_usage": true,
+   "max_results": 10,
+   "query": "How have teams turned real production cases into evaluation suites for AI agents?",
+   "search_depth": "advanced",
+   "start_date": "2025-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search.raw-Q21-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "dd1ca3a26e3e46599ebaa1a22e53028f",
+ "response": {
+  "chars": 453874,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:02:32.570514Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

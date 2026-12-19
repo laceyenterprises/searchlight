@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "6ceb58a1ea3efa94",
+ "resolved_url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+ "url": "https://wan-ifra.org/2026/10/how-nikkei-uses-ai-assisted-drafts-to-expand-corporate-coverage/",
+ "verdicts": {
+  "95 Nikkei editors were using SCOPE daily as of September 2026.": 1,
+  "Before SCOPE, Nikkei reporters regularly covered only around half of Japan's approximately 4,000 listed companies, which led the publisher to reduce corporate coverage.": 0,
+  "From July to September 2026, Nikkei acquired 50 paid online-edition subscribers through SCOPE-assisted articles.": 1,
+  "Nikkei attributed 50 paid nikkei.com subscriptions to SCOPE-assisted articles from July to September 2026.": 1,
+  "Nikkei attributed 50 paid online subscribers acquired July–September 2026 to SCOPE-assisted coverage.": 1,
+  "Nikkei covers about 4,000 listed companies but reporters regularly covered only about half; SCOPE's source database covered approximately 2,000 companies.": 0,
+  "Nikkei did not disclose a pre-SCOPE article baseline or per-article time saving.": 0,
+  "Nikkei publishes 70–160 SCOPE-assisted articles a month, about 10% of its business articles, with 95 editors using SCOPE daily.": 1,
+  "Nikkei publishes between 70 and 160 articles a month with the assistance of its SCOPE AI drafting tool, as of September 2026.": 1,
+  "Nikkei's 95 editors used SCOPE daily, publishing 70–160 assisted articles per month, about 10% of its business articles.": 0,
+  "Nikkei's Kazuhiro Kida estimates SCOPE-assisted articles make up approximately 10 percent of all Nikkei business articles.": 1,
+  "Nikkei's SCOPE company database grew from about 500 firms at launch to about 2,000.": 1,
+  "Nikkei's SCOPE tool was used daily by 95 editors in 2026, with 70–160 AI-assisted articles produced per month.": 1,
+  "Nikkei's SCOPE was used daily by 95 editors, and Nikkei published 70–160 AI-assisted articles per month, about 10% of its business articles.": 1,
+  "SCOPE generates an initial draft of two to three paragraphs using Amazon Bedrock, which editors review, verify and edit before publication.": 1,
+  "SCOPE's company database grew from 500 major Japanese companies to around 2,000 by the end of 2025, and still covered approximately 2,000 in September 2026.": 1
+ },
+ "version": "insight-verify-v4"
+}

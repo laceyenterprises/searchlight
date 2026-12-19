@@ -1,0 +1,18 @@
+{
+ "capture": "captured",
+ "digest": "46f22a044b30fd0c",
+ "resolved_url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+ "url": "https://jakegoldsborough.com/blog/2026/where-a-blog-post-goes/",
+ "verdicts": {
+  "1,155 visits had no recorded referrer, a bucket that could include bookmarks, email, private messages, and browsers that strip referrer information.": 1,
+  "Another 1,155 visits to Goldsborough's September essay had no recorded referrer.": 1,
+  "For Goldsborough's September essay, TLDR Newsletter sent 2,277 visits and Hacker News sent 978, while Google sent 31.": 1,
+  "Goldsborough's essay 'Goodbye to the Hard Parts That Never Mattered' recorded 4,818 visits in GoatCounter by October 24, including 3,229 on September 28.": 1,
+  "Google search sent only 31 visits to this essay-style post, whereas the author's earlier technical posts were found mainly through search for specific problems.": 1,
+  "Hacker News was the second-largest referrer to the post, sending 978 visits.": 1,
+  "TLDR and Hacker News together accounted for about two-thirds of the article's counted visits, explaining most of the volume.": 1,
+  "The TLDR Newsletter was the largest referral source for Jake Goldsborough's blog post, sending 2,277 visits from publication through October 24, 2026.": 1,
+  "The post received 4,818 recorded visits by October 24, with 3,229 on September 28 alone, showing a sharp spike shortly after publication.": 1
+ },
+ "version": "insight-verify-v4"
+}

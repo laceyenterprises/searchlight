@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "086bc8494863090a",
+ "resolved_url": "https://ericmjl.github.io/autolearn-knowledge-graph/Source-Notes/notes-on-rag-knowledge-base-freshness-the-staleness-problem-teams-solve-last-tianpan-co",
+ "url": "https://ericmjl.github.io/autolearn-knowledge-graph/Source-Notes/notes-on-rag-knowledge-base-freshness-the-staleness-problem-teams-solve-last-tianpan-co",
+ "verdicts": {
+  "A rising stale retrieval rate (the fraction of queries returning at least one document past its freshness threshold) is the earliest warning signal that content needs refreshing.": 1,
+  "A rising stale retrieval rate, the fraction of queries returning at least one document past its freshness threshold, is described as the earliest warning signal that knowledge-base content needs refreshing.": 1,
+  "A weekly benchmark suite of 50-100 representative queries run against the live index detects answer quality drops that point to embedding drift or staleness, triggering investigation and refresh.": 1,
+  "Change detection triggers for refresh include timestamp polling, transaction log mining (Debezium or Striim), webhook consumers, and hash-based crawl-based refresh.": 1,
+  "Coverage drift, the percentage of the total corpus past its staleness threshold and tracked as a time series, is a metric used to signal the need for refresh.": 1,
+  "Full index rebuilds are triggered by embedding model upgrades, chunking configuration changes, or widespread embedding drift, and should be treated as rare, planned schema migrations with a cutover strategy.": 1,
+  "Full rebuilds are reserved for schema-migration-like triggers: embedding model upgrades, chunking changes, or widespread drift.": 1,
+  "Incremental re-indexing, which processes only changed documents (typically 5-20 chunks, completing in seconds), is the default refresh approach when source documents change.": 1,
+  "Incremental re-indexing, which processes only changed documents (typically 5-20 chunks, completing in seconds), is the default response to document changes.": 1,
+  "Stale retrieval rate requires per-document-type staleness thresholds (zero tolerance for compliance documents, 24 hours for policies, 30 days for reference material), which define when content counts as stale.": 1,
+  "Staleness thresholds that trigger refresh differ by document type: zero tolerance for compliance documents, 24 hours for policies, and 30 days for reference material.": 1,
+  "The TianPan.co source lists change-detection triggers for refreshing RAG knowledge bases: timestamp polling, transaction log mining with Debezium or Striim, webhook consumers, and hash-based crawl-based refresh.": 1,
+  "Week-over-week increasing coverage drift signals that the ingestion pipeline is not keeping up with source change velocity, indicating refresh is needed.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "5029042d25de236d",
+ "resolved_url": "https://www.the-editorialist.com/en/insights/algorithms-artificial-intelligence/ai-and-journalism-how-newsrooms-are-reinventing-their-editorial-workflows",
+ "url": "https://www.the-editorialist.com/en/insights/algorithms-artificial-intelligence/ai-and-journalism-how-newsrooms-are-reinventing-their-editorial-workflows",
+ "verdicts": {
+  "An AI agent at a newsroom automatically generates three social media versions (X, LinkedIn, Instagram) of each article, which community managers then adapt.": 1,
+  "Bloomberg has long automated production of financial market data reports, generating thousands of pieces of content without direct human intervention.": 1,
+  "Daily Maverick processes around a thousand articles per month through a hybrid pipeline of auto-generated summaries followed by systematic journalist review.": 1,
+  "Il Messaggero cut the time needed to produce its data graphics from two hours to roughly fifteen minutes.": 1,
+  "L'Orient-Le Jour, after integrating AI into its editorial workflow for English-language translation, publishes more than 15 translated articles every day, where its previous human translation team had struggled to produce a handful.": 1
+ },
+ "version": "insight-verify-v4"
+}

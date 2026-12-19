@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "49982fad4601e4fb",
+ "resolved_url": "https://cnti.org/reports/newsroom-policies-for-ai-in-journalism-2/",
+ "url": "https://cnti.org/reports/newsroom-policies-for-ai-in-journalism-2/",
+ "verdicts": {
+  "CNTI found policies share transparency, human supervision of tools, and human verification of outputs as priorities, but few operationalize them.": 1
+ },
+ "version": "insight-verify-v4"
+}

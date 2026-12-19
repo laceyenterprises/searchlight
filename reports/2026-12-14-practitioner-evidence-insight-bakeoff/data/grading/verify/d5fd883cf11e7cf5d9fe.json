@@ -1,0 +1,21 @@
+{
+ "capture": "capture_failed: connection_failed",
+ "digest": "74b47bd213c1841d",
+ "resolved_url": null,
+ "url": "https://www.washingtonpost.com/media/2023/01/17/cnet-ai-articles-journalism-corrections/",
+ "verdicts": {
+  "Bankrate and CNET stated they were actively reviewing all of their AI-assisted pieces to make sure no further inaccuracies made it through the editing process.": null,
+  "Bankrate said in January 2023 that it was reviewing all of its AI-assisted pieces.": null,
+  "CNET added notices to several other AI-generated pieces saying they were under accuracy review, with corrections to be issued if errors were found.": null,
+  "CNET and Bankrate said they were actively reviewing all of their AI-assisted pieces to check that no further inaccuracies passed through editing, and would issue corrections as needed.": null,
+  "CNET and Bankrate said they were actively reviewing all their AI-assisted pieces to ensure no further inaccuracies got through editing.": null,
+  "CNET and its sister publication Bankrate disclosed accuracy concerns about the dozens of automated articles they have published since November.": null,
+  "CNET and sister publication Bankrate disclosed accuracy concerns about the dozens of automated articles they have published since November; the article gives no overall share requiring corrections.": null,
+  "CNET began appending lengthy correction notices to some of its AI-generated articles after Futurism called out the stories for containing errors.": null,
+  "CNET had published dozens of AI-generated feature articles, which it described as an experiment.": null,
+  "CNET said its AI-assisted stories were edited and fact-checked by a staff editor, and changed the bylines to \"CNET Money\".": null,
+  "Hany Farid, a Berkeley professor, said that if CNET's claims about its process are true, the errors were primarily an editorial failure.": null,
+  "Several other CNET AI-generated pieces received notices saying they were under accuracy review, with corrections to be issued if errors were found.": null
+ },
+ "version": "insight-verify-v4"
+}

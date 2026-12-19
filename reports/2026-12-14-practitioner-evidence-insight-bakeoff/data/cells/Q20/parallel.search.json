@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "advanced",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.2,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:57:51.870570Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4956,
+   "chars_kept": 4908,
+   "clip": true,
+   "page_chars_delivered": 18792,
+   "page_chars_kept": 16873,
+   "page_clip": true,
+   "page_sha256_kept": "f0b8ca8a8f354846769ea26c17f54fec914cd9279db0a4483951aca550d6676c",
+   "post_step": "fetched",
+   "published": "2026-01-20",
+   "sha256": null,
+   "sha256_kept": "12d48f463647a8d81937706f7ad8bec4c636c3dc1fc8f62db3c2673b89983727",
+   "title": "Answer synthesis in Foundry IQ and Azure AI Search: quality metrics across 10,000 queries",
+   "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/answer-synthesis-in-foundry-iq-quality-metrics-across-10000-queries/4465968"
+  },
+  {
+   "chars_delivered": 4300,
+   "chars_kept": 3971,
+   "clip": true,
+   "page_chars_delivered": 88373,
+   "page_chars_kept": 20000,
+   "page_clip": true,
+   "page_sha256_kept": "3ea32894dbeba6169ec938c1acc5cbcdee897a273d548cbcc6c64c5d8b61051e",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "02e9be0a4b2f9cf6b0f752c7423e94c63b5c708b9a289ecc984b0ecaae6a5030",
+   "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+   "url": "https://arxiv.org/html/2311.09476"
+  },
+  {
+   "chars_delivered": 6824,
+   "chars_kept": 6000,
+   "clip": true,
+   "page_chars_delivered": 8581,
+   "page_chars_kept": 7766,
+   "page_clip": true,
+   "page_sha256_kept": "5e15ad7c73b41642d2fd81e4e448bd1846db84abe8e2d1cb967063a9c55e3174",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "6d80ad697f1b466e8818130c2104cbef81ff32ebdb02c86138d4ebbacc31d89b",
+   "title": "Citation Faithfulness | DeepEval - The LLM Evaluation Framework",
+   "url": "https://deepeval.com/docs/metrics-citation-faithfulness"
+  },
+  {
+   "chars_delivered": 6350,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "53e9a4ebf10e90e418156e81a1070bf5bf8e433d1773311156008897576c698a",
+   "title": "A Comparative Analysis of Faithfulness Metrics and Humans in Citation Evaluation",
+   "url": "https://arxiv.org/html/2408.12398"
+  },
+  {
+   "chars_delivered": 6002,
+   "chars_kept": 5778,
+   "clip": true,
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "f039d81ed2e2ffb724be37de1597642658519743fd65d3a18c36829370210569",
+   "title": "Beyond Hallucinated References: A Benchmark of RAG and Agentic Approaches for Claim Verification",
+   "url": "https://arxiv.org/html/2612.14537v1"
+  },
+  {
+   "chars_delivered": 5062,
+   "chars_kept": 4460,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ac5f2362968ed5b2c59a833bcad1468e9b356cd2343de424947391d4023adb64",
+   "title": "Benchmarking LLM-as-a-Judge for the RAG Triad Metrics",
+   "url": "https://www.snowflake.com/en/blog/engineering/benchmarking-LLM-as-a-judge-RAG-triad-metrics/"
+  },
+  {
+   "chars_delivered": 4520,
+   "chars_kept": 4416,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ef9ed9c10ab5001fd8b9be2ece860048a2d9f1e07666cad7c231d96be5659f40",
+   "title": "Retrieval-Augmented Generation (RAG) Evaluators for Generative AI - Microsoft Foundry | Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+  },
+  {
+   "chars_delivered": 3577,
+   "chars_kept": 3247,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "23be98ed7a545b02bc9f803fd20af9125aaee346cbe53e1d68332b243ed67372",
+   "title": "Review metrics for RAG evaluations that use LLMs (console)",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-eval-llm-results.html"
+  },
+  {
+   "chars_delivered": 1553,
+   "chars_kept": 1550,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "14f7397e8f4bae227132e6720c20142c9b8a872693dddb72894c8096f8fae2ca",
+   "title": "GaRAGe: A Benchmark with Grounding Annotations for RAG Evaluation - ACL Anthology",
+   "url": "https://aclanthology.org/2025.findings-acl.875"
+  },
+  {
+   "chars_delivered": 6738,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "d99ddfdde500eceeb12101460865b36dc0575e71335bef490e61a38f8e237380",
+   "title": "Cited but Not Verified: Parsing and Evaluating Source Attribution in LLM Deep Research Agents",
+   "url": "https://arxiv.org/html/2605.06635"
+  }
+ ],
+ "latency_ms": 2494.4,
+ "notices": null,
+ "profile_sha256": "88308d01ed23b49ec569daa2ee71d3c899468937cb93d84db6f9d9f9cebfd885",
+ "question_id": "Q20",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2025-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "advanced",
+   "objective": "Find how teams test whether answers from their AI agents (RAG or retrieval-based assistants) are supported by the knowledge-base pages they cite, i.e. citation faithfulness, groundedness and attribution evaluation. Prioritize primary sources such as engineering blogs, technical papers, evaluation framework documentation, and credible case studies. Pages should describe concrete methods (LLM-as-judge groundedness checks, claim-level entailment, citation precision and recall, human review, regression test suites), named tools or metrics, datasets, thresholds, and observed results or lessons learned.",
+   "search_queries": [
+    "agent citation faithfulness evaluation knowledge base",
+    "testing agent answers grounded in cited pages",
+    "agent groundedness citation verification RAG evaluation"
+   ],
+   "session_id": "sl-parallel.search-Q20-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "3247c0f91c354237913031dacd6f80e0",
+ "response": {
+  "chars": 53645,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:57:49.376149Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

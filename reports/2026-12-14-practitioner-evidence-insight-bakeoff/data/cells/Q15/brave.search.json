@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:34:06.626054Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6946,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-09-10",
+   "sha256": null,
+   "sha256_kept": "939e7e4fc543afe9a11c69a2e33cfa3f252f904d00c1bf30a019aca78865b713",
+   "title": "LinkedIn Thought Leadership for B2B: Founder Playbook | Elma",
+   "url": "https://elma.sh/blog/linkedin-thought-leadership-b2b-founder-content"
+  },
+  {
+   "chars_delivered": 11910,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-21",
+   "sha256": null,
+   "sha256_kept": "1e453731dcd18728a167fc2fce633ccf1b0eb51254653c15468679ec88735756",
+   "title": "What makes B2B thought leadership worth reading — and why does most of it get ignored? — Gather Synthetic | Gather Synthetic",
+   "url": "https://synthetic.gatherhq.com/report/725c6d02-be43-41c5-9a16-3b06a24503eb"
+  },
+  {
+   "chars_delivered": 6161,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-05",
+   "sha256": null,
+   "sha256_kept": "7b1ab11fedd29c1935289acbd8a18473703a18c7470312cea99ec7dd1d657736",
+   "title": "LinkedIn Thought Leader Ads: A Complete Guide",
+   "url": "https://www.florescomedia.com/linkedin-thought-leader-ads-a-complete-guide/"
+  },
+  {
+   "chars_delivered": 4269,
+   "chars_kept": 4277,
+   "clip": false,
+   "published": "2025-12-24",
+   "sha256": null,
+   "sha256_kept": "ce317dadf9750475bfa3d7f78a2cdabf3e167291a43161511e240e813d95b3fc",
+   "title": "Thought Leadership Content for B2B Growth: 2026 Strategy...",
+   "url": "https://influenceflow.io/resources/thought-leadership-content-for-b2b-growth-the-complete-2026-strategy-guide/"
+  },
+  {
+   "chars_delivered": 7280,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-23",
+   "sha256": null,
+   "sha256_kept": "42c277b8e018a48b5bad21ab978cc34b96d7c118347b7de69e23747e0b517dd0",
+   "title": "Thought Leadership Content in 2026: What B2B Founders Get Wrong (and What Works)",
+   "url": "https://trysapience.com/blog/thought-leadership-content-guide"
+  },
+  {
+   "chars_delivered": 12071,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-14",
+   "sha256": null,
+   "sha256_kept": "1fe740d4a5ffb8bd551dc1279787137f001741023d39a67998319c1ac204bff5",
+   "title": "82% of B2B buyers value thought leadership more as AI spreads, Edelman finds",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/"
+  },
+  {
+   "chars_delivered": 5483,
+   "chars_kept": 5487,
+   "clip": false,
+   "published": "2026-06-23",
+   "sha256": null,
+   "sha256_kept": "7066ef654ea32523dfa20e1b970743bee5040f16d645899bda928c910935a6cc",
+   "title": "Thought leader ads on LinkedIn: Why B2B brands should run them",
+   "url": "https://www.yoyaba.com/en/blog/linkedin-thought-leader-ads"
+  },
+  {
+   "chars_delivered": 5850,
+   "chars_kept": 5861,
+   "clip": false,
+   "published": "2026-09-28",
+   "sha256": null,
+   "sha256_kept": "e8fbc5fa055a6c8b2a7b0c5e139ab2a39ed43d218cfc8b327ba98824060244fe",
+   "title": "What Is Thought Leadership Content and How Does It Work? – Dark Matter",
+   "url": "https://www.darkmatter.nz/what-is-thought-leadership-content-and-how-does-it-work-for-b2b-companies/"
+  },
+  {
+   "chars_delivered": 2838,
+   "chars_kept": 2852,
+   "clip": false,
+   "published": "2026-06-28",
+   "sha256": null,
+   "sha256_kept": "1c2e750755076525f5917de4ff25e2129db908a03d246a16ee76772c954588db",
+   "title": "Thought leadership drives results | Considered Content",
+   "url": "https://www.consideredcontent.com/why-thought-leadership/"
+  },
+  {
+   "chars_delivered": 8573,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-30",
+   "sha256": null,
+   "sha256_kept": "5dc2f44a3569f9071d0bdfec188e9f4dcd2cdac6260e8dc3ddefd167c042e697",
+   "title": "Build a thought leadership content strategy for B2B brands",
+   "url": "https://www.provenroi.com/blog/build-a-thought-leadership-content-strategy-for-b2b-brands"
+  }
+ ],
+ "latency_ms": 1263.4,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q15",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What have B2B teams reported about qualified leads attributable to organic thought-leadership posts?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "a2a44990d32b463ca47972337901e37b",
+ "response": {
+  "chars": 80070,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:34:05.362445Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

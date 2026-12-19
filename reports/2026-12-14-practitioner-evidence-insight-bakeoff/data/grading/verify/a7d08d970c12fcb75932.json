@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "add49977be81f79b",
+ "resolved_url": "https://pluno.ai/blog/knowledge-base",
+ "url": "https://pluno.ai/blog/knowledge-base",
+ "verdicts": {
+  "Document360's review reminders mark an article \"Stale\" when its review date passes, making the passing of a scheduled review date a documented trigger for flagging content for refresh.": 1,
+  "Document360's review reminders mark an article as \"Stale\" when its review date passes, making the passing of the review date a documented trigger for refreshing content.": 1,
+  "Fin treats past tickets as feedback for improving the knowledge base, making past tickets a documented trigger for knowledge base updates.": 1,
+  "Fin treats past tickets as feedback for improving the knowledge base, so past tickets act as a trigger for article improvement.": 1,
+  "Pluno avoids article refresh by using resolved tickets directly when answering, favoring the latest successful resolutions, so nothing has to be written up first.": 0,
+  "Pluno avoids the need to refresh or write articles by using resolved tickets directly when answering, favoring the latest successful resolutions.": 1,
+  "Product changes outpacing article updates is the documented cause of knowledge base staleness, which creates gaps between what docs say and what is true.": 1,
+  "Staleness is attributed to product change outpacing article updates, which is the underlying driver for needing refreshes.": 1,
+  "The Pluno knowledge base article describes a knowledge base as a searchable library of answers about one product or subject, which for support teams now has three readers: customers, agents and the AI agent.": 1,
+  "Tool-based upkeep features listed for knowledge bases include Help Scout's Docs report and failed searches, and HubSpot's article reporting and ratings, which can signal content needing refresh.": 1,
+  "Zendesk Knowledge's \"Knowledge builder\" generates articles from ticket history, and a content health view is provided to track them, so ticket history acts as a trigger for creating or refreshing content.": 1,
+  "Zendesk's \"Knowledge builder\" generates articles from ticket history, with a content health view to track them, so ticket history serves as a trigger/source for creating or refreshing help center content.": 1
+ },
+ "version": "insight-verify-v4"
+}

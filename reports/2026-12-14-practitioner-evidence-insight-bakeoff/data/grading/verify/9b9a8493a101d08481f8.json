@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "85295b1f64e2fb5d",
+ "resolved_url": "https://londonresearchcentreformarketingai.org.uk/research/013-autonomous-agents-workflow-reliability",
+ "url": "https://londonresearchcentreformarketingai.org.uk/research/013-autonomous-agents-workflow-reliability",
+ "verdicts": {
+  "Alibaba Taobao randomized 647 workers: 302 with supervised AI handling eligible routine chats and 345 handling all chats without that AI.": 0
+ },
+ "version": "insight-verify-v4"
+}

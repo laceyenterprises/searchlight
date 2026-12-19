@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "b5a719b816e6b574",
+ "resolved_url": "https://arxiv.org/pdf/2605.14830",
+ "url": "https://arxiv.org/pdf/2605.14830#page=13",
+ "verdicts": {
+  "Alibaba chats flagged for customer frustration or doubt (8.6%) were 40.8% longer, with 6 percentage points more recontacts and ratings 0.928 points lower.": 1,
+  "Alibaba chats with algorithm-triggered technical escalation (44.1%) were 19.1% longer than matched human-only chats.": 1,
+  "Alibaba chats with proactive human takeover (12.3%) were 9.5% longer, with ratings 0.524 points lower.": 1,
+  "Among 11,069 Alibaba AI-handled chats, the 35.0% with no escalation were 64.6% shorter than matched human-only chats.": 1
+ },
+ "version": "insight-verify-v4"
+}

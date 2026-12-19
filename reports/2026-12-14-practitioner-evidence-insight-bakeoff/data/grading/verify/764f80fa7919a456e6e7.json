@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "eb44ed93637b737a",
+ "resolved_url": "https://www.nbksocial.com/research/what-works-on-linkedin/methodology/",
+ "url": "https://www.nbksocial.com/research/what-works-on-linkedin/methodology/",
+ "verdicts": {
+  "All indexes are correlational, and the raw index reflects audience size as much as craft, so key bands are re-read per 1,000 followers, by comments share, and within-author; the within-author reading is the one trusted where lenses disagree.": 1,
+  "Engagement is defined as reactions plus comments, as publicly displayed; reposts of a post and impressions are not counted.": 1,
+  "Format index is the band's median engagement divided by the learning set's median engagement, and a band is reported only if it holds at least twenty posts.": 1,
+  "The NBK Social 'What Works on LinkedIn' study measured public engagement of 74,119 LinkedIn posts by 346 prominent writers, collected on 10 September 2026 and dated 2014 to 2026-09-10.": 1,
+  "The study groups posts into bands including format (plus image shape and count, links, hashtags, mentions, emoji) and indexes each band's median engagement against the median of a 39,858-post learning set from 187 authors.": 1,
+  "The within-author lift lens was computed for formats (among other dimensions), comparing each post to its own author's median.": 1
+ },
+ "version": "insight-verify-v4"
+}

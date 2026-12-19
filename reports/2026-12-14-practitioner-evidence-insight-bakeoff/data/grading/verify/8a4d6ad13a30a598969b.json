@@ -1,0 +1,12 @@
+{
+ "capture": "captured",
+ "digest": "d56845d1eaa2312e",
+ "resolved_url": "https://www.linkedin.com/posts/sarahsilbert_writers-and-editors-are-constantly-told-to-activity-7452442201449578497-bvlV",
+ "url": "https://www.linkedin.com/posts/sarahsilbert_writers-and-editors-are-constantly-told-to-activity-7452442201449578497-bvlV",
+ "verdicts": {
+  "Sarah Silbert reports that an editor on a large-scale editorial team edited 260-300+ articles a month, a volume figure but not a measured change in throughput from AI-assisted drafting.": 0,
+  "Silbert says AI can streamline editing and revision cycles, saving time and catching errors, though she gives no quantified throughput change.": 1,
+  "Silbert says her AI prompts are used on a newsletter with 100K+ subscribers and 50%+ open rates, which are audience metrics rather than publication throughput measures.": 1
+ },
+ "version": "insight-verify-v4"
+}

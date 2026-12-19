@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "c3c49a96e372480b",
+ "resolved_url": "https://www.telerik.com/case-studies/nexus-for-progress-support",
+ "url": "https://www.telerik.com/case-studies/nexus-for-progress-support",
+ "verdicts": {
+  "On seven support tickets common to two runs, Progress's production model made the expected escalation decision on five and the candidate on six; the production misses were cases closed when policy required escalation.": 1,
+  "Progress Support initially had a team member manually check each case an agent escalated by email.": 1
+ },
+ "version": "insight-verify-v4"
+}

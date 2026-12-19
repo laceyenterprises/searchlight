@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "4084f7c4f7997db9",
+ "resolved_url": "https://arxiv.org/html/2411.19463v3",
+ "url": "https://arxiv.org/html/2411.19463v3",
+ "verdicts": {
+  "For QA tasks, 5-10 retrieved documents is the optimal range across datasets and models, with performance plateauing beyond 10 documents.": 1,
+  "For RAG-based QA with GPT-4o-mini, prompting gains were marginal: the best was about 2% accuracy using self-refine on NQ, and Chain-of-Note improved HotpotQA by only 0.1%.": 1,
+  "For code generation, RAG yields limited gains of 0.1 to 0.25 pass@1, with marginal value for widely-used APIs but greater potential for third-party libraries and private packages.": 1,
+  "For unfamiliar-knowledge QA datasets (NQ, HotpotQA), RAG benefits at low recall thresholds, while for common-knowledge TriviaQA it requires near-perfect retrieval.": 1,
+  "In RAG evaluations, code generation tasks (DS1000, PNE, Conala) improved only about 10%, under 20%, and just over 20% respectively when moving from recall=0 to recall=100%.": 1,
+  "In contrast to QA, code generation in RAG showed substantial gains from prompting, e.g., Chain-of-Thought raised pass@1 by over 0.2 on CoNaLa.": 1,
+  "On NQ, complex prompting methods (Few-Shot, Chain-of-Thought, Chain-of-Note) consistently underperformed the Zero-Shot baseline across all three retrieval scenarios in RAG.": 1,
+  "On QA tasks, RAG achieves significant accuracy improvements of up to 0.6 over base LLMs.": 1,
+  "Question answering on NQ improved by about 60% when retrieval recall moved from 0 to 100%, much more than code generation tasks.": 1,
+  "RAG systems fail on 12.6% of samples that base LLMs can solve, even when given perfect documents, due to misinterpretation and improper knowledge use.": 0,
+  "The retrieval recall thresholds at which RAG outperforms base LLMs range from 0.2 to 1.0 depending on the context, so RAG deployment should be selective.": 1,
+  "With Llama2-13B no prompting method improved RAG QA performance, and with GPT-3.5-turbo only 4 of 24 configurations improved.": 1
+ },
+ "version": "insight-verify-v4"
+}

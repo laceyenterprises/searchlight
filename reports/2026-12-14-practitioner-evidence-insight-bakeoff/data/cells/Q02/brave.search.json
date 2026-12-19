@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:18:14.143361Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6169,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-06",
+   "sha256": null,
+   "sha256_kept": "8aa529286487ae397148aad402b4d97759887c27108b62e383aacf1016a61665",
+   "title": "Using artificial intelligence (AI) in your research and manuscript preparations - Author Services",
+   "url": "https://authorservices.taylorandfrancis.com/editorial-policies/using-ai-in-your-research-and-manuscript-preparations/"
+  },
+  {
+   "chars_delivered": 11599,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-03",
+   "sha256": null,
+   "sha256_kept": "990e6697689b53525509f62d53f57dbae2350be35f27a1c4673d68f532f2089d",
+   "title": "AI Content Brief Template: 14 Fields | OpenMax",
+   "url": "https://openmax.com/resources/blog/ai-content-brief-template"
+  },
+  {
+   "chars_delivered": 5194,
+   "chars_kept": 5203,
+   "clip": false,
+   "published": "2026-05-04",
+   "sha256": null,
+   "sha256_kept": "d05675be80b503a6fbb7d3dc712644619291d1bbdf40bc72f11508b61e81392b",
+   "title": "Prompt Governance for Editorial Teams",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-"
+  },
+  {
+   "chars_delivered": 3761,
+   "chars_kept": 3782,
+   "clip": false,
+   "published": "2026-12-08",
+   "sha256": null,
+   "sha256_kept": "8c1e8c409c3fb9781c4757f2764a081098c1838b47e7c583db2d7f1efe563cee",
+   "title": "How Can You Build an AI-Assisted Content Brief With Human Review?",
+   "url": "https://guerrillagrowth.substack.com/p/ai-assisted-content-brief-human-review"
+  },
+  {
+   "chars_delivered": 8680,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-21",
+   "sha256": null,
+   "sha256_kept": "ba52dbb4d55b1497a8b57cb1493d12b872159c919f20b27ad055801ee73388d0",
+   "title": "Editorial Guidelines for AI SaaS Content: A Copyable Policy · Boomranq",
+   "url": "https://boomranq.com/blog/editorial-guidelines-ai-saas-content"
+  },
+  {
+   "chars_delivered": 3413,
+   "chars_kept": 3431,
+   "clip": false,
+   "published": "2026-07-19",
+   "sha256": null,
+   "sha256_kept": "f00753966e8007e3b23aff26ba3a1fbb3540e4f1de5fef4c8ed92ee90e61568e",
+   "title": "How Publishers Review AI-Assisted Copy Without Flattening…",
+   "url": "https://aidetector.ink/blog/publisher-ai-copy-review"
+  },
+  {
+   "chars_delivered": 8226,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-04",
+   "sha256": null,
+   "sha256_kept": "47fc399ff2a089d6f9b26452864ffd388d5e7596d7cb7f6afd560f8db7621122",
+   "title": "Need help: How do you brief writers to create content that AI will actually cite? My current briefs aren't working | Am I Cited",
+   "url": "https://www.amicited.com/discussion/how-do-i-brief-writers-ai-optimized-content-discussion/"
+  },
+  {
+   "chars_delivered": 6082,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-12",
+   "sha256": null,
+   "sha256_kept": "b65b0d053fe7b21c6efa8da997f3837d882206c164f459bf04fd03134c58c0f4",
+   "title": "Build an AI Content Brief and Source Pack | Off Piste Studio",
+   "url": "https://offpistestudio.com/insights/ai-content-brief-source-pack-template"
+  },
+  {
+   "chars_delivered": 11362,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-02",
+   "sha256": null,
+   "sha256_kept": "38f901bcf72739e3e0ad64a830bb237a31f89335c7f723425fb3b09b956c6466",
+   "title": "FashionMember’s Editorial and AI Verification Checklist | FashionMember",
+   "url": "https://fashionmember.com/fashionmember-editorial-ai-verification-checklist/"
+  },
+  {
+   "chars_delivered": 7646,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-02",
+   "sha256": null,
+   "sha256_kept": "72452ed059d17a4d0ade2e456990f1d2740966865f2425a1b149d039f2b2ca57",
+   "title": "A Practical Review Checklist for AI-Assisted Articles - DEV Community",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e"
+  }
+ ],
+ "latency_ms": 711.5,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q02",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What acceptance criteria have editorial teams documented in briefs for AI-assisted articles?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "1f2b9c4cc9b34453ac0a8f0e5661cb10",
+ "response": {
+  "chars": 81071,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:18:13.431651Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

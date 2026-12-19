@@ -1,0 +1,10 @@
+{
+ "capture": "capture_failed: bot_challenge",
+ "digest": "d0634d9b436b90e0",
+ "resolved_url": "https://www.tandfonline.com/doi/full/10.1080/17512786.2026.2665201",
+ "url": "https://www.tandfonline.com/doi/full/10.1080/17512786.2026.2665201",
+ "verdicts": {
+  "A 2026 comparative study reported a 400% increase in earnings coverage and publication times of 6–8 seconds for Reuters' financial-news automation.": null
+ },
+ "version": "insight-verify-v4"
+}

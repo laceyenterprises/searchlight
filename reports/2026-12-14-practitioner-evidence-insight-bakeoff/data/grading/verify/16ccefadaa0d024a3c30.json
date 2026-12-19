@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "926317c798dd729f",
+ "resolved_url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval/",
+ "url": "https://obot.ai/resources/learning-center/long-context-retrieval-augmented-generation-do-you-still-need-retrieval",
+ "verdicts": {
+  "GPT-3.5-Turbo showed only a small gap between long context (32.07) and RAG (30.33), under two points.": 1,
+  "In Li et al. (EMNLP 2024 industry track), averaged across nine datasets with the Contriever retriever, Gemini-1.5-Pro scored 49.70 with long context versus 37.33 with RAG.": 1,
+  "In the same study, GPT-4O scored 48.67 with long context versus 32.60 with RAG.": 1,
+  "On the QMSum summarization dataset, long context beat RAG for all three models by under two ROUGE points.": 1,
+  "RAG outperformed long context for GPT-3.5-Turbo on two long-input datasets because the input exceeded that model's context window.": 1,
+  "The LaRA benchmark (2025) concluded there is no silver bullet; the better choice depends on model size, context length, task type and retrieved chunk characteristics.": 1
+ },
+ "version": "insight-verify-v4"
+}

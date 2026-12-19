@@ -1,0 +1,316 @@
+{
+ "arm_id": "brave.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "estimate",
+  "credits": 0.0,
+  "usd": 0.015
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 3,
+ "ended_at": "2026-12-14T11:58:15.616861Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6147,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-28",
+   "sha256": null,
+   "sha256_kept": "482934252bfe1cbcec3d3deea3457f6d854d8910b8d903ecf7c44730fad3e415",
+   "title": "Evaluating AI Agents at the Run, Trace, and Thread Level",
+   "url": "https://www.langchain.com/resources/agent-evals"
+  },
+  {
+   "chars_delivered": 5744,
+   "chars_kept": 5748,
+   "clip": false,
+   "published": "2026-11-21",
+   "sha256": null,
+   "sha256_kept": "e8c08b7e95c9b3ad5f35360d701d4035744f55e9aa778225005baac013312b89",
+   "title": "How to Build a Golden Dataset for AI Agent Evaluation From Your Logs - Startup Fortune",
+   "url": "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/"
+  },
+  {
+   "chars_delivered": 7372,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-06-12",
+   "sha256": null,
+   "sha256_kept": "2ada93914327e2cded3bfba08241519b94c1bdc0621b91b8e4a9c798d5c548e7",
+   "title": "AI Agent Regression Testing From Production Failures | Arthur",
+   "url": "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures"
+  },
+  {
+   "chars_delivered": 13739,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-02",
+   "sha256": null,
+   "sha256_kept": "121c2ec81cb4c73f06bfd524421082148ccd52282cfbf5c80691286c1197ea75",
+   "title": "AI Agent Evaluation in Production: Traces to Test Suites",
+   "url": "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/"
+  },
+  {
+   "chars_delivered": 6037,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-14",
+   "sha256": null,
+   "sha256_kept": "1cb7186969226b42c8c4afabdf0fb2f4d6e879bde71f24ec6d9cf84d80fbbfae",
+   "title": "How to build an eval dataset from production logs before you ship blind — wpnews",
+   "url": "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind"
+  },
+  {
+   "chars_delivered": 13177,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-07-22",
+   "sha256": null,
+   "sha256_kept": "10ec77c2dea517d2f500ec099435abfd7a9060771ef3a3d459fb828115ce6251",
+   "title": "Evaluating AI Agents in Production: From Traces to Test Suites - Edge of Context: Practical AI Engineering",
+   "url": "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites/"
+  },
+  {
+   "chars_delivered": 6691,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-14",
+   "sha256": null,
+   "sha256_kept": "610e076551f527b3db3fa2cdc802067ba7a60609a33ab69ae0f4ba672001724b",
+   "title": "How to build an eval dataset from production logs before you ship blind - Startup Fortune",
+   "url": "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/"
+  },
+  {
+   "chars_delivered": 5925,
+   "chars_kept": 5934,
+   "clip": false,
+   "published": "2026-11-28",
+   "sha256": null,
+   "sha256_kept": "16ba8c505377323b6f3e0b5c90a5ef579b57529e415ce086e768d05fb636d1fd",
+   "title": "LLM Evals: The Feedback Loop Behind Reliable AI Agents",
+   "url": "https://www.langchain.com/resources/llm-evals"
+  },
+  {
+   "chars_delivered": 8402,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-10-29",
+   "sha256": null,
+   "sha256_kept": "8e83ee0087e7444b4c2f3ec321d9f5043f500482d8eec76f4b2efe66d148bac6",
+   "title": "AI Agent Evaluation: Build Production-Grade Agents | Mastra Articles",
+   "url": "https://mastra.ai/articles/ai-agent-evaluation"
+  },
+  {
+   "chars_delivered": 5893,
+   "chars_kept": 5903,
+   "clip": false,
+   "published": "2026-09-17",
+   "sha256": null,
+   "sha256_kept": "5a767bdcbbfdb2e5e65b03253c049f11a04be4c00d3c852fa40c1ea163d4f63d",
+   "title": "Agent evaluation: How to evaluate AI agents in production",
+   "url": "https://arize.com/guides/ai-agent-handbook/agent-evaluation/"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 934.6,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "07878d4d77e217b3e744306c73c6b0b9b21a35d917c12faf3af05acb84b76b2f",
+ "question_id": "Q21",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "How do teams convert production traces of AI agents into evaluation datasets and test cases?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "16cf501c5c8e402b9014a68d9d385894",
+ "response": {
+  "chars": 240200,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "How do teams convert production traces of AI agents into evaluation datasets and test cases?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "How do teams convert production traces of AI agents into evaluation datasets and test cases?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://www.langchain.com/resources/agent-evals",
+     "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+     "https://startupfortune.com/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind/",
+     "https://arize.com/guides/ai-agent-handbook/agent-evaluation/",
+     "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+     "https://www.runtype.com/guides/build-eval-set-from-production",
+     "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/4569762",
+     "https://langchain.com/articles/llm-evaluation-framework",
+     "https://www.langchain.com/resources/llm-testing",
+     "https://www.datadoghq.com/blog/from-traces-to-experiments-a-loop-for-improving-ai-agents/"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What methods do teams use to sample, label, and grade real-world AI agent failures for evals?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What methods do teams use to sample, label, and grade real-world AI agent failures for evals?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://startupfortune.com/how-to-build-a-golden-dataset-for-ai-agent-evaluation-from-your-logs/",
+     "https://wpnews.pro/news/how-to-build-an-eval-dataset-from-production-logs-before-you-ship-blind",
+     "https://www.langchain.com/resources/llm-evals",
+     "https://cohorte.co/blog/how-to-evaluate-ai-agents-eval-stack",
+     "https://www.ential.com/blog/how-to-evaluate-ai-agents",
+     "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+     "https://x.com/sermakarevich/status/2108942010123968804",
+     "https://arize.com/guides/ai-agent-handbook/agent-evaluation/",
+     "https://www.datacamp.com/tutorial/evaluating-ai-agents",
+     "https://developers.googleblog.com/evaluating-ai-agents-moving-past-the-vibe-check/"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "How are AI agent evaluation suites built from production data integrated into CI and regression testing?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2025-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "How are AI agent evaluation suites built from production data integrated into CI and regression testing?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://www.arthur.ai/column/regression-test-datasets-ai-agents-production-failures",
+     "https://slavadubrov.github.io/blog/2026/06/10/agent-evals-traces-to-test-suites/",
+     "https://mastra.ai/articles/ai-agent-evaluation",
+     "https://dev.to/tamizuddin/from-violation-log-to-ci-gate-turning-an-ai-agents-failure-log-into-a-regression-suite-and-50dn",
+     "https://foundrysoft.co/blog/agent-eval-harness-synthetic-traffic-ci-cd",
+     "https://www.exploreagentic.ai/insights/ai-agent-evaluation-testing/",
+     "https://vercel.com/i/ai-agent-evaluation-frameworks-production",
+     "https://www.conceptualise.de/en/blog/ai-agent-evaluation-testing-harness",
+     "https://www.kunalganglani.com/blog/evaluate-ai-agents-production-testing",
+     "https://tianpan.co/blog/2026/04/17/ai-agents-ci-pipeline-deployment-gates"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:58:14.682248Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

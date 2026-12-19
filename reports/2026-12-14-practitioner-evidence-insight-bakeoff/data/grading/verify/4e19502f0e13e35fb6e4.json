@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "e3673dfe076269c4",
+ "resolved_url": "https://blogs.cisco.com/cisco-devnet/product-sprints-for-developer-oriented-portals-and-content",
+ "url": "https://blogs.cisco.com/cisco-devnet/product-sprints-for-developer-oriented-portals-and-content",
+ "verdicts": {
+  "Cisco DevNet defines a tutorial start as opening it and staying at least 10 seconds.": 1,
+  "Cisco DevNet suggests tutorial completion can be measured by time, scroll depth, command execution, or command copying.": 1,
+  "Cisco DevNet uses selecting or copying 500+ characters as a proxy for copying into an AI tool.": 1,
+  "Cisco suggests tracking API success, 4xx errors, and support tickets per 100 active developers, with a under-10-minute first-success threshold as a suggested indicator.": 1,
+  "In a Code Exchange case, Cisco DevNet switched from the default VS Code welcome screen to opening the repository README after analytics and feedback showed distraction, without publishing a lift.": 1
+ },
+ "version": "insight-verify-v4"
+}

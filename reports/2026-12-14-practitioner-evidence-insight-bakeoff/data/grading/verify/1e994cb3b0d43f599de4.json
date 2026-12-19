@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "116d1881b42b69fe",
+ "resolved_url": "https://www.reo.dev/devgtm-ecosystem/how-to-build-devrel-that-impacts-revenue-in-90-days",
+ "url": "https://www.reo.dev/devgtm-ecosystem/how-to-build-devrel-that-impacts-revenue-in-90-days",
+ "verdicts": {
+  "Activation rate is defined as the percentage of sign-ups who reach a meaningful milestone within the product.": 1,
+  "For tutorials, Placona suggests tutorial completion rate as the metric.": 1,
+  "Marcos Placona (DevRel Bridge) names blog-to-sign-up conversion as a content and channel metric DevRel teams use to judge whether readers act on content.": 1,
+  "Marcos Placona of DevRel Bridge describes content and channel metrics, such as documentation views, views-to-activation ratio, and blog-to-sign-up conversion, as a layer of DevRel measurement.": 1,
+  "Placona considers a blog with a million views that leads to nothing an incomplete metric, not necessarily a wrong one.": 1,
+  "Placona says DevRel content metrics should track downstream outcomes (views to activation, blog to sign-up, support tickets to activation) rather than views alone.": 1,
+  "Placona says a blog with a million views that leads to nothing is an incomplete metric, meaning raw page views alone do not show readers acted.": 1,
+  "Placona says blog effectiveness should be measured by conversion to sign-up rather than by views alone.": 1,
+  "Placona uses activation rate, the percentage of sign-ups who reach a meaningful product milestone, as an activation metric.": 1,
+  "Placona uses time to first API call (time to first product execution) as an activation metric.": 1,
+  "Placona uses tutorial completion rate as an activation metric when a team has tutorials.": 1,
+  "Time to first API call is an activation metric Placona uses, measuring when a developer first executes the product, and it can be adapted to other products.": 1
+ },
+ "version": "insight-verify-v4"
+}

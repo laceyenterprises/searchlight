@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "f5253eddff0b7191",
+ "resolved_url": "https://www.frontiersin.org/journals/research-metrics-and-analytics/articles/10.3389/frma.2026.1740510/full",
+ "url": "https://www.frontiersin.org/journals/research-metrics-and-analytics/articles/10.3389/frma.2026.1740510/full",
+ "verdicts": {
+  "All four publishers studied (Emerald, Frontiers, Sage, Taylor and Francis) prohibit editors and reviewers from sharing submitted manuscripts or peer review reports with publicly available AI tools, citing confidentiality, data security and IP leakage.": 1,
+  "Frontiers extends AI-use obligations to editors and peer reviewers, who must not upload files, images, or information from an unpublished manuscript into AI tools.": 1,
+  "Frontiers requires human oversight and transparency at all stages of AI use, and notes that individual journals in its portfolio may restrict AI use more tightly than the general policy.": 1,
+  "Publishers assign accountability for AI-assisted content to the human author, who must review and confirm the accuracy of AI-generated content (Frontiers).": 1,
+  "Sage distinguishes assistive tools (e.g., Grammarly) from generative tools (e.g., ChatGPT, DALL-E), with only generative tools requiring mandatory disclosure.": 1,
+  "Springer Nature asks peer reviewers not to upload manuscripts into generative AI tools.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "17d0f60701395e32",
+ "resolved_url": "https://www.linkedin.com/pulse/what-i-learned-running-evals-ai-agents-helena-tan-pkekc",
+ "url": "https://www.linkedin.com/pulse/what-i-learned-running-evals-ai-agents-helena-tan-pkekc",
+ "verdicts": {
+  "Helena Tan's article says that user complaints and feedback surface agent behaviors outside the initial eval set, so real usage cases come from users and are converted into new test cases.": 1,
+  "The article lists online evals, which run graders against sampled production traffic, as a separate category of evals for production agents that it defers to a later deep dive.": 1,
+  "The article says hill-climb evals written for one feature launch usually graduate into regression evals for future launches, so test cases compound into permanent guards against regressions.": 1,
+  "The article says initial eval cases are theoretical, reflecting what the author imagined the agent would face rather than what it actually faces, so eval writing is iterative and not one-and-done.": 1,
+  "The article says internal testers play the same role as users before launch, and each report converted into a test case sharpens the eval set while unconverted reports waste real-world signal.": 1
+ },
+ "version": "insight-verify-v4"
+}

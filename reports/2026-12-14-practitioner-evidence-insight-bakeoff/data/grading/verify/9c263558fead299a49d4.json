@@ -1,0 +1,25 @@
+{
+ "capture": "capture_failed: source_too_large",
+ "digest": "32293470edc7682d",
+ "resolved_url": null,
+ "url": "https://buildwithfern.com/post/developer-documentation-metrics",
+ "verdicts": {
+  "Fern says GitHub referrals often come from README recommendations, while Stack Overflow referrals highlight common troubleshooting needs.": null,
+  "Fern says LinkedIn traffic usually stems from professional posts or integration announcements.": null,
+  "Fern says a high direct-to-organic ratio signals strong retention and ongoing use of the docs.": null,
+  "Fern says channel analytics can show referring domains such as GitHub, Stack Overflow, or community forums, and track agent versus human access to llms.txt and raw markdown pages.": null,
+  "Fern says organic search traffic reflects developers actively problem-solving, while direct traffic usually comes from developers already integrating the API.": null,
+  "Fern says referral traffic from Stack Overflow, GitHub, and partner sites highlights influential communities and potential partnership opportunities.": null,
+  "Fern says social channels typically drive smaller volumes of traffic, with spikes often coinciding with launches or when developers share useful content.": null,
+  "Fern's developer documentation metrics guide says 63% of websites receive traffic from AI tools, with ChatGPT alone driving 50% of that AI traffic.": null,
+  "The Fern article says 63% of websites receive traffic from AI tools, with ChatGPT alone driving 50% of that traffic.": null,
+  "The Fern article says GitHub referrals often come from README recommendations, while Stack Overflow referrals highlight common troubleshooting needs.": null,
+  "The Fern article says LinkedIn traffic usually stems from professional posts or integration announcements that may inspire case studies.": null,
+  "The Fern article says a high direct-to-organic ratio signals strong retention and ongoing use of developer docs.": null,
+  "The Fern article says analytics can track how agents and humans access machine-readable content like llms.txt files and raw markdown pages, with per-page agent versus human breakdowns.": null,
+  "The Fern article says organic search reflects active problem-solving by developers, while direct traffic usually comes from developers already integrating the API.": null,
+  "The Fern article says referral traffic from Stack Overflow, GitHub, and partner sites highlights influential communities and potential partnership opportunities.": null,
+  "The Fern article says social channels typically drive smaller volumes of traffic, with spikes often coinciding with launches or shared useful content.": null
+ },
+ "version": "insight-verify-v4"
+}

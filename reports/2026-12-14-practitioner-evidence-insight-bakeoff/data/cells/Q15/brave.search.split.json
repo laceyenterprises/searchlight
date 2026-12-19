@@ -1,0 +1,316 @@
+{
+ "arm_id": "brave.search.split",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "estimate",
+  "credits": 0.0,
+  "usd": 0.015
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:34:08.339065Z",
+ "error_class": null,
+ "gap_call": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 6926,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-01",
+   "sha256": null,
+   "sha256_kept": "a3fd1016940763f5e6a74608eb8fa7aec0b7ed880aa88887a9ba39d330f18f04",
+   "title": "LinkedIn B2B Content That Actually Converts: 60 Days of Data | Digital Minds Solutions",
+   "url": "https://digitalmindssolution.com/blog-linkedin-b2b"
+  },
+  {
+   "chars_delivered": 4619,
+   "chars_kept": 4632,
+   "clip": false,
+   "published": "2026-06-17",
+   "sha256": null,
+   "sha256_kept": "1d8ce4c09ddc2c98b4cfed3375318537b992032eafb930c954a17ed07a2c8d6c",
+   "title": "Dark Social Attribution: Measure B2B Hidden | Sotros",
+   "url": "https://sotrosinfotech.com/blog/dark-social-attribution-b2b-saas-measurement/"
+  },
+  {
+   "chars_delivered": 12502,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-25",
+   "sha256": null,
+   "sha256_kept": "dc5ad68690c58e6590431461555bd605809c927924a6a868e221946599fdc85d",
+   "title": "B2B Thought Leadership Research 2026: 9 Studies Compared",
+   "url": "https://christopholivierconsulting.com/thought-leadership-statistics/"
+  },
+  {
+   "chars_delivered": 6613,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-05-21",
+   "sha256": null,
+   "sha256_kept": "4f4f59cde888b1e68b594aa1eb5fb41e55e9463a7fa2e5892d5c67c8f18a5a44",
+   "title": "B2B Lead Generation Case Study: $2.4M Pipeline with Content & Thought Leadership",
+   "url": "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret/"
+  },
+  {
+   "chars_delivered": 9618,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-07-26",
+   "sha256": null,
+   "sha256_kept": "54a4766e21ce8da15f6a507089de7ba10b3509e021d79d76251660ccd6bfa2ad",
+   "title": "Omnichannel Attribution: How to Prove the ROI of Your \"Dark",
+   "url": "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/"
+  },
+  {
+   "chars_delivered": 6492,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-08-04",
+   "sha256": null,
+   "sha256_kept": "d0223a6f23d413b0ddc1108c712e488679914ee51dfe79eba0ccc9cc0b32cc47",
+   "title": "The State of B2B Thought Leadership Research Report 2026 – TopRank® Marketing",
+   "url": "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026/"
+  },
+  {
+   "chars_delivered": 6650,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-12",
+   "sha256": null,
+   "sha256_kept": "d568d2344e246d06cbf5a77d6e759482fe9414558e8b1710c95eb2c1f5b46cac",
+   "title": "11 B2B Ad Examples That Actually Worked (With Results)",
+   "url": "https://exitfive.com/newsletter/5-b2b-ad-campaigns-that-actually-worked/"
+  },
+  {
+   "chars_delivered": 7694,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-15",
+   "sha256": null,
+   "sha256_kept": "1136dd8d82299f054a2dddcce391946d7d30e22a8852f513ec0186c104d07141",
+   "title": "Orchestrating Dark Social Into Attributable Pipeline | Understory",
+   "url": "https://www.understoryagency.com/blog/orchestrating-dark-social-attributable-pipeline"
+  },
+  {
+   "chars_delivered": 6264,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-30",
+   "sha256": null,
+   "sha256_kept": "ba8daf1f9bc6872697adf55331aa1bc58dfbd405d5d26d18f9f04028ee44082a",
+   "title": "B2B marketing benchmarks for 2026: the numbers that matter",
+   "url": "https://www.thegrowthsyndicate.com/resources/b2b-marketing-benchmarks"
+  },
+  {
+   "chars_delivered": 5440,
+   "chars_kept": 5445,
+   "clip": false,
+   "published": "2026-09-16",
+   "sha256": null,
+   "sha256_kept": "6b9ffd09c084ba000aab934eb30af6041f9ff2808a4fdbbee22a0df06ee1a860",
+   "title": "RB2B Thought-Leader Ads Case Study: Roughly 20% CTR | Understory",
+   "url": "https://www.understoryagency.com/blog/rb2b-thought-leader-ads-case-study"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 1599.4,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "07878d4d77e217b3e744306c73c6b0b9b21a35d917c12faf3af05acb84b76b2f",
+ "question_id": "Q15",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2024-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What case studies show B2B thought leadership organic posts generating qualified leads or pipeline, with numbers?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "2c06cac3cc3b439d9d4be3f4cd194571",
+ "response": {
+  "chars": 230014,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What case studies show B2B thought leadership organic posts generating qualified leads or pipeline, with numbers?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What case studies show B2B thought leadership organic posts generating qualified leads or pipeline, with numbers?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://digitalmindssolution.com/blog-linkedin-b2b",
+     "https://leadgenerationdubai.ae/unlocking-a-2-4m-pipeline-b2b-consultings-content-thought-leadership-secret/",
+     "https://exitfive.com/newsletter/5-b2b-ad-campaigns-that-actually-worked/",
+     "https://www.understoryagency.com/blog/rb2b-thought-leader-ads-case-study",
+     "https://inboxpiratesconsulting.com/case-studies/linkedin-thought-leadership-ads-case-study-massive-roi/",
+     "https://www.provenroi.com/blog/build-a-thought-leadership-content-strategy-for-b2b-brands",
+     "https://scalarly.com/case-studies/lead-generation-b2b.html",
+     "https://clickmetrica.com/blog/case-studies/b2b-saas-organic-lead-generation/",
+     "https://themarketingagency.ca/blog/25-b2b-seo-case-studies/",
+     "https://thestacc.com/blog/saas-blog-case-study/"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "How do B2B teams attribute qualified leads to organic thought leadership posts, including self-reported attribution and dark social?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "How do B2B teams attribute qualified leads to organic thought leadership posts, including self-reported attribution and dark social?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://sotrosinfotech.com/blog/dark-social-attribution-b2b-saas-measurement/",
+     "https://www.sotaventomedios.com/omnichannel-attribution-how-to-prove-the-roi-of-your-dark-social-presence/",
+     "https://www.understoryagency.com/blog/orchestrating-dark-social-attributable-pipeline",
+     "https://flux.la/b2b-marketing-attribution-dark-social/",
+     "https://www.eggknite.com/blog/self-reported-attribution-pipeline-reporting",
+     "https://www.geisheker.com/is-marketing-attribution-dead-dark-funnel-dark-social/",
+     "https://visionary-marketing.co.uk/blog/b2b-marketing-attribution-data-2026",
+     "https://digital-astronauts.com/blog/b2b-attribution-models/",
+     "https://www.factors.ai/blog/attribution-reporting-for-marketers",
+     "https://www.a88lab.com/blog/self-reported-attribution-b2b-saas"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "estimate",
+     "billed_calls": 1,
+     "credits": 0.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/res/v1/llm/context"
+       },
+       "response": {}
+      }
+     ],
+     "usd": 0.005
+    },
+    "error_class": null,
+    "query": "What surveys or benchmark reports cover B2B thought leadership organic content and lead quality or conversion rates?",
+    "request": {
+     "body": {
+      "count": 20,
+      "country": "us",
+      "freshness": "2024-12-14to2026-12-14",
+      "maximum_number_of_tokens": 16384,
+      "maximum_number_of_urls": 10,
+      "operators": false,
+      "q": "What surveys or benchmark reports cover B2B thought leadership organic content and lead quality or conversion rates?",
+      "search_lang": "en",
+      "spellcheck": false
+     },
+     "headers": {
+      "Accept": "application/json",
+      "X-Subscription-Token": "<BRAVE_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.search.brave.com/res/v1/llm/context"
+    },
+    "result_urls": [
+     "https://christopholivierconsulting.com/thought-leadership-statistics/",
+     "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026/",
+     "https://www.thegrowthsyndicate.com/resources/b2b-marketing-benchmarks",
+     "https://www.mediapost.com/publications/article/410608/",
+     "https://www.omnibound.ai/blog/b2b-saas-marketing-statistics",
+     "https://leadsnow.ai/b2b-lead-generation/",
+     "https://www.provenroi.com/blog/build-a-thought-leadership-content-strategy-for-b2b-brands",
+     "https://serpsculpt.com/reports/b2b-sales-conversion-rate-by-industry/",
+     "https://swapbiswas.com/blog/thought-leadership-content/",
+     "https://firstpagesage.com/reports/b2b-marketing-metrics-benchmarks/"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:34:06.739684Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "30a53aa6dc73912a",
+ "resolved_url": "https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf",
+ "url": "https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf",
+ "verdicts": {
+  "OpenAI's study found that by May 2026, 80.6% of sampled individual users had at least one request estimated at more than 30 minutes of human work.": 0
+ },
+ "version": "insight-verify-v4"
+}

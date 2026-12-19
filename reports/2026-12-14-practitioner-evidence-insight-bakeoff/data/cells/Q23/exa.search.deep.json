@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search.deep",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "total": 0.012
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.012
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T12:10:03.389488Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 8409,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-04",
+   "sha256": null,
+   "sha256_kept": "dbf85ccaefbc135c6f3af027c32b932efe2a957e55426451682a2f0921729b6d",
+   "title": "TechSmith optimizes engagements with Zendesk AI and Messaging",
+   "url": "https://www.zendesk.com/customer/techsmith/"
+  },
+  {
+   "chars_delivered": 8353,
+   "chars_kept": 5906,
+   "clip": true,
+   "published": "2026-01-16",
+   "sha256": null,
+   "sha256_kept": "50a9f4071913e7af6532d6e7f40e9321c4ce6ba42618e7ad6451d85e17849cc6",
+   "title": "PatientFi uses Zendesk AI to deliver human connections at scale",
+   "url": "https://www.zendesk.com/sg/customer/patientfi/"
+  },
+  {
+   "chars_delivered": 7507,
+   "chars_kept": 5965,
+   "clip": true,
+   "published": "2026-11-23",
+   "sha256": null,
+   "sha256_kept": "288213303ecb834c4757f5f33074e7acd381eab5aa9c4d0e7fa209ced6b519a0",
+   "title": "L’Oréal handles support cases up to 64% faster with Agentforce | Salesforce",
+   "url": "https://www.salesforce.com/customer-stories/loreal/agentic-service-advisor-assistance/"
+  },
+  {
+   "chars_delivered": 9634,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-12-11",
+   "sha256": null,
+   "sha256_kept": "3077bab2a6114a53613f6d11b057e2eab8454bc196d8847383b07d1fd64f7812",
+   "title": "Italiaonline builds a foundation for wider AI adoption | NTT DATA",
+   "url": "https://www.nttdata.com/en-us/insights/case-studies/italiaonline-builds-a-foundation-for-wider-ai-adoption"
+  },
+  {
+   "chars_delivered": 11231,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-03",
+   "sha256": null,
+   "sha256_kept": "7cedddf9e37b307548993a6c6804ae6ddb1783319a714cb647b0149dfe520955",
+   "title": "Belle, GCIT's AI Coworker: 3 Weeks on the Service Desk | GCIT",
+   "url": "https://gcit.com.au/belle-three-weeks-on-the-service-team/"
+  },
+  {
+   "chars_delivered": 2863,
+   "chars_kept": 1968,
+   "clip": true,
+   "published": "2026-04-23",
+   "sha256": null,
+   "sha256_kept": "3d12df89c170084412872d4325e58fe0b9c67b963d286691c8a5682f41b09fd8",
+   "title": "Freedom Furniture AI Case Study: Customer support (Zendesk)",
+   "url": "https://www.contextwindows.ai/case-study/freedom-furniture-customer-support"
+  },
+  {
+   "chars_delivered": 8034,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-12",
+   "sha256": null,
+   "sha256_kept": "814f03955d88f4d808951cb459d4b4954289defbed22f8095a4eb9d18bbe8eb9",
+   "title": "Trustpilot reduces their service backlog by 99% with Agentforce | Salesforce",
+   "url": "https://www.salesforce.com/customer-stories/trustpilot/agentic-support/"
+  },
+  {
+   "chars_delivered": 8933,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-04-22",
+   "sha256": null,
+   "sha256_kept": "f484e1a8c6507ca14006769afea36020e3bedf7c5f8b02824cd52362f6321f33",
+   "title": "Case study: how an AI agent cut a 14-person support team's ticket back\n – Oldara Corp",
+   "url": "https://oldara.com/blogs/blog/case-study-ai-agent-customer-support"
+  },
+  {
+   "chars_delivered": 8375,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-09-24",
+   "sha256": null,
+   "sha256_kept": "83019cc4152997e976472557d575a6bb3347af794db7dda087bcf08c46b48fe6",
+   "title": "OfS decreases its average resolution time by 67% with Freshservice’s AI agent",
+   "url": "https://www.freshworks.com/customers/stories/the-office-for-students/"
+  },
+  {
+   "chars_delivered": 4318,
+   "chars_kept": 2523,
+   "clip": true,
+   "published": "2026-11-25",
+   "sha256": null,
+   "sha256_kept": "cbeb79bb5f1ac4a6b9ec4ca56a2fd1c96eea438198f0b078ecb030b9a9224138",
+   "title": "ZYM Mobile: 96% of Tickets Handled by AI | Volty",
+   "url": "https://voltade.com/case-studies/zym-mobile"
+  }
+ ],
+ "latency_ms": 12492.6,
+ "notices": null,
+ "profile_sha256": "18b3a08c0d3ea8b8458af3dfaf52d4ddf05df3830027d11280525958d79f414d",
+ "question_id": "Q23",
+ "request": {
+  "body": {
+   "additionalQueries": [
+    "AI agents support queue resolution time",
+    "AI customer service average handle time reduction",
+    "AI support agent deployment resolution time case study"
+   ],
+   "contents": {
+    "highlights": true,
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "objective": "Find measured changes in time to resolve customer support requests (resolution time, average handle time, first response time) after teams deployed AI agents in live customer support queues. Prioritize primary sources such as vendor case studies with named customers, company engineering or earnings disclosures, peer-reviewed or working-paper studies, and credible reporting from outlets like Reuters or Harvard Business Review. Pages should state the before and after metrics, percentage or minute changes, sample size, deployment scope, time period, and whether results came from a controlled experiment or a self-reported rollout.",
+   "query": "What changes in time to resolve customer requests have teams measured after deploying AI agents in live support queues?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "deep"
+  },
+  "headers": {
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "246f92ce6e7e446ba11c7a7907bcfbf2",
+ "response": {
+  "chars": 85328,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T12:09:50.896780Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

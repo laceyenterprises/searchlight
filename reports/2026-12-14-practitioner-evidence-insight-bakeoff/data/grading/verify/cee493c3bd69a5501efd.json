@@ -1,0 +1,27 @@
+{
+ "capture": "captured",
+ "digest": "f42d3a5a93b5f778",
+ "resolved_url": "https://knowledge.hubspot.com/social/analyze-social-reports",
+ "url": "https://knowledge.hubspot.com/social/analyze-social-reports",
+ "verdicts": {
+  "For LinkedIn in HubSpot social reports, only direct comments on posts count as interactions; nested comments are excluded.": 1,
+  "For LinkedIn in HubSpot's social reports, only direct comments on posts count as interactions; nested comments are excluded.": 1,
+  "HubSpot collects post-specific engagement data (impressions, likes, reactions, replies, reposts, shares) only for the first 30 days after publication.": 1,
+  "HubSpot reports Instagram IGTV video analytics such as likes and impressions even when videos are published externally, though they cannot be published from HubSpot.": 1,
+  "HubSpot's Interactions report counts likes, reactions (Facebook), and comments on published social posts, with interactions varying by network.": 1,
+  "HubSpot's Published Posts metric counts social posts published across connected social accounts in the selected time period, including posts published outside HubSpot if enabled in account settings.": 1,
+  "HubSpot's YouTube Post Engagement report lists per-video metrics including views, average percentage viewed, likes, dislikes, comments, and shares, sortable by column.": 1,
+  "HubSpot's YouTube post engagement report breaks down video performance by views, average percentage viewed, likes, dislikes, comments, and shares.": 1,
+  "HubSpot's classic social analytics lets users filter reports by all accounts, a specific account, or a specific social network.": 1,
+  "HubSpot's classic social analytics reports YouTube Interactions, showing likes, dislikes, comments, and shares per day during the selected time period.": 1,
+  "HubSpot's classic social analytics reports YouTube Views, tracking total views per day for the selected time period.": 1,
+  "HubSpot's click tracking uses shortened links for posts published through HubSpot, so click counts may differ from native network figures.": 1,
+  "HubSpot's impressions report does not include data from X, personal LinkedIn accounts, videos published on LinkedIn, or sponsored post impressions.": 1,
+  "HubSpot's social reports cover only organic data and exclude boosted posts and ad campaigns.": 1,
+  "HubSpot's social reports cover organic social data only and exclude data from boosted posts and social ad campaigns.": 1,
+  "HubSpot's social reports exclude certain LinkedIn content (personal accounts, LinkedIn-published videos) and sponsored-post impressions, limiting format-level analysis such as video on LinkedIn.": 1,
+  "HubSpot's social reports only collect post-specific data (impressions, likes, reactions, replies, reposts, shares) for the first 30 days after a post is published.": 1,
+  "HubSpot's social reports track post-level engagement for LinkedIn, Facebook, Instagram and other networks, with interactions defined as likes, reactions (Facebook), and comments on published organic posts.": 1
+ },
+ "version": "insight-verify-v4"
+}

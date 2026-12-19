@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "5f049c0e42115a24",
+ "resolved_url": "https://arxiv.org/html/2606.04990v4",
+ "url": "https://arxiv.org/html/2606.04990v4",
+ "verdicts": {
+  "The survey proposes that a provenance-bearing memory should distinguish four kinds of entries: raw observations, extracted facts, inferred memories, and revised memories.": 1,
+  "The survey recommends that each agent memory write carry source and lineage metadata: source type, timestamp, authoring agent, supporting evidence, transformation operation, confidence, and update history.": 1,
+  "The survey recommends that memory items carry provenance metadata including source attribution, write time, update history, retrieval context, downstream usage, conflict status, and invalidation events.": 1,
+  "The survey says memory items derived from different origins (user input, retrieved evidence, tool output, environment observation, reflection, or another agent's message) should carry different trust implications.": 1,
+  "The survey's checklist for memory writes lists source, timestamp, writer, evidence basis, confidence, and policy context as provenance fields.": 1,
+  "The survey's schema requirements list trust metadata fields: source trust, permission scope, confidentiality/integrity labels, timestamps, actor identity, and policy constraints.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,195 @@
+{
+ "arm_id": "perplexity.search.context",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 12
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/context"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": {
+      "cost": {
+       "currency": "USD",
+       "total_cost": 0.003
+      },
+      "fetched_urls": 3
+     }
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:28:47.457757Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 1292,
+   "chars_kept": 1307,
+   "clip": false,
+   "page_chars_delivered": 2897,
+   "page_chars_kept": 2881,
+   "page_clip": true,
+   "page_sha256_kept": "624f64e4c02a8be57d89e1106c7f2ba322d289f2244b98bd862f5b555524a14c",
+   "post_step": "fetched",
+   "published": "2025-11-05",
+   "sha256": null,
+   "sha256_kept": "f8a2674fc33a76d453d25a1ea1971d7f16970a69e7f11ab087a2c3908d5a1ed5",
+   "title": "Download The State of B2B Thought Leadership in 2026 Research Report",
+   "url": "https://www.toprankmarketing.com/guide/b2b-thought-leadership-report-2026/"
+  },
+  {
+   "chars_delivered": 1715,
+   "chars_kept": 1702,
+   "clip": true,
+   "page_chars_delivered": 16161,
+   "page_chars_kept": 16105,
+   "page_clip": true,
+   "page_sha256_kept": "91a62b3d29dd0f40071346554c573eac79a851143b471f3d99641a4ab078bc83",
+   "post_step": "fetched",
+   "published": "2025-11-10",
+   "sha256": null,
+   "sha256_kept": "f54e4e037bad137d9c70e17f2ff0ded1980a05f14e0b5d8c64f7d72da8393330",
+   "title": "The State of B2B Thought Leadership in 2026 Research Report",
+   "url": "https://www.toprankmarketing.com/blog/b2b-thought-leadership-2026/"
+  },
+  {
+   "chars_delivered": 1298,
+   "chars_kept": 1305,
+   "clip": false,
+   "page_chars_delivered": 10574,
+   "page_chars_kept": 10497,
+   "page_clip": true,
+   "page_sha256_kept": "e2618468b94410278090d4449b7c3e74830b8d6d86b9de8e5db92797de156457",
+   "post_step": "fetched",
+   "published": "2026-01-23",
+   "sha256": null,
+   "sha256_kept": "a30ba3fa887e10d05b8f2927a00401a6fd9f9a5274781f95f73223d7b2573e2c",
+   "title": "[New Research] Answer Engine: The State of B2B Thought Leadership in 2026",
+   "url": "https://ascend2.com/new-research-answer-engine-the-state-of-b2b-thought-leadership-in-2026/"
+  },
+  {
+   "chars_delivered": 1115,
+   "chars_kept": 1126,
+   "clip": false,
+   "published": "2026-11-09",
+   "sha256": null,
+   "sha256_kept": "ba6b0a75cc4d8c2aacc0e6eb9d344c1df6f67a69f13eef82d22bf348533a0960",
+   "title": "Thought Leadership Isn't Just What You Say. It's What People Do With It.",
+   "url": "https://www.edelman.com/insights/thought-leadership-isnt-just-what-you-say-its-what-people-do-it"
+  },
+  {
+   "chars_delivered": 916,
+   "chars_kept": 939,
+   "clip": false,
+   "published": "2026-11-22",
+   "sha256": null,
+   "sha256_kept": "6752a74400bc7be0a285bf0a08affb05f15d4ae9cb3ebd919555f904d5d0846f",
+   "title": "B2B Marketing Directions: Marketing Tactics",
+   "url": "https://b2bmarketingdirections.blogspot.com/search/label/Marketing%20Tactics"
+  },
+  {
+   "chars_delivered": 752,
+   "chars_kept": 763,
+   "clip": false,
+   "published": "2026-11-26",
+   "sha256": null,
+   "sha256_kept": "9ae792220eac4f1c0b078aa94b79e1bb8fef30b3e702efb7f819400d314be8e1",
+   "title": "Research Demonstrates the Continuing Influence of Thought Leadership",
+   "url": "https://customerthink.com/research-demonstrates-the-continuing-influence-of-thought-leadership/"
+  },
+  {
+   "chars_delivered": 757,
+   "chars_kept": 768,
+   "clip": false,
+   "published": "2026-11-14",
+   "sha256": null,
+   "sha256_kept": "0242393964a7bbfe520542bce08e6a099182bebf7acb9a5ff3a4d92a49a23aa8",
+   "title": "82% of B2B buyers value thought leadership more as AI spreads, Edelman finds",
+   "url": "https://ppc.land/82-of-b2b-buyers-value-thought-leadership-more-as-ai-spreads-edelman-finds/"
+  },
+  {
+   "chars_delivered": 440,
+   "chars_kept": 463,
+   "clip": false,
+   "published": "2026-11-22",
+   "sha256": null,
+   "sha256_kept": "183aa55d5c8f209d84b814cb9438f975b0454fa056bc634befe3904df8373c59",
+   "title": "B2B Marketing Directions: Marketing Strategy",
+   "url": "https://b2bmarketingdirections.blogspot.com/search/label/Marketing%20Strategy"
+  },
+  {
+   "chars_delivered": 753,
+   "chars_kept": 768,
+   "clip": false,
+   "published": "2026-03-10",
+   "sha256": null,
+   "sha256_kept": "f5084ece4efc05e3299ff37ebf858f1a66460c7377bbdfdb6c7c248fc9a7ae81",
+   "title": "B2B Buyers Trust Peers Over AI Chatbots, Report Finds",
+   "url": "https://www.searchenginejournal.com/b2b-buyers-trust-peers-over-ai-chatbots-report-finds/569261/"
+  },
+  {
+   "chars_delivered": 331,
+   "chars_kept": 354,
+   "clip": false,
+   "published": "2025-06-23",
+   "sha256": null,
+   "sha256_kept": "910ebd020e1c0e4c7a305925f8c06007dea63ee9715cec8cd4f866b3ffd77456",
+   "title": "How to Drive Full Funnel Performance from B2B Thought Leadership",
+   "url": "https://www.toprankmarketing.com/blog/original-research-b2b-credibility/"
+  }
+ ],
+ "latency_ms": 791.1,
+ "notices": null,
+ "profile_sha256": "b0c34be72bbdfb722775f9b67f4f610c0d0c4c02e8a40387b49571b5f141aeee",
+ "question_id": "Q13",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "B2B thought leadership credibility buyer survey evidence",
+    "B2B buyers thought leadership trust original data survey",
+    "B2B thought leadership credibility factors decision-makers research"
+   ],
+   "search_after_date_filter": "12/14/2024",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "780ec95ecb0345369c5fa871b63da2e0",
+ "response": {
+  "chars": 13086,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:28:46.666610Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

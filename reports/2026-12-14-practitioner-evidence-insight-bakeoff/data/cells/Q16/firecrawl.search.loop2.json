@@ -1,0 +1,414 @@
+{
+ "arm_id": "firecrawl.search.loop2",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "billed_calls": 3,
+ "cost": {
+  "basis": "measured",
+  "credit_usd": 0.00083,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.firecrawl.dev/pricing",
+  "credits": 35.0,
+  "usd": 0.02905
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.4,
+ "duplicates_merged": 9,
+ "ended_at": "2026-12-14T11:40:50.090277Z",
+ "error_class": null,
+ "gap_call": {
+  "cost": {
+   "basis": "subscription",
+   "usd": 0.0
+  },
+  "model": "claude-sonnet-5-5",
+  "model_calls": 1,
+  "queries": [
+   "Section heading-based chunking vs fixed-size chunking retrieval recall precision benchmark results knowledge base articles",
+   "Heading-based or markdown header chunking drawbacks: lost context, uneven chunk sizes reduce retrieval accuracy evaluation"
+  ],
+  "status": "ok",
+  "usage": {
+   "cache_write": 5135,
+   "cache_write_1h": 0,
+   "cache_write_5m": 5135,
+   "cached_input": 649,
+   "input": 5137,
+   "output": 98,
+   "reasoning": 0,
+   "total_billable": 5884
+  }
+ },
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 26187,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ef818e746494cdee4a8775797c1980cbbadea7731cc1b57347f1e19c95026202",
+   "title": "Chunking Strategies for RAG: How to Optimize Document Retrieval",
+   "url": "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval"
+  },
+  {
+   "chars_delivered": 30983,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-01",
+   "sha256": null,
+   "sha256_kept": "4e6f55d5e13414b1d556b2265147e66732cdbe93f267282d67de2649ccf63489",
+   "title": "Chunking for RAG: How to Split Documents So Your AI Retrieves the ...",
+   "url": "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7"
+  },
+  {
+   "chars_delivered": 47923,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-08-05",
+   "sha256": null,
+   "sha256_kept": "a1c67d346303d8c48831a3e54a4457ed903722528cae4c559a5c4a60a3c52d32",
+   "title": "13 RAG chunking strategies for better retrieval",
+   "url": "https://www.meilisearch.com/blog/rag-chunking-strategies"
+  },
+  {
+   "chars_delivered": 29729,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "c26efa3f5ac121e586e2c1c133aa38218de2ebc1e182b889491254ae799607c8",
+   "title": "Advanced Chunking Techniques: What The Benchmarks Actually Show",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html"
+  },
+  {
+   "chars_delivered": 87914,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "0da1e49473de3aa20ba487f0f4c01230b384def0e09a69d017f3422af796cec6",
+   "title": "A Systematic Investigation of Document Chunking Strategies and ...",
+   "url": "https://arxiv.org/html/2603.06976v1"
+  },
+  {
+   "chars_delivered": 18632,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "f1b29ec6f91babf583b92d0dae08e18e36dd3e2f7e51b15aa1ae7dbc802b8693",
+   "title": "RAG Best Practices: Why Retrieval Quality Sets Accuracy",
+   "url": "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy"
+  },
+  {
+   "chars_delivered": 68809,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "ff7f2cd73197b72ba72faab310e91f3b4b2de1b0d8b7a554b5b43fc12b013a4f",
+   "title": "Best Chunking Strategies for RAG (and LLMs) in 2026",
+   "url": "https://www.firecrawl.dev/blog/best-chunking-strategies-rag"
+  },
+  {
+   "chars_delivered": 10913,
+   "chars_kept": 3165,
+   "clip": true,
+   "published": "2026-12-13",
+   "sha256": null,
+   "sha256_kept": "66c6c580e5297ca0d21d900b02df21d4f6ab21fb7ec7daf5019a6fcee60901ac",
+   "title": "RAG from Scratch [Part 3]: Chunking — The Decision That Makes or Breaks ...",
+   "url": "https://pub.towardsai.net/rag-from-scratch-part-3-chunking-the-decision-that-makes-or-breaks-your-retrieval-067b86066fae"
+  },
+  {
+   "chars_delivered": 32270,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-12-29",
+   "sha256": null,
+   "sha256_kept": "69c50da295785c5374ac77d2a9f9018ef3c16d7a6c209498c6853b77783a1d5f",
+   "title": "AI Retrieval Content Structure: Chunking, Citations & Tools",
+   "url": "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/"
+  },
+  {
+   "chars_delivered": 17649,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "67d571f92693a0a27db2fedca8ab9bbf733465a187312af5f8f53fae75fb4aec",
+   "title": "RAG from Basics to Advanced (Part 4): Chunking Strategies",
+   "url": "https://builder.aws.com/content/3ItzVtUBI05X099loIJgD5s3IED/rag-from-basics-to-advanced-part-chunking-strategies"
+  }
+ ],
+ "kind": "results",
+ "latency_ms": 16855.5,
+ "notices": null,
+ "post_step_calls": 0,
+ "profile_sha256": "15f8aa1cf894c300cdd1d16e7b903d204aa07d66565600cbd8904c5604a26a5b",
+ "question_id": "Q16",
+ "request": {
+  "body": {
+   "ignoreInvalidURLs": true,
+   "limit": 10,
+   "query": "What measured effect does splitting knowledge-base articles by section heading have on retrieval accuracy?",
+   "scrapeOptions": {
+    "formats": [
+     {
+      "type": "markdown"
+     }
+    ],
+    "onlyMainContent": true,
+    "parsers": [
+     {
+      "maxPages": 10,
+      "type": "pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "web"
+    }
+   ],
+   "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+  },
+  "headers": {
+   "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.firecrawl.dev/v2/search"
+ },
+ "reservation_id": "674e1df6baf945c18590b5b77a63ea03",
+ "response": {
+  "chars": 1265397,
+  "local_only": true
+ },
+ "retries": [],
+ "search_rounds": [
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 12.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 12
+       }
+      }
+     ],
+     "usd": 0.00996
+    },
+    "error_class": null,
+    "query": "What measured effect does splitting knowledge-base articles by section heading have on retrieval accuracy?",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "What measured effect does splitting knowledge-base articles by section heading have on retrieval accuracy?",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+     "https://medium.com/@nmpiash/chunking-for-rag-how-to-split-documents-so-your-ai-retrieves-the-right-information-4bbce5e325f7",
+     "https://www.meilisearch.com/blog/rag-chunking-strategies",
+     "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+     "https://arxiv.org/html/2603.06976v1",
+     "https://www.covalience.com/insights/rag-best-practices-why-retrieval-quality-sets-accuracy",
+     "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+     "https://pub.towardsai.net/rag-from-scratch-part-3-chunking-the-decision-that-makes-or-breaks-your-retrieval-067b86066fae",
+     "https://seattleorganicseo.com/how-to-structure-content-for-ai-retrieval-chunks-citations-context/",
+     "https://builder.aws.com/content/3ItzVtUBI05X099loIJgD5s3IED/rag-from-basics-to-advanced-part-chunking-strategies"
+    ],
+    "status": "ok"
+   }
+  ],
+  [
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 11.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 11
+       }
+      }
+     ],
+     "usd": 0.00913
+    },
+    "error_class": null,
+    "query": "Section heading-based chunking vs fixed-size chunking retrieval recall precision benchmark results knowledge base articles",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "Section heading-based chunking vs fixed-size chunking retrieval recall precision benchmark results knowledge base articles",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://arxiv.org/html/2603.06976v1",
+     "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+     "https://www.splunk.com/en_us/blog/artificial-intelligence/chunking-techniques.html",
+     "https://yellow.ai/conversational/rag-chunking-strategies/",
+     "https://www.premai.io/blog/rag-chunking-strategies-the-2026-benchmark-guide/",
+     "https://www.reddit.com/r/Rag/comments/1r47duk/we_benchmarked_7_chunking_strategies_most_best/",
+     "https://builder.aws.com/content/3IcXVXaS3xrA1NbAjG1PiPynNww/chunking-strategies-for-amazon-bedrock-knowledge-bases",
+     "https://www.meilisearch.com/blog/rag-chunking-strategies",
+     "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+     "https://medium.com/@nazeer.td/rag-uncut-every-chunking-retrieval-method-you-need-to-know-6ac600961e82"
+    ],
+    "status": "ok"
+   },
+   {
+    "billed_calls": 1,
+    "cost": {
+     "basis": "measured",
+     "billed_calls": 1,
+     "credit_usd": 0.00083,
+     "credit_usd_as_of": "2026-12-06",
+     "credit_usd_basis": "plan_rate_assumption",
+     "credit_usd_source": "https://www.firecrawl.dev/pricing",
+     "credits": 12.0,
+     "usage": [
+      {
+       "request": {
+        "path": "/v2/search"
+       },
+       "response": {
+        "creditsUsed": 12
+       }
+      }
+     ],
+     "usd": 0.00996
+    },
+    "error_class": null,
+    "query": "Heading-based or markdown header chunking drawbacks: lost context, uneven chunk sizes reduce retrieval accuracy evaluation",
+    "request": {
+     "body": {
+      "ignoreInvalidURLs": true,
+      "limit": 10,
+      "query": "Heading-based or markdown header chunking drawbacks: lost context, uneven chunk sizes reduce retrieval accuracy evaluation",
+      "scrapeOptions": {
+       "formats": [
+        {
+         "type": "markdown"
+        }
+       ],
+       "onlyMainContent": true,
+       "parsers": [
+        {
+         "maxPages": 10,
+         "type": "pdf"
+        }
+       ]
+      },
+      "sources": [
+       {
+        "type": "web"
+       }
+      ],
+      "tbs": "cdr:1,cd_min:12/14/2025,cd_max:12/14/2026"
+     },
+     "headers": {
+      "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+     },
+     "method": "POST",
+     "url": "https://api.firecrawl.dev/v2/search"
+    },
+    "result_urls": [
+     "https://developer.ibm.com/articles/awb-enhancing-rag-performance-chunking-strategies/",
+     "https://www.stackai.com/insights/chunking-strategies-for-rag-how-to-optimize-document-retrieval",
+     "https://www.meilisearch.com/blog/rag-chunking-strategies",
+     "https://www.premai.io/blog/rag-chunking-strategies-the-2026-benchmark-guide/",
+     "https://www.firecrawl.dev/blog/best-chunking-strategies-rag",
+     "https://medium.com/@anil.goyal0057/mastering-chunking-in-rag-systems-the-most-critical-design-decision-e3f87d03fef3",
+     "https://pub.towardsai.net/rag-from-scratch-part-3-chunking-the-decision-that-makes-or-breaks-your-retrieval-067b86066fae",
+     "https://www.linkedin.com/posts/antrixshgupta_most-rag-accuracy-problems-are-not-model-activity-7510176665872941056-ncT6",
+     "https://surrealdb.com/blog/what-chunk-strategies-exist-and-how-to-choose-one",
+     "https://arxiv.org/html/2604.12352v1"
+    ],
+    "status": "ok"
+   }
+  ]
+ ],
+ "started_at": "2026-12-14T11:40:33.234691Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "uncertain_submission": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

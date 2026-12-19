@@ -1,0 +1,22 @@
+{
+ "capture": "captured",
+ "digest": "6c6855eeb3f2caa3",
+ "resolved_url": "https://arxiv.org/html/2407.16833",
+ "url": "https://arxiv.org/html/2407.16833",
+ "verdicts": {
+  "Across nine datasets, long-context (LC) prompting outperformed RAG on average for all three tested LLMs (Gemini-1.5-Pro, GPT-4O, GPT-3.5-Turbo) when resourced sufficiently.": 1,
+  "For GPT-3.5-Turbo, RAG outperformed LC on the two very long ∞Bench datasets (En.QA, En.MC), whose average context (147k words) far exceeds the model's 16k window.": 1,
+  "In the results table, average scores were: Gemini-1.5-Pro LC 49.70 vs RAG 37.33; GPT-4O LC 48.67 vs RAG 32.60; GPT-3.5-Turbo LC 32.07 vs RAG 30.33.": 1,
+  "LC and RAG predictions were identical for over 60% of queries, so RAG can cut cost on those without losing accuracy.": 1,
+  "On a synthetic PassKey needle-in-a-haystack test, RAG (80.34%) outperformed LC (65.25%) with Gemini-1.5-Pro.": 1,
+  "On average, LC beat RAG by 7.6% for Gemini-1.5-Pro, 13.1% for GPT-4O, and 3.6% for GPT-3.5-Turbo.": 1,
+  "RAG and LC predictions were exactly identical for 63% of queries, and within 10 score points for 70%, with similar errors as well as similar correct answers.": 1,
+  "RAG beat LC for GPT-3.5-Turbo on the two longest datasets (En.QA and En.MC), likely because their contexts far exceed that model's 16k window.": 1,
+  "Rewording the PassKey query as 'special token' dropped RAG accuracy to 4.58% while LC stayed about the same (69.32%), showing synthetic comparisons are sensitive to dataset artifacts.": 1,
+  "The accuracy gap between LC and RAG is larger for newer models (GPT-4O, Gemini-1.5-Pro) than for GPT-3.5-Turbo.": 1,
+  "The average LC advantage over RAG was 7.6% for Gemini-1.5-Pro, 13.1% for GPT-4O, and 3.6% for GPT-3.5-Turbo.": 1,
+  "The study found that long-context (LC) LLMs consistently outperform RAG in almost all settings when sufficiently resourced.": 1,
+  "With Gemini-1.5-Pro, the average score was 49.70 for LC versus 37.33 for RAG using the Contriever retriever.": 1
+ },
+ "version": "insight-verify-v4"
+}

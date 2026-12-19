@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "8a2ed2463022766a",
+ "resolved_url": "https://www.singlegrain.com/blog-posts/building-an-editorial-review-process-for-ai-accuracy/",
+ "url": "https://www.singlegrain.com/blog-posts/building-an-editorial-review-process-for-ai-accuracy/",
+ "verdicts": {
+  "Single Grain scores each bot-written article on a scorecard before and after human editing; one draft rose from 58 to 86 after a single human edit.": 1,
+  "Single Grain states that financial services, healthcare, and legal content need stricter review than general marketing copy, and its policy should prohibit auto-publishing in those areas.": 1,
+  "Single Grain's documented process has a trained editor handle narrative coherence, brand voice, channel fit, and user value as a separate step from subject-matter fact verification.": 1,
+  "Single Grain's workflow has a separate trained editor assess narrative coherence, brand voice, channel fit, and user value after fact verification.": 0,
+  "Single Grain's workflow has editors or domain experts validate key AI-draft claims against internal documents or primary sources, with high-risk statements given 'source attached' annotations or rephrased as opinion.": 1,
+  "Single Grain's workflow has editors or domain experts validate key claims against internal documents or primary sources, with high-risk statements given explicit source-attached annotations or rephrased as opinion.": 1,
+  "Single Grain's workflow places targeted fact verification by editors or domain experts after automated checks and before the general human editorial review.": 1,
+  "Single Grain's workflow requires AI use to be disclosed in the content ticket so that reviewers know what to scrutinize.": 1,
+  "Single Grain's workflow requires AI use to be disclosed in the ticket so that subject-matter and compliance reviewers know what to scrutinize.": 0,
+  "Single Grain's workflow routes regulated or sensitive AI-assisted drafts to legal, product, or compliance owners through existing approval workflows.": 1,
+  "Single Grain's workflow runs automated checks (grammar, style, toxicity, PII leakage, simple factual heuristics) before a human reads the draft, so human time goes to higher-order review.": 1
+ },
+ "version": "insight-verify-v4"
+}

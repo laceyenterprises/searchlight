@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "b2598ca51ee7474b",
+ "resolved_url": "https://marketsplash.com/social-media-posting-frequency-statistics/",
+ "url": "https://marketsplash.com/social-media-posting-frequency-statistics",
+ "verdicts": {
+  "Buffer found that on LinkedIn, accounts posting 11 or more times a week got nearly 3x the engagements per post of accounts posting once a week.": 1,
+  "Buffer notes that median views stayed roughly flat with more posting, so gains come from more chances at a breakout rather than each post performing better.": 1,
+  "Buffer suggests higher-frequency accounts see better performance partly because of who they are: successful accounts can afford more output, engagement motivates more posting, and some platforms reward frequent publishing more.": 1,
+  "Buffer's 2026 engagement report, covering 15.7 million posts, found that reach per post as a share of audience tends to fall as posting frequency rises.": 1,
+  "Buffer's top 10% of accounts by weekly engagement posted more than the median account on every platform, with the gap widest on text platforms such as X, LinkedIn and Threads.": 1,
+  "Larger accounts tend to post more, so each post can reach more people in absolute terms while reaching a smaller share of the audience.": 1
+ },
+ "version": "insight-verify-v4"
+}

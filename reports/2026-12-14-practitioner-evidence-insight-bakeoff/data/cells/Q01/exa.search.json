@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "search": {
+       "neural": 0.007
+      },
+      "total": 0.007
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.007
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T05:17:07.798654Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4321,
+   "chars_kept": 2570,
+   "clip": true,
+   "published": "2026-08-17",
+   "sha256": null,
+   "sha256_kept": "ecabeb208e937eceaffb67c1ddc6ace1b588ffb0a8c9b158cfab7324eee73fa0",
+   "title": "La corrección y las tecnologías: Inteligencia artificial y la corrección de textos en YOL Editorial, Ecuador",
+   "url": "https://doi.org/10.5281/zenodo.22098207"
+  },
+  {
+   "chars_delivered": 6829,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-24",
+   "sha256": null,
+   "sha256_kept": "2e6bceca7443cdfe6a4af617d51619fed619faf33c446f742cc007bdae4a94a1",
+   "title": "GenAI Tripled Publishing Content Output | Emerson | Emerson Technology",
+   "url": "https://emersontechnology.com/case-studies/tech-genai-content-ops-publishing"
+  },
+  {
+   "chars_delivered": 2560,
+   "chars_kept": 2334,
+   "clip": true,
+   "published": "2026-09-01",
+   "sha256": null,
+   "sha256_kept": "5a6a210f7e0a7f280dcc1726c90b843f7dba0a645eed535d737b3acf7475b659",
+   "title": "Cutting Time, Not Corners: Can AI Reduce Editorial Burden Without Compromising Integrity? | Annals of Family Medicine",
+   "url": "https://www.annfammed.org/content/24/Supplement_1/9006"
+  },
+  {
+   "chars_delivered": 8210,
+   "chars_kept": 5992,
+   "clip": true,
+   "published": "2026-05-20",
+   "sha256": null,
+   "sha256_kept": "814b66ef3d5625c1b9f336962d657a07da29dbd407b3b5d888f46d7b6a0ccb6d",
+   "title": "INMA: Briefly News’ custom-built editorial GPT increases output while safeg...",
+   "url": "https://www.inma.org/blogs/Content-Strategies/post.cfm/briefly-news-custom-built-editorial-gpt-increases-output-while-safeguarding-journalistic-integrity"
+  },
+  {
+   "chars_delivered": 7499,
+   "chars_kept": 5495,
+   "clip": true,
+   "published": "2026-12-09",
+   "sha256": null,
+   "sha256_kept": "d8d9bbf21167432361bae5012dbc08602cd742eca4993f4fe906ecbddc367635",
+   "title": "How Stuff uses AI to draft and help fact-check news - WAN-IFRA",
+   "url": "https://wan-ifra.org/2026/12/how-stuff-uses-ai-to-draft-and-help-fact-check-news/"
+  },
+  {
+   "chars_delivered": 6241,
+   "chars_kept": 4957,
+   "clip": true,
+   "published": "2026-06-01",
+   "sha256": null,
+   "sha256_kept": "79fe9f21c693f4443542193842ad732f0f9058f6aa9ba623dd7524f7467d77f0",
+   "title": "How the Haitian Times built a custom GPT editor that cut story production time nearly 67% — Newspack",
+   "url": "https://newspack.com/haitian-times-built-custom-gpt-editor/"
+  },
+  {
+   "chars_delivered": 4723,
+   "chars_kept": 4518,
+   "clip": true,
+   "published": "2026-10-17",
+   "sha256": null,
+   "sha256_kept": "7b8315742c587fbb9411e200dc340cc8f92f7d3376ae2c6e87841def7018519a",
+   "title": "Merck clinical study report drafting: 180 to 80 hours",
+   "url": "https://lumiary.ai/cases/merck-genai-clinical-study-report-drafting"
+  },
+  {
+   "chars_delivered": 6241,
+   "chars_kept": 4891,
+   "clip": true,
+   "published": "2026-04-10",
+   "sha256": null,
+   "sha256_kept": "452545a0f9b8f680db173b667ee7f9fde0f32d88b28e63a8b08a527fe25fd1c1",
+   "title": "Newspaper Content Production | Proven ROI",
+   "url": "https://www.provenroi.com/our-work/ai-content-national-newspaper-blog"
+  },
+  {
+   "chars_delivered": 7528,
+   "chars_kept": 5988,
+   "clip": true,
+   "published": "2026-12-12",
+   "sha256": null,
+   "sha256_kept": "a6ac261e45503cf1b5fbe24bf12b95abe12e57cd176dcd694e3b6ccb2eb75c12",
+   "title": "What AI Adoption in a Kenyan Newsroom Has Taught Me About Leadership During Change - Tuko.co.ke",
+   "url": "https://www.tuko.co.ke/editorial/opinion/649671-what-ai-adoption-a-kenyan-newsroom-taught-leadership-change/"
+  },
+  {
+   "chars_delivered": 6256,
+   "chars_kept": 5918,
+   "clip": true,
+   "published": "2026-05-12",
+   "sha256": null,
+   "sha256_kept": "0ddb787503ac20aad732f984ab60c694eb2389c30056e342d331abdb7c25fdd2",
+   "title": "Guest editorial: AI-assisted academic writing, translation, and literacy for ...",
+   "url": "https://www.emerald.com/aiie/article/2/2/247/1365521/Guest-editorial-AI-assisted-academic-writing"
+  }
+ ],
+ "latency_ms": 1414.0,
+ "notices": null,
+ "profile_sha256": "80bc527984bc4ad61c5d872777fcdc4232061bec05f3ea4eb22bef1892a5ed1e",
+ "question_id": "Q01",
+ "request": {
+  "body": {
+   "contents": {
+    "highlights": {
+     "dynamic": true
+    },
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "query": "What changes in publication throughput have editorial teams measured after adopting AI-assisted drafting?",
+   "startPublishedDate": "2025-12-14T00:00:00.000Z",
+   "type": "auto"
+  },
+  "headers": {
+   "Exa-Beta": "dynamic-highlights-2026-08-28",
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "1b2d68fd3eb9480496dd2c117ef9b53a",
+ "response": {
+  "chars": 69961,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T05:17:06.384629Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,165 @@
+{
+ "arm_id": "perplexity.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 18
+    }
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:23:56.705808Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 393,
+   "chars_kept": 416,
+   "clip": false,
+   "published": "2026-11-06",
+   "sha256": null,
+   "sha256_kept": "3ece674adf2c51470e9f6b67975ca67017551557d3c67a94844b4039c50aaf5e",
+   "title": "Best Performing Content on LinkedIn in 2026 (Big data analysis)",
+   "url": "https://authoredup.com/blog/best-performing-content-on-linkedin"
+  },
+  {
+   "chars_delivered": 2038,
+   "chars_kept": 2025,
+   "clip": true,
+   "published": "2026-01-15",
+   "sha256": null,
+   "sha256_kept": "9975e439bbf49cd69e3a174c93f6562d698a6e6908773394bd2e99bb59cd48ff",
+   "title": "LinkedIn Engagement Benchmarks 2026",
+   "url": "https://postbrander.com/benchmarks"
+  },
+  {
+   "chars_delivered": 1469,
+   "chars_kept": 1456,
+   "clip": true,
+   "published": "2026-05-07",
+   "sha256": null,
+   "sha256_kept": "d76112561eac431c3e885b687de09661b0cb16ad2d0fa5784494f13eb7d5cff0",
+   "title": "LinkedIn Carousel Statistics 2026: 27 Verified Data Points",
+   "url": "https://carousels-generator.com/blog/linkedin-carousel-statistics-2026"
+  },
+  {
+   "chars_delivered": 328,
+   "chars_kept": 351,
+   "clip": false,
+   "published": "2026-12-02",
+   "sha256": null,
+   "sha256_kept": "fc52f3a9257e23014ffae10728d9a0f42f7a62d97ac55494525e2e018d4e1538",
+   "title": "LinkedIn organic benchmarks (2026): engagement rate, impressions and reach for B2B company pages and founder profiles",
+   "url": "https://www.thegrowthsyndicate.com/benchmark/linkedin-organic-benchmarks"
+  },
+  {
+   "chars_delivered": 1057,
+   "chars_kept": 1068,
+   "clip": false,
+   "published": "2026-04-29",
+   "sha256": null,
+   "sha256_kept": "1004d47362ade5535c66b06d6ca4556b2652cd5bc625c7c8fe6bb83b18bb9559",
+   "title": "LinkedIn Algorithm 2026: What the Data Says About Carousels",
+   "url": "https://carousels-generator.com/blog/linkedin-algorithm-2026-carousels"
+  },
+  {
+   "chars_delivered": 1266,
+   "chars_kept": 1265,
+   "clip": true,
+   "published": "2026-02-13",
+   "sha256": null,
+   "sha256_kept": "7107126a99a5c1edaadadb669bc3d41fa2676547f364c0557dc508d142b5e8b4",
+   "title": "LinkedIn Carousel Engagement 2026: Performance ...",
+   "url": "https://meet-lea.com/en/blog/linkedin-carousel-engagement-statistics"
+  },
+  {
+   "chars_delivered": 333,
+   "chars_kept": 356,
+   "clip": false,
+   "published": "2026-03-16",
+   "sha256": null,
+   "sha256_kept": "83c8378a531dae979393b5785bb4b66db020b2ee9221d3f864ae2d070a034ed2",
+   "title": "LinkedIn Organic Benchmarks 2026",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin?trk=article-ssr-frontend-pulse_little-text-block"
+  },
+  {
+   "chars_delivered": 1296,
+   "chars_kept": 1303,
+   "clip": false,
+   "published": "2026-03-19",
+   "sha256": null,
+   "sha256_kept": "09f1dfdda71368e1c3b43ed98af25f22a89f6f44bd25ea7c2f87ac542ff0d49f",
+   "title": "Best Content Format on Social Platforms in 2026: 45M+ Posts Analyzed",
+   "url": "https://buffer.com/resources/data-best-content-format-social-media/"
+  },
+  {
+   "chars_delivered": 157,
+   "chars_kept": 180,
+   "clip": false,
+   "published": "2025-11-12",
+   "sha256": null,
+   "sha256_kept": "5a9765d88985062ba2912b5ed375f91cc2a7b1245cf7752e6545377e676f5b63",
+   "title": "LinkedIn Benchmarks: What Your Metrics Actually Mean (And Why You're Probably Measuring Wrong)",
+   "url": "https://contentin.io/blog/linkedin-benchmarks/"
+  },
+  {
+   "chars_delivered": 577,
+   "chars_kept": 540,
+   "clip": true,
+   "published": "2025-10-19",
+   "sha256": null,
+   "sha256_kept": "c597f31d0fa90016eb15633dd7bfe42068b24b082d5b4246bbfaa3677e0faea3",
+   "title": "Carousels get 3.7x more engagement than text posts. My AI ...",
+   "url": "https://www.linkedin.com/posts/charlie-hills_carousels-get-37x-more-engagement-than-text-activity-7385615718509121537--hzS"
+  }
+ ],
+ "latency_ms": 373.7,
+ "notices": null,
+ "profile_sha256": "7e817e31630bb738f2ace1e04eb7025aa9fa6728ca4bb1b285cc7f1c94a240cd",
+ "question_id": "Q12",
+ "request": {
+  "body": {
+   "country": "US",
+   "max_results": 20,
+   "max_tokens_per_page": 4096,
+   "query": [
+    "LinkedIn organic post engagement by format study",
+    "LinkedIn carousel document video text engagement rate data",
+    "LinkedIn post format benchmarks organic reach analysis"
+   ],
+   "search_after_date_filter": "12/14/2024",
+   "search_type": "web"
+  },
+  "headers": {
+   "Authorization": "Bearer <PERPLEXITY_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.perplexity.ai/search"
+ },
+ "reservation_id": "0f77e6e289004256bdab923481570062",
+ "response": {
+  "chars": 20161,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:23:56.332048Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

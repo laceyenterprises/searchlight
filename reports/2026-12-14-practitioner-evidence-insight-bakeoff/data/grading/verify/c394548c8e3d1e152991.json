@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "223e5e4aa0b29aea",
+ "resolved_url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template/",
+ "url": "https://wowremoteteams.com/blog/ai-content-writer-job-description-template",
+ "verdicts": {
+  "The AI Content Writer editorial acceptance checklist requires the Content Lead to confirm that product claims match approved documentation.": 1,
+  "The editorial acceptance checklist requires that AI-assisted content include substantive original contributions.": 1,
+  "The editorial acceptance checklist requires that AI-generated inaccuracies were removed from the draft.": 1,
+  "The editorial acceptance checklist requires that citations point to actual supporting sources.": 1,
+  "The editorial acceptance checklist requires that quotes are accurate and appropriately attributed.": 1,
+  "The editorial acceptance checklist requires that the draft answers the intended reader's questions and that important limitations are explained.": 1,
+  "The template's source verification KPI example (27 of 30 claims supported = 90%) states that unsupported claims must be corrected, removed, or qualified before approval, and the percentage does not permit leaving them in published material.": 1
+ },
+ "version": "insight-verify-v4"
+}

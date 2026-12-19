@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "3facd29c714a432e",
+ "resolved_url": "https://www.mercor.com/resources/apex/llm-evaluation-metrics/",
+ "url": "https://www.mercor.com/resources/apex/llm-evaluation-metrics/",
+ "verdicts": {
+  "Evaluation scores reflect only the tested cases and conditions, and results vary between attempts, so repeated trials and baselines matter for nondeterministic systems.": 1,
+  "RAG evaluation can separate retrieval failures (missing a contract clause) from generation failures (making a claim the source does not support).": 1,
+  "Ragas context precision accounts for where relevant material appears in the retrieved ranking, unlike simple precision@k.": 1,
+  "Ragas's faithfulness metric scores answers using retrieved context and does not need a reference answer.": 1,
+  "Results should be compared under consistent datasets, configurations, reference materials, scoring rules, and graders.": 1,
+  "Retrieval precision measures how much of the retrieved material is relevant, while context recall measures whether the required information was retrieved against a reference.": 1,
+  "The Mercor guide does not report any accuracy comparison between retrieving reference material (RAG) and placing it directly in an agent's prompt; it only describes how RAG is evaluated.": 1
+ },
+ "version": "insight-verify-v4"
+}

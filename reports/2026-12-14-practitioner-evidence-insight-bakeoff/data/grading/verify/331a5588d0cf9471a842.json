@@ -1,0 +1,19 @@
+{
+ "capture": "captured",
+ "digest": "6bc7d216c13347a7",
+ "resolved_url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
+ "url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
+ "verdicts": {
+  "AWS defined six failure types derived from real production errors, any of which marks a response inaccurate.": 1,
+  "AWS reports hallucinations fell from 138 to under 52 per 10,000 responses over three months, and detection time fell to under four hours.": 1,
+  "AWS reports the scorecard drove pass rate from 93% to a stable 96% over three months, with pure hallucinations dropping from 138 to under 52 per 10,000 responses.": 1,
+  "AWS scores 10% of live traffic and promotes low-scoring sessions to permanent cases.": 1,
+  "AWS version-controls real seller and leadership queries, staging and production regressions, and synthetic edge cases, and added six custom checks derived from production errors.": 1,
+  "AWS's CD quality gate runs 200 held-out questions end-to-end with tools mocked from a frozen, versioned dataset of validated tool behavior.": 1,
+  "AWS's CI sentinel covers 15 cases, runs on every staging deployment, and any regression that reaches production is immediately promoted into a permanent case.": 1,
+  "AWS's SMGS golden set is built from production-derived queries (including low-scoring live sessions), failure-derived regressions, and synthetic edge cases, and is version-controlled and continuously extended.": 1,
+  "AWS's canary uses 30-minute batch-evaluation windows over a round-robin slice of the golden set and pages only after three consecutive windows breach threshold.": 1,
+  "AWS's release gate freezes verified tool responses for sandboxed replay and scores 200 held-out end-to-end questions, rejecting candidates that regress or fail to beat production.": 1
+ },
+ "version": "insight-verify-v4"
+}

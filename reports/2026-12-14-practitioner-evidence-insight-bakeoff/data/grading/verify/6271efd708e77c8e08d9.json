@@ -1,0 +1,11 @@
+{
+ "capture": "capture_failed: http_403",
+ "digest": "91d3fa0139174eb9",
+ "resolved_url": "https://openreview.net/attachment",
+ "url": "https://openreview.net/attachment?id=EixlcNkhpA&name=pdf#page=6",
+ "verdicts": {
+  "Against the same selective system with mandatory final confirmation, operator time fell from 187.66 to 150.13 seconds.": null,
+  "T-Tech compared selective execution with human-only handling, a scripted classic chatbot, and the same system with mandatory final confirmation; against human-only, active operator time fell from 227.37 to 139.15 seconds.": null
+ },
+ "version": "insight-verify-v4"
+}

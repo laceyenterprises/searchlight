@@ -1,0 +1,207 @@
+{
+ "arm_id": "parallel.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 2,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "mode": "advanced",
+     "path": "/v1/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": [
+      {
+       "count": 1,
+       "name": "sku_search"
+      }
+     ]
+    }
+   },
+   {
+    "request": {
+     "path": "/v1/extract"
+    },
+    "response": {
+     "result_count": 3,
+     "usage": [
+      {
+       "count": 3,
+       "name": "sku_extract_excerpts"
+      }
+     ]
+    }
+   }
+  ],
+  "usd": 0.008
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.7,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:14:56.445980Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 4183,
+   "chars_kept": 4183,
+   "clip": false,
+   "page_chars_delivered": 11436,
+   "page_chars_kept": 8163,
+   "page_clip": true,
+   "page_sha256_kept": "8da0c779ca852531437b402e8dcd6d56d07400c44411c8f0b116375ded2af230",
+   "post_step": "fetched",
+   "published": "2026-04-24",
+   "sha256": "9f3f06f8e401bdf911ea2f4a1eff94c056d335ed54c80b0cbf2088e651241f23",
+   "sha256_kept": "9f3f06f8e401bdf911ea2f4a1eff94c056d335ed54c80b0cbf2088e651241f23",
+   "title": "Product sprints for developer-oriented portals and content - Cisco Blogs",
+   "url": "https://blogs.cisco.com/developer/product-sprints-for-developer-oriented-portals-and-content"
+  },
+  {
+   "chars_delivered": 4077,
+   "chars_kept": 3758,
+   "clip": true,
+   "page_chars_delivered": 15275,
+   "page_chars_kept": 12315,
+   "page_clip": true,
+   "page_sha256_kept": "c493a42bbc1be17e895f71be9f89a33e90c881597cbd48239431d93bf1295bca",
+   "post_step": "fetched",
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "201c9ea40a4bf18ec00eac6aa1da80f5bafccc6d340133fff9c656cd2a5d3530",
+   "title": "How We Measured Whether Our Docs Actually Worked - DEV Community",
+   "url": "https://dev.to/daisyauma/how-we-measured-whether-our-docs-actually-worked-4ean"
+  },
+  {
+   "chars_delivered": 5855,
+   "chars_kept": 5647,
+   "clip": true,
+   "page_chars_delivered": 21892,
+   "page_chars_kept": 17800,
+   "page_clip": true,
+   "page_sha256_kept": "33c72a24a843307ac307fb2ce5c70100c34a8885d191acc9e8b0f38958eb9d07",
+   "post_step": "fetched",
+   "published": "2026-06-22",
+   "sha256": null,
+   "sha256_kept": "1e0fa5b57ed58302323e6f1bf7abf32ac35785228105a1c43b4d6d7081c3c6c0",
+   "title": "How Devtool Companies Measure Content ROI Beyond Pageviews",
+   "url": "https://www.studio1hq.com/blog/developer-tool-content-roi-beyond-pageviews"
+  },
+  {
+   "chars_delivered": 4132,
+   "chars_kept": 3878,
+   "clip": true,
+   "published": "2026-11-11",
+   "sha256": null,
+   "sha256_kept": "1df4ca43763165303b73a959a3943e3d5e8ec421878d8070ba5cddb8ebba26f5",
+   "title": "DevRel metrics: how to measure developer relations ROI",
+   "url": "https://hackmamba.io/devrel/devrel-metrics"
+  },
+  {
+   "chars_delivered": 4625,
+   "chars_kept": 4489,
+   "clip": true,
+   "published": "2026-10-13",
+   "sha256": null,
+   "sha256_kept": "89e4dc3dd257615d24bd4f3d832eb4b4a686f4ce8e90fc6118c2923c49ea4754",
+   "title": "How to Measure DevRel ROI: Metrics That Show Adoption",
+   "url": "https://www.studio1hq.com/blog/how-to-measure-devrel-roi"
+  },
+  {
+   "chars_delivered": 5825,
+   "chars_kept": 5714,
+   "clip": true,
+   "published": "2026-11-25",
+   "sha256": null,
+   "sha256_kept": "4d25b77658721f00e1ddcc1edc0342aadecea133049105e5c7465889c1a8a95f",
+   "title": "How to Measure DevRel Success: Metrics That Matter | KNOTiC",
+   "url": "https://www.knotic.co/blogs/how-to-measure-developer-relations"
+  },
+  {
+   "chars_delivered": 6107,
+   "chars_kept": 5727,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "718a0be2ffe36ecd4c15866cc972c0227247581b3163c6666fdb7a5c410fed70",
+   "title": "DevRel as a growth engine",
+   "url": "https://developerrelations.com/talks/devrel-as-growth-engine"
+  },
+  {
+   "chars_delivered": 6876,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-02",
+   "sha256": null,
+   "sha256_kept": "148378dddbbe67d47dcaa473962f98acb692e5af6bcc2f70cb84b8a8d29d2065",
+   "title": "DevRel as a Growth Function: Developer Adoption Playbook",
+   "url": "https://built-for-devs.ghost.io/devrel-playbook"
+  },
+  {
+   "chars_delivered": 4020,
+   "chars_kept": 4002,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "7176c514c1f718699c935234b9e17d89d9b00c0b0138e15aac6e121d6b44dd19",
+   "title": "What Is Developer Relations? A Complete Guide to DevRel in 2026 | Moesif Blog",
+   "url": "https://www.moesif.com/blog/developer-relations/definition/What-is-Developer-Relations-and-What-are-Common-Roles"
+  },
+  {
+   "chars_delivered": 3975,
+   "chars_kept": 3859,
+   "clip": true,
+   "published": null,
+   "sha256": null,
+   "sha256_kept": "1b695dfec01959a48d36136578b9a80aea6581d1612fa5a22c70671b6987e07e",
+   "title": "Measure Success | DevRel Handbook",
+   "url": "https://devrelhandbook.com/docs/measurement/intro"
+  }
+ ],
+ "latency_ms": 2567.3,
+ "notices": null,
+ "profile_sha256": "88308d01ed23b49ec569daa2ee71d3c899468937cb93d84db6f9d9f9cebfd885",
+ "question_id": "Q10",
+ "request": {
+  "body": {
+   "advanced_settings": {
+    "max_results": 10,
+    "source_policy": {
+     "after_date": "2024-12-14"
+    }
+   },
+   "client_model": "claude-sonnet-5-5",
+   "max_chars_total": 50000,
+   "mode": "advanced",
+   "objective": "Identify the metrics developer relations (DevRel) teams use to measure whether readers act on a technical article, such as tutorials, blog posts, or documentation. Best sources are DevRel practitioner write-ups, company engineering or developer blogs, conference talks, DevRel community resources (e.g., Developer Relations Foundation, DevRel Collective, SlashData, Orbit model), and credible case studies. Pages should name specific metrics (e.g., click-through to docs or sign-up, code snippet copy rate, API key creation, time to first API call, GitHub stars/clones, tutorial completion, UTM-attributed conversions, scroll depth, activation rate), explain how they are tracked and attributed, and discuss limitations or examples of results.",
+   "search_queries": [
+    "developer relations metrics technical article conversion",
+    "DevRel measuring blog post tutorial action",
+    "developer relations content attribution API activation metrics"
+   ],
+   "session_id": "sl-parallel.search-Q10-2026-12-14"
+  },
+  "headers": {
+   "x-api-key": "<PARALLEL_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.parallel.ai/v1/search"
+ },
+ "reservation_id": "0f60e76b91e24bf7a0a2bb3265e70a2d",
+ "response": {
+  "chars": 52993,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:14:53.878613Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "8983b013002d07e5",
+ "resolved_url": "https://www.intercom.com/help/en/articles/11961921-sync-content-from-salesforce-knowledge",
+ "url": "https://www.intercom.com/help/en/articles/11961921-sync-content-from-salesforce-knowledge",
+ "verdicts": {
+  "Intercom Fin uses the tag scheduled-for-agent-availability to track scheduled article availability.": 1,
+  "Intercom syncs non-public published Salesforce articles off for Fin AI Agent and on for Copilot.": 1
+ },
+ "version": "insight-verify-v4"
+}

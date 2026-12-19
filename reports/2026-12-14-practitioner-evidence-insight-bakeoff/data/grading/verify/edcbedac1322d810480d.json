@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "c9427e0d20811580",
+ "resolved_url": "https://arxiv.org/html/2505.21870v2",
+ "url": "https://arxiv.org/html/2505.21870v2",
+ "verdicts": {
+  "Providing retrieved documents as tool responses (rather than in the prompt) improves Claude models but hurts Qwen and GPT models.": 1,
+  "Qwen and GPT models suffer notable robustness declines when reasoning is disabled, even on single-hop QA tasks.": 1,
+  "RAG does not always improve performance over non-RAG: imperfect retrieval and distraction by irrelevant content can degrade accuracy.": 1,
+  "Retrieval robustness varies substantially across tasks, with long-form generation showing notably lower robustness than short-form QA and fact verification.": 1,
+  "The benchmark defines retrieval robustness as RAG matching or exceeding non-RAG performance, non-decreasing performance with more documents, and invariance to document order, measured by three metrics.": 1,
+  "The study found that LLMs are generally robust to RAG, scoring over 75% on the geometric mean of three retrieval robustness metrics when retrieved contexts are concatenated with the user query in a vanilla prompt.": 1
+ },
+ "version": "insight-verify-v4"
+}

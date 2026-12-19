@@ -1,0 +1,28 @@
+{
+ "capture": "captured",
+ "digest": "17dd2c8a3155c712",
+ "resolved_url": "https://emergent.sh/blog/our-knowledge-base-is-code",
+ "url": "https://emergent.sh/blog/our-knowledge-base-is-code",
+ "verdicts": {
+  "After a KB-repo PR merges, Emergent's CI re-embeds the affected articles so agents pick up the new content immediately.": 1,
+  "After a trigger, Emergent's pipeline first gates for relevance, dropping PRs such as refactors, build tweaks or library bumps that don't change anything users need to know.": 1,
+  "Emergent also allows a human to manually start a pipeline run when they know an article is due, giving a third trigger feeding the same pipeline.": 1,
+  "Emergent also allows a human who knows an article is due to start a pipeline run directly, as a third trigger.": 1,
+  "Emergent treats the merge event as the signal that the knowledge base has become stale, so a merge is the moment the pipeline checks whether the KB needs updating.": 1,
+  "Emergent uses a support-tooling flag for a genuine knowledge gap on a ticket (a question the KB couldn't answer) as a second trigger for KB updates.": 1,
+  "Emergent's KB-refresh pipeline treats merged pull requests in core product repositories as its primary trigger, firing a webhook with the PR URL via a lightweight GitHub Action.": 1,
+  "Emergent's KB-refresh pipeline treats merged pull requests in core product repositories as its primary trigger, with a GitHub Action firing a webhook carrying the PR URL.": 1,
+  "Emergent's merged-PR trigger is opt-in per repository via a small workflow file, with no per-repo plugin or coupling to pipeline internals.": 1,
+  "Emergent's pipeline classifies relevant changes against the live KB as NEW, INCOMPLETE or OUTDATED before proposing updates.": 1,
+  "Emergent's pipeline draws from three trigger sources: merged PRs (primary), support-ticket knowledge gaps, and manual human kick-offs.": 1,
+  "Emergent's pipeline fires only on merged PRs, not closed or abandoned ones, using a single condition on the merge flag, so only shipped code is considered.": 1,
+  "Emergent's pipeline triggers only on merged PRs, not merely closed ones, because GitHub sends the same event for merged and abandoned PRs, so a condition on the merge flag filters out abandoned ones.": 1,
+  "Emergent's primary trigger for refreshing its support knowledge base is a merged pull request into a core product repository, which fires a GitHub Action webhook carrying the PR URL.": 1,
+  "Emergent's second trigger is a support-tooling flag of a genuine knowledge gap on a ticket, meaning a question the KB couldn't answer, treated as a signal of real user confusion.": 1,
+  "Emergent's support tooling flagging a genuine knowledge gap on a ticket (a question the KB couldn't answer) is a second input trigger for the KB-update pipeline.": 1,
+  "Emergent's third trigger is manual: a human who knows an article is due can start a pipeline run directly.": 1,
+  "Emergent's trigger fires only on merged PRs, not abandoned ones, because GitHub sends the same event for both and a condition on the merge flag filters out closed-without-merge PRs.": 1,
+  "Repos opt in to Emergent's trigger with a small workflow file, so no per-repo plugin or coupling to the pipeline internals is needed on the product side.": 1
+ },
+ "version": "insight-verify-v4"
+}

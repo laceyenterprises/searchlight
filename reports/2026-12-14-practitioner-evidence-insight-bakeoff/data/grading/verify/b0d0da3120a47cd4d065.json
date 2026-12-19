@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "b0600330bdfecfa0",
+ "resolved_url": "https://launchdarkly.com/blog/llm-evaluation/",
+ "url": "https://launchdarkly.com/blog/llm-evaluation/",
+ "verdicts": {
+  "A RAND study of four frontier judges across four benchmarks found none uniformly reliable. On a paraphrase test the weakest judge matched the expected score only 40% of the time.": 1,
+  "A support assistant that answers using help docs as a reference can be judged by an LLM judge on whether its response is accurate, grounded in the source material, relevant, and clear. This is an example of a grounding evaluation, not a retrieval-versus-in-prompt comparison.": 1,
+  "LLM judges used to score answer quality are unreliable. A strong judge flipped roughly 15% of its verdicts when the order of two answers was reversed.": 1,
+  "LaunchDarkly offline evaluations compare AI Config variations (models, instructions, parameters) on reusable datasets with judges before production, but they reflect controlled test cases rather than real user behavior.": 1,
+  "The source does not report any evaluation comparing answer accuracy between retrieving reference material and placing it directly in an agent's prompt. It only notes that retrieval-layer failures, such as surfacing the wrong document, can degrade system quality even when the model performs well on benchmarks.": 1
+ },
+ "version": "insight-verify-v4"
+}

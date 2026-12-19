@@ -1,0 +1,20 @@
+{
+ "capture": "captured",
+ "digest": "3d53b3af2e477d5c",
+ "resolved_url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+ "url": "https://kili-technology.com/blog/rag-evaluation-guide-measuring-retrieval-and-generation-as-separate-problems",
+ "verdicts": {
+  "An Elchafei et al. 2025 facet-level hallucination tracing study found that Evidence Override, where the model ignores correct retrieved context, accounted for 28.4% of hallucinations in medical QA.": 1,
+  "An LLM-as-judge approach using curated human-annotated hallucination examples outperformed zero-shot prompting for catching faithfulness failures.": 1,
+  "Elchafei et al. (2025) found Evidence Override accounted for 42.3% of hallucinations in HotpotQA.": 1,
+  "Elchafei et al. (2025) found Evidence Override, where the model ignores correct retrieved context, accounted for 28.4% of hallucinations in medical QA.": 1,
+  "Evidence Failure, where retrieval returned the wrong documents, caused problems 4 to 7 times less often than Evidence Override, so generation was the dominant failure mode rather than retrieval.": 1,
+  "In the Elchafei et al. study, Evidence Failure (retrieval returning wrong documents) caused problems 4 to 7 times less often than Evidence Override, so generation was the dominant failure mode rather than retrieval.": 1,
+  "Incorrect answers in RAG have at least two distinct causes, retrieval returning irrelevant documents or the model hallucinating despite good retrieval, which need different fixes.": 1,
+  "Perfect retrieval with poor faithfulness indicates the model is the bottleneck, while poor retrieval with high faithfulness indicates the retrieval pipeline needs work.": 1,
+  "The RGB benchmark (AAAI 2024) found LLMs showed some noise robustness but struggled with negative rejection and with integrating information across multiple retrieved passages.": 1,
+  "The same study found Evidence Override accounted for 42.3% of hallucinations in HotpotQA.": 1,
+  "Vectara's FaithJudge (EMNLP 2025) found LLMs frequently introduce unsupported information even when given relevant context.": 1
+ },
+ "version": "insight-verify-v4"
+}

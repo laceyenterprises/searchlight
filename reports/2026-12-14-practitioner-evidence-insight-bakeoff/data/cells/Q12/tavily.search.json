@@ -1,0 +1,235 @@
+{
+ "arm_id": "tavily.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 2,
+  "credit_usd": 0.008,
+  "credit_usd_as_of": "2026-12-06",
+  "credit_usd_basis": "plan_rate_assumption",
+  "credit_usd_source": "https://www.tavily.com/pricing",
+  "credits": 4.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   },
+   {
+    "request": {
+     "path": "/extract"
+    },
+    "response": {
+     "result_count": 10,
+     "usage": {
+      "credits": 2
+     }
+    }
+   }
+  ],
+  "usd": 0.032
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 0.9,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:24:02.289866Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 2073,
+   "chars_kept": 2089,
+   "clip": false,
+   "page_chars_delivered": 2319,
+   "page_chars_kept": 2311,
+   "page_clip": true,
+   "page_sha256_kept": "ab0991d530221d32fbc6c661b2191108ab3654f02b053e8e7b8685c37f519f8e",
+   "post_step": "fetched",
+   "published": "2026-02-21",
+   "sha256": null,
+   "sha256_kept": "54b68d4e8bcdcca737d4e58eead5d205a583c20fbc151f7df22d426fbc6401fe",
+   "title": "LinkedIn Content Formats: Performance and Statistics 2026",
+   "url": "https://meet-lea.com/en/blog/linkedin-content-formats-performance"
+  },
+  {
+   "chars_delivered": 2181,
+   "chars_kept": 2201,
+   "clip": false,
+   "page_chars_delivered": 2146,
+   "page_chars_kept": 2082,
+   "page_clip": true,
+   "page_sha256_kept": "eef1a1ab90848205b107d4b5183e393d51ef70997439c28524e31d62bcae1043",
+   "post_step": "fetched",
+   "published": "2026-03-16",
+   "sha256": null,
+   "sha256_kept": "77c01d9b53254f55715261766eb0d094df630b80d7b60ecd346e31d13003ad4c",
+   "title": "LinkedIn Organic Benchmarks 2026",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/linkedin"
+  },
+  {
+   "chars_delivered": 1384,
+   "chars_kept": 1402,
+   "clip": false,
+   "page_chars_delivered": 2022,
+   "page_chars_kept": 2004,
+   "page_clip": true,
+   "page_sha256_kept": "e4b7eb505a403cd87997c3f37fa8146df2d398da1e563c4c5a172940a187be53",
+   "post_step": "fetched",
+   "published": "2026-02-20",
+   "sha256": null,
+   "sha256_kept": "c046c82865087b2041b30dd2018de174fbc0adc5c35abb45daf048fd4d833cfd",
+   "title": "2026 Instagram Organic Engagement Benchmarks",
+   "url": "https://www.socialinsider.io/social-media-benchmarks/instagram"
+  },
+  {
+   "chars_delivered": 2226,
+   "chars_kept": 2244,
+   "clip": false,
+   "page_chars_delivered": 2011,
+   "page_chars_kept": 2006,
+   "page_clip": true,
+   "page_sha256_kept": "e46dc79fa7a3bb6af57321ee6d9c955694e826835b5ebbc6f36d681e6a0e0e23",
+   "post_step": "fetched",
+   "published": "2026-11-05",
+   "sha256": null,
+   "sha256_kept": "efaddc0e9c062a825fcde1e65ba420db479908e7f5cfca6b13ff57358a5e1698",
+   "title": "Social Media Engagement: 9 Ways to Boost Yours + Why it Matters",
+   "url": "https://buffer.com/resources/social-media-engagement-guide"
+  },
+  {
+   "chars_delivered": 2088,
+   "chars_kept": 2106,
+   "clip": false,
+   "page_chars_delivered": 1840,
+   "page_chars_kept": 1836,
+   "page_clip": true,
+   "page_sha256_kept": "979108ae1d4799fc6c9de0f4ef5ff907c476aa75ded3cd31faa02d1eeb15609c",
+   "post_step": "fetched",
+   "published": "2026-03-05",
+   "sha256": null,
+   "sha256_kept": "a8b54aa2c585230ced550322b2de6d23d65a9266f74fd3cff450612ac9966c02",
+   "title": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026"
+  },
+  {
+   "chars_delivered": 1486,
+   "chars_kept": 1508,
+   "clip": false,
+   "page_chars_delivered": 2227,
+   "page_chars_kept": 2221,
+   "page_clip": true,
+   "page_sha256_kept": "a5b543efa4b158c5e21056816f2b20ddd24b4685073dd210b585e53d786afdf1",
+   "post_step": "fetched",
+   "published": "2026-10-16",
+   "sha256": null,
+   "sha256_kept": "583d6be68d047e7ae8d6f56d53b6847a560287af8c065dc919ecad64703dcf8e",
+   "title": "Organic Social Media Strategy: 7 Elements That Build Real Audiences (Without Paying to Play) | Sproutbox",
+   "url": "https://sproutbox.co/organic-social-media-strategy-guide"
+  },
+  {
+   "chars_delivered": 1886,
+   "chars_kept": 1906,
+   "clip": false,
+   "page_chars_delivered": 1838,
+   "page_chars_kept": 1834,
+   "page_clip": true,
+   "page_sha256_kept": "d1fd1541945b59f5b75d18dc9e0c6e3816e540d621e36a5d08faf268ed1ab0aa",
+   "post_step": "fetched",
+   "published": "2026-06-21",
+   "sha256": null,
+   "sha256_kept": "08efe8522fff42064bef6024b49e9d51c3c3aee4a5b64f6338cd0e39cd68f0b6",
+   "title": "Social Media Engagement Rate Benchmarks by Industry",
+   "url": "https://www.bigeyeagency.com/insights/social-media-engagement-rate-benchmarks-by-industry"
+  },
+  {
+   "chars_delivered": 2211,
+   "chars_kept": 2135,
+   "clip": true,
+   "page_chars_delivered": 2217,
+   "page_chars_kept": 2086,
+   "page_clip": true,
+   "page_sha256_kept": "fdd44412e08cbf7ba148dc48787b399c44fe171984220b1f12494e57985cecd2",
+   "post_step": "fetched",
+   "published": "2026-05-18",
+   "sha256": null,
+   "sha256_kept": "d1319b22a6ae4710644c1a30320f4d9394b2874f452042266c40c1b0e11b08a0",
+   "title": "Top 5 Social Media Datasets",
+   "url": "https://aimultiple.com/social-media-datasets"
+  },
+  {
+   "chars_delivered": 2228,
+   "chars_kept": 2228,
+   "clip": false,
+   "page_chars_delivered": 2408,
+   "page_chars_kept": 2408,
+   "page_clip": false,
+   "page_sha256_kept": "aa799ec5501133f7775bdbbd7b5ceb74e215fd204e29237cf9503b3d09113d0b",
+   "post_step": "fetched",
+   "published": null,
+   "sha256": "5e23ee1c21a8b676c37a8865902597ac4e2247141cabdc5179f92a54f14bfa2d",
+   "sha256_kept": "5e23ee1c21a8b676c37a8865902597ac4e2247141cabdc5179f92a54f14bfa2d",
+   "title": "Organic Social Media Strategy Shifts | Neil Patel posted on the topic | LinkedIn",
+   "url": "https://www.linkedin.com/posts/neilkpatel_most-brands-think-organic-social-media-is-activity-7422625400603688960-yoql"
+  },
+  {
+   "chars_delivered": 1790,
+   "chars_kept": 1810,
+   "clip": false,
+   "page_chars_delivered": 1716,
+   "page_chars_kept": 1714,
+   "page_clip": true,
+   "page_sha256_kept": "9707bf100ea9ad4beb5932d7684fc159d6608869146e9811f00dfae59317acbe",
+   "post_step": "fetched",
+   "published": "2026-08-05",
+   "sha256": null,
+   "sha256_kept": "0f8220de9ad49710902e46ab0fe59d183c0d6be400b011da7d3564af8eb8b5c8",
+   "title": "125 Painless Ways To Get Social Media Post Ideas",
+   "url": "https://www.thesmallbusinessexpo.com/blog/social-media-post-ideas"
+  }
+ ],
+ "latency_ms": 4551.5,
+ "notices": null,
+ "profile_sha256": "710734f27f7dd41f21807dad61ec39058ca7063d713f233de82ff9f4fa0aa217",
+ "question_id": "Q12",
+ "request": {
+  "body": {
+   "auto_parameters": false,
+   "chunks_per_source": 3,
+   "include_answer": false,
+   "include_published_date": true,
+   "include_raw_content": false,
+   "include_usage": true,
+   "max_results": 10,
+   "query": "What do datasets of organic posts on professional social networks show about engagement by post format?",
+   "search_depth": "advanced",
+   "start_date": "2024-12-14",
+   "topic": "general"
+  },
+  "headers": {
+   "Authorization": "Bearer <TAVILY_API_KEY>",
+   "X-Session-Id": "sl-tavily.search-Q12-2026-12-14"
+  },
+  "method": "POST",
+  "url": "https://api.tavily.com/search"
+ },
+ "reservation_id": "9e3e27a7d24240e398313c620259a88c",
+ "response": {
+  "chars": 23051,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:23:57.738308Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

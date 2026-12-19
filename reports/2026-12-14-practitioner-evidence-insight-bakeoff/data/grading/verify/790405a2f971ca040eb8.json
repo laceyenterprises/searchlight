@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "816db2c593665485",
+ "resolved_url": "https://codelikeagirl.substack.com/p/why-we-turned-off-paid-substack",
+ "url": "https://codelikeagirl.substack.com/p/why-we-turned-off-paid-substack",
+ "verdicts": {
+  "Code Like A Girl had around 70 paid subscribers by August, roughly 30 short of its first Bestseller badge, before paid subscriptions were turned off.": 1,
+  "Code Like A Girl had more than 3,000 subscribers on Substack after just over a year, before the cadence change, and this is not an engineering blog.": 0,
+  "Code Like A Girl reduced its publishing cadence from three stories a week to two, starting in October 2026, because of editorial workload and the risk of burnout; the source does not report readership effects of this change.": 1,
+  "Code Like A Girl's founder said the cadence change was made proactively to avoid burnout, and the publication could end if the founder burns out.": 1,
+  "Code Like A Girl's founder said the shift to more new collaborations, rather than reposts, increased editing workload, which motivated the slower cadence.": 1,
+  "The founder of Code Like A Girl said a typical collaboration takes three to four hours, versus about an hour for a repost.": 1
+ },
+ "version": "insight-verify-v4"
+}

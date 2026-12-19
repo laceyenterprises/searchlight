@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "3f5e12e261e5a343",
+ "resolved_url": "https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things",
+ "url": "https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things",
+ "verdicts": {
+  "Databricks defines a scenario as a structured description of the initial state, the user prompt, and the expected outcomes, which is the equivalent of a test fixture for agents.": 1,
+  "Databricks runs the same judges used for testing on live production traffic, so problems on actual user traffic are caught and drift in the judge pass rate gives early warning of changes such as model upgrades or shifted user prompts.": 1,
+  "Databricks' coSTAR methodology maps agent development onto traditional software testing: scenario definitions act as test fixtures, LLM judges act as the test suite, and the same judges run on live traffic as production monitoring.": 1,
+  "In the coSTAR judge loop, human experts score traces and the judges are refined to align with their assessments, while both loops share the same scenarios and traces.": 1,
+  "The same coSTAR tests run in production on actual user traffic and in CI/CD pipelines, which helps flag regressions caused by changes in dependent infrastructure.": 1,
+  "coSTAR uses two coupled loops: one aligns judges with human expert judgment so they can be trusted, and the other uses the trusted judges to automatically refine the agent until it passes all test scenarios.": 1
+ },
+ "version": "insight-verify-v4"
+}

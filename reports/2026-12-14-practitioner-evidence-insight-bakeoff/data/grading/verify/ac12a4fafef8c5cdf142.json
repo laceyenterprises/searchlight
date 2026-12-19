@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "8c7fa03cfdfdfc4f",
+ "resolved_url": "https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval",
+ "url": "https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval",
+ "verdicts": {
+  "Fin splits each prompt/model change of its AI code review across production PR traffic into equal control and treatment arms, and says its early before/after numbers are observational.": 1
+ },
+ "version": "insight-verify-v4"
+}

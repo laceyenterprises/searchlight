@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "18f345b839297458",
+ "resolved_url": "https://mem0.ai/library/ai-agent-security/memory-poisoning-how-bad-inputs-corrupt-your-ai-agent-s-memory",
+ "url": "https://mem0.ai/library/ai-agent-security/memory-poisoning-how-bad-inputs-corrupt-your-ai-agent-s-memory",
+ "verdicts": {
+  "Mem0 guidance uses a `source` metadata tag with values including human, agent, tool, and system (plus composites like human_model_mixed), letting retrieval distinguish human statements from agent-generated content.": 1,
+  "Mem0 pairs the categorical `source` tag with a numeric `score` for confidence or utility and arbitrary tags, and can filter and rank on them, including excluding source=agent memories from safety-sensitive flows to reduce hallucination feedback loops.": 1
+ },
+ "version": "insight-verify-v4"
+}

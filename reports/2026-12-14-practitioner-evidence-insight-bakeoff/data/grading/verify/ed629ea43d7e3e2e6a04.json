@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "7cc1a154c330171c",
+ "resolved_url": "https://nmn.gl/blog/hn-rank-1-analysis",
+ "url": "https://nmn.gl/blog/hn-rank-1-analysis",
+ "verdicts": {
+  "Namanyay Goel notes analytics weren't set up in advance and ad blockers undercount desktop readers.": 1,
+  "Namanyay Goel's technical post that reached HN #1 had 8,500+ readers and 200+ comments.": 1
+ },
+ "version": "insight-verify-v4"
+}

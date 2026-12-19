@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "cf796fd17da6f869",
+ "resolved_url": "https://www.langchain.com/blog/customers-monday",
+ "url": "https://blog.langchain.dev/customers-monday",
+ "verdicts": {
+  "After the baseline existed, monday Service expanded with smaller use-case-specific datasets to probe behaviors such as session memory, KB retrieval, grounding and conflict resolution, and guardrails.": 1,
+  "For production traffic, monday Service uses LangSmith's Multi-Turn Evaluator, an LLM-as-judge scoring whole conversation threads on real production traces, with a custom inactivity window to mark sessions complete and a sampling rate to control LLM cost.": 1,
+  "monday Service built its initial offline evaluation dataset from about 30 real, sanitized, resolved tickets from its internal IT help desk, covering common request categories.": 1,
+  "monday Service ran offline evals through the LangSmith Vitest integration, so each CI run is logged as a distinct experiment and each test suite functions as a dataset.": 1,
+  "monday Service sped up eval runs by sharding datasets across test files run in parallel and running LLM evaluations concurrently; on 20 tickets, parallel plus concurrent took 18.60s versus 162.35s sequential (8.7x faster).": 1,
+  "monday Service used an off-the-shelf OpenEvals Correctness evaluator to compare the agent's response against the reference output from the resolved-ticket dataset.": 1,
+  "monday Service's initial dataset covered categories such as access and identity, VPN and connectivity, and device/OS support.": 1
+ },
+ "version": "insight-verify-v4"
+}

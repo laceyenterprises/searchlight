@@ -1,0 +1,309 @@
+{
+ "arm_id": "grok-native.search",
+ "cell_sha": "156eee690d8157eb",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Example keys: products (`product-a`, `product-b`, `wordpress-plugin`); topics (`billing`, `api-docs`, `onboarding`); audiences (`customers`, `developers`, `internal-team`); versions (`v1`, `v2`, `lega",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "DocsBot Source Tags label groups of sources by product, topic, audience, and version so an AI agent searches the right knowledge, with example keys such as product-a, billing, customers, and v1.",
+   "url": "https://docsbot.ai/article/help-your-ai-agent-find-the-right-sources-for-better-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "They are for organization and retrieval context, not permissions. Strict access separation needs separate bots.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "DocsBot source tags are for organization and retrieval context, not permissions; strict access separation needs separate bots.",
+   "url": "https://docsbot.ai/article/help-your-ai-agent-find-the-right-sources-for-better-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "up to 20 tags per bot**, assign them to sources, filter by tag, and find untagged sources.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "DocsBot's 7 Jul 2026 article says each bot can have up to 20 source tags, each with a key and a short description.",
+   "url": "https://docsbot.ai/article/help-your-ai-agent-find-the-right-sources-for-better-answers",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "tags are stored with that source\\u2019s searchable content and can filter retrieval when a question matches a tag description.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "DocsBot source tags are stored with a source's searchable content when indexed and can filter retrieval when a question matches a tag description.",
+   "url": "https://docsbot.ai/documentation/doc/using-source-tags-and-source-filters",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**up to 750 source tags per bot**; keys up to **64 characters**; descriptions up to **256 characters**",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "DocsBot docs set limits of 750 source tags per bot, keys up to 64 characters, and descriptions up to 256 characters, with reserved keys all and untagged.",
+   "url": "https://docsbot.ai/documentation/doc/using-source-tags-and-source-filters",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "file `docsbot-source-tags-{botId}.csv` with required `id` and `description` columns.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "DocsBot docs support bulk management of source tags through a CSV file with required id and description columns.",
+   "url": "https://docsbot.ai/documentation/doc/using-source-tags-and-source-filters",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**Access levels:** Internal = Copilot only; External = Copilot and AI agents.",
+   "quote_found": false,
+   "resolved_url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Knowledge-management",
+   "source_index": 3,
+   "text": "Assembled uses access levels to decide which articles AI agents and Copilot can use: Internal is Copilot only, External is Copilot and AI agents.",
+   "url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Assembled-AI-Knowledge-Management-How-does-it-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "always referenced when AI agents and Copilot build a response, regardless of knowledge mapping.",
+   "quote_found": false,
+   "resolved_url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Knowledge-management",
+   "source_index": 3,
+   "text": "Assembled global articles are always referenced when AI agents and Copilot build a response, regardless of knowledge mapping.",
+   "url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Assembled-AI-Knowledge-Management-How-does-it-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tags describe what an article is about, such as **brand, product, or audience**.",
+   "quote_found": false,
+   "resolved_url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Knowledge-management",
+   "source_index": 3,
+   "text": "Assembled tags describe what an article is about, such as brand, product, or audience.",
+   "url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Assembled-AI-Knowledge-Management-How-does-it-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "on sync, Assembled tags automatically from source fields (for example a Zendesk article\\u2019s labels or a Confluence page\\u2019s space).",
+   "quote_found": false,
+   "resolved_url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Knowledge-management",
+   "source_index": 3,
+   "text": "Assembled automatically tags synced articles from source fields such as a Zendesk article's labels or a Confluence page's space.",
+   "url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Assembled-AI-Knowledge-Management-How-does-it-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "manually added tags are **overridden on the next sync**.",
+   "quote_found": false,
+   "resolved_url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Knowledge-management",
+   "source_index": 3,
+   "text": "In Assembled, manual tags on synced articles are overridden on the next sync.",
+   "url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Assembled-AI-Knowledge-Management-How-does-it-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "When a case matches a rule, agents search only articles with that rule\\u2019s tags, plus global articles.",
+   "quote_found": false,
+   "resolved_url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Knowledge-management",
+   "source_index": 3,
+   "text": "Assembled knowledge mapping rules connect case details to article tags so agents search only matching tagged articles plus global articles.",
+   "url": "https://support.assembled.com/hc/en-us/articles/26722701998733-Assembled-AI-Knowledge-Management-How-does-it-work",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**audience (public or internal), region, plan or product, language, owner, effective date, review date**.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Kaizo recommends tagging every article with audience, region, plan or product, language, owner, effective date, and review date.",
+   "url": "https://www.kaizo.com/blog/chatbot-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Tags limit what the bot may retrieve and let QA sort failed answers by the article behind them.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Kaizo says tags limit what the bot may retrieve and let QA sort failed answers by the article behind them.",
+   "url": "https://www.kaizo.com/blog/chatbot-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Audience: internal notes must never reach a customer.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Kaizo uses an audience tag so internal notes never reach a customer.",
+   "url": "https://www.kaizo.com/blog/chatbot-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "stop a page answering after its rule changed; flag articles that failed after the review date passed.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Kaizo uses effective date and review date tags to stop a page answering after its rule changed and to flag articles that failed after the review date passed.",
+   "url": "https://www.kaizo.com/blog/chatbot-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "owner is a person, not a team alias; review date set and in the future.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Kaizo's checklist requires the owner to be a person rather than a team alias, and a review date set in the future.",
+   "url": "https://www.kaizo.com/blog/chatbot-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "An AI agent will faithfully retrieve an outdated article and give a confident, wrong answer.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "Kaizo quotes Intercom warning that an AI agent will retrieve an outdated article and give a confident, wrong answer.",
+   "url": "https://www.kaizo.com/blog/chatbot-knowledge-base/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**title, domain, subcategory, tags, last updated date, short summary**.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "ONES.com recommends standard metadata for every KB entry: title, domain, subcategory, tags, last updated date, and short summary.",
+   "url": "https://ones.com/blog/structuring-a-knowledge-base-for-ai-agents-a-step-by-step-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "**applicable user role, product version, region**.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "ONES.com names optional metadata fields: applicable user role, product version, and region.",
+   "url": "https://ones.com/blog/structuring-a-knowledge-base-for-ai-agents-a-step-by-step-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "mark the old version as **deprecated** but keep it accessible.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "ONES.com recommends marking an old version as deprecated on update while keeping it accessible.",
+   "url": "https://ones.com/blog/structuring-a-knowledge-base-for-ai-agents-a-step-by-step-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a chunk should be approved before it enters the agent\\u2019s retrieval scope.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "ONES.com says a chunk should be approved through draft-review-publish before entering the agent's retrieval scope.",
+   "url": "https://ones.com/blog/structuring-a-knowledge-base-for-ai-agents-a-step-by-step-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "inconsistent tags such as `2FA` vs `two-factor` cause missed retrieval",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "ONES.com warns that inconsistent tags such as 2FA vs two-factor cause missed retrieval.",
+   "url": "https://ones.com/blog/structuring-a-knowledge-base-for-ai-agents-a-step-by-step-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`plan_type`; `language` plus shared `content_id` for multilingual chunks; `agent_purpose` or `agent_domain`",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "ONES.com names filter fields such as plan_type, language with shared content_id, and agent_purpose or agent_domain.",
+   "url": "https://ones.com/blog/structuring-a-knowledge-base-for-ai-agents-a-step-by-step-framework/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Confidence is expressed as **`high`, `medium`, or `low`**, with reasoning.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Nimble expresses confidence on agent web-search output as high, medium, or low with reasoning.",
+   "url": "https://www.nimbleway.com/blog/trustworthy-web-search-for-ai-agents-sources-grounding-and-confidence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A parallel `trust` object is keyed per field with `citations`, `sources`, `confidence`, `reasoning`.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Nimble attaches a per-field trust object containing citations, sources, confidence, and reasoning.",
+   "url": "https://www.nimbleway.com/blog/trustworthy-web-search-for-ai-agents-sources-grounding-and-confidence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "`block` (hard exclusion), `prioritize`, `avoid`, and `allow` (strict domain allowlist, example `sec.gov`).",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "Nimble offers source controls block, prioritize, avoid, and allow (a strict domain allowlist).",
+   "url": "https://www.nimbleway.com/blog/trustworthy-web-search-for-ai-agents-sources-grounding-and-confidence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a value is accepted with medium or low confidence, the agent can search again, resolve conflicts, or revise while the run is still going.",
+   "quote_found": false,
+   "source_index": 6,
+   "text": "In Nimble, a value accepted with medium or low confidence can be re-searched or revised while the run is ongoing.",
+   "url": "https://www.nimbleway.com/blog/trustworthy-web-search-for-ai-agents-sources-grounding-and-confidence",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Each drafted label carries a **confidence score** and a short reason.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "XenonStack's agentic labeling gives each drafted label a confidence score and a short reason.",
+   "url": "https://www.xenonstack.com/blog/agentic-data-labeling",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Decision boundary uses **confidence, agreement, class risk, and data sensitivity**.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "XenonStack routes labels as Auto, Confirm, or Escalate based on confidence, agreement, class risk, and data sensitivity.",
+   "url": "https://www.xenonstack.com/blog/agentic-data-labeling",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Every label stores **source, agent, reviewer, guideline version, and route**.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "XenonStack stores source, agent, reviewer, guideline version, and route with every label.",
+   "url": "https://www.xenonstack.com/blog/agentic-data-labeling",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "raising GPT-4\\u2019s evaluated score from **0.47 to 0.79**.",
+   "quote_found": false,
+   "source_index": 7,
+   "text": "XenonStack cites a 2025 study of 410 crowd annotators in which LLM suggestions pulled labels toward the model, raising GPT-4's evaluated score from 0.47 to 0.79.",
+   "url": "https://www.xenonstack.com/blog/agentic-data-labeling",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q17",
+ "render": {
+  "chars_in": 9630,
+  "chars_out": 9630,
+  "citations_mapped": 7,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "e12df6f80941cf1d"
+}

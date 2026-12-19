@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "315e3bcc5eee13ac",
+ "resolved_url": "https://www.shreevaidya.com/case-studies/ai-agent-quality-evaluation",
+ "url": "https://www.shreevaidya.com/case-studies/ai-agent-quality-evaluation",
+ "verdicts": {
+  "VWO ranked agent failure categories by frequency × severity, routed the highest-risk actions for human review, and paused fully automatic launch in favor of human approval after wrong-page targeting.": 1,
+  "VWO reported critical errors falling from about 9% to below 3.5% of weekly actions in two months, but said this was not a controlled experiment.": 1
+ },
+ "version": "insight-verify-v4"
+}

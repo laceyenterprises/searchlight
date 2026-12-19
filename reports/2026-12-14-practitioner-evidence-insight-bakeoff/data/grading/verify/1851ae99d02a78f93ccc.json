@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "5523895e14e2aa45",
+ "resolved_url": "https://tetraimpacts.com/tetra-media/workshop-grok-bot-flujo-editorial",
+ "url": "https://tetraimpacts.com/tetra-media/workshop-grok-bot-flujo-editorial",
+ "verdicts": {
+  "A reviewer triggers Grok Bot by writing the keyword \"ishikawa\" and the document link in the Slack review channel; one reviewer calling it is enough to handle everyone's open comments.": 1,
+  "At TETRA, every La Bitácora piece written in Google Docs goes through three named reviewers (Regla Rosales, Arleny Valle and Melania Miranda) before publication.": 1,
+  "In TETRA's workflow, a person reviews Grok Bot's proposal, accepts or discards it, and closes the comment.": 1,
+  "Noel Rodríguez, who brings the material for La Bitácora, gives the final go-ahead before anything is published at TETRA.": 1,
+  "TETRA's reviewers leave their requests as margin comments in the Google Doc, in the manner of an editor with a red pencil.": 1,
+  "TETRA's workflow principle is that reviewers comment, the Grok Bot AI agent proposes changes, and a person makes the final decision.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,547 @@
+{
+ "arm_id": "brave.search",
+ "cell_sha": "559c8f848dc1a5b9",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "A named subject-matter expert checks assigned high-risk claims. The editor records a pass, revision request or block.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "The ConsultEvo workflow assigns a named subject-matter expert to check assigned high-risk claims in AI-assisted drafts, with the editor recording a pass, revision request or block.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The key is to treat them as two distinct passes, done by two different sets of eyes if possible. The credibility pass happens after the draft is clean, not during it.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article recommends that reading for voice, clarity and flow be separated from reading for factual integrity, as two distinct review passes done by two different sets of eyes if possible, with the credibility pass after the draft is clean.",
+   "url": "https://amicredible.com/blog/is-your-content-review-process-falling-behind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A lightweight model usually works best when it separates subject matter review, editorial quality review, and legal/compliance review.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The Prompt Governance for Editorial Teams guide describes a lightweight review model that separates subject matter review, editorial quality review, and legal/compliance review rather than relying on a single reviewer.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ask every contributor to declare the role of automation: research assistance, outline generation, language editing, translation, or draft generation.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The aidetector.ink publisher workflow asks every contributor to declare the role of automation (research assistance, outline generation, language editing, translation, or draft generation) so editors know where subject-matter review is most valuable.",
+   "url": "https://aidetector.ink/blog/publisher-ai-copy-review",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editors or domain experts validate key claims against internal docs or primary sources.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Single Grain's workflow has editors or domain experts validate key claims against internal documents or primary sources, with high-risk statements given explicit source-attached annotations or rephrased as opinion.",
+   "url": "https://www.singlegrain.com/blog-posts/building-an-editorial-review-process-for-ai-accuracy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Source validator | Factual claims, links, quotations, dates | Rewrite disputed claims to make them sound safer without resolving them",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the human editorial pass workflow described by youraislopboresme.com, a separate source validator owns factual claims, links, quotations, and dates, distinct from the author, voice editor, and approver.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Ask a subject-matter reviewer to check claims against approved references, then ask an editor to assess clarity, structure, tone, and audience fit.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The ONES blog advises that a subject-matter reviewer check claims against approved references, followed by a separate editorial pass for clarity, structure, tone, and audience fit.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Assign subject matter experts to check specialist claims, an editor to check clarity and tone, and a final approver to authorize publication.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The ONES workflow guidance assigns subject matter experts to check specialist claims, an editor to check clarity and tone, and a final approver to authorize publication.",
+   "url": "https://ones.com/blog/how-to-design-a-human-review-and-approval-workflow-for-ai-generated-content-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Assign responsibility for the article, factual review and publication. In a small team one person may hold several roles, but they must know when a subject expert is needed.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The DEV Community checklist for AI-assisted articles says responsibility for the article, factual review and publication should be assigned, and that in a small team one person may hold several roles.",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Opened source documents; subject-matter reviewer for specialist claims",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The workflow assigns specialist claims to a subject-matter reviewer during claim verification, while a knowledgeable editor handles assignment and scope checks.",
+   "url": "https://techyorker.com/make-ai-assisted-content-publish-ready-with-human-checks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Save the audience, purpose, approved sources, voice guide, risk level and named reviewers in the team’s content system.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "ConsultEvo's workflow requires a named reviewer to be defined in the editor's brief, along with audience, purpose, approved sources and risk level, before the AI drafts anything.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Some in-house comms teams are starting to build a more formal credibility review into their workflow. A documented step, not just a careful read.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article describes some in-house comms teams building a formal, documented credibility review step into their workflow for AI-assisted content, separate from a careful read.",
+   "url": "https://amicredible.com/blog/is-your-content-review-process-falling-behind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The subject matter reviewer checks truthfulness and completeness, the editor checks narrative quality and brand fit",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "In the guide's model, the subject matter reviewer is responsible for checking truthfulness and completeness of AI-assisted content, while the editor checks narrative quality and brand fit.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "It tells the editor where source checks and subject-matter review are most valuable.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The workflow states that contributor disclosure of automation tells the editor where source checks and subject-matter review are most valuable.",
+   "url": "https://aidetector.ink/blog/publisher-ai-copy-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "route the draft to legal, product, or compliance owners using your existing approval workflows.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Single Grain's workflow routes regulated or sensitive AI-assisted drafts to legal, product, or compliance owners through existing approval workflows.",
+   "url": "https://www.singlegrain.com/blog-posts/building-an-editorial-review-process-for-ai-accuracy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The important part is separation: source validation, substantive editing, voice editing, and final approval are different jobs.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The workflow assigns source validation, substantive editing, voice editing, and final approval as separate jobs, which a single person can cover by changing hats between passes.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For a product page, the subject-matter reviewer might verify a feature description.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The ONES blog gives a product-page example in which the subject-matter reviewer verifies a feature description and the editor then judges whether the explanation is understandable and consistent with the page's purpose.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Identify who checks subject matter, editorial quality, policy, and final approval. One person may cover more than one role for low-risk content, but keep final approval authority explicit.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The ONES guidance says each review check (subject matter, editorial quality, policy, final approval) should be assigned to a named reviewer, with one person allowed to cover multiple roles for low-risk content but final approval authority kept explicit.",
+   "url": "https://ones.com/blog/how-to-design-a-human-review-and-approval-workflow-for-ai-generated-content-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Medical, legal, financial and other high-consequence advice deserves specialist review.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The checklist says medical, legal, financial and other high-consequence advice should receive specialist (subject-expert) review.",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Brief, audience definition and a knowledgeable editor",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The workflow's assignment-and-scope stage names a knowledgeable editor as the owner, using the brief and audience definition as evidence.",
+   "url": "https://techyorker.com/make-ai-assisted-content-publish-ready-with-human-checks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Use the impact of a claim and the audience’s risk to decide who must review it.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "ConsultEvo ties the choice of who must review a claim to the claim's impact and the audience's risk.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "go through the draft and mark every number, study, name, title, date, or attributed claim. Not to check them yet, just to make them visible.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article recommends flagging every factual claim (number, study, name, title, date, attributed claim) in an AI-generated draft before the credibility review so the reviewer is not hunting for claims and evaluating them at once.",
+   "url": "https://amicredible.com/blog/is-your-content-review-process-falling-behind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "a designated compliance reviewer checks risk-sensitive content such as claims, disclosures, privacy language, or third-party attribution.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The guide assigns risk-sensitive checks (claims, disclosures, privacy language, third-party attribution) to a designated compliance reviewer, distinct from the subject matter reviewer.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the named editor who owns the final version.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The intake brief in the workflow names a single editor who owns the final version, alongside the intended audience, claims needing evidence, first-hand experience, and conflicts of interest.",
+   "url": "https://aidetector.ink/blog/publisher-ai-copy-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI use should be transparent in the ticket so reviewers know what to scrutinize.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Single Grain's workflow requires AI use to be disclosed in the ticket so that subject-matter and compliance reviewers know what to scrutinize.",
+   "url": "https://www.singlegrain.com/blog-posts/building-an-editorial-review-process-for-ai-accuracy/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A consequential claim has no qualified reviewer or authoritative basis.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The workflow holds a draft when a consequential claim lacks a qualified reviewer or authoritative basis, making subject-matter review a publication gate.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Separate factual verification from editorial review, assigning each check to a qualified person.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The ONES blog recommends separating factual verification from editorial review and assigning each check to a qualified person.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A general marketing article might need editorial and subject matter review; health advice may also require a qualified expert and additional policy checks.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the ONES guidance, the level of subject-matter review scales with content risk: general marketing may need editorial and subject matter review, while health advice may also require a qualified expert and additional policy checks.",
+   "url": "https://ones.com/blog/how-to-design-a-human-review-and-approval-workflow-for-ai-generated-content-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If an essential instruction cannot be checked, do not publish it as a reliable procedure.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The checklist says that if an essential instruction cannot be checked, it should not be published as a reliable procedure.",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Context-aware human reviewer and, where needed, a privacy or legal specialist",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "For context and harm review, the workflow assigns a context-aware human reviewer and, where needed, a privacy or legal specialist.",
+   "url": "https://techyorker.com/make-ai-assisted-content-publish-ready-with-human-checks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Named subject-matter approval, with legal, compliance or safety review when required.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "For finance, health, legal, safety or crisis content, ConsultEvo's workflow requires named subject-matter approval, with legal, compliance or safety review when required, and blocks publication until reviewers approve.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Verify every claim against a primary source, not the AI's citation.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article says claims should be verified against a primary source rather than the AI's citation, and that unconfirmed claims should not be published under an executive's name.",
+   "url": "https://amicredible.com/blog/is-your-content-review-process-falling-behind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "template selection, prompt execution, first-pass draft review, fact check, editorial polish, and final approval. If the piece is risk-sensitive, insert compliance review before final approval.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The guide's recommended workflow places a fact check after first-pass draft review and before editorial polish and final approval, with compliance review inserted before final approval for risk-sensitive pieces.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Voice review | Generic phrasing or abrupt tonal changes | Ask for examples, expertise, or first-hand detail |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The workflow routes drafts with generic phrasing or abrupt tonal changes to a 'Voice review' queue, where editors ask for examples, expertise, or first-hand detail.",
+   "url": "https://aidetector.ink/blog/publisher-ai-copy-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Before a human reads the draft, apply tools for grammar, style consistency, toxicity, personally identifiable information (PII) leakage",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Single Grain's workflow places targeted fact verification by editors or domain experts after automated checks and before the general human editorial review.",
+   "url": "https://www.singlegrain.com/blog-posts/building-an-editorial-review-process-for-ai-accuracy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "On a two-person team, one person can be author and voice editor while the other validates sources and approves.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "On a two-person team in this workflow, one person acts as author and voice editor while the other validates sources and approves.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The factual reviewer checks product claims, the editor resolves style and structure, and the final approver records the release decision.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The ONES blog describes a product article workflow in which the factual reviewer checks product claims, the editor resolves style and structure, and the final approver records the release decision.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "If a change alters a factual claim, legal meaning, or safety guidance, request another subject matter review.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The ONES guidance requires another subject matter review when a revision changes a factual claim, legal meaning, or safety guidance, and sends changed sections to the reviewer whose check is affected.",
+   "url": "https://ones.com/blog/how-to-design-a-human-review-and-approval-workflow-for-ai-generated-content-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Asking the same model to confirm its own answer is not independent verification.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The checklist says asking the same model to confirm its own answer is not independent verification, and that a human must still examine the evidence.",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Named approver, review record and applicable policy or law",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The workflow assigns final approval to a named approver who accepts responsibility, supported by a review record and applicable policy or law.",
+   "url": "https://techyorker.com/make-ai-assisted-content-publish-ready-with-human-checks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Current statistics, product specifications and policy details need claim-level review. Consequential guidance needs a qualified reviewer.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "ConsultEvo recommends a tiered review: low-risk material gets a copy edit and spot check, statistics, specifications and policy details get claim-level review, and consequential guidance gets a qualified reviewer.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Build a content register for anything published under a named executive. A simple log: piece title, publication, date, the claims that were verified and against what.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The article recommends a content register for pieces published under a named executive, logging title, publication, date, and the claims verified and against what, to provide a paper trail and accountability.",
+   "url": "https://amicredible.com/blog/is-your-content-review-process-falling-behind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "High-risk use cases such as healthcare, finance, legal, political, or children’s content require stricter prompts, mandatory fact checking, and compliance sign-off.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The guide recommends that medium-risk AI content such as explainers and how-tos require source grounding and editor approval, while high-risk content (healthcare, finance, legal, political, children's) requires mandatory fact checking and compliance sign-off.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Source check | Broad claims, unnamed studies, or shaky citations | Open the primary source and confirm the claim |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "The workflow routes drafts with broad claims, unnamed studies, or shaky citations to a 'Source check' queue, where editors open the primary source and confirm the claim.",
+   "url": "https://aidetector.ink/blog/publisher-ai-copy-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A trained editor assesses narrative coherence, brand voice, channel fit, and user value.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Single Grain's documented process has a trained editor handle narrative coherence, brand voice, channel fit, and user value as a separate step from subject-matter fact verification.",
+   "url": "https://www.singlegrain.com/blog-posts/building-an-editorial-review-process-for-ai-accuracy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The author hands off evidence with the draft. No packet, no edit.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The workflow requires the author to hand off a source packet with the draft, including notes showing which claim each source supports, so the validator can check claims; without it the draft is not edited.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "One person may perform both checks when qualified, but should record each responsibility distinctly.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The ONES blog states that one person may perform both the factual and editorial checks if qualified, but should record each responsibility distinctly; it notes separate passes can take longer in small teams.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A product specialist checks whether the feature description is accurate. An editor checks clarity, tone, and whether the article matches the intended audience.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the ONES example of an AI-prepared product feature article, a product specialist is assigned to check the accuracy of the feature description while an editor checks clarity, tone and audience fit.",
+   "url": "https://ones.com/blog/how-to-design-a-human-review-and-approval-workflow-for-ai-generated-content-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "For each material claim, record the exact statement, source, date checked, reviewer and outcome.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The checklist's claim-tracking table requires recording the reviewer for each material claim, along with the statement, source, date checked and outcome.",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Editorial pass after substantive checks",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The workflow places the editorial clarity and voice pass after the substantive checks.",
+   "url": "https://techyorker.com/make-ai-assisted-content-publish-ready-with-human-checks/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Escalate policy ambiguity to a support lead.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "For customer-support replies, ConsultEvo's example has the agent check policy and verify case facts, escalating policy ambiguity to a support lead rather than a subject-matter expert.",
+   "url": "https://consultevo.com/how-to-humanize-ai-content-human-review-workflow/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "You loop in a subject matter expert before anything goes under a senior leader's name.",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The article describes a typical comms review process as involving looping in a subject matter expert before content goes under a senior leader's name, alongside careful reading and Googling suspect stats.",
+   "url": "https://amicredible.com/blog/is-your-content-review-process-falling-behind",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The draft reviewer checks whether the AI-generated text is usable, accurate, and aligned with assignment goals.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The guide describes a draft reviewer role that checks whether AI-generated text is usable, accurate, and aligned with assignment goals, focusing on structure, factual consistency, and tone.",
+   "url": "https://digitalvision.cloud/prompting-governance-for-editorial-teams-policies-templates-",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "| Escalated review | Potentially harmful factual error or plagiarism concern | Assign a second editor and document the decision |",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "For potentially harmful factual errors or plagiarism concerns, the workflow escalates review by assigning a second editor and documenting the decision.",
+   "url": "https://aidetector.ink/blog/publisher-ai-copy-review",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Financial services, healthcare, and legal content require stricter AI editorial review than general marketing copy. Policy should prohibit auto-publishing in these areas.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Single Grain states that financial services, healthcare, and legal content need stricter review than general marketing copy, and its policy should prohibit auto-publishing in those areas.",
+   "url": "https://www.singlegrain.com/blog-posts/building-an-editorial-review-process-for-ai-accuracy/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The validator must open each cited page and confirm that the claim survives contact with it.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The validator must open each cited page and confirm the claim is supported, since AI answers, snippets, or autogenerated bibliographies are treated only as leads.",
+   "url": "https://youraislopboresme.com/blog/human-editorial-pass-workflow/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A short internal update may need an editor’s check, while a public product claim may need subject-matter verification and named approval.",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The ONES blog suggests scaling subject-matter verification to risk: a short internal update may need only an editor's check, while a public product claim may need subject-matter verification and named approval.",
+   "url": "https://ones.com/blog/how-content-teams-can-use-ai-in-content-operations-without-losing-editorial-review-ownership/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The product specialist flags an availability claim that has not been confirmed.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "In the ONES example, the product specialist flagged an unconfirmed availability claim, and after revision the specialist rechecked the revised availability wording.",
+   "url": "https://ones.com/blog/how-to-design-a-human-review-and-approval-workflow-for-ai-generated-content-before-publication/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Risky instruction | Preconditions, constraints, expert and test scenario | Do not publish it as a safe instruction without review",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "For risky instructions, the checklist requires recording preconditions, constraints, the expert and a test scenario, and says not to publish them as safe without review.",
+   "url": "https://dev.to/morlixcms/a-practical-review-checklist-for-ai-assisted-articles-487e",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "who had authority to approve the substance",
+   "quote_found": true,
+   "source_index": 10,
+   "text": "The workflow is meant to give an editor a defensible record of what was checked, what remains uncertain and who had authority to approve the substance.",
+   "url": "https://techyorker.com/make-ai-assisted-content-publish-ready-with-human-checks/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q03"
+}

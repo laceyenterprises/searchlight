@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "1d59bee731d5357b",
+ "resolved_url": "https://thenewstack.io/ai-agent-data-reliability/",
+ "url": "https://thenewstack.io/ai-agent-data-reliability",
+ "verdicts": {
+  "A separate benchmark from LMU Munich and Adobe Research found the same pattern as Chroma's report, that similar-but-wrong content harms models most.": 0,
+  "Chroma's 2025 'Context Rot' report tested 18 frontier models and found every one degraded unevenly as input grew, even on simple tasks, with distractors closely resembling the answer doing the most damage.": 0,
+  "Google's 'Sufficient Context' paper found frontier models answer well when retrieved context is complete, but when it is incomplete they tend to answer anyway rather than abstain, and more context can make them less likely to hold back.": 0,
+  "In the 2023 'Lost in the Middle' study by Stanford researchers, models given 20 documents were most accurate when the answer document was first or last, and accuracy fell roughly 20 percentage points when it was in the middle.": 0,
+  "The EMNLP 2025 paper 'Context Length Alone Hurts LLM Performance Despite Perfect Retrieval' found accuracy dropped across five models as input grew longer even when models recited the relevant evidence verbatim, and even when the extra tokens were blank whitespace.": 0,
+  "The article states that reliability depends on both sufficiency and relevance of context, and that filling the context window favors coverage over relevance.": 0
+ },
+ "version": "insight-verify-v4"
+}

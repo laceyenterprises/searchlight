@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "cb7a15306442e79c",
+ "resolved_url": "https://brightfieldresearch.com/editorial-policy/",
+ "url": "https://brightfieldresearch.com/editorial-policy/",
+ "verdicts": {
+  "Brightfield Research assigns every AI-assisted output to a named editorial team member before publication.": 1,
+  "Brightfield Research gives no topic-to-reviewer assignment rule or reviewer qualifications for AI-assisted drafts.": 1
+ },
+ "version": "insight-verify-v4"
+}

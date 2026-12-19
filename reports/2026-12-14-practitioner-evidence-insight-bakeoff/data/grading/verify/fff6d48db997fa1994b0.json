@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "e156feff49309209",
+ "resolved_url": "https://raw.ashitaorbis.com/posts/039-how-we-fact-check-ai-written-content",
+ "url": "https://raw.ashitaorbis.com/posts/039-how-we-fact-check-ai-written-content",
+ "verdicts": {
+  "In the Ashita Orbis retroactive fact-check, 17 claims (nearly 4% of 448) were substantively wrong, and each of those errors had passed the author's own review before publication.": 0,
+  "In the Ashita Orbis retroactive fact-check, 68% of claims verified cleanly and 13% were partially verified (directionally correct but overstated or imprecise).": 1,
+  "In the Ashita Orbis retroactive fact-check, about 5% of claims needed corrections to phrasing or attribution.": 1,
+  "In the earlier Ashita Orbis model-generation audit (post 037), three AI models reviewed 33 blog posts and found 85 errors in the first pass, plus another 137 introduced by fix agents.": 0,
+  "In the most recent Ashita Orbis correction round, 12 corrections were applied and 12 findings were skipped because the existing text was already appropriately calibrated.": 0,
+  "The Ashita Orbis fact-checking pipeline extracted 448 discrete claims across 38 published posts and verified them using GPT-5.4 with web search.": 0
+ },
+ "version": "insight-verify-v4"
+}

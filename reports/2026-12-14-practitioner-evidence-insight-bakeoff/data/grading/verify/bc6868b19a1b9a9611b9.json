@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "794b547961ab3907",
+ "resolved_url": "https://rollingedition.com/evaluating-llm-applications/grounded-answers",
+ "url": "https://rollingedition.com/evaluating-llm-applications/grounded-answers",
+ "verdicts": {
+  "Citation accuracy and faithfulness exclude declines because a decline makes no claim to check, while version-correctness and the retrieval table keep declines, as the pass rate does.": 1,
+  "Citations to a section of the asked version that the item does not list are reported as 'unlisted' rather than wrong; deciding whether they are correct is left to a human reader, and a supporting section means the test set's list should be extended.": 1,
+  "Faithfulness is the check that reads the cited sections, using a judge, to determine whether each claim follows from the sections the assistant was shown.": 1,
+  "The book prints two citation counts from the same replies: a citation rate (share of all citations in answered items that are supported) and an item rate (answered items with at least one supported citation over all answered items).": 1,
+  "The book uses four checks alongside the pass rate: citation accuracy, faithfulness, version-correctness, and outcome against path, each with its own count and denominator.": 1,
+  "The book's citation check matches each cited ID against the test item's list of supporting sections for the asked version, and never reads the section content, so it says nothing about whether the sentence is supported.": 1
+ },
+ "version": "insight-verify-v4"
+}

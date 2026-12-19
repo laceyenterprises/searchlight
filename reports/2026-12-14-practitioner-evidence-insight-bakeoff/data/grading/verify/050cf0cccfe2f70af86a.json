@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "597be963c3beb2f1",
+ "resolved_url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+ "url": "https://aigcharness.com/en/blog/rag-knowledge-base-freshness/",
+ "verdicts": {
+  "Contradiction detection is run weekly in full and incrementally after changes, to find coexisting old and new ('zombie') chunks to delete.": 1,
+  "For business system data, the article says not to use RAG for refresh at all; it recommends querying the API or using NL2SQL instead of putting state into the vector store.": 1,
+  "For document systems such as Confluence and Notion, the article recommends webhooks or a change API as the first-choice refresh trigger, since they are near-instant.": 1,
+  "For human-maintained documents with no API, the article documents scheduled daily polling with version comparison as the fallback trigger.": 1,
+  "For human-maintained documents with no API, the article recommends daily scheduled polling combined with version comparison as a fallback trigger.": 1,
+  "For policy content, the article says the approval-granted event from approval workflows should trigger a refresh, because approval rather than editing is when the policy takes effect.": 1,
+  "For policy documents, the article says the approval-granted event, not the edit, should trigger the update, because approval is when the policy takes effect.": 1,
+  "Freshness SLA monitoring alerts when the delay between a source-of-truth change and index update completion exceeds a threshold (policy: 1 business day or less; process: 3 days or less).": 1,
+  "The AIGC Harness article recommends document-system webhooks or change APIs (e.g., Confluence, Notion) as the first-choice, near-instant trigger for refreshing knowledge-base content.": 0,
+  "The article advises against using last-edited time as the point of effect, because a document can sit in review for two weeks after its last edit; the approval or publish event should be used, and edit time only for change detection.": 1,
+  "The article describes freshness SLA monitoring as the delta between the source-of-truth change timestamp and the index update completion timestamp, with example thresholds of ≤1 business day for policy and ≤3 days for process, alerting on breach.": 1,
+  "The article warns against using last-edited time as the point of effect, since a document may sit in review for two weeks after its last edit; edit time is only a fallback for change detection.": 1
+ },
+ "version": "insight-verify-v4"
+}

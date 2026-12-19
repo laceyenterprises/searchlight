@@ -1,0 +1,21 @@
+{
+ "capture": "captured",
+ "digest": "11901a87f2d8cacb",
+ "resolved_url": "https://arize.com/ai-agents/agent-evaluation/",
+ "url": "https://arize.com/ai-agents/agent-evaluation",
+ "verdicts": {
+  "A failure becomes a regression case in Arize's process once expected behavior is agreed and supporting evidence can be inspected; the fix is run against it before merging and it is retained for future changes.": 1,
+  "Arize advises against copying every failed production trace into the dataset; failures should be confirmed, deduplicated, scrubbed of sensitive data, and reduced to the minimal state needed to reproduce and judge them.": 1,
+  "Arize advises automatic collection only for clearly defined conditions, while ambiguous or high-risk failures go through human review before joining the permanent dataset.": 1,
+  "Arize describes building an evaluation dataset by filtering traces for failed evaluations or problematic behavior, which is how production cases enter the suite.": 1,
+  "Arize describes the pipeline from production to deployment as production trace, confirmed failure, regression case, experiment, deployment.": 1,
+  "Arize recommends seeding an agent evaluation dataset with common production requests, high-risk edge cases, and failures collected from traces, evaluator results, or human review.": 1,
+  "Arize recommends selecting representative failure examples rather than exporting every failure into the evaluation dataset.": 1,
+  "Arize's AX workflow for turning production traces into a regression dataset: filter traces for failed evaluations, select representative examples, add expected outcome or human-reviewed label, save as a regression dataset, and keep adding new production failures.": 1,
+  "Arize's workflow adds an expected outcome or human-reviewed label to each selected example before saving it as a regression dataset.": 1,
+  "Arize's workflow saves the selected examples as a regression dataset and keeps adding new production failures as the agent changes.": 1,
+  "Each Arize dataset row should preserve everything needed to rerun the task: input, context, available tools, expected output or system state, and metadata such as task type or failure category.": 1,
+  "In Arize AX, auto-add rules can automatically capture production spans by evaluation label, latency, token usage, or tool activity.": 1
+ },
+ "version": "insight-verify-v4"
+}

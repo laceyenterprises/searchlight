@@ -1,0 +1,25 @@
+{
+ "capture": "captured",
+ "digest": "04ccfecfafdfa0d0",
+ "resolved_url": "https://ucomm.stanford.edu/policies-and-guidance/ai-guidelines-marketing-and-communications",
+ "url": "https://ucomm.stanford.edu/policies-and-guidance/ai-guidelines-marketing-and-communications",
+ "verdicts": {
+  "Any AI-generated content presented to external audiences must be labeled proximate to the work, such as in a photo credit line.": 1,
+  "For any automated workflow that takes an externally visible action such as publishing, sending, or posting, a human must review and approve each action before it is executed.": 1,
+  "For published content (articles, reports, web pages), the guidelines call for a brief disclosure note, typically at the end of the piece, describing the role AI played.": 1,
+  "Generated images such as illustrations, schematics, or infographics are accepted at the discretion of the editorial team.": 1,
+  "Published content such as articles, reports, and web pages should include a brief disclosure note, typically at the end, describing the role AI played.": 1,
+  "Stanford Report says its team uses AI for tasks such as copy editing, transcribing, research and summarizing stories, and requires its campus partners to comply with the same guidelines.": 1,
+  "Stanford Report states that all AI-supported content undergoes human editorial review before publication.": 1,
+  "Stanford University Communications requires that AI-generated content such as charts, illustrations, renderings, audio, or video be clearly labeled next to the content as AI-generated or containing AI-generated elements.": 1,
+  "Stanford University Communications requires that for any automated AI workflow taking an externally visible action (publishing, sending, posting), a human must review and approve each action before it is executed.": 1,
+  "Stanford requires that AI-generated content presented to external audiences be labeled proximate to the work, such as in a photo credit line.": 1,
+  "Stanford's AI guidelines for marketing and communications state that generated images, such as illustrations, schematics, or infographics, are accepted at the discretion of the editorial team.": 1,
+  "Stanford's University Communications guidelines require that AI-generated content such as charts, illustrations, renderings, audio, or video be clearly labeled with a label next to the content stating it is AI-generated or contains AI-generated elements.": 1,
+  "Stanford's guidelines call for a brief disclosure note on published content describing the role AI played, and say AI-generated images, video, and audio are labeled.": 1,
+  "Stanford's guidelines require that for any automated workflow taking an externally visible action (publishing, sending, posting), a human must review and approve each action before execution.": 1,
+  "Stanford's guidelines scale the degree of human oversight to the consequences of the action, with an agent that flags stories for editorial review treated as lower risk than one that publishes to a Stanford website.": 1,
+  "Stanford's guidelines treat AI outputs as drafts, and require communicators to be able to explain when and how AI was used and how results are reviewed.": 1
+ },
+ "version": "insight-verify-v4"
+}

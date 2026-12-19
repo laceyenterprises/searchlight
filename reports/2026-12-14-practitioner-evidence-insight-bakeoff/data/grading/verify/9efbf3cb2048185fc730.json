@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "1fd0fd10ff774e8e",
+ "resolved_url": "https://dev.to/oliver_bloom_6d9e70fc5718/best-developer-blogging-platforms-for-reach-4ao5",
+ "url": "https://dev.to/oliver_bloom_6d9e70fc5718/best-developer-blogging-platforms-for-reach-4ao5",
+ "verdicts": {
+  "The DEV Community article states that DEV Community offers tag-based discovery and an active community, and that reach there can come quickly when a topic aligns with current interests.": 1,
+  "The article lists channels that matter for developer blog reach: search, AI tools, and social channels for sharing, plus built-in audience or publication networks and search visibility for long-tail technical topics.": 1,
+  "The article says GitHub Pages gives authors control but not distribution, so writers must bring their own traffic through search, sharing, community participation, and reputation.": 1,
+  "The article says Substack is strongest for direct audience ownership through email subscriptions.": 1
+ },
+ "version": "insight-verify-v4"
+}

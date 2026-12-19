@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "afe6d907bb4087c4",
+ "resolved_url": "https://surrealdb.com/docs/agent-memory/reference/glossary",
+ "url": "https://surrealdb.com/docs/agent-memory/reference/glossary",
+ "verdicts": {
+  "Curated documents (`source.kind = \"document\"`) and structured triples (`upsert`) in SurrealDB Agent Memory carry higher default trust than conversation turns.": 1,
+  "SurrealDB Agent Memory assigns default source trust values by source stream: 0.95 for writes with infer \"triples\" (kind upsert), 0.80 for document uploads, and 0.50 for conversation turns.": 1,
+  "SurrealDB Agent Memory attaches a structured `source` object to every record, with fields such as kind, ref, span, trust and derived_from, tracing it back to a turn, document or trace.": 1,
+  "SurrealDB Agent Memory stores the reconciler's certainty about an assertion as `attribute.confidence`, which is separate from source trust.": 1,
+  "SurrealDB Agent Memory's `source.span` tag records character positions in the originating message or passage to enable quotable citations.": 1,
+  "The `source.kind` field in SurrealDB Agent Memory labels where a fact came from (e.g. upsert, document, turn, reflect, elaboration, consolidation), and the default trust depends on it.": 1
+ },
+ "version": "insight-verify-v4"
+}

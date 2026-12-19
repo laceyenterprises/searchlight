@@ -1,0 +1,240 @@
+{
+ "arm_id": "claude-native.search",
+ "cell_sha": "54a7518aede5c454",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "Long context scored 73.1% and semantic RAG scored 65.4%, a gap of 7.7 points.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In a controlled study of 162 machine-safety questions over three manuals, long-context prompting scored 73.1% overall correctness versus 65.4% for semantic RAG.",
+   "url": "https://arxiv.org/html/2606.20898v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Long context was right and semantic RAG wrong in 52 pairs. The reverse happened in 27 pairs. McNemar p = 0.0049",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "In the manuals study, long context was right and semantic RAG wrong in 52 matched pairs, versus 27 pairs the other way (McNemar p = 0.0049).",
+   "url": "https://arxiv.org/html/2606.20898v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mini: long context 75.93%, semantic RAG 67.28%, keyword RAG 62.35%.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "For gpt-5.4-mini, long context scored 75.93%, semantic RAG 67.28% and keyword RAG 62.35%.",
+   "url": "https://arxiv.org/html/2606.20898v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Nano: long context 70.37%, semantic RAG 63.58%, keyword RAG 59.26%.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "For gpt-5.4-nano, long context scored 70.37%, semantic RAG 63.58% and keyword RAG 59.26%.",
+   "url": "https://arxiv.org/html/2606.20898v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The authors conclude that giving the model all the evidence mattered more than model size.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "The manuals study authors concluded that giving the model all the evidence mattered more than model size.",
+   "url": "https://arxiv.org/html/2606.20898v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Long context averaged about $0.118 per query, against about $0.0045 for semantic RAG and $0.0046 for keyword RAG, roughly 26 times more.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Long-context prompting cost about $0.118 per query versus about $0.0045 for semantic RAG, roughly 26 times more.",
+   "url": "https://arxiv.org/html/2606.20898v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mean latency was 4.69 s for long context, 5.40 s for semantic RAG and 5.09 s for keyword RAG. None of the differences from long context were significant.",
+   "quote_found": false,
+   "source_index": 1,
+   "text": "Mean latency in the manuals study was 4.69 s for long context versus 5.40 s for semantic RAG, with no significant differences.",
+   "url": "https://arxiv.org/html/2606.20898v1",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agentic curation scored +0.08 points, which is not significant (p = 0.385).",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "In the Applied Sciences study, agentic curation versus full context in the prompt showed no significant overall difference (+0.08, p = 0.385).",
+   "url": "https://www.mdpi.com/2076-3417/16/13/6793",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Agentic curation scored +0.34 (p = 0.007, d ≈ 0.39).",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On direct retrieval over long documents, agentic curation outscored full context by 0.34 points (p = 0.007).",
+   "url": "https://www.mdpi.com/2076-3417/16/13/6793",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Full context scored +0.14, which is not significant (p = 0.476).",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On multi-document synthesis, full context scored 0.14 higher than agentic curation, which was not significant.",
+   "url": "https://www.mdpi.com/2076-3417/16/13/6793",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Absence reasoning: Both conditions were perfect on all 20 questions.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Both conditions were perfect on all 20 absence-reasoning questions.",
+   "url": "https://www.mdpi.com/2076-3417/16/13/6793",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "full context returned \"NO RESULT\" although the answer was in the corpus. Agentic curation scored 5 on both.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "On two questions full context returned \"NO RESULT\" although the answer was in the corpus, while agentic curation scored 5 on both.",
+   "url": "https://www.mdpi.com/2076-3417/16/13/6793",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "agentic curation reproduced content with lower precision. Full context scored 5 on both.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "Agentic curation reproduced formula and procedural-sequence content with lower precision than full context (\"deferred local fidelity\").",
+   "url": "https://www.mdpi.com/2076-3417/16/13/6793",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Inter-rater Cohen's κ was 0.38.",
+   "quote_found": false,
+   "source_index": 2,
+   "text": "The Applied Sciences study's inter-rater agreement was low (Cohen's kappa 0.38).",
+   "url": "https://www.mdpi.com/2076-3417/16/13/6793",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Full context | 72.9% | 17.12 s | about 26,000",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "On LOCOMO (per a vendor blog citing Mem0), full context scored 72.9% accuracy versus 66.9% for Mem0 vector, 68.4% for Mem0 graph and 61.0% for classic RAG.",
+   "url": "https://usewire.io/blog/memory-as-tools-2026-agent-memory-pattern/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Mem0 vector (tool-based) | 66.9% | 1.44 s | about 1,800",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "On LOCOMO, full context used about 26,000 tokens per conversation versus about 1,800 for Mem0 memory approaches, and P95 latency was 17.12 s versus 1.44 s for Mem0 vector.",
+   "url": "https://usewire.io/blog/memory-as-tools-2026-agent-memory-pattern/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Single-shot RAG scored 2.98 on correctness and a tool-calling agent scored 4.78 (1–5 scale).",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In Wire's 64-question test, a tool-calling agent scored 4.78 on correctness versus 2.98 for single-shot RAG.",
+   "url": "https://usewire.io/blog/memory-as-tools-2026-agent-memory-pattern/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "The agent answered 62 of 64 questions, against 41 of 64 for RAG.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "In Wire's test the agent answered 62 of 64 questions versus 41 of 64 for RAG.",
+   "url": "https://usewire.io/blog/memory-as-tools-2026-agent-memory-pattern/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Correctness was 1.40 for RAG and 4.40 for the agent.",
+   "quote_found": false,
+   "source_index": 3,
+   "text": "On cross-document questions, Wire's RAG scored 1.40 versus 4.40 for the tool-calling agent.",
+   "url": "https://usewire.io/blog/memory-as-tools-2026-agent-memory-pattern/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Raw dump 61%, vector RAG 62%, context graph 83%, hybrid 100%.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "On a synthetic 360-test set, overall accuracy was 61% for raw context dump, 62% for vector RAG and 83% for a context graph.",
+   "url": "https://nanonets.com/blog/context-graphs-vs-vector-rag-vs-raw-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Two-hop join: raw dump 33%, vector RAG 7%.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "On multi-hop questions, vector RAG scored 7% (two-hop) and 0% (three-hop) while raw dump scored 33% on both.",
+   "url": "https://nanonets.com/blog/context-graphs-vs-vector-rag-vs-raw-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Paraphrase: raw dump 0%, vector RAG 100%.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "On paraphrase questions, raw context dump scored 0% while vector RAG scored 100%.",
+   "url": "https://nanonets.com/blog/context-graphs-vs-vector-rag-vs-raw-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Update: raw dump 100% (attributed to recency luck), vector RAG 63%.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "On update questions, raw dump scored 100% versus 63% for vector RAG, attributed to recency luck.",
+   "url": "https://nanonets.com/blog/context-graphs-vs-vector-rag-vs-raw-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Vector RAG scored 19.2% and the context graph scored 42.3%.",
+   "quote_found": false,
+   "source_index": 4,
+   "text": "On a 26-question real LoCoMo subset, vector RAG scored 19.2% versus 42.3% for the context graph.",
+   "url": "https://nanonets.com/blog/context-graphs-vs-vector-rag-vs-raw-context/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "improved nDCG@10 by 8.7 points over standard retrieval with the same embedding model.",
+   "quote_found": false,
+   "source_index": 5,
+   "text": "A ReAct-style agentic retrieval loop improved nDCG@10 by 8.7 points over standard retrieval but took 107.4 s per query versus 0.67 s.",
+   "url": "https://arxiv.org/abs/2610.05750",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q19",
+ "render": {
+  "chars_in": 8254,
+  "chars_out": 8254,
+  "citations_mapped": 10,
+  "citations_unmapped": 0,
+  "renderer": "native-cli"
+ },
+ "render_sha": "05b20c8419fa847b"
+}

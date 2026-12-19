@@ -1,0 +1,511 @@
+{
+ "arm_id": "perplexity.search",
+ "cell_sha": "35b647d8c39f357c",
+ "claims": [
+  {
+   "capture_status": "captured",
+   "quote": "all content where AI has contributed, even minimally, must pass through a non-negotiable four-stage editorial review process.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Human-I-T requires all content where AI contributed, even minimally, to pass a non-negotiable four-stage editorial review process.",
+   "url": "https://www.human-i-t.org/ai-disclosure/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Human review refers to the deliberate examination of the substance of the content by one or more natural persons possessing relevant knowledge and professional judgement",
+   "quote_found": true,
+   "source_index": 2,
+   "text": "The EU Commission's Article 50 AI Act FAQ defines human review as deliberate examination of the content's substance by one or more natural persons with relevant knowledge and professional judgement of the subject matter, e.g. academic peer review or professional validation chains.",
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_500",
+   "quote": "authors must disclose any use of generative AI or automated tools that contributed to the preparation of the manuscript, beyond routine language editing, copy-editing, or formatting.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The journal's AI policy requires authors to disclose any use of generative AI or automated tools that contributed to manuscript preparation, beyond routine language editing, copy-editing, or formatting.",
+   "url": "https://bio-integration.org/use-of-artificial-intelligence-ai-and-automated-tools-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Brand vibes are subjective.\nAcceptance criteria are specific and testable.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Oleno's playbook says AI-assisted content briefs should use specific, testable acceptance criteria rather than subjective brand vibes.",
+   "url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Authors may only use genAI for tasks that support the writing and research process, provided that these uses are fully declared in the Acknowledgments section of their paper.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Authors may use generative AI only for tasks that support the writing and research process, and these uses must be fully declared in the Acknowledgments section of the paper.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21507740.2025.2606302",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "AI produces a structured brief (timeline, stakeholders, competing claims)",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article describes an AI-assisted workflow in which a human defines the question and the AI then produces a structured brief covering timeline, stakeholders, and competing claims.",
+   "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Is the story angle clearly stated?\n- Is the target audience defined?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Newsbolts checklist for AI article briefs requires that the story angle be clearly stated and the target audience be defined.",
+   "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We prohibit authors and editors from using AI to write or edit drafts.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Conversation U.S. prohibits authors and editors from using AI to write or edit drafts.",
+   "url": "https://theconversation.com/the-ai-policy-of-the-conversation-u-s-299032",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Substantive use of AI must be disclosed, including tool, version, purpose, and stage of the manuscript or research.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ABC Cardiol AI policy requires authors to disclose substantive AI use in manuscript preparation or research conduct, including the tool, version, purpose, and stage of the manuscript or research.",
+   "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A dedicated fact-checker verifies every single claim, quote, and statistic using multiple authoritative external sources.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Human-I-T's Stage 2 requires a dedicated fact-checker to verify every claim, quote, and statistic using multiple authoritative external sources.",
+   "url": "https://www.human-i-t.org/ai-disclosure/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_500",
+   "quote": "authors are fully responsible for the content of their manuscript, including all text, data interpretation, analyses, and conclusions generated or assisted by automated tools.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The policy holds authors fully responsible for all content of their manuscript, including text, data interpretation, analyses, and conclusions generated or assisted by automated tools.",
+   "url": "https://bio-integration.org/use-of-artificial-intelligence-ai-and-automated-tools-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "“opens every H2 with a 40–60 word direct answer” is concrete.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "One example acceptance criterion in Oleno's playbook is that every H2 opens with a 40–60 word direct answer.",
+   "url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Allowed uses include idea generation and exploration, language improvement (e.g. grammar, syntax, and fluency), literature classification, and coding assistance.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Permitted generative AI uses include idea generation and exploration, language improvement, literature classification, and coding assistance.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21507740.2025.2606302",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Human verifies with primary sources and logs what was checked",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "In the described workflow, a human verifies the AI-assisted output against primary sources and logs what was checked.",
+   "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are known facts separated from assumptions?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Newsbolts checklist requires AI article briefs to separate known facts from assumptions and to clearly mark unverified claims.",
+   "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We permit editors to use LLMs as support tools for background research, finding experts, data analysis and headline brainstorming – always with human judgment and oversight.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Conversation U.S. permits editors to use LLMs as support tools for background research, finding experts, data analysis and headline brainstorming, always with human judgment and oversight.",
+   "url": "https://theconversation.com/the-ai-policy-of-the-conversation-u-s-299032",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI tools cannot be authors, co-authors, or collaborators.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ABC Cardiol AI policy states that AI tools cannot be listed as authors, co-authors, or collaborators.",
+   "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "all proprietary impact metrics (e.g., the 57% social services metric) are reverse fact-checked against internal, non-public data ledgers.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Human-I-T requires proprietary impact metrics to be reverse fact-checked against internal, non-public data ledgers.",
+   "url": "https://www.human-i-t.org/ai-disclosure/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_500",
+   "quote": "Automated tools and AI systems do not meet ICMJE criteria for authorship and must not be listed as authors or co-authors.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "AI systems and automated tools cannot be listed as authors or co-authors because they do not meet ICMJE authorship criteria.",
+   "url": "https://bio-integration.org/use-of-artificial-intelligence-ai-and-automated-tools-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "factual grounding, voice rules, snippet-ready H2 openers, schema present, and no fabricated links.",
+   "quote_found": true,
+   "source_index": 4,
+   "text": "Oleno's playbook lists the practical acceptance criteria as factual grounding, voice rules, snippet-ready H2 openers, schema present, and no fabricated links.",
+   "url": "https://oleno.ai/blog/ai-assisted-content-workflow-8-step-playbook-to-cut-draft-time-60/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "the two most common red flags that trigger immediate rejection are fabricated or improperly cited references and extremely formulaic writing that lacks the critical engagement expected of scholarly di",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Fabricated or improperly cited references and extremely formulaic writing lacking critical engagement are the two most common red flags that trigger immediate rejection of submissions.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21507740.2025.2606302",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Audit trail:**Can you reconstruct who changed what and why?",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The suggested AI content generation policy requires an audit trail so that it is possible to reconstruct who changed what and why.",
+   "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are major claims linked to source material?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Newsbolts checklist requires that major claims in an AI article brief be linked to source material.",
+   "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We ask that authors disclose any use of AI tools for research or other support tasks, such as finding links to primary material or brainstorming.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Conversation U.S. asks authors to disclose any use of AI tools for research or other support tasks, such as finding links to primary material or brainstorming.",
+   "url": "https://theconversation.com/the-ai-policy-of-the-conversation-u-s-299032",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Authors are responsible for all submitted content, including AI-assisted content.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ABC Cardiol AI policy holds authors responsible for all submitted content, including AI-assisted content.",
+   "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A human editor reviews the draft for a robotic tone, unnecessary length, or generic content (\"fluff\").",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Human-I-T's Stage 1 requires a human editor to review AI-assisted drafts for robotic tone, unnecessary length, or generic content, and to ensure brand voice alignment.",
+   "url": "https://www.human-i-t.org/ai-disclosure/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_500",
+   "quote": "Limited use of automated tools for language editing or rewriting may be acceptable if confidentiality is preserved and such use is disclosed to the journal when relevant.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Limited use of automated tools for language editing or rewriting may be acceptable if confidentiality is preserved and the use is disclosed to the journal when relevant.",
+   "url": "https://bio-integration.org/use-of-artificial-intelligence-ai-and-automated-tools-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "Authorship denotes intellectual responsibility, accountability for the work’s veracity, and the capacity to hold copyright, criteria that AI tools do not meet.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "AI tools cannot be credited as authors because they do not meet authorship criteria: intellectual responsibility, accountability for veracity, and capacity to hold copyright.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21507740.2025.2606302",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Source policy:**What sources are allowed for drafts?\nWhat must be verified?",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The suggested policy requires defining a source policy: which sources are allowed for drafts and what must be verified.",
+   "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are the biggest information gaps identified?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Newsbolts checklist requires AI article briefs to identify the biggest information gaps and to state reporting questions specific enough to investigate.",
+   "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "We also ask authors to rigorously fact-check the result of these tools.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "The Conversation U.S. asks authors to rigorously fact-check the results of AI tools.",
+   "url": "https://theconversation.com/the-ai-policy-of-the-conversation-u-s-299032",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "References suggested by AI must be manually verified in reliable sources; false references constitute an ethical violation.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ABC Cardiol AI policy requires that references suggested by AI be manually verified in reliable sources, and treats false references as an ethical violation.",
+   "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "integrate non-replicable human elements, such as original media, first-hand stories, and unique insights.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Human-I-T's Stage 3 requires integration of non-replicable human elements such as original media, first-hand stories, and unique insights.",
+   "url": "https://www.human-i-t.org/ai-disclosure/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_500",
+   "quote": "peer reviewers and editors must not use generative AI tools to produce peer review reports, editorial assessments, or publication decisions.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Peer reviewers and editors must not use generative AI tools to produce peer review reports, editorial assessments, or publication decisions.",
+   "url": "https://bio-integration.org/use-of-artificial-intelligence-ai-and-automated-tools-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "The evaluation process must be governed by human critical judgment, and confidentiality must be maintained.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "The evaluation process must be governed by human critical judgment and confidentiality must be maintained.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21507740.2025.2606302",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Approval workflow:**Who signs off for legal, PR, security, and brand?",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The suggested policy requires an approval workflow specifying who signs off for legal, PR, security, and brand.",
+   "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are primary sources prioritized?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Newsbolts checklist requires AI article briefs to prioritize primary sources.",
+   "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "All AI-assisted work is subject to editorial approval.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "At The Conversation U.S., all AI-assisted work is subject to editorial approval.",
+   "url": "https://theconversation.com/the-ai-policy-of-the-conversation-u-s-299032",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Identifiable or potentially identifiable patient information must not be entered into public or insecure AI tools.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ABC Cardiol AI policy prohibits entering identifiable or potentially identifiable patient information into public or insecure AI tools.",
+   "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "A designated Content Manager or licensed professional provides formal sign-off, confirming the content has passed all editorial, accuracy, and ethical stages.",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Human-I-T's Stage 4 requires formal sign-off by a Content Manager or licensed professional confirming the content passed all editorial, accuracy, and ethical stages.",
+   "url": "https://www.human-i-t.org/ai-disclosure/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_500",
+   "quote": "Editors or trained staff will verify automated alerts relating to text similarity, image manipulation or duplication, undeclared use of generative AI",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Editors or trained staff verify automated alerts, including those about undeclared generative AI use, before taking any action.",
+   "url": "https://bio-integration.org/use-of-artificial-intelligence-ai-and-automated-tools-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: bot_challenge",
+   "quote": "editorial decisions are driven by criteria of quality and relevance and remain non-negotiable.",
+   "quote_found": true,
+   "source_index": 5,
+   "text": "Editorial decisions are driven by quality and relevance criteria, which are non-negotiable.",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/21507740.2025.2606302",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Disclosure standard:**When do you disclose AI assistance (public-facing vs. internal)?",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The suggested policy requires a disclosure standard on when AI assistance is disclosed, distinguishing public-facing from internal use.",
+   "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are alternative explanations included?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Newsbolts checklist requires AI article briefs to include alternative explanations and to identify potentially affected voices.",
+   "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "these always must be reviewed and edited by the editor before publication.",
+   "quote_found": true,
+   "source_index": 8,
+   "text": "At The Conversation U.S., AI-assisted headline ideas must be reviewed and edited by the editor before publication.",
+   "url": "https://theconversation.com/the-ai-policy-of-the-conversation-u-s-299032",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI must not alter scientific images or data in a way that changes interpretation, diagnosis, or evidence.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ABC Cardiol AI policy prohibits using AI to alter scientific images or data in ways that change interpretation, diagnosis, or evidence.",
+   "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "the final content, even if partially drafted by AI, must be reviewed and formally signed off by an appropriately licensed professional",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Human-I-T requires final content, even if partially AI-drafted, to be reviewed and formally signed off by an appropriately licensed professional.",
+   "url": "https://www.human-i-t.org/ai-disclosure/",
+   "verdict": "unsupported"
+  },
+  {
+   "capture_status": "capture_failed: http_500",
+   "quote": "such as plagiarism detection, image integrity checks, or research integrity screening.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "The journal may use automated tools for routine editorial processes such as plagiarism detection, image integrity checks, or research integrity screening.",
+   "url": "https://bio-integration.org/use-of-artificial-intelligence-ai-and-automated-tools-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "PII and confidentiality:**What data cannot be entered into tools?",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The suggested policy requires specifying what PII and confidential data cannot be entered into AI tools.",
+   "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are important dates and numbers flagged for verification?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Newsbolts checklist requires AI article briefs to flag important dates and numbers for verification.",
+   "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI-generated text detectors must not be used as stand-alone evidence of misconduct.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ABC Cardiol AI policy says AI-generated text detectors must not be used as stand-alone evidence of misconduct.",
+   "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Content must utilize original images, videos, or audio that show direct engagement, such as photos of our refurbishment facilities",
+   "quote_found": true,
+   "source_index": 1,
+   "text": "Human-I-T requires high-value content to use original images, videos, or audio showing direct engagement, such as photos of refurbishment facilities.",
+   "url": "https://www.human-i-t.org/ai-disclosure/",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "capture_failed: http_500",
+   "quote": "Automated tools do not replace editorial responsibility or judgement.",
+   "quote_found": true,
+   "source_index": 3,
+   "text": "Automated tools are used with human oversight and do not replace editorial responsibility or judgement.",
+   "url": "https://bio-integration.org/use-of-artificial-intelligence-ai-and-automated-tools-policy/",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "capture_failed: http_402",
+   "quote": "Use approved inputs (style kit, product docs), require human approval for claims, and keep an audit trail.",
+   "quote_found": true,
+   "source_index": 6,
+   "text": "The article recommends using approved inputs such as a style kit and product docs, requiring human approval for claims, and keeping an audit trail.",
+   "url": "https://www.3l3c.ai/us/blog/ai-in-media-entertainment/ai-newsrooms-storytelling",
+   "verdict": "unverifiable"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "Are search and audience questions included without driving the editorial angle?",
+   "quote_found": true,
+   "source_index": 7,
+   "text": "The Newsbolts checklist requires that search and audience questions be included in AI article briefs without driving the editorial angle.",
+   "url": "https://www.newsbolts.com/post/how-journalists-can-use-ai-to-create-better-article-briefs",
+   "verdict": "supported"
+  },
+  {
+   "capture_status": "captured",
+   "quote": "AI must not be used as the sole basis for manuscript acceptance, rejection, reviewer selection, ethical judgment, or the determination of research misconduct.",
+   "quote_found": true,
+   "source_index": 9,
+   "text": "The ABC Cardiol AI policy requires that final editorial decisions be made by human editors, and that AI not be the sole basis for acceptance, rejection, reviewer selection, ethical judgment, or misconduct determination.",
+   "url": "https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/",
+   "verdict": "supported"
+  }
+ ],
+ "question_id": "Q02"
+}

@@ -1,0 +1,1555 @@
+{
+ "digest": "3b9b67c2e1a0aba9",
+ "text_digests": {
+  "Q05-k1": "04f989b33ea410f8",
+  "Q05-k10": "b27121115c38a66d",
+  "Q05-k100": "98410fd328e8b03a",
+  "Q05-k102": "bb2f00a72a6525c2",
+  "Q05-k103": "d10651cbda7d594e",
+  "Q05-k104": "28a9b7ca7a70e470",
+  "Q05-k105": "a9b88ae7b54accc2",
+  "Q05-k106": "3a8678159b34a9e4",
+  "Q05-k11": "2372fd1eac6cf0ed",
+  "Q05-k112": "e9eec9a9b7e06e57",
+  "Q05-k116": "9f011b690d272256",
+  "Q05-k117": "d5d71f45e137993d",
+  "Q05-k118": "8afc8c341f7b5404",
+  "Q05-k119": "e86d4b2c83ef14b7",
+  "Q05-k120": "cc682c7209140455",
+  "Q05-k121": "3f251f68b679f94b",
+  "Q05-k122": "d904d46cd8cb3ca3",
+  "Q05-k123": "0686f5c2f6571af9",
+  "Q05-k124": "a77a0621f4ffbd93",
+  "Q05-k125": "639702d656e1e68a",
+  "Q05-k126": "089705e95069a78d",
+  "Q05-k129": "7ca2e66c864a4ce2",
+  "Q05-k13": "3b8418bd07055782",
+  "Q05-k130": "96b8f4d14d11be6d",
+  "Q05-k131": "cdf74a871d6903ea",
+  "Q05-k132": "f7552032ac355edc",
+  "Q05-k133": "c4f489d770227cc2",
+  "Q05-k134": "212d1d6a9b6a5a5d",
+  "Q05-k135": "c7600c51de6c6aca",
+  "Q05-k136": "55247b581acf104a",
+  "Q05-k137": "419f6bdc177c8d2a",
+  "Q05-k139": "1f7839528f8f11fc",
+  "Q05-k14": "09e9965a39eaed04",
+  "Q05-k140": "02be027fa3704ef1",
+  "Q05-k141": "c98c8efa7d5522bd",
+  "Q05-k142": "de20e3ec7ef950fa",
+  "Q05-k143": "25453f15783e4649",
+  "Q05-k144": "bfdd068941ccc4cd",
+  "Q05-k145": "ebd2a3274251de83",
+  "Q05-k146": "dc75a7f002f8ccac",
+  "Q05-k149": "0ab6d91febe0b0b3",
+  "Q05-k150": "e290121ac750c240",
+  "Q05-k151": "ce5679cb61a1d7d5",
+  "Q05-k152": "2eb495c045acca43",
+  "Q05-k153": "937f424e81e4d6a6",
+  "Q05-k154": "f4023a225f67c74c",
+  "Q05-k157": "01f242dfcec050ed",
+  "Q05-k16": "cbbe4401e8687cc3",
+  "Q05-k17": "e965e6feacb51f1f",
+  "Q05-k175": "5a0a148593e359c1",
+  "Q05-k178": "0a329bbc5de3ab1b",
+  "Q05-k179": "1e22892282fd751c",
+  "Q05-k18": "d4f705fee769a2cd",
+  "Q05-k180": "26105f61c85f0abe",
+  "Q05-k181": "d32b7831993ca71e",
+  "Q05-k182": "e703f8607b2761a0",
+  "Q05-k183": "c178da8c2c1499ae",
+  "Q05-k184": "5628f9522c63d29f",
+  "Q05-k185": "6f19fc1d0f7ce94f",
+  "Q05-k186": "540aa03759f10cb3",
+  "Q05-k187": "1947c16fe10f7048",
+  "Q05-k188": "6775762ccfaeb879",
+  "Q05-k189": "d82d9e8d26a502f5",
+  "Q05-k19": "5f3431cad9c7d521",
+  "Q05-k190": "cd25655405f8e0fa",
+  "Q05-k191": "3c30b14edd5c403d",
+  "Q05-k192": "7b76ff8f826e14c0",
+  "Q05-k193": "c42c0d953835f064",
+  "Q05-k194": "ddc6ee7c5ae7281a",
+  "Q05-k195": "607bbbe980ea72a3",
+  "Q05-k198": "383c22ffb8ffe9fa",
+  "Q05-k199": "61441429ceb73ab4",
+  "Q05-k200": "852cd91baf5f4ef0",
+  "Q05-k201": "aa3341723af6172e",
+  "Q05-k204": "d5d81a14c92d0a9e",
+  "Q05-k205": "fcf92b18de0555aa",
+  "Q05-k206": "136202453e85a5af",
+  "Q05-k207": "0021a10c4e49bb5c",
+  "Q05-k208": "2a7bc06100f0305c",
+  "Q05-k209": "c5e5cdbbc720534c",
+  "Q05-k21": "bf98e48266d69c54",
+  "Q05-k210": "d9ac829d9e265f70",
+  "Q05-k211": "17dcb95d70c1e942",
+  "Q05-k212": "75678f3d2a6b7f07",
+  "Q05-k213": "4623dcb785cec4b1",
+  "Q05-k214": "3ed159e98dfb3030",
+  "Q05-k215": "e509feaa3e4f9d45",
+  "Q05-k216": "bb645e6dc709e553",
+  "Q05-k217": "338c411792098af6",
+  "Q05-k218": "6b67f332731b43b3",
+  "Q05-k22": "385cf6b2dd2c79ca",
+  "Q05-k221": "e6fe4d4cca717838",
+  "Q05-k222": "4eea978353b34f81",
+  "Q05-k223": "a2bf16e19a363b33",
+  "Q05-k224": "d167abdd17e33923",
+  "Q05-k225": "d04d7ff30c781e74",
+  "Q05-k226": "e36aece75412be17",
+  "Q05-k227": "2d7d5e7f02bdc907",
+  "Q05-k228": "9e478022531f81d2",
+  "Q05-k23": "6534082997396b7c",
+  "Q05-k230": "f4a942d0310cf243",
+  "Q05-k231": "3b5554f38bf0b72d",
+  "Q05-k232": "8c96779831904e67",
+  "Q05-k233": "e442fbda0cefd0d9",
+  "Q05-k235": "7d6e193aff5fd3d8",
+  "Q05-k237": "0415d048c56a8991",
+  "Q05-k239": "4b11a5fa246bd3af",
+  "Q05-k24": "c128ef6586397a57",
+  "Q05-k242": "793e41fb1847647a",
+  "Q05-k244": "6002f8a262dc419a",
+  "Q05-k247": "b91b7c5ab8e0e31e",
+  "Q05-k249": "830a55e99fedc9d3",
+  "Q05-k25": "61462e0fb1527f36",
+  "Q05-k251": "b4a70ec387dec7ad",
+  "Q05-k253": "6a69c3d097b2544d",
+  "Q05-k255": "d2b0fdffd3263307",
+  "Q05-k256": "f4aaf0c3e95fd1c9",
+  "Q05-k259": "a7144974dd70e392",
+  "Q05-k26": "49cf8de649945a3b",
+  "Q05-k260": "2866c9c77730af55",
+  "Q05-k262": "bee3e03d29b46867",
+  "Q05-k263": "5001bb820bf41f3e",
+  "Q05-k264": "e32dbb1b0dc46530",
+  "Q05-k266": "02e93d8bc0ed7a18",
+  "Q05-k267": "a1c029824dcbde53",
+  "Q05-k268": "717b685d0e35caff",
+  "Q05-k269": "dff1386f5fad3a21",
+  "Q05-k27": "1404c9aadd0725d6",
+  "Q05-k271": "af7852ecc37684bf",
+  "Q05-k272": "b6f7d708f85b4229",
+  "Q05-k273": "13b84b1535e2b065",
+  "Q05-k274": "52a4c871adfd1ddf",
+  "Q05-k275": "32272746204d2693",
+  "Q05-k276": "3a302b1690262d51",
+  "Q05-k277": "aec1d7438ea23b6c",
+  "Q05-k28": "3485bf475980a5b9",
+  "Q05-k283": "8575519c3682affc",
+  "Q05-k286": "10e98360a1e2c21f",
+  "Q05-k288": "50f6736d0a80ece2",
+  "Q05-k29": "2f458af3a2761f2b",
+  "Q05-k290": "6e8e8073754397e4",
+  "Q05-k295": "6e5a22524b30b5ef",
+  "Q05-k296": "41bce5120a4e3c47",
+  "Q05-k297": "1f11c43004ef717e",
+  "Q05-k298": "26fa18c2aa84f5e0",
+  "Q05-k3": "9f918217d1b590b0",
+  "Q05-k300": "4e6c32ea61f89afb",
+  "Q05-k301": "934564869376e192",
+  "Q05-k302": "0953869471d7ee9b",
+  "Q05-k304": "b515c8f178e75f28",
+  "Q05-k305": "940817770a1c4f98",
+  "Q05-k306": "49e182de038cf0c3",
+  "Q05-k307": "e2509d8a7a939906",
+  "Q05-k308": "296065d243c42881",
+  "Q05-k309": "77bdad2fa2554b9f",
+  "Q05-k31": "e7b3ff36325b3a8e",
+  "Q05-k311": "386791a0a2ae3459",
+  "Q05-k312": "28e0cd2fb740f6ad",
+  "Q05-k314": "ef8a2b3c8feff359",
+  "Q05-k315": "ae7e986828014424",
+  "Q05-k316": "ffb7dd4d9dce2862",
+  "Q05-k317": "9a4e008185139fda",
+  "Q05-k318": "ebeb1791908f6c60",
+  "Q05-k319": "e3b5f626ca019bc7",
+  "Q05-k32": "24f6f099c22d6243",
+  "Q05-k321": "e2c100e0c559fe45",
+  "Q05-k322": "f8cf97578a19f061",
+  "Q05-k323": "279424bf98cd4a4f",
+  "Q05-k324": "b24d82ab7a1a9fb3",
+  "Q05-k325": "db354269dd61a99a",
+  "Q05-k326": "e5db02486c80f3a2",
+  "Q05-k327": "f8c2e8d02a1e17e6",
+  "Q05-k330": "b9539d8eaaf791cc",
+  "Q05-k331": "423fd7990a7ac3ea",
+  "Q05-k332": "90d6ca089198edf4",
+  "Q05-k333": "157b4f28d3c3ae66",
+  "Q05-k337": "e84b8c21c9971b0b",
+  "Q05-k34": "b6b7e1e5a11ba761",
+  "Q05-k340": "b6d06c9d20c7de5f",
+  "Q05-k341": "a35fd6c2994a0861",
+  "Q05-k345": "2064b0d370d19d3a",
+  "Q05-k346": "0f04f34f740f3718",
+  "Q05-k347": "e3bae682b1e15c24",
+  "Q05-k348": "bf62f2342c79726e",
+  "Q05-k349": "0fbd788306037e4c",
+  "Q05-k35": "510e5f98491ca2ae",
+  "Q05-k350": "b43a41b13a87024b",
+  "Q05-k352": "59c30d3215e265ab",
+  "Q05-k353": "57f63f57f3f996cc",
+  "Q05-k354": "a841eca202701105",
+  "Q05-k356": "1ab995231aa3a6a2",
+  "Q05-k357": "a4bf515b3398b4c6",
+  "Q05-k358": "5b6d1b030b52e375",
+  "Q05-k359": "8d6c9262a4a8c674",
+  "Q05-k36": "8ef62015cd5770dc",
+  "Q05-k361": "858e1954041dabac",
+  "Q05-k362": "2343a8b9cc10900b",
+  "Q05-k363": "b9a3a63ddd1b10a5",
+  "Q05-k364": "7045fa800cfa1c7f",
+  "Q05-k365": "d2c570993c418440",
+  "Q05-k367": "b0d44e6c3bf4ad39",
+  "Q05-k368": "e057e2bdf2863cf4",
+  "Q05-k369": "c0170d3ada6ddb59",
+  "Q05-k37": "99189c29dd52602c",
+  "Q05-k38": "d754459b02620f80",
+  "Q05-k4": "590bfe31ee085557",
+  "Q05-k40": "9c3307f08f4a24cb",
+  "Q05-k41": "98374660ca1e392c",
+  "Q05-k43": "acbf9cbe328bc8bd",
+  "Q05-k44": "371f95440ce23414",
+  "Q05-k45": "472c9231705821de",
+  "Q05-k46": "1902dbab9a8d25a5",
+  "Q05-k47": "cdad37044a393c4d",
+  "Q05-k49": "b96c1adb54b98d4f",
+  "Q05-k5": "5b5e274e0bdee2a9",
+  "Q05-k50": "828c98857928ccb8",
+  "Q05-k51": "dd655c4c36bcf32e",
+  "Q05-k52": "63362081575b321b",
+  "Q05-k53": "28c7a5ab7472e338",
+  "Q05-k55": "ed9c44698b179f04",
+  "Q05-k56": "f7532bb1fc92f2b7",
+  "Q05-k57": "fac0bf4e049d089b",
+  "Q05-k58": "38809c00d90ecbba",
+  "Q05-k59": "421666cff5eaf38c",
+  "Q05-k6": "de8d8582d85ab419",
+  "Q05-k60": "003f28ba0c21436c",
+  "Q05-k62": "b4fecf28e98efa8c",
+  "Q05-k64": "af8dca074dbb15dd",
+  "Q05-k65": "9050a991fa3e0164",
+  "Q05-k66": "bcdb866fd18ebcb6",
+  "Q05-k68": "0ee14e24fa1335a3",
+  "Q05-k69": "6449d0172381b33e",
+  "Q05-k7": "bb423d7deb08b092",
+  "Q05-k70": "de6de95f77d6f38c",
+  "Q05-k71": "87065ef3547540c0",
+  "Q05-k72": "8a580303b9a94fe4",
+  "Q05-k74": "ed095fc56c520966",
+  "Q05-k75": "f621c8ece0c2c233",
+  "Q05-k76": "db9765b35ccfaea8",
+  "Q05-k78": "6ac42cc0cc023bfa",
+  "Q05-k8": "b10fef455d6d3a57",
+  "Q05-k80": "76a49037d5f5b0a5",
+  "Q05-k82": "a5ed9dbd0d5a3fba",
+  "Q05-k83": "e1b2349513ae7891",
+  "Q05-k84": "ab9b20675b5f1990",
+  "Q05-k85": "6e2eeee651165383",
+  "Q05-k86": "7a213e34e7bd9b6e",
+  "Q05-k87": "6981e6143cd8c7a2",
+  "Q05-k88": "ffd21db174ddeda3",
+  "Q05-k89": "145075f0590ad610",
+  "Q05-k9": "1265b178c019095b",
+  "Q05-k90": "8230ea859b683aeb",
+  "Q05-k91": "8283baa17107262c",
+  "Q05-k92": "d1edf306f15307d5",
+  "Q05-k96": "813e57435c7ae8a5",
+  "Q05-k97": "72a9251463bf0119",
+  "Q05-k98": "73501280e495815c",
+  "Q05-k99": "fcb84d298b91eef8"
+ },
+ "values": {
+  "Q05-k1": {
+   "position": 41,
+   "reason": "It describes a small factorial study's design but reports no results.",
+   "score": 1
+  },
+  "Q05-k10": {
+   "position": 65,
+   "reason": "The trust penalty being steepest for social and interpersonal writing is a genre-specific result that can guide where AI is used.",
+   "score": 2
+  },
+  "Q05-k100": {
+   "position": 110,
+   "reason": "Specific measured behavioral effect: detailed disclosure roughly doubled source checks (29.4% to 63.9%), which bears directly on label detail choices.",
+   "score": 3
+  },
+  "Q05-k102": {
+   "position": 9,
+   "reason": "It gives specific credibility scores showing near-zero difference across bylines, against a clear journalist-only baseline.",
+   "score": 3
+  },
+  "Q05-k103": {
+   "position": 234,
+   "reason": "Sample description only, no results.",
+   "score": 0
+  },
+  "Q05-k104": {
+   "position": 132,
+   "reason": "Measured null result for disclosure on bias, trust and balance; important counter-evidence.",
+   "score": 2
+  },
+  "Q05-k105": {
+   "position": 160,
+   "reason": "Specific effect size of disclosure on trustworthiness, quantifying a small negative penalty.",
+   "score": 2
+  },
+  "Q05-k106": {
+   "position": 189,
+   "reason": "Notes an inconsistency within a paper, useful caveat but minor.",
+   "score": 1
+  },
+  "Q05-k11": {
+   "position": 169,
+   "reason": "Describes experimental design of the KU study without results.",
+   "score": 1
+  },
+  "Q05-k112": {
+   "position": 129,
+   "reason": "Measured multi-country bound ruling out a credibility penalty above about 0.2 points, highly decision-relevant.",
+   "score": 3
+  },
+  "Q05-k116": {
+   "position": 5,
+   "reason": "It describes the disclosure formats tested in a small 32-person lab study without reporting results.",
+   "score": 1
+  },
+  "Q05-k117": {
+   "position": 164,
+   "reason": "Specific design detail on disclosure format effectiveness (plain text vs chatbot).",
+   "score": 2
+  },
+  "Q05-k118": {
+   "position": 213,
+   "reason": "Shows that role-based versus task-based timeline formats shift perceived AI involvement in opposite directions, a specific disclosure-format design detail.",
+   "score": 2
+  },
+  "Q05-k119": {
+   "position": 53,
+   "reason": "The small focus group's demand for visible labels distinguishing editing from generation is a concrete design detail for label wording.",
+   "score": 2
+  },
+  "Q05-k120": {
+   "position": 56,
+   "reason": "Readers wanting more explanation for sensitive political coverage is a specific design detail for tiered disclosure.",
+   "score": 2
+  },
+  "Q05-k121": {
+   "position": 181,
+   "reason": "Specific measurement showing disclosure did not affect read-through rates, relevant to engagement concerns.",
+   "score": 2
+  },
+  "Q05-k122": {
+   "position": 185,
+   "reason": "Equivalence-tested finding of no quality or credibility differences across authorship conditions, a strong counterpoint result.",
+   "score": 2
+  },
+  "Q05-k123": {
+   "position": 4,
+   "reason": "It is a useful study limitation (no quality re-measurement, intended rather than actual engagement) that tempers how far the results can be trusted.",
+   "score": 1
+  },
+  "Q05-k124": {
+   "position": 21,
+   "reason": "It is a striking measured baseline: most readers already assume AI helped even when the byline names only a journalist, which affects the case for disclosure.",
+   "score": 3
+  },
+  "Q05-k125": {
+   "position": 226,
+   "reason": "A sample bias caveat, minor.",
+   "score": 1
+  },
+  "Q05-k126": {
+   "position": 237,
+   "reason": "Study design only, no results.",
+   "score": 1
+  },
+  "Q05-k129": {
+   "position": 170,
+   "reason": "Marginal quality difference in a niche context, weak evidence.",
+   "score": 1
+  },
+  "Q05-k13": {
+   "position": 199,
+   "reason": "Specific behavioural finding that detailed disclosures increase source-checking more, a design detail.",
+   "score": 2
+  },
+  "Q05-k130": {
+   "position": 59,
+   "reason": "The mediation result shows the penalty runs through perceived human involvement, which suggests emphasizing human oversight in labels.",
+   "score": 3
+  },
+  "Q05-k131": {
+   "position": 182,
+   "reason": "Measured result that a 'human-edited' addition eliminated the trust penalty, directly actionable for labeling practice.",
+   "score": 3
+  },
+  "Q05-k132": {
+   "position": 67,
+   "reason": "Review evidence that no study shows an unambiguous negative credibility effect corroborates the mixed picture.",
+   "score": 2
+  },
+  "Q05-k133": {
+   "position": 218,
+   "reason": "Disclosure offset the quality penalty for AI blogs, but only at p<0.1, so the evidence is weak and corroborating.",
+   "score": 1
+  },
+  "Q05-k134": {
+   "position": 202,
+   "reason": "A measured moderation effect showing labels hurt low-AI-literacy readers more could inform audience-specific disclosure design.",
+   "score": 2
+  },
+  "Q05-k135": {
+   "position": 238,
+   "reason": "Labels did not affect comprehension, which is not trust and is a minor point.",
+   "score": 1
+  },
+  "Q05-k136": {
+   "position": 183,
+   "reason": "Significant measured trust drop for detailed disclosure on lifestyle articles, informing disclosure format by genre.",
+   "score": 2
+  },
+  "Q05-k137": {
+   "position": 230,
+   "reason": "A null effect of disclosure on engagement intentions is a useful measured outcome but secondary.",
+   "score": 1
+  },
+  "Q05-k139": {
+   "position": 149,
+   "reason": "Study design details about a small student sample, with no results.",
+   "score": 1
+  },
+  "Q05-k14": {
+   "position": 236,
+   "reason": "'AI-generated' wording drew the lowest credibility while 'AI-assisted' did better, which directly informs label wording.",
+   "score": 3
+  },
+  "Q05-k140": {
+   "position": 15,
+   "reason": "It shows that detailed disclosure significantly dropped trust for lifestyle content, so the effect depends on content type.",
+   "score": 2
+  },
+  "Q05-k141": {
+   "position": 219,
+   "reason": "Trust scores barely moved between low and high AI involvement across article types, a measured null result relevant to policy.",
+   "score": 2
+  },
+  "Q05-k142": {
+   "position": 161,
+   "reason": "Systematic summary showing no unambiguous main effect of disclosure on trust, an important evidence-base caveat.",
+   "score": 2
+  },
+  "Q05-k143": {
+   "position": 137,
+   "reason": "An author hypothesis, not a result.",
+   "score": 0
+  },
+  "Q05-k144": {
+   "position": 198,
+   "reason": "Author caveat about interpreting interest increases, minor.",
+   "score": 1
+  },
+  "Q05-k145": {
+   "position": 145,
+   "reason": "A measurement methods detail with no results.",
+   "score": 0
+  },
+  "Q05-k146": {
+   "position": 79,
+   "reason": "This describes the design of a large 11-country experiment, but no results are given.",
+   "score": 1
+  },
+  "Q05-k149": {
+   "position": 101,
+   "reason": "A sample caveat with a generic tailoring recommendation; minor context only.",
+   "score": 1
+  },
+  "Q05-k150": {
+   "position": 36,
+   "reason": "It reports preregistered null results for science journalism with AI bylines, an important counterpoint.",
+   "score": 2
+  },
+  "Q05-k151": {
+   "position": 153,
+   "reason": "Author conclusion recommending human-oversight labeling, generic without the supporting measurement.",
+   "score": 1
+  },
+  "Q05-k152": {
+   "position": 131,
+   "reason": "Generic summary of prior research without specifics.",
+   "score": 0
+  },
+  "Q05-k153": {
+   "position": 141,
+   "reason": "Large-sample experiment measuring the credibility penalty of a prominent label, with an effect size.",
+   "score": 3
+  },
+  "Q05-k154": {
+   "position": 47,
+   "reason": "It reports a very large aversion effect (g > 1.1) of an 'AI-generated' label on science text, a strong measured result.",
+   "score": 3
+  },
+  "Q05-k157": {
+   "position": 1,
+   "reason": "A conjoint result shows that every task-specific AI disclosure lowered trustworthiness, which bears directly on how to word task-level disclosures.",
+   "score": 3
+  },
+  "Q05-k16": {
+   "position": 68,
+   "reason": "This largely repeats the genre-specific penalty finding, adding the point that readers tolerate AI more in creative and argumentative writing.",
+   "score": 1
+  },
+  "Q05-k17": {
+   "position": 180,
+   "reason": "Specific gaze measurement of extra scrutiny on factual claims, a new detail.",
+   "score": 2
+  },
+  "Q05-k175": {
+   "position": 211,
+   "reason": "Skepticism rose when disclosures implied full automation without oversight, which supports including accountability information in disclosure text.",
+   "score": 2
+  },
+  "Q05-k178": {
+   "position": 191,
+   "reason": "Describes study design without results.",
+   "score": 1
+  },
+  "Q05-k179": {
+   "position": 245,
+   "reason": "Explicitly reports no trust measurement and offers generic guidance on disclosure contents.",
+   "score": 1
+  },
+  "Q05-k18": {
+   "position": 247,
+   "reason": "No change in longer-term reading intention across conditions is a minor null result.",
+   "score": 1
+  },
+  "Q05-k180": {
+   "position": 241,
+   "reason": "Trust fell as AI took on more research tasks, but the setting is research rather than news, so it corroborates.",
+   "score": 1
+  },
+  "Q05-k181": {
+   "position": 13,
+   "reason": "It reports that disclosure briefly raised interest in articles without changing broader reading intentions, which is a minor engagement result.",
+   "score": 2
+  },
+  "Q05-k182": {
+   "position": 146,
+   "reason": "Explicitly an unmeasured advocacy assertion.",
+   "score": 0
+  },
+  "Q05-k183": {
+   "position": 12,
+   "reason": "It is a measurement-design detail (article-level versus outlet-level trust) useful for building an evaluation.",
+   "score": 1
+  },
+  "Q05-k184": {
+   "position": 45,
+   "reason": "It states an open question with no data.",
+   "score": 0
+  },
+  "Q05-k185": {
+   "position": 30,
+   "reason": "This is an AI-detection statistic and trivia unrelated to reader trust.",
+   "score": 0
+  },
+  "Q05-k186": {
+   "position": 197,
+   "reason": "Measured result that third-party exposure of AI use is worse than self-disclosure, which could drive a proactive disclosure policy.",
+   "score": 3
+  },
+  "Q05-k187": {
+   "position": 184,
+   "reason": "Policy guidance from ICMJE, not a measurement of reader trust.",
+   "score": 1
+  },
+  "Q05-k188": {
+   "position": 63,
+   "reason": "This describes study measures only, with no results.",
+   "score": 0
+  },
+  "Q05-k189": {
+   "position": 257,
+   "reason": "A normative advocacy statement with no measurement behind it.",
+   "score": 0
+  },
+  "Q05-k19": {
+   "position": 98,
+   "reason": "Perceived AI involvement predicting credibility regardless of byline is important because it implies perception matters more than the label.",
+   "score": 2
+  },
+  "Q05-k190": {
+   "position": 159,
+   "reason": "Caveat about a study's scope, minor methodological note.",
+   "score": 1
+  },
+  "Q05-k191": {
+   "position": 220,
+   "reason": "Concerns publisher AI-detection practice, not reader trust in disclosed content.",
+   "score": 0
+  },
+  "Q05-k192": {
+   "position": 134,
+   "reason": "A concrete publisher policy distinguishing assistive from generative AI, a useful practice template rather than a trust measurement.",
+   "score": 2
+  },
+  "Q05-k193": {
+   "position": 88,
+   "reason": "Researcher acceptance of AI for research tasks is not about reader trust in disclosed articles.",
+   "score": 0
+  },
+  "Q05-k194": {
+   "position": 249,
+   "reason": "Methodological design note only.",
+   "score": 0
+  },
+  "Q05-k195": {
+   "position": 107,
+   "reason": "A normative advocacy position, explicitly not a measurement.",
+   "score": 0
+  },
+  "Q05-k198": {
+   "position": 94,
+   "reason": "This comes from the adjacent domain of brand images, so it is minor corroboration.",
+   "score": 1
+  },
+  "Q05-k199": {
+   "position": 100,
+   "reason": "An anecdotal book-publishing controversy that measures no reader trust in disclosed AI-assisted articles.",
+   "score": 0
+  },
+  "Q05-k200": {
+   "position": 29,
+   "reason": "This is a publisher policy detail, not a trust measurement.",
+   "score": 0
+  },
+  "Q05-k201": {
+   "position": 212,
+   "reason": "Moderation by personal AI use concerns AI-assisted research rather than news, a minor audience nuance.",
+   "score": 1
+  },
+  "Q05-k204": {
+   "position": 108,
+   "reason": "Describes the disclosure triggers publishers use in practice; a practice detail rather than a trust measurement.",
+   "score": 2
+  },
+  "Q05-k205": {
+   "position": 253,
+   "reason": "A generic warning about confidentiality, authorship, and accountability that measures nothing about reader trust.",
+   "score": 0
+  },
+  "Q05-k206": {
+   "position": 188,
+   "reason": "Generic summary of prior research showing lower credibility, corroborating.",
+   "score": 1
+  },
+  "Q05-k207": {
+   "position": 186,
+   "reason": "Author caveat on interpretation, minor.",
+   "score": 1
+  },
+  "Q05-k208": {
+   "position": 168,
+   "reason": "Caveat that cited benefits are unverified policy claims, minor.",
+   "score": 0
+  },
+  "Q05-k209": {
+   "position": 60,
+   "reason": "This is a journal policy statement, not a measurement of reader trust.",
+   "score": 1
+  },
+  "Q05-k21": {
+   "position": 175,
+   "reason": "Behavioural measurement showing high AI involvement lowered subscription and raised source-checking despite similar trust scores, relevant to business outcomes.",
+   "score": 3
+  },
+  "Q05-k210": {
+   "position": 96,
+   "reason": "This is a corroborating result without effect size or sample.",
+   "score": 1
+  },
+  "Q05-k211": {
+   "position": 144,
+   "reason": "Generic summary that trust depends on disclosure cues and oversight.",
+   "score": 1
+  },
+  "Q05-k212": {
+   "position": 222,
+   "reason": "Disclosure changed source-checking behavior (tokens 0.30 to 0.64) even when trust scores did not, a behavioral measurement that could shape disclosure-level choices.",
+   "score": 3
+  },
+  "Q05-k213": {
+   "position": 37,
+   "reason": "It is a general statement that the evidence is mixed, which corroborates other findings without specifics.",
+   "score": 1
+  },
+  "Q05-k214": {
+   "position": 112,
+   "reason": "A useful trend summary that older penalties have shrunk, but not a specific measurement.",
+   "score": 1
+  },
+  "Q05-k215": {
+   "position": 87,
+   "reason": "A pooled analysis across 12 experiments shows the penalty persists even among favorable audiences, which is robust evidence on its limits.",
+   "score": 2
+  },
+  "Q05-k216": {
+   "position": 57,
+   "reason": "This is a methodological limitation stating the study measured no trust outcomes, so it adds little to the question.",
+   "score": 0
+  },
+  "Q05-k217": {
+   "position": 28,
+   "reason": "The source measures no reader trust at all.",
+   "score": 0
+  },
+  "Q05-k218": {
+   "position": 130,
+   "reason": "Specific measured credibility drop with effect size (d = 0.65) for an AI-generated label.",
+   "score": 3
+  },
+  "Q05-k22": {
+   "position": 50,
+   "reason": "Practitioner newsroom experiments showing disclosure often reduces story-level trust, with the effect depending on framing, directly inform how a team words its disclosures.",
+   "score": 3
+  },
+  "Q05-k221": {
+   "position": 97,
+   "reason": "A recent large U.S. survey of 2,062 adults found 39% expect reduced trust, a useful baseline for audience attitudes.",
+   "score": 2
+  },
+  "Q05-k222": {
+   "position": 214,
+   "reason": "Readers ranked source verification and human editor checks well above clear disclosure as trust builders, which could redirect investment toward verification workflows.",
+   "score": 3
+  },
+  "Q05-k223": {
+   "position": 84,
+   "reason": "This age-segmented Gallup result is a minor survey detail.",
+   "score": 1
+  },
+  "Q05-k224": {
+   "position": 120,
+   "reason": "Survey measure of how widespread AI labels are, giving baseline exposure context but not trust.",
+   "score": 1
+  },
+  "Q05-k225": {
+   "position": 200,
+   "reason": "Survey of expected AI effects on trustworthiness gives useful context, but it measures anticipated attitudes, not responses to actual disclosed articles.",
+   "score": 1
+  },
+  "Q05-k226": {
+   "position": 154,
+   "reason": "Specific finding that perceived dishonesty about AI use drives pessimism, which informs disclosure policy design.",
+   "score": 2
+  },
+  "Q05-k227": {
+   "position": 147,
+   "reason": "Task-specific comfort differences (translation and editing versus opinion) that can guide which uses to apply AI to and disclose.",
+   "score": 2
+  },
+  "Q05-k228": {
+   "position": 82,
+   "reason": "The distinction between message credibility and outlet or process trust is a useful conceptual nuance, but it is not a measurement.",
+   "score": 1
+  },
+  "Q05-k23": {
+   "position": 18,
+   "reason": "It gives specific trust scores comparing silence, self-disclosure and a leak, quantifying the transparency dilemma.",
+   "score": 3
+  },
+  "Q05-k230": {
+   "position": 54,
+   "reason": "A measured result that detailed disclosure plus high AI involvement lowers subscriptions is a behavioral outcome that could change disclosure design.",
+   "score": 3
+  },
+  "Q05-k231": {
+   "position": 19,
+   "reason": "It is a sample-exclusion detail, though notable because 15% of participants missed the disclosure.",
+   "score": 1
+  },
+  "Q05-k232": {
+   "position": 127,
+   "reason": "Concrete reader feedback on notice length tradeoffs, especially on mobile, which bears directly on label format.",
+   "score": 2
+  },
+  "Q05-k233": {
+   "position": 74,
+   "reason": "The qualitative count of readers citing AI as a reason not to subscribe is minor corroboration from a small sample.",
+   "score": 1
+  },
+  "Q05-k235": {
+   "position": 128,
+   "reason": "Specific means showing labels reduce perceived human involvement; supports other findings from the same study.",
+   "score": 1
+  },
+  "Q05-k237": {
+   "position": 207,
+   "reason": "Precise effect sizes show the byline label has only a tiny credibility penalty (~0.05 SD) for both 'with AI' and 'created by AI' wording, which directly informs byline policy.",
+   "score": 3
+  },
+  "Q05-k239": {
+   "position": 104,
+   "reason": "Measured correlations showing perceived human involvement drives credibility, which supports signalling human oversight in labels.",
+   "score": 2
+  },
+  "Q05-k24": {
+   "position": 187,
+   "reason": "Finding that AI boosted perceived competence on certain acts, tangential to article disclosure trust.",
+   "score": 1
+  },
+  "Q05-k242": {
+   "position": 176,
+   "reason": "Specific moderation result showing the credibility cost concentrates among low-AI-literacy readers, informing audience targeting.",
+   "score": 2
+  },
+  "Q05-k244": {
+   "position": 43,
+   "reason": "It is a null effect of origin labels on credibility, which adds to the mixed evidence.",
+   "score": 2
+  },
+  "Q05-k247": {
+   "position": 70,
+   "reason": "A null credibility difference for identical text labeled AI versus human is an independent counterpoint to the negative findings.",
+   "score": 2
+  },
+  "Q05-k249": {
+   "position": 167,
+   "reason": "Useful quantitative calibration of the size of the AI-label penalty relative to a falsehood label.",
+   "score": 2
+  },
+  "Q05-k25": {
+   "position": 125,
+   "reason": "Eye-tracking behavioral result showing readers attend to the disclosure zone without lower engagement; a useful design detail.",
+   "score": 2
+  },
+  "Q05-k251": {
+   "position": 62,
+   "reason": "Most readers failing to notice or recall byline labels is a measured finding that matters for label placement and visibility.",
+   "score": 3
+  },
+  "Q05-k253": {
+   "position": 40,
+   "reason": "It is a multi-country randomized null result for byline labels that directly supports simple byline disclosure.",
+   "score": 3
+  },
+  "Q05-k255": {
+   "position": 109,
+   "reason": "Synthesized finding that AI-cue effects depend on topic, baseline trust, source and oversight signals; relevant to label design.",
+   "score": 2
+  },
+  "Q05-k256": {
+   "position": 76,
+   "reason": "This shows that human editorial-review cues influence evaluations, which suggests pairing disclosure with oversight cues, but it gives no magnitudes.",
+   "score": 2
+  },
+  "Q05-k259": {
+   "position": 80,
+   "reason": "A significant positive effect of AI disclosure on perceived quality is a notable counter-finding with a reported effect size.",
+   "score": 2
+  },
+  "Q05-k26": {
+   "position": 190,
+   "reason": "Specific Swiss survey percentages on willingness to read AI-generated vs AI-assisted news.",
+   "score": 2
+  },
+  "Q05-k260": {
+   "position": 117,
+   "reason": "Significant interaction with information correctness; a meaningful but unquantified nuance.",
+   "score": 2
+  },
+  "Q05-k262": {
+   "position": 91,
+   "reason": "The quantified label cost of about 0.25 points on a five-point credibility scale for an identical story gives a useful magnitude.",
+   "score": 3
+  },
+  "Q05-k263": {
+   "position": 232,
+   "reason": "Disclosure significantly increased perceived accountability, with an effect size reported, a measured positive that is relevant to policy.",
+   "score": 2
+  },
+  "Q05-k264": {
+   "position": 118,
+   "reason": "Measured result that disclosure lowered credibility even for correct information, a concrete cost of labelling.",
+   "score": 2
+  },
+  "Q05-k266": {
+   "position": 42,
+   "reason": "It gives specific effect sizes for how AI literacy moderates the credibility cost.",
+   "score": 2
+  },
+  "Q05-k267": {
+   "position": 72,
+   "reason": "This is corroboration across countries without effect sizes.",
+   "score": 1
+  },
+  "Q05-k268": {
+   "position": 61,
+   "reason": "Systematic review counts show credibility effects are mostly mixed or null, which is important context for calibrating expected penalties.",
+   "score": 3
+  },
+  "Q05-k269": {
+   "position": 119,
+   "reason": "Measured, statistically significant increase in perceived journalistic authority from the disclosure cue, a counterintuitive and specific result.",
+   "score": 2
+  },
+  "Q05-k27": {
+   "position": 32,
+   "reason": "It gives participant-reported reasons for distrust (lost sincerity, less author effort), which corroborate other findings.",
+   "score": 1
+  },
+  "Q05-k271": {
+   "position": 217,
+   "reason": "A counterintuitive result that labels raised the credibility of misinformation is a notable risk, but the finding gives no magnitudes or context.",
+   "score": 2
+  },
+  "Q05-k272": {
+   "position": 215,
+   "reason": "Methodological note on what the comparison was, minor context.",
+   "score": 1
+  },
+  "Q05-k273": {
+   "position": 81,
+   "reason": "Review counts show trust effects are mostly null or mixed with no positive effect, which helps calibrate risk.",
+   "score": 2
+  },
+  "Q05-k274": {
+   "position": 172,
+   "reason": "Specific result that AI disclosure increased acceptance intention, though context is thin.",
+   "score": 1
+  },
+  "Q05-k275": {
+   "position": 38,
+   "reason": "It shows negative AI attitudes amplify the penalty on correct information across topics, a moderation result.",
+   "score": 2
+  },
+  "Q05-k276": {
+   "position": 31,
+   "reason": "It describes a study's design but reports no results.",
+   "score": 1
+  },
+  "Q05-k277": {
+   "position": 14,
+   "reason": "It describes a large study's design but reports no result.",
+   "score": 1
+  },
+  "Q05-k28": {
+   "position": 83,
+   "reason": "Readers assuming AI involvement even on staff bylines is an interesting baseline perception finding.",
+   "score": 2
+  },
+  "Q05-k283": {
+   "position": 20,
+   "reason": "It says the negative effects depend on individual characteristics, which corroborates moderation findings without specifics.",
+   "score": 1
+  },
+  "Q05-k286": {
+   "position": 148,
+   "reason": "Interpretation suggesting the engagement boost is temporary; a minor caveat.",
+   "score": 1
+  },
+  "Q05-k288": {
+   "position": 204,
+   "reason": "A methodological limitation of one study, useful caution but minor.",
+   "score": 1
+  },
+  "Q05-k29": {
+   "position": 233,
+   "reason": "Describes a study design with no results reported.",
+   "score": 1
+  },
+  "Q05-k290": {
+   "position": 255,
+   "reason": "A methodological limitation (single time point, self-reported intentions) that helps calibrate the evidence but is not a finding about trust itself.",
+   "score": 1
+  },
+  "Q05-k295": {
+   "position": 142,
+   "reason": "Large US survey showing strong reader demand for disclosure; preference rather than trust, but relevant to policy.",
+   "score": 2
+  },
+  "Q05-k296": {
+   "position": 140,
+   "reason": "Specific survey figure on comfort with human-plus-AI news; relevant baseline.",
+   "score": 2
+  },
+  "Q05-k297": {
+   "position": 250,
+   "reason": "A specific measured result, 41% higher trust for upfront AI-assisted/human-edited labeling versus disclosure revealed later, that directly informs when and how to disclose, though the sample is not given.",
+   "score": 3
+  },
+  "Q05-k298": {
+   "position": 244,
+   "reason": "A specific measured 23% trust increase for an 'AI-assisted, edited by human' label versus no disclosure could directly shape label policy.",
+   "score": 3
+  },
+  "Q05-k3": {
+   "position": 223,
+   "reason": "Detailed disclosures lowered trust and subscriptions while one-line disclosures matched no disclosure, which directly informs the choice of disclosure detail.",
+   "score": 3
+  },
+  "Q05-k300": {
+   "position": 106,
+   "reason": "Details the task breadth of the trust penalty, including mundane tasks; useful but mostly outside news articles.",
+   "score": 2
+  },
+  "Q05-k301": {
+   "position": 89,
+   "reason": "This is a generic UI feature mention with no measurement.",
+   "score": 0
+  },
+  "Q05-k302": {
+   "position": 248,
+   "reason": "A much larger 35–50% trust discount when AI use is discovered after the fact is a strong argument for proactive disclosure.",
+   "score": 3
+  },
+  "Q05-k304": {
+   "position": 166,
+   "reason": "Specific figure showing comfort rises when journalists lead with AI support, supporting human-led workflows.",
+   "score": 2
+  },
+  "Q05-k305": {
+   "position": 116,
+   "reason": "Identifies legitimacy as the mechanism behind the trust penalty; useful for framing disclosures.",
+   "score": 2
+  },
+  "Q05-k306": {
+   "position": 66,
+   "reason": "Immigrant readers' chatbot query behavior is not about the effect of disclosure on trust.",
+   "score": 0
+  },
+  "Q05-k307": {
+   "position": 122,
+   "reason": "Multi-country measured trust discount of about 10-15% for pre-disclosed AI-assisted articles, directly answering the question.",
+   "score": 3
+  },
+  "Q05-k308": {
+   "position": 246,
+   "reason": "Corroborates that autonomous-AI framing draws more negative reactions.",
+   "score": 1
+  },
+  "Q05-k309": {
+   "position": 35,
+   "reason": "It finds the penalty is steepest for personal writing, so the effect depends on content type.",
+   "score": 2
+  },
+  "Q05-k31": {
+   "position": 235,
+   "reason": "Interview finding that trust drives subscriptions while two-thirds prefer detailed disclosure, which conflicts with the measured penalty and is useful design context.",
+   "score": 2
+  },
+  "Q05-k311": {
+   "position": 243,
+   "reason": "The trust penalty persisted regardless of framing, including emphasis on human review, which could change investment in disclosure wording.",
+   "score": 3
+  },
+  "Q05-k312": {
+   "position": 69,
+   "reason": "AI literacy reducing the penalty is a moderator, but it is not quantified.",
+   "score": 1
+  },
+  "Q05-k314": {
+   "position": 240,
+   "reason": "Language-polishing disclosures were seen as least transparent, a specific detail for task-level disclosure wording.",
+   "score": 2
+  },
+  "Q05-k315": {
+   "position": 102,
+   "reason": "General AI trust statistic not specific to disclosed AI-assisted articles.",
+   "score": 1
+  },
+  "Q05-k316": {
+   "position": 6,
+   "reason": "It is a measured finding that being exposed by a third party is worse than self-disclosure, and it directly shapes a disclose-proactively policy.",
+   "score": 3
+  },
+  "Q05-k317": {
+   "position": 25,
+   "reason": "It breaks down demand for disclosure by type of AI use, which directly informs what tasks should trigger a disclosure.",
+   "score": 3
+  },
+  "Q05-k318": {
+   "position": 174,
+   "reason": "Interesting finding that AI users still penalize others' disclosed AI use, corroborating the penalty.",
+   "score": 1
+  },
+  "Q05-k319": {
+   "position": 216,
+   "reason": "Concerns workplace reliance on AI output, not reader trust in disclosed articles.",
+   "score": 0
+  },
+  "Q05-k32": {
+   "position": 85,
+   "reason": "A preregistered study of 599 participants found AI and human articles rated similarly before disclosure, which supports the view that the label drives the penalty.",
+   "score": 2
+  },
+  "Q05-k321": {
+   "position": 39,
+   "reason": "It finds labels reduced trust even for content judged accurate, with the biggest penalty among high-trust readers, which matters for core audiences.",
+   "score": 3
+  },
+  "Q05-k322": {
+   "position": 201,
+   "reason": "Shows demand for disclosure holds across reader segments, which supports a uniform disclosure policy, though it measures preference rather than trust effect.",
+   "score": 1
+  },
+  "Q05-k323": {
+   "position": 11,
+   "reason": "It is a synthesis principle that the penalty depends on whether AI replaced meaningful human contribution, which usefully guides disclosure framing.",
+   "score": 2
+  },
+  "Q05-k324": {
+   "position": 95,
+   "reason": "This is a negligible subscription difference that was not tested.",
+   "score": 1
+  },
+  "Q05-k325": {
+   "position": 10,
+   "reason": "This is a marketing-adoption statistic, not a reader-trust measurement.",
+   "score": 0
+  },
+  "Q05-k326": {
+   "position": 231,
+   "reason": "Brand-trust survey from a vendor-adjacent source about AI content, weakly relevant to article disclosure.",
+   "score": 1
+  },
+  "Q05-k327": {
+   "position": 90,
+   "reason": "This is an interpretive claim without data.",
+   "score": 1
+  },
+  "Q05-k330": {
+   "position": 2,
+   "reason": "This is a researcher opinion about AI errors, not a measure of reader trust after disclosure.",
+   "score": 0
+  },
+  "Q05-k331": {
+   "position": 173,
+   "reason": "Measured result that disclosing sources mitigated the AI-label trust penalty, an actionable design detail.",
+   "score": 3
+  },
+  "Q05-k332": {
+   "position": 93,
+   "reason": "This is vendor self-promotion.",
+   "score": 0
+  },
+  "Q05-k333": {
+   "position": 133,
+   "reason": "Measured result that the credibility penalty applies across topics while the sharing penalty is limited to political news; useful nuance.",
+   "score": 2
+  },
+  "Q05-k337": {
+   "position": 158,
+   "reason": "Specific industry measurement of AI use vs public disclosure policy gap, useful context but not reader trust.",
+   "score": 2
+  },
+  "Q05-k34": {
+   "position": 16,
+   "reason": "It codes reader reasons for distrust (doubts about verification, mechanical prose) with counts, which points to editorial process fixes.",
+   "score": 2
+  },
+  "Q05-k340": {
+   "position": 208,
+   "reason": "Shows generic labels are misread or ignored, which argues for specifying the nature and oversight of AI use in disclosures.",
+   "score": 2
+  },
+  "Q05-k341": {
+   "position": 155,
+   "reason": "Names the transparency dilemma concept generically without specific data.",
+   "score": 1
+  },
+  "Q05-k345": {
+   "position": 75,
+   "reason": "A vendor statistic about researcher trust in AI tools is unrelated to article disclosure.",
+   "score": 0
+  },
+  "Q05-k346": {
+   "position": 228,
+   "reason": "Readers default to assuming full automation, which supports stating human oversight explicitly in labels.",
+   "score": 2
+  },
+  "Q05-k347": {
+   "position": 64,
+   "reason": "Disclosure raising perceived transparency while slightly lowering trust is a useful result, but it lacks sample or effect detail.",
+   "score": 2
+  },
+  "Q05-k348": {
+   "position": 123,
+   "reason": "Large-sample comfort measure for primarily AI-produced news; relevant context but not a disclosure trust measurement.",
+   "score": 1
+  },
+  "Q05-k349": {
+   "position": 139,
+   "reason": "Generic statement that disclosure can reduce trust.",
+   "score": 0
+  },
+  "Q05-k35": {
+   "position": 46,
+   "reason": "It finds topic salience amplifies the trust deficit, a moderation result without magnitudes.",
+   "score": 2
+  },
+  "Q05-k350": {
+   "position": 27,
+   "reason": "It finds bigger penalties when AI's role is described in generative terms, which directly informs label wording.",
+   "score": 3
+  },
+  "Q05-k352": {
+   "position": 252,
+   "reason": "This is the source's interpretation of Reuters data, not a measurement, and it largely restates the upfront-versus-caught finding in k1.",
+   "score": 1
+  },
+  "Q05-k353": {
+   "position": 115,
+   "reason": "Shows credibility hinged on perceived sufficiency of human oversight, which directly informs workflow and label design.",
+   "score": 3
+  },
+  "Q05-k354": {
+   "position": 114,
+   "reason": "Mediation result showing transparency offsets the direct penalty, yielding small net decreases; informs how disclosure should be framed.",
+   "score": 3
+  },
+  "Q05-k356": {
+   "position": 210,
+   "reason": "Concerns labels on false visual images rather than trust in AI-assisted articles, so it is tangential.",
+   "score": 1
+  },
+  "Q05-k357": {
+   "position": 192,
+   "reason": "Specific result that the 'AI under human supervision' label performed worst, contradicting other findings and relevant to label wording.",
+   "score": 2
+  },
+  "Q05-k358": {
+   "position": 26,
+   "reason": "It is the authors' conclusion that undisclosed AI does not harm perceived quality, which corroborates other findings.",
+   "score": 1
+  },
+  "Q05-k359": {
+   "position": 205,
+   "reason": "Moderation of transparency gains by AI familiarity and media skepticism is a useful audience nuance, but the finding gives no effect sizes.",
+   "score": 1
+  },
+  "Q05-k36": {
+   "position": 254,
+   "reason": "A literature summary with useful moderators (reduced trust and ad acceptance despite equal content ratings, and trust gains where digital literacy and local relevance are high), but it is secondhand and has no specific figures.",
+   "score": 1
+  },
+  "Q05-k361": {
+   "position": 24,
+   "reason": "It shows labels changed whether readers thought content was AI-generated but not their engagement behavior, which is a useful nuance.",
+   "score": 2
+  },
+  "Q05-k362": {
+   "position": 203,
+   "reason": "Pew measures how much readers value knowing about AI involvement and how poorly they can detect it, an indirect reason to disclose rather than a measured trust effect.",
+   "score": 1
+  },
+  "Q05-k363": {
+   "position": 136,
+   "reason": "Credibility not translating into decisions is a minor but relevant caveat.",
+   "score": 1
+  },
+  "Q05-k364": {
+   "position": 103,
+   "reason": "Author interpretation of a disclosure effect rather than a new measurement; minor.",
+   "score": 1
+  },
+  "Q05-k365": {
+   "position": 55,
+   "reason": "Audience segment moderators (political leaning, topic involvement) are a useful nuance but lack effect sizes.",
+   "score": 2
+  },
+  "Q05-k367": {
+   "position": 162,
+   "reason": "Longitudinal measurement showing AI labels had no lasting effect on credibility over 18 days, which could change how heavily teams weigh label penalties.",
+   "score": 3
+  },
+  "Q05-k368": {
+   "position": 193,
+   "reason": "Describes design of an experiment without reporting results.",
+   "score": 1
+  },
+  "Q05-k369": {
+   "position": 22,
+   "reason": "It reports large-scale experiments in which all labels reduced confidence in claims, a strong independent result.",
+   "score": 2
+  },
+  "Q05-k37": {
+   "position": 8,
+   "reason": "It shows AI literacy moderates the disclosure penalty, which is useful for audience segmentation but not quantified here.",
+   "score": 2
+  },
+  "Q05-k38": {
+   "position": 111,
+   "reason": "Byline AI mention reduced credibility, but without numbers it mainly corroborates.",
+   "score": 1
+  },
+  "Q05-k4": {
+   "position": 251,
+   "reason": "Independent within-subjects experiment (N = 433) showing a truth-falsity crossover where disclosure lowers the credibility of correct information but raises that of misinformation, a counterintuitive result that could change labeling policy.",
+   "score": 3
+  },
+  "Q05-k40": {
+   "position": 99,
+   "reason": "This cites prior work on the transparency dilemma, as corroboration.",
+   "score": 1
+  },
+  "Q05-k41": {
+   "position": 224,
+   "reason": "A graded comfort decline as AI involvement rises (62% to 12%) gives concrete benchmarks for how much AI involvement to use and disclose.",
+   "score": 3
+  },
+  "Q05-k43": {
+   "position": 126,
+   "reason": "A count of responses without sample context; minor qualitative signal that heavy AI use reads as laziness.",
+   "score": 1
+  },
+  "Q05-k44": {
+   "position": 58,
+   "reason": "Readers preferring detailed disclosure even though it lowers trust is a key measured tension that affects how a team designs disclosures.",
+   "score": 3
+  },
+  "Q05-k45": {
+   "position": 196,
+   "reason": "Interpretive caveat on gaze data, minor.",
+   "score": 1
+  },
+  "Q05-k46": {
+   "position": 150,
+   "reason": "Generic framing that presentation of AI involvement matters, without a specific measurement.",
+   "score": 1
+  },
+  "Q05-k47": {
+   "position": 138,
+   "reason": "Reader assumptions about AI's role; minor qualitative context.",
+   "score": 1
+  },
+  "Q05-k49": {
+   "position": 225,
+   "reason": "Describes the study design without results.",
+   "score": 1
+  },
+  "Q05-k5": {
+   "position": 48,
+   "reason": "It is a major 13-experiment meta-analytic finding that disclosure lowers trust, which is central to policy decisions.",
+   "score": 3
+  },
+  "Q05-k50": {
+   "position": 7,
+   "reason": "It is an experimental result that an 'AI-generated' label lowers perceived accuracy and sharing regardless of whether the content is true.",
+   "score": 3
+  },
+  "Q05-k51": {
+   "position": 163,
+   "reason": "Independent finding that perceived AI involvement lowers credibility, corroborating but somewhat general.",
+   "score": 1
+  },
+  "Q05-k52": {
+   "position": 143,
+   "reason": "A 47-study review finding no consistent reaction, with moderators; important synthesis.",
+   "score": 3
+  },
+  "Q05-k53": {
+   "position": 49,
+   "reason": "It is a survey figure on low comfort with mostly-AI news, relevant context.",
+   "score": 2
+  },
+  "Q05-k55": {
+   "position": 77,
+   "reason": "Attitudes toward AI moderating the disclosure effect is corroborating moderator evidence.",
+   "score": 1
+  },
+  "Q05-k56": {
+   "position": 23,
+   "reason": "It measures audience demand for AI disclosure with a specific survey figure.",
+   "score": 2
+  },
+  "Q05-k57": {
+   "position": 221,
+   "reason": "Only 33% believe journalists check AI outputs, which suggests that communicating verification matters more than the tool label.",
+   "score": 2
+  },
+  "Q05-k58": {
+   "position": 51,
+   "reason": "Task-specific comfort percentages indicate which AI uses readers accept, which helps a team decide which tasks to assign to AI and how to disclose them.",
+   "score": 2
+  },
+  "Q05-k59": {
+   "position": 105,
+   "reason": "Shows only 10 of 47 studies isolated disclosure and found no consistent penalty, an important evidence-quality fact for disclosure policy.",
+   "score": 3
+  },
+  "Q05-k6": {
+   "position": 92,
+   "reason": "A dose-response result that disclosed AI percentage lowers author ratings informs whether to disclose the degree of AI use.",
+   "score": 2
+  },
+  "Q05-k60": {
+   "position": 152,
+   "reason": "Measures trust in AI answers among AI-news users, not trust in disclosed AI-assisted articles; tangential.",
+   "score": 1
+  },
+  "Q05-k62": {
+   "position": 86,
+   "reason": "This cites prior work only, as corroboration.",
+   "score": 1
+  },
+  "Q05-k64": {
+   "position": 44,
+   "reason": "It measures audience expectations of AI news with net scores, relevant but not specific to disclosure.",
+   "score": 2
+  },
+  "Q05-k65": {
+   "position": 206,
+   "reason": "A behavioral, real-money experiment finding no trust penalty from an AI-assisted label is strong independent evidence that could change disclosure decisions.",
+   "score": 3
+  },
+  "Q05-k66": {
+   "position": 229,
+   "reason": "Interpretive caution about the Reuters figures, minor.",
+   "score": 1
+  },
+  "Q05-k68": {
+   "position": 239,
+   "reason": "A vague summary of marketing studies without specifics.",
+   "score": 1
+  },
+  "Q05-k69": {
+   "position": 124,
+   "reason": "Vendor survey of disclosure preference; preference rather than trust, and vendor-sourced.",
+   "score": 1
+  },
+  "Q05-k7": {
+   "position": 73,
+   "reason": "This describes measurement instruments only, with no results.",
+   "score": 0
+  },
+  "Q05-k70": {
+   "position": 17,
+   "reason": "It is country-level comfort data with a large spread that matters for regional disclosure policy, though it measures comfort rather than disclosure effects.",
+   "score": 2
+  },
+  "Q05-k71": {
+   "position": 157,
+   "reason": "Measured result distinguishing AI-generated vs AI-edited disclosure by content type, which could shape which disclosures and workflows teams use.",
+   "score": 3
+  },
+  "Q05-k72": {
+   "position": 34,
+   "reason": "It measures the accuracy of AI assistants, not disclosure effects on trust.",
+   "score": 0
+  },
+  "Q05-k74": {
+   "position": 52,
+   "reason": "This is a corroborating summary of a negative disclosure effect in science communication, with no specific measurements.",
+   "score": 1
+  },
+  "Q05-k75": {
+   "position": 256,
+   "reason": "A specific, recent multi-country survey figure (45% comfortable with mostly-human news made with AI assistance) that gives a useful audience-acceptance baseline, though it measures comfort rather than trust in a disclosed article.",
+   "score": 2
+  },
+  "Q05-k76": {
+   "position": 156,
+   "reason": "Specific survey figures on comfort with AI-primary vs human-led AI-assisted news, supporting human-led workflows.",
+   "score": 2
+  },
+  "Q05-k78": {
+   "position": 171,
+   "reason": "Measures click behaviour on AI summaries, not disclosure or trust; off-topic.",
+   "score": 0
+  },
+  "Q05-k8": {
+   "position": 179,
+   "reason": "Measured split between lower credibility and higher process trust for AI-attributed articles, a nuanced, specific result.",
+   "score": 2
+  },
+  "Q05-k80": {
+   "position": 227,
+   "reason": "A generic summary of prior work without specifics.",
+   "score": 1
+  },
+  "Q05-k82": {
+   "position": 194,
+   "reason": "Specific design detail on reader preference for detail-on-demand disclosure.",
+   "score": 2
+  },
+  "Q05-k83": {
+   "position": 135,
+   "reason": "A study design description with no results.",
+   "score": 1
+  },
+  "Q05-k84": {
+   "position": 151,
+   "reason": "Cites a small (n=34) experiment showing detailed disclosures lowered trust; useful but secondhand and small sample.",
+   "score": 1
+  },
+  "Q05-k85": {
+   "position": 0,
+   "reason": "This is a position-paper argument about the tradeoffs of one-line labels, not a measurement, though it bears on choosing a label format.",
+   "score": 1
+  },
+  "Q05-k86": {
+   "position": 3,
+   "reason": "This is a conceptual warning about detailed disclosures becoming dark patterns, with no measurement behind it.",
+   "score": 1
+  },
+  "Q05-k87": {
+   "position": 121,
+   "reason": "Specific reader-proposed design options for disclosure UI, such as detail-on-demand and AI-ratio visuals.",
+   "score": 2
+  },
+  "Q05-k88": {
+   "position": 242,
+   "reason": "A high-level conclusion about the transparency trade-off, corroborating.",
+   "score": 1
+  },
+  "Q05-k89": {
+   "position": 209,
+   "reason": "Eye-tracking evidence that one-line disclosures add attentional burden and detailed ones do not is a specific design detail for disclosure format.",
+   "score": 2
+  },
+  "Q05-k9": {
+   "position": 113,
+   "reason": "Measured effect size showing disclosure increased willingness to keep reading, a counterintuitive and decision-relevant result.",
+   "score": 3
+  },
+  "Q05-k90": {
+   "position": 195,
+   "reason": "Null result on cognitive load across disclosure conditions, minor.",
+   "score": 1
+  },
+  "Q05-k91": {
+   "position": 178,
+   "reason": "Theoretical interpretation of why one-line labels prompt scrutiny, minor.",
+   "score": 1
+  },
+  "Q05-k92": {
+   "position": 33,
+   "reason": "It describes the design behind the NewsLabs credibility result, which is useful context.",
+   "score": 1
+  },
+  "Q05-k96": {
+   "position": 71,
+   "reason": "This gives sample and method details useful for weighing Prajod's findings, but it contains no results.",
+   "score": 1
+  },
+  "Q05-k97": {
+   "position": 165,
+   "reason": "Specific lab measurements showing one-line disclosure slightly above none and detailed below, informing disclosure format choice.",
+   "score": 3
+  },
+  "Q05-k98": {
+   "position": 78,
+   "reason": "Specific means showing that detailed disclosure lowers lifestyle article trust compared with one-line disclosure directly inform how detailed a label should be.",
+   "score": 3
+  },
+  "Q05-k99": {
+   "position": 177,
+   "reason": "Specific condition means showing small or no differences for political stories and outlet trust.",
+   "score": 2
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "ed96d94c9438d20d",
+ "resolved_url": "https://public-media.net/innovation/ai-draft-summaries-local-newsrooms/",
+ "url": "https://public-media.net/innovation/ai-draft-summaries-local-newsrooms/",
+ "verdicts": {
+  "The guide prohibits AI drafting of investigative narrative, crime coverage, stories naming private individuals, and stories about someone's failure or misconduct.": 1,
+  "The guide requires a one-line disclosure naming the tool's function, the source document and the editor.": 1,
+  "The small-newsroom guide requires a named human editor to approve every published word, with the editor named in the policy before publication.": 1,
+  "Under the small-newsroom guide, the editor compares every factual sentence against the source document and deletes untraceable sentences rather than repairing them.": 1
+ },
+ "version": "insight-verify-v4"
+}

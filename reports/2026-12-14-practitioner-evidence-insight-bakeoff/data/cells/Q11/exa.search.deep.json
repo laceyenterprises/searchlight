@@ -1,0 +1,174 @@
+{
+ "arm_id": "exa.search.deep",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "measured",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/search"
+    },
+    "response": {
+     "costDollars": {
+      "total": 0.012
+     },
+     "result_count": 10
+    }
+   }
+  ],
+  "usd": 0.012
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T11:18:12.236442Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 9560,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-08-28",
+   "sha256": null,
+   "sha256_kept": "52ee7788d7164f7a919721515bfe540f6c64f4ce4c3c26c031f237f33f56e71c",
+   "title": "How Often Should You Post on LinkedIn in 2026? Data From 2 Million+ Posts",
+   "url": "https://buffer.com/resources/how-often-to-post-on-linkedin/"
+  },
+  {
+   "chars_delivered": 14375,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2025-08-01",
+   "sha256": null,
+   "sha256_kept": "8d71ba8ab223ee8d488e416b8b4e2a7a9f23a5726f659fa8f2194f7e281e6657",
+   "title": "How Often to Post to LinkedIn – Data Blog",
+   "url": "https://symphonious-shortbread-cd2770.netlify.app/posts/linkedin-posting-frequency/index.html"
+  },
+  {
+   "chars_delivered": 10898,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-11-18",
+   "sha256": null,
+   "sha256_kept": "724d3ed93d6f6622855bdae88551c7a0509ad5adb88d72f6cc1ea92854486b1f",
+   "title": "How Often to Post on LinkedIn: 2026 B2B Data | traxy",
+   "url": "https://traxy.ai/blog/linkedin-posting-frequency-post-length-study"
+  },
+  {
+   "chars_delivered": 5359,
+   "chars_kept": 3717,
+   "clip": true,
+   "published": "2026-03-16",
+   "sha256": null,
+   "sha256_kept": "9c96ecfed15af774329e0729475a3c914faf77122fe3fb467a1c452880a49f48",
+   "title": "LinkedIn posting consistency, based on 43,738 posts — Willow",
+   "url": "https://willow.co/blog-linkedin-consistency-report"
+  },
+  {
+   "chars_delivered": 6252,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-16",
+   "sha256": null,
+   "sha256_kept": "a602c08886cb3bc899f61306a0e1306f23fe0c4c747418b62854c9ec539e9bfa",
+   "title": "How Does the LinkedIn Algorithm Work in 2026? 116,000+ Posts",
+   "url": "https://www.flypost.io/learn/linkedin-algorithm-study-data"
+  },
+  {
+   "chars_delivered": 6298,
+   "chars_kept": 5790,
+   "clip": true,
+   "published": "2026-09-25",
+   "sha256": null,
+   "sha256_kept": "be71cc7ff576aa144dbddf452a0d452eb0fc25577fb010aff84a1c5a48735fd3",
+   "title": "How Often Should You Post on LinkedIn? The Data",
+   "url": "https://ligosocial.com/research/how-often-to-post-on-linkedin"
+  },
+  {
+   "chars_delivered": 6244,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-01",
+   "sha256": null,
+   "sha256_kept": "9e40ff740bb243d76f7cb3dd2faec72f3bf614c9912cb7bc99133b6c47b34083",
+   "title": "LinkedIn Content Intelligence Report - Q4 2026 | ViralBrain",
+   "url": "https://www.viralbrain.ai/blog/linkedin-intelligence-report-q4-2026"
+  },
+  {
+   "chars_delivered": 6256,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-10-20",
+   "sha256": null,
+   "sha256_kept": "f2a3e172429567f3c2792bf0f7c34496e058810acc7aeeabf3ab2bfbb6a44245",
+   "title": "LinkedIn Posting Schedule: One a Day, the Next Day",
+   "url": "https://www.nbksocial.com/journal/linkedin-posting-schedule-one-a-day-the-next-day/"
+  },
+  {
+   "chars_delivered": 8300,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-11-22",
+   "sha256": null,
+   "sha256_kept": "008fe6c25195fd00721a5a057f6ac66ec236bac62fa641a28f858d1e05fa3291",
+   "title": "Liderazgo de opinión: Estrategias de contenido y participación en Linkedin",
+   "url": "https://doi.org/10.62161/revvisual.v18.6476"
+  },
+  {
+   "chars_delivered": 9775,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-03-05",
+   "sha256": null,
+   "sha256_kept": "b70e4d34fde8ea7d422803b7ed3ea2dff7a9a7d4738ed66597013ecd96120b07",
+   "title": "The State of Social Media Engagement in 2026: 52M+ Posts Analyzed",
+   "url": "https://buffer.com/resources/state-of-social-media-engagement-2026/"
+  }
+ ],
+ "latency_ms": 5498.8,
+ "notices": null,
+ "profile_sha256": "18b3a08c0d3ea8b8458af3dfaf52d4ddf05df3830027d11280525958d79f414d",
+ "question_id": "Q11",
+ "request": {
+  "body": {
+   "additionalQueries": [
+    "LinkedIn posting frequency engagement per post study",
+    "LinkedIn how often to post engagement analysis",
+    "professional social network posting frequency diminishing returns engagement"
+   ],
+   "contents": {
+    "highlights": true,
+    "text": {
+     "maxCharacters": 6000
+    }
+   },
+   "numResults": 10,
+   "objective": "Find published analyses of how posting frequency on professional social networks, mainly LinkedIn, relates to engagement per post (impressions, reactions, comments, reach). Top results should be large-scale data studies from social analytics firms (e.g. Buffer, Hootsuite, Sprout Social, Socialinsider, Richard van der Blom's Algorithm Insights), LinkedIn's own guidance, academic papers, and credible reporting. Pages should state sample size, methodology, time period, posting-frequency brackets (posts per week), and measured effects on per-post engagement, including diminishing returns or declines at high frequency.",
+   "query": "What do published analyses of professional social networks show about the relationship between posting frequency and engagement per post?",
+   "startPublishedDate": "2024-12-14T00:00:00.000Z",
+   "type": "deep"
+  },
+  "headers": {
+   "x-api-key": "<EXA_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.exa.ai/search"
+ },
+ "reservation_id": "b4be098bd8114d628139d625814c7324",
+ "response": {
+  "chars": 91764,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T11:18:06.737621Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

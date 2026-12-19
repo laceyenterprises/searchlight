@@ -1,0 +1,163 @@
+{
+ "arm_id": "brave.search",
+ "attempted": true,
+ "auth": "api-key",
+ "auth_source": "api-key",
+ "cost": {
+  "basis": "estimate",
+  "billed_calls": 1,
+  "credits": 0.0,
+  "usage": [
+   {
+    "request": {
+     "path": "/res/v1/llm/context"
+    },
+    "response": {}
+   }
+  ],
+  "usd": 0.005
+ },
+ "date": "2026-12-14",
+ "dated_item_share": 1.0,
+ "duplicates_merged": 0,
+ "ended_at": "2026-12-14T06:56:56.954003Z",
+ "error_class": null,
+ "http_receipt_version": "insight-http-v2",
+ "http_status": 200,
+ "items": [
+  {
+   "chars_delivered": 18070,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-01-14",
+   "sha256": null,
+   "sha256_kept": "7e6ea9237c7f9fc67d115ff12cc155592d4ae550718ba93acec4b8c061843636",
+   "title": "Full Disclosure, Less Trust? How the Level of Detail about AI Use in News Writing Affects Readers’ Trust",
+   "url": "https://arxiv.org/html/2601.09620v1"
+  },
+  {
+   "chars_delivered": 10080,
+   "chars_kept": 5999,
+   "clip": true,
+   "published": "2026-09-16",
+   "sha256": null,
+   "sha256_kept": "0fded1a9bfba363b2d6e89314aacdbccbbf4741f12ced8ae5723947dda45625f",
+   "title": "Should You Disclose AI-Assisted Content? Evidence Says | DeepSmith",
+   "url": "https://deepsmith.ai/blog/should-you-disclose-ai-assisted-content"
+  },
+  {
+   "chars_delivered": 5415,
+   "chars_kept": 5424,
+   "clip": false,
+   "published": "2026-12-08",
+   "sha256": null,
+   "sha256_kept": "ad656f5b53d63c3c10b18e1b6f84224c96bc261d288c21fd9291d0922f640334",
+   "title": "It Feels AI-Generated.. Strangers kept saying it in my user… | by Andrei-Nicusor Covalescu | Dec, 2026 | Venture",
+   "url": "https://blog.venturemagazine.net/it-feels-ai-generated-3b964729ddca?gi=39c0ea4c0e79"
+  },
+  {
+   "chars_delivered": 5464,
+   "chars_kept": 5486,
+   "clip": false,
+   "published": "2026-08-18",
+   "sha256": null,
+   "sha256_kept": "fc8154b2839ff080a6b5aecee153e2f8823676e148e553fbd7a27307ee9f935f",
+   "title": "The Words Didn't Change. The Author Did. - The Heretic",
+   "url": "https://theheretic.substack.com/p/the-words-didnt-change-the-author"
+  },
+  {
+   "chars_delivered": 2010,
+   "chars_kept": 2030,
+   "clip": false,
+   "published": "2026-01-14",
+   "sha256": null,
+   "sha256_kept": "e8b903ee4bc26c0b2db83d820a85f2d6775fa84e4a5590bb9b1bde8f34b179b3",
+   "title": "[2601.09620] Full Disclosure, Less Trust? How the Level of Detail about AI Use in News Writing Affects Readers' Trust",
+   "url": "https://arxiv.org/abs/2601.09620"
+  },
+  {
+   "chars_delivered": 1676,
+   "chars_kept": 1698,
+   "clip": false,
+   "published": "2026-10-28",
+   "sha256": null,
+   "sha256_kept": "8d81d03077ac013ced65cb15866feaa9416f76fdbae20b2e1db768c3d8076582",
+   "title": "Seeing AI in the Byline: Disclosure Labels, Visual Scrutiny, and Trust in AI‐Attributed News - information for practice",
+   "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/jasp-70084/"
+  },
+  {
+   "chars_delivered": 19680,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-06-29",
+   "sha256": null,
+   "sha256_kept": "435b18cdc33217b5a024eec647c94fc5eecd5e91cc9fca767128d115e92f0dae",
+   "title": "Quality perceptions and intended engagement in response to AI-generated and AI-assisted news | Scientific Reports",
+   "url": "https://www.nature.com/articles/s41598-026-58743-0"
+  },
+  {
+   "chars_delivered": 1351,
+   "chars_kept": 1372,
+   "clip": false,
+   "published": "2026-01-22",
+   "sha256": null,
+   "sha256_kept": "109e1115511dd8d43952c5ec174c64ec1b62dca0704b0e45de66bdcbd1b19dc4",
+   "title": "[2510.24011] Understanding Reader Perception Shifts upon Disclosure of AI Authorship",
+   "url": "https://arxiv.org/abs/2510.24011"
+  },
+  {
+   "chars_delivered": 6582,
+   "chars_kept": 6000,
+   "clip": true,
+   "published": "2026-02-13",
+   "sha256": null,
+   "sha256_kept": "b5dd5f9f30e48bb44c43d8c9f1f8467be4cae9eaf5e2f065962f69d0285d68d5",
+   "title": "Readers trust news less when AI is involved, even when they don't understand to what extent | ScienceDaily",
+   "url": "https://www.sciencedaily.com/releases/2024/12/241209122541.htm"
+  },
+  {
+   "chars_delivered": 1910,
+   "chars_kept": 1930,
+   "clip": false,
+   "published": "2026-07-09",
+   "sha256": null,
+   "sha256_kept": "71317689ba0bd00862bc96de2f2d01a488a4a855f9fb9d6745f481fd5bfb2826",
+   "title": "Does labelling AI-generated content build or erode trust? A national experiment on label intensity, credibility, policy support, and willingness to pay by Juyong Lee :: SSRN",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7086474"
+  }
+ ],
+ "latency_ms": 846.5,
+ "notices": null,
+ "profile_sha256": "ec96428e1d07afdd1af1c46105fd5b6220b081abf2b8ea77a130c0c95d019f7a",
+ "question_id": "Q05",
+ "request": {
+  "body": {
+   "count": 20,
+   "country": "us",
+   "freshness": "2025-12-14to2026-12-14",
+   "maximum_number_of_tokens": 16384,
+   "maximum_number_of_urls": 10,
+   "operators": false,
+   "q": "What have publishers or researchers measured about reader trust when an article is disclosed as AI-assisted?",
+   "search_lang": "en",
+   "spellcheck": false
+  },
+  "headers": {
+   "Accept": "application/json",
+   "X-Subscription-Token": "<BRAVE_API_KEY>"
+  },
+  "method": "POST",
+  "url": "https://api.search.brave.com/res/v1/llm/context"
+ },
+ "reservation_id": "6d4e734490614414ba8eb862e64f7be5",
+ "response": {
+  "chars": 81146,
+  "local_only": true
+ },
+ "retries": [],
+ "started_at": "2026-12-14T06:56:56.107290Z",
+ "status": "ok",
+ "stopped_at_timeout": false,
+ "version": "insight-run-v6",
+ "warnings": []
+}

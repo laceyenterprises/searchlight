@@ -1,0 +1,15 @@
+{
+ "capture": "captured",
+ "digest": "6569b151c8484488",
+ "resolved_url": "https://winder.ai/ai-agent-evaluation-testing-guide/",
+ "url": "https://winder.ai/ai-agent-evaluation-testing-guide",
+ "verdicts": {
+  "Anthropic is cited as saying that converting user-reported failures into test cases keeps the eval suite pointed at real usage.": 1,
+  "Every production incident is converted into a permanent eval case, prioritised by user impact, so the suite keeps growing.": 1,
+  "Production incident cases are the only part of the suite guaranteed to be about something that really happened.": 1,
+  "The article recommends that teams start with twenty to fifty hand-written eval cases drawn from real failures, citing Anthropic's guidance.": 1,
+  "The recommended suite is graded: hand-written critical-path cases, a larger synthetic set from real traffic shapes for breadth, and a small adversarial set built from actual production failures.": 1,
+  "User feedback becomes an eval case with a rubric when a thumbs-down is paired with an answer to what would have made it a thumbs up.": 1
+ },
+ "version": "insight-verify-v4"
+}

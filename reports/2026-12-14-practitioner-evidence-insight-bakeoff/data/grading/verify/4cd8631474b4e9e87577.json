@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "dd1b508fc4b981ad",
+ "resolved_url": "https://help.webflow.com/hc/en-us/articles/48824608583187-About-Analyze-traffic-sources-sessions-and-page-views",
+ "url": "https://help.webflow.com/hc/en-us/articles/48824608583187-About-Analyze-traffic-sources-sessions-and-page-views",
+ "verdicts": {
+  "Webflow Analyze assigns each visitor session a traffic source based on the most recent known touchpoint that led the visitor to the site.": 1,
+  "Webflow Analyze does not report individual page views; its Site overview 'Top pages' metric ranks pages by unique visitors whose session included the page.": 1,
+  "Webflow Analyze measures site activity using sessions and unique visitors, and a unique visitor may be counted more than once if they return on a different browser or device.": 1,
+  "Webflow Analyze traffic source categories include search, social media, generative AI, paid ads, and direct visits.": 1
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,15 @@
+{
+ "capture": "capture_failed: http_404",
+ "digest": "59804e1b0c2ee08f",
+ "resolved_url": "https://raw.githubusercontent.com/MicrosoftDocs/m365copilot-docs/main/docs/evaluations-cli-evaluators.md",
+ "url": "https://raw.githubusercontent.com/MicrosoftDocs/m365copilot-docs/main/docs/evaluations-cli-evaluators.md",
+ "verdicts": {
+  "LLM-based evaluators (Relevance, Coherence, Groundedness, Similarity) use an Azure OpenAI model in a Microsoft Foundry project and pass by default at a score of 3 or higher.": null,
+  "The Groundedness evaluator checks whether an agent's response is consistent with and supported by the provided grounding context.": null,
+  "The Relevance evaluator assesses how well the response addresses the user's query and needs no expected_response.": null,
+  "The RetrievalResult evaluator is a non-LLM evaluator with proportional scoring, and RetrievalQuery is a non-LLM pass/fail evaluator; both are configured via evaluator config.": null,
+  "The Similarity evaluator measures semantic similarity between the agent's response and a ground-truth expected_response.": null,
+  "The source does not report any accuracy comparison between retrieving reference material and placing it directly in an agent's prompt; it only describes the evaluators used to score agent responses.": null
+ },
+ "version": "insight-verify-v4"
+}

@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "030d8cbd99cb618d",
+ "resolved_url": "https://zeplik.ai/policies/editorial",
+ "url": "https://zeplik.ai/policies/editorial",
+ "verdicts": {
+  "Zeplik permits automatic approval under specified conditions with sampling and exceptions for sensitive topics, whereas Fountain City describes a human approval gate for new content.": 0,
+  "Zeplik requires every AI-created article brief to state what the piece adds beyond existing results, such as original data, test output, screenshots, or a worked example.": 1,
+  "Zeplik requires every draft claim to have a source, and a separate AI run checks claims against live sources, with failed claims fixed or removed and rechecked.": 1,
+  "Zeplik requires hands-on tests with the same inputs, published methods, dated screenshots, evidence for each pick, and disclosure of its own competing products for comparisons and 'best' lists.": 1
+ },
+ "version": "insight-verify-v4"
+}

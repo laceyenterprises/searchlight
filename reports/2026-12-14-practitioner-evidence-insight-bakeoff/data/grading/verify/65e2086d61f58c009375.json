@@ -1,0 +1,16 @@
+{
+ "capture": "captured",
+ "digest": "5f38a4acb0e0e230",
+ "resolved_url": "https://isimplifyme.com/blog/agent-qa-sampling",
+ "url": "https://isimplifyme.com/blog/agent-qa-sampling",
+ "verdicts": {
+  "In the article's example, informational replies get 150 sampled items, enough to catch a 2% defect with 95% probability.": 1,
+  "In the example, account changes get about 200 sampled items to catch a 1.5% defect at the same confidence, while refunds and credits are reviewed in full.": 1,
+  "Teams stratify closed work into risk tiers, size each tier's sample separately, and weight each tier's results by its share of total volume when reporting an overall rate.": 1,
+  "The article gives an example where a 300-item flat draw yields only about six refunds over $500, too few to assess the costliest stratum.": 1,
+  "The article recommends drawing the sample randomly within each stratum, reproducibly, and hidden from the agent and its tuners, for example by hashing the record ID with a weekly salt and selecting items below a threshold.": 1,
+  "The example sampling plan totals 500 reviewed items per week, costing about 33 reviewer-hours at four minutes per item.": 1,
+  "The iSimplifyMe article argues against flat random sampling of closed agent work because it spends most review effort on the agent's easiest, highest-volume items, leaving too few items in high-risk strata such as large refunds.": 1
+ },
+ "version": "insight-verify-v4"
+}

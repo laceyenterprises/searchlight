@@ -1,0 +1,11 @@
+{
+ "capture": "captured",
+ "digest": "a3e575e74c05bedb",
+ "resolved_url": "https://cdn.jsdelivr.net/npm/aiwg@2026.7.12/docs/addons/auto-memory/overview.md",
+ "url": "https://cdn.jsdelivr.net/npm/aiwg@2026.7.12/docs/addons/auto-memory/overview.md",
+ "verdicts": {
+  "In aiwg, repeated speculative entries are promoted during compaction.": 1,
+  "The aiwg auto-memory addon uses inline confidence tiers established, emerging and speculative.": 1
+ },
+ "version": "insight-verify-v4"
+}

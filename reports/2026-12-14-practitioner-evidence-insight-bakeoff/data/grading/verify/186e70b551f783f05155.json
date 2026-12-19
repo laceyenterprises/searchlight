@@ -1,0 +1,14 @@
+{
+ "capture": "captured",
+ "digest": "2c1cc2105f6c44f9",
+ "resolved_url": "https://www.micro1.ai/research/are-ai-agents-getting-better",
+ "url": "https://www.micro1.ai/research/are-ai-agents-getting-better",
+ "verdicts": {
+  "For evaluating agent quality, micro1 compared reviewers who scored the same interviews, using overlap to put scores on one reviewer's scale, and used the largest release effect (the April deploy, 0.20 SD) as a yardstick.": 1,
+  "The ticket comparison is only directional and cannot show the evaluation program caused the improvement, because there was no unevaluated comparison group in the deployment.": 1,
+  "micro1 compared interview-related support tickets against technical-issue tickets filed through the same channel to estimate Zara's business impact, finding interview tickets fell about 10% a month relative to technical tickets.": 1,
+  "micro1 estimated avoided escalations by comparing September interview tickets with a counterfactual of the May interview-to-technical ticket ratio, giving about 430 fewer tickets per month.": 1,
+  "micro1 recommends deciding in advance how a program's effect will be identified, including deliberately varying evaluation intensity, since no comparison arm exists afterwards.": 1
+ },
+ "version": "insight-verify-v4"
+}

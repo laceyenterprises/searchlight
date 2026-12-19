@@ -1,0 +1,10 @@
+{
+ "capture": "captured",
+ "digest": "310140378f5b9988",
+ "resolved_url": "https://knowledge.onesteplabs.com/open-knowledge-format/01-understanding-okf/03-provenance-and-trust/",
+ "url": "https://knowledge.onesteplabs.com/open-knowledge-format/01-understanding-okf/03-provenance-and-trust/",
+ "verdicts": {
+  "Knowledgeville stores one structured entry per sourced claim and checks each against its primary source before publication.": 1
+ },
+ "version": "insight-verify-v4"
+}

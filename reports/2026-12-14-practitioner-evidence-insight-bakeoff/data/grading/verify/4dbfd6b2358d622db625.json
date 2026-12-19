@@ -1,0 +1,13 @@
+{
+ "capture": "captured",
+ "digest": "9250faa4c7b4d643",
+ "resolved_url": "https://www.tuko.co.ke/editorial/opinion/641415-ai-agents-newsroom-assistants-substitutes/",
+ "url": "https://www.tuko.co.ke/editorial/opinion/641415-ai-agents-newsroom-assistants-substitutes/",
+ "verdicts": {
+  "At TUKO, one journalist went from about 6 articles a day to about 10 a day after the AI agent was introduced.": 1,
+  "At TUKO.co.ke, one reporter's output was reported to rise from about 6 to 10 stories per day, or about 30 to 50 per week.": 1,
+  "TUKO.co.ke reported that newsroom daily publishing capacity rose by roughly 40% after introducing its editorial AI assistant.": 1,
+  "TUKO.co.ke's introduction of an AI editorial assistant was followed by a roughly 40% rise in daily story count, according to its editor-in-chief.": 1
+ },
+ "version": "insight-verify-v4"
+}
