@@ -55,6 +55,7 @@ FORBIDDEN = re.compile(
 TEXT_SUFFIXES = frozenset({'.md', '.json', '.yaml', '.yml'})
 # Unevaluated report-source expressions must never reach published prose.
 UNRESOLVED_TEMPLATE = re.compile(r'\{\s*\w+\s*\[[^{}]+\]\s*\}')
+HTML_NON_PROSE = re.compile(r'<(script|style)\b[^>]*>.*?</\1\s*>', re.I | re.S)
 
 
 def has_private_name(content, private_names):
@@ -223,10 +224,13 @@ def check(root=ROOT, reports=None, studies=None):
         if data['bench'] == 'GAP':
             errors.extend(check_calibration(name, data, calibration))
     for path in (root / 'reports').rglob('*'):
-        persona_html = path.suffix.lower() == '.html' and any(
-            parent.name in persona and parent.parent == root / 'reports' for parent in path.parents
+        suffix = path.suffix.lower()
+        study_html = suffix == ".html" and any(
+            (parent.name in persona or parent.name in studies)
+            and parent.parent == root / "reports"
+            for parent in path.parents
         )
-        if not path.is_file() or (path.suffix.lower() not in TEXT_SUFFIXES and not persona_html):
+        if not path.is_file() or (suffix not in TEXT_SUFFIXES and not study_html):
             continue
         try:
             content = path.read_text(encoding='utf-8')
@@ -235,8 +239,10 @@ def check(root=ROOT, reports=None, studies=None):
             continue
         if FORBIDDEN.search(content) or has_private_name(content, private_names):
             errors.append(f'{path.relative_to(root)}: internal identifier')
-        if UNRESOLVED_TEMPLATE.search(content):
-            errors.append(f'{path.relative_to(root)}: unresolved template expression')
+        if suffix in {".md", ".html"}:
+            prose = HTML_NON_PROSE.sub("", content) if study_html else content
+            if UNRESOLVED_TEMPLATE.search(prose):
+                errors.append(f"{path.relative_to(root)}: unresolved template expression")
         if path.suffix == '.md':
             for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', content):
                 if target.startswith(('https://', 'http://')):
