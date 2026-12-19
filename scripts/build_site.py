@@ -25,6 +25,7 @@ import sys
 import textwrap
 import zlib
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 # The names below are the generator's public surface: the tests and scripts/render_social_card.py read them here.
@@ -672,22 +673,51 @@ def main(argv=None) -> int:
     art = readme_art()
     files.update({f'{readme.OUT}/{name}': content for name, content in art.items()})
     files.update(readme.alt_texts(art))  # the charts' alt text in the READMEs, with their generated numbers
+    archive = ROOT / 'scripts' / 'site_assets' / 'study-pages.zip'
+    packed = {}
+    if archive.is_file():
+        with ZipFile(archive) as bundle:
+            packed = {
+                f'site/{name}': bundle.read(name).decode('utf-8')
+                for name in bundle.namelist()
+            }
     # Report and study pages come and go with their report directories; README images with what they draw.
-    orphans = sorted(p.relative_to(ROOT).as_posix() for folder, patterns in
-                     ((site, ('report-*.html', 'study-*.html')), (ROOT / readme.OUT, ('*.svg',)))
-                     for pattern in patterns for p in folder.glob(pattern)
-                     if p.relative_to(ROOT).as_posix() not in files)
+    orphans = sorted(
+        p.relative_to(ROOT).as_posix()
+        for folder, patterns in (
+            (site, ('report-*.html', 'study-*.html')),
+            (ROOT / readme.OUT, ('*.svg',)),
+        )
+        for pattern in patterns
+        for p in folder.glob(pattern)
+        if p.relative_to(ROOT).as_posix() not in files
+    )
     if args.check:
-        stale = [name for name, content in files.items()
-                 if not (ROOT / name).is_file() or (ROOT / name).read_text(encoding='utf-8') != content] + orphans
+        stale = [
+            name
+            for name, content in files.items()
+            if (
+                packed[name] != content
+                if name in packed
+                else not (ROOT / name).is_file()
+                or (ROOT / name).read_text(encoding='utf-8') != content
+            )
+        ]
+        stale.extend(sorted(packed.keys() - files.keys()))
+        stale.extend(orphans)
         if stale:
-            print('site/, docs/readme/ or a README chart alt is stale; run python3 scripts/build_site.py: '
-                  + ', '.join(stale),
-                  file=sys.stderr)
+            print(
+                'site/, docs/readme/ or a README chart alt is stale; run python3 scripts/build_site.py: '
+                + ', '.join(stale),
+                file=sys.stderr,
+            )
             return 1
         problem = card_problem(site, files['site/social-card.html'])
         if problem:
-            print(f'site/ is stale: {problem}; run python3 scripts/render_social_card.py', file=sys.stderr)
+            print(
+                f'site/ is stale: {problem}; run python3 scripts/render_social_card.py',
+                file=sys.stderr,
+            )
             return 1
         print(f'Site and README art are current: {len(files)} files')
         return 0
@@ -695,10 +725,28 @@ def main(argv=None) -> int:
         folder.mkdir(parents=True, exist_ok=True)
     for name in orphans:
         (ROOT / name).unlink()
+    packed_updates = {
+        name: files[name] for name in sorted(packed.keys() & files.keys())
+    }
+    if packed_updates != packed:
+        with ZipFile(archive, 'w') as bundle:
+            for name, content in packed_updates.items():
+                bundle.writestr(
+                    ZipInfo(Path(name).name),
+                    content.encode('utf-8'),
+                    compress_type=ZIP_DEFLATED,
+                    compresslevel=9,
+                )
     for name, content in files.items():
-        (ROOT / name).write_text(content, encoding='utf-8')
-    print('Site written: ' + ', '.join(name for name in sorted(files) if name.startswith('site/')))
-    print(f'README art written: {sum(1 for name in files if name.startswith(readme.OUT))} files in {readme.OUT}/')
+        if name not in packed:
+            (ROOT / name).write_text(content, encoding='utf-8')
+    print(
+        'Site written: '
+        + ', '.join(name for name in sorted(files) if name.startswith('site/'))
+    )
+    print(
+        f'README art written: {sum(1 for name in files if name.startswith(readme.OUT))} files in {readme.OUT}/'
+    )
     return 0
 
 

@@ -7,6 +7,7 @@ import sqlite3
 import subprocess
 import sys
 from contextlib import closing
+from zipfile import ZipFile
 
 import pytest
 import yaml
@@ -271,8 +272,9 @@ def test_scripts_discover_published_fixture_by_summary_schema(
     assert (checkout / "reports/README.md").read_text().count(
         f"]({name}/REPORT.md)"
     ) == 1
-    for page in ("index.html", "results.html", "studies.html"):
-        assert f'href="study-{name}.html"' in (checkout / "site" / page).read_text()
+    with ZipFile(checkout / "scripts/site_assets/study-pages.zip") as pages:
+        for page in ("index.html", "results.html", "studies.html"):
+            assert f'href="study-{name}.html"' in pages.read(page).decode("utf-8"), page
     page = (checkout / "site" / f"study-{name}.html").read_text()
     assert 'class="persona-card"' in page
     assert ".persona-card" in page.split("<style>", 1)[1].split("</style>", 1)[0]

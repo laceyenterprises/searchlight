@@ -1017,9 +1017,14 @@ def test_readme_art_stands_alone_and_every_reference_resolves():
 def test_reports_index_runs_oldest_first_like_its_timeline():
     """The reports index lists every report and study oldest first, the order its timeline header draws them in."""
     text = (site.ROOT / 'reports' / 'README.md').read_text()
-    dates = re.findall(r'^- .*?\]\((\d{4}-\d{2}-\d{2})-[^)]*/REPORT\.md\)', text, re.M)
-    pages = site.site_map(site.load_reports(), site.insight_studies())
-    assert dates == sorted(dates) and len(dates) == len(pages)
+    links = re.findall(r'^- .*?\]\((\d{4}-\d{2}-\d{2}-[^)/]+/(?:REPORT|README)\.md)\)', text, re.M)
+    expected = [f'{name}/REPORT.md' for name in site.load_reports()]
+    for study in site.published_studies(site.ROOT):
+        entry = 'README.md' if study['archived'] else 'REPORT.md'
+        expected.append(f'{study["name"]}/{entry}')
+    assert sorted(links) == sorted(expected)
+    dates = [link[:10] for link in links]
+    assert dates == sorted(dates)
 
 
 
@@ -1173,6 +1178,9 @@ def test_pages_say_the_official_page_and_lead_with_the_point_not_the_method():
                           r'content="([^"]*)"|For your agent:(?:\s|<[^>]+>)*([^<]*)|^\s*(?:#+|[-*])\s*(.*)$|'
                           r'font-weight="700">([^<]*)', re.M)
     for name, text in files.items():
+        # The dashboard's JSON preserves third-party quotes and evidence verbatim.
+        if name.startswith('site/study-'):
+            text = re.sub(r'<script type="application/json" id="data">.*?</script>', '', text, flags=re.S)
         assert 'original source' not in text.lower(), name
         for m in headline.finditer(text):
             first = next(g for g in m.groups()[1:] if g is not None)
