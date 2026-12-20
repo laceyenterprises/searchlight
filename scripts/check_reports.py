@@ -78,39 +78,39 @@ FORBIDDEN = re.compile(
 # Required literal at each branch's match start, with an offset for the drive letter.
 # The web URL branch below uses its scheme as the start and /agent-os as a prefilter.
 _FORBIDDEN_PREFIXES = (
-    ("op://", 0),
-    ("/users/", 0),
-    ("/home/", 0),
-    ("/private/", 0),
-    ("/volumes/", 0),
-    (":\\users\\", 1),
-    ("file://", 0),
-    ("hq_root", 0),
-    ("lrq", 0),
-    ("run_id", 0),
-    ("run-id", 0),
-    ("suite-run-id", 0),
-    (".internal", 0),
-    ("wsb", 0),
-    ("gap", 0),
+    (b"op://", 0),
+    (b"/users/", 0),
+    (b"/home/", 0),
+    (b"/private/", 0),
+    (b"/volumes/", 0),
+    (b":\\users\\", 1),
+    (b"file://", 0),
+    (b"hq_root", 0),
+    (b"lrq", 0),
+    (b"run_id", 0),
+    (b"run-id", 0),
+    (b"suite-run-id", 0),
+    (b".internal", 0),
+    (b"wsb", 0),
+    (b"gap", 0),
 )
+_FORBIDDEN_PREFIXES_WITH_HTTP = (*_FORBIDDEN_PREFIXES, (b"http", 0))
 
 
 def has_forbidden(content):
     """Apply FORBIDDEN at every possible match start."""
-    # Supplement lower() with the non-ASCII re.I equivalents for these literals.
-    # Normalize dotted capital I first so lower() preserves character offsets.
-    folded = (
-        content.replace("\u0130", "i")
-        .lower()
-        .replace("\u0131", "i")
-        .replace("\u017f", "s")
+    # Preserve the non-ASCII re.I equivalents used in the literal prefixes.
+    if content.isascii():
+        prefix_text = content
+    else:
+        prefix_text = (
+            content.replace("\u0130", "i").replace("\u0131", "i").replace("\u017f", "s")
+        )
+    # ASCII replacement uses one byte per character, preserving match offsets.
+    folded = prefix_text.encode("ascii", errors="replace").lower()
+    prefixes = (
+        _FORBIDDEN_PREFIXES_WITH_HTTP if b"/agent-os" in folded else _FORBIDDEN_PREFIXES
     )
-    if len(folded) != len(content):
-        return bool(FORBIDDEN.search(content))
-    prefixes = _FORBIDDEN_PREFIXES
-    if "/agent-os" in folded:
-        prefixes = (*prefixes, ("http", 0))
     for prefix, offset in prefixes:
         position = folded.find(prefix, offset)
         while position != -1:
@@ -350,7 +350,7 @@ def check_text(publications, base, studies, persona, private_names, members=None
             (parent.name in persona or parent.name in studies) and parent.parent == base
             for parent in label.parents
         )
-        if not path.is_file() or (suffix not in TEXT_SUFFIXES and not study_html):
+        if (suffix not in TEXT_SUFFIXES and not study_html) or not path.is_file():
             continue
         try:
             content = path.read_text(encoding='utf-8')
@@ -378,9 +378,11 @@ def check_text(publications, base, studies, persona, private_names, members=None
                     errors.append(f'{label}: broken link {target}')
                 elif fragment:
                     try:
-                        target_content = dest.read_text(encoding='utf-8')
+                        target_content = (
+                            content if not file else dest.read_text(encoding="utf-8")
+                        )
                     except UnicodeDecodeError:
-                        errors.append(f'{label}: link target is not UTF-8: {target}')
+                        errors.append(f"{label}: link target is not UTF-8: {target}")
                         continue
                     headings = re.findall(r'^#+ (.+)$', target_content, re.M)
                     anchors = [
