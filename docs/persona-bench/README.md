@@ -100,22 +100,22 @@ report does not rank inside a tie.
 ## Posting spacing
 
 Structured arms request the published date-time when the source shows it. Post records keep the source publish date
-and, when available, a UTC timestamp rounded down to the minute. Times without an offset are interpreted as UTC.
-Older records with dates alone still support day-level gaps.
+and, when available, a UTC timestamp in `published_at` rounded down to the minute. A date-time without a UTC offset is
+read as UTC. Older records with dates alone still support day-level gaps.
 
 Spacing uses original posts from the 90 days preceding the observation date, with at least five posts in the window.
-The sample must reach before the window or span at least 28 days between its first and last observed posts.
+If the sample stops within the window, at least four complete seven-day blocks must lie entirely newer than its oldest post.
 
 | Metric | Meaning |
 |---|---|
 | `median_gap_days` | Median days between consecutive posts, rounded to the nearest day when all gaps use dates alone |
 | `gap_cv` | Population standard deviation of the gaps divided by their mean. Zero means even spacing |
 | `max_gap_days` | Longest gap in days |
-| `active_week_share` | Fraction of complete seven-day blocks, counted back from the observation date, with at least one post |
+| `active_week_share` | Fraction of complete seven-day blocks with at least one post, counted back from the observation date within the window and strictly newer than the oldest sampled post |
 | `long_gap_share` | Fraction of gaps longer than seven days |
 | `burst_share` | Fraction of timed gaps shorter than 12 hours, shown when at least 80% of gaps have minute precision at both ends |
 | `spacing_posts` | Number of original posts in the window |
-| `spacing_window_days` | Length of the window in days |
+| `spacing_window_days` | Days from the observation date back to the oldest sampled post, capped at 90 |
 
 Missing posts create false gaps. The bench shows per-arm, per-voice post recall against the highest available truth
 post list for that platform, or the union of distinct original posts returned by all arms. Packs use the first usable

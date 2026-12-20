@@ -70,6 +70,19 @@ def test_day_spacing_uses_complete_weeks_and_window(links):
     assert values["x.gap_cv"][0]["source_arms"] == ("fixture.a",)
 
 
+@pytest.mark.parametrize(
+    ("ages", "span", "share"),
+    [(range(1, 65, 7), 64, 1.0), ([1, 8, 15, 16, 29], 29, 0.75)],
+)
+def test_partial_spacing_uses_observed_weeks_and_span(ages, span, share, links):
+    rows = {
+        row[2]: row[3] for row in _metric_data("voice-a", "x", observations(ages), DAY)
+    }
+    assert rows["active_week_share"] == share
+    assert rows["spacing_window_days"] == span
+    assert rows["spacing_posts"] == len(ages)
+
+
 def test_minute_precision_and_burst_threshold(links):
     raw = records.Evidence(
         "metrics", "voice-a", DAY, "fixture.a", OptOuts(), PublicAccount("x", "voice-a")
@@ -119,7 +132,9 @@ def test_minute_precision_and_burst_threshold(links):
     assert "burst_share" not in spacing.spacing_metrics(sample(timed), DAY)
 
 
-@pytest.mark.parametrize("ages", [[45, 20, 14, 7], [25, 21, 14, 7, 1], [90, 22, 15, 8]])
+@pytest.mark.parametrize(
+    "ages", [[45, 20, 14, 7], [25, 21, 14, 7, 1], [28, 22, 15, 8, 1], [90, 22, 15, 8]]
+)
 def test_short_or_sparse_samples_omit_spacing(ages, links):
     indexed = grade_scores.metric_rows(observations(ages), DAY)
     assert not any(f"x.{name}" in indexed for name in spacing.SPACING_FIELDS)

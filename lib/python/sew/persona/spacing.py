@@ -126,14 +126,17 @@ def gap_between(before, after):
 def spacing_metrics(sample, day):
     posts = ordered(post for post, _ in sample.values() if post.date <= day)
     window = [post for post in posts if in_window(post, day)]
-    if len(window) < 5 or (
-        posts[0] == window[0] and (posts[-1].date - posts[0].date).days < 28
-    ):
+    if len(window) < 5:
+        return {}
+    oldest_age = (day - posts[0].date).days
+    observed_days = min(WINDOW_DAYS, oldest_age)
+    # Complete blocks exclude the oldest post's day.
+    weeks = min(WINDOW_DAYS, oldest_age - 1) // 7
+    if weeks < 4:
         return {}
     pairs = [gap_between(a, b) for a, b in zip(window, window[1:])]
     gaps = [gap for gap, _ in pairs]
     timed = [gap for gap, minute in pairs if minute]
-    weeks = WINDOW_DAYS // 7
     # The first block spans ages 1 through 7, inclusive.
     active = {((day - post.date).days - 1) // 7 for post in window}
     mean = sum(gaps) / len(gaps)
@@ -145,7 +148,7 @@ def spacing_metrics(sample, day):
         "active_week_share": len(active & set(range(weeks))) / weeks,
         "long_gap_share": sum(gap > 7 for gap in gaps) / len(gaps),
         "spacing_posts": len(window),
-        "spacing_window_days": WINDOW_DAYS,
+        "spacing_window_days": observed_days,
     }
     if len(timed) / len(gaps) >= 0.8:
         metrics["burst_share"] = sum(gap < 0.5 for gap in timed) / len(timed)
