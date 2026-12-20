@@ -12,7 +12,11 @@ from sew.insight import grade, rubric, rubric_reports, rubric_stats
 from sew.insight.answers import VERSION as RENDER_VERSION
 from sew.insight.catalog import InsightError, load_set_file
 from sew.insight.run import RUN_VERSION, read_json, write_json
-from sew.judge_transport import ClaudeUsageLimit
+from sew.judge_transport import (
+    ClaudeUsageLimit,
+    HarnessJudgeTransport,
+    JudgeTransportError,
+)
 
 SEARCH = "parallel.search"
 INDEX = "tavily.search"
@@ -349,6 +353,8 @@ def test_report_metrics_blinding_strict_credit_and_human_calibration(bench, caps
     )
     result = rubric.grade_reports(run, **options, calibration_export=4)
     out = run / "report-rubric" / rubric.VERSION / result["plan_id"]
+    assert result["claim_inventory_repairs"] == {"inventories": 0, "max_turns": 0}
+    assert "Claim inventory repair" not in (out / "REPORT.md").read_text()
     assert {p: p.read_bytes() for p in (run / "grading").rglob("*.json")} == original
     assert len(writer.calls) == 4
     assert result["models"]["writer"]["model"] == "fixture-writer"
@@ -568,6 +574,10 @@ def inventory_run(bench):
             "quote not found verbatim in the report",
         ),
         (
+            "The controlled baseline used ten trials [1]&#46;",
+            "quote not found verbatim in the report",
+        ),
+        (
             "The controlled baseline used ten trials",
             "quote lacks marker [1] for a cited source",
         ),
@@ -581,6 +591,11 @@ def test_claim_inventory_repairs_and_reuses_original_checkpoint(
         "claims": [
             {"text": "The baseline used ten trials.", "quote": quote, "sources": [1]},
             {
+                "text": f"{NATIVE} reported a schedule change.",
+                "quote": "The schedule changed [2].",
+                "sources": ["2"],
+            },
+            {
                 "text": "The schedule changed.",
                 "quote": "The schedule changed [2].",
                 "sources": [],
@@ -591,12 +606,33 @@ def test_claim_inventory_repairs_and_reuses_original_checkpoint(
     result = invoke(judge)
     initial, retry, repair = judge.inventories
     assert retry == initial
+    assert hashlib.sha256(json.dumps(initial).encode()).hexdigest() == (
+        "35e5a0ceb9d4ce5b5767eba4e1b8eba672e8e948f121d20ab1c75826462c9b18"
+    )
     assert repair == {
         **initial,
         "repair": {
             "claims": [
-                {"index": 0, "text": "The baseline used ten trials.", "reason": reason},
-                {"index": 1, "text": "The schedule changed.", "reason": "no citations"},
+                {
+                    "index": 0,
+                    "text": "The baseline used ten trials.",
+                    "quote": quote,
+                    "sources": [1],
+                    "reason": reason,
+                },
+                {
+                    "index": 1,
+                    "text": "[vendor 1] reported a schedule change.",
+                    "quote": "The schedule changed [2].",
+                    "sources": [2],
+                },
+                {
+                    "index": 2,
+                    "text": "The schedule changed.",
+                    "quote": "The schedule changed [2].",
+                    "sources": [],
+                    "reason": "no citations",
+                },
             ],
             "instructions": rubric.CLAIM_REPAIR_INSTRUCTION,
         },
@@ -615,7 +651,9 @@ def test_claim_inventory_repairs_and_reuses_original_checkpoint(
         for path in (root / "calls").glob("*.json")
         if (saved := read_json(path))["stage"] == "claim_inventory"
     }
-    assert set(checkpoints) == {identity}
+    assert set(checkpoints) == {
+        "8b249c971de84ebbcc185ed85d43ece5b6452f3e267fca0112b6f87bcd3862d5"
+    }
     saved = checkpoints[identity]
     assert saved["input_sha256"] == identity
     assert saved["repair_turns"] == 1
@@ -625,8 +663,16 @@ def test_claim_inventory_repairs_and_reuses_original_checkpoint(
     assert report["repair_turns"] == 1
     assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 1}
     method = (out / "REPORT.md").read_text()
-    assert "Claim inventory repair was needed for 1" in method
+    assert "Claim inventory repair was needed for 1 report." in method
     assert "The maximum number of repair turns was 1." in method
+    result_with_two_repairs = {
+        **result,
+        "claim_inventory_repairs": {"inventories": 2, "max_turns": 3},
+    }
+    assert (
+        "Claim inventory repair was needed for 2 reports. "
+        "The maximum number of repair turns was 3."
+    ) in rubric._render(result_with_two_repairs)
 
     resumed = InventoryJudge([])
     assert invoke(resumed) == result
@@ -645,20 +691,73 @@ def test_claim_inventory_collects_failures_and_keeps_claim_indices():
     ]
     with pytest.raises(InsightError, match="^each cited claim needs") as failed:
         rubric_reports.cited_claims({"claims": rows}, report)
-    assert failed.value.findings == [
-        {
-            "index": 1,
-            "text": valid["text"],
-            "reason": "quote not found verbatim in the report",
-        },
-        {
-            "index": 2,
-            "text": valid["text"],
-            "reason": "quote lacks marker [2] for a cited source",
-        },
-        {"index": 3, "text": valid["text"], "reason": "no citations"},
-        {"index": 4, "text": valid["text"], "reason": "empty claim or quote"},
+    assert [
+        (claim["index"], claim.get("reason")) for claim in failed.value.inventory
+    ] == [
+        (0, None),
+        (1, "quote not found verbatim in the report"),
+        (2, "quote lacks marker [2] for a cited source"),
+        (3, "no citations"),
+        (4, "empty claim or quote"),
     ]
+
+
+@pytest.mark.parametrize(
+    "unusable",
+    [
+        {},
+        {"claims": None},
+        JudgeTransportError("response_not_json", retryable_reply=True),
+        JudgeTransportError("timed_out"),
+    ],
+    ids=["missing-claims", "invalid-claims", "invalid-json", "timeout"],
+)
+def test_claim_inventory_retries_unusable_repair_reply(inventory_run, unusable):
+    _, invoke = inventory_run
+    rejected = {"claims": [{"text": "A claim.", "quote": "", "sources": [1]}]}
+    judge = InventoryJudge([rejected, rejected, unusable, unusable, None])
+    result = invoke(judge)
+    initial, retry, *repairs = judge.inventories
+    assert initial == retry
+    assert len(repairs) == 3
+    assert repairs[0] == repairs[1] == repairs[2]
+    assert "repair" in repairs[0]
+    assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 3}
+
+
+def test_claim_inventory_counts_malformed_harness_replies(inventory_run):
+    _, invoke = inventory_run
+    rejected = {"claims": [{"text": "A claim.", "quote": "", "sources": [1]}]}
+    fixture = InventoryJudge(
+        [
+            JudgeTransportError("response_not_json"),
+            rejected,
+            rejected,
+            JudgeTransportError("response_not_json"),
+            JudgeTransportError("response_not_object"),
+            None,
+        ]
+    )
+
+    class Transport(HarnessJudgeTransport):
+        def _call_once(self, payload, **options):
+            self.last_error = None
+            self.usage = {"total_billable": 1}
+            try:
+                return fixture(payload)
+            except JudgeTransportError as exc:
+                self._fail(str(exc))
+
+    result = invoke(
+        Transport(
+            "claude-code", fixture.model_id, contract="json", harness_auth="account"
+        )
+    )
+    initial, transport_retry, retry, *repairs = fixture.inventories
+    assert initial == transport_retry == retry
+    assert len(repairs) == 3
+    assert repairs[0] == repairs[1] == repairs[2]
+    assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 3}
 
 
 def test_claim_inventory_exhausts_repairs_with_job_context(inventory_run):
@@ -700,6 +799,99 @@ def test_claim_inventory_usage_limit_stops_during_repair(inventory_run):
         read_json(path)["stage"] != "claim_inventory"
         for path in (root / "calls").glob("*.json")
     )
+
+
+def test_claim_inventory_auth_failure_stops_during_repair(inventory_run):
+    _, invoke = inventory_run
+    rejected = {"claims": [{"text": "A claim.", "quote": "", "sources": [1]}]}
+    judge = InventoryJudge(
+        [rejected, rejected, JudgeTransportError("subscription_login_required")]
+    )
+    with pytest.raises(InsightError, match="subscription_login_required"):
+        invoke(judge)
+    assert len(judge.inventories) == 3
+    assert "repair" in judge.inventories[-1]
+
+
+def test_report_rubric_resumes_main_checkpoint_tree(bench):
+    run, set_file = bench
+    writer, primary, agreement = Writer(), InventoryJudge([]), Judge("codex")
+    calls = run / "report-rubric" / rubric.VERSION / "calls"
+    # Checkpoint identities from grading the synthetic native report on main.
+    for role, judge, coverage_id, verify_id in (
+        (
+            "primary",
+            primary,
+            "d9220687dbf4fdab55135306aeb6d50deb096c130f5f551d9ebbbc384095751b",
+            "d168c093185b96a1deca9c90e1e5aeea68c0958bce45d967ec0bc64b5a8693ec",
+        ),
+        (
+            "agreement",
+            agreement,
+            "584dd6be64c8a307b27dd11c2fa4b5a32faf46c429c3e77f07112fbbe978f391",
+            "56d38de5d58f286ecbe1d306ca814d1f46cea4f675330d765ce075ce88a1527e",
+        ),
+    ):
+        model = {"harness": judge.harness_id, "model": judge.model_id}
+        for identity, stage, job, reply in (
+            (
+                coverage_id,
+                "coverage",
+                ["Q2", NATIVE, 0],
+                {"present": {"fact_0": 1, "fact_1": 0}},
+            ),
+            (verify_id, "verify", ["Q2", REDIRECT], {"supported": {"c1": 1}}),
+        ):
+            write_json(
+                calls / f"{identity}.json",
+                {
+                    "input_sha256": identity,
+                    "stage": stage,
+                    "job": job,
+                    "role": role,
+                    "model": model,
+                    "reply": reply,
+                },
+            )
+    identity = "8b249c971de84ebbcc185ed85d43ece5b6452f3e267fca0112b6f87bcd3862d5"
+    write_json(
+        calls / f"{identity}.json",
+        {
+            "input_sha256": identity,
+            "stage": "claim_inventory",
+            "job": ["Q2", NATIVE],
+            "role": "primary",
+            "model": {"harness": primary.harness_id, "model": primary.model_id},
+            "repair_turns": 1,
+            "reply": {
+                "claims": [
+                    {
+                        "text": "The baseline used ten trials.",
+                        "quote": "The controlled baseline used ten trials [1].",
+                        "sources": ["1"],
+                    },
+                    {
+                        "text": "The schedule changed.",
+                        "quote": "The schedule changed [2].",
+                        "sources": [2],
+                    },
+                ]
+            },
+        },
+    )
+    before = {path: path.read_bytes() for path in calls.glob("*.json")}
+    result = rubric.grade_reports(
+        run,
+        set_file=set_file,
+        writer=writer,
+        primary=primary,
+        agreement=agreement,
+        questions=["Q2"],
+        arms=[NATIVE],
+    )
+    assert writer.calls == primary.calls == agreement.calls == []
+    assert {path: path.read_bytes() for path in calls.glob("*.json")} == before
+    assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 1}
 
 
 def test_claim_inventory_reads_a_checkpoint_from_before_repairs(tmp_path):
