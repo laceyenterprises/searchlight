@@ -12,7 +12,7 @@ from ..catalog import _load_mapping, module_root
 from ..gap.brief_grade import SOURCE_CHAR_CAP, SOURCES_CHAR_BUDGET
 from ..harnesses.codex import SPEC as CODEX_SPEC
 from ..judge import BlindingError
-from ..judge_transport import HarnessUsageLimit
+from ..judge_transport import CodexProviderChanged, HarnessUsageLimit
 from . import grade, rubric_stats as stats
 from .accounts import (
     DEFAULT_MAX_ACCOUNT_SWITCHES,
@@ -307,6 +307,11 @@ class _Calls:
             except HarnessUsageLimit as exc:
                 # The transport and the grader both stop on a subscription limit before retrying.
                 raise grade.GradeUsageLimit.from_refusal(exc, role) from None
+            except CodexProviderChanged as exc:
+                raise InsightError(
+                    f"Rubric paused for the {role} role. {exc} "
+                    "Repeat the same rubric command to reuse completed calls."
+                ) from None
             validator = check or grade._binary_map(
                 "supported", tuple(payload["response_contract"]["supported"])
             )

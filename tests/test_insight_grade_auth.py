@@ -1248,12 +1248,16 @@ def test_codex_sign_in_failures_reach_grade_auth_threshold(
     assert not (tmp_path / "grading-extract-v2" / "extract").exists()
 
 
-@pytest.mark.parametrize("stop", ["usage", "drift", "auth"])
+@pytest.mark.parametrize(
+    "stop", ["usage", "drift", "pin_missing", "pin_mismatch", "auth"]
+)
 def test_codex_resumes_partial_per_result_extraction(
     tmp_path, codex_grade, capsys, stop
 ):
     broker, command = codex_grade
     command += ["--extractor-harness", "codex"]
+    if stop.startswith("pin_"):
+        command += ["--codex-broker-provider", "codex"]
     if stop == "auth":
         command[command.index("--auth-failure-threshold") + 1] = "1"
     cell_path = min((tmp_path / "cells").glob("*/*.json"))
@@ -1269,6 +1273,11 @@ def test_codex_resumes_partial_per_result_extraction(
             extraction_calls += 1
             if extraction_calls == 1 and stop == "drift":
                 broker.provider = "codex-corp"
+            if extraction_calls == 1 and stop == "pin_missing":
+                broker.report_provider = False
+            if extraction_calls == 1 and stop == "pin_mismatch":
+                broker.provider = "codex-corp"
+                broker.ignore_pin = True
             if extraction_calls == 2:
                 return ProcessOutcome(
                     exit_code=1,
@@ -1282,7 +1291,8 @@ def test_codex_resumes_partial_per_result_extraction(
 
     broker.outcome = refuse_second_result
     assert cli.main(command) == (3 if stop == "auth" else 2)
-    if stop == "drift":
+    provider_stop = stop in {"drift", "pin_missing", "pin_mismatch"}
+    if provider_stop:
         assert "Codex broker provider changed" in capsys.readouterr().err
     tree = tmp_path / "grading-extract-v2"
     assert not (tree / "extract" / cell_path.parent.name / cell_path.name).exists()
@@ -1290,10 +1300,12 @@ def test_codex_resumes_partial_per_result_extraction(
     completed, *refused = [
         prompt for _, stage, prompt in broker.launches if stage == "extract"
     ]
-    assert len(refused) == (0 if stop == "drift" else 1)
+    assert len(refused) == (0 if provider_stop else 1)
     broker.launches.clear()
     broker.outcome = None
     broker.provider = "codex"
+    broker.report_provider = True
+    broker.ignore_pin = False
     assert cli.main([*command, "--resume"]) == 0
     resumed = [prompt for _, stage, prompt in broker.launches if stage == "extract"]
     assert completed not in resumed
@@ -1317,6 +1329,20 @@ def test_codex_refusal_ignores_transient_stderr_429(interruption):
         **({interruption: True} if interruption else {}),
     )
     assert judge_transport._codex_refusal(outcome, ()) is None
+
+
+@pytest.mark.parametrize("message", ["HTTP 401 Unauthorized", "service unavailable"])
+def test_codex_refusal_prefers_structured_auth_errors(message):
+    outcome = ProcessOutcome(
+        exit_code=1,
+        events=[{"event": {"type": "turn.failed", "error": {"message": message}}}],
+        stderr_tail="token refresh: HTTP 401 Unauthorized",
+    )
+    refusal = judge_transport._codex_refusal(outcome, ())
+    if message.startswith("HTTP 401"):
+        assert "harness_auth_failed" in str(refusal)
+    else:
+        assert refusal is None
 
 
 @pytest.mark.parametrize(

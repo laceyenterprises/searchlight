@@ -132,7 +132,13 @@ class CodexUsageLimit(HarnessUsageLimit):
 
 
 class CodexProviderChanged(HostUnavailable):
-    """The broker served a provider different from the bound request identity."""
+    """The broker no longer confirms the bound request identity."""
+
+    def __init__(self) -> None:
+        super().__init__(
+            "Codex broker provider changed or could not be confirmed during grading. "
+            "Restore the bound provider before resuming."
+        )
 
 
 _CLAUDE_LIMIT_TEXT = re.compile(
@@ -273,7 +279,7 @@ def _codex_refusal(
             return CodexUsageLimit(datetime.fromtimestamp(reset, UTC).isoformat())
         match = _CODEX_RESET.search(text)
         return CodexUsageLimit(match[1].strip() if match else None)
-    if AUTH_ERROR_RE.search(text) or AUTH_ERROR_RE.search(outcome.stderr_tail):
+    if AUTH_ERROR_RE.search(text):
         return JudgeTransportError("harness_auth_failed: Codex sign-in failed")
     return None
 
@@ -348,21 +354,23 @@ class HarnessJudgeTransport:
             if self.codex_broker_provider
             else {}
         )
-        metadata = self._broker_call(
-            lambda remaining: broker_auth.codex_home_auth(
-                home, log_dir, timeout_seconds=remaining, **options
-            ),
-            deadline,
-        )
+        try:
+            metadata = self._broker_call(
+                lambda remaining: broker_auth.codex_home_auth(
+                    home, log_dir, timeout_seconds=remaining, **options
+                ),
+                deadline,
+            )
+        except broker_auth.CodexProviderNotConfirmed as exc:
+            if self.expected_codex_provider is _UNBOUND_PROVIDER:
+                raise
+            raise CodexProviderChanged() from exc
         served_provider = metadata.get("provider")
         if (
             self.expected_codex_provider is not _UNBOUND_PROVIDER
             and served_provider != self.expected_codex_provider
         ):
-            raise CodexProviderChanged(
-                "Codex broker provider changed during grading; rerun with the original "
-                "provider or use the operator account-change path"
-            )
+            raise CodexProviderChanged()
         self.broker_provider = served_provider
 
     def _fail_broker_auth(self, log_dir, tokens=()):

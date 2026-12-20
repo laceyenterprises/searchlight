@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 from typing import Mapping
 
+from .host import HostUnavailable
 from .schema import SchemaError
 
 
@@ -39,6 +40,10 @@ class BrokerAuthError(RuntimeError):
     """A broker credential was unavailable; the harness must not spawn."""
 
     transient = False
+
+
+class CodexProviderNotConfirmed(HostUnavailable):
+    """The broker receipt did not confirm the requested Codex provider."""
 
 
 class ReceiptRefused(ValueError):
@@ -312,7 +317,7 @@ def codex_home_auth(
     provider: str | None = None,
     timeout_seconds: float | None = None,
 ) -> dict[str, str]:
-    from .host import HostUnavailable, get_host
+    from .host import get_host
 
     if timeout_seconds is None:
         host = get_host(environ)
@@ -329,11 +334,11 @@ def codex_home_auth(
         )
         if provider is not None:
             if "provider" not in receipt:
-                raise HostUnavailable(
+                raise CodexProviderNotConfirmed(
                     "host too old for Codex broker provider selectors; deploy the updated agent-os SDK"
                 )
             if receipt["provider"] != provider:
-                raise HostUnavailable(
+                raise CodexProviderNotConfirmed(
                     "broker did not confirm the requested Codex provider"
                 )
         auth = receipt["auth"]

@@ -14,6 +14,7 @@ from sew.insight.catalog import InsightError, load_set_file
 from sew.insight.run import RUN_VERSION, read_json, write_json
 from sew.judge_transport import (
     ClaudeUsageLimit,
+    CodexProviderChanged,
     CodexUsageLimit,
     HarnessJudgeTransport,
     JudgeTransportError,
@@ -369,6 +370,43 @@ def test_rubric_resumes_with_unknown_codex_provider(bench, monkeypatch):
     agreement.codex_broker_provider = "codex-corp"
     with pytest.raises(InsightError, match="grading model/auth identity changed"):
         rubric.grade_reports(run, **options)
+
+
+def test_rubric_resumes_completed_calls_after_codex_provider_drift(bench, monkeypatch):
+    run, set_file = bench
+    monkeypatch.setattr("sew.broker_auth.auth_source", lambda requested: requested)
+
+    class DriftingJudge(Judge):
+        harness_auth = "broker"
+        codex_broker_provider = "codex"
+        drift = True
+
+        def __call__(self, payload):
+            if self.drift and self.calls:
+                raise CodexProviderChanged()
+            return super().__call__(payload)
+
+    agreement = DriftingJudge("codex")
+    options = dict(
+        set_file=set_file,
+        writer=Writer(),
+        primary=Judge("claude-code"),
+        agreement=agreement,
+        questions=["Q2"],
+    )
+    with pytest.raises(
+        InsightError,
+        match="Rubric paused for the agreement role.*Repeat the same rubric command",
+    ):
+        rubric.grade_reports(run, **options)
+    root = run / "report-rubric" / rubric.VERSION
+    [plan] = root.glob("*/schedule.json")
+    [completed] = agreement.calls
+    agreement.drift = False
+    result = rubric.grade_reports(run, **options)
+    assert result["plan_id"] == plan.parent.name
+    assert len(agreement.calls) > 1
+    assert agreement.calls.count(completed) == 1
 
 
 def test_report_metrics_blinding_strict_credit_and_human_calibration(bench, capsys):
