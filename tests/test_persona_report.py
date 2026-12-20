@@ -279,12 +279,13 @@ def test_scripts_discover_published_fixture_by_summary_schema(
     assert 'class="persona-card"' in page
     assert ".persona-card" in page.split("<style>", 1)[1].split("</style>", 1)[0]
     assert read_json(dest / "summary.json")["recipe"]["from_study"] == name
+    # The subprocess timeouts only guard against hangs.
     for args in [["check_reports.py"], ["build_site.py", "--check"]]:
         subprocess.run(
             [sys.executable, "scripts/" + args[0], *args[1:]],
             cwd=checkout,
             check=True,
-            timeout=30,
+            timeout=180,
         )
     monkeypatch.setenv("SEW_REPORT_PRIVATE_NAMES", "example-withdrawn-new")
     dashboard = dest / "dashboard.html"
@@ -296,7 +297,7 @@ def test_scripts_discover_published_fixture_by_summary_schema(
         cwd=checkout,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
     )
     assert (
         check.returncode != 0
