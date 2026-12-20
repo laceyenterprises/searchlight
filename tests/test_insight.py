@@ -893,6 +893,94 @@ def test_reproduce_carries_recorded_broker_auth_and_models(tmp_path):
     assert "--extractor-model" in text and "--judge-model fake-1" in text
 
 
+@pytest.mark.parametrize("first", ["provider-a", "claude-code"])
+def test_publish_labels_both_grading_accounts_by_identity_field(
+    tmp_path,
+    insight_token_pool,
+    first,
+):
+    from sew.insight.publish import publish
+    from sew.judge_transport import ClaudeUsageLimit
+
+    insight_token_pool.providers = (first, "provider-b")
+    plan, _ = _run(tmp_path)
+    run_dir = Path(plan["run_dir"])
+    called = []
+
+    class PoolModel(FakeModel):
+        harness_id = "claude-code"
+        harness_auth = "broker"
+        auth_source = "broker"
+        claude_broker_provider = None
+        broker_provider = None
+
+        def __call__(self, payload):
+            if payload["response_contract"] == {"ok": True}:
+                return {"ok": True}
+            self.broker_provider = self.claude_broker_provider
+            if self.broker_provider == first and called:
+                raise ClaudeUsageLimit("2099-01-01T01:00:00+00:00")
+            return super().__call__(payload)
+
+    G.grade_run(
+        run_dir,
+        extractor=lambda: PoolModel(called),
+        judge=lambda: PoolModel(called),
+        capture=PAGES.__getitem__,
+        seed=7,
+        workers=1,
+        set_root=tmp_path,
+        progress=None,
+        claude_token_pool="pool-a",
+    )
+    to = tmp_path / "reports" / "2026-11-11-pool-study"
+    publish(run_dir, to, set_root=tmp_path)
+    method = read_json(to / "data/grading/grading.json")
+    (entry,) = method["request_identity_history"]
+    assert entry["requests"]["extractor"]["broker_provider"] == "account-1"
+    assert method["requests"]["extractor"]["broker_provider"] == "account-2"
+    assert set(method["grading_cost"]["claude_calls_by_provider"]) == {
+        "account-1",
+        "account-2",
+    }
+    assert method["requests"]["extractor"]["harness"] == "claude-code"
+    summary = read_json(to / "summary.json")
+    assert summary["run"]["judge"]["harness"] == "claude-code"
+    assert summary["run"]["grading_accounts"] == {
+        "used_pool": True,
+        "account_count": 2,
+        "switches": [{"time": entry["until"], "trigger": "usage_limit"}],
+    }
+
+    def check_identity_fields(doc):
+        if isinstance(doc, list):
+            for row in doc:
+                check_identity_fields(row)
+        elif isinstance(doc, dict):
+            for field, value in doc.items():
+                if (
+                    field in ("broker_provider", "claude_broker_provider")
+                    and value is not None
+                ):
+                    assert value in {"account-1", "account-2"}
+                elif field == "claude_calls_by_provider":
+                    assert set(value) <= {"account-1", "account-2"}
+                elif field == "pool" and isinstance(value, str):
+                    assert value == "POOL_ROLE"
+                else:
+                    check_identity_fields(value)
+
+    for path in to.rglob("*.json"):
+        check_identity_fields(read_json(path))
+    for name in ("dashboard.html", "methodology.md", "reproduce.md"):
+        text = (to / name).read_text()
+        assert "provider-b" not in text
+        if first != "claude-code":
+            assert first not in text
+    assert "--claude-token-pool POOL_ROLE" in (to / "reproduce.md").read_text()
+    assert "`usage_limit`" in (to / "methodology.md").read_text()
+
+
 def test_value_accepts_integer_string_scores_and_refuses_others():
     def judge(scores):
         return lambda payload: {"value": {f["k"]: {"score": scores, "reason": "r"} for f in payload["findings"]}}

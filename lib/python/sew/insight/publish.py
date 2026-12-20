@@ -30,6 +30,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 from ..catalog import module_root
 from ..harnesses import claude_code, codex
+from .accounts import REASONS, account_method_lines
 from .catalog import SET_DIR, InsightError, Profile, load_set, parse_profile
 from .grade import EXTRACT_V1, RAW_REPLIES, claim_urls, extract_matches_cell, load_claims
 from .receipts import is_stub, is_truncated_receipt, load_response, read_cell
@@ -159,6 +160,62 @@ def relink(value: Any) -> Any:
     return value
 
 
+class _PublicAccounts:
+    def __init__(self, method):
+        self.labels = {}
+        for entry in method.get("request_identity_history", ()):
+            self._history_entry(entry)
+        self.redact(method.get("requests"))
+
+    def _label(self, provider):
+        return self.labels.setdefault(provider, f"account-{len(self.labels) + 1}")
+
+    def _history_entry(self, entry):
+        before = self.redact(entry.get("requests"))
+        after = entry.get("replaced_by")
+        return {
+            **entry,
+            "pool": "POOL_ROLE" if entry.get("pool") else entry.get("pool"),
+            "requests": before,
+            "replaced_by": self._label(after)
+            if isinstance(after, str)
+            else self.redact(after),
+            "reason": REASONS.get(
+                entry.get("trigger"), "A broker account change was recorded."
+            ),
+            "operator_decision": None,
+        }
+
+    def redact(self, doc):
+        if isinstance(doc, list):
+            return [self.redact(row) for row in doc]
+        if not isinstance(doc, Mapping):
+            return doc
+        public = {}
+        for key, value in doc.items():
+            if key in ("broker_provider", "claude_broker_provider") and isinstance(
+                value, str
+            ):
+                public[key] = self._label(value)
+            elif key == "pool" and isinstance(value, str) and value:
+                public[key] = "POOL_ROLE"
+            elif (
+                key == "provider"
+                and isinstance(value, str)
+                and (doc.get("source") == "broker" or {"role", "account"} <= doc.keys())
+            ):
+                public[key] = self._label(value)
+            elif key == "claude_calls_by_provider" and isinstance(value, Mapping):
+                public[key] = {
+                    self._label(provider): count for provider, count in value.items()
+                }
+            elif key == "request_identity_history":
+                public[key] = [self._history_entry(entry) for entry in value]
+            else:
+                public[key] = self.redact(value)
+        return public
+
+
 def _methodology(
     summary: Mapping[str, Any], manifest: Mapping[str, Any], method: Mapping[str, Any]
 ) -> str:
@@ -192,6 +249,7 @@ def _methodology(
         f"- Extractor: {run['extractor']}; judge: {run['judge']}; blinding seed {run['seed']}.",
         f"- {_method_versions_line(summary['method_versions'])}",
         f"- Extraction mode: `{method.get('extract_mode', 'per-cell')}`.",
+        *account_method_lines(run.get("grading_accounts")),
         "- PDF capture uses the optional `pdf` extra. Block, consent, login and near-empty pages "
         "(fewer than 500 characters of main text) are recorded as capture failures.",
         "- Google grounding links are captured during grading. The grading record warns after seven "
@@ -246,15 +304,34 @@ def _reproduce(
     }
     if len(native_auth) == 1 and (mode := next(iter(native_auth))):
         run_flags += f" --harness-auth {mode}"
-    model = (manifest.get("extractor_model") or "MODEL_ID")
+    retrieval_model = manifest.get("extractor_model") or "MODEL_ID"
+    model = retrieval_model
     judge = (run.get("judge") or {}).get("model") or "MODEL_ID"
-    descriptor = run.get("judge") or {}
+    method = method or {}
+    requests = method.get("requests", {})
+    descriptor = next(
+        (identity for identity in requests.values() if identity.get("broker_provider")),
+        run.get("judge") or {},
+    )
     auth_flags = ""
     if descriptor.get("auth_source") in ("account", "broker"):
         auth_flags += f" --harness-auth {descriptor['auth_source']}"
-    if descriptor.get("auth_source") == "broker" and descriptor.get("broker_provider"):
-        auth_flags += f" --claude-broker-provider {shlex.quote(descriptor['broker_provider'])}"
-    method = method or {}
+    if descriptor.get("pool"):
+        auth_flags += " --claude-token-pool POOL_ROLE"
+    elif descriptor.get("auth_source") == "broker" and descriptor.get(
+        "broker_provider"
+    ):
+        auth_flags += (
+            f" --claude-broker-provider {shlex.quote(descriptor['broker_provider'])}"
+        )
+    harness_flags = "".join(
+        f" --{role}-harness codex"
+        for role in ("extractor", "judge")
+        if (requests.get(role) or run.get(role) or {}).get("harness") == codex.SPEC.id
+    )
+    if descriptor.get("pool"):
+        model = (requests.get("extractor") or {}).get("model") or model
+        judge = (requests.get("judge") or {}).get("model") or judge
     method_flags = (
         f" --extraction {shlex.quote(method.get('extraction_version', EXTRACT_V1))}"
         f" --extract-mode {shlex.quote(method.get('extract_mode', 'per-cell'))}"
@@ -268,7 +345,7 @@ def _reproduce(
     lines += [
         "",
         "```sh",
-        f"sew insight run --set {s['set_id']} --arms {','.join(own)} --extractor-model {model}{run_flags} \\",
+        f"sew insight run --set {s['set_id']} --arms {','.join(own)} --extractor-model {retrieval_model}{run_flags} \\",
         f"  --max-usd {summary['spend'].get('max_usd') or 'N'} --dry-run   # then again with SEW_HARNESS_LIVE=1",
     ]
     for i in summary["imported"]:
@@ -276,13 +353,21 @@ def _reproduce(
                      f"--label {json.dumps(i['label'])} --note {json.dumps(i['note'] or '')}")
     lines += [
         f"SEW_HARNESS_LIVE=1 sew insight grade --run RUN --extractor-model {shlex.quote(model)}"
-        f" --judge-model {shlex.quote(judge)}{auth_flags}{method_flags}",
+        f" --judge-model {shlex.quote(judge)}{harness_flags}{auth_flags}{method_flags}",
         "sew insight report --run RUN",
         "sew insight publish --run RUN --to reports/YYYY-MM-DD-SLUG/",
         "```",
         "",
         "Keys come from `SEW_*_API_KEY` variables or `*_API_KEY_REF` references; none are stored here.",
     ]
+    if descriptor.get("pool"):
+        lines.append(
+            "Replace `POOL_ROLE` with a broker token pool role available on your host."
+        )
+    elif re.fullmatch(r"account-\d+", descriptor.get("broker_provider") or ""):
+        lines.append(
+            "Replace the account label with a broker provider available on your host."
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -370,8 +455,10 @@ def _stage_bundle(
     iset = load_set(manifest["set_id"], set_root)
     if iset.sha256 != manifest["set_sha256"]:
         raise InsightError(f"set {iset.set_id} changed since the run; publish from the run's version")
-    summary = relink(score(run_dir, set_root=set_root))
     method = read_json(run_dir / "grading" / "grading.json")
+    accounts = _PublicAccounts(method)
+    method = accounts.redact(method)
+    summary = relink(accounts.redact(score(run_dir, set_root=set_root)))
     profiles = {
         arm: parse_profile(entry["profile"], arm)
         for arm, entry in manifest["profiles"].items()
@@ -421,14 +508,21 @@ def _stage_bundle(
                     _public_evidence({**claim, **claim_metadata.get((qid, f"{arm}#{n}"), {})})
                     for n, claim in enumerate(doc["claims"], 1)
                 ]
-            write_json(data / relative, _public_evidence(doc) if name == "grading/verify" else doc)
+            write_json(
+                data / relative,
+                accounts.redact(
+                    _public_evidence(doc) if name == "grading/verify" else doc
+                ),
+            )
     (to / "set").mkdir(parents=True)
     shutil.copy((set_root or module_root()) / SET_DIR / f"{iset.set_id}.json", to / "set")
     for arm, entry in manifest["profiles"].items():
         doc = {k: v for k, v in entry.items() if k not in ("profile",)} if entry.get("imported") else entry["profile"]
-        write_json(to / "profiles" / f"{arm}.json", doc)
+        write_json(to / "profiles" / f"{arm}.json", accounts.redact(doc))
     if manifest.get("shared"):
-        write_json(to / "profiles" / "_shared.json", manifest["shared"])
+        write_json(
+            to / "profiles" / "_shared.json", accounts.redact(manifest["shared"])
+        )
     paths = write_bundle(to, summary)
     (to / "methodology.md").write_text(
         _methodology(summary, manifest, method), encoding="utf-8"

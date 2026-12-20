@@ -109,6 +109,27 @@
       "type": "string"
      }
     },
+    "grading_accounts": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["used_pool", "account_count", "switches"],
+     "properties": {
+      "used_pool": {"type": "boolean"},
+      "account_count": {"type": "integer", "minimum": 0},
+      "switches": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["time", "trigger"],
+        "properties": {
+         "time": {"type": ["string", "null"]},
+         "trigger": {"type": "string"}
+        }
+       }
+      }
+     }
+    },
     "links": {
      "type": "object",
      "additionalProperties": {
@@ -326,6 +347,10 @@
       "legacy_unmetered": {"type": "boolean"},
       "in_progress": {"type": "boolean"},
       "interrupted": {"type": "boolean"},
+      "claude_calls_by_provider": {
+       "type": "object",
+       "additionalProperties": {"type": "integer", "minimum": 1}
+      },
       "by_role": {
        "type": "object",
        "additionalProperties": false,

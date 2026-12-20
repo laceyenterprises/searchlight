@@ -525,6 +525,52 @@ def test_usage_stop_resumes_completed_orders_and_calls(bench, monkeypatch):
     assert before_rerun == {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
 
 
+def test_rubric_switches_pool_provider_and_keeps_completed_calls(
+    bench, insight_token_pool
+):
+    run, set_file = bench
+    seen = []
+
+    class PoolJudge(Judge):
+        harness_auth = "broker"
+        claude_broker_provider = None
+
+        def __call__(self, payload):
+            if "dimensions" in payload["response_contract"]:
+                seen.append((self.claude_broker_provider, rubric.sha(payload)))
+                if self.claude_broker_provider == "provider-a" and len(seen) == 2:
+                    raise ClaudeUsageLimit("2099-01-01T01:00:00+00:00")
+            return super().__call__(payload)
+
+    options = dict(
+        set_file=set_file,
+        writer=Writer(),
+        primary=PoolJudge("claude-code"),
+        agreement=Judge("codex"),
+        questions=["Q2"],
+        claude_token_pool="pool-a",
+    )
+    result = rubric.grade_reports(run, **options)
+    assert seen[1][1] == seen[2][1]
+    assert all(provider == "provider-b" for provider, _ in seen[2:])
+    root = run / "report-rubric" / rubric.VERSION
+    method = read_json(root / result["plan_id"] / "schedule.json")
+    (entry,) = method["request_identity_history"]
+    assert entry["trigger"] == "usage_limit"
+    assert entry["consumer"] == f"sew-rubric:{run.name}/{result['plan_id']}"
+    assert result["grading_accounts"]["account_count"] == 2
+    assert {
+        receipt["model"]["broker_provider"]
+        for path in (root / "calls").glob("*.json")
+        if (receipt := read_json(path))["role"] == "primary"
+    } == {"provider-a", "provider-b"}
+
+    count = len(seen)
+    insight_token_pool.providers = ("provider-b",)
+    assert rubric.grade_reports(run, **options) == result
+    assert len(seen) == count
+
+
 def test_redirect_does_not_hide_other_urls_on_the_same_host(bench):
     run, _ = bench
     blind = rubric_reports.Blinding({}, [], rubric_reports.Pages(run / "grading"))

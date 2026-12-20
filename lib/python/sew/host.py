@@ -18,6 +18,14 @@ class HostUnavailable(RuntimeError):
     """A requested host cannot supply a service."""
 
 
+class PoolUnavailable(HostUnavailable):
+    def __init__(self, role: str, reason: str, earliest_reset_at: str | None) -> None:
+        super().__init__(reason)
+        self.role = role
+        self.reason = reason
+        self.earliest_reset_at = earliest_reset_at
+
+
 class HostServices(Protocol):
     mode: str
 
@@ -25,7 +33,14 @@ class HostServices(Protocol):
     def resolve_credential(self, ref: str, *, worker_class: str, purpose: str) -> str: ...
     def credential(self, name: str, **request: Any) -> Any: ...
     def harness_auth(
-        self, harness: str, *, model: str | None = None, provider: str | None = None
+        self,
+        harness: str,
+        *,
+        model: str | None = None,
+        provider: str | None = None,
+        pool: str | None = None,
+        exclude_providers: list[str] | None = None,
+        consumer: str | None = None,
     ) -> dict[str, Any]: ...
     def litellm_credentials(self, harness: str) -> dict[str, Any]: ...
     def meter_provider_call(self, **call: Any) -> bool: ...
@@ -110,8 +125,17 @@ class StandaloneHost:
         )
 
     def harness_auth(
-        self, harness: str, *, model: str | None = None, provider: str | None = None
+        self,
+        harness: str,
+        *,
+        model: str | None = None,
+        provider: str | None = None,
+        pool: str | None = None,
+        exclude_providers: list[str] | None = None,
+        consumer: str | None = None,
     ) -> dict[str, Any]:
+        if pool is not None or exclude_providers is not None or consumer is not None:
+            raise HostUnavailable(self.unavailable_message("broker auth"))
         return {"source": "account"}
 
     def credential(self, name: str, **request: Any) -> Any:
@@ -159,13 +183,26 @@ class AgentOsHost:
         return detect(self.env) if detect else "broker"
 
     def harness_auth(
-        self, harness: str, *, model: str | None = None, provider: str | None = None
+        self,
+        harness: str,
+        *,
+        model: str | None = None,
+        provider: str | None = None,
+        pool: str | None = None,
+        exclude_providers: list[str] | None = None,
+        consumer: str | None = None,
     ) -> dict[str, Any]:
-        selectors = {}
-        if model is not None:
-            selectors["model"] = model
-        if provider is not None:
-            selectors["provider"] = provider
+        selectors = {
+            key: value
+            for key, value in {
+                "model": model,
+                "provider": provider,
+                "pool": pool,
+                "exclude_providers": exclude_providers,
+                "consumer": consumer,
+            }.items()
+            if value is not None
+        }
         if selectors:
             try:
                 inspect.signature(self.plugin.harness_auth).bind(harness, **selectors)
@@ -173,7 +210,15 @@ class AgentOsHost:
                 raise HostUnavailable(
                     "host too old for model/provider selectors; deploy the updated agent-os SDK before Searchlight"
                 ) from exc
-        return self.plugin.harness_auth(harness, **selectors)
+        try:
+            return self.plugin.harness_auth(harness, **selectors)
+        except Exception as exc:
+            # The SDK is optional and its exception class belongs to the plugin.
+            if pool is not None and type(exc).__name__ == "PoolUnavailable":
+                raise PoolUnavailable(
+                    exc.role, exc.reason, exc.earliest_reset_at
+                ) from exc
+            raise
 
     def litellm_credentials(self, harness: str) -> dict[str, Any]:
         resolve = getattr(self.plugin, "litellm_credentials", None)

@@ -42,6 +42,16 @@ from ..judge_transport import (
     JudgeTransportError,
 )
 from . import answers
+from .accounts import (
+    AUTH_FAILURE as _AUTH_FAILURE,
+    DEFAULT_MAX_ACCOUNT_SWITCHES,
+    AccountRouter,
+    GradeUsageLimit as GradeUsageLimit,
+    auth_failure as _auth_failure,
+    check_requests,
+    consumer_tag,
+    record_switch,
+)
 from .capture import (
     capture_page,
     capture_with_retries,
@@ -94,22 +104,8 @@ ROUND_BATCHES = 8
 # must also be judged equivalent to up to this many other members of the absorbed cluster.
 PROBE_MEMBERS = 2
 DEFAULT_AUTH_FAILURE_THRESHOLD = 5
-_AUTH_FAILURE = "harness_auth_failed"
 
 Model = Callable[[Mapping[str, Any]], Mapping[str, Any]]
-
-
-class GradeUsageLimit(InsightError):
-    def __init__(self, reset_at: str | None, *, during_preflight: bool = False) -> None:
-        self.reset_at = reset_at
-        self.during_preflight = during_preflight
-        reset = f" (resets {reset_at})" if reset_at else ""
-        recovery = (
-            "Run the same command after the limit resets."
-            if during_preflight
-            else "Run the same command to resume the grade."
-        )
-        super().__init__(f"Claude subscription limit reached{reset}. {recovery}")
 
 
 class GradeAuthAbort(InsightError):
@@ -246,14 +242,6 @@ def capture_summary(pages: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
 def _transient_failure(exc: BaseException) -> bool:
     cause = exc if isinstance(exc, JudgeTransportError) else exc.__cause__
     return isinstance(cause, JudgeTransportError) and str(cause) in TRANSIENT_JUDGE_REASONS
-
-
-def _auth_failure(exc: BaseException) -> bool:
-    cause = exc if isinstance(exc, JudgeTransportError) else exc.__cause__
-    return (
-        isinstance(cause, JudgeTransportError)
-        and str(cause).partition(":")[0] == _AUTH_FAILURE
-    )
 
 
 def _binary_map(key: str, labels: Sequence[str]) -> Callable[[Any], dict[str, int]]:
@@ -1283,7 +1271,9 @@ def _request_identity(model: Model, *, require_provider: bool = True) -> dict[st
 
 
 def _preflight_models(
-    models: Mapping[str, Model], requests: Mapping[str, dict[str, Any]]
+    models: Mapping[str, Model],
+    requests: Mapping[str, dict[str, Any]],
+    router: AccountRouter | None = None,
 ) -> None:
     def no_retry() -> NoReturn:
         raise JudgeTransportError("preflight_retry_skipped")
@@ -1298,11 +1288,19 @@ def _preflight_models(
             "response_contract": {"ok": True},
         }
         instance = models[role]
-        try:
+
+        def probe(provider=None, generation=None):
+            if provider is not None:
+                instance.claude_broker_provider = provider
             if isinstance(instance, HarnessJudgeTransport):
-                instance(payload, before_retry=no_retry)
+                return instance(payload, before_retry=no_retry)
+            return instance(payload)
+
+        try:
+            if router is not None and request.get("pool"):
+                router.call(role, probe)
             else:
-                instance(payload)
+                probe()
         except ClaudeUsageLimit as exc:
             raise GradeUsageLimit(exc.reset_at, during_preflight=True) from None
         except JudgeTransportError as exc:
@@ -1477,6 +1475,16 @@ def _meter_call(meter, instance, prices):
         meter["pricing"].sort(key=lambda row: json.dumps(row, sort_keys=True))
 
 
+def _meter_provider_calls(meter, instance, provider, *, launched):
+    counts = getattr(instance, "claude_calls_by_provider", None)
+    if counts is None:
+        counts = {provider: 1} if provider and launched else {}
+    if counts:
+        by_provider = meter.setdefault("claude_calls_by_provider", {})
+        for provider, count in counts.items():
+            by_provider[provider] = by_provider.get(provider, 0) + count
+
+
 def _grade_meter(meta: dict) -> dict:
     return meta.setdefault(
         "grading_cost",
@@ -1570,6 +1578,9 @@ def grade_run(
     fresh_tree: bool = False,
     max_model_calls: int | None = None,
     auth_failure_threshold: int | None = None,
+    claude_token_pool: str | None = None,
+    max_account_switches: int = DEFAULT_MAX_ACCOUNT_SWITCHES,
+    account_switch_reason: str | None = None,
     sweep: bool = True,
     lock_deadline: float = 0,
 ) -> dict[str, Any]:
@@ -1611,6 +1622,14 @@ def grade_run(
         auth_failure_threshold = DEFAULT_AUTH_FAILURE_THRESHOLD
     if auth_failure_threshold is not None and auth_failure_threshold < 1:
         raise InsightError("--auth-failure-threshold must be positive")
+    if max_account_switches < 0:
+        raise InsightError("--max-account-switches must be non-negative")
+    if account_switch_reason is not None and (
+        claude_token_pool or not account_switch_reason.strip()
+    ):
+        raise InsightError(
+            "--account-switch-reason requires non-empty text and no token pool"
+        )
     gdir = grading_tree(run_dir, grading, for_write=True)
     tree_exists = gdir.exists()
     if tree_exists and fresh_tree:
@@ -1619,17 +1638,43 @@ def grade_run(
     def describe_transports():
         models = {"extractor": extractor(), "judge": judge()}
         identities = {
-            kind: _request_identity(instance, require_provider=not topic)
+            kind: _request_identity(
+                instance, require_provider=not topic and not claude_token_pool
+            )
             for kind, instance in models.items()
         }
         descriptors = {kind: _describe(instance) for kind, instance in models.items()}
         return models, identities, descriptors
 
-    # For a fresh grade, probe before creating its output directory. On a resume,
-    # validate the pinned request under the tree lock before making any live calls.
-    probed = auth_failure_threshold is not None and not tree_exists
-    if probed:
+    lock = threading.RLock()
+    meta = {}
+    meta_path = gdir / "grading.json"
+    persist = partial(write_json, meta_path, meta, private=private, durable=True)
+    router = (
+        AccountRouter(
+            claude_token_pool,
+            consumer_tag("grade", manifest.get("run_id", run_dir.name), grading),
+            max_account_switches,
+            auth_failure_threshold or DEFAULT_AUTH_FAILURE_THRESHOLD,
+            lock,
+            meta,
+            persist,
+        )
+        if claude_token_pool
+        else None
+    )
+    # Fresh regrades must be able to retry initial account selection with the
+    # same output name. Probes that can switch accounts still need the tree lock.
+    bound_fresh = fresh_tree and router is not None
+    probed = (
+        auth_failure_threshold is not None and not tree_exists and not claude_token_pool
+    )
+    if probed or bound_fresh:
         initial_models, requests, initial_descriptors = describe_transports()
+    if bound_fresh:
+        requests = router.bind(requests, None)
+        meta.pop("requests")
+    if probed:
         _preflight_models(initial_models, requests)
     try:
         gdir.mkdir(mode=0o700 if private else 0o777, exist_ok=not fresh_tree)
@@ -1639,7 +1684,6 @@ def grade_run(
     # Pin the method before any worker writes an artifact. Two concurrent
     # invocations must agree even when the tree started empty.
     local = threading.local()
-    lock = threading.Lock()
     arm_ids = sorted(manifest["profiles"])
     errors: list[str] = []
     failed_questions: set[str] = set()
@@ -1651,6 +1695,7 @@ def grade_run(
     stopped = threading.Event()
     auth_failures = 0
     reset_at = None
+    pool_stop = None
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         _wait_for_lock(
@@ -1660,9 +1705,8 @@ def grade_run(
             lock_deadline,
         )
         started_at = now()
-        meta_path = gdir / "grading.json"
         if meta_path.is_file():
-            meta = read_json(meta_path)
+            meta.update(read_json(meta_path))
             recorded = meta.get("extraction_version", EXTRACT_V1)
             recorded_mode = meta.get("extract_mode", "per-cell")
             if extraction_version not in (None, recorded) or extract_mode not in (
@@ -1684,13 +1728,13 @@ def grade_run(
             extract_mode = extract_mode or (
                 "per-cell" if extraction_version == EXTRACT_V1 else "per-result"
             )
-            meta = {
-                "version": GRADE_VERSION,
-                "created_at": started_at,
-                "seed": seed
+            meta.update(
+                version=GRADE_VERSION,
+                created_at=started_at,
+                seed=seed
                 if seed is not None
                 else random.SystemRandom().getrandbits(32),
-            }
+            )
         _check_method(extraction_version, extract_mode)
         meta.update(extraction_version=extraction_version, extract_mode=extract_mode)
         if seed is not None and seed != meta["seed"]:
@@ -1713,18 +1757,42 @@ def grade_run(
                 meta["pdf_reader"],
             ]
         meta["pdf_reader"] = pdf_reader
-        if not probed:
+        if not (probed or bound_fresh):
             initial_models, requests, initial_descriptors = describe_transports()
         previous_requests = meta.get("requests")
         if previous_requests is None and any(gdir.glob("extract/*/*.json")):
             previous_requests = {kind: meta.get(kind) for kind in requests}
-        if previous_requests is not None and previous_requests != requests:
-            raise InsightError(
-                "grading model/auth identity changed; regrade in a new tree"
+        if router is not None:
+            if bound_fresh and previous_requests is None:
+                meta["requests"] = requests
+            else:
+                requests = router.bind(requests, previous_requests)
+        else:
+            consumer = consumer_tag("grade", manifest.get("run_id", run_dir.name), grading)
+            check_requests(
+                previous_requests, requests, account_switch_reason is not None
             )
-        meta["requests"] = requests
-        if auth_failure_threshold is not None and not probed:
-            _preflight_models(initial_models, requests)
+            switched = previous_requests is not None and previous_requests != requests
+            if switched and max_account_switches == 0:
+                record_switch(
+                    meta, previous_requests, None, "pool_exhausted", None, consumer
+                )
+                persist()
+                raise GradeUsageLimit(None, reason="Account switch limit reached")
+            if auth_failure_threshold is not None and not probed:
+                _preflight_models(initial_models, requests)
+            if switched:
+                record_switch(
+                    meta,
+                    previous_requests,
+                    requests,
+                    "operator",
+                    None,
+                    consumer,
+                    decision=account_switch_reason,
+                )
+                persist()
+            meta["requests"] = requests
         for kind, descriptor in initial_descriptors.items():
             meta.setdefault(kind, descriptor)
         legacy_unmetered = "grading_cost" not in meta and any(gdir.glob("extract/*/*.json"))
@@ -1747,11 +1815,16 @@ def grade_run(
         kind: str,
         record_reply: Callable[[Mapping[str, Any], Any], None] | None = None,
     ) -> Model:
-        def instance_for_thread() -> Model:
+        def instance_for_thread(provider, generation) -> Model:
             # Cluster rounds judge on their own threads, each with its own model.
-            if not hasattr(local, kind):
-                setattr(local, kind, (extractor if kind == "extractor" else judge)())
-            return getattr(local, kind)
+            binding = getattr(local, kind, None)
+            if binding is None or binding[0] != generation:
+                instance = (extractor if kind == "extractor" else judge)()
+                if generation is not None:
+                    instance.claude_broker_provider = provider
+                binding = (generation, instance)
+                setattr(local, kind, binding)
+            return binding[1]
 
         def count_attempt():
             if before_model_call is not None:
@@ -1770,18 +1843,20 @@ def grade_run(
                     )
                 stats["model_calls"] += 1
 
-        def count_retry():
+        def count_retry(generation):
             nonlocal auth_failures
             with lock:
-                if not stopped.is_set():
+                if generation is not None:
+                    router.clear_auth_failures(generation)
+                elif not stopped.is_set():
                     auth_failures = 0
             count_attempt()
 
-        def call(payload):
+        def dispatch(payload, provider=None, generation=None):
             nonlocal auth_failures, reset_at
             if stopped.is_set():
                 raise _GradePaused
-            instance = instance_for_thread()
+            instance = instance_for_thread(provider, generation)
             count_attempt()
             refused = False
             auth_failed = False
@@ -1790,11 +1865,13 @@ def grade_run(
                     if record_reply is not None:
                         return instance(
                             payload,
-                            before_retry=count_retry,
+                            before_retry=partial(count_retry, generation),
                             preserve_payload_order=True,
                             record_reply=lambda reply: record_reply(payload, reply),
                         )
-                    return instance(payload, before_retry=count_retry)
+                    return instance(
+                        payload, before_retry=partial(count_retry, generation)
+                    )
                 reply = instance(payload)
                 if record_reply is not None:
                     record_reply(payload, reply)
@@ -1803,15 +1880,20 @@ def grade_run(
                 refused = True
                 with lock:
                     stats["model_calls"] -= 1
-                    reset_at = reset_at or exc.reset_at
-                    stopped.set()
+                    if generation is None:
+                        reset_at = reset_at or exc.reset_at
+                        stopped.set()
                 raise
             except JudgeTransportError as exc:
                 auth_failed = _auth_failure(exc)
                 raise
             finally:
                 with lock:
-                    if auth_failure_threshold is not None and not stopped.is_set():
+                    if (
+                        generation is None
+                        and auth_failure_threshold is not None
+                        and not stopped.is_set()
+                    ):
                         auth_failures = auth_failures + 1 if auth_failed else 0
                         if auth_failures >= auth_failure_threshold:
                             stopped.set()
@@ -1821,9 +1903,35 @@ def grade_run(
                     )
                     if reported:
                         descriptor["reported_models"] = sorted(reported)
-                    meta[kind] = descriptor
+                    if generation is None or generation == router.generation:
+                        if generation is not None:
+                            descriptor.update(
+                                broker_provider=provider, pool=claude_token_pool
+                            )
+                        meta[kind] = descriptor
+                    elif reported:
+                        meta[kind]["reported_models"] = sorted(reported)
                     if not refused or getattr(instance, "attempts", 0):
                         _meter_call(meter["by_role"][kind], instance, prices)
+                    if router is not None or meta.get("request_identity_history"):
+                        _meter_provider_calls(
+                            meter,
+                            instance,
+                            provider or requests[kind].get("broker_provider"),
+                            launched=not (refused or auth_failed),
+                        )
+
+        def call(payload):
+            nonlocal pool_stop
+            if router is None or not requests[kind].get("pool"):
+                return dispatch(payload)
+            try:
+                return router.call(kind, partial(dispatch, payload))
+            except GradeUsageLimit as exc:
+                with lock:
+                    pool_stop = exc
+                    stopped.set()
+                raise ClaudeUsageLimit(exc.reset_at) from None
 
         return call
 
@@ -1866,12 +1974,16 @@ def grade_run(
             _run_workers(pool, width, safe, jobs, stopped)
         if auth_failure_threshold is not None and auth_failures >= auth_failure_threshold:
             raise GradeAuthAbort(auth_failures)
+        if pool_stop is not None:
+            raise pool_stop
         if stopped.is_set():
             raise GradeUsageLimit(reset_at)
         for job, exc in capped:
             record_failure(job, exc)
 
     try:
+        if router is not None:
+            _preflight_models(initial_models, requests, router)
         for sweeping in (False, True):
             if sweeping:
                 # One more attempt for what ended on a transient outcome: drop those

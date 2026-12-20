@@ -1318,9 +1318,8 @@ def _insight_grade(args):
             return 3
         except GradeUsageLimit as exc:
             if args.insight_command == "regrade" and not args.resume and not exc.during_preflight:
-                reset = f" (resets {exc.reset_at})" if exc.reset_at else ""
                 raise SchemaError(
-                    f"Claude subscription limit reached{reset}. "
+                    f"{exc.stop_message} "
                     "Run the same command with --resume to resume the grade."
                 ) from None
             raise
@@ -1340,17 +1339,8 @@ def _insight_grade_locked(args, run_dir, deadline):
     if pinned and args.extractor_model not in (None, pinned):
         raise SchemaError(f"this run pinned extractor {pinned}; grade with the same model")
     args.extractor_model = args.extractor_model or pinned
-    selected_auth = broker_auth.auth_source(args.harness_auth)
-    uses_claude = CLAUDE_CODE_SPEC.id in {args.extractor_harness, args.judge_harness}
-    if args.claude_broker_provider and (selected_auth != "broker" or not uses_claude):
-        raise SchemaError(
-            "--claude-broker-provider requires broker auth "
-            "and at least one claude-code harness"
-        )
-    provider = (
-        broker_auth.require_claude_provider(args.claude_broker_provider)
-        if selected_auth == "broker" and uses_claude
-        else None
+    selected_auth, provider, pool = _insight_grading_auth(
+        args, {args.extractor_harness, args.judge_harness}
     )
     if selected_auth == "broker" and not (args.extractor_model and args.judge_model):
         raise SchemaError("broker grading requires pinned --extractor-model and --judge-model")
@@ -1377,6 +1367,9 @@ def _insight_grade_locked(args, run_dir, deadline):
         extract_mode=args.extract_mode,
         max_model_calls=args.max_model_calls,
         auth_failure_threshold=args.auth_failure_threshold,
+        claude_token_pool=pool,
+        max_account_switches=args.max_account_switches,
+        account_switch_reason=args.account_switch_reason,
         lock_deadline=deadline,
         **({"out": args.out, "resume": args.resume} if regrade else {}),
     )
@@ -1422,18 +1415,14 @@ def _insight_rubric(args):
     if not args.calibration_import and args.judge_harness == agreement:
         raise SchemaError("the report judges must use different model families")
     models = {}
+    pool = _insight_pool_role(args)
     if not (args.dry_run or args.calibration_import):
         if os.environ.get(LIVE_ENV) != "1":
             raise SchemaError(
                 f"report grading spawns live models; set {LIVE_ENV}=1 (or --dry-run)"
             )
         harnesses = {harness for harness, _ in settings.values()}
-        auth = _claude_provider_auth(args, harnesses)
-        provider = (
-            broker_auth.require_claude_provider(args.claude_broker_provider)
-            if auth == "broker" and CLAUDE_CODE_SPEC.id in harnesses
-            else None
-        )
+        auth, provider, pool = _insight_grading_auth(args, harnesses)
 
         def transport(harness, model):
             return HarnessJudgeTransport(
@@ -1469,6 +1458,9 @@ def _insight_rubric(args):
         if args.calibration_import
         else None,
         set_file=args.set_file,
+        claude_token_pool=pool,
+        max_account_switches=args.max_account_switches,
+        auth_failure_threshold=args.auth_failure_threshold,
         lock_wait_seconds=args.lock_wait_seconds,
     )
     if args.dry_run:
@@ -1478,6 +1470,83 @@ def _insight_rubric(args):
         }
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
+
+
+def _insight_pool_role(args):
+    role = args.claude_token_pool
+    if role is None:
+        role = os.environ.get("SEW_CLAUDE_TOKEN_POOL", "").strip() or None
+    elif not (role := role.strip()):
+        raise SchemaError("--claude-token-pool requires a non-empty role")
+    if role and (
+        args.claude_broker_provider
+        or os.environ.get("SEW_CLAUDE_BROKER_PROVIDER", "").strip()
+    ):
+        raise SchemaError(
+            "--claude-token-pool and --claude-broker-provider are mutually exclusive"
+        )
+    if role and args.harness_auth == "account":
+        raise SchemaError(
+            "--claude-token-pool requires broker auth and a claude-code harness"
+        )
+    return role
+
+
+def _insight_grading_auth(args, harnesses):
+    from .host import get_host
+
+    pool = _insight_pool_role(args)
+    if pool:
+        host = get_host()
+        if host.mode == "standalone":
+            raise HostUnavailable(host.unavailable_message("broker auth"))
+    auth = broker_auth.auth_source(args.harness_auth)
+    uses_claude = CLAUDE_CODE_SPEC.id in harnesses
+    if args.claude_broker_provider and (auth != "broker" or not uses_claude):
+        harness = "a" if args.insight_command == "rubric" else "at least one"
+        raise SchemaError(
+            f"--claude-broker-provider requires broker auth and {harness} claude-code harness"
+        )
+    if pool and (auth != "broker" or not uses_claude):
+        raise SchemaError(
+            "--claude-token-pool requires broker auth and a claude-code harness"
+        )
+    provider = (
+        broker_auth.require_claude_provider(args.claude_broker_provider)
+        if auth == "broker" and uses_claude and not pool
+        else None
+    )
+    return auth, provider, pool
+
+
+def _add_insight_account_flags(parser):
+    from .insight.accounts import DEFAULT_MAX_ACCOUNT_SWITCHES
+    from .insight.grade import DEFAULT_AUTH_FAILURE_THRESHOLD
+
+    account = parser.add_mutually_exclusive_group()
+    account.add_argument(
+        "--claude-broker-provider",
+        choices=("claude-code", "claude-code-corp"),
+        help="pin a Claude Code broker provider (or set SEW_CLAUDE_BROKER_PROVIDER)",
+    )
+    account.add_argument(
+        "--claude-token-pool",
+        metavar="ROLE",
+        help="bind Claude Code broker auth from a token pool (or set SEW_CLAUDE_TOKEN_POOL)",
+    )
+    parser.add_argument(
+        "--max-account-switches",
+        type=int,
+        default=DEFAULT_MAX_ACCOUNT_SWITCHES,
+        help="cap account changes per invocation (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--auth-failure-threshold",
+        type=int,
+        default=DEFAULT_AUTH_FAILURE_THRESHOLD,
+        help="consecutive harness_auth_failed replies before switching accounts or stopping "
+        "a grade (default: %(default)s)",
+    )
 
 
 def _insight_publish(args):
@@ -2226,7 +2295,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="grade stored cells in a new tree without repeating retrieval (live models)",
     )
     from .insight.grade import (
-        DEFAULT_AUTH_FAILURE_THRESHOLD,
         EXTRACT_MODES,
         EXTRACT_V2,
         EXTRACT_VERSIONS,
@@ -2248,10 +2316,11 @@ def build_parser() -> argparse.ArgumentParser:
         )
         command.add_argument("--judge-model", help="pin the judge model (recorded)")
         command.add_argument("--harness-auth", choices=("broker", "account"))
+        _add_insight_account_flags(command)
         command.add_argument(
-            "--claude-broker-provider",
-            choices=("claude-code", "claude-code-corp"),
-            help="Claude Code broker provider (required, or set SEW_CLAUDE_BROKER_PROVIDER)",
+            "--account-switch-reason",
+            metavar="TEXT",
+            help="record the reason for resuming on a different pinned broker provider",
         )
         command.add_argument(
             "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
@@ -2264,12 +2333,6 @@ def build_parser() -> argparse.ArgumentParser:
             "--max-model-calls",
             type=int,
             help="cap extractor and judge calls for this invocation",
-        )
-        command.add_argument(
-            "--auth-failure-threshold",
-            type=int,
-            default=DEFAULT_AUTH_FAILURE_THRESHOLD,
-            help="stop after this many consecutive harness_auth_failed replies (default: %(default)s)",
         )
         command.add_argument(
             "--extract-mode",
@@ -2320,9 +2383,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     insight_rubric.add_argument("--agreement-model")
     insight_rubric.add_argument("--harness-auth", choices=("broker", "account"))
-    insight_rubric.add_argument(
-        "--claude-broker-provider", choices=("claude-code", "claude-code-corp")
-    )
+    _add_insight_account_flags(insight_rubric)
     insight_rubric.add_argument(
         "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
     )
