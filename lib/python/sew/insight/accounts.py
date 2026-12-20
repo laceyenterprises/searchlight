@@ -7,6 +7,7 @@ import re
 from datetime import UTC, datetime
 
 from .. import host
+from ..harnesses import claude_code
 from ..host import HostUnavailable, PoolUnavailable
 from ..judge_transport import ClaudeUsageLimit, JudgeTransportError
 from .catalog import InsightError
@@ -66,7 +67,10 @@ def consumer_tag(command, run_id, tree):
 
 
 def claude_broker(identity):
-    return identity["harness"] == "claude-code" and identity["auth_source"] == "broker"
+    return (
+        identity["harness"] == claude_code.SPEC.id
+        and identity["auth_source"] == "broker"
+    )
 
 
 def check_requests(previous, requests, allow_provider_change):

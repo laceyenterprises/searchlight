@@ -327,7 +327,7 @@ def _reproduce(
     harness_flags = "".join(
         f" --{role}-harness codex"
         for role in ("extractor", "judge")
-        if (requests.get(role) or run.get(role) or {}).get("harness") == "codex"
+        if (requests.get(role) or run.get(role) or {}).get("harness") == codex.SPEC.id
     )
     if descriptor.get("pool"):
         model = (requests.get("extractor") or {}).get("model") or model
