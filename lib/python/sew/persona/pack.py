@@ -11,10 +11,24 @@ from urllib.parse import urlsplit
 import yaml
 
 from .arms.records import post_link
+from .arms.structured import METHOD_VERSION
 from .artifacts import unsafe_text
 from .grade import FOLLOWER_TIERS
 from .grade_scores import field_answer, metric_rows, unique_value
 from .policy import OptOuts, _name_key
+from .spacing import (
+    CAVEAT,
+    MIN_RECALL,
+    POST_HEADERS,
+    SPACING_FIELDS,
+    bucket_table,
+    compare_posts,
+    post_csv_rows,
+    post_samples,
+    sample_recall,
+    table_rows,
+    window_keys,
+)
 
 _HEADERS = ("voice_id", "voice", "tier", "platform", "handle", "profile_url")
 _METRICS = (
@@ -30,6 +44,7 @@ _METRICS = (
 _FILES = {
     "voices.csv": "Voices CSV",
     "metrics.csv": "Metrics CSV",
+    "spacing.csv": "Spacing CSV",
     "content.md": "Content notes",
     "places.md": "Places notes",
     "signals.md": "Organization signals",
@@ -67,7 +82,7 @@ def _write_csv(path, header, rows):
         )
 
 
-def _metric_data(voice_id, platform, records, day):
+def _metric_data(voice_id, platform, records, day, *, recall=None):
     for key, rows in sorted(metric_rows(records, day).items()):
         answer, observed = field_answer(voice_id, key, "research", rows)
         if answer.value is None:
@@ -78,16 +93,50 @@ def _metric_data(voice_id, platform, records, day):
             if (row["as_of"] or "") == observed
             for url in (row.get("source_urls") or [row["source_url"]])
         }
+        field = key.split(".", 1)[1]
         yield (
             voice_id,
             platform,
-            key.split(".", 1)[1],
+            field,
             answer.value,
             observed or "undated",
-            "unverified",
+            "incomplete_sample"
+            if field in SPACING_FIELDS and recall is not None and recall < MIN_RECALL
+            else "unverified",
             sorted(urls),
             answer.source_arms or (),
         )
+
+
+def _post_recall(sample, comparison, platform, day):
+    by_arm = defaultdict(list)
+    for row in comparison:
+        for arm in row["source_arms"]:
+            by_arm[arm].append(row)
+    reference = window_keys(sample, day)
+    for rows in by_arm.values():
+        reference.update(window_keys(post_samples(rows).get(platform, {}), day))
+    return sample_recall(sample, reference, day)
+
+
+def _spacing_html(results):
+    header = (
+        "Gap before post",
+        "Posts",
+        "Voices",
+        "Relative engagement (95% CI)",
+        "Relative views (95% CI)",
+    )
+    table = (
+        "<thead><tr>"
+        + "".join(f"<th>{label}</th>" for label in header)
+        + "</tr></thead>"
+    )
+    rows = "".join(
+        "<tr>" + "".join(f"<td>{escape(str(value))}</td>" for value in row) + "</tr>"
+        for row in table_rows(bucket_table(results))
+    )
+    return f"<p>{escape(CAVEAT)}</p><table>{table}<tbody>{rows}</tbody></table>"
 
 
 def _content(rows):
@@ -252,7 +301,7 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
             and (not isinstance(row["value"], str) or safe(row["value"]))
         ]
 
-    voice_rows, metrics, content = [], [], []
+    voice_rows, metrics, content, spacing = [], [], [], []
     for index, voice in enumerate(voices, 1):
         platform, handle, url = (
             voice.account.platform,
@@ -260,7 +309,14 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
             voice.account.public_url,
         )
         voice_id = f"voice-{index:02d}"
-        count = min((row["value"] for row in voice.counts), default=None)
+        count = min(
+            (
+                row["value"]
+                for row in voice.counts + voice.comparison_records
+                if row["field"] == "followers"
+            ),
+            default=None,
+        )
         tier = next(
             (
                 name
@@ -274,15 +330,27 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
                 (name for name in voice.names if safe(name)), f"{handle} ({platform})"
             )
             voice_rows.append((voice_id, label, tier, platform, handle, url))
+            records = visible(voice.counts + voice.metrics)
+            sample = post_samples(records).get(platform, {})
+            recall = _post_recall(
+                sample, visible(voice.comparison_records), platform, finished_on
+            )
             metrics.extend(
-                _metric_data(
-                    voice_id, platform, visible(voice.counts + voice.metrics), finished_on
+                _metric_data(voice_id, platform, records, finished_on, recall=recall)
+            )
+            spacing.extend(
+                compare_posts(
+                    voice_id,
+                    platform,
+                    (post for post, _ in sample.values()),
+                    finished_on,
                 )
             )
             content.append((label, _content(visible(voice.content))))
         else:
             voice_rows.append((voice_id, voice_id, tier, "", "", ""))
     _write_csv(directory / "voices.csv", _HEADERS, voice_rows)
+    _write_csv(directory / "spacing.csv", POST_HEADERS, post_csv_rows(spacing))
     _write_csv(
         directory / "metrics.csv",
         _METRICS,
@@ -309,6 +377,7 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
         json.dumps(
             {
                 "max_usd": str(runner.cap),
+                "method_version": METHOD_VERSION,
                 "themes": [theme for theme in persona.themes if safe(theme)],
             },
             indent=2,
@@ -325,6 +394,7 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
         run_line,
         [
             ("Voices and metrics", _html_voices(voice_rows, metrics)),
+            ("Spacing", _spacing_html(spacing)),
             *(
                 (title, _html_sections(groups))
                 for title, (_, groups) in sections.items()
@@ -355,6 +425,8 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
         + "Metrics are vendor observations or derived from a vendor sample. The `unverified` tier indicates no independent truth was collected. "
         "`undated` indicates that the source supplied no observation date. Sample medians use reactions and comments on original posts. "
         "Target organization IDs are used as public job-board slugs. Recurring asks are listed per cited opening.\n\n"
+        "`incomplete_sample` marks spacing estimates with post recall below 80% against available recipe arms. "
+        "[Spacing data](spacing.csv) uses public counts on posts at least seven days old.\n\n"
         "The pack uses public professional evidence. Profiles without a dated count at or above 10,000 followers are anonymous. "
         "If sources disagree on eligibility, the lower count controls naming. Anonymous rows carry a tier only.\n\n"
         "To remove a profile from a shared pack, ask its publisher to remove the shared copy, add the public handle to `optout.txt`, "

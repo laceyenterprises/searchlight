@@ -156,6 +156,12 @@ def test_structured_feeds_drop_reposts_other_authors_and_unproven_originals(
         assert body["query"] == "https://x.com/example_voice"
         assert set(body["contents"]) == {"summary"}
         assert "Task: metrics." in body["contents"]["summary"]["query"]
+        summary = body["contents"]["summary"]
+        assert "ISO 8601 date-time" in summary["query"]
+        published = summary["schema"]["properties"]["posts"]["items"]["properties"][
+            "published_on"
+        ]
+        assert "ISO 8601 date-time" in published["description"]
     if arm == FIRECRAWL_STRUCTURED:
         _, url, headers, body = transport.calls[0]
         assert url.endswith("/v2/scrape") and "x-request-id" in headers

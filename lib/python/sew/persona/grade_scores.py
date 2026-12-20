@@ -14,6 +14,7 @@ from .arms.search import FIELDS
 from .arms.structured import _job_url
 from .first_party import _JOB_HOSTS
 from .run import _identity
+from .spacing import SPACING_TOLERANCES, post_samples, spacing_metrics
 from .truth import FieldAnswer, truth_by_tier
 
 METRIC_FIELDS = tuple(FIELDS["metrics"].split())
@@ -103,6 +104,17 @@ def metric_rows(records, day):
                         "source_urls": sorted({row["source_url"] for row in all_rows}),
                     }
                 )
+    for platform, sample in post_samples(records).items():
+        sources = [row for _, rows in sample.values() for row in rows]
+        for field, value in spacing_metrics(sample, day).items():
+            metrics[f"{platform}.{field}"].append(
+                {
+                    "value": value,
+                    "as_of": day.isoformat(),
+                    "source_arms": provenance(sources),
+                    "source_urls": sorted({row["source_url"] for row in sources}),
+                }
+            )
     return metrics
 
 
@@ -119,14 +131,21 @@ def field_answer(subject, field, arm, records):
     return FieldAnswer(subject, field, value, arm, provenance(rows)), latest
 
 
-def score_metrics(cell, arm, indexed, refs, votes, day):
+def score_metrics(cell, arm, indexed, refs, votes, day, *, spacing=False):
     stats = defaultdict(lambda: [0, 0])
     fields = []
     for platform in sorted(
         {_identity(account)[0] for account in cell.creator.accounts}
     ):
-        for field in METRIC_FIELDS:
+        for field in SPACING_TOLERANCES if spacing else METRIC_FIELDS:
             key = f"{platform}.{field}"
+            if (
+                spacing
+                and key not in indexed
+                and key not in votes
+                and not any(ref.field == key for ref in refs)
+            ):
+                continue
             answer, observed = field_answer(
                 cell.subject, key, arm, indexed.get(key, ())
             )
@@ -147,11 +166,19 @@ def score_metrics(cell, arm, indexed, refs, votes, day):
                 stats[f"{tier}_coverage"][1] += 1
                 if truth is None:
                     continue
+                if spacing:
+                    floor, percent = SPACING_TOLERANCES[field]
+                    absolute = max(
+                        Decimal(str(floor)),
+                        abs(Decimal(str(truth))) * Decimal(str(percent)),
+                    )
+                else:
+                    absolute = 0.5 if field == "posts_per_week" else None
                 correct = value is not None and within(
                     value,
                     truth,
                     0.02 if field == "followers" else 0.10,
-                    absolute=0.5 if field == "posts_per_week" else None,
+                    absolute=absolute,
                 )
                 stats[f"{tier}_accuracy"][0] += correct
                 stats[f"{tier}_accuracy"][1] += 1
@@ -170,7 +197,11 @@ def score_metrics(cell, arm, indexed, refs, votes, day):
                     "truth": verdicts,
                 }
             )
-    return dict(stats), fields
+    return (
+        {f"spacing_{key}": value for key, value in stats.items()}
+        if spacing
+        else dict(stats)
+    ), fields
 
 
 def _title_matches(title, terms):

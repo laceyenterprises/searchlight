@@ -82,6 +82,8 @@ _POST_FIELDS = {
     "views": "integer",
     "format": "string",
 }
+METHOD_VERSION = 2
+_PUBLISHED_ON = "Use an ISO 8601 date-time when the page shows one, otherwise a date."
 
 
 class Ledger(Protocol):
@@ -126,6 +128,7 @@ class ArmCell:
     optouts: OptOuts = field(default_factory=OptOuts)
     on_withdrawn: Callable[[str, str | None], None] | None = None
     metrics_names: bool = False
+    method_version: int = METHOD_VERSION
 
 
 @dataclass(frozen=True)
@@ -219,7 +222,9 @@ def _at(value: object, path: str) -> object:
     return value
 
 
-def _schema(groups: Mapping[str, Mapping[str, str]]) -> dict:
+def _schema(
+    groups: Mapping[str, Mapping[str, str]], method_version: int = METHOD_VERSION
+) -> dict:
     return {
         "type": "object",
         "properties": {
@@ -228,7 +233,12 @@ def _schema(groups: Mapping[str, Mapping[str, str]]) -> dict:
                 "items": {
                     "type": "object",
                     "properties": {
-                        field: {"type": kind} for field, kind in fields.items()
+                        field: (
+                            {"type": kind, "description": _PUBLISHED_ON}
+                            if field == "published_on" and method_version >= 2
+                            else {"type": kind}
+                        )
+                        for field, kind in fields.items()
                     },
                     "required": ["source_url"],
                     "additionalProperties": False,
@@ -290,7 +300,12 @@ def _brief(cell: ArmCell) -> str:
         "Report the exact profile and author handles. For a feed, return up to 50 recent posts with their "
         "dates, public engagement counts and media format. Mark reposts, quotes and replies explicitly. "
         "Set is_repost and is_quote to false only when the post is neither a repost nor a quote. "
-        f"{subject}"
+        + (
+            f"For published_on, {_PUBLISHED_ON} "
+            if cell.method_version >= 2 and cell.task in {"metrics", "content"}
+            else ""
+        )
+        + subject
     )
 
 
@@ -433,6 +448,7 @@ class StructuredArms:
             cell.account,
             cell.on_withdrawn,
             metrics_names=cell.metrics_names,
+            keep_publish_time=cell.method_version >= 2,
         )
         if arm == EXA_PEOPLE and cell.task in {"discovery", "metrics", "content"}:
             return self._exa(cell, evidence)
@@ -606,7 +622,7 @@ class StructuredArms:
         if surface.generic_surface:
             raise ArmError("Exa people category is unavailable")
         groups = _groups(cell.task)
-        schema = _schema(groups)
+        schema = _schema(groups, cell.method_version)
         if "profiles" in groups:
             # The search result itself is the profile citation.
             schema["properties"]["profiles"]["items"]["required"] = []
@@ -757,7 +773,7 @@ class StructuredArms:
             "task_spec": {
                 "output_schema": {
                     "type": "json",
-                    "json_schema": _schema(groups),
+                    "json_schema": _schema(groups, cell.method_version),
                 }
             },
         }

@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
 from urllib.parse import parse_qs, urlsplit
 
@@ -22,6 +22,12 @@ class Record:
     as_of: str
     source_url: str
     via: str
+
+
+@dataclass(frozen=True)
+class PostRecord(Record):
+    published_at: str | None
+    time_precision: str
 
 
 @dataclass(frozen=True)
@@ -197,17 +203,31 @@ def post_link(value: object) -> tuple[str, str | None, str] | None:
     return None
 
 
-def evidence_date(value: object, observed_on: date) -> str | None:
+def publication(value: object) -> tuple[str, str | None] | None:
+    """Return the source date and an ISO UTC minute when time of day is given."""
     if not isinstance(value, str):
         return None
     try:
-        parsed = datetime.fromisoformat(value).date()
+        return date.fromisoformat(value).isoformat(), None
     except ValueError:
         try:
-            parsed = parsedate_to_datetime(value).date()
-        except (ValueError, TypeError, OverflowError):
-            return None
-    return parsed.isoformat() if parsed <= observed_on else None
+            timestamp = datetime.fromisoformat(value)
+        except ValueError:
+            try:
+                timestamp = parsedate_to_datetime(value)
+            except (ValueError, TypeError, OverflowError):
+                return None
+    try:
+        utc = timestamp.replace(tzinfo=timestamp.tzinfo or UTC).astimezone(UTC)
+    except (ValueError, OverflowError):
+        return timestamp.date().isoformat(), None
+    return timestamp.date().isoformat(), utc.isoformat(timespec="minutes")
+
+
+def evidence_date(value: object, observed_on: date) -> str | None:
+    if (parsed := publication(value)) and parsed[0] <= observed_on.isoformat():
+        return parsed[0]
+    return None
 
 
 def count(value: object, field_name: str, result: ArmResult) -> int | None:
@@ -241,6 +261,7 @@ class Evidence:
     account: PublicAccount | None = None
     on_withdrawn: Callable[[str, str | None], None] | None = None
     metrics_names: bool = False
+    keep_publish_time: bool = True
 
     def record(
         self, field_name: str, value: bool | int | str, as_of: str, url: str
@@ -336,11 +357,26 @@ class Evidence:
                 or post_id in seen
             ):
                 continue
-            as_of = evidence_date(row.get("published_on"), self.observed_on)
-            if as_of is None:
+            published = publication(row.get("published_on"))
+            if not published or published[0] > self.observed_on.isoformat():
                 continue
+            as_of, timestamp = published
             seen.add(post_id)
-            result.records.append(self.record("post", True, as_of, url))
+            if self.keep_publish_time:
+                post_record = PostRecord(
+                    self.task,
+                    self.subject,
+                    "post",
+                    True,
+                    as_of,
+                    url,
+                    self.arm,
+                    timestamp,
+                    "minute" if timestamp else "day",
+                )
+            else:
+                post_record = self.record("post", True, as_of, url)
+            result.records.append(post_record)
             for key in ("reactions", "comments", "views"):
                 value = count(row.get(key), key, result)
                 if value is not None:

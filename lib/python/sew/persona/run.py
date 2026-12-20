@@ -36,6 +36,7 @@ from .arms.search import (
 from .arms.structured import (
     EXA_PEOPLE,
     FIRECRAWL_STRUCTURED,
+    METHOD_VERSION,
     PARALLEL_TASK,
     AlexandriaTool,
     ArmCell,
@@ -214,6 +215,10 @@ class RunPlan:
     @property
     def pin(self):
         return self.view["approval"]
+
+    @property
+    def method_version(self):
+        return self.pin.get("method_version", 1)
 
     @property
     def optouts(self):
@@ -399,7 +404,8 @@ def plan_run(
         arm: prof for arm, prof in load_search_profiles().items() if prof.runnable
     }
     manifest_path = directory / "manifest.json"
-    if manifest_path.is_file() and (sonar := _legacy_sonar(read_json(manifest_path))):
+    prior = read_json(manifest_path) if manifest_path.is_file() else None
+    if sonar := _legacy_sonar(prior):
         search = dict(sorted({**search, _RETIRED_SONAR: sonar}.items()))
     executors = recipe_executors(search)
     recipe = load_recipe(recipe_path, executors)
@@ -471,6 +477,8 @@ def plan_run(
         "cells": [{"task": cell.task, "subject": cell.subject} for cell in cells],
         "arms": list(arms),
     }
+    if prior is None or "method_version" in prior:
+        pin["method_version"] = METHOD_VERSION
     if extractor_harness:
         # Absent for the API extractor, so existing manifests keep their pin.
         pin["extractor_harness"] = {
@@ -932,6 +940,7 @@ def _execute_step(
                     optouts,
                     on_withdrawn,
                     metrics_names=metrics_names,
+                    method_version=getattr(plan, "method_version", METHOD_VERSION),
                 ),
             )
         except CallBlocked:
@@ -953,10 +962,23 @@ def _execute_step(
     )
 
 
-def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None, current_day=None):
+def collect_steps(
+    plan,
+    cell,
+    steps,
+    execute,
+    credentials,
+    *,
+    benchmark_arm=None,
+    current_day=None,
+    comparison_records=None,
+):
     """Union discovery evidence and stop at the first usable result for other tasks."""
     records, traps, outcomes = {}, [], []
+    selected = None
     for step in steps:
+        if selected is not None and step not in _STRUCTURED:
+            continue
         usable = False
         outcome = None
         detail = {}
@@ -1015,11 +1037,22 @@ def collect_steps(plan, cell, steps, execute, credentials, *, benchmark_arm=None
             for key, value in _reason_detail(saved.get("reason")).items():
                 saved.setdefault(key, value)
         outcomes.append(saved)
-        if cell.task != "discovery" and any(
-            record["field"] != "creator_name" for record in records.values()
+        if (
+            selected is None
+            and cell.task != "discovery"
+            and any(record["field"] != "creator_name" for record in records.values())
         ):
-            break
-    return list(records.values()), traps, outcomes
+            if comparison_records is None:
+                break
+            selected = [
+                {**row, "source_arms": list(row["source_arms"])}
+                for row in records.values()
+            ]
+    if comparison_records is not None:
+        comparison_records.extend(
+            row for row in records.values() if row["field"] in {"post", "followers"}
+        )
+    return selected if selected is not None else list(records.values()), traps, outcomes
 
 
 def _cell_result(plan, cell, arm, execute, meter, credentials):

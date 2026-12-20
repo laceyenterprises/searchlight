@@ -738,6 +738,7 @@ def _persona_remeasure(args):
     result = remeasure(
         args.pack,
         baseline_path=args.baseline,
+        baseline_posts_path=args.baseline_posts,
         max_usd=args.max_usd,
         extractor_model=args.extractor_model or DEFAULT_MODEL,
         tools_path=args.firecrawl_tools,
@@ -2587,6 +2588,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--baseline",
         type=Path,
         help="local CSV with followers, posts_per_week and/or engagement_rate",
+    )
+    persona_remeasure.add_argument(
+        "--baseline-posts",
+        type=Path,
+        help="local post analytics CSV with published and impressions",
     )
     persona_remeasure.add_argument(
         "--max-usd", help="maximum spend for the refresh (defaults to the pack's cap)"

@@ -943,6 +943,7 @@ def test_same_day_resume_keeps_the_pre_retirement_sonar_pin(inputs):
     fresh = plan_for(inputs)
     arm = "perplexity.sonar"
     original_pin = deepcopy(fresh.pin)
+    assert original_pin.pop("method_version") == 2
     original_pin["profiles"][arm] = (
         "1dc4181c5bc44fe7b405b8bbebe7e005329bfc801849ff72ae9b1213fdba6c30"
     )
@@ -957,6 +958,7 @@ def test_same_day_resume_keeps_the_pre_retirement_sonar_pin(inputs):
 
     resumed = plan_for(inputs)
     assert resumed.pin == original_pin
+    assert resumed.method_version == 1
     transport = BenchTransport()
     with pytest.raises(PersonaError, match="matching approved"):
         bench.run(resumed, approved=fresh.pin, transport=transport, resolver=resolver)

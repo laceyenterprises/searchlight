@@ -1,9 +1,11 @@
 """Render a persona study from its pinned run and graded results."""
 
 from collections import defaultdict
+import csv
 from datetime import date
 from decimal import Decimal
 from math import isfinite
+from io import StringIO
 from pathlib import Path
 from shlex import join
 from tempfile import TemporaryDirectory
@@ -15,7 +17,7 @@ from ..catalog import module_root
 from ..insight.report import validate
 from ..runner import atomic_write_json
 from .arms.evidence import opted_out
-from .arms.records import profile
+from .arms.records import profile, post_link
 from .catalog import SET_DIR, TASK_FAMILIES, load_set
 from .grade import FOLLOWER_LABELS
 from .grade_scores import TIERS
@@ -31,6 +33,17 @@ from .run import (
     valid_step_reason,
 )
 from .spend import StudyLedger
+from .spacing import (
+    CAVEAT,
+    MIN_RECALL,
+    POST_HEADERS,
+    SPACING_FIELDS,
+    bucket_table,
+    compare_posts,
+    markdown_table,
+    post_csv_rows,
+    post_samples,
+)
 
 SCHEMA = "sew-persona-summary"
 TASK_LABELS = {
@@ -82,11 +95,20 @@ def metric_label(metric):
 def _metric_names(task):
     names = set(METRICS[task].split())
     if task == "metrics":
-        return names | {
+        graded = {
             f"{tier}_{metric}"
             for tier in TIERS
             for metric in ("accuracy", "coverage", "cost_per_correct_answer")
         }
+        return (
+            names
+            | graded
+            | {
+                f"spacing_{metric}"
+                for metric in names | graded
+                if not metric.endswith("_cost_per_correct_answer")
+            }
+        )
     if task == "discovery":
         names.update(f"followers_{label}" for label in FOLLOWER_LABELS)
     return names | {"cost_per_correct_answer"}
@@ -376,6 +398,79 @@ def _public_voices(directory, grading, optouts):
     return sorted(voices, key=lambda row: row["voice"])
 
 
+def _spacing_summary(grading, day, optouts, eligible_subjects):
+    by_voice = defaultdict(list)
+    for row in grading["cells"]:
+        if "spacing_accounts" in row["details"]:
+            by_voice[row["subject"]].append(row)
+    comparisons, public_posts, measurements = [], [], []
+    for index, (subject, rows) in enumerate(sorted(by_voice.items()), 1):
+        if eligible_subjects is not None and subject not in eligible_subjects:
+            continue
+        details = [row["details"] for row in rows]
+        if any(
+            opted_out(identity, optouts)
+            for item in details
+            for identity in (item["spacing_name"], *item["spacing_accounts"])
+        ):
+            continue
+        evidence = [
+            record for item in details for record in item.get("spacing_evidence", ())
+        ]
+        if any(opted_out(record["source_url"], optouts) for record in evidence):
+            continue
+        voice = f"voice-{index:02d}"
+        for row in rows:
+            item = row["details"]
+            metrics = defaultdict(dict)
+            for field in item.get("spacing_fields", ()):
+                if field["value"] is not None:
+                    platform, key = field["field"].split(".", 1)
+                    metrics[platform][key] = field["value"]
+            for field, value in item["spacing_counts"].items():
+                platform, key = field.split(".", 1)
+                metrics[platform][key] = value
+            recall = item["post_recall"]
+            for platform in sorted(metrics.keys() | recall.keys()):
+                measurements.append(
+                    {
+                        "voice_id": voice,
+                        "arm": row["arm"],
+                        "platform": platform,
+                        "metrics": metrics[platform],
+                        "recall": recall.get(platform),
+                    }
+                )
+        for platform, sample in post_samples(evidence).items():
+            results = compare_posts(
+                voice, platform, (post for post, _ in sample.values()), day
+            )
+            comparisons.extend(results)
+            counts = [
+                record
+                for record in evidence
+                if record["field"] == "followers"
+                and (
+                    account := profile(record["source_url"])
+                    or post_link(record["source_url"])
+                )
+                and account[0] == platform
+            ]
+            if any(row["as_of"] for row in counts) and all(
+                row["value"] >= FOLLOWER_FLOOR for row in counts
+            ):
+                public_posts.extend(
+                    dict(zip(POST_HEADERS, row)) for row in post_csv_rows(results)
+                )
+    if by_voice:
+        return {
+            "measurements": measurements,
+            "buckets": bucket_table(comparisons),
+            "posts": public_posts,
+        }
+    return None
+
+
 def validate_summary(summary):
     schema = read_json(module_root() / "config/persona/summary.schema.json")
     if validate(summary, schema):
@@ -437,8 +532,10 @@ def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=Fa
         frozenset().union(*(policy.accounts for policy in policies)),
         frozenset().union(*(policy.names for policy in policies)),
     )
+    eligible_subjects = None
     if study:
-        _, optouts = optouts.exclude(study.panel)
+        eligible, optouts = optouts.exclude(study.panel)
+        eligible_subjects = {creator.id for creator in eligible}
     summary = {
         "schema": SCHEMA,
         "schema_version": 1,
@@ -466,6 +563,10 @@ def summarize(directory: Path, study_id=None, *, optout_path=None, publishing=Fa
     }
     if recorded := _grading_summary(grading.get("grading")):
         summary["grading"] = recorded
+    if spacing := _spacing_summary(
+        grading, date.fromisoformat(day), optouts, eligible_subjects
+    ):
+        summary["spacing"] = spacing
     # Freeze only the executable arms that matter to this study's ranking or
     # input recipe. Catalog retirement can then leave historical bundles intact.
     frozen = defaultdict(list)
@@ -590,13 +691,55 @@ def render(summary):
         lines += ["", "| Measure | Arm | Score (95% range) |", "| --- | --- | --- |"]
         for arm, row in sorted(data["arms"].items()):
             for name, score in sorted(row["scores"].items()):
-                if name != metric:
+                if name != metric and not name.startswith("spacing_"):
                     lines.append(
                         f"| {metric_label(name)} | `{arm}` | {score_text(name, score)} |"
                     )
         steps = ", ".join(f"`{arm}`" for arm in summary["recipe"]["tasks"][task])
         rule = "union" if task == "discovery" else "fallback order"
         lines += ["", f"Recipe {rule} — {steps}.", ""]
+    if spacing := summary.get("spacing"):
+        lines += [
+            "## Spacing",
+            "",
+            CAVEAT,
+            "",
+            "[Post data](spacing.csv) includes voices eligible for public naming.",
+            "",
+            markdown_table(spacing["buckets"]),
+            "",
+            "| Spacing score | Arm | Score (95% range) |",
+            "| --- | --- | --- |",
+        ]
+        for arm, row in sorted(summary["tasks"]["metrics"]["arms"].items()):
+            for name, score in sorted(row["scores"].items()):
+                if name.startswith("spacing_"):
+                    lines.append(
+                        f"| {metric_label(name)} | `{arm}` | {score_text(name, score)} |"
+                    )
+        lines += [
+            "",
+            "| Voice | Platform | Arm | Post recall | Spacing measurements |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+        for row in spacing["measurements"]:
+            recall = row["recall"]
+            completeness = (
+                f"{recall['value']:.0%} ({recall['basis'].replace('_', ' ')})"
+                if recall
+                else "—"
+            )
+            if recall and recall["value"] < MIN_RECALL:
+                completeness += " · incomplete sample"
+            metrics = ", ".join(
+                f"`{field}` {row['metrics'][field]:.3g}"
+                for field in SPACING_FIELDS
+                if field in row["metrics"]
+            )
+            lines.append(
+                f"| {row['voice_id']} | {row['platform']} | `{row['arm']}` | {completeness} | {metrics or '—'} |"
+            )
+        lines.append("")
     if summary["discovered_voices"]:
         lines += [
             "## Verified discovery profiles",
@@ -646,13 +789,20 @@ def render(summary):
 def bundle_files(summary):
     from .dashboard import render_dashboard
 
-    return {
+    files = {
         "REPORT.md": render(summary),
         "dashboard.html": render_dashboard(summary),
         "recipe.yaml": yaml.safe_dump(summary["recipe"]),
         "methodology.md": _methodology(summary),
         "reproduce.md": _reproduce(summary),
     }
+    if spacing := summary.get("spacing"):
+        stream = StringIO(newline="")
+        writer = csv.DictWriter(stream, POST_HEADERS)
+        writer.writeheader()
+        writer.writerows(spacing["posts"])
+        files["spacing.csv"] = stream.getvalue()
+    return files
 
 
 def _methodology(summary):

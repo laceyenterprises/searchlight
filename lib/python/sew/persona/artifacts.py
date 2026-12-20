@@ -8,7 +8,7 @@ from urllib.parse import unquote
 from ..governed_credentials import PLACEHOLDER
 from ..providers import CredentialUnavailable
 from .arms.evidence import _CONTACT, _URL_IN_VALUE, _iso_date, _valid_value, opted_out
-from .arms.records import post_link, profile, web_parts
+from .arms.records import post_link, profile, publication, web_parts
 from .arms.search import FIELDS
 from .arms.structured import _community_url, _job_url
 from .policy import PersonaError, _identity_text
@@ -227,7 +227,7 @@ def project(raw, cell, arm, day, credentials, optouts, *, metrics_names=False):
         }
         if value.casefold() not in {item.casefold() for item in allowed.get(field, ())}:
             return None
-    return {
+    projected = {
         "task": task,
         "persona_or_subject": subject,
         "field": field,
@@ -236,3 +236,18 @@ def project(raw, cell, arm, day, credentials, optouts, *, metrics_names=False):
         "source_url": url,
         "via": arm,
     }
+    if field == "post" and record.get("time_precision") is not None:
+        timestamp, precision = record.get("published_at"), record["time_precision"]
+        parsed = publication(timestamp)
+        if not (
+            (precision == "day" and timestamp is None)
+            or (
+                precision == "minute"
+                and parsed
+                and parsed[1] == timestamp
+                and not unsafe_text(timestamp, credentials, optouts)
+            )
+        ):
+            raise PersonaError("invalid persona post timestamp")
+        projected.update(published_at=timestamp, time_precision=precision)
+    return projected
