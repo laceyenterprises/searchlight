@@ -928,6 +928,8 @@ Hosts without selector support report a model/provider-selector error.
 or `SEW_CLAUDE_TOKEN_POOL`. Select a role such as `pool-a` with broker auth and at
 least one Claude Code grading role. Choose either a pool or an explicit broker
 provider. The host selects the account when the invocation starts or resumes.
+If initial pool selection fails for a fresh regrade, the same command can
+be retried with the same output name once an account is available.
 Each Claude Code call uses the bound account until a switch. A subscription
 limit or a streak of `harness_auth_failed` replies reaching
 `--auth-failure-threshold` (default five) triggers a new pool selection. The
@@ -938,8 +940,8 @@ on the new account. Completed checkpoints stay in use.
 `--max-account-switches N` caps account changes per invocation, including a
 resume that binds a different account. It defaults to two. Set it to zero to
 keep the initial account. If the cap prevents a change or no account is
-eligible, grading stops with the available reset time. For a grade with an
-explicit broker provider, resume with the new provider and
+eligible, grading reports why it stopped and shows any available reset time.
+For a grade with an explicit broker provider, resume with the new provider and
 `--account-switch-reason TEXT` to authorize that provider change. Pool
 resumes must use the same pool. Models, harnesses, auth mode and method pins
 must still match.
@@ -952,5 +954,6 @@ Triggers include `usage_limit`, `auth_failures`, `resume`, `operator`, and
 changes in its schedule. Account-tracked grades meter calls by provider and
 report the account count and switch times. Published bundles use stable labels
 such as `account-1` and `account-2` in first-use order, preserve harness IDs
-and omit free-text operator decisions. Reproduction instructions use
-`--claude-token-pool POOL_ROLE` for pooled grades.
+and omit free-text operator decisions. Published JSON substitutes `POOL_ROLE`
+for local pool names, matching `--claude-token-pool POOL_ROLE` in the
+reproduction instructions.

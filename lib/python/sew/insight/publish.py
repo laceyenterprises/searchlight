@@ -175,6 +175,7 @@ class _PublicAccounts:
         after = entry.get("replaced_by")
         return {
             **entry,
+            "pool": "POOL_ROLE" if entry.get("pool") else entry.get("pool"),
             "requests": before,
             "replaced_by": self._label(after)
             if isinstance(after, str)
@@ -196,6 +197,8 @@ class _PublicAccounts:
                 value, str
             ):
                 public[key] = self._label(value)
+            elif key == "pool" and isinstance(value, str) and value:
+                public[key] = "POOL_ROLE"
             elif (
                 key == "provider"
                 and isinstance(value, str)

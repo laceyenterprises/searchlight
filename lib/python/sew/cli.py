@@ -1317,9 +1317,8 @@ def _insight_grade(args):
             return 3
         except GradeUsageLimit as exc:
             if args.insight_command == "regrade" and not args.resume and not exc.during_preflight:
-                reset = f" (resets {exc.reset_at})" if exc.reset_at else ""
                 raise SchemaError(
-                    f"Claude subscription limit reached{reset}. "
+                    f"{exc.stop_message} "
                     "Run the same command with --resume to resume the grade."
                 ) from None
             raise

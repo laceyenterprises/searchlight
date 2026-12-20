@@ -110,7 +110,7 @@ def insight_token_pool(monkeypatch):
             self,
             harness,
             *,
-            model,
+            model=None,
             pool=None,
             exclude_providers=None,
             consumer=None,

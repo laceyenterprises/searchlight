@@ -15,6 +15,7 @@ from .run import now
 DEFAULT_MAX_ACCOUNT_SWITCHES = 2
 AUTH_FAILURE = "harness_auth_failed"
 IDENTITY_CHANGED = "grading model/auth identity changed; regrade in a new tree"
+SUBSCRIPTION_LIMIT = "Claude subscription limit reached"
 REASONS = {
     "usage_limit": "The bound account reached its subscription limit.",
     "auth_failures": "The bound account reached the consecutive authentication failure threshold.",
@@ -25,16 +26,27 @@ REASONS = {
 
 
 class GradeUsageLimit(InsightError):
-    def __init__(self, reset_at: str | None, *, during_preflight: bool = False) -> None:
+    def __init__(
+        self,
+        reset_at: str | None,
+        *,
+        during_preflight: bool = False,
+        reason: str = SUBSCRIPTION_LIMIT,
+    ) -> None:
         self.reset_at = reset_at
         self.during_preflight = during_preflight
+        self.reason = reason
         reset = f" (resets {reset_at})" if reset_at else ""
-        recovery = (
-            "Run the same command after the limit resets."
-            if during_preflight
-            else "Run the same command to resume the grade."
-        )
-        super().__init__(f"Claude subscription limit reached{reset}. {recovery}")
+        self.stop_message = f"{reason}{reset}."
+        if during_preflight:
+            recovery = (
+                "Run the same command after the limit resets."
+                if reset_at or reason == SUBSCRIPTION_LIMIT
+                else "Run the same command once an account is available."
+            )
+        else:
+            recovery = "Run the same command to resume the grade."
+        super().__init__(f"{self.stop_message} {recovery}")
 
 
 def auth_failure(exc: BaseException) -> bool:
@@ -130,7 +142,7 @@ class AccountRouter:
         self.auth_failures = 0
         self.terminal = None
 
-    def _select(self, requests, role=None):
+    def _select(self, requests, role=None, *, trigger=None):
         identity = (
             requests[role]
             if role
@@ -146,17 +158,23 @@ class AccountRouter:
             or (expiry := _reset_time(reset)) is None
             or expiry > instant
         ]
+        model = identity["model"]
         try:
             receipt = host.get_host().harness_auth(
                 "claude-code",
-                model=identity["model"],
+                model=None if model == "harness default" else model,
                 pool=self.pool,
                 exclude_providers=excluded,
                 consumer=self.consumer,
             )
         except PoolUnavailable as exc:
+            reason = "No eligible account in the Claude token pool"
+            if trigger == "auth_failures":
+                reason += " after repeated authentication failures"
             raise GradeUsageLimit(
-                exc.earliest_reset_at, during_preflight=self.provider is None
+                exc.earliest_reset_at,
+                during_preflight=self.provider is None,
+                reason=reason,
             ) from None
         provider = receipt.get("provider")
         if (
@@ -195,7 +213,7 @@ class AccountRouter:
             self.meta["requests"] = requests
             return requests
 
-    def _check_switch_limit(self, previous):
+    def _check_switch_limit(self, previous, *, trigger=None):
         if self.generation < self.max_switches:
             return
         record_switch(
@@ -220,11 +238,23 @@ class AccountRouter:
                 None,
             )
         )
-        raise GradeUsageLimit(reset)
+        reason = "Account switch limit reached"
+        if trigger == "auth_failures":
+            reason += " after repeated authentication failures"
+        raise GradeUsageLimit(reset, reason=reason)
 
     def _switch(self, previous, requests, trigger):
+        original = self.meta.copy()
+        history = self.meta.get("request_identity_history")
         record_switch(self.meta, previous, requests, trigger, self.pool, self.consumer)
-        self.persist()
+        try:
+            self.persist()
+        except BaseException:
+            if history is not None:
+                history.pop()
+            self.meta.clear()
+            self.meta.update(original)
+            raise
         self.generation += 1
 
     def clear_auth_failures(self, generation):
@@ -237,7 +267,9 @@ class AccountRouter:
             with self.lock:
                 if self.terminal is not None:
                     if isinstance(self.terminal, GradeUsageLimit):
-                        raise GradeUsageLimit(self.terminal.reset_at)
+                        raise GradeUsageLimit(
+                            self.terminal.reset_at, reason=self.terminal.reason
+                        )
                     if isinstance(self.terminal, OSError):
                         raise OSError(str(self.terminal))
                     raise HostUnavailable(str(self.terminal))
@@ -262,8 +294,8 @@ class AccountRouter:
                     self.refused[provider] = reset
                     try:
                         previous = self.meta["requests"]
-                        self._check_switch_limit(previous)
-                        provider, requests = self._select(previous, role)
+                        self._check_switch_limit(previous, trigger=trigger)
+                        provider, requests = self._select(previous, role, trigger=trigger)
                         self._switch(previous, requests, trigger)
                         self.provider = provider
                         self.auth_failures = 0

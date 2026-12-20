@@ -965,6 +965,8 @@ def test_publish_labels_both_grading_accounts_by_identity_field(
                     assert value in {"account-1", "account-2"}
                 elif field == "claude_calls_by_provider":
                     assert set(value) <= {"account-1", "account-2"}
+                elif field == "pool" and isinstance(value, str):
+                    assert value == "POOL_ROLE"
                 else:
                     check_identity_fields(value)
 

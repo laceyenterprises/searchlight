@@ -1646,13 +1646,35 @@ def grade_run(
         descriptors = {kind: _describe(instance) for kind, instance in models.items()}
         return models, identities, descriptors
 
-    # Probe a fresh explicit identity before creating its directory. A pool probe
-    # can switch accounts, so it needs the pinned manifest and tree lock first.
+    lock = threading.RLock()
+    meta = {}
+    meta_path = gdir / "grading.json"
+    persist = partial(write_json, meta_path, meta, private=private, durable=True)
+    router = (
+        AccountRouter(
+            claude_token_pool,
+            consumer_tag("grade", manifest.get("run_id", run_dir.name), grading),
+            max_account_switches,
+            auth_failure_threshold or DEFAULT_AUTH_FAILURE_THRESHOLD,
+            lock,
+            meta,
+            persist,
+        )
+        if claude_token_pool
+        else None
+    )
+    # Fresh regrades must be able to retry initial account selection with the
+    # same output name. Probes that can switch accounts still need the tree lock.
+    bound_fresh = fresh_tree and router is not None
     probed = (
         auth_failure_threshold is not None and not tree_exists and not claude_token_pool
     )
-    if probed:
+    if probed or bound_fresh:
         initial_models, requests, initial_descriptors = describe_transports()
+    if bound_fresh:
+        requests = router.bind(requests, None)
+        meta.pop("requests")
+    if probed:
         _preflight_models(initial_models, requests)
     try:
         gdir.mkdir(mode=0o700 if private else 0o777, exist_ok=not fresh_tree)
@@ -1662,7 +1684,6 @@ def grade_run(
     # Pin the method before any worker writes an artifact. Two concurrent
     # invocations must agree even when the tree started empty.
     local = threading.local()
-    lock = threading.RLock()
     arm_ids = sorted(manifest["profiles"])
     errors: list[str] = []
     failed_questions: set[str] = set()
@@ -1674,6 +1695,7 @@ def grade_run(
     stopped = threading.Event()
     auth_failures = 0
     reset_at = None
+    pool_stop = None
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         _wait_for_lock(
@@ -1683,9 +1705,8 @@ def grade_run(
             lock_deadline,
         )
         started_at = now()
-        meta_path = gdir / "grading.json"
         if meta_path.is_file():
-            meta = read_json(meta_path)
+            meta.update(read_json(meta_path))
             recorded = meta.get("extraction_version", EXTRACT_V1)
             recorded_mode = meta.get("extract_mode", "per-cell")
             if extraction_version not in (None, recorded) or extract_mode not in (
@@ -1707,13 +1728,13 @@ def grade_run(
             extract_mode = extract_mode or (
                 "per-cell" if extraction_version == EXTRACT_V1 else "per-result"
             )
-            meta = {
-                "version": GRADE_VERSION,
-                "created_at": started_at,
-                "seed": seed
+            meta.update(
+                version=GRADE_VERSION,
+                created_at=started_at,
+                seed=seed
                 if seed is not None
                 else random.SystemRandom().getrandbits(32),
-            }
+            )
         _check_method(extraction_version, extract_mode)
         meta.update(extraction_version=extraction_version, extract_mode=extract_mode)
         if seed is not None and seed != meta["seed"]:
@@ -1736,26 +1757,18 @@ def grade_run(
                 meta["pdf_reader"],
             ]
         meta["pdf_reader"] = pdf_reader
-        if not probed:
+        if not (probed or bound_fresh):
             initial_models, requests, initial_descriptors = describe_transports()
         previous_requests = meta.get("requests")
         if previous_requests is None and any(gdir.glob("extract/*/*.json")):
             previous_requests = {kind: meta.get(kind) for kind in requests}
-        consumer = consumer_tag("grade", manifest.get("run_id", run_dir.name), grading)
-        persist = partial(write_json, meta_path, meta, private=private, durable=True)
-        router = None
-        if claude_token_pool:
-            router = AccountRouter(
-                claude_token_pool,
-                consumer,
-                max_account_switches,
-                auth_failure_threshold or DEFAULT_AUTH_FAILURE_THRESHOLD,
-                lock,
-                meta,
-                persist,
-            )
-            requests = router.bind(requests, previous_requests)
+        if router is not None:
+            if bound_fresh and previous_requests is None:
+                meta["requests"] = requests
+            else:
+                requests = router.bind(requests, previous_requests)
         else:
+            consumer = consumer_tag("grade", manifest.get("run_id", run_dir.name), grading)
             check_requests(
                 previous_requests, requests, account_switch_reason is not None
             )
@@ -1765,7 +1778,7 @@ def grade_run(
                     meta, previous_requests, None, "pool_exhausted", None, consumer
                 )
                 persist()
-                raise GradeUsageLimit(None)
+                raise GradeUsageLimit(None, reason="Account switch limit reached")
             if auth_failure_threshold is not None and not probed:
                 _preflight_models(initial_models, requests)
             if switched:
@@ -1909,14 +1922,14 @@ def grade_run(
                         )
 
         def call(payload):
-            nonlocal reset_at
+            nonlocal pool_stop
             if router is None or not requests[kind].get("pool"):
                 return dispatch(payload)
             try:
                 return router.call(kind, partial(dispatch, payload))
             except GradeUsageLimit as exc:
                 with lock:
-                    reset_at = exc.reset_at
+                    pool_stop = exc
                     stopped.set()
                 raise ClaudeUsageLimit(exc.reset_at) from None
 
@@ -1961,6 +1974,8 @@ def grade_run(
             _run_workers(pool, width, safe, jobs, stopped)
         if auth_failure_threshold is not None and auth_failures >= auth_failure_threshold:
             raise GradeAuthAbort(auth_failures)
+        if pool_stop is not None:
+            raise pool_stop
         if stopped.is_set():
             raise GradeUsageLimit(reset_at)
         for job, exc in capped:

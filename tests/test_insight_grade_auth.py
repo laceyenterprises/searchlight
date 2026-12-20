@@ -592,7 +592,9 @@ def test_pool_switch_cap(tmp_path, grading_case, insight_token_pool, limit, caps
         cli.main([*command, *_BROKER, *_POOL, "--max-account-switches", str(limit)])
         == 2
     )
-    assert _RESET in capsys.readouterr().err
+    message = capsys.readouterr().err
+    assert _RESET in message
+    assert "Account switch limit reached" in message
     assert len(insight_token_pool.requests) == limit + 1
     meta = _grade_meta(tmp_path)
     assert [entry["trigger"] for entry in meta["request_identity_history"]] == [
@@ -629,6 +631,86 @@ def test_pool_unavailable_uses_host_reset(tmp_path, grading_case, insight_token_
         )
     assert stopped.value.reset_at == insight_token_pool.reset_at
     assert "request_identity_history" not in _grade_meta(tmp_path)
+
+
+def test_pool_exhausted_by_auth_failures_reports_auth(
+    grading_case, insight_token_pool, capsys
+):
+    def respond(model, stage, payload):
+        if stage == "extract":
+            raise JudgeTransportError(_AUTH_ERROR)
+
+    command, _ = grading_case(respond)
+    command += [*_BROKER, *_POOL, "--auth-failure-threshold", "1"]
+    assert cli.main(command) == 2
+    assert "No eligible account in the Claude token pool after repeated authentication failures" in (
+        capsys.readouterr().err
+    )
+    assert len(insight_token_pool.requests) == 3
+
+
+def test_fresh_pooled_regrade_can_retry_after_cooldown(
+    tmp_path, grading_case, insight_token_pool, capsys
+):
+    command, _ = grading_case(lambda *_: None)
+    command[1] = "regrade"
+    command += [*_BROKER, *_POOL, "--extraction", "extract-v2", "--out", "retry"]
+    insight_token_pool.providers = ()
+    insight_token_pool.reset_at = _RESET
+
+    assert cli.main(command) == 2
+    message = capsys.readouterr().err
+    assert _RESET in message
+    assert "Run the same command after the limit resets." in message
+    assert not (tmp_path / "retry").exists()
+
+    insight_token_pool.providers = ("provider-a",)
+    assert cli.main(command) == 0
+    meta = read_json(tmp_path / "retry" / "grading.json")
+    assert meta["requests"]["judge"]["broker_provider"] == "provider-a"
+    assert len(insight_token_pool.requests) == 2
+
+
+def test_pool_omits_unpinned_model_selector(tmp_path, grading_case, insight_token_pool):
+    _, factory = grading_case(lambda *_: None, harness_auth="broker", model_id=None)
+    grade.grade_run(
+        tmp_path,
+        extractor=factory,
+        judge=factory,
+        claude_token_pool="pool-a",
+        progress=None,
+    )
+    [(model, _, _)] = insight_token_pool.requests
+    assert model is None
+    assert _grade_meta(tmp_path)["requests"]["judge"]["model"] == "harness default"
+
+
+def test_failed_pool_switch_does_not_reach_final_manifest(
+    tmp_path, grading_case, insight_token_pool, monkeypatch
+):
+    def respond(model, stage, payload):
+        if stage == "extract":
+            raise ClaudeUsageLimit(_RESET)
+
+    def fail_durable_write(path, data, **kwargs):
+        if kwargs.get("durable") and path.name == "grading.json":
+            raise OSError("switch write failed")
+        write_json(path, data, **kwargs)
+
+    _, factory = grading_case(respond, harness_auth="broker")
+    monkeypatch.setattr(grade, "write_json", fail_durable_write)
+    with pytest.raises(OSError, match="switch write failed"):
+        grade.grade_run(
+            tmp_path,
+            extractor=factory,
+            judge=factory,
+            claude_token_pool="pool-a",
+            progress=None,
+        )
+    meta = _grade_meta(tmp_path)
+    assert "request_identity_history" not in meta
+    assert meta["requests"]["judge"]["broker_provider"] == "provider-a"
+    assert len(insight_token_pool.requests) == 2
 
 
 def test_pool_resume_counts_against_the_cap_and_validates_pins(
