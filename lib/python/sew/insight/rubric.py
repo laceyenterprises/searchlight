@@ -209,25 +209,35 @@ class _Calls:
         stage = "claim_inventory"
         payload = claims_payload(report)
         metadata = {"repair_turns": 0}
+        repair_payload = None
 
         def check(reply):
             return cited_claims(reply, report)
 
         def repair(error):
-            findings = getattr(error, "findings", None)
-            if not findings or metadata["repair_turns"] >= CLAIM_REPAIR_TURNS:
+            nonlocal repair_payload
+            if metadata["repair_turns"] >= CLAIM_REPAIR_TURNS:
                 return None
-            metadata["repair_turns"] += 1
-            return {
-                **payload,
-                "repair": {
-                    "claims": [
-                        {**finding, "text": blind.text(finding["text"])}
-                        for finding in findings
-                    ],
-                    "instructions": CLAIM_REPAIR_INSTRUCTION,
-                },
-            }
+            if inventory := getattr(error, "inventory", None):
+                repair_payload = {
+                    **payload,
+                    "repair": {
+                        "claims": [
+                            {
+                                **claim,
+                                "text": blind.text(claim["text"]),
+                                "quote": blind.text(
+                                    claim["quote"], preserve_entities=True
+                                ),
+                            }
+                            for claim in inventory
+                        ],
+                        "instructions": CLAIM_REPAIR_INSTRUCTION,
+                    },
+                }
+            if repair_payload is not None:
+                metadata["repair_turns"] += 1
+            return repair_payload
 
         model = self.model(
             "primary", stage, job, check, original_payload=payload, metadata=metadata
@@ -266,6 +276,13 @@ class _Calls:
                 return saved["reply"]
             model = self.models[role]
             requests = self.schedule.get("requests", self.schedule["models"])
+            options = {}
+            if (
+                isinstance(model, grade.HarnessJudgeTransport)
+                and stage == "claim_inventory"
+                and "repair" in payload
+            ):
+                options["delegate_reply_retry"] = True
 
             def dispatch(provider, generation):
                 model.claude_broker_provider = provider
@@ -275,6 +292,7 @@ class _Calls:
                         before_retry=lambda: self.router.clear_auth_failures(
                             generation
                         ),
+                        **options,
                     )
                 return model(payload)
 
@@ -282,7 +300,7 @@ class _Calls:
                 reply = (
                     self.router.call(role, dispatch)
                     if self.router is not None and requests[role].get("pool")
-                    else model(payload)
+                    else model(payload, **options)
                 )
             except ClaudeUsageLimit as exc:
                 # The transport and the grader both stop on a subscription limit before retrying.
@@ -707,9 +725,11 @@ def _render(summary):
             f"- {role.capitalize()} `{identity['harness']}` with `{identity['model']}`."
         )
     lines.extend(account_method_lines(summary.get("grading_accounts")))
-    if repairs := summary.get("claim_inventory_repairs"):
+    repairs = summary.get("claim_inventory_repairs") or {}
+    if (inventories := repairs.get("inventories", 0)) > 0:
+        reports = "report" if inventories == 1 else "reports"
         lines.append(
-            f"- Claim inventory repair was needed for {repairs['inventories']} reports. "
+            f"- Claim inventory repair was needed for {inventories} {reports}. "
             f"The maximum number of repair turns was {repairs['max_turns']}."
         )
     lines.extend(

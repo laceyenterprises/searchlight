@@ -200,9 +200,11 @@ def _ask(
     subscription harness times out or its process fails. A paid API model is never
     retried on transport failure here: only a harness transport raises
     ``JudgeTransportError``. An optional repair callback can supply additional
-    payloads after the ordinary reply attempts are exhausted."""
+    payloads after the ordinary reply attempts are exhausted. Each repair payload
+    gets one attempt before retryable failures return to the callback."""
     error: Exception | None = None
     replies, harness = 2, 1
+    repairing = False
     while True:
         if not replies:
             assert error is not None
@@ -210,16 +212,18 @@ def _ask(
                 break
             payload = updated
             replies = 1
+            repairing = True
         try:
             reply = model(copy.deepcopy(dict(payload)))
         except ClaudeUsageLimit:
             raise
         except JudgeTransportError as exc:
             error = exc
-            if str(exc) in HARNESS_RETRY_REASONS and harness:
+            harness_failure = str(exc) in HARNESS_RETRY_REASONS
+            if harness_failure and harness and not repairing:
                 harness -= 1
                 continue
-            if not exc.retryable_reply:
+            if not (exc.retryable_reply or (repairing and harness_failure)):
                 raise InsightError(f"model reply unusable: {exc}") from exc
             replies -= 1
             continue

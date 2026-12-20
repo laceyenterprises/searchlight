@@ -171,12 +171,13 @@ class Blinding:
         )
         return blind
 
-    def text(self, text: str) -> str:
-        text = _TRACE.sub("", html.unescape(text))
-        text = answers._URL.sub(self._replace_url, text)
-        return self.pattern.sub(
-            lambda match: self._terms.get(match[0].casefold(), "[vendor link]"), text
+    def text(self, text: str, *, preserve_entities: bool = False) -> str:
+        decoded = html.unescape(text)
+        redacted = answers._URL.sub(self._replace_url, _TRACE.sub("", decoded))
+        redacted = self.pattern.sub(
+            lambda match: self._terms.get(match[0].casefold(), "[vendor link]"), redacted
         )
+        return text if preserve_entities and redacted == decoded else redacted
 
     def _replace_url(self, match):
         raw = match[0]
@@ -353,7 +354,7 @@ def cited_claims(reply, report):
     if not isinstance(reply["claims"], list):
         raise InsightError("report claim inventory must be an array")
     claims = {}
-    findings = []
+    inventory = []
     body = " ".join(report["brief"].split())
     source_numbers = {source["n"] for source in report["sources"]}
     for index, row in enumerate(reply["claims"]):
@@ -369,6 +370,15 @@ def cited_claims(reply, report):
                 else n
                 for n in cites
             ]
+        prior_claim = {
+            "index": index,
+            "text": text,
+            "quote": raw_quote if isinstance(raw_quote, str) else "",
+            "sources": [n for n in cites if type(n) is int]
+            if isinstance(cites, list)
+            else [],
+        }
+        inventory.append(prior_claim)
         markers = {int(n) for n in _MARKER.findall(quote)} & source_numbers
         if not text or not quote:
             reason = "empty claim or quote"
@@ -384,11 +394,11 @@ def cited_claims(reply, report):
             sources = tuple(sorted(set(cites)))
             claims[text, sources] = {"text": text, "sources": list(sources)}
             continue
-        findings.append({"index": index, "text": text, "reason": reason})
-    if findings:
+        prior_claim["reason"] = reason
+    if any("reason" in claim for claim in inventory):
         error = InsightError(
             "each cited claim needs a verbatim passage containing its numbered citations"
         )
-        error.findings = findings
+        error.inventory = inventory
         raise error
     return list(claims.values())

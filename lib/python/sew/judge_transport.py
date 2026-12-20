@@ -251,6 +251,7 @@ class HarnessJudgeTransport:
         on_dispatch_skipped: Callable[[], None] | None = None,
         preserve_payload_order: bool = False,
         record_reply: Callable[[str], None] | None = None,
+        delegate_reply_retry: bool = False,
     ) -> Mapping[str, Any]:
         # A reply that is not JSON gets one more attempt. The record keeps the
         # attempt count, and the retry only gets the budget the first left, so
@@ -271,7 +272,14 @@ class HarnessJudgeTransport:
             reply_options["before_relaunch"] = before_retry
         try:
             return self._call_once(payload, **reply_options)
-        except JudgeTransportError:
+        except JudgeTransportError as exc:
+            # A caller with its own reply budget must account for each malformed reply.
+            if delegate_reply_retry and self.last_error in {
+                "response_not_json",
+                "response_not_object",
+            }:
+                exc.retryable_reply = True
+                raise
             if not self.retry_non_json or self.last_error != "response_not_json":
                 raise
             first_usage = self.usage
