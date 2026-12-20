@@ -23,6 +23,66 @@ def test_published_reports_pass():
     assert reports.check() == []
 
 
+@pytest.mark.parametrize(
+    ("sample", "expected"),
+    [
+        ("op://example/key", True),
+        ("/Users/example/work", True),
+        ("/home/example/work", True),
+        ("/private/example/work", True),
+        ("/Volumes/example/work", True),
+        (r"C:\Users\example\work", True),
+        (r"K:\Users\example\work", True),
+        pytest.param(
+            "file://example.com/" + "x" * 16384 + "/Users/example/work",
+            True,
+            id="long-file-url",
+        ),
+        ("file:///home/example/work", True),
+        ("file:///private/example/work", True),
+        ("file:///Volumes/example/work", True),
+        ("hQ_rOoT", True),
+        pytest.param(
+            "https://example.com/" + "x" * 16384 + "/agent-os",
+            True,
+            id="long-web-url",
+        ),
+        ("HTTP://EXAMPLE.COM/AGENT-OS/EXAMPLE", True),
+        ("httpſ://example.com/agent-oſ", True),
+        ("LRQ-example", True),
+        ("lrq_example", True),
+        ("lrq:example", True),
+        pytest.param("run_id" + " " * 16384 + "=example", True, id="long-run-id"),
+        ("run-id:example", True),
+        ("suite-run-id:example", True),
+        ("worker.internal", True),
+        ("worker.altcompany.internal", True),
+        ("wsb-example-20000101T0000Z", True),
+        ("gap_example-20000101T000000Z", True),
+        ("fİle:///Uſerſ/example/work", True),
+        ("rUn_ıd=example", True),
+        ("worker.ınternal", True),
+        ("artifacts.company.internal", False),
+        ("artifacts.example.internal", False),
+        ("ARTIFACTS.EXAMPLE.İNTERNAL", False),
+        ("x/Users/example/work", False),
+        ("//Users/example/work", False),
+        (":/Users/example/work", False),
+        ("gaps otherwsb", False),
+        ("otherwsb-example-20000101T0000Z", False),
+        ("other_run_id=example hq_rooted", False),
+        ("https://example.com/agent-oss", False),
+        ('https://example.com/" /agent-os', False),
+        ('file://example.com/" x/Users/example/work', False),
+    ],
+)
+def test_fast_privacy_scan_agrees_with_full_regex(sample, expected):
+    filler = "İ ß 😀 ordinary text " * 2048
+    content = f"{filler}{sample} {filler}"
+    assert bool(reports.FORBIDDEN.search(content)) == expected
+    assert reports.has_forbidden(content) == expected
+
+
 @pytest.fixture(scope="session")
 def publication(tmp_path_factory):
     tmp_path = tmp_path_factory.mktemp("publication")
