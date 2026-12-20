@@ -525,6 +525,242 @@ def test_usage_stop_resumes_completed_orders_and_calls(bench, monkeypatch):
     assert before_rerun == {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
 
 
+class InventoryJudge(Judge):
+    def __init__(self, replies):
+        super().__init__("claude-code")
+        self.replies = iter(replies)
+        self.inventories = []
+
+    def __call__(self, payload):
+        default = super().__call__(payload)
+        if "claims" not in payload["response_contract"]:
+            return default
+        self.inventories.append(payload)
+        reply = next(self.replies)
+        if isinstance(reply, Exception):
+            raise reply
+        return default if reply is None else reply
+
+
+@pytest.fixture
+def inventory_run(bench):
+    run, set_file = bench
+
+    def invoke(primary):
+        return rubric.grade_reports(
+            run,
+            set_file=set_file,
+            writer=Writer(),
+            primary=primary,
+            agreement=Judge("codex"),
+            questions=["Q2"],
+            arms=[NATIVE],
+        )
+
+    return run / "report-rubric" / rubric.VERSION, invoke
+
+
+@pytest.mark.parametrize(
+    ("quote", "reason"),
+    [
+        (
+            "The controlled baseline used 10 trials [1].",
+            "quote not found verbatim in the report",
+        ),
+        (
+            "The controlled baseline used ten trials",
+            "quote lacks marker [1] for a cited source",
+        ),
+    ],
+)
+def test_claim_inventory_repairs_and_reuses_original_checkpoint(
+    inventory_run, quote, reason
+):
+    root, invoke = inventory_run
+    rejected = {
+        "claims": [
+            {"text": "The baseline used ten trials.", "quote": quote, "sources": [1]},
+            {
+                "text": "The schedule changed.",
+                "quote": "The schedule changed [2].",
+                "sources": [],
+            },
+        ]
+    }
+    judge = InventoryJudge([rejected, rejected, None])
+    result = invoke(judge)
+    initial, retry, repair = judge.inventories
+    assert retry == initial
+    assert repair == {
+        **initial,
+        "repair": {
+            "claims": [
+                {"index": 0, "text": "The baseline used ten trials.", "reason": reason},
+                {"index": 1, "text": "The schedule changed.", "reason": "no citations"},
+            ],
+            "instructions": rubric.CLAIM_REPAIR_INSTRUCTION,
+        },
+    }
+    assert all(
+        "repair" not in payload
+        for payload in judge.calls
+        if "claims" not in payload["response_contract"]
+    )
+    pins = {"harness": judge.harness_id, "model": judge.model_id}
+    identity = rubric.sha(
+        [rubric.VERSION, "primary", pins, "claim_inventory", ("Q2", NATIVE), initial]
+    )
+    checkpoints = {
+        path.stem: saved
+        for path in (root / "calls").glob("*.json")
+        if (saved := read_json(path))["stage"] == "claim_inventory"
+    }
+    assert set(checkpoints) == {identity}
+    saved = checkpoints[identity]
+    assert saved["input_sha256"] == identity
+    assert saved["repair_turns"] == 1
+    assert len(rubric_reports.cited_claims(saved["reply"], initial["report"])) == 2
+    out = root / result["plan_id"]
+    [report] = read_json(out / "verdicts.json")["reports"]
+    assert report["repair_turns"] == 1
+    assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 1}
+    method = (out / "REPORT.md").read_text()
+    assert "Claim inventory repair was needed for 1" in method
+    assert "The maximum number of repair turns was 1." in method
+
+    resumed = InventoryJudge([])
+    assert invoke(resumed) == result
+    assert resumed.calls == []
+
+
+def test_claim_inventory_collects_failures_and_keeps_claim_indices():
+    report = {"brief": "“It’s done”—confirmed [1].", "sources": [{"n": 1}, {"n": 2}]}
+    valid = {"text": "It is done.", "quote": report["brief"], "sources": [1]}
+    rows = [
+        valid,
+        {**valid, "quote": '"It\'s done"—confirmed [1].'},
+        {**valid, "sources": [1, "2"]},
+        {**valid, "sources": []},
+        {**valid, "quote": " "},
+    ]
+    with pytest.raises(InsightError, match="^each cited claim needs") as failed:
+        rubric_reports.cited_claims({"claims": rows}, report)
+    assert failed.value.findings == [
+        {
+            "index": 1,
+            "text": valid["text"],
+            "reason": "quote not found verbatim in the report",
+        },
+        {
+            "index": 2,
+            "text": valid["text"],
+            "reason": "quote lacks marker [2] for a cited source",
+        },
+        {"index": 3, "text": valid["text"], "reason": "no citations"},
+        {"index": 4, "text": valid["text"], "reason": "empty claim or quote"},
+    ]
+
+
+def test_claim_inventory_exhausts_repairs_with_job_context(inventory_run):
+    root, invoke = inventory_run
+    replies = [
+        {"claims": [{"text": f"Claim {i}.", "quote": "", "sources": [1]}]}
+        for i in range(5)
+    ]
+    judge = InventoryJudge(replies)
+    with pytest.raises(
+        InsightError,
+        match=rf"^model reply unusable: InsightError: each cited claim needs.*"
+        rf"\(stage claim_inventory, question Q2, setup {NATIVE}\)$",
+    ):
+        invoke(judge)
+    initial, retry, *repairs = judge.inventories
+    assert initial == retry
+    assert [payload["repair"]["claims"][0]["text"] for payload in repairs] == [
+        "Claim 1.",
+        "Claim 2.",
+        "Claim 3.",
+    ]
+    assert all(
+        read_json(path)["stage"] != "claim_inventory"
+        for path in (root / "calls").glob("*.json")
+    )
+
+
+def test_claim_inventory_usage_limit_stops_during_repair(inventory_run):
+    root, invoke = inventory_run
+    rejected = {"claims": [{"text": "A claim.", "quote": "", "sources": [1]}]}
+    judge = InventoryJudge([rejected, rejected, ClaudeUsageLimit("fixture reset")])
+    with pytest.raises(grade.GradeUsageLimit) as stopped:
+        invoke(judge)
+    assert stopped.value.reset_at == "fixture reset"
+    assert stopped.value.reason == "Claude subscription limit reached"
+    assert len(judge.inventories) == 3 and "repair" in judge.inventories[-1]
+    assert all(
+        read_json(path)["stage"] != "claim_inventory"
+        for path in (root / "calls").glob("*.json")
+    )
+
+
+def test_claim_inventory_reads_a_checkpoint_from_before_repairs(tmp_path):
+    report = {
+        "brief": "The baseline used ten trials [1].",
+        "sources": [{"n": 1, "url": None}],
+    }
+    pin = {"harness": "claude-code", "model": "fixture-judge"}
+    job = ("Q2", "setup-a")
+    identity = "4e73ef6b8fdbea49dfbc0669a0365adc78c70f15bfa66dc0482c23fe1010dba3"
+    checkpoint = tmp_path / f"{identity}.json"
+    write_json(
+        checkpoint,
+        {
+            "role": "primary",
+            "stage": "claim_inventory",
+            "job": job,
+            "model": pin,
+            "input_sha256": identity,
+            "reply": {
+                "claims": [
+                    {
+                        "text": "The baseline used ten trials.",
+                        "quote": report["brief"],
+                        "sources": [1],
+                    }
+                ]
+            },
+        },
+    )
+    calls = rubric._Calls(tmp_path, {}, {}, {"primary": pin}, write_json, [], None)
+    original = checkpoint.read_bytes()
+    assert calls.claim_inventory(job, report, None) == (
+        [{"text": "The baseline used ten trials.", "sources": [1]}],
+        0,
+    )
+    assert checkpoint.read_bytes() == original
+
+
+def test_coverage_retry_uses_the_same_payload_without_repair(tmp_path):
+    payload = {"response_contract": {"present": {"fact_0": "<0 or 1>"}}}
+    requests = []
+
+    def judge(data):
+        requests.append(data)
+        return {} if len(requests) == 1 else {"present": {"fact_0": 1}}
+
+    pin = {"harness": "claude-code", "model": "fixture-judge"}
+    models = {"primary": pin}
+    calls = rubric._Calls(
+        tmp_path, {"primary": judge}, {"models": models}, models, write_json, [], None
+    )
+    check = grade._binary_map("present", ("fact_0",))
+    assert calls.ask("primary", "coverage", ["Q2", "setup-a", 0], payload, check) == {
+        "fact_0": 1
+    }
+    assert requests == [payload, payload]
+    [checkpoint] = tmp_path.glob("*.json")
+    assert "repair_turns" not in read_json(checkpoint)
+
+
 def test_rubric_switches_pool_provider_and_keeps_completed_calls(
     bench, insight_token_pool
 ):

@@ -6,6 +6,7 @@ import hashlib
 import html
 import json
 import re
+from collections.abc import Mapping
 from copy import copy
 from functools import lru_cache
 from pathlib import Path
@@ -352,12 +353,15 @@ def cited_claims(reply, report):
     if not isinstance(reply["claims"], list):
         raise InsightError("report claim inventory must be an array")
     claims = {}
+    findings = []
     body = " ".join(report["brief"].split())
     source_numbers = {source["n"] for source in report["sources"]}
-    for row in reply["claims"]:
-        text = " ".join(row["text"].split()) if isinstance(row["text"], str) else ""
-        quote = " ".join(row["quote"].split()) if isinstance(row["quote"], str) else ""
-        cites = row["sources"]
+    for index, row in enumerate(reply["claims"]):
+        row = row if isinstance(row, Mapping) else {}
+        raw_text, raw_quote = row.get("text"), row.get("quote")
+        text = " ".join(raw_text.split()) if isinstance(raw_text, str) else ""
+        quote = " ".join(raw_quote.split()) if isinstance(raw_quote, str) else ""
+        cites = row.get("sources")
         if isinstance(cites, list):
             cites = [
                 int(n.strip())
@@ -366,17 +370,25 @@ def cited_claims(reply, report):
                 for n in cites
             ]
         markers = {int(n) for n in _MARKER.findall(quote)} & source_numbers
-        if (
-            not text
-            or not quote
-            or quote not in body
-            or not isinstance(cites, list)
-            or not cites
-            or any(type(n) is not int or n not in markers for n in cites)
-        ):
-            raise InsightError(
-                "each cited claim needs a verbatim passage containing its numbered citations"
-            )
-        sources = tuple(sorted(set(cites)))
-        claims[text, sources] = {"text": text, "sources": list(sources)}
+        if not text or not quote:
+            reason = "empty claim or quote"
+        elif quote not in body:
+            reason = "quote not found verbatim in the report"
+        elif not isinstance(cites, list) or not cites:
+            reason = "no citations"
+        elif any(type(n) is not int for n in cites):
+            reason = "quote lacks marker [n] for a cited source"
+        elif missing := set(cites) - markers:
+            reason = f"quote lacks marker [{min(missing)}] for a cited source"
+        else:
+            sources = tuple(sorted(set(cites)))
+            claims[text, sources] = {"text": text, "sources": list(sources)}
+            continue
+        findings.append({"index": index, "text": text, "reason": reason})
+    if findings:
+        error = InsightError(
+            "each cited claim needs a verbatim passage containing its numbered citations"
+        )
+        error.findings = findings
+        raise error
     return list(claims.values())

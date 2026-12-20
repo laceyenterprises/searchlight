@@ -189,13 +189,27 @@ def redact_brands(text: str, arms: Iterable[str], keep: str) -> str:
     return text
 
 
-def _ask(model: Model, payload: Mapping[str, Any], check: Callable[[Any], Any]) -> Any:
+def _ask(
+    model: Model,
+    payload: Mapping[str, Any],
+    check: Callable[[Any], Any],
+    *,
+    repair: Callable[[Exception], Mapping[str, Any] | None] | None = None,
+) -> Any:
     """One model call, retried once on a malformed reply, and once more when a
     subscription harness times out or its process fails. A paid API model is never
-    retried here: only a harness transport raises ``JudgeTransportError``."""
+    retried on transport failure here: only a harness transport raises
+    ``JudgeTransportError``. An optional repair callback can supply additional
+    payloads after the ordinary reply attempts are exhausted."""
     error: Exception | None = None
     replies, harness = 2, 1
-    while replies:
+    while True:
+        if not replies:
+            assert error is not None
+            if repair is None or (updated := repair(error)) is None:
+                break
+            payload = updated
+            replies = 1
         try:
             reply = model(copy.deepcopy(dict(payload)))
         except ClaudeUsageLimit:
