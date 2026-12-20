@@ -19,7 +19,9 @@ from .harness import HarnessRunConfig
 from .arms import prepare_arm_spawn
 from . import broker_auth, load_gate
 from .backoff import bounded_exponential_delay
+from .host import HostUnavailable
 from .live_harness import (
+    AUTH_ERROR_RE,
     ClaudeCodeProtocol,
     CodexProtocol,
     codex_profile_model,
@@ -115,10 +117,28 @@ class JudgeTransportError(ValueError):
         self.retryable_reply = retryable_reply
 
 
-class ClaudeUsageLimit(JudgeTransportError):
+class HarnessUsageLimit(JudgeTransportError):
     def __init__(self, reset_at: str | None = None) -> None:
         super().__init__("usage_limit")
         self.reset_at = reset_at
+
+
+class ClaudeUsageLimit(HarnessUsageLimit):
+    pass
+
+
+class CodexUsageLimit(HarnessUsageLimit):
+    pass
+
+
+class CodexProviderChanged(HostUnavailable):
+    """The broker no longer confirms the bound request identity."""
+
+    def __init__(self) -> None:
+        super().__init__(
+            "Codex broker provider changed or could not be confirmed during grading. "
+            "Restore the bound provider before resuming."
+        )
 
 
 _CLAUDE_LIMIT_TEXT = re.compile(
@@ -198,6 +218,72 @@ def _claude_usage_limit(
     return None
 
 
+_CODEX_LIMIT = re.compile(
+    r"\busage limit (?:has been )?(?:reached|exceeded)\b"
+    r"|\b(?:hit|reached|exceeded) (?:your |the )?usage limit\b"
+    r"|\b(?:usage_limit|rate_limit)_(?:reached|exceeded|error)\b"
+    r"|\b(?:http(?:/\d(?:\.\d)?| error| status)?|unexpected status|status(?:_code)?|api error)"
+    r'["\s:=]*429\b|\b429 Too Many Requests\b',
+    re.IGNORECASE,
+)
+_CODEX_RESET = re.compile(
+    r"\b(?:try again at|resets?(?: at)?)\s+([^\n.!]+)", re.IGNORECASE
+)
+_CODEX_RESET_EPOCH = re.compile(r'"(?:resets_at|reset_at)"\s*:\s*(\d{1,12})\b')
+_UNBOUND_PROVIDER = object()
+
+
+def _codex_refusal(
+    outcome: ProcessOutcome, secrets: tuple[str, ...]
+) -> JudgeTransportError | None:
+    if outcome.timed_out or outcome.budget_killed:
+        return None
+    events = [row["event"] for row in outcome.events]
+    if outcome.exit_code == 0 and not any(
+        e.get("type") == "turn.failed" for e in events
+    ):
+        return None
+    messages = [] if events else [outcome.stderr_tail]
+    errors = []
+    for event in events:
+        if event.get("type") not in {"error", "turn.failed"}:
+            continue
+        message = event.get("message")
+        if isinstance(message, str) and message.startswith("Reconnecting"):
+            continue
+        errors.append(event)
+        if isinstance(event.get("error"), Mapping):
+            errors.append(event["error"])
+    for error in errors:
+        messages.extend(
+            str(error[key])
+            for key in ("message", "code", "type", "status", "status_code")
+            if isinstance(error.get(key), (str, int))
+        )
+        if any(str(error.get(key)) == "429" for key in ("status", "status_code")):
+            messages.append("HTTP 429")
+    text = _redact_tokens("\n".join(messages), secrets)
+    if _CODEX_LIMIT.search(text):
+        for error in reversed(errors):
+            for key in ("resets_at", "reset_at", "resetsAt", "resetAt"):
+                reset = error.get(key)
+                if type(reset) is int and 0 < reset < 253402300800:
+                    return CodexUsageLimit(
+                        datetime.fromtimestamp(reset, UTC).isoformat()
+                    )
+                if isinstance(reset, str) and reset.strip():
+                    return CodexUsageLimit(_redact_tokens(reset.strip(), secrets))
+        if (match := _CODEX_RESET_EPOCH.search(text)) and 0 < (
+            reset := int(match[1])
+        ) < 253402300800:
+            return CodexUsageLimit(datetime.fromtimestamp(reset, UTC).isoformat())
+        match = _CODEX_RESET.search(text)
+        return CodexUsageLimit(match[1].strip() if match else None)
+    if AUTH_ERROR_RE.search(text):
+        return JudgeTransportError("harness_auth_failed: Codex sign-in failed")
+    return None
+
+
 class HarnessJudgeTransport:
     def __init__(
         self,
@@ -208,6 +294,7 @@ class HarnessJudgeTransport:
         max_total_tokens: int = DEFAULT_JUDGE_MAX_TOTAL_TOKENS,
         harness_auth: str | None = None,
         claude_broker_provider: str | None = None,
+        codex_broker_provider: str | None = None,
         contract: str = "dimensions",
         retry_non_json: bool = True,
         subscription_only: bool = False,
@@ -218,6 +305,8 @@ class HarnessJudgeTransport:
             raise ValueError(
                 "--claude-broker-provider requires the claude-code harness"
             )
+        if codex_broker_provider and harness_id != "codex":
+            raise ValueError("--codex-broker-provider requires the codex harness")
         if contract not in {"dimensions", "json"}:
             raise ValueError(f"unsupported judge contract: {contract}")
         # "dimensions" scores a rubric; "json" returns whatever object the
@@ -228,6 +317,8 @@ class HarnessJudgeTransport:
         # Callers that support the Insight environment setting resolve it before
         # construction, so the request identity and broker request use one value.
         self.claude_broker_provider = (claude_broker_provider or "").strip() or None
+        self.codex_broker_provider = codex_broker_provider
+        self.expected_codex_provider = _UNBOUND_PROVIDER
         self.auth_source = None
         self.broker_provider = None
         self.harness_id = harness_id
@@ -241,6 +332,55 @@ class HarnessJudgeTransport:
         self.attempts = 0
         self.last_error: str | None = None
         self.reported_models: list[str] = []
+
+    def resolve_codex_broker_provider(self) -> str | None:
+        """Confirm the broker identity before opening or resuming a grading tree."""
+        with tempfile.TemporaryDirectory(prefix="sew-judge-") as directory:
+            home = Path(directory)
+            log_dir = home / "broker-log"
+            try:
+                self._codex_broker_auth(
+                    home, log_dir, time.monotonic() + self.timeout_seconds
+                )
+            except broker_auth.BrokerAuthError:
+                self._fail_broker_auth(log_dir)
+        self.auth_source = "broker"
+        self.expected_codex_provider = self.broker_provider
+        return self.broker_provider
+
+    def _codex_broker_auth(self, home, log_dir, deadline):
+        options = (
+            {"provider": self.codex_broker_provider}
+            if self.codex_broker_provider
+            else {}
+        )
+        try:
+            metadata = self._broker_call(
+                lambda remaining: broker_auth.codex_home_auth(
+                    home, log_dir, timeout_seconds=remaining, **options
+                ),
+                deadline,
+            )
+        except broker_auth.CodexProviderNotConfirmed as exc:
+            if self.expected_codex_provider is _UNBOUND_PROVIDER:
+                raise
+            raise CodexProviderChanged() from exc
+        served_provider = metadata.get("provider")
+        if (
+            self.expected_codex_provider is not _UNBOUND_PROVIDER
+            and served_provider != self.expected_codex_provider
+        ):
+            raise CodexProviderChanged()
+        self.broker_provider = served_provider
+
+    def _fail_broker_auth(self, log_dir, tokens=()):
+        diagnostic = log_dir / f"{self.harness_id}-broker-auth-stderr.log"
+        detail = (
+            scrub_text(diagnostic.read_text(encoding="utf-8", errors="replace"))[:300]
+            if diagnostic.is_file()
+            else "broker credential unavailable"
+        )
+        self._fail(f"harness_auth_failed: {detail}", tokens)
 
     def __call__(
         self,
@@ -362,6 +502,8 @@ class HarnessJudgeTransport:
                 self._fail("subscription_login_required")
             if self.claude_broker_provider and auth_source != "broker":
                 raise ValueError("--claude-broker-provider requires broker auth")
+            if self.codex_broker_provider and auth_source != "broker":
+                raise ValueError("--codex-broker-provider requires broker auth")
             claude_provider = None
             if self.harness_id == "claude-code" and auth_source == "broker":
                 claude_provider = self.claude_broker_provider
@@ -387,11 +529,8 @@ class HarnessJudgeTransport:
                         child_env["ANTHROPIC_AUTH_TOKEN"] = token
                     else:
                         codex_home = Path(surface.env["CODEX_HOME"])
-                        self._broker_call(
-                            lambda remaining: broker_auth.codex_home_auth(
-                                codex_home, cwd / "broker-log", timeout_seconds=remaining
-                            ),
-                            deadline,
+                        self._codex_broker_auth(
+                            codex_home, cwd / "broker-log", deadline
                         )
                         tokens = json.loads((codex_home / "auth.json").read_text(encoding="utf-8"))[
                             "tokens"
@@ -402,13 +541,7 @@ class HarnessJudgeTransport:
                             if isinstance(value := tokens.get(key), str) and value
                         )
                 except broker_auth.BrokerAuthError:
-                    diagnostic = cwd / "broker-log" / f"{self.harness_id}-broker-auth-stderr.log"
-                    detail = (
-                        scrub_text(diagnostic.read_text(encoding="utf-8", errors="replace"))[:300]
-                        if diagnostic.is_file()
-                        else "broker credential unavailable"
-                    )
-                    self._fail(f"harness_auth_failed: {detail}", tuple(broker_tokens))
+                    self._fail_broker_auth(cwd / "broker-log", tuple(broker_tokens))
 
             binary = resolve_binary(config, os.environ)
             argv = protocol.argv(binary, config, cwd / "last.txt")
@@ -461,7 +594,11 @@ class HarnessJudgeTransport:
                 # Waiting for the host to quieten does not use up the call's deadline.
                 deadline += load_gate.wait()
                 if auth_source == "broker":
-                    refresh_broker_auth()
+                    try:
+                        refresh_broker_auth()
+                    except CodexProviderChanged:
+                        self.attempts -= 1
+                        raise
                 if before_dispatch is not None:
                     before_dispatch()
                 timeout_seconds = deadline - time.monotonic()
@@ -495,6 +632,11 @@ class HarnessJudgeTransport:
                         self.claude_calls_by_provider[provider] = (
                             self.claude_calls_by_provider.get(provider, 0) + 1
                         )
+                elif refusal := _codex_refusal(outcome, tuple(broker_tokens)):
+                    if isinstance(refusal, CodexUsageLimit):
+                        self.attempts -= 1
+                    self.last_error = str(refusal)
+                    raise refusal
                 if outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS:
                     delay = bounded_exponential_delay(
                         retry, base_seconds=0.1, max_seconds=2

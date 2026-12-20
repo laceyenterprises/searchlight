@@ -14,6 +14,8 @@ from sew.insight.catalog import InsightError, load_set_file
 from sew.insight.run import RUN_VERSION, read_json, write_json
 from sew.judge_transport import (
     ClaudeUsageLimit,
+    CodexProviderChanged,
+    CodexUsageLimit,
     HarnessJudgeTransport,
     JudgeTransportError,
 )
@@ -301,6 +303,11 @@ def test_dry_run_prints_schedule_without_calling_models_or_writing(
     bench, monkeypatch, capsys, primary, agreement
 ):
     run, set_file = bench
+    monkeypatch.setenv("SEW_CODEX_BROKER_PROVIDER", "codex-corp")
+    monkeypatch.setattr(
+        "sew.broker_auth.auth_source",
+        lambda *a, **kw: pytest.fail("unexpected auth resolution"),
+    )
     monkeypatch.setattr(
         "sew.cli.HarnessJudgeTransport",
         lambda *a, **kw: pytest.fail("unexpected live model"),
@@ -338,6 +345,68 @@ def test_dry_run_prints_schedule_without_calling_models_or_writing(
         pair["orders"][0] == pair["orders"][1][::-1] for pair in plan["pairwise_jobs"]
     )
     assert not (run / "report-rubric").exists()
+
+
+def test_rubric_resumes_with_unknown_codex_provider(bench, monkeypatch):
+    run, set_file = bench
+    monkeypatch.setattr("sew.broker_auth.auth_source", lambda requested: requested)
+    writer, primary, agreement = Writer(), Judge("claude-code"), Judge("codex")
+    agreement.harness_auth = "broker"
+    options = dict(
+        set_file=set_file,
+        writer=writer,
+        primary=primary,
+        agreement=agreement,
+        questions=["Q2"],
+    )
+    first = rubric.grade_reports(run, **options)
+    agreement.codex_broker_provider = "codex"
+    for model in (writer, primary, agreement):
+        model.calls.clear()
+    resumed = rubric.grade_reports(run, **options)
+    assert resumed["plan_id"] == first["plan_id"]
+    assert resumed["models"]["agreement"]["broker_provider"] == "codex"
+    assert not any(model.calls for model in (writer, primary, agreement))
+    agreement.codex_broker_provider = "codex-corp"
+    with pytest.raises(InsightError, match="grading model/auth identity changed"):
+        rubric.grade_reports(run, **options)
+
+
+def test_rubric_resumes_completed_calls_after_codex_provider_drift(bench, monkeypatch):
+    run, set_file = bench
+    monkeypatch.setattr("sew.broker_auth.auth_source", lambda requested: requested)
+
+    class DriftingJudge(Judge):
+        harness_auth = "broker"
+        codex_broker_provider = "codex"
+        drift = True
+
+        def __call__(self, payload):
+            if self.drift and self.calls:
+                raise CodexProviderChanged()
+            return super().__call__(payload)
+
+    agreement = DriftingJudge("codex")
+    options = dict(
+        set_file=set_file,
+        writer=Writer(),
+        primary=Judge("claude-code"),
+        agreement=agreement,
+        questions=["Q2"],
+    )
+    with pytest.raises(
+        InsightError,
+        match="Rubric paused for the agreement role.*Repeat the same rubric command",
+    ):
+        rubric.grade_reports(run, **options)
+    root = run / "report-rubric" / rubric.VERSION
+    [plan] = root.glob("*/schedule.json")
+    [completed] = agreement.calls
+    agreement.drift = False
+    result = rubric.grade_reports(run, **options)
+    assert result["plan_id"] == plan.parent.name
+    assert len(agreement.calls) > 1
+    assert agreement.calls.count(completed) == 1
 
 
 def test_report_metrics_blinding_strict_credit_and_human_calibration(bench, capsys):
@@ -786,14 +855,23 @@ def test_claim_inventory_exhausts_repairs_with_job_context(inventory_run):
     )
 
 
-def test_claim_inventory_usage_limit_stops_during_repair(inventory_run):
+@pytest.mark.parametrize(
+    ("refusal", "reason"),
+    [
+        (ClaudeUsageLimit, "Claude subscription limit reached"),
+        (CodexUsageLimit, "Codex usage limit reached for the primary role"),
+    ],
+)
+def test_claim_inventory_usage_limit_stops_during_repair(
+    inventory_run, refusal, reason
+):
     root, invoke = inventory_run
     rejected = {"claims": [{"text": "A claim.", "quote": "", "sources": [1]}]}
-    judge = InventoryJudge([rejected, rejected, ClaudeUsageLimit("fixture reset")])
+    judge = InventoryJudge([rejected, rejected, refusal("fixture reset")])
     with pytest.raises(grade.GradeUsageLimit) as stopped:
         invoke(judge)
     assert stopped.value.reset_at == "fixture reset"
-    assert stopped.value.reason == "Claude subscription limit reached"
+    assert stopped.value.reason == reason
     assert len(judge.inventories) == 3 and "repair" in judge.inventories[-1]
     assert all(
         read_json(path)["stage"] != "claim_inventory"

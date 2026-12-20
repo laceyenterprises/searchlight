@@ -10,12 +10,14 @@ from pathlib import Path
 
 from ..catalog import _load_mapping, module_root
 from ..gap.brief_grade import SOURCE_CHAR_CAP, SOURCES_CHAR_BUDGET
+from ..harnesses.codex import SPEC as CODEX_SPEC
 from ..judge import BlindingError
-from ..judge_transport import ClaudeUsageLimit
+from ..judge_transport import CodexProviderChanged, HarnessUsageLimit
 from . import grade, rubric_stats as stats
 from .accounts import (
     DEFAULT_MAX_ACCOUNT_SWITCHES,
     IDENTITY_CHANGED,
+    adopt_legacy_codex_providers,
     AccountRouter,
     account_method_lines,
     account_summary,
@@ -302,9 +304,14 @@ class _Calls:
                     if self.router is not None and requests[role].get("pool")
                     else model(payload, **options)
                 )
-            except ClaudeUsageLimit as exc:
+            except HarnessUsageLimit as exc:
                 # The transport and the grader both stop on a subscription limit before retrying.
-                raise grade.GradeUsageLimit(exc.reset_at) from None
+                raise grade.GradeUsageLimit.from_refusal(exc, role) from None
+            except CodexProviderChanged as exc:
+                raise InsightError(
+                    f"Rubric paused for the {role} role. {exc} "
+                    "Repeat the same rubric command to reuse completed calls."
+                ) from None
             validator = check or grade._binary_map(
                 "supported", tuple(payload["response_contract"]["supported"])
             )
@@ -1036,7 +1043,9 @@ def _grade_locked(
     if any(model is None for model in models.values()):
         raise InsightError("report grading requires a writer and two judges")
     identities = {
-        role: grade._request_identity(model, require_provider=not claude_token_pool)
+        role: grade._request_identity(
+            model, require_provider=not claude_token_pool, role=role
+        )
         for role, model in models.items()
     }
     if (
@@ -1067,6 +1076,17 @@ def _grade_locked(
     out = _safe_directory(out / plan_id, create=True, private=private)
     schedule_path = out / "schedule.json"
     previous = read_json(schedule_path) if schedule_path.is_file() else {}
+    previous_models = adopt_legacy_codex_providers(
+        previous.get("requests", previous.get("models", {})), identities
+    )
+    for role, identity in identities.items():
+        if (
+            identity["harness"] == CODEX_SPEC.id
+            and role in previous_models
+            and previous_models[role].get("broker_provider")
+            != identity["broker_provider"]
+        ):
+            raise InsightError(IDENTITY_CHANGED)
 
     def persist():
         if "requests" in schedule:

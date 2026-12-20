@@ -922,6 +922,35 @@ If a legacy Claude broker grading tree recorded `broker_provider: null` for a ro
 provider identity needed to resume consistently.
 Hosts without selector support report a model/provider-selector error.
 
+### Grading with codex
+
+Use `--extractor-harness codex`, `--judge-harness codex`, or both with
+`sew insight grade` or `sew insight regrade`. Supply the corresponding models
+with `--extractor-model` and `--judge-model`. A run's pinned extractor model
+still takes precedence.
+
+With `--harness-auth broker`, optionally select `--codex-broker-provider codex`
+or `--codex-broker-provider codex-corp`. `SEW_CODEX_BROKER_PROVIDER` supplies
+the default for Codex roles using broker auth, including the writer
+and judges in `sew insight rubric`. The broker must confirm an explicit pin.
+The grading manifest records each role's harness, model, and broker
+provider. An older host that omits the provider can still serve unpinned
+requests, which record an unknown provider. On resume, an otherwise matching
+grade or rubric plan records the first confirmed provider without using an
+account switch. For grades without a Claude token pool, use
+`--account-switch-reason TEXT` to change a known provider on resume.
+
+When Codex refuses a call because of a usage or rate limit, grading stops
+at a checkpoint and prints the role and any available reset time. Repeat
+`sew insight grade`, or repeat `sew insight regrade` with `--resume`, to
+continue from the saved checkpoints. Grading also pauses if the served
+provider changes mid-run or the broker stops confirming its pin. Restore the
+bound provider before resuming. For a paused rubric plan, repeat the same
+`sew insight rubric` command to reuse completed calls.
+Completed Codex calls within a partially graded item are saved on a grading
+stop and reused on resume. A preflight refusal leaves a new tree
+uncreated, so a fresh regrade can retry with the same command.
+
 ### Token pools and account changes
 
 `sew insight grade` and `sew insight rubric` accept `--claude-token-pool ROLE`
@@ -943,8 +972,10 @@ keep the initial account. If the cap prevents a change or no account is
 eligible, grading reports why it stopped and shows any available reset time.
 For a grade with an explicit broker provider, resume with the new provider and
 `--account-switch-reason TEXT` to authorize that provider change. Pool
-resumes must use the same pool. Models, harnesses, auth mode and method pins
-must still match.
+resumes must use the same pool and restore the original Codex broker provider
+if it changed. `--account-switch-reason` is unavailable with
+`--claude-token-pool`. Models, harnesses, auth mode and method pins must still
+match.
 
 `grading.json` records the current requests and an ordered
 `request_identity_history` with the previous and replacement requests, switch
