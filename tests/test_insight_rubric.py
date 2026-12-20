@@ -596,6 +596,10 @@ def test_bradley_terry_retains_evidence_when_a_fit_fails(monkeypatch, pooled_fai
         "- __U.S.__: {url}",
         "- Records from the U.S. FDA: {url}",
         "U.S. FDA: {url}",
+        "U.S. Census Bureau: {url}",
+        "__U.S.__: {url}",
+        "**U.S. Census Bureau**: {url}",
+        "_U.S. FDA:_ {url}",
         "1. [Other notes]({url}): summary",
         "- {url}: summary",
         "1. [Other notes]({url}) — summary",
@@ -651,6 +655,10 @@ def test_normalization_strips_trailing_references_but_keeps_analysis(bench, entr
         (
             "The trial ran in the U.S. See the original record: {url}",
             "The trial ran in the U.S. See the original record: [1]",
+        ),
+        (
+            "U.S. regulators approved the drug: {url}",
+            "U.S. regulators approved the drug: [1]",
         ),
         (
             "[Trial record]({url}): The enrollment criteria changed mid-trial.",

@@ -45,15 +45,17 @@ _SOURCE_HEADING = re.compile(
 )
 # Labels and annotations need delimiters so ordinary prose containing a link
 # does not turn a Sources heading into an appendix. A list marker is required
-# for mid-label dotted initials and colon-delimited notes.
+# for mid-label dotted initials, longer labels with initials, and colon-delimited notes.
 _DOTTED_INITIALS = r"(?:[A-Za-z]\.){2,}(?![^\W_])"
-_SOURCE_LABEL_CHAR = r"[^.!?:\[\]]"
+_SOURCE_LABEL_PUNCTUATION = r".!?:\[\]"
+_SOURCE_LABEL_CHAR = rf"[^{_SOURCE_LABEL_PUNCTUATION}]"
+_SOURCE_LABEL_WORD = rf"[^\s{_SOURCE_LABEL_PUNCTUATION}]+"
 _SOURCE_ENTRY = re.compile(
     r"(?P<listed>(?:[-*+]|\d+[.)]|\[\d+\]:?)\s+)?"
     r"(?:(?P<emphasis>\*\*|\*(?!\*)|__|_(?!_))?"
     rf"(?(listed)(?:(?<![^\W_]){_DOTTED_INITIALS}|{_SOURCE_LABEL_CHAR})+"
-    rf"|(?:{_DOTTED_INITIALS}{_SOURCE_LABEL_CHAR}*|{_SOURCE_LABEL_CHAR}+))"
-    r":(?(emphasis)(?P=emphasis))\s*)?"
+    rf"|(?:{_DOTTED_INITIALS}(?:\s+{_SOURCE_LABEL_WORD}){{0,2}}\s*|{_SOURCE_LABEL_CHAR}+))"
+    r"(?(emphasis)(?::(?P=emphasis)|(?P=emphasis):)|:)\s*)?"
     rf"(?:{answers._LINK.pattern}|{answers._URL.pattern})"
     r"(?:[.,;:!?]*\s+(?:\([^()\n]+\)|[-–—]\s+\S.*)|(?(listed):\s+\S.*))?"
     r"[.,;:!?]*"
