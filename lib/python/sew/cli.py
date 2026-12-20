@@ -1339,7 +1339,7 @@ def _insight_grade_locked(args, run_dir, deadline):
     if pinned and args.extractor_model not in (None, pinned):
         raise SchemaError(f"this run pinned extractor {pinned}; grade with the same model")
     args.extractor_model = args.extractor_model or pinned
-    selected_auth, provider, pool = _insight_grading_auth(
+    selected_auth, claude_provider, codex_provider, pool = _insight_grading_auth(
         args, {args.extractor_harness, args.judge_harness}
     )
     if selected_auth == "broker" and not (args.extractor_model and args.judge_model):
@@ -1351,7 +1351,10 @@ def _insight_grade_locked(args, run_dir, deadline):
             model_id=model,
             contract="json",
             harness_auth=selected_auth,
-            claude_broker_provider=provider if harness == CLAUDE_CODE_SPEC.id else None,
+            claude_broker_provider=claude_provider
+            if harness == CLAUDE_CODE_SPEC.id
+            else None,
+            codex_broker_provider=codex_provider if harness == CODEX_SPEC.id else None,
             timeout_seconds=args.judge_timeout_seconds,
         )
 
@@ -1416,13 +1419,17 @@ def _insight_rubric(args):
         raise SchemaError("the report judges must use different model families")
     models = {}
     pool = _insight_pool_role(args)
-    if not (args.dry_run or args.calibration_import):
-        if os.environ.get(LIVE_ENV) != "1":
-            raise SchemaError(
-                f"report grading spawns live models; set {LIVE_ENV}=1 (or --dry-run)"
-            )
+    live = not (args.dry_run or args.calibration_import)
+    if live and os.environ.get(LIVE_ENV) != "1":
+        raise SchemaError(
+            f"report grading spawns live models; set {LIVE_ENV}=1 (or --dry-run)"
+        )
+    if live or _insight_codex_provider(args):
         harnesses = {harness for harness, _ in settings.values()}
-        auth, provider, pool = _insight_grading_auth(args, harnesses)
+        auth, claude_provider, codex_provider, pool = _insight_grading_auth(
+            args, harnesses, resolve_claude_provider=live
+        )
+    if live:
 
         def transport(harness, model):
             return HarnessJudgeTransport(
@@ -1430,8 +1437,11 @@ def _insight_rubric(args):
                 model_id=model,
                 contract="json",
                 harness_auth=auth,
-                claude_broker_provider=provider
+                claude_broker_provider=claude_provider
                 if harness == CLAUDE_CODE_SPEC.id
+                else None,
+                codex_broker_provider=codex_provider
+                if harness == CODEX_SPEC.id
                 else None,
                 timeout_seconds=args.judge_timeout_seconds,
             )
@@ -1492,7 +1502,17 @@ def _insight_pool_role(args):
     return role
 
 
-def _insight_grading_auth(args, harnesses):
+def _insight_codex_provider(args):
+    provider = (
+        args.codex_broker_provider
+        or os.environ.get("SEW_CODEX_BROKER_PROVIDER", "").strip()
+    )
+    if provider and provider not in broker_auth.CODEX_BROKER_PROVIDERS:
+        raise SchemaError("SEW_CODEX_BROKER_PROVIDER must be codex or codex-corp")
+    return provider or None
+
+
+def _insight_grading_auth(args, harnesses, *, resolve_claude_provider=True):
     from .host import get_host
 
     pool = _insight_pool_role(args)
@@ -1500,7 +1520,20 @@ def _insight_grading_auth(args, harnesses):
         host = get_host()
         if host.mode == "standalone":
             raise HostUnavailable(host.unavailable_message("broker auth"))
-    auth = broker_auth.auth_source(args.harness_auth)
+    codex_provider = _insight_codex_provider(args)
+    codex_requirement = (
+        "--codex-broker-provider requires broker auth and at least one codex harness"
+    )
+    if codex_provider and CODEX_SPEC.id not in harnesses:
+        raise SchemaError(codex_requirement)
+    try:
+        auth = broker_auth.auth_source(args.harness_auth)
+    except broker_auth.BrokerAuthError as exc:
+        if codex_provider:
+            raise SchemaError(f"{codex_requirement}. {exc}") from None
+        raise
+    if codex_provider and auth != "broker":
+        raise SchemaError(codex_requirement)
     uses_claude = CLAUDE_CODE_SPEC.id in harnesses
     if args.claude_broker_provider and (auth != "broker" or not uses_claude):
         harness = "a" if args.insight_command == "rubric" else "at least one"
@@ -1513,10 +1546,10 @@ def _insight_grading_auth(args, harnesses):
         )
     provider = (
         broker_auth.require_claude_provider(args.claude_broker_provider)
-        if auth == "broker" and uses_claude and not pool
+        if resolve_claude_provider and auth == "broker" and uses_claude and not pool
         else None
     )
-    return auth, provider, pool
+    return auth, provider, codex_provider, pool
 
 
 def _add_insight_account_flags(parser):
@@ -1533,6 +1566,11 @@ def _add_insight_account_flags(parser):
         "--claude-token-pool",
         metavar="ROLE",
         help="bind Claude Code broker auth from a token pool (or set SEW_CLAUDE_TOKEN_POOL)",
+    )
+    parser.add_argument(
+        "--codex-broker-provider",
+        choices=broker_auth.CODEX_BROKER_PROVIDERS,
+        help="pin a Codex broker provider (or set SEW_CODEX_BROKER_PROVIDER)",
     )
     parser.add_argument(
         "--max-account-switches",

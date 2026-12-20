@@ -922,6 +922,29 @@ If a legacy Claude broker grading tree recorded `broker_provider: null` for a ro
 provider identity needed to resume consistently.
 Hosts without selector support report a model/provider-selector error.
 
+### Grading with codex
+
+Use `--extractor-harness codex`, `--judge-harness codex`, or both with
+`sew insight grade` or `sew insight regrade`. Supply the corresponding models
+with `--extractor-model` and `--judge-model`. A run's pinned extractor model
+still takes precedence.
+
+With `--harness-auth broker`, optionally select `--codex-broker-provider codex`
+or `--codex-broker-provider codex-corp`. `SEW_CODEX_BROKER_PROVIDER` supplies
+the default. The selector applies only to Codex roles, including the writer
+and judges in `sew insight rubric`. The broker must confirm an explicit pin.
+The grading manifest records each role's harness, model, and broker
+provider. An older host that omits the provider can still serve unpinned
+requests, which record an unknown provider. To change providers on resume,
+use `--account-switch-reason TEXT`.
+
+When Codex refuses a call because of a usage or rate limit, grading stops
+at a checkpoint and prints the role and any available reset time. Repeat
+`sew insight grade`, or repeat `sew insight regrade` with `--resume`, to
+continue from the saved checkpoints. Completed Codex calls within a
+partially graded item are reused. A preflight refusal leaves a new tree
+uncreated, so a fresh regrade can retry with the same command.
+
 ### Token pools and account changes
 
 `sew insight grade` and `sew insight rubric` accept `--claude-token-pool ROLE`

@@ -23,6 +23,7 @@ import re
 import threading
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from datetime import date
 from functools import partial
 from itertools import combinations, islice, zip_longest
@@ -38,6 +39,8 @@ from ..judge_transport import (
     HARNESS_RETRY_REASONS,
     TRANSIENT_JUDGE_REASONS,
     ClaudeUsageLimit,
+    CodexUsageLimit,
+    HarnessUsageLimit,
     HarnessJudgeTransport,
     JudgeTransportError,
 )
@@ -215,7 +218,7 @@ def _ask(
             repairing = True
         try:
             reply = model(copy.deepcopy(dict(payload)))
-        except ClaudeUsageLimit:
+        except HarnessUsageLimit:
             raise
         except JudgeTransportError as exc:
             error = exc
@@ -506,7 +509,7 @@ def _extract_v2(
     )
     try:
         reply = model(payload)
-    except ClaudeUsageLimit:
+    except HarnessUsageLimit:
         raise
     except JudgeTransportError as exc:
         if first is not None and not _auth_failure(exc):
@@ -1267,15 +1270,32 @@ def _describe(model: Model) -> dict[str, Any]:
     }
 
 
-def _request_identity(model: Model, *, require_provider: bool = True) -> dict[str, Any]:
-    """Identity known before calling a model; receipts remain separate evidence."""
+def _request_identity(
+    model: Model, *, require_provider: bool = True, role: str | None = None
+) -> dict[str, Any]:
+    """Identity confirmed before calling a model; receipts remain separate evidence."""
     descriptor = _describe(model)
     descriptor.pop("reported_models", None)
     if hasattr(model, "harness_auth"):
         from ..broker_auth import auth_source
 
         descriptor["auth_source"] = auth_source(model.harness_auth)
-        provider = getattr(model, "claude_broker_provider", None)
+        if descriptor["harness"] == "codex":
+            provider = getattr(model, "codex_broker_provider", None)
+            if (
+                isinstance(model, HarnessJudgeTransport)
+                and descriptor["auth_source"] == "broker"
+                and role is not None
+            ):
+                try:
+                    provider = model.resolve_codex_broker_provider()
+                except JudgeTransportError as exc:
+                    raise InsightError(
+                        f"The {role} Codex broker preflight failed: {exc}. "
+                        "Restore the model sign-in and rerun grading."
+                    ) from None
+        else:
+            provider = getattr(model, "claude_broker_provider", None)
         if (
             require_provider
             and isinstance(model, HarnessJudgeTransport)
@@ -1319,8 +1339,10 @@ def _preflight_models(
                 router.call(role, probe)
             else:
                 probe()
-        except ClaudeUsageLimit as exc:
-            raise GradeUsageLimit(exc.reset_at, during_preflight=True) from None
+        except HarnessUsageLimit as exc:
+            raise GradeUsageLimit.from_refusal(
+                exc, role, during_preflight=True
+            ) from None
         except JudgeTransportError as exc:
             if _auth_failure(exc):
                 roles = "/".join(
@@ -1657,7 +1679,9 @@ def grade_run(
         models = {"extractor": extractor(), "judge": judge()}
         identities = {
             kind: _request_identity(
-                instance, require_provider=not topic and not claude_token_pool
+                instance,
+                require_provider=not topic and not claude_token_pool,
+                role=kind if not topic else None,
             )
             for kind, instance in models.items()
         }
@@ -1687,13 +1711,23 @@ def grade_run(
     probed = (
         auth_failure_threshold is not None and not tree_exists and not claude_token_pool
     )
-    if probed or bound_fresh:
+    described = probed or (router is not None and not tree_exists)
+    if described:
         initial_models, requests, initial_descriptors = describe_transports()
     if bound_fresh:
         requests = router.bind(requests, None)
         meta.pop("requests")
     if probed:
         _preflight_models(initial_models, requests)
+    elif not tree_exists and router is not None:
+        _preflight_models(
+            initial_models,
+            {
+                role: request
+                for role, request in requests.items()
+                if request["harness"] == "codex"
+            },
+        )
     try:
         gdir.mkdir(mode=0o700 if private else 0o777, exist_ok=not fresh_tree)
     except FileExistsError as exc:
@@ -1712,7 +1746,7 @@ def grade_run(
     stats = {"model_calls": 0}
     stopped = threading.Event()
     auth_failures = 0
-    reset_at = None
+    usage_stop = None
     pool_stop = None
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
@@ -1775,7 +1809,7 @@ def grade_run(
                 meta["pdf_reader"],
             ]
         meta["pdf_reader"] = pdf_reader
-        if not (probed or bound_fresh):
+        if not described:
             initial_models, requests, initial_descriptors = describe_transports()
         previous_requests = meta.get("requests")
         if previous_requests is None and any(gdir.glob("extract/*/*.json")):
@@ -1788,7 +1822,10 @@ def grade_run(
         else:
             consumer = consumer_tag("grade", manifest.get("run_id", run_dir.name), grading)
             check_requests(
-                previous_requests, requests, account_switch_reason is not None
+                previous_requests,
+                requests,
+                account_switch_reason is not None,
+                allow_codex_provider_change=True,
             )
             switched = previous_requests is not None and previous_requests != requests
             if switched and max_account_switches == 0:
@@ -1840,6 +1877,13 @@ def grade_run(
                 instance = (extractor if kind == "extractor" else judge)()
                 if generation is not None:
                     instance.claude_broker_provider = provider
+                elif (
+                    not topic
+                    and isinstance(instance, HarnessJudgeTransport)
+                    and requests[kind]["harness"] == "codex"
+                    and requests[kind]["auth_source"] == "broker"
+                ):
+                    instance.expected_codex_provider = requests[kind]["broker_provider"]
                 binding = (generation, instance)
                 setattr(local, kind, binding)
             return binding[1]
@@ -1871,7 +1915,7 @@ def grade_run(
             count_attempt()
 
         def dispatch(payload, provider=None, generation=None):
-            nonlocal auth_failures, reset_at
+            nonlocal auth_failures, usage_stop
             if stopped.is_set():
                 raise _GradePaused
             instance = instance_for_thread(provider, generation)
@@ -1894,12 +1938,15 @@ def grade_run(
                 if record_reply is not None:
                     record_reply(payload, reply)
                 return reply
-            except ClaudeUsageLimit as exc:
+            except HarnessUsageLimit as exc:
                 refused = True
                 with lock:
                     stats["model_calls"] -= 1
                     if generation is None:
-                        reset_at = reset_at or exc.reset_at
+                        if usage_stop is None or (
+                            not usage_stop.reset_at and exc.reset_at
+                        ):
+                            usage_stop = GradeUsageLimit.from_refusal(exc, kind)
                         stopped.set()
                 raise
             except JudgeTransportError as exc:
@@ -1953,6 +2000,58 @@ def grade_run(
 
         return call
 
+    @contextmanager
+    def resumable_model(kind, out, input_digest, record_reply=None):
+        # Clustering already saves verdicts by batch. These jobs commit their
+        # verdicts together, so retain successful replies if Codex stops mid-job.
+        if requests[kind]["harness"] != "codex":
+            yield model(kind, record_reply)
+            return
+        checkpoint = (
+            gdir / RAW_REPLIES / "pending" / f"{_sha(out.relative_to(gdir).parts)}.json"
+        )
+        saved = read_json(checkpoint) if checkpoint.is_file() else {}
+        replies = saved["replies"] if saved.get("input_digest") == input_digest else {}
+        next_reply = Counter()
+        raw = []
+
+        def capture_reply(payload, reply):
+            raw.append(reply)
+            record_reply(payload, reply)
+
+        transport = model(kind, capture_reply if record_reply is not None else None)
+
+        def call(payload):
+            key = _sha(payload)
+            prior = replies.setdefault(key, [])
+            index = next_reply[key]
+            if index < len(prior):
+                saved_reply = prior[index]
+                for reply in saved_reply["raw"]:
+                    record_reply(payload, reply)
+                result = copy.deepcopy(saved_reply["reply"])
+            else:
+                raw.clear()
+                result = transport(payload)
+                prior.append({"reply": copy.deepcopy(result), "raw": raw.copy()})
+            next_reply[key] += 1
+            return result
+
+        try:
+            yield call
+        except (CodexUsageLimit, _GradePaused):
+            replies = {key: values for key, values in replies.items() if values}
+            if usage_stop is not None and replies:
+                write_json(
+                    checkpoint,
+                    {"input_digest": input_digest, "replies": replies},
+                    private=True,
+                    durable=True,
+                )
+            raise
+        else:
+            checkpoint.unlink(missing_ok=True)
+
     def rng(*parts: str) -> random.Random:
         return random.Random(f"{meta['seed']}:" + ":".join(parts))
 
@@ -1977,7 +2076,7 @@ def grade_run(
                 return
             try:
                 fn(job)
-            except (ClaudeUsageLimit, _GradePaused):
+            except (HarnessUsageLimit, _GradePaused):
                 return
             except _GradeCallLimit as exc:
                 # Another call can still give its slot back if Claude refuses it.
@@ -1994,14 +2093,22 @@ def grade_run(
             raise GradeAuthAbort(auth_failures)
         if pool_stop is not None:
             raise pool_stop
-        if stopped.is_set():
-            raise GradeUsageLimit(reset_at)
+        if usage_stop is not None:
+            raise usage_stop
         for job, exc in capped:
             record_failure(job, exc)
 
     try:
         if router is not None:
-            _preflight_models(initial_models, requests, router)
+            _preflight_models(
+                initial_models,
+                {
+                    role: request
+                    for role, request in requests.items()
+                    if tree_exists or request["harness"] != "codex"
+                },
+                router,
+            )
         for sweeping in (False, True):
             if sweeping:
                 # One more attempt for what ended on a transient outcome: drop those
@@ -2062,26 +2169,29 @@ def grade_run(
                     artifact["render_sha"] = render_sha
                     artifact["render"] = rendered.render
                     record["_rendered_answer"] = rendered
-                try:
-                    artifact["claims"] = extract_cell(
-                        model("extractor", recorder),
-                        question,
-                        record,
-                        extraction_version=extraction_version,
-                        extract_mode=extract_mode,
-                    )
-                except BaseException as exc:
-                    if _auth_failure(exc) or isinstance(exc, _GradePaused):
-                        attempts.clear()
-                    raise
-                finally:
-                    if attempts:
-                        write_json(
-                            raw_path,
-                            {"cell_sha": digest, "attempts": attempts},
-                            private=True,
+                with resumable_model(
+                    "extractor", out, digest, recorder
+                ) as extract_model:
+                    try:
+                        artifact["claims"] = extract_cell(
+                            extract_model,
+                            question,
+                            record,
+                            extraction_version=extraction_version,
+                            extract_mode=extract_mode,
                         )
-                save(out, artifact)
+                    except BaseException as exc:
+                        if _auth_failure(exc) or isinstance(exc, _GradePaused):
+                            attempts.clear()
+                        raise
+                    finally:
+                        if attempts:
+                            write_json(
+                                raw_path,
+                                {"cell_sha": digest, "attempts": attempts},
+                                private=True,
+                            )
+                    save(out, artifact)
 
             parallel(
                 extract,
@@ -2280,22 +2390,32 @@ def grade_run(
                 missing = sorted(set(texts) - verdicts.keys())
                 if not missing and out.is_file():
                     return
-                verdicts.update(
-                    verify_page(model("judge"), page["text"], missing, rng=rng(key), arm_ids=arm_ids)
-                    if page["status"] == "captured" else dict.fromkeys(missing)
-                )
-                digest = _sha([VERIFY_VERSION, sorted(verdicts), evidence])
-                save(
-                    out,
-                    {
-                        "url": url,
-                        "digest": digest,
-                        "capture": page_capture_status(page),
-                        "resolved_url": page.get("resolved_url"),
-                        "version": VERIFY_VERSION,
-                        "verdicts": verdicts,
-                    },
-                )
+                with resumable_model(
+                    "judge", out, _sha([VERIFY_VERSION, missing, evidence])
+                ) as verify_model:
+                    verdicts.update(
+                        verify_page(
+                            verify_model,
+                            page["text"],
+                            missing,
+                            rng=rng(key),
+                            arm_ids=arm_ids,
+                        )
+                        if page["status"] == "captured"
+                        else dict.fromkeys(missing)
+                    )
+                    digest = _sha([VERIFY_VERSION, sorted(verdicts), evidence])
+                    save(
+                        out,
+                        {
+                            "url": url,
+                            "digest": digest,
+                            "capture": page_capture_status(page),
+                            "resolved_url": page.get("resolved_url"),
+                            "version": VERIFY_VERSION,
+                            "verdicts": verdicts,
+                        },
+                    )
 
             parallel(verify, sorted(by_url), questions_by_url.__getitem__)
             meta["verify_version"] = VERIFY_VERSION
@@ -2322,18 +2442,31 @@ def grade_run(
                         if previous.get("context_digest") != context_digest:
                             save(out, {**previous, "context_digest": context_digest})
                         return
-                values = value_findings(model("judge"), texts, question=iset.question(qid)["text"],
-                                        context=iset.context, baseline=iset.baseline,
-                                        rng=rng(qid, "value"), arm_ids=arm_ids) if texts else {}
-                save(
-                    out,
-                    {
-                        "digest": digest,
-                        "values": values,
-                        "text_digests": judged_text_digests(texts),
-                        "context_digest": context_digest,
-                    },
-                )
+                with resumable_model(
+                    "judge", out, _sha([digest, context_digest])
+                ) as value_model:
+                    values = (
+                        value_findings(
+                            value_model,
+                            texts,
+                            question=iset.question(qid)["text"],
+                            context=iset.context,
+                            baseline=iset.baseline,
+                            rng=rng(qid, "value"),
+                            arm_ids=arm_ids,
+                        )
+                        if texts
+                        else {}
+                    )
+                    save(
+                        out,
+                        {
+                            "digest": digest,
+                            "values": values,
+                            "text_digests": judged_text_digests(texts),
+                            "context_digest": context_digest,
+                        },
+                    )
 
             if value_arms:
                 support = supported_claims(run_dir, claims, grading=grading)

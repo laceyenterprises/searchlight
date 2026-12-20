@@ -71,6 +71,23 @@ def test_codex_writer_shaped_receipt_preserves_document(
     assert metadata["expires_at"] == "1791075600.123456"
 
 
+def test_codex_provider_is_forwarded_and_recorded(
+    tmp_path, broker_host, monkeypatch, writer_shaped_auth
+):
+    monkeypatch.setattr(broker_auth.time, "time", lambda: 1791072000.123456)
+
+    def auth(harness, *, provider):
+        assert (harness, provider) == ("codex", "codex-corp")
+        return {"auth": writer_shaped_auth, "provider": provider}
+
+    monkeypatch.setattr(broker_host, "harness_auth", auth)
+    metadata = broker_auth.codex_home_auth(
+        tmp_path / "home", tmp_path / "log", provider="codex-corp"
+    )
+    assert metadata["provider"] == "codex-corp"
+    assert "tokens" not in metadata
+
+
 @pytest.mark.parametrize(
     ("field", "value", "reason"),
     [

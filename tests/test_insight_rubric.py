@@ -14,6 +14,7 @@ from sew.insight.catalog import InsightError, load_set_file
 from sew.insight.run import RUN_VERSION, read_json, write_json
 from sew.judge_transport import (
     ClaudeUsageLimit,
+    CodexUsageLimit,
     HarnessJudgeTransport,
     JudgeTransportError,
 )
@@ -786,14 +787,23 @@ def test_claim_inventory_exhausts_repairs_with_job_context(inventory_run):
     )
 
 
-def test_claim_inventory_usage_limit_stops_during_repair(inventory_run):
+@pytest.mark.parametrize(
+    ("refusal", "reason"),
+    [
+        (ClaudeUsageLimit, "Claude subscription limit reached"),
+        (CodexUsageLimit, "Codex usage limit reached for the primary role"),
+    ],
+)
+def test_claim_inventory_usage_limit_stops_during_repair(
+    inventory_run, refusal, reason
+):
     root, invoke = inventory_run
     rejected = {"claims": [{"text": "A claim.", "quote": "", "sources": [1]}]}
-    judge = InventoryJudge([rejected, rejected, ClaudeUsageLimit("fixture reset")])
+    judge = InventoryJudge([rejected, rejected, refusal("fixture reset")])
     with pytest.raises(grade.GradeUsageLimit) as stopped:
         invoke(judge)
     assert stopped.value.reset_at == "fixture reset"
-    assert stopped.value.reason == "Claude subscription limit reached"
+    assert stopped.value.reason == reason
     assert len(judge.inventories) == 3 and "repair" in judge.inventories[-1]
     assert all(
         read_json(path)["stage"] != "claim_inventory"

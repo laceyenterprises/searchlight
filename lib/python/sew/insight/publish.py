@@ -309,27 +309,47 @@ def _reproduce(
     judge = (run.get("judge") or {}).get("model") or "MODEL_ID"
     method = method or {}
     requests = method.get("requests", {})
-    descriptor = next(
-        (identity for identity in requests.values() if identity.get("broker_provider")),
-        run.get("judge") or {},
+    identities = list(requests.values()) or [run.get("judge") or {}]
+    claude = next(
+        (
+            identity
+            for identity in identities
+            if identity.get("broker_provider")
+            and identity.get("harness") != codex.SPEC.id
+        ),
+        {},
     )
+    codex_provider = next(
+        (
+            identity["broker_provider"]
+            for identity in identities
+            if identity.get("broker_provider")
+            and identity.get("harness") == codex.SPEC.id
+        ),
+        None,
+    )
+    descriptor = claude or run.get("judge") or {}
     auth_flags = ""
     if descriptor.get("auth_source") in ("account", "broker"):
         auth_flags += f" --harness-auth {descriptor['auth_source']}"
     if descriptor.get("pool"):
         auth_flags += " --claude-token-pool POOL_ROLE"
-    elif descriptor.get("auth_source") == "broker" and descriptor.get(
-        "broker_provider"
+    elif (
+        descriptor.get("auth_source") == "broker"
+        and descriptor.get("broker_provider")
+        and (descriptor.get("harness") != codex.SPEC.id)
     ):
         auth_flags += (
             f" --claude-broker-provider {shlex.quote(descriptor['broker_provider'])}"
         )
+    if codex_provider:
+        auth_flags += f" --codex-broker-provider {shlex.quote(codex_provider)}"
     harness_flags = "".join(
         f" --{role}-harness codex"
         for role in ("extractor", "judge")
         if (requests.get(role) or run.get(role) or {}).get("harness") == codex.SPEC.id
     )
-    if descriptor.get("pool"):
+    if descriptor.get("pool") or codex_provider:
         model = (requests.get("extractor") or {}).get("model") or model
         judge = (requests.get("judge") or {}).get("model") or judge
     method_flags = (
@@ -364,7 +384,10 @@ def _reproduce(
         lines.append(
             "Replace `POOL_ROLE` with a broker token pool role available on your host."
         )
-    elif re.fullmatch(r"account-\d+", descriptor.get("broker_provider") or ""):
+    if re.fullmatch(r"account-\d+", codex_provider or "") or (
+        not descriptor.get("pool")
+        and re.fullmatch(r"account-\d+", descriptor.get("broker_provider") or "")
+    ):
         lines.append(
             "Replace the account label with a broker provider available on your host."
         )

@@ -855,3 +855,511 @@ def test_grade_without_a_pool_writes_the_same_bytes(
         digest.hexdigest()
         == "a5a15cd14c72e43ca452e2463b4adfbb4953b2cd11268719bc509a04d374137d"
     )
+
+
+def test_claude_broker_grade_matches_main(
+    tmp_path, broker_regrade, monkeypatch, capsys
+):
+    stamp = "2099-01-01T00:00:00Z"
+    monkeypatch.setattr(grade, "now", lambda: stamp)
+    monkeypatch.setattr(
+        grade, "require_pdf_reader", lambda: {"backend": "fixture", "version": "1"}
+    )
+    monkeypatch.setattr(
+        broker_auth,
+        "claude_code_env",
+        lambda *args, provider, **kwargs: broker_auth.BrokerClaudeEnv(
+            "fixture-token", "fixture-fingerprint", "fixture-expiry", provider
+        ),
+    )
+    prompts = []
+    reply = FakeTransport(lambda *_: None)
+
+    def spawn(*args, prompt, **kwargs):
+        prompts.append(prompt)
+        response = reply(json.loads(prompt.split("\n", 1)[1]))
+        return ProcessOutcome(
+            exit_code=0,
+            events=[
+                {
+                    "event": {
+                        "type": "result",
+                        "subtype": "success",
+                        "result": json.dumps(response),
+                    }
+                }
+            ],
+        )
+
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    command = [*broker_regrade, "--seed", "7"]
+    command[1] = "grade"
+    assert cli.main(command) == 0
+    output = capsys.readouterr()
+    assert not output.err
+    files = _saved_tree(tmp_path / "grading")
+    transcript = [
+        *(prompt.encode() for prompt in prompts),
+        *(
+            path.as_posix().encode() + b"\0" + data
+            for path, data in sorted(files.items())
+        ),
+        output.out.replace(str(tmp_path), "FIXTURE").encode(),
+    ]
+    assert (
+        hashlib.sha256(b"\0".join(transcript)).hexdigest()
+        == "6377377a10d0248f9c9793a3ec2974eef2f6a4cc283b0af85cd0f480706bc913"
+    )
+
+
+@pytest.fixture
+def codex_grade(broker_regrade, monkeypatch, agent_os_host):
+    class Broker:
+        requests = []
+        launches = []
+        provider = "codex"
+        report_provider = True
+        ignore_pin = False
+        outcome = None
+
+        def auth(self, harness, *, model=None, provider=None):
+            self.requests.append((harness, model, provider))
+            if harness == "claude-code":
+                return {
+                    "env": {"ANTHROPIC_AUTH_TOKEN": "fixture-token"},
+                    "fingerprint": "fixture-fingerprint",
+                    "expires_at": "fixture-expiry",
+                    "provider": provider,
+                }
+            return {
+                "auth": {
+                    "last_refresh": "2020-01-01T00:00:00Z",
+                    "tokens": {
+                        "access_token": "fixture-token",
+                        "refresh_token": "agent-os-per-worker-placeholder-no-rotate",
+                        "expires_at": 4102444800,
+                    },
+                },
+                **(
+                    {
+                        "provider": (None if self.ignore_pin else provider)
+                        or self.provider
+                    }
+                    if self.report_provider
+                    else {}
+                ),
+            }
+
+        def spawn(self, *args, prompt, protocol, **kwargs):
+            payload = json.loads(prompt.split("\n", 1)[1])
+            harness = protocol.harness_id
+            stage = _stage(payload)
+            self.launches.append((harness, stage, prompt))
+            if self.outcome and (failure := self.outcome(harness, stage)):
+                return failure
+            response = json.dumps(FakeTransport(lambda *_: None)(payload))
+            event = (
+                {
+                    "type": "item.completed",
+                    "item": {"type": "agent_message", "text": response},
+                }
+                if harness == "codex"
+                else {"type": "result", "subtype": "success", "result": response}
+            )
+            return ProcessOutcome(exit_code=0, events=[{"event": event}])
+
+    broker = Broker()
+    monkeypatch.setattr(agent_os_host, "harness_auth", broker.auth)
+    monkeypatch.setattr(
+        broker_auth,
+        "_bounded_broker_credentials",
+        lambda harness, log, env, model, provider, timeout: (
+            broker_auth._broker_credentials(
+                harness, log, env, model_id=model, provider=provider
+            )
+        ),
+    )
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", broker.spawn)
+    monkeypatch.setattr(
+        grade,
+        "_default_capture",
+        lambda url: " ".join(_CLAIMS) * 10 + f" Section {url.rsplit('/', 1)[-1]}.",
+    )
+    monkeypatch.delenv("SEW_CODEX_BROKER_PROVIDER", raising=False)
+    monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "claude-code")
+    command = broker_regrade[:]
+    selection = command.index("--claude-broker-provider")
+    del command[selection : selection + 2]
+    return broker, command
+
+
+@pytest.mark.parametrize(
+    ("extractor", "judge", "pin_source"),
+    [
+        ("claude-code", "codex", "flag"),
+        ("codex", "claude-code", "env"),
+        ("codex", "codex", "flag"),
+        ("claude-code", "codex", "broker"),
+        ("claude-code", "codex", "legacy"),
+    ],
+)
+def test_codex_grade_records_role_identity(
+    tmp_path, codex_grade, monkeypatch, capsys, extractor, judge, pin_source
+):
+    broker, command = codex_grade
+    command[1] = "grade"
+    command += ["--extractor-harness", extractor, "--judge-harness", judge]
+    pin = None
+    if pin_source == "flag":
+        monkeypatch.setenv("SEW_CODEX_BROKER_PROVIDER", "codex")
+        pin = "codex-corp"
+        command += ["--codex-broker-provider", pin]
+    elif pin_source == "env":
+        pin = "codex-corp"
+        monkeypatch.setenv("SEW_CODEX_BROKER_PROVIDER", pin)
+    elif pin_source == "legacy":
+        broker.report_provider = False
+    manifest = read_json(tmp_path / "manifest.json")
+    manifest["extractor_model"] = "shared"
+    write_json(tmp_path / "manifest.json", manifest)
+    selection = command.index("--extractor-model")
+    del command[selection : selection + 2]
+    assert cli.main(command) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["claims"] > 0
+    assert result["errors"] == []
+    requests = read_json(tmp_path / "grading" / "grading.json")["requests"]
+    served = (pin or broker.provider) if broker.report_provider else None
+    for role, harness in [("extractor", extractor), ("judge", judge)]:
+        assert requests[role]["harness"] == harness
+        assert requests[role]["model"] == "shared"
+        assert requests[role]["broker_provider"] == (
+            served if harness == "codex" else "claude-code"
+        )
+    assert {(harness, provider) for harness, _, provider in broker.requests} == {
+        (harness, pin if harness == "codex" else "claude-code")
+        for harness in {extractor, judge}
+    }
+
+
+@pytest.mark.parametrize("command_name", ["grade", "regrade", "rubric"])
+def test_codex_pin_requires_broker_auth(codex_grade, capsys, command_name):
+    broker, command = codex_grade
+    if command_name == "rubric":
+        command = ["insight", "rubric", "--run", command[3]]
+    command[1] = command_name
+    assert (
+        cli.main(
+            [
+                *command,
+                "--judge-harness",
+                "codex",
+                "--harness-auth",
+                "account",
+                "--codex-broker-provider",
+                "codex",
+            ]
+        )
+        == 2
+    )
+    assert "--codex-broker-provider requires broker auth" in capsys.readouterr().err
+    assert not broker.requests
+
+
+def test_codex_pin_requires_codex_role(codex_grade, capsys):
+    broker, command = codex_grade
+    assert cli.main([*command, "--codex-broker-provider", "codex"]) == 2
+    assert "at least one codex harness" in capsys.readouterr().err
+    assert not broker.requests
+
+
+@pytest.mark.parametrize("legacy", [True, False])
+def test_codex_pin_requires_host_confirmation(tmp_path, codex_grade, capsys, legacy):
+    broker, command = codex_grade
+    broker.report_provider = not legacy
+    broker.ignore_pin = True
+    assert (
+        cli.main(
+            [
+                *command,
+                "--judge-harness",
+                "codex",
+                "--codex-broker-provider",
+                "codex-corp",
+            ]
+        )
+        == 2
+    )
+    expected = (
+        "host too old"
+        if legacy
+        else "broker did not confirm the requested Codex provider"
+    )
+    assert expected in capsys.readouterr().err
+    assert not broker.launches
+    assert not (tmp_path / "grading-extract-v2").exists()
+
+
+@pytest.mark.parametrize("pinned", [True, False])
+def test_codex_provider_change_requires_operator_reason(
+    tmp_path, codex_grade, capsys, pinned
+):
+    broker, command = codex_grade
+    command += ["--judge-harness", "codex"]
+    initial_pin = ["--codex-broker-provider", "codex"] if pinned else []
+    assert cli.main([*command, *initial_pin]) == 0
+    path = tmp_path / "grading-extract-v2" / "grading.json"
+    saved = path.read_bytes()
+    broker.launches.clear()
+    broker.provider = "codex-corp"
+    replacement_pin = ["--codex-broker-provider", "codex-corp"] if pinned else []
+    resume = [*command, "--resume", *replacement_pin]
+    assert cli.main(resume) == 2
+    assert "grading model/auth identity changed" in capsys.readouterr().err
+    assert path.read_bytes() == saved
+    assert not broker.launches
+    assert (
+        cli.main([*resume, "--account-switch-reason", "Continue on the replacement."])
+        == 0
+    )
+    meta = read_json(path)
+    assert meta["requests"]["judge"]["broker_provider"] == "codex-corp"
+    (change,) = meta["request_identity_history"]
+    assert change["trigger"] == "operator"
+    assert change["requests"]["judge"]["broker_provider"] == "codex"
+    assert all(stage == "probe" for _, stage, _ in broker.launches)
+
+
+def test_codex_usage_limit_before_grading_tree(tmp_path, codex_grade, capsys):
+    broker, command = codex_grade
+    broker.outcome = lambda harness, stage: (
+        ProcessOutcome(exit_code=1, stderr_tail="HTTP 429 Too Many Requests")
+        if harness == "codex"
+        else None
+    )
+    assert cli.main([*command, "--extractor-harness", "codex"]) == 2
+    message = capsys.readouterr().err
+    assert "Codex usage limit reached for the extractor role" in message
+    assert "--resume" not in message
+    assert not (tmp_path / "grading-extract-v2").exists()
+
+
+@pytest.mark.parametrize("regrade", [False, True])
+def test_codex_usage_limit_checkpoints_and_resumes(
+    tmp_path, codex_grade, capsys, regrade
+):
+    broker, command = codex_grade
+    command += ["--judge-harness", "codex"]
+    if not regrade:
+        command[1] = "grade"
+    verification = 0
+
+    def refuse(harness, stage):
+        nonlocal verification
+        if stage == "verify":
+            verification += 1
+            if verification == 2:
+                return ProcessOutcome(
+                    exit_code=1,
+                    events=[
+                        {
+                            "event": {
+                                "type": "turn.failed",
+                                "error": {
+                                    "code": "usage_limit_reached",
+                                    "resets_at": "2099-01-01T00:00:00Z",
+                                },
+                            }
+                        }
+                    ],
+                )
+        return None
+
+    broker.outcome = refuse
+    assert cli.main(command) == 2
+    message = capsys.readouterr().err
+    assert (
+        "Codex usage limit reached for the judge role (resets 2099-01-01T00:00:00Z)"
+        in message
+    )
+    assert ("--resume" in message) == regrade
+    tree = tmp_path / ("grading-extract-v2" if regrade else "grading")
+    assert len(list((tree / "verify").glob("*.json"))) == 1
+    assert read_json(tree / "grading.json")["incomplete_questions"] == []
+    refused = broker.launches[-1]
+    completed = [call for call in broker.launches[:-1] if call[1] != "probe"]
+
+    broker.outcome = None
+    broker.launches.clear()
+    assert cli.main([*command, *(["--resume"] if regrade else [])]) == 0
+    resumed = [call for call in broker.launches if call[1] != "probe"]
+    assert not set(resumed).intersection(completed)
+    assert resumed.count(refused) == 1
+    assert len(list((tree / "verify").glob("*.json"))) == 3
+
+
+def test_codex_sign_in_failures_reach_grade_auth_threshold(
+    tmp_path, codex_grade, capsys
+):
+    broker, command = codex_grade
+    broker.outcome = lambda harness, stage: (
+        ProcessOutcome(exit_code=1, stderr_tail="Not logged in. Run codex login.")
+        if harness == "codex" and stage == "extract"
+        else None
+    )
+    assert cli.main([*command, "--extractor-harness", "codex"]) == 3
+    message = capsys.readouterr().err
+    assert "2 consecutive harness_auth_failed" in message
+    assert "--resume" in message
+    assert [stage for _, stage, _ in broker.launches].count("extract") == 2
+    assert not (tmp_path / "grading-extract-v2" / "extract").exists()
+
+
+def test_codex_resumes_partial_per_result_extraction(tmp_path, codex_grade):
+    broker, command = codex_grade
+    command += ["--extractor-harness", "codex"]
+    cell_path = min((tmp_path / "cells").glob("*/*.json"))
+    cell = read_json(cell_path)
+    first = cell["items"][0]
+    cell["items"].append({**first, "url": first["url"] + "?part=2"})
+    write_json(cell_path, cell)
+    extraction_calls = 0
+
+    def refuse_second_result(harness, stage):
+        nonlocal extraction_calls
+        if stage == "extract":
+            extraction_calls += 1
+            if extraction_calls == 2:
+                return ProcessOutcome(
+                    exit_code=1, stderr_tail="HTTP 429 Too Many Requests"
+                )
+        return None
+
+    broker.outcome = refuse_second_result
+    assert cli.main(command) == 2
+    tree = tmp_path / "grading-extract-v2"
+    assert not (tree / "extract" / cell_path.parent.name / cell_path.name).exists()
+    completed, refused = [
+        prompt for _, stage, prompt in broker.launches if stage == "extract"
+    ]
+    broker.launches.clear()
+    broker.outcome = None
+    assert cli.main([*command, "--resume"]) == 0
+    resumed = [prompt for _, stage, prompt in broker.launches if stage == "extract"]
+    assert completed not in resumed
+    assert resumed.count(refused) == 1
+
+
+@pytest.mark.parametrize(
+    ("text", "reset"),
+    [
+        (
+            "You've hit your usage limit. Try again at Dec 21, 10:00 AM.",
+            "Dec 21, 10:00 AM",
+        ),
+        (
+            'unexpected status 429: {"error":{"resets_at":4070908800}}',
+            "2099-01-01T00:00:00+00:00",
+        ),
+    ],
+)
+def test_codex_limit_retains_cli_reset(codex_grade, capsys, text, reset):
+    broker, command = codex_grade
+    broker.outcome = lambda harness, stage: (
+        ProcessOutcome(exit_code=1, stderr_tail=text) if harness == "codex" else None
+    )
+    assert cli.main([*command, "--judge-harness", "codex"]) == 2
+    assert f"resets {reset}" in capsys.readouterr().err
+
+
+def test_codex_transient_process_failure_retries(codex_grade):
+    broker, command = codex_grade
+
+    def fail_once(harness, stage):
+        if stage == "verify":
+            broker.outcome = None
+            return ProcessOutcome(
+                exit_code=1, stderr_tail="HTTP 503 Service Unavailable"
+            )
+        return None
+
+    broker.outcome = fail_once
+    assert cli.main([*command, "--judge-harness", "codex"]) == 0
+    attempts = Counter(
+        prompt for _, stage, prompt in broker.launches if stage == "verify"
+    )
+    assert sorted(attempts.values()) == [1, 1, 2]
+
+
+def test_rubric_routes_codex_pin_to_codex_roles(codex_grade, monkeypatch):
+    from sew.insight import rubric
+
+    _, grade_command = codex_grade
+    seen = {}
+
+    def grade_reports(run_dir, *, writer, primary, agreement, **options):
+        seen.update(writer=writer, primary=primary, agreement=agreement)
+        return {}
+
+    monkeypatch.setattr(rubric, "grade_reports", grade_reports)
+    command = [
+        "insight",
+        "rubric",
+        "--run",
+        grade_command[3],
+        "--writer-harness",
+        "codex",
+        "--harness-auth",
+        "broker",
+        "--codex-broker-provider",
+        "codex-corp",
+    ]
+    assert cli.main(command) == 0
+    assert [
+        seen[role].codex_broker_provider for role in ("writer", "primary", "agreement")
+    ] == [
+        "codex-corp",
+        None,
+        "codex-corp",
+    ]
+    assert [
+        seen[role].claude_broker_provider for role in ("writer", "primary", "agreement")
+    ] == [
+        None,
+        "claude-code",
+        None,
+    ]
+
+
+def test_reproduction_routes_redacted_pins_by_harness():
+    from sew.insight.publish import _PublicAccounts, _reproduce
+
+    requests = {
+        "extractor": {
+            "harness": "claude-code",
+            "model": "fixture-extractor",
+            "auth_source": "broker",
+            "broker_provider": "claude-code",
+        },
+        "judge": {
+            "harness": "codex",
+            "model": "fixture-judge",
+            "auth_source": "broker",
+            "broker_provider": "codex-corp",
+        },
+    }
+    method = {"requests": requests}
+    public_method = _PublicAccounts(method).redact(method)
+    summary = {
+        "run": {"judge": public_method["requests"]["judge"], "set_sha256": "fixture"},
+        "set": {"title": "Synthetic grading", "set_id": "fixture"},
+        "arms": [],
+        "imported": [],
+        "spend": {},
+    }
+    text = _reproduce(summary, {"profiles": {}}, method=public_method)
+    assert "--extractor-model fixture-extractor --judge-model fixture-judge" in text
+    assert (
+        "--claude-broker-provider account-1 --codex-broker-provider account-2" in text
+    )
+    assert "codex-corp" not in text

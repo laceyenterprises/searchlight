@@ -47,6 +47,7 @@ class ReceiptRefused(ValueError):
 
 CODEX_MIN_REMAINING_LIFETIME_S = 120
 CODEX_CLOCK_SKEW_TOLERANCE_S = 60
+CODEX_BROKER_PROVIDERS = ("codex", "codex-corp")
 
 
 _TRANSIENT_ERRNOS = frozenset(
@@ -304,10 +305,14 @@ def claude_code_env(
 
 
 def codex_home_auth(
-    codex_home: Path, log_dir: Path, *, environ: Mapping[str, str] | None = None,
+    codex_home: Path,
+    log_dir: Path,
+    *,
+    environ: Mapping[str, str] | None = None,
+    provider: str | None = None,
     timeout_seconds: float | None = None,
 ) -> dict[str, str]:
-    from .host import get_host
+    from .host import HostUnavailable, get_host
 
     if timeout_seconds is None:
         host = get_host(environ)
@@ -315,7 +320,22 @@ def codex_home_auth(
             raise BrokerAuthError(host.unavailable_message("broker auth"))
     auth_path = codex_home / "auth.json"
     try:
-        receipt = _broker_credentials("codex", log_dir, environ, timeout_seconds=timeout_seconds)
+        receipt = _broker_credentials(
+            "codex",
+            log_dir,
+            environ,
+            provider=provider,
+            timeout_seconds=timeout_seconds,
+        )
+        if provider is not None:
+            if "provider" not in receipt:
+                raise HostUnavailable(
+                    "host too old for Codex broker provider selectors; deploy the updated agent-os SDK"
+                )
+            if receipt["provider"] != provider:
+                raise HostUnavailable(
+                    "broker did not confirm the requested Codex provider"
+                )
         auth = receipt["auth"]
         tokens = auth["tokens"]
         if tokens["refresh_token"] != "agent-os-per-worker-placeholder-no-rotate":
@@ -359,12 +379,15 @@ def codex_home_auth(
         with os.fdopen(fd, "w") as stream:
             os.fchmod(stream.fileno(), 0o600)
             json.dump(auth, stream)
-        return {
+        metadata = {
             "source": "broker",
             "fingerprint": hashlib.sha256(access.encode()).hexdigest()[:12],
             "expires_at": expires_at,
         }
-    except BrokerAuthError:
+        if isinstance(served := receipt.get("provider"), str) and served:
+            metadata["provider"] = served
+        return metadata
+    except (BrokerAuthError, HostUnavailable):
         auth_path.unlink(missing_ok=True)
         raise
     except (OSError, ValueError, KeyError, TypeError) as exc:

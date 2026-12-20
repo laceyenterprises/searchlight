@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from .. import host
 from ..harnesses import claude_code
 from ..host import HostUnavailable, PoolUnavailable
-from ..judge_transport import ClaudeUsageLimit, JudgeTransportError
+from ..judge_transport import ClaudeUsageLimit, CodexUsageLimit, JudgeTransportError
 from .catalog import InsightError
 from .run import now
 
@@ -49,6 +49,15 @@ class GradeUsageLimit(InsightError):
             recovery = "Run the same command to resume the grade."
         super().__init__(f"{self.stop_message} {recovery}")
 
+    @classmethod
+    def from_refusal(cls, exc, role, *, during_preflight=False):
+        options = (
+            {"reason": f"Codex usage limit reached for the {role} role"}
+            if isinstance(exc, CodexUsageLimit)
+            else {}
+        )
+        return cls(exc.reset_at, during_preflight=during_preflight, **options)
+
 
 def auth_failure(exc: BaseException) -> bool:
     cause = exc if isinstance(exc, JudgeTransportError) else exc.__cause__
@@ -73,7 +82,9 @@ def claude_broker(identity):
     )
 
 
-def check_requests(previous, requests, allow_provider_change):
+def check_requests(
+    previous, requests, allow_provider_change, *, allow_codex_provider_change=False
+):
     if previous is None or previous == requests:
         return
     if allow_provider_change and previous.keys() == requests.keys():
@@ -82,9 +93,15 @@ def check_requests(previous, requests, allow_provider_change):
             if identity == old:
                 continue
             if (
-                claude_broker(identity)
-                and isinstance(old, dict)
-                and old.get("broker_provider")
+                isinstance(old, dict)
+                and (
+                    (claude_broker(identity) and old.get("broker_provider"))
+                    or (
+                        allow_codex_provider_change
+                        and identity["harness"] == "codex"
+                        and identity["auth_source"] == "broker"
+                    )
+                )
                 and {
                     **old,
                     "broker_provider": identity["broker_provider"],
