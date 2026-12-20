@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+from zipfile import BadZipFile, Path as ZipPath
 
 ROOT = Path(__file__).resolve().parents[1]
 INSIGHT_SCHEMA = 'sew-insight-summary'
@@ -13,31 +14,43 @@ PERSONA_SCHEMA = 'sew-persona-summary'
 STUDY_KINDS = {INSIGHT_SCHEMA: 'insight', PERSONA_SCHEMA: 'persona'}
 
 
+def study_files(directory):
+    archive = directory / 'study.zip'
+    return ZipPath(archive) if archive.is_file() else directory
+
+
 def _schema(directory):
     """The summary schema a report directory declares.
 
     A summary that cannot be read is a transcription, so the gates below still check and report it."""
     try:
-        data = json.loads((directory / 'summary.json').read_text(encoding='utf-8'))
-    except (OSError, ValueError):
+        data = json.loads((study_files(directory) / 'summary.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError, BadZipFile):
         return 'transcription'
     schema = data.get('schema') if isinstance(data, dict) else None
     return STUDY_KINDS.get(schema, 'transcription') if isinstance(schema, str) else 'transcription'
 
 
-def discover(root=ROOT, kind='transcription'):
+def _discover(root):
+    base = Path(root) / "reports"
+    groups = {}
+    if base.is_dir():
+        for directory in base.iterdir():
+            if directory.is_dir() and not directory.name.startswith("."):
+                groups.setdefault(_schema(directory), []).append(directory.name)
+    return {kind: tuple(sorted(names)) for kind, names in groups.items()}
+
+
+def discover(root=ROOT, kind="transcription"):
     """Every published report directory under reports/ of one kind, in date order (directory names start with it).
 
     Publishing a new report directory, or running `sew insight publish`, is all it takes for the gates and the
     site to pick it up: there is no list to edit."""
-    base = Path(root) / 'reports'
-    if not base.is_dir():
-        return ()
-    return tuple(sorted(d.name for d in base.iterdir()
-                        if d.is_dir() and not d.name.startswith('.') and _schema(d) == kind))
+    return _discover(root).get(kind, ())
 
 
-REPORTS = discover()
+if __name__ != "__main__":
+    REPORTS = discover()
 # Private infrastructure and credentials are never valid report content.
 # File URIs need an explicit branch: the path boundary below permits web URLs.
 FORBIDDEN = re.compile(
@@ -50,11 +63,58 @@ FORBIDDEN = re.compile(
     r'|\b(?:wsb|gap)[-_][\w-]*\d{8}T\d{4,6}Z\b', re.I
 )
 
+# Required literal at each branch's match start, with an offset for the drive letter.
+# The web URL branch below uses its scheme as the start and /agent-os as a prefilter.
+_FORBIDDEN_PREFIXES = (
+    ("op://", 0),
+    ("/users/", 0),
+    ("/home/", 0),
+    ("/private/", 0),
+    ("/volumes/", 0),
+    (":\\users\\", 1),
+    ("file://", 0),
+    ("hq_root", 0),
+    ("lrq", 0),
+    ("run_id", 0),
+    ("run-id", 0),
+    ("suite-run-id", 0),
+    (".internal", 0),
+    ("wsb", 0),
+    ("gap", 0),
+)
+
+
+def has_forbidden(content):
+    """Apply FORBIDDEN at every possible match start."""
+    # Supplement lower() with the non-ASCII re.I equivalents for these literals.
+    # Normalize dotted capital I first so lower() preserves character offsets.
+    folded = (
+        content.replace("\u0130", "i")
+        .lower()
+        .replace("\u0131", "i")
+        .replace("\u017f", "s")
+    )
+    if len(folded) != len(content):
+        return bool(FORBIDDEN.search(content))
+    prefixes = _FORBIDDEN_PREFIXES
+    if "/agent-os" in folded:
+        prefixes = (*prefixes, ("http", 0))
+    for prefix, offset in prefixes:
+        position = folded.find(prefix, offset)
+        while position != -1:
+            # Match against the original text so boundaries, lookbehinds and
+            # arbitrarily long URL paths see their full context.
+            if FORBIDDEN.match(content, position - offset):
+                return True
+            position = folded.find(prefix, position + 1)
+    return False
+
 
 # Scan publication text only; images and Finder metadata are not UTF-8 text.
 TEXT_SUFFIXES = frozenset({'.md', '.json', '.yaml', '.yml'})
 # Unevaluated report-source expressions must never reach published prose.
 UNRESOLVED_TEMPLATE = re.compile(r'\{\s*\w+\s*\[[^{}]+\]\s*\}')
+HTML_NON_PROSE = re.compile(r'<(script|style)\b[^>]*>.*?</\1\s*>', re.I | re.S)
 
 
 def has_private_name(content, private_names):
@@ -129,7 +189,7 @@ def check_insight(root, name):
     from sew.insight.dashboard import render_dashboard
     from sew.insight.report import render as render_insight
 
-    directory = Path(root) / 'reports' / name
+    directory = study_files(Path(root) / 'reports' / name)
     errors = [f'{name}: missing {f}' for f in ('REPORT.md', 'summary.json', 'dashboard.html', 'methodology.md',
                                                'reproduce.md') if not (directory / f).is_file()]
     if errors:
@@ -178,12 +238,19 @@ def check_persona(root, name):
 
 def check(root=ROOT, reports=None, studies=None):
     root = Path(root)
-    reports = discover(root) if reports is None else reports
-    studies = discover(root, 'insight') if studies is None else studies
+    published = _discover(root)
+    return _check(
+        root,
+        published.get("transcription", ()) if reports is None else reports,
+        published.get("insight", ()) if studies is None else studies,
+        published.get("persona", ()),
+    )
+
+
+def _check(root, reports, studies, persona):
     errors = []
     for name in studies:
         errors.extend(check_insight(root, name))
-    persona = discover(root, 'persona')
     for name in persona:
         errors.extend(check_persona(root, name))
     # Optional private input, supplied outside Git; never print its values.
@@ -222,53 +289,112 @@ def check(root=ROOT, reports=None, studies=None):
                 errors.append(f'{name}: incomplete historical catalog hash')
         if data['bench'] == 'GAP':
             errors.extend(check_calibration(name, data, calibration))
-    for path in (root / 'reports').rglob('*'):
-        persona_html = path.suffix.lower() == '.html' and any(
-            parent.name in persona and parent.parent == root / 'reports' for parent in path.parents
+
+    base = root / 'reports'
+    publications = ((path, path.relative_to(root)) for path in base.rglob('*'))
+    errors.extend(
+        check_text(
+            publications, base.relative_to(root), studies, persona, private_names
         )
-        if not path.is_file() or (path.suffix.lower() not in TEXT_SUFFIXES and not persona_html):
+    )
+    for name in studies:
+        directory = base / name
+        members = {}
+        for archive in (
+            directory / 'study.zip',
+            *sorted(directory.glob('evidence-*.zip')),
+        ):
+            if archive.is_file():
+                bundle = ZipPath(archive)
+                for member in bundle.root.namelist():
+                    if not member.endswith('/'):
+                        members[directory.relative_to(root) / member] = bundle / member
+        errors.extend(
+            check_text(
+                ((path, label) for label, path in members.items()),
+                base.relative_to(root),
+                studies,
+                persona,
+                private_names,
+                members,
+            )
+        )
+    return errors
+
+
+def check_text(publications, base, studies, persona, private_names, members=None):
+    errors = []
+    for path, label in publications:
+        suffix = path.suffix.lower()
+        study_html = suffix == ".html" and any(
+            (parent.name in persona or parent.name in studies) and parent.parent == base
+            for parent in label.parents
+        )
+        if not path.is_file() or (suffix not in TEXT_SUFFIXES and not study_html):
             continue
         try:
             content = path.read_text(encoding='utf-8')
         except UnicodeDecodeError:
-            errors.append(f'{path.relative_to(root)}: publication text is not UTF-8')
+            errors.append(f'{label}: publication text is not UTF-8')
             continue
-        if FORBIDDEN.search(content) or has_private_name(content, private_names):
-            errors.append(f'{path.relative_to(root)}: internal identifier')
-        if UNRESOLVED_TEMPLATE.search(content):
-            errors.append(f'{path.relative_to(root)}: unresolved template expression')
+        if has_forbidden(content) or (
+            private_names and has_private_name(content, private_names)
+        ):
+            errors.append(f'{label}: internal identifier')
+        if suffix in {".md", ".html"}:
+            prose = HTML_NON_PROSE.sub("", content) if study_html else content
+            if UNRESOLVED_TEMPLATE.search(prose):
+                errors.append(f"{label}: unresolved template expression")
         if path.suffix == '.md':
             for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', content):
                 if target.startswith(('https://', 'http://')):
                     continue
                 file, _, fragment = target.partition('#')
-                dest = path.parent / file if file else path
-                if not dest.is_file():
-                    errors.append(f'{path.relative_to(root)}: broken link {target}')
+                if members is None:
+                    dest = path.parent / file if file else path
+                else:
+                    dest = members.get(label.parent / file if file else label)
+                if dest is None or not dest.is_file():
+                    errors.append(f'{label}: broken link {target}')
                 elif fragment:
                     try:
                         target_content = dest.read_text(encoding='utf-8')
                     except UnicodeDecodeError:
-                        errors.append(f'{path.relative_to(root)}: link target is not UTF-8: {target}')
+                        errors.append(f'{label}: link target is not UTF-8: {target}')
                         continue
                     headings = re.findall(r'^#+ (.+)$', target_content, re.M)
-                    anchors = [re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in headings]
+                    anchors = [
+                        re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-')
+                        for h in headings
+                    ]
                     if fragment not in anchors:
-                        errors.append(f'{path.relative_to(root)}: broken anchor {target}')
+                        errors.append(f'{label}: broken anchor {target}')
     return errors
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write', action='store_true', help='render REPORT.md from reviewed summary.json')
+    parser.add_argument(
+        "--write",
+        action="store_true",
+        help="render REPORT.md from reviewed summary.json",
+    )
     args = parser.parse_args()
+    published = _discover(ROOT)
+    reports = published.get("transcription", ())
+    studies = published.get("insight", ())
+    persona = published.get("persona", ())
     if args.write:
-        for name in discover():
-            directory = ROOT / 'reports' / name
-            summary = json.loads((directory / 'summary.json').read_text(encoding='utf-8'))
-            (directory / 'REPORT.md').write_bytes(render(summary).encode('utf-8'))
-    failures = check()
+        for name in reports:
+            directory = ROOT / "reports" / name
+            summary = json.loads(
+                (directory / "summary.json").read_text(encoding="utf-8")
+            )
+            (directory / "REPORT.md").write_bytes(render(summary).encode("utf-8"))
+    failures = _check(ROOT, reports, studies, persona)
     if failures:
-        raise SystemExit('\n'.join(failures))
-    print(f'Reports passed ({len(discover())} reports, {len(discover(kind="insight")) + len(discover(kind="persona"))} studies): scrub, summary '
-          'rendering, dashboards, calibration, catalog hashes and links')
+        raise SystemExit("\n".join(failures))
+    print(
+        f"Reports passed ({len(reports)} reports, {len(studies) + len(persona)} studies): scrub, summary "
+        "rendering, dashboards, calibration, catalog hashes and links"
+    )

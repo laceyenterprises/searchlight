@@ -342,7 +342,10 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   and an optional `--max-load` makes workers wait for a quieter host. The captured text, the
   fetch, the parser, the size limits and the verdict rules are unchanged, and a page that
   captured before captures to the same text now. No pin changed: `insight-verify-v4`, `render-v7`
-  and the report and grading versions are as approved. No study data had been collected or graded.
+  and the report and grading versions are as approved. When the fix merged at 07:57Z, stage A
+  of both sets had been collected starting at 05:14Z and test-graded from 05:57Z to 06:49Z under
+  the frozen collection commit, and stage B was collecting (corrected at close: 2026-12-15).
+  The data remain valid because no pin changed.
 
 ## Amendments during data collection
 
@@ -389,3 +392,80 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   verdict changes. No grading method, prompt, model, pin or version changed.
 
 - **2026-12-14, bench guards after the study (BENCHGUARD-01).** Four behaviours that the 2026-12 study handled by hand are now in the bench: collectors wait for a busy run lock; an interrupted subscription-billed cell is archived and collected again on resume; broker auth needs an explicit Claude account; and a subscription usage limit stops a grade cleanly for a later resume. This study's data were collected and graded before this change. The manual equivalents it used are listed in the study report.
+
+## Deviations recorded at close
+
+- **2026-12-15, arm caps in stages A and B.** Both stages used the runner default of twice the
+  estimate on the partial research assignment (Q01, Q02 and Q06). In both sets the cap skipped
+  `brave.answers` Q06 before submission. The runner leaves `skipped_cap` cells eligible for
+  collection, so stage C collected them. Stage A and B spend was within the planned caps based on
+  1.3× the full assignment estimate. Stage C and later runs used the planned rule, with the
+  arm-specific amendments below.
+- **2026-12-14, cap amendment.** Measured charges exceeded the profile estimates, so the 1.3×
+  caps skipped `gemini.search` Q19–Q24 in the software-factory set and `brave.answers` Q11, Q14,
+  Q17, Q22 and Q24 in both sets. At about 14:50Z the operator approved the change with
+  "approve cap amendment". The runner collected the skipped cells from the same frozen commit
+  with raised caps for those two arms only. Total study spend stayed within the $185 budget.
+- **2026-12-14, grounding cap amendment.** The same cap rule skipped `gemini.research.grounding`
+  Q22 and Q24 in the software-factory set. At 18:23:53Z the operator approved the change,
+  "approve grounding cap amendment". The runner collected those cells from the same frozen
+  commit with a raised cap for that arm only.
+- **2026-12-15, Gemini cost basis.** The ledger books the Gemini research arms at their profile
+  estimates. During collection the vendor's prepaid balance fell by less than the ledger booked
+  for Gemini over the same period. The study uses the ledger figures as an upper bound. Vendor
+  usage can lag, so the balance readings document a difference in accounting basis. The
+  software-factory `gemini.research` Q01 cell hit a vendor resource-exhausted error in stage A
+  and is reported as failed under the completion rule.
+- **2026-12-15, reuse of test grading and captures.** Final grading resumed a copy of the stage A
+  and B test-grade tree with the same pins, seed and per-result extraction. It reused the frozen
+  collection commit's extraction and verification for the first questions. The captured text
+  and page digests for those pages are byte-identical under the SLREL-01 grading code.
+- **2026-12-15, grading code commits.** `dad8a42` (PR #171) graded the early software-factory pass.
+  `3e9a96e` (PR #177), which includes the judge-transport change in `7e37258` (PR #172), graded
+  the practice fold-in pass up to the first usage-limit stop. `8e93f93` (PR #178) graded all
+  subsequent passes. The pins, seed and method versions stayed the same.
+- **2026-12-14, grading subscription account.** Grading moved to a second subscription account at
+  14:52:52Z after the operator chose to keep one free for other work. The operator's instruction
+  was "grade on corp (copy tree)". The grading tree kept the earlier request identity in its
+  history, with the time and reason for the change. The pinned models, seed and method versions
+  stayed the same.
+- **2026-12-15, usage-limit stops.** The subscription hit its usage limit at the start of the
+  software-factory fold-in, before it saved any extraction, and again during the practice judge
+  stage. Grading resumed from checkpoints. The practice pass kept saved judgments and redid the
+  remaining judgments after the reset. The BENCHGUARD-01 entry describes the guard added in PR #179.
+- **2026-12-15, Grok collection commits and superseded cells.** Practice search Q02–Q12 used
+  `f4c8956` (PR #175). All other Grok cells used `9b67c86` (PR #176). The latter change affects only
+  cells that call the tool-catalog lookup and leaves the passing cells from PR #175 unchanged.
+  The runner set aside and recollected a practice search cell from PR #174, a practice search
+  smoke cell from PR #175, and a practice search cell and a practice research smoke cell affected
+  by the defect addressed in PR #176. It also set aside and recollected a practice search cell
+  interrupted by an operator stop. The superseded cells were kept.
+- **2026-12-15, grading pass stopped before clustering.** A software-factory pass stopped before
+  clustering because adding the Grok claims would invalidate every question's cluster digest.
+  The digest covers all claims for the question. The final clusters come from one pass over all
+  claims.
+- **2026-12-15, grading cost is a lower bound.** The grade records priced usage reported by the
+  model transports in the cumulative meter saved with the grading tree. Usage-limit attempts
+  without reported usage add no priced cost. Usage from a stopped pass is included only to the
+  extent its meter was saved and carried forward. Recomputing clusters after the Grok fold-in does
+  not subtract earlier calls already in that meter.
+- **2026-12-15, quote matches for answers.** `quote_found` is informational and is false by design
+  for answer-kind claims. The grader looks for the quote in the cited source text, while the
+  extractor quotes the answer passage. Support verdicts come from verification against the
+  cited page.
+- **2026-12-15, Gemini answer arms and strict credit.** The Gemini answer arms yielded more
+  unsupported claims than other answer arms. A sample showed loose grounding attribution.
+  The captures and citation mappings led to on-topic pages whose cited passages did not state
+  the synthesized claims. The report discusses this finding under strict credit.
+- **Software-factory grading at publication.** The software-factory grade was still in progress
+  when the practitioner study was published. Its pins, seed and method versions are the same.
+  Its completion and publication will be recorded when that study is published.
+
+### Limitations
+
+- **2026-12-15, evidence yield.** The primary outcome measures the yield of distinct verified
+  claims. The strongest result-list arms reach the per-result and per-cell extraction limits
+  specified above for `extract-v2`, compressing differences among them. An answer-kind arm returns
+  one synthesized report with fewer distinct claims and scores lower on yield by construction.
+  This study leaves synthesis, coverage of the question and calibration ungraded. A report-quality
+  rubric is future work and would be pre-registered separately.
