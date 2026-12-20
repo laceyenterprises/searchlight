@@ -493,6 +493,32 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   bundle is stored as archives in the repository and unpacked by the Pages build. The archives
   hold the bundle byte for byte against its manifest.
 
+### Practitioner grounding addition (2026-12-20)
+
+- **2026-12-20, Gemini grounding added to the practitioner set.** The arm table assigns the Gemini
+  arms to the software-factory set only. After both studies were published, the operator approved
+  adding `gemini.research.grounding` to the practitioner set at 04:16:16Z with "add grounding to the PR study".
+  The arm ran on the nine research questions only, with the same profile and frozen collection
+  commit as the rest of the collection and the runner default cap of twice its estimate. No other
+  Gemini arm was added to this set.
+- **2026-12-20, collected six days after the rest of the set.** The other practitioner cells were
+  collected on 2026-12-14. These nine were collected on 2026-12-20. Answers to questions about recent
+  events can differ with the collection date.
+- **2026-12-20, regraded with the new arm.** The practitioner grade was rerun on the second
+  subscription account with the same harness, models, method versions, seed and caches. Saved
+  extractions for the existing cells were reused. Only the new cells were extracted. Pages whose
+  capture had failed in the first grade were retried, and three now loaded. That settled claims
+  which previously had no verdict. A question whose supported claims change is judged again as a
+  whole, so the nine research questions and two search-only questions (Q10 and Q16, where the
+  retried pages added supported claims) were re-judged. A fresh judging pass re-scores every
+  claim in the question, so other setups' scores in those eleven questions can differ from the
+  first publication. The other thirteen questions are unchanged. No verdict changed on any page
+  that had loaded in the first grade.
+- **2026-12-20, republished.** This bundle replaces the practitioner bundle first published in
+  #186. The earlier bundle stays in the repository history. It carries the same placeholder
+  substitution as the first publication and is stored as archives the same way. Practitioner
+  comparisons remain exploratory.
+
 ### Limitations
 
 - **2026-12-15, evidence yield.** The primary outcome measures the yield of distinct verified
