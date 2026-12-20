@@ -34,6 +34,7 @@ from urllib.parse import parse_qsl, urlsplit
 from .. import page_capture
 from ..cost_model import load_price_table, model_cost
 from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
+from ..harnesses.codex import SPEC as CODEX_SPEC
 from ..judge import BlindingError
 from ..judge_transport import (
     HARNESS_RETRY_REASONS,
@@ -1281,7 +1282,7 @@ def _request_identity(
         from ..broker_auth import auth_source
 
         descriptor["auth_source"] = auth_source(model.harness_auth)
-        if descriptor["harness"] == "codex":
+        if descriptor["harness"] == CODEX_SPEC.id:
             provider = getattr(model, "codex_broker_provider", None)
             if (
                 isinstance(model, HarnessJudgeTransport)
@@ -1726,7 +1727,7 @@ def grade_run(
             {
                 role: request
                 for role, request in requests.items()
-                if request["harness"] == "codex"
+                if request["harness"] == CODEX_SPEC.id
             },
         )
     try:
@@ -1883,7 +1884,7 @@ def grade_run(
                 elif (
                     not topic
                     and isinstance(instance, HarnessJudgeTransport)
-                    and requests[kind]["harness"] == "codex"
+                    and requests[kind]["harness"] == CODEX_SPEC.id
                     and requests[kind]["auth_source"] == "broker"
                 ):
                     instance.expected_codex_provider = requests[kind]["broker_provider"]
@@ -2014,7 +2015,7 @@ def grade_run(
     def resumable_model(kind, out, input_digest, record_reply=None):
         # Clustering already saves verdicts by batch. These jobs commit their
         # verdicts together, so retain successful replies if Codex stops mid-job.
-        if requests[kind]["harness"] != "codex":
+        if requests[kind]["harness"] != CODEX_SPEC.id:
             yield model(kind, record_reply)
             return
         checkpoint = (
@@ -2117,7 +2118,7 @@ def grade_run(
                 {
                     role: request
                     for role, request in requests.items()
-                    if tree_exists or request["harness"] != "codex"
+                    if tree_exists or request["harness"] != CODEX_SPEC.id
                 },
                 router,
             )

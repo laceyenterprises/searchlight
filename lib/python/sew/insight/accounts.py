@@ -7,7 +7,7 @@ import re
 from datetime import UTC, datetime
 
 from .. import host
-from ..harnesses import claude_code
+from ..harnesses import claude_code, codex
 from ..host import HostUnavailable, PoolUnavailable
 from ..judge_transport import ClaudeUsageLimit, CodexUsageLimit, JudgeTransportError
 from .catalog import InsightError
@@ -90,7 +90,7 @@ def adopt_legacy_codex_providers(previous, requests):
     for role, identity in requests.items():
         old = previous.get(role)
         if (
-            identity["harness"] == "codex"
+            identity["harness"] == codex.SPEC.id
             and identity["auth_source"] == "broker"
             and identity["broker_provider"] is not None
             and isinstance(old, dict)
@@ -117,7 +117,7 @@ def check_requests(
                     (claude_broker(identity) and old.get("broker_provider"))
                     or (
                         allow_codex_provider_change
-                        and identity["harness"] == "codex"
+                        and identity["harness"] == codex.SPEC.id
                         and identity["auth_source"] == "broker"
                     )
                 )

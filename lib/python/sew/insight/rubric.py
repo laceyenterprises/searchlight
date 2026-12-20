@@ -10,6 +10,7 @@ from pathlib import Path
 
 from ..catalog import _load_mapping, module_root
 from ..gap.brief_grade import SOURCE_CHAR_CAP, SOURCES_CHAR_BUDGET
+from ..harnesses.codex import SPEC as CODEX_SPEC
 from ..judge import BlindingError
 from ..judge_transport import HarnessUsageLimit
 from . import grade, rubric_stats as stats
@@ -1075,7 +1076,7 @@ def _grade_locked(
     )
     for role, identity in identities.items():
         if (
-            identity["harness"] == "codex"
+            identity["harness"] == CODEX_SPEC.id
             and role in previous_models
             and previous_models[role].get("broker_provider")
             != identity["broker_provider"]
