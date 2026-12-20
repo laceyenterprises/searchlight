@@ -673,14 +673,17 @@ def main(argv=None) -> int:
     art = readme_art()
     files.update({f'{readme.OUT}/{name}': content for name, content in art.items()})
     files.update(readme.alt_texts(art))  # the charts' alt text in the READMEs, with their generated numbers
-    archive = ROOT / 'scripts' / 'site_assets' / 'study-pages.zip'
+    # Keep shared pages together and large studies in their own study-pages-<study>.zip.
+    archives = {}
     packed = {}
-    if archive.is_file():
+    for archive in sorted((ROOT / 'scripts' / 'site_assets').glob('study-pages*.zip')):
         with ZipFile(archive) as bundle:
-            packed = {
+            members = {
                 f'site/{name}': bundle.read(name).decode('utf-8')
                 for name in bundle.namelist()
             }
+        archives[archive] = members
+        packed.update(members)
     # Report and study pages come and go with their report directories; README images with what they draw.
     orphans = sorted(
         p.relative_to(ROOT).as_posix()
@@ -725,12 +728,12 @@ def main(argv=None) -> int:
         folder.mkdir(parents=True, exist_ok=True)
     for name in orphans:
         (ROOT / name).unlink()
-    packed_updates = {
-        name: files[name] for name in sorted(packed.keys() & files.keys())
-    }
-    if packed_updates != packed:
+    for archive, members in archives.items():
+        updated = {name: files[name] for name in sorted(members.keys() & files.keys())}
+        if updated == members:
+            continue
         with ZipFile(archive, 'w') as bundle:
-            for name, content in packed_updates.items():
+            for name, content in updated.items():
                 bundle.writestr(
                     ZipInfo(Path(name).name),
                     content.encode('utf-8'),

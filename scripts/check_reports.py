@@ -19,6 +19,16 @@ def study_files(directory):
     return ZipPath(archive) if archive.is_file() else directory
 
 
+def study_dashboard(directory, bundle):
+    dashboard = bundle / "dashboard.html"
+    if not dashboard.is_file():
+        for archive in sorted(directory.glob("evidence-*.zip")):
+            candidate = ZipPath(archive) / dashboard.name
+            if candidate.is_file():
+                return candidate
+    return dashboard
+
+
 def _schema(directory):
     """The summary schema a report directory declares.
 
@@ -54,13 +64,15 @@ if __name__ != "__main__":
 # Private infrastructure and credentials are never valid report content.
 # File URIs need an explicit branch: the path boundary below permits web URLs.
 FORBIDDEN = re.compile(
-    r'op://' r'|(?<![\w/:])(?:/Users/|/home/|/private/|/Volumes/|[A-Z]:\\Users\\)'
-    r'|file://[^\s)\"]*/(?:Users|home|private|Volumes)/'
-    r'|\bHQ_ROOT\b|https?://[^\s)\"]*/agent-os(?:/|(?=[\s)\"]|$))'
-    r'|\b(?:LRQ[-_:]|lrq[-_:])\S+|\b(?:run_id|run-id|suite-run-id)\s*[:=]'
+    r"op://"
+    r"|(?<![\w/:])(?:/Users/|/home/|/private/|/Volumes/|[A-Z]:\\Users\\)"
+    r"|file://[^\s)\"]*/(?:Users|home|private|Volumes)/"
+    r'|\bHQ_ROOT\b|https?://[^/?#\s)"]+(?:/[^/?#\s)"]+)?/agent-os(?:/|(?=[\s)"]|$))'
+    r"|\b(?:LRQ[-_:]|lrq[-_:])\S+|\b(?:run_id|run-id|suite-run-id)\s*[:=]"
     # Placeholder hosts in quoted third-party docs (artifacts.company.internal) are not ours.
-    r'|(?<!\bcompany)(?<!\bexample)\.internal\b'
-    r'|\b(?:wsb|gap)[-_][\w-]*\d{8}T\d{4,6}Z\b', re.I
+    r"|(?<!\bcompany)(?<!\bexample)\.internal\b"
+    r"|\b(?:wsb|gap)[-_][\w-]*\d{8}T\d{4,6}Z\b",
+    re.I,
 )
 
 # Required literal at each branch's match start, with an offset for the drive letter.
@@ -189,15 +201,23 @@ def check_insight(root, name):
     from sew.insight.dashboard import render_dashboard
     from sew.insight.report import render as render_insight
 
-    directory = study_files(Path(root) / 'reports' / name)
-    errors = [f'{name}: missing {f}' for f in ('REPORT.md', 'summary.json', 'dashboard.html', 'methodology.md',
-                                               'reproduce.md') if not (directory / f).is_file()]
+    directory = Path(root) / 'reports' / name
+    bundle = study_files(directory)
+    dashboard_path = study_dashboard(directory, bundle)
+    required = (
+        bundle / "REPORT.md",
+        bundle / "summary.json",
+        dashboard_path,
+        bundle / "methodology.md",
+        bundle / "reproduce.md",
+    )
+    errors = [f'{name}: missing {path.name}' for path in required if not path.is_file()]
     if errors:
         return errors
     try:
-        summary = json.loads((directory / 'summary.json').read_text(encoding='utf-8'))
-        report = (directory / 'REPORT.md').read_bytes().decode('utf-8')
-        dashboard = (directory / 'dashboard.html').read_bytes().decode('utf-8')
+        summary = json.loads((bundle / 'summary.json').read_text(encoding='utf-8'))
+        report = (bundle / 'REPORT.md').read_bytes().decode('utf-8')
+        dashboard = dashboard_path.read_bytes().decode('utf-8')
     except (UnicodeDecodeError, ValueError) as exc:
         return [f'{name}: unreadable publication data ({type(exc).__name__})']
     if report != render_insight(summary):
