@@ -491,7 +491,52 @@ def test_old_host_selector_error_is_actionable_and_does_not_fetch():
 
     adapter = host.AgentOsHost(OldPlugin(), {})
     assert adapter.harness_auth("claude-code") == {"source": "broker"}
-    for selector in ({"model": "pinned"}, {"provider": "claude-code-corp"}):
+    for selector in (
+        {"model": "pinned"},
+        {"provider": "claude-code-corp"},
+        {"pool": "pool-a"},
+        {"exclude_providers": ["provider-a"]},
+        {"consumer": "sew-grade:fixture-run/grading"},
+    ):
         with pytest.raises(host.HostUnavailable, match="host too old.*deploy.*SDK"):
             adapter.harness_auth("claude-code", **selector)
     assert calls == ["claude-code"]
+
+
+def test_pool_host_selectors_and_unavailable_receipt():
+    class PoolUnavailable(RuntimeError):
+        role = "pool-a"
+        reason = "No eligible account."
+        earliest_reset_at = "2099-01-01T01:00:00+00:00"
+
+    class Plugin:
+        def harness_auth(self, harness, *, model, pool, exclude_providers, consumer):
+            assert (harness, model, pool) == ("claude-code", "fixture", "pool-a")
+            assert consumer == "sew-grade:fixture-run/grading"
+            if exclude_providers:
+                raise PoolUnavailable()
+            return {"provider": "provider-a", "pool": {"role": pool}}
+
+    selectors = {
+        "model": "fixture",
+        "pool": "pool-a",
+        "consumer": "sew-grade:fixture-run/grading",
+    }
+    adapter = host.AgentOsHost(Plugin(), {})
+    assert (
+        adapter.harness_auth("claude-code", exclude_providers=[], **selectors)[
+            "provider"
+        ]
+        == "provider-a"
+    )
+    with pytest.raises(host.PoolUnavailable) as exc:
+        adapter.harness_auth(
+            "claude-code", exclude_providers=["provider-a"], **selectors
+        )
+    assert exc.value.role == "pool-a"
+    assert exc.value.reason == PoolUnavailable.reason
+    assert exc.value.earliest_reset_at == PoolUnavailable.earliest_reset_at
+    with pytest.raises(
+        host.HostUnavailable, match="broker auth is unavailable in standalone mode"
+    ):
+        host.StandaloneHost({}).harness_auth("claude-code", **selectors)

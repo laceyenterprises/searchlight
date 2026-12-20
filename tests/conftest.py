@@ -94,6 +94,51 @@ def agent_os_host(tmp_path, monkeypatch):
     return fixture
 
 
+@pytest.fixture
+def insight_token_pool(monkeypatch):
+    from sew import host
+
+    class Pool:
+        providers = ("provider-a", "provider-b")
+        reset_at = None
+
+        def __init__(self):
+            self.requests = []
+            self.fetches = []
+
+        def harness_auth(
+            self,
+            harness,
+            *,
+            model,
+            pool=None,
+            exclude_providers=None,
+            consumer=None,
+            provider=None,
+        ):
+            assert harness == "claude-code"
+            if pool is None:
+                assert provider in self.providers
+                self.fetches.append(provider)
+                return {"provider": provider}
+            assert pool == "pool-a" and provider is None
+            self.requests.append((model, consumer, exclude_providers))
+            for candidate in self.providers:
+                if candidate not in exclude_providers:
+                    return {
+                        "provider": candidate,
+                        "pool": {"role": pool, "provider": candidate},
+                    }
+            raise host.PoolUnavailable(pool, "no eligible account", self.reset_at)
+
+    pool = Pool()
+    adapter = host.AgentOsHost(pool, {})
+    monkeypatch.setattr(host, "get_host", lambda *_: adapter)
+    monkeypatch.delenv("SEW_CLAUDE_TOKEN_POOL", raising=False)
+    monkeypatch.delenv("SEW_CLAUDE_BROKER_PROVIDER", raising=False)
+    return pool
+
+
 @pytest.fixture(scope="session")
 def containment_capabilities():
     from containment import probe_containment

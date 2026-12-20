@@ -661,11 +661,11 @@ unavailable, with any priced subtotal shown beside vendor spend.
 
 Every artifact records a digest of its inputs, so a rerun redoes only what is missing, transient or
 stale. `grading.json` also freezes the requested extractor/judge model and auth identities before
-work begins and records any serving model identities reported by the CLI. Resume refuses a different
-identity. Use `regrade` to select a new tree for extract-v2
+work begins and records any serving model identities reported by the CLI. A resume enforces these
+pins, with a broker account change allowed under the rules below. Use `regrade` to select a new tree for extract-v2
 grading. Legacy grades without a request record are reusable only
 when their recorded descriptors match. A resume that makes no calls keeps its receipt metadata.
-When Claude Code refuses a grading call because of a usage limit, grading finishes calls already
+When a Claude Code account reaches a usage limit without a pool, grading finishes calls already
 running, saves checkpoints, and exits non-zero with the reset time if available. Repeat the same
 `sew insight grade` command to resume. The refusal consumes no retry and leaves no question marked
 incomplete on its account. If a citation retry is refused, the extraction stays uncheckpointed
@@ -920,5 +920,37 @@ A requested provider must be confirmed in the broker receipt or the call is refu
 If a legacy Claude broker grading tree recorded `broker_provider: null` for a role, start a fresh
 `sew insight regrade --out NEW_TREE` with the provider selected. Existing checkpoints lack the
 provider identity needed to resume consistently.
-Deploy the updated agent-os SDK before floating Searchlight; older hosts fail with a named
-model/provider-selector error. Standalone account login is unchanged.
+Hosts without selector support report a model/provider-selector error.
+
+### Token pools and account changes
+
+`sew insight grade` and `sew insight rubric` accept `--claude-token-pool ROLE`
+or `SEW_CLAUDE_TOKEN_POOL`. Select a role such as `pool-a` with broker auth and at
+least one Claude Code grading role. Choose either a pool or an explicit broker
+provider. The host selects the account when the invocation starts or resumes.
+Each Claude Code call uses the bound account until a switch. A subscription
+limit or a streak of `harness_auth_failed` replies reaching
+`--auth-failure-threshold` (default five) triggers a new pool selection. The
+host applies its eligibility rules, and the bench excludes refused accounts
+until their reset time when known. The call that triggered the switch retries
+on the new account. Completed checkpoints stay in use.
+
+`--max-account-switches N` caps account changes per invocation, including a
+resume that binds a different account. It defaults to two. Set it to zero to
+keep the initial account. If the cap prevents a change or no account is
+eligible, grading stops with the available reset time. For a grade with an
+explicit broker provider, resume with the new provider and
+`--account-switch-reason TEXT` to authorize that provider change. Pool
+resumes must use the same pool. Models, harnesses, auth mode and method pins
+must still match.
+
+`grading.json` records the current requests and an ordered
+`request_identity_history` with the previous and replacement requests, switch
+time, trigger, reason, pool role, consumer tag and any operator decision.
+Triggers include `usage_limit`, `auth_failures`, `resume`, `operator`, and
+`pool_exhausted` when the cap prevents a change. The rubric records pool
+changes in its schedule. Account-tracked grades meter calls by provider and
+report the account count and switch times. Published bundles use stable labels
+such as `account-1` and `account-2` in first-use order, preserve harness IDs
+and omit free-text operator decisions. Reproduction instructions use
+`--claude-token-pool POOL_ROLE` for pooled grades.

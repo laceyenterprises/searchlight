@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import random
 import re
+import threading
 from collections import defaultdict
 from pathlib import Path
 
@@ -12,6 +13,14 @@ from ..gap.brief_grade import SOURCE_CHAR_CAP, SOURCES_CHAR_BUDGET
 from ..judge import BlindingError
 from ..judge_transport import ClaudeUsageLimit
 from . import grade, rubric_stats as stats
+from .accounts import (
+    DEFAULT_MAX_ACCOUNT_SWITCHES,
+    IDENTITY_CHANGED,
+    AccountRouter,
+    account_method_lines,
+    account_summary,
+    consumer_tag,
+)
 from .catalog import InsightError, load_set, load_set_file
 from .report import _seed
 from .rubric_reports import (
@@ -177,13 +186,14 @@ def _preferences(reply):
 class _Calls:
     """Publish each successful call atomically, including each order and verification batch."""
 
-    def __init__(self, path, models, identities, pins, save, arm_ids):
+    def __init__(self, path, models, schedule, pins, save, arm_ids, router):
         self.path = path
         self.models = models
-        self.identities = identities
+        self.schedule = schedule
         self.pins = pins
         self.save = save
         self.arm_ids = arm_ids
+        self.router = router
 
     def ask(self, role, stage, job, payload, check):
         return grade._ask(self.model(role, stage, job, check), payload, check)
@@ -201,8 +211,26 @@ class _Calls:
             path = self.path / f"{identity}.json"
             if path.is_file():
                 return read_json(path)["reply"]
+            model = self.models[role]
+            requests = self.schedule.get("requests", self.schedule["models"])
+
+            def dispatch(provider, generation):
+                model.claude_broker_provider = provider
+                if isinstance(model, grade.HarnessJudgeTransport):
+                    return model(
+                        payload,
+                        before_retry=lambda: self.router.clear_auth_failures(
+                            generation
+                        ),
+                    )
+                return model(payload)
+
             try:
-                reply = self.models[role](payload)
+                reply = (
+                    self.router.call(role, dispatch)
+                    if self.router is not None and requests[role].get("pool")
+                    else model(payload)
+                )
             except ClaudeUsageLimit as exc:
                 # The transport and the grader both stop on a subscription limit before retrying.
                 raise grade.GradeUsageLimit(exc.reset_at) from None
@@ -219,7 +247,9 @@ class _Calls:
                     "role": role,
                     "stage": stage,
                     "job": job,
-                    "model": self.identities[role],
+                    "model": self.schedule.get("requests", self.schedule["models"])[
+                        role
+                    ],
                     "input_sha256": identity,
                     "reply": reply,
                 },
@@ -627,6 +657,7 @@ def _render(summary):
         lines.append(
             f"- {role.capitalize()} `{identity['harness']}` with `{identity['model']}`."
         )
+    lines.extend(account_method_lines(summary.get("grading_accounts")))
     lines.extend(
         [
             f"- Writer prompt `{WRITER_VERSION}` (`{summary['writer_prompt_sha256']}`).",
@@ -762,6 +793,9 @@ def grade_reports(
     calibration_import=None,
     set_root=None,
     set_file=None,
+    claude_token_pool=None,
+    max_account_switches=DEFAULT_MAX_ACCOUNT_SWITCHES,
+    auth_failure_threshold=grade.DEFAULT_AUTH_FAILURE_THRESHOLD,
     lock_wait_seconds=DEFAULT_LOCK_WAIT_SECONDS,
 ):
     """Read the insight grade and write only versioned report-quality artifacts."""
@@ -769,6 +803,10 @@ def grade_reports(
         raise InsightError("--opponents must be positive")
     if calibration_export is not None and calibration_export < 1:
         raise InsightError("--calibration-export must be positive")
+    if max_account_switches < 0:
+        raise InsightError("--max-account-switches must be non-negative")
+    if auth_failure_threshold < 1:
+        raise InsightError("--auth-failure-threshold must be positive")
     if dry_run and calibration_import is not None:
         raise InsightError(
             "--calibration-import requires an existing completed report rubric"
@@ -786,6 +824,9 @@ def grade_reports(
             calibration_import,
             set_root,
             set_file,
+            claude_token_pool,
+            max_account_switches,
+            auth_failure_threshold,
         )
 
 
@@ -801,6 +842,9 @@ def _grade_locked(
     imported,
     set_root,
     set_file,
+    claude_token_pool,
+    max_account_switches,
+    auth_failure_threshold,
 ):
     manifest = read_json(run_dir / "manifest.json")
     if manifest.get("topic"):
@@ -918,7 +962,8 @@ def _grade_locked(
     if any(model is None for model in models.values()):
         raise InsightError("report grading requires a writer and two judges")
     identities = {
-        role: grade._request_identity(model) for role, model in models.items()
+        role: grade._request_identity(model, require_provider=not claude_token_pool)
+        for role, model in models.items()
     }
     if (
         identities["primary"]["harness"] == identities["agreement"]["harness"]
@@ -945,9 +990,45 @@ def _grade_locked(
     _safe_directory(out.parent, create=True, private=private)
     _safe_directory(out, create=True, private=private)
     checkpoint = _safe_directory(out / "calls", create=True, private=private)
-    calls = _Calls(checkpoint, models, identities, pins, save, blind.arm_ids)
     out = _safe_directory(out / plan_id, create=True, private=private)
-    save(out / "schedule.json", schedule)
+    schedule_path = out / "schedule.json"
+    previous = read_json(schedule_path) if schedule_path.is_file() else {}
+
+    def persist():
+        if "requests" in schedule:
+            schedule["models"] = schedule["requests"]
+        save(schedule_path, schedule)
+
+    router = None
+    if claude_token_pool:
+        if "request_identity_history" in previous:
+            schedule["request_identity_history"] = previous["request_identity_history"]
+        if "requests" in previous:
+            schedule["requests"] = previous["requests"]
+        router = AccountRouter(
+            claude_token_pool,
+            consumer_tag("rubric", manifest.get("run_id", run_dir.name), plan_id),
+            max_account_switches,
+            auth_failure_threshold,
+            threading.RLock(),
+            schedule,
+            persist,
+        )
+        identities = router.bind(
+            identities, previous.get("requests", previous.get("models"))
+        )
+        pins = {
+            role: {
+                key: value
+                for key, value in identity.items()
+                if key != "broker_provider"
+            }
+            for role, identity in identities.items()
+        }
+    elif "requests" in previous:
+        raise InsightError(IDENTITY_CHANGED)
+    calls = _Calls(checkpoint, models, schedule, pins, save, blind.arm_ids, router)
+    persist()
     snapshots = _safe_directory(out / "snapshots", create=True, private=private)
     for question in pool.values():
         for fact in question["facts"]:
@@ -985,11 +1066,13 @@ def _grade_locked(
         for qid, arm in reports
     ]
     result_id = _result_id(plan_id, pairs)
+    grading_accounts = account_summary(schedule)
     summary = {
         **provenance,
         "plan_id": plan_id,
         "result_id": result_id,
-        "models": identities,
+        "models": schedule.get("requests", identities),
+        **({"grading_accounts": grading_accounts} if grading_accounts else {}),
         "coverage_pool": {
             qid: {
                 "qualified": view["qualified"],
@@ -1027,7 +1110,7 @@ def _grade_locked(
     schedule["counts"]["page_verification_calls"] = sum(
         job["calls"] for job in page_jobs
     )
-    save(out / "schedule.json", schedule)
+    persist()
     save(out / "verdicts.json", {"plan_id": plan_id, "reports": rows, "pairs": pairs})
     _save_summary(out, summary, save, private)
     return summary

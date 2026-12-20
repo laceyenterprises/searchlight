@@ -24,6 +24,7 @@ from typing import Any, Callable, Mapping, Sequence
 
 from ..catalog import module_root
 from ..retrieval_lane import pct, wilson
+from .accounts import account_method_lines, account_summary
 from .catalog import InsightError, load_set
 from .capture import page_capture_status
 from .grade import (
@@ -837,6 +838,7 @@ def score(
     # when rebuilding the run's report, while recomputing every metric.
     previous_path = _report_dir(run_dir, grading) / "summary.json"
     previous = read_json(previous_path) if previous_path.is_file() else {}
+    grading_accounts = account_summary(method)
     return {
         **(
             {"corrections": previous["corrections"]}
@@ -862,6 +864,7 @@ def score(
             "judge": models["judge"],
             "comparable_key": key,
             "run_versions": run_versions,
+            **({"grading_accounts": grading_accounts} if grading_accounts else {}),
             "links": {
                 "manifest": link("manifest.json"),
                 "ledger": link("ledger.json"),
@@ -969,6 +972,8 @@ def render(summary: Mapping[str, Any], *, base: str = "") -> str:
     versions = summary.get("method_versions") or {}
     if versions:
         lines += [_method_versions_line(versions), ""]
+    if account_lines := account_method_lines(run.get("grading_accounts")):
+        lines += ["## Grading accounts", "", *account_lines, ""]
     if summary["set"]["sponsor"]:
         s = summary["set"]["sponsor"]
         lines += [f"> **Sponsor disclosure.** {s['name']} sponsored this study. {s['disclosure']}", ""]

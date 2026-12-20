@@ -5,11 +5,11 @@ from collections import Counter
 
 import pytest
 
-from sew import broker_auth, cli, judge_transport
+from sew import broker_auth, cli, host, judge_transport
 from sew.insight import grade
 from sew.insight.catalog import InsightSet
 from sew.insight.run import read_json, write_json
-from sew.judge_transport import JudgeTransportError
+from sew.judge_transport import ClaudeUsageLimit, JudgeTransportError
 from sew.live_harness import ProcessOutcome
 
 _AUTH_ERROR = "harness_auth_failed: fixture refused the credential"
@@ -38,10 +38,13 @@ class FakeTransport:
         self.respond = respond
         self.harness_id = options.get("harness_id", "claude-code")
         self.model_id = model_id
+        self.harness_auth = harness_auth
         self.auth_source = harness_auth
-        self.broker_provider = options.get("claude_broker_provider")
+        self.claude_broker_provider = options.get("claude_broker_provider")
+        self.broker_provider = self.claude_broker_provider
 
     def __call__(self, payload):
+        self.broker_provider = self.claude_broker_provider
         stage = _stage(payload)
         self.respond(self, stage, payload)
         if stage == "probe":
@@ -79,6 +82,7 @@ def grading_case(tmp_path, monkeypatch):
                 "set_id": iset.set_id,
                 "set_sha256": iset.sha256,
                 "profiles": {"fixture": {}},
+                "run_id": "fixture-run",
             },
         )
         for question in rows:
@@ -130,7 +134,9 @@ def _saved_tree(path):
 @pytest.fixture
 def broker_regrade(grading_case, monkeypatch, agent_os_host):
     command, _ = grading_case(None, questions=3)
-    monkeypatch.setattr(cli, "HarnessJudgeTransport", judge_transport.HarnessJudgeTransport)
+    monkeypatch.setattr(
+        cli, "HarnessJudgeTransport", judge_transport.HarnessJudgeTransport
+    )
     command[1] = "regrade"
     return command + [
         "--extraction",
@@ -174,7 +180,9 @@ def test_real_broker_probe_stops_fresh_regrade(
     (message,) = output.err.splitlines()
     if failure == "auth":
         assert events == ["credential"]
-        assert "harness_auth_failed" in message and "Restore the model sign-in" in message
+        assert (
+            "harness_auth_failed" in message and "Restore the model sign-in" in message
+        )
     else:
         assert events == ["credential", "probe"]
         assert "subscription limit reached (resets 11am (UTC))" in message
@@ -447,3 +455,321 @@ def test_auth_failed_corrective_extraction_discards_the_earlier_reply(
     assert result["model_calls"] == 2
     assert "harness_auth_failed" in result["errors"][0]
     assert not list((tmp_path / "grading/extract").rglob("*.json"))
+
+
+_BROKER = [
+    "--harness-auth",
+    "broker",
+    "--extractor-model",
+    "fixture",
+    "--judge-model",
+    "fixture",
+]
+_POOL = ["--claude-token-pool", "pool-a"]
+_RESET = "2099-01-01T01:00:00+00:00"
+
+
+def _grade_meta(path):
+    return read_json(path / "grading" / "grading.json")
+
+
+def test_pool_switches_once_for_two_inflight_refusals(
+    tmp_path,
+    grading_case,
+    insight_token_pool,
+):
+    both_started = threading.Barrier(2)
+    calls = Counter()
+    limited = True
+
+    def respond(model, stage, payload):
+        provider = model.claude_broker_provider
+        host.get_host().harness_auth(
+            "claude-code", model=model.model_id, provider=provider
+        )
+        if stage == "extract":
+            question = payload["question"]
+            calls[provider, question] += 1
+            if limited:
+                if provider == "provider-a":
+                    if question != "Question 0?":
+                        both_started.wait(timeout=5)
+                        raise ClaudeUsageLimit(_RESET)
+                    return
+                # The replacement's first call can see the persisted journal entry.
+                assert (
+                    _grade_meta(tmp_path)["request_identity_history"][0]["trigger"]
+                    == "usage_limit"
+                )
+
+    command, _ = grading_case(respond, questions=3)
+    command += [*_BROKER, *_POOL, "--seed", "7", "--workers", "2"]
+    assert cli.main(command) == 0
+    assert calls == {
+        ("provider-a", "Question 0?"): 1,
+        ("provider-a", "Question 1?"): 1,
+        ("provider-a", "Question 2?"): 1,
+        ("provider-b", "Question 1?"): 1,
+        ("provider-b", "Question 2?"): 1,
+    }
+    assert insight_token_pool.requests == [
+        ("fixture", "sew-grade:fixture-run/grading", []),
+        ("fixture", "sew-grade:fixture-run/grading", ["provider-a"]),
+    ]
+    meta = _grade_meta(tmp_path)
+    (entry,) = meta["request_identity_history"]
+    assert entry["requests"]["extractor"]["broker_provider"] == "provider-a"
+    assert entry["replaced_by"] == meta["requests"]
+    assert entry["until"] == entry["recorded_at"]
+    assert (
+        entry["pool"] == "pool-a"
+        and entry["consumer"] == "sew-grade:fixture-run/grading"
+    )
+    counts = meta["grading_cost"]["claude_calls_by_provider"]
+    assert counts["provider-a"] == 1 and counts["provider-b"] > 2
+    assert {"provider-a", "provider-b"} == set(insight_token_pool.fetches)
+
+    limited = False
+    assert (
+        cli.main(
+            [
+                "insight",
+                "regrade",
+                *command[2:],
+                "--extraction",
+                "extract-v2",
+                "--out",
+                "reference",
+            ]
+        )
+        == 0
+    )
+    switched = _saved_tree(tmp_path / "grading")
+    uninterrupted = _saved_tree(tmp_path / "reference")
+    assert {
+        path: data for path, data in switched.items() if path.name != "grading.json"
+    } == {
+        path: data
+        for path, data in uninterrupted.items()
+        if path.name != "grading.json"
+    }
+
+
+def test_pool_switches_at_consecutive_auth_failure_threshold(
+    tmp_path,
+    grading_case,
+    insight_token_pool,
+):
+    refused = []
+
+    def respond(model, stage, payload):
+        if stage == "extract" and model.broker_provider == "provider-a":
+            refused.append(payload)
+            raise JudgeTransportError(_AUTH_ERROR)
+
+    command, _ = grading_case(respond)
+    assert cli.main([*command, *_BROKER, *_POOL, "--auth-failure-threshold", "2"]) == 0
+    assert len(refused) == 2 and refused[0] == refused[1]
+    (entry,) = _grade_meta(tmp_path)["request_identity_history"]
+    assert entry["trigger"] == "auth_failures"
+
+
+@pytest.mark.parametrize("limit", [0, 2])
+def test_pool_switch_cap(tmp_path, grading_case, insight_token_pool, limit, capsys):
+    insight_token_pool.providers += ("provider-c",)
+
+    def respond(model, stage, payload):
+        if stage == "extract":
+            # The first account supplies the earliest reset.
+            raise ClaudeUsageLimit(
+                _RESET
+                if model.broker_provider == "provider-a"
+                else "2099-01-02T01:00:00+00:00"
+            )
+
+    command, _ = grading_case(respond)
+    assert (
+        cli.main([*command, *_BROKER, *_POOL, "--max-account-switches", str(limit)])
+        == 2
+    )
+    assert _RESET in capsys.readouterr().err
+    assert len(insight_token_pool.requests) == limit + 1
+    meta = _grade_meta(tmp_path)
+    assert [entry["trigger"] for entry in meta["request_identity_history"]] == [
+        *(["usage_limit"] * limit),
+        "pool_exhausted",
+    ]
+    assert meta["request_identity_history"][-1]["replaced_by"] is None
+    assert (
+        meta["request_identity_history"][-1]["reason"]
+        == "pool exhausted: switch limit reached"
+    )
+    assert (
+        meta["requests"]["judge"]["broker_provider"]
+        == insight_token_pool.providers[limit]
+    )
+
+
+def test_pool_unavailable_uses_host_reset(tmp_path, grading_case, insight_token_pool):
+    insight_token_pool.providers = ("provider-a",)
+    insight_token_pool.reset_at = "2099-01-01T02:00:00+00:00"
+
+    def respond(model, stage, payload):
+        if stage == "extract":
+            raise ClaudeUsageLimit(_RESET)
+
+    _, factory = grading_case(respond, harness_auth="broker")
+    with pytest.raises(grade.GradeUsageLimit) as stopped:
+        grade.grade_run(
+            tmp_path,
+            extractor=factory,
+            judge=factory,
+            claude_token_pool="pool-a",
+            progress=None,
+        )
+    assert stopped.value.reset_at == insight_token_pool.reset_at
+    assert "request_identity_history" not in _grade_meta(tmp_path)
+
+
+def test_pool_resume_counts_against_the_cap_and_validates_pins(
+    tmp_path,
+    grading_case,
+    insight_token_pool,
+    monkeypatch,
+    capsys,
+):
+    command, _ = grading_case(lambda *_: None)
+    monkeypatch.setenv("SEW_CLAUDE_TOKEN_POOL", "pool-a")
+    command += _BROKER
+    assert cli.main(command) == 0
+    insight_token_pool.providers = ("provider-b",)
+    before = _grade_meta(tmp_path)
+    assert cli.main([*command, "--judge-model", "other"]) == 2
+    assert "grading model/auth identity changed" in capsys.readouterr().err
+    assert _grade_meta(tmp_path) == before
+    assert len(insight_token_pool.requests) == 1
+    assert cli.main([*command, "--max-account-switches", "0"]) == 2
+    blocked = _grade_meta(tmp_path)
+    assert blocked["requests"] == before["requests"]
+    assert blocked["request_identity_history"][-1]["trigger"] == "pool_exhausted"
+    assert cli.main([*command, "--max-account-switches", "1"]) == 0
+    afterward = _grade_meta(tmp_path)
+    entry = afterward["request_identity_history"][-1]
+    assert entry["trigger"] == "resume"
+    assert entry["requests"] == before["requests"]
+    assert entry["replaced_by"]["judge"]["broker_provider"] == "provider-b"
+
+
+def test_resume_switch_consumes_the_only_switch_slot(
+    tmp_path,
+    grading_case,
+    insight_token_pool,
+    capsys,
+):
+    def respond(model, stage, payload):
+        if stage == "extract":
+            raise ClaudeUsageLimit(_RESET)
+
+    command, _ = grading_case(respond)
+    command += [*_BROKER, *_POOL]
+    assert cli.main([*command, "--max-account-switches", "0"]) == 2
+    insight_token_pool.providers = ("provider-b", "provider-c")
+    assert cli.main([*command, "--max-account-switches", "1"]) == 2
+    assert _RESET in capsys.readouterr().err
+    assert len(insight_token_pool.requests) == 2
+    assert [
+        entry["trigger"] for entry in _grade_meta(tmp_path)["request_identity_history"]
+    ] == [
+        "pool_exhausted",
+        "resume",
+        "pool_exhausted",
+    ]
+
+
+@pytest.mark.parametrize(
+    "extra, error",
+    [
+        (["--harness-auth", "account"], "requires broker auth"),
+        (
+            ["--extractor-harness", "codex", "--judge-harness", "codex"],
+            "requires broker auth",
+        ),
+        (["--claude-broker-provider", "claude-code"], "mutually exclusive"),
+    ],
+)
+def test_pool_flag_validation(
+    grading_case, insight_token_pool, monkeypatch, capsys, extra, error
+):
+    command, _ = grading_case(lambda *_: None)
+    monkeypatch.setenv("SEW_CLAUDE_TOKEN_POOL", "pool-a")
+    assert cli.main([*command, *_BROKER, *extra]) == 2
+    assert error in capsys.readouterr().err
+    assert not insight_token_pool.requests
+
+
+def test_operator_switch_preserves_legacy_history(
+    tmp_path,
+    grading_case,
+    agent_os_host,
+    monkeypatch,
+    capsys,
+):
+    command, _ = grading_case(lambda *_: None)
+    command += _BROKER
+    monkeypatch.delenv("SEW_CLAUDE_TOKEN_POOL", raising=False)
+    monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "provider-a")
+    assert cli.main(command) == 0
+    path = tmp_path / "grading" / "grading.json"
+    meta = read_json(path)
+    legacy = {
+        "requests": meta["requests"],
+        "replaced_by": meta["requests"],
+        "until": _RESET,
+        "recorded_at": _RESET,
+        "reason": "Previous operator note.",
+        "operator_decision": "Continue the grade.",
+    }
+    meta["request_identity_history"] = [legacy]
+    write_json(path, meta)
+    monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "provider-b")
+    assert cli.main(command) == 2
+    assert "grading model/auth identity changed" in capsys.readouterr().err
+    assert read_json(path) == meta
+    assert (
+        cli.main([*command, "--account-switch-reason", "Continue on the replacement."])
+        == 0
+    )
+    old, new = read_json(path)["request_identity_history"]
+    assert old == legacy
+    assert new["trigger"] == "operator"
+    assert new["operator_decision"] == "Continue on the replacement."
+    assert new["replaced_by"]["extractor"]["broker_provider"] == "provider-b"
+
+
+def test_grade_without_a_pool_writes_the_same_bytes(
+    tmp_path, grading_case, monkeypatch
+):
+    from sew.insight import capture
+
+    stamp = "2099-01-01T00:00:00Z"
+    monkeypatch.setattr(grade, "now", lambda: stamp)
+    monkeypatch.setattr(capture, "now", lambda: stamp, raising=False)
+    monkeypatch.setattr(
+        grade, "require_pdf_reader", lambda: {"backend": "fixture", "version": "1"}
+    )
+    _, factory = grading_case(lambda *_: None)
+    grade.grade_run(
+        tmp_path,
+        extractor=factory,
+        judge=factory,
+        seed=7,
+        workers=1,
+        progress=None,
+    )
+    digest = hashlib.sha256()
+    for path, data in sorted(_saved_tree(tmp_path / "grading").items()):
+        digest.update(path.as_posix().encode() + b"\0" + data + b"\0")
+    assert (
+        digest.hexdigest()
+        == "a5a15cd14c72e43ca452e2463b4adfbb4953b2cd11268719bc509a04d374137d"
+    )
