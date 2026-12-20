@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from contextlib import suppress
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
 import json
@@ -167,6 +167,7 @@ class Voice:
     named: bool
     metrics: list[dict]
     content: list[dict]
+    comparison_records: list[dict] = field(default_factory=list)
 
 
 class _Research:
@@ -179,6 +180,7 @@ class _Research:
             sleep,
         )
         self.outcomes = defaultdict(list)
+        self.comparison_records = {}
 
     def withdraw(self, url, name):
         if account := profile(url):
@@ -290,8 +292,19 @@ class _Research:
                 metrics_names=True,
             )
 
+        comparison = (
+            self.comparison_records.setdefault(cell.subject, [])
+            if cell.task == "metrics"
+            else None
+        )
         records, _, outcomes = collect_steps(
-            plan, cell, steps, execute, self.credentials, current_day=today
+            plan,
+            cell,
+            steps,
+            execute,
+            self.credentials,
+            current_day=today,
+            comparison_records=comparison,
         )
         self.outcomes[cell.task].extend(outcomes)
         return records
@@ -455,11 +468,15 @@ def _voices(runner, persona):
         can_name = _eligible_to_name(counts)
         account = PublicAccount(platform, handle, public_url=url)
         metrics, content = [], []
+        comparison = []
         if can_name:
             creator = Creator(subject, f"@{handle}", True, (account,))
             metrics = runner.cell(Cell("metrics", subject, (persona,), creator=creator))
             counts.extend(row for row in metrics if row["field"] == "followers")
-            can_name = _eligible_to_name(counts)
+            comparison = runner.comparison_records.get(subject, [])
+            can_name = _eligible_to_name(
+                counts + [row for row in comparison if row["field"] == "followers"]
+            )
             if can_name:
                 content = runner.cell(
                     Cell("content", subject, (persona,), creator=creator)
@@ -469,6 +486,14 @@ def _voices(runner, persona):
                 row["value"] for row in metrics if row["field"] == "creator_name"
             )
         voices.append(
-            Voice(account, tuple(sorted(names)), counts, can_name, metrics, content)
+            Voice(
+                account,
+                tuple(sorted(names)),
+                counts,
+                can_name,
+                metrics,
+                content,
+                comparison,
+            )
         )
     return voices

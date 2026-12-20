@@ -302,6 +302,29 @@ python3 scripts/check_reports.py && python3 scripts/build_site.py
   and in the report list on the results page.
 - **Late opt-outs.** `--replace` refreshes the same bundle after an opt-out.
 
+### Read the spacing results
+
+Compare spacing alongside posting volume. `median_gap_days` gives the typical time between original posts,
+`gap_cv` measures unevenness, and `max_gap_days` gives the longest gap. `active_week_share` counts complete weeks
+with a post, `long_gap_share` counts gaps over seven days, and `burst_share` counts timed gaps under 12 hours when
+at least 80% of gaps are timed. `spacing_posts` and `spacing_window_days` give the sample size and window length.
+When the window has fewer than five posts, or the sample fails the coverage rule, the metrics are omitted.
+[Posting spacing](README.md#posting-spacing) defines the windows and tolerances.
+
+Look at post recall beside the spacing scores. Missing originals make schedules look more irregular than they
+are, and the union of arms can miss posts too. Packs label spacing from samples below 80% recall
+`incomplete_sample`. The report and pack compare relative engagement and public views by the gap before each
+eligible post. Posts younger than seven days are excluded. The results are observational because topics and
+formats can change with spacing, and reach is visible only where the platform shows view counts.
+
+Run `sew persona remeasure --pack PACK` on a later date to produce `growth.csv` for comparable follower
+observations and `growth.md` for descriptive correlations across the panel and in sufficiently large follower
+tiers. Check `sample_covers_interval` when interpreting those comparisons.
+
+Use `--baseline-posts FILE` with a local analytics export containing `published` (ISO date or date-time) and
+`impressions`, with optional `reactions` and `comments`. Impressions usually require author access. The export is
+read after every provider call has finished and stays local, along with `own-spacing.csv` and `own-spacing.md`.
+
 ## 9. Fairness and disclosure rules
 
 1. **Same day, same tasks.** Every arm gets every task cell on one UTC day, from one frozen set, with frozen profiles.

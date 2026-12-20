@@ -266,6 +266,7 @@ def test_fixture_pack_uses_recorded_arms_and_preserves_provenance(inputs):
         "pack.html",
         "voices.csv",
         "metrics.csv",
+        "spacing.csv",
         "content.md",
         "places.md",
         "signals.md",
@@ -570,6 +571,7 @@ class RefreshTransport(Transport):
         self.missing = missing
         self.content_fallback = content_fallback
         self.followers = 40000
+        self.extra_posts = ()
 
     def request(self, method, url, *, headers, json_body, timeout_seconds):
         self.calls.append((method, url, dict(headers), json_body))
@@ -583,7 +585,7 @@ class RefreshTransport(Transport):
             ):
                 posts = []
                 for idx, (age, reactions) in enumerate(
-                    ((35, 2), (14, 18), (8, 38), (2, 58)), 11
+                    ((35, 2), (14, 18), (8, 38), (2, 58), *self.extra_posts), 11
                 ):
                     posts.append(
                         {
@@ -738,6 +740,95 @@ def test_remeasurement_baseline_is_read_only_after_provider_and_model_requests(
     assert gaps["10k_to_100k", "followers"]["tier_minus_baseline"] == "27653"
     assert gaps["10k_to_100k", "followers"]["sample_size"] == "1"
     assert gaps["100k_to_1m", "followers"]["tier_minus_baseline"] == ""
+
+
+def test_remeasurement_writes_growth_with_spacing_and_omits_small_panel_rho(refresh):
+    from sew.persona.remeasure import remeasure
+
+    pack, day, kwargs = refresh
+    kwargs["transport"].extra_posts = ((90, 2), (29, 8), (21, 10))
+    remeasure(pack, **kwargs)
+    output = pack / f"remeasure-{day}"
+    (growth,) = _rows(output / "growth.csv")
+    assert growth["days_between_observations"] == "90"
+    assert float(growth["growth_per_30d"]) == pytest.approx(1 / 21)
+    assert growth["sample_covers_interval"] == "yes"
+    assert float(growth["posts_per_week"]) == 1
+    assert float(growth["gap_cv"]) > 0
+    changes = {row["metric"]: row for row in _rows(output / "changes.csv")}
+    assert changes["gap_cv"]["current"] == growth["gap_cv"]
+    assert changes["gap_cv"]["status"] == "no_previous"
+    assert "Spearman ρ" not in (output / "growth.md").read_text()
+
+
+def test_remeasurement_baseline_posts_stay_in_local_outputs(refresh, monkeypatch):
+    from pathlib import Path
+
+    from sew.persona import remeasure as refresh_tool
+
+    pack, day, kwargs = refresh
+    baseline = pack.parent / "own-analytics.csv"
+    baseline.write_text(
+        "published,impressions,reactions,comments\n"
+        + "\n".join(
+            f"{day - timedelta(days=age)}T09:00:00+02:00,{987654321 * i},{i},0"
+            for i, age in enumerate((45, 40, 35, 30, 25, 1), 1)
+        )
+        + "\n"
+    )
+    original = Path.open
+    reads = []
+
+    def timed_open(path, *args, **options):
+        if path == baseline:
+            reads.append((len(kwargs["transport"].calls), len(kwargs["model"].seen)))
+        return original(path, *args, **options)
+
+    run = refresh_tool.remeasure
+
+    def offline(*args, **options):
+        return run(*args, **options, **kwargs)
+
+    monkeypatch.setattr(Path, "open", timed_open)
+    monkeypatch.setattr(refresh_tool, "remeasure", offline)
+    assert (
+        cli.main(
+            [
+                "persona",
+                "remeasure",
+                "--pack",
+                str(pack),
+                "--baseline-posts",
+                str(baseline),
+            ]
+        )
+        == 0
+    )
+    requests = kwargs["transport"].calls
+    payloads = kwargs["model"].seen
+    assert requests and reads == [(len(requests), len(payloads))]
+    output = pack / f"remeasure-{day}"
+    rows = {row["bucket"]: row for row in _rows(output / "own-spacing.csv")}
+    assert rows["4–7 days"]["posts"] == "4"
+    assert float(rows["4–7 days"]["median_relative_impressions"]) == pytest.approx(
+        7 / 6
+    )
+    assert "Relative impressions" in (output / "own-spacing.md").read_text()
+    shareable = [
+        *pack.glob("*.*"),
+        *(path for path in output.iterdir() if not path.name.startswith("own-spacing")),
+    ]
+    outside_local = json.dumps(
+        [requests, payloads, *(path.read_text() for path in shareable)]
+    )
+    for private in (
+        str(baseline),
+        baseline.name,
+        "987654321",
+        "relative_impressions",
+        "T09:00:00+02:00",
+    ):
+        assert private not in outside_local
 
 
 def test_remeasurement_withholds_voice_without_current_count(refresh):

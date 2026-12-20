@@ -14,6 +14,7 @@ from ..judge import BlindingError
 from ..judge_transport import TRANSIENT_JUDGE_REASONS
 from ..providers import CredentialResolver, CredentialUnavailable, UrllibTransport
 from ..runner import atomic_write_json
+from .arms.records import account_url
 from .arms.search import load_search_profiles
 from .artifacts import _FORMATS, project, unsafe_text
 from .billing import (
@@ -39,8 +40,23 @@ from .grade_scores import (
 )
 from .policy import PersonaError
 from .public_page import PageFailure, capture_page_text, read_with_retries
-from .run import cell_path, credentials_for, digest, read_json, run_lock, study_cells
+from .run import (
+    _identity,
+    cell_path,
+    credentials_for,
+    digest,
+    read_json,
+    run_lock,
+    study_cells,
+)
 from .spend import StudyLedger, _units
+from .spacing import (
+    post_samples,
+    sample_recall,
+    spacing_metrics,
+    truth_samples,
+    window_keys,
+)
 from .truth import TruthValue
 
 _DISCOVERY = (
@@ -626,6 +642,41 @@ def _read_truth(directory, day, credentials, optouts):
     return refs
 
 
+def _spacing_references(cell, artifacts, refs, day, source_allowed):
+    samples = {arm: post_samples(records) for arm, (_, records) in artifacts.items()}
+    union = defaultdict(set)
+    for platforms in samples.values():
+        for platform, sample in platforms.items():
+            union[platform].update(window_keys(sample, day))
+    captured = truth_samples(refs, day, source_allowed)
+    truth = list(refs)
+    recall = {}
+    for platform in sorted(
+        {_identity(account)[0] for account in cell.creator.accounts}
+    ):
+        reference, basis = union[platform], "arm_union"
+        for tier in TIERS[:2]:
+            key = platform, tier
+            if key in captured:
+                reference, basis = window_keys(captured[key], day), tier
+                break
+        if reference:
+            for arm, sample in samples.items():
+                recall.setdefault(arm, {})[platform] = {
+                    "value": sample_recall(sample.get(platform, {}), reference, day),
+                    "basis": basis,
+                }
+        for tier in TIERS[:2]:
+            sample = captured.get((platform, tier), {})
+            for field, value in spacing_metrics(sample, day).items():
+                key = f"{platform}.{field}"
+                if not any(ref.field == key and ref.tier == tier for ref in refs):
+                    truth.append(
+                        TruthValue(cell.subject, key, value, day.isoformat(), "", tier)
+                    )
+    return truth, recall
+
+
 def _unique(cell_rows, task, artifacts):
     key = "profiles" if task == "discovery" else "communities"
     owners = defaultdict(set)
@@ -1034,6 +1085,13 @@ def _grade_run(
         indexed = {}
         votes = defaultdict(list)
         if cell.task == "metrics":
+            metric_refs, recall = _spacing_references(
+                cell,
+                artifacts,
+                refs[cell.subject],
+                day,
+                lambda url: not unsafe_text(url, credentials, study.optouts),
+            )
             for arm, (raw, records) in artifacts.items():
                 indexed[arm] = (
                     metric_rows(records, day) if raw["status"] == "ok" else {}
@@ -1069,6 +1127,21 @@ def _grade_run(
                         cell, arm, indexed[arm], refs[cell.subject], votes, day
                     )
                     row["details"] = {"fields": fields}
+                    spacing_scores, spacing_fields = score_metrics(
+                        cell, arm, indexed[arm], metric_refs, votes, day, spacing=True
+                    )
+                    row["scores"].update(spacing_scores)
+                    evidence = [
+                        record
+                        for record in records
+                        if record["field"]
+                        in {"post", "reactions", "comments", "views", "followers"}
+                    ]
+                    if spacing_fields or any(
+                        item["field"] == "post" for item in evidence
+                    ):
+                        row["details"]["spacing_fields"] = spacing_fields
+                        row["details"]["spacing_evidence"] = evidence
                 elif cell.task == "org_signals":
                     row["scores"], row["details"] = score_org_signals(
                         cell, records, refs[cell.subject]
@@ -1109,6 +1182,22 @@ def _grade_run(
                 row["reason"] = "grading_evidence_or_model_unavailable"
                 if reason := getattr(exc, "transient_reason", None):
                     grading.transient.append(reason)
+            if cell.task == "metrics" and (
+                arm in recall or "spacing_evidence" in row["details"]
+            ):
+                row["details"]["post_recall"] = recall.get(arm, {})
+                row["details"]["spacing_accounts"] = [
+                    url
+                    for account in cell.creator.accounts
+                    if (url := account_url(*_identity(account)))
+                ]
+                row["details"]["spacing_name"] = grading.text(cell.creator.name)
+                row["details"]["spacing_counts"] = {
+                    key: values[-1]["value"]
+                    for key, values in indexed[arm].items()
+                    if values
+                    and key.split(".", 1)[1] in {"spacing_posts", "spacing_window_days"}
+                }
             row["grading_cost_usd"] = grading.cost
             cell_rows.append(row)
         if cell.task in {"discovery", "communities"}:

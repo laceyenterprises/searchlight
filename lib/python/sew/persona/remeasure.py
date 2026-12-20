@@ -3,7 +3,7 @@
 from collections import defaultdict
 from contextlib import suppress
 import csv
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from fcntl import LOCK_EX, flock
 import json
@@ -15,17 +15,19 @@ from tempfile import TemporaryDirectory
 import time
 
 from ..providers import CredentialResolver, UrllibTransport
-from .arms.records import profile
+from .arms.records import profile, publication
 from .artifacts import unsafe_text
 from .billing import JsonModel, MODEL_RATES, today
 from .catalog import PersonaSpec
 from .grade import FOLLOWER_LABELS
+from .growth import GROWTH_FIELDS, GROWTH_HEADERS, growth_markdown
 from .pack import (
     _HEADERS,
     _METRICS,
     _content,
     _markdown,
     _metric_data,
+    _post_recall,
     _private_optouts,
     _write_csv,
 )
@@ -45,8 +47,35 @@ from .research import (
 )
 from .run import Cell, credentials_for, load_tools, recipe_executors
 from .spend import _units
+from .spacing import (
+    CAVEAT,
+    MIN_RECALL,
+    POST_HEADERS,
+    SPACING_FIELDS,
+    Post,
+    bucket_table,
+    compare_posts,
+    markdown_table,
+    post_csv_rows,
+    post_samples,
+)
 
-_FIELDS = ("followers", "posts_per_week", "engagement_rate")
+_BASELINE_FIELDS = ("followers", "posts_per_week", "engagement_rate")
+_FIELDS = (*_BASELINE_FIELDS, *SPACING_FIELDS)
+_POST_FIELDS = ("published", "impressions", "reactions", "comments")
+_CHANGE_UNITS = {
+    "followers": "percent",
+    "posts_per_week": "posts/week",
+    "engagement_rate": "percentage points",
+    "median_gap_days": "days",
+    "max_gap_days": "days",
+    "gap_cv": "ratio",
+    "active_week_share": "share",
+    "long_gap_share": "share",
+    "burst_share": "share",
+    "spacing_posts": "posts",
+    "spacing_window_days": "days",
+}
 _CHANGE_HEADERS = (
     "voice_id",
     "tier",
@@ -169,7 +198,7 @@ def _settings(path, max_usd):
 
 def _baseline(path):
     try:
-        (row,) = _csv(path, _FIELDS, subset=True)
+        (row,) = _csv(path, _BASELINE_FIELDS, subset=True)
         values = {field: _number(value, field) for field, value in row.items() if value}
         if not values:
             raise ValueError
@@ -178,6 +207,76 @@ def _baseline(path):
         raise PersonaError(
             "baseline CSV must contain one numeric row with followers, posts_per_week or engagement_rate columns"
         ) from None
+
+
+def _baseline_posts(path):
+    try:
+        posts = []
+        for row in _csv(path, _POST_FIELDS, subset=True):
+            published = publication(row["published"])
+            if not published:
+                raise ValueError
+            as_of, timestamp = published
+            timestamp = datetime.fromisoformat(timestamp) if timestamp else None
+            counts = {}
+            for field in _POST_FIELDS[1:]:
+                value = row[field] if field == "impressions" else row.get(field, "")
+                if field != "impressions" and not value:
+                    counts[field] = None
+                elif re.fullmatch(r"[0-9]{1,18}", value):
+                    counts[field] = int(value)
+                else:
+                    raise ValueError
+            posts.append(
+                Post(
+                    "",
+                    timestamp.date() if timestamp else date.fromisoformat(as_of),
+                    timestamp,
+                    counts["reactions"],
+                    counts["comments"],
+                    counts["impressions"],
+                )
+            )
+        if not posts:
+            raise ValueError
+        return posts
+    except (OSError, ValueError, KeyError, csv.Error):
+        raise PersonaError(
+            "baseline posts CSV requires published and impressions, with optional reactions and comments"
+        ) from None
+
+
+def _write_own_spacing(directory, posts, day):
+    table = bucket_table(compare_posts("own", "", posts, day), min_view_voices=1)
+    header = (
+        "bucket",
+        "posts",
+        "voices",
+        "median_relative_engagement",
+        "engagement_ci95_low",
+        "engagement_ci95_high",
+        "median_relative_impressions",
+        "impressions_ci95_low",
+        "impressions_ci95_high",
+    )
+    rows = []
+    for row in table:
+        values = [row["bucket"], row["posts"], row["voices"]]
+        for field in ("engagement", "views"):
+            measure = row[field]
+            values.extend(
+                (measure["median"], *measure["ci95"]) if measure else (None, None, None)
+            )
+        rows.append(values)
+    _write_csv(directory / "own-spacing.csv", header, rows)
+    (directory / "own-spacing.md").write_text(
+        "# Own posting spacing\n\n"
+        "Local analytics. Impressions are typically visible only to the author. "
+        "Spacing, topics and formats can change together.\n\n"
+        + markdown_table(table, reach="impressions")
+        + "\n",
+        encoding="utf-8",
+    )
 
 
 def _capture(runner, persona, voices):
@@ -194,7 +293,10 @@ def _capture(runner, persona, voices):
         creator = Creator(key, f"@{handle}", True, (account,))
         metrics = runner.cell(Cell("metrics", key, (persona,), creator=creator))
         counts = [record for record in metrics if record["field"] == "followers"]
-        named = _eligible_to_name(counts)
+        comparison = runner.comparison_records.get(key, [])
+        named = _eligible_to_name(counts) and _eligible_to_name(
+            counts + [record for record in comparison if record["field"] == "followers"]
+        )
         content = []
         if named and not unsafe_text(url, runner.credentials, runner.plan.optouts):
             content = runner.cell(Cell("content", key, (persona,), creator=creator))
@@ -202,18 +304,16 @@ def _capture(runner, persona, voices):
             row["voice"],
             *(r["value"] for r in metrics if r["field"] == "creator_name"),
         )
-        captured[key] = Voice(account, names, counts, named, metrics, content)
+        captured[key] = Voice(
+            account, names, counts, named, metrics, content, comparison
+        )
     return captured
 
 
 def _change(before, after, field):
     old, old_day = before
     new, new_day = after
-    unit = {
-        "followers": "percent",
-        "posts_per_week": "posts/week",
-        "engagement_rate": "percentage points",
-    }[field]
+    unit = _CHANGE_UNITS[field]
     if new is None:
         return None, unit, "missing"
     if old is None:
@@ -245,7 +345,7 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
             )
         ]
 
-    voice_rows, metrics, changes, content = [], [], [], []
+    voice_rows, metrics, changes, content, spacing, growth = [], [], [], [], [], []
     samples = defaultdict(list)
     excluded = 0
     for key, row in voices.items():
@@ -263,7 +363,13 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
         if not voice.named or unsafe_text(url, runner.credentials, private):
             voice_rows.append((key, tier, "withheld", "withheld"))
             continue
-        fresh = list(_metric_data(key, row["platform"], visible(voice.metrics), day))
+        platform = row["platform"]
+        records = visible(voice.metrics)
+        sample = post_samples(records).get(platform, {})
+        recall = _post_recall(sample, visible(voice.comparison_records), platform, day)
+        fresh = list(_metric_data(key, platform, records, day, recall=recall))
+        posts = [post for post, _ in sample.values()]
+        spacing.extend(compare_posts(key, platform, posts, day))
         metrics.extend(
             (*entry[:6], " ".join(entry[6]), " ".join(entry[7])) for entry in fresh
         )
@@ -281,6 +387,8 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
         for field in _FIELDS:
             before = previous.get((key, field), (None, ""))
             after = current.get(field, (None, ""))
+            if field in SPACING_FIELDS and before[0] is None and after[0] is None:
+                continue
             delta, unit, status = _change(before, after, field)
             changes.append((key, tier, field, *before, *after, delta, unit, status))
             if (
@@ -289,6 +397,32 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
                 and (not before[1] or before[1] == "undated" or after[1] > before[1])
             ):
                 samples[tier, field].append(after[0])
+        old, old_day = previous.get((key, "followers"), (None, "undated"))
+        new, new_day = current.get("followers", (None, "undated"))
+        if (
+            old
+            and new is not None
+            and "undated" not in (old_day, new_day)
+            and new_day > old_day
+        ):
+            prior = date.fromisoformat(old_day)
+            elapsed = (date.fromisoformat(new_day) - prior).days
+            covers = (recall is None or recall >= MIN_RECALL) and any(
+                post.date <= prior for post in posts
+            )
+            growth.append(
+                (
+                    tier,
+                    (
+                        key,
+                        platform,
+                        elapsed,
+                        (new - old) / old * 30 / elapsed,
+                        *(current.get(field, (None, ""))[0] for field in GROWTH_FIELDS),
+                        "yes" if covers else "no",
+                    ),
+                )
+            )
 
     _write_csv(
         directory / "voices.csv",
@@ -297,6 +431,12 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
     )
     _write_csv(directory / "metrics.csv", _METRICS, metrics)
     _write_csv(directory / "changes.csv", _CHANGE_HEADERS, changes)
+    _write_csv(directory / "spacing.csv", POST_HEADERS, post_csv_rows(spacing))
+    if growth:
+        _write_csv(directory / "growth.csv", GROWTH_HEADERS, (row for _, row in growth))
+        (directory / "growth.md").write_text(
+            growth_markdown(growth, FOLLOWER_LABELS), encoding="utf-8"
+        )
     _markdown(directory / "content.md", "Refreshed content", content)
     if baseline is not None:
         gaps = []
@@ -343,11 +483,21 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
         "Engagement rates are fractions and their changes are percentage points. "
         "[Current metrics and sources](metrics.csv) are unverified. [Content](content.md) shows refreshed public evidence.\n"
         + (
+            "\n[Follower growth](growth.csv) · [Panel summary](growth.md)\n"
+            if growth
+            else ""
+        )
+        + (
             "\n[Local tier gaps](tier-gaps.csv) show the tier median minus your baseline using newly dated current observations. "
             "Empty cells indicate no eligible observations. These gaps are private to your comparison.\n"
             if baseline is not None
             else ""
-        ),
+        )
+        + "\n## Spacing\n\n[Post data](spacing.csv). "
+        + CAVEAT
+        + "\n\n"
+        + markdown_table(bucket_table(spacing))
+        + "\n",
         encoding="utf-8",
     )
     return observed, missing
@@ -357,6 +507,7 @@ def remeasure(
     pack: Path,
     *,
     baseline_path=None,
+    baseline_posts_path=None,
     max_usd=None,
     extractor_model=DEFAULT_MODEL,
     tools_path=None,
@@ -375,9 +526,14 @@ def remeasure(
         settings = pack / "README.md"
     adjacent_optout = pack.parent / "optout.txt"
     extras = (adjacent_optout if adjacent_optout.is_file() else None, optout_path)
-    if baseline_path is not None:
-        if not baseline_path.is_file() or not os.access(baseline_path, os.R_OK):
-            raise PersonaError("baseline CSV must be a readable file")
+    for local_path, label in (
+        (baseline_path, "baseline"),
+        (baseline_posts_path, "baseline posts"),
+    ):
+        if local_path is None:
+            continue
+        if not local_path.is_file() or not os.access(local_path, os.R_OK):
+            raise PersonaError(f"{label} CSV must be a readable file")
         # Refuse aliases of any input that would be read before the local diff.
         for path in (
             recipe_path,
@@ -389,9 +545,9 @@ def remeasure(
         ):
             if path is not None:
                 with suppress(FileNotFoundError):
-                    if baseline_path.samefile(path):
+                    if local_path.samefile(path):
                         raise PersonaError(
-                            "baseline CSV must be separate from capture inputs"
+                            f"{label} CSV must be separate from capture inputs"
                         )
     voices, previous = _history(pack)
     cap, themes = _settings(settings, max_usd)
@@ -440,20 +596,31 @@ def remeasure(
                 plan, recipe, ledger, cap, credentials, transport, model, sleep
             )
             captured = _capture(runner, persona, voices)
-            baseline, baseline_error = None, None
-            if baseline_path is not None:
-                try:
+            errors = []
+            baseline, own_posts = None, None
+            try:
+                if baseline_path is not None:
                     baseline = _baseline(baseline_path)
-                except PersonaError as exc:
-                    baseline_error = exc
+            except PersonaError as exc:
+                errors.append(str(exc))
+            try:
+                if baseline_posts_path is not None:
+                    own_posts = _baseline_posts(baseline_posts_path)
+            except PersonaError as exc:
+                errors.append(str(exc))
             output = Path(work) / "capture"
             output.mkdir(mode=0o700)
+            finished = today()
             observed, missing = _write_diff(
-                output, today(), runner, voices, previous, captured, baseline
+                output, finished, runner, voices, previous, captured, baseline
             )
+            if own_posts is not None:
+                _write_own_spacing(output, own_posts, finished)
             output.rename(directory)
-        if baseline_error is not None:
-            raise PersonaError(f"{baseline_error}. Refresh saved to {directory}") from None
+        if errors:
+            raise PersonaError(
+                f"{'. '.join(errors)}. Refresh saved to {directory}"
+            ) from None
     except OSError:
         spend = f" (${ledger.total():f} committed)" if ledger is not None else ""
         raise PersonaError(f"could not write the remeasurement{spend}") from None

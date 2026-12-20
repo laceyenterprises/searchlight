@@ -75,7 +75,7 @@ sew persona remeasure --pack ./persona-pack --baseline me.csv   # months later: 
   They omit the original persona description, skills, audiences, platforms and exclusions, so those criteria can
   affect comparability.
 - **The pack.** It holds `voices.csv` (with follower tiers), `metrics.csv` (each value with its source, date and truth
-  tier, or `unverified`), `content.md`, `places.md`, `signals.md`, a phone-first `pack.html`, a README and the
+  tier, or `unverified`), `spacing.csv`, `content.md`, `places.md`, `signals.md`, a phone-first `pack.html`, a README and the
   resolved recipe. `--max-usd` is a hard cap that includes extraction.
 
 ## What a study measures
@@ -96,6 +96,58 @@ report does not rank inside a tie.
   creator, are dropped.
 - **Name-alikes.** A follower count must belong to the requested handle. A count for someone else is a trap hit.
 - **Year-like counts.** A count field that holds something like `2026` is flagged.
+
+## Posting spacing
+
+Structured arms request the published date-time when the source shows it. Post records keep the source publish date
+and, when available, a UTC timestamp rounded down to the minute. Times without an offset are interpreted as UTC.
+Older records with dates alone still support day-level gaps.
+
+Spacing uses original posts from the 90 days preceding the observation date, with at least five posts in the window.
+The sample must reach before the window or span at least 28 days between its first and last observed posts.
+
+| Metric | Meaning |
+|---|---|
+| `median_gap_days` | Median days between consecutive posts, rounded to the nearest day when all gaps use dates alone |
+| `gap_cv` | Population standard deviation of the gaps divided by their mean. Zero means even spacing |
+| `max_gap_days` | Longest gap in days |
+| `active_week_share` | Fraction of complete seven-day blocks, counted back from the observation date, with at least one post |
+| `long_gap_share` | Fraction of gaps longer than seven days |
+| `burst_share` | Fraction of timed gaps shorter than 12 hours, shown when at least 80% of gaps have minute precision at both ends |
+| `spacing_posts` | Number of original posts in the window |
+| `spacing_window_days` | Length of the window in days |
+
+Missing posts create false gaps. The bench shows per-arm, per-voice post recall against the highest available truth
+post list for that platform, or the union of distinct original posts returned by all arms. Packs use the first usable
+metrics sample and compare it with the evidence returned by the other recipe metrics arms within the spend cap.
+A union can still miss posts. Packs mark spacing values with recall below 80% as `incomplete_sample`.
+Spacing has separate scores by truth tier. Tolerances are the larger of half a day or 25% for median gap, the larger
+of one day or 25% for maximum gap, 0.15 for gap CV, and 0.10 for each share.
+
+The Spacing section in the pack and bench report pools posts aged seven through 90 days from voices with at least
+five eligible posts on a platform. It shows the post and voice counts by gap, from same-day through more than
+seven days. Timed gaps also support an overlapping under-12-hour row. Engagement and views are divided by each
+voice's median for that platform before pooling. A rate needs a positive median, and engagement needs both
+reactions and comments. Medians have fixed-seed bootstrap intervals, resampling voices when more than one contributes.
+The public views columns require at least three voices with relative views in the bucket. `spacing.csv` contains
+the post-level evidence for voices eligible for named output.
+
+The comparison is observational. A voice's posting schedule, topics and formats change together. It covers recent
+posts only, and public reach is available only where view counts are visible.
+
+On remeasurement, `changes.csv` includes the spacing metrics and `growth.csv` pairs earlier and later dated follower
+counts. `growth_per_30d` is the relative follower change scaled linearly to 30 days. `sample_covers_interval` indicates
+whether the later post sample reaches the earlier follower date and has no known recall shortfall below 80%.
+`growth.md` reports Spearman correlations with gap CV, posts per week and active week share, with sample sizes
+and bootstrap intervals. Pooled correlations require at least eight voices and each follower tier requires at least
+five. Growth differs by account size, so the comparison is descriptive.
+
+For your own reach, pass `sew persona remeasure --pack PACK --baseline-posts FILE`. Export one row per original post
+with `published` (an ISO date or date-time) and `impressions`, plus optional `reactions` and `comments` columns.
+The command reads the export locally after every provider call has finished and writes `own-spacing.csv` and
+`own-spacing.md` with relative impressions and engagement by gap. Keep both files local when sharing the pack.
+Impressions on most professional networks are visible only to the author, so the local export is the source for
+measuring reach there.
 
 ## Truth tiers
 
@@ -182,6 +234,7 @@ arm's own source supports it.
 |---|---|
 | `summary.json` | Everything, checked against [`config/persona/summary.schema.json`](../../config/persona/summary.schema.json) (schema `sew-persona-summary`) |
 | `REPORT.md` | The human report, rendered from the summary |
+| `spacing.csv` | Dated post evidence and within-voice comparisons when spacing was measured |
 | `dashboard.html` | A phone-first page: one card per task family, ranges drawn, traps named |
 | `recipe.yaml` | The recipe the tool runs next |
 | `methodology.md`, `reproduce.md` | How the study was run and how to run it again |

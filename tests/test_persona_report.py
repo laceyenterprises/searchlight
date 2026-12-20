@@ -1,5 +1,6 @@
 """Offline report, executable recipe, and publication tests using synthetic evidence."""
 
+from datetime import timedelta
 from pathlib import Path
 import shlex
 import shutil
@@ -28,6 +29,7 @@ from test_persona_grade import (
 
 from sew import cli
 from sew.persona import report
+from sew.persona import artifacts, grade_scores, spacing
 from sew.persona.policy import PersonaError
 from sew.persona.recipe import load_recipe
 from sew.persona.publish import publish
@@ -156,6 +158,58 @@ sources:
     optout = tmp_path / "optout.txt"
     optout.write_text("name=Example Withdrawn New\n", encoding="utf-8")
     return run, pin, optout
+
+
+def test_spacing_bundle_shows_recall_and_honors_late_optout(
+    graded_run, study, monkeypatch
+):
+    run, _, optout = graded_run
+    cell = next(cell for cell in study_cells(study) if cell.task == "metrics")
+    prefix = "https://example.com/voice-a/"
+
+    def link(url):
+        if url.startswith(prefix):
+            return "youtube", None, url
+        return None
+
+    for module in (artifacts, grade_scores, spacing):
+        monkeypatch.setattr(module, "post_link", link)
+    for arm, ages in (
+        ("exa.people", (60, 50, 40, 30, 20, 10, 2)),
+        ("exa.search", (60, 50, 30, 10, 2)),
+    ):
+        make_cell(
+            run,
+            cell,
+            arm,
+            [
+                ("followers", 15_000, PROFILE_A),
+                *(
+                    (
+                        "post",
+                        True,
+                        f"{prefix}{age}",
+                        (DAY - timedelta(days=age)).isoformat(),
+                    )
+                    for age in ages
+                ),
+            ],
+        )
+    run_grade(run, study)
+    summary = summarize(run)
+    assert summary["spacing"]["measurements"]
+    assert any(
+        row["recall"]["value"] == 5 / 7 for row in summary["spacing"]["measurements"]
+    )
+    assert len(summary["spacing"]["posts"]) == 6
+    rendered = render(summary)
+    assert "## Spacing" in rendered
+    assert "71% (arm union) · incomplete sample" in rendered
+    assert prefix in report.bundle_files(summary)["spacing.csv"]
+    optout.write_text(f"name={cell.creator.name}\n")
+    summary = summarize(run, optout_path=optout)
+    assert not summary["spacing"]["measurements"]
+    assert prefix not in report.bundle_files(summary)["spacing.csv"]
 
 
 def test_golden_report_renders_byte_identically(graded_run, capsys):
