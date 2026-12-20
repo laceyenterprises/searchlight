@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for _path in (ROOT / 'scripts', ROOT / 'lib' / 'python'):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
-from check_reports import INSIGHT_SCHEMA, PERSONA_SCHEMA, REPORTS, discover, study_files  # noqa: E402,F401
+from check_reports import INSIGHT_SCHEMA, PERSONA_SCHEMA, REPORTS, discover, study_dashboard, study_files  # noqa: E402,F401
 from sew import harnesses  # noqa: E402
 
 REPO_URL = 'https://github.com/laceyenterprises/searchlight'
@@ -631,7 +631,7 @@ def _studies(root: Path, kind: str) -> list[dict]:
         directory = Path(root) / 'reports' / name
         bundle = study_files(directory)
         summary = json.loads((bundle / 'summary.json').read_text(encoding='utf-8'))
-        dashboard = bundle / 'dashboard.html'
+        dashboard = study_dashboard(directory, bundle)
         if dashboard.is_file():
             studies.append(
                 {

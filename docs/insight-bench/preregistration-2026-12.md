@@ -460,6 +460,38 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
 - **Software-factory grading at publication.** The software-factory grade was still in progress
   when the practitioner study was published. Its pins, seed and method versions are the same.
   Its completion and publication will be recorded when that study is published.
+  (updated at the software-factory close, 2026-12-19: grading finished on 2026-12-19 at 13:59Z under the
+  GRADESURROGATE-02 merge, `8e93f93`, with the same pins, seed and method versions; the deviations below
+  record how it got there).
+
+### Software-factory close (2026-12-19)
+
+- **2026-12-15, grading moved back to the first subscription account to finish the set.** Work
+  through 05:53:52Z ran on the second subscription account, which reached its weekly usage limit.
+  After the operator approved "finish SF on personal (copy tree)" at 05:58:55Z, the remaining
+  grading was copied to a new tree and resumed on the first subscription account. The harness,
+  models, method versions, seed and caches stayed the same.
+- **2026-12-15, grading stopped at the reserved floor and moved back.** At about 08:40Z grading
+  stopped at the usage floor the operator had reserved on the first subscription account for
+  other work. The grading tree was copied again and grading continued on the second subscription
+  account after its weekly reset under the standing decision "grade on corp (copy tree)" recorded
+  above. The grading tree's request-identity history records all three switches with their times
+  and reasons.
+- **2026-12-17, sign-in renewal delayed the resume.** The planned resume after the weekly reset
+  failed because sign-in on the second subscription account needed attended renewal. Grading
+  waited until the operator signed in on 2026-12-19 and resumed from saved checkpoints at 05:42Z.
+  No grading work ran while it waited.
+- **2026-12-19, an operator-side watchdog stopped a healthy run.** At 07:06:58Z the watchdog
+  stopped grading while it was waiting for host load to fall, after verification had finished
+  and most judge questions had been saved. Saved judgments were kept. Grading resumed at 13:15Z
+  from checkpoints with the same pins, models, seed and caches and finished at 13:59Z. The
+  watchdog's stall window was lengthened afterwards.
+- **2026-12-19, published bundle placeholder.** The published bundle differs from the graded
+  output in five files. One deployment-specific routing identifier was replaced with the
+  placeholder `redacted-broker-provider`. No numbers changed.
+- **2026-12-19, published as archives.** Like the practitioner study, the software-factory
+  bundle is stored as archives in the repository and unpacked by the Pages build. The archives
+  hold the bundle byte for byte against its manifest.
 
 ### Limitations
 

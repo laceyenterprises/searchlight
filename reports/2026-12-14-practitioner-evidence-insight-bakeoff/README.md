@@ -7,7 +7,9 @@ To preview the published site from a checkout, run these commands from the repos
 ```sh
 preview=$(mktemp -d)
 cp -R site/. "$preview"
-python3 -m zipfile -e scripts/site_assets/study-pages.zip "$preview"
+for archive in scripts/site_assets/study-pages*.zip; do
+  python3 -m zipfile -e "$archive" "$preview"
+done
 study=reports/2026-12-14-practitioner-evidence-insight-bakeoff
 for archive in "$study"/*.zip; do
   python3 -m zipfile -e "$archive" "$preview/$study"

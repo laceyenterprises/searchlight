@@ -49,6 +49,18 @@ def test_published_reports_pass():
         ),
         ("HTTP://EXAMPLE.COM/AGENT-OS/EXAMPLE", True),
         ("httpſ://example.com/agent-oſ", True),
+        (
+            "https://github.com/microsoft/agent-governance-toolkit/blob/main/"
+            "agent-governance-python/agent-os/README.md",
+            False,
+        ),
+        ("https://git.example.com/example-org/agent-os/blob/main/x.md", True),
+        ("https://git.example.com/agent-os/x", True),
+        pytest.param(
+            "https://example.com/repo/" + "x" * 16384 + "/agent-os/x",
+            False,
+            id="long-nested-web-url",
+        ),
         ("LRQ-example", True),
         ("lrq_example", True),
         ("lrq:example", True),
@@ -516,6 +528,7 @@ def test_reports_and_studies_are_discovered_by_their_summary_schema(publication,
     assert reports.discover(publication, 'insight') == (
         '2026-11-11-software-factory-insight-bakeoff',
         '2026-12-14-practitioner-evidence-insight-bakeoff',
+        '2026-12-14-software-factory-insight-replication',
     )
     new = publication / 'reports' / '2026-12-01-new-gap-run'
     shutil.copytree(publication / 'reports' / GAP, edit_publication(new))

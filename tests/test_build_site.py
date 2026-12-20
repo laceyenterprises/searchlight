@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
+from zipfile import ZipFile
 
 import pytest
 
@@ -17,6 +18,43 @@ SPEC.loader.exec_module(site)
 
 def test_committed_site_is_current():
     assert site.main(['--check']) == 0
+
+
+def test_rebuild_updates_each_page_archive(tmp_path, monkeypatch, capsys):
+    assets = tmp_path / "scripts" / "site_assets"
+    assets.mkdir(parents=True)
+    shared = assets / "study-pages.zip"
+    separate = assets / "study-pages-example.zip"
+    pages = {
+        "index.html": "index",
+        "study-example.html": "study",
+        "loose.html": "loose",
+    }
+    monkeypatch.setattr(site, "ROOT", tmp_path)
+    monkeypatch.setattr(site, "build", lambda: {**pages, "social-card.html": "card"})
+    monkeypatch.setattr(site, "readme_art", dict)
+    monkeypatch.setattr(site.readme, "alt_texts", lambda _: {})
+    monkeypatch.setattr(site, "card_problem", lambda *_: "")
+    expected_members = {shared: "index.html", separate: "study-example.html"}
+    for path, member in expected_members.items():
+        with ZipFile(path, "w") as bundle:
+            bundle.writestr(member, "stale")
+            if path == separate:
+                bundle.writestr("study-retired.html", "retired")
+
+    assert site.main(["--check"]) == 1
+    errors = capsys.readouterr().err
+    assert "site/study-example.html" in errors
+    assert "site/study-retired.html" in errors
+
+    assert site.main([]) == 0
+    for path, member in expected_members.items():
+        with ZipFile(path) as bundle:
+            assert bundle.namelist() == [member]
+            assert bundle.read(member).decode("utf-8") == pages[member]
+        assert not (tmp_path / "site" / member).exists()
+    assert (tmp_path / "site" / "loose.html").read_text() == "loose"
+    assert site.main(["--check"]) == 0
 
 
 @pytest.fixture

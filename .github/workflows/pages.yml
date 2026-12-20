@@ -46,9 +46,10 @@ jobs:
           python3 scripts/build_site.py --check
       - name: Materialize archived pages and evidence
         run: |
-          if [ -f scripts/site_assets/study-pages.zip ]; then
-            python3 -m zipfile -e scripts/site_assets/study-pages.zip site
-          fi
+          for archive in scripts/site_assets/study-pages*.zip; do
+            [ -f "$archive" ] || continue
+            python3 -m zipfile -e "$archive" site
+          done
           for archive in reports/*/study.zip reports/*/evidence-*.zip; do
             [ -f "$archive" ] || continue
             python3 -m zipfile -e "$archive" "site/${archive%/*}"
