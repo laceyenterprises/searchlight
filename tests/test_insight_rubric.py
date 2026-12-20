@@ -302,6 +302,11 @@ def test_dry_run_prints_schedule_without_calling_models_or_writing(
     bench, monkeypatch, capsys, primary, agreement
 ):
     run, set_file = bench
+    monkeypatch.setenv("SEW_CODEX_BROKER_PROVIDER", "codex-corp")
+    monkeypatch.setattr(
+        "sew.broker_auth.auth_source",
+        lambda *a, **kw: pytest.fail("unexpected auth resolution"),
+    )
     monkeypatch.setattr(
         "sew.cli.HarnessJudgeTransport",
         lambda *a, **kw: pytest.fail("unexpected live model"),
@@ -339,6 +344,31 @@ def test_dry_run_prints_schedule_without_calling_models_or_writing(
         pair["orders"][0] == pair["orders"][1][::-1] for pair in plan["pairwise_jobs"]
     )
     assert not (run / "report-rubric").exists()
+
+
+def test_rubric_resumes_with_unknown_codex_provider(bench, monkeypatch):
+    run, set_file = bench
+    monkeypatch.setattr("sew.broker_auth.auth_source", lambda requested: requested)
+    writer, primary, agreement = Writer(), Judge("claude-code"), Judge("codex")
+    agreement.harness_auth = "broker"
+    options = dict(
+        set_file=set_file,
+        writer=writer,
+        primary=primary,
+        agreement=agreement,
+        questions=["Q2"],
+    )
+    first = rubric.grade_reports(run, **options)
+    agreement.codex_broker_provider = "codex"
+    for model in (writer, primary, agreement):
+        model.calls.clear()
+    resumed = rubric.grade_reports(run, **options)
+    assert resumed["plan_id"] == first["plan_id"]
+    assert resumed["models"]["agreement"]["broker_provider"] == "codex"
+    assert not any(model.calls for model in (writer, primary, agreement))
+    agreement.codex_broker_provider = "codex-corp"
+    with pytest.raises(InsightError, match="grading model/auth identity changed"):
+        rubric.grade_reports(run, **options)
 
 
 def test_report_metrics_blinding_strict_credit_and_human_calibration(bench, capsys):

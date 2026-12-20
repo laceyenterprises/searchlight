@@ -1073,6 +1073,19 @@ def test_codex_pin_requires_codex_role(codex_grade, capsys):
     assert not broker.requests
 
 
+@pytest.mark.parametrize("auth", ["broker", "account"])
+def test_codex_env_default_requires_broker_codex_role(
+    codex_grade, monkeypatch, auth
+):
+    broker, command = codex_grade
+    monkeypatch.setenv("SEW_CODEX_BROKER_PROVIDER", "codex-corp")
+    if auth == "account":
+        command[command.index("--harness-auth") + 1] = auth
+        command += ["--judge-harness", "codex"]
+    assert cli.main(command) == 0
+    assert all(harness == "claude-code" for harness, _, _ in broker.requests)
+
+
 @pytest.mark.parametrize("legacy", [True, False])
 def test_codex_pin_requires_host_confirmation(tmp_path, codex_grade, capsys, legacy):
     broker, command = codex_grade
@@ -1127,6 +1140,26 @@ def test_codex_provider_change_requires_operator_reason(
     (change,) = meta["request_identity_history"]
     assert change["trigger"] == "operator"
     assert change["requests"]["judge"]["broker_provider"] == "codex"
+    assert all(stage == "probe" for _, stage, _ in broker.launches)
+
+
+@pytest.mark.parametrize("missing", [False, True])
+def test_codex_grade_resumes_with_unknown_provider(tmp_path, codex_grade, missing):
+    broker, command = codex_grade
+    broker.report_provider = False
+    command += ["--judge-harness", "codex", "--max-account-switches", "0"]
+    assert cli.main(command) == 0
+    path = tmp_path / "grading-extract-v2" / "grading.json"
+    if missing:
+        meta = read_json(path)
+        del meta["requests"]["judge"]["broker_provider"]
+        write_json(path, meta)
+    broker.report_provider = True
+    broker.launches.clear()
+    assert cli.main([*command, "--resume"]) == 0
+    meta = read_json(path)
+    assert meta["requests"]["judge"]["broker_provider"] == "codex"
+    assert "request_identity_history" not in meta
     assert all(stage == "probe" for _, stage, _ in broker.launches)
 
 
@@ -1215,9 +1248,14 @@ def test_codex_sign_in_failures_reach_grade_auth_threshold(
     assert not (tmp_path / "grading-extract-v2" / "extract").exists()
 
 
-def test_codex_resumes_partial_per_result_extraction(tmp_path, codex_grade):
+@pytest.mark.parametrize("stop", ["usage", "drift", "auth"])
+def test_codex_resumes_partial_per_result_extraction(
+    tmp_path, codex_grade, capsys, stop
+):
     broker, command = codex_grade
     command += ["--extractor-harness", "codex"]
+    if stop == "auth":
+        command[command.index("--auth-failure-threshold") + 1] = "1"
     cell_path = min((tmp_path / "cells").glob("*/*.json"))
     cell = read_json(cell_path)
     first = cell["items"][0]
@@ -1229,25 +1267,56 @@ def test_codex_resumes_partial_per_result_extraction(tmp_path, codex_grade):
         nonlocal extraction_calls
         if stage == "extract":
             extraction_calls += 1
+            if extraction_calls == 1 and stop == "drift":
+                broker.provider = "codex-corp"
             if extraction_calls == 2:
                 return ProcessOutcome(
-                    exit_code=1, stderr_tail="HTTP 429 Too Many Requests"
+                    exit_code=1,
+                    stderr_tail=(
+                        "HTTP 429 Too Many Requests"
+                        if stop == "usage"
+                        else "not logged in"
+                    ),
                 )
         return None
 
     broker.outcome = refuse_second_result
-    assert cli.main(command) == 2
+    assert cli.main(command) == (3 if stop == "auth" else 2)
+    if stop == "drift":
+        assert "Codex broker provider changed" in capsys.readouterr().err
     tree = tmp_path / "grading-extract-v2"
     assert not (tree / "extract" / cell_path.parent.name / cell_path.name).exists()
-    completed, refused = [
+    assert "in_progress" not in read_json(tree / "grading.json")["grading_cost"]
+    completed, *refused = [
         prompt for _, stage, prompt in broker.launches if stage == "extract"
     ]
+    assert len(refused) == (0 if stop == "drift" else 1)
     broker.launches.clear()
     broker.outcome = None
+    broker.provider = "codex"
     assert cli.main([*command, "--resume"]) == 0
     resumed = [prompt for _, stage, prompt in broker.launches if stage == "extract"]
     assert completed not in resumed
-    assert resumed.count(refused) == 1
+    assert all(resumed.count(prompt) == 1 for prompt in refused)
+
+
+@pytest.mark.parametrize("interruption", [None, "timed_out", "budget_killed"])
+def test_codex_refusal_ignores_transient_stderr_429(interruption):
+    reconnect = {"event": {"type": "error", "message": "Reconnecting..."}}
+    message = "HTTP 429 Too Many Requests" if interruption else "unavailable"
+    failure = {
+        "event": {
+            "type": "turn.failed",
+            "error": {"message": message},
+        }
+    }
+    outcome = ProcessOutcome(
+        exit_code=1,
+        events=[reconnect, failure],
+        stderr_tail="HTTP 429 Too Many Requests",
+        **({interruption: True} if interruption else {}),
+    )
+    assert judge_transport._codex_refusal(outcome, ()) is None
 
 
 @pytest.mark.parametrize(

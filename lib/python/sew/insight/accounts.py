@@ -82,6 +82,25 @@ def claude_broker(identity):
     )
 
 
+def adopt_legacy_codex_providers(previous, requests):
+    """Fill unknown Codex broker providers for identity comparisons on resume."""
+    if previous is None:
+        return None
+    adopted = dict(previous)
+    for role, identity in requests.items():
+        old = previous.get(role)
+        if (
+            identity["harness"] == "codex"
+            and identity["auth_source"] == "broker"
+            and identity["broker_provider"] is not None
+            and isinstance(old, dict)
+            and old.get("broker_provider") is None
+            and {**old, "broker_provider": identity["broker_provider"]} == identity
+        ):
+            adopted[role] = identity
+    return adopted
+
+
 def check_requests(
     previous, requests, allow_provider_change, *, allow_codex_provider_change=False
 ):
@@ -225,9 +244,10 @@ class AccountRouter:
                 raise InsightError(
                     "--claude-token-pool requires broker auth and a claude-code harness"
                 )
-            check_requests(previous, requests, True)
+            comparable = adopt_legacy_codex_providers(previous, requests)
+            check_requests(comparable, requests, True)
             provider, requests = self._select(requests)
-            if previous is not None and previous != requests:
+            if comparable is not None and comparable != requests:
                 self._check_switch_limit(previous)
                 self._switch(previous, requests, "resume")
             self.provider = provider

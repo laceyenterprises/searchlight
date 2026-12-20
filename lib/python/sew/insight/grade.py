@@ -39,7 +39,7 @@ from ..judge_transport import (
     HARNESS_RETRY_REASONS,
     TRANSIENT_JUDGE_REASONS,
     ClaudeUsageLimit,
-    CodexUsageLimit,
+    CodexProviderChanged,
     HarnessUsageLimit,
     HarnessJudgeTransport,
     JudgeTransportError,
@@ -50,6 +50,7 @@ from .accounts import (
     DEFAULT_MAX_ACCOUNT_SWITCHES,
     AccountRouter,
     GradeUsageLimit as GradeUsageLimit,
+    adopt_legacy_codex_providers,
     auth_failure as _auth_failure,
     check_requests,
     consumer_tag,
@@ -1748,6 +1749,7 @@ def grade_run(
     auth_failures = 0
     usage_stop = None
     pool_stop = None
+    provider_stop = None
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         _wait_for_lock(
@@ -1821,13 +1823,14 @@ def grade_run(
                 requests = router.bind(requests, previous_requests)
         else:
             consumer = consumer_tag("grade", manifest.get("run_id", run_dir.name), grading)
+            comparable = adopt_legacy_codex_providers(previous_requests, requests)
             check_requests(
-                previous_requests,
+                comparable,
                 requests,
                 account_switch_reason is not None,
                 allow_codex_provider_change=True,
             )
-            switched = previous_requests is not None and previous_requests != requests
+            switched = comparable is not None and comparable != requests
             if switched and max_account_switches == 0:
                 record_switch(
                     meta, previous_requests, None, "pool_exhausted", None, consumer
@@ -1915,7 +1918,7 @@ def grade_run(
             count_attempt()
 
         def dispatch(payload, provider=None, generation=None):
-            nonlocal auth_failures, usage_stop
+            nonlocal auth_failures, provider_stop, usage_stop
             if stopped.is_set():
                 raise _GradePaused
             instance = instance_for_thread(provider, generation)
@@ -1949,6 +1952,13 @@ def grade_run(
                             usage_stop = GradeUsageLimit.from_refusal(exc, kind)
                         stopped.set()
                 raise
+            except CodexProviderChanged as exc:
+                refused = True
+                with lock:
+                    stats["model_calls"] -= 1
+                    provider_stop = exc
+                    stopped.set()
+                raise _GradePaused from exc
             except JudgeTransportError as exc:
                 auth_failed = _auth_failure(exc)
                 raise
@@ -2039,9 +2049,9 @@ def grade_run(
 
         try:
             yield call
-        except (CodexUsageLimit, _GradePaused):
+        except (_GradePaused, InsightError, JudgeTransportError):
             replies = {key: values for key, values in replies.items() if values}
-            if usage_stop is not None and replies:
+            if stopped.is_set() and replies:
                 write_json(
                     checkpoint,
                     {"input_digest": input_digest, "replies": replies},
@@ -2089,6 +2099,8 @@ def grade_run(
         width = max(1, worker_limit)
         with ThreadPoolExecutor(max_workers=width) as pool:
             _run_workers(pool, width, safe, jobs, stopped)
+        if provider_stop is not None:
+            raise provider_stop
         if auth_failure_threshold is not None and auth_failures >= auth_failure_threshold:
             raise GradeAuthAbort(auth_failures)
         if pool_stop is not None:

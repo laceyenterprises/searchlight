@@ -131,6 +131,10 @@ class CodexUsageLimit(HarnessUsageLimit):
     pass
 
 
+class CodexProviderChanged(HostUnavailable):
+    """The broker served a provider different from the bound request identity."""
+
+
 _CLAUDE_LIMIT_TEXT = re.compile(
     r"you(?:['’]ve| have) hit your (?:(?:session|weekly|usage) )?limit\b"
     r"|(?:subscription )?usage limit (?:has been )?reached",
@@ -226,12 +230,14 @@ _UNBOUND_PROVIDER = object()
 def _codex_refusal(
     outcome: ProcessOutcome, secrets: tuple[str, ...]
 ) -> JudgeTransportError | None:
+    if outcome.timed_out or outcome.budget_killed:
+        return None
     events = [row["event"] for row in outcome.events]
     if outcome.exit_code == 0 and not any(
         e.get("type") == "turn.failed" for e in events
     ):
         return None
-    messages = [outcome.stderr_tail]
+    messages = [] if events else [outcome.stderr_tail]
     errors = []
     for event in events:
         if event.get("type") not in {"error", "turn.failed"}:
@@ -267,7 +273,7 @@ def _codex_refusal(
             return CodexUsageLimit(datetime.fromtimestamp(reset, UTC).isoformat())
         match = _CODEX_RESET.search(text)
         return CodexUsageLimit(match[1].strip() if match else None)
-    if AUTH_ERROR_RE.search(text):
+    if AUTH_ERROR_RE.search(text) or AUTH_ERROR_RE.search(outcome.stderr_tail):
         return JudgeTransportError("harness_auth_failed: Codex sign-in failed")
     return None
 
@@ -348,15 +354,16 @@ class HarnessJudgeTransport:
             ),
             deadline,
         )
-        self.broker_provider = metadata.get("provider")
+        served_provider = metadata.get("provider")
         if (
             self.expected_codex_provider is not _UNBOUND_PROVIDER
-            and self.broker_provider != self.expected_codex_provider
+            and served_provider != self.expected_codex_provider
         ):
-            raise HostUnavailable(
+            raise CodexProviderChanged(
                 "Codex broker provider changed during grading; rerun with the original "
                 "provider or use the operator account-change path"
             )
+        self.broker_provider = served_provider
 
     def _fail_broker_auth(self, log_dir, tokens=()):
         diagnostic = log_dir / f"{self.harness_id}-broker-auth-stderr.log"
@@ -579,7 +586,11 @@ class HarnessJudgeTransport:
                 # Waiting for the host to quieten does not use up the call's deadline.
                 deadline += load_gate.wait()
                 if auth_source == "broker":
-                    refresh_broker_auth()
+                    try:
+                        refresh_broker_auth()
+                    except CodexProviderChanged:
+                        self.attempts -= 1
+                        raise
                 if before_dispatch is not None:
                     before_dispatch()
                 timeout_seconds = deadline - time.monotonic()

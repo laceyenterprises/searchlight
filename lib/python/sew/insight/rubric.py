@@ -16,6 +16,7 @@ from . import grade, rubric_stats as stats
 from .accounts import (
     DEFAULT_MAX_ACCOUNT_SWITCHES,
     IDENTITY_CHANGED,
+    adopt_legacy_codex_providers,
     AccountRouter,
     account_method_lines,
     account_summary,
@@ -1069,7 +1070,9 @@ def _grade_locked(
     out = _safe_directory(out / plan_id, create=True, private=private)
     schedule_path = out / "schedule.json"
     previous = read_json(schedule_path) if schedule_path.is_file() else {}
-    previous_models = previous.get("requests", previous.get("models", {}))
+    previous_models = adopt_legacy_codex_providers(
+        previous.get("requests", previous.get("models", {})), identities
+    )
     for role, identity in identities.items():
         if (
             identity["harness"] == "codex"

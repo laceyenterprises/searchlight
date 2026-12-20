@@ -931,18 +931,22 @@ still takes precedence.
 
 With `--harness-auth broker`, optionally select `--codex-broker-provider codex`
 or `--codex-broker-provider codex-corp`. `SEW_CODEX_BROKER_PROVIDER` supplies
-the default. The selector applies only to Codex roles, including the writer
+the default for Codex roles using broker auth, including the writer
 and judges in `sew insight rubric`. The broker must confirm an explicit pin.
 The grading manifest records each role's harness, model, and broker
 provider. An older host that omits the provider can still serve unpinned
-requests, which record an unknown provider. To change providers on resume,
-use `--account-switch-reason TEXT`.
+requests, which record an unknown provider. On resume, an otherwise matching
+grade or rubric plan records the first confirmed provider without using an
+account switch. To change a known provider on grade resume, use
+`--account-switch-reason TEXT`.
 
 When Codex refuses a call because of a usage or rate limit, grading stops
 at a checkpoint and prints the role and any available reset time. Repeat
 `sew insight grade`, or repeat `sew insight regrade` with `--resume`, to
-continue from the saved checkpoints. Completed Codex calls within a
-partially graded item are reused. A preflight refusal leaves a new tree
+continue from the saved checkpoints. Grading also pauses if the served
+provider changes mid-run. Restore the bound provider before resuming.
+Completed Codex calls within a partially graded item are saved on a grading
+stop and reused on resume. A preflight refusal leaves a new tree
 uncreated, so a fresh regrade can retry with the same command.
 
 ### Token pools and account changes

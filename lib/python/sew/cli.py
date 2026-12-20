@@ -1424,7 +1424,7 @@ def _insight_rubric(args):
         raise SchemaError(
             f"report grading spawns live models; set {LIVE_ENV}=1 (or --dry-run)"
         )
-    if live or _insight_codex_provider(args):
+    if live or args.codex_broker_provider:
         harnesses = {harness for harness, _ in settings.values()}
         auth, claude_provider, codex_provider, pool = _insight_grading_auth(
             args, harnesses, resolve_claude_provider=live
@@ -1520,20 +1520,24 @@ def _insight_grading_auth(args, harnesses, *, resolve_claude_provider=True):
         host = get_host()
         if host.mode == "standalone":
             raise HostUnavailable(host.unavailable_message("broker auth"))
-    codex_provider = _insight_codex_provider(args)
+    codex_pin = args.codex_broker_provider
+    uses_codex = CODEX_SPEC.id in harnesses
     codex_requirement = (
         "--codex-broker-provider requires broker auth and at least one codex harness"
     )
-    if codex_provider and CODEX_SPEC.id not in harnesses:
+    if codex_pin and not uses_codex:
         raise SchemaError(codex_requirement)
     try:
         auth = broker_auth.auth_source(args.harness_auth)
     except broker_auth.BrokerAuthError as exc:
-        if codex_provider:
+        if codex_pin:
             raise SchemaError(f"{codex_requirement}. {exc}") from None
         raise
-    if codex_provider and auth != "broker":
+    if codex_pin and auth != "broker":
         raise SchemaError(codex_requirement)
+    codex_provider = (
+        _insight_codex_provider(args) if auth == "broker" and uses_codex else None
+    )
     uses_claude = CLAUDE_CODE_SPEC.id in harnesses
     if args.claude_broker_provider and (auth != "broker" or not uses_claude):
         harness = "a" if args.insight_command == "rubric" else "at least one"
