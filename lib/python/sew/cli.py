@@ -687,14 +687,21 @@ def _worker_class_options(args):
     for role in getattr(args, "worker_class_roles", ()):
         attr = role.replace("-", "_") + "_worker_class"
         value = getattr(args, attr)
+        source = None
         if value is None:
-            value = os.environ.get("SEW_" + attr.upper())
+            source = "SEW_" + attr.upper()
+            value = os.environ.get(source)
         if value is None:
             continue
         candidates = tuple(part.strip() for part in value.split(","))
         if not all(candidates):
             raise SchemaError(f"--{role}-worker-class requires non-empty class names")
         classes[role] = candidates
+        if source:
+            print(
+                f"{role} worker classes from {source}: {', '.join(candidates)}",
+                file=sys.stderr,
+            )
     if classes:
         worker_class_sdk()
         legacy = getattr(args, "worker_class_roles", ())
@@ -742,7 +749,7 @@ def _worker_class_options(args):
     return classes
 
 
-def _worker_role(args, role, model, **options):
+def _worker_role(args, role, model, *, required_harness=None, **options):
     from .worker_classes import WorkerClassRole
 
     candidates = getattr(args, "worker_classes", {}).get(role)
@@ -754,10 +761,11 @@ def _worker_role(args, role, model, **options):
         model,
         args.model_change_reason.strip() if allowed else None,
         options,
+        required_harness=required_harness,
     )
 
 
-def _single_worker_transport(args, role, model, **options):
+def _single_worker_transport(args, role, model, *, preview=False, **options):
     import threading
 
     from .worker_classes import WorkerClassRouter
@@ -769,6 +777,8 @@ def _single_worker_transport(args, role, model, **options):
     router = WorkerClassRouter(
         {role: config}, consumer, threading.RLock(), {}, lambda: None
     )
+    if preview:
+        return router.preview(role)
     binding = router.bind(role)
     name = binding["worker_class"]
     print(
@@ -921,22 +931,34 @@ def _persona_run(args):
     from .persona.catalog import load_set
     from .persona.run import load_tools, plan_run, read_json, run, study_dir
 
+    if not args.dry_run:
+        if args.questions:
+            raise SchemaError("--questions is for dry-run inspection")
+        if os.environ.get(LIVE_ENV) != "1":
+            raise SchemaError(
+                f"a persona run makes paid calls; set {LIVE_ENV}=1 (or use --dry-run)"
+            )
     study = load_set(args.set)
     model_id = _role_model(args, "extractor")
     worker = _single_worker_transport(
         args,
         "extractor",
         model_id,
+        preview=args.dry_run,
         contract="json",
         timeout_seconds=args.judge_timeout_seconds,
         retry_non_json=False,
         subscription_only=True,
     )
-    if worker:
-        args.extractor_harness, args.extractor_model = (
-            worker.harness_id,
-            worker.model_id,
-        )
+    worker_class = None
+    if worker and args.dry_run:
+        args.extractor_harness = worker["harness"]
+        args.extractor_model = worker["model"]
+        worker_class = worker["worker_class"]
+    elif worker:
+        args.extractor_harness = worker.harness_id
+        args.extractor_model = worker.model_id
+        worker_class = worker.worker_class
     if not args.extractor_harness and (
         args.harness_auth or args.claude_broker_provider
     ):
@@ -965,7 +987,7 @@ def _persona_run(args):
         extractor_harness=args.extractor_harness,
         harness_auth=auth,
         claude_broker_provider=args.claude_broker_provider,
-        **({"worker_class": worker.worker_class} if worker else {}),
+        worker_class=worker_class,
         max_usd=args.max_usd,
         arm_max_usd=args.arm_max_usd,
         x_request_max_usd=args.x_request_max_usd,
@@ -980,12 +1002,6 @@ def _persona_run(args):
             )
         )
         return 0
-    if args.questions:
-        raise SchemaError("--questions is for dry-run inspection")
-    if os.environ.get(LIVE_ENV) != "1":
-        raise SchemaError(
-            f"a persona run makes paid calls; set {LIVE_ENV}=1 (or use --dry-run)"
-        )
     approved = None
     if args.approved_plan:
         document = read_json(args.approved_plan)
@@ -1180,12 +1196,20 @@ def _topic_run(args):
         )
 
     model_id = _role_model(args, "extractor")
+    preview = args.dry_run or args.release_confirmed_hold is not None
+    if not preview and os.environ.get(LIVE_ENV) != "1":
+        raise SchemaError(
+            f"a topic run makes paid provider calls. Set {LIVE_ENV}=1 or use --dry-run"
+        )
     worker = _single_worker_transport(
-        args, "extractor", model_id, contract="json", retry_non_json=False
+        args, "extractor", model_id,
+        preview=preview, contract="json", retry_non_json=False,
     )
+    if worker:
+        model_id = worker["model"] if preview else worker.model_id
     plan = plan_topic_run(
         args.topic,
-        extractor_model=worker.model_id if worker else model_id,
+        extractor_model=model_id,
         run_id=args.run,
         clusters=ids(args.clusters),
         questions=ids(args.questions),
@@ -1373,14 +1397,24 @@ def _topic_brief(args):
         _role_model(args, "judge"),
     )
     run_dir = resolve_topic_run(args.run, args.state_root)
-    workers = _topic_workers(args, extractor_model, judge_model)
+    live = os.environ.get(LIVE_ENV) == "1"
+    workers = _topic_workers(args, extractor_model, judge_model) if live else {}
+    if not live:
+        if identity := _single_worker_transport(
+            args, "extractor", extractor_model, preview=True
+        ):
+            extractor_model = identity["model"]
+        if identity := _single_worker_transport(
+            args, "judge", judge_model, preview=True
+        ):
+            judge_model = identity["model"]
     extractor_model, judge_model = brief_model_ids(
         workers["extractor"].model_id if "extractor" in workers else extractor_model,
         workers["judge"].model_id if "judge" in workers else judge_model,
     )
 
     def model(role):
-        if os.environ.get(LIVE_ENV) != "1":
+        if not live:
             raise SchemaError(f"topic briefing spawns live models. Set {LIVE_ENV}=1")
         return _topic_model_factories(args, extractor_model, judge_model, workers)[
             role
@@ -1947,7 +1981,12 @@ def _gap_worker_roles(args):
         return {}
     return {
         "judge_role_transport": lambda role, model: _single_worker_transport(
-            args, role, model
+            args,
+            role,
+            model,
+            required_harness=(
+                CODEX_SPEC.id if role == "second-judge" else CLAUDE_CODE_SPEC.id
+            ),
         )
     }
 
@@ -2165,12 +2204,14 @@ def _gap_agree(args):
     from .judge import Judge
     from .judge_transport import HarnessJudgeTransport
 
-    worker = _single_worker_transport(args, "agreement", args.agreement_model)
+    worker = _single_worker_transport(
+        args, "agreement", args.agreement_model, required_harness=CODEX_SPEC.id
+    )
     result = add_agreement(
         Path(args.run_root),
         catalog_root=Path(args.catalog_root),
         judge=(
-            Judge("codex", worker)
+            Judge(worker.harness_id, worker)
             if worker
             else Judge(
                 "codex",

@@ -1131,7 +1131,7 @@ def _grade_locked(
         }
     )
     if (
-        not (class_roles.keys() & set(ROLES))
+        not (class_roles.keys() & {"primary", "agreement"})
         and identities["primary"]["harness"] == identities["agreement"]["harness"]
         and identities["primary"]["harness"] is not None
     ):
@@ -1166,6 +1166,7 @@ def _grade_locked(
         "worker_class_roles",
         "worker_class_switches",
         "worker_class_refusals",
+        "worker_class_provider_history",
         "skipped_model_roles",
     ):
         if key in previous:
@@ -1222,6 +1223,28 @@ def _grade_locked(
     elif "requests" in previous:
         raise InsightError(IDENTITY_CHANGED)
     if worker_classes:
+        primary_harness = _role_identity(schedule, "primary")["harness"]
+        if primary_harness not in (None, "worker-class") and (
+            primary_harness == _role_identity(schedule, "agreement")["harness"]
+        ):
+            raise InsightError(
+                "saved rubric judges use the same model family; use a new rubric output directory"
+            )
+        judge_peers = {"judge": "agreement", "agreement": "judge"}
+
+        def candidate_refusal(role, harness):
+            peer = judge_peers.get(role)
+            if peer is None:
+                return None
+            role_key = "primary" if peer == "judge" else peer
+            peer_harness = _role_identity(schedule, role_key)["harness"]
+            if harness == peer_harness:
+                return f"same model family as the {peer} role"
+            prior = schedule.get("worker_class_roles", {}).get(role)
+            if prior and harness != prior["harness"]:
+                return f"requires the saved {prior['harness']} judge family"
+            return None
+
         workers_router = WorkerClassRouter(
             worker_classes,
             consumer,
@@ -1231,6 +1254,7 @@ def _grade_locked(
             max_switches=max_account_switches,
             auth_threshold=auth_failure_threshold,
             other_switches=lambda: router.generation if router else 0,
+            candidate_refusal=candidate_refusal,
         )
         if router is not None:
             router.other_switches = lambda: workers_router.switches

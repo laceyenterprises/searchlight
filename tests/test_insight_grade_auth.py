@@ -1157,6 +1157,25 @@ def test_codex_provider_change_requires_operator_reason(
     assert {stage for _, stage, _ in broker.launches} == {"probe", "judge"}
 
 
+def test_lazy_codex_provider_change_records_operator_reason(
+    tmp_path, codex_grade, monkeypatch
+):
+    broker, command = codex_grade
+    command += ["--judge-harness", "codex"]
+    assert cli.main(command) == 0
+    path = tmp_path / "grading-extract-v2" / "grading.json"
+    (path.parent / "judge" / "Q0.json").unlink()
+    broker.provider = "codex-corp"
+    monkeypatch.setattr(grade, "_remaining_roles", lambda *args: set())
+
+    assert cli.main([*command, "--resume", "--account-switch-reason", "Approved rotation"]) == 0
+    meta = read_json(path)
+    assert meta["requests"]["judge"]["broker_provider"] == "codex-corp"
+    (change,) = meta["request_identity_history"]
+    assert change["operator_decision"] == "Approved rotation"
+    assert change["requests"]["judge"]["broker_provider"] == "codex"
+
+
 @pytest.mark.parametrize("missing", [False, True])
 def test_codex_grade_resumes_with_unknown_provider(tmp_path, codex_grade, missing):
     broker, command = codex_grade
@@ -1720,6 +1739,90 @@ def test_short_commands_parse_worker_class_roles(command, required, roles, class
         roles, ("class-a", "class-b")
     )
     assert not class_host.auth
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["persona", "run", "--set", "fixture", "--max-usd", "1"],
+        ["topic", "run", "--topic", "fixture"],
+    ],
+)
+def test_live_gate_precedes_worker_class_auth(command, class_host, monkeypatch):
+    monkeypatch.delenv(cli.LIVE_ENV, raising=False)
+    assert cli.main([*command, "--extractor-worker-class", "class-a"]) == 2
+    assert not class_host.auth
+    assert not class_host.capacity
+
+
+def test_worker_class_preview_uses_registry_without_capacity_or_auth(class_host):
+    class_host.states["class-a"] = "exhausted"
+    args = cli.build_parser().parse_args(
+        ["topic", "run", "--topic", "fixture", "--extractor-worker-class", "class-a"]
+    )
+    args.worker_classes = cli._worker_class_options(args)
+    assert cli._single_worker_transport(args, "extractor", None, preview=True) == {
+        "worker_class": "class-a",
+        "harness": "claude-code",
+        "model": "shared",
+    }
+    assert not class_host.auth
+    assert not class_host.capacity
+
+
+def test_gap_worker_class_refuses_wrong_harness_before_auth(class_host):
+    args = cli.build_parser().parse_args(
+        ["gap", "agree", "fixture", "--catalog-root", "fixture", "--agreement-worker-class", "class-a"]
+    )
+    args.worker_classes = cli._worker_class_options(args)
+    from sew.worker_classes import WorkerClassStop
+
+    with pytest.raises(WorkerClassStop, match="requires the codex harness"):
+        cli._gap_agree(args)
+    assert not class_host.auth
+
+
+def test_worker_class_provider_rotation_is_recorded(class_host, monkeypatch):
+    from threading import RLock
+
+    from sew.worker_classes import WorkerClassRole, WorkerClassRouter
+
+    metadata = {}
+    router = WorkerClassRouter(
+        {"judge": WorkerClassRole(("class-a",), None)}, "fixture", RLock(),
+        metadata, lambda: None,
+    )
+    binding = router.bind("judge")
+    issue = class_host.worker_class_auth
+    monkeypatch.setattr(
+        class_host, "worker_class_auth",
+        lambda *args, **kwargs: {**issue(*args, **kwargs), "provider": "rotated"},
+    )
+    transport = router.transport("judge", binding, judge_transport.HarnessJudgeTransport)
+    assert transport.worker_class_auth()["provider"] == "rotated"
+    assert transport.worker_class_auth()["provider"] == "rotated"
+    assert metadata["worker_class_roles"]["judge"]["provider"] == "rotated"
+    (change,) = metadata["worker_class_provider_history"]
+    assert (change["from"], change["to"]) == ("fixture-provider", "rotated")
+
+
+def test_worker_class_auth_retries_transient_sdk_errors(class_host, monkeypatch):
+    issue = class_host.worker_class_auth
+    delays = []
+    monkeypatch.setattr("sew.worker_classes.sleep", delays.append)
+
+    def auth(*args, **kwargs):
+        if not delays:
+            raise TimeoutError("fixture timeout")
+        return issue(*args, **kwargs)
+
+    monkeypatch.setattr(class_host, "worker_class_auth", auth)
+    args = cli.build_parser().parse_args(
+        ["topic", "run", "--topic", "fixture", "--extractor-worker-class", "class-a"]
+    )
+    args.worker_classes = cli._worker_class_options(args)
+    assert cli._single_worker_transport(args, "extractor", None).worker_class == "class-a"
+    assert delays == [0.1]
 
 
 def test_single_class_usage_limit_propagates_without_saved_judge_error(

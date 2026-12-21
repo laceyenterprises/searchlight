@@ -1899,6 +1899,7 @@ def grade_run(
     usage_stop = None
     pool_stop = None
     provider_stop = None
+    legacy_switches = 0
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         _wait_for_lock(
@@ -2038,6 +2039,7 @@ def grade_run(
                     decision=account_switch_reason,
                 )
                 persist()
+                legacy_switches += 1
                 if workers_router is not None:
                     workers_router.switches += 1
             meta["requests"] = requests
@@ -2062,6 +2064,7 @@ def grade_run(
     prepared = needed.copy()
 
     def prepare_legacy(kind):
+        nonlocal legacy_switches
         with lock:
             if kind in prepared or auth_failure_threshold is None:
                 prepared.add(kind)
@@ -2074,17 +2077,44 @@ def grade_run(
                     requests.update(
                         router.bind(requests, meta["requests"], roles={kind})
                     )
+                _preflight_models({kind: initial}, {kind: requests[kind]}, router)
             else:
                 identity = _request_identity(initial, role=kind)
-                check_requests(
-                    adopt_legacy_codex_providers(
-                        {kind: requests[kind]}, {kind: identity}
-                    ),
-                    {kind: identity},
-                    False,
+                current = {kind: identity}
+                comparable = adopt_legacy_codex_providers(
+                    {kind: requests[kind]}, current
                 )
+                check_requests(
+                    comparable,
+                    current,
+                    router is None and account_switch_reason is not None,
+                    allow_codex_provider_change=True,
+                )
+                switched = comparable != current
+                switches = workers_router.switches if workers_router else legacy_switches
+                if switched and switches >= max_account_switches:
+                    record_switch(
+                        meta, dict(requests), None, "pool_exhausted", None, consumer
+                    )
+                    persist()
+                    raise GradeUsageLimit(None, reason="Account switch limit reached")
+                _preflight_models({kind: initial}, current, router)
+                previous = dict(requests)
                 requests[kind] = identity
-            _preflight_models({kind: initial}, {kind: requests[kind]}, router)
+                if switched:
+                    record_switch(
+                        meta,
+                        previous,
+                        dict(requests),
+                        "operator",
+                        None,
+                        consumer,
+                        decision=account_switch_reason,
+                    )
+                    legacy_switches += 1
+                    if workers_router is not None:
+                        workers_router.switches += 1
+                    persist()
             prepared.add(kind)
 
     def model(

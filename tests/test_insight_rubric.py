@@ -1273,6 +1273,7 @@ def test_worker_class_rubric_resumes_without_binding_cached_roles(bench, class_h
     from sew.worker_classes import WorkerClassRole
 
     run, set_file = bench
+    class_host.harnesses["class-b"] = "claude-code"
     writer = Writer()
     calls = []
     paused = True
@@ -1318,3 +1319,40 @@ def test_worker_class_rubric_resumes_without_binding_cached_roles(bench, class_h
     assert schedule["skipped_model_roles"][-1]["roles"] == ["writer"]
     (swap,) = schedule["worker_class_switches"]
     assert (swap["role"], swap["from"], swap["to"]) == ("judge", "class-a", "class-b")
+
+
+@pytest.mark.parametrize(
+    "candidates, legacy_peer, refusal",
+    [
+        (("class-b",), True, "same model family"),
+        (("class-a", "class-b"), True, "same model family"),
+        (("class-a", "class-b"), False, "requires the saved claude-code judge family"),
+    ],
+)
+def test_worker_class_rubric_refuses_ineligible_family_before_auth(
+    bench, class_host, candidates, legacy_peer, refusal
+):
+    from sew.worker_classes import WorkerClassRole
+
+    run, set_file = bench
+    calls = []
+
+    class LimitedJudge(Judge):
+        def __call__(self, payload):
+            calls.append(self.worker_class)
+            raise ClaudeUsageLimit()
+
+    classes = {"judge": WorkerClassRole(candidates, "shared")}
+    if not legacy_peer:
+        classes["agreement"] = WorkerClassRole(("class-c",), None)
+    with pytest.raises(grade.GradeUsageLimit, match=f"class-b: {refusal}"):
+        rubric.grade_reports(
+            run,
+            set_file=set_file,
+            writer=Writer(),
+            agreement=Judge("codex") if legacy_peer else None,
+            questions=["Q2"],
+            worker_classes=classes,
+            worker_transport=lambda *, harness_id, **kwargs: LimitedJudge(harness_id),
+        )
+    assert class_host.auth == calls == (["class-a"] if "class-a" in candidates else [])

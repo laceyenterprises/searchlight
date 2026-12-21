@@ -285,6 +285,8 @@ def _codex_refusal(
 
 
 class HarnessJudgeTransport:
+    SUPPORTED_HARNESSES = frozenset({"claude-code", "codex"})
+
     def __init__(
         self,
         harness_id: str = "claude-code",
@@ -300,7 +302,7 @@ class HarnessJudgeTransport:
         subscription_only: bool = False,
         worker_class_auth: Callable[[], Mapping] | None = None,
     ) -> None:
-        if harness_id not in {"claude-code", "codex"}:
+        if harness_id not in self.SUPPORTED_HARNESSES:
             raise ValueError(f"unsupported judge harness: {harness_id}")
         if claude_broker_provider and harness_id != "claude-code":
             raise ValueError(

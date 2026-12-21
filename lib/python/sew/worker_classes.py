@@ -5,10 +5,10 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from time import sleep
 
-from . import harnesses
 from .host import AgentOsHost, HostUnavailable, get_host
-from .judge_transport import HarnessUsageLimit, JudgeTransportError
+from .judge_transport import HarnessJudgeTransport, HarnessUsageLimit, JudgeTransportError
 
 
 def worker_class_sdk():
@@ -41,6 +41,7 @@ class WorkerClassRole:
     model: str | None
     model_change_reason: str | None = None
     transport_options: dict = field(default_factory=dict)
+    required_harness: str | None = None
 
 
 class WorkerClassStop(HostUnavailable):
@@ -78,6 +79,7 @@ class WorkerClassRouter:
         max_switches=0,
         auth_threshold=1,
         other_switches=lambda: 0,
+        candidate_refusal=None,
     ):
         self.roles = roles
         self.consumer = consumer
@@ -87,6 +89,7 @@ class WorkerClassRouter:
         self.max_switches = max_switches
         self.auth_threshold = auth_threshold
         self.other_switches = other_switches
+        self.candidate_refusal = candidate_refusal
         self.sdk = worker_class_sdk()
         self.bindings = {}
         self.refused = {role: {} for role in roles}
@@ -110,7 +113,45 @@ class WorkerClassRouter:
         return self.sdk.worker_class_capacity(candidates, consumer=self.consumer)
 
     def _auth(self, name, model):
+        for delay in (0.1, 0.2):
+            try:
+                return self.sdk.worker_class_auth(
+                    [name], model=model, consumer=self.consumer
+                )
+            except (TimeoutError, ConnectionError):
+                sleep(delay)
         return self.sdk.worker_class_auth([name], model=model, consumer=self.consumer)
+
+    def _harness_refusal(self, role, harness):
+        if harness not in HarnessJudgeTransport.SUPPORTED_HARNESSES:
+            return "unsupported model-role harness"
+        required = self.roles[role].required_harness
+        if required and harness != required:
+            return f"requires the {required} harness"
+        if self.candidate_refusal is not None:
+            return self.candidate_refusal(role, harness)
+        return None
+
+    def preview(self, role):
+        """Resolve a planning identity without checking capacity or minting auth."""
+        config = self.roles[role]
+        reasons = {}
+        for name in self._order(config):
+            try:
+                facts = self.sdk.resolve_worker_class(name, model=config.model)
+            except (LookupError, ValueError, HostUnavailable):
+                reasons[name] = "class or model unavailable"
+                continue
+            harness = _field(facts, "harness")
+            refusal = self._harness_refusal(role, harness)
+            model = (
+                config.model or _field(facts, "default_model") or _field(facts, "model")
+            )
+            if refusal or not model:
+                reasons[name] = refusal or "no default model, supply an explicit model pin"
+                continue
+            return {"worker_class": name, "harness": harness, "model": model}
+        raise WorkerClassStop(role, reasons, None)
 
     def _select(self, role, previous, trigger):
         config = self.roles[role]
@@ -137,8 +178,8 @@ class WorkerClassRouter:
             except (LookupError, ValueError, HostUnavailable):
                 reasons[name] = "class unavailable or unknown"
                 continue
-            if _field(facts, "harness") not in harnesses.ids(live=True, oss=False):
-                reasons[name] = "unsupported model-role harness"
+            if refusal := self._harness_refusal(role, _field(facts, "harness")):
+                reasons[name] = refusal
                 continue
             model = pin
             if pin:
@@ -168,8 +209,9 @@ class WorkerClassRouter:
             except Exception as exc:
                 if type(exc).__name__ != "WorkerClassUnavailable":
                     raise HostUnavailable(
-                        f"Worker class auth failed for the {role} role ({name})"
-                    ) from None
+                        f"Worker class auth failed for the {role} role ({name}): "
+                        f"{type(exc).__name__}"
+                    ) from exc
                 detail = getattr(exc, "reasons", {})
                 reasons[name] = detail.get(name, "credentials unavailable")
                 resets.append(getattr(exc, "earliest_reset_at", None))
@@ -263,11 +305,13 @@ class WorkerClassRouter:
 
     def call(self, role, dispatch):
         while True:
+            binding = self.bind(role)
+            name = binding["worker_class"]
+            info = self._capacity([name]).get(name)
+            state = _field(info, "state")
             with self.lock:
-                binding = self.bind(role)
-                name = binding["worker_class"]
-                info = self._capacity([name]).get(name)
-                state = _field(info, "state")
+                if self.bind(role) is not binding:
+                    continue
                 if state in {"at_floor", "exhausted"}:
                     binding = self._swap(
                         role,
@@ -311,12 +355,33 @@ class WorkerClassRouter:
                         getattr(exc, "earliest_reset_at", None),
                     ) from None
                 raise JudgeTransportError(
-                    "harness_auth_failed: worker class credential unavailable"
-                ) from None
-            if any(receipt.get(key) != value for key, value in binding.items()):
+                    f"harness_auth_failed: worker class credential unavailable "
+                    f"({type(exc).__name__})"
+                ) from exc
+            if any(
+                receipt.get(key) != binding[key]
+                for key in ("worker_class", "harness", "model")
+            ):
                 raise JudgeTransportError(
                     "harness_auth_failed: worker class identity changed"
                 )
+            provider = receipt.get("provider")
+            with self.lock:
+                if self.bindings.get(role) is binding:
+                    saved = self.metadata["worker_class_roles"][role]
+                    if provider != saved["provider"]:
+                        history = self.metadata.setdefault("worker_class_provider_history", [])
+                        history.append(
+                            {
+                                "time": datetime.now(UTC).isoformat(),
+                                "role": role,
+                                "worker_class": binding["worker_class"],
+                                "from": saved["provider"],
+                                "to": provider,
+                            }
+                        )
+                        saved["provider"] = provider
+                        self.persist()
             return receipt
 
         model = factory(

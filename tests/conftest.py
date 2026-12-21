@@ -353,7 +353,11 @@ class WorkerClassHost:
     def resolve_worker_class(self, name, *, model=None):
         if model and model != self.models[name]:
             raise ValueError("disallowed model")
-        return {"harness": self.harnesses[name], "allowed_models": [self.models[name]]}
+        return {
+            "harness": self.harnesses[name],
+            "allowed_models": [self.models[name]],
+            "default_model": self.models[name],
+        }
 
     def worker_class_capacity(self, names, *, consumer):
         self.capacity.extend(names)

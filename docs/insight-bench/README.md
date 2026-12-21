@@ -650,7 +650,9 @@ and `insight regrade`. For `insight rubric`, use `--writer-worker-class`,
 ordered list such as `class-a,class-b`. The corresponding environment variables
 are `SEW_EXTRACTOR_WORKER_CLASS`, `SEW_JUDGE_WORKER_CLASS`,
 `SEW_WRITER_WORKER_CLASS`, and `SEW_AGREEMENT_WORKER_CLASS`. A flag takes
-precedence over its environment variable. Agent OS supplies the classes,
+precedence over its environment variable. These variables apply to every
+subcommand with that role flag, and the CLI names the variable when it supplies
+the selection. Agent OS supplies the classes,
 credentials, allowed models, and capacity at runtime. A class's configured
 fallbacks are considered after the explicitly listed candidates. A role can use
 a worker class or a legacy account selector.
@@ -675,8 +677,14 @@ The grading metadata and report caveats record each permitted model change.
 
 Grade and regrade check which extracts and judge artifacts still need work.
 Rubric reuses saved replies and selects a class when a role needs a new reply.
+The primary and agreement judges must use distinct harness families. A class
+that matches the other judge's bound or legacy harness is ineligible, including
+during a swap. Each judge keeps its initially selected family so cached replies
+and later calls remain comparable.
 The tree records skipped roles, selected classes and models, candidate refusals,
 and the time, role, old and new classes, trigger, and models for every swap.
+A credential provider can rotate inside a class while its harness and model
+stay pinned. Grading records those changes in `worker_class_provider_history`.
 A role found to need work later is bound at its first call. The same remaining-work
 check applies to legacy harness and account flags. Research arms keep their
 configured harnesses and accounts.

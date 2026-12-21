@@ -59,7 +59,9 @@ def default_brief_judges(
                 transport.model_id, transport.model_id_origin = codex_profile_model(
                     os.environ, "default"
                 )
-        judges.append(Judge(harness, transport))
+        if transport.harness_id != harness:
+            raise ValueError(f"the GAP {role} role requires the {harness} harness")
+        judges.append(Judge(transport.harness_id, transport))
     return judges
 
 
@@ -110,14 +112,21 @@ def compare_judge_models(recorded, current, against):
     pairs = [
         (old.get("model_id"), new["model_id"]) for old, new in zip(recorded, current)
     ]
+    harnesses_differ = any(
+        (old.get("harness") or old.get("judge_id"))
+        != (new.get("harness") or new["judge_id"])
+        for old, new in zip(recorded, current)
+    )
     unknown = (None, "", UNRECORDED)
-    if recorded_ids != current_ids or any(
+    if recorded_ids != current_ids or harnesses_differ or any(
         old != new and old not in unknown and new not in unknown for old, new in pairs
     ):
 
         def show(entries):
             return ", ".join(
-                f"{entry.get('judge_id')}={entry.get('model_id')}" for entry in entries
+                f"{entry.get('judge_id')}={entry.get('model_id')}"
+                + (f" ({entry['harness']})" if entry.get("harness") else "")
+                for entry in entries
             )
 
         raise ValueError(
