@@ -973,14 +973,11 @@ def collect_steps(
     *,
     benchmark_arm=None,
     current_day=None,
-    comparison_records=None,
+    collect_all=False,
 ):
     """Union discovery evidence and stop at the first usable result for other tasks."""
     records, traps, outcomes = {}, [], []
-    selected = None
     for step in steps:
-        if selected is not None and step not in _STRUCTURED:
-            continue
         usable = False
         outcome = None
         detail = {}
@@ -1040,21 +1037,12 @@ def collect_steps(
                 saved.setdefault(key, value)
         outcomes.append(saved)
         if (
-            selected is None
+            not collect_all
             and cell.task != "discovery"
             and any(record["field"] != "creator_name" for record in records.values())
         ):
-            if comparison_records is None:
-                break
-            selected = [
-                {**row, "source_arms": list(row["source_arms"])}
-                for row in records.values()
-            ]
-    if comparison_records is not None:
-        comparison_records.extend(
-            row for row in records.values() if row["field"] in {"post", "followers"}
-        )
-    return selected if selected is not None else list(records.values()), traps, outcomes
+            break
+    return list(records.values()), traps, outcomes
 
 
 def _cell_result(plan, cell, arm, execute, meter, credentials):

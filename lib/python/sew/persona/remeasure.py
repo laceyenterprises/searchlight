@@ -294,9 +294,7 @@ def _capture(runner, persona, voices):
         metrics = runner.cell(Cell("metrics", key, (persona,), creator=creator))
         counts = [record for record in metrics if record["field"] == "followers"]
         comparison = runner.comparison_records.get(key, [])
-        named = _eligible_to_name(counts) and _eligible_to_name(
-            counts + [record for record in comparison if record["field"] == "followers"]
-        )
+        named = _eligible_to_name(counts)
         content = []
         if named and not unsafe_text(url, runner.credentials, runner.plan.optouts):
             content = runner.cell(Cell("content", key, (persona,), creator=creator))
@@ -407,8 +405,10 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
         ):
             prior = date.fromisoformat(old_day)
             elapsed = (date.fromisoformat(new_day) - prior).days
-            covers = (recall is None or recall >= MIN_RECALL) and any(
-                post.date <= prior for post in posts
+            covers = (
+                recall is not None
+                and recall >= MIN_RECALL
+                and any(post.date <= prior for post in posts)
             )
             growth.append(
                 (
@@ -419,7 +419,7 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
                         elapsed,
                         (new - old) / old * 30 / elapsed,
                         *(current.get(field, (None, ""))[0] for field in GROWTH_FIELDS),
-                        "yes" if covers else "no",
+                        "unmeasured" if recall is None else "yes" if covers else "no",
                     ),
                 )
             )
@@ -481,6 +481,7 @@ def _write_diff(directory, day, runner, voices, previous, captured, baseline):
         "Anonymous voices have no saved identity. Withheld voices no longer qualify for named output.\n\n"
         "[Metric changes](changes.csv) require a later dated observation. "
         "Engagement rates are fractions and their changes are percentage points. "
+        "`unmeasured` coverage means fewer than two arms supplied posts in the recall window. "
         "[Current metrics and sources](metrics.csv) are unverified. [Content](content.md) shows refreshed public evidence.\n"
         + (
             "\n[Follower growth](growth.csv) · [Panel summary](growth.md)\n"
@@ -596,6 +597,13 @@ def remeasure(
                 plan, recipe, ledger, cap, credentials, transport, model, sleep
             )
             captured = _capture(runner, persona, voices)
+            captured = dict(
+                zip(
+                    captured,
+                    runner.complete_comparisons(captured.values()),
+                    strict=True,
+                )
+            )
             errors = []
             baseline, own_posts = None, None
             try:

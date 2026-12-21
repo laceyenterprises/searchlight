@@ -330,6 +330,7 @@ def _reproduce(
     )
     descriptor = claude or run.get("judge") or {}
     auth_flags = ""
+    claude_provider = descriptor.get("broker_provider")
     if descriptor.get("auth_source") in ("account", "broker"):
         auth_flags += f" --harness-auth {descriptor['auth_source']}"
     if descriptor.get("pool"):
@@ -340,10 +341,20 @@ def _reproduce(
         and (descriptor.get("harness") != codex.SPEC.id)
     ):
         auth_flags += (
-            f" --claude-broker-provider {shlex.quote(descriptor['broker_provider'])}"
+            " --claude-broker-provider "
+            + (
+                "BROKER_PROVIDER"
+                if re.fullmatch(r"account-\d+", claude_provider)
+                else shlex.quote(claude_provider)
+            )
         )
     if codex_provider:
-        auth_flags += f" --codex-broker-provider {shlex.quote(codex_provider)}"
+        codex_flag = (
+            "CODEX_PROVIDER"
+            if re.fullmatch(r"account-\d+", codex_provider)
+            else shlex.quote(codex_provider)
+        )
+        auth_flags += f" --codex-broker-provider {codex_flag}"
     harness_flags = "".join(
         f" --{role}-harness codex"
         for role in ("extractor", "judge")
@@ -389,7 +400,7 @@ def _reproduce(
         and re.fullmatch(r"account-\d+", descriptor.get("broker_provider") or "")
     ):
         lines.append(
-            "Replace the account label with a broker provider available on your host."
+            "Replace `BROKER_PROVIDER` or `CODEX_PROVIDER`, as applicable, with a broker provider available on your host."
         )
     return "\n".join(lines) + "\n"
 

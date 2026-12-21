@@ -914,3 +914,32 @@ def test_stance_boot_relaunch_is_refused_at_the_persisted_cap(topic_grade_case, 
     assert not (run_dir / "grading/stance/hours.json").exists()
     assert len(launches) == 1
     assert read_json(run_dir / "model-calls.json")["calls"] == cap
+
+
+def test_topic_grade_pauses_on_a_pinned_codex_provider_refusal(
+    topic_grade_case, agent_os_host, monkeypatch
+):
+    import time
+
+    from sew import broker_auth
+    from sew.judge_transport import CodexProviderChanged, HarnessJudgeTransport
+
+    def refuse(*args, **kwargs):
+        raise broker_auth.CodexProviderNotConfirmed("fixture refused the provider pin")
+
+    monkeypatch.setattr(broker_auth, "codex_home_auth", refuse)
+
+    class Transport(HarnessJudgeTransport):
+        def __call__(self, payload, **kwargs):
+            self._codex_broker_auth(None, None, time.monotonic() + 5)
+
+    _, _, _, _, grade = topic_grade_case
+    with pytest.raises(CodexProviderChanged, match="Restore the bound provider"):
+        grade(
+            extractor=lambda: Transport(
+                "codex",
+                "fixture-model",
+                harness_auth="broker",
+                codex_broker_provider="codex",
+            )
+        )

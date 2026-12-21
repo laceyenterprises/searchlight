@@ -2017,11 +2017,11 @@ def grade_run(
             )
             switched = comparable is not None and comparable != requests
             if switched and max_account_switches == 0:
-                record_switch(
-                    meta, previous_requests, None, "pool_exhausted", None, consumer
+                raise GradeUsageLimit(
+                    None,
+                    reason="Account switch limit reached",
+                    recovery="Raise --max-account-switches or resume with the original provider.",
                 )
-                persist()
-                raise GradeUsageLimit(None, reason="Account switch limit reached")
             record_skipped_roles()
             if auth_failure_threshold is not None and not probed:
                 _preflight_models(
@@ -2135,8 +2135,8 @@ def grade_run(
                     instance.claude_broker_provider = provider
                 elif (
                     worker_binding is None
-                    and not topic
                     and isinstance(instance, HarnessJudgeTransport)
+                    and (not topic or requests[kind]["broker_provider"] is not None)
                     and requests[kind]["harness"] == CODEX_SPEC.id
                     and requests[kind]["auth_source"] == "broker"
                 ):

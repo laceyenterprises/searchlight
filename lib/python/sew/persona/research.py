@@ -44,6 +44,7 @@ from .report import SCHEMA
 from .run import (
     Cell,
     _CREDENTIALS,
+    _STRUCTURED,
     _WriterInterrupted,
     _execute_step,
     step_result,
@@ -181,6 +182,8 @@ class _Research:
         )
         self.outcomes = defaultdict(list)
         self.comparison_records = {}
+        self.comparison_outcomes = []
+        self._pending_comparisons = []
 
     def withdraw(self, url, name):
         if account := profile(url):
@@ -292,22 +295,54 @@ class _Research:
                 metrics_names=True,
             )
 
-        comparison = (
-            self.comparison_records.setdefault(cell.subject, [])
-            if cell.task == "metrics"
-            else None
-        )
         records, _, outcomes = collect_steps(
-            plan,
-            cell,
-            steps,
-            execute,
-            self.credentials,
-            current_day=today,
-            comparison_records=comparison,
+            plan, cell, steps, execute, self.credentials, current_day=today
         )
         self.outcomes[cell.task].extend(outcomes)
+        if cell.task == "metrics":
+            comparison = self.comparison_records.setdefault(cell.subject, [])
+            comparison.extend(
+                row for row in records if row["field"] in {"post", "followers"}
+            )
+            remaining = [step for step in steps[len(outcomes) :] if step in _STRUCTURED]
+            if remaining:
+                self._pending_comparisons.append((cell, remaining, execute, comparison))
         return records
+
+    def complete_comparisons(self, voices):
+        for cell, steps, execute, comparison in self._pending_comparisons:
+            try:
+                _task_request(self.plan, cell, self.credentials)
+            except CallBlocked:
+                continue
+            records, _, outcomes = collect_steps(
+                self.plan,
+                cell,
+                steps,
+                execute,
+                self.credentials,
+                current_day=today,
+                collect_all=True,
+            )
+            comparison.extend(
+                row for row in records if row["field"] in {"post", "followers"}
+            )
+            self.comparison_outcomes.extend(outcomes)
+        self._pending_comparisons.clear()
+        finalized = []
+        for voice in voices:
+            counts = voice.counts + [
+                row for row in voice.comparison_records if row["field"] == "followers"
+            ]
+            if voice.named and not _eligible_to_name(counts):
+                names = set(voice.names) | {
+                    row["value"]
+                    for row in voice.metrics
+                    if row["field"] == "creator_name"
+                }
+                voice = replace(voice, named=False, names=tuple(sorted(names)))
+            finalized.append(voice)
+        return finalized
 
     def discover(self, persona):
         rows = self.cell(Cell("discovery", "research", (persona,)))
@@ -402,6 +437,7 @@ def research(
                 org: runner.cell(Cell("org_signals", org, (persona,), org=_target(org)))
                 for org in persona.target_orgs
             }
+            voices = runner.complete_comparisons(voices)
             bundle = Path(work) / "pack"
             write_pack(bundle, persona, runner, voices, places, signals, today())
             bundle.rename(directory)
@@ -474,9 +510,7 @@ def _voices(runner, persona):
             metrics = runner.cell(Cell("metrics", subject, (persona,), creator=creator))
             counts.extend(row for row in metrics if row["field"] == "followers")
             comparison = runner.comparison_records.get(subject, [])
-            can_name = _eligible_to_name(
-                counts + [row for row in comparison if row["field"] == "followers"]
-            )
+            can_name = _eligible_to_name(counts)
             if can_name:
                 content = runner.cell(
                     Cell("content", subject, (persona,), creator=creator)

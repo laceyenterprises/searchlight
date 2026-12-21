@@ -404,7 +404,8 @@ def _spacing_summary(grading, day, optouts, eligible_subjects):
         if "spacing_accounts" in row["details"]:
             by_voice[row["subject"]].append(row)
     comparisons, public_posts, measurements = [], [], []
-    for index, (subject, rows) in enumerate(sorted(by_voice.items()), 1):
+    index = 0
+    for subject, rows in sorted(by_voice.items()):
         if eligible_subjects is not None and subject not in eligible_subjects:
             continue
         details = [row["details"] for row in rows]
@@ -419,7 +420,8 @@ def _spacing_summary(grading, day, optouts, eligible_subjects):
         ]
         if any(opted_out(record["source_url"], optouts) for record in evidence):
             continue
-        voice = f"voice-{index:02d}"
+        index += 1
+        voice = f"spacing-voice-{index:02d}"
         for row in rows:
             item = row["details"]
             metrics = defaultdict(dict)
@@ -896,6 +898,8 @@ def write_bundle(directory, summary):
 
 def replace_bundle_files(bundle, directory):
     # Once staging succeeds, replace complete files. Commit the summary last.
+    if not (bundle / "spacing.csv").exists():
+        (directory / "spacing.csv").unlink(missing_ok=True)
     for path in sorted(bundle.iterdir(), key=lambda path: path.name == "summary.json"):
         path.replace(directory / path.name)
 

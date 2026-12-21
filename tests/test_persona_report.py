@@ -202,6 +202,9 @@ def test_spacing_bundle_shows_recall_and_honors_late_optout(
         row["recall"]["value"] == 5 / 7 for row in summary["spacing"]["measurements"]
     )
     assert len(summary["spacing"]["posts"]) == 6
+    assert {row["voice_id"] for row in summary["spacing"]["measurements"]} == {
+        "spacing-voice-01"
+    }
     rendered = render(summary)
     assert "## Spacing" in rendered
     assert "71% (arm union) · incomplete sample" in rendered
@@ -210,6 +213,16 @@ def test_spacing_bundle_shows_recall_and_honors_late_optout(
     summary = summarize(run, optout_path=optout)
     assert not summary["spacing"]["measurements"]
     assert prefix not in report.bundle_files(summary)["spacing.csv"]
+
+
+def test_replace_bundle_clears_retired_spacing(tmp_path):
+    old, new = tmp_path / "old", tmp_path / "new"
+    old.mkdir()
+    new.mkdir()
+    (old / "spacing.csv").write_text("stale evidence")
+    (new / "summary.json").write_text("{}")
+    report.replace_bundle_files(new, old)
+    assert sorted(path.name for path in old.iterdir()) == ["summary.json"]
 
 
 def test_golden_report_renders_byte_identically(graded_run, capsys):
@@ -293,7 +306,7 @@ def test_scripts_discover_published_fixture_by_summary_schema(
     run, _, optout = graded_run
     checkout = tmp_path / "checkout"
     checkout.mkdir()
-    for part in ("catalogs", "config", "design", "docs", "reports", "scripts", "site"):
+    for part in ("catalogs", "config", "design", "docs", "lib", "reports", "scripts", "site"):
         shutil.copytree(ROOT / part, checkout / part)
     for document in ("README.md", "WORKBENCH.md", "RUNBOOK-gap.md"):
         shutil.copy(ROOT / document, checkout)
@@ -676,3 +689,40 @@ def test_report_and_publish_read_a_pre_dispatch_ledger(graded_run, tmp_path):
             in (bundle / "REPORT.md").read_text()
         )
     assert path.read_bytes() == before
+
+
+def test_persona_schema_enforces_spacing_bounds():
+    from sew.insight.report import validate
+
+    schema = {
+        "properties": {"share": {"maximum": 1}, "ci95": {"minItems": 2, "maxItems": 2}}
+    }
+    assert validate({"share": 1, "ci95": [0, 1]}, schema) == []
+    assert validate({"share": 1.1, "ci95": [0]}, schema) == [
+        "$.share: above maximum",
+        "$.ci95: too few items",
+    ]
+    assert validate({"ci95": [0, 1, 2]}, schema) == ["$.ci95: too many items"]
+
+
+def test_spacing_ids_are_consecutive_after_panel_filter():
+    from sew.persona.policy import OptOuts
+
+    rows = [
+        {
+            "subject": subject,
+            "arm": "fixture.metrics",
+            "details": {
+                "spacing_accounts": [],
+                "spacing_name": subject,
+                "spacing_counts": {"x.spacing_posts": 5},
+                "post_recall": {},
+            },
+        }
+        for subject in ("first", "middle", "third")
+    ]
+    summary = report._spacing_summary({"cells": rows}, DAY, OptOuts(), {"first", "third"})
+    assert [row["voice_id"] for row in summary["measurements"]] == [
+        "spacing-voice-01",
+        "spacing-voice-02",
+    ]

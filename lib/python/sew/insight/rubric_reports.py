@@ -45,17 +45,21 @@ _SOURCE_HEADING = re.compile(
     r"^(?:\s*[#>*_\-]+)*\s*(?:sources|references|citations)\s*[:*_]*\s*$", re.I | re.M
 )
 # Labels and annotations need delimiters so ordinary prose containing a link
-# does not turn a Sources heading into an appendix. A list marker is required
-# for mid-label dotted initials, longer labels with initials, and colon-delimited notes.
+# does not turn a Sources heading into an appendix. An unlisted label must
+# look like a title, with lowercase connectors permitted inside it.
 _DOTTED_INITIALS = r"(?:[A-Za-z]\.){2,}(?![^\W_])"
 _SOURCE_LABEL_PUNCTUATION = r".!?:\[\]"
 _SOURCE_LABEL_CHAR = rf"[^{_SOURCE_LABEL_PUNCTUATION}]"
-_SOURCE_LABEL_WORD = rf"[^\s{_SOURCE_LABEL_PUNCTUATION}]+"
+_SOURCE_TITLE_WORD = rf"(?:[A-Z0-9][^\s{_SOURCE_LABEL_PUNCTUATION}]*|{_DOTTED_INITIALS})"
+_SOURCE_CONNECTOR = r"(?:of|and|the|for|in|on|to|at)"
+_SOURCE_TITLE = rf"{_SOURCE_TITLE_WORD}(?:\s+(?:{_SOURCE_CONNECTOR}\s+)*{_SOURCE_TITLE_WORD})*"
+# An initial-led geographic qualifier can introduce a lowercase catalog label.
+_SOURCE_CATALOG = rf"{_DOTTED_INITIALS}-[a-z]+(?:\s+[a-z-]+)*\s+(?:registry|database|catalog)"
 _SOURCE_ENTRY = re.compile(
     r"(?P<listed>(?:[-*+]|\d+[.)]|\[\d+\]:?)\s+)?"
     r"(?:(?P<emphasis>\*\*|\*(?!\*)|__|_(?!_))?"
     rf"(?(listed)(?:(?<![^\W_]){_DOTTED_INITIALS}|{_SOURCE_LABEL_CHAR})+"
-    rf"|(?:{_DOTTED_INITIALS}(?:\s+{_SOURCE_LABEL_WORD}){{0,2}}\s*|{_SOURCE_LABEL_CHAR}+))"
+    rf"|(?:{_SOURCE_TITLE}|{_SOURCE_CATALOG})\s*)"
     r"(?(emphasis)(?::(?P=emphasis)|(?P=emphasis):)|:)\s*)?"
     rf"(?:{answers._LINK.pattern}|{answers._URL.pattern})"
     r"(?:[.,;:!?]*\s+(?:\([^()\n]+\)|[-–—]\s+\S.*)|(?(listed):\s+\S.*))?"
@@ -172,12 +176,19 @@ class Blinding:
         return blind
 
     def text(self, text: str, *, preserve_entities: bool = False) -> str:
+        def redact(value):
+            value = answers._URL.sub(self._replace_url, _TRACE.sub("", value))
+            return self.pattern.sub(
+                lambda match: self._terms.get(match[0].casefold(), "[vendor link]"), value
+            )
+
         decoded = html.unescape(text)
-        redacted = answers._URL.sub(self._replace_url, _TRACE.sub("", decoded))
-        redacted = self.pattern.sub(
-            lambda match: self._terms.get(match[0].casefold(), "[vendor link]"), redacted
-        )
-        return text if preserve_entities and redacted == decoded else redacted
+        redacted = redact(decoded)
+        if preserve_entities and text != decoded:
+            candidate = redact(text)
+            if html.unescape(candidate) == redacted:
+                return candidate
+        return redacted
 
     def _replace_url(self, match):
         raw = match[0]

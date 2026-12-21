@@ -25,6 +25,7 @@ import sys
 import textwrap
 import zlib
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -46,6 +47,24 @@ from searchlight_site.layout import (  # noqa: E402,F401
 from searchlight_site.pages import (  # noqa: E402,F401
     landing, learn_page, methodology_page, report_page, results_page, studies_page, study_page)
 from searchlight_site import readme  # noqa: E402
+
+# These checkout copies predate Pages materializing the archive and will be
+# removed in a separate cleanup. The archive is the source for Pages and --check.
+LEGACY_ARCHIVE_SHADOWS = frozenset(
+    {
+        "site/index.html",
+        "site/learn.html",
+        "site/methodology.html",
+        "site/report-2026-09-26-search-api-head-to-head.html",
+        "site/report-2026-09-29-web-search-bakeoff.html",
+        "site/report-2026-10-03-search-gap-bench.html",
+        "site/report-2026-10-05-agent-search-behavior.html",
+        "site/report-2026-10-06-search-gap-replication.html",
+        "site/results.html",
+        "site/studies.html",
+        "site/study-2026-11-11-software-factory-insight-bakeoff.html",
+    }
+)
 
 PALETTE = {  # the infographic is a single-theme graphic with its own ground
     'paper': '#F5F7FA', 'surface': '#FFFFFF', 'ink': '#111111', 'ink2': '#555D67', 'rule': '#E1E5EA',
@@ -673,7 +692,7 @@ def main(argv=None) -> int:
     art = readme_art()
     files.update({f'{readme.OUT}/{name}': content for name, content in art.items()})
     files.update(readme.alt_texts(art))  # the charts' alt text in the READMEs, with their generated numbers
-    # Keep shared pages together and large studies in their own study-pages-<study>.zip.
+    # Keep pages in their existing archives or directly under site/.
     archives = {}
     packed = {}
     for archive in sorted((ROOT / 'scripts' / 'site_assets').glob('study-pages*.zip')):
@@ -695,6 +714,7 @@ def main(argv=None) -> int:
         for p in folder.glob(pattern)
         if p.relative_to(ROOT).as_posix() not in files
     )
+    shadows = sorted(name for name in packed.keys() - LEGACY_ARCHIVE_SHADOWS if (ROOT / name).exists())
     if args.check:
         stale = [
             name
@@ -708,6 +728,9 @@ def main(argv=None) -> int:
         ]
         stale.extend(sorted(packed.keys() - files.keys()))
         stale.extend(orphans)
+        stale.extend(shadows)
+        stale.extend(str(path.relative_to(ROOT)) for path, members in archives.items()
+                     if not members and path.name != "study-pages.zip")
         if stale:
             print(
                 'site/, docs/readme/ or a README chart alt is stale; run python3 scripts/build_site.py: '
@@ -726,20 +749,31 @@ def main(argv=None) -> int:
         return 0
     for folder in (site, ROOT / readme.OUT):
         folder.mkdir(parents=True, exist_ok=True)
-    for name in orphans:
+    for name in set(orphans) | set(shadows):
         (ROOT / name).unlink()
     for archive, members in archives.items():
         updated = {name: files[name] for name in sorted(members.keys() & files.keys())}
+        if not updated and archive.name != 'study-pages.zip':
+            archive.unlink()
+            continue
         if updated == members:
             continue
-        with ZipFile(archive, 'w') as bundle:
-            for name, content in updated.items():
-                bundle.writestr(
-                    ZipInfo(Path(name).name),
-                    content.encode('utf-8'),
-                    compress_type=ZIP_DEFLATED,
-                    compresslevel=9,
-                )
+        with NamedTemporaryFile(dir=archive.parent, delete=False) as temp:
+            sibling = Path(temp.name)
+            try:
+                with ZipFile(temp, 'w') as bundle:
+                    for name, content in updated.items():
+                        bundle.writestr(
+                            ZipInfo(Path(name).name),
+                            content.encode('utf-8'),
+                            compress_type=ZIP_DEFLATED,
+                            compresslevel=9,
+                        )
+                temp.close()
+                sibling.chmod(archive.stat().st_mode & 0o777)
+                sibling.replace(archive)
+            finally:
+                sibling.unlink(missing_ok=True)
     for name, content in files.items():
         if name not in packed:
             (ROOT / name).write_text(content, encoding='utf-8')

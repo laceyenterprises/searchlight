@@ -490,7 +490,7 @@ def setups(boards: list[dict]) -> dict[str, str]:
 
 def reports_header(reports: dict, studies: list[dict]) -> dict[str, str]:
     """The reports index as a timeline: every report and study, oldest to newest, with its glyph and date."""
-    pages = list(reversed(site_map(reports, studies)))
+    pages = sorted(site_map(reports, studies), key=lambda item: item[0].split("-", 1)[1])
     sets = {s['name']: s['summary']['set'].get('set_id', '') for s in studies}
     entries = []
     for href, title, glyph in pages:
@@ -498,6 +498,8 @@ def reports_header(reports: dict, studies: list[dict]) -> dict[str, str]:
         short = REPORT_TITLES.get(name) or title
         if sets.get(name):  # a study's short name is its question set's: software-factories-2026-11 -> Software factories
             short = re.sub(r'(-\d+)+$', '', sets[name]).replace('-', ' ').capitalize() + ' study'
+            if name.endswith('-replication'):
+                short = short.removesuffix(' study') + ' replication'
         entries.append((report_date(name), short, glyph, href.startswith('study-')))
     runs = sum(r['cells'] for b in _boards(reports) for r in b['rows'])
     kinds = f'{len(reports)} reports and {len(studies)} {"study" if len(studies) == 1 else "studies"}'

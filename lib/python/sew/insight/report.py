@@ -151,7 +151,7 @@ def _seed(*parts: Any) -> int:
 
 # --------------------------------------------------------------------------
 # A tiny JSON Schema subset (type, enum, pattern, required, properties,
-# additionalProperties, items, $ref, minimum): enough to pin the summary
+# additionalProperties, items, $ref, numeric and array bounds): enough to pin the summary
 # contract without a new dependency.
 # --------------------------------------------------------------------------
 
@@ -176,8 +176,11 @@ def validate(doc: Any, schema: Mapping[str, Any], root: Mapping[str, Any] | None
         errors.append(f"{where}: {doc!r} not in {schema['enum']}")
     if isinstance(doc, str) and "pattern" in schema and not re.search(schema["pattern"], doc):
         errors.append(f"{where}: {doc!r} does not match {schema['pattern']}")
-    if isinstance(doc, (int, float)) and not isinstance(doc, bool) and doc < schema.get("minimum", doc):
-        errors.append(f"{where}: below minimum")
+    if isinstance(doc, (int, float)) and not isinstance(doc, bool):
+        if doc < schema.get("minimum", doc):
+            errors.append(f"{where}: below minimum")
+        if doc > schema.get("maximum", doc):
+            errors.append(f"{where}: above maximum")
     if isinstance(doc, dict):
         props = schema.get("properties", {})
         errors += [f"{where}: missing {k}" for k in schema.get("required", []) if k not in doc]
@@ -189,9 +192,14 @@ def validate(doc: Any, schema: Mapping[str, Any], root: Mapping[str, Any] | None
                 errors.append(f"{where}: unexpected {key}")
             elif isinstance(extra, Mapping):
                 errors += validate(value, extra, root, f"{where}.{key}")
-    if isinstance(doc, list) and "items" in schema:
-        for i, item in enumerate(doc):
-            errors += validate(item, schema["items"], root, f"{where}[{i}]")
+    if isinstance(doc, list):
+        if len(doc) < schema.get("minItems", len(doc)):
+            errors.append(f"{where}: too few items")
+        if len(doc) > schema.get("maxItems", len(doc)):
+            errors.append(f"{where}: too many items")
+        if "items" in schema:
+            for i, item in enumerate(doc):
+                errors += validate(item, schema["items"], root, f"{where}[{i}]")
     return errors
 
 

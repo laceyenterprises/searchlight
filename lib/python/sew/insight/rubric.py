@@ -60,7 +60,9 @@ FACT_PROMPT = (
 )
 CLAIM_REPAIR_TURNS = 3
 CLAIM_REPAIR_INSTRUCTION = (
-    "Return the full inventory again. Copy each passage character for character from the "
+    "repair.claims contains your previous inventory. Entries with a reason failed the check "
+    "for that reason; entries without one passed. Return the full inventory again. "
+    "Copy each passage character for character from the "
     "report, including quotation marks, apostrophes and dashes, so that it contains the "
     "marker of every source the claim cites. Cite only sources whose markers the passage "
     "contains. Leave out a claim if no passage satisfies this."
@@ -263,15 +265,22 @@ class _Calls:
         payload = claims_payload(report)
         metadata = {"repair_turns": 0}
         repair_payload = None
+        inventory = None
 
         def check(reply):
-            return cited_claims(reply, report)
+            nonlocal inventory
+            try:
+                return cited_claims(reply, report)
+            except ValueError as exc:
+                if rejected := getattr(exc, "inventory", None):
+                    inventory = rejected
+                raise
 
-        def repair(error):
-            nonlocal repair_payload
+        def repair(_error):
+            nonlocal repair_payload, inventory
             if metadata["repair_turns"] >= CLAIM_REPAIR_TURNS:
                 return None
-            if inventory := getattr(error, "inventory", None):
+            if inventory:
                 repair_payload = {
                     **payload,
                     "repair": {
@@ -288,6 +297,7 @@ class _Calls:
                         "instructions": CLAIM_REPAIR_INSTRUCTION,
                     },
                 }
+                inventory = None
             if repair_payload is not None:
                 metadata["repair_turns"] += 1
             return repair_payload
@@ -332,7 +342,7 @@ class _Calls:
             def invoke(model, before_retry=None):
                 options = {}
                 if isinstance(model, grade.HarnessJudgeTransport):
-                    if stage == "claim_inventory" and "repair" in payload:
+                    if stage == "claim_inventory":
                         options["delegate_reply_retry"] = True
                     if before_retry is not None:
                         options["before_retry"] = before_retry

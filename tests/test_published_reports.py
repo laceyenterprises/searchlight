@@ -56,9 +56,12 @@ def test_published_reports_pass():
         ),
         ("https://git.example.com/example-org/agent-os/blob/main/x.md", True),
         ("https://git.example.com/agent-os/x", True),
+        ("https://api.github.com/repos/fixture-owner/agent-os/pulls/1", True),
+        ("https://github.com/fixture-owner/hq/tree/main/agent-os/README.md", True),
+        ("https://gitlab.com/group/sub/agent-os", True),
         pytest.param(
             "https://example.com/repo/" + "x" * 16384 + "/agent-os/x",
-            False,
+            True,
             id="long-nested-web-url",
         ),
         ("LRQ-example", True),

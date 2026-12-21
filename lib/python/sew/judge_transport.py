@@ -279,7 +279,9 @@ def _codex_refusal(
             return CodexUsageLimit(datetime.fromtimestamp(reset, UTC).isoformat())
         match = _CODEX_RESET.search(text)
         return CodexUsageLimit(match[1].strip() if match else None)
-    if AUTH_ERROR_RE.search(text):
+    if AUTH_ERROR_RE.search(text) or (
+        not errors and AUTH_ERROR_RE.search(_redact_tokens(outcome.stderr_tail, secrets))
+    ):
         return JudgeTransportError("harness_auth_failed: Codex sign-in failed")
     return None
 

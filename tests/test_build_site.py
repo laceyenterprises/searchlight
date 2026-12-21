@@ -25,12 +25,16 @@ def test_rebuild_updates_each_page_archive(tmp_path, monkeypatch, capsys):
     assets.mkdir(parents=True)
     shared = assets / "study-pages.zip"
     separate = assets / "study-pages-example.zip"
+    retired = assets / "study-pages-retired.zip"
+    with ZipFile(retired, "w") as bundle:
+        bundle.writestr("study-removed.html", "retired")
     pages = {
         "index.html": "index",
         "study-example.html": "study",
         "loose.html": "loose",
     }
     monkeypatch.setattr(site, "ROOT", tmp_path)
+    monkeypatch.setattr(site, "LEGACY_ARCHIVE_SHADOWS", frozenset())
     monkeypatch.setattr(site, "build", lambda: {**pages, "social-card.html": "card"})
     monkeypatch.setattr(site, "readme_art", dict)
     monkeypatch.setattr(site.readme, "alt_texts", lambda _: {})
@@ -47,6 +51,23 @@ def test_rebuild_updates_each_page_archive(tmp_path, monkeypatch, capsys):
     assert "site/study-example.html" in errors
     assert "site/study-retired.html" in errors
 
+    with monkeypatch.context() as patch:
+        def fail_write(*args, **kwargs):
+            raise OSError("write interrupted")
+
+        original = shared.read_bytes()
+        patch.setattr(ZipFile, "writestr", fail_write)
+        with pytest.raises(OSError, match="write interrupted"):
+            site.main([])
+        assert shared.read_bytes() == original
+        assert sorted(assets.iterdir()) == sorted([shared, separate, retired])
+
+    assert site.main([]) == 0
+    assert not retired.exists()
+    shadow = tmp_path / "site" / "index.html"
+    shadow.write_text("outdated copy")
+    assert site.main(["--check"]) == 1
+    assert "site/index.html" in capsys.readouterr().err
     assert site.main([]) == 0
     for path, member in expected_members.items():
         with ZipFile(path) as bundle:
@@ -54,6 +75,18 @@ def test_rebuild_updates_each_page_archive(tmp_path, monkeypatch, capsys):
             assert bundle.read(member).decode("utf-8") == pages[member]
         assert not (tmp_path / "site" / member).exists()
     assert (tmp_path / "site" / "loose.html").read_text() == "loose"
+    assert site.main(["--check"]) == 0
+
+    monkeypatch.setattr(site, "LEGACY_ARCHIVE_SHADOWS", {"site/index.html"})
+    shadow.write_text("legacy checkout copy")
+    assert site.main(["--check"]) == 0
+    pages["index.html"] = "updated index"
+    assert site.main(["--check"]) == 1
+    assert "site/index.html" in capsys.readouterr().err
+    assert site.main([]) == 0
+    assert shadow.read_text() == "legacy checkout copy"
+    with ZipFile(shared) as bundle:
+        assert bundle.read("index.html") == b"updated index"
     assert site.main(["--check"]) == 0
 
 
@@ -908,6 +941,9 @@ def test_hosted_study_page_carries_consent_tags_notice_and_raw_links():
     assert sum(f.count(site.ANALYTICS_NOTICE) for f in footers) == 1
     assert 'data-raw-base="https://github.com/laceyenterprises/searchlight/blob/main/reports/2026-01-01-example/"' in page
     assert 'href="studies.html"' in page
+    archive_page = site.study_page({"name": "2026-01-01-example", "page": "study-2026-01-01-example.html",
+                                    "dashboard": template, "summary": {}, "archived": True})
+    assert 'data-raw-base="reports/2026-01-01-example/"' in archive_page
 
 
 def test_studies_page_lists_published_insight_studies():
@@ -1230,3 +1266,12 @@ def test_pages_say_the_official_page_and_lead_with_the_point_not_the_method():
     assert '<b>Official page</b> <span class="alias">primary source</span>' in files['site/learn.html']  # term map
     glyph = next(g for g in site.glyphs.GLYPHS if g[0] == 'primary-source')
     assert glyph[2].startswith('Official page')
+
+
+def test_reports_timeline_distinguishes_replication_in_index_order():
+    for layout in ("reports-light.svg", "reports-dark.svg", "reports-tall-light.svg", "reports-tall-dark.svg"):
+        root = ET.parse(ROOT / "docs/readme" / layout).getroot()
+        text = root.find("{http://www.w3.org/2000/svg}desc").text
+        labels = ("Software factories study", "Practice research study", "Software factories replication")
+        indices = [text.index(label) for label in labels]
+        assert indices == sorted(indices)

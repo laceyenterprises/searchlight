@@ -540,3 +540,17 @@ def test_pool_host_selectors_and_unavailable_receipt():
         host.HostUnavailable, match="broker auth is unavailable in standalone mode"
     ):
         host.StandaloneHost({}).harness_auth("claude-code", **selectors)
+
+
+def test_pool_unavailable_without_sdk_metadata():
+    class PoolUnavailable(RuntimeError):
+        pass
+
+    class Plugin:
+        def harness_auth(self, harness, *, pool):
+            raise PoolUnavailable("No eligible account.")
+
+    with pytest.raises(host.PoolUnavailable, match="No eligible account") as exc:
+        host.AgentOsHost(Plugin(), {}).harness_auth("claude-code", pool="fixture")
+    assert exc.value.role == "fixture"
+    assert exc.value.earliest_reset_at is None

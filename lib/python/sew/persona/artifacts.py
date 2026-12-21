@@ -248,6 +248,6 @@ def project(raw, cell, arm, day, credentials, optouts, *, metrics_names=False):
                 and not unsafe_text(timestamp, credentials, optouts)
             )
         ):
-            raise PersonaError("invalid persona post timestamp")
+            timestamp, precision = None, "day"
         projected.update(published_at=timestamp, time_precision=precision)
     return projected
