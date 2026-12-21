@@ -15,6 +15,7 @@ from sew.insight.catalog import (
     placeholders,
 )
 from sew.insight.grade import extract_cell
+from sew.insight.publish import sanitize_cell
 from sew.insight.receipts import is_stub, load_response, read_cell
 from sew.insight.report import render, score
 from sew.insight.run import (
@@ -812,42 +813,72 @@ def test_firecrawl_research_classifies_polled_data():
 def test_firecrawl_exchange_receipt_and_run_summary(tmp_path, provider_credits):
     arm = "firecrawl.research.alexandria"
     plan = plan_run(_set(), arms=[arm], run_root=tmp_path, today=TODAY)
+    approval_id = "sample-approval"
     exchange = {
         "enabled": True,
         "onTermsRequired": "ask",
         "paidCalls": 2 if provider_credits else 0,
         "creditsUsed": provider_credits,
         "skippedProviders": [
-            {"provider": "sample-catalog", "reason": "terms_required"}
+            {
+                "provider": "sample-catalog",
+                "reason": "terms_required",
+                "approvalId": approval_id,
+            },
+            {"provider": "other-catalog", "reason": {"approvalId": approval_id}},
         ],
-        "requiresAction": {"type": "accept_terms", "approvalId": "sample-approval"},
+        "requiresAction": {
+            "type": "accept_terms",
+            "approvalId": approval_id,
+            "details": "sample-action-details",
+        },
     }
+    reply = {
+        "status": "completed",
+        "data": {"findings": [{"claim": "Load reached 600 N.", "source_url": URL}]},
+        "creditsUsed": 42,
+        "exchange": exchange,
+    }
+    raw_reply = json.dumps(reply)
     transport = Transport(
         {"id": "sample-job", "status": "processing"},
         {
             "status": "processing",
             "exchange": {"enabled": True, "paidCalls": 1},
         },
-        {
-            "status": "completed",
-            "data": {"findings": [{"claim": "Load reached 600 N.", "source_url": URL}]},
-            "creditsUsed": 42,
-            "exchange": exchange,
-        },
+        reply,
     )
     options = {"resolver": Resolver(), "sleep": lambda _: None, "progress": None}
     summary = run(plan, transport=transport, **options)
     saved = read_cell(
         tmp_path / plan["run_id"] / "cells" / QUESTION["id"] / f"{arm}.json"
     )
-    assert saved["exchange"] == exchange
+    receipt = {
+        **exchange,
+        "skippedProviders": [
+            {"provider": "sample-catalog", "reason": "terms_required"},
+            {"provider": "other-catalog"},
+        ],
+        "requiresAction": {"type": "accept_terms"},
+    }
+    assert saved["exchange"] == receipt
+    assert saved["response"] == json.loads(raw_reply)
+    assert approval_id not in json.dumps(
+        {k: v for k, v in saved.items() if k != "response"}
+    )
+    for cell in (saved, {**saved, "exchange": exchange}):
+        public = sanitize_cell(cell)
+        assert public["exchange"] == receipt
+        assert public["response"]["local_only"] is True
+        assert approval_id not in json.dumps(public)
+
     assert saved["cost"]["credits"] == 42
     assert [call[0] for call in transport.calls] == ["POST", "GET", "GET"]
     expected = {
         arm: {
             "paid_calls": exchange["paidCalls"],
             "provider_credits": provider_credits,
-            "skipped_providers": {"sample-catalog": 1},
+            "skipped_providers": {"sample-catalog": 1, "other-catalog": 1},
         }
     }
     assert summary["firecrawl_exchange_by_arm"] == expected
@@ -855,6 +886,24 @@ def test_firecrawl_exchange_receipt_and_run_summary(tmp_path, provider_credits):
         run(plan, transport=Transport(), **options)["firecrawl_exchange_by_arm"]
         == expected
     )
+
+
+@pytest.mark.parametrize(
+    "action_field",
+    [{}, {"requiresAction": {"type": 1, "approvalId": "sample-approval"}}],
+)
+def test_firecrawl_exchange_omits_action_without_a_string_type(action_field):
+    exchange = {"enabled": True, **action_field}
+    cell = _cell(
+        _profile("firecrawl.research.alexandria"),
+        Transport(
+            {"id": "sample-job", "status": "processing"},
+            {"status": "completed", "exchange": exchange},
+        ),
+    )
+    expected = {"enabled": True}
+    assert cell["exchange"] == expected
+    assert sanitize_cell({**cell, "exchange": exchange})["exchange"] == expected
 
 
 def test_empty_and_refused_cells_fail_coverage_and_leave_scored_sample(tmp_path):

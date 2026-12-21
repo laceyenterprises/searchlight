@@ -442,9 +442,11 @@ Use the stricter LLM Context limit of 400 characters and 50 words.
   `exchange` enables Alexandria's data providers alongside web research. This setup allows up to
   16 provider calls. Firecrawl skips providers whose terms are unaccepted. Acceptance is always a
   person's decision and the default `onTermsRequired` behavior is `skip`.
-- The cell saves the Agent's `exchange` receipt with its cost and stop facts. The run summary
-  totals paid calls, provider credits and skipped providers per setup. Provider credits are already
-  included in the Agent's top-level `creditsUsed`.
+- The cell saves a limited `exchange` receipt with its cost and stop facts. The receipt keeps only
+  the string action type from `requiresAction`. Each skipped provider contributes its name and,
+  when present, a string reason. Publishing applies the same limits to older cells. The full
+  Agent reply stays local. The run summary totals paid calls, provider credits and skipped
+  providers per setup. Provider credits are already included in the Agent's top-level `creditsUsed`.
 
 ### Query writing
 Use plain, specific queries of at most 500 chars, sent verbatim. Stage C sent a separately written

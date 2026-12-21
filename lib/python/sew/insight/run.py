@@ -1630,6 +1630,31 @@ def _headers(templates: Profile | Mapping[str, Any], secret: str) -> dict[str, s
     return {k: _KEY_SLOT.sub(lambda _: secret, str(v)) for k, v in raw.items()}
 
 
+def _exchange_receipt(exchange: Mapping[str, Any]) -> dict[str, Any]:
+    receipt = {
+        key: exchange[key]
+        for key in ("enabled", "paidCalls", "creditsUsed", "onTermsRequired")
+        if key in exchange
+    }
+    if isinstance(action := exchange.get("requiresAction"), Mapping) and isinstance(
+        action_type := action.get("type"), str
+    ):
+        receipt["requiresAction"] = {"type": action_type}
+    if isinstance(skipped := exchange.get("skippedProviders"), list):
+        providers = []
+        for entry in skipped:
+            if not isinstance(entry, Mapping) or not isinstance(
+                provider := entry.get("provider"), str
+            ):
+                continue
+            provider_receipt = {"provider": provider}
+            if isinstance(reason := entry.get("reason"), str):
+                provider_receipt["reason"] = reason
+            providers.append(provider_receipt)
+        receipt["skippedProviders"] = providers
+    return receipt
+
+
 def execute_cell(
     profile: Profile,
     question: Mapping[str, Any],
@@ -1975,18 +2000,7 @@ def execute_cell(
         and isinstance(final, Mapping)
         and isinstance(exchange := final.get("exchange"), Mapping)
     ):
-        record["exchange"] = {
-            key: exchange[key]
-            for key in (
-                "enabled",
-                "paidCalls",
-                "creditsUsed",
-                "onTermsRequired",
-                "skippedProviders",
-                "requiresAction",
-            )
-            if key in exchange
-        }
+        record["exchange"] = _exchange_receipt(exchange)
     if uncertain_submission:
         record["uncertain_submission"] = True
     if accepted:
