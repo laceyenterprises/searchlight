@@ -752,7 +752,7 @@ def test_remeasurement_writes_growth_with_spacing_and_omits_small_panel_rho(refr
     (growth,) = _rows(output / "growth.csv")
     assert growth["days_between_observations"] == "90"
     assert float(growth["growth_per_30d"]) == pytest.approx(1 / 21)
-    assert growth["sample_covers_interval"] == "yes"
+    assert growth["sample_covers_interval"] == "unmeasured"
     assert float(growth["posts_per_week"]) == 1
     assert float(growth["gap_cv"]) > 0
     changes = {row["metric"]: row for row in _rows(output / "changes.csv")}
@@ -927,3 +927,48 @@ def test_remeasurement_unescapes_voice_names_for_optouts(refresh):
     (pack / "optout.txt").write_text("name=+Creator A\n")
     remeasure(pack, **kwargs)
     assert kwargs["transport"].calls == []
+
+
+def test_comparisons_use_only_budget_left_after_primary_cells(monkeypatch):
+    from types import SimpleNamespace
+
+    from sew.persona.run import Cell, step_result
+
+    plan = tool._Execution(None, {}, {}, "fixture", DAY)
+    recipe = SimpleNamespace(
+        tasks={
+            "metrics": ("exa.people", "firecrawl.structured"),
+            "content": ("exa.people",),
+        }
+    )
+    credentials = SimpleNamespace(credentials={"exa", "firecrawl"})
+    runner = tool._Research(
+        plan, recipe, None, Decimal("0.03"), credentials, None, None, None
+    )
+    calls = []
+
+    def execute(plan, cell, step, meter, *args, **kwargs):
+        calls.append((cell.subject, cell.task, step))
+        if len(calls) > 3:
+            raise billing.CallBlocked("fixture exhausted the cap")
+        return step_result("ok", [{"field": "followers"}], [])
+
+    monkeypatch.setattr(tool, "_task_request", lambda *_: {})
+    monkeypatch.setattr(tool, "_execute_step", execute)
+    monkeypatch.setattr("sew.persona.run.project", lambda row, *a, **kw: row)
+    assert runner.cell(Cell("metrics", "a", ()))
+    assert runner.cell(Cell("content", "a", ()))
+    assert runner.cell(Cell("metrics", "b", ()))
+    runner.complete_comparisons([])
+    assert calls == [
+        ("a", "metrics", "exa.people"),
+        ("a", "content", "exa.people"),
+        ("b", "metrics", "exa.people"),
+        ("a", "metrics", "firecrawl.structured"),
+        ("b", "metrics", "firecrawl.structured"),
+    ]
+    assert [row["status"] for row in runner.outcomes["metrics"]] == ["ok", "ok"]
+    assert [row["status"] for row in runner.comparison_outcomes] == [
+        "blocked",
+        "blocked",
+    ]

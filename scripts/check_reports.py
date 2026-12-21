@@ -1,4 +1,6 @@
 """Offline integrity gates for published reports; no private source checkout needed."""
+from contextlib import ExitStack
+from dataclasses import dataclass
 from pathlib import Path
 import argparse
 import hashlib
@@ -6,7 +8,7 @@ import json
 import os
 import re
 import sys
-from zipfile import BadZipFile, Path as ZipPath
+from zipfile import BadZipFile, Path as ZipPath, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 INSIGHT_SCHEMA = 'sew-insight-summary'
@@ -14,16 +16,16 @@ PERSONA_SCHEMA = 'sew-persona-summary'
 STUDY_KINDS = {INSIGHT_SCHEMA: 'insight', PERSONA_SCHEMA: 'persona'}
 
 
-def study_files(directory):
+def study_files(directory, stack):
     archive = directory / 'study.zip'
-    return ZipPath(archive) if archive.is_file() else directory
+    return ZipPath(stack.enter_context(ZipFile(archive))) if archive.is_file() else directory
 
 
-def study_dashboard(directory, bundle):
+def study_dashboard(directory, bundle, stack):
     dashboard = bundle / "dashboard.html"
     if not dashboard.is_file():
         for archive in sorted(directory.glob("evidence-*.zip")):
-            candidate = ZipPath(archive) / dashboard.name
+            candidate = ZipPath(stack.enter_context(ZipFile(archive))) / dashboard.name
             if candidate.is_file():
                 return candidate
     return dashboard
@@ -34,7 +36,8 @@ def _schema(directory):
 
     A summary that cannot be read is a transcription, so the gates below still check and report it."""
     try:
-        data = json.loads((study_files(directory) / 'summary.json').read_text(encoding='utf-8'))
+        with ExitStack() as stack:
+            data = json.loads((study_files(directory, stack) / 'summary.json').read_text(encoding='utf-8'))
     except (OSError, ValueError, BadZipFile):
         return 'transcription'
     schema = data.get('schema') if isinstance(data, dict) else None
@@ -67,7 +70,10 @@ FORBIDDEN = re.compile(
     r"op://"
     r"|(?<![\w/:])(?:/Users/|/home/|/private/|/Volumes/|[A-Z]:\\Users\\)"
     r"|file://[^\s)\"]*/(?:Users|home|private|Volumes)/"
-    r'|\bHQ_ROOT\b|https?://[^/?#\s)"]+(?:/[^/?#\s)"]+)?/agent-os(?:/|(?=[\s)"]|$))'
+    r'|\bHQ_ROOT\b|https?://'
+    r'(?!github\.com/microsoft/agent-governance-toolkit/blob/main/'
+    r'agent-governance-python/agent-os/README\.md(?=[?#\s)"]|$))'
+    r'[^/?#\s)"]+(?:/[^/?#\s)"]*)*?/agent-os(?=[/?#\s)"]|$)'
     r"|\b(?:LRQ[-_:]|lrq[-_:])\S+|\b(?:run_id|run-id|suite-run-id)\s*[:=]"
     # Placeholder hosts in quoted third-party docs (artifacts.company.internal) are not ours.
     r"|(?<!\bcompany)(?<!\bexample)\.internal\b"
@@ -104,7 +110,7 @@ def has_forbidden(content):
         prefix_text = content
     else:
         prefix_text = (
-            content.replace("\u0130", "i").replace("\u0131", "i").replace("\u017f", "s")
+            content.replace("\u0130", "i").replace("\u0131", "i").replace("\u017f", "s").replace("\u212a", "k")
         )
     # ASCII replacement uses one byte per character, preserving match offsets.
     folded = prefix_text.encode("ascii", errors="replace").lower()
@@ -202,8 +208,16 @@ def check_insight(root, name):
     from sew.insight.report import render as render_insight
 
     directory = Path(root) / 'reports' / name
-    bundle = study_files(directory)
-    dashboard_path = study_dashboard(directory, bundle)
+    try:
+        with ExitStack() as stack:
+            bundle = study_files(directory, stack)
+            dashboard_path = study_dashboard(directory, bundle, stack)
+            return _check_insight_renderings(name, bundle, dashboard_path, render_insight, render_dashboard)
+    except (OSError, BadZipFile) as exc:
+        return [f'{name}: unreadable publication data ({type(exc).__name__})']
+
+
+def _check_insight_renderings(name, bundle, dashboard_path, render_insight, render_dashboard):
     required = (
         bundle / "REPORT.md",
         bundle / "summary.json",
@@ -317,28 +331,48 @@ def _check(root, reports, studies, persona):
             publications, base.relative_to(root), studies, persona, private_names
         )
     )
-    for name in studies:
-        directory = base / name
-        members = {}
-        for archive in (
-            directory / 'study.zip',
-            *sorted(directory.glob('evidence-*.zip')),
-        ):
-            if archive.is_file():
-                bundle = ZipPath(archive)
-                for member in bundle.root.namelist():
-                    if not member.endswith('/'):
-                        members[directory.relative_to(root) / member] = bundle / member
-        errors.extend(
-            check_text(
-                ((path, label) for label, path in members.items()),
-                base.relative_to(root),
-                studies,
-                persona,
-                private_names,
-                members,
-            )
-        )
+    if base.is_dir():
+        for directory in sorted(path for path in base.iterdir() if path.is_dir()):
+            errors.extend(check_archives(root, directory, studies, persona, private_names))
+    return errors
+
+
+@dataclass(frozen=True)
+class ArchiveMember:
+    archive: ZipFile
+    info: ZipInfo
+    suffix: str
+
+    def is_file(self):
+        return True
+
+    def read_text(self, *, encoding):
+        return self.archive.read(self.info).decode(encoding)
+
+
+def check_archives(root, directory, studies, persona, private_names):
+    errors = []
+    label_dir = directory.relative_to(root)
+    members, publications = {}, []
+    with ExitStack() as stack:
+        for archive in (directory / 'study.zip', *sorted(directory.glob('evidence-*.zip'))):
+            if not archive.is_file():
+                continue
+            try:
+                bundle = stack.enter_context(ZipFile(archive))
+            except (OSError, BadZipFile) as exc:
+                errors.append(f'{archive.relative_to(root)}: unreadable archive ({type(exc).__name__})')
+                continue
+            for member in bundle.infolist():
+                if member.is_dir():
+                    continue
+                label = label_dir / member.filename
+                if label in members:
+                    errors.append(f'{archive.relative_to(root)}: duplicate archive member {label}')
+                path = ArchiveMember(bundle, member, label.suffix)
+                members.setdefault(label, path)
+                publications.append((path, label))
+        errors.extend(check_text(publications, Path('reports'), studies, persona, private_names, members))
     return errors
 
 
@@ -357,6 +391,9 @@ def check_text(publications, base, studies, persona, private_names, members=None
         except UnicodeDecodeError:
             errors.append(f'{label}: publication text is not UTF-8')
             continue
+        except (OSError, BadZipFile) as exc:
+            errors.append(f'{label}: unreadable publication text ({type(exc).__name__})')
+            continue
         if has_forbidden(content) or (
             private_names and has_private_name(content, private_names)
         ):
@@ -373,7 +410,7 @@ def check_text(publications, base, studies, persona, private_names, members=None
                 if members is None:
                     dest = path.parent / file if file else path
                 else:
-                    dest = members.get(label.parent / file if file else label)
+                    dest = members.get(label.parent / file) if file else path
                 if dest is None or not dest.is_file():
                     errors.append(f'{label}: broken link {target}')
                 elif fragment:
@@ -383,6 +420,9 @@ def check_text(publications, base, studies, persona, private_names, members=None
                         )
                     except UnicodeDecodeError:
                         errors.append(f"{label}: link target is not UTF-8: {target}")
+                        continue
+                    except (OSError, BadZipFile) as exc:
+                        errors.append(f"{label}: unreadable link target {target} ({type(exc).__name__})")
                         continue
                     headings = re.findall(r'^#+ (.+)$', target_content, re.M)
                     anchors = [

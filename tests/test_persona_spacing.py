@@ -6,13 +6,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from sew.persona import grade_scores, spacing
+from sew.persona import artifacts, grade_scores, spacing
 from sew.persona.arms import records
 from sew.persona.grade import _spacing_references
 from sew.persona.growth import growth_summary
 from sew.persona.pack import _metric_data, _post_recall
-from sew.persona.policy import OptOuts, PublicAccount
+from sew.persona.policy import Creator, OptOuts, PublicAccount
+from sew.persona.run import Cell
 from sew.persona.truth import TruthValue
+from sew.providers import CredentialResolver
 
 DAY = date(2026, 12, 20)
 PROFILE = "https://example.com/voice-a"
@@ -49,6 +51,30 @@ def observations(ages, arm="fixture.a"):
 
 def sample(posts):
     return {str(index): (post, []) for index, post in enumerate(posts)}
+
+
+def test_bad_post_timestamp_keeps_dated_post():
+    cell = Cell(
+        "metrics",
+        "voice-a",
+        (),
+        creator=Creator("voice-a", "fixture", True, (PublicAccount("x", "fixture"),)),
+    )
+    evidence = {
+        "task": "metrics",
+        "persona_or_subject": "voice-a",
+        "field": "post",
+        "value": True,
+        "source_url": "https://x.com/fixture/status/101",
+        "as_of": "2026-12-01",
+        "published_at": "invalid",
+        "time_precision": "minute",
+    }
+    credentials = artifacts.StudyCredentials(CredentialResolver(environ={}), ())
+    row = artifacts.project(evidence, cell, "fixture.arm", DAY, credentials, OptOuts())
+    assert row["as_of"] == "2026-12-01"
+    assert row["time_precision"] == "day"
+    assert row["published_at"] is None
 
 
 def test_day_spacing_uses_complete_weeks_and_window(links):
@@ -165,6 +191,11 @@ def test_post_recall_measures_phantom_gap_and_pack_marks_incomplete(links):
         grade_scores.metric_rows(missing_one, DAY)["x.max_gap_days"][0]["value"] == 16
     )
     chosen = spacing.post_samples(missing_two)["x"]
+    assert _post_recall(chosen, missing_two, "x", DAY) is None
+    assert any(
+        row[5] == "recall_unmeasured"
+        for row in _metric_data("voice-a", "x", missing_two, DAY)
+    )
     measured = _post_recall(chosen, full + missing_two, "x", DAY)
     pack_rows = {
         row[2]: row

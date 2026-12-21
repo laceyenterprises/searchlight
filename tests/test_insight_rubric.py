@@ -304,6 +304,7 @@ def test_dry_run_prints_schedule_without_calling_models_or_writing(
 ):
     run, set_file = bench
     monkeypatch.setenv("SEW_CODEX_BROKER_PROVIDER", "codex-corp")
+    monkeypatch.setenv("SEW_CLAUDE_TOKEN_POOL", "ambient-pool")
     monkeypatch.setattr(
         "sew.broker_auth.auth_source",
         lambda *a, **kw: pytest.fail("unexpected auth resolution"),
@@ -324,6 +325,8 @@ def test_dry_run_prints_schedule_without_calling_models_or_writing(
             "Q2",
             "--judge-harness",
             primary,
+            "--harness-auth",
+            "account",
             "--dry-run",
         ]
     )
@@ -755,6 +758,20 @@ def test_claim_inventory_repairs_and_reuses_original_checkpoint(
     assert resumed.calls == []
 
 
+def test_claim_inventory_redaction_preserves_unrelated_entities():
+    blind = rubric_reports.Blinding({"parallel.search": {}}, (), {}).for_question(
+        "", ""
+    )
+    assert (
+        blind.text("Parallel Web found ten trials [1]&#46;", preserve_entities=True)
+        == "[vendor 1] found ten trials [1]&#46;"
+    )
+    assert (
+        blind.text("P&#97;rallel Web found ten trials [1]&#46;", preserve_entities=True)
+        == "[vendor 1] found ten trials [1]."
+    )
+
+
 def test_claim_inventory_collects_failures_and_keeps_claim_indices():
     report = {"brief": "“It’s done”—confirmed [1].", "sources": [{"n": 1}, {"n": 2}]}
     valid = {"text": "It is done.", "quote": report["brief"], "sources": [1]}
@@ -806,9 +823,8 @@ def test_claim_inventory_counts_malformed_harness_replies(inventory_run):
     rejected = {"claims": [{"text": "A claim.", "quote": "", "sources": [1]}]}
     fixture = InventoryJudge(
         [
+            rejected,
             JudgeTransportError("response_not_json"),
-            rejected,
-            rejected,
             JudgeTransportError("response_not_json"),
             JudgeTransportError("response_not_object"),
             None,
@@ -829,11 +845,24 @@ def test_claim_inventory_counts_malformed_harness_replies(inventory_run):
             "claude-code", fixture.model_id, contract="json", harness_auth="account"
         )
     )
-    initial, transport_retry, retry, *repairs = fixture.inventories
-    assert initial == transport_retry == retry
+    initial, retry, *repairs = fixture.inventories
+    assert initial == retry
     assert len(repairs) == 3
     assert repairs[0] == repairs[1] == repairs[2]
     assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 3}
+
+
+def test_claim_inventory_repairs_after_missing_ordinary_claims(inventory_run):
+    _, invoke = inventory_run
+    rejected = {"claims": [{"text": "A claim.", "quote": "", "sources": [1]}]}
+    judge = InventoryJudge([rejected, {}, None])
+    assert invoke(judge)["claim_inventory_repairs"] == {
+        "inventories": 1,
+        "max_turns": 1,
+    }
+    assert (
+        judge.inventories[-1]["repair"]["claims"][0]["reason"] == "empty claim or quote"
+    )
 
 
 def test_claim_inventory_exhausts_repairs_with_job_context(inventory_run):
@@ -1156,6 +1185,9 @@ def test_bradley_terry_retains_evidence_when_a_fit_fails(monkeypatch, pooled_fai
         "- Records from the U.S. FDA: {url}",
         "U.S. FDA: {url}",
         "U.S. Census Bureau: {url}",
+        "U.S. Food and Drug Administration: {url}",
+        "**U.S. Food and Drug Administration:** {url}",
+        "U.S.-based trial registry: {url}",
         "__U.S.__: {url}",
         "**U.S. Census Bureau**: {url}",
         "_U.S. FDA:_ {url}",
@@ -1219,6 +1251,8 @@ def test_normalization_strips_trailing_references_but_keeps_analysis(bench, entr
             "U.S. regulators approved the drug: {url}",
             "U.S. regulators approved the drug: [1]",
         ),
+        ("U.S. sales doubled: {url}", "U.S. sales doubled: [1]"),
+        ("Regulators approved the drug: {url}", "Regulators approved the drug: [1]"),
         (
             "[Trial record]({url}): The enrollment criteria changed mid-trial.",
             "Trial record [1]: The enrollment criteria changed mid-trial.",

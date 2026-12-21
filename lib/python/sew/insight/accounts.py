@@ -33,20 +33,22 @@ class GradeUsageLimit(InsightError):
         *,
         during_preflight: bool = False,
         reason: str = SUBSCRIPTION_LIMIT,
+        recovery: str | None = None,
     ) -> None:
         self.reset_at = reset_at
         self.during_preflight = during_preflight
         self.reason = reason
         reset = f" (resets {reset_at})" if reset_at else ""
         self.stop_message = f"{reason}{reset}."
-        if during_preflight:
-            recovery = (
-                "Run the same command after the limit resets."
-                if reset_at or reason == SUBSCRIPTION_LIMIT
-                else "Run the same command once an account is available."
-            )
-        else:
-            recovery = "Run the same command to resume the grade."
+        if recovery is None:
+            if during_preflight:
+                recovery = (
+                    "Run the same command after the limit resets."
+                    if reset_at or reason == SUBSCRIPTION_LIMIT
+                    else "Run the same command once an account is available."
+                )
+            else:
+                recovery = "Run the same command to resume the grade."
         super().__init__(f"{self.stop_message} {recovery}")
 
     @classmethod

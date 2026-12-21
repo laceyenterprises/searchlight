@@ -791,7 +791,6 @@ def test_resume_switch_consumes_the_only_switch_slot(
             ["--extractor-harness", "codex", "--judge-harness", "codex"],
             "requires broker auth",
         ),
-        (["--claude-broker-provider", "claude-code"], "mutually exclusive"),
     ],
 )
 def test_pool_flag_validation(
@@ -802,6 +801,24 @@ def test_pool_flag_validation(
     assert cli.main([*command, *_BROKER, *extra]) == 2
     assert error in capsys.readouterr().err
     assert not insight_token_pool.requests
+
+
+def test_explicit_claude_selector_wins_over_ambient_alternative(monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setenv("SEW_CLAUDE_TOKEN_POOL", "ambient-pool")
+    monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "claude-code")
+    args = SimpleNamespace(
+        claude_token_pool="explicit-pool",
+        claude_broker_provider=None,
+        harness_auth="broker",
+    )
+    assert cli._insight_pool_role(args) == "explicit-pool"
+    args.claude_token_pool, args.claude_broker_provider = None, "claude-code"
+    assert cli._insight_pool_role(args) is None
+    args.claude_broker_provider = None
+    with pytest.raises(cli.SchemaError, match="mutually exclusive"):
+        cli._insight_pool_role(args)
 
 
 def test_operator_switch_preserves_legacy_history(
@@ -832,6 +849,21 @@ def test_operator_switch_preserves_legacy_history(
     assert cli.main(command) == 2
     assert "grading model/auth identity changed" in capsys.readouterr().err
     assert read_json(path) == meta
+    for _ in range(2):
+        assert (
+            cli.main(
+                [
+                    *command,
+                    "--account-switch-reason",
+                    "Switch",
+                    "--max-account-switches",
+                    "0",
+                ]
+            )
+            == 2
+        )
+        assert "resume with the original provider" in capsys.readouterr().err
+        assert read_json(path) == meta
     assert (
         cli.main([*command, "--account-switch-reason", "Continue on the replacement."])
         == 0
@@ -1379,6 +1411,15 @@ def test_codex_refusal_prefers_structured_auth_errors(message):
         assert refusal is None
 
 
+def test_codex_refusal_uses_stderr_auth_after_nonterminal_event():
+    outcome = ProcessOutcome(
+        exit_code=1,
+        events=[{"event": {"type": "thread.started"}}],
+        stderr_tail="token refresh: HTTP 401 Unauthorized",
+    )
+    assert "harness_auth_failed" in str(judge_transport._codex_refusal(outcome, ()))
+
+
 @pytest.mark.parametrize(
     ("text", "reset"),
     [
@@ -1489,7 +1530,8 @@ def test_reproduction_routes_redacted_pins_by_harness():
     text = _reproduce(summary, {"profiles": {}}, method=public_method)
     assert "--extractor-model fixture-extractor --judge-model fixture-judge" in text
     assert (
-        "--claude-broker-provider account-1 --codex-broker-provider account-2" in text
+        "--claude-broker-provider BROKER_PROVIDER --codex-broker-provider CODEX_PROVIDER"
+        in text
     )
     assert "codex-corp" not in text
 

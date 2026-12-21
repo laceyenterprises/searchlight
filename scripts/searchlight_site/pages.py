@@ -13,7 +13,7 @@ from .data import (BEHAVIOR, COUNTS_NOTE, EXAMPLES, GAP_PRIMARY, H2H, PERSONA_SC
                    harness_name, headline, leader, markdown, more_boards, render_report, report_title, results_language,
                    slug, table_html, wilson)
 from .design import g, vocabulary
-from .layout import SITE_URL, _document, read_link, read_panel
+from .layout import _document, read_link, read_panel
 
 BEAM_ART = """<svg class="beamart" viewBox="0 0 420 300" role="img" aria-label="A searchlight beam sweeps a pile of pages and lands on the one that holds the answer, marked verified.">
 <defs><linearGradient id="beamfade" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3D9BFF" stop-opacity=".95"/><stop offset="1" stop-color="#3D9BFF" stop-opacity=".12"/></linearGradient></defs>
@@ -408,7 +408,7 @@ def study_page(study: dict, pages: list = ()) -> str:
     title = summary.get('set', {}).get('title', study['name'])
     raw = f"{REPO_URL}/blob/main/reports/{study['name']}/"
     if study.get('archived'):
-        raw = f"{SITE_URL}/reports/{study['name']}/"
+        raw = f"reports/{study['name']}/"
     if summary.get('schema') == PERSONA_SCHEMA:
         from sew.persona.dashboard import STYLE, dashboard_body
 

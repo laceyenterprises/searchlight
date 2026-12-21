@@ -1754,7 +1754,7 @@ def _insight_rubric(args):
     ):
         raise SchemaError("the report judges must use different model families")
     models = {}
-    pool = _insight_pool_role(args)
+    pool = None
     live = not (args.dry_run or args.calibration_import)
     if live and os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(
@@ -1768,7 +1768,7 @@ def _insight_rubric(args):
     if (live and legacy) or args.codex_broker_provider:
         harnesses = {harness for harness, _ in legacy.values()}
         auth, claude_provider, codex_provider, pool = _insight_grading_auth(
-            args, harnesses, resolve_claude_provider=live
+            args, harnesses, check_claude=live
         )
     if live:
 
@@ -1839,13 +1839,18 @@ def _insight_rubric(args):
 
 def _insight_pool_role(args):
     role = args.claude_token_pool
+    if role is None and args.claude_broker_provider:
+        return None
     if role is None:
         role = os.environ.get("SEW_CLAUDE_TOKEN_POOL", "").strip() or None
     elif not (role := role.strip()):
         raise SchemaError("--claude-token-pool requires a non-empty role")
     if role and (
         args.claude_broker_provider
-        or os.environ.get("SEW_CLAUDE_BROKER_PROVIDER", "").strip()
+        or (
+            args.claude_token_pool is None
+            and os.environ.get("SEW_CLAUDE_BROKER_PROVIDER", "").strip()
+        )
     ):
         raise SchemaError(
             "--claude-token-pool and --claude-broker-provider are mutually exclusive"
@@ -1867,10 +1872,10 @@ def _insight_codex_provider(args):
     return provider or None
 
 
-def _insight_grading_auth(args, harnesses, *, resolve_claude_provider=True):
+def _insight_grading_auth(args, harnesses, *, check_claude=True):
     from .host import get_host
 
-    pool = _insight_pool_role(args)
+    pool = _insight_pool_role(args) if check_claude else None
     if pool:
         host = get_host()
         if host.mode == "standalone":
@@ -1894,7 +1899,7 @@ def _insight_grading_auth(args, harnesses, *, resolve_claude_provider=True):
         _insight_codex_provider(args) if auth == "broker" and uses_codex else None
     )
     uses_claude = CLAUDE_CODE_SPEC.id in harnesses
-    if args.claude_broker_provider and (auth != "broker" or not uses_claude):
+    if check_claude and args.claude_broker_provider and (auth != "broker" or not uses_claude):
         harness = "a" if args.insight_command == "rubric" else "at least one"
         raise SchemaError(
             f"--claude-broker-provider requires broker auth and {harness} claude-code harness"
@@ -1905,7 +1910,7 @@ def _insight_grading_auth(args, harnesses, *, resolve_claude_provider=True):
         )
     provider = (
         broker_auth.require_claude_provider(args.claude_broker_provider)
-        if resolve_claude_provider and auth == "broker" and uses_claude and not pool
+        if check_claude and auth == "broker" and uses_claude and not pool
         else None
     )
     return auth, provider, codex_provider, pool

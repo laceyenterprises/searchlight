@@ -24,6 +24,7 @@ import struct
 import sys
 import textwrap
 import zlib
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -673,7 +674,7 @@ def main(argv=None) -> int:
     art = readme_art()
     files.update({f'{readme.OUT}/{name}': content for name, content in art.items()})
     files.update(readme.alt_texts(art))  # the charts' alt text in the READMEs, with their generated numbers
-    # Keep shared pages together and large studies in their own study-pages-<study>.zip.
+    # Keep large study pages in archives and shared pages directly under site/.
     archives = {}
     packed = {}
     for archive in sorted((ROOT / 'scripts' / 'site_assets').glob('study-pages*.zip')):
@@ -695,6 +696,7 @@ def main(argv=None) -> int:
         for p in folder.glob(pattern)
         if p.relative_to(ROOT).as_posix() not in files
     )
+    shadows = sorted(name for name in packed if (ROOT / name).exists())
     if args.check:
         stale = [
             name
@@ -708,6 +710,9 @@ def main(argv=None) -> int:
         ]
         stale.extend(sorted(packed.keys() - files.keys()))
         stale.extend(orphans)
+        stale.extend(shadows)
+        stale.extend(str(path.relative_to(ROOT)) for path, members in archives.items()
+                     if not members and path.name != "study-pages.zip")
         if stale:
             print(
                 'site/, docs/readme/ or a README chart alt is stale; run python3 scripts/build_site.py: '
@@ -726,20 +731,31 @@ def main(argv=None) -> int:
         return 0
     for folder in (site, ROOT / readme.OUT):
         folder.mkdir(parents=True, exist_ok=True)
-    for name in orphans:
+    for name in set(orphans) | set(shadows):
         (ROOT / name).unlink()
     for archive, members in archives.items():
         updated = {name: files[name] for name in sorted(members.keys() & files.keys())}
+        if not updated and archive.name != 'study-pages.zip':
+            archive.unlink()
+            continue
         if updated == members:
             continue
-        with ZipFile(archive, 'w') as bundle:
-            for name, content in updated.items():
-                bundle.writestr(
-                    ZipInfo(Path(name).name),
-                    content.encode('utf-8'),
-                    compress_type=ZIP_DEFLATED,
-                    compresslevel=9,
-                )
+        with NamedTemporaryFile(dir=archive.parent, delete=False) as temp:
+            sibling = Path(temp.name)
+            try:
+                with ZipFile(temp, 'w') as bundle:
+                    for name, content in updated.items():
+                        bundle.writestr(
+                            ZipInfo(Path(name).name),
+                            content.encode('utf-8'),
+                            compress_type=ZIP_DEFLATED,
+                            compresslevel=9,
+                        )
+                temp.close()
+                sibling.chmod(archive.stat().st_mode & 0o777)
+                sibling.replace(archive)
+            finally:
+                sibling.unlink(missing_ok=True)
     for name, content in files.items():
         if name not in packed:
             (ROOT / name).write_text(content, encoding='utf-8')

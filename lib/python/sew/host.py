@@ -216,7 +216,9 @@ class AgentOsHost:
             # The SDK is optional and its exception class belongs to the plugin.
             if pool is not None and type(exc).__name__ == "PoolUnavailable":
                 raise PoolUnavailable(
-                    exc.role, exc.reason, exc.earliest_reset_at
+                    getattr(exc, "role", pool),
+                    getattr(exc, "reason", str(exc)),
+                    getattr(exc, "earliest_reset_at", None),
                 ) from exc
             raise
 

@@ -83,6 +83,11 @@ def _write_csv(path, header, rows):
 
 
 def _metric_data(voice_id, platform, records, day, *, recall=None):
+    spacing_tier = "unverified"
+    if recall is None:
+        spacing_tier = "recall_unmeasured"
+    elif recall < MIN_RECALL:
+        spacing_tier = "incomplete_sample"
     for key, rows in sorted(metric_rows(records, day).items()):
         answer, observed = field_answer(voice_id, key, "research", rows)
         if answer.value is None:
@@ -100,9 +105,7 @@ def _metric_data(voice_id, platform, records, day, *, recall=None):
             field,
             answer.value,
             observed or "undated",
-            "incomplete_sample"
-            if field in SPACING_FIELDS and recall is not None and recall < MIN_RECALL
-            else "unverified",
+            spacing_tier if field in SPACING_FIELDS else "unverified",
             sorted(urls),
             answer.source_arms or (),
         )
@@ -113,9 +116,14 @@ def _post_recall(sample, comparison, platform, day):
     for row in comparison:
         for arm in row["source_arms"]:
             by_arm[arm].append(row)
-    reference = window_keys(sample, day)
-    for rows in by_arm.values():
-        reference.update(window_keys(post_samples(rows).get(platform, {}), day))
+    samples = [
+        window_keys(post_samples(rows).get(platform, {}), day)
+        for rows in by_arm.values()
+    ]
+    observed = [keys for keys in samples if keys]
+    if len(observed) < 2:
+        return None
+    reference = window_keys(sample, day).union(*observed)
     return sample_recall(sample, reference, day)
 
 
@@ -412,11 +420,21 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
     status_line = ", ".join(
         f"{n} {status.replace('_', ' ')}" for status, n in sorted(statuses.items())
     )
+    comparison = Counter(outcome["status"] for outcome in runner.comparison_outcomes)
+    comparison_line = ", ".join(
+        f"{n} {status.replace('_', ' ')}" for status, n in sorted(comparison.items())
+    )
     (directory / "README.md").write_text(
         f"# {_markdown_text(persona)} research pack\n\n{run_line}\n\n"
         f"[Open the pack](pack.html). Selected recipe SHA-256 `{recipe.digest}`. "
         "The saved recipe includes the resolved steps and their study provenance.\n\n"
-        f"Arm outcomes · {status_line or 'none'}. Committed spend includes unresolved reservations. "
+        f"Arm outcomes · {status_line or 'none'}. "
+        + (
+            f"Post recall comparison outcomes · {comparison_line}. "
+            if comparison_line
+            else ""
+        )
+        + "Committed spend includes unresolved reservations. "
         + (
             "A provider reported a charge above its reserved limit. Further paid calls were blocked. "
             if runner.ledger.overrun
@@ -426,6 +444,7 @@ def write_pack(directory, persona, runner, voices, places, signals, finished_on)
         "`undated` indicates that the source supplied no observation date. Sample medians use reactions and comments on original posts. "
         "Target organization IDs are used as public job-board slugs. Recurring asks are listed per cited opening.\n\n"
         "`incomplete_sample` marks spacing estimates with post recall below 80% against available recipe arms. "
+        "`recall_unmeasured` means fewer than two arms supplied posts in the recall window. "
         "[Spacing data](spacing.csv) uses public counts on posts at least seven days old.\n\n"
         "The pack uses public professional evidence. Profiles without a dated count at or above 10,000 followers are anonymous. "
         "If sources disagree on eligibility, the lower count controls naming. Anonymous rows carry a tier only.\n\n"

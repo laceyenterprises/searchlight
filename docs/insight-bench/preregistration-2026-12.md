@@ -490,8 +490,7 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   output in five files. One deployment-specific routing identifier was replaced with the
   placeholder `redacted-broker-provider`. No numbers changed.
 - **2026-12-19, published as archives.** Like the practitioner study, the software-factory
-  bundle is stored as archives in the repository and unpacked by the Pages build. The archives
-  hold the bundle byte for byte against its manifest.
+  graded bundle is stored as archives in the repository and unpacked by the Pages build.
 
 ### Practitioner grounding addition (2026-12-20)
 

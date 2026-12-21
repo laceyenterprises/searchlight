@@ -10,6 +10,7 @@ import json
 import math
 import re
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -629,17 +630,18 @@ def _studies(root: Path, kind: str) -> list[dict]:
     studies = []
     for name in discover(root, kind):
         directory = Path(root) / 'reports' / name
-        bundle = study_files(directory)
-        summary = json.loads((bundle / 'summary.json').read_text(encoding='utf-8'))
-        dashboard = study_dashboard(directory, bundle)
-        if dashboard.is_file():
-            studies.append(
-                {
-                    'name': name,
-                    'summary': summary,
-                    'page': f'study-{name}.html',
-                    'dashboard': dashboard.read_text(encoding='utf-8'),
-                    'archived': (directory / 'study.zip').is_file(),
-                }
-            )
+        with ExitStack() as stack:
+            bundle = study_files(directory, stack)
+            summary = json.loads((bundle / 'summary.json').read_text(encoding='utf-8'))
+            dashboard = study_dashboard(directory, bundle, stack)
+            if dashboard.is_file():
+                studies.append(
+                    {
+                        'name': name,
+                        'summary': summary,
+                        'page': f'study-{name}.html',
+                        'dashboard': dashboard.read_text(encoding='utf-8'),
+                        'archived': (directory / 'study.zip').is_file(),
+                    }
+                )
     return sorted(studies, key=lambda s: s['name'], reverse=True)
