@@ -7,6 +7,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 from sew.insight.catalog import PROFILE_DIR, load_profiles, load_set, load_shared, placeholders
 from sew.cli import main
 from sew.insight.report import score
@@ -171,6 +173,7 @@ NEW = (
     "exa.search.lite", "brave.answers", "parallel.research.responses",
     "claude-native.research.sonnet", "openai-responses.research", "gemini.research",
     "gemini.research.max", "gemini.research.grounding", "gemini.search",
+    "firecrawl.research.alexandria", "firecrawl.search.ultra",
 )
 
 
@@ -196,6 +199,51 @@ def test_new_profiles_are_opt_in_so_default_runs_keep_their_arm_set():
     assert set(load_profiles(directory=HEAD)) == set(
         load_profiles(directory=FROZEN)
     ) - {"claude-native.agent", "claude-native.research"}
+
+
+def test_firecrawl_alexandria_and_ultra_profile_hashes():
+    hashes = {
+        "firecrawl.research.alexandria": (
+            "f1688d2c9a847b0a061543b43719096050070d64b1ec8029669384ee10918034"
+        ),
+        "firecrawl.search.ultra": (
+            "89686185c450859957ccbd05f69988da86f38d398665422c423d3864f94639fa"
+        ),
+    }
+    profiles = load_profiles(list(hashes), directory=HEAD)
+    assert {arm: profile.sha256 for arm, profile in profiles.items()} == hashes
+
+
+@pytest.mark.parametrize(
+    ("variant", "baseline", "addition"),
+    [
+        (
+            "firecrawl.research.alexandria",
+            "firecrawl.research.structured",
+            {"exchange": {"enabled": True, "maxCalls": 16}},
+        ),
+        ("firecrawl.search.ultra", "firecrawl.search.highlights", {"lane": "ultra"}),
+    ],
+)
+@pytest.mark.parametrize("freshness_days", [None, 7])
+def test_firecrawl_variants_add_one_request_field(
+    variant, baseline, addition, freshness_days
+):
+    profiles = load_profiles([variant, baseline], directory=HEAD)
+    question = {"id": "Q1", "text": "How is ceramic bearing load measured?"}
+    if freshness_days is not None:
+        question["freshness_days"] = freshness_days
+    shared = load_shared(HEAD)
+    requests = {
+        arm: request_body(
+            profile, question, placeholders(question, profile, shared, date(2026, 1, 1))
+        )
+        for arm, profile in profiles.items()
+    }
+    for field in ("method", "endpoint", "headers", "poll"):
+        assert getattr(profiles[variant], field) == getattr(profiles[baseline], field)
+    assert not addition.keys() & requests[baseline].keys()
+    assert requests[variant] == {**requests[baseline], **addition}
 
 
 def test_exa_lite_differs_from_the_std_variant_only_in_the_search_type():

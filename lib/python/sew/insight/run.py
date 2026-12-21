@@ -1630,6 +1630,31 @@ def _headers(templates: Profile | Mapping[str, Any], secret: str) -> dict[str, s
     return {k: _KEY_SLOT.sub(lambda _: secret, str(v)) for k, v in raw.items()}
 
 
+def _exchange_receipt(exchange: Mapping[str, Any]) -> dict[str, Any]:
+    receipt = {
+        key: exchange[key]
+        for key in ("enabled", "paidCalls", "creditsUsed", "onTermsRequired")
+        if key in exchange
+    }
+    if isinstance(action := exchange.get("requiresAction"), Mapping) and isinstance(
+        action_type := action.get("type"), str
+    ):
+        receipt["requiresAction"] = {"type": action_type}
+    if isinstance(skipped := exchange.get("skippedProviders"), list):
+        providers = []
+        for entry in skipped:
+            if not isinstance(entry, Mapping) or not isinstance(
+                provider := entry.get("provider"), str
+            ):
+                continue
+            provider_receipt = {"provider": provider}
+            if isinstance(reason := entry.get("reason"), str):
+                provider_receipt["reason"] = reason
+            providers.append(provider_receipt)
+        receipt["skippedProviders"] = providers
+    return receipt
+
+
 def execute_cell(
     profile: Profile,
     question: Mapping[str, Any],
@@ -1848,6 +1873,40 @@ def execute_cell(
             error and error not in {f"run_{state}" for state in profile.poll["failed"]}
         )
     final = response.body if response is not None else None
+    result_body = final
+    if (
+        profile.arm == "firecrawl"
+        and profile.operation == "search"
+        and isinstance(final, Mapping)
+    ):
+        search_facts = {}
+        if isinstance(lane := final.get("lane"), str):
+            search_facts["lane"] = lane
+        if (
+            isinstance(data := final.get("data"), Mapping)
+            and "additionalResults" in data
+        ):
+            # The Firecrawl parser treats every list in data as a result channel.
+            result_body = {
+                **final,
+                "data": {
+                    key: value
+                    for key, value in data.items()
+                    if key != "additionalResults"
+                },
+            }
+            if isinstance(additional := data["additionalResults"], list):
+                search_facts["additional_results"] = len(additional)
+                search_facts["additional_results_by_type"] = dict(
+                    Counter(
+                        item["type"]
+                        for item in additional
+                        if isinstance(item, Mapping)
+                        and isinstance(item.get("type"), str)
+                    )
+                )
+        if search_facts:
+            record["firecrawl_search"] = search_facts
     cost_calls, billed, items = (
         [{"request": billing_request(profile.endpoint, body), "response": receipt}],
         1,
@@ -1857,7 +1916,7 @@ def execute_cell(
         query = f"{question.get('text', '')}\n{values.get('OBJECTIVE') or ''}"
         items = items_from(
             profile,
-            final,
+            result_body,
             query=query,
             limit=bench["item_chars"],
             legacy=legacy_content,
@@ -1935,6 +1994,13 @@ def execute_cell(
     )
     if vendor_stop is not None:
         record["vendor_stop"] = vendor_stop
+    if (
+        profile.arm == "firecrawl"
+        and profile.operation == "research"
+        and isinstance(final, Mapping)
+        and isinstance(exchange := final.get("exchange"), Mapping)
+    ):
+        record["exchange"] = _exchange_receipt(exchange)
     if uncertain_submission:
         record["uncertain_submission"] = True
     if accepted:
@@ -2881,15 +2947,73 @@ def _run_plan(
         claude_calls = Counter(
             model.claude_calls_by_provider if model is not None else {}
         )
-        if prepare_cell is None:
-            for path in (run_dir / "cells").glob("*/*.json"):
-                if provider := read_json(path).get("claude_broker_provider"):
-                    claude_calls[provider] += 1
+        exchange_by_arm: dict[str, dict[str, Any]] = {}
+        firecrawl_search_by_arm: dict[str, dict[str, Any]] = {}
+        for path in sorted((run_dir / "cells").glob("*/*.json")):
+            cell = read_json(path)
+            if prepare_cell is None and (
+                provider := cell.get("claude_broker_provider")
+            ):
+                claude_calls[provider] += 1
+            replies = (
+                [call for round_ in rounds for call in round_]
+                if (rounds := cell.get("search_rounds"))
+                else [cell]
+            )
+            if facts := [
+                reply["firecrawl_search"]
+                for reply in replies
+                if "firecrawl_search" in reply
+            ]:
+                totals = firecrawl_search_by_arm.setdefault(
+                    cell["arm_id"],
+                    {
+                        "cells_with_additional_results": 0,
+                        "additional_results": 0,
+                        "cells_by_lane": Counter(),
+                    },
+                )
+                extra_count = sum(reply.get("additional_results", 0) for reply in facts)
+                totals["cells_with_additional_results"] += int(extra_count > 0)
+                totals["additional_results"] += extra_count
+                totals["cells_by_lane"].update(
+                    sorted({reply["lane"] for reply in facts if "lane" in reply})
+                )
+            if not isinstance(exchange := cell.get("exchange"), Mapping):
+                continue
+            totals = exchange_by_arm.setdefault(
+                cell["arm_id"],
+                {
+                    "paid_calls": 0,
+                    "provider_credits": None,
+                    "skipped_providers": Counter(),
+                },
+            )
+            totals["paid_calls"] += number(exchange.get("paidCalls")) or 0
+            if (credits := number(exchange.get("creditsUsed"))) is not None:
+                totals["provider_credits"] = (totals["provider_credits"] or 0) + credits
+            if isinstance(skipped_providers := exchange.get("skippedProviders"), list):
+                totals["skipped_providers"].update(
+                    skipped["provider"]
+                    for skipped in skipped_providers
+                    if isinstance(skipped, Mapping)
+                    and isinstance(skipped.get("provider"), str)
+                )
         return {
             "run_id": manifest["run_id"],
             "run_dir": str(run_dir),
             "status_counts": counts,
             "claude_calls_by_provider": dict(claude_calls),
+            **(
+                {"firecrawl_exchange_by_arm": exchange_by_arm}
+                if exchange_by_arm
+                else {}
+            ),
+            **(
+                {"firecrawl_search_by_arm": firecrawl_search_by_arm}
+                if firecrawl_search_by_arm
+                else {}
+            ),
             "archived_interrupted_cells": count_archived_cells(run_dir),
             **({"model_calls_used": model.calls} if model is not None else {}),
             "spent_usd": {k: round(v, 4) for k, v in ledger.spent.items()},

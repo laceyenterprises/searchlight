@@ -439,6 +439,11 @@ def retrieve_rounds(
                 "error_class": call.get("error_class"),
                 "cost": call["cost"],
                 "billed_calls": int(call["cost"]["basis"] != "none"),
+                **(
+                    {"firecrawl_search": call["firecrawl_search"]}
+                    if "firecrawl_search" in call
+                    else {}
+                ),
                 **({"retries": call["retries"]} if call.get("retries") else {}),
                 **(
                     {"uncertain_submission": True}

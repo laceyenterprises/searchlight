@@ -35,7 +35,14 @@ from .catalog import SET_DIR, InsightError, Profile, load_set, parse_profile
 from .grade import EXTRACT_V1, RAW_REPLIES, claim_urls, extract_matches_cell, load_claims
 from .receipts import is_stub, is_truncated_receipt, load_response, read_cell
 from .report import LOCAL_ONLY, _method_versions_line, score, write_bundle
-from .run import RUN_VERSION, _normalized, _text, read_json, write_json
+from .run import (
+    RUN_VERSION,
+    _exchange_receipt,
+    _normalized,
+    _text,
+    read_json,
+    write_json,
+)
 
 SLUG = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{1,60}")
 COPIED = ("manifest.json", "ledger.json", "query-writer", "grading/grading.json", "grading/extract",
@@ -51,6 +58,8 @@ def sanitize_cell(
     cell: Mapping[str, Any], profile: Profile | None = None
 ) -> dict[str, Any]:
     out = dict(cell)
+    if isinstance(exchange := out.pop("exchange", None), Mapping):
+        out["exchange"] = _exchange_receipt(exchange)
     if out.get("error_class") == "writer_invalid":
         out.pop("error", None)
     if "harness_events" in out:
