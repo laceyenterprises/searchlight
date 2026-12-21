@@ -1488,7 +1488,9 @@
       "statuses = Counter((outcome['status'] for outcomes in runner.outcomes.values() for outcome in outcomes))"
     ],
     "persona/research.py": [
-      "records, _, outcomes = collect_steps(plan, cell, steps, execute, self.credentials, current_day=today, comparison_records=comparison)",
+      "records, _, outcomes = collect_steps(plan, cell, steps, execute, self.credentials, current_day=today)",
+      "records, _, outcomes = collect_steps(self.plan, cell, steps, execute, self.credentials, current_day=today, collect_all=True)",
+      "self.comparison_outcomes = []",
       "self.outcomes = defaultdict(list)",
       "status: 'blocked'"
     ],
