@@ -427,7 +427,15 @@ def _score_one(
         # next one is shown.
         response = judge.transport(copy.deepcopy(payload))
     except Exception as exc:  # noqa: BLE001 - a judge failure is a recorded outcome.
-        return {**record, "status": "error", "errors": [f"transport:{type(exc).__name__}"]}
+        from .worker_classes import WorkerClassStop
+
+        if isinstance(exc, WorkerClassStop):
+            raise
+        return {
+            **record,
+            "status": "error",
+            "errors": [f"transport:{type(exc).__name__}"],
+        }
 
     dimensions = [str(dimension) for dimension in rubric["dimensions"]]
     scale = rubric["score_scale"]

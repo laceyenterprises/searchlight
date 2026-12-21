@@ -6,6 +6,7 @@ import random
 import re
 import threading
 from collections import defaultdict
+from datetime import UTC, datetime
 from pathlib import Path
 
 from ..catalog import _load_mapping, module_root
@@ -13,6 +14,7 @@ from ..gap.brief_grade import SOURCE_CHAR_CAP, SOURCES_CHAR_BUDGET
 from ..harnesses.codex import SPEC as CODEX_SPEC
 from ..judge import BlindingError
 from ..judge_transport import CodexProviderChanged, HarnessUsageLimit
+from ..worker_classes import WorkerClassRouter, WorkerClassStop, model_change_caveats
 from . import grade, rubric_stats as stats
 from .accounts import (
     DEFAULT_MAX_ACCOUNT_SWITCHES,
@@ -192,10 +194,35 @@ def _preferences(reply):
     return scores
 
 
+def _role_identity(schedule, role):
+    public_role = "judge" if role == "primary" else role
+    if binding := schedule.get("worker_class_roles", {}).get(public_role):
+        return {
+            "harness": binding["harness"],
+            "model": binding["model"],
+            "kind": "HarnessJudgeTransport",
+            "auth_source": "broker",
+            "broker_provider": binding["provider"],
+        }
+    return schedule.get("requests", schedule["models"])[role]
+
+
 class _Calls:
     """Publish each successful call atomically, including each order and verification batch."""
 
-    def __init__(self, path, models, schedule, pins, save, arm_ids, router):
+    def __init__(
+        self,
+        path,
+        models,
+        schedule,
+        pins,
+        save,
+        arm_ids,
+        router,
+        workers_router=None,
+        worker_transport=grade.HarnessJudgeTransport,
+        persist=lambda: None,
+    ):
         self.path = path
         self.models = models
         self.schedule = schedule
@@ -203,6 +230,30 @@ class _Calls:
         self.save = save
         self.arm_ids = arm_ids
         self.router = router
+        self.workers_router = workers_router
+        self.worker_transport = worker_transport
+        self.persist = persist
+        self.used_roles = set()
+
+    def _prepare(self, role, model):
+        requests = self.schedule.get("requests", self.schedule["models"])
+        if role in self.used_roles:
+            return requests[role]
+        self.used_roles.add(role)
+        if self.router is not None and requests[role].get("pool"):
+            if self.router.provider is None:
+                self.router.bind(requests, requests, roles={role})
+                self.persist()
+        elif requests[role]["harness"] == CODEX_SPEC.id:
+            identity = grade._request_identity(model, role=role)
+            if requests[role].get("broker_provider") not in (
+                None,
+                identity["broker_provider"],
+            ):
+                raise InsightError(IDENTITY_CHANGED)
+            requests[role] = identity
+            self.persist()
+        return self.schedule.get("requests", self.schedule["models"])[role]
 
     def ask(self, role, stage, job, payload, check):
         return grade._ask(self.model(role, stage, job, check), payload, check)
@@ -276,34 +327,51 @@ class _Calls:
                 if metadata is not None:
                     metadata["repair_turns"] = saved.get("repair_turns", 0)
                 return saved["reply"]
-            model = self.models[role]
-            requests = self.schedule.get("requests", self.schedule["models"])
-            options = {}
-            if (
-                isinstance(model, grade.HarnessJudgeTransport)
-                and stage == "claim_inventory"
-                and "repair" in payload
-            ):
-                options["delegate_reply_retry"] = True
+            public_role = "judge" if role == "primary" else role
+
+            def invoke(model, before_retry=None):
+                options = {}
+                if isinstance(model, grade.HarnessJudgeTransport):
+                    if stage == "claim_inventory" and "repair" in payload:
+                        options["delegate_reply_retry"] = True
+                    if before_retry is not None:
+                        options["before_retry"] = before_retry
+                return model(payload, **options)
 
             def dispatch(provider, generation):
                 model.claude_broker_provider = provider
-                if isinstance(model, grade.HarnessJudgeTransport):
-                    return model(
-                        payload,
-                        before_retry=lambda: self.router.clear_auth_failures(
-                            generation
-                        ),
-                        **options,
-                    )
-                return model(payload)
+                return invoke(
+                    model, lambda: self.router.clear_auth_failures(generation)
+                )
+
+            def worker_dispatch(binding):
+                instance = self.workers_router.transport(
+                    public_role, binding, self.worker_transport
+                )
+                return invoke(
+                    instance,
+                    lambda: self.workers_router.clear_auth_failures(
+                        public_role, binding
+                    ),
+                )
 
             try:
-                reply = (
-                    self.router.call(role, dispatch)
-                    if self.router is not None and requests[role].get("pool")
-                    else model(payload, **options)
-                )
+                if (
+                    self.workers_router is not None
+                    and public_role in self.workers_router.roles
+                ):
+                    self.used_roles.add(role)
+                    reply = self.workers_router.call(public_role, worker_dispatch)
+                else:
+                    model = self.models[role]
+                    request = self._prepare(role, model)
+                    reply = (
+                        self.router.call(role, dispatch)
+                        if self.router is not None and request.get("pool")
+                        else invoke(model)
+                    )
+            except WorkerClassStop as exc:
+                raise grade.GradeUsageLimit(None, reason=str(exc)) from None
             except HarnessUsageLimit as exc:
                 # The transport and the grader both stop on a subscription limit before retrying.
                 raise grade.GradeUsageLimit.from_refusal(exc, role) from None
@@ -325,9 +393,7 @@ class _Calls:
                     "role": role,
                     "stage": stage,
                     "job": job,
-                    "model": self.schedule.get("requests", self.schedule["models"])[
-                        role
-                    ],
+                    "model": _role_identity(self.schedule, role),
                     "input_sha256": identity,
                     "reply": reply,
                     **(metadata or {}),
@@ -732,6 +798,7 @@ def _render(summary):
             f"- {role.capitalize()} `{identity['harness']}` with `{identity['model']}`."
         )
     lines.extend(account_method_lines(summary.get("grading_accounts")))
+    lines.extend(f"- {caveat}" for caveat in summary.get("caveats", ()))
     repairs = summary.get("claim_inventory_repairs") or {}
     if (inventories := repairs.get("inventories", 0)) > 0:
         reports = "report" if inventories == 1 else "reports"
@@ -878,6 +945,8 @@ def grade_reports(
     max_account_switches=DEFAULT_MAX_ACCOUNT_SWITCHES,
     auth_failure_threshold=grade.DEFAULT_AUTH_FAILURE_THRESHOLD,
     lock_wait_seconds=DEFAULT_LOCK_WAIT_SECONDS,
+    worker_classes=None,
+    worker_transport=grade.HarnessJudgeTransport,
 ):
     """Read the insight grade and write only versioned report-quality artifacts."""
     if opponents < 1:
@@ -908,6 +977,8 @@ def grade_reports(
             claude_token_pool,
             max_account_switches,
             auth_failure_threshold,
+            worker_classes or {},
+            worker_transport,
         )
 
 
@@ -926,6 +997,8 @@ def _grade_locked(
     claude_token_pool,
     max_account_switches,
     auth_failure_threshold,
+    worker_classes,
+    worker_transport,
 ):
     manifest = read_json(run_dir / "manifest.json")
     if manifest.get("topic"):
@@ -1040,16 +1113,26 @@ def _grade_locked(
         schedule["calibration_pairs"] = min(export, len(schedule["pairwise_jobs"]))
     if dry_run:
         return schedule
-    if any(model is None for model in models.values()):
+    class_roles = {
+        ("primary" if role == "judge" else role): config
+        for role, config in worker_classes.items()
+    }
+    if any(model is None for role, model in models.items() if role not in class_roles):
         raise InsightError("report grading requires a writer and two judges")
     identities = {
-        role: grade._request_identity(
-            model, require_provider=not claude_token_pool, role=role
-        )
+        role: grade._request_identity(model, require_provider=not claude_token_pool)
         for role, model in models.items()
+        if role not in class_roles
     }
+    identities.update(
+        {
+            role: {"harness": "worker-class", "model": config.model}
+            for role, config in class_roles.items()
+        }
+    )
     if (
-        identities["primary"]["harness"] == identities["agreement"]["harness"]
+        not (class_roles.keys() & set(ROLES))
+        and identities["primary"]["harness"] == identities["agreement"]["harness"]
         and identities["primary"]["harness"] is not None
     ):
         raise InsightError(
@@ -1079,7 +1162,21 @@ def _grade_locked(
     previous_models = adopt_legacy_codex_providers(
         previous.get("requests", previous.get("models", {})), identities
     )
+    for key in (
+        "worker_class_roles",
+        "worker_class_switches",
+        "worker_class_refusals",
+        "skipped_model_roles",
+    ):
+        if key in previous:
+            schedule[key] = previous[key]
     for role, identity in identities.items():
+        if (
+            identity["harness"] == CODEX_SPEC.id
+            and identity["broker_provider"] is None
+            and role in previous_models
+        ):
+            identity["broker_provider"] = previous_models[role].get("broker_provider")
         if (
             identity["harness"] == CODEX_SPEC.id
             and role in previous_models
@@ -1094,6 +1191,9 @@ def _grade_locked(
         save(schedule_path, schedule)
 
     router = None
+    workers_router = None
+    lock = threading.RLock()
+    consumer = consumer_tag("rubric", manifest.get("run_id", run_dir.name), plan_id)
     if claude_token_pool:
         if "request_identity_history" in previous:
             schedule["request_identity_history"] = previous["request_identity_history"]
@@ -1101,15 +1201,15 @@ def _grade_locked(
             schedule["requests"] = previous["requests"]
         router = AccountRouter(
             claude_token_pool,
-            consumer_tag("rubric", manifest.get("run_id", run_dir.name), plan_id),
+            consumer,
             max_account_switches,
             auth_failure_threshold,
-            threading.RLock(),
+            lock,
             schedule,
             persist,
         )
         identities = router.bind(
-            identities, previous.get("requests", previous.get("models"))
+            identities, previous.get("requests", previous.get("models")), roles=set()
         )
         pins = {
             role: {
@@ -1121,7 +1221,31 @@ def _grade_locked(
         }
     elif "requests" in previous:
         raise InsightError(IDENTITY_CHANGED)
-    calls = _Calls(checkpoint, models, schedule, pins, save, blind.arm_ids, router)
+    if worker_classes:
+        workers_router = WorkerClassRouter(
+            worker_classes,
+            consumer,
+            lock,
+            schedule,
+            persist,
+            max_switches=max_account_switches,
+            auth_threshold=auth_failure_threshold,
+            other_switches=lambda: router.generation if router else 0,
+        )
+        if router is not None:
+            router.other_switches = lambda: workers_router.switches
+    calls = _Calls(
+        checkpoint,
+        models,
+        schedule,
+        pins,
+        save,
+        blind.arm_ids,
+        router,
+        workers_router,
+        worker_transport,
+        persist,
+    )
     persist()
     snapshots = _safe_directory(out / "snapshots", create=True, private=private)
     for question in pool.values():
@@ -1131,7 +1255,18 @@ def _grade_locked(
                 save(snapshots / name, {"text": pages.get(fact["source_url"])["text"]})
             fact["snapshot"] = f"snapshots/{name}"
     save(out / "key-facts.json", {"plan_id": plan_id, "questions": pool})
+    skipped_roles = {"time": datetime.now(UTC).isoformat(), "roles": []}
+
+    def record_skipped_roles(roles):
+        if not roles:
+            return
+        if not skipped_roles["roles"]:
+            schedule.setdefault("skipped_model_roles", []).append(skipped_roles)
+        skipped_roles["roles"] = sorted("judge" if role == "primary" else role for role in roles)
+        persist()
+
     reports, evidence = _write_reports(materials, calls, blinding)
+    record_skipped_roles({"writer"} - calls.used_roles)
     save(
         out / "reports.json",
         {
@@ -1160,6 +1295,7 @@ def _grade_locked(
         }
         for qid, arm in reports
     ]
+    record_skipped_roles(models.keys() - calls.used_roles)
     result_id = _result_id(plan_id, pairs)
     grading_accounts = account_summary(schedule)
     repair_turns = [row["repair_turns"] for row in rows]
@@ -1167,7 +1303,8 @@ def _grade_locked(
         **provenance,
         "plan_id": plan_id,
         "result_id": result_id,
-        "models": schedule.get("requests", identities),
+        "models": {role: _role_identity(schedule, role) for role in identities},
+        **({"caveats": caveats} if (caveats := model_change_caveats(schedule)) else {}),
         **({"grading_accounts": grading_accounts} if grading_accounts else {}),
         "coverage_pool": {
             qid: {

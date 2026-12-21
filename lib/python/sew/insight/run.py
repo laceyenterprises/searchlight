@@ -3111,6 +3111,11 @@ def _run_plan(
                     "model": getattr(model.model, "model_id", None)
                     or manifest["extractor_model"],
                     "reported_models": getattr(model.model, "reported_models", []),
+                    **(
+                        {"worker_class": name}
+                        if (name := getattr(model.model, "worker_class", None))
+                        else {}
+                    ),
                 },
             },
         )

@@ -797,6 +797,7 @@ def grade_run(
     extractor_harness=None,
     extractor_model=None,
     harness_transport=None,
+    role_transports=None,
     sweep=True,
     capture_report=None,
 ):
@@ -822,6 +823,7 @@ def grade_run(
             extractor_harness,
             extractor_model,
             harness_transport,
+            role_transports or {},
             sweep,
             {} if capture_report is None else capture_report,
         )
@@ -835,7 +837,7 @@ def _day_ended(directory):
     return today() != day
 
 
-def _harness_role(role, harness, model, factory):
+def _harness_role(role, harness, model, factory, transport=None):
     """A subscription grading role, or None when the role keeps its API model."""
     if harness is None:
         return None
@@ -843,7 +845,9 @@ def _harness_role(role, harness, model, factory):
         raise PersonaError("persona harness grading needs a harness transport")
     if not isinstance(model, str) or not HARNESS_MODEL_ID.fullmatch(model):
         raise PersonaError(f"persona {role} harness needs a pinned model id")
-    return HarnessModel(factory(harness, model), harness, model)
+    return HarnessModel(
+        transport if transport is not None else factory(harness, model), harness, model
+    )
 
 
 def _subscription(model):
@@ -851,7 +855,15 @@ def _subscription(model):
 
 
 def _pinned_role(model):
-    return {"harness": model.harness_id, "model": model.model_id}
+    return {
+        "harness": model.harness_id,
+        "model": model.model_id,
+        **(
+            {"worker_class": name}
+            if (name := getattr(model.transport, "worker_class", None))
+            else {}
+        ),
+    }
 
 
 def _grading_auth(roles):
@@ -925,6 +937,7 @@ def _grade_run(
     extractor_harness,
     extractor_model,
     harness_transport,
+    role_transports,
     sweep,
     capture_report,
 ):
@@ -956,10 +969,18 @@ def _grade_run(
         raise PersonaError("a grading extractor model needs an extractor harness")
     judge_id = judge_model or extractor_id
     harness_judge = _harness_role(
-        "judge", judge_harness, judge_model, harness_transport
+        "judge",
+        judge_harness,
+        judge_model,
+        harness_transport,
+        role_transports.get("judge"),
     )
     harness_extractor = _harness_role(
-        "extractor", extractor_harness, extractor_model, harness_transport
+        "extractor",
+        extractor_harness,
+        extractor_model,
+        harness_transport,
+        role_transports.get("extractor"),
     )
     if harness_extractor is not None:
         extractor = harness_extractor

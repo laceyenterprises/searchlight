@@ -31,7 +31,9 @@ def brief_judge_harnesses(environ=None) -> tuple[str, ...]:
     return names
 
 
-def default_brief_judges(harness_auth, judge_model=None, second_judge_model=None):
+def default_brief_judges(
+    harness_auth, judge_model=None, second_judge_model=None, *, role_transport=None
+):
     from ..judge import Judge
     from ..judge_transport import HarnessJudgeTransport
     from ..live_harness import codex_profile_model
@@ -45,10 +47,18 @@ def default_brief_judges(harness_auth, judge_model=None, second_judge_model=None
     if second_judge_model is not None and len(harnesses) < 2:
         raise ValueError(f"--second-judge-model needs the second judge; {ENV} selects the primary only")
     judges = []
-    for harness, pin in zip(harnesses, pins, strict=False):
-        transport = HarnessJudgeTransport(harness, model_id=pin, harness_auth=harness_auth)
-        if harness == "codex" and pin is None:
-            transport.model_id, transport.model_id_origin = codex_profile_model(os.environ, "default")
+    for role, harness, pin in zip(
+        ("judge", "second-judge"), harnesses, pins, strict=False
+    ):
+        transport = role_transport(role, pin) if role_transport is not None else None
+        if transport is None:
+            transport = HarnessJudgeTransport(
+                harness, model_id=pin, harness_auth=harness_auth
+            )
+            if harness == "codex" and pin is None:
+                transport.model_id, transport.model_id_origin = codex_profile_model(
+                    os.environ, "default"
+                )
         judges.append(Judge(harness, transport))
     return judges
 
@@ -76,6 +86,11 @@ def judge_manifest(judges):
                 "judge_id": judge.judge_id,
                 "model_id": model or UNRECORDED,
                 "model_origin": (origin or "reported") if model else UNRECORDED,
+                **(
+                    {"worker_class": name, "harness": transport.harness_id}
+                    if (name := getattr(transport, "worker_class", None))
+                    else {}
+                ),
             }
         )
     return {"judges": entries, "judge_warnings": warnings}

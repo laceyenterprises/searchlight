@@ -321,3 +321,65 @@ def insight_helpers():
     from types import SimpleNamespace
 
     return SimpleNamespace(run=_run, model=FakeModel, pages=PAGES)
+
+
+class WorkerClassUnavailable(Exception):
+    def __init__(self, names):
+        self.reasons = dict.fromkeys(names, "credentials unavailable")
+        self.earliest_reset_at = "2099-01-01T01:00:00+00:00"
+
+
+class WorkerClassHost:
+    def __init__(self):
+        self.models = {
+            "class-a": "shared",
+            "class-b": "shared",
+            "class-c": "judge-model",
+        }
+        self.harnesses = {
+            "class-a": "claude-code",
+            "class-b": "codex",
+            "class-c": "codex",
+        }
+        self.states = {}
+        self.unavailable = set()
+        self.auth = []
+        self.capacity = []
+        self.chains = {}
+
+    def worker_class_chain(self, name):
+        return [name, *self.chains.get(name, ())]
+
+    def resolve_worker_class(self, name, *, model=None):
+        if model and model != self.models[name]:
+            raise ValueError("disallowed model")
+        return {"harness": self.harnesses[name], "allowed_models": [self.models[name]]}
+
+    def worker_class_capacity(self, names, *, consumer):
+        self.capacity.extend(names)
+        return {
+            name: {
+                "state": self.states.get(name, "ready"),
+                "next_reset_at": "2099-01-01T01:00:00+00:00",
+            }
+            for name in names
+        }
+
+    def worker_class_auth(self, candidates, *, model, consumer, exclude=()):
+        (name,) = candidates
+        self.auth.append(name)
+        if name in self.unavailable:
+            raise WorkerClassUnavailable(candidates)
+        return {
+            "worker_class": name,
+            "harness": self.harnesses[name],
+            "provider": "fixture-provider",
+            "model": model or self.models[name],
+        }
+
+
+@pytest.fixture
+def class_host(monkeypatch):
+    sdk = WorkerClassHost()
+    monkeypatch.setattr("sew.worker_classes.get_host", lambda: sdk)
+    return sdk

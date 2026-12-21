@@ -24,6 +24,7 @@ from typing import Any, Callable, Mapping, Sequence
 
 from ..catalog import module_root
 from ..retrieval_lane import pct, wilson
+from ..worker_classes import model_change_caveats
 from .accounts import account_method_lines, account_summary
 from .catalog import InsightError, load_set
 from .capture import page_capture_status
@@ -803,6 +804,7 @@ def score(
     ):
         caveats.append(GOOGLE_COVERAGE)
     caveats.extend(method.get("capture_warnings", []))
+    caveats.extend(model_change_caveats(method))
     if grading_incomplete:
         caveats.append(f"Excluded from scoring because grading is incomplete: {', '.join(sorted(grading_incomplete))}.")
     if marginal_costs:

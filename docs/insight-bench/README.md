@@ -642,6 +642,45 @@ transport supplies their usage. It prices those tokens against `config/price-tab
 records the rates, date and basis. Missing usage or pricing leaves the grading total
 unavailable, with any priced subtotal shown beside vendor spend.
 
+### Choosing worker classes
+
+Use `--extractor-worker-class` and `--judge-worker-class` for `insight grade`
+and `insight regrade`. For `insight rubric`, use `--writer-worker-class`,
+`--judge-worker-class`, and `--agreement-worker-class`. Each flag accepts an
+ordered list such as `class-a,class-b`. The corresponding environment variables
+are `SEW_EXTRACTOR_WORKER_CLASS`, `SEW_JUDGE_WORKER_CLASS`,
+`SEW_WRITER_WORKER_CLASS`, and `SEW_AGREEMENT_WORKER_CLASS`. A flag takes
+precedence over its environment variable. Agent OS supplies the classes,
+credentials, allowed models, and capacity at runtime. A class's configured
+fallbacks are considered after the explicitly listed candidates. A role can use
+a worker class or a legacy account selector.
+
+```sh
+sew insight grade --run RUN \
+  --extractor-worker-class class-a,class-b --judge-worker-class class-c
+```
+
+A role starts on a ready class that serves its `--<role>-model` pin. If the
+model is omitted, the first selected class supplies the model pin. A resume
+prefers the last bound class when it is still eligible. A usage limit, the
+consecutive `--auth-failure-threshold`, or Agent OS reporting `at_floor` or
+`exhausted` can move the affected role to the next eligible class. The refused
+request is retried there. `--max-account-switches` limits the total swaps per
+invocation. If no candidate can serve the role, grading pauses at its checkpoint
+with the candidate reasons and the earliest known reset.
+
+The model pin normally applies to every swap. To allow a change for a specific
+role, pass `--allow-model-change ROLE` with `--model-change-reason TEXT`.
+The grading metadata and report caveats record each permitted model change.
+
+Grade and regrade check which extracts and judge artifacts still need work.
+Rubric reuses saved replies and selects a class when a role needs a new reply.
+The tree records skipped roles, selected classes and models, candidate refusals,
+and the time, role, old and new classes, trigger, and models for every swap.
+A role found to need work later is bound at its first call. The same remaining-work
+check applies to legacy harness and account flags. Research arms keep their
+configured harnesses and accounts.
+
 ## Layout
 
 ```

@@ -597,7 +597,14 @@ def test_usage_stop_resumes_completed_orders_and_calls(bench, monkeypatch):
     call_counts = [len(model.calls) for model in models.values()]
     rubric.grade_reports(run, **options)
     assert call_counts == [len(model.calls) for model in models.values()]
-    assert before_rerun == {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    assert {p: data for p, data in before_rerun.items() if p != initial_plan} == {
+        p: p.read_bytes() for p in out.rglob("*") if p.is_file() and p != initial_plan
+    }
+    assert read_json(initial_plan)["skipped_model_roles"][-1]["roles"] == [
+        "agreement",
+        "judge",
+        "writer",
+    ]
 
 
 class InventoryJudge(Judge):
@@ -1260,3 +1267,54 @@ def test_balanced_schedule(n, opponents):
     ] * (n - (n * target % 2))
     assert pairings == rubric_stats.schedule(arms[::-1], opponents, 7)
     assert len(pairings) == len(set(pairings))
+
+
+def test_worker_class_rubric_resumes_without_binding_cached_roles(bench, class_host):
+    from sew.worker_classes import WorkerClassRole
+
+    run, set_file = bench
+    writer = Writer()
+    calls = []
+    paused = True
+
+    def worker_transport(*, harness_id, model_id, **options):
+        if model_id == "judge-model":
+            return writer
+
+        class ClassJudge(Judge):
+            def __call__(self, payload):
+                calls.append(self.worker_class)
+                if self.worker_class == "class-a":
+                    raise ClaudeUsageLimit()
+                if paused:
+                    raise ClaudeUsageLimit()
+                return super().__call__(payload)
+
+        return ClassJudge(harness_id)
+
+    options = dict(
+        set_file=set_file,
+        agreement=Judge("codex"),
+        questions=["Q2"],
+        worker_classes={
+            "writer": WorkerClassRole(("class-c",), None),
+            "judge": WorkerClassRole(("class-a", "class-b"), "shared"),
+        },
+        worker_transport=worker_transport,
+    )
+    with pytest.raises(grade.GradeUsageLimit, match="judge role"):
+        rubric.grade_reports(run, **options)
+    assert len(writer.calls) == 2
+    assert calls == ["class-a", "class-b"]
+    paused = False
+    class_host.unavailable.add("class-c")
+    class_host.auth.clear()
+    result = rubric.grade_reports(run, **options)
+    assert len(writer.calls) == 2
+    assert set(class_host.auth) == {"class-b"}
+    schedule = read_json(
+        run / "report-rubric" / rubric.VERSION / result["plan_id"] / "schedule.json"
+    )
+    assert schedule["skipped_model_roles"][-1]["roles"] == ["writer"]
+    (swap,) = schedule["worker_class_switches"]
+    assert (swap["role"], swap["from"], swap["to"]) == ("judge", "class-a", "class-b")
