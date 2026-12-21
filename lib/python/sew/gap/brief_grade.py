@@ -214,6 +214,8 @@ def grade_brief(
     scored = judged["judges"]
     for entry, judge in zip(scored, judges, strict=False):
         entry["model_id"] = judge_model_id(judge.transport)
+        if name := getattr(judge.transport, "worker_class", None):
+            entry["worker_class"] = name
         entry["token_usage"] = getattr(judge.transport, "usage", None)
     if judged["status"] != "scored" or any(j["status"] != "scored" for j in scored):
         return {
@@ -427,6 +429,8 @@ def add_agreement_judge(
     if second.get("status") != "scored":
         raise AgreementUnavailable(", ".join(second.get("errors") or [second["status"]]))
     second["model_id"] = judge_model_id(judge.transport)
+    if name := getattr(judge.transport, "worker_class", None):
+        second["worker_class"] = name
     second["token_usage"] = getattr(judge.transport, "usage", None)
     first = record["judge_scores"][0]
     graded = _scores(second, rubric, answer, forced, rule, decision, correct)

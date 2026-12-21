@@ -356,6 +356,7 @@ def plan_run(
     questions=None,
     workers=1,
     extractor_harness=None,
+    worker_class=None,
     harness_auth=None,
     claude_broker_provider=None,
 ):
@@ -376,7 +377,7 @@ def plan_run(
         if extractor_model not in MODEL_RATES:
             raise PersonaError("extractor model has no verified request bounds")
     else:
-        if extractor_harness not in EXTRACTOR_HARNESSES:
+        if extractor_harness not in EXTRACTOR_HARNESSES and not worker_class:
             raise PersonaError("persona extractor harness must be claude-code")
         if not isinstance(extractor_model, str) or not HARNESS_MODEL_ID.fullmatch(
             extractor_model
@@ -484,6 +485,7 @@ def plan_run(
         pin["extractor_harness"] = {
             "harness": extractor_harness,
             "harness_auth": harness_auth,
+            **({"worker_class": worker_class} if worker_class else {}),
             **(
                 {"claude_broker_provider": claude_broker_provider}
                 if claude_broker_provider

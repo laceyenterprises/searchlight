@@ -285,6 +285,8 @@ def _codex_refusal(
 
 
 class HarnessJudgeTransport:
+    SUPPORTED_HARNESSES = frozenset({"claude-code", "codex"})
+
     def __init__(
         self,
         harness_id: str = "claude-code",
@@ -298,8 +300,9 @@ class HarnessJudgeTransport:
         contract: str = "dimensions",
         retry_non_json: bool = True,
         subscription_only: bool = False,
+        worker_class_auth: Callable[[], Mapping] | None = None,
     ) -> None:
-        if harness_id not in {"claude-code", "codex"}:
+        if harness_id not in self.SUPPORTED_HARNESSES:
             raise ValueError(f"unsupported judge harness: {harness_id}")
         if claude_broker_provider and harness_id != "claude-code":
             raise ValueError(
@@ -314,6 +317,8 @@ class HarnessJudgeTransport:
         self.contract = contract
         self.retry_non_json = retry_non_json
         self.subscription_only = subscription_only
+        self.worker_class_auth = worker_class_auth
+        self.worker_class_stop = None
         # Callers that support the Insight environment setting resolve it before
         # construction, so the request identity and broker request use one value.
         self.claude_broker_provider = (claude_broker_provider or "").strip() or None
@@ -354,6 +359,8 @@ class HarnessJudgeTransport:
             if self.codex_broker_provider
             else {}
         )
+        if self.worker_class_auth is not None:
+            options["receipt"] = self.worker_class_auth()
         try:
             metadata = self._broker_call(
                 lambda remaining: broker_auth.codex_home_auth(
@@ -496,7 +503,11 @@ class HarnessJudgeTransport:
         with tempfile.TemporaryDirectory(prefix="sew-judge-") as directory:
             cwd = Path(directory)
             broker_tokens: list[str] = []
-            auth_source = broker_auth.auth_source(self.harness_auth)
+            auth_source = (
+                "broker"
+                if self.worker_class_auth
+                else broker_auth.auth_source(self.harness_auth)
+            )
             self.auth_source = auth_source
             if self.subscription_only and auth_source not in {"account", "broker"}:
                 self._fail("subscription_login_required")
@@ -512,12 +523,18 @@ class HarnessJudgeTransport:
             def refresh_broker_auth():
                 try:
                     if self.harness_id == "claude-code":
+                        receipt_options = (
+                            {"receipt": self.worker_class_auth()}
+                            if self.worker_class_auth
+                            else {}
+                        )
                         auth_env = self._broker_call(
                             lambda remaining: broker_auth.claude_code_env(
                                 cwd / "broker-log",
                                 model_id=self.model_id,
                                 provider=claude_provider,
                                 timeout_seconds=remaining,
+                                **receipt_options,
                             ),
                             deadline,
                         )
@@ -622,7 +639,11 @@ class HarnessJudgeTransport:
                     if refusal := _claude_usage_limit(outcome, tuple(broker_tokens)):
                         self.attempts -= 1
                         self.last_error = str(refusal)
-                        raise refusal
+                        raise (
+                            self.worker_class_stop(refusal)
+                            if self.worker_class_stop
+                            else refusal
+                        )
                     if (
                         self.broker_provider
                         and outcome.spawn_error is None
@@ -633,9 +654,11 @@ class HarnessJudgeTransport:
                             self.claude_calls_by_provider.get(provider, 0) + 1
                         )
                 elif refusal := _codex_refusal(outcome, tuple(broker_tokens)):
+                    self.last_error = str(refusal)
                     if isinstance(refusal, CodexUsageLimit):
                         self.attempts -= 1
-                    self.last_error = str(refusal)
+                        if self.worker_class_stop is not None:
+                            raise self.worker_class_stop(refusal)
                     raise refusal
                 if outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS:
                     delay = bounded_exponential_delay(

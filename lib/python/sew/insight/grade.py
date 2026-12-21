@@ -45,6 +45,7 @@ from ..judge_transport import (
     HarnessJudgeTransport,
     JudgeTransportError,
 )
+from ..worker_classes import WorkerClassRouter, WorkerClassStop
 from . import answers
 from .accounts import (
     AUTH_FAILURE as _AUTH_FAILURE,
@@ -1265,6 +1266,11 @@ def _describe(model: Model) -> dict[str, Any]:
         "auth_source": getattr(model, "auth_source", None),
         "broker_provider": getattr(model, "broker_provider", None),
         **(
+            {"worker_class": name}
+            if (name := getattr(model, "worker_class", None))
+            else {}
+        ),
+        **(
             {"reported_models": list(reported)}
             if (reported := getattr(model, "reported_models", ()))
             else {}
@@ -1278,6 +1284,8 @@ def _request_identity(
     """Identity confirmed before calling a model; receipts remain separate evidence."""
     descriptor = _describe(model)
     descriptor.pop("reported_models", None)
+    if "worker_class" in descriptor:
+        return {**descriptor, "auth_source": "broker"}
     if hasattr(model, "harness_auth"):
         from ..broker_auth import auth_source
 
@@ -1600,6 +1608,104 @@ def _current_capture_method(page: Mapping[str, Any], pdf_reader: dict[str, str])
     )
 
 
+def _extract_input(record):
+    digest = _sha(record)
+    rendered = answers.render(record) if _has_answer_material(record) else None
+    render_sha = (
+        _sha([rendered.answer_text, rendered.sources, rendered.render])
+        if rendered
+        else None
+    )
+    return digest, rendered, render_sha
+
+
+def _current_extract(cached, record, digest, render_sha):
+    return (
+        cached.get("cell_sha") == digest
+        and cached.get("question_id") == record["question_id"]
+        and cached.get("arm_id") == record["arm_id"]
+        and cached.get("render_sha") == render_sha
+    )
+
+
+def _cluster_checkpoint(path, digest):
+    saved = read_json(path) if path.is_file() else {}
+    return (
+        saved
+        if saved.get("digest") == digest and saved.get("version") == CLUSTER_VERSION
+        else {}
+    )
+
+
+def _page_key(url):
+    return hashlib.sha256(url.encode()).hexdigest()[:20]
+
+
+def _current_verdicts(record, evidence):
+    cached = record.get("verdicts", {})
+    if record.get("version") == VERIFY_VERSION and record.get("digest") == _sha(
+        [VERIFY_VERSION, sorted(cached), evidence]
+    ):
+        return cached
+    return None
+
+
+def _remaining_roles(
+    run_dir, gdir, grading, cells, current_cells, pdf_reader, iset, value_arms
+):
+    for path in cells:
+        cell = read_cell(path)
+        out = gdir / "extract" / cell["question_id"] / f"{cell['arm_id']}.json"
+        if not out.is_file():
+            return {"extractor", "judge"}
+        digest, _, render_sha = _extract_input(cell)
+        if not _current_extract(read_json(out), cell, digest, render_sha):
+            return {"extractor", "judge"}
+    claims = load_claims(run_dir, grading=grading, current_cells=current_cells)
+    clusters = {}
+    texts_by_url = {}
+    for qid, rows in claims.items():
+        checkpoint = _cluster_checkpoint(
+            gdir / "clusters" / f"{qid}.json", _cluster_digest(rows)
+        )
+        if not checkpoint or checkpoint["truncated"]:
+            return {"judge"}
+        clusters[qid] = checkpoint
+        for row in rows:
+            if url := row.get("url"):
+                texts_by_url.setdefault(url, set()).add(row["text"])
+    for url, texts in texts_by_url.items():
+        key = _page_key(url)
+        page = _reusable_page(gdir / "pages" / f"{key}.json", url, pdf_reader)
+        if page is None:
+            return {"judge"}
+        out = gdir / "verify" / f"{key}.json"
+        verdicts = (
+            _current_verdicts(read_json(out), _digest_page(page))
+            if out.is_file()
+            else None
+        )
+        if page["status"] == "captured" and (
+            verdicts is None or texts - verdicts.keys()
+        ):
+            return {"judge"}
+        if verdicts is None or texts - verdicts.keys():
+            # A changed verification result can invalidate the cached valuation.
+            if value_arms:
+                return {"judge"}
+    if value_arms:
+        support = supported_claims(run_dir, claims, grading=grading)
+        for qid, rows in claims.items():
+            texts = judged_texts(clusters[qid], rows, support, qid)
+            out = gdir / "judge" / f"{qid}.json"
+            if texts and (
+                not out.is_file()
+                or read_json(out).get("digest") != judge_digest(texts, iset)
+            ):
+                return {"judge"}
+    return set()
+
+
 def grade_run(
     run_dir: Path,
     *,
@@ -1625,6 +1731,8 @@ def grade_run(
     account_switch_reason: str | None = None,
     sweep: bool = True,
     lock_deadline: float = 0,
+    worker_classes=None,
+    worker_transport=HarnessJudgeTransport,
 ) -> dict[str, Any]:
     """Grade a run. ``extractor`` and ``judge`` build one model per worker thread.
 
@@ -1677,16 +1785,36 @@ def grade_run(
     if tree_exists and fresh_tree:
         raise InsightError(f"grading tree {grading!r} already exists")
 
-    def describe_transports():
-        models = {"extractor": extractor(), "judge": judge()}
+    worker_classes = worker_classes or {}
+    factories = {"extractor": extractor, "judge": judge}
+    legacy_roles = factories.keys() - worker_classes.keys()
+    needed = set(factories) if cells else set()
+
+    def describe_transports(previous=None):
+        models = {
+            kind: factory()
+            for kind, factory in factories.items()
+            if kind in legacy_roles
+        }
         identities = {
             kind: _request_identity(
                 instance,
-                require_provider=not topic and not claude_token_pool,
-                role=kind if not topic else None,
+                require_provider=not topic and not claude_token_pool and kind in needed,
+                role=kind if not topic and kind in needed else None,
             )
             for kind, instance in models.items()
         }
+        for kind in legacy_roles - needed:
+            identity = identities[kind]
+            old = (previous or {}).get(kind) or {}
+            if (
+                identity["harness"] == CODEX_SPEC.id
+                and identity["broker_provider"] is None
+            ):
+                if old and "broker_provider" not in old:
+                    identity.pop("broker_provider")
+                else:
+                    identity["broker_provider"] = old.get("broker_provider")
         descriptors = {kind: _describe(instance) for kind, instance in models.items()}
         return models, identities, descriptors
 
@@ -1694,10 +1822,11 @@ def grade_run(
     meta = {}
     meta_path = gdir / "grading.json"
     persist = partial(write_json, meta_path, meta, private=private, durable=True)
+    consumer = consumer_tag("grade", manifest.get("run_id", run_dir.name), grading)
     router = (
         AccountRouter(
             claude_token_pool,
-            consumer_tag("grade", manifest.get("run_id", run_dir.name), grading),
+            consumer,
             max_account_switches,
             auth_failure_threshold or DEFAULT_AUTH_FAILURE_THRESHOLD,
             lock,
@@ -1707,6 +1836,22 @@ def grade_run(
         if claude_token_pool
         else None
     )
+    workers_router = (
+        WorkerClassRouter(
+            worker_classes,
+            consumer,
+            lock,
+            meta,
+            persist,
+            max_switches=max_account_switches,
+            auth_threshold=auth_failure_threshold or DEFAULT_AUTH_FAILURE_THRESHOLD,
+            other_switches=lambda: router.generation if router else 0,
+        )
+        if worker_classes
+        else None
+    )
+    if router is not None and workers_router is not None:
+        router.other_switches = lambda: workers_router.switches
     # Fresh regrades must be able to retry initial account selection with the
     # same output name. Probes that can switch accounts still need the tree lock.
     bound_fresh = fresh_tree and router is not None
@@ -1717,17 +1862,20 @@ def grade_run(
     if described:
         initial_models, requests, initial_descriptors = describe_transports()
     if bound_fresh:
-        requests = router.bind(requests, None)
+        requests = router.bind(requests, None, roles=needed)
         meta.pop("requests")
     if probed:
-        _preflight_models(initial_models, requests)
+        _preflight_models(
+            initial_models,
+            {role: requests[role] for role in requests if role in needed},
+        )
     elif not tree_exists and router is not None:
         _preflight_models(
             initial_models,
             {
                 role: request
                 for role, request in requests.items()
-                if request["harness"] == CODEX_SPEC.id
+                if role in needed and request["harness"] == CODEX_SPEC.id
             },
         )
     try:
@@ -1751,6 +1899,7 @@ def grade_run(
     usage_stop = None
     pool_stop = None
     provider_stop = None
+    legacy_switches = 0
     fd = os.open(gdir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         _wait_for_lock(
@@ -1812,18 +1961,53 @@ def grade_run(
                 meta["pdf_reader"],
             ]
         meta["pdf_reader"] = pdf_reader
-        if not described:
-            initial_models, requests, initial_descriptors = describe_transports()
+        if tree_exists:
+            needed = _remaining_roles(
+                run_dir,
+                gdir,
+                grading,
+                cells,
+                current_cells if manifest.get("version") == RUN_VERSION else None,
+                pdf_reader,
+                iset,
+                value_arms,
+            )
         previous_requests = meta.get("requests")
         if previous_requests is None and any(gdir.glob("extract/*/*.json")):
-            previous_requests = {kind: meta.get(kind) for kind in requests}
+            previous_requests = {kind: meta.get(kind) for kind in legacy_roles}
+        previous_classes = meta.get("worker_class_roles", {})
+        if previous_classes.keys() - worker_classes.keys() or (
+            worker_classes
+            and previous_requests
+            and previous_requests.keys() & worker_classes.keys()
+        ):
+            raise InsightError(
+                "grading model/auth identity changed; regrade in a new tree"
+            )
+        if not described:
+            initial_models, requests, initial_descriptors = describe_transports(
+                previous_requests
+            )
+        def record_skipped_roles():
+            skipped = sorted(factories.keys() - needed)
+            if skipped and not topic:
+                meta.setdefault("skipped_model_roles", []).append(
+                    {"time": started_at, "roles": skipped}
+                )
+                if meta_path.is_file():
+                    persist()
+
         if router is not None:
             if bound_fresh and previous_requests is None:
                 meta["requests"] = requests
             else:
-                requests = router.bind(requests, previous_requests)
+                try:
+                    requests = router.bind(requests, previous_requests, roles=needed)
+                except GradeUsageLimit:
+                    record_skipped_roles()
+                    raise
+            record_skipped_roles()
         else:
-            consumer = consumer_tag("grade", manifest.get("run_id", run_dir.name), grading)
             comparable = adopt_legacy_codex_providers(previous_requests, requests)
             check_requests(
                 comparable,
@@ -1838,8 +2022,12 @@ def grade_run(
                 )
                 persist()
                 raise GradeUsageLimit(None, reason="Account switch limit reached")
+            record_skipped_roles()
             if auth_failure_threshold is not None and not probed:
-                _preflight_models(initial_models, requests)
+                _preflight_models(
+                    initial_models,
+                    {role: requests[role] for role in requests if role in needed},
+                )
             if switched:
                 record_switch(
                     meta,
@@ -1851,6 +2039,9 @@ def grade_run(
                     decision=account_switch_reason,
                 )
                 persist()
+                legacy_switches += 1
+                if workers_router is not None:
+                    workers_router.switches += 1
             meta["requests"] = requests
         for kind, descriptor in initial_descriptors.items():
             meta.setdefault(kind, descriptor)
@@ -1870,25 +2061,87 @@ def grade_run(
         os.close(fd)
         raise
 
+    prepared = needed.copy()
+
+    def prepare_legacy(kind):
+        nonlocal legacy_switches
+        with lock:
+            if kind in prepared or auth_failure_threshold is None:
+                prepared.add(kind)
+                return
+            if stopped.is_set():
+                raise _GradePaused
+            initial = initial_models[kind]
+            if requests[kind].get("pool"):
+                if router.provider is None:
+                    requests.update(
+                        router.bind(requests, meta["requests"], roles={kind})
+                    )
+                _preflight_models({kind: initial}, {kind: requests[kind]}, router)
+            else:
+                identity = _request_identity(initial, role=kind)
+                current = {kind: identity}
+                comparable = adopt_legacy_codex_providers(
+                    {kind: requests[kind]}, current
+                )
+                check_requests(
+                    comparable,
+                    current,
+                    router is None and account_switch_reason is not None,
+                    allow_codex_provider_change=True,
+                )
+                switched = comparable != current
+                switches = workers_router.switches if workers_router else legacy_switches
+                if switched and switches >= max_account_switches:
+                    record_switch(
+                        meta, dict(requests), None, "pool_exhausted", None, consumer
+                    )
+                    persist()
+                    raise GradeUsageLimit(None, reason="Account switch limit reached")
+                _preflight_models({kind: initial}, current, router)
+                previous = dict(requests)
+                requests[kind] = identity
+                if switched:
+                    record_switch(
+                        meta,
+                        previous,
+                        dict(requests),
+                        "operator",
+                        None,
+                        consumer,
+                        decision=account_switch_reason,
+                    )
+                    legacy_switches += 1
+                    if workers_router is not None:
+                        workers_router.switches += 1
+                    persist()
+            prepared.add(kind)
+
     def model(
         kind: str,
         record_reply: Callable[[Mapping[str, Any], Any], None] | None = None,
     ) -> Model:
-        def instance_for_thread(provider, generation) -> Model:
+        def instance_for_thread(provider, generation, worker_binding) -> Model:
             # Cluster rounds judge on their own threads, each with its own model.
             binding = getattr(local, kind, None)
-            if binding is None or binding[0] != generation:
-                instance = (extractor if kind == "extractor" else judge)()
-                if generation is not None:
+            key = worker_binding if worker_binding is not None else generation
+            if binding is None or binding[0] != key:
+                instance = (
+                    workers_router.transport(kind, worker_binding, worker_transport)
+                    if worker_binding is not None
+                    else factories[kind]()
+                )
+                if worker_binding is None and generation is not None:
                     instance.claude_broker_provider = provider
                 elif (
-                    not topic
+                    worker_binding is None
+                    and not topic
                     and isinstance(instance, HarnessJudgeTransport)
                     and requests[kind]["harness"] == CODEX_SPEC.id
                     and requests[kind]["auth_source"] == "broker"
                 ):
                     instance.expected_codex_provider = requests[kind]["broker_provider"]
-                binding = (generation, instance)
+                binding = (key, instance)
                 setattr(local, kind, binding)
             return binding[1]
 
@@ -1909,20 +2162,22 @@ def grade_run(
                     )
                 stats["model_calls"] += 1
 
-        def count_retry(generation):
+        def count_retry(generation, worker_binding):
             nonlocal auth_failures
             with lock:
-                if generation is not None:
+                if worker_binding is not None:
+                    workers_router.clear_auth_failures(kind, worker_binding)
+                elif generation is not None:
                     router.clear_auth_failures(generation)
                 elif not stopped.is_set():
                     auth_failures = 0
             count_attempt()
 
-        def dispatch(payload, provider=None, generation=None):
+        def dispatch(payload, provider=None, generation=None, worker_binding=None):
             nonlocal auth_failures, provider_stop, usage_stop
             if stopped.is_set():
                 raise _GradePaused
-            instance = instance_for_thread(provider, generation)
+            instance = instance_for_thread(provider, generation, worker_binding)
             count_attempt()
             refused = False
             auth_failed = False
@@ -1931,12 +2186,15 @@ def grade_run(
                     if record_reply is not None:
                         return instance(
                             payload,
-                            before_retry=partial(count_retry, generation),
+                            before_retry=partial(
+                                count_retry, generation, worker_binding
+                            ),
                             preserve_payload_order=True,
                             record_reply=lambda reply: record_reply(payload, reply),
                         )
                     return instance(
-                        payload, before_retry=partial(count_retry, generation)
+                        payload,
+                        before_retry=partial(count_retry, generation, worker_binding),
                     )
                 reply = instance(payload)
                 if record_reply is not None:
@@ -1946,7 +2204,7 @@ def grade_run(
                 refused = True
                 with lock:
                     stats["model_calls"] -= 1
-                    if generation is None:
+                    if generation is None and worker_binding is None:
                         if usage_stop is None or (
                             not usage_stop.reset_at and exc.reset_at
                         ):
@@ -1962,11 +2220,15 @@ def grade_run(
                 raise _GradePaused from exc
             except JudgeTransportError as exc:
                 auth_failed = _auth_failure(exc)
+                if auth_failed and worker_binding is not None:
+                    with lock:
+                        stats["model_calls"] -= 1
                 raise
             finally:
                 with lock:
                     if (
                         generation is None
+                        and worker_binding is None
                         and auth_failure_threshold is not None
                         and not stopped.is_set()
                     ):
@@ -1974,12 +2236,22 @@ def grade_run(
                         if auth_failures >= auth_failure_threshold:
                             stopped.set()
                     descriptor = _describe(instance)
-                    reported = set(meta[kind].get("reported_models", ())) | set(
+                    reported = set(meta.get(kind, {}).get("reported_models", ())) | set(
                         descriptor.get("reported_models", ())
                     )
                     if reported:
                         descriptor["reported_models"] = sorted(reported)
-                    if generation is None or generation == router.generation:
+                    if worker_binding is not None:
+                        if workers_router.bindings[kind] is worker_binding:
+                            meta[kind] = {
+                                **descriptor,
+                                "worker_class": worker_binding["worker_class"],
+                            }
+                        elif reported:
+                            meta.setdefault(kind, {})["reported_models"] = sorted(
+                                reported
+                            )
+                    elif generation is None or generation == router.generation:
                         if generation is not None:
                             descriptor.update(
                                 broker_provider=provider, pool=claude_token_pool
@@ -1993,21 +2265,40 @@ def grade_run(
                         _meter_provider_calls(
                             meter,
                             instance,
-                            provider or requests[kind].get("broker_provider"),
+                            provider or requests.get(kind, {}).get("broker_provider"),
                             launched=not (refused or auth_failed),
                         )
 
         def call(payload):
             nonlocal pool_stop
-            if router is None or not requests[kind].get("pool"):
-                return dispatch(payload)
+            if stopped.is_set():
+                raise _GradePaused
             try:
+                if kind in worker_classes:
+                    return workers_router.call(
+                        kind, lambda binding: dispatch(payload, worker_binding=binding)
+                    )
+                prepare_legacy(kind)
+                if router is None or not requests[kind].get("pool"):
+                    return dispatch(payload)
                 return router.call(kind, partial(dispatch, payload))
-            except GradeUsageLimit as exc:
+            except (GradeUsageLimit, WorkerClassStop) as exc:
+                stop = (
+                    exc
+                    if isinstance(exc, GradeUsageLimit)
+                    else GradeUsageLimit(None, reason=str(exc))
+                )
                 with lock:
-                    pool_stop = exc
+                    pool_stop = stop
                     stopped.set()
-                raise ClaudeUsageLimit(exc.reset_at) from None
+                raise ClaudeUsageLimit(stop.reset_at) from None
+            except InsightError as exc:
+                if kind not in prepared:
+                    with lock:
+                        pool_stop = exc
+                        stopped.set()
+                    raise _GradePaused from exc
+                raise
 
         return call
 
@@ -2015,7 +2306,7 @@ def grade_run(
     def resumable_model(kind, out, input_digest, record_reply=None):
         # Clustering already saves verdicts by batch. These jobs commit their
         # verdicts together, so retain successful replies if Codex stops mid-job.
-        if requests[kind]["harness"] != CODEX_SPEC.id:
+        if kind not in worker_classes and requests[kind]["harness"] != CODEX_SPEC.id:
             yield model(kind, record_reply)
             return
         checkpoint = (
@@ -2118,10 +2409,18 @@ def grade_run(
                 {
                     role: request
                     for role, request in requests.items()
-                    if tree_exists or request["harness"] != CODEX_SPEC.id
+                    if role in needed
+                    and (tree_exists or request["harness"] != CODEX_SPEC.id)
                 },
                 router,
             )
+        if workers_router is not None:
+            for role in factories:
+                if role in needed and role in worker_classes:
+                    try:
+                        workers_router.bind(role)
+                    except WorkerClassStop as exc:
+                        raise GradeUsageLimit(None, reason=str(exc)) from None
         for sweeping in (False, True):
             if sweeping:
                 # One more attempt for what ended on a transient outcome: drop those
@@ -2136,22 +2435,15 @@ def grade_run(
             # 1. extract
             def extract(path: Path) -> None:
                 record = read_cell(path)
-                out = gdir / "extract" / record["question_id"] / f"{record['arm_id']}.json"
-                digest = _sha(record)
-                rendered = answers.render(record) if _has_answer_material(record) else None
-                render_sha = (
-                    _sha([rendered.answer_text, rendered.sources, rendered.render])
-                    if rendered
-                    else None
+                out = (
+                    gdir
+                    / "extract"
+                    / record["question_id"]
+                    / f"{record['arm_id']}.json"
                 )
+                digest, rendered, render_sha = _extract_input(record)
                 if out.is_file():
-                    cached = read_json(out)
-                    if (
-                        cached.get("cell_sha") == digest
-                        and cached.get("question_id") == record["question_id"]
-                        and cached.get("arm_id") == record["arm_id"]
-                        and cached.get("render_sha") == render_sha
-                    ):
+                    if _current_extract(read_json(out), record, digest, render_sha):
                         return
                     out.unlink()
                 question = iset.question(record["question_id"])["text"]
@@ -2224,7 +2516,7 @@ def grade_run(
             late_cells: set[str] = set()
 
             def page_path(url: str) -> Path:
-                key = hashlib.sha256(url.encode()).hexdigest()[:20]
+                key = _page_key(url)
                 return gdir / "pages" / f"{key}.json"
 
             def reusable_page(url: str) -> dict[str, Any] | None:
@@ -2319,12 +2611,8 @@ def grade_run(
             for qid in sorted(claims.keys() - failed_questions):
                 out = gdir / "clusters" / f"{qid}.json"
                 digest = _cluster_digest(claims[qid])
-                checkpoint = read_json(out) if out.is_file() else {}
-                if (
-                    checkpoint.get("digest") != digest
-                    or checkpoint.get("version") != CLUSTER_VERSION
-                ):
-                    checkpoint = {}
+                checkpoint = _cluster_checkpoint(out, digest)
+                if not checkpoint:
                     out.unlink(missing_ok=True)
                     (gdir / "judge" / f"{qid}.json").unlink(missing_ok=True)
                 if not checkpoint or checkpoint["truncated"]:
@@ -2381,7 +2669,7 @@ def grade_run(
 
             # 3. verify, once per cited page
             def verify(url: str) -> None:
-                key = hashlib.sha256(url.encode()).hexdigest()[:20]
+                key = _page_key(url)
                 out = gdir / "verify" / f"{key}.json"
                 texts = sorted(by_url[url])
                 page = grounding_pages.get(url) or ensure_page(url)
@@ -2389,11 +2677,8 @@ def grade_run(
                 verdicts = {}
                 if out.is_file():
                     record = read_json(out)
-                    cached = record.get("verdicts", {})
-                    if (
-                        record.get("version") == VERIFY_VERSION
-                        and record.get("digest") == _sha([VERIFY_VERSION, sorted(cached), evidence])
-                    ):
+                    cached = _current_verdicts(record, evidence)
+                    if cached is not None:
                         verdicts = cached
                     else:
                         if record.get("version") != VERIFY_VERSION:

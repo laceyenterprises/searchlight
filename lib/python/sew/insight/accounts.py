@@ -78,7 +78,7 @@ def consumer_tag(command, run_id, tree):
 def claude_broker(identity):
     return (
         identity["harness"] == claude_code.SPEC.id
-        and identity["auth_source"] == "broker"
+        and identity.get("auth_source") == "broker"
     )
 
 
@@ -91,8 +91,8 @@ def adopt_legacy_codex_providers(previous, requests):
         old = previous.get(role)
         if (
             identity["harness"] == codex.SPEC.id
-            and identity["auth_source"] == "broker"
-            and identity["broker_provider"] is not None
+            and identity.get("auth_source") == "broker"
+            and identity.get("broker_provider") is not None
             and isinstance(old, dict)
             and old.get("broker_provider") is None
             and {**old, "broker_provider": identity["broker_provider"]} == identity
@@ -118,7 +118,7 @@ def check_requests(
                     or (
                         allow_codex_provider_change
                         and identity["harness"] == codex.SPEC.id
-                        and identity["auth_source"] == "broker"
+                        and identity.get("auth_source") == "broker"
                     )
                 )
                 and {
@@ -178,6 +178,7 @@ class AccountRouter:
         self.persist = persist
         self.provider = None
         self.generation = 0
+        self.other_switches = lambda: 0
         self.refused = {}
         self.auth_failures = 0
         self.terminal = None
@@ -232,7 +233,7 @@ class AccountRouter:
             for role, request in requests.items()
         }
 
-    def bind(self, requests, previous):
+    def bind(self, requests, previous, *, roles=None):
         with self.lock:
             requests = {
                 role: {**identity, "pool": self.pool}
@@ -246,8 +247,29 @@ class AccountRouter:
                 )
             comparable = adopt_legacy_codex_providers(previous, requests)
             check_requests(comparable, requests, True)
-            provider, requests = self._select(requests)
-            if comparable is not None and comparable != requests:
+            active = [
+                role
+                for role, identity in requests.items()
+                if claude_broker(identity) and (roles is None or role in roles)
+            ]
+            if not active:
+                for role, request in requests.items():
+                    if request.get("pool"):
+                        request["broker_provider"] = (
+                            (previous or {}).get(role) or {}
+                        ).get("broker_provider")
+                self.meta["requests"] = requests
+                return requests
+            provider, requests = self._select(requests, active[0])
+            if (
+                comparable is not None
+                and comparable != requests
+                and any(
+                    identity.get("pool") and identity.get("broker_provider")
+                    for identity in comparable.values()
+                    if isinstance(identity, dict)
+                )
+            ):
                 self._check_switch_limit(previous)
                 self._switch(previous, requests, "resume")
             self.provider = provider
@@ -255,7 +277,7 @@ class AccountRouter:
             return requests
 
     def _check_switch_limit(self, previous, *, trigger=None):
-        if self.generation < self.max_switches:
+        if self.generation + self.other_switches() < self.max_switches:
             return
         record_switch(
             self.meta, previous, None, "pool_exhausted", self.pool, self.consumer

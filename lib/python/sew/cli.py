@@ -461,9 +461,15 @@ def _bakeoff_grade(args: argparse.Namespace) -> int:
     if not args.dry_run and os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(f"grading spawns a live judge; set {LIVE_ENV}=1")
     judges = []
+    roles = ("judge", "second-judge")
+    classes = getattr(args, "worker_classes", {})
     selected_auth = (
         broker_auth.auth_source(args.harness_auth)
-        if args.judge_harness or args.second_judge_harness
+        if any(
+            getattr(args, role.replace("-", "_") + "_harness")
+            for role in roles
+            if role not in classes
+        )
         else None
     )
     if selected_auth:
@@ -472,17 +478,28 @@ def _bakeoff_grade(args: argparse.Namespace) -> int:
             f"({'explicit' if args.harness_auth else 'auto-selected'})",
             file=sys.stderr,
         )
-    for harness, model in (
-        (args.judge_harness, args.judge_model),
-        (args.second_judge_harness, args.second_judge_model),
-    ):
-        if harness:
+    for role in roles:
+        key = role.replace("-", "_")
+        harness, model = getattr(args, key + "_harness"), getattr(args, key + "_model")
+        options = dict(
+            timeout_seconds=args.judge_timeout_seconds,
+            max_total_tokens=args.judge_max_tokens,
+        )
+        transport = (
+            _single_worker_transport(args, role, model, **options)
+            if not args.dry_run
+            else None
+        )
+        if transport is not None:
+            judges.append(
+                Judge(
+                    f"{transport.harness_id}:{transport.model_id}:{len(judges) + 1}:{transport.worker_class}",
+                    transport,
+                )
+            )
+        elif harness:
             transport = HarnessJudgeTransport(
-                harness,
-                model,
-                timeout_seconds=args.judge_timeout_seconds,
-                max_total_tokens=args.judge_max_tokens,
-                harness_auth=selected_auth,
+                harness, model, harness_auth=selected_auth, **options
             )
             judges.append(
                 Judge(f"{harness}:{model or 'default'}:{len(judges) + 1}", transport)
@@ -648,6 +665,146 @@ def _agent(args: argparse.Namespace) -> int:
     return 0
 
 
+def _add_worker_class_flags(parser, *roles, swaps=False):
+    parser.set_defaults(worker_class_roles=roles)
+    for role in roles:
+        parser.add_argument(
+            f"--{role}-worker-class",
+            metavar="A[,B,...]",
+            help=f"ordered Agent OS classes (or SEW_{role.upper().replace('-', '_')}_WORKER_CLASS)",
+        )
+    if swaps:
+        parser.add_argument(
+            "--allow-model-change", action="append", choices=roles, default=[]
+        )
+        parser.add_argument("--model-change-reason", metavar="TEXT")
+
+
+def _worker_class_options(args):
+    from .worker_classes import worker_class_sdk
+
+    classes = {}
+    for role in getattr(args, "worker_class_roles", ()):
+        attr = role.replace("-", "_") + "_worker_class"
+        value = getattr(args, attr)
+        source = None
+        if value is None:
+            source = "SEW_" + attr.upper()
+            value = os.environ.get(source)
+        if value is None:
+            continue
+        candidates = tuple(part.strip() for part in value.split(","))
+        if not all(candidates):
+            raise SchemaError(f"--{role}-worker-class requires non-empty class names")
+        classes[role] = candidates
+        if source:
+            print(
+                f"{role} worker classes from {source}: {', '.join(candidates)}",
+                file=sys.stderr,
+            )
+    if classes:
+        worker_class_sdk()
+        legacy = getattr(args, "worker_class_roles", ())
+        remaining = {
+            getattr(args, role.replace("-", "_") + "_harness", None)
+            for role in legacy
+            if role not in classes
+        }
+        if "agreement" in legacy and "agreement" not in classes:
+            remaining.add(
+                args.agreement_judge
+                or (
+                    CODEX_SPEC.id
+                    if args.judge_harness == CLAUDE_CODE_SPEC.id
+                    else CLAUDE_CODE_SPEC.id
+                )
+            )
+        for flag, harness in (
+            ("claude_broker_provider", CLAUDE_CODE_SPEC.id),
+            ("claude_token_pool", CLAUDE_CODE_SPEC.id),
+            ("codex_broker_provider", CODEX_SPEC.id),
+        ):
+            configured = getattr(args, flag, None) or (
+                hasattr(args, flag) and os.environ.get("SEW_" + flag.upper())
+            )
+            if configured and harness not in remaining:
+                role_flags = ", ".join(f"--{role}-worker-class" for role in classes)
+                raise SchemaError(
+                    f"{role_flags} cannot be combined with --{flag.replace('_', '-')} for the same role"
+                )
+    allowed = set(getattr(args, "allow_model_change", ()))
+    reason = getattr(args, "model_change_reason", None)
+    if allowed - classes.keys():
+        raise SchemaError(
+            "--allow-model-change requires a worker class for each named role"
+        )
+    if (
+        bool(allowed) != bool(reason and reason.strip())
+        or reason is not None
+        and not allowed
+    ):
+        raise SchemaError(
+            "--allow-model-change and a non-empty --model-change-reason must be used together"
+        )
+    return classes
+
+
+def _worker_role(args, role, model, *, required_harness=None, **options):
+    from .worker_classes import WorkerClassRole
+
+    candidates = getattr(args, "worker_classes", {}).get(role)
+    if candidates is None:
+        return None
+    allowed = role in getattr(args, "allow_model_change", ())
+    return WorkerClassRole(
+        candidates,
+        model,
+        args.model_change_reason.strip() if allowed else None,
+        options,
+        required_harness=required_harness,
+    )
+
+
+def _single_worker_transport(args, role, model, *, preview=False, **options):
+    import threading
+
+    from .worker_classes import WorkerClassRouter
+
+    config = _worker_role(args, role, model, **options)
+    if config is None:
+        return None
+    consumer = "sew-" + args.func.__name__.strip("_").replace("_", "-")
+    router = WorkerClassRouter(
+        {role: config}, consumer, threading.RLock(), {}, lambda: None
+    )
+    if preview:
+        return router.preview(role)
+    binding = router.bind(role)
+    name = binding["worker_class"]
+    print(
+        f"{role} worker class {name} ({binding['harness']}, {binding['model']})",
+        file=sys.stderr,
+    )
+
+    def create():
+        return router.transport(
+            role, binding, HarnessJudgeTransport, stop_on_limit=True
+        )
+
+    transport = create()
+    transport.new_worker_transport = create
+    return transport
+
+
+def _role_model(args, role):
+    model = getattr(args, role.replace("-", "_") + "_model", None)
+    if model and model.strip():
+        return model.strip()
+    if role in getattr(args, "worker_classes", {}):
+        return None
+    raise SchemaError(f"pin --{role}-model to a non-empty model id")
+
+
 def _claude_provider_auth(args, harnesses):
     # The insight run's API-key choice applies to retrieval, not grading or writing.
     selected = broker_auth.auth_source(
@@ -774,7 +931,34 @@ def _persona_run(args):
     from .persona.catalog import load_set
     from .persona.run import load_tools, plan_run, read_json, run, study_dir
 
+    if not args.dry_run:
+        if args.questions:
+            raise SchemaError("--questions is for dry-run inspection")
+        if os.environ.get(LIVE_ENV) != "1":
+            raise SchemaError(
+                f"a persona run makes paid calls; set {LIVE_ENV}=1 (or use --dry-run)"
+            )
     study = load_set(args.set)
+    model_id = _role_model(args, "extractor")
+    worker = _single_worker_transport(
+        args,
+        "extractor",
+        model_id,
+        preview=args.dry_run,
+        contract="json",
+        timeout_seconds=args.judge_timeout_seconds,
+        retry_non_json=False,
+        subscription_only=True,
+    )
+    worker_class = None
+    if worker and args.dry_run:
+        args.extractor_harness = worker["harness"]
+        args.extractor_model = worker["model"]
+        worker_class = worker["worker_class"]
+    elif worker:
+        args.extractor_harness = worker.harness_id
+        args.extractor_model = worker.model_id
+        worker_class = worker.worker_class
     if not args.extractor_harness and (
         args.harness_auth or args.claude_broker_provider
     ):
@@ -790,7 +974,11 @@ def _persona_run(args):
             raise SchemaError(
                 "--judge-timeout-seconds must be finite and strictly positive"
             )
-        auth = _claude_provider_auth(args, [args.extractor_harness])
+        auth = (
+            "broker"
+            if worker
+            else _claude_provider_auth(args, [args.extractor_harness])
+        )
     plan = plan_run(
         study,
         study_dir(study, args.run_dir),
@@ -799,6 +987,7 @@ def _persona_run(args):
         extractor_harness=args.extractor_harness,
         harness_auth=auth,
         claude_broker_provider=args.claude_broker_provider,
+        worker_class=worker_class,
         max_usd=args.max_usd,
         arm_max_usd=args.arm_max_usd,
         x_request_max_usd=args.x_request_max_usd,
@@ -813,12 +1002,6 @@ def _persona_run(args):
             )
         )
         return 0
-    if args.questions:
-        raise SchemaError("--questions is for dry-run inspection")
-    if os.environ.get(LIVE_ENV) != "1":
-        raise SchemaError(
-            f"a persona run makes paid calls; set {LIVE_ENV}=1 (or use --dry-run)"
-        )
     approved = None
     if args.approved_plan:
         document = read_json(args.approved_plan)
@@ -831,7 +1014,7 @@ def _persona_run(args):
     if args.extractor_harness:
 
         def factory(harness, model):
-            return HarnessJudgeTransport(
+            return worker or HarnessJudgeTransport(
                 harness_id=harness,
                 model_id=model,
                 contract="json",
@@ -861,8 +1044,31 @@ def _persona_grade(args):
         raise SchemaError("--judge-timeout-seconds must be finite and strictly positive")
     study = load_set(args.set)
     directory = study_dir(study, args.run_dir)
-    harnesses = [h for h in (args.extractor_harness, args.judge_harness) if h]
-    if not harnesses and (
+    workers = {
+        role: worker
+        for role in ("extractor", "judge")
+        if (
+            worker := _single_worker_transport(
+                args,
+                role,
+                getattr(args, role + "_model"),
+                contract="json",
+                timeout_seconds=args.judge_timeout_seconds,
+                retry_non_json=False,
+                subscription_only=True,
+            )
+        )
+    }
+    legacy_harnesses = [
+        getattr(args, role + "_harness")
+        for role in ("extractor", "judge")
+        if role not in workers
+    ]
+    for role, worker in workers.items():
+        setattr(args, role + "_harness", worker.harness_id)
+        setattr(args, role + "_model", worker.model_id)
+    harnesses = [h for h in legacy_harnesses if h]
+    if not (harnesses or workers) and (
         args.harness_auth or args.claude_broker_provider or args.extractor_model
     ):
         raise SchemaError(
@@ -901,6 +1107,7 @@ def _persona_grade(args):
         extractor_harness=args.extractor_harness,
         extractor_model=args.extractor_model,
         harness_transport=factory,
+        **({"role_transports": workers} if workers else {}),
         capture_report=capture,
     )
     ungraded = sum(cell["status"] == "ungraded" for cell in result["cells"])
@@ -959,14 +1166,13 @@ def _topic_validate(args):
 def _topic_expand(args):
     from .topic.expansion import expand_topic
 
-    model_id = args.extractor_model.strip()
-    if not model_id:
-        raise SchemaError("pin --extractor-model to a non-empty model id")
-    model = HarnessJudgeTransport(
-        harness_id=args.extractor_harness,
-        model_id=model_id,
-        contract="json",
-    )
+    model_id = _role_model(args, "extractor")
+    model = _single_worker_transport(args, "extractor", model_id, contract="json")
+    if model is None:
+        model = HarnessJudgeTransport(
+            harness_id=args.extractor_harness, model_id=model_id, contract="json"
+        )
+    model_id = model.model_id
     output = expand_topic(args.topic, model=model, model_id=model_id, out=args.out)
     print(f"Wrote {output}")
     return 0
@@ -989,9 +1195,21 @@ def _topic_run(args):
             else [part.strip() for part in value.split(",") if part.strip()]
         )
 
+    model_id = _role_model(args, "extractor")
+    preview = args.dry_run or args.release_confirmed_hold is not None
+    if not preview and os.environ.get(LIVE_ENV) != "1":
+        raise SchemaError(
+            f"a topic run makes paid provider calls. Set {LIVE_ENV}=1 or use --dry-run"
+        )
+    worker = _single_worker_transport(
+        args, "extractor", model_id,
+        preview=preview, contract="json", retry_non_json=False,
+    )
+    if worker:
+        model_id = worker["model"] if preview else worker.model_id
     plan = plan_topic_run(
         args.topic,
-        extractor_model=args.extractor_model,
+        extractor_model=model_id,
         run_id=args.run,
         clusters=ids(args.clusters),
         questions=ids(args.questions),
@@ -1009,10 +1227,10 @@ def _topic_run(args):
     if args.dry_run:
         print(json.dumps(topic_dry_run(plan), indent=2, sort_keys=True))
         return 0
-    return _execute_topic_plan(args, plan)
+    return _execute_topic_plan(args, plan, worker)
 
 
-def _execute_topic_plan(args, plan):
+def _execute_topic_plan(args, plan, worker=None):
     from .topic.run import execute_topic_run
 
     if os.environ.get(LIVE_ENV) != "1":
@@ -1020,8 +1238,16 @@ def _execute_topic_plan(args, plan):
             f"a topic run makes paid provider calls. Set {LIVE_ENV}=1 or use --dry-run"
         )
 
+    worker = worker or _single_worker_transport(
+        args,
+        "extractor",
+        plan["extractor_model"],
+        contract="json",
+        retry_non_json=False,
+    )
+
     def writer():
-        return HarnessJudgeTransport(
+        return worker or HarnessJudgeTransport(
             harness_id=args.extractor_harness,
             model_id=plan["extractor_model"],
             contract="json",
@@ -1083,8 +1309,31 @@ def _topic_export(args):
     return 0
 
 
-def _topic_model_factories(args, extractor_model, judge_model):
-    auth = _claude_provider_auth(args, [args.extractor_harness, args.judge_harness])
+def _topic_workers(args, extractor_model, judge_model):
+    return {
+        role: worker
+        for role, model in (("extractor", extractor_model), ("judge", judge_model))
+        if (
+            worker := _single_worker_transport(
+                args,
+                role,
+                model,
+                contract="json",
+                timeout_seconds=args.judge_timeout_seconds,
+                retry_non_json=False,
+            )
+        )
+    }
+
+
+def _topic_model_factories(args, extractor_model, judge_model, workers=None):
+    workers = workers or {}
+    legacy = [
+        getattr(args, role + "_harness")
+        for role in ("extractor", "judge")
+        if role not in workers
+    ]
+    auth = _claude_provider_auth(args, legacy) if legacy else None
 
     def transport(harness, model):
         return lambda: HarnessJudgeTransport(
@@ -1100,26 +1349,31 @@ def _topic_model_factories(args, extractor_model, judge_model):
         )
 
     return (
-        transport(args.extractor_harness, extractor_model),
-        transport(args.judge_harness, judge_model),
+        workers["extractor"].new_worker_transport
+        if "extractor" in workers
+        else transport(args.extractor_harness, extractor_model),
+        workers["judge"].new_worker_transport
+        if "judge" in workers
+        else transport(args.judge_harness, judge_model),
     )
 
 
 def _topic_grade(args):
     from .topic.grade import grade_topic_run, resolve_topic_run
 
-    extractor_model = args.extractor_model.strip()
-    judge_model = args.judge_model.strip()
-    if not extractor_model or not judge_model:
-        raise SchemaError(
-            "pin --extractor-model and --judge-model to non-empty model ids"
-        )
+    extractor_model = _role_model(args, "extractor")
+    judge_model = _role_model(args, "judge")
     run_dir = resolve_topic_run(args.run, args.state_root)
     if os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(
             f"topic grading spawns live extractor and judge models. Set {LIVE_ENV}=1"
         )
-    extractor, judge = _topic_model_factories(args, extractor_model, judge_model)
+    workers = _topic_workers(args, extractor_model, judge_model)
+    if "extractor" in workers:
+        extractor_model = workers["extractor"].model_id
+    extractor, judge = _topic_model_factories(
+        args, extractor_model, judge_model, workers
+    )
     summary = grade_topic_run(
         run_dir,
         extractor=extractor,
@@ -1138,15 +1392,33 @@ def _topic_brief(args):
     from .topic.brief import brief_model_ids, brief_topic_run
     from .topic.grade import resolve_topic_run
 
-    extractor_model, judge_model = brief_model_ids(
-        args.extractor_model, args.judge_model
+    extractor_model, judge_model = (
+        _role_model(args, "extractor"),
+        _role_model(args, "judge"),
     )
     run_dir = resolve_topic_run(args.run, args.state_root)
+    live = os.environ.get(LIVE_ENV) == "1"
+    workers = _topic_workers(args, extractor_model, judge_model) if live else {}
+    if not live:
+        if identity := _single_worker_transport(
+            args, "extractor", extractor_model, preview=True
+        ):
+            extractor_model = identity["model"]
+        if identity := _single_worker_transport(
+            args, "judge", judge_model, preview=True
+        ):
+            judge_model = identity["model"]
+    extractor_model, judge_model = brief_model_ids(
+        workers["extractor"].model_id if "extractor" in workers else extractor_model,
+        workers["judge"].model_id if "judge" in workers else judge_model,
+    )
 
     def model(role):
-        if os.environ.get(LIVE_ENV) != "1":
+        if not live:
             raise SchemaError(f"topic briefing spawns live models. Set {LIVE_ENV}=1")
-        return _topic_model_factories(args, extractor_model, judge_model)[role]()
+        return _topic_model_factories(args, extractor_model, judge_model, workers)[
+            role
+        ]()
 
     brief = brief_topic_run(
         run_dir,
@@ -1187,6 +1459,7 @@ def _insight_run(args):
         plan_run,
         run_locks,
         runs_root,
+        read_json,
     )
 
     iset = load_set(args.set)
@@ -1194,6 +1467,10 @@ def _insight_run(args):
     questions = [q for q in (args.questions or "").split(",") if q]
     state_root = Path(args.state_root) if args.state_root else None
     run_id = args.run or default_run_id(iset.set_id, datetime.now(UTC).date())
+
+    worker = None
+    run_dir = runs_root(state_root) / run_id
+    extractor_model = args.extractor_model
 
     def plan():
         return plan_run(
@@ -1206,7 +1483,7 @@ def _insight_run(args):
             max_model_calls=args.max_model_calls,
             run_id=run_id,
             state_root=state_root,
-            extractor_model=args.extractor_model,
+            extractor_model=extractor_model,
             profile_dir=args.profile_dir,
             baseline_profile_dir=args.baseline_profile_dir,
             harness_auth=args.harness_auth,
@@ -1216,15 +1493,32 @@ def _insight_run(args):
         print(json.dumps(dry_run_view(plan()), indent=2, sort_keys=True))
         return 0
     if os.environ.get(LIVE_ENV) != "1":
-        raise SchemaError(f"an insight run makes paid provider calls; set {LIVE_ENV}=1 (or --dry-run)")
-    run_dir = runs_root(state_root) / run_id
+        raise SchemaError(
+            f"an insight run makes paid provider calls; set {LIVE_ENV}=1 (or --dry-run)"
+        )
     with run_locks(run_dir, iset.set_id, wait_seconds=args.lock_wait_seconds):
-        result = _insight_run_locked(args, plan())
+        if "extractor" in getattr(args, "worker_classes", {}):
+            manifest_path = run_dir / "manifest.json"
+            saved_model = (
+                read_json(manifest_path).get("extractor_model")
+                if manifest_path.is_file()
+                else None
+            )
+            worker = _single_worker_transport(
+                args,
+                "extractor",
+                extractor_model or saved_model,
+                contract="json",
+                retry_non_json=False,
+            )
+            if worker is not None:
+                extractor_model = worker.model_id
+        result = _insight_run_locked(args, plan(), worker)
     print(json.dumps(result, indent=2, sort_keys=True))
     return int("stopped" in result)
 
 
-def _insight_run_locked(args, plan):
+def _insight_run_locked(args, plan, worker=None):
     from .insight.run import _execute_plan
 
     model_id = plan.get("extractor_model", args.extractor_model)
@@ -1233,7 +1527,7 @@ def _insight_run_locked(args, plan):
         broker_auth.auth_source(
             None if args.harness_auth == "api-key" else args.harness_auth
         )
-        if needs_writer and model_id
+        if needs_writer and model_id and worker is None
         else None
     )
     claude_writer = (
@@ -1271,7 +1565,7 @@ def _insight_run_locked(args, plan):
     )
 
     def writer():
-        return HarnessJudgeTransport(
+        return worker or HarnessJudgeTransport(
             harness_id=args.extractor_harness,
             model_id=model_id,
             contract="json",
@@ -1339,11 +1633,31 @@ def _insight_grade_locked(args, run_dir, deadline):
     if pinned and args.extractor_model not in (None, pinned):
         raise SchemaError(f"this run pinned extractor {pinned}; grade with the same model")
     args.extractor_model = args.extractor_model or pinned
-    selected_auth, claude_provider, codex_provider, pool = _insight_grading_auth(
-        args, {args.extractor_harness, args.judge_harness}
+    roles = {
+        role: _worker_role(
+            args,
+            role,
+            getattr(args, f"{role}_model"),
+            contract="json",
+            timeout_seconds=args.judge_timeout_seconds,
+        )
+        for role in ("extractor", "judge")
+    }
+    classes = {role: config for role, config in roles.items() if config is not None}
+    legacy = set(roles) - classes.keys()
+    selected_auth, claude_provider, codex_provider, pool = (
+        _insight_grading_auth(
+            args, {getattr(args, f"{role}_harness") for role in legacy}
+        )
+        if legacy
+        else (None, None, None, None)
     )
-    if selected_auth == "broker" and not (args.extractor_model and args.judge_model):
-        raise SchemaError("broker grading requires pinned --extractor-model and --judge-model")
+    if selected_auth == "broker" and any(
+        not getattr(args, f"{role}_model") for role in legacy
+    ):
+        raise SchemaError(
+            "broker grading requires pinned --extractor-model and --judge-model"
+        )
 
     def transport(harness, model):
         return lambda: HarnessJudgeTransport(
@@ -1374,6 +1688,11 @@ def _insight_grade_locked(args, run_dir, deadline):
         max_account_switches=args.max_account_switches,
         account_switch_reason=args.account_switch_reason,
         lock_deadline=deadline,
+        **(
+            {"worker_classes": classes, "worker_transport": HarnessJudgeTransport}
+            if classes
+            else {}
+        ),
         **({"out": args.out, "resume": args.resume} if regrade else {}),
     )
 
@@ -1415,7 +1734,24 @@ def _insight_rubric(args):
         ),
         "agreement": (agreement, args.agreement_model or DEFAULT_MODELS[agreement]),
     }
-    if not args.calibration_import and args.judge_harness == agreement:
+    classes = {
+        role: config
+        for role in ("writer", "judge", "agreement")
+        if (
+            config := _worker_role(
+                args,
+                role,
+                getattr(args, f"{role}_model"),
+                contract="json",
+                timeout_seconds=args.judge_timeout_seconds,
+            )
+        )
+    }
+    if (
+        not args.calibration_import
+        and not classes.keys() & {"judge", "agreement"}
+        and args.judge_harness == agreement
+    ):
         raise SchemaError("the report judges must use different model families")
     models = {}
     pool = _insight_pool_role(args)
@@ -1424,8 +1760,13 @@ def _insight_rubric(args):
         raise SchemaError(
             f"report grading spawns live models; set {LIVE_ENV}=1 (or --dry-run)"
         )
-    if live or args.codex_broker_provider:
-        harnesses = {harness for harness, _ in settings.values()}
+    legacy = {
+        role: pin
+        for role, pin in settings.items()
+        if ("judge" if role == "primary" else role) not in classes
+    }
+    if (live and legacy) or args.codex_broker_provider:
+        harnesses = {harness for harness, _ in legacy.values()}
         auth, claude_provider, codex_provider, pool = _insight_grading_auth(
             args, harnesses, resolve_claude_provider=live
         )
@@ -1446,7 +1787,7 @@ def _insight_rubric(args):
                 timeout_seconds=args.judge_timeout_seconds,
             )
 
-        models = {role: transport(*pin) for role, pin in settings.items()}
+        models = {role: transport(*pin) for role, pin in legacy.items()}
 
     def ids(value):
         return (
@@ -1472,12 +1813,26 @@ def _insight_rubric(args):
         max_account_switches=args.max_account_switches,
         auth_failure_threshold=args.auth_failure_threshold,
         lock_wait_seconds=args.lock_wait_seconds,
+        **(
+            {"worker_classes": classes, "worker_transport": HarnessJudgeTransport}
+            if classes
+            else {}
+        ),
     )
     if args.dry_run:
         result["models"] = {
             role: {"harness": harness, "model": model}
-            for role, (harness, model) in settings.items()
+            for role, (harness, model) in legacy.items()
         }
+        result["models"].update(
+            {
+                "primary" if role == "judge" else role: {
+                    "worker_classes": config.candidates,
+                    "model": config.model,
+                }
+                for role, config in classes.items()
+            }
+        )
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 
@@ -1621,6 +1976,21 @@ def _insight_reprice(args):
     return 0
 
 
+def _gap_worker_roles(args):
+    if not getattr(args, "worker_classes", {}):
+        return {}
+    return {
+        "judge_role_transport": lambda role, model: _single_worker_transport(
+            args,
+            role,
+            model,
+            required_harness=(
+                CODEX_SPEC.id if role == "second-judge" else CLAUDE_CODE_SPEC.id
+            ),
+        )
+    }
+
+
 def _gap_run(args):
     from .gap.runner import run
     from .cost_model import load_price_table
@@ -1642,6 +2012,7 @@ def _gap_run(args):
         judge_model=args.judge_model,
         second_judge_model=args.second_judge_model,
         allow_unverified_judges=args.allow_unverified_judges,
+        **_gap_worker_roles(args),
         provider_exposures=load_provider_exposures(args.provider_mcp_config)
         if args.provider_mcp_config and not args.dry_run
         else None,
@@ -1670,6 +2041,7 @@ def _gap_calibrate(args):
         harness_auth=args.harness_auth,
         judge_model=args.judge_model,
         second_judge_model=args.second_judge_model,
+        **_gap_worker_roles(args),
     )
     print(render_calibration(record))
     print(f"  -> {path}")
@@ -1705,6 +2077,14 @@ def _gap_recalibrate(args):
         wheelhouse=args.wheelhouse,
         export=args.export,
         harness_auth=args.harness_auth,
+        **_gap_worker_roles(args),
+        **(
+            {
+                key: value
+                for key in ("judge_model", "second_judge_model")
+                if (value := getattr(args, key, None)) is not None
+            }
+        ),
     )
     print(render_calibration(record))
     print(f"  -> {path}")
@@ -1824,11 +2204,23 @@ def _gap_agree(args):
     from .judge import Judge
     from .judge_transport import HarnessJudgeTransport
 
+    worker = _single_worker_transport(
+        args, "agreement", args.agreement_model, required_harness=CODEX_SPEC.id
+    )
     result = add_agreement(
         Path(args.run_root),
         catalog_root=Path(args.catalog_root),
-        judge=Judge(
-            "codex", HarnessJudgeTransport("codex", harness_auth=args.harness_auth)
+        judge=(
+            Judge(worker.harness_id, worker)
+            if worker
+            else Judge(
+                "codex",
+                HarnessJudgeTransport(
+                    "codex",
+                    model_id=args.agreement_model,
+                    harness_auth=args.harness_auth,
+                ),
+            )
         ),
         limit=args.limit,
         progress=lambda line: print(line, file=sys.stderr, flush=True),
@@ -2110,6 +2502,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     gap_run.add_argument("--wheelhouse", type=Path)
     gap_run.add_argument("--provider-mcp-config", type=Path)
+    _add_worker_class_flags(gap_run, "judge", "second-judge")
     gap_run.add_argument("--harness-auth", choices=("broker", "account", "litellm"))
     gap_run.add_argument("--price-table", type=Path)
     gap_run.add_argument(
@@ -2155,6 +2548,7 @@ def build_parser() -> argparse.ArgumentParser:
     calibration.add_argument(
         "--export", type=Path, help="explicit reviewed-record export path"
     )
+    _add_worker_class_flags(calibration, "judge", "second-judge")
     calibration.add_argument("--harness-auth", choices=("broker", "account"))
     calibration.add_argument(
         "--judge-model",
@@ -2213,6 +2607,9 @@ def build_parser() -> argparse.ArgumentParser:
     recalibration.add_argument("--state-root", type=Path)
     recalibration.add_argument("--wheelhouse", type=Path)
     recalibration.add_argument("--export", type=Path)
+    _add_worker_class_flags(recalibration, "judge", "second-judge")
+    recalibration.add_argument("--judge-model")
+    recalibration.add_argument("--second-judge-model")
     recalibration.add_argument("--harness-auth", choices=("broker", "account"))
     recalibration.set_defaults(func=_gap_recalibrate)
     validity = gap_sub.add_parser(
@@ -2247,6 +2644,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     gap_agree.add_argument("--harness-auth", choices=("broker", "account"))
     gap_agree.add_argument("--limit", type=int, help="measure at most this many cells")
+    _add_worker_class_flags(gap_agree, "agreement")
+    gap_agree.add_argument("--agreement-model")
     gap_agree.set_defaults(func=_gap_agree)
     gap_explain = gap_sub.add_parser(
         "explain", help="explain GAP cell outcomes and usage"
@@ -2317,6 +2716,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_insight_lock_flag(insight_run)
     _add_load_flags(insight_run)
+    _add_worker_class_flags(insight_run, "extractor")
     insight_run.set_defaults(func=_gated(_insight_run))
     insight_reconcile = insight_sub.add_parser(
         "reconcile",
@@ -2358,6 +2758,7 @@ def build_parser() -> argparse.ArgumentParser:
         )
         command.add_argument("--judge-model", help="pin the judge model (recorded)")
         command.add_argument("--harness-auth", choices=("broker", "account"))
+        _add_worker_class_flags(command, "extractor", "judge", swaps=True)
         _add_insight_account_flags(command)
         command.add_argument(
             "--account-switch-reason",
@@ -2425,6 +2826,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     insight_rubric.add_argument("--agreement-model")
     insight_rubric.add_argument("--harness-auth", choices=("broker", "account"))
+    _add_worker_class_flags(insight_rubric, "writer", "judge", "agreement", swaps=True)
     _add_insight_account_flags(insight_rubric)
     insight_rubric.add_argument(
         "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
@@ -2494,15 +2896,14 @@ def build_parser() -> argparse.ArgumentParser:
         "expand", help="propose questions for review using a fixed model"
     )
     topic_expand.add_argument("--topic", required=True, help="topic file path")
-    topic_expand.add_argument(
-        "--extractor-model", required=True, help="fixed extractor model id"
-    )
+    topic_expand.add_argument("--extractor-model", help="fixed extractor model id")
     topic_expand.add_argument(
         "--extractor-harness", default="claude-code", choices=("claude-code", "codex")
     )
     topic_expand.add_argument(
         "--out", help="editable YAML path (default: <topic>.expanded.yaml)"
     )
+    _add_worker_class_flags(topic_expand, "extractor")
     topic_expand.set_defaults(func=_topic_expand)
     topic_freeze = topic_sub.add_parser(
         "freeze", help="freeze approved questions into an INS set"
@@ -2516,13 +2917,12 @@ def build_parser() -> argparse.ArgumentParser:
         "run", help="research frozen questions with a spend cap"
     )
     topic_run.add_argument("--topic", required=True, help="original topic file path")
-    topic_run.add_argument(
-        "--extractor-model", required=True, help="fixed extractor model id"
-    )
+    topic_run.add_argument("--extractor-model", help="fixed extractor model id")
     topic_refresh = topic_sub.add_parser(
         "refresh", help="start a new run for questions with stale verified sources"
     )
     for command in (topic_run, topic_refresh):
+        _add_worker_class_flags(command, "extractor")
         command.add_argument(
             "--extractor-harness",
             default="claude-code",
@@ -2607,12 +3007,11 @@ def build_parser() -> argparse.ArgumentParser:
         "brief", help="write an answer brief from verified topic claims"
     )
     for command in (topic_grade, topic_brief):
+        _add_worker_class_flags(command, "extractor", "judge")
         command.add_argument("--run", required=True, help="topic run id or directory")
         command.add_argument("--state-root", help="state root (default: the host's)")
         for role in ("extractor", "judge"):
-            command.add_argument(
-                f"--{role}-model", required=True, help="fixed model id"
-            )
+            command.add_argument(f"--{role}-model", help="fixed model id")
             command.add_argument(
                 f"--{role}-harness",
                 default="claude-code",
@@ -2743,7 +3142,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     persona_run.add_argument(
         "--extractor-model",
-        required=True,
         help="pinned model for writing and extracting: the bounded API model, "
         "or the Claude model with --extractor-harness",
     )
@@ -2788,6 +3186,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--approved-plan", type=Path, help="reviewed JSON output from --dry-run"
     )
     _add_load_flags(persona_run)
+    _add_worker_class_flags(persona_run, "extractor")
     persona_run.set_defaults(func=_gated(_persona_run))
     persona_grade = persona_sub.add_parser(
         "grade", help="score a completed persona run"
@@ -2824,6 +3223,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--judge-timeout-seconds", type=float, default=DEFAULT_JUDGE_TIMEOUT_SECONDS
     )
     _add_load_flags(persona_grade)
+    _add_worker_class_flags(persona_grade, "extractor", "judge")
     persona_grade.set_defaults(func=_gated(_persona_grade))
     persona_report = persona_sub.add_parser(
         "report", help="render a graded persona study offline"
@@ -2905,6 +3305,7 @@ def build_parser() -> argparse.ArgumentParser:
     bakeoff_grade.add_argument("--regrade", action="store_true")
     bakeoff_grade.add_argument("--dry-run", action="store_true")
     bakeoff_grade.add_argument("--harness-auth", choices=("broker", "account"))
+    _add_worker_class_flags(bakeoff_grade, "judge", "second-judge")
     bakeoff_grade.set_defaults(func=_bakeoff_grade)
     bakeoff_bundle = bakeoff_sub.add_parser(
         "bundle",
@@ -2964,6 +3365,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        args.worker_classes = _worker_class_options(args)
         return int(args.func(args))
     except (
         HostUnavailable,

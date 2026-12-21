@@ -288,11 +288,17 @@ def claude_code_env(
     model_id: str | None = None,
     provider: str | None = None,
     timeout_seconds: float | None = None,
+    receipt: Mapping | None = None,
 ) -> dict[str, str]:
-    receipt = _broker_credentials(
-        "claude-code", log_dir, environ, model_id=model_id, provider=provider,
-        timeout_seconds=timeout_seconds,
-    )
+    if receipt is None:
+        receipt = _broker_credentials(
+            "claude-code",
+            log_dir,
+            environ,
+            model_id=model_id,
+            provider=provider,
+            timeout_seconds=timeout_seconds,
+        )
     try:
         token = receipt["env"]["ANTHROPIC_AUTH_TOKEN"]
         if not isinstance(token, str) or not token:
@@ -316,22 +322,24 @@ def codex_home_auth(
     environ: Mapping[str, str] | None = None,
     provider: str | None = None,
     timeout_seconds: float | None = None,
+    receipt: Mapping | None = None,
 ) -> dict[str, str]:
     from .host import get_host
 
-    if timeout_seconds is None:
+    if timeout_seconds is None and receipt is None:
         host = get_host(environ)
         if host.mode == "standalone":
             raise BrokerAuthError(host.unavailable_message("broker auth"))
     auth_path = codex_home / "auth.json"
     try:
-        receipt = _broker_credentials(
-            "codex",
-            log_dir,
-            environ,
-            provider=provider,
-            timeout_seconds=timeout_seconds,
-        )
+        if receipt is None:
+            receipt = _broker_credentials(
+                "codex",
+                log_dir,
+                environ,
+                provider=provider,
+                timeout_seconds=timeout_seconds,
+            )
         if provider is not None:
             if "provider" not in receipt:
                 raise CodexProviderNotConfirmed(

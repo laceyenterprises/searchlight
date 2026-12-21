@@ -285,12 +285,25 @@ def test_broker_preflight_refuses_before_new_or_resumed_work(
     refused = False
     assert cli.main(command) == 0
     assert calls[:2] == probes
-    before = _saved_tree(tmp_path)
+    tree = tmp_path / "grading"
+    (tree / "judge" / "Q0.json").unlink()
     calls.clear()
     refused = True
+    if refused_model == "extractor":
+        assert cli.main(command) == 0
+        assert calls == [("judge", "probe"), ("judge", "judge")]
+        assert read_json(tree / "grading.json")["skipped_model_roles"][-1]["roles"] == [
+            "extractor"
+        ]
+    else:
+        assert cli.main(command) == 2
+        assert calls == [("judge", "probe")]
+    # A stale extract brings its probe back on the next invocation.
+    extract = tree / "extract" / "Q0" / "fixture.json"
+    write_json(extract, {**read_json(extract), "cell_sha": "stale"})
+    calls.clear()
     assert cli.main(command) == 2
     assert calls == expected
-    assert _saved_tree(tmp_path) == before
 
 
 @pytest.mark.usefixtures("agent_os_host")
@@ -643,8 +656,9 @@ def test_pool_exhausted_by_auth_failures_reports_auth(
     command, _ = grading_case(respond)
     command += [*_BROKER, *_POOL, "--auth-failure-threshold", "1"]
     assert cli.main(command) == 2
-    assert "No eligible account in the Claude token pool after repeated authentication failures" in (
-        capsys.readouterr().err
+    assert (
+        "No eligible account in the Claude token pool after repeated authentication failures"
+        in (capsys.readouterr().err)
     )
     assert len(insight_token_pool.requests) == 3
 
@@ -730,6 +744,7 @@ def test_pool_resume_counts_against_the_cap_and_validates_pins(
     assert "grading model/auth identity changed" in capsys.readouterr().err
     assert _grade_meta(tmp_path) == before
     assert len(insight_token_pool.requests) == 1
+    (tmp_path / "grading" / "judge" / "Q0.json").unlink()
     assert cli.main([*command, "--max-account-switches", "0"]) == 2
     blocked = _grade_meta(tmp_path)
     assert blocked["requests"] == before["requests"]
@@ -1074,9 +1089,7 @@ def test_codex_pin_requires_codex_role(codex_grade, capsys):
 
 
 @pytest.mark.parametrize("auth", ["broker", "account"])
-def test_codex_env_default_requires_broker_codex_role(
-    codex_grade, monkeypatch, auth
-):
+def test_codex_env_default_requires_broker_codex_role(codex_grade, monkeypatch, auth):
     broker, command = codex_grade
     monkeypatch.setenv("SEW_CODEX_BROKER_PROVIDER", "codex-corp")
     if auth == "account":
@@ -1122,6 +1135,7 @@ def test_codex_provider_change_requires_operator_reason(
     initial_pin = ["--codex-broker-provider", "codex"] if pinned else []
     assert cli.main([*command, *initial_pin]) == 0
     path = tmp_path / "grading-extract-v2" / "grading.json"
+    (path.parent / "judge" / "Q0.json").unlink()
     saved = path.read_bytes()
     broker.launches.clear()
     broker.provider = "codex-corp"
@@ -1140,7 +1154,26 @@ def test_codex_provider_change_requires_operator_reason(
     (change,) = meta["request_identity_history"]
     assert change["trigger"] == "operator"
     assert change["requests"]["judge"]["broker_provider"] == "codex"
-    assert all(stage == "probe" for _, stage, _ in broker.launches)
+    assert {stage for _, stage, _ in broker.launches} == {"probe", "judge"}
+
+
+def test_lazy_codex_provider_change_records_operator_reason(
+    tmp_path, codex_grade, monkeypatch
+):
+    broker, command = codex_grade
+    command += ["--judge-harness", "codex"]
+    assert cli.main(command) == 0
+    path = tmp_path / "grading-extract-v2" / "grading.json"
+    (path.parent / "judge" / "Q0.json").unlink()
+    broker.provider = "codex-corp"
+    monkeypatch.setattr(grade, "_remaining_roles", lambda *args: set())
+
+    assert cli.main([*command, "--resume", "--account-switch-reason", "Approved rotation"]) == 0
+    meta = read_json(path)
+    assert meta["requests"]["judge"]["broker_provider"] == "codex-corp"
+    (change,) = meta["request_identity_history"]
+    assert change["operator_decision"] == "Approved rotation"
+    assert change["requests"]["judge"]["broker_provider"] == "codex"
 
 
 @pytest.mark.parametrize("missing", [False, True])
@@ -1154,13 +1187,14 @@ def test_codex_grade_resumes_with_unknown_provider(tmp_path, codex_grade, missin
         meta = read_json(path)
         del meta["requests"]["judge"]["broker_provider"]
         write_json(path, meta)
+    (path.parent / "judge" / "Q0.json").unlink()
     broker.report_provider = True
     broker.launches.clear()
     assert cli.main([*command, "--resume"]) == 0
     meta = read_json(path)
     assert meta["requests"]["judge"]["broker_provider"] == "codex"
     assert "request_identity_history" not in meta
-    assert all(stage == "probe" for _, stage, _ in broker.launches)
+    assert {stage for _, stage, _ in broker.launches} == {"probe", "judge"}
 
 
 def test_codex_usage_limit_before_grading_tree(tmp_path, codex_grade, capsys):
@@ -1458,3 +1492,367 @@ def test_reproduction_routes_redacted_pins_by_harness():
         "--claude-broker-provider account-1 --codex-broker-provider account-2" in text
     )
     assert "codex-corp" not in text
+
+
+@pytest.mark.parametrize("trigger", ["usage_limit", "auth_failures", "at_floor"])
+def test_worker_class_grade_switches_one_role(
+    tmp_path, grading_case, class_host, trigger
+):
+    calls = []
+
+    def respond(model, stage, payload):
+        calls.append((stage, model.worker_class, model.model_id))
+        if model.worker_class == "class-a":
+            if trigger == "usage_limit":
+                raise ClaudeUsageLimit(_RESET)
+            if trigger == "auth_failures":
+                raise JudgeTransportError(_AUTH_ERROR)
+            class_host.states["class-a"] = "at_floor"
+
+    command, _ = grading_case(respond, questions=2)
+    assert (
+        cli.main(
+            [
+                *command,
+                "--extractor-worker-class",
+                "class-a,class-b",
+                "--judge-worker-class",
+                "class-c",
+                "--auth-failure-threshold",
+                "2",
+            ]
+        )
+        == 0
+    )
+    assert sum(name == "class-a" for _, name, _ in calls) == (
+        2 if trigger == "auth_failures" else 1
+    )
+    assert any(stage == "extract" and name == "class-b" for stage, name, _ in calls)
+    assert {name for stage, name, _ in calls if stage != "extract"} == {"class-c"}
+    method = _grade_meta(tmp_path)
+    (switch,) = method["worker_class_switches"]
+    assert switch.pop("time")
+    assert switch == {
+        "role": "extractor",
+        "from": "class-a",
+        "to": "class-b",
+        "trigger": trigger,
+        "model_before": "shared",
+        "model_after": "shared",
+    }
+    assert method["worker_class_roles"]["judge"]["worker_class"] == "class-c"
+
+
+@pytest.mark.parametrize("allow_change", [False, True])
+def test_worker_class_method_guard(
+    tmp_path, grading_case, class_host, capsys, allow_change
+):
+    class_host.models["class-b"] = "alternate"
+
+    def respond(model, *_):
+        if model.worker_class == "class-a":
+            raise ClaudeUsageLimit(_RESET)
+
+    command, _ = grading_case(respond)
+    options = [
+        "--extractor-worker-class",
+        "class-a,class-b",
+        "--judge-worker-class",
+        "class-c",
+    ]
+    if allow_change:
+        assert (
+            cli.main(
+                [
+                    *command,
+                    *options,
+                    "--allow-model-change",
+                    "extractor",
+                    "--model-change-reason",
+                    "Continue with the alternate model.",
+                ]
+            )
+            == 0
+        )
+        method = _grade_meta(tmp_path)
+        (switch,) = method["worker_class_switches"]
+        assert switch["model_before"] == "shared"
+        assert switch["model_after"] == "alternate"
+        assert "Continue with the alternate model." in grade_report_caveats(method)[0]
+    else:
+        assert cli.main([*command, *options]) == 2
+        message = capsys.readouterr().err
+        assert "extractor role" in message and "class-a: usage_limit" in message
+        assert (
+            "class-b: does not allow pinned model shared" in message
+            and _RESET in message
+        )
+        assert not list((tmp_path / "grading" / "extract").glob("*/*.json"))
+        assert not list((tmp_path / "grading" / "judge").glob("*.json"))
+
+
+def grade_report_caveats(method):
+    from sew.worker_classes import model_change_caveats
+
+    return model_change_caveats(method)
+
+
+def test_worker_classes_select_ready_candidate_and_skip_idle_extractor(
+    tmp_path, grading_case, class_host, capsys, monkeypatch
+):
+    command, _ = grading_case(lambda *_: None)
+    class_host.states["class-a"] = "exhausted"
+    class_host.chains["class-a"] = ["class-b"]
+    monkeypatch.setenv("SEW_EXTRACTOR_WORKER_CLASS", "class-a")
+    command += ["--judge-worker-class", "class-c"]
+    assert cli.main(command) == 0
+    method = _grade_meta(tmp_path)
+    assert method["worker_class_roles"]["extractor"]["worker_class"] == "class-b"
+    assert method["worker_class_refusals"]["extractor"] == {"class-a": "exhausted"}
+    tree = tmp_path / "grading"
+    (tree / "judge" / "Q0.json").unlink()
+    class_host.states["class-b"] = "at_floor"
+    class_host.capacity.clear()
+    assert cli.main(command) == 0
+    assert set(class_host.capacity) == {"class-c"}
+    assert _grade_meta(tmp_path)["skipped_model_roles"][-1]["roles"] == ["extractor"]
+    extract = tree / "extract" / "Q0" / "fixture.json"
+    write_json(extract, {**read_json(extract), "cell_sha": "stale"})
+    assert cli.main(command) == 2
+    assert "class-b: at_floor" in capsys.readouterr().err
+
+
+def test_worker_class_old_host_and_legacy_selectors(
+    grading_case, monkeypatch, capsys, class_host
+):
+    command, _ = grading_case(lambda *_: None)
+    options = ["--extractor-worker-class", "class-a", "--judge-worker-class", "class-c"]
+    with monkeypatch.context() as old_host:
+        old_host.setattr("sew.worker_classes.get_host", host.StandaloneHost)
+        assert cli.main([*command, *options]) == 2
+        assert "host too old for worker classes" in capsys.readouterr().err
+    assert cli.main([*command, *options, "--claude-token-pool", "pool-a"]) == 2
+    assert "for the same role" in capsys.readouterr().err
+    assert not class_host.auth
+
+
+def test_worker_class_switch_cap_is_shared(tmp_path, grading_case, class_host, capsys):
+    class_host.models["class-c"] = "shared"
+
+    def respond(model, *_):
+        if model.worker_class in {"class-a", "class-c"}:
+            raise ClaudeUsageLimit(_RESET)
+
+    command, _ = grading_case(respond)
+    assert (
+        cli.main(
+            [
+                *command,
+                "--extractor-worker-class",
+                "class-a,class-b",
+                "--judge-worker-class",
+                "class-c,class-b",
+                "--max-account-switches",
+                "1",
+            ]
+        )
+        == 2
+    )
+    assert "class-b: account switch limit reached" in capsys.readouterr().err
+    assert len(_grade_meta(tmp_path)["worker_class_switches"]) == 1
+
+
+def test_worker_class_transports_use_only_sdk_receipts(
+    tmp_path, codex_grade, class_host, monkeypatch
+):
+    broker, command = codex_grade
+    command = command[:6] + [
+        "--extraction",
+        "extract-v2",
+        "--extractor-worker-class",
+        "class-a",
+        "--judge-worker-class",
+        "class-b",
+    ]
+    monkeypatch.delenv("SEW_CLAUDE_BROKER_PROVIDER", raising=False)
+    select = class_host.worker_class_auth
+    issued = []
+
+    def worker_auth(*args, **kwargs):
+        binding = select(*args, **kwargs)
+        receipt = broker.auth(
+            binding["harness"], model=binding["model"], provider=binding["provider"]
+        )
+        issued.append(binding["harness"])
+        return {**receipt, **binding}
+
+    monkeypatch.setattr(class_host, "worker_class_auth", worker_auth)
+
+    def legacy_credentials(*args, **kwargs):
+        pytest.fail(
+            "worker class transport requested credentials from legacy broker auth"
+        )
+
+    monkeypatch.setattr(broker_auth, "_bounded_broker_credentials", legacy_credentials)
+    assert cli.main(command) == 0
+    assert set(issued) == {"claude-code", "codex"}
+    assert {harness for harness, _, _ in broker.launches} == set(issued)
+    assert all(stage != "probe" for _, stage, _ in broker.launches)
+    assert b"fixture-token" not in b"".join(
+        _saved_tree(tmp_path / "grading-extract-v2").values()
+    )
+
+
+@pytest.mark.parametrize(
+    "command, required, roles",
+    [
+        (["bakeoff", "grade"], ["fixture"], ("judge", "second-judge")),
+        (["gap", "agree"], ["fixture", "--catalog-root", "fixture"], ("agreement",)),
+        (
+            ["gap", "run"],
+            ["--harness", "codex", "--model", "fixture", "--arm", "native"],
+            ("judge", "second-judge"),
+        ),
+        (
+            ["gap", "calibrate"],
+            ["--harness", "codex", "--model", "fixture"],
+            ("judge", "second-judge"),
+        ),
+        (["topic", "expand"], ["--topic", "fixture"], ("extractor",)),
+        (["topic", "run"], ["--topic", "fixture"], ("extractor",)),
+        (["topic", "grade"], ["--run", "fixture"], ("extractor", "judge")),
+        (["topic", "brief"], ["--run", "fixture"], ("extractor", "judge")),
+        (["persona", "run"], ["--set", "fixture", "--max-usd", "1"], ("extractor",)),
+        (
+            ["persona", "grade"],
+            ["--set", "fixture", "--max-usd", "1"],
+            ("extractor", "judge"),
+        ),
+    ],
+)
+def test_short_commands_parse_worker_class_roles(command, required, roles, class_host):
+    flags = [
+        part for role in roles for part in (f"--{role}-worker-class", "class-a,class-b")
+    ]
+    args = cli.build_parser().parse_args([*command, *required, *flags])
+    assert cli._worker_class_options(args) == dict.fromkeys(
+        roles, ("class-a", "class-b")
+    )
+    assert not class_host.auth
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["persona", "run", "--set", "fixture", "--max-usd", "1"],
+        ["topic", "run", "--topic", "fixture"],
+    ],
+)
+def test_live_gate_precedes_worker_class_auth(command, class_host, monkeypatch):
+    monkeypatch.delenv(cli.LIVE_ENV, raising=False)
+    assert cli.main([*command, "--extractor-worker-class", "class-a"]) == 2
+    assert not class_host.auth
+    assert not class_host.capacity
+
+
+def test_worker_class_preview_uses_registry_without_capacity_or_auth(class_host):
+    class_host.states["class-a"] = "exhausted"
+    args = cli.build_parser().parse_args(
+        ["topic", "run", "--topic", "fixture", "--extractor-worker-class", "class-a"]
+    )
+    args.worker_classes = cli._worker_class_options(args)
+    assert cli._single_worker_transport(args, "extractor", None, preview=True) == {
+        "worker_class": "class-a",
+        "harness": "claude-code",
+        "model": "shared",
+    }
+    assert not class_host.auth
+    assert not class_host.capacity
+
+
+def test_gap_worker_class_refuses_wrong_harness_before_auth(class_host):
+    args = cli.build_parser().parse_args(
+        ["gap", "agree", "fixture", "--catalog-root", "fixture", "--agreement-worker-class", "class-a"]
+    )
+    args.worker_classes = cli._worker_class_options(args)
+    from sew.worker_classes import WorkerClassStop
+
+    with pytest.raises(WorkerClassStop, match="requires the codex harness"):
+        cli._gap_agree(args)
+    assert not class_host.auth
+
+
+def test_worker_class_provider_rotation_is_recorded(class_host, monkeypatch):
+    from threading import RLock
+
+    from sew.worker_classes import WorkerClassRole, WorkerClassRouter
+
+    metadata = {}
+    router = WorkerClassRouter(
+        {"judge": WorkerClassRole(("class-a",), None)}, "fixture", RLock(),
+        metadata, lambda: None,
+    )
+    binding = router.bind("judge")
+    issue = class_host.worker_class_auth
+    monkeypatch.setattr(
+        class_host, "worker_class_auth",
+        lambda *args, **kwargs: {**issue(*args, **kwargs), "provider": "rotated"},
+    )
+    transport = router.transport("judge", binding, judge_transport.HarnessJudgeTransport)
+    assert transport.worker_class_auth()["provider"] == "rotated"
+    assert transport.worker_class_auth()["provider"] == "rotated"
+    assert metadata["worker_class_roles"]["judge"]["provider"] == "rotated"
+    (change,) = metadata["worker_class_provider_history"]
+    assert (change["from"], change["to"]) == ("fixture-provider", "rotated")
+
+
+def test_worker_class_auth_retries_transient_sdk_errors(class_host, monkeypatch):
+    issue = class_host.worker_class_auth
+    delays = []
+    monkeypatch.setattr("sew.worker_classes.sleep", delays.append)
+
+    def auth(*args, **kwargs):
+        if not delays:
+            raise TimeoutError("fixture timeout")
+        return issue(*args, **kwargs)
+
+    monkeypatch.setattr(class_host, "worker_class_auth", auth)
+    args = cli.build_parser().parse_args(
+        ["topic", "run", "--topic", "fixture", "--extractor-worker-class", "class-a"]
+    )
+    args.worker_classes = cli._worker_class_options(args)
+    assert cli._single_worker_transport(args, "extractor", None).worker_class == "class-a"
+    assert delays == [0.1]
+
+
+def test_single_class_usage_limit_propagates_without_saved_judge_error(
+    codex_grade, class_host, monkeypatch
+):
+    from sew.judge import Judge, _score_one
+    from sew.worker_classes import WorkerClassStop
+
+    broker, _ = codex_grade
+    select = class_host.worker_class_auth
+
+    def auth(*args, **kwargs):
+        binding = select(*args, **kwargs)
+        return {
+            **broker.auth(binding["harness"], provider=binding["provider"]),
+            **binding,
+        }
+
+    monkeypatch.setattr(class_host, "worker_class_auth", auth)
+    monkeypatch.setattr(
+        judge_transport,
+        "spawn_and_capture",
+        lambda *args, **kwargs: ProcessOutcome(
+            exit_code=1, stderr_tail="HTTP 429 Too Many Requests"
+        ),
+    )
+    args = cli.build_parser().parse_args(
+        ["bakeoff", "grade", "fixture", "--judge-worker-class", "class-b"]
+    )
+    args.worker_classes = cli._worker_class_options(args)
+    model = cli._single_worker_transport(args, "judge", None)
+    with pytest.raises(WorkerClassStop, match="judge role.*class-b: usage_limit"):
+        _score_one(Judge("fixture", model), {}, {})

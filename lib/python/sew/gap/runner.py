@@ -137,6 +137,7 @@ def run(
     judges=None,
     judge_model=None,
     second_judge_model=None,
+    judge_role_transport=None,
     allow_unverified_judges=False,
     price_table=None,
 ):
@@ -181,7 +182,14 @@ def run(
     if judges is None and any(catalog[t]["task_type"] == "brief" for t in selected):
         from .judges import default_brief_judges
 
-        judges = default_brief_judges(harness_auth, judge_model, second_judge_model)
+        judges = default_brief_judges(
+            harness_auth,
+            judge_model,
+            second_judge_model,
+            **(
+                {"role_transport": judge_role_transport} if judge_role_transport else {}
+            ),
+        )
     manifest = judge_manifest(judges or [])
     if not resume and manifest["judges"]:
         try:
