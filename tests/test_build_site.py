@@ -34,6 +34,7 @@ def test_rebuild_updates_each_page_archive(tmp_path, monkeypatch, capsys):
         "loose.html": "loose",
     }
     monkeypatch.setattr(site, "ROOT", tmp_path)
+    monkeypatch.setattr(site, "LEGACY_ARCHIVE_SHADOWS", frozenset())
     monkeypatch.setattr(site, "build", lambda: {**pages, "social-card.html": "card"})
     monkeypatch.setattr(site, "readme_art", dict)
     monkeypatch.setattr(site.readme, "alt_texts", lambda _: {})
@@ -74,6 +75,18 @@ def test_rebuild_updates_each_page_archive(tmp_path, monkeypatch, capsys):
             assert bundle.read(member).decode("utf-8") == pages[member]
         assert not (tmp_path / "site" / member).exists()
     assert (tmp_path / "site" / "loose.html").read_text() == "loose"
+    assert site.main(["--check"]) == 0
+
+    monkeypatch.setattr(site, "LEGACY_ARCHIVE_SHADOWS", {"site/index.html"})
+    shadow.write_text("legacy checkout copy")
+    assert site.main(["--check"]) == 0
+    pages["index.html"] = "updated index"
+    assert site.main(["--check"]) == 1
+    assert "site/index.html" in capsys.readouterr().err
+    assert site.main([]) == 0
+    assert shadow.read_text() == "legacy checkout copy"
+    with ZipFile(shared) as bundle:
+        assert bundle.read("index.html") == b"updated index"
     assert site.main(["--check"]) == 0
 
 
