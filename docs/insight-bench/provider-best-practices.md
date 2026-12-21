@@ -421,12 +421,27 @@ Use the stricter LLM Context limit of 400 characters and 50 words.
   [Search feature](https://docs.firecrawl.dev/features/search)
 - `highlights: true` is the default (query-relevant snippets from the new relevance model of 2026-07-22).
   [Search reference](https://docs.firecrawl.dev/api-reference/endpoint/search)
+- Search defaults to the `instant` lane. It uses web results and Firecrawl's own indexes.
+  The `ultra` lane can also call paid sources when the query warrants it. Ultra costs the Instant
+  rate plus the price of each paid source called, up to 20 credits for the search itself.
+  Scraping, when requested, is billed separately.
+- The opt-in `firecrawl.search.ultra` setup adds `lane: "ultra"` to `firecrawl.search.highlights`.
+  Both lanes can return supplemental records in `data.additionalResults`. The Ultra setup keeps
+  the web item limit and appends supplemental records with a public source URL. It counts and skips
+  records without one. A supplemental record's `asOf` describes data freshness.
 
 **research**: Agent with `prompt`, `model: "spark-2"`, `effort: "high"` and `maxCredits: 1000`, then poll.
 - Specific prompts use fewer credits, and most runs use "a few hundred credits". Partial results are flagged
   `partialSchemaValid`. [Agent](https://docs.firecrawl.dev/features/agent)
 - The docs don't say what each effort level changes, so `effort` is unverified. `maxCredits` 1000 is our cap;
   Stage C's 100 was below a typical run.
+- The opt-in `firecrawl.research.alexandria` setup adds `exchange` to `firecrawl.research.structured`.
+  `exchange` enables Alexandria's data providers alongside web research. This setup allows up to
+  16 provider calls. Firecrawl skips providers whose terms are unaccepted. Acceptance is always a
+  person's decision and the default `onTermsRequired` behavior is `skip`.
+- The cell saves the Agent's `exchange` receipt with its cost and stop facts. The run summary
+  totals paid calls, provider credits and skipped providers per setup. Provider credits are already
+  included in the Agent's top-level `creditsUsed`.
 
 ### Query writing
 Use plain, specific queries of at most 500 chars, sent verbatim. Stage C sent a separately written

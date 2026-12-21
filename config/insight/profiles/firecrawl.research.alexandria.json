@@ -1,0 +1,87 @@
+{
+  "arm": "firecrawl",
+  "operation": "research",
+  "endpoint": "POST https://api.firecrawl.dev/v2/agent",
+  "headers": {
+    "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "params": {
+    "prompt": "{{RESEARCH_BRIEF}}",
+    "model": "spark-2",
+    "effort": "high",
+    "maxCredits": 1000,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim": {
+                "type": "string",
+                "description": "One verifiable fact."
+              },
+              "source_url": {
+                "type": "string",
+                "description": "URL of the page that states the fact."
+              }
+            },
+            "required": [
+              "claim",
+              "source_url"
+            ]
+          }
+        }
+      },
+      "required": [
+        "findings"
+      ]
+    },
+    "exchange": {
+      "enabled": true,
+      "maxCalls": 16
+    }
+  },
+  "freshness_overlay": {
+    "prompt_suffix": "Only use sources published on or after {{AFTER_DATE}}."
+  },
+  "query_transform": "research_brief",
+  "async": {
+    "poll_endpoint": "GET https://api.firecrawl.dev/v2/agent/{jobId}",
+    "interval_s": 30,
+    "timeout_s": 1800,
+    "on_credit_stop": "do not continue the threadId; score what returned (frozen budget)"
+  },
+  "pace_seconds": 0.6,
+  "est_cost_usd_per_question": 1.5,
+  "unverified_fields": {
+    "effort": {
+      "unverified": true,
+      "note": "Docs list low/medium/high (spark-2 only) without describing what each changes or recommending one for research."
+    },
+    "maxCredits": {
+      "unverified": true,
+      "note": "Our cap, not a vendor recommendation; 2026-09 used 100, below the documented typical run."
+    },
+    "exchange": {
+      "unverified": true,
+      "note": "Docs do not say whether provider-call credits count toward maxCredits. maxCalls 16 is the documented default, sent explicitly."
+    }
+  },
+  "variant": "alexandria",
+  "variant_of": "firecrawl.research",
+  "query_transform_notes": "firecrawl.research.structured with Firecrawl's Alexandria data providers enabled. The exchange object is the only request difference.",
+  "docs": [
+    {
+      "url": "https://docs.firecrawl.dev/features/agent",
+      "read_on": "2026-12-21",
+      "supports": "exchange turns providers on (web only until it is sent), maxCalls 1-30 default 16, onTermsRequired default skip"
+    },
+    {
+      "url": "https://docs.firecrawl.dev/features/alexandria",
+      "read_on": "2026-12-21",
+      "supports": "what Alexandria is; execution charged at each tool's listed price"
+    }
+  ]
+}

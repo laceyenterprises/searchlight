@@ -33,6 +33,7 @@ from email.utils import parsedate_to_datetime
 from fcntl import LOCK_EX, LOCK_NB, flock
 from functools import cached_property, partial
 from http.client import IncompleteRead
+from ipaddress import ip_address
 from pathlib import Path
 from statistics import median
 from typing import Any, Callable, Iterable, Mapping
@@ -1140,6 +1141,55 @@ def _clip(
     return text, "head" if full.startswith(text) else "relevance"
 
 
+def _format_result(
+    result: dict[str, Any],
+    passages: list[tuple[str, bool]],
+    terms: set[str],
+    limit: int,
+) -> None:
+    # The extractor already reads text. Reserve space for its publication-date line.
+    date_line = f"Published: {result['published']}\n\n" if result["published"] else ""
+    if len(date_line) >= limit:
+        date_line = ""
+    text, clip = _clip(passages, terms, limit - len(date_line))
+    if text:
+        text = date_line + text
+    result.update(
+        text=text,
+        chars_delivered=sum(len(part) for part, _ in passages),
+        chars_kept=len(text),
+        clip=clip,
+    )
+
+
+def _supplemental_source_key(url: Any) -> str | None:
+    # Keep replay independent of DNS. Page capture checks resolved addresses.
+    if not isinstance(url, str) or any(char.isspace() for char in url):
+        return None
+    key = _url_key(url)
+    if key is None:
+        return None
+    parts = urlsplit(url)
+    if parts.username is not None:
+        return None
+    host = parts.hostname.rstrip(".")
+    try:
+        address = ip_address(host)
+    except ValueError:
+        try:
+            host = host.encode("idna").decode("ascii")
+        except UnicodeError:
+            return None
+        if not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]*", host):
+            return None
+        if host.endswith((".localhost", ".local", ".internal", ".home.arpa")):
+            return None
+    else:
+        if not address.is_global or address.is_multicast or address.is_reserved:
+            return None
+    return key
+
+
 def items_from(
     profile: Profile,
     body: Any,
@@ -1153,6 +1203,20 @@ def items_from(
     """Merge canonical duplicates before cutting or taking the first results in vendor order."""
     if legacy:
         return _legacy_items(profile, body, limit)
+    supplemental = None
+    if (
+        profile.arm == "firecrawl"
+        and profile.operation == "search"
+        and profile.params.get("lane") == "ultra"
+        and isinstance(body, Mapping)
+        and isinstance(data := body.get("data"), Mapping)
+        and isinstance(data.get("additionalResults"), list)
+    ):
+        supplemental = data["additionalResults"]
+        body = {
+            **body,
+            "data": {k: v for k, v in data.items() if k != "additionalResults"},
+        }
     dates = _brave_dates(profile, body)
     items: dict[str, dict[str, Any]] = {}
     passages: dict[str, list[tuple[str, bool]]] = {}
@@ -1183,35 +1247,40 @@ def items_from(
                 snippet_is_excerpt=profile.credential != "perplexity",
             )
         )
-    if metrics is not None:
-        metrics["duplicates_merged"] = duplicates
-        if exclude_domains:
-            metrics["results_excluded_by_domain"] = len(excluded_keys)
-
     terms = _terms(query)
     results = []
     top_k = min(profile.keep_unique or profile.top_k, profile.top_k)
     for key, result in items.items():
-        # The extractor already reads text. Reserve space for its publication-date line.
-        date_line = (
-            f"Published: {result['published']}\n\n" if result["published"] else ""
-        )
-        if len(date_line) >= limit:
-            date_line = ""
-        text, clip = _clip(passages[key], terms, limit - len(date_line))
-        if profile.keep_unique and not text:
+        _format_result(result, passages[key], terms, limit)
+        if profile.keep_unique and not result["text"]:
             continue
-        if text:
-            text = date_line + text
-        result.update(
-            text=text,
-            chars_delivered=sum(len(part) for part, _ in passages[key]),
-            chars_kept=len(text),
-            clip=clip,
-        )
         results.append(result)
         if len(results) == top_k:
             break
+    if supplemental is not None:
+        skipped = 0
+        for item in supplemental:
+            url = item.get("url") if isinstance(item, Mapping) else None
+            if not (key := _supplemental_source_key(url)):
+                skipped += 1
+                continue
+            if exclude_domains and _skip(url, exclude_domains):
+                excluded_keys.add(key)
+                continue
+            result = {
+                "url": url,
+                "title": str(item.get("title") or "")[:300],
+                "published": _published(profile, item),
+                "source": "additionalResults",
+            }
+            _format_result(result, _text_parts(item, profile.text_fields), terms, limit)
+            results.append(result)
+        if metrics is not None:
+            metrics["additional_results_skipped_no_url"] = skipped
+    if metrics is not None:
+        metrics["duplicates_merged"] = duplicates
+        if exclude_domains:
+            metrics["results_excluded_by_domain"] = len(excluded_keys)
     return results
 
 
@@ -1935,6 +2004,24 @@ def execute_cell(
     )
     if vendor_stop is not None:
         record["vendor_stop"] = vendor_stop
+    if (
+        profile.arm == "firecrawl"
+        and profile.operation == "research"
+        and isinstance(final, Mapping)
+        and isinstance(exchange := final.get("exchange"), Mapping)
+    ):
+        record["exchange"] = {
+            key: exchange[key]
+            for key in (
+                "enabled",
+                "paidCalls",
+                "creditsUsed",
+                "onTermsRequired",
+                "skippedProviders",
+                "requiresAction",
+            )
+            if key in exchange
+        }
     if uncertain_submission:
         record["uncertain_submission"] = True
     if accepted:
@@ -2881,15 +2968,43 @@ def _run_plan(
         claude_calls = Counter(
             model.claude_calls_by_provider if model is not None else {}
         )
-        if prepare_cell is None:
-            for path in (run_dir / "cells").glob("*/*.json"):
-                if provider := read_json(path).get("claude_broker_provider"):
-                    claude_calls[provider] += 1
+        exchange_by_arm: dict[str, dict[str, Any]] = {}
+        for path in sorted((run_dir / "cells").glob("*/*.json")):
+            cell = read_json(path)
+            if prepare_cell is None and (
+                provider := cell.get("claude_broker_provider")
+            ):
+                claude_calls[provider] += 1
+            if not isinstance(exchange := cell.get("exchange"), Mapping):
+                continue
+            totals = exchange_by_arm.setdefault(
+                cell["arm_id"],
+                {
+                    "paid_calls": 0,
+                    "provider_credits": None,
+                    "skipped_providers": Counter(),
+                },
+            )
+            totals["paid_calls"] += number(exchange.get("paidCalls")) or 0
+            if (credits := number(exchange.get("creditsUsed"))) is not None:
+                totals["provider_credits"] = (totals["provider_credits"] or 0) + credits
+            if isinstance(skipped_providers := exchange.get("skippedProviders"), list):
+                totals["skipped_providers"].update(
+                    skipped["provider"]
+                    for skipped in skipped_providers
+                    if isinstance(skipped, Mapping)
+                    and isinstance(skipped.get("provider"), str)
+                )
         return {
             "run_id": manifest["run_id"],
             "run_dir": str(run_dir),
             "status_counts": counts,
             "claude_calls_by_provider": dict(claude_calls),
+            **(
+                {"firecrawl_exchange_by_arm": exchange_by_arm}
+                if exchange_by_arm
+                else {}
+            ),
             "archived_interrupted_cells": count_archived_cells(run_dir),
             **({"model_calls_used": model.calls} if model is not None else {}),
             "spent_usd": {k: round(v, 4) for k, v in ledger.spent.items()},

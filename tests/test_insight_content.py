@@ -14,6 +14,7 @@ from sew.insight.catalog import (
     placeholders,
 )
 from sew.insight.grade import extract_cell
+from sew.insight.receipts import is_stub, load_response, read_cell, save_cell
 from sew.insight.report import render, score
 from sew.insight.run import (
     RUN_VERSION,
@@ -263,6 +264,97 @@ def test_text_fields_join_vendor_fields_in_configured_order_and_fall_back():
     assert missing["text"] == "Body"
     with pytest.raises(InsightError, match="ordered list"):
         _profile("firecrawl.search", text_fields="markdown")
+
+
+def test_firecrawl_ultra_without_supplemental_results_keeps_main_web_items():
+    body = {
+        "data": {
+            "web": [
+                {
+                    "url": URL,
+                    "title": "Ceramic bearings",
+                    "highlights": ["First finding."],
+                    "description": "Second finding.",
+                    "publishedDate": "2026-05-01T00:00:00Z",
+                }
+            ]
+        }
+    }
+    expected = [
+        {
+            "url": URL,
+            "title": "Ceramic bearings",
+            "published": "2026-05-01",
+            "text": "Published: 2026-05-01\n\nFirst finding.\nSecond finding.",
+            "chars_delivered": 29,
+            "chars_kept": 53,
+            "clip": "none",
+        }
+    ]
+    for arm in ("firecrawl.search.highlights", "firecrawl.search.ultra"):
+        assert json.dumps(items_from(_profile(arm), body)) == json.dumps(expected)
+
+
+@pytest.mark.parametrize("sidecar", [False, True])
+def test_firecrawl_ultra_appends_citable_items_after_web_limit(
+    tmp_path, monkeypatch, sidecar
+):
+    if sidecar:
+        monkeypatch.setattr("sew.insight.run.RAW_CHARS", 1)
+    profile = _profile("firecrawl.search.ultra", top_k=1)
+    web = [
+        {"url": URL, "description": "A bearing carried 10 N."},
+        {"url": f"{URL}/second", "description": "Another bearing carried 5 N."},
+    ]
+    extra = [
+        {
+            "type": "company",
+            "url": URL,
+            "summary": "The [ceramic tests](#detail) used dry bearings.",
+            "asOf": "2026-04-05",
+            "data": {"material": "ceramic"},
+        },
+        {"type": "stock", "attachedToUrl": URL, "summary": "Uncited.", "data": {}},
+        {"type": "company", "url": "urn:record", "data": {}},
+        {
+            "type": "paper",
+            "url": f"{URL}/paper",
+            "title": "Load measurements",
+            "summary": "A bearing carried 20 N.",
+            "publishedDate": "2026-04-02T00:00:00Z",
+            "data": {},
+        },
+    ]
+    live = _cell(profile, Transport({"data": {"additionalResults": extra, "web": web}}))
+    expected_web = items_from(profile, {"data": {"web": web}}, query=QUESTION["text"])
+    assert live["items"][:1] == expected_web
+    assert live["additional_results_skipped_no_url"] == 2
+    first, second = live["items"][1:]
+    assert first["url"] == URL
+    assert first["source"] == second["source"] == "additionalResults"
+    assert first["published"] is None
+    assert first["text"] == "The ceramic tests used dry bearings."
+    assert second["text"] == "Published: 2026-04-02\n\nA bearing carried 20 N."
+
+    path = tmp_path / f"{profile.arm_id}.json"
+    save_cell(path, live, write_json)
+    saved = read_cell(path)
+    assert is_stub(saved["response"]) == sidecar
+    replay_metrics = {}
+    replay = items_from(
+        profile, load_response(saved), query=QUESTION["text"], metrics=replay_metrics
+    )
+    assert json.dumps(replay) == json.dumps(live["items"])
+    assert replay_metrics["additional_results_skipped_no_url"] == 2
+    assert replay == saved["items"]
+
+
+def test_firecrawl_ultra_ignores_urls_inside_supplemental_payloads():
+    profile = _profile("firecrawl.search.ultra")
+    body = {"data": {"additionalResults": [{"type": "company", "data": {"url": URL}}]}}
+    metrics = {}
+    assert items_from(profile, body, metrics=metrics) == []
+    assert metrics["additional_results_skipped_no_url"] == 1
 
 
 @pytest.mark.parametrize("depth", [None, 10])
@@ -654,6 +746,56 @@ def test_firecrawl_research_classifies_polled_data():
     cell = _cell(_profile("firecrawl.research"), transport)
     assert len(transport.calls) == 2
     assert cell["status"] == "ok"
+    assert "exchange" not in cell
+
+
+@pytest.mark.parametrize("provider_credits", [None, 8])
+def test_firecrawl_exchange_receipt_and_run_summary(tmp_path, provider_credits):
+    arm = "firecrawl.research.alexandria"
+    plan = plan_run(_set(), arms=[arm], run_root=tmp_path, today=TODAY)
+    exchange = {
+        "enabled": True,
+        "onTermsRequired": "ask",
+        "paidCalls": 2 if provider_credits else 0,
+        "creditsUsed": provider_credits,
+        "skippedProviders": [
+            {"provider": "sample-catalog", "reason": "terms_required"}
+        ],
+        "requiresAction": {"type": "accept_terms", "approvalId": "sample-approval"},
+    }
+    transport = Transport(
+        {"id": "sample-job", "status": "processing"},
+        {
+            "status": "processing",
+            "exchange": {"enabled": True, "paidCalls": 1},
+        },
+        {
+            "status": "completed",
+            "data": {"findings": [{"claim": "Load reached 600 N.", "source_url": URL}]},
+            "creditsUsed": 42,
+            "exchange": exchange,
+        },
+    )
+    options = {"resolver": Resolver(), "sleep": lambda _: None, "progress": None}
+    summary = run(plan, transport=transport, **options)
+    saved = read_cell(
+        tmp_path / plan["run_id"] / "cells" / QUESTION["id"] / f"{arm}.json"
+    )
+    assert saved["exchange"] == exchange
+    assert saved["cost"]["credits"] == 42
+    assert [call[0] for call in transport.calls] == ["POST", "GET", "GET"]
+    expected = {
+        arm: {
+            "paid_calls": exchange["paidCalls"],
+            "provider_credits": provider_credits,
+            "skipped_providers": {"sample-catalog": 1},
+        }
+    }
+    assert summary["firecrawl_exchange_by_arm"] == expected
+    assert (
+        run(plan, transport=Transport(), **options)["firecrawl_exchange_by_arm"]
+        == expected
+    )
 
 
 def test_empty_and_refused_cells_fail_coverage_and_leave_scored_sample(tmp_path):
