@@ -6,6 +6,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
+from . import harnesses
 from .host import AgentOsHost, HostUnavailable, get_host
 from .judge_transport import HarnessUsageLimit, JudgeTransportError
 
@@ -136,7 +137,7 @@ class WorkerClassRouter:
             except (LookupError, ValueError, HostUnavailable):
                 reasons[name] = "class unavailable or unknown"
                 continue
-            if _field(facts, "harness") not in {"claude-code", "codex"}:
+            if _field(facts, "harness") not in harnesses.ids(live=True, oss=False):
                 reasons[name] = "unsupported model-role harness"
                 continue
             model = pin
