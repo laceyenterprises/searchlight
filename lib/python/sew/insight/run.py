@@ -33,7 +33,6 @@ from email.utils import parsedate_to_datetime
 from fcntl import LOCK_EX, LOCK_NB, flock
 from functools import cached_property, partial
 from http.client import IncompleteRead
-from ipaddress import ip_address
 from pathlib import Path
 from statistics import median
 from typing import Any, Callable, Iterable, Mapping
@@ -1141,55 +1140,6 @@ def _clip(
     return text, "head" if full.startswith(text) else "relevance"
 
 
-def _format_result(
-    result: dict[str, Any],
-    passages: list[tuple[str, bool]],
-    terms: set[str],
-    limit: int,
-) -> None:
-    # The extractor already reads text. Reserve space for its publication-date line.
-    date_line = f"Published: {result['published']}\n\n" if result["published"] else ""
-    if len(date_line) >= limit:
-        date_line = ""
-    text, clip = _clip(passages, terms, limit - len(date_line))
-    if text:
-        text = date_line + text
-    result.update(
-        text=text,
-        chars_delivered=sum(len(part) for part, _ in passages),
-        chars_kept=len(text),
-        clip=clip,
-    )
-
-
-def _supplemental_source_key(url: Any) -> str | None:
-    # Keep replay independent of DNS. Page capture checks resolved addresses.
-    if not isinstance(url, str) or any(char.isspace() for char in url):
-        return None
-    key = _url_key(url)
-    if key is None:
-        return None
-    parts = urlsplit(url)
-    if parts.username is not None:
-        return None
-    host = parts.hostname.rstrip(".")
-    try:
-        address = ip_address(host)
-    except ValueError:
-        try:
-            host = host.encode("idna").decode("ascii")
-        except UnicodeError:
-            return None
-        if not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]*", host):
-            return None
-        if host.endswith((".localhost", ".local", ".internal", ".home.arpa")):
-            return None
-    else:
-        if not address.is_global or address.is_multicast or address.is_reserved:
-            return None
-    return key
-
-
 def items_from(
     profile: Profile,
     body: Any,
@@ -1203,20 +1153,6 @@ def items_from(
     """Merge canonical duplicates before cutting or taking the first results in vendor order."""
     if legacy:
         return _legacy_items(profile, body, limit)
-    supplemental = None
-    if (
-        profile.arm == "firecrawl"
-        and profile.operation == "search"
-        and profile.params.get("lane") == "ultra"
-        and isinstance(body, Mapping)
-        and isinstance(data := body.get("data"), Mapping)
-        and isinstance(data.get("additionalResults"), list)
-    ):
-        supplemental = data["additionalResults"]
-        body = {
-            **body,
-            "data": {k: v for k, v in data.items() if k != "additionalResults"},
-        }
     dates = _brave_dates(profile, body)
     items: dict[str, dict[str, Any]] = {}
     passages: dict[str, list[tuple[str, bool]]] = {}
@@ -1247,40 +1183,35 @@ def items_from(
                 snippet_is_excerpt=profile.credential != "perplexity",
             )
         )
-    terms = _terms(query)
-    results = []
-    top_k = min(profile.keep_unique or profile.top_k, profile.top_k)
-    for key, result in items.items():
-        _format_result(result, passages[key], terms, limit)
-        if profile.keep_unique and not result["text"]:
-            continue
-        results.append(result)
-        if len(results) == top_k:
-            break
-    if supplemental is not None:
-        skipped = 0
-        for item in supplemental:
-            url = item.get("url") if isinstance(item, Mapping) else None
-            if not (key := _supplemental_source_key(url)):
-                skipped += 1
-                continue
-            if exclude_domains and _skip(url, exclude_domains):
-                excluded_keys.add(key)
-                continue
-            result = {
-                "url": url,
-                "title": str(item.get("title") or "")[:300],
-                "published": _published(profile, item),
-                "source": "additionalResults",
-            }
-            _format_result(result, _text_parts(item, profile.text_fields), terms, limit)
-            results.append(result)
-        if metrics is not None:
-            metrics["additional_results_skipped_no_url"] = skipped
     if metrics is not None:
         metrics["duplicates_merged"] = duplicates
         if exclude_domains:
             metrics["results_excluded_by_domain"] = len(excluded_keys)
+
+    terms = _terms(query)
+    results = []
+    top_k = min(profile.keep_unique or profile.top_k, profile.top_k)
+    for key, result in items.items():
+        # The extractor already reads text. Reserve space for its publication-date line.
+        date_line = (
+            f"Published: {result['published']}\n\n" if result["published"] else ""
+        )
+        if len(date_line) >= limit:
+            date_line = ""
+        text, clip = _clip(passages[key], terms, limit - len(date_line))
+        if profile.keep_unique and not text:
+            continue
+        if text:
+            text = date_line + text
+        result.update(
+            text=text,
+            chars_delivered=sum(len(part) for part, _ in passages[key]),
+            chars_kept=len(text),
+            clip=clip,
+        )
+        results.append(result)
+        if len(results) == top_k:
+            break
     return results
 
 
@@ -1917,6 +1848,40 @@ def execute_cell(
             error and error not in {f"run_{state}" for state in profile.poll["failed"]}
         )
     final = response.body if response is not None else None
+    result_body = final
+    if (
+        profile.arm == "firecrawl"
+        and profile.operation == "search"
+        and isinstance(final, Mapping)
+    ):
+        search_facts = {}
+        if isinstance(lane := final.get("lane"), str):
+            search_facts["lane"] = lane
+        if (
+            isinstance(data := final.get("data"), Mapping)
+            and "additionalResults" in data
+        ):
+            # The Firecrawl parser treats every list in data as a result channel.
+            result_body = {
+                **final,
+                "data": {
+                    key: value
+                    for key, value in data.items()
+                    if key != "additionalResults"
+                },
+            }
+            if isinstance(additional := data["additionalResults"], list):
+                search_facts["additional_results"] = len(additional)
+                search_facts["additional_results_by_type"] = dict(
+                    Counter(
+                        item["type"]
+                        for item in additional
+                        if isinstance(item, Mapping)
+                        and isinstance(item.get("type"), str)
+                    )
+                )
+        if search_facts:
+            record["firecrawl_search"] = search_facts
     cost_calls, billed, items = (
         [{"request": billing_request(profile.endpoint, body), "response": receipt}],
         1,
@@ -1926,7 +1891,7 @@ def execute_cell(
         query = f"{question.get('text', '')}\n{values.get('OBJECTIVE') or ''}"
         items = items_from(
             profile,
-            final,
+            result_body,
             query=query,
             limit=bench["item_chars"],
             legacy=legacy_content,
@@ -2969,12 +2934,37 @@ def _run_plan(
             model.claude_calls_by_provider if model is not None else {}
         )
         exchange_by_arm: dict[str, dict[str, Any]] = {}
+        firecrawl_search_by_arm: dict[str, dict[str, Any]] = {}
         for path in sorted((run_dir / "cells").glob("*/*.json")):
             cell = read_json(path)
             if prepare_cell is None and (
                 provider := cell.get("claude_broker_provider")
             ):
                 claude_calls[provider] += 1
+            replies = (
+                [call for round_ in rounds for call in round_]
+                if (rounds := cell.get("search_rounds"))
+                else [cell]
+            )
+            if facts := [
+                reply["firecrawl_search"]
+                for reply in replies
+                if "firecrawl_search" in reply
+            ]:
+                totals = firecrawl_search_by_arm.setdefault(
+                    cell["arm_id"],
+                    {
+                        "cells_with_additional_results": 0,
+                        "additional_results": 0,
+                        "cells_by_lane": Counter(),
+                    },
+                )
+                extra_count = sum(reply.get("additional_results", 0) for reply in facts)
+                totals["cells_with_additional_results"] += int(extra_count > 0)
+                totals["additional_results"] += extra_count
+                totals["cells_by_lane"].update(
+                    sorted({reply["lane"] for reply in facts if "lane" in reply})
+                )
             if not isinstance(exchange := cell.get("exchange"), Mapping):
                 continue
             totals = exchange_by_arm.setdefault(
@@ -3003,6 +2993,11 @@ def _run_plan(
             **(
                 {"firecrawl_exchange_by_arm": exchange_by_arm}
                 if exchange_by_arm
+                else {}
+            ),
+            **(
+                {"firecrawl_search_by_arm": firecrawl_search_by_arm}
+                if firecrawl_search_by_arm
                 else {}
             ),
             "archived_interrupted_cells": count_archived_cells(run_dir),
