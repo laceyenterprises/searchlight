@@ -1079,6 +1079,7 @@ manually) and provides model access in its environment.
   OpenAI-compatible `chat/completions` endpoint using bearer auth. Set
   `WORK_UNIT_MODEL_MAX_OUTPUT_TOKENS` to override the default per-call output
   cap of 4096 tokens. The remaining execution budget also limits each call.
+  A route reply that hits this output limit reports `max_output_tokens_exhausted`.
 
 The runner writes `result.json`, `checkpoint.json` and `usage.json` under `--out`.
 On success it also writes `replies.json` in call order. Exit codes are 0 for
@@ -1086,9 +1087,21 @@ success, 1 for failure, 2 for a recoverable hold and 3 for cancellation. Calls,
 tokens and elapsed time are capped per execution. Send `SIGTERM` or `SIGINT` to
 cancel a CLI attempt. It publishes the committed checkpoint and usage, signals
 an active harness to stop, and stops waiting for an active HTTP model request.
+For crash recovery, keep each attempt's output directory private and separate.
+After a hard stop, read the atomically replaced `.progress.json` in that
+attempt's output directory. Its `checkpoint` object and `usage` array are one
+matched snapshot for the associated Unit and attempt. Copy them respectively
+to `checkpoint.json` and `usage.json` in the next attempt's bundle, and use a
+fresh output directory. If no progress file was written, reuse the previous
+bundle's matched pair. Rerunning with the same `--out` does not import it.
+
 An explicit retry can revise
 the budget or worker classes and skips committed calls. `sew.kernel.run_units`
 keeps submissions within the app's cap and retries capacity refusals. Missing
-and zero retry hints use exponential backoff. A Result
+and zero retry hints use exponential backoff. Submissions and polls retry
+transient internal errors up to three times. Collection of a terminal unit also
+stops after three retries when the result remains unavailable. Local retries a
+provider hold no earlier than its reported reset and applies a 30-second to
+15-minute backoff across consecutive holds without progress. A Result
 collected during a retry can still belong to the previous attempt. Match the
 Result's attempt to the State before treating it as current.

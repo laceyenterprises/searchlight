@@ -45,6 +45,10 @@ class _Poll:
         self.due = now + delay
 
 
+def _error_delay(interval, errors):
+    return min(max(1, interval) * 2**errors, 30)
+
+
 def run_units(
     kernel: Kernel,
     app: str,
@@ -70,6 +74,7 @@ def run_units(
     inflight: dict[str, _Poll] = {}
     retry_at = None
     backoff = 30
+    submit_errors, submit_due = 0, 0
     while pending or inflight:
         for uid, poll in list(inflight.items()):
             if clock() < poll.due:
@@ -88,17 +93,16 @@ def run_units(
                         continue
                 result = kernel.collect(app, uid, poll.item.out_dir)
             except KernelError as exc:
-                if (
+                missing_result = (
                     exc.code == "result_unavailable"
                     and poll.state["status"] in TERMINAL
+                )
+                if poll.errors >= 3 or (
+                    exc.code != "internal_error" and not missing_result
                 ):
-                    poll.errors = 0
-                    poll.due = clock() + poll_seconds
-                elif exc.code == "internal_error" and poll.errors < 3:
-                    poll.due = clock() + min(max(1, poll_seconds) * 2**poll.errors, 30)
-                    poll.errors += 1
-                else:
                     raise
+                poll.due = clock() + _error_delay(poll_seconds, poll.errors)
+                poll.errors += 1
                 continue
             if result["attempt"] != poll.state["attempt"]:
                 # Refresh State before accepting any Result from a different attempt.
@@ -114,6 +118,7 @@ def run_units(
         while (
             pending
             and (cap is None or active < cap)
+            and clock() >= submit_due
             and (retry_at is None or clock() >= retry_at)
         ):
             item = pending[0]
@@ -125,13 +130,19 @@ def run_units(
             try:
                 state = kernel.submit(item.unit, item.bundle_dir, **retry)
             except KernelError as exc:
+                if exc.code == "internal_error" and submit_errors < 3:
+                    submit_due = clock() + _error_delay(poll_seconds, submit_errors)
+                    submit_errors += 1
+                    break
                 if exc.code != "at_capacity":
                     raise
+                submit_errors, submit_due = 0, 0
                 delay = exc.retry_after_seconds
                 if not delay:
                     delay, backoff = backoff, min(backoff * 2, 300)
                 retry_at = clock() + delay
                 break
+            submit_errors, submit_due = 0, 0
             pending.popleft()
             poll = inflight[item.unit["unit_id"]] = _Poll(item, state)
             if state["status"] == "held":
@@ -143,7 +154,11 @@ def run_units(
         if admitted:
             continue
         deadlines = [poll.due for poll in inflight.values()]
-        if pending and retry_at is not None and (cap is None or active < cap):
-            deadlines.append(retry_at)
+        if (
+            pending
+            and (submit_due or retry_at is not None)
+            and (cap is None or active < cap)
+        ):
+            deadlines.append(max(submit_due, retry_at or 0))
         if deadlines:
             sleep(max(0, min(deadlines) - clock()))

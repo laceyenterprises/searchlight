@@ -189,6 +189,58 @@
   },
   {
     "kind": "lifecycle",
+    "name": "dated-quota-hold-resume",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "dated-quota-hold-resume:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "af1b6143f2b5128e0e4c5e6ce2fd14ccd8b40c2232831cf169918f208001a2b3"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "16898f86ebb3ad78ddad7a3c46958568d11c7657c45979a94871cf2202f39aa1"
+        },
+        "files": {
+          "scenario.json": "{\"first_attempt\":\"provider_quota_exhausted\",\"retry_at\":\"2099-01-01T00:00:00Z\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "held", "attempt": 1, "reason": "provider_quota_exhausted", "retry_at": "2099-01-01T00:00:00Z"}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "held", "attempt": 1, "outputs": [], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}], "reason": "provider_quota_exhausted", "retry_at": "2099-01-01T00:00:00Z"}},
+      {"op": "submit", "unit": "a", "retry_after_attempt": 1, "error": "invalid_request"},
+      {"op": "observe", "unit": "a", "expect": {"status": "held", "attempt": 1, "reason": "provider_quota_exhausted", "retry_at": "2099-01-01T00:00:00Z"}},
+      {"op": "signal", "unit": "a", "attempt": 1, "signal": "resume"},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
     "name": "sign_in_required-resume",
     "app": "unit-conformance",
     "units": {

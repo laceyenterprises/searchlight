@@ -143,6 +143,13 @@ class CodexProviderChanged(HostUnavailable):
         )
 
 
+_WORK_UNIT_QUOTA = re.compile(
+    r"\binsufficient_quota\b|\bexceeded your current quota\b|"
+    r"\bcredit balance is too low\b",
+    re.IGNORECASE,
+)
+
+
 _CLAUDE_LIMIT_TEXT = re.compile(
     r"you(?:['’]ve| have) hit your (?:(?:session|weekly|usage) )?limit\b"
     r"|(?:subscription )?usage limit (?:has been )?reached",
@@ -354,6 +361,7 @@ class HarnessJudgeTransport:
         self.claude_calls_by_provider: dict[str, int] = {}
         self.attempts = 0
         self.last_error: str | None = None
+        self.reply_models: list[str] = []
         self.reported_models: list[str] = []
         self.cache_write_reported = False
 
@@ -505,6 +513,7 @@ class HarnessJudgeTransport:
         # cell's usage or failure against this one.
         self.usage = None
         self.cache_write_reported = False
+        self.reply_models = []
         self.reported_models = []
         self.last_error = None
         self.broker_provider = None
@@ -750,6 +759,10 @@ class HarnessJudgeTransport:
             events = _redact_tokens(
                 [captured["event"] for captured in outcome.events], secrets
             )
+            if self.work_unit and self.harness_id == "claude-code":
+                self.reply_models = reported_model_ids(
+                    [event for event in events if event.get("type") == "assistant"]
+                )
             self.reported_models = reported_model_ids(events)
             if self.work_unit and self.harness_id == "claude-code":
                 result = next(
@@ -789,6 +802,8 @@ class HarnessJudgeTransport:
                 diagnostics = "\n".join((*summary.error_messages, outcome.stderr_tail))
                 if AUTH_ERROR_RE.search(diagnostics):
                     self._fail("harness_auth_failed", secrets)
+                if _WORK_UNIT_QUOTA.search(diagnostics):
+                    raise HarnessUsageLimit()
                 if PROVIDER_ERROR_RE.search(diagnostics):
                     self._fail("provider_unavailable", secrets)
             self._fail("process_failed", secrets)

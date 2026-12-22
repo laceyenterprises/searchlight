@@ -166,6 +166,7 @@ stateDiagram-v2
     [*] --> s_717565756564: searchlight.work-unit.submit
     s_717565756564 --> s_72756e6e696e67: searchlight.work-unit.start
     s_717565756564 --> s_68656c64: searchlight.work-unit.pace
+    s_717565756564 --> s_6661696c6564: searchlight.work-unit.start-failed
     s_68656c64 --> s_72756e6e696e67: searchlight.work-unit.release
     s_68656c64 --> s_717565756564: searchlight.work-unit.resume
     s_72756e6e696e67 --> s_68656c64: searchlight.work-unit.hold

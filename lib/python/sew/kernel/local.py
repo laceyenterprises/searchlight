@@ -37,6 +37,15 @@ from .model import judge_model, retry_timestamp
 from .runner import PROGRESS, RunnerStop, code_ref, result_for, run_bundle
 
 
+def _retry_host(operation, *args, **kwargs):
+    for delay in (0.1, 0.2):
+        try:
+            return operation(*args, **kwargs)
+        except (TimeoutError, ConnectionError):
+            time.sleep(delay)
+    return operation(*args, **kwargs)
+
+
 @dataclass
 class _Unit:
     unit: dict
@@ -173,7 +182,7 @@ class LocalKernel:
         if name in HarnessJudgeTransport.SUPPORTED_HARNESSES:
             return name
         sdk = worker_class_sdk()
-        facts = sdk.resolve_worker_class(name, model=model)
+        facts = _retry_host(sdk.resolve_worker_class, name, model=model)
         harness = facts["harness"] if isinstance(facts, dict) else facts.harness
         if harness not in HarnessJudgeTransport.SUPPORTED_HARNESSES:
             raise ValueError("unsupported worker class harness")
@@ -183,17 +192,23 @@ class LocalKernel:
         if self._model_factory is not None:
             return self._model_factory(unit, cancelled)
         model = unit["model"]
-        candidates = [
-            (name, self._worker(name, model)) for name in unit["worker_classes"]
-        ]
+        try:
+            candidates = [
+                (name, self._worker(name, model)) for name in unit["worker_classes"]
+            ]
+        except (HostUnavailable, TimeoutError, ConnectionError):
+            raise RunnerStop("failed", "provider_unavailable") from None
 
         def credentials(name, harness):
             try:
-                receipt = worker_class_sdk().worker_class_auth(
-                    [name], model=model, consumer=unit["app"]
+                receipt = _retry_host(
+                    worker_class_sdk().worker_class_auth,
+                    [name],
+                    model=model,
+                    consumer=unit["app"],
                 )
-            except HostUnavailable:
-                raise RunnerStop("failed", "runner_failure") from None
+            except (HostUnavailable, TimeoutError, ConnectionError):
+                raise RunnerStop("failed", "provider_unavailable") from None
             except Exception as exc:
                 if type(exc).__name__ != "WorkerClassUnavailable":
                     raise
@@ -254,6 +269,10 @@ class LocalKernel:
         validate("unit", unit)
         fixture = self._app(unit["app"])
         command = fixture["command"] if fixture else "insight-unit"
+        if not fixture and self._ref is None:
+            self._ref = code_ref()
+            if self._ref is None:
+                raise KernelError("internal_error", "Runner code ref is unavailable.")
         refs = fixture["allowed_code_refs"] if fixture else [self._ref]
         if unit["command"] != command or unit["code_ref"] not in refs:
             raise ValueError("unregistered command or code ref")
@@ -272,7 +291,11 @@ class LocalKernel:
     def submit(self, unit, bundle_dir, retry_after_attempt=None):
         try:
             checkpoint, usage, files = self._check_submit(unit, bundle_dir)
-        except (HostUnavailable, KeyError, TypeError, OSError, ValueError):
+        except (HostUnavailable, TimeoutError, ConnectionError):
+            raise KernelError(
+                "internal_error", "Worker class lookup is unavailable."
+            ) from None
+        except (LookupError, TypeError, OSError, ValueError):
             raise KernelError(
                 "invalid_request", "Invalid unit, command policy or bundle."
             ) from None
@@ -529,11 +552,8 @@ class LocalKernel:
             now = self._wall_clock()
             retry_at = result["retry_at"]
             reset = parse_timestamp(retry_at).timestamp() if retry_at else now
-            if reset > now:
-                entry.resumed_at = reset
-            else:
-                entry.resumed_at = now + entry.hold_delay
-                entry.hold_delay = min(entry.hold_delay * 2, 900)
+            entry.resumed_at = max(reset, now + entry.hold_delay)
+            entry.hold_delay = min(entry.hold_delay * 2, 900)
 
     def collect(self, app, unit_id, out_dir):
         out = Path(out_dir)

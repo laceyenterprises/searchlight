@@ -127,6 +127,21 @@ def audit(src):
         if isinstance(node, ast.Compare)
     )
     assert "current.enqueue(" in submit
+    assert any(
+        isinstance(node, ast.Try)
+        and any(ast.unparse(stmt) == "self._schedule()" for stmt in node.body)
+        and any(
+            handler.type is not None
+            and ast.unparse(handler.type) == "RuntimeError"
+            and any(
+                ast.unparse(stmt)
+                == "self._publish(current, self._failure(current, current.attempt), {})"
+                for stmt in handler.body
+            )
+            for handler in node.handlers
+        )
+        for node in ast.walk(retry)
+    )
     advance = local["LocalKernel", "_advance"]
     assert "if entry.status == 'held' and (not entry.admission_hold):" in advance
     assert "entry.enqueue(entry.unit)" in advance
@@ -165,6 +180,7 @@ def audit(src):
         ("submit", "[*]", "queued"),
         ("start", "queued", "running"),
         ("pace", "queued", "held"),
+        ("start-failed", "queued", "failed"),
         ("release", "held", "running"),
         ("resume", "held", "queued"),
         ("hold", "running", "held"),

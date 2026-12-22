@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import os
@@ -69,16 +70,28 @@ def code_ref() -> str | None:
     if not (root / ".git").exists():
         # A deployed wheel can be bound to its own build ref by the launcher.
         return os.environ.get("WORK_UNIT_RUNNER_CODE_REF") or None
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"],
-            cwd=root,
-            stderr=subprocess.DEVNULL,
-            text=True,
-            timeout=5,
-        ).strip()
-    except (OSError, subprocess.SubprocessError):
-        return None
+    for delay in (0.1, 0.2, None):
+        try:
+            return (
+                subprocess.check_output(
+                    ["git", "rev-parse", "HEAD"],
+                    cwd=root,
+                    stderr=subprocess.DEVNULL,
+                    text=True,
+                    timeout=5,
+                ).strip()
+                or None
+            )
+        except subprocess.TimeoutExpired:
+            pass
+        except OSError as exc:
+            if exc.errno not in {errno.EAGAIN, errno.ENOMEM}:
+                return None
+        except subprocess.SubprocessError:
+            return None
+        if delay is not None:
+            time.sleep(delay)
+    return None
 
 
 def call_digest(index: int, payload: dict) -> str:
@@ -235,7 +248,10 @@ def run_bundle(
     try:
         unit = decode_json(read_file(bundle, "unit.json"))
         checkpoint, usage, files = bundle_snapshot(unit, bundle)
-        if unit["code_ref"] != code_ref():
+        ref = code_ref()
+        if ref is None:
+            raise RunnerStop("failed", "code_ref_unavailable")
+        if unit["code_ref"] != ref:
             raise RunnerStop("failed", "code_ref_mismatch")
         if unit["app"] != "searchlight" or unit["command"] != "insight-unit":
             raise RunnerStop("failed", "runner_failure")

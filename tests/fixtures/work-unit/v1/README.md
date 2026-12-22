@@ -20,6 +20,7 @@ temporary control directory automatically.
 | `scenario.json` with `pause` set to `queued` or `admission` | Keep attempt 1 queued or held for `window_pacing` until `admit` exists. Admission release starts attempt 1. |
 | `scenario.json` with `pause` set to `running` | Let attempt 1 start and write `started`. The runner waits for `finish` before producing its Result. |
 | `scenario.json` with `first_attempt` set to `provider_quota_exhausted` or `sign_in_required` | The runner commits its first call and returns held while attempting the second call. Keep the hold until `resume` exists, then run attempt 2 with the committed checkpoint and usage. |
+| `scenario.json` with an optional `retry_at` on a held first attempt | Return that RFC 3339 timestamp in State and Result. The same `resume` control releases the fixture hold. |
 | `scenario.json` with `first_attempt` set to `failed`, `cancelled` or `deadline` | The runner returns the corresponding stop after one committed call. The deadline scenario uses a synthetic clock. |
 | `padding_bytes` | Materialize that many ASCII `x` bytes as `files/padding.bin`. |
 

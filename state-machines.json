@@ -827,6 +827,13 @@
           "codeSource": "lib/python/sew/kernel/local.py:_advance"
         },
         {
+          "id": "searchlight.work-unit.start-failed",
+          "from": "queued",
+          "to": "failed",
+          "trigger": "start-failed",
+          "codeSource": "lib/python/sew/kernel/local.py:submit"
+        },
+        {
           "id": "searchlight.work-unit.release",
           "from": "held",
           "to": "running",

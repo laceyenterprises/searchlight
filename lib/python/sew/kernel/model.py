@@ -75,6 +75,8 @@ def judge_model(unit, harness, cancelled, **options):
         cached = usage.get("cached_input", 0)
         pin = unit["model"]
         reported = transport.reported_models
+        if transport.reply_models:
+            reported = transport.reply_models
         if not unit["allow_model_change"] and any(
             not model_matches_pin(pin, served) for served in reported
         ):
@@ -150,6 +152,8 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
                 # The route can see its own credential. Refuse to commit any
                 # reply that includes it, including JSON-escaped occurrences.
                 data = json.load(response)
+            if data["choices"][0].get("finish_reason") == "length":
+                raise RunnerStop("failed", "max_output_tokens_exhausted")
             reply = _parse_judge_json(data["choices"][0]["message"]["content"])
             if (
                 not isinstance(reply, dict)

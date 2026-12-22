@@ -10,4 +10,4 @@ Generated with the Agent OS shared renderer from `state-machines.json`.
 | `searchlight.evaluation` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 3 | 6 | 0 |
 | `searchlight.index` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 3 | 6 | 3 |
 | `searchlight.brief-grade` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 3 | 6 | 0 |
-| `searchlight.work-unit` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 6 | 13 | 2 |
+| `searchlight.work-unit` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 6 | 14 | 2 |

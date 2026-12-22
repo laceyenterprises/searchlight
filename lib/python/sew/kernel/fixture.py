@@ -70,6 +70,8 @@ def run_fixture(bundle: Path, out: Path, attempt: int, controls: Path) -> int:
             if number == 2 and attempt == 1:
                 stop = scenario.get("first_attempt")
                 if stop in {"provider_quota_exhausted", "sign_in_required"}:
+                    if scenario.get("retry_at") is not None:
+                        raise RunnerStop("held", stop, scenario["retry_at"])
                     raise RunnerStop("held", stop)
                 if stop == "failed":
                     raise RunnerStop("failed", "fixture_failure")

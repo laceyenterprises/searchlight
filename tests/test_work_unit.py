@@ -559,6 +559,7 @@ def test_environment_model_uses_registered_harness(tmp_path, monkeypatch, harnes
         "http",
         "usage",
         "model",
+        "length",
         "cancel-complete",
         signal.SIGTERM,
         signal.SIGINT,
@@ -627,6 +628,8 @@ def test_runner_cli_route_resume(tmp_path, monkeypatch, interruption):
         }
         if len(calls) == 2 and interruption == "model":
             result["model"] = "another-model"
+        if len(calls) == 2 and interruption == "length":
+            result["choices"][0].update(finish_reason="length", message={"content": ""})
         if len(calls) == 2 and interruption == "usage":
             result["usage"] = None
         return io.StringIO(json.dumps(result))
@@ -673,6 +676,7 @@ def test_runner_cli_route_resume(tmp_path, monkeypatch, interruption):
         assert held["reason"] == {
             "http": "provider_unavailable",
             "model": "model_pin_mismatch",
+            "length": "max_output_tokens_exhausted",
         }.get(interruption, "runner_failure")
     else:
         assert held["status"] == "cancelled"
@@ -826,7 +830,7 @@ def test_lookup_requires_app_and_does_not_cross_apps(tmp_path):
             assert lookup.value.code == code
 
 
-@pytest.mark.parametrize("reset_offset", [None, -5, 3600])
+@pytest.mark.parametrize("reset_offset", [None, -5, 2, 3600])
 def test_local_hold_relaunch_and_cleanup(tmp_path, monkeypatch, reset_offset):
     from datetime import UTC, datetime
 
@@ -849,7 +853,10 @@ def test_local_hold_relaunch_and_cleanup(tmp_path, monkeypatch, reset_offset):
                 return Reply({"committed": True}, 1, 1)
             launch_times.append(clock.time)
             reason = "sign_in_required" if reset is None else "provider_quota_exhausted"
-            raise RunnerStop("held", reason, reset)
+            dated_reset = reset
+            if reset_offset == 2:
+                dated_reset = datetime.fromtimestamp(clock.time + 2, UTC).isoformat()
+            raise RunnerStop("held", reason, dated_reset)
 
         return call
 
@@ -903,8 +910,8 @@ def test_local_hold_relaunch_and_cleanup(tmp_path, monkeypatch, reset_offset):
             assert not list((kernel._root / unit["app"] / unit["unit_id"]).iterdir())
 
         delays = [30, 60, 120, 240, 480] + [900] * 20
-        if reset_offset and reset_offset > 0:
-            delays.insert(0, reset_offset)
+        if reset_offset == 3600:
+            delays[0] = reset_offset
         for attempt, delay in enumerate(delays, 2):
             resume(delay, attempt)
         assert len(launch_times) == len(delays) + 1
@@ -917,13 +924,14 @@ def test_local_hold_relaunch_and_cleanup(tmp_path, monkeypatch, reset_offset):
         assert launch_times[-1] - launch_times[-2] == 30
 
 
-def test_local_scheduler_survives_attempt_thread_start_failure(tmp_path, monkeypatch):
+@pytest.mark.parametrize("target", ["_run", "_schedule_pending"])
+def test_local_scheduler_survives_thread_start_failure(tmp_path, monkeypatch, target):
     original_start = Thread.start
     failed = False
 
     def start(thread):
         nonlocal failed
-        if not failed and thread.name.endswith("(_run)"):
+        if not failed and thread.name.endswith(f"({target})"):
             failed = True
             raise RuntimeError("can't start new thread")
         original_start(thread)
@@ -932,7 +940,9 @@ def test_local_scheduler_survives_attempt_thread_start_failure(tmp_path, monkeyp
     bundle = tmp_path / "bundle"
     unit = fixture_unit(bundle)
     with LocalKernel() as kernel:
-        kernel.submit(unit, bundle)
+        state = kernel.submit(unit, bundle)
+        if target == "_schedule_pending":
+            assert (state["status"], state["reason"]) == ("failed", "runner_failure")
         assert awaited(kernel, unit, "failed")["reason"] == "runner_failure"
         second_bundle = tmp_path / "second"
         second = fixture_unit(second_bundle, changes={"job": "second"})
@@ -944,8 +954,15 @@ def test_submission_paces_dated_hold_and_retries_poll_errors(tmp_path):
     clock = FakeClock()
 
     class HeldKernel(SubmissionKernel):
+        submissions = []
         observations = []
         collections = []
+
+        def submit(self, unit, bundle_dir, **kwargs):
+            self.submissions.append(clock.time)
+            if len(self.submissions) <= 2:
+                raise KernelError("internal_error", "transient submit error")
+            return super().submit(unit, bundle_dir, **kwargs)
 
         def observe(self, app, unit_id):
             self.observations.append(clock.time)
@@ -982,8 +999,101 @@ def test_submission_paces_dated_hold_and_retries_poll_errors(tmp_path):
         )
         == 1
     )
-    assert kernel.observations == [0, 1, 3, 63, 123]
+    assert kernel.submissions == [0, 1, 3]
+    assert kernel.observations == [3, 4, 6, 66, 123]
     assert kernel.collections == [123, 124, 126]
+
+
+def test_submission_stops_retrying_a_missing_terminal_result(tmp_path):
+    clock = FakeClock()
+    attempts = []
+
+    class MissingResultKernel(SubmissionKernel):
+        def collect(self, app, unit_id, out_dir):
+            attempts.append(clock.time)
+            raise KernelError("result_unavailable", "Missing result")
+
+    kernel = MissingResultKernel(clock, cap=1, refuses={}, delay=None)
+    item = PlannedUnit({"app": "fixture", "unit_id": "a"}, tmp_path, tmp_path / "a")
+    with pytest.raises(KernelError, match="Missing result"):
+        list(run_units(kernel, "fixture", [item], clock=clock.clock, sleep=clock.sleep))
+    assert attempts == [0, 1, 3, 7]
+
+
+@pytest.mark.parametrize(
+    "diagnostic",
+    [
+        "You exceeded your current quota: insufficient_quota",
+        "Credit balance is too low",
+    ],
+)
+def test_harness_quota_diagnostics_hold_work_unit(monkeypatch, diagnostic):
+    from sew import judge_transport
+    from sew.kernel.model import judge_model
+    from sew.kernel.runner import RunnerStop
+    from sew.live_harness import ProcessOutcome
+
+    monkeypatch.setattr(
+        judge_transport,
+        "spawn_and_capture",
+        lambda *args, **kwargs: ProcessOutcome(
+            events=[
+                {
+                    "event": {
+                        "type": "result",
+                        "subtype": "error",
+                        "result": diagnostic,
+                        "is_error": True,
+                    }
+                }
+            ],
+            exit_code=1,
+        ),
+    )
+    model = judge_model(
+        VECTORS[0]["unit"], "claude-code", Event(), harness_auth="account"
+    )
+    with pytest.raises(RunnerStop) as caught:
+        model({}, 100, 10)
+    assert (caught.value.status, caught.value.reason) == (
+        "held",
+        "provider_quota_exhausted",
+    )
+
+
+def test_claude_reply_model_excludes_auxiliary_usage_model(monkeypatch):
+    from sew import judge_transport
+    from sew.kernel.model import judge_model
+    from sew.live_harness import ProcessOutcome
+
+    unit = VECTORS[0]["unit"]
+    pin = unit["model"]
+    events = [
+        {
+            "type": "assistant",
+            "message": {
+                "model": pin,
+                "content": [{"type": "text", "text": '{"ok":true}'}],
+            },
+        },
+        {
+            "type": "result",
+            "subtype": "success",
+            "result": '{"ok":true}',
+            "usage": {"input_tokens": 10, "output_tokens": 2},
+            "modelUsage": {pin: {}, "auxiliary-model": {}},
+        },
+    ]
+    monkeypatch.setattr(
+        judge_transport,
+        "spawn_and_capture",
+        lambda *args, **kwargs: ProcessOutcome(
+            events=[{"event": event} for event in events],
+            exit_code=0,
+        ),
+    )
+    model = judge_model(unit, "claude-code", Event(), harness_auth="account")
+    assert model({}, 100, 10).model == pin
 
 
 def test_command_kernel_logs_scrubbed_stderr_on_invalid_reply(caplog):

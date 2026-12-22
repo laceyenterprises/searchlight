@@ -17,13 +17,15 @@ with an atomic, private write.
 
 Local admits four concurrent Searchlight units by default. Callers can set
 `LocalKernel(max_inflight=...)`. It resumes held units at a future provider
-reset. Missing or elapsed resets use exponential backoff from 30 seconds to
-15 minutes, restarting at 30 seconds after new progress. Each attempt's files
+reset or after the local backoff, whichever is later. Backoff grows from 30
+seconds to 15 minutes across consecutive holds and restarts after new progress.
+Scheduler startup failure publishes the declared `queued` to `failed` edge. Each attempt's files
 are removed after its result or recoverable progress and outputs are captured.
 
 Command polling honors dated holds with checks at least once a minute at the
-default poll interval and backs off for undated holds. Observe and collect each
-allow three consecutive retries on internal errors. Command failures log a
+default poll interval and backs off for undated holds. Submit, observe and
+collect each allow three consecutive retries on internal errors. Terminal
+collection also retries a temporarily unavailable result up to three times. Command failures log a
 scrubbed stderr tail.
 
 Model routes cap per-call output at the smaller of the remaining token budget
@@ -32,4 +34,8 @@ startup failures produce `provider_unavailable`; callers can explicitly retry
 from their checkpoint. A reported model outside the pin produces
 `model_pin_mismatch` unless the Unit authorizes a change. Undated OpenAI and
 Claude pins can accept dated snapshots of the same model. Route replies already
-available at cancellation are committed before the runner stops.
+available at cancellation are committed before the runner stops. A truncated
+route reply reports `max_output_tokens_exhausted`. The harness pin check uses
+Claude assistant model metadata when present, excluding auxiliary usage keys.
+The kernel guide describes importing the atomic progress snapshot after a crash.
+The conformance vectors include an exact dated hold in both State and Result.
