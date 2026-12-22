@@ -45,6 +45,9 @@ snapshots in the checkpoint directory. Replay rejects missing or unused
 replies from the selected tasks. Keep the workspace,
 captures and checkpoints private. Replay uses the stored inputs and replies
 for one completed tree whose grading model calls all ran through Host.
+Page captures are replayed without retry delays. If a page's final verdicts
+combine multiple verification batches, replay reports incremental verification
+as unsupported before creating the destination.
 
 The comparison requires every grading file to match byte for byte except for
 `units.json` and `grading.json`. The JSON comparison checks every key of

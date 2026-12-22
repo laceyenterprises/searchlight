@@ -51,6 +51,17 @@ def _error_delay(interval, errors):
     return min(max(1, interval) * 2**errors, 30)
 
 
+def retry_internal_error(operation, *args, sleep=time.sleep, poll_seconds=1):
+    """Retry a synchronous kernel read with the submission backoff."""
+    for errors in range(4):
+        try:
+            return operation(*args)
+        except KernelError as exc:
+            if exc.code != "internal_error" or errors == 3:
+                raise
+            sleep(_error_delay(poll_seconds, errors))
+
+
 def run_units(
     kernel: Kernel,
     app: str,
@@ -64,7 +75,9 @@ def run_units(
     on_checkpoint=None,
 ) -> Iterator[tuple[PlannedUnit, dict]]:
     """Yield each unit's terminal Result; holds continue occupying a slot."""
-    description = kernel.describe(app)
+    description = retry_internal_error(
+        kernel.describe, app, sleep=sleep, poll_seconds=poll_seconds
+    )
     check_description(description)
     cap = description["limits"]["max_inflight"]
     pending = deque(planned)

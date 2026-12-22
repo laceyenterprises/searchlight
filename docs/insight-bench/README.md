@@ -1151,4 +1151,6 @@ alternate regrade tree. Replay reads the private index in the Host run to
 select units that produced the final artifacts, including after a sweep.
 Replay runs in LocalKernel and fails when it finds a missing or unused reply
 in the selected checkpoints, or a difference in the grading tree under the
-documented comparison. [Replay invocation and comparison](../../changes/PNB-06.md)
+documented comparison. Replay requires each page's final verification to come
+from a single unit. It reports incremental page verification as unsupported.
+[Replay invocation and comparison](../../changes/PNB-06.md)

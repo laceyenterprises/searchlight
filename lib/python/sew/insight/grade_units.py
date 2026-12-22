@@ -28,6 +28,7 @@ from ..kernel.contract import (
     write_bundle,
 )
 from ..kernel.runner import RunnerStop, call_digest, code_ref, execute_program
+from ..kernel.submission import retry_internal_error
 from .catalog import InsightError
 from .run import json_text, read_json, write_json
 
@@ -331,7 +332,7 @@ class GradeUnits:
 
     def _observe(self, uid):
         try:
-            return self.kernel.observe(APP, uid)
+            return retry_internal_error(self.kernel.observe, APP, uid)
         except KernelError as exc:
             if exc.code != "unknown_unit":
                 raise
@@ -415,7 +416,7 @@ class GradeUnits:
 
     def _collect_terminal(self, unit, state, root):
         uid = unit["unit_id"]
-        previous = self.kernel.collect(APP, uid, root / "out")
+        previous = retry_internal_error(self.kernel.collect, APP, uid, root / "out")
         if (
             previous["attempt"] != state["attempt"]
             or previous["status"] != state["status"]
@@ -527,7 +528,7 @@ class GradeUnits:
             return
         plans = self._plans(stage, tasks)
         if self.progress:
-            description = self.kernel.describe(APP)
+            description = retry_internal_error(self.kernel.describe, APP)
             kernel = description["kernel"]
             self.progress(
                 f"kernel {kernel['name']} {kernel['version']} ({CONTRACT}): {len(plans)} {stage} units planned"

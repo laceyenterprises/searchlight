@@ -1737,6 +1737,7 @@ def grade_run(
     worker_classes=None,
     worker_transport=HarnessJudgeTransport,
     grade_kernel: GradeKernel | None = None,
+    retry_capture: bool = True,
 ) -> dict[str, Any]:
     """Grade a run. ``extractor`` and ``judge`` build one model per worker thread.
 
@@ -2707,7 +2708,7 @@ def grade_run(
                 page = capture_with_retries(
                     capture or _default_capture,
                     url,
-                    **({"delays": ()} if url in sweep_pages else {}),
+                    **({"delays": ()} if not retry_capture or url in sweep_pages else {}),
                 )
                 if url in sweep_pages and path.is_file():
                     # Keep the history of the attempts that made this page a sweep case.

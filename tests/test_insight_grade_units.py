@@ -364,6 +364,16 @@ def test_host_hold_and_private_replay(tmp_path, monkeypatch):
             progress=None,
         )
 
+    url = next(iter(read_json(checkpoint.parent / "replay-units.json")["verify"]))
+    verdict_file = run / "grading" / "verify" / f"{grade._page_key(url)}.json"
+    verdict = read_json(verdict_file)
+    verdict["verdicts"]["Claim retained from an earlier verification unit"] = None
+    write_json(verdict_file, verdict)
+    incremental = tmp_path / "incremental"
+    with pytest.raises(grade.InsightError, match="incremental page verification"):
+        replay_grade(host_root, checkpoint, incremental, run.name, set_root=tmp_path)
+    assert not incremental.exists()
+
 
 @pytest.mark.parametrize("stop", ["response_not_json", "invalid_schema", "deadline"])
 def test_retry_replaces_unusable_or_timed_out_plan(tmp_path, stop):

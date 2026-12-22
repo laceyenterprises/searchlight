@@ -134,7 +134,14 @@ def replay_grade(
     state = source / ".grade-units" / grading
     settings = read_json(state / "settings.json")
     index = state / "replay-units.json"
-    replies = _Replies(checkpoint, read_json(index) if index.is_file() else None)
+    active_units = read_json(index) if index.is_file() else None
+    for url, uid in (active_units or {}).get("verify", {}).items():
+        plan = read_json(state / "plans" / "verify" / f"{uid}.json")
+        texts = set(plan["tasks"][url]["texts"])
+        record = read_json(source_grade / "verify" / f"{_page_key(url)}.json")
+        if record["verdicts"].keys() - texts:
+            raise InsightError("Replay does not support incremental page verification")
+    replies = _Replies(checkpoint, active_units)
     roles = {}
     worker_models = defaultdict(set)
     for role, config in settings["roles"].items():
@@ -164,6 +171,7 @@ def replay_grade(
             extractor=None,
             judge=None,
             capture=capture,
+            retry_capture=False,
             grading=grading,
             extraction_version=method["extraction_version"],
             extract_mode=method["extract_mode"],
