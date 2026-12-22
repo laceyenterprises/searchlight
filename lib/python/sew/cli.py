@@ -699,6 +699,16 @@ def _worker_class_options(args):
     for role in getattr(args, "worker_class_roles", ()):
         attr = role.replace("-", "_") + "_worker_class"
         value = getattr(args, attr)
+        if (
+            getattr(args, "insight_command", None) == "run"
+            and args.kernel == "local"
+            and role in {CLAUDE_CODE_SPEC.id, CODEX_SPEC.id}
+        ):
+            if value is not None:
+                raise SchemaError(
+                    f"--{role}-worker-class requires a Host or Command kernel"
+                )
+            continue
         source = None
         if value is None:
             source = "SEW_" + attr.upper()
@@ -1466,6 +1476,7 @@ def _add_insight_lock_flag(parser):
 
 def _insight_run(args):
     from .insight.catalog import load_set
+    from .insight.collection_units import CollectionKernel
     from .insight.run import (
         default_run_id,
         dry_run_view,
@@ -1474,6 +1485,12 @@ def _insight_run(args):
         runs_root,
         read_json,
     )
+    from .kernel import CommandKernel, HostKernel, KernelError
+
+    if args.kernel != "command" and args.kernel_command is not None:
+        raise SchemaError("--kernel-command requires --kernel command")
+    if args.kernel == "command" and not args.kernel_command:
+        raise SchemaError("--kernel command requires --kernel-command")
 
     iset = load_set(args.set)
     arms = [a for value in args.arm or [] for a in value.split(",") if a]
@@ -1510,7 +1527,9 @@ def _insight_run(args):
             f"an insight run makes paid provider calls; set {LIVE_ENV}=1 (or --dry-run)"
         )
     with run_locks(run_dir, iset.set_id, wait_seconds=args.lock_wait_seconds):
-        if "extractor" in getattr(args, "worker_classes", {}):
+        if args.kernel == "local" and "extractor" in getattr(
+            args, "worker_classes", {}
+        ):
             manifest_path = run_dir / "manifest.json"
             saved_model = (
                 read_json(manifest_path).get("extractor_model")
@@ -1526,16 +1545,33 @@ def _insight_run(args):
             )
             if worker is not None:
                 extractor_model = worker.model_id
-        result = _insight_run_locked(args, plan(), worker)
+        try:
+            collection_kernel = None
+            if args.kernel != "local":
+                kernel = (
+                    HostKernel()
+                    if args.kernel == "host"
+                    else CommandKernel(args.kernel_command)
+                )
+                collection_kernel = CollectionKernel(
+                    kernel, args.worker_classes, args.extractor_harness
+                )
+            result = _insight_run_locked(args, plan(), worker, collection_kernel)
+        except KernelError as exc:
+            raise SchemaError(
+                f"Collection kernel request failed ({exc.code})"
+            ) from None
     print(json.dumps(result, indent=2, sort_keys=True))
     return int("stopped" in result)
 
 
-def _insight_run_locked(args, plan, worker=None):
+def _insight_run_locked(args, plan, worker=None, collection_kernel=None):
     from .insight.run import _execute_plan
 
     model_id = plan.get("extractor_model", args.extractor_model)
-    needs_writer = plan["query_writer_questions"] or plan.get("followup_cells")
+    needs_writer = (
+        collection_kernel is None and plan["query_writer_questions"]
+    ) or plan.get("followup_cells")
     selected_auth = (
         broker_auth.auth_source(
             None if args.harness_auth == "api-key" else args.harness_auth
@@ -1560,7 +1596,7 @@ def _insight_run_locked(args, plan, worker=None):
             if arm not in plan.get("baseline", {})
         )
     )
-    claude_arms = any(
+    claude_arms = collection_kernel is None and any(
         mode == "broker" and plan["profiles"][arm].harness == CLAUDE_CODE_SPEC.id
         for arm, mode in plan["auth_modes"].items()
     )
@@ -1591,6 +1627,7 @@ def _insight_run_locked(args, plan, worker=None):
         plan,
         writer=writer if model_id else None,
         claude_broker_provider=args.claude_broker_provider,
+        **({"collection_kernel": collection_kernel} if collection_kernel else {}),
     )
 
 
@@ -2819,7 +2856,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_insight_lock_flag(insight_run)
     _add_load_flags(insight_run)
-    _add_worker_class_flags(insight_run, "extractor")
+    _add_worker_class_flags(insight_run, "extractor", "claude-code", "codex")
+    insight_run.add_argument(
+        "--kernel",
+        choices=("local", "host", "command"),
+        default="local",
+        help="kernel for query writing and eligible native CLI arms (default local)",
+    )
+    insight_run.add_argument(
+        "--kernel-command", help="command prefix for --kernel command"
+    )
     insight_run.set_defaults(func=_gated(_insight_run))
     insight_reconcile = insight_sub.add_parser(
         "reconcile",

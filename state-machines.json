@@ -929,7 +929,7 @@
       "field": "insight/run.py COMPLETE; insight cell status",
       "owner": "tools/searchlight",
       "disposition": "owned/derived",
-      "reason": "Insight cells are stored result snapshots. Resume skips completed cells and makes receipts with error_class interrupted_submission or interrupted_before_submission eligible for collection again when cost.basis is subscription and cost.usd is zero. It saves the old receipt in cell-history before removing it from the active cells. The next attempt writes its own result snapshot. A pending reservation or unreconciled paid submission blocks other runs of the same set in the same runs directory. Recover the original reservation before resuming and record verified spend for ambiguous paid submissions. November comparisons admit new cells only on the saved UTC study date. Empty and refused cells count against coverage. A staged response body that lost its receipt is recovered as a status=error cell with error_class recovered_staged_response and an uncertain submission, never as interrupted_submission; it reuses the existing error status and adds no state. Topic recovery uses the ledger's pending reservation to finish a staged receipt and settle its hold before checking the spend cap or releasing a confirmed unbilled hold. Legacy stages for arms outside the current plan are retained with a warning."
+      "reason": "Insight cells are stored result snapshots. Resume skips completed cells and makes receipts with error_class interrupted_submission or interrupted_before_submission eligible for collection again when cost.basis is subscription and cost.usd is zero. It saves the old receipt in cell-history before removing it from the active cells. The next attempt writes its own result snapshot. A pending reservation or unreconciled paid submission blocks other runs of the same set in the same runs directory. Recover the original reservation before resuming and record verified spend for ambiguous paid submissions. November comparisons admit new cells only on the saved UTC study date. Empty and refused cells count against coverage. A staged response body that lost its receipt is recovered as a status=error cell with error_class recovered_staged_response and an uncertain submission, never as interrupted_submission; it reuses the existing error status and adds no state. Topic recovery uses the ledger's pending reservation to finish a staged receipt and settle its hold before checking the spend cap or releasing a confirmed unbilled hold. Legacy stages for arms outside the current plan are retained with a warning. A held collection unit retains its reservation and publishes no cell. A resumed caller reconnects to the unit. A failed or cancelled metered unit can be reconciled without publishing a receipt."
     },
     {
       "field": "EVALUATION_OUTCOMES; gap/brief_grade.py status; agreement measured/not_measured; verify JUnit statuses",
@@ -1394,6 +1394,7 @@
       "response.status_code == 408",
       "response.status_code >= 500",
       "response.status_code not in retryable_codes",
+      "result['status'] in {'failed', 'cancelled'}",
       "status != 'ok'",
       "status = 'refused' if _answer_status(final) == 'refused' else 'empty'",
       "status = 'timeout' if error == 'poll_timeout' else 'failed' if error else 'ok'",
@@ -1655,7 +1656,7 @@
     "insight/native.py": [
       "(status := _answer_status(response if codex else summary.final_text)) != 'ok'",
       "item.get('status') == 'completed'",
-      "outcome = spawn_and_capture(argv, prompt=prompt, cwd=scratch, env=env, limits=resolve_live_limits(config), protocol=protocol, contract=surface.contract)",
+      "outcome = spawn_and_capture(argv, prompt=prompt, cwd=scratch, env=env, limits=limits, protocol=protocol, contract=surface.contract, **{'cancel_event': cancelled} if unit_budget is not None else {})",
       "outcome.exit_code != 0",
       "outcome.spawn_errno is None",
       "outcome.spawn_error is None",
@@ -1775,6 +1776,12 @@
       "state['status'] in {'failed', 'cancelled'}",
       "state['status'] not in TERMINAL",
       "status: 'planned'"
+    ],
+    "insight/collection_units.py": [
+      "(previous['attempt'], previous['status']) != (observed['attempt'], observed['status'])",
+      "observed['status'] in {'failed', 'cancelled'}",
+      "observed['status'] not in TERMINAL",
+      "result['status'] != 'succeeded'"
     ]
   },
   "inventoryNotes": [

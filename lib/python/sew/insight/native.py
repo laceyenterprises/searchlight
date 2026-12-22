@@ -268,8 +268,87 @@ def _claude_cli_events(captured):
     return captured
 
 
+def _unit_credentials(harness, auth_mode):
+    from ..kernel.runner import RunnerStop
+
+    source = os.environ
+    provisioned = source.get("WORK_UNIT_HARNESS")
+    if not provisioned:
+        raise RunnerStop("held", "sign_in_required")
+    if provisioned != harness:
+        raise RunnerStop("failed", "harness_mismatch")
+    codex = harness == codex_harness.SPEC.id
+    if auth_mode == "api-key":
+        key = source.get("OPENAI_API_KEY" if codex else "ANTHROPIC_API_KEY")
+        if key:
+            return key, {}, []
+    elif codex:
+        if home := source.get("CODEX_HOME"):
+            try:
+                tokens = json.loads((Path(home) / "auth.json").read_text())["tokens"]
+            except (OSError, UnicodeError, ValueError, KeyError):
+                tokens = {}
+            if (
+                isinstance(tokens, dict)
+                and isinstance(tokens.get("access_token"), str)
+                and tokens["access_token"]
+            ):
+                return (
+                    None,
+                    {"CODEX_HOME": home},
+                    [
+                        token
+                        for token in tokens.values()
+                        if isinstance(token, str) and token
+                    ],
+                )
+    elif token := source.get("ANTHROPIC_AUTH_TOKEN"):
+        return None, {"ANTHROPIC_AUTH_TOKEN": token}, [token]
+    raise RunnerStop("held", "sign_in_required")
+
+
+def _check_unit_outcome(outcome, summary, codex, secrets):
+    from ..judge_transport import (
+        _WORK_UNIT_QUOTA,
+        HarnessUsageLimit,
+        _claude_usage_limit,
+        _codex_refusal,
+    )
+    from ..kernel.model import retry_timestamp
+    from ..kernel.runner import RunnerStop
+    from ..live_harness import AUTH_ERROR_RE
+
+    if outcome.cancelled:
+        raise RunnerStop("cancelled")
+    if outcome.budget_killed:
+        raise RunnerStop("failed", "max_tokens_exhausted")
+    refusal = (
+        _codex_refusal(outcome, tuple(secrets))
+        if codex
+        else _claude_usage_limit(outcome, tuple(secrets))
+    )
+    if isinstance(refusal, HarnessUsageLimit):
+        raise RunnerStop(
+            "held", "provider_quota_exhausted", retry_timestamp(refusal.reset_at)
+        )
+    if outcome.exit_code != 0 or summary.reported_error:
+        diagnostics = "\n".join((*summary.error_messages, outcome.stderr_tail))
+        if refusal or AUTH_ERROR_RE.search(diagnostics):
+            raise RunnerStop("held", "sign_in_required")
+        if _WORK_UNIT_QUOTA.search(diagnostics):
+            raise RunnerStop("held", "provider_quota_exhausted")
+
+
 def harness_cell(
-    profile, record, *, secret, clock, auth_mode="api-key", claude_broker_provider=None
+    profile,
+    record,
+    *,
+    secret,
+    clock,
+    auth_mode="api-key",
+    claude_broker_provider=None,
+    unit_budget=None,
+    cancelled=None,
 ):
     from ..harness import HarnessRunConfig
     from ..live_harness import (
@@ -284,7 +363,7 @@ def harness_cell(
     )
     from .run import _answer_status, now
 
-    if not live_enabled():
+    if unit_budget is None and not live_enabled():
         return {
             **record,
             "status": "unavailable",
@@ -329,10 +408,22 @@ def harness_cell(
     )
     protocol = PROTOCOLS[profile.harness]
     started = clock()
+    unit_env, unit_secrets = {}, []
+    if unit_budget is not None:
+        secret, unit_env, unit_secrets = _unit_credentials(profile.harness, auth_mode)
     secrets = [secret] if secret else []
+    secrets.extend(unit_secrets)
     with TemporaryDirectory(prefix="sew-insight-") as directory:
         scratch = Path(directory)
-        surface = prepare_arm_spawn(config, scratch, os.environ, harness_auth=auth_mode)
+        if unit_budget is not None and codex and auth_mode == "broker":
+            # Reuse the isolated Codex home setup with the provided login.
+            surface = prepare_arm_spawn(
+                config, scratch, unit_env, harness_auth="account"
+            )
+        else:
+            surface = prepare_arm_spawn(
+                config, scratch, os.environ, harness_auth=auth_mode
+            )
         env = child_environment(config, os.environ)
         for name in (
             "ANTHROPIC_API_KEY",
@@ -351,8 +442,11 @@ def harness_cell(
             for name in ("HOME", "CLAUDE_CONFIG_DIR"):
                 if value := os.environ.get(name):
                     env[name] = value
-        load_gate.wait()  # Wait before obtaining per-spawn credentials.
-        if auth_mode == "broker":
+        if unit_budget is None:
+            load_gate.wait()  # Wait before obtaining per-spawn credentials.
+        if unit_budget is not None and not codex:
+            env.update(unit_env)
+        if unit_budget is None and auth_mode == "broker":
             try:
                 if codex:
                     home = Path(surface.env["CODEX_HOME"])
@@ -423,14 +517,24 @@ def harness_cell(
                 ),
                 *surface.harness_args,
             ]
+        limits = resolve_live_limits(config)
+        if unit_budget is not None:
+            tokens, seconds = unit_budget
+            limits = replace(
+                limits,
+                max_total_tokens=tokens,
+                timeout_seconds=min(limits.timeout_seconds, seconds),
+                boot_timeout_seconds=min(limits.boot_timeout_seconds, seconds),
+            )
         outcome = spawn_and_capture(
             argv,
             prompt=prompt,
             cwd=scratch,
             env=env,
-            limits=resolve_live_limits(config),
+            limits=limits,
             protocol=protocol,
             contract=surface.contract,
+            **({"cancel_event": cancelled} if unit_budget is not None else {}),
         )
         events = [row["event"] for row in outcome.events]
         if not codex:
@@ -442,6 +546,20 @@ def harness_cell(
         )
 
     summary = protocol.summarize(events, last)
+    if unit_budget is not None:
+        from ..kernel.runner import RunnerStop, model_matches_pin
+
+        _check_unit_outcome(outcome, summary, codex, secrets)
+        serving_events = (
+            events
+            if codex
+            else [event for event in events if event.get("type") == "assistant"]
+        )
+        if any(
+            not model_matches_pin(config.model_id, served)
+            for served in reported_model_ids(serving_events)
+        ):
+            raise RunnerStop("failed", "model_pin_mismatch")
     calls = provider_tool_calls(surface.contract, events)
     unique = Counter(
         name.casefold()

@@ -97,6 +97,38 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
   recorded query-writing and follow-up calls. Archived cell receipts and retrieval
   retries are outside the count.
 
+`insight run` defaults to `--kernel local`, which runs collection in process.
+Use `--kernel host` to submit collection units to the resolved host, or
+`--kernel command --kernel-command 'kernel-cli unit'` to use an external kernel.
+The shared writer submits one unit per question and uses the pinned
+`--extractor-model` with `--extractor-worker-class`. Eligible Claude Code and
+Codex profiles submit one unit per cell. Use `--claude-code-worker-class` or
+`--codex-worker-class` for the native profiles you selected. Worker-class flags
+accept ordered, comma-separated lists. Choose classes that serve the profile's
+exact model and harness. Use separate runs to select different classes for
+native profiles with different model pins on the same harness.
+
+```sh
+SEW_HARNESS_LIVE=1 sew insight run --set software-factories-2026-11 \
+  --questions Q01 --arms claude-native.search,exa.search \
+  --kernel host --harness-auth broker \
+  --extractor-model MODEL_ID --extractor-worker-class writer-class \
+  --claude-code-worker-class native-class
+```
+
+The kernel supplies model access for these units. `--harness-auth broker`
+requests subscription access for native cells. The default API-key mode
+requires a metered key from the kernel. Explicit `--harness-auth account`
+keeps native cells on their local login. Grok keeps its `GROK_HOME` login, and
+HTTP requests and their follow-up checks run locally. A held native unit keeps
+its spend reservation until the kernel finishes. The cell appears only after
+a successful result. To resume an interrupted collection, use the same
+`--run`, kernel, and profile and auth settings, and include any reserved cell
+in the selection. The caller admits one cell at a time and settles its actual
+cost before checking the next cell against the arm and run caps.
+For a failed or cancelled metered unit without a cell receipt, use
+`insight reconcile` to record verified spend before continuing the run.
+
 `sew insight run` waits for busy run and set locks for up to 1,800 seconds. `sew insight grade`
 and `sew insight regrade` use the same deadline for the run and grading-tree locks. They print
 the lock name when they start waiting. Use `--lock-wait-seconds` to change the deadline
