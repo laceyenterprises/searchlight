@@ -571,6 +571,37 @@ its replacement before swapping the existing bundle, and restores the previous b
 or site generation fails. The published bundle passes `scripts/check_reports.py`. The gates and the site find
 studies by their summary's `schema`, so rebuilding the site adds the study with no list to edit.
 
+## Running the report rubric with a kernel
+
+`insight rubric` defaults to `--kernel local`, using the existing in-process
+writer and judges. `--kernel host` submits the rubric's model work to the
+resolved host. `--kernel command --kernel-command 'kernel-cli unit'` uses a
+compatible executable. Both take ordered `--writer-worker-class`,
+`--judge-worker-class`, and `--agreement-worker-class` lists. Command also
+requires `--writer-model`, `--judge-model`, and `--agreement-model`. Its
+expected harnesses come from `--writer-harness`, `--judge-harness` and
+`--agreement-judge`. Host resolves each harness from its class metadata and
+can supply a default model. The two judges still require distinct harnesses.
+
+```sh
+sew insight rubric --run RUN --kernel host \
+  --writer-worker-class class-a --judge-worker-class class-b \
+  --agreement-worker-class class-c
+```
+
+The kernel handles sign-in and quota waits while the rubric submits batches
+of up to four call keys per stage and role. Inventory repairs stay with the
+original inventory call. Repeat the command to reuse the call cache and
+resume outstanding units. Keep the run's private `.rubric-units/` directory
+for that resume.
+
+Each rubric plan's `schedule.json` records `rubric_cost` totals for the
+writer, judge and agreement roles. Its `units` map records per-call usage,
+the kernel and any cost supplied by the kernel. `known_usd` prices available
+usage at the bench's listed rates. Calls without price or usage are counted
+as unpriced. Cache hits do not add spend to the current plan. Older cached
+replies can still be used, with their historical spend unavailable.
+
 ## Grading
 
 `insight grade` and `insight regrade` default to `--kernel local` and use

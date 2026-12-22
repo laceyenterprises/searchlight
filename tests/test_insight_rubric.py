@@ -1392,3 +1392,248 @@ def test_worker_class_rubric_refuses_ineligible_family_before_auth(
         )
     assert stop.value.reset_at == reset
     assert class_host.auth == calls == (["class-a"] if "class-a" in candidates else [])
+
+
+@pytest.fixture
+def rubric_unit_models():
+    writer, primary, agreement = Writer(), Judge("claude-code"), Judge("codex")
+    writer.model_id = "claude-sonnet-5-5"
+    return {"writer": writer, "judge": primary, "agreement": agreement}
+
+
+@pytest.fixture
+def rubric_unit_options(monkeypatch, rubric_unit_models):
+    from functools import partial
+
+    from sew.insight import rubric_units
+    from sew.kernel import run_units
+    from sew.worker_classes import WorkerClassRole
+
+    monkeypatch.setattr(
+        rubric_units, "run_units", partial(run_units, poll_seconds=0.01)
+    )
+    models = rubric_unit_models
+    classes = {
+        role: WorkerClassRole((f"fixture-{role}",), model.model_id)
+        for role, model in models.items()
+    }
+    return classes, {role: model.harness_id for role, model in models.items()}
+
+
+def test_command_rubric_matches_local_and_records_usage(
+    bench,
+    tmp_path,
+    monkeypatch,
+    capsys,
+    rubric_unit_models,
+    rubric_unit_options,
+):
+    from shlex import join
+    from shutil import copytree
+
+    from sew import cli
+    from sew.kernel import LocalKernel
+    from sew.kernel.runner import Reply
+    from test_work_unit import command_fixture
+
+    run, set_file = bench
+    other_run = tmp_path / "command-run"
+    copytree(run, other_run)
+    models = rubric_unit_models
+    class_roles, harnesses = rubric_unit_options
+    for model in models.values():
+        model.usage = {"input": 8, "cached_input": 2, "cache_write": 0, "output": 3}
+    # Give both paths the same fixture transport identity for byte comparison.
+    monkeypatch.setattr(
+        grade,
+        "_request_identity",
+        lambda model, **_: {**grade._describe(model), "kind": "HarnessJudgeTransport"},
+    )
+    local = rubric.grade_reports(
+        run,
+        writer=models["writer"],
+        primary=models["judge"],
+        agreement=models["agreement"],
+        set_file=set_file,
+        calibration_export=3,
+    )
+    local_counts = {role: len(model.calls) for role, model in models.items()}
+    for model in models.values():
+        model.calls.clear()
+
+    class FixtureKernel(LocalKernel):
+        metadata = {"name": "Fixture", "version": "1"}
+
+        def collect(self, app, unit_id, out_dir):
+            return {
+                **super().collect(app, unit_id, out_dir),
+                "cost": {
+                    "billing_basis": ["local"],
+                    "list_price_equivalent_usd": 0.25,
+                    "amortized_subscription_usd": None,
+                },
+            }
+
+    def model_factory(unit, _cancelled):
+        model = models[unit["role"]]
+        assert unit["model"] == model.model_id
+        assert unit["rubric_harness"] == harnesses[unit["role"]]
+        return lambda payload, *_: Reply(model(payload), 10, 3, 2, 0, "local")
+
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    monkeypatch.setattr(
+        cli,
+        "_insight_grading_auth",
+        lambda *_a, **_kw: pytest.fail("unexpected startup auth"),
+    )
+    with (
+        FixtureKernel(
+            model_factory=model_factory,
+            max_inflight=2,
+            worker_models={
+                config.candidates[0]: {config.model} for config in class_roles.values()
+            },
+        ) as kernel,
+        command_fixture(tmp_path, kernel) as (prefix, requests),
+    ):
+        args = [
+            "insight",
+            "rubric",
+            "--run",
+            str(other_run),
+            "--set-file",
+            str(set_file),
+            "--calibration-export",
+            "3",
+            "--kernel",
+            "command",
+            "--kernel-command",
+            join(prefix),
+        ]
+        for role, config in class_roles.items():
+            args.extend(
+                [
+                    f"--{role}-model",
+                    config.model,
+                    f"--{role}-worker-class",
+                    config.candidates[0],
+                ]
+            )
+        assert main(args) == 0
+        submitted = [request["unit"] for op, request in requests if op == "submit"]
+        assert {unit["stage"] for unit in submitted} == {
+            "rubric-write",
+            "rubric-coverage",
+            "rubric-claim_inventory",
+            "rubric-verify",
+            "rubric-pairwise",
+        }
+        assert len(submitted) < sum(local_counts.values())
+        assert {
+            role: len(model.calls) for role, model in models.items()
+        } == local_counts
+        requests.clear()
+        assert main(args) == 0
+        assert not requests
+    capsys.readouterr()
+
+    def files(root):
+        return {
+            file.relative_to(root): file.read_bytes()
+            for file in (root / "report-rubric").rglob("*")
+            if file.is_file() and file.name != "schedule.json"
+        }
+
+    assert files(other_run) == files(run)
+    scope = f"report-rubric/{rubric.VERSION}/{local['plan_id']}/schedule.json"
+    local_schedule, remote_schedule = [
+        read_json(root / scope) for root in (run, other_run)
+    ]
+    for role, count in local_counts.items():
+        for schedule in (local_schedule, remote_schedule):
+            meter = schedule["rubric_cost"]["by_role"][role]
+            assert meter["calls"] == meter["usage_records"] == count
+            assert meter["tokens"] == {
+                "input": 8 * count,
+                "cached_input": 2 * count,
+                "output": 3 * count,
+                "reasoning": 0,
+            }
+            assert meter["unpriced_calls"] == (0 if role == "writer" else count)
+            assert (meter["known_usd"] > 0) == (role == "writer")
+    assert remote_schedule["rubric_cost"] == local_schedule["rubric_cost"]
+    assert set(remote_schedule["units"]) == {unit["unit_id"] for unit in submitted}
+    assert all(
+        receipt["cost"]["list_price_equivalent_usd"] == 0.25
+        for receipt in remote_schedule["units"].values()
+    )
+    assert sum(len(unit["usage"]) for unit in remote_schedule["units"].values()) == sum(
+        local_counts.values()
+    )
+    [skipped] = remote_schedule.pop("skipped_model_roles")
+    assert skipped["roles"] == ["agreement", "judge", "writer"]
+    for key in ("rubric_cost", "units"):
+        del local_schedule[key], remote_schedule[key]
+    assert remote_schedule == local_schedule
+
+
+def test_inventory_repair_resumes_inside_one_unit(bench, rubric_unit_options):
+    from sew.insight.rubric_units import RubricKernel
+    from sew.kernel import LocalKernel
+    from sew.kernel.runner import Reply, RunnerStop
+
+    run, set_file = bench
+    classes, harnesses = rubric_unit_options
+    primary = InventoryJudge(
+        [
+            {"claims": [{"text": "Wrong quote.", "quote": "", "sources": [1]}]},
+            {"claims": [{"text": "Wrong quote.", "quote": "", "sources": [1]}]},
+            None,
+        ]
+    )
+    judges = {"judge": primary, "agreement": Judge("codex")}
+    inventory_calls = []
+    interrupted = False
+
+    def model_factory(unit, _cancelled):
+        def call(payload, *_):
+            nonlocal interrupted
+            if unit["stage"] == "rubric-claim_inventory":
+                inventory_calls.append((unit["unit_id"], payload))
+                if "repair" in payload and not interrupted:
+                    interrupted = True
+                    raise RunnerStop("failed", "provider_unavailable")
+            return Reply(judges[unit["role"]](payload), 10, 4, billing_basis="local")
+
+        return call
+
+    with LocalKernel(
+        model_factory=model_factory,
+        worker_models={
+            config.candidates[0]: {config.model} for config in classes.values()
+        },
+    ) as kernel:
+        options = dict(
+            set_file=set_file,
+            questions=["Q2"],
+            arms=[NATIVE],
+            worker_classes=classes,
+            rubric_kernel=RubricKernel(kernel, harnesses, 60),
+        )
+        with pytest.raises(InsightError, match="provider_unavailable"):
+            rubric.grade_reports(run, **options)
+        [schedule_path] = (run / "report-rubric").glob("*/*/schedule.json")
+        uid = inventory_calls[0][0]
+        stopped = read_json(schedule_path)["units"][uid]
+        assert stopped["attempt"] == 1 and len(stopped["usage"]) == 2
+        result = rubric.grade_reports(run, **options)
+
+    assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 1}
+    assert [key for key, _ in inventory_calls] == [uid] * 4
+    assert inventory_calls[0][1] == inventory_calls[1][1]
+    assert inventory_calls[2][1] == inventory_calls[3][1]
+    assert "repair" in inventory_calls[3][1]
+    completed = read_json(schedule_path)["units"][uid]
+    assert completed["attempt"] == 2 and completed["status"] == "succeeded"
+    assert completed["usage"][:2] == stopped["usage"]
+    assert len(completed["usage"]) == 3

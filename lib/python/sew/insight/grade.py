@@ -1184,11 +1184,23 @@ def excerpt(text: str, claims: Sequence[str], limit: int = PAGE_CHARS) -> str:
 
 
 def verify_page(
-    model: Model, page: str, texts: Sequence[str], *, rng: random.Random, arm_ids: Sequence[str]
+    model: Model,
+    page: str,
+    texts: Sequence[str],
+    *,
+    rng: random.Random,
+    arm_ids: Sequence[str],
 ) -> dict[str, int]:
+    verdicts: dict[str, int] = {}
+    for batch, labels, payload in verification_batches(page, texts, rng, arm_ids):
+        got = _ask(model, payload, _binary_map("supported", labels))
+        verdicts.update({t: got[lab] for lab, t in zip(labels, batch)})
+    return verdicts
+
+
+def verification_batches(page, texts, rng, arm_ids):
     order = list(texts)
     rng.shuffle(order)
-    verdicts: dict[str, int] = {}
     for batch in _batches(order, 40):
         labels = [f"c{n + 1}" for n in range(len(batch))]
         payload = {
@@ -1198,9 +1210,7 @@ def verify_page(
             "response_contract": {"supported": {lab: "<0 or 1>" for lab in labels}},
         }
         assert_blind(payload, arm_ids)
-        got = _ask(model, payload, _binary_map("supported", labels))
-        verdicts.update({t: got[lab] for lab, t in zip(labels, batch)})
-    return verdicts
+        yield batch, labels, payload
 
 
 # --------------------------------------------------------------------------
@@ -1538,9 +1548,11 @@ def _meter_provider_calls(meter, instance, provider, *, launched):
             by_provider[provider] = by_provider.get(provider, 0) + count
 
 
-def _grade_meter(meta: dict) -> dict:
+def _grade_meter(
+    meta: dict, roles=("extractor", "judge"), *, key="grading_cost"
+) -> dict:
     return meta.setdefault(
-        "grading_cost",
+        key,
         {
             "legacy_unmetered": False,
             "by_role": {
@@ -1554,7 +1566,7 @@ def _grade_meter(meta: dict) -> dict:
                     ),
                     "pricing": [],
                 }
-                for kind in ("extractor", "judge")
+                for kind in roles
             },
         },
     )

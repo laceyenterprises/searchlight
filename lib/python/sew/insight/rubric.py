@@ -6,6 +6,7 @@ import random
 import re
 import threading
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -209,6 +210,76 @@ def _role_identity(schedule, role):
     return schedule.get("requests", schedule["models"])[role]
 
 
+def _inventory(model_factory, payload, blind):
+    report = payload["report"]
+    metadata = {"repair_turns": 0}
+    repair_payload = None
+    inventory = None
+
+    def check(reply):
+        nonlocal inventory
+        try:
+            return cited_claims(reply, report)
+        except ValueError as exc:
+            if rejected := getattr(exc, "inventory", None):
+                inventory = rejected
+            raise
+
+    def repair(_error):
+        nonlocal repair_payload, inventory
+        if metadata["repair_turns"] >= CLAIM_REPAIR_TURNS:
+            return None
+        if inventory:
+            repair_payload = {
+                **payload,
+                "repair": {
+                    "claims": [
+                        {
+                            **claim,
+                            "text": blind.text(claim["text"]),
+                            "quote": blind.text(claim["quote"], preserve_entities=True),
+                        }
+                        for claim in inventory
+                    ],
+                    "instructions": CLAIM_REPAIR_INSTRUCTION,
+                },
+            }
+            inventory = None
+        if repair_payload is not None:
+            metadata["repair_turns"] += 1
+        return repair_payload
+
+    model = model_factory(check, metadata)
+    claims = grade._ask(model, payload, check, repair=repair)
+    return claims, metadata["repair_turns"]
+
+
+def _check(stage, payload):
+    if stage == "write":
+        return writer_brief
+    if stage == "pairwise":
+        return _preferences
+    field = "present" if stage == "coverage" else "supported"
+    return grade._binary_map(field, payload["response_contract"][field])
+
+
+@dataclass(frozen=True)
+class RubricTask:
+    role: str
+    stage: str
+    job: tuple
+    payload: dict
+    blind: Blinding | None = None
+
+    def key(self, pin):
+        return sha([VERSION, self.role, pin, self.stage, self.job, self.payload])
+
+    def read_reply(self, reply, repair_turns=0):
+        if self.stage == "claim_inventory":
+            return cited_claims(reply, self.payload["report"]), repair_turns
+        return _check(self.stage, self.payload)(reply)
+
+
 class _Calls:
     """Publish each successful call atomically, including each order and verification batch."""
 
@@ -224,6 +295,7 @@ class _Calls:
         workers_router=None,
         worker_transport=grade.HarnessJudgeTransport,
         persist=lambda: None,
+        meter=None,
     ):
         self.path = path
         self.models = models
@@ -235,6 +307,7 @@ class _Calls:
         self.workers_router = workers_router
         self.worker_transport = worker_transport
         self.persist = persist
+        self.meter = meter
         self.used_roles = set()
 
     def _prepare(self, role, model):
@@ -260,53 +333,35 @@ class _Calls:
     def ask(self, role, stage, job, payload, check):
         return grade._ask(self.model(role, stage, job, check), payload, check)
 
+    def batch(self, tasks):
+        for task in tasks:
+            if task.stage == "claim_inventory":
+                yield self.claim_inventory(task.job, task.payload["report"], task.blind)
+            else:
+                yield self.ask(
+                    task.role,
+                    task.stage,
+                    task.job,
+                    task.payload,
+                    _check(task.stage, task.payload),
+                )
+
     def claim_inventory(self, job, report, blind):
         stage = "claim_inventory"
         payload = claims_payload(report)
-        metadata = {"repair_turns": 0}
-        repair_payload = None
-        inventory = None
-
-        def check(reply):
-            nonlocal inventory
-            try:
-                return cited_claims(reply, report)
-            except ValueError as exc:
-                if rejected := getattr(exc, "inventory", None):
-                    inventory = rejected
-                raise
-
-        def repair(_error):
-            nonlocal repair_payload, inventory
-            if metadata["repair_turns"] >= CLAIM_REPAIR_TURNS:
-                return None
-            if inventory:
-                repair_payload = {
-                    **payload,
-                    "repair": {
-                        "claims": [
-                            {
-                                **claim,
-                                "text": blind.text(claim["text"]),
-                                "quote": blind.text(
-                                    claim["quote"], preserve_entities=True
-                                ),
-                            }
-                            for claim in inventory
-                        ],
-                        "instructions": CLAIM_REPAIR_INSTRUCTION,
-                    },
-                }
-                inventory = None
-            if repair_payload is not None:
-                metadata["repair_turns"] += 1
-            return repair_payload
-
-        model = self.model(
-            "primary", stage, job, check, original_payload=payload, metadata=metadata
-        )
         try:
-            claims = grade._ask(model, payload, check, repair=repair)
+            return _inventory(
+                lambda check, metadata: self.model(
+                    "primary",
+                    stage,
+                    job,
+                    check,
+                    original_payload=payload,
+                    metadata=metadata,
+                ),
+                payload,
+                blind,
+            )
         except grade.GradeUsageLimit:
             raise
         except InsightError as exc:
@@ -314,7 +369,6 @@ class _Calls:
             raise InsightError(
                 f"{exc} (stage {stage}, question {qid}, setup {arm})"
             ) from exc
-        return claims, metadata["repair_turns"]
 
     def model(
         self, role, stage, job, check=None, *, original_payload=None, metadata=None
@@ -328,8 +382,8 @@ class _Calls:
                         "report judge payload contains setup identity"
                     ) from None
             checkpoint_input = payload if original_payload is None else original_payload
-            identity = sha(
-                [VERSION, role, self.pins[role], stage, job, checkpoint_input]
+            identity = RubricTask(role, stage, job, checkpoint_input).key(
+                self.pins[role]
             )
             path = self.path / f"{identity}.json"
             if path.is_file():
@@ -341,12 +395,53 @@ class _Calls:
 
             def invoke(model, before_retry=None):
                 options = {}
+                measured = []
+
+                def record(_reply=None):
+                    usage = getattr(model, "usage", None)
+                    served = getattr(model, "reported_models", ())
+                    measured.append(
+                        (
+                            dict(usage) if usage else None,
+                            served[0]
+                            if len(served) == 1
+                            else getattr(model, "model_id", None),
+                            "subscription"
+                            if getattr(model, "auth_source", None) == "broker"
+                            else None,
+                            usage.get("cache_write") if usage else None,
+                        )
+                    )
+
                 if isinstance(model, grade.HarnessJudgeTransport):
                     if stage == "claim_inventory":
                         options["delegate_reply_retry"] = True
                     if before_retry is not None:
                         options["before_retry"] = before_retry
-                return model(payload, **options)
+                    if self.meter is not None:
+                        options["record_reply"] = record
+                attempts = 1
+                try:
+                    return model(payload, **options)
+                except (HarnessUsageLimit, CodexProviderChanged, WorkerClassStop):
+                    attempts = 0
+                    raise
+                finally:
+                    if self.meter is not None:
+                        attempts = max(
+                            len(measured), getattr(model, "attempts", attempts)
+                        )
+                        if not measured and attempts:
+                            record()
+                        self.meter.local(
+                            identity,
+                            role,
+                            stage,
+                            model,
+                            measured,
+                            attempts,
+                            model_pin=self.pins[role]["model"],
+                        )
 
             def dispatch(provider, generation):
                 model.claude_broker_provider = provider
@@ -502,12 +597,15 @@ def _plan(qids, arms, materials, missing, fact_batches, opponents, seed):
 
 def _write_reports(materials, calls, blinding):
     reports, evidence = {}, {}
-    for key, (origin, data, urls) in materials.items():
-        text = (
-            calls.ask("writer", "write", key, data, writer_brief)
+    written = iter(
+        calls.batch(
+            RubricTask("writer", "write", key, data)
+            for key, (origin, data, _) in materials.items()
             if origin == "writer"
-            else data
         )
+    )
+    for key, (origin, data, urls) in materials.items():
+        text = next(written) if origin == "writer" else data
         report, evidence[key] = normalize(text, urls, blinding[key[0]])
         reports[key] = {
             "question": key[0],
@@ -521,6 +619,7 @@ def _write_reports(materials, calls, blinding):
 
 def _coverage(schedule, fact_batches, reports, pool, calls):
     labels = defaultdict(dict)
+    tasks = []
     for job in schedule["fact_check_jobs"]:
         qid, arm, batch_index = job["question"], job["arm"], job["batch"]
         payload = {
@@ -530,15 +629,10 @@ def _coverage(schedule, fact_batches, reports, pool, calls):
             "response_contract": {"present": dict.fromkeys(job["facts"], "<0 or 1>")},
         }
         for role in ROLES:
-            labels[qid, arm, role].update(
-                calls.ask(
-                    role,
-                    "coverage",
-                    [qid, arm, batch_index],
-                    payload,
-                    grade._binary_map("present", job["facts"]),
-                )
-            )
+            tasks.append(RubricTask(role, "coverage", (qid, arm, batch_index), payload))
+    for task, verdict in zip(tasks, calls.batch(tasks), strict=True):
+        qid, arm, _ = task.job
+        labels[qid, arm, task.role].update(verdict)
     out = {}
     for qid, arm in reports:
         facts = pool[qid]["facts"]
@@ -557,17 +651,28 @@ def _coverage(schedule, fact_batches, reports, pool, calls):
 
 def _faithfulness(reports, evidence, pages, blinding, calls, seed):
     claims, by_url = {}, defaultdict(set)
-    for key, row in reports.items():
-        qid, _ = key
-        claims[key], row["repair_turns"] = calls.claim_inventory(
-            key, row["report"], blinding[qid]
+    inventories = (
+        RubricTask(
+            "primary",
+            "claim_inventory",
+            key,
+            claims_payload(row["report"]),
+            blinding[key[0]],
         )
+        for key, row in reports.items()
+    )
+    for (key, row), (inventory, turns) in zip(
+        reports.items(), calls.batch(inventories), strict=True
+    ):
+        qid, _ = key
+        claims[key], row["repair_turns"] = inventory, turns
         for claim in claims[key]:
             claim["text"] = blinding[qid].text(claim["text"])
             for n in claim["sources"]:
                 if url := evidence[key][n - 1]:
                     by_url[qid, url].add(claim["text"])
-    verified, jobs = {}, []
+    verified, jobs = defaultdict(dict), []
+    tasks, batches = [], []
     for (qid, url), texts in sorted(by_url.items()):
         page = pages.get(url)
         if page.get("status") != "captured" or not page.get("text"):
@@ -584,13 +689,20 @@ def _faithfulness(reports, evidence, pages, blinding, calls, seed):
                     "calls": (len(ordered) + 39) // 40,
                 }
             )
-            verified[qid, url, role] = grade.verify_page(
-                calls.model(role, "verify", [qid, url]),
+            for batch, labels, payload in grade.verification_batches(
                 blind.text(page["text"]),
                 ordered,
-                rng=random.Random(_seed(seed, qid, url, "verify")),
-                arm_ids=blind.arm_ids,
-            )
+                random.Random(_seed(seed, qid, url, "verify")),
+                blind.arm_ids,
+            ):
+                tasks.append(RubricTask(role, "verify", (qid, url), payload))
+                batches.append((batch, labels))
+    for task, (batch, labels), verdict in zip(
+        tasks, batches, calls.batch(tasks), strict=True
+    ):
+        verified[*task.job, task.role].update(
+            (text, verdict[label]) for text, label in zip(batch, labels, strict=True)
+        )
     out = {}
     for key, rows in claims.items():
         qid, _ = key
@@ -624,6 +736,7 @@ def _faithfulness(reports, evidence, pages, blinding, calls, seed):
 
 def _pairs(schedule, reports, questions, contexts, rubric, calls):
     rows, payloads = [], {}
+    tasks = []
     for pair in schedule["pairwise_jobs"]:
         qid, (a, b) = pair["question"], pair["arms"]
         left, right = reports[qid, a], reports[qid, b]
@@ -655,17 +768,21 @@ def _pairs(schedule, reports, questions, contexts, rubric, calls):
             "length_matched": stats.length_matched(left["words"], right["words"]),
             "judges": {},
         }
+        tasks.extend(
+            RubricTask(role, "pairwise", (qid, a, b, i), payload)
+            for role in ROLES
+            for i, payload in enumerate(orders)
+        )
+        rows.append(row)
+    verdicts = iter(calls.batch(tasks))
+    for row in rows:
         for role in ROLES:
-            forward, reverse = [
-                calls.ask(role, "pairwise", [qid, a, b, i], payload, _preferences)
-                for i, payload in enumerate(orders)
-            ]
+            forward, reverse = next(verdicts), next(verdicts)
             row["judges"][role] = {
                 "forward": forward,
                 "reverse": reverse,
                 "preference": stats.reconcile(forward, reverse),
             }
-        rows.append(row)
     return rows, payloads
 
 
@@ -957,6 +1074,7 @@ def grade_reports(
     lock_wait_seconds=DEFAULT_LOCK_WAIT_SECONDS,
     worker_classes=None,
     worker_transport=grade.HarnessJudgeTransport,
+    rubric_kernel=None,
 ):
     """Read the insight grade and write only versioned report-quality artifacts."""
     if opponents < 1:
@@ -989,6 +1107,7 @@ def grade_reports(
             auth_failure_threshold,
             worker_classes or {},
             worker_transport,
+            rubric_kernel,
         )
 
 
@@ -1009,7 +1128,10 @@ def _grade_locked(
     auth_failure_threshold,
     worker_classes,
     worker_transport,
+    rubric_kernel,
 ):
+    from .rubric_units import ROLES as UNIT_ROLES, RubricMeter, RubricUnits
+
     manifest = read_json(run_dir / "manifest.json")
     if manifest.get("topic"):
         raise InsightError("the report rubric requires an insight bench run")
@@ -1127,23 +1249,51 @@ def _grade_locked(
         ("primary" if role == "judge" else role): config
         for role, config in worker_classes.items()
     }
-    if any(model is None for role, model in models.items() if role not in class_roles):
-        raise InsightError("report grading requires a writer and two judges")
-    identities = {
-        role: grade._request_identity(model, require_provider=not claude_token_pool)
-        for role, model in models.items()
-        if role not in class_roles
-    }
-    identities.update(
-        {
-            role: {"harness": "worker-class", "model": config.model}
-            for role, config in class_roles.items()
+    if rubric_kernel is not None:
+        if (
+            claude_token_pool
+            or worker_classes.keys() != set(UNIT_ROLES.values())
+            or any(
+                not options.model or not options.candidates
+                for options in worker_classes.values()
+            )
+        ):
+            raise InsightError(
+                "Kernel rubric requires model pins and worker-class lists for all three roles"
+            )
+        identities = {
+            role: {
+                "harness": rubric_kernel.harnesses[public_role],
+                "model": class_roles[role].model,
+                "kind": "HarnessJudgeTransport",
+                "auth_source": None,
+                "broker_provider": None,
+            }
+            for role, public_role in UNIT_ROLES.items()
         }
-    )
+    elif any(
+        model is None for role, model in models.items() if role not in class_roles
+    ):
+        raise InsightError("report grading requires a writer and two judges")
+    else:
+        identities = {
+            role: grade._request_identity(model, require_provider=not claude_token_pool)
+            for role, model in models.items()
+            if role not in class_roles
+        }
+        identities.update(
+            {
+                role: {"harness": "worker-class", "model": config.model}
+                for role, config in class_roles.items()
+            }
+        )
     if (
-        not (class_roles.keys() & {"primary", "agreement"})
-        and identities["primary"]["harness"] == identities["agreement"]["harness"]
+        identities["primary"]["harness"] == identities["agreement"]["harness"]
         and identities["primary"]["harness"] is not None
+        and (
+            rubric_kernel is not None
+            or not (class_roles.keys() & {"primary", "agreement"})
+        )
     ):
         raise InsightError(
             "the primary and agreement judges must use different model families"
@@ -1169,9 +1319,6 @@ def _grade_locked(
     out = _safe_directory(out / plan_id, create=True, private=private)
     schedule_path = out / "schedule.json"
     previous = read_json(schedule_path) if schedule_path.is_file() else {}
-    previous_models = adopt_legacy_codex_providers(
-        previous.get("requests", previous.get("models", {})), identities
-    )
     for key in (
         "worker_class_roles",
         "worker_class_switches",
@@ -1181,20 +1328,18 @@ def _grade_locked(
     ):
         if key in previous:
             schedule[key] = previous[key]
-    for role, identity in identities.items():
-        if (
-            identity["harness"] == CODEX_SPEC.id
-            and identity["broker_provider"] is None
-            and role in previous_models
-        ):
-            identity["broker_provider"] = previous_models[role].get("broker_provider")
-        if (
-            identity["harness"] == CODEX_SPEC.id
-            and role in previous_models
-            and previous_models[role].get("broker_provider")
-            != identity["broker_provider"]
-        ):
-            raise InsightError(IDENTITY_CHANGED)
+    if rubric_kernel is None:
+        previous_models = adopt_legacy_codex_providers(
+            previous.get("requests", previous.get("models", {})), identities
+        )
+        for role, identity in identities.items():
+            if identity["harness"] != CODEX_SPEC.id or role not in previous_models:
+                continue
+            saved_provider = previous_models[role].get("broker_provider")
+            if identity["broker_provider"] is None:
+                identity["broker_provider"] = saved_provider
+            if identity["broker_provider"] != saved_provider:
+                raise InsightError(IDENTITY_CHANGED)
 
     def persist():
         if "requests" in schedule:
@@ -1232,7 +1377,7 @@ def _grade_locked(
         }
     elif "requests" in previous:
         raise InsightError(IDENTITY_CHANGED)
-    if worker_classes:
+    if worker_classes and rubric_kernel is None:
         primary_harness = _role_identity(schedule, "primary")["harness"]
         if primary_harness not in (None, "worker-class") and (
             primary_harness == _role_identity(schedule, "agreement")["harness"]
@@ -1268,18 +1413,39 @@ def _grade_locked(
         )
         if router is not None:
             router.other_switches = lambda: workers_router.switches
-    calls = _Calls(
-        checkpoint,
-        models,
+    meter = RubricMeter(
         schedule,
-        pins,
-        save,
-        blind.arm_ids,
-        router,
-        workers_router,
-        worker_transport,
+        previous,
         persist,
+        legacy_unmetered="rubric_cost" not in previous
+        and any(checkpoint.glob("*.json")),
     )
+    if rubric_kernel is None:
+        calls = _Calls(
+            checkpoint,
+            models,
+            schedule,
+            pins,
+            save,
+            blind.arm_ids,
+            router,
+            workers_router,
+            worker_transport,
+            persist,
+            meter,
+        )
+    else:
+        calls = RubricUnits(
+            rubric_kernel,
+            class_roles,
+            run_dir,
+            checkpoint,
+            schedule,
+            pins,
+            save,
+            blind.arm_ids,
+            meter,
+        )
     persist()
     snapshots = _safe_directory(out / "snapshots", create=True, private=private)
     for question in pool.values():
@@ -1296,7 +1462,9 @@ def _grade_locked(
             return
         if not skipped_roles["roles"]:
             schedule.setdefault("skipped_model_roles", []).append(skipped_roles)
-        skipped_roles["roles"] = sorted("judge" if role == "primary" else role for role in roles)
+        skipped_roles["roles"] = sorted(
+            "judge" if role == "primary" else role for role in roles
+        )
         persist()
 
     reports, evidence = _write_reports(materials, calls, blinding)

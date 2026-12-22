@@ -1846,7 +1846,9 @@ def _insight_import(args):
 
 def _insight_rubric(args):
     from .insight.rubric import DEFAULT_MODELS, DEFAULT_WRITER_MODEL, grade_reports
+    from .insight.rubric_units import ROLES, RubricKernel
     from .insight.run import resolve_run
+    from .kernel import CommandKernel, HostKernel, KernelError
 
     run_dir = resolve_run(args.run, Path(args.state_root) if args.state_root else None)
     agreement = args.agreement_judge or (
@@ -1891,17 +1893,60 @@ def _insight_rubric(args):
         raise SchemaError("the report judges must use different model families")
     models = {}
     pool = None
+    rubric_kernel = None
     live = not (args.dry_run or args.calibration_import)
     if live and os.environ.get(LIVE_ENV) != "1":
         raise SchemaError(
             f"report grading spawns live models; set {LIVE_ENV}=1 (or --dry-run)"
         )
+    if args.kernel != "command" and args.kernel_command is not None:
+        raise SchemaError("--kernel-command requires --kernel command")
+    if live and args.kernel != "local":
+        if classes.keys() != set(ROLES.values()):
+            raise SchemaError(
+                "Kernel rubric requires worker-class lists for all three roles"
+            )
+        if any(
+            getattr(args, name)
+            for name in (
+                "harness_auth",
+                "claude_broker_provider",
+                "codex_broker_provider",
+                "claude_token_pool",
+            )
+        ):
+            raise SchemaError("Kernel rubric uses worker-class lists for model access")
+        harnesses = {}
+        for role, public_role in ROLES.items():
+            harness, _ = settings[role]
+            model = classes[public_role].model
+            if args.kernel == "host":
+                preview = _single_worker_transport(
+                    args, public_role, model, preview=True
+                )
+                model, harness = preview["model"], preview["harness"]
+            if not model:
+                raise SchemaError(f"--kernel command requires --{public_role}-model")
+            classes[public_role] = _worker_role(args, public_role, model)
+            harnesses[public_role] = harness
+        if harnesses["judge"] == harnesses["agreement"]:
+            raise SchemaError("the report judges must use different model families")
+        try:
+            rubric_kernel = RubricKernel(
+                HostKernel()
+                if args.kernel == "host"
+                else CommandKernel(args.kernel_command or ""),
+                harnesses,
+                args.judge_timeout_seconds,
+            )
+        except KernelError as exc:
+            raise SchemaError(str(exc)) from None
     legacy = {
         role: pin
         for role, pin in settings.items()
         if ("judge" if role == "primary" else role) not in classes
     }
-    if (live and legacy) or args.codex_broker_provider:
+    if rubric_kernel is None and ((live and legacy) or args.codex_broker_provider):
         harnesses = {harness for harness, _ in legacy.values()}
         auth, claude_provider, codex_provider, pool = _insight_grading_auth(
             args, harnesses, check_claude=live
@@ -1932,29 +1977,33 @@ def _insight_rubric(args):
             else None
         )
 
-    result = grade_reports(
-        run_dir,
-        **models,
-        questions=ids(args.questions),
-        arms=ids(args.arms),
-        opponents=args.opponents,
-        seed=args.seed,
-        dry_run=args.dry_run,
-        calibration_export=args.calibration_export,
-        calibration_import=Path(args.calibration_import)
-        if args.calibration_import
-        else None,
-        set_file=args.set_file,
-        claude_token_pool=pool,
-        max_account_switches=args.max_account_switches,
-        auth_failure_threshold=args.auth_failure_threshold,
-        lock_wait_seconds=args.lock_wait_seconds,
-        **(
-            {"worker_classes": classes, "worker_transport": HarnessJudgeTransport}
-            if classes
-            else {}
-        ),
-    )
+    try:
+        result = grade_reports(
+            run_dir,
+            **models,
+            questions=ids(args.questions),
+            arms=ids(args.arms),
+            opponents=args.opponents,
+            seed=args.seed,
+            dry_run=args.dry_run,
+            calibration_export=args.calibration_export,
+            calibration_import=Path(args.calibration_import)
+            if args.calibration_import
+            else None,
+            set_file=args.set_file,
+            claude_token_pool=pool,
+            max_account_switches=args.max_account_switches,
+            auth_failure_threshold=args.auth_failure_threshold,
+            lock_wait_seconds=args.lock_wait_seconds,
+            rubric_kernel=rubric_kernel,
+            **(
+                {"worker_classes": classes, "worker_transport": HarnessJudgeTransport}
+                if classes
+                else {}
+            ),
+        )
+    except KernelError as exc:
+        raise SchemaError(str(exc)) from None
     if args.dry_run:
         result["models"] = {
             role: {"harness": harness, "model": model}
@@ -2993,6 +3042,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     insight_rubric.add_argument("--agreement-model")
     insight_rubric.add_argument("--harness-auth", choices=("broker", "account"))
+    insight_rubric.add_argument(
+        "--kernel",
+        choices=("local", "host", "command"),
+        default="local",
+        help="model work kernel (default local)",
+    )
+    insight_rubric.add_argument(
+        "--kernel-command", help="external command prefix for the Command kernel"
+    )
     _add_worker_class_flags(insight_rubric, "writer", "judge", "agreement", swaps=True)
     _add_insight_account_flags(insight_rubric)
     insight_rubric.add_argument(
