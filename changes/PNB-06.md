@@ -3,9 +3,12 @@
 Grade and regrade can submit extraction, clustering, verification and valuation
 through Host or Command. They share the bounded submission loop, retain the
 existing grading artifacts. Ordinary failures and cancellations retry under
-the same unit ID. An unusable grading reply or a changed call timeout for a
-failed unit starts a new unit with fresh replies. The old unit's usage stays
-in its receipt. The default Local CLI path still uses the in-process grader.
+the same unit ID while the code ref matches. A checkout change, an unusable
+grading reply, or a changed call timeout for a failed unit starts a new unit
+with fresh replies. The old unit's usage stays in its receipt. Successful
+units can still be recollected across checkout changes. The default Local CLI
+path uses the in-process grader and supports mixing worker classes with legacy
+harness selectors across roles.
 A finite call allowance serializes unit submission so runners cannot spend the
 same call slot. The runner counts already committed calls against its allocation
 when a held unit resumes. An explicit retry adds its new allowance to the saved

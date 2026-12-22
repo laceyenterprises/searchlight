@@ -248,6 +248,38 @@ def test_retry_retains_unit_id_and_terminal_batch_has_no_verdict(
     compare_grading_trees(direct / "grading", run / "grading")
 
 
+@pytest.mark.parametrize("stop, status", [("fail", "failed"), ("cancel", "cancelled")])
+def test_retry_replaces_terminal_plan_after_checkout_change(
+    tmp_path, monkeypatch, stop, status
+):
+    with FixtureKernel(stop=stop) as server:
+        config = grade_units.GradeKernel(server, ROLES, 2)
+        run, summary = run_fixture(tmp_path, config)
+        uid = server.stopped_uid
+        assert uid and any(uid in error for error in summary["errors"])
+        receipts_path = run / "grading" / "units.json"
+        original = read_json(receipts_path)[uid]
+        assert original["status"] == status and len(original["usage"]) == 1
+
+        new_ref = "9" * 40
+        assert new_ref != server._ref
+        monkeypatch.setattr(grade_units, "code_ref", lambda: new_ref)
+        monkeypatch.setattr("sew.kernel.runner.code_ref", lambda: new_ref)
+        # Model a redeployed kernel retaining the original unit state.
+        monkeypatch.setattr(server, "_ref", new_ref)
+        before = len(server.submitted)
+        _, summary = run_fixture(tmp_path, config, run=run)
+
+        assert not summary["errors"]
+        replacements = server.submitted[before:]
+        assert any(unit["stage"] == "extract" for unit, _ in replacements)
+        assert all(
+            unit["unit_id"] != uid and unit["code_ref"] == new_ref and attempt is None
+            for unit, attempt in replacements
+        )
+        assert read_json(receipts_path)[uid] == original
+
+
 def test_host_hold_and_private_replay(tmp_path, monkeypatch):
     def forbid_probe(*args, **kwargs):
         pytest.fail("kernel grading tried a local sign-in probe")
@@ -466,6 +498,35 @@ def test_job_call_cap_and_cli_method_guard(tmp_path, monkeypatch, capsys):
     ]
     assert cli.main(args) == 2
     assert "--model-change-reason" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("command", ["grade", "regrade"])
+@pytest.mark.parametrize("role", ["extractor", "judge"])
+@pytest.mark.parametrize(
+    "selector, value",
+    [("--claude-broker-provider", "claude-code"), ("--claude-token-pool", "fixture")],
+)
+def test_local_cli_accepts_mixed_worker_class_and_legacy_roles(
+    monkeypatch, command, role, selector, value
+):
+    legacy = "judge" if role == "extractor" else "extractor"
+    for name in ("EXTRACTOR", "JUDGE"):
+        monkeypatch.delenv(f"SEW_{name}_WORKER_CLASS", raising=False)
+    monkeypatch.setattr("sew.worker_classes.worker_class_sdk", lambda: object())
+
+    def check_dispatch(args):
+        assert args.kernel == "local"
+        assert args.worker_classes == {role: ("first",)}
+        assert getattr(args, f"{legacy}_harness") == "claude-code"
+        return 0
+
+    monkeypatch.setattr(cli, "_insight_grade", check_dispatch)
+    args = [
+        "insight", command, "--run", "fixture", "--extraction", "extract-v2",
+        f"--{role}-worker-class", "first", f"--{legacy}-model", "fake-1",
+        "--harness-auth", "broker", selector, value,
+    ]
+    assert cli.main(args) == 0
 
 
 def test_regrade_cli_submits_units_and_reuses_saved_pages(tmp_path, monkeypatch):

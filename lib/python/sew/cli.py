@@ -683,6 +683,14 @@ def _add_worker_class_flags(parser, *roles, swaps=False):
 def _worker_class_options(args):
     from .worker_classes import worker_class_sdk
 
+    if (
+        getattr(args, "insight_command", None) in {"grade", "regrade"}
+        and args.kernel == "local"
+    ):
+        for role in args.worker_class_roles:
+            if getattr(args, f"{role}_harness") is None:
+                setattr(args, f"{role}_harness", CLAUDE_CODE_SPEC.id)
+
     classes = {}
     for role in getattr(args, "worker_class_roles", ()):
         attr = role.replace("-", "_") + "_worker_class"
@@ -1727,9 +1735,6 @@ def _insight_grade_locked(args, run_dir, deadline):
             )
         except KernelError as exc:
             raise SchemaError(str(exc)) from None
-    for role in roles:
-        if getattr(args, f"{role}_harness") is None:
-            setattr(args, f"{role}_harness", CLAUDE_CODE_SPEC.id)
     legacy = set(roles) - classes.keys()
     selected_auth, claude_provider, codex_provider, pool = (
         _insight_grading_auth(

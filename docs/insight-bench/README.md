@@ -554,9 +554,12 @@ sew insight grade --run RUN --kernel host --unit-size 4 \
 verification unit (default 4). Clustering and valuation each use one unit per
 question. `--max-model-calls` reserves the remaining invocation allowance
 for one unit at a time. A resume reuses current artifacts and collects
-completed units whose files are missing. Ordinary failures and cancellations
-can retry with the original unit ID and committed replies. A unit that failed
-with `grading_reply_unusable` starts fresh on retry. A changed
+completed units whose files are missing, even after the checkout changes.
+Ordinary failures and cancellations at the current code ref can retry with
+the original unit ID and committed replies. After a checkout change, retrying
+failed or cancelled work starts a fresh unit at the current ref and retains
+the old unit's usage in its receipt. A unit that failed with
+`grading_reply_unusable` starts fresh on retry. A changed
 `--judge-timeout-seconds` also starts a fresh unit for failed work. Uncaptured
 pages and questions with no findings to value are recorded without submitting
 model work. For `regrade`, use the same output directory with `--resume`.

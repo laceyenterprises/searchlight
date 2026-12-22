@@ -355,8 +355,12 @@ class GradeUnits:
             if unit["model_change_reason"] != options["model_change_reason"]:
                 continue
             state = self._observe(unit["unit_id"])
-            if state is None and unit["code_ref"] != self.ref:
-                continue
+            if unit["code_ref"] != self.ref:
+                if state is None:
+                    continue
+                if state["status"] in {"failed", "cancelled"}:
+                    self._record_retired(saved, state)
+                    continue
             if state and state["status"] == "failed":
                 if state["reason"] == "grading_reply_unusable":
                     # Keep billed usage in the old receipt. A new bundle
