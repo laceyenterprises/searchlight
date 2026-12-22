@@ -120,7 +120,8 @@ If the sample stops within the window, at least four complete seven-day blocks m
 Missing posts create false gaps. The bench shows per-arm, per-voice post recall against the highest available truth
 post list for that platform, or the union of distinct original posts returned by all arms. Packs use the first usable
 metrics sample and compare it with the evidence returned by the other recipe metrics arms within the spend cap.
-A union can still miss posts. Packs mark spacing values with recall below 80% as `incomplete_sample`.
+A union can still miss posts. Packs mark spacing values with recall below 80% as `incomplete_sample`
+and use `recall_unmeasured` when fewer than two arms provide comparable post samples.
 Spacing has separate scores by truth tier. Tolerances are the larger of half a day or 25% for median gap, the larger
 of one day or 25% for maximum gap, 0.15 for gap CV, and 0.10 for each share.
 
@@ -130,14 +131,17 @@ seven days. Timed gaps also support an overlapping under-12-hour row. Engagement
 voice's median for that platform before pooling. A rate needs a positive median, and engagement needs both
 reactions and comments. Medians have fixed-seed bootstrap intervals, resampling voices when more than one contributes.
 The public views columns require at least three voices with relative views in the bucket. `spacing.csv` contains
-the post-level evidence for voices eligible for named output.
+the post-level evidence for voices eligible for named output. Public spacing rows use their own
+`spacing-voice-NN` identifiers, separate from the identifiers used in other report sections.
 
 The comparison is observational. A voice's posting schedule, topics and formats change together. It covers recent
 posts only, and public reach is available only where view counts are visible.
 
 On remeasurement, `changes.csv` includes the spacing metrics and `growth.csv` pairs earlier and later dated follower
-counts. `growth_per_30d` is the relative follower change scaled linearly to 30 days. `sample_covers_interval` indicates
-whether the later post sample reaches the earlier follower date and has no known recall shortfall below 80%.
+counts. `growth_per_30d` is the relative follower change scaled linearly to 30 days.
+`sample_covers_interval` is `yes` when recall is at least 80% and a sampled post reaches the earlier
+follower date. It is `no` when recall is measured and either condition fails. It is `unmeasured`
+when fewer than two arms supply comparable post samples.
 `growth.md` reports Spearman correlations with gap CV, posts per week and active week share, with sample sizes
 and bootstrap intervals. Pooled correlations require at least eight voices and each follower tier requires at least
 five. Growth differs by account size, so the comparison is descriptive.

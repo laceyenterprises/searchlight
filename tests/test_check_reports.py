@@ -26,7 +26,10 @@ WEB_URL = "https://{authority}"
 
 def assert_same_verdict(content, label):
     # The regex applies its case-insensitive rules to the original characters.
-    expected = bool(checks.FORBIDDEN.search(content))
+    expected = any(
+        checks._forbidden_match(content, match)
+        for match in checks.FORBIDDEN.finditer(content)
+    )
     assert checks.has_forbidden(content) == expected, label
 
 
@@ -97,6 +100,17 @@ def test_has_forbidden_matches_regex_at_each_position(literal, context):
 def test_has_forbidden_matches_regex_on_boundaries_and_case_folds(content, expected):
     assert bool(checks.FORBIDDEN.search(content)) is expected
     assert_same_verdict(content, content)
+
+
+def test_public_url_exception_is_exact_and_other_matches_still_count():
+    public = (
+        "https://github.com/microsoft/agent-governance-toolkit/blob/main/"
+        "agent-governance-python/agent-os/README.md"
+    )
+    assert not checks.has_forbidden(public + "#public-section")
+    for blocked in (public + ".other", public + "/other", public + " HQ_ROOT"):
+        assert checks.has_forbidden(blocked)
+        assert_same_verdict(blocked, blocked)
 
 
 @pytest.mark.parametrize("archived", [False, True])

@@ -1411,6 +1411,16 @@ def test_codex_refusal_prefers_structured_auth_errors(message):
         assert refusal is None
 
 
+@pytest.mark.parametrize("stderr", ["read 401 bytes", "tool: HTTP 401 Unauthorized"])
+def test_codex_refusal_ignores_unrelated_stderr_auth(stderr):
+    outcome = ProcessOutcome(
+        exit_code=1,
+        events=[{"event": {"type": "thread.started"}}],
+        stderr_tail=stderr,
+    )
+    assert judge_transport._codex_refusal(outcome, ()) is None
+
+
 def test_codex_refusal_uses_stderr_auth_after_nonterminal_event():
     outcome = ProcessOutcome(
         exit_code=1,
@@ -1716,7 +1726,8 @@ def test_worker_class_transports_use_only_sdk_receipts(
         "--judge-worker-class",
         "class-b",
     ]
-    monkeypatch.delenv("SEW_CLAUDE_BROKER_PROVIDER", raising=False)
+    monkeypatch.setenv("SEW_CLAUDE_BROKER_PROVIDER", "claude-code")
+    monkeypatch.setenv("SEW_CODEX_BROKER_PROVIDER", "codex")
     select = class_host.worker_class_auth
     issued = []
 
@@ -1865,6 +1876,44 @@ def test_worker_class_auth_retries_transient_sdk_errors(class_host, monkeypatch)
     args.worker_classes = cli._worker_class_options(args)
     assert cli._single_worker_transport(args, "extractor", None).worker_class == "class-a"
     assert delays == [0.1]
+
+
+def test_worker_class_call_retries_transient_capacity_errors(class_host, monkeypatch):
+    from threading import RLock
+
+    from sew.worker_classes import WorkerClassRole, WorkerClassRouter
+
+    router = WorkerClassRouter(
+        {"judge": WorkerClassRole(("class-a",), None)},
+        "fixture", RLock(), {}, lambda: None,
+    )
+    binding = router.bind("judge")
+    original = class_host.worker_class_capacity
+    attempts = iter([TimeoutError(), ConnectionError(), None])
+    delays = []
+    monkeypatch.setattr("sew.worker_classes.sleep", delays.append)
+
+    def capacity(*args, **kwargs):
+        if failure := next(attempts):
+            raise failure
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(class_host, "worker_class_capacity", capacity)
+    assert router.call("judge", lambda current: current) is binding
+    assert delays == [0.1, 0.2]
+
+
+@pytest.mark.parametrize("live", [False, True])
+def test_persona_run_refuses_codex_worker_before_auth(class_host, monkeypatch, capsys, live):
+    from sew.persona import catalog
+
+    monkeypatch.setattr(catalog, "load_set", lambda _: object())
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    command = ["persona", "run", "--set", "fixture", "--max-usd", "1",
+               "--extractor-worker-class", "class-b"]
+    assert cli.main(command if live else [*command, "--dry-run"]) == 2
+    assert "requires the claude-code harness" in capsys.readouterr().err
+    assert not class_host.auth
 
 
 def test_single_class_usage_limit_propagates_without_saved_judge_error(

@@ -724,10 +724,7 @@ def _worker_class_options(args):
             ("claude_token_pool", CLAUDE_CODE_SPEC.id),
             ("codex_broker_provider", CODEX_SPEC.id),
         ):
-            configured = getattr(args, flag, None) or (
-                hasattr(args, flag) and os.environ.get("SEW_" + flag.upper())
-            )
-            if configured and harness not in remaining:
+            if getattr(args, flag, None) and harness not in remaining:
                 role_flags = ", ".join(f"--{role}-worker-class" for role in classes)
                 raise SchemaError(
                     f"{role_flags} cannot be combined with --{flag.replace('_', '-')} for the same role"
@@ -945,6 +942,7 @@ def _persona_run(args):
         "extractor",
         model_id,
         preview=args.dry_run,
+        required_harness=CLAUDE_CODE_SPEC.id,
         contract="json",
         timeout_seconds=args.judge_timeout_seconds,
         retry_non_json=False,
@@ -1359,6 +1357,7 @@ def _topic_model_factories(args, extractor_model, judge_model, workers=None):
 
 
 def _topic_grade(args):
+    from .insight.run import read_json
     from .topic.grade import grade_topic_run, resolve_topic_run
 
     extractor_model = _role_model(args, "extractor")
@@ -1368,6 +1367,8 @@ def _topic_grade(args):
         raise SchemaError(
             f"topic grading spawns live extractor and judge models. Set {LIVE_ENV}=1"
         )
+    if extractor_model is None:
+        extractor_model = read_json(run_dir / "manifest.json")["extractor_model"]
     workers = _topic_workers(args, extractor_model, judge_model)
     if "extractor" in workers:
         extractor_model = workers["extractor"].model_id

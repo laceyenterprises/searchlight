@@ -1374,12 +1374,13 @@ def test_worker_class_rubric_refuses_ineligible_family_before_auth(
     class LimitedJudge(Judge):
         def __call__(self, payload):
             calls.append(self.worker_class)
-            raise ClaudeUsageLimit()
+            raise ClaudeUsageLimit(reset)
 
+    reset = "2099-01-01T01:00:00+00:00"
     classes = {"judge": WorkerClassRole(candidates, "shared")}
     if not legacy_peer:
         classes["agreement"] = WorkerClassRole(("class-c",), None)
-    with pytest.raises(grade.GradeUsageLimit, match=f"class-b: {refusal}"):
+    with pytest.raises(grade.GradeUsageLimit, match=f"class-b: {refusal}") as stop:
         rubric.grade_reports(
             run,
             set_file=set_file,
@@ -1389,4 +1390,5 @@ def test_worker_class_rubric_refuses_ineligible_family_before_auth(
             worker_classes=classes,
             worker_transport=lambda *, harness_id, **kwargs: LimitedJudge(harness_id),
         )
+    assert stop.value.reset_at == reset
     assert class_host.auth == calls == (["class-a"] if "class-a" in candidates else [])

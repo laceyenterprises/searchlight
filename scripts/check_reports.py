@@ -70,16 +70,28 @@ FORBIDDEN = re.compile(
     r"op://"
     r"|(?<![\w/:])(?:/Users/|/home/|/private/|/Volumes/|[A-Z]:\\Users\\)"
     r"|file://[^\s)\"]*/(?:Users|home|private|Volumes)/"
-    r'|\bHQ_ROOT\b|https?://'
-    r'(?!github\.com/microsoft/agent-governance-toolkit/blob/main/'
-    r'agent-governance-python/agent-os/README\.md(?=[?#\s)"]|$))'
-    r'[^/?#\s)"]+(?:/[^/?#\s)"]*)*?/agent-os(?=[/?#\s)"]|$)'
+    r'|\bHQ_ROOT\b|(?P<web>https?://'
+    r'[^/?#\s)"]+(?:/[^/?#\s)"]*)*?/agent-os(?=[/?#\s)"]|$))'
     r"|\b(?:LRQ[-_:]|lrq[-_:])\S+|\b(?:run_id|run-id|suite-run-id)\s*[:=]"
     # Placeholder hosts in quoted third-party docs (artifacts.company.internal) are not ours.
     r"|(?<!\bcompany)(?<!\bexample)\.internal\b"
     r"|\b(?:wsb|gap)[-_][\w-]*\d{8}T\d{4,6}Z\b",
     re.I,
 )
+
+# Exact public citations permitted by the report scanner.
+_ALLOWED_PUBLIC_URLS = re.compile(
+    r'https?://github\.com/microsoft/agent-governance-toolkit/blob/main/'
+    r'agent-governance-python/agent-os/README\.md(?=[?#\s)"]|$)',
+    re.I,
+)
+
+
+def _forbidden_match(content, match):
+    return match.lastgroup != "web" or not _ALLOWED_PUBLIC_URLS.match(
+        content, match.start()
+    )
+
 
 # Required literal at each branch's match start, with an offset for the drive letter.
 # The web URL branch below uses its scheme as the start and /agent-os as a prefilter.
@@ -122,7 +134,8 @@ def has_forbidden(content):
         while position != -1:
             # Match against the original text so boundaries, lookbehinds and
             # arbitrarily long URL paths see their full context.
-            if FORBIDDEN.match(content, position - offset):
+            match = FORBIDDEN.match(content, position - offset)
+            if match and _forbidden_match(content, match):
                 return True
             position = folded.find(prefix, position + 1)
     return False

@@ -829,6 +829,36 @@ def test_cli_resolves_a_topic_run_and_requires_live_gate(
     assert seen == []
 
 
+def test_topic_grade_binds_worker_to_saved_extractor_model(
+    topic_grade_case, class_host, monkeypatch
+):
+    from sew.topic import grade as topic_grade
+
+    run_dir, root, _, _, _ = topic_grade_case
+    pinned = read_json(run_dir / "manifest.json")["extractor_model"]
+    resolve = class_host.resolve_worker_class
+    model_requests = []
+
+    def resolve_class(name, *, model=None):
+        model_requests.append(model)
+        return {**resolve(name, model=model), "default_model": "different-default"}
+
+    def check_model(path, **options):
+        assert path == run_dir
+        assert options["extractor_model"] == options["extractor"]().model_id == pinned
+        return {"errors": []}
+
+    class_host.models["class-a"] = pinned
+    monkeypatch.setattr(class_host, "resolve_worker_class", resolve_class)
+    monkeypatch.setattr(topic_grade, "grade_topic_run", check_model)
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    assert cli.main([
+        "topic", "grade", "--run", run_dir.name, "--state-root", str(root),
+        "--extractor-worker-class", "class-a", "--judge-model", "fake-2",
+    ]) == 0
+    assert model_requests == [None, pinned]
+
+
 @pytest.mark.usefixtures("agent_os_host")
 def test_topic_grade_resumes_with_legacy_broker_default(topic_grade_case, monkeypatch):
     run_dir, _, _, seen, grade = topic_grade_case

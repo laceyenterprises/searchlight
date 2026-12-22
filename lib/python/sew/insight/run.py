@@ -67,6 +67,7 @@ from ..providers import (
     make_provider,
 )
 from ..state import default_state_root
+from ..worker_classes import WorkerClassStop
 from .catalog import (
     DEFAULT_BENCH,
     VENDOR_TERMS_STATUS,
@@ -335,6 +336,9 @@ class QueryModel:
                 call["status"] = "ok"
             except ModelCallLimit:
                 return None, {**call, "status": "skipped_model_cap"}
+            except WorkerClassStop as exc:
+                reply = None
+                call.update(status="worker_class_stopped", reset_at=exc.reset_at)
             except Exception as exc:
                 # A failed gap check still leaves round-one evidence.
                 reply = None
@@ -1631,11 +1635,14 @@ def _headers(templates: Profile | Mapping[str, Any], secret: str) -> dict[str, s
 
 
 def _exchange_receipt(exchange: Mapping[str, Any]) -> dict[str, Any]:
-    receipt = {
-        key: exchange[key]
-        for key in ("enabled", "paidCalls", "creditsUsed", "onTermsRequired")
-        if key in exchange
-    }
+    receipt: dict[str, Any] = {}
+    for key in ("paidCalls", "creditsUsed"):
+        if (value := number(exchange.get(key))) is not None:
+            receipt[key] = value
+    if isinstance(enabled := exchange.get("enabled"), bool):
+        receipt["enabled"] = enabled
+    if isinstance(terms := exchange.get("onTermsRequired"), str) and 0 < len(terms) <= 64:
+        receipt["onTermsRequired"] = terms
     if isinstance(action := exchange.get("requiresAction"), Mapping) and isinstance(
         action_type := action.get("type"), str
     ):
@@ -1879,6 +1886,7 @@ def execute_cell(
         and profile.operation == "search"
         and isinstance(final, Mapping)
     ):
+        record["additional_results_scored"] = False
         search_facts = {}
         if isinstance(lane := final.get("lane"), str):
             search_facts["lane"] = lane
@@ -2943,7 +2951,7 @@ def _run_plan(
     )
     counts: dict[str, int] = {}
 
-    def summary():
+    def summary(stop=None):
         claude_calls = Counter(
             model.claude_calls_by_provider if model is not None else {}
         )
@@ -2992,6 +3000,12 @@ def _run_plan(
             totals["paid_calls"] += number(exchange.get("paidCalls")) or 0
             if (credits := number(exchange.get("creditsUsed"))) is not None:
                 totals["provider_credits"] = (totals["provider_credits"] or 0) + credits
+                booked = number(_field(cell, "cost.credits"))
+                if booked is not None and credits > booked:
+                    logging.getLogger(__name__).warning(
+                        "%s %s reports %g provider credits, above the %g credits booked",
+                        cell["arm_id"], cell["question_id"], credits, booked,
+                    )
             if isinstance(skipped_providers := exchange.get("skippedProviders"), list):
                 totals["skipped_providers"].update(
                     skipped["provider"]
@@ -2999,6 +3013,7 @@ def _run_plan(
                     if isinstance(skipped, Mapping)
                     and isinstance(skipped.get("provider"), str)
                 )
+        stopped = ledger.unreconciled or stop
         return {
             "run_id": manifest["run_id"],
             "run_dir": str(run_dir),
@@ -3019,7 +3034,7 @@ def _run_plan(
             "spent_usd": {k: round(v, 4) for k, v in ledger.spent.items()},
             "spent_usd_total": round(sum(ledger.spent.values()), 4),
             **({"not_run": manifest["not_run"]} if manifest.get("not_run") else {}),
-            **({"stopped": ledger.unreconciled} if ledger.unreconciled else {}),
+            **({"stopped": stopped} if stopped else {}),
         }
 
     def marginal(cost):
@@ -3221,6 +3236,13 @@ def _run_plan(
             raise InsightError(
                 "query writer reached --max-model-calls for this run"
             ) from None
+        except WorkerClassStop as exc:
+            return summary({
+                "reason": "worker_class_stopped",
+                "question_id": qid,
+                "reset_at": exc.reset_at,
+                "detail": exc.reason,
+            })
         except WriterReplyError as exc:
             invalid_questions[qid] = str(exc)
             continue
@@ -3313,7 +3335,7 @@ def _run_plan(
                         }
                     )
 
-    def one(arm_id: str, qid: str) -> None:
+    def one(arm_id: str, qid: str) -> dict | None:
         if prepare_cell is None:
             archive_interrupted_cell(arm_id, qid)
         profile, question = profiles[arm_id], iset.question(qid)
@@ -3433,8 +3455,17 @@ def _run_plan(
             record["cost"]["overshoot_usd"] = overshoot
         save(record)
         settle(record, estimate)
+        gap = record.get("gap_call") or {}
+        if gap.get("status") == "worker_class_stopped":
+            return {
+                "reason": "worker_class_stopped",
+                "arm_id": arm_id,
+                "question_id": qid,
+                "reset_at": gap["reset_at"],
+            }
         if profile.pace_seconds:
             sleep(profile.pace_seconds)
+        return None
 
     # Estimates are not upper bounds. Settle each cell before admitting the next
     # so unknown spend can cross a run or arm cap by at most one cell.
@@ -3452,7 +3483,7 @@ def _run_plan(
                 and not _completed(cell_path(run_dir, qid, arm_id), statuses)
             ):
                 check_study_day()
-                one(arm_id, qid)
-                if ledger.unreconciled:
-                    return summary()
+                stop = one(arm_id, qid)
+                if stop or ledger.unreconciled:
+                    return summary(stop)
     return summary()

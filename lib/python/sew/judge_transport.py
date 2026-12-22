@@ -229,6 +229,13 @@ _CODEX_LIMIT = re.compile(
 _CODEX_RESET = re.compile(
     r"\b(?:try again at|resets?(?: at)?)\s+([^\n.!]+)", re.IGNORECASE
 )
+_CODEX_STDERR_AUTH = re.compile(
+    r"\b(?:token refresh|refresh(?:ing)? (?:the )?(?:access |oauth )?token)\b[^\n]*"
+    r"(?:\b401\b|unauthori[sz]ed|failed)|"
+    r"not logged in|log out and sign in|access token could not be refreshed|"
+    r"oauth token has expired",
+    re.IGNORECASE,
+)
 _CODEX_RESET_EPOCH = re.compile(r'"(?:resets_at|reset_at)"\s*:\s*(\d{1,12})\b')
 _UNBOUND_PROVIDER = object()
 
@@ -280,7 +287,7 @@ def _codex_refusal(
         match = _CODEX_RESET.search(text)
         return CodexUsageLimit(match[1].strip() if match else None)
     if AUTH_ERROR_RE.search(text) or (
-        not errors and AUTH_ERROR_RE.search(_redact_tokens(outcome.stderr_tail, secrets))
+        not errors and _CODEX_STDERR_AUTH.search(_redact_tokens(outcome.stderr_tail, secrets))
     ):
         return JudgeTransportError("harness_auth_failed: Codex sign-in failed")
     return None

@@ -1104,6 +1104,8 @@ def test_playbook_orders_cited_evidence_and_renders_outputs(
         "thin",
         "vendor_only",
     ]
+    oversized = {**report, "clusters": [{**cluster, "items": cluster["items"] * 2}]}
+    assert validate(oversized, schema) == ["$.clusters[0].items: too many items"]
     assert cluster["items"][-1]["sources"] == [OTHER]
     assert cluster["items"][-1]["evidence_note"] == "1 case · 1 vendor domain"
     (proposal,) = (call for call in writes if call["instructions"] == PLAYBOOK_WRITE)

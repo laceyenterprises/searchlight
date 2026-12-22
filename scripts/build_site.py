@@ -716,6 +716,16 @@ def main(argv=None) -> int:
     )
     shadows = sorted(name for name in packed.keys() - LEGACY_ARCHIVE_SHADOWS if (ROOT / name).exists())
     if args.check:
+        legacy_shadows = sorted(
+            name for name in packed.keys() & LEGACY_ARCHIVE_SHADOWS
+            if (ROOT / name).is_file()
+        )
+        if legacy_shadows:
+            print(
+                'Pages uses archived versions of these checkout files: '
+                + ', '.join(legacy_shadows),
+                file=sys.stderr,
+            )
         stale = [
             name
             for name, content in files.items()
@@ -755,6 +765,7 @@ def main(argv=None) -> int:
         updated = {name: files[name] for name in sorted(members.keys() & files.keys())}
         if not updated and archive.name != 'study-pages.zip':
             archive.unlink()
+            print(f'Removed page archive {archive.relative_to(ROOT)} (no current pages)')
             continue
         if updated == members:
             continue

@@ -381,7 +381,7 @@ class _Calls:
                         else invoke(model)
                     )
             except WorkerClassStop as exc:
-                raise grade.GradeUsageLimit(None, reason=str(exc)) from None
+                raise grade.GradeUsageLimit(exc.reset_at, reason=exc.reason) from None
             except HarnessUsageLimit as exc:
                 # The transport and the grader both stop on a subscription limit before retrying.
                 raise grade.GradeUsageLimit.from_refusal(exc, role) from None

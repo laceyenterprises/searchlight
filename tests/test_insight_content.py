@@ -301,6 +301,8 @@ def test_firecrawl_search_keeps_main_web_items(arm, lane):
     assert lane_only["firecrawl_search"] == {"lane": lane}
     cell = _cell(profile, Transport({"data": {"web": web}}))
     assert "firecrawl_search" not in cell
+    assert cell["additional_results_scored"] is False
+    assert sanitize_cell(cell)["additional_results_scored"] is False
 
 
 def test_firecrawl_search_with_only_additional_results_has_no_items():
@@ -355,6 +357,7 @@ def test_firecrawl_search_facts_and_run_summary(
     assert is_stub(saved["response"])
     assert load_response(saved) == body
     assert saved["items"] == items_from(_profile(arm), {"data": {"web": web}})
+    assert saved["additional_results_scored"] is False
     assert read_cell(cells / "Q2" / f"{arm}.json")["firecrawl_search"] == {
         "additional_results": 1,
         "additional_results_by_type": {"company": 1},
@@ -809,8 +812,8 @@ def test_firecrawl_research_classifies_polled_data():
     assert "exchange" not in cell
 
 
-@pytest.mark.parametrize("provider_credits", [None, 8])
-def test_firecrawl_exchange_receipt_and_run_summary(tmp_path, provider_credits):
+@pytest.mark.parametrize("provider_credits", [None, 8, 43])
+def test_firecrawl_exchange_receipt_and_run_summary(tmp_path, provider_credits, caplog):
     arm = "firecrawl.research.alexandria"
     plan = plan_run(_set(), arms=[arm], run_root=tmp_path, today=TODAY)
     approval_id = "sample-approval"
@@ -861,6 +864,8 @@ def test_firecrawl_exchange_receipt_and_run_summary(tmp_path, provider_credits):
         ],
         "requiresAction": {"type": "accept_terms"},
     }
+    if provider_credits is None:
+        del receipt["creditsUsed"]
     assert saved["exchange"] == receipt
     assert saved["response"] == json.loads(raw_reply)
     assert approval_id not in json.dumps(
@@ -873,6 +878,10 @@ def test_firecrawl_exchange_receipt_and_run_summary(tmp_path, provider_credits):
         assert approval_id not in json.dumps(public)
 
     assert saved["cost"]["credits"] == 42
+    if provider_credits is not None and provider_credits > 42:
+        assert f"reports {provider_credits} provider credits, above the 42 credits booked" in caplog.text
+    else:
+        assert "credits booked" not in caplog.text
     assert [call[0] for call in transport.calls] == ["POST", "GET", "GET"]
     expected = {
         arm: {
@@ -904,6 +913,24 @@ def test_firecrawl_exchange_omits_action_without_a_string_type(action_field):
     expected = {"enabled": True}
     assert cell["exchange"] == expected
     assert sanitize_cell({**cell, "exchange": exchange})["exchange"] == expected
+
+
+def test_firecrawl_exchange_rejects_invalid_scalar_fields():
+    exchange = {
+        "enabled": {"sample": True},
+        "paidCalls": 10**400,
+        "creditsUsed": "42",
+        "onTermsRequired": "a" * 65,
+    }
+    cell = _cell(
+        _profile("firecrawl.research.alexandria"),
+        Transport(
+            {"id": "sample-job", "status": "processing"},
+            {"status": "completed", "exchange": exchange},
+        ),
+    )
+    assert cell["exchange"] == {}
+    assert sanitize_cell({**cell, "exchange": exchange})["exchange"] == {}
 
 
 def test_empty_and_refused_cells_fail_coverage_and_leave_scored_sample(tmp_path):
