@@ -582,6 +582,8 @@ requires `--writer-model`, `--judge-model`, and `--agreement-model`. Its
 expected harnesses come from `--writer-harness`, `--judge-harness` and
 `--agreement-judge`. Host resolves each harness from its class metadata and
 can supply a default model. The two judges still require distinct harnesses.
+`--dry-run` checks the kernel flags without resolving Host class metadata
+or launching the Command executable.
 
 ```sh
 sew insight rubric --run RUN --kernel host \
@@ -593,7 +595,9 @@ The kernel handles sign-in and quota waits while the rubric submits batches
 of up to four call keys per stage and role. Inventory repairs stay with the
 original inventory call. Repeat the command to reuse the call cache and
 resume outstanding units. Keep the run's private `.rubric-units/` directory
-for that resume.
+for that resume. Active and successful units take precedence over failed
+or cancelled retries. When a failed or cancelled batch is superseded,
+the rubric saves its usage in `schedule.json` before removing its bundle.
 
 Each rubric plan's `schedule.json` records `rubric_cost` totals for the
 writer, judge and agreement roles. Its `units` map records per-call usage,

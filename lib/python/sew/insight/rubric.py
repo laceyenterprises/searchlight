@@ -420,18 +420,17 @@ class _Calls:
                         options["before_retry"] = before_retry
                     if self.meter is not None:
                         options["record_reply"] = record
-                attempts = 1
+                replied = False
                 try:
-                    return model(payload, **options)
-                except (HarnessUsageLimit, CodexProviderChanged, WorkerClassStop):
-                    attempts = 0
-                    raise
+                    reply = model(payload, **options)
+                    replied = True
+                    return reply
                 finally:
                     if self.meter is not None:
-                        attempts = max(
-                            len(measured), getattr(model, "attempts", attempts)
-                        )
-                        if not measured and attempts:
+                        attempts = len(measured)
+                        if replied:
+                            attempts = max(attempts, getattr(model, "attempts", 1))
+                        if replied and not measured and attempts:
                             record()
                         self.meter.local(
                             identity,

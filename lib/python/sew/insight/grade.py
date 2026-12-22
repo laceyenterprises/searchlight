@@ -198,6 +198,10 @@ def redact_brands(text: str, arms: Iterable[str], keep: str) -> str:
     return text
 
 
+ASK_REPLY_ATTEMPTS = 2
+ASK_HARNESS_RETRIES = 1
+
+
 def _ask(
     model: Model,
     payload: Mapping[str, Any],
@@ -212,7 +216,7 @@ def _ask(
     payloads after the ordinary reply attempts are exhausted. Each repair payload
     gets one attempt before retryable failures return to the callback."""
     error: Exception | None = None
-    replies, harness = 2, 1
+    replies, harness = ASK_REPLY_ATTEMPTS, ASK_HARNESS_RETRIES
     repairing = False
     while True:
         if not replies:

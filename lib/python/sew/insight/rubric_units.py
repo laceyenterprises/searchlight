@@ -277,6 +277,17 @@ class RubricUnits:
             },
         )
 
+    def _budget(self, stage, count):
+        per_task = grade.ASK_REPLY_ATTEMPTS + grade.ASK_HARNESS_RETRIES
+        if stage == "claim_inventory":
+            per_task += rubric.CLAIM_REPAIR_TURNS
+        calls = count * per_task
+        return {
+            "max_calls": calls,
+            "max_tokens": 10_000_000,
+            "deadline_seconds": max(1800, math.ceil(self.config.call_timeout * calls)),
+        }
+
     def _plan(self, role, stage, tasks, generations):
         config = self.roles[role]
         reason = config.model_change_reason
@@ -289,16 +300,14 @@ class RubricUnits:
                 entry["rules"] = rubric.sha(rule)
                 rules[entry["rules"]] = rule
             entries.append(entry)
-        content = _encoded(
-            {
-                "call_timeout": self.config.call_timeout,
-                "harness": self.pins[role]["harness"],
-                "arm_ids": self.arm_ids,
-                "tasks": entries,
-                "repair_rules": rules,
-                "generation": max(generations[key] for key, _ in tasks),
-            }
-        )
+        inputs = {
+            "call_timeout": self.config.call_timeout,
+            "harness": self.pins[role]["harness"],
+            "arm_ids": self.arm_ids,
+            "tasks": entries,
+            "repair_rules": rules,
+            "generation": max(generations[key] for key, _ in tasks),
+        }
         unit = {
             "contract": CONTRACT,
             "app": APP,
@@ -311,19 +320,18 @@ class RubricUnits:
             "allow_model_change": reason is not None,
             "model_change_reason": reason,
             "worker_classes": list(config.candidates),
-            "bundle": {
-                "files": [
-                    {"path": INPUT, "sha256": hashlib.sha256(content).hexdigest()}
-                ]
-            },
-            "budget": {
-                "max_calls": len(tasks) * 5,
-                "max_tokens": 10_000_000,
-                "deadline_seconds": max(
-                    1800, math.ceil(self.config.call_timeout * len(tasks) * 5)
-                ),
-            },
+            "budget": self._budget(stage, len(tasks)),
         }
+        # A retired unit can still exist in the kernel if settings cycle back.
+        while True:
+            content = _encoded(inputs)
+            unit["bundle"] = {
+                "files": [{"path": INPUT, "sha256": hashlib.sha256(content).hexdigest()}]
+            }
+            unit["unit_id"] = unit_id(unit)
+            if unit["unit_id"] not in self.meter.units:
+                break
+            inputs["generation"] += 1
         if len(content) > MAX_BUNDLE_BYTES:
             if len(tasks) == 1:
                 raise InsightError("Rubric call exceeds the work-unit bundle limit")
@@ -331,7 +339,6 @@ class RubricUnits:
             yield from self._plan(role, stage, tasks[:split], generations)
             yield from self._plan(role, stage, tasks[split:], generations)
             return
-        unit["unit_id"] = unit_id(unit)
         root = self.root / unit["unit_id"]
         write_bundle(root / "bundle", unit, {INPUT: content})
         yield PlannedUnit(unit, root / "bundle", root / "out"), dict(tasks)
@@ -342,11 +349,11 @@ class RubricUnits:
             for receipt in self.meter.units.values()
             for key in receipt.get("unusable_calls", ())
         )
-        # Reattach submitted batches before planning new ones, including when only
-        # part of a collected batch reached the original call cache before exit.
+        # Reattach live and successful batches before allowing terminal retries
+        # to claim keys. Failed batches can overlap a replacement on older runs.
+        requested = pending.copy()
+        failed = []
         for bundle in sorted(self.root.glob("*/bundle")):
-            if not pending:
-                break
             unit_path, input_path = bundle / "unit.json", bundle / "files" / INPUT
             if not unit_path.is_file() or not input_path.is_file():
                 continue
@@ -355,18 +362,15 @@ class RubricUnits:
             receipt = self.meter.units.get(uid, {})
             inputs = read_json(input_path)
             keys = {row["key"] for row in inputs["tasks"]}
-            wanted = (keys & pending.keys()) - set(receipt.get("unusable_calls", ()))
+            wanted = (keys & requested.keys()) - set(receipt.get("unusable_calls", ()))
             if not wanted:
                 continue
-            config = self.roles[pending[min(wanted)].role]
-            changed_reason = unit["model_change_reason"] != config.model_change_reason
             try:
                 state = retry_internal_error(self.kernel.observe, APP, uid)
             except KernelError as exc:
                 if exc.code != "unknown_unit":
                     raise
                 continue
-            attempt = None
             out = bundle.parent / "out"
             if state["status"] in {"failed", "cancelled"}:
                 previous = retry_internal_error(self.kernel.collect, APP, uid, out)
@@ -379,21 +383,43 @@ class RubricUnits:
                         "Rubric unit changed during resume. Repeat the command to collect its latest attempt."
                     )
                 self._receipt(item, previous)
-                if (
-                    unit["code_ref"] != self.ref
-                    or changed_reason
-                    or (inputs["call_timeout"] != self.config.call_timeout)
-                ):
-                    continue
-                unit["worker_classes"] = list(config.candidates)
-                write_bundle(bundle, unit, {INPUT: input_path.read_bytes()})
-                attempt, state = state["attempt"], None
-            elif state["status"] not in TERMINAL and changed_reason:
+                failed.append((item, inputs, wanted, state["attempt"]))
+                continue
+            wanted &= pending.keys()
+            if not wanted:
+                continue
+            config = self.roles[pending[min(wanted)].role]
+            if (
+                state["status"] not in TERMINAL
+                and unit["model_change_reason"] != config.model_change_reason
+            ):
                 raise InsightError(
                     "Resume the pending rubric unit with its original model-change settings"
                 )
             yield (
-                PlannedUnit(unit, bundle, out, attempt, state),
+                PlannedUnit(unit, bundle, out, observed=state),
+                {key: pending.pop(key) for key in sorted(wanted)},
+            )
+        for item, inputs, wanted, attempt in failed:
+            unit = item.unit
+            config = self.roles[requested[min(wanted)].role]
+            if (
+                not wanted <= pending.keys()
+                or unit["code_ref"] != self.ref
+                or inputs["call_timeout"] != self.config.call_timeout
+                or unit["model_change_reason"] != config.model_change_reason
+            ):
+                rmtree(item.bundle_dir.parent)
+                continue
+            unit["worker_classes"] = list(config.candidates)
+            stage = unit["stage"].removeprefix("rubric-")
+            budget = self._budget(stage, len(inputs["tasks"]))
+            if budget["max_calls"] > unit["budget"]["max_calls"]:
+                unit["budget"] = budget
+            input_path = item.bundle_dir / "files" / INPUT
+            write_bundle(item.bundle_dir, unit, {INPUT: input_path.read_bytes()})
+            yield (
+                PlannedUnit(unit, item.bundle_dir, item.out_dir, attempt),
                 {key: pending.pop(key) for key in sorted(wanted)},
             )
         groups = defaultdict(list)
@@ -441,7 +467,10 @@ class RubricUnits:
                 try:
                     if result["outputs"] != [OUTPUT]:
                         raise InsightError("Rubric unit did not return its replies")
-                    entries = decode_json(read_file(item.out_dir, OUTPUT))
+                    try:
+                        entries = decode_json(read_file(item.out_dir, OUTPUT))
+                    except (OSError, ValueError):
+                        raise InsightError("Rubric unit reply file is unreadable") from None
                     original = {
                         task["key"]
                         for task in read_json(item.bundle_dir / "files" / INPUT)[

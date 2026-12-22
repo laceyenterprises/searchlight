@@ -383,6 +383,8 @@ def test_rubric_resumes_completed_calls_after_codex_provider_drift(bench, monkey
         harness_auth = "broker"
         codex_broker_provider = "codex"
         drift = True
+        attempts = 1
+        usage = {"input": 8, "output": 3}
 
         def __call__(self, payload):
             if self.drift and self.calls:
@@ -405,6 +407,9 @@ def test_rubric_resumes_completed_calls_after_codex_provider_drift(bench, monkey
     root = run / "report-rubric" / rubric.VERSION
     [plan] = root.glob("*/schedule.json")
     [completed] = agreement.calls
+    meter = read_json(plan)["rubric_cost"]["by_role"]["agreement"]
+    assert meter["calls"] == meter["usage_records"] == 1
+    assert meter["tokens"]["input"] == 8
     agreement.drift = False
     result = rubric.grade_reports(run, **options)
     assert result["plan_id"] == plan.parent.name
@@ -1528,6 +1533,11 @@ def test_command_rubric_matches_local_and_records_usage(
             "rubric-verify",
             "rubric-pairwise",
         }
+        assert all(
+            unit["budget"]["max_calls"] >= 6
+            for unit in submitted
+            if unit["stage"] == "rubric-claim_inventory"
+        )
         assert len(submitted) < sum(local_counts.values())
         assert {
             role: len(model.calls) for role, model in models.items()
@@ -1577,6 +1587,33 @@ def test_command_rubric_matches_local_and_records_usage(
     assert remote_schedule == local_schedule
 
 
+def test_kernel_rubric_dry_run_validates_flags_without_host_lookup(
+    bench, monkeypatch, capsys, rubric_unit_options
+):
+    run, set_file = bench
+    classes, _ = rubric_unit_options
+    monkeypatch.setattr(
+        "sew.cli._single_worker_transport",
+        lambda *_a, **_kw: pytest.fail("unexpected host preview"),
+    )
+    args = [
+        "insight", "rubric", "--run", str(run), "--set-file", str(set_file), "--dry-run"
+    ]
+    worker_args = [
+        arg
+        for role, config in classes.items()
+        for arg in (f"--{role}-worker-class", config.candidates[0])
+    ]
+    assert main([*args, "--kernel", "host"]) == 2
+    assert "worker-class lists for all three roles" in capsys.readouterr().err
+    host = [*args, "--kernel", "host", *worker_args]
+    assert main([*host, "--harness-auth", "account"]) == 2
+    assert "uses worker-class lists for model access" in capsys.readouterr().err
+    assert main(host) == 0
+    assert main([*args, "--kernel", "command", *worker_args]) == 2
+    assert "--kernel command requires --writer-model" in capsys.readouterr().err
+
+
 def test_inventory_repair_resumes_inside_one_unit(bench, rubric_unit_options):
     from sew.insight.rubric_units import RubricKernel
     from sew.kernel import LocalKernel
@@ -1584,13 +1621,8 @@ def test_inventory_repair_resumes_inside_one_unit(bench, rubric_unit_options):
 
     run, set_file = bench
     classes, harnesses = rubric_unit_options
-    primary = InventoryJudge(
-        [
-            {"claims": [{"text": "Wrong quote.", "quote": "", "sources": [1]}]},
-            {"claims": [{"text": "Wrong quote.", "quote": "", "sources": [1]}]},
-            None,
-        ]
-    )
+    malformed = {"claims": [{"text": "Wrong quote.", "quote": "", "sources": [1]}]}
+    primary = InventoryJudge([malformed] * 4 + [None])
     judges = {"judge": primary, "agreement": Judge("codex")}
     inventory_calls = []
     interrupted = False
@@ -1600,6 +1632,8 @@ def test_inventory_repair_resumes_inside_one_unit(bench, rubric_unit_options):
             nonlocal interrupted
             if unit["stage"] == "rubric-claim_inventory":
                 inventory_calls.append((unit["unit_id"], payload))
+                if len(inventory_calls) == 1:
+                    return Reply(None, 10, 4, billing_basis="local", error="timed_out")
                 if "repair" in payload and not interrupted:
                     interrupted = True
                     raise RunnerStop("failed", "provider_unavailable")
@@ -1625,15 +1659,112 @@ def test_inventory_repair_resumes_inside_one_unit(bench, rubric_unit_options):
         [schedule_path] = (run / "report-rubric").glob("*/*/schedule.json")
         uid = inventory_calls[0][0]
         stopped = read_json(schedule_path)["units"][uid]
-        assert stopped["attempt"] == 1 and len(stopped["usage"]) == 2
+        assert stopped["attempt"] == 1 and len(stopped["usage"]) == 3
         result = rubric.grade_reports(run, **options)
 
-    assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 1}
-    assert [key for key, _ in inventory_calls] == [uid] * 4
-    assert inventory_calls[0][1] == inventory_calls[1][1]
-    assert inventory_calls[2][1] == inventory_calls[3][1]
-    assert "repair" in inventory_calls[3][1]
+    assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 3}
+    assert [key for key, _ in inventory_calls] == [uid] * 7
+    assert inventory_calls[0][1] == inventory_calls[1][1] == inventory_calls[2][1]
+    assert inventory_calls[3][1] == inventory_calls[4][1]
+    assert all("repair" in payload for _, payload in inventory_calls[3:])
     completed = read_json(schedule_path)["units"][uid]
     assert completed["attempt"] == 2 and completed["status"] == "succeeded"
-    assert completed["usage"][:2] == stopped["usage"]
-    assert len(completed["usage"]) == 3
+    assert completed["usage"][:3] == stopped["usage"]
+    assert len(completed["usage"]) == 6
+
+
+def test_resume_collects_replacement_before_retrying_old_bundle(
+    bench, tmp_path, monkeypatch, rubric_unit_options
+):
+    from shutil import copytree
+    from uuid import UUID
+
+    from sew.insight.rubric_units import INPUT, OUTPUT, RubricKernel, _encoded
+    from sew.kernel import LocalKernel, unit_id
+    from sew.kernel.runner import Reply, RunnerStop
+
+    run, set_file = bench
+    monkeypatch.setattr("sew.insight.rubric_units.uuid4", lambda: UUID(int=1))
+    monkeypatch.setattr("sew.insight.rubric_units.code_ref", lambda: "1" * 40)
+    monkeypatch.setattr("sew.kernel.local.code_ref", lambda: "1" * 40)
+    monkeypatch.setattr("sew.kernel.runner.code_ref", lambda: "1" * 40)
+    classes, harnesses = rubric_unit_options
+    judges = {"judge": Judge("claude-code"), "agreement": Judge("codex")}
+    inventory_calls = []
+    old_id = replacement_id = None
+    corrupt_output = True
+
+    class FixtureKernel(LocalKernel):
+        def collect(self, app, uid, out_dir):
+            result = super().collect(app, uid, out_dir)
+            if uid == replacement_id and corrupt_output:
+                (out_dir / OUTPUT).write_bytes(b"{")
+            return result
+
+    def model_factory(unit, _cancelled):
+        def call(payload, *_):
+            if unit["stage"] == "rubric-claim_inventory":
+                inventory_calls.append(unit["unit_id"])
+                if old_id is None:
+                    if len(inventory_calls) == 1:
+                        return Reply({"bad": True}, 10, 4, billing_basis="local")
+                    raise RunnerStop("failed", "provider_unavailable")
+            return Reply(judges[unit["role"]](payload), 10, 4, billing_basis="local")
+
+        return call
+
+    with FixtureKernel(
+        model_factory=model_factory,
+        worker_models={
+            config.candidates[0]: {config.model} for config in classes.values()
+        },
+    ) as kernel:
+        options = dict(
+            set_file=set_file,
+            questions=["Q2"],
+            arms=[NATIVE],
+            worker_classes=classes,
+        )
+
+        def resume(timeout):
+            return rubric.grade_reports(
+                run, **options, rubric_kernel=RubricKernel(kernel, harnesses, timeout)
+            )
+
+        with pytest.raises(InsightError, match="provider_unavailable"):
+            resume(60)
+        old_id = inventory_calls[0]
+        [old_bundle] = (run / ".rubric-units").glob(f"*/{old_id}/bundle")
+        [schedule_path] = (run / "report-rubric").glob("*/*/schedule.json")
+        stopped = read_json(schedule_path)["units"][old_id]
+        assert len(stopped["usage"]) == 1
+        old_copy = tmp_path / "old-bundle"
+        copytree(old_bundle, old_copy)
+
+        # Force the abandoned unit to sort before its replacement.
+        unit = read_json(old_bundle / "unit.json")
+        inputs = read_json(old_bundle / "files" / INPUT)
+        for timeout in range(120, 1120):
+            content = _encoded({**inputs, "call_timeout": timeout})
+            unit["bundle"]["files"][0]["sha256"] = hashlib.sha256(content).hexdigest()
+            replacement_id = unit_id(unit)
+            if old_id < replacement_id:
+                break
+        assert old_id < replacement_id
+        with pytest.raises(InsightError, match="Rubric unit reply file is unreadable"):
+            resume(timeout)
+        assert not old_bundle.exists()
+        assert kernel.observe("searchlight", replacement_id)["status"] == "succeeded"
+        replacement = read_json(schedule_path)["units"][replacement_id]
+        assert len(replacement["usage"]) == 1
+
+        # Simulate a run created before superseded bundles were removed.
+        copytree(old_copy, old_bundle)
+        corrupt_output = False
+        resume(60)
+
+    assert inventory_calls == [old_id, old_id, replacement_id]
+    assert not old_bundle.exists()
+    receipts = read_json(schedule_path)["units"]
+    assert receipts[old_id] == stopped
+    assert receipts[replacement_id] == replacement

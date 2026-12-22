@@ -1901,7 +1901,7 @@ def _insight_rubric(args):
         )
     if args.kernel != "command" and args.kernel_command is not None:
         raise SchemaError("--kernel-command requires --kernel command")
-    if live and args.kernel != "local":
+    if args.kernel != "local" and not args.calibration_import:
         if classes.keys() != set(ROLES.values()):
             raise SchemaError(
                 "Kernel rubric requires worker-class lists for all three roles"
@@ -1920,25 +1920,31 @@ def _insight_rubric(args):
         for role, public_role in ROLES.items():
             harness, _ = settings[role]
             model = classes[public_role].model
-            if args.kernel == "host":
+            if args.kernel == "host" and live:
                 preview = _single_worker_transport(
                     args, public_role, model, preview=True
                 )
                 model, harness = preview["model"], preview["harness"]
-            if not model:
-                raise SchemaError(f"--kernel command requires --{public_role}-model")
-            classes[public_role] = _worker_role(args, public_role, model)
+            if not model and (live or args.kernel == "command"):
+                raise SchemaError(f"--kernel {args.kernel} requires --{public_role}-model")
+            if live:
+                classes[public_role] = _worker_role(args, public_role, model)
             harnesses[public_role] = harness
-        if harnesses["judge"] == harnesses["agreement"]:
+        if (
+            (live or args.kernel == "command")
+            and harnesses["judge"] == harnesses["agreement"]
+        ):
             raise SchemaError("the report judges must use different model families")
         try:
-            rubric_kernel = RubricKernel(
-                HostKernel()
-                if args.kernel == "host"
-                else CommandKernel(args.kernel_command or ""),
-                harnesses,
-                args.judge_timeout_seconds,
-            )
+            kernel = None
+            if args.kernel == "command":
+                kernel = CommandKernel(args.kernel_command or "")
+            elif live:
+                kernel = HostKernel()
+            if live:
+                rubric_kernel = RubricKernel(
+                    kernel, harnesses, args.judge_timeout_seconds
+                )
         except KernelError as exc:
             raise SchemaError(str(exc)) from None
     legacy = {
