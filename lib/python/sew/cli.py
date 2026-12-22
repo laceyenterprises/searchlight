@@ -680,8 +680,20 @@ def _add_worker_class_flags(parser, *roles, swaps=False):
         parser.add_argument("--model-change-reason", metavar="TEXT")
 
 
+def _default_local_grading_harnesses(args, roles):
+    for role in roles:
+        if getattr(args, f"{role}_harness") is None:
+            setattr(args, f"{role}_harness", CLAUDE_CODE_SPEC.id)
+
+
 def _worker_class_options(args):
     from .worker_classes import worker_class_sdk
+
+    if (
+        getattr(args, "insight_command", None) in {"grade", "regrade"}
+        and args.kernel == "local"
+    ):
+        _default_local_grading_harnesses(args, args.worker_class_roles)
 
     classes = {}
     for role in getattr(args, "worker_class_roles", ()):
@@ -702,7 +714,7 @@ def _worker_class_options(args):
                 f"{role} worker classes from {source}: {', '.join(candidates)}",
                 file=sys.stderr,
             )
-    if classes:
+    if classes and getattr(args, "kernel", "local") == "local":
         worker_class_sdk()
         legacy = getattr(args, "worker_class_roles", ())
         remaining = {
@@ -1623,7 +1635,7 @@ def _insight_grade(args):
 
 
 def _insight_grade_locked(args, run_dir, deadline):
-    from .insight.grade import grade_run, regrade_run
+    from .insight.grade import grade_run, grading_tree, regrade_run
     from .insight.run import read_json
 
     regrade = args.insight_command == "regrade"
@@ -1645,6 +1657,89 @@ def _insight_grade_locked(args, run_dir, deadline):
         for role in ("extractor", "judge")
     }
     classes = {role: config for role, config in roles.items() if config is not None}
+    action = regrade_run if regrade else grade_run
+    if args.unit_size < 1:
+        raise SchemaError("--unit-size must be positive")
+    if args.kernel != "command" and args.kernel_command is not None:
+        raise SchemaError("--kernel-command requires --kernel command")
+    if args.kernel != "local":
+        from .insight.grade_units import GradeKernel
+        from .kernel import CommandKernel, HostKernel, KernelError
+
+        if any(
+            getattr(args, name)
+            for name in (
+                "harness_auth",
+                "claude_broker_provider",
+                "codex_broker_provider",
+                "claude_token_pool",
+                "account_switch_reason",
+            )
+        ):
+            raise SchemaError("Kernel grading uses worker-class lists for model access")
+        name = (args.out or f"grading-{args.extraction}") if regrade else "grading"
+        method = grading_tree(run_dir, name, for_write=True) / "grading.json"
+        saved_method = read_json(method) if method.is_file() else {}
+        harnesses = {}
+        for role, config in classes.items():
+            request = saved_method.get("requests", {}).get(role, {})
+            saved_role = saved_method.get("worker_class_roles", {}).get(role, {})
+            saved_model = saved_role.get("model") or request.get("model")
+            if saved_model == "harness default":
+                saved_model = None
+            model = config.model or saved_model
+            harness = getattr(args, f"{role}_harness")
+            if harness is None and model == saved_model:
+                harness = request.get("harness")
+            if args.kernel == "host" and (model is None or harness is None):
+                preview = _single_worker_transport(args, role, model, preview=True)
+                model = preview["model"]
+                harness = harness or preview["harness"]
+            if model is None:
+                raise SchemaError(f"--kernel command requires --{role}-model")
+            harnesses[role] = harness or CLAUDE_CODE_SPEC.id
+            setattr(args, f"{role}_model", model)
+            classes[role] = _worker_role(args, role, model)
+        descriptors = {
+            role: {
+                "harness": harnesses[role],
+                "model": getattr(args, f"{role}_model"),
+                "kind": "HarnessJudgeTransport",
+                "auth_source": None,
+                "broker_provider": None,
+            }
+            for role in classes
+        }
+        try:
+            kernel = (
+                HostKernel()
+                if args.kernel == "host"
+                else CommandKernel(args.kernel_command or "")
+            )
+            return action(
+                run_dir,
+                extractor=None,
+                judge=None,
+                seed=args.seed,
+                workers=args.workers,
+                progress=lambda line: print(line, file=sys.stderr),
+                extraction_version=args.extraction,
+                extract_mode=args.extract_mode,
+                max_model_calls=args.max_model_calls,
+                lock_deadline=deadline,
+                grade_kernel=GradeKernel(
+                    kernel,
+                    classes,
+                    args.unit_size,
+                    args.kernel == "host",
+                    descriptors=(descriptors, descriptors),
+                    call_timeout=args.judge_timeout_seconds,
+                ),
+                **({"out": args.out, "resume": args.resume} if regrade else {}),
+            )
+        except KernelError as exc:
+            raise SchemaError(str(exc)) from None
+    _default_local_grading_harnesses(args, roles)
     legacy = set(roles) - classes.keys()
     selected_auth, claude_provider, codex_provider, pool = (
         _insight_grading_auth(
@@ -1673,7 +1768,6 @@ def _insight_grade_locked(args, run_dir, deadline):
             timeout_seconds=args.judge_timeout_seconds,
         )
 
-    action = regrade_run if regrade else grade_run
     return action(
         run_dir,
         extractor=transport(args.extractor_harness, args.extractor_model),
@@ -2755,15 +2849,29 @@ def build_parser() -> argparse.ArgumentParser:
         command.add_argument("--run", required=True, help="run id or run directory")
         command.add_argument("--state-root")
         command.add_argument(
+            "--kernel",
+            choices=("local", "host", "command"),
+            default="local",
+            help="run grading locally or through a work-unit kernel (default local)",
+        )
+        command.add_argument(
+            "--kernel-command", help="command prefix for --kernel command"
+        )
+        command.add_argument(
+            "--unit-size",
+            type=int,
+            default=4,
+            help="maximum cells or cited pages in a kernel unit (default 4)",
+        )
+        command.add_argument(
             "--extractor-harness",
-            default="claude-code",
             choices=("claude-code", "codex"),
         )
         command.add_argument(
             "--extractor-model", help="pin the extractor model (recorded)"
         )
         command.add_argument(
-            "--judge-harness", default="claude-code", choices=("claude-code", "codex")
+            "--judge-harness", choices=("claude-code", "codex")
         )
         command.add_argument("--judge-model", help="pin the judge model (recorded)")
         command.add_argument("--harness-auth", choices=("broker", "account"))

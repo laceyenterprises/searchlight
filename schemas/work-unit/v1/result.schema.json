@@ -117,6 +117,10 @@
       ],
       "additionalProperties": false
     },
+    "worker_class": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
     "cost": {
       "type": "object",
       "properties": {

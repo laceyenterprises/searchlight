@@ -7,6 +7,8 @@ carriage returns and newlines are invalid.
 Use [Unit](unit.schema.json) at submission, [State](state.schema.json) for
 submit, observe and cancel responses, and [Result](result.schema.json) for
 collection. The registered runner writes [Runner Result](runner-result.schema.json).
+The kernel may include the selected `worker_class` in the published Result.
+The Local kernel has no class attribution in its Result.
 
 The schemas describe JSON shape. Hosts also verify app and command policy,
 model eligibility, the canonical unit digest, bundle and output paths, and the

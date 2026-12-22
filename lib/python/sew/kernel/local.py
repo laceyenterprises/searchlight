@@ -98,6 +98,7 @@ class LocalKernel:
         *,
         fixture_controls=None,
         model_factory=None,
+        reply_by_digest=None,
         worker_models=None,
         max_inflight=4,
         wall_clock=time.time,
@@ -121,6 +122,7 @@ class LocalKernel:
             or self._root / "controls"
         )
         self._model_factory = model_factory
+        self._reply_by_digest = reply_by_digest
         self._worker_models = worker_models or {}
         self._ref = code_ref()
 
@@ -175,7 +177,7 @@ class LocalKernel:
         }
 
     def _worker(self, name, model):
-        if self._model_factory is not None:
+        if self._model_factory is not None or self._reply_by_digest is not None:
             if model not in self._worker_models.get(name, ()):
                 raise ValueError("worker class does not serve the pinned model")
             return None
@@ -489,6 +491,11 @@ class LocalKernel:
                     attempt,
                     factory=lambda value: self._model(value, cancelled),
                     cancelled=cancelled,
+                    **(
+                        {"reply_by_digest": self._reply_by_digest}
+                        if self._reply_by_digest is not None
+                        else {}
+                    ),
                 )
             result = decode_json(read_file(out, "result.json"))
             validate("runner-result", result)

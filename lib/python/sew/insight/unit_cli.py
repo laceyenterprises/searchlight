@@ -80,6 +80,32 @@ def _conformance(args):
         return 1
 
 
+def _replay_grade(args):
+    from ..kernel import KernelError
+    from .catalog import InsightError
+    from .grade_replay import replay_grade
+
+    try:
+        replay_grade(
+            args.host_state_root,
+            args.checkpoint,
+            args.replay_state_root,
+            args.run,
+            args.grading,
+            progress=None,
+        )
+    except (InsightError, KernelError, OSError, KeyError, TypeError, ValueError) as exc:
+        message = (
+            str(exc)
+            if isinstance(exc, InsightError)
+            else "Could not read or replay the private grading inputs"
+        )
+        print(f"sew: error: {message}", file=sys.stderr)
+        return 1
+    print("Grade replay matched the host grading tree.")
+    return 0
+
+
 def add_unit_parser(insight_sub):
     unit = insight_sub.add_parser("unit", help="run or test a work-unit/v1 kernel")
     commands = unit.add_subparsers(dest="unit_command", required=True)
@@ -104,3 +130,20 @@ def add_unit_parser(insight_sub):
         "--kernel-command", help="external command prefix for the Command kernel"
     )
     check.set_defaults(func=_conformance)
+    replay = commands.add_parser(
+        "replay-grade",
+        help="privately verify a host grade using saved replies and captures",
+    )
+    replay.add_argument("--run", required=True, help="host run ID")
+    replay.add_argument(
+        "--grading", default="grading", help="host grading directory name"
+    )
+    replay.add_argument("--host-state-root", type=Path, required=True)
+    replay.add_argument(
+        "--checkpoint",
+        type=Path,
+        required=True,
+        help="directory of saved unit checkpoints",
+    )
+    replay.add_argument("--replay-state-root", type=Path, required=True)
+    replay.set_defaults(func=_replay_grade)

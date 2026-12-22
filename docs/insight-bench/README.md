@@ -534,6 +534,41 @@ studies by their summary's `schema`, so rebuilding the site adds the study with 
 
 ## Grading
 
+`insight grade` and `insight regrade` default to `--kernel local` and use
+the in-process grader. Use `--kernel host` to submit model work to the
+resolved host, or `--kernel command --kernel-command 'kernel-cli unit'`
+to use a compatible executable. Kernel grades take model pins and the ordered
+`--extractor-worker-class` and `--judge-worker-class` lists. The run and grading
+tree can supply saved model pins. Host can also use a class's default model.
+The kernel handles sign-in and
+quota waits. The grader prints queued, held, running, done and failed counts
+to stderr, including the reason for each kind of hold.
+
+```sh
+sew insight grade --run RUN --kernel host --unit-size 4 \
+  --extractor-model EXTRACTOR_MODEL --extractor-worker-class class-a,class-b \
+  --judge-model JUDGE_MODEL --judge-worker-class class-c
+```
+
+`--unit-size N` caps the cells per extraction unit and the cited pages per
+verification unit (default 4). Clustering and valuation each use one unit per
+question. `--max-model-calls` reserves the remaining invocation allowance
+for one unit at a time. A resume reuses current artifacts and collects
+completed units whose files are missing, even after the checkout changes.
+Ordinary failures and cancellations at the current code ref can retry with
+the original unit ID and committed replies. After a checkout change, retrying
+failed or cancelled work starts a fresh unit at the current ref and retains
+the old unit's usage in its receipt. A unit that failed with
+`grading_reply_unusable` starts fresh on retry. A changed
+`--judge-timeout-seconds` also starts a fresh unit for failed work. Uncaptured
+pages and questions with no findings to value are recorded without submitting
+model work. For `regrade`, use the same output directory with `--resume`.
+
+The grading tree's `units.json` records the latest collected attempt per unit,
+including its role, candidate classes, kernel, usage and available cost. A
+kernel can report the class that ran a unit in `Result.worker_class`. The
+receipt uses `null` when the kernel omits it and for LocalKernel.
+
 The verifier captures each cited page once with a bounded fetch (`insight-verify-v4`). A
 citation with an `http://` URL is fetched at the `https://` URL of the same host, path and
 query, with a port only when a non-default one was cited, because some search vendors return
@@ -1061,10 +1096,11 @@ shared private `WORK_UNIT_FIXTURE_CONTROL_DIR`.
 [Fixture setup](../../tests/fixtures/work-unit/v1/README.md)
 
 The registered `searchlight` command `insight-unit` runs `unit run`. Its `--bundle`
-directory contains `unit.json`, `files/calls.json` and, on resume, the matching
-`checkpoint.json` and `usage.json`. `calls.json` is an ordered array of the same
-JSON payload objects used by the judge transport. A call digest is SHA-256 of
-`[zero_based_index, payload]` serialized as compact UTF-8 JSON with sorted keys.
+directory contains `unit.json`, an input file under `files/` and, on resume,
+the matching `checkpoint.json` and `usage.json`. `calls.json` holds a fixed list
+of judge payloads. Its call digest covers the zero-based index and payload.
+Grading uses `grade.json` for stage inputs and creates payloads as replies
+arrive. Each grading call digest also covers the task's stage and inputs.
 The runner checks the Unit's code ref against its checkout. A wheel launcher
 can set `WORK_UNIT_RUNNER_CODE_REF` to the ref that built the installed wheel.
 The kernel supplies the attempt as `WORK_UNIT_ATTEMPT` (default 1 when run
@@ -1082,7 +1118,8 @@ manually) and provides model access in its environment.
   A route reply that hits this output limit reports `max_output_tokens_exhausted`.
 
 The runner writes `result.json`, `checkpoint.json` and `usage.json` under `--out`.
-On success it also writes `replies.json` in call order. Exit codes are 0 for
+On success it also writes `replies.json` for a fixed call list or
+`grade-results.json` for grading tasks. Exit codes are 0 for
 success, 1 for failure, 2 for a recoverable hold and 3 for cancellation. Calls,
 tokens and elapsed time are capped per execution. Send `SIGTERM` or `SIGINT` to
 cancel a CLI attempt. It publishes the committed checkpoint and usage, signals
@@ -1105,3 +1142,15 @@ provider hold no earlier than its reported reset and applies a 30-second to
 15-minute backoff across consecutive holds without progress. A Result
 collected during a retry can still belong to the previous attempt. Match the
 Result's attempt to the State before treating it as current.
+
+`sew insight unit replay-grade` checks a completed Host grade using its stored
+cells, page captures and private reply checkpoints. Give it `--run RUN`,
+`--host-state-root`, `--checkpoint` (the unit checkpoint directory) and
+`--replay-state-root` (a fresh destination). Use `--grading NAME` for an
+alternate regrade tree. Replay reads the private index in the Host run to
+select units that produced the final artifacts, including after a sweep.
+Replay runs in LocalKernel and fails when it finds a missing or unused reply
+in the selected checkpoints, or a difference in the grading tree under the
+documented comparison. Replay requires each page's final verification to come
+from a single unit. It reports incremental page verification as unsupported.
+[Replay invocation and comparison](../../changes/PNB-06.md)
