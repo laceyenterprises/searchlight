@@ -10,3 +10,8 @@ The offline tests check schema round trips, both recoverable holds, exact
 cumulative usage, retries, caps, model pins, cancellation and late completion.
 The same vectors run against Local and a stateful fake command kernel twice.
 An INS fixture compares the Local reply bytes with the direct model-call path.
+
+The runner handles `SIGTERM` and `SIGINT` and preserves committed progress on
+adapter failures. Capacity retries back off on zero hints. Command follows the
+same absolute directory contract as Local, and Local materializes each output
+with an atomic, private write.

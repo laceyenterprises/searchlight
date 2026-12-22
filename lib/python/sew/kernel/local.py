@@ -11,6 +11,7 @@ from pathlib import Path
 from threading import Event, RLock, Thread, current_thread
 
 from ..host import HostUnavailable
+from ..insight.receipts import _write_atomic
 from ..judge_transport import HarnessJudgeTransport
 from ..worker_classes import worker_class_sdk
 from .contract import (
@@ -172,6 +173,8 @@ class LocalKernel:
                 receipt = worker_class_sdk().worker_class_auth(
                     [name], model=model, consumer=unit["app"]
                 )
+            except HostUnavailable:
+                raise RunnerStop("failed", "runner_failure") from None
             except Exception as exc:
                 if type(exc).__name__ != "WorkerClassUnavailable":
                     raise
@@ -192,30 +195,39 @@ class LocalKernel:
 
         def call(payload, tokens, seconds):
             started = time.monotonic()
-            first_hold = None
+            next_hold = None
             for name, harness in candidates:
-                options = {}
-                if name != harness:
-                    try:
+                try:
+                    if cancelled.is_set():
+                        raise RunnerStop("cancelled")
+                    options = {}
+                    if name != harness:
                         receipt = credentials(name, harness)
-                    except RunnerStop as stop:
-                        if stop.status != "held":
-                            raise
-                        first_hold = first_hold or stop
-                        continue
-                    options = {
-                        "harness_auth": "broker",
-                        "worker_class_auth": lambda receipt=receipt: receipt,
-                    }
-                if cancelled.is_set():
-                    raise RunnerStop("cancelled")
-                remaining = seconds - (time.monotonic() - started)
-                if remaining <= 0:
-                    raise RunnerStop("failed", "deadline_exceeded")
-                return judge_model(unit, harness, cancelled, **options)(
-                    payload, tokens, remaining
-                )
-            raise first_hold
+                        options = {
+                            "harness_auth": "broker",
+                            "worker_class_auth": lambda receipt=receipt: receipt,
+                        }
+                    if cancelled.is_set():
+                        raise RunnerStop("cancelled")
+                    remaining = seconds - (time.monotonic() - started)
+                    if remaining <= 0:
+                        raise RunnerStop("failed", "deadline_exceeded")
+                    return judge_model(unit, harness, cancelled, **options)(
+                        payload, tokens, remaining
+                    )
+                except RunnerStop as stop:
+                    if stop.status != "held" or name == harness:
+                        raise
+                    if next_hold is None or (
+                        stop.retry_at is not None
+                        and (
+                            next_hold.retry_at is None
+                            or parse_timestamp(stop.retry_at)
+                            < parse_timestamp(next_hold.retry_at)
+                        )
+                    ):
+                        next_hold = stop
+            raise next_hold
 
         return call
 
@@ -447,6 +459,7 @@ class LocalKernel:
                         except ValueError:
                             result = None
                     if result is None:
+                        self._recover_progress(entry, out)
                         result, outputs = self._failure(entry, attempt), {}
                     self._publish(entry, result, outputs)
                 if fixture:
@@ -487,28 +500,28 @@ class LocalKernel:
             # Check all destinations before materializing any outputs.
             destinations = {name: output_path(out, name) for name in outputs}
             for name, data in outputs.items():
-                destinations[name].write_bytes(data)
+                _write_atomic(destinations[name], data, private=True)
         except (OSError, ValueError):
             raise KernelError(
                 "invalid_request", "Unable to materialize outputs under out_dir."
             ) from None
         return result
 
+    def _recover_progress(self, entry, out):
+        try:
+            progress = decode_json(read_file(out, PROGRESS))
+            validate_checkpoint(progress["checkpoint"], progress["usage"])
+            self._extends(entry, progress)
+        except (OSError, ValueError, KeyError, TypeError):
+            return
+        entry.checkpoint, entry.usage = progress["checkpoint"], progress["usage"]
+
     def _cancel(self, entry):
         if entry.status in TERMINAL:
             return entry.state()
         entry.cancelled.set()
         if entry.running_out is not None:
-            try:
-                progress = decode_json(read_file(entry.running_out, PROGRESS))
-                validate_checkpoint(progress["checkpoint"], progress["usage"])
-                self._extends(entry, progress)
-                entry.checkpoint, entry.usage = (
-                    progress["checkpoint"],
-                    progress["usage"],
-                )
-            except (OSError, ValueError, KeyError, TypeError):
-                pass
+            self._recover_progress(entry, entry.running_out)
         entry.admission_hold = False
         self._publish(
             entry,

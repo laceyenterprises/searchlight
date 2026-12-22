@@ -1081,8 +1081,12 @@ manually) and provides model access in its environment.
 The runner writes `result.json`, `checkpoint.json` and `usage.json` under `--out`.
 On success it also writes `replies.json` in call order. Exit codes are 0 for
 success, 1 for failure, 2 for a recoverable hold and 3 for cancellation. Calls,
-tokens and elapsed time are capped per execution. An explicit retry can revise
+tokens and elapsed time are capped per execution. Send `SIGTERM` or `SIGINT` to
+cancel a CLI attempt. It publishes the committed checkpoint and usage, signals
+an active harness to stop, and stops waiting for an active HTTP model request.
+An explicit retry can revise
 the budget or worker classes and skips committed calls. `sew.kernel.run_units`
-keeps submissions within the app's cap and retries capacity refusals. A Result
+keeps submissions within the app's cap and retries capacity refusals. Missing
+and zero retry hints use exponential backoff. A Result
 collected during a retry can still belong to the previous attempt. Match the
 Result's attempt to the State before treating it as current.

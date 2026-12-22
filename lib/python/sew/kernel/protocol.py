@@ -123,21 +123,25 @@ class CommandKernel:
             ) from None
 
     def submit(self, unit, bundle_dir, retry_after_attempt=None):
+        if not Path(bundle_dir).is_absolute():
+            raise KernelError("invalid_request", "bundle_dir must be absolute.")
         retry = (
             {}
             if retry_after_attempt is None
             else {"retry_after_attempt": retry_after_attempt}
         )
         return self._request(
-            "submit", unit=unit, bundle_dir=str(Path(bundle_dir).absolute()), **retry
+            "submit", unit=unit, bundle_dir=str(bundle_dir), **retry
         )
 
     def observe(self, app, unit_id):
         return self._request("observe", app=app, unit_id=unit_id)
 
     def collect(self, app, unit_id, out_dir):
+        if not Path(out_dir).is_absolute():
+            raise KernelError("invalid_request", "out_dir must be absolute.")
         return self._request(
-            "collect", app=app, unit_id=unit_id, out_dir=str(Path(out_dir).absolute())
+            "collect", app=app, unit_id=unit_id, out_dir=str(out_dir)
         )
 
     def cancel(self, app, unit_id):

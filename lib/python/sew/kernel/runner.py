@@ -140,7 +140,13 @@ def execute_calls(
                 raise RunnerStop("failed", "max_calls_exhausted")
             if remaining_tokens <= 0:
                 raise RunnerStop("failed", "max_tokens_exhausted")
-            reply = model(payload, remaining_tokens, remaining_seconds)
+            try:
+                reply = model(payload, remaining_tokens, remaining_seconds)
+            except RunnerStop:
+                raise
+            except Exception:
+                # Adapter errors may contain private diagnostics.
+                raise RunnerStop("failed", "runner_failure") from None
             row = {
                 "call_digest": digest,
                 "model": reply.model or unit["model"],

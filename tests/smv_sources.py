@@ -96,11 +96,51 @@ def audit(src):
     result["searchlight.brief-grade"] = [(n, "[*]", n) for n in sorted(values)] + [
         ("end." + n, n, "[*]") for n in sorted(values)
     ]
-    local = src["kernel/local.py"]
+    local = {
+        (owner.name, method.name): ast.unparse(method)
+        for owner in ast.parse(src["kernel/local.py"]).body
+        if isinstance(owner, ast.ClassDef)
+        for method in owner.body
+        if isinstance(method, ast.FunctionDef)
+    }
     terminal = set(literal(src["kernel/contract.py"], "TERMINAL"))
-    assert 'self.status = "queued"' in local and 'entry.status, entry.admission_hold = "running", False' in local
-    assert 'entry.status = result["status"]' in local
-    assert 'entry.status == "running" and entry.attempt == attempt' in local
+    assert "status: str = 'queued'" in ast.unparse(ast.parse(src["kernel/local.py"]))
+    assert "self.status = 'queued'" in local["_Unit", "enqueue"]
+    submit = local["LocalKernel", "submit"]
+    assert "if current is None:\n" in submit and "_Unit(unit, files, checkpoint, usage)" in submit
+    retry = ast.parse(submit).body[0]
+    assert any(
+        ast.unparse(node) == "current.status not in {'failed', 'cancelled'}"
+        for node in ast.walk(retry)
+        if isinstance(node, ast.Compare)
+    )
+    assert "current.enqueue(" in submit
+    advance = local["LocalKernel", "_advance"]
+    assert "if entry.status == 'held' and (not entry.admission_hold):" in advance
+    assert "entry.enqueue(entry.unit)" in advance
+    assert "if entry.status != 'queued' and (not entry.admission_hold):" in advance
+    assert "if pause == 'admission':\n" in advance
+    assert "entry.status, entry.admission_hold = ('held', True)" in advance
+    assert "entry.status, entry.admission_hold = ('running', False)" in advance
+    assert "entry.status == 'running' and entry.attempt == attempt" in local["LocalKernel", "_run"]
+    assert "self._publish(entry, result, outputs)" in local["LocalKernel", "_run"]
+    publish = local["LocalKernel", "_publish"]
+    assert "entry.status = result['status']" in publish and "if entry.status == 'held':" in publish
+    cancel = local["LocalKernel", "_cancel"]
+    assert "if entry.status in TERMINAL:" in cancel and "status='cancelled'" in cancel
+    assert "self._publish(" in cancel
+    runner = ast.unparse(ast.parse(src["kernel/runner.py"]))
+    assert "status, reason, retry_at = (stop.status, stop.reason, stop.retry_at)" in runner
+    assert "if status == 'held':" in runner
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "RunnerStop"
+        and node.args
+        and isinstance(node.args[0], ast.Constant)
+        and node.args[0].value == "held"
+        for node in ast.walk(ast.parse(src["kernel/model.py"]))
+    )
     result["searchlight.work-unit"] = [
         ("submit", "[*]", "queued"),
         ("start", "queued", "running"),

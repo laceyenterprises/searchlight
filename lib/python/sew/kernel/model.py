@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import json
 import os
+import time
+from concurrent.futures import Future, wait
 from datetime import UTC, datetime, timedelta
+from http.client import HTTPException
+from threading import Thread
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -37,6 +41,7 @@ def judge_model(unit, harness, cancelled, **options):
             max_total_tokens=tokens,
             timeout_seconds=seconds,
             cancel_event=cancelled,
+            work_unit=True,
             **options,
         )
         try:
@@ -98,7 +103,7 @@ def _contains_token(value, token):
     return False
 
 
-def _route_model(unit, base_url, token):
+def _route_model(unit, base_url, token, cancelled=None):
     parsed = urlsplit(base_url)
     if (
         parsed.scheme not in {"http", "https"}
@@ -112,7 +117,7 @@ def _route_model(unit, base_url, token):
     endpoint = base_url.rstrip("/") + "/chat/completions"
     opener = build_opener(_NoRedirects())
 
-    def call(payload, tokens, seconds):
+    def request_reply(payload, tokens, seconds):
         body = {
             "model": unit["model"],
             "max_completion_tokens": tokens,
@@ -173,9 +178,38 @@ def _route_model(unit, base_url, token):
         except URLError as exc:
             if isinstance(exc.reason, TimeoutError):
                 raise RunnerStop("failed", "deadline_exceeded") from None
-        except (KeyError, TypeError, ValueError, IndexError):
+        except (
+            HTTPException, OSError, AttributeError, KeyError, TypeError, ValueError, IndexError
+        ):
             pass
         raise RunnerStop("failed", "runner_failure")
+
+    def call(payload, tokens, seconds):
+        if cancelled is None:
+            return request_reply(payload, tokens, seconds)
+        if cancelled.is_set():
+            raise RunnerStop("cancelled")
+        deadline = time.monotonic() + seconds
+        result = Future()
+
+        def request():
+            try:
+                result.set_result(request_reply(payload, tokens, seconds))
+            except Exception as exc:
+                result.set_exception(exc)
+
+        # A blocking urllib exchange cannot be interrupted by an Event.
+        # The CLI can publish and exit while the exchange is still unwinding.
+        Thread(target=request, daemon=True).start()
+        while not cancelled.is_set():
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise RunnerStop("failed", "deadline_exceeded")
+            if wait((result,), timeout=min(remaining, 0.1)).done:
+                if cancelled.is_set():
+                    break
+                return result.result()
+        raise RunnerStop("cancelled")
 
     return call
 
@@ -188,7 +222,7 @@ def environment_model(unit, cancelled):
     if route or token:
         if not route or not token:
             raise RunnerStop("held", "sign_in_required")
-        return _route_model(unit, route, token)
+        return _route_model(unit, route, token, cancelled)
     harness = env.get("WORK_UNIT_HARNESS")
     keys = {
         "PATH",

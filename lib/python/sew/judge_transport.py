@@ -312,6 +312,7 @@ class HarnessJudgeTransport:
         worker_class_auth: Callable[[], Mapping] | None = None,
         environment: Mapping[str, str] | None = None,
         cancel_event=None,
+        work_unit: bool = False,
     ) -> None:
         if harness_id not in self.SUPPORTED_HARNESSES:
             raise ValueError(f"unsupported judge harness: {harness_id}")
@@ -331,6 +332,7 @@ class HarnessJudgeTransport:
         self.worker_class_auth = worker_class_auth
         self.environment = environment
         self.cancel_event = cancel_event
+        self.work_unit = work_unit
         self.worker_class_stop = None
         # Callers that support the Insight environment setting resolve it before
         # construction, so the request identity and broker request use one value.
@@ -633,7 +635,7 @@ class HarnessJudgeTransport:
                 if deadline - time.monotonic() <= 0:
                     self._fail("timed_out")
                 # Waiting for the host to quieten does not use up the call's deadline.
-                if self.cancel_event is None:
+                if not self.work_unit:
                     deadline += load_gate.wait()
                 if auth_source == "broker":
                     try:
@@ -698,7 +700,7 @@ class HarnessJudgeTransport:
                     outcome.boot_timed_out
                     and not outcome.events
                     and boot_retries < MAX_BOOT_RETRIES
-                    and self.cancel_event is None
+                    and not self.work_unit
                 ):
                     # The CLI never reached the model: a loaded host starts slowly.
                     delay = bounded_exponential_delay(
@@ -727,7 +729,7 @@ class HarnessJudgeTransport:
                 [captured["event"] for captured in outcome.events], secrets
             )
             self.reported_models = reported_model_ids(events)
-            if self.cancel_event is not None and self.harness_id == "claude-code":
+            if self.work_unit and self.harness_id == "claude-code":
                 result = next(
                     (event for event in reversed(events) if event.get("type") == "result"),
                     {},
@@ -753,7 +755,7 @@ class HarnessJudgeTransport:
         if outcome.timed_out:
             self._fail("timed_out", secrets)
         if outcome.exit_code != 0 or summary.reported_error:
-            if self.cancel_event is not None and AUTH_ERROR_RE.search(
+            if self.work_unit and AUTH_ERROR_RE.search(
                 "\n".join((*summary.error_messages, outcome.stderr_tail))
             ):
                 self._fail("harness_auth_failed", secrets)

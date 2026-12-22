@@ -1,7 +1,9 @@
 import hashlib
 import json
+import signal
 import sys
 import time
+from http.client import IncompleteRead
 from pathlib import Path
 from threading import Event, Thread
 from types import SimpleNamespace
@@ -84,11 +86,52 @@ def test_schema_round_trip(vector):
             )
 
 
+@pytest.mark.parametrize("path", ["line\n", "a\rb", "a\\b", ".", "a/..", "a//b"])
+def test_wire_paths_reject_invalid_segments(path):
+    unit = {
+        **VECTORS[0]["unit"],
+        "bundle": {"files": [{"path": path, "sha256": "a" * 64}]},
+    }
+    runner = {
+        "attempt": 1, "status": "succeeded", "outputs": [path],
+        "checkpoint": {}, "usage": [],
+    }
+    result = {**runner, "kernel": {"name": "test", "version": "1"}}
+    for name, value in (("unit", unit), ("runner-result", runner), ("result", result)):
+        assert not validator(name).is_valid(value)
+
+
 def test_local_conformance_command(capsys):
     assert main(["insight", "unit", "conformance"]) == 0
     assert capsys.readouterr().out.splitlines() == [
         f"PASS {vector['name']}" for vector in VECTORS
     ]
+
+
+def test_failing_vector_releases_inflight_unit(tmp_path):
+    from sew.kernel.conformance import VectorFailure, _lifecycle
+
+    unit = VECTORS[0]["unit"]
+    vector = {
+        "app": unit["app"],
+        "units": {"fixture": {"unit": unit, "files": {}}},
+        "steps": [
+            {"op": "submit", "unit": "fixture", "expect": {"attempt": 99}},
+        ],
+    }
+    cancelled = []
+    kernel = SimpleNamespace(
+        submit=lambda unit, bundle: {
+            "unit_id": unit["unit_id"], "status": "running", "attempt": 1,
+        },
+        cancel=lambda app, uid: cancelled.append((app, uid)),
+    )
+    controls = tmp_path / "controls"
+    with pytest.raises(VectorFailure, match="unexpected state"):
+        _lifecycle(kernel, vector, tmp_path, controls, "test")
+    [(app, uid)] = cancelled
+    assert app == unit["app"]
+    assert (controls / uid / "1" / "finish").exists()
 
 
 def test_fixture_result_and_local_publication(tmp_path):
@@ -117,6 +160,7 @@ def stateful_command(tmp_path, monkeypatch):
     controls = tmp_path / "controls"
     monkeypatch.setenv("WORK_UNIT_FIXTURE_CONTROL_DIR", str(controls))
     requests = []
+    errors = []
     mailbox = tmp_path / "mailbox"
     mailbox.mkdir()
     stop = Event()
@@ -125,10 +169,9 @@ def stateful_command(tmp_path, monkeypatch):
         def serve():
             while not stop.wait(0.005):
                 for path in sorted(mailbox.glob("*.request")):
-                    op, request = read_json(path)
-                    path.unlink()
-                    requests.append((op, request))
                     try:
+                        op, request = read_json(path)
+                        requests.append((op, request))
                         result = getattr(kernel, op)(**request)
                         response = [0, result]
                     except KernelError as exc:
@@ -136,6 +179,12 @@ def stateful_command(tmp_path, monkeypatch):
                         if exc.code == "at_capacity":
                             error["retry_after_seconds"] = exc.retry_after_seconds
                         response = [1, {"error": error}]
+                    except Exception as exc:
+                        errors.append(exc)
+                        response = [1, {"error": {
+                            "code": "internal_error", "message": "Fixture server failed."
+                        }}]
+                    path.unlink()
                     write_json(path.with_suffix(".response"), response)
 
         thread = Thread(target=serve, daemon=True)
@@ -152,6 +201,8 @@ def stateful_command(tmp_path, monkeypatch):
             stop.set()
             thread.join(timeout=5)
             assert not thread.is_alive()
+            if errors:
+                raise AssertionError("Fixture server failed") from errors[0]
 
 
 def test_command_envelopes(tmp_path, stateful_command):
@@ -159,6 +210,11 @@ def test_command_envelopes(tmp_path, stateful_command):
     kernel = CommandKernel(prefix)
     unit = fixture_unit(tmp_path / "bundle", changes={"code_ref": "fixture-mismatch"})
     app, uid = unit["app"], unit["unit_id"]
+    with pytest.raises(KernelError, match="bundle_dir must be absolute"):
+        kernel.submit(unit, Path("relative"))
+    with pytest.raises(KernelError, match="out_dir must be absolute"):
+        kernel.collect(app, uid, Path("relative"))
+    assert requests == []
     assert kernel.describe()["limits"] == {"max_inflight": None}
     assert kernel.describe(app)["limits"] == {"max_inflight": 1}
     with pytest.raises(KernelError, match="unknown_unit") as unknown:
@@ -342,10 +398,14 @@ def test_invalid_bundle_refused_before_admission(tmp_path, defect):
     unit = fixture_unit(bundle, scenario={"pause": "queued"})
     file = bundle / "files/scenario.json"
     if defect == "oversize":
-        file.write_bytes(b"x" * 16385)
+        contents = json.dumps({"padding": "x" * 16385}).encode()
+        file.write_bytes(contents)
+        unit["bundle"]["files"][0]["sha256"] = hashlib.sha256(contents).hexdigest()
     if defect == "symlink":
+        outside = tmp_path / "outside.json"
+        outside.write_bytes(file.read_bytes())
         file.unlink()
-        file.symlink_to(bundle / "unit.json")
+        file.symlink_to(outside)
     if defect == "digest":
         file.write_text("{}")
     if defect == "duplicate":
@@ -422,6 +482,7 @@ class SubmissionKernel:
     "cap, refusals, delay, times, peak",
     [
         (1, {"a": 1}, 4, [("a", 0), ("a", 4), ("b", 4)], 1),
+        (1, {"a": 2}, 0, [("a", 0), ("a", 30), ("a", 90), ("b", 90)], 1),
         (
             1,
             {"a": 6},
@@ -449,7 +510,8 @@ def test_submission_window(tmp_path, cap, refusals, delay, times, peak):
     assert max(clock.sleeps, default=0) <= 300
 
 
-def test_runner_cli_route_resume(tmp_path, monkeypatch):
+@pytest.mark.parametrize("interruption", ["quota", "http", "usage", signal.SIGTERM, signal.SIGINT])
+def test_runner_cli_route_resume(tmp_path, monkeypatch, interruption):
     import io
     from urllib.error import HTTPError
 
@@ -459,6 +521,7 @@ def test_runner_cli_route_resume(tmp_path, monkeypatch):
     monkeypatch.setenv("WORK_UNIT_MODEL_BASE_URL", "https://route.example/v1")
     monkeypatch.setenv("WORK_UNIT_MODEL_TOKEN", "fixture-route-auth")
     calls = []
+    release = Event()
 
     def open_route(request, *, timeout):
         assert request.full_url == "https://route.example/v1/chat/completions"
@@ -467,7 +530,7 @@ def test_runner_cli_route_resume(tmp_path, monkeypatch):
         body = json.loads(request.data)
         assert body["model"] == "fixture-model"
         calls.append(json.loads(body["messages"][-1]["content"]))
-        if len(calls) == 2:
+        if len(calls) == 2 and interruption == "quota":
             raise HTTPError(
                 request.full_url,
                 429,
@@ -475,6 +538,11 @@ def test_runner_cli_route_resume(tmp_path, monkeypatch):
                 {"Retry-After": "4"},
                 io.BytesIO(),
             )
+        if len(calls) == 2 and interruption == "http":
+            raise IncompleteRead(b"")
+        if len(calls) == 2 and isinstance(interruption, int):
+            signal.raise_signal(interruption)
+            release.wait(5)
         reply = json.dumps({"passed": calls[-1]["instructions"]})
         result = {
             "choices": [{"message": {"content": reply}}],
@@ -485,6 +553,8 @@ def test_runner_cli_route_resume(tmp_path, monkeypatch):
                 "prompt_tokens_details": {"cached_tokens": 3},
             },
         }
+        if len(calls) == 2 and interruption == "usage":
+            result["usage"] = None
         return io.StringIO(json.dumps(result))
 
     monkeypatch.setattr(
@@ -507,11 +577,25 @@ def test_runner_cli_route_resume(tmp_path, monkeypatch):
     write_bundle(bundle, unit, files)
     args = ["insight", "unit", "run", "--bundle", str(bundle), "--out"]
     monkeypatch.setenv("WORK_UNIT_ATTEMPT", "1")
-    assert main([*args, str(tmp_path / "out-1")]) == 2
+    previous = signal.getsignal(interruption) if isinstance(interruption, int) else None
+    try:
+        expected = 3 if previous is not None else 2 if interruption == "quota" else 1
+        assert main([*args, str(tmp_path / "out-1")]) == expected
+    finally:
+        release.set()
+    if previous is not None:
+        assert signal.getsignal(interruption) == previous
     held = read_json(tmp_path / "out-1/result.json")
     validate("runner-result", held)
-    assert held["reason"] == "provider_quota_exhausted"
-    assert held["retry_at"] is not None
+    if expected == 2:
+        assert held["reason"] == "provider_quota_exhausted"
+        assert held["retry_at"] is not None
+    elif expected == 1:
+        assert held["reason"] == "runner_failure"
+    else:
+        assert held["status"] == "cancelled"
+    assert held["checkpoint"] == read_json(tmp_path / "out-1/checkpoint.json")
+    assert held["usage"] == read_json(tmp_path / "out-1/usage.json")
     assert len(held["usage"]) == 1
     write_bundle(bundle, unit, files, held["checkpoint"], held["usage"])
     monkeypatch.setenv("WORK_UNIT_ATTEMPT", "2")
@@ -525,11 +609,12 @@ def test_runner_cli_route_resume(tmp_path, monkeypatch):
     assert calls == [payloads[0], payloads[1], payloads[1]]
 
 
-def test_invalid_runner_metering_falls_back_to_verified_checkpoint(
-    tmp_path, monkeypatch
+@pytest.mark.parametrize("committed_progress", [False, True])
+def test_runner_failure_recovers_verified_checkpoint(
+    tmp_path, monkeypatch, committed_progress
 ):
     from sew.kernel import local
-    from sew.kernel.runner import result_for, write_result
+    from sew.kernel.runner import PROGRESS, result_for, write_result
 
     digest = "a" * 64
     first = {
@@ -541,8 +626,16 @@ def test_invalid_runner_metering_falls_back_to_verified_checkpoint(
         "tokens_cache_write": 2,
         "billing_basis": "local",
     }
+    checkpoint, usage = {digest: {"reply": "known"}}, [first]
+    if committed_progress:
+        second_digest = "b" * 64
+        checkpoint[second_digest] = {"reply": "new"}
+        usage.append({**first, "call_digest": second_digest})
 
     def invalid_result(_bundle, out, attempt, _controls):
+        if committed_progress:
+            write_json(out / PROGRESS, {"checkpoint": checkpoint, "usage": usage})
+            raise RuntimeError("output export failed")
         invalid = {**first, "tokens_cached": 2}
         return write_result(
             out,
@@ -558,9 +651,46 @@ def test_invalid_runner_metering_falls_back_to_verified_checkpoint(
         kernel.submit(unit, tmp_path / "bundle")
         assert awaited(kernel, unit, "failed")["reason"] == "runner_failure"
         result = kernel.collect(unit["app"], unit["unit_id"], tmp_path / "out")
-    assert result["checkpoint"] == {digest: {"reply": "known"}}
-    assert result["usage"] == [first]
+    assert result["checkpoint"] == checkpoint
+    assert result["usage"] == usage
     assert result["outputs"] == []
+
+
+@pytest.mark.parametrize("second_held", [False, True])
+def test_broker_fallback_after_execution_hold(monkeypatch, second_held):
+    from sew.kernel import local
+    from sew.kernel.runner import RunnerStop
+
+    classes = ["first", "second"]
+
+    def credentials(names, *, model, consumer):
+        return {"worker_class": names[0], "model": model, "harness": "codex"}
+
+    def judge(unit, harness, cancelled, *, harness_auth, worker_class_auth):
+        worker = worker_class_auth()["worker_class"]
+
+        def call(payload, tokens, seconds):
+            if worker == "first" or second_held:
+                reset = "2027-01-02" if worker == "first" else "2027-01-01"
+                raise RunnerStop("held", "provider_quota_exhausted", reset + "T00:00:00Z")
+            return Reply({"worker": worker}, 1, 1)
+
+        return call
+
+    monkeypatch.setattr(local, "worker_class_sdk", lambda: SimpleNamespace(
+        resolve_worker_class=lambda name, model: {"harness": "codex"},
+        worker_class_auth=credentials,
+    ))
+    monkeypatch.setattr(local, "judge_model", judge)
+    with LocalKernel() as kernel:
+        unit = {"app": "searchlight", "model": "fixture-model", "worker_classes": classes}
+        call = kernel._model(unit, Event())
+        if second_held:
+            with pytest.raises(RunnerStop) as held:
+                call({}, 10, 5)
+            assert held.value.retry_at == "2027-01-01T00:00:00Z"
+        else:
+            assert call({}, 10, 5).value == {"worker": "second"}
 
 
 def test_terminal_state_releases_capacity_before_result_arrives(tmp_path):

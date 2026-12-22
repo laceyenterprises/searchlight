@@ -84,7 +84,7 @@ def run_units(
                 if exc.code != "at_capacity":
                     raise
                 delay = exc.retry_after_seconds
-                if delay is None:
+                if not delay:
                     delay, backoff = backoff, min(backoff * 2, 300)
                 retry_at = clock() + delay
                 break

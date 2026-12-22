@@ -106,6 +106,8 @@ def validate(name: str, value: Any) -> None:
     if not validator(name).is_valid(value):
         raise ValueError(f"invalid {name} document")
     if name in {"runner-result", "result"}:
+        for path in value["outputs"]:
+            relative_parts(path)
         validate_checkpoint(value["checkpoint"], value["usage"])
 
 
@@ -149,6 +151,8 @@ def relative_parts(name: str) -> list[str]:
         re.match(r"[A-Za-z]:", name)
         or "\\" in name
         or "\0" in name
+        or "\r" in name
+        or "\n" in name
         or any(part in {"", ".", ".."} for part in parts)
     ):
         raise ValueError("unsafe file path")

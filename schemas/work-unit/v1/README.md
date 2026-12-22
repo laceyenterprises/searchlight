@@ -1,5 +1,9 @@
 # work-unit/v1
 
+Bundle file paths and result output paths use slash-separated relative
+segments. Empty segments, `.` and `..`, drive prefixes, backslashes, NUL,
+carriage returns and newlines are invalid.
+
 Use [Unit](unit.schema.json) at submission, [State](state.schema.json) for
 submit, observe and cancel responses, and [Result](result.schema.json) for
 collection. The registered runner writes [Runner Result](runner-result.schema.json).

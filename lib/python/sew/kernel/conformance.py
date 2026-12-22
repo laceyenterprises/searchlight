@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 import tempfile
 import time
+from contextlib import suppress
 from pathlib import Path
 from uuid import uuid4
 
@@ -36,7 +37,6 @@ def _wait(read, matches, description):
 def _lifecycle(kernel, vector, root, controls, job):
     app = vector["app"]
     units = {}
-    metadata = None
     for name, definition in vector["units"].items():
         unit = {**definition["unit"], "job": f"{job}:{definition['unit']['job']}"}
         unit["unit_id"] = unit_id(unit)
@@ -46,6 +46,24 @@ def _lifecycle(kernel, vector, root, controls, job):
         if padding := definition.get("padding_bytes"):
             files["padding.bin"] = b"x" * padding
         units[name] = unit, files
+    submitted = {}
+    try:
+        _steps(kernel, vector, root, controls, units, submitted)
+    except Exception:
+        for uid, (unit, attempts) in submitted.items():
+            with suppress(Exception):
+                kernel.cancel(app, uid)
+            for attempt in attempts:
+                marker = control_path(controls, unit, attempt, "finish")
+                with suppress(OSError):
+                    marker.parent.mkdir(parents=True, exist_ok=True)
+                    marker.touch()
+        raise
+
+
+def _steps(kernel, vector, root, controls, units, submitted):
+    app = vector["app"]
+    metadata = None
     for index, step in enumerate(vector["steps"]):
         op, expected = step["op"], step.get("expect", {})
         if op == "describe":
@@ -76,6 +94,10 @@ def _lifecycle(kernel, vector, root, controls, job):
                     else {}
                 )
                 response = kernel.submit(latest, bundle, **retry)
+                _, attempts = submitted.setdefault(uid, (unit, set()))
+                attempt = response.get("attempt")
+                if type(attempt) is int and attempt >= 1:
+                    attempts.add(attempt)
             elif op == "observe":
 
                 def observe():

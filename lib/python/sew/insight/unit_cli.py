@@ -1,6 +1,7 @@
 """The Insight work-unit CLI entry points."""
 
 import os
+import signal
 import sys
 import tempfile
 from contextlib import ExitStack
@@ -26,15 +27,23 @@ def _run(args):
     except ValueError:
         print("Invalid WORK_UNIT_ATTEMPT.", file=sys.stderr)
         return 1
+    cancelled = Event()
+
+    def cancel(_signum, _frame):
+        cancelled.set()
+
     try:
-        cancelled = Event()
-        return run_bundle(
-            args.bundle.absolute(),
-            args.out.absolute(),
-            attempt,
-            factory=lambda unit: environment_model(unit, cancelled),
-            cancelled=cancelled,
-        )
+        with ExitStack() as stack:
+            for signum in (signal.SIGTERM, signal.SIGINT):
+                previous = signal.signal(signum, cancel)
+                stack.callback(signal.signal, signum, previous)
+            return run_bundle(
+                args.bundle.absolute(),
+                args.out.absolute(),
+                attempt,
+                factory=lambda unit: environment_model(unit, cancelled),
+                cancelled=cancelled,
+            )
     except (OSError, ValueError):
         print("Could not write unit runner files.", file=sys.stderr)
         return 1
