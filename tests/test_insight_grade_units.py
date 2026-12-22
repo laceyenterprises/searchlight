@@ -1,0 +1,439 @@
+"""Offline full-stage grading, retry, capacity and replay checks."""
+
+from collections import Counter
+from functools import partial
+from pathlib import Path
+from shutil import copy2, copytree
+from threading import Lock
+from types import SimpleNamespace
+
+import pytest
+
+from conftest import FakeModel, PAGES, _run
+from sew import cli
+from sew.insight import grade, grade_units
+from sew.insight.grade_replay import compare_grading_trees, replay_grade
+from sew.insight.run import read_json, write_json
+from sew.kernel import CommandKernel, HostKernel, KernelError, LocalKernel, run_units
+from sew.kernel.contract import TERMINAL
+from sew.kernel.runner import Reply, RunnerStop
+from sew.worker_classes import WorkerClassRole
+from test_work_unit import command_fixture
+
+WORKERS = {name: {"fake-1"} for name in ("first", "second")}
+ROLES = {
+    role: WorkerClassRole(tuple(WORKERS), "fake-1") for role in ("extractor", "judge")
+}
+
+
+class FixtureKernel(LocalKernel):
+    metadata = {"name": "Fixture", "version": "1"}
+
+    def __init__(self, *, stop=None, refuse=False):
+        self.release_time = 0
+        self.stop = stop
+        self.refuse = refuse
+        self.refusals = 0
+        self.peak = 0
+        self.active = set()
+        self.submitted = []
+        self.replies = {}
+        self.stopped_uid = None
+        self.call_lock = Lock()
+        super().__init__(
+            model_factory=self.fake_model,
+            worker_models=WORKERS,
+            max_inflight=2,
+            wall_clock=lambda: self.release_time,
+        )
+
+    def fake_model(self, unit, cancelled):
+        uid = unit["unit_id"]
+        calls = self.replies.setdefault(uid, [])
+
+        def call(payload, tokens, seconds):
+            with self.call_lock:
+                if (
+                    self.stop
+                    and unit["stage"] == "extract"
+                    and len(calls) == 1
+                    and self.stopped_uid is None
+                ):
+                    self.stopped_uid = uid
+                    if self.stop == "hold":
+                        raise RunnerStop("held", "sign_in_required")
+                    if self.stop == "cancel":
+                        raise RunnerStop("cancelled")
+                    raise RunnerStop("failed", "runner_failure")
+                reply = FakeModel(calls)(payload)
+            return Reply(reply, 10, 4, 2, 1, "local")
+
+        return call
+
+    def submit(self, unit, bundle_dir, retry_after_attempt=None):
+        if self.refuse:
+            self.refuse = False
+            self.refusals += 1
+            raise KernelError(
+                "at_capacity", "Fixture congestion", retry_after_seconds=1
+            )
+        state = super().submit(unit, bundle_dir, retry_after_attempt)
+        self.submitted.append((unit, retry_after_attempt))
+        if state["status"] not in TERMINAL:
+            self.active.add(unit["unit_id"])
+            self.peak = max(self.peak, len(self.active))
+        return state
+
+    def observe(self, app, unit_id):
+        state = super().observe(app, unit_id)
+        if state["status"] in TERMINAL:
+            self.active.discard(unit_id)
+        return state
+
+    def collect(self, app, unit_id, out_dir):
+        result = super().collect(app, unit_id, out_dir)
+        if result["status"] == "held":
+            self.release_time = 60
+            self._wake.set()
+        return {
+            **result,
+            "worker_class": "second",
+            "cost": {
+                "billing_basis": ["local"],
+                "list_price_equivalent_usd": 0.1,
+                "amortized_subscription_usd": None,
+            },
+        }
+
+
+@pytest.fixture(autouse=True)
+def short_unit_poll(monkeypatch):
+    monkeypatch.setattr(
+        grade_units, "run_units", partial(run_units, poll_seconds=0.015)
+    )
+
+
+def run_fixture(root, kernel=None, **options):
+    run = options.pop("run", None)
+    if run is None:
+        plan, _ = _run(root)
+        run = Path(plan["run_dir"])
+    summary = grade.grade_run(
+        run,
+        extractor=lambda: FakeModel([]),
+        judge=lambda: FakeModel([]),
+        seed=7,
+        set_root=root,
+        capture=PAGES.__getitem__,
+        **({"grade_kernel": kernel} if kernel else {}),
+        **{"workers": 1, "progress": None, **options},
+    )
+    return run, summary
+
+
+def local_model(unit, cancelled):
+    return lambda payload, tokens, seconds: Reply(FakeModel([])(payload), 10, 4)
+
+
+def clone_inputs(source, target):
+    target.mkdir(parents=True)
+    copy2(source / "manifest.json", target / "manifest.json")
+    copytree(source / "cells", target / "cells")
+    return target
+
+
+@pytest.mark.parametrize("extraction", [grade.EXTRACT_V1, grade.EXTRACT_V2])
+def test_command_and_local_trees_match_with_bounded_admission(tmp_path, extraction):
+    lines = []
+    with (
+        FixtureKernel(refuse=True) as server,
+        command_fixture(tmp_path, server) as (prefix, _),
+    ):
+        remote, summary = run_fixture(
+            tmp_path / "command",
+            grade_units.GradeKernel(CommandKernel(prefix), ROLES, 1),
+            extraction_version=extraction,
+            progress=lines.append,
+        )
+        assert not summary["errors"]
+        assert server.peak == 2 and server.refusals == 1
+        assert len(server.submitted) > server.peak
+        assert {unit["stage"] for unit, _ in server.submitted} == {
+            "extract",
+            "cluster",
+            "verify",
+            "value",
+        }
+        assert all(
+            unit["worker_classes"] == list(WORKERS) for unit, _ in server.submitted
+        )
+    with LocalKernel(model_factory=local_model, worker_models=WORKERS) as kernel:
+        local, summary = run_fixture(
+            tmp_path / "command",
+            grade_units.GradeKernel(kernel, ROLES),
+            extraction_version=extraction,
+            run=clone_inputs(remote, tmp_path / "local"),
+        )
+        assert not summary["errors"]
+    direct, summary = run_fixture(
+        tmp_path / "command",
+        extraction_version=extraction,
+        run=clone_inputs(remote, tmp_path / "direct"),
+    )
+    assert not summary["errors"]
+    compare_grading_trees(local / "grading", remote / "grading")
+    compare_grading_trees(direct / "grading", remote / "grading")
+    assert any("done" in line and "queued" in line for line in lines)
+    receipts = read_json(remote / "grading" / "units.json")
+    assert all(
+        row["worker_class"] == "second" and row["cost"] for row in receipts.values()
+    )
+    assert all(
+        row["worker_class"] is None
+        for row in read_json(local / "grading" / "units.json").values()
+    )
+
+
+@pytest.mark.parametrize("stop, status", [("fail", "failed"), ("cancel", "cancelled")])
+def test_retry_retains_unit_id_and_terminal_batch_has_no_verdict(
+    tmp_path, stop, status
+):
+    with FixtureKernel(stop=stop) as server:
+        config = grade_units.GradeKernel(server, ROLES, 2)
+        run, summary = run_fixture(tmp_path, config)
+        uid = server.stopped_uid
+        assert uid and any(uid in error for error in summary["errors"])
+        recorded = read_json(run / "grading" / "units.json")[uid]
+        assert recorded["status"] == status and len(recorded["usage"]) == 1
+        failed = read_json(
+            run / ".grade-units" / "grading" / "plans" / "extract" / f"{uid}.json"
+        )
+        assert all(
+            not (run / "grading" / "extract" / key).exists() for key in failed["tasks"]
+        )
+        assert {unit["stage"] for unit, _ in server.submitted} == {"extract"}
+        _, summary = run_fixture(tmp_path, config, run=run)
+        assert not summary["errors"]
+        attempts = [
+            (unit["unit_id"], attempt)
+            for unit, attempt in server.submitted
+            if unit["unit_id"] == uid
+        ]
+        assert attempts == [(uid, None), (uid, 1)]
+        record = read_json(run / "grading" / "units.json")[uid]
+        assert record["status"] == "succeeded" and record["attempt"] == 2
+        assert len(server.replies[uid]) == len(record["usage"])
+        before = len(server.submitted)
+        _, summary = run_fixture(tmp_path, config, run=run)
+        assert not summary["errors"] and len(server.submitted) == before
+        missing = run / "grading" / "extract" / next(iter(failed["tasks"]))
+        original = missing.read_bytes()
+        missing.unlink()
+        _, summary = run_fixture(tmp_path, config, run=run)
+        assert not summary["errors"] and summary["model_calls"] == 0
+        assert len(server.submitted) == before and missing.read_bytes() == original
+    direct, _ = run_fixture(tmp_path, run=clone_inputs(run, tmp_path / "direct"))
+    compare_grading_trees(direct / "grading", run / "grading")
+
+
+def test_host_hold_and_private_replay(tmp_path, monkeypatch):
+    def forbid_probe(*args, **kwargs):
+        pytest.fail("kernel grading tried a local sign-in probe")
+
+    monkeypatch.setattr(grade, "_preflight_models", forbid_probe)
+    lines = []
+    with FixtureKernel(stop="hold") as server:
+        host = HostKernel(host=type("Host", (), {"kernel": lambda self: server})())
+        run, summary = run_fixture(
+            tmp_path,
+            grade_units.GradeKernel(host, ROLES, 2, save_checkpoints=True),
+            progress=lines.append,
+        )
+        assert not summary["errors"]
+        assert any("sign_in_required" in line for line in lines)
+        checkpoint = run / ".grade-units" / "grading" / "replay"
+        saved = read_json(checkpoint / f"{server.stopped_uid}.json")
+        assert saved["attempt"] == 2
+        assert len(saved["checkpoint"]) == len(server.replies[server.stopped_uid])
+        assert len(saved["checkpoint"]) >= 2
+    host_root = tmp_path / "state"
+    fresh = tmp_path / "replay"
+    iset = grade.load_set(read_json(run / "manifest.json")["set_id"], tmp_path)
+    monkeypatch.setattr(grade, "load_set", lambda *args: iset)
+    assert (
+        cli.main(
+            [
+                "insight",
+                "unit",
+                "replay-grade",
+                "--run",
+                run.name,
+                "--host-state-root",
+                str(host_root),
+                "--checkpoint",
+                str(checkpoint),
+                "--replay-state-root",
+                str(fresh),
+            ]
+        )
+        == 0
+    )
+    compare_grading_trees(
+        run / "grading", fresh / "insight" / "runs" / run.name / "grading"
+    )
+    file = checkpoint / f"{server.stopped_uid}.json"
+    digest, reply = next(iter(saved["checkpoint"].items()))
+    row = next(item for item in saved["usage"] if item["call_digest"] == digest)
+    missing = {
+        **saved,
+        "checkpoint": {
+            key: value for key, value in saved["checkpoint"].items() if key != digest
+        },
+        "usage": [item for item in saved["usage"] if item["call_digest"] != digest],
+    }
+    write_json(file, missing)
+    with pytest.raises(grade.InsightError, match="missing replies"):
+        replay_grade(
+            host_root,
+            checkpoint,
+            tmp_path / "missing",
+            run.name,
+            set_root=tmp_path,
+            progress=None,
+        )
+    extra = "f" * 64
+    write_json(
+        file,
+        {
+            **saved,
+            "checkpoint": {**saved["checkpoint"], extra: reply},
+            "usage": [*saved["usage"], {**row, "call_digest": extra}],
+        },
+    )
+    with pytest.raises(grade.InsightError, match="unused replies"):
+        replay_grade(
+            host_root,
+            checkpoint,
+            tmp_path / "unused",
+            run.name,
+            set_root=tmp_path,
+            progress=None,
+        )
+
+
+def test_job_call_cap_and_cli_method_guard(tmp_path, monkeypatch, capsys):
+    with FixtureKernel() as server:
+        config = grade_units.GradeKernel(server, ROLES, 1)
+        run, summary = run_fixture(tmp_path, config, max_model_calls=3)
+        counts = Counter(unit["stage"] for unit, _ in server.submitted)
+        assert counts["extract"] > 1
+        assert sum(map(len, server.replies.values())) == summary["model_calls"] == 3
+        assert any("max-model-calls" in error for error in summary["errors"])
+        previous = len(server.submitted)
+        changed = {**ROLES, "judge": WorkerClassRole(tuple(WORKERS), "fake-2")}
+        with pytest.raises(grade.InsightError, match="model pin differs"):
+            run_fixture(tmp_path, grade_units.GradeKernel(server, changed), run=run)
+        assert len(server.submitted) == previous
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    args = [
+        "insight",
+        "grade",
+        "--run",
+        str(run),
+        "--kernel",
+        "command",
+        "--kernel-command",
+        "unused",
+        "--extractor-worker-class",
+        "first",
+        "--judge-worker-class",
+        "second",
+        "--allow-model-change",
+        "judge",
+    ]
+    assert cli.main(args) == 2
+    assert "--model-change-reason" in capsys.readouterr().err
+
+
+def test_regrade_cli_submits_units_and_reuses_saved_pages(tmp_path, monkeypatch):
+    run, summary = run_fixture(tmp_path)
+    assert not summary["errors"]
+    iset = grade.load_set(read_json(run / "manifest.json")["set_id"], tmp_path)
+    monkeypatch.setattr(grade, "load_set", lambda *args: iset)
+    monkeypatch.setattr(
+        grade,
+        "_default_capture",
+        lambda *args: pytest.fail("regrade repeated a page fetch"),
+    )
+    monkeypatch.setattr(
+        grade,
+        "_preflight_models",
+        lambda *args: pytest.fail("regrade probed local sign-in"),
+    )
+    monkeypatch.setenv(cli.LIVE_ENV, "1")
+    previews = []
+
+    def resolve_model(name, *, model=None):
+        previews.append((name, model))
+        return {"default_model": "fake-1", "harness": "codex"}
+
+    def forbid_auth(*args, **kwargs):
+        pytest.fail("regrade requested credentials or capacity on the caller")
+
+    monkeypatch.setattr(
+        "sew.worker_classes.worker_class_sdk",
+        lambda: SimpleNamespace(
+            resolve_worker_class=resolve_model,
+            worker_class_chain=lambda name: [],
+            worker_class_auth=forbid_auth,
+            worker_class_capacity=forbid_auth,
+        ),
+    )
+    with FixtureKernel() as kernel:
+        monkeypatch.setattr(
+            "sew.kernel.protocol.get_host",
+            lambda: type("Host", (), {"kernel": lambda self: kernel})(),
+        )
+        args = [
+            "insight",
+            "regrade",
+            "--run",
+            str(run),
+            "--kernel",
+            "host",
+            "--extraction",
+            "extract-v2",
+            "--out",
+            "regraded",
+            "--extractor-model",
+            "fake-1",
+            "--extractor-worker-class",
+            "first",
+            "--judge-worker-class",
+            "second",
+            "--unit-size",
+            "2",
+        ]
+        assert cli.main(args) == 0
+        assert kernel.submitted
+        receipts = read_json(run / "regraded" / "units.json")
+        assert len(receipts) == len(kernel.submitted)
+        assert cli.main([*args, "--resume"]) == 0
+        assert len(kernel.submitted) == len(receipts)
+        assert previews == [("second", None)]
+
+
+def test_comparison_rejects_verdict_bytes_and_unexcluded_method_keys(tmp_path):
+    before, after = tmp_path / "before", tmp_path / "after"
+    for tree in (before, after):
+        write_json(tree / "grading.json", {"seed": 7, "created_at": str(tree)})
+        write_json(tree / "units.json", {"kernel": str(tree)})
+        write_json(tree / "verify" / "page.json", {"verdicts": {"claim": 1}})
+    compare_grading_trees(before, after)
+    write_json(after / "grading.json", {"seed": 8, "created_at": "another time"})
+    with pytest.raises(grade.InsightError, match="keys differ: seed"):
+        compare_grading_trees(before, after)
+    write_json(after / "grading.json", {"seed": 7})
+    write_json(after / "verify" / "page.json", {"verdicts": {"claim": 0}})
+    with pytest.raises(grade.InsightError, match="verify/page.json"):
+        compare_grading_trees(before, after)

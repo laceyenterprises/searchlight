@@ -28,7 +28,7 @@ from datetime import date
 from functools import partial
 from itertools import combinations, islice, zip_longest
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping, NoReturn, Sequence
+from typing import TYPE_CHECKING, Any, Callable, Iterable, Mapping, NoReturn, Sequence
 from urllib.parse import parse_qsl, urlsplit
 
 from .. import page_capture
@@ -77,6 +77,9 @@ from .run import (
     read_json,
     write_json,
 )
+
+if TYPE_CHECKING:
+    from .grade_units import GradeKernel
 
 GRADE_VERSION = "insight-grade-v1"
 CLUSTER_VERSION = "insight-cluster-v6"
@@ -1733,6 +1736,7 @@ def grade_run(
     lock_deadline: float = 0,
     worker_classes=None,
     worker_transport=HarnessJudgeTransport,
+    grade_kernel: GradeKernel | None = None,
 ) -> dict[str, Any]:
     """Grade a run. ``extractor`` and ``judge`` build one model per worker thread.
 
@@ -1786,11 +1790,21 @@ def grade_run(
         raise InsightError(f"grading tree {grading!r} already exists")
 
     worker_classes = worker_classes or {}
+    if grade_kernel is not None:
+        from .grade_units import GradeTask, GradeUnits
+
+        if worker_classes or claude_token_pool or before_model_call:
+            raise InsightError(
+                "Kernel grading handles worker selection and model budgeting in the kernel"
+            )
     factories = {"extractor": extractor, "judge": judge}
     legacy_roles = factories.keys() - worker_classes.keys()
     needed = set(factories) if cells else set()
 
     def describe_transports(previous=None):
+        if grade_kernel is not None and grade_kernel.descriptors is not None:
+            requests, descriptors = grade_kernel.descriptors
+            return {}, requests, descriptors
         models = {
             kind: factory()
             for kind, factory in factories.items()
@@ -1799,8 +1813,13 @@ def grade_run(
         identities = {
             kind: _request_identity(
                 instance,
-                require_provider=not topic and not claude_token_pool and kind in needed,
-                role=kind if not topic and kind in needed else None,
+                require_provider=grade_kernel is None
+                and not topic
+                and not claude_token_pool
+                and kind in needed,
+                role=kind
+                if grade_kernel is None and not topic and kind in needed
+                else None,
             )
             for kind, instance in models.items()
         }
@@ -1856,7 +1875,10 @@ def grade_run(
     # same output name. Probes that can switch accounts still need the tree lock.
     bound_fresh = fresh_tree and router is not None
     probed = (
-        auth_failure_threshold is not None and not tree_exists and not claude_token_pool
+        grade_kernel is None
+        and auth_failure_threshold is not None
+        and not tree_exists
+        and not claude_token_pool
     )
     described = probed or (router is not None and not tree_exists)
     if described:
@@ -1976,7 +1998,16 @@ def grade_run(
         if previous_requests is None and any(gdir.glob("extract/*/*.json")):
             previous_requests = {kind: meta.get(kind) for kind in legacy_roles}
         previous_classes = meta.get("worker_class_roles", {})
-        if previous_classes.keys() - worker_classes.keys() or (
+        if grade_kernel is not None:
+            for role, config in grade_kernel.roles.items():
+                previous = previous_classes.get(role) or (previous_requests or {}).get(
+                    role
+                )
+                if previous and previous.get("model") != config.model:
+                    raise InsightError(
+                        f"The {role} model pin differs from the saved grading method"
+                    )
+        elif previous_classes.keys() - worker_classes.keys() or (
             worker_classes
             and previous_requests
             and previous_requests.keys() & worker_classes.keys()
@@ -1990,14 +2021,16 @@ def grade_run(
             )
         def record_skipped_roles():
             skipped = sorted(factories.keys() - needed)
-            if skipped and not topic:
+            if skipped and not topic and grade_kernel is None:
                 meta.setdefault("skipped_model_roles", []).append(
                     {"time": started_at, "roles": skipped}
                 )
                 if meta_path.is_file():
                     persist()
 
-        if router is not None:
+        if grade_kernel is not None:
+            meta.setdefault("requests", requests)
+        elif router is not None:
             if bound_fresh and previous_requests is None:
                 meta["requests"] = requests
             else:
@@ -2023,7 +2056,11 @@ def grade_run(
                     recovery="Raise --max-account-switches or resume with the original provider.",
                 )
             record_skipped_roles()
-            if auth_failure_threshold is not None and not probed:
+            if (
+                grade_kernel is None
+                and auth_failure_threshold is not None
+                and not probed
+            ):
                 _preflight_models(
                     initial_models,
                     {role: requests[role] for role in requests if role in needed},
@@ -2056,6 +2093,11 @@ def grade_run(
         warnings: list[str] = []
         if before_grading is not None:
             before_grading()
+        units = (
+            GradeUnits(grade_kernel, run_dir, gdir, meter, max_model_calls, progress)
+            if grade_kernel is not None
+            else None
+        )
         save(meta_path, meta)
     except BaseException:
         os.close(fd)
@@ -2354,8 +2396,11 @@ def grade_run(
         else:
             checkpoint.unlink(missing_ok=True)
 
+    def seed_for(*parts: str) -> str:
+        return f"{meta['seed']}:" + ":".join(parts)
+
     def rng(*parts: str) -> random.Random:
-        return random.Random(f"{meta['seed']}:" + ":".join(parts))
+        return random.Random(seed_for(*parts))
 
     def parallel(
         fn: Callable[[Any], None],
@@ -2402,6 +2447,31 @@ def grade_run(
         for job, exc in capped:
             record_failure(job, exc)
 
+    def run_stage(stage, fn, jobs, questions_for_job, *, worker_limit=workers):
+        if units is None:
+            parallel(fn, jobs, questions_for_job, worker_limit=worker_limit)
+            return
+        planned = {}
+
+        def plan(job):
+            task = fn(job)
+            if task is not None:
+                key = job if isinstance(job, str) else f"{job.parent.name}/{job.name}"
+                planned[job] = (key, task)
+
+        parallel(plan, jobs, questions_for_job, worker_limit=worker_limit)
+        tasks = {planned[job][0]: planned[job][1] for job in jobs if job in planned}
+        by_key = {key: job for job, (key, _) in planned.items()}
+        for key, error in units.run(stage, tasks):
+            questions = frozenset(questions_for_job(by_key[key]))
+            errors.append(f"{key}: {error}")
+            failed_questions.update(questions)
+            failures.append((errors[-1], questions, False))
+        stats["model_calls"] = units.calls
+
+    def page_path(url: str) -> Path:
+        return gdir / "pages" / f"{_page_key(url)}.json"
+
     try:
         if router is not None:
             _preflight_models(
@@ -2433,7 +2503,7 @@ def grade_run(
                     failed_questions.update(q for _, qs, _ in kept for q in qs)
 
             # 1. extract
-            def extract(path: Path) -> None:
+            def extract(path: Path) -> GradeTask | None:
                 record = read_cell(path)
                 out = (
                     gdir
@@ -2474,6 +2544,66 @@ def grade_run(
                     artifact["render_sha"] = render_sha
                     artifact["render"] = rendered.render
                     record["_rendered_answer"] = rendered
+                if units is not None:
+
+                    def merge(result):
+                        if recorder is not None and result["attempts"]:
+                            write_json(
+                                raw_path,
+                                {"cell_sha": digest, "attempts": result["attempts"]},
+                                private=True,
+                            )
+                        save(out, {**artifact, "claims": result["claims"]})
+
+                    # The runner needs only the material used by extract_cell.
+                    material = {
+                        key: record[key] for key in ("kind", "notices") if key in record
+                    }
+                    material["items"] = [
+                        {
+                            key: item[key]
+                            for key in (
+                                "url",
+                                "title",
+                                "published",
+                                "text",
+                                "page_text",
+                            )
+                            if key in item
+                        }
+                        for item in record.get("items") or ()
+                    ]
+                    material["response"] = bool(record.get("response"))
+                    unit_rendered = rendered
+                    if (
+                        unit_rendered is None
+                        and material["response"]
+                        and (
+                            not record.get("items")
+                            or (
+                                extraction_version == EXTRACT_V2
+                                and record.get("kind") == "answer"
+                            )
+                        )
+                    ):
+                        unit_rendered = _rendered(record)
+                    return GradeTask(
+                        {
+                            "input_digest": digest,
+                            "question": question,
+                            "record": material,
+                            "rendered": [
+                                unit_rendered.answer_text,
+                                unit_rendered.sources,
+                                unit_rendered.render,
+                            ]
+                            if unit_rendered is not None
+                            else None,
+                            "extraction_version": extraction_version,
+                            "extract_mode": extract_mode,
+                        },
+                        merge,
+                    )
                 with resumable_model(
                     "extractor", out, digest, recorder
                 ) as extract_model:
@@ -2498,7 +2628,8 @@ def grade_run(
                             )
                     save(out, artifact)
 
-            parallel(
+            run_stage(
+                "extract",
                 extract,
                 [p for p in cells if p.parent.name not in failed_questions],
                 lambda path: (path.parent.name,),
@@ -2512,18 +2643,20 @@ def grade_run(
             )
 
             by_url: dict[str, set[str]] = {}
+            if units is not None and errors:
+                break
             questions_by_url: dict[str, set[str]] = {}
             late_cells: set[str] = set()
-
-            def page_path(url: str) -> Path:
-                key = _page_key(url)
-                return gdir / "pages" / f"{key}.json"
 
             def reusable_page(url: str) -> dict[str, Any] | None:
                 return _reusable_page(page_path(url), url, pdf_reader)
 
             grounding_pages: dict[str, dict[str, Any] | None] = {}
-            started_day = date.fromisoformat(started_at[:10])
+            started_day = (
+                grade_kernel.evidence_date
+                if grade_kernel is not None and grade_kernel.evidence_date is not None
+                else date.fromisoformat(started_at[:10])
+            )
             for qid, qclaims in claims.items():
                 if qid in failed_questions:
                     continue
@@ -2625,7 +2758,7 @@ def grade_run(
             question_workers = min(cluster_slots, max(1, len(pending_clusters)))
             cluster_workers = cluster_slots // question_workers
 
-            def cluster(qid: str) -> None:
+            def cluster(qid: str) -> GradeTask | None:
                 out, digest, checkpoint = pending_clusters[qid]
                 latest = {}
 
@@ -2645,6 +2778,17 @@ def grade_run(
                     )
                     save(out, latest)
 
+                if units is not None:
+                    return GradeTask(
+                        {
+                            "claims": claims[qid],
+                            "seed": seed_for(qid, "pairs"),
+                            "arm_ids": arm_ids,
+                            "exact_duplicates": bool(topic),
+                            "checkpoint": checkpoint,
+                        },
+                        record,
+                    )
                 cluster_claims(
                     model("judge"),
                     claims[qid],
@@ -2662,13 +2806,19 @@ def grade_run(
                     stopped=stopped if auth_failure_threshold is not None else None,
                 )
 
-            parallel(
-                cluster, pending_clusters, lambda qid: (qid,), worker_limit=question_workers,
+            run_stage(
+                "cluster",
+                cluster,
+                pending_clusters,
+                lambda qid: (qid,),
+                worker_limit=question_workers,
             )
             meta["cluster_version"] = CLUSTER_VERSION
+            if units is not None and errors:
+                break
 
             # 3. verify, once per cited page
-            def verify(url: str) -> None:
+            def verify(url: str) -> GradeTask | None:
                 key = _page_key(url)
                 out = gdir / "verify" / f"{key}.json"
                 texts = sorted(by_url[url])
@@ -2688,20 +2838,9 @@ def grade_run(
                 missing = sorted(set(texts) - verdicts.keys())
                 if not missing and out.is_file():
                     return
-                with resumable_model(
-                    "judge", out, _sha([VERIFY_VERSION, missing, evidence])
-                ) as verify_model:
-                    verdicts.update(
-                        verify_page(
-                            verify_model,
-                            page["text"],
-                            missing,
-                            rng=rng(key),
-                            arm_ids=arm_ids,
-                        )
-                        if page["status"] == "captured"
-                        else dict.fromkeys(missing)
-                    )
+
+                def merge(result):
+                    verdicts.update(result)
                     digest = _sha([VERIFY_VERSION, sorted(verdicts), evidence])
                     save(
                         out,
@@ -2715,11 +2854,42 @@ def grade_run(
                         },
                     )
 
-            parallel(verify, sorted(by_url), questions_by_url.__getitem__)
+                if units is not None:
+                    return GradeTask(
+                        {
+                            "input_digest": _sha([VERIFY_VERSION, missing, evidence]),
+                            "page": page["text"]
+                            if page["status"] == "captured"
+                            else "",
+                            "texts": missing,
+                            "seed": seed_for(key),
+                            "arm_ids": arm_ids,
+                            "captured": page["status"] == "captured",
+                        },
+                        merge,
+                    )
+                with resumable_model(
+                    "judge", out, _sha([VERIFY_VERSION, missing, evidence])
+                ) as verify_model:
+                    merge(
+                        verify_page(
+                            verify_model,
+                            page["text"],
+                            missing,
+                            rng=rng(key),
+                            arm_ids=arm_ids,
+                        )
+                        if page["status"] == "captured"
+                        else dict.fromkeys(missing)
+                    )
+
+            run_stage("verify", verify, sorted(by_url), questions_by_url.__getitem__)
             meta["verify_version"] = VERIFY_VERSION
+            if units is not None and errors:
+                break
 
             # 4. value the clusters that have at least one supported claim
-            def value(qid: str) -> None:
+            def value(qid: str) -> GradeTask | None:
                 path = gdir / "clusters" / f"{qid}.json"
                 if not path.is_file():
                     return
@@ -2740,10 +2910,34 @@ def grade_run(
                         if previous.get("context_digest") != context_digest:
                             save(out, {**previous, "context_digest": context_digest})
                         return
+
+                def merge(values):
+                    save(
+                        out,
+                        {
+                            "digest": digest,
+                            "values": values,
+                            "text_digests": judged_text_digests(texts),
+                            "context_digest": context_digest,
+                        },
+                    )
+
+                if units is not None:
+                    return GradeTask(
+                        {
+                            "findings": texts,
+                            "question": iset.question(qid)["text"],
+                            "context": iset.context,
+                            "baseline": iset.baseline,
+                            "seed": seed_for(qid, "value"),
+                            "arm_ids": arm_ids,
+                        },
+                        merge,
+                    )
                 with resumable_model(
                     "judge", out, _sha([digest, context_digest])
                 ) as value_model:
-                    values = (
+                    merge(
                         value_findings(
                             value_model,
                             texts,
@@ -2756,19 +2950,15 @@ def grade_run(
                         if texts
                         else {}
                     )
-                    save(
-                        out,
-                        {
-                            "digest": digest,
-                            "values": values,
-                            "text_digests": judged_text_digests(texts),
-                            "context_digest": context_digest,
-                        },
-                    )
 
             if value_arms:
                 support = supported_claims(run_dir, claims, grading=grading)
-                parallel(value, sorted(claims.keys() - failed_questions), lambda qid: (qid,))
+                run_stage(
+                    "value",
+                    value,
+                    sorted(claims.keys() - failed_questions),
+                    lambda qid: (qid,),
+                )
 
             if sweeping or not sweep:
                 break
@@ -2794,6 +2984,8 @@ def grade_run(
             meta["updated_at"] = now()
             meta["incomplete_questions"] = sorted(failed_questions)
             meter.pop("in_progress", None)
+            if units is not None:
+                meta["grading_cost"] = units.meter(prices)
             save(meta_path, meta)
         finally:
             os.close(fd)
@@ -2815,7 +3007,7 @@ def grade_run(
         summary["capture"]["swept_pages"] = len(sweep_pages)
     if topic:
         summary["incomplete_questions"] = sorted(failed_questions)
-    if progress:
+    if progress and units is None:
         progress(json.dumps(summary, indent=2))
     return summary
 

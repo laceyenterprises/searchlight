@@ -18,6 +18,7 @@ class PlannedUnit:
     bundle_dir: Path
     out_dir: Path
     retry_after_attempt: int | None = None
+    observed: dict | None = None
 
 
 @dataclass
@@ -27,6 +28,7 @@ class _Poll:
     due: float = 0
     hold_delay: float = 0
     errors: int = 0
+    checkpoint_attempt: int = 0
 
     def schedule(self, now, wall_now, interval, *, unchanged=False):
         self.hold_delay = (
@@ -58,6 +60,8 @@ def run_units(
     sleep=time.sleep,
     wall_clock=time.time,
     poll_seconds: float = 1,
+    on_state=None,
+    on_checkpoint=None,
 ) -> Iterator[tuple[PlannedUnit, dict]]:
     """Yield each unit's terminal Result; holds continue occupying a slot."""
     description = kernel.describe(app)
@@ -84,9 +88,28 @@ def run_units(
                     state = kernel.observe(app, uid)
                     unchanged = state == poll.state
                     poll.state, poll.errors = state, 0
+                    if not unchanged and on_state is not None:
+                        on_state(poll.item, state)
                     if state["status"] in TERMINAL:
                         retry_at = None  # Admission can proceed before collection.
                     else:
+                        if (
+                            on_checkpoint is not None
+                            and state["status"] == "held"
+                            and state["attempt"] != poll.checkpoint_attempt
+                        ):
+                            try:
+                                held = kernel.collect(app, uid, poll.item.out_dir)
+                            except KernelError as exc:
+                                if exc.code != "result_unavailable":
+                                    raise
+                            else:
+                                if (held["status"], held["attempt"]) == (
+                                    "held",
+                                    state["attempt"],
+                                ):
+                                    on_checkpoint(poll.item, held)
+                                    poll.checkpoint_attempt = state["attempt"]
                         poll.schedule(
                             clock(), wall_clock(), poll_seconds, unchanged=unchanged
                         )
@@ -104,7 +127,10 @@ def run_units(
                 poll.due = clock() + _error_delay(poll_seconds, poll.errors)
                 poll.errors += 1
                 continue
-            if result["attempt"] != poll.state["attempt"]:
+            if (
+                result["attempt"] != poll.state["attempt"]
+                or result["status"] != poll.state["status"]
+            ):
                 # Refresh State before accepting any Result from a different attempt.
                 poll.state = {"status": "queued"}
                 poll.errors = 0
@@ -128,7 +154,11 @@ def run_units(
                 else {"retry_after_attempt": item.retry_after_attempt}
             )
             try:
-                state = kernel.submit(item.unit, item.bundle_dir, **retry)
+                state = (
+                    item.observed
+                    if item.observed is not None
+                    else kernel.submit(item.unit, item.bundle_dir, **retry)
+                )
             except KernelError as exc:
                 if exc.code == "internal_error" and submit_errors < 3:
                     submit_due = clock() + _error_delay(poll_seconds, submit_errors)
@@ -145,6 +175,8 @@ def run_units(
             submit_errors, submit_due = 0, 0
             pending.popleft()
             poll = inflight[item.unit["unit_id"]] = _Poll(item, state)
+            if on_state is not None:
+                on_state(item, state)
             if state["status"] == "held":
                 poll.schedule(clock(), wall_clock(), poll_seconds)
             active += state["status"] not in TERMINAL

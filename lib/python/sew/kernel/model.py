@@ -16,6 +16,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from ..harnesses import claude_code, codex
 from ..judge_transport import (
+    DEFAULT_JUDGE_MAX_TOTAL_TOKENS,
     HarnessJudgeTransport,
     HarnessUsageLimit,
     JudgeTransportError,
@@ -35,19 +36,33 @@ def retry_timestamp(value):
 
 def judge_model(unit, harness, cancelled, **options):
     def call(payload, tokens, seconds):
+        grading = unit["stage"] in {"extract", "cluster", "verify", "value"}
+        extract_v2 = (
+            unit["stage"] == "extract"
+            and "quote"
+            in (payload.get("response_contract", {}).get("claims") or [{}])[0]
+        )
+        raw = []
+        error = None
         transport = HarnessJudgeTransport(
             harness,
             unit["model"],
             contract="json",
             retry_non_json=False,
-            max_total_tokens=tokens,
+            max_total_tokens=min(tokens, DEFAULT_JUDGE_MAX_TOTAL_TOKENS)
+            if grading
+            else tokens,
             timeout_seconds=seconds,
             cancel_event=cancelled,
             work_unit=True,
             **options,
         )
         try:
-            reply = transport(payload)
+            reply = (
+                transport(payload, preserve_payload_order=True, record_reply=raw.append)
+                if extract_v2
+                else transport(payload)
+            )
         except HarnessUsageLimit as exc:
             raise RunnerStop(
                 "held", "provider_quota_exhausted", retry_timestamp(exc.reset_at)
@@ -55,20 +70,23 @@ def judge_model(unit, harness, cancelled, **options):
         except JudgeTransportError as exc:
             reason = transport.last_error or str(exc)
             code = reason.partition(":")[0]
-            if code in {"subscription_login_required", "harness_auth_failed"}:
+            if grading and code == "response_not_json" and transport.usage:
+                reply, error = None, code
+            elif code in {"subscription_login_required", "harness_auth_failed"}:
                 raise RunnerStop("held", "sign_in_required") from None
-            if code == "cancelled":
+            elif code == "cancelled":
                 raise RunnerStop("cancelled") from None
-            if code in {
+            elif code in {
                 "provider_unavailable",
                 "subscription_login_check_transient_failure",
             }:
                 raise RunnerStop("failed", "provider_unavailable") from None
-            if code == "timed_out":
+            elif code == "timed_out":
                 raise RunnerStop("failed", "deadline_exceeded") from None
-            if code == "budget_killed":
+            elif code == "budget_killed":
                 raise RunnerStop("failed", "max_tokens_exhausted") from None
-            raise RunnerStop("failed", "runner_failure") from None
+            else:
+                raise RunnerStop("failed", "runner_failure") from None
         usage = transport.usage
         if usage is None:
             raise RunnerStop("failed", "runner_failure")
@@ -91,6 +109,8 @@ def judge_model(unit, harness, cancelled, **options):
             usage.get("cache_write") if transport.cache_write_reported else None,
             basis,
             model,
+            tuple(raw),
+            error,
         )
 
     return call
@@ -154,9 +174,16 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
                 data = json.load(response)
             if data["choices"][0].get("finish_reason") == "length":
                 raise RunnerStop("failed", "max_output_tokens_exhausted")
-            reply = _parse_judge_json(data["choices"][0]["message"]["content"])
+            raw = data["choices"][0]["message"]["content"]
+            error = None
+            try:
+                reply = _parse_judge_json(raw)
+            except json.JSONDecodeError:
+                if unit["stage"] not in {"extract", "cluster", "verify", "value"}:
+                    raise
+                reply, error = None, "response_not_json"
             if (
-                not isinstance(reply, dict)
+                (error is None and not isinstance(reply, dict))
                 or _contains_token(reply, token)
                 or _contains_token(data, token)
             ):
@@ -173,6 +200,8 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
                 details.get("cached_tokens", 0),
                 details.get("cache_write_tokens"),
                 model=served,
+                raw=(raw,) if unit["stage"] == "extract" else (),
+                error=error,
             )
         except HTTPError as exc:
             with exc:

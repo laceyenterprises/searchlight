@@ -37,6 +37,8 @@ class Reply:
     tokens_cache_write: int | None = None
     billing_basis: str | None = None
     model: str | None = None
+    raw: tuple[str, ...] = ()
+    error: str | None = None
 
 
 def model_matches_pin(pin: str, served: str) -> bool:
@@ -148,79 +150,133 @@ def execute_calls(
     clock: Callable[[], float] = time.monotonic,
     cancelled: Event | None = None,
 ) -> int:
-    budget = unit["budget"]
     digests = [call_digest(index, payload) for index, payload in enumerate(calls)]
-    outputs = []
-    status, reason, retry_at = "succeeded", None, None
-    paid_calls = tokens = 0
-    usage_by_digest = {row["call_digest"]: row for row in usage}
-    try:
+
+    def program(call):
         if checkpoint.keys() - set(digests):
             raise RunnerStop("failed", "runner_failure")
-        for digest, payload in zip(digests, calls, strict=True):
-            if cancelled is not None and cancelled.is_set():
-                raise RunnerStop("cancelled")
-            if digest in checkpoint:
-                continue
-            remaining_seconds = budget["deadline_seconds"] - (clock() - started)
-            remaining_tokens = budget["max_tokens"] - tokens
-            if remaining_seconds <= 0:
-                raise RunnerStop("failed", "deadline_exceeded")
-            if paid_calls >= budget["max_calls"]:
-                raise RunnerStop("failed", "max_calls_exhausted")
-            if remaining_tokens <= 0:
-                raise RunnerStop("failed", "max_tokens_exhausted")
-            try:
-                reply = model(payload, remaining_tokens, remaining_seconds)
-            except RunnerStop:
-                raise
-            except Exception:
-                # Adapter errors may contain private diagnostics.
-                raise RunnerStop("failed", "runner_failure") from None
-            if (
-                not unit["allow_model_change"]
-                and reply.model is not None
-                and not model_matches_pin(unit["model"], reply.model)
-            ):
-                raise RunnerStop("failed", "model_pin_mismatch")
-            row = {
-                "call_digest": digest,
-                "model": reply.model or unit["model"],
-                "tokens_in": reply.tokens_in,
-                "tokens_out": reply.tokens_out,
-                "tokens_cached": reply.tokens_cached,
-                "tokens_cache_write": reply.tokens_cache_write,
-                "billing_basis": reply.billing_basis,
-            }
-            # Validate before committing. Persist reply and metering in one
-            # atomic replacement, then export the portable pair at publication.
-            validate_checkpoint({digest: reply.value}, [row])
-            json.dumps(reply.value, allow_nan=False, ensure_ascii=False).encode("utf-8")
-            committed = {**checkpoint, digest: reply.value}
-            usage_by_digest[digest] = row
-            cumulative = [usage_by_digest[key] for key in digests if key in committed]
-            write_json(
-                output_path(out, PROGRESS),
-                {"checkpoint": committed, "usage": cumulative},
-                private=True,
-                durable=True,
-            )
-            checkpoint, usage = committed, cumulative
-            paid_calls += 1
-            tokens += reply.tokens_in + reply.tokens_out
-            if clock() - started > budget["deadline_seconds"]:
-                raise RunnerStop("failed", "deadline_exceeded")
-            if tokens > budget["max_tokens"]:
-                raise RunnerStop("failed", "max_tokens_exhausted")
+        return [
+            call(digest, payload)
+            for digest, payload in zip(digests, calls, strict=True)
+        ]
+
+    return execute_program(
+        unit,
+        attempt,
+        out,
+        checkpoint,
+        usage,
+        model,
+        program,
+        "replies.json",
+        started=started,
+        clock=clock,
+        cancelled=cancelled,
+    )
+
+
+def execute_program(
+    unit,
+    attempt,
+    out,
+    checkpoint,
+    usage,
+    model,
+    program,
+    output,
+    *,
+    started,
+    clock=time.monotonic,
+    cancelled=None,
+    cumulative_calls=False,
+    reply_by_digest=None,
+    reply_envelope=False,
+):
+    """Execute a deterministic program whose next call may depend on a reply."""
+    budget = unit["budget"]
+    outputs = []
+    status, reason, retry_at = "succeeded", None, None
+    paid_calls = len(checkpoint) if cumulative_calls else 0
+    tokens = 0
+    used = set()
+
+    def check_cancelled():
         if cancelled is not None and cancelled.is_set():
             raise RunnerStop("cancelled")
-        output = "replies.json"
+
+    def call(digest, payload):
+        nonlocal checkpoint, usage, paid_calls, tokens
+        check_cancelled()
+        if digest in used:
+            raise RunnerStop("failed", "runner_failure")
+        used.add(digest)
+        if digest in checkpoint:
+            return checkpoint[digest]
+        remaining_seconds = budget["deadline_seconds"] - (clock() - started)
+        remaining_tokens = budget["max_tokens"] - tokens
+        if remaining_seconds <= 0:
+            raise RunnerStop("failed", "deadline_exceeded")
+        if paid_calls >= budget["max_calls"]:
+            raise RunnerStop("failed", "max_calls_exhausted")
+        if remaining_tokens <= 0:
+            raise RunnerStop("failed", "max_tokens_exhausted")
+        try:
+            reply = (
+                reply_by_digest(digest)
+                if reply_by_digest is not None
+                else model(payload, remaining_tokens, remaining_seconds)
+            )
+        except RunnerStop:
+            raise
+        except Exception:
+            # Adapter errors may contain private diagnostics.
+            raise RunnerStop("failed", "runner_failure") from None
+        if (
+            not unit["allow_model_change"]
+            and reply.model is not None
+            and not model_matches_pin(unit["model"], reply.model)
+        ):
+            raise RunnerStop("failed", "model_pin_mismatch")
+        row = {
+            "call_digest": digest,
+            "model": reply.model or unit["model"],
+            "tokens_in": reply.tokens_in,
+            "tokens_out": reply.tokens_out,
+            "tokens_cached": reply.tokens_cached,
+            "tokens_cache_write": reply.tokens_cache_write,
+            "billing_basis": reply.billing_basis,
+        }
+        value = (
+            {"value": reply.value, "raw": list(reply.raw), "error": reply.error}
+            if reply_envelope
+            else reply.value
+        )
+        validate_checkpoint({digest: value}, [row])
+        json.dumps(value, allow_nan=False, ensure_ascii=False).encode("utf-8")
+        committed = {**checkpoint, digest: value}
+        cumulative = [*usage, row]
+        # Persist reply and metering in one atomic replacement.
         write_json(
-            output_path(out, output),
-            [checkpoint[digest] for digest in digests],
+            output_path(out, PROGRESS),
+            {"checkpoint": committed, "usage": cumulative},
             private=True,
             durable=True,
         )
+        checkpoint, usage = committed, cumulative
+        paid_calls += 1
+        tokens += reply.tokens_in + reply.tokens_out
+        if clock() - started > budget["deadline_seconds"]:
+            raise RunnerStop("failed", "deadline_exceeded")
+        if tokens > budget["max_tokens"]:
+            raise RunnerStop("failed", "max_tokens_exhausted")
+        return value
+
+    try:
+        value = program(call)
+        check_cancelled()
+        if checkpoint.keys() != used:
+            raise RunnerStop("failed", "runner_failure")
+        write_json(output_path(out, output), value, private=True, durable=True)
         outputs.append(output)
     except RunnerStop as stop:
         status, reason, retry_at = stop.status, stop.reason, stop.retry_at
@@ -241,7 +297,13 @@ def execute_calls(
 
 
 def run_bundle(
-    bundle: Path, out: Path, attempt: int, *, factory, cancelled=None
+    bundle: Path,
+    out: Path,
+    attempt: int,
+    *,
+    factory,
+    cancelled=None,
+    reply_by_digest=None,
 ) -> int:
     started = time.monotonic()
     checkpoint, usage = {}, []
@@ -255,11 +317,6 @@ def run_bundle(
             raise RunnerStop("failed", "code_ref_mismatch")
         if unit["app"] != "searchlight" or unit["command"] != "insight-unit":
             raise RunnerStop("failed", "runner_failure")
-        calls = decode_json(files["calls.json"])
-        if not isinstance(calls, list) or any(
-            not isinstance(payload, dict) for payload in calls
-        ):
-            raise ValueError("calls.json must contain a list of payload objects")
         model = None
 
         def call(payload, tokens, seconds):
@@ -268,6 +325,28 @@ def run_bundle(
                 model = factory(unit)
             return model(payload, tokens, seconds)
 
+        if "grade.json" in files:
+            from ..insight.grade_units import run_grading_tasks
+
+            return run_grading_tasks(
+                unit,
+                attempt,
+                decode_json(files["grade.json"]),
+                out,
+                checkpoint,
+                usage,
+                call,
+                started=started,
+                cancelled=cancelled,
+                reply_by_digest=reply_by_digest,
+            )
+        if reply_by_digest is not None:
+            raise ValueError("digest replay requires a grading bundle")
+        calls = decode_json(files["calls.json"])
+        if not isinstance(calls, list) or any(
+            not isinstance(payload, dict) for payload in calls
+        ):
+            raise ValueError("calls.json must contain a list of payload objects")
         return execute_calls(
             unit,
             attempt,

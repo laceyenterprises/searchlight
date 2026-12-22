@@ -3,6 +3,7 @@ import json
 import signal
 import sys
 import time
+from contextlib import contextmanager
 from http.client import IncompleteRead
 from pathlib import Path
 from threading import Event, Thread
@@ -162,60 +163,66 @@ def test_fixture_result_and_local_publication(tmp_path):
         validate("runner-result", result)
 
 
-@pytest.fixture
-def stateful_command(tmp_path, monkeypatch):
-    controls = tmp_path / "controls"
-    monkeypatch.setenv("WORK_UNIT_FIXTURE_CONTROL_DIR", str(controls))
+@contextmanager
+def command_fixture(tmp_path, kernel):
     requests = []
     errors = []
     mailbox = tmp_path / "mailbox"
     mailbox.mkdir()
     stop = Event()
+
+    def serve():
+        while not stop.wait(0.005):
+            for path in sorted(mailbox.glob("*.request")):
+                try:
+                    op, request = read_json(path)
+                    requests.append((op, request))
+                    result = getattr(kernel, op)(**request)
+                    response = [0, result]
+                except KernelError as exc:
+                    error = {"code": exc.code, "message": str(exc)}
+                    if exc.code == "at_capacity":
+                        error["retry_after_seconds"] = exc.retry_after_seconds
+                    response = [1, {"error": error}]
+                except Exception as exc:
+                    errors.append(exc)
+                    response = [
+                        1,
+                        {
+                            "error": {
+                                "code": "internal_error",
+                                "message": "Fixture server failed.",
+                            }
+                        },
+                    ]
+                path.unlink()
+                write_json(path.with_suffix(".response"), response)
+
+    thread = Thread(target=serve, daemon=True)
+    thread.start()
+    prefix = [
+        sys.executable,
+        "-S",
+        str(FIXTURES / "command-kernel.py"),
+        str(mailbox),
+    ]
+    try:
+        yield prefix, requests
+    finally:
+        stop.set()
+        thread.join(timeout=5)
+        assert not thread.is_alive()
+        if errors:
+            raise AssertionError("Fixture server failed") from errors[0]
+
+
+@pytest.fixture
+def stateful_command(tmp_path, monkeypatch):
+    controls = tmp_path / "controls"
+    monkeypatch.setenv("WORK_UNIT_FIXTURE_CONTROL_DIR", str(controls))
     with LocalKernel(fixture_controls=controls) as kernel:
-
-        def serve():
-            while not stop.wait(0.005):
-                for path in sorted(mailbox.glob("*.request")):
-                    try:
-                        op, request = read_json(path)
-                        requests.append((op, request))
-                        result = getattr(kernel, op)(**request)
-                        response = [0, result]
-                    except KernelError as exc:
-                        error = {"code": exc.code, "message": str(exc)}
-                        if exc.code == "at_capacity":
-                            error["retry_after_seconds"] = exc.retry_after_seconds
-                        response = [1, {"error": error}]
-                    except Exception as exc:
-                        errors.append(exc)
-                        response = [
-                            1,
-                            {
-                                "error": {
-                                    "code": "internal_error",
-                                    "message": "Fixture server failed.",
-                                }
-                            },
-                        ]
-                    path.unlink()
-                    write_json(path.with_suffix(".response"), response)
-
-        thread = Thread(target=serve, daemon=True)
-        thread.start()
-        prefix = [
-            sys.executable,
-            "-S",
-            str(FIXTURES / "command-kernel.py"),
-            str(mailbox),
-        ]
-        try:
-            yield prefix, requests
-        finally:
-            stop.set()
-            thread.join(timeout=5)
-            assert not thread.is_alive()
-            if errors:
-                raise AssertionError("Fixture server failed") from errors[0]
+        with command_fixture(tmp_path, kernel) as fixture:
+            yield fixture
 
 
 def test_command_envelopes(tmp_path, stateful_command):
