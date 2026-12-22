@@ -13,6 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from ..harnesses import claude_code, codex
 from ..judge_transport import (
     HarnessJudgeTransport,
     HarnessUsageLimit,
@@ -233,13 +234,13 @@ def environment_model(unit, cancelled):
         "SEW_CLAUDE_CODE_BIN",
         "SEW_CODEX_BIN",
     }
-    if harness == "claude-code":
+    if harness == claude_code.SPEC.id:
         keys.update({"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"})
         if not any(
             env.get(key) for key in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
         ):
             raise RunnerStop("held", "sign_in_required")
-    elif harness == "codex":
+    elif harness == codex.SPEC.id:
         keys.update({"CODEX_HOME", "OPENAI_API_KEY"})
         codex_home = env.get("CODEX_HOME")
         if not env.get("OPENAI_API_KEY") and not (

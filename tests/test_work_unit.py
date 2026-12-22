@@ -12,6 +12,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from sew.cli import main
+from sew.harnesses import claude_code, codex
 from sew.insight.grade import _ask, grade_run
 from sew.insight.run import write_json
 from sew.kernel import (
@@ -31,6 +32,7 @@ from sew.kernel.contract import (
     write_bundle,
 )
 from sew.kernel.fixture import run_fixture
+from sew.kernel import model as kernel_model
 from sew.kernel.runner import Reply, call_digest, code_ref
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "work-unit" / "v1"
@@ -508,6 +510,35 @@ def test_submission_window(tmp_path, cap, refusals, delay, times, peak):
     assert kernel.submissions == times
     assert kernel.peak == peak
     assert max(clock.sleeps, default=0) <= 300
+
+
+@pytest.mark.parametrize("harness", [claude_code.SPEC.id, codex.SPEC.id])
+def test_environment_model_uses_registered_harness(tmp_path, monkeypatch, harness):
+    for name in ("WORK_UNIT_MODEL_BASE_URL", "WORK_UNIT_MODEL_TOKEN", "OPENAI_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("WORK_UNIT_HARNESS", harness)
+    monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "fixture")
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
+    (tmp_path / "auth.json").write_text("{}")
+    unit = VECTORS[0]["unit"]
+    cancelled = Event()
+    calls = []
+
+    def judge_model(unit, harness, cancelled, **options):
+        calls.append((unit, harness, cancelled, options))
+
+    monkeypatch.setattr(kernel_model, "judge_model", judge_model)
+    kernel_model.environment_model(unit, cancelled)
+
+    [(passed_unit, passed_harness, passed_event, options)] = calls
+    assert (passed_unit, passed_harness, passed_event) == (unit, harness, cancelled)
+    assert options["harness_auth"] == "account"
+    if harness == claude_code.SPEC.id:
+        assert options["environment"]["ANTHROPIC_AUTH_TOKEN"] == "fixture"
+        assert "CODEX_HOME" not in options["environment"]
+    else:
+        assert options["environment"]["CODEX_HOME"] == str(tmp_path)
+        assert "ANTHROPIC_AUTH_TOKEN" not in options["environment"]
 
 
 @pytest.mark.parametrize("interruption", ["quota", "http", "usage", signal.SIGTERM, signal.SIGINT])
