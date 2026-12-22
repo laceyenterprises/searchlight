@@ -952,15 +952,15 @@ def test_local_scheduler_survives_thread_start_failure(tmp_path, monkeypatch, ta
 
 def test_submission_paces_dated_hold_and_retries_poll_errors(tmp_path):
     clock = FakeClock()
+    submit_attempts = []
 
     class HeldKernel(SubmissionKernel):
-        submissions = []
         observations = []
         collections = []
 
         def submit(self, unit, bundle_dir, **kwargs):
-            self.submissions.append(clock.time)
-            if len(self.submissions) <= 2:
+            submit_attempts.append(clock.time)
+            if len(submit_attempts) <= 2:
                 raise KernelError("internal_error", "transient submit error")
             return super().submit(unit, bundle_dir, **kwargs)
 
@@ -999,7 +999,8 @@ def test_submission_paces_dated_hold_and_retries_poll_errors(tmp_path):
         )
         == 1
     )
-    assert kernel.submissions == [0, 1, 3]
+    assert submit_attempts == [0, 1, 3]
+    assert kernel.submissions == [("a", 3)]
     assert kernel.observations == [3, 4, 6, 66, 123]
     assert kernel.collections == [123, 124, 126]
 
