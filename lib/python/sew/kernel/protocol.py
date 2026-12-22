@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import json
+import logging
 import shlex
 import subprocess
+import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Protocol
 
 from ..host import get_host
+from ..live_harness import scrub_text
 from .contract import CONTRACT, ERROR_CODES, KernelError, decode_json, validate
 
 
@@ -75,13 +78,36 @@ class CommandKernel:
 
     def _request(self, op, **request):
         try:
+            with tempfile.TemporaryFile() as stderr:
+                try:
+                    return self._exchange(op, request, stderr)
+                except KernelError as exc:
+                    if exc.code == "internal_error":
+                        size = stderr.seek(0, 2)
+                        stderr.seek(max(0, size - 8192))
+                        tail = stderr.read().decode("utf-8", errors="replace")
+                        if size > 8192:
+                            tail = tail.partition("\n")[2]
+                        if tail := scrub_text(tail).strip()[-1000:]:
+                            logging.getLogger(__name__).warning(
+                                "Command kernel %s stderr tail: %r", op, tail
+                            )
+                    raise
+        except OSError:
+            raise KernelError(
+                "internal_error",
+                f"Unable to capture command kernel diagnostics for {op}.",
+            ) from None
+
+    def _exchange(self, op, request, stderr):
+        try:
             process = subprocess.run(
                 [*self._command, op],
                 input=json.dumps(request, ensure_ascii=False, allow_nan=False).encode(
                     "utf-8"
                 ),
                 stdout=subprocess.PIPE,
-                stderr=subprocess.DEVNULL,
+                stderr=stderr,
                 timeout=self._timeout_seconds,
                 check=False,
             )
@@ -130,9 +156,7 @@ class CommandKernel:
             if retry_after_attempt is None
             else {"retry_after_attempt": retry_after_attempt}
         )
-        return self._request(
-            "submit", unit=unit, bundle_dir=str(bundle_dir), **retry
-        )
+        return self._request("submit", unit=unit, bundle_dir=str(bundle_dir), **retry)
 
     def observe(self, app, unit_id):
         return self._request("observe", app=app, unit_id=unit_id)
@@ -140,9 +164,7 @@ class CommandKernel:
     def collect(self, app, unit_id, out_dir):
         if not Path(out_dir).is_absolute():
             raise KernelError("invalid_request", "out_dir must be absolute.")
-        return self._request(
-            "collect", app=app, unit_id=unit_id, out_dir=str(out_dir)
-        )
+        return self._request("collect", app=app, unit_id=unit_id, out_dir=str(out_dir))
 
     def cancel(self, app, unit_id):
         return self._request("cancel", app=app, unit_id=unit_id)

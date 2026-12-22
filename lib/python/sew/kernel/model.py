@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import socket
 import time
 from concurrent.futures import Future, wait
 from datetime import UTC, datetime, timedelta
@@ -21,7 +22,7 @@ from ..judge_transport import (
     _parse_judge_json,
 )
 from .contract import validator
-from .runner import Reply, RunnerStop
+from .runner import Reply, RunnerStop, model_matches_pin
 
 
 def retry_timestamp(value):
@@ -58,6 +59,11 @@ def judge_model(unit, harness, cancelled, **options):
                 raise RunnerStop("held", "sign_in_required") from None
             if code == "cancelled":
                 raise RunnerStop("cancelled") from None
+            if code in {
+                "provider_unavailable",
+                "subscription_login_check_transient_failure",
+            }:
+                raise RunnerStop("failed", "provider_unavailable") from None
             if code == "timed_out":
                 raise RunnerStop("failed", "deadline_exceeded") from None
             if code == "budget_killed":
@@ -67,12 +73,13 @@ def judge_model(unit, harness, cancelled, **options):
         if usage is None:
             raise RunnerStop("failed", "runner_failure")
         cached = usage.get("cached_input", 0)
-        model = unit["model"]
-        if (
-            model not in transport.reported_models
-            and len(transport.reported_models) == 1
+        pin = unit["model"]
+        reported = transport.reported_models
+        if not unit["allow_model_change"] and any(
+            not model_matches_pin(pin, served) for served in reported
         ):
-            model = transport.reported_models[0]
+            raise RunnerStop("failed", "model_pin_mismatch")
+        model = reported[0] if len(reported) == 1 else pin
         basis = "subscription" if transport.auth_source == "broker" else None
         return Reply(
             reply,
@@ -104,7 +111,7 @@ def _contains_token(value, token):
     return False
 
 
-def _route_model(unit, base_url, token, cancelled=None):
+def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=4096):
     parsed = urlsplit(base_url)
     if (
         parsed.scheme not in {"http", "https"}
@@ -121,7 +128,7 @@ def _route_model(unit, base_url, token, cancelled=None):
     def request_reply(payload, tokens, seconds):
         body = {
             "model": unit["model"],
-            "max_completion_tokens": tokens,
+            "max_completion_tokens": min(tokens, max_output_tokens),
             "messages": [
                 {
                     "role": "system",
@@ -150,6 +157,9 @@ def _route_model(unit, base_url, token, cancelled=None):
                 or _contains_token(data, token)
             ):
                 raise ValueError("invalid route reply")
+            served = data.get("model")
+            if served is not None and (not isinstance(served, str) or not served):
+                raise ValueError("invalid served model")
             usage = data["usage"]
             details = usage.get("prompt_tokens_details") or {}
             return Reply(
@@ -158,7 +168,7 @@ def _route_model(unit, base_url, token, cancelled=None):
                 usage["completion_tokens"],
                 details.get("cached_tokens", 0),
                 details.get("cache_write_tokens"),
-                model=data.get("model"),
+                model=served,
             )
         except HTTPError as exc:
             with exc:
@@ -174,14 +184,20 @@ def _route_model(unit, base_url, token, cancelled=None):
                     ) from None
                 if exc.code in {401, 403}:
                     raise RunnerStop("held", "sign_in_required") from None
+                if 500 <= exc.code < 600:
+                    raise RunnerStop("failed", "provider_unavailable") from None
         except TimeoutError:
             raise RunnerStop("failed", "deadline_exceeded") from None
         except URLError as exc:
             if isinstance(exc.reason, TimeoutError):
                 raise RunnerStop("failed", "deadline_exceeded") from None
-        except (
-            HTTPException, OSError, AttributeError, KeyError, TypeError, ValueError, IndexError
-        ):
+            if isinstance(
+                exc.reason, (ConnectionError, socket.gaierror, HTTPException)
+            ):
+                raise RunnerStop("failed", "provider_unavailable") from None
+        except (ConnectionError, HTTPException):
+            raise RunnerStop("failed", "provider_unavailable") from None
+        except (OSError, AttributeError, KeyError, TypeError, ValueError, IndexError):
             pass
         raise RunnerStop("failed", "runner_failure")
 
@@ -202,15 +218,16 @@ def _route_model(unit, base_url, token, cancelled=None):
         # A blocking urllib exchange cannot be interrupted by an Event.
         # The CLI can publish and exit while the exchange is still unwinding.
         Thread(target=request, daemon=True).start()
-        while not cancelled.is_set():
+        while not result.done() and not cancelled.is_set():
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise RunnerStop("failed", "deadline_exceeded")
-            if wait((result,), timeout=min(remaining, 0.1)).done:
-                if cancelled.is_set():
-                    break
-                return result.result()
-        raise RunnerStop("cancelled")
+                break
+            wait((result,), timeout=min(remaining, 0.1))
+        if result.done():
+            return result.result()
+        if cancelled.is_set():
+            raise RunnerStop("cancelled")
+        raise RunnerStop("failed", "deadline_exceeded")
 
     return call
 
@@ -223,7 +240,17 @@ def environment_model(unit, cancelled):
     if route or token:
         if not route or not token:
             raise RunnerStop("held", "sign_in_required")
-        return _route_model(unit, route, token, cancelled)
+        try:
+            max_output_tokens = int(
+                env.get("WORK_UNIT_MODEL_MAX_OUTPUT_TOKENS", "4096")
+            )
+            if max_output_tokens < 1:
+                raise ValueError
+        except ValueError:
+            raise RunnerStop("failed", "runner_failure") from None
+        return _route_model(
+            unit, route, token, cancelled, max_output_tokens=max_output_tokens
+        )
     harness = env.get("WORK_UNIT_HARNESS")
     keys = {
         "PATH",

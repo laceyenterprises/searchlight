@@ -1076,7 +1076,9 @@ manually) and provides model access in its environment.
   `OPENAI_API_KEY` for Codex.
 - For a model route, set `WORK_UNIT_MODEL_BASE_URL` and `WORK_UNIT_MODEL_TOKEN`.
   The base URL ends at the API prefix, such as `/v1`. The runner posts to its
-  OpenAI-compatible `chat/completions` endpoint using bearer auth.
+  OpenAI-compatible `chat/completions` endpoint using bearer auth. Set
+  `WORK_UNIT_MODEL_MAX_OUTPUT_TOKENS` to override the default per-call output
+  cap of 4096 tokens. The remaining execution budget also limits each call.
 
 The runner writes `result.json`, `checkpoint.json` and `usage.json` under `--out`.
 On success it also writes `replies.json` in call order. Exit codes are 0 for

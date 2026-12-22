@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import time
 from collections.abc import Callable
@@ -35,6 +36,22 @@ class Reply:
     tokens_cache_write: int | None = None
     billing_basis: str | None = None
     model: str | None = None
+
+
+def model_matches_pin(pin: str, served: str) -> bool:
+    if served == pin:
+        return True
+    # An undated provider ID can report a dated snapshot of the same model.
+    # An explicitly dated pin must match exactly.
+    if pin.startswith("claude-"):
+        suffix = r"-[0-9]{8}"
+    elif re.match(r"(?:gpt-|o[0-9](?:-|$))", pin):
+        suffix = r"-[0-9]{4}-[0-9]{2}-[0-9]{2}"
+    else:
+        return False
+    return not re.search(suffix + "$", pin) and bool(
+        re.fullmatch(re.escape(pin) + suffix, served)
+    )
 
 
 class RunnerStop(Exception):
@@ -147,6 +164,12 @@ def execute_calls(
             except Exception:
                 # Adapter errors may contain private diagnostics.
                 raise RunnerStop("failed", "runner_failure") from None
+            if (
+                not unit["allow_model_change"]
+                and reply.model is not None
+                and not model_matches_pin(unit["model"], reply.model)
+            ):
+                raise RunnerStop("failed", "model_pin_mismatch")
             row = {
                 "call_digest": digest,
                 "model": reply.model or unit["model"],

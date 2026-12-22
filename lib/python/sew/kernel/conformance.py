@@ -12,7 +12,7 @@ from uuid import uuid4
 from ..catalog import module_root
 from .contract import KernelError, read_json, unit_id, validate, write_bundle
 from .fixture import FIXTURES, control_path
-from .protocol import check_description
+from .protocol import CommandKernel, check_description
 
 
 class VectorFailure(Exception):
@@ -23,7 +23,7 @@ def _matches(value, expected):
     return all(key in value and value[key] == item for key, item in expected.items())
 
 
-def _wait(read, matches, description):
+def _wait(read, matches, description, *, interval=0.02):
     deadline = time.monotonic() + 20
     while True:
         value = read()
@@ -31,7 +31,7 @@ def _wait(read, matches, description):
             return value
         if time.monotonic() >= deadline:
             raise VectorFailure(description)
-        time.sleep(0.02)
+        time.sleep(interval)
 
 
 def _lifecycle(kernel, vector, root, controls, job):
@@ -112,6 +112,7 @@ def _steps(kernel, vector, root, controls, units, submitted):
                         observe,
                         lambda state: _matches(state, expected),
                         f"timed out waiting for {expected}",
+                        interval=0.5 if isinstance(kernel, CommandKernel) else 0.02,
                     )
                     if step.get("wait")
                     else observe()

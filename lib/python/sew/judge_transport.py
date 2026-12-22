@@ -22,6 +22,7 @@ from .backoff import bounded_exponential_delay
 from .host import HostUnavailable
 from .live_harness import (
     AUTH_ERROR_RE,
+    PROVIDER_ERROR_RE,
     ClaudeCodeProtocol,
     CodexProtocol,
     codex_profile_model,
@@ -93,7 +94,8 @@ def _sum_usage(
     if first is None or second is None:
         return dict(second or first) if (second or first) else None
     return {
-        key: int(first.get(key, 0) or 0) + int(second.get(key, 0) or 0) for key in {*first, *second}
+        key: int(first.get(key, 0) or 0) + int(second.get(key, 0) or 0)
+        for key in {*first, *second}
     }
 
 
@@ -287,7 +289,8 @@ def _codex_refusal(
         match = _CODEX_RESET.search(text)
         return CodexUsageLimit(match[1].strip() if match else None)
     if AUTH_ERROR_RE.search(text) or (
-        not errors and _CODEX_STDERR_AUTH.search(_redact_tokens(outcome.stderr_tail, secrets))
+        not errors
+        and _CODEX_STDERR_AUTH.search(_redact_tokens(outcome.stderr_tail, secrets))
     ):
         return JudgeTransportError("harness_auth_failed: Codex sign-in failed")
     return None
@@ -507,8 +510,14 @@ class HarnessJudgeTransport:
         self.broker_provider = None
         source_env = os.environ if self.environment is None else self.environment
         if self.harness_id == "codex" and not self.model_id:
-            self.model_id, self.model_id_origin = codex_profile_model(source_env, "default")
-        protocol = ClaudeCodeProtocol() if self.harness_id == "claude-code" else CodexProtocol()
+            self.model_id, self.model_id_origin = codex_profile_model(
+                source_env, "default"
+            )
+        protocol = (
+            ClaudeCodeProtocol()
+            if self.harness_id == "claude-code"
+            else CodexProtocol()
+        )
         config = HarnessRunConfig(
             harness_id=self.harness_id,
             provider_id="no-search",
@@ -522,7 +531,11 @@ class HarnessJudgeTransport:
             cwd = Path(directory)
             broker_tokens = [
                 source_env[key]
-                for key in ("ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY", "OPENAI_API_KEY")
+                for key in (
+                    "ANTHROPIC_AUTH_TOKEN",
+                    "ANTHROPIC_API_KEY",
+                    "OPENAI_API_KEY",
+                )
                 if self.environment is not None and source_env.get(key)
             ]
             if self.environment is not None:
@@ -542,8 +555,13 @@ class HarnessJudgeTransport:
             claude_provider = None
             if self.harness_id == "claude-code" and auth_source == "broker":
                 claude_provider = self.claude_broker_provider
-            surface = prepare_arm_spawn(config, cwd, source_env, harness_auth=auth_source)
-            config = replace(config, harness_args=surface.harness_args, env=dict(surface.env))
+            surface = prepare_arm_spawn(
+                config, cwd, source_env, harness_auth=auth_source
+            )
+            config = replace(
+                config, harness_args=surface.harness_args, env=dict(surface.env)
+            )
+
             def refresh_broker_auth():
                 try:
                     if self.harness_id == "claude-code":
@@ -573,9 +591,9 @@ class HarnessJudgeTransport:
                         self._codex_broker_auth(
                             codex_home, cwd / "broker-log", deadline
                         )
-                        tokens = json.loads((codex_home / "auth.json").read_text(encoding="utf-8"))[
-                            "tokens"
-                        ]
+                        tokens = json.loads(
+                            (codex_home / "auth.json").read_text(encoding="utf-8")
+                        )["tokens"]
                         broker_tokens.extend(
                             value
                             for key in ("access_token", "id_token")
@@ -659,7 +677,11 @@ class HarnessJudgeTransport:
                         timeout_seconds, min(30, timeout_seconds), max_total_tokens
                     ),
                     protocol=protocol,
-                    **({"cancel_event": self.cancel_event} if self.cancel_event is not None else {}),
+                    **(
+                        {"cancel_event": self.cancel_event}
+                        if self.cancel_event is not None
+                        else {}
+                    ),
                 )
                 if self.cancel_event is not None and outcome.cancelled:
                     self._fail("cancelled")
@@ -731,7 +753,11 @@ class HarnessJudgeTransport:
             self.reported_models = reported_model_ids(events)
             if self.work_unit and self.harness_id == "claude-code":
                 result = next(
-                    (event for event in reversed(events) if event.get("type") == "result"),
+                    (
+                        event
+                        for event in reversed(events)
+                        if event.get("type") == "result"
+                    ),
                     {},
                 )
                 reported_usage = result.get("usage")
@@ -742,7 +768,9 @@ class HarnessJudgeTransport:
             summary = protocol.summarize(
                 events,
                 _redact_tokens(
-                    (cwd / "last.txt").read_text() if (cwd / "last.txt").exists() else None,
+                    (cwd / "last.txt").read_text()
+                    if (cwd / "last.txt").exists()
+                    else None,
                     secrets,
                 ),
             )
@@ -752,13 +780,17 @@ class HarnessJudgeTransport:
             record_reply(_redact_tokens(raw_reply, secrets))
         if outcome.budget_killed:
             self._fail("budget_killed", secrets)
+        if self.work_unit and outcome.boot_timed_out and not outcome.events:
+            self._fail("provider_unavailable", secrets)
         if outcome.timed_out:
             self._fail("timed_out", secrets)
         if outcome.exit_code != 0 or summary.reported_error:
-            if self.work_unit and AUTH_ERROR_RE.search(
-                "\n".join((*summary.error_messages, outcome.stderr_tail))
-            ):
-                self._fail("harness_auth_failed", secrets)
+            if self.work_unit:
+                diagnostics = "\n".join((*summary.error_messages, outcome.stderr_tail))
+                if AUTH_ERROR_RE.search(diagnostics):
+                    self._fail("harness_auth_failed", secrets)
+                if PROVIDER_ERROR_RE.search(diagnostics):
+                    self._fail("provider_unavailable", secrets)
             self._fail("process_failed", secrets)
         try:
             response = _redact_tokens(_parse_judge_json(raw_reply or ""), secrets)
@@ -821,7 +853,11 @@ class HarnessJudgeTransport:
             except subprocess.TimeoutExpired:
                 pass
             except OSError as exc:
-                if exc.errno not in {*PRELAUNCH_RETRY_ERRNOS, errno.EINTR, errno.ETIMEDOUT}:
+                if exc.errno not in {
+                    *PRELAUNCH_RETRY_ERRNOS,
+                    errno.EINTR,
+                    errno.ETIMEDOUT,
+                }:
                     self._fail("subscription_login_check_failed")
             delay = bounded_exponential_delay(retry, base_seconds=0.1, max_seconds=2)
             remaining = deadline - time.monotonic()
@@ -864,14 +900,21 @@ def judge_environment(config, environ):
 
     settings = configuration(environ)
     clean = dict(environ)
-    proxy_keys = {environ[key] for key in ("SEW_LITELLM_API_KEY", settings.api_key_env) if environ.get(key)}
+    proxy_keys = {
+        environ[key]
+        for key in ("SEW_LITELLM_API_KEY", settings.api_key_env)
+        if environ.get(key)
+    }
     for key in ("ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"):
         if clean.get(key) in proxy_keys:
             clean.pop(key, None)
     for key in ("SEW_LITELLM_API_KEY", "SEW_LITELLM_BASE_URL", settings.api_key_env):
         clean.pop(key, None)
     for key in ("ANTHROPIC_BASE_URL", "OPENAI_BASE_URL"):
-        if clean.get(key, "").rstrip("/") in {settings.base_url, settings.base_url + "/v1"}:
+        if clean.get(key, "").rstrip("/") in {
+            settings.base_url,
+            settings.base_url + "/v1",
+        }:
             clean.pop(key, None)
     result = child_environment(config, clean)
     for key in ("SEW_LITELLM_API_KEY", "SEW_LITELLM_BASE_URL", settings.api_key_env):

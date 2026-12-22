@@ -8,7 +8,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from .contract import TERMINAL, KernelError
+from .contract import TERMINAL, KernelError, parse_timestamp
 from .protocol import Kernel, check_description
 
 
@@ -20,6 +20,31 @@ class PlannedUnit:
     retry_after_attempt: int | None = None
 
 
+@dataclass
+class _Poll:
+    item: PlannedUnit
+    state: dict
+    due: float = 0
+    hold_delay: float = 0
+    errors: int = 0
+
+    def schedule(self, now, wall_now, interval, *, unchanged=False):
+        self.hold_delay = (
+            0
+            if self.state["status"] != "held"
+            else min(
+                max(interval * 2, self.hold_delay * 2 if unchanged else 0),
+                max(interval, 60),
+            )
+        )
+        delay = self.hold_delay or interval
+        if self.state["status"] == "held" and (reset := self.state.get("retry_at")):
+            until_reset = parse_timestamp(reset).timestamp() - wall_now
+            if until_reset > 0:
+                delay = max(interval, min(until_reset, max(interval, 60)))
+        self.due = now + delay
+
+
 def run_units(
     kernel: Kernel,
     app: str,
@@ -27,6 +52,7 @@ def run_units(
     *,
     clock=time.monotonic,
     sleep=time.sleep,
+    wall_clock=time.time,
     poll_seconds: float = 1,
 ) -> Iterator[tuple[PlannedUnit, dict]]:
     """Yield each unit's terminal Result; holds continue occupying a slot."""
@@ -41,31 +67,49 @@ def run_units(
         )
     if poll_seconds <= 0:
         raise ValueError("poll_seconds must be positive")
-    inflight: dict[str, tuple[PlannedUnit, dict]] = {}
+    inflight: dict[str, _Poll] = {}
     retry_at = None
     backoff = 30
     while pending or inflight:
-        for uid, (item, state) in list(inflight.items()):
-            if state["status"] not in TERMINAL:
-                state = kernel.observe(app, uid)
-                inflight[uid] = item, state
-                if state["status"] in TERMINAL:
-                    retry_at = None  # Admission can proceed before the Result arrives.
-            if state["status"] not in TERMINAL:
+        for uid, poll in list(inflight.items()):
+            if clock() < poll.due:
                 continue
             try:
-                result = kernel.collect(app, uid, item.out_dir)
+                if poll.state["status"] not in TERMINAL:
+                    state = kernel.observe(app, uid)
+                    unchanged = state == poll.state
+                    poll.state, poll.errors = state, 0
+                    if state["status"] in TERMINAL:
+                        retry_at = None  # Admission can proceed before collection.
+                    else:
+                        poll.schedule(
+                            clock(), wall_clock(), poll_seconds, unchanged=unchanged
+                        )
+                        continue
+                result = kernel.collect(app, uid, poll.item.out_dir)
             except KernelError as exc:
-                if exc.code != "result_unavailable":
+                if (
+                    exc.code == "result_unavailable"
+                    and poll.state["status"] in TERMINAL
+                ):
+                    poll.errors = 0
+                    poll.due = clock() + poll_seconds
+                elif exc.code == "internal_error" and poll.errors < 3:
+                    poll.due = clock() + min(max(1, poll_seconds) * 2**poll.errors, 30)
+                    poll.errors += 1
+                else:
                     raise
                 continue
-            if result["attempt"] != state["attempt"]:
-                inflight[uid] = item, kernel.observe(app, uid)
+            if result["attempt"] != poll.state["attempt"]:
+                # Refresh State before accepting any Result from a different attempt.
+                poll.state = {"status": "queued"}
+                poll.errors = 0
+                poll.due = clock() + poll_seconds
                 continue
             del inflight[uid]
-            yield item, result
+            yield poll.item, result
 
-        active = sum(state["status"] not in TERMINAL for _, state in inflight.values())
+        active = sum(poll.state["status"] not in TERMINAL for poll in inflight.values())
         admitted = False
         while (
             pending
@@ -89,16 +133,17 @@ def run_units(
                 retry_at = clock() + delay
                 break
             pending.popleft()
-            inflight[item.unit["unit_id"]] = item, state
+            poll = inflight[item.unit["unit_id"]] = _Poll(item, state)
+            if state["status"] == "held":
+                poll.schedule(clock(), wall_clock(), poll_seconds)
             active += state["status"] not in TERMINAL
             retry_at, backoff = None, 30
             admitted = True
 
         if admitted:
             continue
-        if inflight or pending:
-            delay = poll_seconds
-            if pending and retry_at is not None and (cap is None or active < cap):
-                until_retry = max(0, retry_at - clock())
-                delay = min(delay, until_retry) if inflight else until_retry
-            sleep(delay)
+        deadlines = [poll.due for poll in inflight.values()]
+        if pending and retry_at is not None and (cap is None or active < cap):
+            deadlines.append(retry_at)
+        if deadlines:
+            sleep(max(0, min(deadlines) - clock()))

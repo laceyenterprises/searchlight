@@ -13,5 +13,6 @@ model eligibility, the canonical unit digest, bundle and output paths, and the
 runner's exit code and attempt. A checkpoint and its usage have the same call
 digests, with exactly one row per digest. Cache reads plus cache writes must be
 at most `tokens_in`, treating a null write count as zero. A Result is cumulative
-through its own attempt. See the [kernel guide](../../../docs/insight-bench/README.md#work-unit-kernels)
+through its own attempt for committed replies. Calls without a committed reply
+can incur provider charges and contribute no usage row. See the [kernel guide](../../../docs/insight-bench/README.md#work-unit-kernels)
 and [offline vectors](../../../tests/fixtures/work-unit/v1/README.md).

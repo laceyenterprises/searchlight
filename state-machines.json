@@ -780,7 +780,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "A quota or sign-in reset can have an unknown time."
+          "deadEndEvidence": "Local backs off when a quota or sign-in reset is missing or elapsed. A hold has no fixed total duration."
         },
         {
           "name": "running",
@@ -1719,6 +1719,7 @@
       "entry.status not in TERMINAL",
       "entry.status, entry.admission_hold = ('held', True)",
       "entry.status, entry.admission_hold = ('running', False)",
+      "result['status'] != 'held'",
       "self.status = 'queued'",
       "self.status == 'held'",
       "self.status in {'held', 'failed'}",
@@ -1742,8 +1743,14 @@
       "status=stop.status"
     ],
     "kernel/submission.py": [
+      "poll.state['status'] in TERMINAL",
+      "poll.state['status'] not in TERMINAL",
+      "self.state['status'] != 'held'",
+      "self.state['status'] == 'held'",
+      "state['status'] == 'held'",
       "state['status'] in TERMINAL",
-      "state['status'] not in TERMINAL"
+      "state['status'] not in TERMINAL",
+      "status: 'queued'"
     ]
   },
   "inventoryNotes": [

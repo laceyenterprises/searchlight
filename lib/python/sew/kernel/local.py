@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import copy
+import logging
 import os
+import shutil
 import tempfile
 import time
 from dataclasses import dataclass, field
@@ -49,6 +51,7 @@ class _Unit:
     resumed_at: float = 0
     running_out: Path | None = None
     admission_hold: bool = False
+    hold_delay: int = 30
 
     def state(self):
         state = {
@@ -82,11 +85,21 @@ class LocalKernel:
     metadata = {"name": "Local", "version": "1"}
 
     def __init__(
-        self, *, fixture_controls=None, model_factory=None, worker_models=None
+        self,
+        *,
+        fixture_controls=None,
+        model_factory=None,
+        worker_models=None,
+        max_inflight=4,
+        wall_clock=time.time,
     ):
+        if type(max_inflight) is not int or max_inflight < 1:
+            raise ValueError("max_inflight must be a positive integer")
+        self._max_inflight = max_inflight
+        self._wall_clock = wall_clock
         self._units = {}
         self._lock = RLock()
-        self._threads = set()
+        self._threads: dict[Thread, str] = {}
         self._scheduler = None
         self._wake = Event()
         self._temp = tempfile.TemporaryDirectory(prefix="sew-unit-")
@@ -143,7 +156,13 @@ class LocalKernel:
         return {
             "contract": CONTRACT,
             "kernel": self.metadata.copy(),
-            "limits": {"max_inflight": fixture["max_inflight"] if fixture else None},
+            "limits": {
+                "max_inflight": fixture["max_inflight"]
+                if fixture
+                else self._max_inflight
+                if app
+                else None
+            },
         }
 
     def _worker(self, name, model):
@@ -309,13 +328,17 @@ class LocalKernel:
                         "worker_classes": unit["worker_classes"],
                     }
                 )
-            self._schedule()
+            try:
+                self._schedule()
+            except RuntimeError:
+                self._publish(current, self._failure(current, current.attempt), {})
             return current.state()
 
     def _schedule(self):
         if self._scheduler is None:
-            self._scheduler = Thread(target=self._schedule_pending, daemon=True)
-            self._scheduler.start()
+            scheduler = Thread(target=self._schedule_pending, daemon=True)
+            scheduler.start()
+            self._scheduler = scheduler
         self._wake.set()
 
     def _schedule_pending(self):
@@ -326,7 +349,7 @@ class LocalKernel:
                     for entry in self._units.values()
                     if entry.status in {"queued", "held"}
                 ]
-                if self._closed or not pending:
+                if self._closed or (not pending and not self._threads):
                     self._scheduler = None
                     return
                 self._wake.clear()
@@ -357,7 +380,7 @@ class LocalKernel:
             if fixture:
                 ready = self._released(entry, "resume")
             else:
-                ready = time.time() >= entry.resumed_at
+                ready = self._wall_clock() >= entry.resumed_at
             if not ready:
                 return
             entry.enqueue(entry.unit)
@@ -370,6 +393,13 @@ class LocalKernel:
                 if pause == "admission":
                     entry.status, entry.admission_hold = "held", True
                 return
+        app = entry.unit["app"]
+        if (
+            not fixture
+            and sum(owner == app for owner in self._threads.values())
+            >= self._max_inflight
+        ):
+            return  # A cancelled attempt can still be unwinding.
         entry.status, entry.admission_hold = "running", False
         root = (
             self._root / entry.unit["app"] / entry.unit["unit_id"] / str(entry.attempt)
@@ -389,8 +419,12 @@ class LocalKernel:
             ),
             daemon=True,
         )
-        self._threads.add(execution)
-        execution.start()
+        self._threads[execution] = app
+        try:
+            execution.start()
+        except RuntimeError:
+            self._threads.pop(execution)
+            self._publish(entry, self._failure(entry, entry.attempt), {})
 
     def observe(self, app, unit_id):
         with self._lock:
@@ -451,8 +485,9 @@ class LocalKernel:
             result = None
         finally:
             with self._lock:
-                self._threads.discard(current_thread())
-                if entry.status == "running" and entry.attempt == attempt:
+                self._threads.pop(current_thread())
+                current_attempt = entry.status == "running" and entry.attempt == attempt
+                if current_attempt:
                     if result is not None:
                         try:
                             self._extends(entry, result)
@@ -461,7 +496,17 @@ class LocalKernel:
                     if result is None:
                         self._recover_progress(entry, out)
                         result, outputs = self._failure(entry, attempt), {}
+                try:
+                    shutil.rmtree(root)
+                except FileNotFoundError:
+                    pass
+                except OSError:
+                    logging.getLogger(__name__).warning(
+                        "Could not remove Local attempt directory"
+                    )
+                if current_attempt:
                     self._publish(entry, result, outputs)
+                self._wake.set()
                 if fixture:
                     marker = control_path(
                         self._controls, unit, attempt, "publication_checked"
@@ -470,20 +515,25 @@ class LocalKernel:
                     marker.touch()
 
     def _publish(self, entry, result, outputs):
+        if (
+            len(result["checkpoint"]) > len(entry.checkpoint)
+            or result["status"] != "held"
+        ):
+            entry.hold_delay = 30
         entry.status = result["status"]
         entry.result = {**result, "kernel": self.metadata.copy()}
         entry.checkpoint, entry.usage = result["checkpoint"], result["usage"]
         entry.outputs = outputs
         entry.running_out = None
         if entry.status == "held":
+            now = self._wall_clock()
             retry_at = result["retry_at"]
-            entry.resumed_at = (
-                max(time.time() + 1, parse_timestamp(retry_at).timestamp())
-                if retry_at
-                else time.time() + 30
-            )
-            if not self._closed:
-                self._schedule()
+            reset = parse_timestamp(retry_at).timestamp() if retry_at else now
+            if reset > now:
+                entry.resumed_at = reset
+            else:
+                entry.resumed_at = now + entry.hold_delay
+                entry.hold_delay = min(entry.hold_delay * 2, 900)
 
     def collect(self, app, unit_id, out_dir):
         out = Path(out_dir)
