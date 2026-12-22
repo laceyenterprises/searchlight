@@ -50,17 +50,41 @@ def compare_grading_trees(expected, actual):
 
 
 class _Replies:
-    def __init__(self, directory):
+    def __init__(self, directory, active_units):
         self.pending = {}
         self.missing = set()
         self.lock = Lock()
         if not directory.is_dir():
             raise InsightError("Replay checkpoint directory does not exist")
-        for path in sorted(directory.glob("*.json")):
+        by_unit = defaultdict(set)
+        if active_units is not None:
+            for tasks in active_units.values():
+                for key, uid in tasks.items():
+                    by_unit[uid].add(key)
+            paths = [directory / f"{uid}.json" for uid in sorted(by_unit)]
+        else:
+            paths = sorted(directory.glob("*.json"))
+        for path in paths:
+            if not path.is_file():
+                raise InsightError(f"Replay missing replies for unit {path.stem}")
             data = read_json(path)
+            if data["status"] != "succeeded":
+                if active_units is not None:
+                    raise InsightError(f"Replay unit {path.stem} did not succeed")
+                continue
             validate_checkpoint(data["checkpoint"], data["usage"])
+            # A resumed batch can contribute only some of its task outputs.
+            # Ignore the calls attributed to its superseded tasks.
+            inactive = {
+                digest
+                for key, digests in data.get("call_digests", {}).items()
+                if active_units is not None and key not in by_unit[path.stem]
+                for digest in digests
+            }
             for row in data["usage"]:
                 digest = row["call_digest"]
+                if digest in inactive:
+                    continue
                 if digest in self.pending:
                     raise InsightError(
                         f"Duplicate replay reply for call digest {digest}"
@@ -107,8 +131,10 @@ def replay_grade(
     method = read_json(source_grade / "grading.json")
     if method.get("incomplete_questions"):
         raise InsightError("Replay requires a completed host grade")
-    settings = read_json(source / ".grade-units" / grading / "settings.json")
-    replies = _Replies(checkpoint)
+    state = source / ".grade-units" / grading
+    settings = read_json(state / "settings.json")
+    index = state / "replay-units.json"
+    replies = _Replies(checkpoint, read_json(index) if index.is_file() else None)
     roles = {}
     worker_models = defaultdict(set)
     for role, config in settings["roles"].items():

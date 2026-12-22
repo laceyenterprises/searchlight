@@ -2,8 +2,10 @@
 
 Grade and regrade can submit extraction, clustering, verification and valuation
 through Host or Command. They share the bounded submission loop, retain the
-existing grading artifacts and retry failed or cancelled attempts under the
-same unit ID. The default Local CLI path still uses the in-process grader.
+existing grading artifacts. Ordinary failures and cancellations retry under
+the same unit ID. An unusable grading reply or a changed call timeout for a
+failed unit starts a new unit with fresh replies. The old unit's usage stays
+in its receipt. The default Local CLI path still uses the in-process grader.
 A finite call allowance serializes unit submission so runners cannot spend the
 same call slot. The runner counts already committed calls against its allocation
 when a held unit resumes. An explicit retry adds its new allowance to the saved
@@ -33,8 +35,11 @@ Use a fresh `<replay-state-root>` for the replay output.
 ```
 
 Add `--grading '<grading-tree>'` for a named regrade tree. The replay reads the
-host run's stored cells and captures and uses LocalKernel with replies keyed
-by call digest. It rejects missing or unused replies. Keep the workspace,
+host run's stored cells, captures and private `replay-units.json` index. It
+uses LocalKernel with replies keyed by call digest from the units that
+produced the final artifacts. A sweep or replacement can leave earlier
+snapshots in the checkpoint directory. Replay rejects missing or unused
+replies from the selected tasks. Keep the workspace,
 captures and checkpoints private. Replay uses the stored inputs and replies
 for one completed tree whose grading model calls all ran through Host.
 

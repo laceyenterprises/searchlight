@@ -54,6 +54,15 @@ class FixtureKernel(LocalKernel):
         def call(payload, tokens, seconds):
             with self.call_lock:
                 if (
+                    self.stop in {"response_not_json", "invalid_schema"}
+                    and unit["stage"] == "extract"
+                    and (self.stopped_uid is None or self.stopped_uid == uid)
+                ):
+                    self.stopped_uid = uid
+                    calls.append(payload)
+                    error = self.stop if self.stop == "response_not_json" else None
+                    return Reply({}, 10, 4, error=error)
+                if (
                     self.stop
                     and unit["stage"] == "extract"
                     and len(calls) == 1
@@ -64,6 +73,8 @@ class FixtureKernel(LocalKernel):
                         raise RunnerStop("held", "sign_in_required")
                     if self.stop == "cancel":
                         raise RunnerStop("cancelled")
+                    if self.stop == "deadline":
+                        raise RunnerStop("failed", "deadline_exceeded")
                     raise RunnerStop("failed", "runner_failure")
                 reply = FakeModel(calls)(payload)
             return Reply(reply, 10, 4, 2, 1, "local")
@@ -115,6 +126,7 @@ def short_unit_poll(monkeypatch):
 
 def run_fixture(root, kernel=None, **options):
     run = options.pop("run", None)
+    capture = options.pop("capture", PAGES.__getitem__)
     if run is None:
         plan, _ = _run(root)
         run = Path(plan["run_dir"])
@@ -124,7 +136,7 @@ def run_fixture(root, kernel=None, **options):
         judge=lambda: FakeModel([]),
         seed=7,
         set_root=root,
-        capture=PAGES.__getitem__,
+        capture=capture,
         **({"grade_kernel": kernel} if kernel else {}),
         **{"workers": 1, "progress": None, **options},
     )
@@ -321,6 +333,107 @@ def test_host_hold_and_private_replay(tmp_path, monkeypatch):
         )
 
 
+@pytest.mark.parametrize("stop", ["response_not_json", "invalid_schema", "deadline"])
+def test_retry_replaces_unusable_or_timed_out_plan(tmp_path, stop):
+    with FixtureKernel(stop=stop) as server:
+        config = partial(grade_units.GradeKernel, server, ROLES, 2, save_checkpoints=True)
+        run, summary = run_fixture(tmp_path, config(call_timeout=1))
+        uid = server.stopped_uid
+        reason = "deadline_exceeded" if stop == "deadline" else "grading_reply_unusable"
+        assert any(uid in error and reason in error for error in summary["errors"])
+        server.stop = None
+        before = len(server.submitted)
+        _, summary = run_fixture(
+            tmp_path, config(call_timeout=2 if stop == "deadline" else 1), run=run
+        )
+        assert not summary["errors"]
+        assert len([unit for unit, _ in server.submitted if unit["unit_id"] == uid]) == 1
+        receipts = read_json(run / "grading" / "units.json")
+        assert receipts[uid]["status"] == "failed"
+        assert len(receipts[uid]["usage"]) == (1 if stop == "deadline" else 2)
+        if stop == "deadline":
+            for unit, _ in server.submitted[before:]:
+                plan = run / ".grade-units" / "grading" / "plans" / unit["stage"]
+                assert read_json(plan / f"{unit['unit_id']}.json")["call_timeout"] == 2
+    checkpoint = run / ".grade-units" / "grading" / "replay"
+    replay_grade(
+        tmp_path / "state", checkpoint, tmp_path / "replay", run.name,
+        set_root=tmp_path, progress=None,
+    )
+
+
+def test_resume_with_legacy_held_receipt(tmp_path):
+    with FixtureKernel() as server:
+        config = grade_units.GradeKernel(server, ROLES, 2, save_checkpoints=True)
+        run, summary = run_fixture(tmp_path, config)
+        assert not summary["errors"]
+        path = run / "grading" / "units.json"
+        receipts = read_json(path)
+        receipts["prior-unit"] = {"status": "held", "role": "judge", "usage": []}
+        write_json(path, receipts)
+        lines = []
+        next((run / "grading" / "extract").glob("*/*.json")).unlink()
+        _, summary = run_fixture(tmp_path, config, run=run, progress=lines.append)
+        assert not summary["errors"]
+        assert any("held 1" in line for line in lines)
+
+
+def test_replay_uses_final_sweep_value_unit(tmp_path, monkeypatch):
+    capture_attempts = Counter()
+    capture_url = "https://b.example/2"
+    capture_with_retries = grade.capture_with_retries
+    monkeypatch.setattr(
+        grade, "capture_with_retries", partial(capture_with_retries, delays=())
+    )
+
+    def capture(url):
+        capture_attempts[url] += 1
+        if url == capture_url and capture_attempts[url] == 1:
+            return {"status": "capture_failed", "reason": "fetch_timeout", "text": None}
+        return PAGES[url]
+
+    with FixtureKernel() as server:
+        config = grade_units.GradeKernel(server, ROLES, 2, save_checkpoints=True)
+        run, summary = run_fixture(tmp_path, config, capture=capture)
+        assert not summary["errors"]
+        assert summary["capture"]["swept_pages"] == 1
+        value_units = [unit for unit, _ in server.submitted if unit["stage"] == "value"]
+    checkpoint = run / ".grade-units" / "grading" / "replay"
+    active = read_json(checkpoint.parent / "replay-units.json")["value"].values()
+    superseded = [unit["unit_id"] for unit in value_units if unit["unit_id"] not in active]
+    assert superseded
+    assert all(read_json(checkpoint / f"{uid}.json")["usage"] for uid in superseded)
+    replay_grade(
+        tmp_path / "state", checkpoint, tmp_path / "replay", run.name,
+        set_root=tmp_path, progress=None,
+    )
+
+
+def test_zero_call_verify_and_value_finish_at_cap(tmp_path):
+    def uncapturable(url):
+        return {"status": "capture_failed", "reason": "http_404", "text": None}
+
+    with FixtureKernel() as server:
+        config = grade_units.GradeKernel(server, ROLES, 2)
+        run, summary = run_fixture(tmp_path, config)
+        assert not summary["errors"]
+        cap = sum(
+            len(server.replies.get(unit["unit_id"], ()))
+            for unit, _ in server.submitted
+            if unit["stage"] in {"extract", "cluster"}
+        )
+        before = len(server.submitted)
+        _, summary = run_fixture(
+            tmp_path, config, capture=uncapturable, max_model_calls=cap,
+            run=clone_inputs(run, tmp_path / "uncapturable"),
+        )
+        assert not summary["errors"]
+        assert summary["model_calls"] == cap
+        assert {unit["stage"] for unit, _ in server.submitted[before:]} == {
+            "extract", "cluster"
+        }
+
+
 def test_job_call_cap_and_cli_method_guard(tmp_path, monkeypatch, capsys):
     with FixtureKernel() as server:
         config = grade_units.GradeKernel(server, ROLES, 1)
@@ -416,11 +529,13 @@ def test_regrade_cli_submits_units_and_reuses_saved_pages(tmp_path, monkeypatch)
         ]
         assert cli.main(args) == 0
         assert kernel.submitted
+        method = read_json(run / "regraded" / "grading.json")
+        assert {row["harness"] for row in method["requests"].values()} == {"codex"}
         receipts = read_json(run / "regraded" / "units.json")
         assert len(receipts) == len(kernel.submitted)
         assert cli.main([*args, "--resume"]) == 0
         assert len(kernel.submitted) == len(receipts)
-        assert previews == [("second", None)]
+        assert previews == [("first", "fake-1"), ("second", None)]
 
 
 def test_comparison_rejects_verdict_bytes_and_unexcluded_method_keys(tmp_path):

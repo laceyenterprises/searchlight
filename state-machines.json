@@ -1452,6 +1452,7 @@
       "outcomes[index] = (None, exc)",
       "outcomes[index] = (_ask(model, payload, _binary_map('same', labels)), None)",
       "page.get('status') == 'captured'",
+      "page['status'] != 'captured'",
       "page['status'] == 'captured'",
       "record.get('status') == 'ok'"
     ],
@@ -1750,14 +1751,30 @@
       "status=stop.status"
     ],
     "kernel/submission.py": [
+      "(held['status'], held['attempt']) == ('held', state['attempt'])",
       "poll.state['status'] in TERMINAL",
       "poll.state['status'] not in TERMINAL",
+      "result['status'] != poll.state['status']",
       "self.state['status'] != 'held'",
       "self.state['status'] == 'held'",
       "state['status'] == 'held'",
       "state['status'] in TERMINAL",
       "state['status'] not in TERMINAL",
       "status: 'queued'"
+    ],
+    "insight/grade_replay.py": [
+      "data['status'] != 'succeeded'"
+    ],
+    "insight/grade_units.py": [
+      "plan[1]['status'] not in TERMINAL",
+      "previous['status'] != state['status']",
+      "result['status'] != 'succeeded'",
+      "s['status'] == 'held'",
+      "state['status'] == 'failed'",
+      "state['status'] == 'succeeded'",
+      "state['status'] in {'failed', 'cancelled'}",
+      "state['status'] not in TERMINAL",
+      "status: 'planned'"
     ]
   },
   "inventoryNotes": [

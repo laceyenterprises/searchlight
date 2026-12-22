@@ -2854,17 +2854,21 @@ def grade_run(
                         },
                     )
 
+                if page["status"] != "captured":
+                    if units is not None:
+                        units.forget_replay_task("verify", url)
+                    merge(dict.fromkeys(missing))
+                    return
+
                 if units is not None:
                     return GradeTask(
                         {
                             "input_digest": _sha([VERIFY_VERSION, missing, evidence]),
-                            "page": page["text"]
-                            if page["status"] == "captured"
-                            else "",
+                            "page": page["text"],
                             "texts": missing,
                             "seed": seed_for(key),
                             "arm_ids": arm_ids,
-                            "captured": page["status"] == "captured",
+                            "captured": True,
                         },
                         merge,
                     )
@@ -2879,8 +2883,6 @@ def grade_run(
                             rng=rng(key),
                             arm_ids=arm_ids,
                         )
-                        if page["status"] == "captured"
-                        else dict.fromkeys(missing)
                     )
 
             run_stage("verify", verify, sorted(by_url), questions_by_url.__getitem__)
@@ -2922,6 +2924,12 @@ def grade_run(
                         },
                     )
 
+                if not texts:
+                    if units is not None:
+                        units.forget_replay_task("value", qid)
+                    merge({})
+                    return
+
                 if units is not None:
                     return GradeTask(
                         {
@@ -2947,8 +2955,6 @@ def grade_run(
                             rng=rng(qid, "value"),
                             arm_ids=arm_ids,
                         )
-                        if texts
-                        else {}
                     )
 
             if value_arms:

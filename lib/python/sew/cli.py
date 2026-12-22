@@ -1668,25 +1668,24 @@ def _insight_grade_locked(args, run_dir, deadline):
         name = (args.out or f"grading-{args.extraction}") if regrade else "grading"
         method = grading_tree(run_dir, name, for_write=True) / "grading.json"
         saved_method = read_json(method) if method.is_file() else {}
-        saved = {
-            **saved_method.get("requests", {}),
-            **saved_method.get("worker_class_roles", {}),
-        }
-        harnesses = {role: getattr(args, f"{role}_harness") for role in classes}
+        harnesses = {}
         for role, config in classes.items():
-            if config.model:
-                continue
-            previous = saved.get(role, {})
-            model = previous.get("model")
-            if model and model != "harness default":
-                harnesses[role] = previous.get("harness")
-            elif args.kernel == "host":
-                # Resolve a class's model through metadata only. The kernel
-                # checks admission and obtains model access when the unit runs.
-                preview = _single_worker_transport(args, role, None, preview=True)
-                model, harnesses[role] = preview["model"], preview["harness"]
-            else:
+            request = saved_method.get("requests", {}).get(role, {})
+            saved_role = saved_method.get("worker_class_roles", {}).get(role, {})
+            saved_model = saved_role.get("model") or request.get("model")
+            if saved_model == "harness default":
+                saved_model = None
+            model = config.model or saved_model
+            harness = getattr(args, f"{role}_harness")
+            if harness is None and model == saved_model:
+                harness = request.get("harness")
+            if args.kernel == "host" and (model is None or harness is None):
+                preview = _single_worker_transport(args, role, model, preview=True)
+                model = preview["model"]
+                harness = harness or preview["harness"]
+            if model is None:
                 raise SchemaError(f"--kernel command requires --{role}-model")
+            harnesses[role] = harness or CLAUDE_CODE_SPEC.id
             setattr(args, f"{role}_model", model)
             classes[role] = _worker_role(args, role, model)
         descriptors = {
@@ -1728,6 +1727,9 @@ def _insight_grade_locked(args, run_dir, deadline):
             )
         except KernelError as exc:
             raise SchemaError(str(exc)) from None
+    for role in roles:
+        if getattr(args, f"{role}_harness") is None:
+            setattr(args, f"{role}_harness", CLAUDE_CODE_SPEC.id)
     legacy = set(roles) - classes.keys()
     selected_auth, claude_provider, codex_provider, pool = (
         _insight_grading_auth(
@@ -2853,14 +2855,13 @@ def build_parser() -> argparse.ArgumentParser:
         )
         command.add_argument(
             "--extractor-harness",
-            default="claude-code",
             choices=("claude-code", "codex"),
         )
         command.add_argument(
             "--extractor-model", help="pin the extractor model (recorded)"
         )
         command.add_argument(
-            "--judge-harness", default="claude-code", choices=("claude-code", "codex")
+            "--judge-harness", choices=("claude-code", "codex")
         )
         command.add_argument("--judge-model", help="pin the judge model (recorded)")
         command.add_argument("--harness-auth", choices=("broker", "account"))

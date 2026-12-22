@@ -11,6 +11,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from shutil import rmtree
+from threading import Lock
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -63,17 +64,21 @@ def run_grading_tasks(
         raise ValueError("invalid grading bundle")
 
     def program(call):
+        digests = {}
+
         def execute(key, original):
             config = copy.deepcopy(original)
             config.pop("input_digest", None)
             scope = [stage, key, _task_digest(original)]
             index = 0
             raw = []
+            calls = digests[key] = []
 
             def invoke(payload):
                 nonlocal index
                 digest = call_digest(index, {"scope": scope, "payload": payload})
                 index += 1
+                calls.append(digest)
                 reply = call(digest, payload)
                 if stage == "extract":
                     raw.extend(
@@ -118,10 +123,13 @@ def run_grading_tasks(
                 if not config.pop("captured"):
                     return dict.fromkeys(config["texts"])
                 return grade.verify_page(model, rng=rng, **config)
+            if not config["findings"]:
+                return {}
             return grade.value_findings(model, rng=rng, **config)
 
         try:
-            return {key: execute(key, task) for key, task in tasks.items()}
+            values = {key: execute(key, task) for key, task in tasks.items()}
+            return {"values": values, "call_digests": digests}
         except (InsightError, BlindingError, KeyError, TypeError, ValueError):
             raise RunnerStop("failed", "grading_reply_unusable") from None
 
@@ -186,10 +194,18 @@ class GradeUnits:
         (self.root.parent).mkdir(mode=0o700, exist_ok=True)
         self.root.mkdir(mode=0o700, exist_ok=True)
         self.replay_dir = self.root / "replay"
+        self.replay_index = self.root / "replay-units.json"
+        self.replay_units = (
+            read_json(self.replay_index) if self.replay_index.is_file() else {}
+        )
+        self.replay_lock = Lock()
         self.units_path = gdir / "units.json"
         self.receipts = read_json(self.units_path) if self.units_path.is_file() else {}
         self.states.update(
-            {uid: {"status": row["status"]} for uid, row in self.receipts.items()}
+            {
+                uid: {key: row[key] for key in ("status", "reason") if key in row}
+                for uid, row in self.receipts.items()
+            }
         )
         settings_path = self.root / "settings.json"
         settings = read_json(settings_path) if settings_path.is_file() else {}
@@ -218,7 +234,7 @@ class GradeUnits:
             raise InsightError("Could not resolve this checkout's work-unit code ref")
         write_json(settings_path, settings, private=True, durable=True)
 
-    def _save_checkpoint(self, item, result):
+    def _save_checkpoint(self, item, result, call_digests=None):
         if not self.config.save_checkpoints:
             return
         validate("result", result)
@@ -228,8 +244,14 @@ class GradeUnits:
             write_json(
                 path,
                 {
-                    key: result[key]
-                    for key in ("attempt", "status", "checkpoint", "usage")
+                    **{
+                        key: result[key]
+                        for key in ("attempt", "status", "checkpoint", "usage")
+                    },
+                    **(
+                        {"call_digests": call_digests}
+                        if call_digests is not None else {}
+                    ),
                 },
                 private=True,
                 durable=True,
@@ -245,7 +267,7 @@ class GradeUnits:
             else result.get("worker_class"),
             **{
                 key: result[key]
-                for key in ("status", "attempt", "kernel", "usage", "cost")
+                for key in ("status", "attempt", "kernel", "usage", "cost", "reason")
                 if key in result
             },
         }
@@ -264,7 +286,11 @@ class GradeUnits:
             return
         counts = Counter(state["status"] for state in self.states.values())
         held = sorted(
-            {s["reason"] for s in self.states.values() if s["status"] == "held"}
+            {
+                s["reason"]
+                for s in self.states.values()
+                if s["status"] == "held" and s.get("reason")
+            }
         )
         reasons = f" ({', '.join(held)})" if held else ""
         self.progress(
@@ -273,11 +299,13 @@ class GradeUnits:
             f"failed {counts['failed'] + counts['cancelled']}  planned {counts['planned']}"
         )
 
-    def _unit(self, stage, tasks):
+    def _unit(self, stage, tasks, generation):
         role = ROLES[stage]
         options = self.settings["roles"][role]
         reason = options["model_change_reason"]
         inputs = {"call_timeout": self.config.call_timeout, "tasks": tasks}
+        if generation:
+            inputs["retry_generation"] = generation
         unit = {
             "contract": CONTRACT,
             "app": APP,
@@ -313,6 +341,7 @@ class GradeUnits:
         # Keep previously submitted batch boundaries, even if a process died
         # after merging only part of a successful unit's output.
         pending = {key: task.inputs for key, task in tasks.items()}
+        generations = Counter()
         plans = []
         for path in sorted((self.root / "plans" / stage).glob("*.json")):
             if not pending:
@@ -328,13 +357,35 @@ class GradeUnits:
             state = self._observe(unit["unit_id"])
             if state is None and unit["code_ref"] != self.ref:
                 continue
+            if state and state["status"] == "failed":
+                if state["reason"] == "grading_reply_unusable":
+                    # Keep billed usage in the old receipt. A new bundle
+                    # identity starts with an empty checkpoint.
+                    self._record_retired(saved, state)
+                    for key in keys:
+                        generations[key] = max(
+                            generations[key], saved.get("retry_generation", 0) + 1
+                        )
+                    continue
+                if saved["call_timeout"] != self.config.call_timeout:
+                    self._record_retired(saved, state)
+                    continue
             plans.append((saved, state, keys))
             for key in keys:
                 del pending[key]
         size = self.config.unit_size if stage in {"extract", "verify"} else 1
         batch = {}
+
+        def new_plan(batch):
+            generation = max(generations[key] for key in batch)
+            return self._unit(stage, batch, generation), None, batch.keys()
+
         overhead = len(
-            _encoded({"call_timeout": self.config.call_timeout, "tasks": {}})
+            _encoded({
+                "call_timeout": self.config.call_timeout,
+                "tasks": {},
+                **({"retry_generation": max(generations.values())} if generations else {}),
+            })
         )
         bytes_in_batch = overhead
         for key, inputs in pending.items():
@@ -347,16 +398,58 @@ class GradeUnits:
                 len(batch) == size
                 or bytes_in_batch + 2 + entry_bytes > MAX_BUNDLE_BYTES
             ):
-                plans.append((self._unit(stage, batch), None, batch.keys()))
+                plans.append(new_plan(batch))
                 batch = {}
                 bytes_in_batch = overhead
             bytes_in_batch += entry_bytes + (2 if batch else 0)
             batch[key] = inputs
         if batch:
-            plans.append((self._unit(stage, batch), None, batch.keys()))
+            plans.append(new_plan(batch))
         return sorted(
             plans, key=lambda plan: not (plan[1] and plan[1]["status"] not in TERMINAL)
         )
+
+    def _collect_terminal(self, unit, state, root):
+        uid = unit["unit_id"]
+        previous = self.kernel.collect(APP, uid, root / "out")
+        if (
+            previous["attempt"] != state["attempt"]
+            or previous["status"] != state["status"]
+        ):
+            raise InsightError(
+                "Grading unit changed during resume. Rerun grading to collect its latest attempt."
+            )
+        validate("result", previous)
+        self._save_checkpoint(PlannedUnit(unit, root, root), previous)
+        if self.receipts.get(uid, {}).get("attempt", 0) < state["attempt"]:
+            self._save_receipt(unit, previous)
+        return previous
+
+    def _record_retired(self, plan, state):
+        unit = plan["unit"]
+        uid = unit["unit_id"]
+        if self.receipts.get(uid, {}).get("attempt", 0) < state["attempt"]:
+            root = self.root / "work" / uid
+            root.mkdir(mode=0o700, parents=True, exist_ok=True)
+            self._collect_terminal(unit, state, root)
+            rmtree(root)
+
+    def _set_replay_unit(self, stage, key, uid):
+        if self.config.save_checkpoints:
+            with self.replay_lock:
+                active = self.replay_units.setdefault(stage, {})
+                if uid is None:
+                    if key not in active:
+                        return
+                    del active[key]
+                else:
+                    active[key] = uid
+                write_json(
+                    self.replay_index, self.replay_units, private=True, durable=True
+                )
+
+    def forget_replay_task(self, stage, key):
+        self._set_replay_unit(stage, key, None)
 
     def _prepare(self, plan, state):
         unit = plan["unit"]
@@ -372,19 +465,8 @@ class GradeUnits:
             else (0 if self.exhausted else self.max_calls - self.calls)
         )
         if state is not None and state["status"] in {"failed", "cancelled"}:
-            previous = self.kernel.collect(APP, uid, root / "out")
-            if (
-                previous["attempt"] != state["attempt"]
-                or previous["status"] != state["status"]
-            ):
-                raise InsightError(
-                    "Grading unit changed during resume. Rerun grading to collect its latest attempt."
-                )
-            validate("result", previous)
+            previous = self._collect_terminal(unit, state, root)
             baseline = len(previous["usage"])
-            self._save_checkpoint(PlannedUnit(unit, root, root), previous)
-            if self.receipts.get(uid, {}).get("attempt", 0) < state["attempt"]:
-                self._save_receipt(unit, previous)
             attempt = state["attempt"]
             state = None
         elif state is not None and state["status"] == "succeeded":
@@ -425,7 +507,11 @@ class GradeUnits:
                 unit,
                 {
                     "grade.json": _encoded(
-                        {"call_timeout": plan["call_timeout"], "tasks": plan["tasks"]}
+                        {
+                            key: plan[key]
+                            for key in ("call_timeout", "tasks", "retry_generation")
+                            if key in plan
+                        }
                     )
                 },
             )
@@ -469,7 +555,6 @@ class GradeUnits:
                 uid = item.unit["unit_id"]
                 _, baseline, keys, original = by_id[uid]
                 validate("result", result)
-                self._save_checkpoint(item, result)
                 spent = 0 if baseline is None else len(result["usage"]) - baseline
                 if spent < 0 or (
                     self.max_calls is not None and spent > self.max_calls - self.calls
@@ -480,6 +565,7 @@ class GradeUnits:
                 self.calls += spent
                 self._save_receipt(item.unit, result)
                 if result["status"] != "succeeded":
+                    self._save_checkpoint(item, result)
                     # An uncommitted provider call is not in the usage rows.
                     # Leave the rest of a finite allowance unspent in this invocation.
                     if self.max_calls is not None:
@@ -491,11 +577,17 @@ class GradeUnits:
                 if result["outputs"] != [OUTPUT]:
                     raise InsightError("Grading unit did not return its verdict output")
                 values = decode_json(read_file(item.out_dir, OUTPUT))
+                call_digests = None
+                if isinstance(values, dict) and values.keys() == {"values", "call_digests"}:
+                    call_digests = values["call_digests"]
+                    values = values["values"]
                 if not isinstance(values, dict) or values.keys() != original.keys():
                     raise InsightError(
                         "Grading unit returned verdicts for different inputs"
                     )
+                self._save_checkpoint(item, result, call_digests)
                 for key in sorted(keys):
+                    self._set_replay_unit(stage, key, uid)
                     tasks[key].merge(values[key])
                 rmtree(item.out_dir.parent)
 

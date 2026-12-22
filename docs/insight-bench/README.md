@@ -554,9 +554,12 @@ sew insight grade --run RUN --kernel host --unit-size 4 \
 verification unit (default 4). Clustering and valuation each use one unit per
 question. `--max-model-calls` reserves the remaining invocation allowance
 for one unit at a time. A resume reuses current artifacts and collects
-completed units whose files are missing. Failed or cancelled units can retry
-with the original unit ID and their committed replies. For `regrade`, use the
-same output directory with `--resume`.
+completed units whose files are missing. Ordinary failures and cancellations
+can retry with the original unit ID and committed replies. A unit that failed
+with `grading_reply_unusable` starts fresh on retry. A changed
+`--judge-timeout-seconds` also starts a fresh unit for failed work. Uncaptured
+pages and questions with no findings to value are recorded without submitting
+model work. For `regrade`, use the same output directory with `--resume`.
 
 The grading tree's `units.json` records the latest collected attempt per unit,
 including its role, candidate classes, kernel, usage and available cost. A
@@ -1141,6 +1144,8 @@ Result's attempt to the State before treating it as current.
 cells, page captures and private reply checkpoints. Give it `--run RUN`,
 `--host-state-root`, `--checkpoint` (the unit checkpoint directory) and
 `--replay-state-root` (a fresh destination). Use `--grading NAME` for an
-alternate regrade tree. Replay runs in LocalKernel and fails when it finds a
-missing or unused reply, or a difference in the grading tree under the
+alternate regrade tree. Replay reads the private index in the Host run to
+select units that produced the final artifacts, including after a sweep.
+Replay runs in LocalKernel and fails when it finds a missing or unused reply
+in the selected checkpoints, or a difference in the grading tree under the
 documented comparison. [Replay invocation and comparison](../../changes/PNB-06.md)
