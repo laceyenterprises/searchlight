@@ -11,7 +11,10 @@ import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
+
+if TYPE_CHECKING:
+    from .kernel import Kernel
 
 
 class HostUnavailable(RuntimeError):
@@ -44,6 +47,12 @@ class HostServices(Protocol):
     ) -> dict[str, Any]: ...
     def litellm_credentials(self, harness: str) -> dict[str, Any]: ...
     def meter_provider_call(self, **call: Any) -> bool: ...
+
+
+class HostKernelServices(HostServices, Protocol):
+    """Optional extension implemented by hosts that provide a unit kernel."""
+
+    def kernel(self) -> Kernel | None: ...
 
 
 def config_path(env: Mapping[str, str]) -> Path | None:
@@ -233,6 +242,10 @@ class AgentOsHost:
 
     def meter_provider_call(self, **call: Any) -> bool:
         return self.plugin.meter_provider_call(**call)
+
+    def kernel(self) -> Kernel | None:
+        factory = getattr(self.plugin, "kernel", None)
+        return factory() if callable(factory) else None
 
 
 @dataclass(frozen=True)

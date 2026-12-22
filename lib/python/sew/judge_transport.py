@@ -310,6 +310,8 @@ class HarnessJudgeTransport:
         retry_non_json: bool = True,
         subscription_only: bool = False,
         worker_class_auth: Callable[[], Mapping] | None = None,
+        environment: Mapping[str, str] | None = None,
+        cancel_event=None,
     ) -> None:
         if harness_id not in self.SUPPORTED_HARNESSES:
             raise ValueError(f"unsupported judge harness: {harness_id}")
@@ -327,6 +329,8 @@ class HarnessJudgeTransport:
         self.retry_non_json = retry_non_json
         self.subscription_only = subscription_only
         self.worker_class_auth = worker_class_auth
+        self.environment = environment
+        self.cancel_event = cancel_event
         self.worker_class_stop = None
         # Callers that support the Insight environment setting resolve it before
         # construction, so the request identity and broker request use one value.
@@ -346,6 +350,7 @@ class HarnessJudgeTransport:
         self.attempts = 0
         self.last_error: str | None = None
         self.reported_models: list[str] = []
+        self.cache_write_reported = False
 
     def resolve_codex_broker_provider(self) -> str | None:
         """Confirm the broker identity before opening or resuming a grading tree."""
@@ -494,11 +499,13 @@ class HarnessJudgeTransport:
         # One transport serves every cell in a suite: never report the previous
         # cell's usage or failure against this one.
         self.usage = None
+        self.cache_write_reported = False
         self.reported_models = []
         self.last_error = None
         self.broker_provider = None
+        source_env = os.environ if self.environment is None else self.environment
         if self.harness_id == "codex" and not self.model_id:
-            self.model_id, self.model_id_origin = codex_profile_model(os.environ, "default")
+            self.model_id, self.model_id_origin = codex_profile_model(source_env, "default")
         protocol = ClaudeCodeProtocol() if self.harness_id == "claude-code" else CodexProtocol()
         config = HarnessRunConfig(
             harness_id=self.harness_id,
@@ -511,7 +518,13 @@ class HarnessJudgeTransport:
         )
         with tempfile.TemporaryDirectory(prefix="sew-judge-") as directory:
             cwd = Path(directory)
-            broker_tokens: list[str] = []
+            broker_tokens = [
+                source_env[key]
+                for key in ("ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY", "OPENAI_API_KEY")
+                if self.environment is not None and source_env.get(key)
+            ]
+            if self.environment is not None:
+                source_env = {**source_env, "HOME": str(cwd)}
             auth_source = (
                 "broker"
                 if self.worker_class_auth
@@ -527,7 +540,7 @@ class HarnessJudgeTransport:
             claude_provider = None
             if self.harness_id == "claude-code" and auth_source == "broker":
                 claude_provider = self.claude_broker_provider
-            surface = prepare_arm_spawn(config, cwd, os.environ, harness_auth=auth_source)
+            surface = prepare_arm_spawn(config, cwd, source_env, harness_auth=auth_source)
             config = replace(config, harness_args=surface.harness_args, env=dict(surface.env))
             def refresh_broker_auth():
                 try:
@@ -569,7 +582,7 @@ class HarnessJudgeTransport:
                 except broker_auth.BrokerAuthError:
                     self._fail_broker_auth(cwd / "broker-log", tuple(broker_tokens))
 
-            binary = resolve_binary(config, os.environ)
+            binary = resolve_binary(config, source_env)
             argv = protocol.argv(binary, config, cwd / "last.txt")
             if self.harness_id == "claude-code":
                 argv += ["--tools", ""]
@@ -587,7 +600,7 @@ class HarnessJudgeTransport:
                 "matching its response_contract, or the output requirements in instructions "
                 "if response_contract is absent. Do not use tools.\n"
             ) + json.dumps(payload, sort_keys=not preserve_payload_order)
-            child_env = judge_environment(config, os.environ)
+            child_env = judge_environment(config, source_env)
             if auth_source == "broker":
                 child_env.pop("ANTHROPIC_API_KEY", None)
                 child_env.pop("OPENAI_API_KEY", None)
@@ -615,10 +628,13 @@ class HarnessJudgeTransport:
                     ]
             retry = boot_retries = 0
             while True:
+                if self.cancel_event is not None and self.cancel_event.is_set():
+                    self._fail("cancelled")
                 if deadline - time.monotonic() <= 0:
                     self._fail("timed_out")
                 # Waiting for the host to quieten does not use up the call's deadline.
-                deadline += load_gate.wait()
+                if self.cancel_event is None:
+                    deadline += load_gate.wait()
                 if auth_source == "broker":
                     try:
                         refresh_broker_auth()
@@ -641,7 +657,10 @@ class HarnessJudgeTransport:
                         timeout_seconds, min(30, timeout_seconds), max_total_tokens
                     ),
                     protocol=protocol,
+                    **({"cancel_event": self.cancel_event} if self.cancel_event is not None else {}),
                 )
+                if self.cancel_event is not None and outcome.cancelled:
+                    self._fail("cancelled")
                 if outcome.spawn_errno is not None and on_dispatch_skipped is not None:
                     on_dispatch_skipped()
                 if self.harness_id == "claude-code":
@@ -679,6 +698,7 @@ class HarnessJudgeTransport:
                     outcome.boot_timed_out
                     and not outcome.events
                     and boot_retries < MAX_BOOT_RETRIES
+                    and self.cancel_event is None
                 ):
                     # The CLI never reached the model: a loaded host starts slowly.
                     delay = bounded_exponential_delay(
@@ -707,6 +727,16 @@ class HarnessJudgeTransport:
                 [captured["event"] for captured in outcome.events], secrets
             )
             self.reported_models = reported_model_ids(events)
+            if self.cancel_event is not None and self.harness_id == "claude-code":
+                result = next(
+                    (event for event in reversed(events) if event.get("type") == "result"),
+                    {},
+                )
+                reported_usage = result.get("usage")
+                self.cache_write_reported = (
+                    isinstance(reported_usage, Mapping)
+                    and "cache_creation_input_tokens" in reported_usage
+                )
             summary = protocol.summarize(
                 events,
                 _redact_tokens(
@@ -723,6 +753,10 @@ class HarnessJudgeTransport:
         if outcome.timed_out:
             self._fail("timed_out", secrets)
         if outcome.exit_code != 0 or summary.reported_error:
+            if self.cancel_event is not None and AUTH_ERROR_RE.search(
+                "\n".join((*summary.error_messages, outcome.stderr_tail))
+            ):
+                self._fail("harness_auth_failed", secrets)
             self._fail("process_failed", secrets)
         try:
             response = _redact_tokens(_parse_judge_json(raw_reply or ""), secrets)

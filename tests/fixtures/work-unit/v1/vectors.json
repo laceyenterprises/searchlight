@@ -1,0 +1,850 @@
+[
+  {
+    "kind": "identity",
+    "name": "identity-spec-example",
+    "unit": {"contract": "work-unit/v1", "app": "unit-conformance", "job": "example-job", "role": "judge", "stage": "verify", "worker_classes": ["fixture"], "model": "fixture-model", "allow_model_change": false, "model_change_reason": null, "code_ref": "fixture-v1", "command": "fixture-run", "bundle": {"files": []}, "budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}, "unit_id": "767a4307480268144dc0454368e1d2fda5c2b77285936a31e75dff513f92225e"}
+  },
+  {
+    "kind": "identity",
+    "name": "identity-job",
+    "unit": {"contract": "work-unit/v1", "app": "unit-conformance", "job": "other-job", "role": "judge", "stage": "verify", "worker_classes": ["fixture"], "model": "fixture-model", "allow_model_change": false, "model_change_reason": null, "code_ref": "fixture-v1", "command": "fixture-run", "bundle": {"files": []}, "budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}, "unit_id": "b5be27981a4f5ea4a38d781468d6c1cc0991d532c73e1d105759a74751db4250"}
+  },
+  {
+    "kind": "identity",
+    "name": "identity-stage",
+    "unit": {"contract": "work-unit/v1", "app": "unit-conformance", "job": "example-job", "role": "judge", "stage": "extract", "worker_classes": ["fixture"], "model": "fixture-model", "allow_model_change": false, "model_change_reason": null, "code_ref": "fixture-v1", "command": "fixture-run", "bundle": {"files": []}, "budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}, "unit_id": "860910528e8463a041ff54e752a2cb8c1f74c14f9318238082d75f91b9c7328a"}
+  },
+  {
+    "kind": "identity",
+    "name": "identity-command",
+    "unit": {"contract": "work-unit/v1", "app": "unit-conformance", "job": "example-job", "role": "judge", "stage": "verify", "worker_classes": ["fixture"], "model": "fixture-model", "allow_model_change": false, "model_change_reason": null, "code_ref": "fixture-v1", "command": "other-command", "bundle": {"files": []}, "budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}, "unit_id": "75c0b96bb541a6fbcde1c99d5fbd80826e1e731b950bd6ce73e602fc86d31720"}
+  },
+  {
+    "kind": "identity",
+    "name": "identity-utf8-path-sort",
+    "unit": {"contract": "work-unit/v1", "app": "unit-conformance", "job": "# έ/𝄞\n", "role": "judge", "stage": "verify", "worker_classes": ["fixture"], "model": "fixture-model", "allow_model_change": true, "model_change_reason": "compare answers", "code_ref": "fixture-v1", "command": "fixture-run", "bundle": {"files": [{"path": "😀.json", "sha256": "e3bc85457975aa399c0b93999dcfe577e50ca70e2b2c70622dfacba856e6d986"}, {"path": "é.json", "sha256": "8651e077af04f9c1a41af3638ec9a03ec55a822a2f466b26f20ea8be21bec54c"}, {"path": "z.json", "sha256": "4ac1c7992b69b84c81026452c4cac8543af55e7b4795d09e93ecf5eadb7367e8"}, {"path": ".json", "sha256": "c3078ad643068c4315921631dad002c3e116c46d8124a865bc8f84b6e05a6d8c"}]}, "budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}, "unit_id": "d10537e861740dfa2d30936dc40e562a3ae96012494fca579a2cda7202add25b"}
+  },
+  {
+    "kind": "lifecycle",
+    "name": "queued-cancellation",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "queued-cancellation:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "37fdb2a12da40e5c7629ca492ece58d759ce0abe8f578c6443574de14a8d1ae8"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "36bf5c4b25c821960ec822d83a195195c69c4234817a35b5ace566273ec45053"
+        },
+        "files": {
+          "scenario.json": "{\"pause\":\"queued\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "queued", "attempt": 1}, "wait": true},
+      {"op": "collect", "unit": "a", "error": "result_unavailable"},
+      {"op": "submit", "unit": "a", "retry_after_attempt": 1, "error": "invalid_request"},
+      {"op": "observe", "unit": "a", "expect": {"status": "queued", "attempt": 1}},
+      {"op": "cancel", "unit": "a", "expect": {"status": "cancelled", "attempt": 1}},
+      {"op": "collect", "unit": "a", "expect": {"status": "cancelled", "attempt": 1, "outputs": [], "checkpoint": {}, "usage": []}},
+      {"op": "cancel", "unit": "a", "expect": {"status": "cancelled", "attempt": 1}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 2}, "retry_after_attempt": 1},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "running-cancellation-late-result",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "running-cancellation-late-result:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "f6653db36f10394870331d25bea9a775ad6f037a158c39837c45f1b14b6493ec"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "626d43bd17026ff82c1d2ca780d1866b6e7d219fa6e1b6f87cbffe01548b8f05"
+        },
+        "files": {
+          "scenario.json": "{\"pause\":\"running\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "running", "attempt": 1}, "wait": true},
+      {"op": "wait_signal", "unit": "a", "attempt": 1, "signal": "started"},
+      {"op": "submit", "unit": "a", "retry_after_attempt": 1, "error": "invalid_request"},
+      {"op": "observe", "unit": "a", "expect": {"status": "running", "attempt": 1}},
+      {"op": "cancel", "unit": "a", "expect": {"status": "cancelled", "attempt": 1}},
+      {"op": "collect", "unit": "a", "expect": {"status": "cancelled", "attempt": 1, "outputs": [], "checkpoint": {}, "usage": []}},
+      {"op": "signal", "unit": "a", "attempt": 1, "signal": "finish"},
+      {"op": "wait_signal", "unit": "a", "attempt": 1, "signal": "returned"},
+      {"op": "wait_signal", "unit": "a", "attempt": 1, "signal": "publication_checked"},
+      {"op": "observe", "unit": "a", "expect": {"status": "cancelled", "attempt": 1}},
+      {"op": "collect", "unit": "a", "expect": {"status": "cancelled", "attempt": 1, "outputs": [], "checkpoint": {}, "usage": []}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "provider_quota_exhausted-resume",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "provider_quota_exhausted-resume:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "886a606887b9b4323824035321d5989da42271c22101c4a4047c7f23398b2a9a"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "76c39fd47146012c39a8510304a5cace39108c9e92ec46e4fca04707fa16f2c9"
+        },
+        "files": {
+          "scenario.json": "{\"first_attempt\":\"provider_quota_exhausted\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "held", "attempt": 1, "reason": "provider_quota_exhausted", "retry_at": null}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "held", "attempt": 1, "outputs": [], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}], "reason": "provider_quota_exhausted", "retry_at": null}},
+      {"op": "submit", "unit": "a", "retry_after_attempt": 1, "error": "invalid_request"},
+      {"op": "observe", "unit": "a", "expect": {"status": "held", "attempt": 1, "reason": "provider_quota_exhausted", "retry_at": null}},
+      {"op": "signal", "unit": "a", "attempt": 1, "signal": "resume"},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "sign_in_required-resume",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "sign_in_required-resume:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "398bdb614040913b63841999e32e1389455f5ec6f8265011c02d4fd6763cba1f"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "188032f7486e3fb58183849d25bb0950b002fafb1187c1dd18ac57c9291c5e5b"
+        },
+        "files": {
+          "scenario.json": "{\"first_attempt\":\"sign_in_required\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "held", "attempt": 1, "reason": "sign_in_required", "retry_at": null}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "held", "attempt": 1, "outputs": [], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}], "reason": "sign_in_required", "retry_at": null}},
+      {"op": "submit", "unit": "a", "retry_after_attempt": 1, "error": "invalid_request"},
+      {"op": "observe", "unit": "a", "expect": {"status": "held", "attempt": 1, "reason": "sign_in_required", "retry_at": null}},
+      {"op": "signal", "unit": "a", "attempt": 1, "signal": "resume"},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "held-cancellation",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "held-cancellation:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "886a606887b9b4323824035321d5989da42271c22101c4a4047c7f23398b2a9a"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "10fd5512231f3f391ef50dc2f85096a0397538a749f3e8d9db164cd9fdc53110"
+        },
+        "files": {
+          "scenario.json": "{\"first_attempt\":\"provider_quota_exhausted\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "held", "attempt": 1, "reason": "provider_quota_exhausted", "retry_at": null}, "wait": true},
+      {"op": "cancel", "unit": "a", "expect": {"status": "cancelled", "attempt": 1}},
+      {"op": "collect", "unit": "a", "expect": {"status": "cancelled", "attempt": 1, "outputs": [], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}]}},
+      {"op": "signal", "unit": "a", "attempt": 1, "signal": "resume"},
+      {"op": "observe", "unit": "a", "expect": {"status": "cancelled", "attempt": 1}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 2}, "retry_after_attempt": 1},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "admission-pacing",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "admission-pacing:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "dd6e7bd630b99291e9bad5342721713a789f4b7ccce867b9f9cdc4b164fad3f5"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "4c11e7d4a71b7dbdd167eb1886ea89841f84b4725a36369246c202318e42a0d6"
+        },
+        "files": {
+          "scenario.json": "{\"pause\":\"admission\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "held", "attempt": 1, "reason": "window_pacing", "retry_at": null}, "wait": true},
+      {"op": "collect", "unit": "a", "error": "result_unavailable"},
+      {"op": "signal", "unit": "a", "attempt": 1, "signal": "admit"},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 1}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 1, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "failed-retry-and-stale-token",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "failed-retry-and-stale-token:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "fa8a89f0a9803878ec4f7c21b9c54ea436cdb57248483d40a31a2e6a02d3b588"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "7e128c49147d0c1295312bc65b30eb0f4cb4cdeff283ce7569d318a54440200b"
+        },
+        "files": {
+          "scenario.json": "{\"first_attempt\":\"failed\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "failed", "attempt": 1, "reason": "fixture_failure"}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "failed", "attempt": 1, "outputs": [], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}], "reason": "fixture_failure"}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 2}, "retry_after_attempt": 1, "revise": {"worker_classes": ["fixture-alternate"]}},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 2}, "retry_after_attempt": 1, "revise": {"worker_classes": ["fixture"], "budget": {"max_calls": 1, "max_tokens": 50, "deadline_seconds": 30}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 2}, "revise": {"worker_classes": ["fixture-alternate"]}},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "cancelled-runner-retry",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "cancelled-runner-retry:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "cbec7e07906845373db46ac091f620e807700a4746072e3d33aa5722a33c098a"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "a47d5a43f10e6663eefdc268dcf99d717d4bdfe85408a5a0248de1729d0814cb"
+        },
+        "files": {
+          "scenario.json": "{\"first_attempt\":\"cancelled\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "cancelled", "attempt": 1}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "cancelled", "attempt": 1, "outputs": [], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}]}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 2}, "retry_after_attempt": 1},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "retry-conflicts",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "retry-conflicts:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "37fdb2a12da40e5c7629ca492ece58d759ce0abe8f578c6443574de14a8d1ae8"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "003d7d00d86ef9be486171183bd55cef86000ca387b1337254d93b32655f387e"
+        },
+        "files": {
+          "scenario.json": "{\"pause\":\"queued\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "retry_after_attempt": 1, "error": "invalid_request"},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "queued", "attempt": 1}, "wait": true},
+      {"op": "submit", "unit": "a", "revise": {"budget": {"max_calls": 1, "max_tokens": 50, "deadline_seconds": 30}}, "error": "invalid_request"},
+      {"op": "submit", "unit": "a", "revise": {"worker_classes": ["fixture-alternate"]}, "error": "invalid_request"},
+      {"op": "submit", "unit": "a", "retry_after_attempt": 2, "error": "invalid_request"},
+      {"op": "observe", "unit": "a", "expect": {"status": "queued", "attempt": 1}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "signal", "unit": "a", "attempt": 1, "signal": "admit"},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 1}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 1, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}},
+      {"op": "submit", "unit": "a", "retry_after_attempt": 1, "error": "invalid_request"},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 1}},
+      {"op": "cancel", "unit": "a", "expect": {"status": "succeeded", "attempt": 1}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "max_calls_exhausted",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "max_calls_exhausted:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": []
+          },
+          "budget": {
+            "max_calls": 1,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "e8513feb3bd3741d8cd51fbc4810bf4cae3e7ef0c555389bdda512b7cc9b5830"
+        },
+        "files": {}
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "failed", "attempt": 1, "reason": "max_calls_exhausted"}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "failed", "attempt": 1, "outputs": [], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}], "reason": "max_calls_exhausted"}},
+      {"op": "submit", "unit": "a", "revise": {"budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}}, "error": "invalid_request"},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 2}, "retry_after_attempt": 1, "revise": {"budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}}},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "max_tokens_exhausted",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "max_tokens_exhausted:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": []
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 12,
+            "deadline_seconds": 30
+          },
+          "unit_id": "ce95d083bcb565addf0a4fdc2c6df0ec28b811c2e06c3260b7b5c2fa3e713c3a"
+        },
+        "files": {}
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "failed", "attempt": 1, "reason": "max_tokens_exhausted"}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "failed", "attempt": 1, "outputs": [], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}], "reason": "max_tokens_exhausted"}},
+      {"op": "submit", "unit": "a", "revise": {"budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}}, "error": "invalid_request"},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 2}, "retry_after_attempt": 1, "revise": {"budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}}},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "deadline_exceeded",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "deadline_exceeded:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "601deb79dde5a45bc9c6bc9f8982a736e1b64d5df6ea415091f9d9de129caffb"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 1
+          },
+          "unit_id": "e1177d54c2b21ffe4381b25ac64bd41c3b1b25580c82cdbbec63f1edc3ed3ba7"
+        },
+        "files": {
+          "scenario.json": "{\"first_attempt\":\"deadline\"}\n"
+        }
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "failed", "attempt": 1, "reason": "deadline_exceeded"}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "failed", "attempt": 1, "outputs": [], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}], "reason": "deadline_exceeded"}},
+      {"op": "submit", "unit": "a", "revise": {"budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}}, "error": "invalid_request"},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 2}, "retry_after_attempt": 1, "revise": {"budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 30}}},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 2}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 2, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "code-ref-mismatch",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "code-ref-mismatch:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-mismatch",
+          "command": "fixture-run",
+          "bundle": {
+            "files": []
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "94b141f81711e631d343f9bf8f7cb132eec3a12c8314030f2ae4570d9f21b7b9"
+        },
+        "files": {}
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "failed", "attempt": 1, "reason": "code_ref_mismatch"}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "failed", "attempt": 1, "outputs": [], "checkpoint": {}, "usage": [], "reason": "code_ref_mismatch"}}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "unregistered-code-ref",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "unregistered-code-ref:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-unregistered",
+          "command": "fixture-run",
+          "bundle": {
+            "files": []
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "f5a5d9c1676a4e1411f2ef97e3469331274e274ef030571bb7e1463658a39f6d"
+        },
+        "files": {}
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "error": "invalid_request"},
+      {"op": "observe", "unit": "a", "error": "unknown_unit"}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "oversize-bundle",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "oversize-bundle:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "padding.bin",
+                "sha256": "39061532d423f2d385027b9d40fc07e2bedf7bf3151e8f8bdd5ff005cd5136d1"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "15a8f8c18581059d73d4586d6f8d1aac02353ffc1e67f29f39767833c6fa73d3"
+        },
+        "files": {},
+        "padding_bytes": 16385
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "error": "invalid_request"},
+      {"op": "observe", "unit": "a", "error": "unknown_unit"}
+    ]
+  },
+  {
+    "kind": "lifecycle",
+    "name": "at-capacity",
+    "app": "unit-conformance",
+    "units": {
+      "a": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "at-capacity:a",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": [
+              {
+                "path": "scenario.json",
+                "sha256": "37fdb2a12da40e5c7629ca492ece58d759ce0abe8f578c6443574de14a8d1ae8"
+              }
+            ]
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "5a261282ff5a030885e6ae102b63eda1e8c393e634592204dcb9d06a0125540f"
+        },
+        "files": {
+          "scenario.json": "{\"pause\":\"queued\"}\n"
+        }
+      },
+      "b": {
+        "unit": {
+          "contract": "work-unit/v1",
+          "app": "unit-conformance",
+          "job": "at-capacity:b",
+          "role": "judge",
+          "stage": "verify",
+          "worker_classes": [
+            "fixture"
+          ],
+          "model": "fixture-model",
+          "allow_model_change": false,
+          "model_change_reason": null,
+          "code_ref": "fixture-v1",
+          "command": "fixture-run",
+          "bundle": {
+            "files": []
+          },
+          "budget": {
+            "max_calls": 2,
+            "max_tokens": 50,
+            "deadline_seconds": 30
+          },
+          "unit_id": "25b47878b9a20e974dbf41f5a713c119d755737b7849e6c6c7ebe576f51a8614"
+        },
+        "files": {}
+      }
+    },
+    "steps": [
+      {"op": "describe", "expect": {"limits": {"max_inflight": 1}}},
+      {"op": "submit", "unit": "a", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "a", "expect": {"status": "queued", "attempt": 1}, "wait": true},
+      {"op": "submit", "unit": "b", "error": "at_capacity"},
+      {"op": "observe", "unit": "b", "error": "unknown_unit"},
+      {"op": "signal", "unit": "a", "attempt": 1, "signal": "admit"},
+      {"op": "observe", "unit": "a", "expect": {"status": "succeeded", "attempt": 1}, "wait": true},
+      {"op": "collect", "unit": "a", "expect": {"status": "succeeded", "attempt": 1, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}},
+      {"op": "submit", "unit": "b", "expect": {"attempt": 1}},
+      {"op": "observe", "unit": "b", "expect": {"status": "succeeded", "attempt": 1}, "wait": true},
+      {"op": "collect", "unit": "b", "expect": {"status": "succeeded", "attempt": 1, "outputs": ["replies.json"], "checkpoint": {"d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c": {"reply": "fixture reply 1"}, "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27": {"reply": "fixture reply 2"}}, "usage": [{"call_digest": "d4904cad32f5dc54f0664d27fbfbe4da4be0f0136e596856e227dd6000569d6c", "model": "fixture-model", "tokens_in": 10, "tokens_out": 2, "tokens_cached": 1, "tokens_cache_write": 2, "billing_basis": "local"}, {"call_digest": "fe0b06f1a136cd68c38b0b734ea084db442932d8b72e1535141d69a7b00d5d27", "model": "fixture-model", "tokens_in": 20, "tokens_out": 4, "tokens_cached": 2, "tokens_cache_write": 4, "billing_basis": "local"}]}, "files": {"replies.json": [{"reply": "fixture reply 1"}, {"reply": "fixture reply 2"}]}}
+    ]
+  }
+]

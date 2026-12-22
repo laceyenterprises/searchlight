@@ -96,6 +96,24 @@ def audit(src):
     result["searchlight.brief-grade"] = [(n, "[*]", n) for n in sorted(values)] + [
         ("end." + n, n, "[*]") for n in sorted(values)
     ]
+    local = src["kernel/local.py"]
+    terminal = set(literal(src["kernel/contract.py"], "TERMINAL"))
+    assert 'self.status = "queued"' in local and 'entry.status, entry.admission_hold = "running", False' in local
+    assert 'entry.status = result["status"]' in local
+    assert 'entry.status == "running" and entry.attempt == attempt' in local
+    result["searchlight.work-unit"] = [
+        ("submit", "[*]", "queued"),
+        ("start", "queued", "running"),
+        ("pace", "queued", "held"),
+        ("release", "held", "running"),
+        ("resume", "held", "queued"),
+        ("hold", "running", "held"),
+        ("cancel-queued", "queued", "cancelled"),
+        ("cancel-held", "held", "cancelled"),
+        ("retry-failed", "failed", "queued"),
+        ("retry-cancelled", "cancelled", "queued"),
+        *((status, "running", status) for status in sorted(terminal)),
+    ]
     return result
 
 
@@ -144,8 +162,12 @@ def verify(doc, src=None):
         }
         for state in obj["states"]:
             if not state["terminal"]:
-                assert state["exitOwner"] and state["overdueRecipient"]
-                assert 0 < state["maxDurationSeconds"] < float("inf")
+                assert state["exitOwner"]
+                if state["maxDurationSeconds"] is None:
+                    assert state["overdueRecipient"] is None and state["deadEndEvidence"]
+                else:
+                    assert state["overdueRecipient"]
+                    assert 0 < state["maxDurationSeconds"] < float("inf")
                 assert state["enforcement"] in {"missing", "present"}
                 if state["enforcement"] == "missing":
                     assert state["deadEndEvidence"]

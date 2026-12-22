@@ -72,8 +72,9 @@ def main():
 
 def architecture_index(doc):
     text = "# Architecture state index\n\nGenerated with the Agent OS shared renderer from `state-machines.json`.\n\n| Object | Owner | States | Edges | Missing enforcement states |\n|---|---|---:|---:|---:|\n"
+    page = doc.get("documentationPath", "README.md")
     for obj in doc["objects"]:
-        text += f"| `{obj['id']}` | [tools/searchlight](../../README.md) | {len(obj['states'])} | {len(obj['transitions'])} | {sum(s.get('enforcement') == 'missing' for s in obj['states'])} |\n"
+        text += f"| `{obj['id']}` | [tools/searchlight](../../{page}) | {len(obj['states'])} | {len(obj['transitions'])} | {sum(s.get('enforcement') == 'missing' for s in obj['states'])} |\n"
     return text
 
 
@@ -90,8 +91,8 @@ def render():
         ) from exc
 
     doc = json.loads((ROOT / "state-machines.json").read_text())
-    readme = ROOT / "README.md"
-    before, tail = readme.read_text().split(START, 1)
+    page = ROOT / doc.get("documentationPath", "README.md")
+    before, tail = page.read_text().split(START, 1)
     _, after = tail.split(END, 1)
-    readme.write_text(before + diagrams(doc) + after)
+    page.write_text(before + diagrams(doc) + after)
     (ROOT / "docs/architecture/STATE-MACHINES.md").write_text(architecture_index(doc))

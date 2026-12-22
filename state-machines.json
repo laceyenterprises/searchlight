@@ -755,6 +755,148 @@
           "codeSource": "lib/python/sew/gap/brief_grade.py:grade_brief/add_agreement_judge"
         }
       ]
+    },
+    {
+      "id": "searchlight.work-unit",
+      "owner": "tools/searchlight",
+      "codeSources": [
+        "lib/python/sew/kernel/local.py:LocalKernel",
+        "schemas/work-unit/v1/state.schema.json"
+      ],
+      "states": [
+        {
+          "name": "queued",
+          "terminal": false,
+          "exitOwner": "Local kernel admission",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "No fixed admission timeout is defined by the unit contract."
+        },
+        {
+          "name": "held",
+          "terminal": false,
+          "exitOwner": "Local kernel recovery or the submitting caller",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "A quota or sign-in reset can have an unknown time."
+        },
+        {
+          "name": "running",
+          "terminal": false,
+          "exitOwner": "Local unit runner",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "present",
+          "deadEndEvidence": "The Unit sets its own per-execution deadline."
+        },
+        {
+          "name": "succeeded",
+          "terminal": true
+        },
+        {
+          "name": "failed",
+          "terminal": true
+        },
+        {
+          "name": "cancelled",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "id": "searchlight.work-unit.submit",
+          "from": "[*]",
+          "to": "queued",
+          "trigger": "submit",
+          "codeSource": "lib/python/sew/kernel/local.py:submit"
+        },
+        {
+          "id": "searchlight.work-unit.start",
+          "from": "queued",
+          "to": "running",
+          "trigger": "start",
+          "codeSource": "lib/python/sew/kernel/local.py:_advance"
+        },
+        {
+          "id": "searchlight.work-unit.pace",
+          "from": "queued",
+          "to": "held",
+          "trigger": "pace",
+          "codeSource": "lib/python/sew/kernel/local.py:_advance"
+        },
+        {
+          "id": "searchlight.work-unit.release",
+          "from": "held",
+          "to": "running",
+          "trigger": "release",
+          "codeSource": "lib/python/sew/kernel/local.py:_advance"
+        },
+        {
+          "id": "searchlight.work-unit.resume",
+          "from": "held",
+          "to": "queued",
+          "trigger": "resume",
+          "codeSource": "lib/python/sew/kernel/local.py:_advance"
+        },
+        {
+          "id": "searchlight.work-unit.hold",
+          "from": "running",
+          "to": "held",
+          "trigger": "hold",
+          "codeSource": "lib/python/sew/kernel/local.py:_run/_publish"
+        },
+        {
+          "id": "searchlight.work-unit.cancel-queued",
+          "from": "queued",
+          "to": "cancelled",
+          "trigger": "cancel-queued",
+          "codeSource": "lib/python/sew/kernel/local.py:_cancel"
+        },
+        {
+          "id": "searchlight.work-unit.cancel-held",
+          "from": "held",
+          "to": "cancelled",
+          "trigger": "cancel-held",
+          "codeSource": "lib/python/sew/kernel/local.py:_cancel"
+        },
+        {
+          "id": "searchlight.work-unit.retry-failed",
+          "from": "failed",
+          "to": "queued",
+          "trigger": "retry-failed",
+          "codeSource": "lib/python/sew/kernel/local.py:submit"
+        },
+        {
+          "id": "searchlight.work-unit.retry-cancelled",
+          "from": "cancelled",
+          "to": "queued",
+          "trigger": "retry-cancelled",
+          "codeSource": "lib/python/sew/kernel/local.py:submit"
+        },
+        {
+          "id": "searchlight.work-unit.cancelled",
+          "from": "running",
+          "to": "cancelled",
+          "trigger": "cancelled",
+          "codeSource": "lib/python/sew/kernel/local.py:_run/_cancel"
+        },
+        {
+          "id": "searchlight.work-unit.failed",
+          "from": "running",
+          "to": "failed",
+          "trigger": "failed",
+          "codeSource": "lib/python/sew/kernel/local.py:_run/_publish"
+        },
+        {
+          "id": "searchlight.work-unit.succeeded",
+          "from": "running",
+          "to": "succeeded",
+          "trigger": "succeeded",
+          "codeSource": "lib/python/sew/kernel/local.py:_run/_publish"
+        }
+      ]
     }
   ],
   "dispositions": [
@@ -904,7 +1046,7 @@
       "verified.get('report_version_status') in {'older_report_version', 'legacy_report_version_unverified'}"
     ],
     "judge_transport.py": [
-      "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol)",
+      "outcome = spawn_and_capture(argv, prompt=prompt, cwd=cwd, env=child_env, limits=LiveLimits(timeout_seconds, min(30, timeout_seconds), max_total_tokens), protocol=protocol, **{'cancel_event': self.cancel_event} if self.cancel_event is not None else {})",
       "outcome.exit_code != 0",
       "outcome.exit_code == 0",
       "outcome.spawn_errno in PRELAUNCH_RETRY_ERRNOS",
@@ -1558,10 +1700,55 @@
     ],
     "insight/http_receipts.py": [
       "stop['status'] = state"
+    ],
+    "kernel/contract.py": [
+      "status: 'succeeded'"
+    ],
+    "kernel/fixture.py": [
+      "status='failed'"
+    ],
+    "kernel/local.py": [
+      "EXIT_CODES[result['status']] != exit_code",
+      "current.status not in {'failed', 'cancelled'}",
+      "entry.status != 'queued'",
+      "entry.status = result['status']",
+      "entry.status == 'held'",
+      "entry.status == 'running'",
+      "entry.status in TERMINAL",
+      "entry.status in {'queued', 'held'}",
+      "entry.status not in TERMINAL",
+      "entry.status, entry.admission_hold = ('held', True)",
+      "entry.status, entry.admission_hold = ('running', False)",
+      "self.status = 'queued'",
+      "self.status == 'held'",
+      "self.status in {'held', 'failed'}",
+      "status: self.status",
+      "status: str = 'queued'",
+      "status='cancelled'",
+      "status='failed'",
+      "stop.status != 'held'",
+      "sum((entry.status not in TERMINAL for (owner, _), entry in self._units.items() if owner == app)) >= cap"
+    ],
+    "kernel/runner.py": [
+      "self.status = status",
+      "status == 'held'",
+      "status in {'held', 'failed'}",
+      "status, reason = ('failed', 'runner_failure')",
+      "status, reason, retry_at = ('succeeded', None, None)",
+      "status, reason, retry_at = (stop.status, stop.reason, stop.retry_at)",
+      "status: status",
+      "status='failed'",
+      "status=status",
+      "status=stop.status"
+    ],
+    "kernel/submission.py": [
+      "state['status'] in TERMINAL",
+      "state['status'] not in TERMINAL"
     ]
   },
   "inventoryNotes": [
     "The Python AST inventory independently reads actual enums, status writers and mutation guards.",
     "The normal runner suite rejects changed state names, changed index edges and missing contract fields."
-  ]
+  ],
+  "documentationPath": "docs/architecture/searchlight-states.md"
 }
