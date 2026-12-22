@@ -23,6 +23,7 @@ from sew.insight.queries import merge_rounds
 from sew.insight.run import QueryModel, cell_path, read_json, run, write_queries
 from sew.judge_transport import JudgeTransportError
 from sew.providers import CredentialResolver, HttpResponse
+from sew.worker_classes import WorkerClassStop
 
 QUESTION = {"id": "Q1", "text": "How do background coding agents work?"}
 FACETS = [
@@ -708,6 +709,52 @@ def test_followup_is_bounded_and_appends_novel_results(
     )
     assert resumed["max_model_calls"] == max_model_calls
     assert summary["status_counts"] == {} and summary["model_calls_used"] == calls
+
+
+@pytest.mark.parametrize("during_gap", [False, True])
+def test_worker_class_limit_pauses_and_resumes_without_replaying_billed_searches(
+    tmp_path, during_gap
+):
+    _variant(tmp_path, followup=FOLLOWUP)
+    reset = "2099-01-01T01:00:00+00:00"
+    calls = []
+
+    class LimitedWriter:
+        def __call__(self, payload):
+            calls.append(payload)
+            if not during_gap or "results" in payload:
+                raise WorkerClassStop("extractor", {"fixture": "usage_limit"}, reset)
+            return WRITTEN
+
+    results = {
+        QUESTION["text"]: _results("https://example.test/a", cost=0.02),
+        "What changed recently?": _results("https://example.test/b", cost=0.03),
+    }
+    transport = SearchTransport(results)
+    options = {"arms": [ARM], "extractor_model": MODEL}
+    plan, summary = _run(tmp_path, writer=LimitedWriter, transport=transport, **options)
+    assert summary["stopped"]["reason"] == "worker_class_stopped"
+    assert summary["stopped"]["question_id"] == "Q1"
+    assert summary["stopped"]["reset_at"] == reset
+    assert not cell_path(Path(plan["run_dir"]), "Q2", ARM).exists()
+    if during_gap:
+        first = _cell(plan)
+        assert first["status"] == "partial"
+        assert first["gap_call"]["status"] == "worker_class_stopped"
+        assert first["cost"]["usd"] >= 0.02
+        assert transport.calls == [QUESTION["text"]]
+        model = Model({"queries": []})
+    else:
+        assert not cell_path(Path(plan["run_dir"]), "Q1", ARM).exists()
+        assert not transport.calls
+        model = Model(WRITTEN, WRITTEN, {"queries": []}, {"queries": []})
+
+    _, resumed = _run(tmp_path, writer=lambda: model, transport=transport, **options)
+    assert "stopped" not in resumed
+    assert transport.calls == [QUESTION["text"], "What changed recently?"]
+    assert _cell(plan, qid="Q2")["status"] == "ok"
+    if during_gap:
+        assert _cell(plan) == first
 
 
 @pytest.mark.parametrize("accepted", [False, True])

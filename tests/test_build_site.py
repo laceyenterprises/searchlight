@@ -63,6 +63,7 @@ def test_rebuild_updates_each_page_archive(tmp_path, monkeypatch, capsys):
         assert sorted(assets.iterdir()) == sorted([shared, separate, retired])
 
     assert site.main([]) == 0
+    assert "Removed page archive scripts/site_assets/study-pages-retired.zip" in capsys.readouterr().out
     assert not retired.exists()
     shadow = tmp_path / "site" / "index.html"
     shadow.write_text("outdated copy")
@@ -80,6 +81,7 @@ def test_rebuild_updates_each_page_archive(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(site, "LEGACY_ARCHIVE_SHADOWS", {"site/index.html"})
     shadow.write_text("legacy checkout copy")
     assert site.main(["--check"]) == 0
+    assert "Pages uses archived versions of these checkout files: site/index.html" in capsys.readouterr().err
     pages["index.html"] = "updated index"
     assert site.main(["--check"]) == 1
     assert "site/index.html" in capsys.readouterr().err

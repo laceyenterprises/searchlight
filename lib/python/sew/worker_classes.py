@@ -48,10 +48,9 @@ class WorkerClassStop(HostUnavailable):
     def __init__(self, role, reasons, reset_at):
         self.reset_at = reset_at
         details = ", ".join(f"{name}: {reason}" for name, reason in reasons.items())
+        self.reason = f"No eligible worker class for the {role} role: {details}"
         reset = f" (earliest reset {reset_at})" if reset_at else " (reset unknown)"
-        super().__init__(
-            f"No eligible worker class for the {role} role: {details}{reset}"
-        )
+        super().__init__(self.reason + reset)
 
 
 def _earliest_reset(resets):
@@ -110,17 +109,18 @@ class WorkerClassRouter:
     def _capacity(self, candidates):
         if not candidates:
             return {}
-        return self.sdk.worker_class_capacity(candidates, consumer=self.consumer)
+        return self._host_call(self.sdk.worker_class_capacity, candidates)
 
     def _auth(self, name, model):
+        return self._host_call(self.sdk.worker_class_auth, [name], model=model)
+
+    def _host_call(self, operation, candidates, **options):
         for delay in (0.1, 0.2):
             try:
-                return self.sdk.worker_class_auth(
-                    [name], model=model, consumer=self.consumer
-                )
+                return operation(candidates, consumer=self.consumer, **options)
             except (TimeoutError, ConnectionError):
                 sleep(delay)
-        return self.sdk.worker_class_auth([name], model=model, consumer=self.consumer)
+        return operation(candidates, consumer=self.consumer, **options)
 
     def _harness_refusal(self, role, harness):
         if harness not in HarnessJudgeTransport.SUPPORTED_HARNESSES:

@@ -7,3 +7,7 @@
   supplemental evidence cannot give one lane an advantage. Record the returned lane and counts by
   type when supplied, and summarize cells with extras, total extras, and cells per returned lane
   per setup. Ultra adds paid sources only when Firecrawl determines the query warrants them.
+- New Firecrawl search cells record `additional_results_scored: false` even without a lane or
+  supplemental results in the reply. This includes the existing `firecrawl.search`,
+  `firecrawl.search.highlights`, `firecrawl.search.nov26` and `firecrawl.search.loop2` setups.
+  Older cells without the marker retain their saved results and may use either scoring rule.

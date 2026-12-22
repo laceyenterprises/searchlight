@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
-import math
 import re
+import sys
 from collections.abc import Iterable, Mapping
 from datetime import date
 from typing import Any
@@ -33,7 +33,7 @@ _RECEIPT_FIELDS = (
 
 
 def number(value: Any) -> float | int | None:
-    if type(value) in (float, int) and value >= 0 and math.isfinite(value):
+    if type(value) in (float, int) and 0 <= value <= sys.float_info.max:
         return value
     return None
 

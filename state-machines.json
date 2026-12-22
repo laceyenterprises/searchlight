@@ -1234,6 +1234,7 @@
       "call['status'] == 'ok'",
       "cell['status'] == 'ok'",
       "counts[record['status']] = counts.get(record['status'], 0) + 1",
+      "gap.get('status') == 'worker_class_stopped'",
       "got.status_code < 300",
       "got.status_code >= 300",
       "got.status_code not in POLL_RETRY_CODES",
@@ -1260,6 +1261,7 @@
       "status: 'unavailable'",
       "status: VENDOR_TERMS_STATUS",
       "status='model_error'",
+      "status='worker_class_stopped'",
       "status=status",
       "statuses = plan.get('completed_statuses', COMPLETE)"
     ],
@@ -1530,6 +1532,7 @@
       "call['status'] != 'ok'",
       "call['status'] == 'ok'",
       "first['status'] == 'ok'",
+      "gap['status'] == 'worker_class_stopped'",
       "status = 'partial'",
       "status = first['status']",
       "status == 'ok'",

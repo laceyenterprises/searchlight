@@ -21,6 +21,7 @@ from sew.topic.artifacts import sha256
 from sew.topic.catalog import TopicError
 from sew.topic.freeze import freeze_topic
 from sew.topic.grade import incomplete_questions
+from sew.topic.history import load_brief
 from sew.topic.refresh import _missing_captures, plan_topic_refresh
 from sew.topic.run import execute_topic_run, plan_topic_run
 
@@ -460,6 +461,13 @@ def test_diff_reports_each_change_and_skipped_questions(tmp_path, capsys):
         {OLD: "2026-11-06", RECENT: "2026-11-06"},
     )
     _brief(new, nm, [current, access[1]], {NEW: "2026-12-07", RECENT: "2026-12-07"})
+    stored = output / "brief.json"
+    broken = read_json(stored)
+    broken["questions"][1]["conflicts"][0]["claim_fingerprints"] = fingerprints[:1]
+    invalid = tmp_path / "malformed-brief.json"
+    write_json(invalid, broken)
+    with pytest.raises(TopicError, match="invalid topic brief"):
+        load_brief(invalid)
 
     assert cli.main(["topic", "diff", "--run", str(new), "--run", str(old)]) == 0
     assert str(output / "diff.json") in capsys.readouterr().out

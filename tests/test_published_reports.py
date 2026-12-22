@@ -94,7 +94,10 @@ def test_published_reports_pass():
 def test_fast_privacy_scan_agrees_with_full_regex(sample, expected):
     filler = "İ ß 😀 ordinary text " * 2048
     content = f"{filler}{sample} {filler}"
-    assert bool(reports.FORBIDDEN.search(content)) == expected
+    assert any(
+        reports._forbidden_match(content, match)
+        for match in reports.FORBIDDEN.finditer(content)
+    ) == expected
     assert reports.has_forbidden(content) == expected
 
 

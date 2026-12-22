@@ -377,7 +377,7 @@ def plan_run(
         if extractor_model not in MODEL_RATES:
             raise PersonaError("extractor model has no verified request bounds")
     else:
-        if extractor_harness not in EXTRACTOR_HARNESSES and not worker_class:
+        if extractor_harness not in EXTRACTOR_HARNESSES:
             raise PersonaError("persona extractor harness must be claude-code")
         if not isinstance(extractor_model, str) or not HARNESS_MODEL_ID.fullmatch(
             extractor_model

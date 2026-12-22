@@ -446,7 +446,9 @@ Use the stricter LLM Context limit of 400 characters and 50 words.
   the string action type from `requiresAction`. Each skipped provider contributes its name and,
   when present, a string reason. Publishing applies the same limits to older cells. The full
   Agent reply stays local. The run summary totals paid calls, provider credits and skipped
-  providers per setup. Provider credits are already included in the Agent's top-level `creditsUsed`.
+  providers per setup. Cost accounting uses the Agent's top-level `creditsUsed`. Firecrawl's docs
+  do not specify whether that total includes Alexandria provider credits, so inclusion is unverified.
+  The runner warns when the receipt's provider credits exceed the credits booked for a cell.
 
 ### Query writing
 Use plain, specific queries of at most 500 chars, sent verbatim. Stage C sent a separately written

@@ -2286,7 +2286,7 @@ def grade_run(
                 stop = (
                     exc
                     if isinstance(exc, GradeUsageLimit)
-                    else GradeUsageLimit(None, reason=str(exc))
+                    else GradeUsageLimit(exc.reset_at, reason=exc.reason)
                 )
                 with lock:
                     pool_stop = stop
@@ -2420,7 +2420,7 @@ def grade_run(
                     try:
                         workers_router.bind(role)
                     except WorkerClassStop as exc:
-                        raise GradeUsageLimit(None, reason=str(exc)) from None
+                        raise GradeUsageLimit(exc.reset_at, reason=exc.reason) from None
         for sweeping in (False, True):
             if sweeping:
                 # One more attempt for what ended on a transient outcome: drop those

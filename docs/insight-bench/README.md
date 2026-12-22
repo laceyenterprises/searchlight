@@ -1028,10 +1028,12 @@ match.
 `request_identity_history` with the previous and replacement requests, switch
 time, trigger, reason, pool role, consumer tag and any operator decision.
 Triggers include `usage_limit`, `auth_failures`, `resume`, `operator`, and
-`pool_exhausted` when the cap prevents a change. The rubric records pool
-changes in its schedule. Account-tracked grades meter calls by provider and
+`pool_exhausted` when the pool cannot switch because it has reached the cap.
+An explicit operator switch refused by `--max-account-switches 0` leaves
+`grading.json` unchanged. The rubric records pool changes in its schedule. Account-tracked grades meter calls by provider and
 report the account count and switch times. Published bundles use stable labels
 such as `account-1` and `account-2` in first-use order, preserve harness IDs
 and omit free-text operator decisions. Published JSON substitutes `POOL_ROLE`
 for local pool names, matching `--claude-token-pool POOL_ROLE` in the
-reproduction instructions.
+reproduction instructions. Reproduction commands use `BROKER_PROVIDER` and
+`CODEX_PROVIDER` for redacted Claude and Codex broker providers, respectively.

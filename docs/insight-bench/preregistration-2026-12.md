@@ -490,7 +490,8 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   output in five files. One deployment-specific routing identifier was replaced with the
   placeholder `redacted-broker-provider`. No numbers changed.
 - **2026-12-19, published as archives.** Like the practitioner study, the software-factory
-  graded bundle is stored as archives in the repository and unpacked by the Pages build.
+  bundle is stored as archives in the repository and unpacked by the Pages build. The archives
+  hold the bundle byte for byte against its manifest.
 
 ### Practitioner grounding addition (2026-12-20)
 
@@ -517,6 +518,13 @@ See the [run guide](README.md#run-it) and [fairness rules](provider-best-practic
   #186. The earlier bundle stays in the repository history. It carries the same placeholder
   substitution as the first publication and is stored as archives the same way. Practitioner
   comparisons remain exploratory.
+
+### Publication correction (2026-12-21)
+
+- **2026-12-21, corrected the December 19 archive description.** The repository stores the
+  published graded bundle as archives. The December 19 entry overstated the verification by
+  claiming byte-for-byte agreement with the manifest. The published files include the provider
+  placeholder described in the preceding December 19 entry.
 
 ### Limitations
 

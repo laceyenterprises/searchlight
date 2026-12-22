@@ -1,5 +1,9 @@
 # Archived Pages snapshots
 
+The shared report validator also enforces numeric `maximum` and array size bounds in topic
+brief history, playbook output and knowledge-base validation. Stored topic briefs must meet
+these schema bounds when loaded.
+
 `scripts/site_assets/study-pages.zip` holds the current versions of the eleven
 pages listed in `LEGACY_ARCHIVE_SHADOWS` in `scripts/build_site.py`. The builder
 checks and updates the archive. GitHub Pages extracts it over the older checkout

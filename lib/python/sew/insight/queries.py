@@ -456,7 +456,10 @@ def retrieve_rounds(
         for queries, round_ in zip(texts, rounds)
     ]
     status = first["status"]
-    if status == "ok" and any(call["status"] != "ok" for call in rounds[0]):
+    if status == "ok" and (
+        (gap is not None and gap["status"] == "worker_class_stopped")
+        or any(call["status"] != "ok" for call in rounds[0])
+    ):
         status = "partial"
     warnings = []
     for round_ in rounds:
