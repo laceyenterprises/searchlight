@@ -286,7 +286,7 @@ def _unit_credentials(harness, auth_mode):
         if home := source.get("CODEX_HOME"):
             try:
                 tokens = json.loads((Path(home) / "auth.json").read_text())["tokens"]
-            except (OSError, UnicodeError, ValueError, KeyError):
+            except (OSError, UnicodeError, ValueError, KeyError, TypeError):
                 tokens = {}
             if (
                 isinstance(tokens, dict)
@@ -520,6 +520,8 @@ def harness_cell(
         limits = resolve_live_limits(config)
         if unit_budget is not None:
             tokens, seconds = unit_budget
+            if limits.max_total_tokens is not None:
+                tokens = min(limits.max_total_tokens, tokens)
             limits = replace(
                 limits,
                 max_total_tokens=tokens,

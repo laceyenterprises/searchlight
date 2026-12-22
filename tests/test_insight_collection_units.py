@@ -2,8 +2,10 @@
 
 import importlib
 import shlex
+from dataclasses import replace
 from functools import partial
 from pathlib import Path
+from threading import Event
 from uuid import UUID
 
 import pytest
@@ -16,7 +18,7 @@ from sew.kernel import HostKernel, LocalKernel, run_units
 from sew.kernel.runner import Reply, RunnerStop
 from test_insight_native import SET_ID, _resolver
 from test_insight_queries import WRITTEN
-from test_work_unit import command_fixture
+from test_work_unit import awaited, command_fixture
 
 collection = importlib.import_module("sew.insight.run")
 CLAUDE = "claude-native.search"
@@ -36,6 +38,7 @@ class FixtureKernel(LocalKernel):
                 "first": {load_profiles([CLAUDE])[CLAUDE].params["model"]},
                 "second": {load_profiles([CODEX])[CODEX].params["model"]},
                 "third": {EXTRACTOR},
+                "replacement": {EXTRACTOR},
             },
             max_inflight=1,
             wall_clock=lambda: self.clock,
@@ -46,11 +49,11 @@ class FixtureKernel(LocalKernel):
         return super().submit(unit, bundle_dir, retry_after_attempt)
 
 
-def _config(kernel):
+def _config(kernel, classes=CLASSES):
     from types import SimpleNamespace
 
     return collection_units.CollectionKernel(
-        HostKernel(SimpleNamespace(kernel=lambda: kernel)), CLASSES, "claude-code"
+        HostKernel(SimpleNamespace(kernel=lambda: kernel)), classes, "claude-code"
     )
 
 
@@ -71,7 +74,15 @@ def _fast_poll(monkeypatch):
     )
 
 
-def _spawn(monkeypatch, harness, *, usd=0.22, first_hold=False, subscription=False):
+def _spawn(
+    monkeypatch,
+    harness,
+    *,
+    usd=0.22,
+    first_hold=False,
+    subscription=False,
+    token_limit=None,
+):
     calls = []
     monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
     monkeypatch.setenv("WORK_UNIT_HARNESS", harness)
@@ -85,13 +96,23 @@ def _spawn(monkeypatch, harness, *, usd=0.22, first_hold=False, subscription=Fal
     monkeypatch.setattr(collection, "execute_cell", executor)
     monkeypatch.setattr(collection_units, "execute_cell", executor)
 
-    def spawn(argv, *, prompt, cwd, env, protocol, **_):
+    def spawn(argv, *, prompt, cwd, env, protocol, limits, **_):
         assert protocol.harness_id == harness
         assert Path(env["HOME"]) == cwd
+        if token_limit is not None:
+            assert limits.max_total_tokens == token_limit
         if protocol.harness_id == "codex":
             model = argv[argv.index("--model") + 1]
             calls.append((prompt, model))
-            assert env["CODEX_API_KEY"] == "fixture-only"
+            if subscription:
+                assert "CODEX_API_KEY" not in env and "OPENAI_API_KEY" not in env
+                home = Path(env["CODEX_HOME"])
+                assert home.is_relative_to(cwd)
+                assert read_json(home / "auth.json")["tokens"] == {
+                    "access_token": "fixture-oauth"
+                }
+            else:
+                assert env["CODEX_API_KEY"] == "fixture-only"
             assert (
                 'web_search = "live"'
                 in (Path(env["CODEX_HOME"]) / "config.toml").read_text()
@@ -143,7 +164,13 @@ def _spawn(monkeypatch, harness, *, usd=0.22, first_hold=False, subscription=Fal
     ("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")]
 )
 def test_native_command_cell_matches_local_bytes(tmp_path, monkeypatch, arm, harness):
-    calls = _spawn(monkeypatch, harness)
+    resolve_limits = live_harness.resolve_live_limits
+    monkeypatch.setattr(
+        live_harness,
+        "resolve_live_limits",
+        lambda config: replace(resolve_limits(config), max_total_tokens=500),
+    )
+    calls = _spawn(monkeypatch, harness, token_limit=500)
     local = _plan(tmp_path / "local", arm)
     collection.run(
         local,
@@ -201,8 +228,6 @@ def test_native_units_obey_existing_spend_caps(tmp_path, monkeypatch, cap):
         arm_max_usd=6 if cap == "arm" else None,
     )
     if cap == "cell":
-        from dataclasses import replace
-
         plan["profiles"][CLAUDE] = replace(
             plan["profiles"][CLAUDE], max_usd_per_question=1
         )
@@ -252,16 +277,81 @@ def test_native_runtime_hold_leaves_no_cell_and_resume_settles_once(
     assert "unit_id" not in read_json(cell_path(run_dir, "Q01", CLAUDE))
 
 
-def test_subscription_unit_uses_only_provisioned_access(tmp_path, monkeypatch):
-    calls = _spawn(monkeypatch, "claude-code", subscription=True)
-    plan = _plan(tmp_path, harness_auth="broker")
+@pytest.mark.parametrize(("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")])
+def test_subscription_unit_uses_only_provisioned_access(
+    tmp_path, monkeypatch, arm, harness
+):
+    calls = _spawn(monkeypatch, harness, subscription=True)
+    if harness == "codex":
+        home = tmp_path / "provisioned"
+        home.mkdir()
+        collection.write_json(
+            home / "auth.json", {"tokens": {"access_token": "fixture-oauth"}}
+        )
+        monkeypatch.setenv("CODEX_HOME", str(home))
+    plan = _plan(tmp_path, arm, harness_auth="broker")
     with FixtureKernel() as kernel:
         result = collection.run(plan, progress=None, collection_kernel=_config(kernel))
     assert result["status_counts"] == {"ok": 1} and len(calls) == 1
     assert result["spent_usd_total"] == 0
-    record = read_json(cell_path(Path(plan["run_dir"]), "Q01", CLAUDE))
+    record = read_json(cell_path(Path(plan["run_dir"]), "Q01", arm))
     assert record["auth"] == record["cost"]["basis"] == "subscription"
     assert "fixture-oauth" not in str(record)
+
+
+@pytest.mark.parametrize("document", ["null", "[]"])
+def test_malformed_codex_login_holds_for_sign_in(tmp_path, monkeypatch, document):
+    from sew.insight.native import _unit_credentials
+
+    monkeypatch.setenv("WORK_UNIT_HARNESS", "codex")
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
+    (tmp_path / "auth.json").write_text(document)
+    with pytest.raises(RunnerStop) as stopped:
+        _unit_credentials("codex", "broker")
+    assert (stopped.value.status, stopped.value.reason) == ("held", "sign_in_required")
+
+
+@pytest.mark.parametrize("status", ["failed", "cancelled"])
+def test_resume_terminal_metered_unit_does_not_retry(tmp_path, monkeypatch, status):
+    from sew.insight import native
+
+    calls = _spawn(monkeypatch, "claude-code")
+    plan = _plan(tmp_path)
+    run_dir = Path(plan["run_dir"])
+    outcome_pending, release = Event(), Event()
+
+    def fail(*_):
+        outcome_pending.set()
+        assert release.wait(5)
+        raise RunnerStop("failed", "deadline_exceeded")
+
+    def disconnect(line):
+        if line.endswith(" running"):
+            assert outcome_pending.wait(5)
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(native, "_check_unit_outcome", fail)
+    with FixtureKernel() as kernel:
+        options = {"collection_kernel": _config(kernel)}
+        try:
+            with pytest.raises(KeyboardInterrupt):
+                collection.run(plan, progress=disconnect, **options)
+            [(unit, _)] = kernel.submitted
+            pending = read_json(run_dir / "ledger.json")["pending"]
+            assert pending["unit_id"] == unit["unit_id"]
+            if status == "cancelled":
+                kernel.cancel(unit["app"], unit["unit_id"])
+        finally:
+            release.set()
+        awaited(kernel, unit, status)
+        result = collection.run(_plan(tmp_path), progress=None, **options)
+        assert len(kernel.submitted) == len(calls) == 1
+    ledger = read_json(run_dir / "ledger.json")
+    assert "pending" not in ledger
+    assert ledger["unreconciled"]["unit_id"] == unit["unit_id"]
+    assert result["stopped"]["reason"] == "unreconciled_submission"
+    assert result["spent_usd_total"] == 2.0
+    assert not cell_path(run_dir, "Q01", CLAUDE).exists()
 
 
 def test_failed_metered_unit_reconciles_without_a_cell(tmp_path, monkeypatch):
@@ -317,16 +407,44 @@ def test_api_and_home_login_arms_stay_in_process(tmp_path, monkeypatch, arm, aut
     assert summary["status_counts"] == {"ok": 1}
 
 
-def test_query_writer_cap_counts_checkpoints_once_across_questions(
-    tmp_path, monkeypatch
-):
-    calls = _spawn(monkeypatch, "claude-code")
-    profiles = tmp_path / "profiles"
+def _writer_profiles(profiles):
     profiles.mkdir()
     doc = load_profiles([CLAUDE])[CLAUDE].raw
     doc["params"]["brief"] = "{{OBJECTIVE}}"
     collection.write_json(profiles / f"{CLAUDE}.json", doc)
     collection.write_json(profiles / "_shared.json", load_shared().raw)
+    return profiles
+
+
+def test_kernel_query_writer_requires_extractor_model(tmp_path, capsys, monkeypatch):
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    profiles = _writer_profiles(tmp_path / "profiles")
+    with FixtureKernel() as kernel, command_fixture(tmp_path, kernel) as (prefix, _):
+        result = cli.main(
+            [
+                "insight",
+                "run",
+                "--set", SET_ID,
+                "--state-root", str(tmp_path),
+                "--profile-dir", str(profiles),
+                "--arms", CLAUDE,
+                "--questions", "Q01",
+                "--kernel", "command",
+                "--kernel-command", shlex.join(prefix),
+                "--extractor-worker-class", CLASSES["extractor"][0],
+                "--claude-code-worker-class", CLASSES["claude-code"][0],
+            ]
+        )
+        assert not kernel.submitted
+    assert result == 2
+    assert "Kernel collection requires --extractor-model" in capsys.readouterr().err
+
+
+def test_query_writer_cap_counts_checkpoints_once_across_questions(
+    tmp_path, monkeypatch
+):
+    calls = _spawn(monkeypatch, "claude-code")
+    profiles = _writer_profiles(tmp_path / "profiles")
     prompts = []
 
     def writer(payload, _tokens, _seconds):
@@ -349,10 +467,14 @@ def test_query_writer_cap_counts_checkpoints_once_across_questions(
             collection.run(plan(2), **options)
         assert not (run_dir / "cells").exists() and not calls
         assert read_json(run_dir / "model-calls.json")["calls"] == 2
-        result = collection.run(plan(3), **options)
+        updated_classes = {**CLASSES, "extractor": ("replacement",)}
+        result = collection.run(
+            plan(3), progress=None, collection_kernel=_config(kernel, updated_classes)
+        )
         first, second, retry, *native = kernel.submitted
         assert first[0]["stage"] == second[0]["stage"] == "query-writer"
         assert retry[0]["unit_id"] == second[0]["unit_id"] and retry[1] == 1
+        assert retry[0]["worker_classes"] == ["replacement"]
         assert [item["stage"] for item, _ in native] == ["native-cell", "native-cell"]
         assert "Correct these violations" in prompts[2]
     assert len(prompts) == result["model_calls_used"] == 3

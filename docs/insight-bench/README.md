@@ -126,8 +126,10 @@ a successful result. To resume an interrupted collection, use the same
 `--run`, kernel, and profile and auth settings, and include any reserved cell
 in the selection. The caller admits one cell at a time and settles its actual
 cost before checking the next cell against the arm and run caps.
-For a failed or cancelled metered unit without a cell receipt, use
-`insight reconcile` to record verified spend before continuing the run.
+When a metered unit fails or is cancelled without a cell receipt, collection
+stops for spend reconciliation, including when it discovers the terminal
+result on resume. Use `insight reconcile` to record verified spend before
+continuing the run.
 
 `sew insight run` waits for busy run and set locks for up to 1,800 seconds. `sew insight grade`
 and `sew insight regrade` use the same deadline for the run and grading-tree locks. They print

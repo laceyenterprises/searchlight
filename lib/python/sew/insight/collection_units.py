@@ -234,7 +234,7 @@ class CollectionUnits:
         write_json(path, unit, private=True, durable=True)
         return unit, payload, None
 
-    def collect(self, plan, *, account=None, question_id=None):
+    def collect(self, plan, *, account=None, question_id=None, retry_terminal=True):
         unit, payload, observed = plan
         uid = unit["unit_id"]
 
@@ -264,6 +264,8 @@ class CollectionUnits:
                         "The active query writer needs its original model-call allowance"
                     )
             if observed and observed["status"] in {"failed", "cancelled"}:
+                if not retry_terminal:
+                    return observed, None
                 if account is not None:
                     previous = retry_internal_error(self.kernel.collect, APP, uid, out)
                     if (previous["attempt"], previous["status"]) != (
@@ -283,6 +285,10 @@ class CollectionUnits:
                             "max_calls": min(2, completed + max(0, remaining)),
                         },
                     }
+                unit = {
+                    **unit,
+                    "worker_classes": list(self.config.classes[unit["role"]]),
+                }
                 retry_after, observed = observed["attempt"], None
             if account is not None:
                 if observed is None and retry_after is None:

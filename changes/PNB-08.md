@@ -6,7 +6,9 @@ prompts, harness tools, profile limits, and cell receipt builder. The submitter
 keeps the existing spend ledger and settles each cell before admitting the
 next. A hold keeps its reservation and produces no cell file. An interrupted
 caller can reconnect to the same unit. A failed or cancelled metered unit
-without a receipt uses the existing spend reconciliation command.
+without a receipt uses the existing spend reconciliation command, including
+after a disconnect. It does not submit another attempt on resume. Terminal
+query-writer and subscription retries use the currently selected worker classes.
 
 Local stays the default. HTTP retrieval, its follow-up checks, Grok, and
 explicit account-auth native cells stay in process. Kernel-backed native

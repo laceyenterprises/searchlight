@@ -3579,7 +3579,7 @@ def _run_plan(
             return record
 
         if cell_unit is not None:
-            result, reply = units.collect(cell_unit)
+            result, reply = units.collect(cell_unit, retry_terminal=subscription)
             if reply is None:
                 if subscription:
                     ledger.settle(
