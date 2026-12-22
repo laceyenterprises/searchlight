@@ -1,0 +1,9 @@
+{
+  "app": "unit-conformance",
+  "command": "fixture-run",
+  "allowed_code_refs": ["fixture-v1", "fixture-mismatch"],
+  "runner_code_ref": "fixture-v1",
+  "bundle_max_bytes": 16384,
+  "max_inflight": 1,
+  "worker_classes": {"fixture": "fixture-model", "fixture-alternate": "fixture-model"}
+}

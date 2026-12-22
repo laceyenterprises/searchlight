@@ -22,6 +22,15 @@ class BuildWithAssets(build_py):
                     name for name in names if name in {"__pycache__", ".pytest_cache"}
                 ],
             )
+        for name in ("schemas/work-unit/v1", "tests/fixtures/work-unit/v1"):
+            copytree(
+                root / name,
+                assets / name,
+                dirs_exist_ok=True,
+                ignore=lambda _, names: [
+                    name for name in names if name == "__pycache__"
+                ],
+            )
         for recipe in (root / "reports").glob("*/recipe.yaml"):
             summary = recipe.with_name("summary.json")
             try:

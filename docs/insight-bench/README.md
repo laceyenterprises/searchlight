@@ -1037,3 +1037,71 @@ and omit free-text operator decisions. Published JSON substitutes `POOL_ROLE`
 for local pool names, matching `--claude-token-pool POOL_ROLE` in the
 reproduction instructions. Reproduction commands use `BROKER_PROVIDER` and
 `CODEX_PROVIDER` for redacted Claude and Codex broker providers, respectively.
+
+## Work-unit kernels
+
+`work-unit/v1` lets a caller submit a resumable batch of calls for one model role.
+Local runs the batch in-process through the judge transport. Host asks the
+resolved host for its optional kernel. Command invokes an external executable
+with `submit`, `observe`, `collect`, `cancel` or `describe` appended to its
+argument list. Each invocation exchanges one UTF-8 JSON object on stdin and
+stdout. A prefix with arguments can be quoted as one `--kernel-command` value.
+[Wire schemas](../../schemas/work-unit/v1/README.md)
+
+```sh
+sew insight unit conformance --kernel local
+sew insight unit conformance --kernel host
+sew insight unit conformance --kernel command --kernel-command 'kernel-cli unit'
+sew insight unit run --bundle /path/to/bundle --out /path/to/attempt-output
+```
+
+`unit conformance` defaults to `--kernel local` and prints one pass or fail per
+vector. Host and Command runs require the synthetic app registration and a
+shared private `WORK_UNIT_FIXTURE_CONTROL_DIR`.
+[Fixture setup](../../tests/fixtures/work-unit/v1/README.md)
+
+The registered `searchlight` command `insight-unit` runs `unit run`. Its `--bundle`
+directory contains `unit.json`, `files/calls.json` and, on resume, the matching
+`checkpoint.json` and `usage.json`. `calls.json` is an ordered array of the same
+JSON payload objects used by the judge transport. A call digest is SHA-256 of
+`[zero_based_index, payload]` serialized as compact UTF-8 JSON with sorted keys.
+The runner checks the Unit's code ref against its checkout. A wheel launcher
+can set `WORK_UNIT_RUNNER_CODE_REF` to the ref that built the installed wheel.
+The kernel supplies the attempt as `WORK_UNIT_ATTEMPT` (default 1 when run
+manually) and provides model access in its environment.
+
+- For harness credentials, set `WORK_UNIT_HARNESS` to `claude-code` or `codex`.
+  The runner accepts `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY` for Claude
+  Code, and an explicit `CODEX_HOME` with provisioned `auth.json` or
+  `OPENAI_API_KEY` for Codex.
+- For a model route, set `WORK_UNIT_MODEL_BASE_URL` and `WORK_UNIT_MODEL_TOKEN`.
+  The base URL ends at the API prefix, such as `/v1`. The runner posts to its
+  OpenAI-compatible `chat/completions` endpoint using bearer auth. Set
+  `WORK_UNIT_MODEL_MAX_OUTPUT_TOKENS` to override the default per-call output
+  cap of 4096 tokens. The remaining execution budget also limits each call.
+  A route reply that hits this output limit reports `max_output_tokens_exhausted`.
+
+The runner writes `result.json`, `checkpoint.json` and `usage.json` under `--out`.
+On success it also writes `replies.json` in call order. Exit codes are 0 for
+success, 1 for failure, 2 for a recoverable hold and 3 for cancellation. Calls,
+tokens and elapsed time are capped per execution. Send `SIGTERM` or `SIGINT` to
+cancel a CLI attempt. It publishes the committed checkpoint and usage, signals
+an active harness to stop, and stops waiting for an active HTTP model request.
+For crash recovery, keep each attempt's output directory private and separate.
+After a hard stop, read the atomically replaced `.progress.json` in that
+attempt's output directory. Its `checkpoint` object and `usage` array are one
+matched snapshot for the associated Unit and attempt. Copy them respectively
+to `checkpoint.json` and `usage.json` in the next attempt's bundle, and use a
+fresh output directory. If no progress file was written, reuse the previous
+bundle's matched pair. Rerunning with the same `--out` does not import it.
+
+An explicit retry can revise
+the budget or worker classes and skips committed calls. `sew.kernel.run_units`
+keeps submissions within the app's cap and retries capacity refusals. Missing
+and zero retry hints use exponential backoff. Submissions and polls retry
+transient internal errors up to three times. Collection of a terminal unit also
+stops after three retries when the result remains unavailable. Local retries a
+provider hold no earlier than its reported reset and applies a 30-second to
+15-minute backoff across consecutive holds without progress. A Result
+collected during a retry can still belong to the previous attempt. Match the
+Result's attempt to the State before treating it as current.

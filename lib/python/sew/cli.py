@@ -2668,6 +2668,9 @@ def build_parser() -> argparse.ArgumentParser:
         "insight", help="INS: unique-insight bake-off of search and research APIs"
     )
     insight_sub = insight.add_subparsers(dest="insight_command", required=True)
+    from .insight.unit_cli import add_unit_parser
+
+    add_unit_parser(insight_sub)
     insight_run = insight_sub.add_parser(
         "run", help="pose a question set to every arm (resumable; --dry-run prints the plan)"
     )

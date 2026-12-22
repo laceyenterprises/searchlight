@@ -12,7 +12,8 @@ def sources():
     # Synthetic smoke assertions are consumers, not production status writers.
     return {
         p.relative_to(base).as_posix(): p.read_text(encoding="utf-8")
-        for p in base.rglob("*.py") if p.name != "smv.py"
+        for p in base.rglob("*.py")
+        if p.name != "smv.py"
     }
 
 
@@ -28,7 +29,9 @@ def assignments(text):
 def literal(text, symbol):
     for name, value in assignments(text):
         if name == symbol:
-            return ast.literal_eval(value.args[0] if isinstance(value, ast.Call) else value)
+            return ast.literal_eval(
+                value.args[0] if isinstance(value, ast.Call) else value
+            )
     raise AssertionError("missing enum " + symbol)
 
 
@@ -62,13 +65,17 @@ def audit(src):
         if name == "PROVIDER_AVAILABILITY_STATUSES"
     )
     eligible = {
-        constants[n.id] for n in ast.walk(node) if isinstance(n, ast.Name) and n.id in constants
+        constants[n.id]
+        for n in ast.walk(node)
+        if isinstance(n, ast.Name) and n.id in constants
     }
     result["searchlight.run"] += [
         ("unavailable." + n, n, "provider_unavailable") for n in sorted(eligible)
     ]
     result["searchlight.run"] += [
-        ("contaminated." + n, n, "contaminated") for n in sorted(runs) if n != "contaminated"
+        ("contaminated." + n, n, "contaminated")
+        for n in sorted(runs)
+        if n != "contaminated"
     ]
     result["searchlight.run"] += [("budget", "succeeded", "budget_exhausted")]
     runner = src["runner.py"]
@@ -91,10 +98,97 @@ def audit(src):
         for n in ast.walk(ast.parse(brief))
         if isinstance(n, ast.Dict)
         for k, v in zip(n.keys, n.values)
-        if isinstance(k, ast.Constant) and k.value == "status" and isinstance(v, ast.Constant)
+        if isinstance(k, ast.Constant)
+        and k.value == "status"
+        and isinstance(v, ast.Constant)
     } - {"not_measured", "measured"}
     result["searchlight.brief-grade"] = [(n, "[*]", n) for n in sorted(values)] + [
         ("end." + n, n, "[*]") for n in sorted(values)
+    ]
+    local = {
+        (owner.name, method.name): ast.unparse(method)
+        for owner in ast.parse(src["kernel/local.py"]).body
+        if isinstance(owner, ast.ClassDef)
+        for method in owner.body
+        if isinstance(method, ast.FunctionDef)
+    }
+    terminal = set(literal(src["kernel/contract.py"], "TERMINAL"))
+    assert "status: str = 'queued'" in ast.unparse(ast.parse(src["kernel/local.py"]))
+    assert "self.status = 'queued'" in local["_Unit", "enqueue"]
+    submit = local["LocalKernel", "submit"]
+    assert (
+        "if current is None:\n" in submit
+        and "_Unit(unit, files, checkpoint, usage)" in submit
+    )
+    retry = ast.parse(submit).body[0]
+    assert any(
+        ast.unparse(node) == "current.status not in {'failed', 'cancelled'}"
+        for node in ast.walk(retry)
+        if isinstance(node, ast.Compare)
+    )
+    assert "current.enqueue(" in submit
+    assert any(
+        isinstance(node, ast.Try)
+        and any(ast.unparse(stmt) == "self._schedule()" for stmt in node.body)
+        and any(
+            handler.type is not None
+            and ast.unparse(handler.type) == "RuntimeError"
+            and any(
+                ast.unparse(stmt)
+                == "self._publish(current, self._failure(current, current.attempt), {})"
+                for stmt in handler.body
+            )
+            for handler in node.handlers
+        )
+        for node in ast.walk(retry)
+    )
+    advance = local["LocalKernel", "_advance"]
+    assert "if entry.status == 'held' and (not entry.admission_hold):" in advance
+    assert "entry.enqueue(entry.unit)" in advance
+    assert "if entry.status != 'queued' and (not entry.admission_hold):" in advance
+    assert "if pause == 'admission':\n" in advance
+    assert "entry.status, entry.admission_hold = ('held', True)" in advance
+    assert "entry.status, entry.admission_hold = ('running', False)" in advance
+    assert (
+        "entry.status == 'running' and entry.attempt == attempt"
+        in local["LocalKernel", "_run"]
+    )
+    assert "self._publish(entry, result, outputs)" in local["LocalKernel", "_run"]
+    publish = local["LocalKernel", "_publish"]
+    assert (
+        "entry.status = result['status']" in publish
+        and "if entry.status == 'held':" in publish
+    )
+    cancel = local["LocalKernel", "_cancel"]
+    assert "if entry.status in TERMINAL:" in cancel and "status='cancelled'" in cancel
+    assert "self._publish(" in cancel
+    runner = ast.unparse(ast.parse(src["kernel/runner.py"]))
+    assert (
+        "status, reason, retry_at = (stop.status, stop.reason, stop.retry_at)" in runner
+    )
+    assert "if status == 'held':" in runner
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "RunnerStop"
+        and node.args
+        and isinstance(node.args[0], ast.Constant)
+        and node.args[0].value == "held"
+        for node in ast.walk(ast.parse(src["kernel/model.py"]))
+    )
+    result["searchlight.work-unit"] = [
+        ("submit", "[*]", "queued"),
+        ("start", "queued", "running"),
+        ("pace", "queued", "held"),
+        ("start-failed", "queued", "failed"),
+        ("release", "held", "running"),
+        ("resume", "held", "queued"),
+        ("hold", "running", "held"),
+        ("cancel-queued", "queued", "cancelled"),
+        ("cancel-held", "held", "cancelled"),
+        ("retry-failed", "failed", "queued"),
+        ("retry-cancelled", "cancelled", "queued"),
+        *((status, "running", status) for status in sorted(terminal)),
     ]
     return result
 
@@ -109,12 +203,17 @@ def inventory(src=None):
             if isinstance(n, (ast.Assign, ast.AnnAssign)):
                 targets = n.targets if isinstance(n, ast.Assign) else [n.target]
                 if any(
-                    any(w in ast.unparse(t).lower() for w in ("status", "outcome")) for t in targets
+                    any(w in ast.unparse(t).lower() for w in ("status", "outcome"))
+                    for t in targets
                 ):
                     selected.add(ast.unparse(n))
             if isinstance(n, ast.Dict):
                 for k, v in zip(n.keys, n.values):
-                    if isinstance(k, ast.Constant) and k.value in {"status", "state", "outcome"}:
+                    if isinstance(k, ast.Constant) and k.value in {
+                        "status",
+                        "state",
+                        "outcome",
+                    }:
                         selected.add(str(k.value) + ": " + ast.unparse(v))
             if isinstance(n, ast.Compare) and any(
                 w in ast.unparse(n.left).lower() for w in ("status", "outcome")
@@ -137,15 +236,28 @@ def verify(doc, src=None):
     for obj in doc["objects"]:
         edges = expected[obj["id"]]
         assert {
-            (e["id"].removeprefix(obj["id"] + "."), e["from"], e["to"]) for e in obj["transitions"]
+            (e["id"].removeprefix(obj["id"] + "."), e["from"], e["to"])
+            for e in obj["transitions"]
         } == set(edges)
-        assert {s["name"] for s in obj["states"]} == {x for _, a, b in edges for x in (a, b)} - {
-            "[*]"
-        }
+        assert {s["name"] for s in obj["states"]} == {
+            x for _, a, b in edges for x in (a, b)
+        } - {"[*]"}
         for state in obj["states"]:
             if not state["terminal"]:
-                assert state["exitOwner"] and state["overdueRecipient"]
-                assert 0 < state["maxDurationSeconds"] < float("inf")
+                assert state["exitOwner"]
+                if state["maxDurationSeconds"] is None:
+                    assert obj["id"] == "searchlight.work-unit"
+                    assert state["name"] in {"queued", "held", "running"}
+                    assert (
+                        state["overdueRecipient"] is None and state["deadEndEvidence"]
+                    )
+                    # Running enforces the deadline supplied by each Unit.
+                    assert state["enforcement"] == (
+                        "present" if state["name"] == "running" else "missing"
+                    )
+                else:
+                    assert state["overdueRecipient"]
+                    assert 0 < state["maxDurationSeconds"] < float("inf")
                 assert state["enforcement"] in {"missing", "present"}
                 if state["enforcement"] == "missing":
                     assert state["deadEndEvidence"]

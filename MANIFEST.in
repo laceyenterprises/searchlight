@@ -4,6 +4,7 @@ graft config
 graft tasks
 graft tests
 graft bin
+graft schemas
 include *.md
 global-exclude *.py[cod]
 prune **/__pycache__
