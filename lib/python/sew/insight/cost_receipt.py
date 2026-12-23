@@ -77,6 +77,8 @@ def _price(call, rate):
         return None, "long-context pricing requires per-request usage"
     reads, writes = call["tokens_cached"], call.get("tokens_cache_write") or 0
     plain = call["tokens_in"] - reads - writes
+    if plain < 0:
+        return None, "invalid cache token counts"
     return (
         plain * rate["input_usd_per_mtok"]
         + reads * rate["cache_read_usd_per_mtok"]
@@ -121,19 +123,20 @@ def _line(source, uid, unit, rates, plans, reference_model):
     missing = unit.get("unmeasured_calls", 0)
     models = sorted({call["model"] for call in usage if call.get("model")})
     unpriced = []
-    amounts = defaultdict(list)
+    columns = ("list_equivalent",)
+    if reference_model is not None:
+        columns += ("reference",)
+    amounts = {kind: [] for kind in columns}
     for call in usage:
-        model = call.get("model")
-        for kind, pin in (("list_equivalent", model), ("reference", reference_model)):
-            if kind == "reference" and pin is None:
-                continue
+        for kind in columns:
+            pin = call.get("model") if kind == "list_equivalent" else reference_model
             amount, reason = _price(call, rates(pin))
             amounts[kind].append(amount)
             if reason:
                 unpriced.append(
                     {
                         "call_digest": call["call_digest"],
-                        "model": model,
+                        "model": pin,
                         "column": kind,
                         "reason": reason,
                     }
@@ -143,7 +146,7 @@ def _line(source, uid, unit, rates, plans, reference_model):
     bases = Counter(call.get("billing_basis") or "unknown" for call in usage)
     billed = (
         0.0
-        if not missing and bases and bases.keys() <= {"subscription", "local"}
+        if not missing and bases.keys() <= {"subscription", "local"}
         else None
     )
     amortized = (unit.get("cost") or {}).get("amortized_subscription_usd")
@@ -177,7 +180,7 @@ def _line(source, uid, unit, rates, plans, reference_model):
             for key, values in amounts.items()
         },
         "known_list_equivalent_usd": _known_sum(amounts["list_equivalent"]),
-        "known_reference_usd": _known_sum(amounts["reference"]),
+        "known_reference_usd": _known_sum(amounts.get("reference", ())),
         "unpriced": unpriced,
     }
 
@@ -232,7 +235,7 @@ def _read_units(run_dir):
     rubric_units = {}
     gaps = []
     if method_path.is_file():
-        meter = read_json(method_path).get("grading_cost", {})
+        meter = read_json(method_path).get("grading_cost") or {}
         saved = sum(
             len(row["usage"]) - row.get("carried_calls", 0)
             for row in grading_units.values()
@@ -259,12 +262,20 @@ def _read_units(run_dir):
             gaps.append("A rubric schedule uses a symbolic link and was skipped")
             continue
         schedule = read_json(path)
+        meter = schedule.get("rubric_cost") or {}
+        units = schedule.get("units", {})
+        recorded = sum(role["calls"] for role in meter.get("by_role", {}).values())
+        saved = sum(
+            len(row["usage"]) + row.get("unmeasured_calls", 0)
+            for row in units.values()
+        )
         if (
-            schedule.get("rubric_cost", {}).get("legacy_unmetered")
+            meter.get("legacy_unmetered")
             or "units" not in schedule
+            or recorded > saved
         ):
             gaps.append(f"Rubric plan {path.parent.name} has incomplete unit usage")
-        for uid, row in schedule.get("units", {}).items():
+        for uid, row in units.items():
             previous = rubric_units.get(uid)
             if previous is None or (row.get("attempt", 1), len(row["usage"])) > (
                 previous.get("attempt", 1),

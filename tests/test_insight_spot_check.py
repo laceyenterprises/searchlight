@@ -238,6 +238,63 @@ def test_local_default_and_noise_disabled_for_null_classes(study, monkeypatch):
         )
 
 
+def test_extractor_detects_text_and_citation_changes(study, monkeypatch):
+    run, root, _ = study
+
+    class ExtractorKernel(FakeKernel):
+        def fake(self, unit, cancelled):
+            def call(payload, tokens, timeout):
+                reply = FakeModel([])(payload)
+                for claim in reply["claims"]:
+                    if unit["job"].endswith(":ref"):
+                        claim["text"] += " Changed wording."
+                    else:
+                        claim["source"] = None
+                return Reply(reply, 10, 4, 2, 1, "subscription")
+
+            return call
+
+    with ExtractorKernel() as kernel:
+        monkeypatch.setattr(spot, "LocalKernel", lambda: kernel)
+        monkeypatch.setattr(
+            spot,
+            "worker_class_sdk",
+            lambda: SimpleNamespace(resolve_worker_class=_resolver),
+        )
+        spot.spot_check(
+            run, sample=2, role="extractor", set_root=root, reference_model=REFERENCE
+        )
+    [report] = _reports(run)
+    assert report["agreement"]["rate"] == 0
+    assert report["production_noise"]["rate"] == 0.5
+    for cell in report["cells"]:
+        [noise] = cell["noise"]
+        assert not cell["reference"]["agrees"] and cell["reference"]["score_delta"] == 0
+        assert noise["score_delta"] == 0
+        assert noise["agrees"] == (cell["arm"] == "tavily.search")
+    assert {
+        (unit["model"], tuple(unit["worker_classes"]))
+        for unit in kernel.submitted.values()
+        if unit["job"].endswith(":noise-1")
+    } == {(PRODUCTION, ("first",))}
+
+
+@pytest.mark.parametrize("command", [None, " \t"])
+def test_command_requires_prefix_before_run_lock(tmp_path, monkeypatch, command):
+    monkeypatch.setattr(
+        spot, "run_locks", lambda *a, **kw: pytest.fail("unexpected lock")
+    )
+    with pytest.raises(InsightError, match="--kernel-command is required"):
+        spot.spot_check(
+            tmp_path,
+            reference_model=REFERENCE,
+            reference_worker_class="ref",
+            sample=1,
+            kernel_kind="command",
+            kernel_command=command,
+        )
+
+
 @pytest.mark.parametrize("kernel_kind", ["local", "host", "command"])
 def test_refuse_reference_class_before_any_call(kernel_kind, tmp_path, monkeypatch):
     monkeypatch.setattr(
@@ -252,6 +309,7 @@ def test_refuse_reference_class_before_any_call(kernel_kind, tmp_path, monkeypat
             reference_worker_class="first",
             sample=1,
             kernel_kind=kernel_kind,
+            kernel_command="fixture" if kernel_kind == "command" else None,
         )
     assert not (tmp_path / "report").exists()
 

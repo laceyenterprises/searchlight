@@ -1055,6 +1055,8 @@ retentions, the estimate assumes the shortest because unit usage only records
 aggregate writes. Legacy and unpriced calls leave coverage gaps in the totals.
 Subscription and local calls have zero incremental per-call billing in the
 receipt. Metered charges without recorded dollar amounts show as unavailable.
+Units with amortized cost and no new or unmeasured calls contribute zero to
+incremental billing and to both token-price estimates.
 
 The amortized estimate uses kernel cost data first. `--plan-prices FILE` can
 supply missing estimates using actual quota attribution recorded per unit.

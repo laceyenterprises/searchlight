@@ -4,6 +4,7 @@ import pytest
 import yaml
 
 from sew import cli
+from sew.insight.cost_receipt import _read_units, cost_receipt
 from sew.insight.run import read_json, write_json
 
 
@@ -69,7 +70,15 @@ def test_receipt_arithmetic_and_snapshot_coverage(fixture, tmp_path, capsys):
     carried = _unit("production", "b")
     carried["usage"] = grade["usage"] + carried["usage"]
     carried["carried_calls"] = 1
-    write_json(run / "grading" / "units.json", {"old": grade, "new": carried})
+    fully_carried = {
+        **grade,
+        "carried_calls": 1,
+        "cost": {"amortized_subscription_usd": 0.0},
+    }
+    write_json(
+        run / "grading" / "units.json",
+        {"old": grade, "new": carried, "fully-carried": fully_carried},
+    )
     rubric = _unit("production", "c", role="writer")
     for plan in ("one", "two"):
         write_json(
@@ -122,6 +131,11 @@ def test_receipt_arithmetic_and_snapshot_coverage(fixture, tmp_path, capsys):
     assert total["amortized_usd"] == 10
     assert total["list_equivalent_usd"] == pytest.approx(3 * (1 + 0.1 + 1.2 + 1.2))
     assert total["reference_usd"] == pytest.approx(3 * (4 + 1.6 + 3.6 + 2))
+    [zero] = [row for row in receipt["rows"] if row["calls"] == 0]
+    assert zero["billed_usd"] == zero["list_equivalent_usd"] == zero["reference_usd"] == 0
+    assert receipt["percent_of_reference"]["list_equivalent"] == pytest.approx(
+        100 * 10.5 / 33.6
+    )
     assert receipt["percent_of_reference"]["amortized"] == pytest.approx(
         100 * 10 / 33.6
     )
@@ -187,3 +201,34 @@ def test_unpriced_calls_do_not_turn_into_zero(fixture):
         },
         {"unit_id": "missing-usage", "calls": 1, "reason": "token usage unavailable"},
     ]
+
+
+def test_unpriced_columns_identify_the_model_and_invalid_cache_counts(fixture):
+    run, price = fixture
+    unit = _unit("production", "a")
+    unit["usage"][0]["tokens_in"] = 400_000
+    write_json(run / "grading" / "units.json", {"invalid": unit})
+    cost_receipt(run, price_table=price, reference_model="missing-reference")
+    receipt = read_json(run / "report" / "cost-receipt.json")
+    assert receipt["total"]["list_equivalent_usd"] is None
+    assert [
+        (row["column"], row["model"], row["reason"]) for row in receipt["unpriced"]
+    ] == [
+        ("list_equivalent", "production", "invalid cache token counts"),
+        ("reference", "missing-reference", "no rate for model"),
+    ]
+
+
+def test_null_cost_metadata_and_missing_rubric_usage(fixture):
+    run, _ = fixture
+    write_json(run / "grading" / "grading.json", {"grading_cost": None})
+    schedule = run / "report-rubric" / "report-quality-v1" / "plan" / "schedule.json"
+    write_json(schedule, {"rubric_cost": None})
+    assert _read_units(run) == (
+        [],
+        ["Grading usage unavailable", "Rubric plan plan has incomplete unit usage"],
+    )
+    write_json(
+        schedule, {"rubric_cost": {"by_role": {"writer": {"calls": 1}}}, "units": {}}
+    )
+    assert _read_units(run)[1][-1] == "Rubric plan plan has incomplete unit usage"

@@ -412,6 +412,8 @@ def spot_check(
         )
     if kernel_kind != "command" and kernel_command is not None:
         raise InsightError("--kernel-command requires --kernel command")
+    if kernel_kind == "command" and not (kernel_command and kernel_command.strip()):
+        raise InsightError("--kernel-command is required with --kernel command")
     if not reference_model.strip():
         raise InsightError("--reference-model requires a nonempty model pin")
     reference_worker = _resolve_class(
