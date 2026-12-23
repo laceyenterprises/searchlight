@@ -933,15 +933,10 @@ def _profile_price_needs(directory):
             if not isinstance(model, str):
                 raise InsightError(f"{path}: params.model must be a string")
             parallel_responses = (arm, operation, model) == ("parallel", "research", "parallel")
-            # The Grok CLI selector is billed through the subscription. Its
-            # receipt reports the underlying model separately.
-            grok_subscription = (
-                arm == "grok-native" and operation in {"search", "research"}
-                and profile.get("harness") == "grok" and model == "grok-4.6"
-            )
-            if (arm, operation) not in VENDOR_MODEL_SELECTORS and not (
-                parallel_responses or grok_subscription
-            ):
+            if (
+                arm,
+                operation,
+            ) not in VENDOR_MODEL_SELECTORS and not parallel_responses:
                 models.append(model)
         models.extend(_cli_models(params.get("cli", []), path))
         # Placeholder values resolve from the run configuration.
@@ -1159,6 +1154,7 @@ def test_refreshed_rows_carry_the_refresh_date():
     }
     model_dates = {
         "gpt-6.3-astra": "2026-12-11",
+        "grok-4.6": "2026-11-17",
         "gemini-4-carbon": "2026-12-11",
         "gemini-3.8-flash": "2026-12-12",
     }

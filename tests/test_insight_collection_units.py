@@ -13,6 +13,7 @@ from uuid import UUID
 import pytest
 
 from sew import cli, live_harness
+from sew.cost_model import load_price_table, model_cost
 from sew.insight import collection_units
 from sew.insight.catalog import InsightError, load_profiles, load_shared
 from sew.insight.run import cell_path, plan_run, read_json
@@ -25,8 +26,15 @@ from test_work_unit import awaited, command_fixture
 collection = importlib.import_module("sew.insight.run")
 CLAUDE = "claude-native.search"
 CODEX = "codex-native.search"
+GROK_SEARCH = "grok-native.search"
+GROK_RESEARCH = "grok-native.research"
 EXTRACTOR = "fixture-extractor"
-CLASSES = {"claude-code": ("first",), "codex": ("second",), "extractor": ("third",)}
+CLASSES = {
+    "claude-code": ("first",),
+    "codex": ("second",),
+    "extractor": ("third",),
+    "grok": ("fourth",),
+}
 
 
 class FixtureKernel(LocalKernel):
@@ -40,6 +48,7 @@ class FixtureKernel(LocalKernel):
                 "first": {load_profiles([CLAUDE])[CLAUDE].params["model"]},
                 "second": {load_profiles([CODEX])[CODEX].params["model"]},
                 "third": {EXTRACTOR},
+                "fourth": {"grok-4.6"},
                 "replacement": {EXTRACTOR},
             },
             max_inflight=1,
@@ -160,6 +169,72 @@ def _spawn(
     return calls
 
 
+def _spawn_grok(monkeypatch, login, *, first_hold=False):
+    calls = []
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setenv("WORK_UNIT_HARNESS", "grok")
+    monkeypatch.setenv("GROK_HOME", str(login))
+    monkeypatch.setattr(collection, "now", lambda: "2026-12-22T00:00:00+00:00")
+    monkeypatch.setattr(collection, "uuid4", lambda: UUID(int=1))
+    executor = partial(collection.execute_cell, clock=lambda: 1)
+    monkeypatch.setattr(collection, "execute_cell", executor)
+    monkeypatch.setattr(collection_units, "execute_cell", executor)
+
+    def spawn(argv, *, prompt, cwd, env, protocol, limits, cancel_event=None):
+        assert protocol.harness_id == "grok"
+        assert env["GROK_HOME"] == str(login) and Path(env["HOME"]) == cwd
+        assert argv[argv.index("--tools") + 1] == "web_search,web_fetch"
+        assert "--no-subagents" in argv and prompt == ""
+        model = argv[argv.index("--model") + 1]
+        brief = Path(argv[argv.index("--prompt-file") + 1]).read_text()
+        turns = int(argv[argv.index("--max-turns") + 1])
+        calls.append((brief, model, turns, limits.timeout_seconds))
+        if cancel_event is not None:
+            assert limits.max_total_tokens == 100_000_000
+        if first_hold and len(calls) == 1:
+            return live_harness.ProcessOutcome(
+                events=[
+                    {
+                        "event": {
+                            "type": "result",
+                            "subtype": "error",
+                            "is_error": True,
+                            "errors": ["Usage limit reached"],
+                        }
+                    }
+                ],
+                exit_code=1,
+            )
+        usage = {
+            "input_tokens": 100,
+            "cache_read_input_tokens": 60,
+            "output_tokens": 10,
+        }
+        events = [
+            {"type": "message_start", "message": {"model": model, "usage": usage}},
+            {"type": "message_stop"},
+            {
+                "type": "assistant",
+                "message": {
+                    "model": model,
+                    "content": [{"type": "text", "text": "Synthetic result."}],
+                    "usage": usage,
+                },
+            },
+            {"type": "result", "subtype": "success", "num_turns": 1, "usage": usage},
+        ]
+        seen = {}
+        for event in events:
+            protocol.running_usage(event, seen)
+        assert sum(seen.values()) == 170
+        return live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=0
+        )
+
+    monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
+    return calls
+
+
 @pytest.mark.parametrize(
     ("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")]
 )
@@ -216,6 +291,118 @@ def test_native_command_cell_matches_local_bytes(tmp_path, monkeypatch, arm, har
             Path(local["run_dir"]) / path
         ).read_bytes()
     assert calls[0] == calls[1]
+
+
+@pytest.mark.parametrize("arm", [GROK_SEARCH, GROK_RESEARCH])
+def test_grok_command_cell_and_ledger_match_local_bytes(tmp_path, monkeypatch, arm):
+    calls = _spawn_grok(monkeypatch, tmp_path / "fixture-login")
+    local = _plan(tmp_path / "local", arm)
+    remote = _plan(tmp_path / "remote", arm)
+    assert collection.run(local, progress=None)["status_counts"] == {"ok": 1}
+
+    with FixtureKernel() as kernel, command_fixture(tmp_path, kernel) as (prefix, _):
+        assert (
+            cli.main(
+                [
+                    "insight",
+                    "run",
+                    "--set",
+                    SET_ID,
+                    "--state-root",
+                    str(tmp_path / "remote"),
+                    "--arms",
+                    arm,
+                    "--questions",
+                    "Q01",
+                    "--kernel",
+                    "command",
+                    "--kernel-command",
+                    shlex.join(prefix),
+                    "--grok-worker-class",
+                    "fourth",
+                ]
+            )
+            == 0
+        )
+        [(unit, retry)] = kernel.submitted
+        assert (unit["stage"], unit["role"], unit["model"], retry) == (
+            "native-cell",
+            "grok",
+            "grok-4.6",
+            None,
+        )
+        assert unit["budget"]["max_calls"] == 1
+        result = kernel.collect("searchlight", unit["unit_id"], tmp_path / "result")
+
+    for path in ("ledger.json", f"cells/Q01/{arm}.json"):
+        assert (Path(remote["run_dir"]) / path).read_bytes() == (
+            Path(local["run_dir"]) / path
+        ).read_bytes()
+    assert len(calls) == 2 and calls[0] == calls[1]
+    [row] = result["usage"]
+    assert row["model"] == "grok-4.6"
+    assert (row["tokens_in"], row["tokens_cached"], row["tokens_out"]) == (160, 60, 10)
+    assert row["tokens_cache_write"] is None
+    assert row["billing_basis"] == "subscription"
+    usage = {
+        "input": row["tokens_in"] - row["tokens_cached"],
+        "cached_input": row["tokens_cached"],
+        "output": row["tokens_out"],
+        "accounting_source": "measured",
+    }
+    table = load_price_table()
+    price = model_cost(row["model"], usage, table)
+    assert price["amount_usd"] == pytest.approx(0.00029)
+    assert price["price_as_of"] == "2026-11-17"
+    assert price["price_source"] == "https://docs.x.ai/developers/pricing"
+    long_context = model_cost(row["model"], {**usage, "input": 199_940}, table)
+    assert long_context["amount_usd"] is None
+    assert (
+        long_context["reason"]
+        == "model:grok-4.6:long_context_rate_requires_per_request_usage"
+    )
+
+
+@pytest.mark.parametrize("reason", ["provider_quota_exhausted", "sign_in_required"])
+def test_grok_host_hold_leaves_no_cell_and_resumes(tmp_path, monkeypatch, reason):
+    login = tmp_path / "fixture-login"
+    calls = _spawn_grok(
+        monkeypatch, login, first_hold=reason == "provider_quota_exhausted"
+    )
+    if reason == "sign_in_required":
+        monkeypatch.delenv("GROK_HOME")
+    plan = _plan(tmp_path, GROK_SEARCH)
+    run_dir = Path(plan["run_dir"])
+    cell = cell_path(run_dir, "Q01", GROK_SEARCH)
+
+    def disconnect(line):
+        if f" held ({reason})" in line:
+            raise KeyboardInterrupt
+
+    with FixtureKernel() as kernel:
+        options = {"collection_kernel": _config(kernel)}
+        with pytest.raises(KeyboardInterrupt):
+            collection.run(plan, progress=disconnect, **options)
+        [(unit, _)] = kernel.submitted
+        assert not cell.exists()
+        held = kernel.collect("searchlight", unit["unit_id"], tmp_path / "held")
+        assert held["reason"] == reason
+        assert (
+            held["outputs"] == [] and held["usage"] == [] and held["checkpoint"] == {}
+        )
+        ledger = read_json(run_dir / "ledger.json")
+        assert ledger["pending"]["unit_id"] == unit["unit_id"]
+        assert ledger["spent"] == {}
+        assert len(calls) == (1 if reason == "provider_quota_exhausted" else 0)
+        monkeypatch.setenv("GROK_HOME", str(login))
+        kernel.clock = 60
+        assert collection.run(_plan(tmp_path, GROK_SEARCH), progress=None, **options)[
+            "status_counts"
+        ] == {"ok": 1}
+        assert len(kernel.submitted) == 1
+
+    assert read_json(cell)["status"] == "ok"
+    assert "pending" not in read_json(run_dir / "ledger.json")
 
 
 @pytest.mark.parametrize("cap", ["run", "arm", "cell"])
@@ -556,7 +743,6 @@ def test_failed_metered_unit_reconciles_without_a_cell(tmp_path, monkeypatch):
 @pytest.mark.parametrize(
     ("arm", "auth"),
     [
-        ("grok-native.search", "account"),
         ("claude-native.research", "api-key"),
         ("openai-responses.research", "api-key"),
         (CLAUDE, "account"),

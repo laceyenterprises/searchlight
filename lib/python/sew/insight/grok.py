@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,19 +19,56 @@ from ..live_harness import (
     scrub_value,
 )
 from .answers import render
-from .native import _cost, _count, _dict, _objects
+from .native import _cost, _count, _dict, _objects, _unit_credentials, _unit_limits
 
 TOOLS = ("web_search", "web_fetch")
+_TOKEN_FIELDS = ("input_tokens", "cache_read_input_tokens", "output_tokens")
+_QUOTA_ERROR = re.compile(
+    r"\b429\b|rate.?limit|usage limit|quota exhausted", re.IGNORECASE
+)
+
+
+def _total_tokens(usage):
+    return sum(_count(usage.get(key)) for key in _TOKEN_FIELDS)
 
 
 class _MessagesProtocol(HarnessProtocol):
     harness_id = grok_harness.SPEC.id
+
+    def __init__(self):
+        self.whole_tokens = 0
+        self.stream_tokens = 0
+        self.turn_usage = {}
 
     def is_ready(self, event):
         return event.get("type") in ("message_start", "system", "assistant")
 
     def is_output(self, event):
         return event.get("type") in ("content_block_delta", "assistant")
+
+    def running_usage(self, event, seen):
+        match event.get("type"):
+            case "assistant":
+                self.whole_tokens += _total_tokens(
+                    _dict(_dict(event.get("message")).get("usage"))
+                )
+            case "message_start":
+                self.turn_usage = dict(_dict(_dict(event.get("message")).get("usage")))
+            case "message_delta":
+                self.turn_usage.update(_dict(event.get("usage")))
+            case "message_stop":
+                self.stream_tokens += _total_tokens(self.turn_usage)
+                self.turn_usage = {}
+            case "result":
+                seen["tokens"] = max(
+                    seen.get("tokens", 0), _total_tokens(_dict(event.get("usage")))
+                )
+        # A turn can be emitted in both stream and whole-message form.
+        seen["tokens"] = max(
+            seen.get("tokens", 0),
+            self.whole_tokens,
+            self.stream_tokens + _total_tokens(self.turn_usage),
+        )
 
 
 _TOOL_NAMES = {"websearch": "web_search", "webfetch": "web_fetch"}
@@ -261,11 +299,46 @@ def _receipt(events):
     return answer, model, dict(usage), observed, counts, stop_reason, failed, meta
 
 
-def grok_cell(profile, record, *, prompt, clock):
+def _check_unit_outcome(outcome, events, model_id, *, failed, worked):
+    from ..judge_transport import _WORK_UNIT_QUOTA
+    from ..kernel.runner import RunnerStop, model_matches_pin
+    from ..live_harness import AUTH_ERROR_RE
+
+    if outcome.cancelled:
+        raise RunnerStop("cancelled")
+    if outcome.budget_killed:
+        raise RunnerStop("failed", "max_tokens_exhausted")
+    for event in events:
+        if event.get("type") in {"assistant", "message_start"}:
+            served = _dict(event.get("message")).get("model")
+            if isinstance(served, str) and not model_matches_pin(model_id, served):
+                raise RunnerStop("failed", "model_pin_mismatch")
+    if failed and not worked:
+        diagnostics = "\n".join(
+            [
+                outcome.stderr_tail,
+                *(
+                    json.dumps(event, ensure_ascii=False)
+                    for event in events
+                    if event.get("type") in {"error", "result"}
+                ),
+            ]
+        )
+        if AUTH_ERROR_RE.search(diagnostics):
+            raise RunnerStop("held", "sign_in_required")
+        if _QUOTA_ERROR.search(diagnostics) or _WORK_UNIT_QUOTA.search(diagnostics):
+            raise RunnerStop("held", "provider_quota_exhausted")
+
+
+def grok_cell(profile, record, *, prompt, clock, unit_budget=None, cancelled=None):
     from ..live_harness import spawn_and_capture
     from .run import _answer_status, now
 
-    login_home = os.environ.get("GROK_HOME")
+    if unit_budget is None:
+        login_home = os.environ.get("GROK_HOME")
+    else:
+        _, auth_env, _ = _unit_credentials(profile.harness, "account")
+        login_home = auth_env["GROK_HOME"]
     if not login_home or not Path(login_home).is_absolute():
         return {**record, "status": "unavailable", "error_class": "missing_grok_home"}
     model_id = record["request"]["body"]["model"]
@@ -291,7 +364,11 @@ def grok_cell(profile, record, *, prompt, clock):
             ):
                 del env[name]
         env.update(HOME=directory, TMPDIR=directory, GROK_HOME=login_home)
-        load_gate.wait()  # With --max-load, start only when the host is quiet.
+        if unit_budget is None:
+            load_gate.wait()  # With --max-load, start only when the host is quiet.
+        limits = resolve_live_limits(config)
+        if unit_budget is not None:
+            limits = _unit_limits(limits, unit_budget)
         outcome = spawn_and_capture(
             [
                 "grok",
@@ -315,8 +392,9 @@ def grok_cell(profile, record, *, prompt, clock):
             prompt="",
             cwd=scratch,
             env=env,
-            limits=resolve_live_limits(config),
+            limits=limits,
             protocol=_MessagesProtocol(),
+            **({"cancel_event": cancelled} if unit_budget is not None else {}),
         )
     events = [entry["event"] for entry in outcome.events]
     answer, model, usage, counts, tools, stop_reason, result_failed, meta = _receipt(
@@ -337,6 +415,17 @@ def grok_cell(profile, record, *, prompt, clock):
         or any(event.get("type") == "error" for event in events)
     ):
         status, error = "failed", "harness_failed"
+    if unit_budget is not None:
+        # A hold can replay the prompt. Keep the failed cell if work already ran.
+        _check_unit_outcome(
+            outcome,
+            events,
+            model_id,
+            failed=error == "harness_failed",
+            worked=bool(
+                answer or tools or _total_tokens(usage) or outcome.running_tokens
+            ),
+        )
     result = {
         **record,
         "status": status,
