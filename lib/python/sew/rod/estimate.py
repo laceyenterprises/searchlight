@@ -1,0 +1,340 @@
+"""List-price estimates from shipped, data-free workload assumptions."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from math import comb
+
+from ..cost_model import PriceTable, model_cost, vendor_call, vendor_call_cost
+from .deployment import Deployment, ModelRoute, Setup
+from .request import Request
+
+# Input/output tokens per call at the low and high ends. No cache discount.
+QUERY_TOKENS = ((2_000, 500), (8_000, 1_500))
+REPORT_TOKENS = ((12_000, 1_500), (64_000, 6_000))
+GRADE_TOKENS = ((4_000, 1_000), (32_000, 4_000))
+AGENT_TOKENS = ((48_000, 4_000), (256_000, 32_000))
+ENDPOINT_TOKENS = ((24_000, 4_000), (192_000, 32_000))
+
+
+@dataclass(frozen=True)
+class Step:
+    id: str
+    count: int
+    model: ModelRoute | None = None
+    tokens: tuple[tuple[int, int], tuple[int, int]] = GRADE_TOKENS
+    implementation: str | None = None
+
+    def to_dict(self) -> dict:
+        row = {"id": self.id, "count": self.count}
+        if self.model is not None:
+            row.update(model=self.model.model, provider=self.model.provider)
+        if self.implementation is not None:
+            row["implementation"] = self.implementation
+        return row
+
+
+def judge_pair(deployment: Deployment) -> tuple[ModelRoute, ...]:
+    if not deployment.judges:
+        return ()
+    first, *others = deployment.judges
+    second = next((judge for judge in others if judge.provider != first.provider), None)
+    return (first, second) if second is not None else (first,)
+
+
+def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, ...]:
+    setups = [
+        deployment.setups[key] for key in request.setups if key in deployment.setups
+    ]
+    search = [setup.profile for setup in setups if setup.route == "search_writer"]
+    cells = count * len(setups)
+    result = []
+    if search:
+        # Two attempts at the shared writer, two at each cell rewrite, and one gap check.
+        calls = count * (
+            2 + sum(2 * (not p.query_variant) + bool(p.followup) for p in search)
+        )
+        result.append(
+            Step(
+                "query_writer",
+                calls,
+                deployment.query_writer,
+                QUERY_TOKENS,
+                "sew.insight.queries.write_queries",
+            )
+        )
+    result.append(Step("collect", cells))
+    if search:
+        result.append(
+            Step(
+                "report_writer",
+                count * len(search),
+                deployment.writer,
+                REPORT_TOKENS,
+                "sew.insight.rubric_reports.writer_payload",
+            )
+        )
+    if request.diligence == "verified":
+        result.extend(
+            (
+                Step("extract", cells, deployment.writer),
+                Step("cluster", count, deployment.writer),
+                Step("page_verify", 12 * cells, deployment.writer),
+                Step("agreement_conflict_source_grade", count),
+            )
+        )
+    if request.diligence != "quick":
+        result.append(Step("brief", count, deployment.writer, REPORT_TOKENS))
+    if request.diligence == "cited":
+        result.append(Step("citation_support", count, deployment.query_writer))
+    if request.publication_grade:
+        for role, judge in zip(
+            ("rubric_primary", "rubric_agreement"), judge_pair(deployment)
+        ):
+            result.append(
+                Step(
+                    role,
+                    count * comb(len(setups), 2),
+                    judge,
+                    REPORT_TOKENS,
+                    "report-quality-v1",
+                )
+            )
+        if deployment.reference_tier is not None:
+            result.append(
+                Step(
+                    "reference_tier_spot_check",
+                    1,
+                    deployment.reference_tier,
+                    REPORT_TOKENS,
+                )
+            )
+        result.append(Step("frozen_pin_manifest", 1))
+        if request.retention == "standard":
+            result.append(Step("evidence_pack", 1))
+        result.append(Step("cost_receipt", 1))
+    return tuple(step for step in result if step.count)
+
+
+def model_range(
+    model: str, tokens, table: PriceTable
+) -> tuple[float | None, float | None]:
+    def price(pair):
+        usage = {
+            "input": pair[0],
+            "output": pair[1],
+            "cache_write": 0,
+            "accounting_source": "estimate",
+        }
+        return model_cost(model, usage, table)["amount_usd"]
+
+    low, high = tokens
+    return price(low), price(high)
+
+
+def _fee(table, provider, tier, *, requests=1, extra=0):
+    call = vendor_call(
+        provider_id=provider,
+        status="ok",
+        ended_at=None,
+        pricing_tier=tier,
+        provider_units={"requests": requests, "additional_results": extra},
+    )
+    return vendor_call_cost(call, table)["amount_usd"]
+
+
+def _collection_fee(
+    setup: Setup, table: PriceTable
+) -> tuple[float | None, float | None]:
+    profile = setup.profile
+    params = profile.params
+    provider = profile.credential or setup.provider
+    row = table.vendors.get(provider, {})
+    low_calls = 1
+    high_calls = max(profile.fanout, 1) * (2 if profile.followup else 1)
+    if provider == "parallel-web":
+        if profile.operation == "search":
+            tier = f"search:{params.get('mode', 'advanced')}"
+            extra = max(
+                0,
+                params.get("advanced_settings", {}).get("max_results", profile.top_k)
+                - 10,
+            )
+            extracts = sum(
+                step.get("top_k", profile.top_k)
+                for step in profile.post_steps
+                if step.get("op") == "fetch"
+            )
+            if any(step.get("op") != "fetch" for step in profile.post_steps):
+                return None, None
+            low = _fee(table, provider, tier)
+            high = _fee(
+                table, provider, tier, requests=high_calls, extra=extra * high_calls
+            )
+            extract = (
+                _fee(table, provider, "extract:page", requests=extracts * high_calls)
+                if extracts
+                else 0
+            )
+            return (
+                low,
+                high + extract if high is not None and extract is not None else None,
+            )
+        if "processor" in params:
+            fee = _fee(table, provider, f"task:{params['processor']}")
+            return fee, fee
+        if profile.endpoint.endswith("/responses"):
+            return _fee(table, provider, "responses:low"), _fee(
+                table, provider, "responses:high"
+            )
+        return None, None
+    if provider == "exa" and not profile.post_steps:
+        if profile.operation == "research":
+            fee = _fee(table, provider, f"agent:{params.get('effort')}")
+            return fee, fee
+        tier = f"search:{params.get('type', 'auto')}"
+        extra = max(0, params.get("numResults", profile.top_k) - 10)
+        high = _fee(
+            table, provider, tier, requests=high_calls, extra=extra * high_calls
+        )
+        if high is not None and params.get("contents", {}).get("text"):
+            contents = _fee(
+                table,
+                provider,
+                "contents:page",
+                requests=params.get("numResults", profile.top_k) * high_calls,
+            )
+            high = high + contents if contents is not None else None
+        return _fee(table, provider, tier, requests=low_calls), high
+    if provider == "brave" and profile.operation == "search" and not profile.post_steps:
+        return _fee(table, provider, "search:request"), _fee(
+            table, provider, "search:request", requests=high_calls
+        )
+    if (
+        provider == "perplexity"
+        and profile.endpoint.endswith("/search")
+        and not profile.post_steps
+    ):
+        tier = "search:fast" if params.get("search_mode") == "fast" else "search:web"
+        return _fee(table, provider, tier), _fee(
+            table, provider, tier, requests=high_calls
+        )
+    if (
+        provider == "firecrawl"
+        and row.get("meter") == "credits"
+        and type(params.get("maxCredits")) is int
+    ):
+        limit = params["maxCredits"]
+        return row["usd_per_credit"], limit * row.get(
+            "usd_per_credit_upper_bound", row["usd_per_credit"]
+        )
+    return None, None
+
+
+def setup_range(setup: Setup, table: PriceTable) -> tuple[float | None, float | None]:
+    profile = setup.profile
+    model = profile.params.get("model")
+    if setup.route == "agent" or setup.provider in {
+        "anthropic",
+        "openai",
+        "xai",
+        "gemini",
+    }:
+        tokens = AGENT_TOKENS if setup.route == "agent" else ENDPOINT_TOKENS
+        low, high = model_range(model, tokens, table)
+        if low is None or high is None:
+            return None, None
+        # Agent sessions use the vendor's search tools. Count estimated tool calls
+        # independently of the input tokens consumed by retrieved pages.
+        fees = {
+            "anthropic": ("claude-code-native", "search:request"),
+            "openai": ("openai", "web_search"),
+            "xai": ("xai", "web_search"),
+            "gemini": ("gemini", "google_search"),
+        }
+        if setup.provider not in fees:
+            return None, None
+        provider, tier = fees[setup.provider]
+        tools = profile.params.get("tools", [])
+        configured_limit = next(
+            (
+                tool["max_uses"]
+                for tool in tools
+                if tool.get("name") == "web_search" and "max_uses" in tool
+            ),
+            32,
+        )
+        fee_low = _fee(table, provider, tier)
+        fee_high = _fee(
+            table,
+            provider,
+            tier,
+            requests=profile.params.get("max_tool_calls", configured_limit),
+        )
+        return (
+            low + fee_low if fee_low is not None else None,
+            high + fee_high if fee_high is not None else None,
+        )
+    return _collection_fee(setup, table)
+
+
+def estimate(
+    request: Request,
+    deployment: Deployment,
+    question_count: int,
+    pipeline: tuple[Step, ...],
+) -> dict:
+    known_low, known_high, unpriced_setups, unpriced_steps = [], [], [], []
+    for step in pipeline:
+        if step.model is None:
+            continue
+        low, high = model_range(step.model.model, step.tokens, deployment.prices)
+        if low is None or high is None:
+            unpriced_steps.append(step.id)
+        else:
+            known_low.append(low * step.count)
+            known_high.append(high * step.count)
+    by_setup = {}
+    long_context = False
+    for key in request.setups:
+        if key not in deployment.setups:
+            continue
+        setup = deployment.setups[key]
+        low, high = setup_range(setup, deployment.prices)
+        if low is None or high is None:
+            unpriced_setups.append(key)
+            by_setup[key] = {"low_usd": None, "high_usd": None}
+        else:
+            known_low.append(low * question_count)
+            known_high.append(high * question_count)
+            by_setup[key] = {
+                "low_usd": low * question_count,
+                "high_usd": high * question_count,
+            }
+        if (
+            setup.route == "search_writer"
+            and unpriced_steps
+            and any(s in unpriced_steps for s in ("query_writer", "report_writer"))
+        ):
+            if key not in unpriced_setups:
+                unpriced_setups.append(key)
+        model = setup.profile.params.get("model")
+        long_context |= (
+            setup.route == "agent"
+            or "max_short_context_input_tokens"
+            in deployment.prices.models.get(model, {})
+        )
+    complete = not (unpriced_setups or unpriced_steps)
+    low, high = math.fsum(known_low), math.fsum(known_high)
+    return {
+        "basis": "list price, conservative token and call estimates",
+        "high_is_modeled_upper_bound": long_context,
+        "low_usd": low if complete else None,
+        "high_usd": high if complete else None,
+        "known_low_usd": low if known_low else None,
+        "known_high_usd": high if known_high else None,
+        "collection_by_setup": by_setup,
+        "unpriced_setups": unpriced_setups,
+        "unpriced_steps": unpriced_steps,
+    }

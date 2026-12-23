@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rod-request/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "kit", "input", "routes", "setups", "diligence", "retention", "keys", "budget"],
+  "properties": {
+    "schema": {"const": "rod-request/v1"},
+    "kit": {"$ref": "#/$defs/id"},
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "questions": {"$ref": "#/$defs/questions"},
+        "topic_draft": {"$ref": "#/$defs/draft_id"},
+        "kit_fields": {"type": "object"}
+      },
+      "oneOf": [{"required": ["questions"]}, {"required": ["topic_draft"]}]
+    },
+    "routes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["endpoint", "search_writer", "agent"]}},
+    "setups": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "diligence": {"enum": ["quick", "cited", "verified"]},
+    "publication_grade": {"type": "boolean", "default": false},
+    "retention": {"enum": ["standard", "no_capture", "zdr"]},
+    "keys": {"enum": ["host", "byok"]},
+    "zdr_self_attested": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "sharing": {"enum": ["private", "team"], "default": "private"},
+    "never_send": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_usd"],
+      "properties": {
+        "max_usd": {"type": "number", "minimum": 0},
+        "max_model_calls": {"type": "integer", "minimum": 0},
+        "deadline_minutes": {"type": "number", "exclusiveMinimum": 0}
+      }
+    }
+  },
+  "if": {"required": ["zdr_self_attested"]},
+  "then": {"properties": {"keys": {"const": "byok"}}},
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$(?![\\s\\S])"},
+    "draft_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,47}$(?![\\s\\S])"},
+    "questions": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"$ref": "#/$defs/text"}}
+  }
+}

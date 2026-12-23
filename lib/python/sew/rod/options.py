@@ -1,0 +1,420 @@
+"""The compatibility decision shared by planners and desk clients."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
+from datetime import date
+
+from .budget import BudgetContext
+from .deployment import RETENTION_MODES, ROUTES, Deployment, Kit, ModelRoute, Setup
+from .estimate import estimate, judge_pair, setup_range, steps
+from .request import Keys, Request, Retention, Sharing, finite_amount
+
+DILIGENCE_LIMITS = {"quick": (1, 1), "cited": (1, 2), "verified": (2, 4)}
+
+
+@dataclass(frozen=True)
+class ExpansionOptions:
+    retention: Retention = "standard"
+    keys: Keys = "host"
+    zdr_self_attested: tuple[str, ...] = ()
+    sharing: Sharing = "private"
+    max_usd: float = 0.25
+
+
+def _option(reason: str | None = None, **details) -> dict:
+    return {"available": reason is None, "reason": reason or "Available.", **details}
+
+
+def _sharing(retention: Retention, sharing: Sharing) -> dict:
+    if retention != "standard" and sharing == "team":
+        return _option("Only standard runs can be shared with the team.")
+    return _option()
+
+
+def _keys(deployment: Deployment, keys: Keys) -> dict:
+    if keys == "host" and deployment.profile == "public":
+        return _option("The public profile requires your own API keys.")
+    return _option()
+
+
+def _provider(request, deployment, provider, route, execution) -> dict:
+    if provider in deployment.disabled_providers:
+        return _option("The provider is disabled for this deployment.")
+    if request.retention != "standard" and execution in {"pool", "subscription"}:
+        return _option(
+            "This route stores content. No capture and ZDR require Local API-key access."
+        )
+    if request.retention != "zdr":
+        return _option()
+    rule = deployment.zdr.get((provider, route), deployment.zdr.get((provider, None)))
+    if rule is None or rule.basis == "unavailable":
+        return _option("This provider route has no ZDR basis.")
+    if rule.basis == "account_attested":
+        if request.keys == "byok":
+            if not deployment.byok_self_attestation:
+                return _option("This deployment disables BYOK self-attestation.")
+            if provider not in request.zdr_self_attested:
+                return _option("Your key needs a ZDR self-attestation for this run.")
+            label = "self-attested by the user"
+            metadata = {}
+        else:
+            account = deployment.host_accounts.get(provider)
+            attestation = next(
+                (
+                    row
+                    for row in deployment.attestations
+                    if account
+                    and row.account == account
+                    and row.provider == provider
+                    and not row.revoked
+                ),
+                None,
+            )
+            if attestation is None:
+                return _option(
+                    "The paying host account has no active admin ZDR attestation."
+                )
+            label = "admin-attested team account"
+            metadata = {
+                "attested_by": attestation.attested_by,
+                "attested_at": attestation.attested_at,
+            }
+    else:
+        label = {
+            "default_endpoint": "default ZDR endpoint",
+            "verified_header": "verified header",
+            "per_request": "per-request control",
+        }[rule.basis]
+        metadata = {}
+    return _option(
+        zdr={
+            "basis": rule.basis,
+            "label": label,
+            "controls": dict(rule.controls),
+            "disabled_features": list(rule.disabled_features),
+            **metadata,
+        }
+    )
+
+
+def _model(request, deployment: Deployment, model: ModelRoute) -> dict:
+    return _provider(request, deployment, model.provider, model.route, model.execution)
+
+
+def _agent_route(deployment: Deployment) -> dict:
+    if deployment.profile == "public":
+        return _option("The agent route is disabled in the public profile.")
+    return _option()
+
+
+def _setup(request, deployment: Deployment, setup: Setup) -> dict:
+    if not setup.profile.runnable:
+        return _option("The underlying profile is not runnable in this deployment.")
+    execution = setup.execution
+    if setup.route == "agent":
+        route = _agent_route(deployment)
+        if not route["available"]:
+            return route
+        if deployment.team_mode:
+            if setup.profile.arm_id not in deployment.pool_agents:
+                return _option("This agent setup is not available as a team pool unit.")
+            execution = "pool"
+    provider = _provider(
+        request, deployment, setup.provider, setup.provider_route, execution
+    )
+    if not provider["available"]:
+        return provider
+    controls = {setup.provider_route: provider["zdr"]} if "zdr" in provider else {}
+    # Post-collection API calls also need a basis on the route they will use.
+    if setup.provider == "parallel" and setup.profile.post_steps:
+        extract_route = "extract" + setup.provider_route.removeprefix("search")
+        extract = _provider(
+            request, deployment, setup.provider, extract_route, execution
+        )
+        if not extract["available"]:
+            return extract
+        if "zdr" in extract:
+            controls[extract_route] = extract["zdr"]
+    if setup.provider == "firecrawl" and setup.profile.params.get("scrapeOptions"):
+        scrape = _provider(request, deployment, setup.provider, "scrape", execution)
+        if not scrape["available"]:
+            return scrape
+        if "zdr" in scrape:
+            controls["scrape"] = scrape["zdr"]
+    if setup.route == "search_writer":
+        for model in (deployment.query_writer, deployment.writer):
+            option = _model(request, deployment, model)
+            if not option["available"]:
+                return _option(
+                    f"Search writer requires {model.provider}: {option['reason']}"
+                )
+    return {**provider, "zdr_routes": controls} if controls else provider
+
+
+def _budget(
+    cap: float, estimated_high: float | None, context: BudgetContext | None
+) -> dict:
+    if not finite_amount(cap):
+        return _option("The spend cap must be finite and non-negative.")
+    if context is not None:
+        if not finite_amount(context.per_run_usd) or not finite_amount(
+            context.remaining_monthly_usd
+        ):
+            return _option("No valid user budget is available.")
+        if cap > context.per_run_usd:
+            return _option("The requested cap exceeds your per-run cap.")
+        if cap > context.remaining_monthly_usd:
+            return _option(
+                "The requested cap exceeds your remaining monthly budget after open reservations."
+            )
+    if estimated_high is not None and estimated_high > cap:
+        return _option("The estimated cost exceeds budget.max_usd.")
+    return _option()
+
+
+def _intake(request: Request, kit: Kit) -> dict:
+    if any(key not in kit.fields for key in request.kit_fields):
+        return _option("An intake field is not offered by the selected kit.")
+    if any(
+        not isinstance(value, str) or not value.strip()
+        for value in request.kit_fields.values()
+    ):
+        return _option("Kit intake fields must be non-empty strings.")
+    if request.kit != "legal":
+        return _option()
+    jurisdiction = request.kit_fields.get("jurisdiction")
+    if not isinstance(jurisdiction, str) or not jurisdiction.strip():
+        return _option("The legal kit requires a jurisdiction.")
+    as_of = request.kit_fields.get("as_of")
+    try:
+        if date.fromisoformat(as_of).isoformat() == as_of:
+            return _option()
+    except (ValueError, TypeError):
+        pass
+    return _option("The legal kit requires an as-of date (YYYY-MM-DD).")
+
+
+def _diligence(level: str, count: int) -> dict:
+    minimum, maximum = DILIGENCE_LIMITS[level]
+    if minimum <= count <= maximum:
+        return _option()
+    if minimum == maximum:
+        return _option("Quick diligence requires exactly one setup.")
+    return _option(
+        f"{level.capitalize()} diligence requires {minimum}–{maximum} setups."
+    )
+
+
+def _publication(request: Request, deployment: Deployment) -> dict:
+    if request.diligence != "verified" or len(request.setups) < 2:
+        return _option(
+            "Publication grade requires verified diligence and at least two setups."
+        )
+    if len(judge_pair(deployment)) < 2:
+        return _option(
+            "Publication grade requires two judge models from different vendors."
+        )
+    for judge in judge_pair(deployment):
+        option = _model(request, deployment, judge)
+        if not option["available"]:
+            return _option(
+                f"Publication grade requires {judge.provider}: {option['reason']}"
+            )
+    if request.retention != "standard":
+        return _option(evidence_pack=False, grade_card="graded, not reproducible")
+    return _option(evidence_pack=True)
+
+
+def _result(options: dict, selected: list[dict]) -> dict:
+    reasons = list(
+        dict.fromkeys(
+            option["reason"] for option in selected if not option["available"]
+        )
+    )
+    return {**_option(reasons[0] if reasons else None), "reasons": reasons, **options}
+
+
+def evaluate(
+    request: Request | ExpansionOptions,
+    deployment: Deployment,
+    budget_context: BudgetContext | None = None,
+    *,
+    question_count: int | None = None,
+    expansion_estimate: float | None = None,
+) -> dict:
+    """Return selected-request eligibility and every option, without calls or writes."""
+    keys = {key: _keys(deployment, key) for key in ("host", "byok")}
+    sharing = {key: _sharing(request.retention, key) for key in ("private", "team")}
+    retention = {
+        mode: _option("This retention mode is disabled for the deployment.")
+        if mode not in deployment.retention_modes
+        else _sharing(mode, request.sharing)
+        for mode in RETENTION_MODES
+    }
+    defaults = {
+        "keys": keys,
+        "sharing": sharing,
+        "retention": retention,
+        "byok_self_attestation": deployment.byok_self_attestation,
+        "kernel": "local" if request.retention != "standard" else deployment.kernel,
+    }
+    selected = [
+        keys[request.keys],
+        sharing[request.sharing],
+        retention[request.retention],
+    ]
+    if isinstance(request, ExpansionOptions):
+        if request.keys == "host" and request.zdr_self_attested:
+            selected.append(
+                _option("ZDR self-attestation applies only to your own keys.")
+            )
+        expansion = _model(request, deployment, deployment.expansion)
+        if (
+            expansion["available"]
+            and request.retention == "standard"
+            and deployment.kernel != "local"
+            and deployment.expansion.execution != "pool"
+        ):
+            expansion = _option(
+                "Topic expansion is unavailable on the configured kernel."
+            )
+        budget = _budget(request.max_usd, expansion_estimate, budget_context)
+        return _result(
+            {**defaults, "expansion": expansion, "budget": budget},
+            [*selected, expansion, budget],
+        )
+
+    count = question_count if question_count is not None else len(request.questions)
+    kit = deployment.kits.get(request.kit)
+    kits = {
+        key: _intake(replace(request, kit=key), spec)
+        for key, spec in deployment.kits.items()
+    }
+    selected.append(
+        kits.get(request.kit, _option("This kit is not offered by the deployment."))
+    )
+    setup_options = {
+        key: _setup(request, deployment, setup)
+        for key, setup in deployment.setups.items()
+    }
+    setups = {}
+    for key, setup in deployment.setups.items():
+        option = setup_options[key]
+        if (
+            option["available"]
+            and kit is not None
+            and kit.setups is not None
+            and key not in kit.setups
+        ):
+            option = _option("This setup is not offered by the selected kit.")
+        if option["available"] and setup.route not in request.routes:
+            option = _option("Choose the setup's research route first.")
+        setups[key] = {**option, "route": setup.route, "provider": setup.provider}
+    selected.extend(
+        setups.get(key, _option("A selected setup is not offered by the deployment."))
+        for key in request.setups
+    )
+    routes = {}
+    for route in ROUTES:
+        options = [
+            setup_options[key]
+            for key, setup in deployment.setups.items()
+            if setup.route == route
+            and (kit is None or kit.setups is None or key in kit.setups)
+        ]
+        if route == "agent" and not (agent := _agent_route(deployment))["available"]:
+            routes[route] = agent
+        elif not options:
+            routes[route] = _option(
+                "No setups for this route are offered by the kit and deployment."
+            )
+        elif any(option["available"] for option in options):
+            routes[route] = _option()
+        else:
+            reason = (
+                options[0]["reason"]
+                if len({opt["reason"] for opt in options}) == 1
+                else "No setup on this route is compatible. See setup reasons."
+            )
+            routes[route] = _option(reason)
+    selected.extend(routes[route] for route in request.routes)
+    diligence = {
+        level: _diligence(level, len(request.setups)) for level in DILIGENCE_LIMITS
+    }
+    selected.append(diligence[request.diligence])
+    publication = _publication(request, deployment)
+    if request.publication_grade:
+        selected.append(publication)
+    pipeline = steps(request, deployment, count)
+    models = {
+        step.id: _model(request, deployment, step.model)
+        for step in pipeline
+        if step.model is not None
+    }
+    selected.extend(
+        _option(f"{role} requires a compatible model: {option['reason']}")
+        for role, option in models.items()
+        if not option["available"]
+    )
+    prices = estimate(request, deployment, count, pipeline) if count else None
+    budget = _budget(
+        request.budget.max_usd,
+        prices["known_high_usd"] if prices else None,
+        budget_context,
+    )
+    selected.append(budget)
+    return _result(
+        {
+            **defaults,
+            "kits": kits,
+            "routes": routes,
+            "setups": setups,
+            "diligence": diligence,
+            "publication_grade": publication,
+            "models": models,
+            "budget": budget,
+            "estimate": prices,
+        },
+        selected,
+    )
+
+
+def catalog(deployment: Deployment) -> dict:
+    """Describe the deployment inventory and per-cell collection prices offline."""
+    setups = {}
+    baseline = ExpansionOptions(
+        keys="byok" if deployment.profile == "public" else "host"
+    )
+    for key, setup in deployment.setups.items():
+        low, high = setup_range(setup, deployment.prices)
+        setups[key] = {
+            **_setup(baseline, deployment, setup),
+            "route": setup.route,
+            "provider": setup.provider,
+            "provider_route": setup.provider_route,
+            "profile_digest": setup.profile.sha256,
+            "collection_low_usd": low,
+            "collection_high_usd": high,
+            "priced": low is not None and high is not None,
+        }
+    return {
+        "kits": {
+            key: {
+                "setups": sorted(kit.setups if kit.setups is not None else setups),
+                "fields": list(kit.fields),
+            }
+            for key, kit in deployment.kits.items()
+        },
+        "routes": list(ROUTES),
+        "setups": setups,
+        "diligence": {
+            key: {"min_setups": limits[0], "max_setups": limits[1]}
+            for key, limits in DILIGENCE_LIMITS.items()
+        },
+        "retention": list(deployment.retention_modes),
+        "keys": [
+            key for key in ("host", "byok") if _keys(deployment, key)["available"]
+        ],
+        "byok_self_attestation": deployment.byok_self_attestation,
+    }

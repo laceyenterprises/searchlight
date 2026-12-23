@@ -567,8 +567,13 @@ def parse_profile(doc: Mapping[str, Any], where: str) -> Profile:
     )
 
 
-def load_profiles(arms: list[str] | None = None, *, directory: Path | None = None,
-                  include_pending: bool = False) -> dict[str, Profile]:
+def load_profiles(
+    arms: list[str] | None = None,
+    *,
+    directory: Path | None = None,
+    include_pending: bool = False,
+    include_variants: bool = False,
+) -> dict[str, Profile]:
     """Every default arm, or the named arm ids (``exa.search``) or vendors (``exa``)."""
     folder = directory or module_root() / PROFILE_DIR
     profiles: dict[str, Profile] = {}
@@ -579,9 +584,13 @@ def load_profiles(arms: list[str] | None = None, *, directory: Path | None = Non
         if path.name != f"{profile.arm_id}.json":
             raise InsightError(f"{path}: file name must be {profile.arm_id}.json")
         profiles[profile.arm_id] = profile
-    defaults = {k: p for k, p in profiles.items() if p.default_arm or (include_pending and p.terms_pending)}
+    defaults = {
+        k: p
+        for k, p in profiles.items()
+        if p.default_arm or (include_pending and p.terms_pending)
+    }
     if not arms:
-        return defaults
+        return profiles if include_variants else defaults
     chosen: dict[str, Profile] = {}
     for name in arms:
         exact = {k: p for k, p in profiles.items() if k == name}

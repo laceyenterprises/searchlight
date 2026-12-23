@@ -904,6 +904,61 @@
           "codeSource": "lib/python/sew/kernel/local.py:_run/_publish"
         }
       ]
+    },
+    {
+      "id": "searchlight.rod-topic-draft",
+      "owner": "tools/searchlight",
+      "codeSources": [
+        "lib/python/sew/rod/drafts.py:expand",
+        "lib/python/sew/rod/drafts.py:freeze"
+      ],
+      "states": [
+        {
+          "name": "expanding",
+          "terminal": false,
+          "exitOwner": "Topic expansion adapter",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "The adapter supplies its own request timeout. The draft is held in memory during the call."
+        },
+        {
+          "name": "awaiting_review",
+          "terminal": false,
+          "exitOwner": "Draft owner",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "Standard drafts have no review deadline. No-capture and ZDR drafts expire after one hour."
+        },
+        {
+          "name": "frozen",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "id": "searchlight.rod-topic-draft.admit",
+          "from": "[*]",
+          "to": "expanding",
+          "trigger": "admit",
+          "codeSource": "lib/python/sew/rod/drafts.py:expand"
+        },
+        {
+          "id": "searchlight.rod-topic-draft.propose",
+          "from": "expanding",
+          "to": "awaiting_review",
+          "trigger": "propose",
+          "codeSource": "lib/python/sew/rod/drafts.py:expand"
+        },
+        {
+          "id": "searchlight.rod-topic-draft.freeze",
+          "from": "awaiting_review",
+          "to": "frozen",
+          "trigger": "freeze",
+          "codeSource": "lib/python/sew/rod/drafts.py:freeze"
+        }
+      ]
     }
   ],
   "dispositions": [
@@ -1784,6 +1839,17 @@
       "observed['status'] in {'failed', 'cancelled'}",
       "observed['status'] not in TERMINAL",
       "result['status'] != 'succeeded'"
+    ],
+    "rod/cli.py": [
+      "response.status_code != 200",
+      "state: draft.state"
+    ],
+    "rod/drafts.py": [
+      "state='awaiting_review'",
+      "state='frozen'"
+    ],
+    "rod/estimate.py": [
+      "status='ok'"
     ]
   },
   "inventoryNotes": [
