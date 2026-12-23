@@ -101,9 +101,10 @@ sew insight publish --run software-factories-2026-11-20261111 --to reports/2026-
 Use `--kernel host` to submit collection units to the resolved host, or
 `--kernel command --kernel-command 'kernel-cli unit'` to use an external kernel.
 The shared writer submits one unit per question and uses the pinned
-`--extractor-model` with `--extractor-worker-class`. Eligible Claude Code and
-Codex profiles submit one unit per cell. Use `--claude-code-worker-class` or
-`--codex-worker-class` for the native profiles you selected. Worker-class flags
+`--extractor-model` with `--extractor-worker-class`. Eligible Claude Code,
+Codex and Grok profiles submit one unit per cell. Select classes with
+`--claude-code-worker-class`, `--codex-worker-class` or `--grok-worker-class`
+for the native profiles you selected. Worker-class flags
 accept ordered, comma-separated lists. Choose classes that serve the profile's
 exact model and harness. Use separate runs to select different classes for
 native profiles with different model pins on the same harness.
@@ -116,10 +117,14 @@ SEW_HARNESS_LIVE=1 sew insight run --set software-factories-2026-11 \
   --claude-code-worker-class native-class
 ```
 
-The kernel supplies model access for these units. `--harness-auth broker`
-requests subscription access for native cells. The default API-key mode
-requires a metered key from the kernel. Explicit `--harness-auth account`
-keeps native cells on their local login. Grok keeps its `GROK_HOME` login, and
+The kernel supplies model access for these units. For Claude Code and Codex,
+`--harness-auth broker` requests subscription access, the default API-key mode
+requires a metered key from the kernel, and `--harness-auth account` keeps the
+cells on their local login. Grok uses its CLI login with both `account` and
+`broker` and submits units with either setting under Host and Command kernels.
+Those runs require `--grok-worker-class` or `SEW_GROK_WORKER_CLASS`. Use
+`--kernel local` for local Grok collection. See the
+[research desk](../research-desk/README.md#grok-agent-work-units).
 HTTP requests and their follow-up checks run locally. Local follow-up checks
 use the selected `--extractor-worker-class` when provided. A held native unit keeps
 its spend reservation until the kernel finishes. The cell appears only after
@@ -1188,10 +1193,12 @@ can set `WORK_UNIT_RUNNER_CODE_REF` to the ref that built the installed wheel.
 The kernel supplies the attempt as `WORK_UNIT_ATTEMPT` (default 1 when run
 manually) and provides model access in its environment.
 
-- For harness credentials, set `WORK_UNIT_HARNESS` to `claude-code` or `codex`.
+- For harness credentials, set `WORK_UNIT_HARNESS` to `claude-code`, `codex`
+  or `grok`.
   The runner accepts `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY` for Claude
   Code, and an explicit `CODEX_HOME` with provisioned `auth.json` or
-  `OPENAI_API_KEY` for Codex.
+  `OPENAI_API_KEY` for Codex. Grok native collection requires an absolute
+  `GROK_HOME` with a provisioned CLI login.
 - For a model route, set `WORK_UNIT_MODEL_BASE_URL` and `WORK_UNIT_MODEL_TOKEN`.
   The base URL ends at the API prefix, such as `/v1`. The runner posts to its
   OpenAI-compatible `chat/completions` endpoint using bearer auth. Set

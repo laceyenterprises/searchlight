@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
+from ..harnesses.grok import SPEC as GROK_SPEC
 from ..judge_transport import (
     DEFAULT_JUDGE_MAX_TOTAL_TOKENS,
     DEFAULT_JUDGE_TIMEOUT_SECONDS,
@@ -23,13 +24,15 @@ from .catalog import InsightError, parse_profile, parse_shared, request_body
 from .queries import WriterReplyError, write_queries
 from .run import ModelCallLimit, execute_cell, json_text, read_json, write_json
 
-NATIVE_HARNESSES = frozenset({"claude-code", "codex"})
+NATIVE_HARNESSES = frozenset({"claude-code", "codex", GROK_SPEC.id})
 APP = "searchlight"
 INPUT = "collection.json"
 OUTPUT = "collection-result.json"
 
 
 def native_unit(profile, auth_mode):
+    if profile.harness == GROK_SPEC.id:
+        return auth_mode == "account"
     return profile.harness in NATIVE_HARNESSES and auth_mode in {"api-key", "broker"}
 
 
@@ -114,9 +117,20 @@ def run_collection_task(
                 cancelled=cancelled,
             )
             metered = record.get("usage") or {}
+            value = {"record": record, "attempted": attempted}
+            if role == GROK_SPEC.id:
+                # Messages usage reports uncached input and cache reads separately.
+                cached = metered.get("cache_read_input_tokens", 0)
+                return Reply(
+                    value,
+                    metered.get("input_tokens", 0) + cached,
+                    metered.get("output_tokens", 0),
+                    cached,
+                    billing_basis="subscription",
+                )
             cached = metered.get("cached_input", 0)
             return Reply(
-                {"record": record, "attempted": attempted},
+                value,
                 metered.get("input", 0) + cached,
                 metered.get("output", 0) + metered.get("reasoning", 0),
                 cached,

@@ -120,3 +120,23 @@ The commands read the bench's own `SEW_CONFIG` file. The `rod` settings used her
 Use `sew.rod.request.load_request` to load the schema-validated request and `sew.rod.options.evaluate` to get availability and reasons. `sew.rod.planner.plan` uses that same decision. Pass a draft resolver to `plan` and the frozen question count to `evaluate` when evaluating a frozen draft without compiling it. Both accept the same optional `BudgetContext` from `sew.rod.budget`.
 
 The `Deployment` input supplies kits, provider availability, model choices, ZDR route rules and account attestations. A missing ZDR rule is refused. The standalone configuration supplies no provider ZDR registry or account attestations in this release. `sew.rod.drafts.expand` takes an injected model adapter and operation-scoped `BudgetHooks`. The adapter receives the retention controls and output bound. The hooks admit the cap and meter the call with a matching ID on success or failure. The caller owns settlement, and the default `NO_BUDGET` holds and charges nothing.
+
+## Grok agent work units
+
+The `grok-native.search` and `grok-native.research` profiles use the existing
+native collection runner. For a Host or Command kernel, select an ordered
+list of eligible classes with `insight run --grok-worker-class A[,B,...]` or
+the `SEW_GROK_WORKER_CLASS` environment variable. Every candidate must serve
+the profile's `grok-4.6` pin. The kernel must provision the Grok harness and
+its `GROK_HOME` in the runner environment.
+
+Before any model work, Grok quota and sign-in diagnostics hold the unit and
+keep its reservation with no cell receipt. This includes diagnostics in an
+error result and sign-in diagnostics from a boot timeout. After recovery,
+resume the existing unit to settle the reservation.
+
+Local collection remains the default and uses the local Grok login. Both paths
+write subscription cell and ledger receipts. A unit's token usage supports a
+separate API list-price estimate for uncached input, cache reads, and output.
+The estimate is unavailable when aggregate prompt usage reaches the
+long-context threshold and per-request counts are unavailable.
