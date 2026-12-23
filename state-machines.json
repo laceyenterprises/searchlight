@@ -1800,6 +1800,7 @@
       "status='cancelled'",
       "status='failed'",
       "stop.status != 'held'",
+      "stop.status == 'failed'",
       "sum((entry.status not in TERMINAL for (owner, _), entry in self._units.items() if owner == app)) >= cap"
     ],
     "kernel/runner.py": [
