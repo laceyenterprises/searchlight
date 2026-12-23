@@ -1780,6 +1780,7 @@
     ],
     "insight/collection_units.py": [
       "(previous['attempt'], previous['status']) != (observed['attempt'], observed['status'])",
+      "observed['status'] != 'succeeded'",
       "observed['status'] in {'failed', 'cancelled'}",
       "observed['status'] not in TERMINAL",
       "result['status'] != 'succeeded'"
