@@ -1888,6 +1888,12 @@
     "insight/grade_replay.py": [
       "data['status'] != 'succeeded'"
     ],
+    "insight/spot_check.py": [
+      "record['status'] != 'ok'",
+      "result['status'] != 'succeeded'",
+      "row.get('status') != 'succeeded'",
+      "state['status'] in {'failed', 'cancelled'}"
+    ],
     "insight/grade_units.py": [
       "plan[1]['status'] not in TERMINAL",
       "previous['status'] != state['status']",
