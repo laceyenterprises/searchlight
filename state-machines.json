@@ -1751,7 +1751,7 @@
       "status='error'"
     ],
     "insight/grok.py": [
-      "outcome = spawn_and_capture(['grok', '--prompt-file', str(prompt_file), '--cwd', directory, '--model', model_id, '--output-format', 'streaming-messages-json', '--always-approve', '--no-auto-update', '--no-subagents', '--no-memory', '--max-turns', str(record['budget']['max_turns']), '--tools', ','.join(TOOLS)], prompt='', cwd=scratch, env=env, limits=resolve_live_limits(config), protocol=_MessagesProtocol())",
+      "outcome = spawn_and_capture(['grok', '--prompt-file', str(prompt_file), '--cwd', directory, '--model', model_id, '--output-format', 'streaming-messages-json', '--always-approve', '--no-auto-update', '--no-subagents', '--no-memory', '--max-turns', str(record['budget']['max_turns']), '--tools', ','.join(TOOLS)], prompt='', cwd=scratch, env=env, limits=limits, protocol=_MessagesProtocol(), **{'cancel_event': cancelled} if unit_budget is not None else {})",
       "outcome.exit_code != 0",
       "outcome.spawn_error is not None",
       "status = _answer_status(answer)",
