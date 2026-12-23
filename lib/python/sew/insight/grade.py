@@ -1808,7 +1808,7 @@ def grade_run(
 
     worker_classes = worker_classes or {}
     if grade_kernel is not None:
-        from .grade_units import GradeTask, GradeUnits
+        from .grade_units import GradeTask, GradeUnits, extract_task_inputs
 
         if worker_classes or claude_token_pool or before_model_call:
             raise InsightError(
@@ -2576,67 +2576,23 @@ def grade_run(
                         save(out, {**artifact, "claims": result["claims"]})
                         del pending_extract_sources[path]
 
-                    # The runner needs only the material used by extract_cell.
-                    material = {
-                        key: record[key] for key in ("kind", "notices") if key in record
-                    }
-                    material["items"] = [
-                        {
-                            key: item[key]
-                            for key in (
-                                "url",
-                                "title",
-                                "published",
-                                "text",
-                                "page_text",
-                            )
-                            if key in item
-                        }
-                        for item in record.get("items") or ()
-                    ]
-                    material["response"] = bool(record.get("response"))
-                    unit_rendered = rendered
-                    if (
-                        unit_rendered is None
-                        and material["response"]
-                        and (
-                            not record.get("items")
-                            or (
-                                extraction_version == EXTRACT_V2
-                                and record.get("kind") == "answer"
-                            )
-                        )
-                    ):
-                        unit_rendered = _rendered(record)
+                    inputs = extract_task_inputs(
+                        record,
+                        question,
+                        digest,
+                        rendered,
+                        extraction_version,
+                        extract_mode,
+                    )
                     pending_extract_sources[path] = {
                         source["url"]
                         for source in [
-                            *material["items"],
-                            *(
-                                unit_rendered.sources
-                                if unit_rendered is not None
-                                else ()
-                            ),
+                            *inputs["record"]["items"],
+                            *(inputs["rendered"][1] if inputs["rendered"] else ()),
                         ]
                         if source.get("url")
                     }
-                    return GradeTask(
-                        {
-                            "input_digest": digest,
-                            "question": question,
-                            "record": material,
-                            "rendered": [
-                                unit_rendered.answer_text,
-                                unit_rendered.sources,
-                                unit_rendered.render,
-                            ]
-                            if unit_rendered is not None
-                            else None,
-                            "extraction_version": extraction_version,
-                            "extract_mode": extract_mode,
-                        },
-                        merge,
-                    )
+                    return GradeTask(inputs, merge)
                 with resumable_model(
                     "extractor", out, digest, recorder
                 ) as extract_model:

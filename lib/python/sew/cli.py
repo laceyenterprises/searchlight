@@ -2177,6 +2177,56 @@ def _insight_reprice(args):
     return 0
 
 
+def _insight_cost_receipt(args):
+    import yaml
+
+    from .cost_model import PriceTableError
+    from .insight.cost_receipt import cost_receipt
+    from .insight.run import resolve_run
+
+    run_dir = resolve_run(args.run, args.state_root)
+    try:
+        markdown = cost_receipt(
+            run_dir,
+            reference_model=args.reference_model,
+            price_table=args.price_table,
+            plan_prices=args.plan_prices,
+        )
+    except (OSError, PriceTableError, yaml.YAMLError) as exc:
+        detail = str(exc) if isinstance(exc, PriceTableError) else type(exc).__name__
+        raise SchemaError(f"Could not build the cost receipt ({detail})") from None
+    print(markdown, end="")
+    return 0
+
+
+def _insight_spot_check(args):
+    from .insight.run import resolve_run
+    from .insight.spot_check import spot_check
+    from .kernel import KernelError
+
+    if os.environ.get(LIVE_ENV) != "1":
+        raise SchemaError(f"spot checks call live models; set {LIVE_ENV}=1")
+    run_dir = resolve_run(args.run, args.state_root)
+    try:
+        markdown = spot_check(
+            run_dir,
+            reference_model=args.reference_model,
+            sample=args.sample,
+            role=args.role,
+            seed=args.seed,
+            kernel_kind=args.kernel,
+            kernel_command=args.kernel_command,
+            reference_worker_class=args.reference_worker_class,
+            noise_reruns=args.noise_reruns,
+            production_worker_class=args.production_worker_class,
+            set_root=args.set_root,
+        )
+    except KernelError as exc:
+        raise SchemaError(str(exc)) from None
+    print(markdown, end="")
+    return 0
+
+
 def _gap_worker_roles(args):
     if not getattr(args, "worker_classes", {}):
         return {}
@@ -3122,6 +3172,33 @@ def build_parser() -> argparse.ArgumentParser:
     insight_reprice.add_argument("--run", required=True, help="run id or run directory")
     insight_reprice.add_argument("--state-root")
     insight_reprice.set_defaults(func=_insight_reprice)
+    from .insight.cost_receipt import REFERENCE_MODEL
+
+    receipt = insight_sub.add_parser(
+        "cost-receipt", help="compare grading and rubric spend"
+    )
+    receipt.add_argument("--run", required=True, help="run id or run directory")
+    receipt.add_argument("--state-root", type=Path)
+    receipt.add_argument("--reference-model", default=REFERENCE_MODEL)
+    receipt.add_argument("--price-table", type=Path)
+    receipt.add_argument("--plan-prices", type=Path)
+    receipt.set_defaults(func=_insight_cost_receipt)
+    spot = insight_sub.add_parser(
+        "spot-check", help="measure reference-model agreement"
+    )
+    spot.add_argument("--run", required=True, help="run id or run directory")
+    spot.add_argument("--state-root", type=Path)
+    spot.add_argument("--set-root", type=Path)
+    spot.add_argument("--reference-model", required=True)
+    spot.add_argument("--reference-worker-class")
+    spot.add_argument("--sample", required=True, type=int)
+    spot.add_argument("--role", choices=("judge", "extractor"), default="judge")
+    spot.add_argument("--seed", type=int, default=0)
+    spot.add_argument("--kernel", choices=("local", "host", "command"), default="local")
+    spot.add_argument("--kernel-command")
+    spot.add_argument("--noise-reruns", type=int, default=1)
+    spot.add_argument("--production-worker-class")
+    spot.set_defaults(func=_insight_spot_check)
     from .rod.cli import register as register_rod
 
     register_rod(sub)
