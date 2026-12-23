@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from copy import deepcopy
 from dataclasses import replace
 
 from ..topic.artifacts import sha256
@@ -51,12 +52,15 @@ def plan(
         raise RodError(compatibility["reason"])
 
     fields = request.kit_fields
+    kit = deployment.kits[request.kit]
     jurisdiction = fields.get("jurisdiction") if request.kit == "legal" else None
     context = f"Research desk request using the {request.kit} kit."
     if request.kit == "legal":
         context += f" Jurisdiction: {jurisdiction}. As of {fields['as_of']}."
     elif fields:
         context += " " + " ".join(f"{name}: {fields[name]}." for name in sorted(fields))
+    for rule in kit.sources.get("primary_source_rules", ()):
+        context += f" {rule}"
     if draft:
         frozen = draft.frozen_set
         topic = replace(
@@ -79,8 +83,18 @@ def plan(
             never_send=request.never_send,
             questions=tuple(Question(text) for text in request.questions),
         )
+    avoid = tuple(dict.fromkeys((*topic.sources.avoid, *kit.sources.get("avoid", ()))))
+    prefer = dict.fromkeys((*topic.sources.prefer, *kit.sources.get("prefer", ())))
     topic = replace(
-        topic, visibility="private", arms=request.setups, max_usd=request.budget.max_usd
+        topic,
+        sources=replace(
+            topic.sources,
+            prefer=tuple(domain for domain in prefer if domain not in avoid),
+            avoid=avoid,
+        ),
+        visibility="private",
+        arms=request.setups,
+        max_usd=request.budget.max_usd,
     )
     yaml_text = encode_topic(topic)
     digest = sha256(yaml_text.encode("utf-8"))
@@ -134,6 +148,12 @@ def plan(
         "planned_model_calls": calls,
         "kit": request.kit,
         "kit_fields": fields,
+        "report_template": deepcopy(kit.report_template),
+        "manifest_fields": (
+            {"overlay_digest": deployment.overlay.digest}
+            if deployment.overlay.digest
+            else {}
+        ),
         "diligence": request.diligence,
         "publication_grade": request.publication_grade,
         "retention": request.retention,

@@ -23,7 +23,7 @@ from ..topic.expansion import topic_document
 from ..topic.guards import private_path
 from .deployment import RETENTION_MODES, load_deployment
 from .drafts import Draft, ExpansionCall, ExpansionReply, expand, freeze
-from .options import ExpansionOptions, catalog
+from .options import ExpansionOptions, catalog, kit_catalog
 from .planner import plan
 from .request import RodError, load_request, read_json
 
@@ -169,6 +169,16 @@ def _catalog(_args) -> int:
     return 0
 
 
+def _kits(args) -> int:
+    kits = kit_catalog(load_deployment())
+    if args.json:
+        print(json.dumps(kits, indent=2))
+    else:
+        for key, kit in kits.items():
+            print(f"{key}  {kit['label']}")
+    return 0
+
+
 def _plan(args) -> int:
     document = plan(
         load_request(args.request), load_deployment(), get_draft=_read_draft
@@ -280,6 +290,11 @@ def register(sub) -> None:
         "--json", action="store_true", help="emit the catalog as JSON (default)"
     )
     listing.set_defaults(func=_catalog)
+    kits = commands.add_parser("kits", help="list research desk kits")
+    kits.add_argument(
+        "--json", action="store_true", help="emit kit definitions as JSON"
+    )
+    kits.set_defaults(func=_kits)
     planning = commands.add_parser("plan", help="compile a research request offline")
     planning.add_argument("--request", required=True, help="rod-request/v1 JSON file")
     planning.add_argument(

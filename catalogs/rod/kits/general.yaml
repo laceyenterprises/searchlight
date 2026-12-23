@@ -1,0 +1,88 @@
+schema: rod-kit/v1
+id: general
+label: General
+intake: {}
+sources:
+  prefer: []
+  avoid: []
+  primary_source_rules: []
+routes:
+  endpoint:
+    setups:
+      - brave.answers
+      - brave.research
+      - claude-native.research
+      - claude-native.research.sonnet
+      - exa.research
+      - exa.research.auto
+      - exa.research.medium
+      - exa.research.structured
+      - exa.research.xhigh
+      - firecrawl.research
+      - firecrawl.research.alexandria
+      - firecrawl.research.structured
+      - gemini.research
+      - gemini.research.grounding
+      - gemini.research.max
+      - gemini.search
+      - openai-responses.research
+      - parallel.research
+      - parallel.research.pro
+      - parallel.research.responses
+      - parallel.research.structured
+      - perplexity.research
+      - perplexity.research.ultra
+      - tavily.research
+      - tavily.research.auto
+      - tavily.research.filtered
+      - tavily.research.mini
+      - tavily.research.structured
+      - xai-grok.research
+    data_sources: {}
+  search_writer:
+    setups:
+      - brave.search
+      - brave.search.filtered
+      - brave.search.large-context
+      - brave.search.split
+      - exa.search
+      - exa.search.deep
+      - exa.search.filtered
+      - exa.search.lite
+      - exa.search.std
+      - firecrawl.search
+      - firecrawl.search.filtered
+      - firecrawl.search.highlights
+      - firecrawl.search.loop2
+      - firecrawl.search.ultra
+      - parallel.search
+      - parallel.search.fast
+      - parallel.search.filtered
+      - parallel.search.focused
+      - perplexity.search
+      - perplexity.search.context
+      - perplexity.search.filtered
+      - tavily.search
+      - tavily.search.filtered
+      - tavily.search.raw
+      - tavily.search.split
+    data_sources: {}
+  agent:
+    setups:
+      - claude-native.search
+      - claude-native.research.cli
+      - codex-native.search
+      - codex-native.research
+      - grok-native.search
+      - grok-native.research
+    data_sources: {}
+defaults:
+  quick: [parallel.research.pro]
+  cited: [brave.search, parallel.research.pro]
+  verified: [parallel.research.pro, exa.research.medium]
+report_template:
+  sections: [summary, findings, limitations, sources]
+  required_fields: []
+  disclaimers: []
+  every_page: false
+default_sharing: private

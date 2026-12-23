@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rod-kit/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "label", "intake", "sources", "routes", "defaults", "report_template", "default_sharing"],
+  "properties": {
+    "schema": {"const": "rod-kit/v1"},
+    "id": {"$ref": "#/$defs/id"},
+    "label": {"$ref": "#/$defs/text"},
+    "intake": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/field"}
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prefer", "avoid", "primary_source_rules"],
+      "properties": {
+        "prefer": {"$ref": "#/$defs/domains"},
+        "avoid": {"$ref": "#/$defs/domains"},
+        "primary_source_rules": {"$ref": "#/$defs/texts"}
+      }
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "endpoint": {"$ref": "#/$defs/route"},
+        "search_writer": {"$ref": "#/$defs/route"},
+        "agent": {"$ref": "#/$defs/route"}
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quick", "cited", "verified"],
+      "properties": {
+        "quick": {"$ref": "#/$defs/ids"},
+        "cited": {"$ref": "#/$defs/ids"},
+        "verified": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "report_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sections", "required_fields", "disclaimers", "every_page"],
+      "properties": {
+        "sections": {"$ref": "#/$defs/ids", "minItems": 1},
+        "required_fields": {"$ref": "#/$defs/ids"},
+        "disclaimers": {"$ref": "#/$defs/texts"},
+        "every_page": {"type": "boolean"}
+      }
+    },
+    "default_sharing": {"enum": ["private", "team"]}
+  },
+  "if": {"properties": {"id": {"const": "legal"}}},
+  "then": {
+    "properties": {
+      "default_sharing": {"const": "private"},
+      "intake": {
+        "required": ["jurisdiction", "as_of"],
+        "properties": {
+          "jurisdiction": {"properties": {"type": {"const": "string"}, "required": {"const": true}}},
+          "as_of": {"properties": {"type": {"const": "date"}, "required": {"const": true}}}
+        }
+      },
+      "report_template": {
+        "properties": {
+          "required_fields": {"allOf": [{"contains": {"const": "jurisdiction"}}, {"contains": {"const": "as_of"}}]},
+          "disclaimers": {"contains": {"const": "This report is research, not legal advice."}},
+          "every_page": {"const": true}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$(?![\\s\\S])"},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "text": {"type": "string", "pattern": "\\S"},
+    "texts": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "domains": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^(?:[a-z0-9-]+\\.)+[a-z]{2,}$(?![\\s\\S])"}},
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "type", "required"],
+      "properties": {
+        "label": {"$ref": "#/$defs/text"},
+        "type": {"enum": ["string", "date"]},
+        "required": {"type": "boolean"}
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["setups", "data_sources"],
+      "properties": {
+        "setups": {"$ref": "#/$defs/ids", "minItems": 1},
+        "data_sources": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/id"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "profile", "sha256"],
+            "properties": {
+              "label": {"$ref": "#/$defs/text"},
+              "profile": {"$ref": "#/$defs/id"},
+              "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

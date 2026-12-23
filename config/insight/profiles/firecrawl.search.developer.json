@@ -1,0 +1,37 @@
+{
+  "arm": "firecrawl",
+  "operation": "search",
+  "variant": "developer",
+  "variant_of": "firecrawl.search",
+  "endpoint": "POST https://api.firecrawl.dev/v2/search",
+  "headers": {
+    "Authorization": "Bearer <FIRECRAWL_API_KEY>"
+  },
+  "params": {
+    "query": "{{QUERY}}",
+    "limit": 5,
+    "sources": [
+      {
+        "type": "web"
+      }
+    ],
+    "categories": [
+      {
+        "type": "developer"
+      }
+    ]
+  },
+  "post_steps": [],
+  "text_fields": [
+    "description"
+  ],
+  "top_k": 5,
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.005,
+  "cost_model": "One search credit for five results with no inline scrape. Reserve at the plan-independent upper credit rate.",
+  "docs": [
+    {
+      "url": "https://docs.firecrawl.dev/api-reference/endpoint/search"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+schema: rod-kit/v1
+id: practitioner
+label: Practitioner
+intake:
+  practice: {label: Practice or workflow, type: string, required: false}
+  context: {label: Operating context, type: string, required: false}
+sources:
+  prefer: [github.com, stackoverflow.com]
+  avoid: []
+  primary_source_rules:
+    - Prefer firsthand accounts, public artifacts and independent accounts of how the work is done.
+    - State where an observation came from and distinguish it from a vendor claim or a generalizable result.
+routes:
+  endpoint:
+    setups: [parallel.research.pro, exa.research.medium, perplexity.research, tavily.research, firecrawl.research]
+    data_sources: {}
+  search_writer:
+    setups: [brave.search, exa.search, parallel.search, tavily.search, firecrawl.search, exa.search.papers]
+    data_sources:
+      papers:
+        label: Research-paper index
+        profile: exa.search.papers
+        sha256: 8177b63e18cdd6bc82619704de56bd4d9aaa768dfdaaefa04e12cc224cfc1614
+  agent:
+    setups: [claude-native.research.cli, codex-native.research, grok-native.research]
+    data_sources: {}
+defaults:
+  quick: [brave.search]
+  cited: [brave.search, exa.search]
+  verified: [brave.search, parallel.research.pro]
+report_template:
+  sections: [summary, observed_practices, evidence, limitations, sources]
+  required_fields: []
+  disclaimers: []
+  every_page: false
+default_sharing: private
