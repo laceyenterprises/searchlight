@@ -3443,7 +3443,14 @@ def _run_plan(
                 )
             reservation = pending
             estimate = pending["cost"]["usd"]
-            if cell_unit[2] is None and reservation.get("submitted") is False:
+            replace_stale = (
+                subscription and not off_study_day() and units.needs_new_ref(cell_unit)
+            )
+            if replace_stale:
+                units.record_retired_cell(cell_unit)
+            if replace_stale or (
+                cell_unit[2] is None and reservation.get("submitted") is False
+            ):
                 ledger.settle(
                     arm_id,
                     estimate,
@@ -3536,6 +3543,25 @@ def _run_plan(
                     on_admitted=mark_admitted,
                 )
             if reply is None:
+                reason = result.get("reason")
+                if subscription and reason in {
+                    "model_pin_mismatch",
+                    "max_tokens_exhausted",
+                    "max_output_tokens_exhausted",
+                }:
+                    record = {
+                        **identity,
+                        "reservation_id": reservation["reservation_id"],
+                        "status": "failed",
+                        "error_class": reason,
+                        "attempted": True,
+                        "date": datetime.now(UTC).date().isoformat(),
+                        "unit_usage": result.get("usage"),
+                        "cost": estimate_cost,
+                    }
+                    save(record)
+                    settle(record, estimate)
+                    return None
                 if subscription:
                     ledger.settle(
                         arm_id,
@@ -3562,6 +3588,7 @@ def _run_plan(
                     )
                 return {
                     "reason": "unit_" + result["status"],
+                    **({"detail": reason} if reason else {}),
                     "arm_id": arm_id,
                     "question_id": qid,
                 }
@@ -3612,8 +3639,16 @@ def _run_plan(
     if pending_unit is not None:
         arm_id, qid = pending_unit["arm_id"], pending_unit["question_id"]
         stop = one(arm_id, qid, pending=pending_unit)
-        if stop or ledger.unreconciled or off_study_day():
+        if stop or ledger.unreconciled:
             return summary(stop)
+        if off_study_day():
+            if _completed(cell_path(run_dir, qid, arm_id), statuses):
+                todo.discard((arm_id, qid))
+            return summary(
+                {"reason": "study_day_ended", "remaining_cells": len(todo)}
+                if todo
+                else None
+            )
         todo.discard((arm_id, qid))
 
     writer_questions = list(plan["query_writer_questions"])

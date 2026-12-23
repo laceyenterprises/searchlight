@@ -312,6 +312,14 @@ def _unit_credentials(harness, auth_mode):
     raise RunnerStop("held", "sign_in_required")
 
 
+def _claude_result_billable(event, usage):
+    cost = event.get("total_cost_usd")
+    if type(cost) in (int, float):
+        return cost > 0
+    turns = event.get("num_turns")
+    return usage is None and type(turns) is int and turns > 0
+
+
 def _unit_limits(limits, budget):
     tokens, seconds = budget
     if limits.max_total_tokens is not None:
@@ -587,16 +595,15 @@ def harness_cell(
                 )
                 or (
                     event.get("type") == "result"
-                    and any(
-                        type(n) in (int, float) and n > 0
-                        for n in (event.get("total_cost_usd"), event.get("num_turns"))
-                    )
+                    and _claude_result_billable(event, summary.usage)
                 )
                 or (
                     event.get("type") == "assistant"
                     and any(
                         type(n) in (int, float) and n > 0
-                        for n in _dict(_dict(event.get("message")).get("usage")).values()
+                        for n in _dict(
+                            _dict(event.get("message")).get("usage")
+                        ).values()
                     )
                 )
                 for event in events
@@ -748,14 +755,20 @@ def _gemini_metadata(profile, body, cost, table):
     evidence = usage_evidence(body)
     counts = {"unique_queries": evidence.get("grounding_query_count", 0)}
     fields = {
-        "model": body.get("modelVersion") or body.get("model") or profile.params.get("model"),
+        "model": body.get("modelVersion")
+        or body.get("model")
+        or profile.params.get("model"),
         "usage": _dict(body.get("usage")) or _dict(body.get("usageMetadata")),
         "tool_counts": counts,
     }
     searches = cost.get("tool_counts", {}).get("searches")
     if searches is not None:
         counts["searches"] = searches
-        rate = table.vendors.get("gemini", {}).get("usd_per_request", {}).get("google_search")
+        rate = (
+            table.vendors.get("gemini", {})
+            .get("usd_per_request", {})
+            .get("google_search")
+        )
         if rate is not None:
             fields["grounding_list_usd"] = searches * rate
     return fields

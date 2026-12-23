@@ -2489,6 +2489,8 @@ def grade_run(
     def page_path(url: str) -> Path:
         return gdir / "pages" / f"{_page_key(url)}.json"
 
+    pending_extract_sources = dict.fromkeys(cells) if units is not None else {}
+
     try:
         if router is not None:
             _preflight_models(
@@ -2531,6 +2533,7 @@ def grade_run(
                 digest, rendered, render_sha = _extract_input(record)
                 if out.is_file():
                     if _current_extract(read_json(out), record, digest, render_sha):
+                        pending_extract_sources.pop(path, None)
                         return
                     out.unlink()
                 question = iset.question(record["question_id"])["text"]
@@ -2571,6 +2574,7 @@ def grade_run(
                                 private=True,
                             )
                         save(out, {**artifact, "claims": result["claims"]})
+                        del pending_extract_sources[path]
 
                     # The runner needs only the material used by extract_cell.
                     material = {
@@ -2604,6 +2608,18 @@ def grade_run(
                         )
                     ):
                         unit_rendered = _rendered(record)
+                    pending_extract_sources[path] = {
+                        source["url"]
+                        for source in [
+                            *material["items"],
+                            *(
+                                unit_rendered.sources
+                                if unit_rendered is not None
+                                else ()
+                            ),
+                        ]
+                        if source.get("url")
+                    }
                     return GradeTask(
                         {
                             "input_digest": digest,
@@ -2660,8 +2676,6 @@ def grade_run(
             )
 
             by_url: dict[str, set[str]] = {}
-            if units is not None and errors:
-                break
             questions_by_url: dict[str, set[str]] = {}
             late_cells: set[str] = set()
 
@@ -2675,7 +2689,7 @@ def grade_run(
                 else date.fromisoformat(started_at[:10])
             )
             for qid, qclaims in claims.items():
-                if qid in failed_questions:
+                if units is None and qid in failed_questions:
                     continue
                 for c in qclaims:
                     if url := c.get("url"):
@@ -2831,8 +2845,6 @@ def grade_run(
                 worker_limit=question_workers,
             )
             meta["cluster_version"] = CLUSTER_VERSION
-            if units is not None and errors:
-                break
 
             # 3. verify, once per cited page
             def verify(url: str) -> GradeTask | None:
@@ -2902,10 +2914,32 @@ def grade_run(
                         )
                     )
 
-            run_stage("verify", verify, sorted(by_url), questions_by_url.__getitem__)
+            verify_questions = (
+                {url: qids - failed_questions for url, qids in questions_by_url.items()}
+                if units is not None
+                else questions_by_url
+            )
+            # An unfinished extraction can still add texts to any of its source
+            # pages. Wait to verify those pages in one unit so replay can use
+            # the same claim set. Clustering does not change the extracted texts.
+            deferred_pages = set()
+            for sources in pending_extract_sources.values():
+                if sources is None:
+                    deferred_pages.update(verify_questions)
+                    break
+                deferred_pages.update(sources & verify_questions.keys())
+            for url in sorted(deferred_pages):
+                if qids := verify_questions.pop(url):
+                    message = f"Verification deferred for {url} pending extraction"
+                    errors.append(message)
+                    failed_questions.update(qids)
+            run_stage(
+                "verify",
+                verify,
+                sorted(url for url, qids in verify_questions.items() if qids),
+                verify_questions.__getitem__,
+            )
             meta["verify_version"] = VERIFY_VERSION
-            if units is not None and errors:
-                break
 
             # 4. value the clusters that have at least one supported claim
             def value(qid: str) -> GradeTask | None:

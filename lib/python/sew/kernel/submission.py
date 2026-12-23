@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .contract import TERMINAL, KernelError, parse_timestamp
-from .protocol import Kernel, check_description
+from .protocol import CommandKernel, Kernel, check_description
 
 
 @dataclass(frozen=True)
@@ -29,6 +29,8 @@ class _Poll:
     hold_delay: float = 0
     errors: int = 0
     checkpoint_attempt: int = 0
+    mismatched_state: dict | None = None
+    mismatches: int = 0
 
     def schedule(self, now, wall_now, interval, *, unchanged=False):
         self.hold_delay = (
@@ -70,11 +72,13 @@ def run_units(
     clock=time.monotonic,
     sleep=time.sleep,
     wall_clock=time.time,
-    poll_seconds: float = 1,
+    poll_seconds: float | None = None,
     on_state=None,
     on_checkpoint=None,
 ) -> Iterator[tuple[PlannedUnit, dict]]:
     """Yield each unit's terminal Result; holds continue occupying a slot."""
+    if poll_seconds is None:
+        poll_seconds = 5 if isinstance(kernel, CommandKernel) else 1
     description = retry_internal_error(
         kernel.describe, app, sleep=sleep, poll_seconds=poll_seconds
     )
@@ -101,6 +105,8 @@ def run_units(
                     state = kernel.observe(app, uid)
                     unchanged = state == poll.state
                     poll.state, poll.errors = state, 0
+                    if state != poll.mismatched_state:
+                        poll.mismatched_state, poll.mismatches = None, 0
                     if not unchanged and on_state is not None:
                         on_state(poll.item, state)
                     if state["status"] in TERMINAL:
@@ -145,9 +151,16 @@ def run_units(
                 or result["status"] != poll.state["status"]
             ):
                 # Refresh State before accepting any Result from a different attempt.
+                if poll.mismatched_state != poll.state:
+                    poll.mismatched_state, poll.mismatches = poll.state, 0
+                if poll.mismatches >= 3:
+                    raise KernelError(
+                        "result_unavailable", "Result does not match terminal State."
+                    )
+                poll.due = clock() + _error_delay(poll_seconds, poll.mismatches)
+                poll.mismatches += 1
                 poll.state = {"status": "queued"}
                 poll.errors = 0
-                poll.due = clock() + poll_seconds
                 continue
             del inflight[uid]
             yield poll.item, result

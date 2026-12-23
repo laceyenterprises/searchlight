@@ -780,7 +780,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "Local backs off when a quota or sign-in reset is missing or elapsed. A hold has no fixed total duration."
+          "deadEndEvidence": "Local backs off when a quota or sign-in reset is missing or elapsed. A hold has no fixed total duration. After a provider hold, a failure resolving a later fallback class, or provider unavailability during its credential lookup or execution, preserves the hold and its retry time."
         },
         {
           "name": "running",
@@ -1858,6 +1858,7 @@
       "status='cancelled'",
       "status='failed'",
       "stop.status != 'held'",
+      "stop.status == 'failed'",
       "sum((entry.status not in TERMINAL for (owner, _), entry in self._units.items() if owner == app)) >= cap"
     ],
     "kernel/runner.py": [
@@ -1892,18 +1893,21 @@
       "previous['status'] != state['status']",
       "result['status'] != 'succeeded'",
       "s['status'] == 'held'",
+      "state['status'] == 'cancelled'",
       "state['status'] == 'failed'",
-      "state['status'] == 'succeeded'",
+      "state['status'] in TERMINAL",
       "state['status'] in {'failed', 'cancelled'}",
       "state['status'] not in TERMINAL",
+      "status: 'failed'",
       "status: 'planned'"
     ],
     "insight/collection_units.py": [
-      "(previous['attempt'], previous['status']) != (observed['attempt'], observed['status'])",
+      "(result['attempt'], result['status']) != (observed['attempt'], observed['status'])",
       "observed['status'] != 'succeeded'",
       "observed['status'] in {'failed', 'cancelled'}",
       "observed['status'] not in TERMINAL",
-      "result['status'] != 'succeeded'"
+      "result['status'] != 'succeeded'",
+      "state['status'] not in {'failed', 'cancelled'}"
     ],
     "rod/cli.py": [
       "response.status_code != 200",

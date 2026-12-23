@@ -194,12 +194,7 @@ class LocalKernel:
         if self._model_factory is not None:
             return self._model_factory(unit, cancelled)
         model = unit["model"]
-        try:
-            candidates = [
-                (name, self._worker(name, model)) for name in unit["worker_classes"]
-            ]
-        except (HostUnavailable, TimeoutError, ConnectionError):
-            raise RunnerStop("failed", "provider_unavailable") from None
+        resolved = {}
 
         def credentials(name, harness):
             try:
@@ -232,13 +227,45 @@ class LocalKernel:
         def call(payload, tokens, seconds):
             started = time.monotonic()
             next_hold = None
-            for name, harness in candidates:
+            for name in unit["worker_classes"]:
                 try:
                     if cancelled.is_set():
                         raise RunnerStop("cancelled")
+                    try:
+                        if name not in resolved:
+                            resolved[name] = self._worker(name, model)
+                        harness = resolved[name]
+                    except (
+                        HostUnavailable,
+                        TimeoutError,
+                        ConnectionError,
+                        LookupError,
+                        ValueError,
+                    ) as exc:
+                        if next_hold is not None:
+                            logging.getLogger(__name__).warning(
+                                "Could not resolve fallback worker class %s", name
+                            )
+                            continue
+                        if isinstance(
+                            exc, (HostUnavailable, TimeoutError, ConnectionError)
+                        ):
+                            raise RunnerStop("failed", "provider_unavailable") from None
+                        raise
                     options = {}
                     if name != harness:
-                        receipt = credentials(name, harness)
+                        try:
+                            receipt = credentials(name, harness)
+                        except RunnerStop as stop:
+                            if (
+                                next_hold is None
+                                or stop.reason != "provider_unavailable"
+                            ):
+                                raise
+                            logging.getLogger(__name__).warning(
+                                "Could not authenticate fallback worker class %s", name
+                            )
+                            continue
                         options = {
                             "harness_auth": "broker",
                             "worker_class_auth": lambda receipt=receipt: receipt,
@@ -252,7 +279,16 @@ class LocalKernel:
                         payload, tokens, remaining
                     )
                 except RunnerStop as stop:
-                    if stop.status != "held" or name == harness:
+                    if stop.status != "held":
+                        if (
+                            next_hold is not None
+                            and stop.status == "failed"
+                            and stop.reason == "provider_unavailable"
+                        ):
+                            logging.getLogger(__name__).warning(
+                                "Could not run fallback worker class %s", name
+                            )
+                            continue
                         raise
                     if next_hold is None or (
                         stop.retry_at is not None
@@ -278,11 +314,17 @@ class LocalKernel:
         refs = fixture["allowed_code_refs"] if fixture else [self._ref]
         if unit["command"] != command or unit["code_ref"] not in refs:
             raise ValueError("unregistered command or code ref")
-        for name in unit["worker_classes"]:
-            if fixture:
-                if fixture["worker_classes"].get(name) != unit["model"]:
-                    raise ValueError("worker class does not serve the pinned model")
-            else:
+        classes = unit["worker_classes"]
+        if fixture:
+            if any(
+                fixture["worker_classes"].get(name) != unit["model"] for name in classes
+            ):
+                raise ValueError("worker class does not serve the pinned model")
+        else:
+            if self._model_factory is None and self._reply_by_digest is None:
+                # The runtime resolves fallbacks only when reached.
+                classes = classes[:1]
+            for name in classes:
                 self._worker(name, unit["model"])
         cap = fixture["bundle_max_bytes"] if fixture else MAX_BUNDLE_BYTES
         checkpoint, usage, files = bundle_snapshot(unit, Path(bundle_dir), cap)

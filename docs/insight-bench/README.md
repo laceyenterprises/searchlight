@@ -156,7 +156,10 @@ before a new comparison starts, rerun the command to plan it for the new date.
 Dry runs show that saved date and flag a later-day resume with work left. You can still recover
 an interrupted reservation, reconcile spend, grade and report after that date.
 Collection reconnects to an admitted unit and releases an unadmitted reservation
-without starting a new unit after midnight.
+without starting a new unit after midnight. An admitted unit that leaves a
+quota hold after midnight can incur spend. The report excludes that receipt as
+`off_day`. If other cells remain after recovery, collection stops with
+`study_day_ended` and reports how many cells remain.
 [December pre-registration](preregistration-2026-12.md)
 
 Supply the study's seed and both model identities explicitly when grading:
@@ -476,6 +479,11 @@ before running the study. Both are opt-in and excluded from baseline arms.
   the first, within the same limit of 10 unique URLs. A full first round can leave no room for new
   results. The runner makes at most one planning call per cell and counts it, including failures,
   against `--max-model-calls`. Once the bound is reached the cell keeps its first-round results.
+  An extractor-class stop during the gap check saves the first round as `partial`.
+  If its POST was billed or could have been billed, resume retains that cell and
+  neither grading nor rubric scoring includes it. To collect the question again,
+  start a new run for that question and arm once the extractor is available, and
+  budget for another first round.
   Gap-planning calls serialize across arms because the shared harness transport stores usage and
   error details on the instance. Serial calls keep those details associated with the correct cell.
 
@@ -645,9 +653,20 @@ completed units whose files are missing, even after the checkout changes.
 Ordinary failures and cancellations at the current code ref can retry with
 the original unit ID and committed replies. After a checkout change, retrying
 failed or cancelled work starts a fresh unit at the current ref and retains
-the old unit's usage in its receipt. A unit that failed with
-`grading_reply_unusable` starts fresh on retry. A changed
-`--judge-timeout-seconds` also starts a fresh unit for failed work. Uncaptured
+the old unit's usage in its receipt. `grading_reply_unusable` starts a new unit
+with an empty checkpoint. A committed extraction timeout also starts a new unit.
+It carries forward replies and usage up to the first timeout in each affected
+cell and keeps the committed replies from other cells. Grading prefers active
+or completed work before reading deadline checkpoints. An ordinary failure or
+cancellation of the replacement at the current timeout retries that unit.
+A new replacement uses the eligible deadline checkpoint with the most reusable
+replies. When the source result is unavailable, it can start with an empty
+checkpoint.
+Billing totals count carried calls once and retain the original timeout usage.
+A kernel that has forgotten a unit leaves its old receipt intact and starts work
+with a fresh call allowance. A verify unit that hits a blinding failure replans
+its other pages. Only the offending page stays failed at the same code ref.
+Uncaptured
 pages and questions with no findings to value are recorded without submitting
 model work. For `regrade`, use the same output directory with `--resume`.
 
@@ -1197,8 +1216,13 @@ manually) and provides model access in its environment.
   or `grok`.
   The runner accepts `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY` for Claude
   Code, and an explicit `CODEX_HOME` with provisioned `auth.json` or
-  `OPENAI_API_KEY` for Codex. Grok native collection requires an absolute
-  `GROK_HOME` with a provisioned CLI login.
+  `OPENAI_API_KEY` for Codex. If both are provisioned, Codex uses the isolated
+  copy of `auth.json`. Otherwise the runner supplies the key to `codex exec` as
+  `CODEX_API_KEY`. Harness children receive their provider's base URL override
+  (`ANTHROPIC_BASE_URL` or `OPENAI_BASE_URL`), HTTP and HTTPS proxy settings,
+  proxy exclusions, and CA overrides when provisioned.
+  Grok native collection requires an absolute `GROK_HOME` with a provisioned
+  CLI login.
 - For a model route, set `WORK_UNIT_MODEL_BASE_URL` and `WORK_UNIT_MODEL_TOKEN`.
   The base URL ends at the API prefix, such as `/v1`. The runner posts to its
   OpenAI-compatible `chat/completions` endpoint using bearer auth. Set
@@ -1220,13 +1244,19 @@ matched snapshot for the associated Unit and attempt. Copy them respectively
 to `checkpoint.json` and `usage.json` in the next attempt's bundle, and use a
 fresh output directory. If no progress file was written, reuse the previous
 bundle's matched pair. Rerunning with the same `--out` does not import it.
+Each committed call rewrites and syncs the full snapshot. Prefer tens of calls
+per unit for long fixed call lists, and use smaller extraction or verification
+batches when replies are large. With similarly sized replies, total checkpoint
+writes grow quadratically in the number of calls.
 
 An explicit retry can revise
 the budget or worker classes and skips committed calls. `sew.kernel.run_units`
 keeps submissions within the app's cap and retries capacity refusals. Missing
 and zero retry hints use exponential backoff. Submissions and polls retry
 transient internal errors up to three times. Collection of a terminal unit also
-stops after three retries when the result remains unavailable. Local retries a
+stops after three retries when the result remains unavailable or consistently
+mismatches the same terminal State. Command polling defaults to five seconds
+because each observation starts a subprocess for the unit. Local retries a
 provider hold no earlier than its reported reset and applies a 30-second to
 15-minute backoff across consecutive holds without progress. A Result
 collected during a retry can still belong to the previous attempt. Match the
@@ -1241,5 +1271,7 @@ select units that produced the final artifacts, including after a sweep.
 Replay runs in LocalKernel and fails when it finds a missing or unused reply
 in the selected checkpoints, or a difference in the grading tree under the
 documented comparison. Replay requires each page's final verification to come
-from a single unit. It reports incremental page verification as unsupported.
+from a single unit. Kernel grading defers pages that unfinished extractions
+could cite and includes already extracted claims even when clustering fails.
+Replay reports existing incremental page verification as unsupported.
 [Replay invocation and comparison](../../changes/PNB-06.md)
