@@ -40,6 +40,9 @@ def judge_model(unit, harness, cancelled, **options):
     def call(payload, tokens, seconds):
         grading = unit["stage"] in {"extract", "cluster", "verify", "value"}
         writer = unit["stage"] == "query-writer"
+        rubric = unit["stage"].startswith("rubric-")
+        if rubric and harness != unit.get("rubric_harness"):
+            raise RunnerStop("failed", "rubric_harness_mismatch")
         extract_v2 = (
             unit["stage"] == "extract"
             and "quote"
@@ -53,7 +56,7 @@ def judge_model(unit, harness, cancelled, **options):
             contract="json",
             retry_non_json=False,
             max_total_tokens=min(tokens, DEFAULT_JUDGE_MAX_TOTAL_TOKENS)
-            if grading or writer
+            if grading or writer or rubric
             else tokens,
             timeout_seconds=seconds,
             cancel_event=cancelled,
@@ -75,7 +78,10 @@ def judge_model(unit, harness, cancelled, **options):
             code = reason.partition(":")[0]
             if (
                 (grading and code == "response_not_json")
-                or (writer and code in {"response_not_json", "response_not_object"})
+                or (
+                    (writer or rubric)
+                    and code in {"response_not_json", "response_not_object"}
+                )
             ) and transport.usage:
                 reply, error = None, code
             elif extract_v2 and code == "timed_out" and transport.usage:
@@ -195,11 +201,11 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
                     "verify",
                     "value",
                     "query-writer",
-                }:
+                } and not unit["stage"].startswith("rubric-"):
                     raise
                 reply, error = None, "response_not_json"
             if (
-                unit["stage"] == "query-writer"
+                (unit["stage"] == "query-writer" or unit["stage"].startswith("rubric-"))
                 and error is None
                 and not isinstance(reply, dict)
             ):

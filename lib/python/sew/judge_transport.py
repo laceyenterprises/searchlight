@@ -358,6 +358,7 @@ class HarnessJudgeTransport:
         self.max_total_tokens = max_total_tokens
         self.harness_auth = None if harness_auth == "litellm" else harness_auth
         self.usage: dict[str, int] | None = None
+        self._launched_attempts = 0
         self.claude_calls_by_provider: dict[str, int] = {}
         self.attempts = 0
         self.last_error: str | None = None
@@ -426,6 +427,7 @@ class HarnessJudgeTransport:
         preserve_payload_order: bool = False,
         record_reply: Callable[[str], None] | None = None,
         delegate_reply_retry: bool = False,
+        record_attempt: Callable[[int], None] | None = None,
     ) -> Mapping[str, Any]:
         # A reply that is not JSON gets one more attempt. The record keeps the
         # attempt count, and the retry only gets the budget the first left, so
@@ -444,8 +446,29 @@ class HarnessJudgeTransport:
             reply_options["record_reply"] = record_reply
         if before_retry is not None:
             reply_options["before_relaunch"] = before_retry
+
+        def call_once(**limits):
+            self._launched_attempts = 0
+            try:
+                reply = self._call_once(payload, **limits, **reply_options)
+            except JudgeTransportError as exc:
+                if (
+                    record_attempt is not None
+                    and self._launched_attempts
+                    and not isinstance(exc, HarnessUsageLimit)
+                    and not str(exc).startswith(
+                        ("harness_auth_failed", "subscription_login")
+                    )
+                    and str(exc) != "provider_unavailable"
+                ):
+                    record_attempt(self._launched_attempts)
+                raise
+            if record_attempt is not None:
+                record_attempt(self._launched_attempts)
+            return reply
+
         try:
-            return self._call_once(payload, **reply_options)
+            return call_once()
         except JudgeTransportError as exc:
             # A caller with its own reply budget must account for each malformed reply.
             if delegate_reply_retry and self.last_error in {
@@ -478,11 +501,9 @@ class HarnessJudgeTransport:
                 before_retry()
             self.attempts += 1
             try:
-                return self._call_once(
-                    payload,
+                return call_once(
                     max_total_tokens=remaining_tokens,
                     timeout_seconds=remaining_seconds,
-                    **reply_options,
                 )
             finally:
                 self.usage = _sum_usage(first_usage, self.usage)
@@ -707,6 +728,8 @@ class HarnessJudgeTransport:
                         else {}
                     ),
                 )
+                if outcome.spawn_error is None and outcome.spawn_errno is None:
+                    self._launched_attempts += 1
                 if self.cancel_event is not None and outcome.cancelled:
                     self._fail("cancelled")
                 if outcome.spawn_errno is not None and on_dispatch_skipped is not None:

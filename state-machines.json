@@ -1491,6 +1491,13 @@
       "cell.get('status') != 'ok'",
       "page.get('status') != 'captured'"
     ],
+    "insight/rubric_units.py": [
+      "(previous['attempt'], previous['status']) != (state['attempt'], state['status'])",
+      "plan[0].observed['status'] not in TERMINAL",
+      "result['status'] != 'succeeded'",
+      "state['status'] in {'failed', 'cancelled'}",
+      "state['status'] not in TERMINAL"
+    ],
     "insight/capture.py": [
       "fallback['status'] == 'captured'",
       "page.get('status') == 'capture_failed'",
