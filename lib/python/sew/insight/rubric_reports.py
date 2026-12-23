@@ -163,23 +163,27 @@ class Blinding:
             if term in self.arm_ids
             or not re.search(rf"(?<!\w){re.escape(term)}(?!\w)", keep)
         }
-        variants = blind._terms.keys() | self.hosts
+        blind._compile_pattern()
+        return blind
+
+    def _compile_pattern(self):
+        variants = self._terms.keys() | self.hosts
         escaped = [
             re.escape(term)
             for term in sorted(variants, key=lambda term: (-len(term), term))
         ]
-        blind.pattern = (
+        self.pattern = (
             re.compile(r"(?<!\w)(?:" + "|".join(escaped) + r")(?!\w)", re.I)
             if escaped
             else re.compile(r"(?!)")
         )
-        return blind
 
     def text(self, text: str, *, preserve_entities: bool = False) -> str:
         def redact(value):
             value = answers._URL.sub(self._replace_url, _TRACE.sub("", value))
             return self.pattern.sub(
-                lambda match: self._terms.get(match[0].casefold(), "[vendor link]"), value
+                lambda match: self._terms.get(match[0].casefold(), "[vendor link]"),
+                value,
             )
 
         decoded = html.unescape(text)
@@ -190,12 +194,38 @@ class Blinding:
                 return candidate
         return redacted
 
+    def repair_rules(self):
+        """Serialize the redaction rules needed for a blinded inventory repair."""
+        return {
+            "terms": self._terms,
+            "hosts": sorted(self.hosts),
+            "aliases": {
+                sha(url): self.url(url)
+                for url, target in self._urls.items()
+                if target != _parts(url)
+            },
+        }
+
+    @classmethod
+    def from_repair_rules(cls, rules):
+        blind = cls.__new__(cls)
+        blind._terms = rules["terms"]
+        blind.hosts = set(rules["hosts"])
+        blind._urls = {}
+        blind._repair_aliases = rules["aliases"]
+        blind._compile_pattern()
+        return blind
+
     def _replace_url(self, match):
         raw = match[0]
         url = raw.rstrip(".,;:")
         return (self.url(url) or "[link omitted]") + raw[len(url) :]
 
     def url(self, url: str) -> str | None:
+        if aliases := getattr(self, "_repair_aliases", None):
+            digest = sha(url)
+            if digest in aliases:
+                return aliases[digest]
         parts = self._urls[url] if url in self._urls else _parts(url)
         if not parts or is_grounding_redirect(parts.geturl()):
             return None
