@@ -190,6 +190,16 @@ def audit(src):
         ("retry-cancelled", "cancelled", "queued"),
         *((status, "running", status) for status in sorted(terminal)),
     ]
+    drafts = ast.unparse(ast.parse(src["rod/drafts.py"]))
+    assert "Draft(uuid4().hex, 'expanding'" in drafts
+    assert "replace(draft, state='awaiting_review'" in drafts
+    assert "draft.state != 'awaiting_review'" in drafts
+    assert "replace(draft, state='frozen'" in drafts
+    result["searchlight.rod-topic-draft"] = [
+        ("admit", "[*]", "expanding"),
+        ("propose", "expanding", "awaiting_review"),
+        ("freeze", "awaiting_review", "frozen"),
+    ]
     return result
 
 
@@ -246,8 +256,11 @@ def verify(doc, src=None):
             if not state["terminal"]:
                 assert state["exitOwner"]
                 if state["maxDurationSeconds"] is None:
-                    assert obj["id"] == "searchlight.work-unit"
-                    assert state["name"] in {"queued", "held", "running"}
+                    unbounded = {
+                        "searchlight.work-unit": {"queued", "held", "running"},
+                        "searchlight.rod-topic-draft": {"expanding", "awaiting_review"},
+                    }
+                    assert state["name"] in unbounded.get(obj["id"], set())
                     assert (
                         state["overdueRecipient"] is None and state["deadEndEvidence"]
                     )

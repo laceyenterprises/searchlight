@@ -122,13 +122,34 @@ def freeze_topic(path: str | Path, *, reviewed: str | Path | None = None) -> Pat
             "freeze with the original topic file and pass the editable copy via --reviewed"
         )
 
+    document = frozen_document(
+        topic,
+        topic_digest=topic_digest,
+        set_id=path.stem,
+        reviewed=selected,
+        expansion_digest=expansion_digest,
+    )
+    write_artifact(destination, json_bytes(document))
+    return destination
+
+
+def frozen_document(
+    topic: Topic,
+    *,
+    topic_digest: str,
+    set_id: str,
+    reviewed: Topic | None = None,
+    expansion_digest: str | None = None,
+) -> dict:
+    """Build the TRP frozen-set document without reading or writing artifacts."""
+    selected = reviewed if reviewed is not None else topic
     questions = _frozen_questions(topic, selected)
     guard = OutboundGuard(topic.never_send)
     guard.check([topic.context, selected.context, *(q["text"] for q in questions)])
     if not questions:
         raise TopicError("cannot freeze a topic without questions")
-    document = {
-        "set_id": path.stem,
+    return {
+        "set_id": set_id,
         "topic_id": topic.topic,
         "title": topic.title,
         "context_for_judges": topic.context,
@@ -138,8 +159,6 @@ def freeze_topic(path: str | Path, *, reviewed: str | Path | None = None) -> Pat
         "expansion_digest": expansion_digest,
         "questions": questions,
     }
-    write_artifact(destination, json_bytes(document))
-    return destination
 
 
 def load_frozen_topic(path: str | Path) -> tuple[Topic, InsightSet]:

@@ -23,7 +23,7 @@ from .artifacts import (
     sibling,
     write_artifact,
 )
-from .catalog import PRACTICE_TIERS, Cluster, Question, TopicError
+from .catalog import PRACTICE_TIERS, Cluster, Question, Topic, TopicError
 from .guards import OutboundGuard
 
 DUPLICATE_THRESHOLD = 0.6
@@ -147,6 +147,127 @@ def _without_none(value):
     return value
 
 
+def _prompt_config():
+    return json.loads(
+        (module_root() / "config/topic/prompts.json").read_text(encoding="utf-8")
+    )
+
+
+def _header(topic: Topic) -> dict:
+    return {
+        "title": topic.title,
+        "context": topic.context,
+        "jurisdiction": topic.jurisdiction,
+    }
+
+
+def _settings(config: dict, model_id: str) -> dict:
+    return {
+        "model": config["model"].replace("{{EXTRACTOR_MODEL}}", model_id),
+        "temperature": config["temperature"],
+    }
+
+
+def _payload(spec: dict, settings: dict, header: dict, inputs: dict) -> dict:
+    return {
+        **settings,
+        "instructions": spec["prompt"],
+        "response_contract": spec["response_contract"],
+        **header,
+        **inputs,
+    }
+
+
+def _expand_inputs(cluster: Cluster, limit: int, existing) -> dict:
+    return {
+        "cluster": _without_none(asdict(cluster)),
+        "questions_per_cluster": limit,
+        "existing_questions": [prior for prior, _ in existing],
+    }
+
+
+def _append_proposals(cluster, proposals, existing, used_ids, drops):
+    questions = list(cluster.questions)
+    number = 0
+    for text in proposals:
+        tokens = content_tokens(text)
+        drop = _duplicate(text, tokens, existing)
+        if drop is not None:
+            drops.append({"cluster": cluster.id, "text": text, **drop})
+            continue
+        while True:
+            number += 1
+            qid = f"{cluster.id}-{number:02}"
+            if qid not in used_ids:
+                break
+        used_ids.add(qid)
+        existing.append((text, tokens))
+        questions.append(Question(text, id=qid, generated=True))
+    return replace(cluster, questions=tuple(questions))
+
+
+def topic_document(topic: Topic) -> dict:
+    """Return the YAML-compatible topic representation used for editable reviews."""
+    document = asdict(topic)
+    if topic.kind == "reference":
+        del document["kind"]
+        for tier in PRACTICE_TIERS:
+            del document["sources"][tier]
+    return _without_none(document)
+
+
+def single_expansion(topic: Topic, model_id: str, *, max_questions: int):
+    """Prepare one TRP proposal prompt and its reply parser, without calling a model."""
+    config = _prompt_config()
+    all_questions = [
+        *topic.questions,
+        *(q for c in topic.clusters for q in c.questions),
+    ]
+    existing = [(q.text, content_tokens(q.text)) for q in all_questions]
+    used_ids = {q.id for q in all_questions if q.id is not None}
+    limit = min(
+        topic.defaults.questions_per_cluster, max_questions - len(all_questions)
+    )
+    if limit <= 0:
+        raise TopicError("Single-call expansion requires room for new questions.")
+    cluster_ids = {cluster.id for cluster in topic.clusters}
+    cluster_id = next(
+        f"draft{n}"
+        for n in range(len(cluster_ids) + 1)
+        if f"draft{n}" not in cluster_ids
+    )
+    cluster = Cluster(
+        cluster_id,
+        topic.title,
+        "\n".join(
+            [topic.context, *(f"{c.label}: {c.description}" for c in topic.clusters)]
+        ),
+        (*topic.keywords, *(term for c in topic.clusters for term in c.terms)),
+        (),
+    )
+    payload = _payload(
+        config["expand"],
+        _settings(config, model_id),
+        _header(topic),
+        _expand_inputs(cluster, limit, existing),
+    )
+    guard = OutboundGuard(topic.never_send)
+    guard.check(payload)
+
+    def accept(reply) -> Topic:
+        guard.check(reply)
+        try:
+            proposals = _proposals(reply, limit, topic.jurisdiction)
+        except (TypeError, KeyError):
+            raise TopicError("Unusable expansion reply.") from None
+        expanded = _append_proposals(
+            cluster, proposals, existing.copy(), used_ids.copy(), []
+        )
+        return replace(topic, clusters=(*topic.clusters, expanded))
+
+    return payload, accept
+
+
 def expand_topic(
     path: str | Path, *, model: Model, model_id: str, out: str | Path | None = None
 ) -> Path:
@@ -166,11 +287,7 @@ def expand_topic(
         )
 
     guard = OutboundGuard(topic.never_send)
-    header = {
-        "title": topic.title,
-        "context": topic.context,
-        "jurisdiction": topic.jurisdiction,
-    }
+    header = _header(topic)
     guard.check(
         [
             *header.values(),
@@ -180,13 +297,8 @@ def expand_topic(
         ]
     )
 
-    config = json.loads(
-        (module_root() / "config/topic/prompts.json").read_text(encoding="utf-8")
-    )
-    settings = {
-        "model": config["model"].replace("{{EXTRACTOR_MODEL}}", model_id),
-        "temperature": config["temperature"],
-    }
+    config = _prompt_config()
+    settings = _settings(config, model_id)
     audit = {"topic_digest": topic_digest, "steps": [], "drops": []}
     all_questions = [
         *topic.questions,
@@ -196,14 +308,7 @@ def expand_topic(
     existing = [(q.text, content_tokens(q.text)) for q in all_questions]
 
     def ask(stage, inputs, validate, *, cluster=None):
-        spec = config[stage]
-        payload = {
-            **settings,
-            "instructions": spec["prompt"],
-            "response_contract": spec["response_contract"],
-            **header,
-            **inputs,
-        }
+        payload = _payload(config[stage], settings, header, inputs)
         guard.check(payload)
         step = {"step": stage, **settings}
         if cluster is not None:
@@ -245,31 +350,15 @@ def expand_topic(
                 break
             proposals = ask(
                 "expand",
-                {
-                    "cluster": _without_none(asdict(cluster)),
-                    "questions_per_cluster": limit,
-                    "existing_questions": [prior for prior, _ in existing],
-                },
+                _expand_inputs(cluster, limit, existing),
                 lambda reply: _proposals(reply, limit, topic.jurisdiction),
                 cluster=cluster.id,
             )
-            questions = list(cluster.questions)
-            number = 0
-            for text in proposals:
-                tokens = content_tokens(text)
-                drop = _duplicate(text, tokens, existing)
-                if drop is not None:
-                    audit["drops"].append({"cluster": cluster.id, "text": text, **drop})
-                    continue
-                while True:
-                    number += 1
-                    qid = f"{cluster.id}-{number:02}"
-                    if qid not in used_ids:
-                        break
-                used_ids.add(qid)
-                existing.append((text, tokens))
-                questions.append(Question(text, id=qid, generated=True))
-            expanded.append(replace(cluster, questions=tuple(questions)))
+            expanded.append(
+                _append_proposals(
+                    cluster, proposals, existing, used_ids, audit["drops"]
+                )
+            )
         if not expanded:
             audit["steps"].append(
                 {
@@ -289,16 +378,11 @@ def expand_topic(
         clusters=tuple(expanded) if limit else clusters,
         expansion_digest=sha256(audit_data),
     )
-    document = asdict(review)
-    if topic.kind == "reference":
-        del document["kind"]
-        for tier in PRACTICE_TIERS:
-            del document["sources"][tier]
     write_artifact(audit_path, audit_data)
     write_artifact(
         review_path,
         yaml.safe_dump(
-            _without_none(document), sort_keys=False, allow_unicode=True
+            topic_document(review), sort_keys=False, allow_unicode=True
         ).encode("utf-8"),
     )
     return review_path

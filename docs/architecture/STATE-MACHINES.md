@@ -11,3 +11,4 @@ Generated with the Agent OS shared renderer from `state-machines.json`.
 | `searchlight.index` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 3 | 6 | 3 |
 | `searchlight.brief-grade` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 3 | 6 | 0 |
 | `searchlight.work-unit` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 6 | 14 | 2 |
+| `searchlight.rod-topic-draft` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 3 | 3 | 2 |

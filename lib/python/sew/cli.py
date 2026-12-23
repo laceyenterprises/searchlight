@@ -3051,6 +3051,9 @@ def build_parser() -> argparse.ArgumentParser:
     insight_reprice.add_argument("--run", required=True, help="run id or run directory")
     insight_reprice.add_argument("--state-root")
     insight_reprice.set_defaults(func=_insight_reprice)
+    from .rod.cli import register as register_rod
+
+    register_rod(sub)
     topic = sub.add_parser("topic", help="prepare and run a research topic")
     topic_sub = topic.add_subparsers(dest="topic_command", required=True)
     topic_init = topic_sub.add_parser("init", help="write a commented topic template")

@@ -179,6 +179,18 @@ stateDiagram-v2
     s_72756e6e696e67 --> s_737563636565646564: searchlight.work-unit.succeeded
 ```
 
+#### searchlight.rod-topic-draft
+
+```mermaid
+stateDiagram-v2
+    state "expanding" as s_657870616e64696e67
+    state "awaiting_review" as s_6177616974696e675f726576696577
+    state "frozen" as s_66726f7a656e
+    [*] --> s_657870616e64696e67: searchlight.rod-topic-draft.admit
+    s_657870616e64696e67 --> s_6177616974696e675f726576696577: searchlight.rod-topic-draft.propose
+    s_6177616974696e675f726576696577 --> s_66726f7a656e: searchlight.rod-topic-draft.freeze
+```
+
 ### Exit owners and known dead ends
 
 | Object | Non-terminal states | Proposed exit owner | Proposed maximum | Recipient | Enforcement |
@@ -189,6 +201,8 @@ stateDiagram-v2
 | searchlight.work-unit | `queued` | Local kernel admission | unbounded | none | missing |
 | searchlight.work-unit | `held` | Local kernel recovery or the submitting caller | unbounded | none | missing |
 | searchlight.work-unit | `running` | Local unit runner | unbounded | none | present |
+| searchlight.rod-topic-draft | `expanding` | Topic expansion adapter | unbounded | none | missing |
+| searchlight.rod-topic-draft | `awaiting_review` | Draft owner | unbounded | none | missing |
 
 Each missing row has source evidence in its definition. No general overdue enforcer is added here.
 Proposed lifetime/expiry bounds above are not repairs. See each state deadEndEvidence selector.
