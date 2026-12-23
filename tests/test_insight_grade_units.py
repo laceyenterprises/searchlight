@@ -29,9 +29,10 @@ ROLES = {
 class FixtureKernel(LocalKernel):
     metadata = {"name": "Fixture", "version": "1"}
 
-    def __init__(self, *, stop=None, refuse=False):
+    def __init__(self, *, stop=None, refuse=False, stop_source=None):
         self.release_time = 0
         self.stop = stop
+        self.stop_source = stop_source
         self.refuse = refuse
         self.refusals = 0
         self.peak = 0
@@ -57,6 +58,13 @@ class FixtureKernel(LocalKernel):
                     self.stop in {"first_deadline", "billed_timeout"}
                     and unit["stage"] == "extract"
                     and self.stopped_uid is None
+                    and (
+                        self.stop_source is None
+                        or any(
+                            source["url"] == self.stop_source
+                            for source in payload.get("sources", [])
+                        )
+                    )
                 ):
                     self.stopped_uid = uid
                     calls.append(payload)
@@ -74,6 +82,7 @@ class FixtureKernel(LocalKernel):
                     return Reply({}, 10, 4, error=error)
                 if (
                     self.stop
+                    and self.stop_source is None
                     and unit["stage"] == "extract"
                     and len(calls) == 1
                     and self.stopped_uid is None
@@ -672,10 +681,12 @@ def test_partial_extraction_defers_shared_page_until_replayable(tmp_path, monkey
         return reply
 
     monkeypatch.setattr(FakeModel, "__call__", extract_distinct_claims)
-    with FixtureKernel(stop="first_deadline") as kernel:
+    with FixtureKernel(stop="first_deadline", stop_source=shared_url) as kernel:
         config = grade_units.GradeKernel(kernel, ROLES, 1, save_checkpoints=True)
         run, summary = run_fixture(tmp_path, config)
-        assert summary["errors"]
+        assert f"Verification deferred for {shared_url} pending extraction" in summary[
+            "errors"
+        ]
         verify = run / "grading" / "verify" / f"{grade._page_key(shared_url)}.json"
         assert not verify.exists()
         kernel.stop = None
