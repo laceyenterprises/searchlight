@@ -740,7 +740,12 @@ def test_zero_cost_claude_refusal_holds_without_settlement(tmp_path, monkeypatch
 
 @pytest.mark.parametrize(
     "stage,missing_result",
-    [("query-writer", False), ("native-cell", False), ("native-cell", True)],
+    [
+        ("query-writer", False),
+        ("query-writer", True),
+        ("native-cell", False),
+        ("native-cell", True),
+    ],
 )
 def test_terminal_collection_retries_use_current_checkout(
     tmp_path, monkeypatch, stage, missing_result

@@ -648,14 +648,16 @@ completed units whose files are missing, even after the checkout changes.
 Ordinary failures and cancellations at the current code ref can retry with
 the original unit ID and committed replies. After a checkout change, retrying
 failed or cancelled work starts a fresh unit at the current ref and retains
-the old unit's usage in its receipt. A unit that failed with
-`grading_reply_unusable` or a committed extraction timeout starts fresh on
-retry, with its usage retained in the old receipt. A changed
-`--judge-timeout-seconds` starts a replacement unit for failed work. For a
-same-checkout deadline failure with no committed timeout reply, it carries
-forward committed replies and usage.
-Billing totals count those carried calls once. A kernel that has forgotten a unit
-leaves its old receipt intact and starts work with a fresh call allowance.
+the old unit's usage in its receipt. `grading_reply_unusable` starts a new unit
+with an empty checkpoint. A committed extraction timeout also starts a new unit.
+It carries forward successful and other non-timeout replies and their usage.
+When `--judge-timeout-seconds` changes, an active or completed unit is collected
+before a deadline failure can seed another replacement. A replacement starts
+from the eligible deadline checkpoint with the most reusable replies.
+Billing totals count carried calls once and retain the original timeout usage.
+A kernel that has forgotten a unit leaves its old receipt intact and starts work
+with a fresh call allowance. A verify unit that hits a blinding failure replans
+its other pages. Only the offending page stays failed at the same code ref.
 Uncaptured
 pages and questions with no findings to value are recorded without submitting
 model work. For `regrade`, use the same output directory with `--resume`.
@@ -1258,5 +1260,7 @@ select units that produced the final artifacts, including after a sweep.
 Replay runs in LocalKernel and fails when it finds a missing or unused reply
 in the selected checkpoints, or a difference in the grading tree under the
 documented comparison. Replay requires each page's final verification to come
-from a single unit. It reports incremental page verification as unsupported.
+from a single unit. Kernel grading defers pages that unfinished extractions
+could cite and includes already extracted claims even when clustering fails.
+Replay reports existing incremental page verification as unsupported.
 [Replay invocation and comparison](../../changes/PNB-06.md)

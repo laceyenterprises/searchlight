@@ -223,3 +223,8 @@ The normal runner suite rejects changed state names, changed index edges and mis
 Snapshots/observations do not transfer ownership from the referenced runtime. Synthetic smoke evidence does not prove live dispatch or provider behavior.
 
 <!-- smv:state-machines:end -->
+
+## Work unit fallback
+
+After a provider hold, Local preserves the hold and its retry time if a later
+fallback class cannot resolve or its credential service is transiently unavailable.

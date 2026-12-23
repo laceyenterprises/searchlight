@@ -450,6 +450,114 @@ def test_retry_first_extraction_timeout_with_usage(tmp_path, retry_timeout):
         assert not receipts[replacement["unit_id"]].get("carried_calls")
 
 
+def test_billed_timeout_keeps_successful_batch_neighbor(tmp_path):
+    class SecondCallTimeout(FixtureKernel):
+        fail = True
+
+        def fake_model(self, unit, cancelled):
+            model = super().fake_model(unit, cancelled)
+            uid = unit["unit_id"]
+
+            def call(payload, tokens, seconds):
+                if (
+                    unit["stage"] == "extract"
+                    and self.fail
+                    and len(self.replies[uid]) >= 1
+                    and self.stopped_uid in (None, uid)
+                ):
+                    self.stopped_uid = uid
+                    self.replies[uid].append(payload)
+                    return Reply(None, 10, 4, error="timed_out")
+                return model(payload, tokens, seconds)
+
+            return call
+
+    with SecondCallTimeout() as kernel:
+        config = grade_units.GradeKernel(kernel, ROLES, 2)
+        run, first = run_fixture(tmp_path, config)
+        assert any("deadline_exceeded" in error for error in first["errors"])
+        old_uid = kernel.stopped_uid
+        kernel.fail = False
+        _, result = run_fixture(tmp_path, config, run=run)
+        assert not result["errors"]
+        receipts = read_json(run / "grading" / "units.json")
+        [(new_uid, recovered)] = [
+            (uid, receipt)
+            for uid, receipt in receipts.items()
+            if receipt.get("carried_calls")
+        ]
+        assert recovered["carried_calls"] == 1
+        assert recovered["usage"][0] == receipts[old_uid]["usage"][0]
+        paid_payloads = kernel.replies[new_uid]
+        assert paid_payloads[0] == kernel.replies[old_uid][1]
+        assert kernel.replies[old_uid][0] not in paid_payloads
+
+
+def test_third_timeout_collects_unmerged_replacement(tmp_path, monkeypatch):
+    with FixtureKernel(stop="deadline") as kernel:
+        config = partial(grade_units.GradeKernel, kernel, ROLES, 2)
+        run, summary = run_fixture(tmp_path, config(call_timeout=1))
+        assert summary["errors"]
+        kernel.stop = None
+        old_uid = kernel.stopped_uid
+        collect = kernel.collect
+        before = len(kernel.submitted)
+
+        def disconnect(app, uid, out):
+            result = collect(app, uid, out)
+            if uid != old_uid and result["status"] == "succeeded":
+                raise KeyboardInterrupt
+            return result
+
+        with monkeypatch.context() as patch:
+            patch.setattr(kernel, "collect", disconnect)
+            with pytest.raises(KeyboardInterrupt):
+                run_fixture(tmp_path, config(call_timeout=2), run=run)
+        [(replacement, _)] = kernel.submitted[before:]
+        uid = replacement["unit_id"]
+        assert uid not in read_json(run / "grading" / "units.json")
+        # Arrange the stored plans so T1 sorts first independent of unit IDs.
+        plans = run / ".grade-units" / "grading" / "plans" / "extract"
+        (plans / f"{old_uid}.json").rename(plans / "0.json")
+        before = len(kernel.submitted)
+        _, summary = run_fixture(tmp_path, config(call_timeout=3), run=run)
+        assert not summary["errors"]
+        assert all(unit["stage"] != "extract" for unit, _ in kernel.submitted[before:])
+        assert read_json(run / "grading" / "units.json")[uid]["status"] == "succeeded"
+
+
+def test_partial_extraction_defers_shared_page_until_replayable(tmp_path, monkeypatch):
+    fake = FakeModel.__call__
+    shared_url = "https://a.example/1"
+
+    def extract_distinct_claims(self, payload):
+        reply = fake(self, payload)
+        if "sources" in payload:
+            for claim, source in zip(reply["claims"], payload["sources"]):
+                if source["url"] == shared_url:
+                    claim["text"] = payload["question"] + " " + claim["text"]
+        return reply
+
+    monkeypatch.setattr(FakeModel, "__call__", extract_distinct_claims)
+    with FixtureKernel(stop="first_deadline") as kernel:
+        config = grade_units.GradeKernel(kernel, ROLES, 1, save_checkpoints=True)
+        run, summary = run_fixture(tmp_path, config)
+        assert summary["errors"]
+        verify = run / "grading" / "verify" / f"{grade._page_key(shared_url)}.json"
+        assert not verify.exists()
+        kernel.stop = None
+        _, summary = run_fixture(tmp_path, config, run=run)
+        assert not summary["errors"]
+        verdicts = read_json(verify)["verdicts"]
+        assert any(text.startswith("How do") for text in verdicts)
+        assert any(text.startswith("What changed") for text in verdicts)
+    checkpoint = run / ".grade-units" / "grading" / "replay"
+    replay_grade(
+        tmp_path / "state", checkpoint, tmp_path / "replay", run.name,
+        set_root=tmp_path, progress=None,
+    )
+
+
 def test_retry_after_deadline_replacement_has_unusable_reply(tmp_path):
     with FixtureKernel(stop="first_deadline") as server:
         config = partial(grade_units.GradeKernel, server, ROLES, 2)
@@ -793,3 +901,29 @@ def test_blinding_failure_leaves_other_question_gradeable(tmp_path, monkeypatch)
         _, summary = run_fixture(tmp_path, config, run=run)
         assert any("grading_blinding_error" in error for error in summary["errors"])
     assert failed == ["Q1"]
+
+
+def test_verify_blinding_failure_only_pins_offending_page(tmp_path, monkeypatch):
+    verify = grade.verify_page
+    offending_page, independent_page = list(PAGES)[:2]
+    rejected = []
+
+    def verify_one(model, page, texts, **kwargs):
+        if "Stripe Minions" in page:
+            rejected.append(page)
+            raise grade.BlindingError("fixture")
+        return verify(model, page, texts, **kwargs)
+
+    monkeypatch.setattr(grade, "verify_page", verify_one)
+    with FixtureKernel() as kernel:
+        config = grade_units.GradeKernel(kernel, ROLES, 4)
+        run, summary = run_fixture(tmp_path, config)
+        assert len(summary["errors"]) == 1
+        assert offending_page in summary["errors"][0]
+        out = run / "grading" / "verify"
+        assert (out / f"{grade._page_key(independent_page)}.json").is_file()
+        assert not (out / f"{grade._page_key(offending_page)}.json").exists()
+        _, summary = run_fixture(tmp_path, config, run=run)
+        assert len(summary["errors"]) == 1
+        assert offending_page in summary["errors"][0]
+    assert len(rejected) == 1

@@ -254,7 +254,18 @@ class LocalKernel:
                         raise
                     options = {}
                     if name != harness:
-                        receipt = credentials(name, harness)
+                        try:
+                            receipt = credentials(name, harness)
+                        except RunnerStop as stop:
+                            if (
+                                next_hold is None
+                                or stop.reason != "provider_unavailable"
+                            ):
+                                raise
+                            logging.getLogger(__name__).warning(
+                                "Could not authenticate fallback worker class %s", name
+                            )
+                            continue
                         options = {
                             "harness_auth": "broker",
                             "worker_class_auth": lambda receipt=receipt: receipt,

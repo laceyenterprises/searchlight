@@ -34,6 +34,7 @@ from .run import json_text, read_json, write_json
 
 APP = "searchlight"
 OUTPUT = "grade-results.json"
+BLINDING_ERROR = "grading_blinding_error"
 ROLES = {
     "extract": "extractor",
     "cluster": "judge",
@@ -48,6 +49,19 @@ def _encoded(value):
 
 def _task_digest(task):
     return hashlib.sha256(_encoded(task)).hexdigest()
+
+
+def _blinding_keys(reason, tasks):
+    if reason == BLINDING_ERROR:
+        # Older runners did not identify the task. Replan old multi-task batches.
+        return set(tasks) if len(tasks) == 1 else set()
+    return {key for key in tasks if reason == _blinding_reason(key, tasks)}
+
+
+def _blinding_reason(key, tasks):
+    return (
+        BLINDING_ERROR if len(tasks) == 1 else f"{BLINDING_ERROR}:{_task_digest(key)}"
+    )
 
 
 def run_grading_tasks(
@@ -129,10 +143,13 @@ def run_grading_tasks(
             return grade.value_findings(model, rng=rng, **config)
 
         try:
-            values = {key: execute(key, task) for key, task in tasks.items()}
+            values = {}
+            for key, task in tasks.items():
+                try:
+                    values[key] = execute(key, task)
+                except BlindingError:
+                    raise RunnerStop("failed", _blinding_reason(key, tasks)) from None
             return {"values": values, "call_digests": digests}
-        except BlindingError:
-            raise RunnerStop("failed", "grading_blinding_error") from None
         except JudgeTransportError as exc:
             reason = (
                 "deadline_exceeded"
@@ -360,91 +377,100 @@ class GradeUnits:
         pending = {key: task.inputs for key, task in tasks.items()}
         generations = Counter()
         plans = []
-        saved_plans = map(
-            read_json, sorted((self.root / "plans" / stage).glob("*.json"))
-        )
-        for saved in sorted(
-            saved_plans,
-            key=lambda plan: (
-                plan["call_timeout"] == self.config.call_timeout,
-                plan.get("retry_generation", 0),
-            ),
-            reverse=True,
-        ):
-            if not pending:
-                break
+        candidates = []
+        for path in sorted((self.root / "plans" / stage).glob("*.json")):
+            saved = read_json(path)
             keys = saved["tasks"].keys() & pending.keys()
             if not keys or any(saved["tasks"][key] != pending[key] for key in keys):
                 continue
             generation = saved.get("retry_generation", 0)
-            if any(generations[key] > generation for key in keys):
-                continue
             unit = saved["unit"]
             options = self.settings["roles"][unit["role"]]
             if unit["model_change_reason"] != options["model_change_reason"]:
                 continue
             uid = unit["unit_id"]
-            receipt = self.receipts.get(uid)
-            if unit["code_ref"] == self.ref and (
-                receipt and receipt.get("reason") == "grading_blinding_error"
-            ):
-                plans.append(
-                    (saved, {"status": "failed", "reason": receipt["reason"]}, keys)
-                )
-                for key in keys:
-                    del pending[key]
-                continue
-            state = self._observe(uid)
-            if state is None and receipt:
-                for key in keys:
-                    generations[key] = generation + 1
-                continue
-            if unit["code_ref"] != self.ref:
-                if state is None:
-                    continue
-                if state["status"] in {"failed", "cancelled"}:
+            receipt = self.receipts.get(uid, {})
+            reason = receipt.get("reason", "")
+            if unit["code_ref"] == self.ref and reason.startswith(BLINDING_ERROR):
+                state = {"status": "failed", "reason": reason}
+            else:
+                state = self._observe(uid)
+            timeout_matches = saved["call_timeout"] == self.config.call_timeout
+            seed = None
+            committed = 0
+            priority = 0
+            if state and state["status"] in {"failed", "cancelled"}:
+                reason = state.get("reason", "")
+                if unit["code_ref"] != self.ref:
                     self._record_retired(saved, state)
                     continue
-            if state and state["status"] == "failed":
-                if state["reason"] == "grading_reply_unusable":
-                    # Keep billed usage in the old receipt. A new bundle
-                    # identity starts with an empty checkpoint.
+                if reason.startswith(BLINDING_ERROR):
+                    if "attempt" in state:
+                        self._record_retired(saved, state)
+                    for key in keys:
+                        generations[key] = max(generations[key], generation + 1)
+                    keys &= _blinding_keys(reason, saved["tasks"])
+                    priority = 2
+                elif reason == "grading_reply_unusable":
                     self._record_retired(saved, state)
                     for key in keys:
-                        generations[key] = generation + 1
+                        generations[key] = max(generations[key], generation + 1)
                     continue
-                timeout_changed = saved["call_timeout"] != self.config.call_timeout
-                if state["reason"] == "deadline_exceeded" and (
-                    stage == "extract" or timeout_changed
-                ):
+                elif reason == "deadline_exceeded":
                     root = self.root / "work" / uid
                     root.mkdir(mode=0o700, parents=True, exist_ok=True)
                     previous = self._collect_terminal(unit, state, root)
                     rmtree(root)
-                    # Every checkpoint reply has a matching usage row. Keep
-                    # the billed timeout in its receipt and retry in a new unit.
-                    if stage == "extract" and any(
-                        reply.get("error") == "timed_out"
-                        for reply in previous["checkpoint"].values()
+                    checkpoint = {
+                        digest: reply
+                        for digest, reply in previous["checkpoint"].items()
+                        if stage != "extract" or reply.get("error") != "timed_out"
+                    }
+                    if not timeout_matches or len(checkpoint) < len(
+                        previous["checkpoint"]
                     ):
-                        for key in keys:
-                            generations[key] = generation + 1
-                        continue
-                    if timeout_changed:
-                        saved = self._unit(stage, saved["tasks"], generation)
-                        new_id = saved["unit"]["unit_id"]
-                        seed = self.root / "seeds" / f"{new_id}.json"
-                        seed.parent.mkdir(mode=0o700, exist_ok=True)
-                        write_json(
-                            seed,
-                            {key: previous[key] for key in ("checkpoint", "usage")},
-                            private=True,
-                            durable=True,
-                        )
-                        state = None
-                elif state["reason"] != "grading_blinding_error" and timeout_changed:
+                        seed = {
+                            "checkpoint": checkpoint,
+                            "usage": [
+                                row
+                                for row in previous["usage"]
+                                if row["call_digest"] in checkpoint
+                            ],
+                        }
+                    committed = len(checkpoint)
+                    priority = 1
+                elif not timeout_matches:
                     self._record_retired(saved, state)
                     continue
+            elif state is not None:
+                priority = 3
+            elif receipt:
+                for key in keys:
+                    generations[key] = max(generations[key], generation + 1)
+                continue
+            elif unit["code_ref"] != self.ref or not timeout_matches:
+                continue
+            rank = (priority, committed, timeout_matches, generation)
+            candidates.append((rank, saved, state, keys, seed))
+
+        # Resolve all overlapping plans before using a failed attempt to seed
+        # a replacement. A previous replacement may already be live or done.
+        for rank, saved, state, keys, seed in sorted(
+            candidates, key=lambda row: row[0], reverse=True
+        ):
+            priority, _, _, generation = rank
+            keys &= pending.keys()
+            if not keys or (
+                priority < 2 and any(generations[key] > generation for key in keys)
+            ):
+                continue
+            if seed is not None:
+                saved = self._unit(stage, saved["tasks"], generation + 1)
+                new_id = saved["unit"]["unit_id"]
+                path = self.root / "seeds" / f"{new_id}.json"
+                path.parent.mkdir(mode=0o700, exist_ok=True)
+                write_json(path, seed, private=True, durable=True)
+                state = None
             plans.append((saved, state, keys))
             for key in keys:
                 del pending[key]
@@ -549,7 +575,7 @@ class GradeUnits:
             state["status"] == "cancelled"
             or (
                 state["status"] == "failed"
-                and state["reason"] != "grading_blinding_error"
+                and not state["reason"].startswith(BLINDING_ERROR)
             )
         ):
             previous = self._collect_terminal(unit, state, root)
@@ -620,21 +646,15 @@ class GradeUnits:
             self.states[plan["unit"]["unit_id"]] = {"status": "planned"}
         self._show()
 
+        replan = {}
+
         def collect(group):
             by_id = {}
             for plan, state, keys in group:
                 uid = plan["unit"]["unit_id"]
-                if (
-                    state
-                    and state.get("reason") == "grading_blinding_error"
-                    and (
-                        self.receipts.get(uid, {}).get("reason")
-                        == "grading_blinding_error"
-                    )
-                ):
+                if state and state.get("reason", "").startswith(BLINDING_ERROR):
                     yield from (
-                        (key, f"{stage} unit {uid}: grading_blinding_error")
-                        for key in keys
+                        (key, f"{stage} unit {uid}: {BLINDING_ERROR}") for key in keys
                     )
                     continue
                 item, baseline = self._prepare(plan, state)
@@ -674,10 +694,17 @@ class GradeUnits:
                     if (
                         self.max_calls is not None
                         and baseline is not None
-                        and reason != "grading_blinding_error"
+                        and not reason.startswith(BLINDING_ERROR)
                     ):
                         self.exhausted = True
                     rmtree(item.out_dir.parent)
+                    if reason.startswith(BLINDING_ERROR):
+                        blocked = keys & _blinding_keys(reason, original)
+                        replan.update(
+                            (key, tasks[key]) for key in sorted(keys - blocked)
+                        )
+                        keys = blocked
+                        reason = BLINDING_ERROR
                     yield from ((key, f"{stage} unit {uid}: {reason}") for key in keys)
                     continue
                 if result["outputs"] != [OUTPUT]:
@@ -697,13 +724,15 @@ class GradeUnits:
                     tasks[key].merge(values[key])
                 rmtree(item.out_dir.parent)
 
-        if self.max_calls is None:
-            yield from collect(plans)
-        else:
-            # Reserve the remaining job allowance for one unit at a time, so
-            # two runners can never spend the same call slot.
-            for plan in plans:
-                yield from collect([plan])
+        while plans:
+            if self.max_calls is None:
+                yield from collect(plans)
+            else:
+                # Reserve the remaining job allowance for one unit at a time.
+                for plan in plans:
+                    yield from collect([plan])
+            plans = self._plans(stage, replan) if replan else []
+            replan.clear()
 
     def meter(self, prices):
         from .grade import _meter_call

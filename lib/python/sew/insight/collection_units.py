@@ -334,7 +334,14 @@ class CollectionUnits:
                 if not retry_terminal and account is None:
                     return observed, None
                 if account is not None:
-                    previous = self._terminal_result(uid, observed, out)
+                    try:
+                        previous = self._terminal_result(uid, observed, out)
+                    except KernelError as exc:
+                        if retry_terminal or exc.code != "result_unavailable":
+                            raise
+                        # Preserve known calls and reserve an unconfirmed call
+                        # for the retired attempt, even without its result.
+                        previous = {**observed, "usage": []}
                     account.record_unit_calls(uid, previous)
                     if not retry_terminal:
                         return previous, None

@@ -1253,14 +1253,28 @@ def test_local_resolves_backup_only_after_direct_hold(monkeypatch, direct_hold):
     assert value["harness"] == ("codex" if direct_hold else "claude-code")
 
 
-@pytest.mark.parametrize("error", [LookupError, ValueError, TimeoutError])
-def test_local_preserves_hold_when_backup_resolution_fails(monkeypatch, caplog, error):
+@pytest.mark.parametrize(
+    "phase,error",
+    [
+        ("resolve", LookupError),
+        ("resolve", ValueError),
+        ("resolve", TimeoutError),
+        ("auth", TimeoutError),
+        ("auth", ConnectionError),
+    ],
+)
+def test_local_preserves_hold_when_backup_fails(monkeypatch, caplog, phase, error):
     from sew.kernel import local
     from sew.kernel.runner import RunnerStop
 
     retry_at = "2026-12-23T08:00:00Z"
 
     def resolve(name, *, model):
+        if phase == "resolve":
+            raise error
+        return {"harness": "codex"}
+
+    def auth(names, *, model, consumer):
         raise error
 
     def judge(unit, harness, cancelled, **options):
@@ -1270,7 +1284,9 @@ def test_local_preserves_hold_when_backup_resolution_fails(monkeypatch, caplog, 
         return call
 
     monkeypatch.setattr(
-        local, "worker_class_sdk", lambda: SimpleNamespace(resolve_worker_class=resolve)
+        local,
+        "worker_class_sdk",
+        lambda: SimpleNamespace(resolve_worker_class=resolve, worker_class_auth=auth),
     )
     monkeypatch.setattr(local, "judge_model", judge)
     with LocalKernel() as kernel, pytest.raises(RunnerStop) as stopped:
@@ -1282,7 +1298,8 @@ def test_local_preserves_hold_when_backup_resolution_fails(monkeypatch, caplog, 
         kernel._model(unit, Event())({}, 10, 5)
     assert stopped.value.status == "held"
     assert stopped.value.retry_at == retry_at
-    assert "Could not resolve fallback worker class backup" in caplog.text
+    operation = "resolve" if phase == "resolve" else "authenticate"
+    assert f"Could not {operation} fallback worker class backup" in caplog.text
 
 
 @pytest.mark.parametrize("phase", ["resolve", "auth"])
