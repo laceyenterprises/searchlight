@@ -120,16 +120,19 @@ The kernel supplies model access for these units. `--harness-auth broker`
 requests subscription access for native cells. The default API-key mode
 requires a metered key from the kernel. Explicit `--harness-auth account`
 keeps native cells on their local login. Grok keeps its `GROK_HOME` login, and
-HTTP requests and their follow-up checks run locally. A held native unit keeps
+HTTP requests and their follow-up checks run locally. Local follow-up checks
+use the selected `--extractor-worker-class` when provided. A held native unit keeps
 its spend reservation until the kernel finishes. The cell appears only after
 a successful result. To resume an interrupted collection, use the same
 `--run`, kernel, and profile and auth settings, and include any reserved cell
 in the selection. The caller admits one cell at a time and settles its actual
-cost before checking the next cell against the arm and run caps.
-When a metered unit fails or is cancelled without a cell receipt, collection
-stops for spend reconciliation, including when it discovers the terminal
-result on resume. Use `insight reconcile` to record verified spend before
-continuing the run.
+cost before checking the next cell against the arm and run caps. A settled
+cell that remains eligible for collection starts a fresh unit on resume.
+Metered quota and auth refusals with billable activity produce a failed cell
+receipt so the caller can settle the attempt. When a metered unit fails or
+is cancelled without a cell receipt, or the kernel no longer knows an
+acknowledged metered unit, collection stops for spend reconciliation. Use
+`insight reconcile` to record verified spend before continuing the run.
 
 `sew insight run` waits for busy run and set locks for up to 1,800 seconds. `sew insight grade`
 and `sew insight regrade` use the same deadline for the run and grading-tree locks. They print

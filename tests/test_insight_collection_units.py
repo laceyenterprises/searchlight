@@ -6,6 +6,7 @@ from dataclasses import replace
 from functools import partial
 from pathlib import Path
 from threading import Event
+from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
@@ -50,8 +51,6 @@ class FixtureKernel(LocalKernel):
 
 
 def _config(kernel, classes=CLASSES):
-    from types import SimpleNamespace
-
     return collection_units.CollectionKernel(
         HostKernel(SimpleNamespace(kernel=lambda: kernel)), classes, "claude-code"
     )
@@ -277,6 +276,119 @@ def test_native_runtime_hold_leaves_no_cell_and_resume_settles_once(
     assert "unit_id" not in read_json(cell_path(run_dir, "Q01", CLAUDE))
 
 
+@pytest.mark.parametrize(
+    ("auth", "outcome", "status", "first_cost"),
+    [
+        ("api-key", {"timed_out": True}, "timeout", 2.0),
+        ("api-key", {"spawn_error": "missing"}, "unavailable", 0.0),
+        ("broker", {"spawn_error": "missing"}, "unavailable", 0.0),
+    ],
+)
+def test_resume_recollects_settled_incomplete_cell(
+    tmp_path, monkeypatch, auth, outcome, status, first_cost
+):
+    calls = _spawn(monkeypatch, "claude-code", subscription=auth == "broker")
+    spawn = live_harness.spawn_and_capture
+
+    def incomplete_once(*args, **kwargs):
+        normal = spawn(*args, **kwargs)
+        if len(calls) == 1:
+            return live_harness.ProcessOutcome(exit_code=1, **outcome)
+        return normal
+
+    def disconnect(line):
+        if line.endswith(" succeeded"):
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(live_harness, "spawn_and_capture", incomplete_once)
+    plan = _plan(tmp_path, harness_auth=auth)
+    with FixtureKernel() as kernel:
+        options = {"collection_kernel": _config(kernel)}
+        with pytest.raises(KeyboardInterrupt):
+            collection.run(plan, progress=disconnect, **options)
+        first = collection.run(plan, progress=None, **options)
+        assert first["status_counts"] == {status: 1}
+        assert first["spent_usd_total"] == first_cost
+        assert len(kernel.submitted) == len(calls) == 1
+        resumed = collection.run(
+            _plan(tmp_path, harness_auth=auth), progress=None, **options
+        )
+        assert resumed["status_counts"] == {"ok": 1}
+        second_cost = 0.22 if auth == "api-key" else 0
+        assert resumed["spent_usd_total"] == first_cost + second_cost
+        assert len({unit["unit_id"] for unit, _ in kernel.submitted}) == len(calls) == 2
+
+
+def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch):
+    calls = _spawn(monkeypatch, "claude-code", usd=0.75)
+    spawn = live_harness.spawn_and_capture
+
+    def quota(*args, **kwargs):
+        normal = spawn(*args, **kwargs)
+        event = normal.events[-1]["event"]
+        del event["usage"], event["num_turns"]
+        event.update(is_error=True, api_error_status=429)
+        return replace(normal, exit_code=1)
+
+    monkeypatch.setattr(live_harness, "spawn_and_capture", quota)
+    with FixtureKernel() as kernel:
+        options = {"progress": None, "collection_kernel": _config(kernel)}
+        result = collection.run(_plan(tmp_path), **options)
+        assert result["status_counts"] == {"failed": 1}
+        assert result["spent_usd_total"] == 0.75
+        assert collection.run(_plan(tmp_path), **options)["spent_usd_total"] == 0.75
+        assert len(kernel.submitted) == len(calls) == 1
+
+
+def test_unknown_acknowledged_metered_unit_reconciles(tmp_path, monkeypatch):
+    calls = _spawn(monkeypatch, "claude-code", first_hold=True)
+    plan = _plan(tmp_path)
+    run_dir = Path(plan["run_dir"])
+
+    def disconnect(line):
+        if " held (provider_quota_exhausted)" in line:
+            raise KeyboardInterrupt
+
+    with FixtureKernel() as kernel:
+        with pytest.raises(KeyboardInterrupt):
+            collection.run(plan, progress=disconnect, collection_kernel=_config(kernel))
+        pending = read_json(run_dir / "ledger.json")["pending"]
+        assert pending["submitted"] is True
+    with FixtureKernel() as fresh:
+        result = collection.run(
+            _plan(tmp_path), progress=None, collection_kernel=_config(fresh)
+        )
+        assert result["stopped"]["reason"] == "unreconciled_submission"
+        assert len(calls) == 1 and not fresh.submitted
+        unreconciled = read_json(run_dir / "ledger.json")["unreconciled"]
+        assert unreconciled["unit_id"] == pending["unit_id"]
+
+
+def test_kernel_followup_uses_extractor_worker(monkeypatch):
+    worker = object()
+    kernel = object()
+    args = SimpleNamespace(
+        extractor_model=EXTRACTOR,
+        extractor_harness="claude-code",
+        claude_broker_provider=None,
+    )
+
+    def bind(actual_args, role, model, **_):
+        assert actual_args is args and role == "extractor" and model == EXTRACTOR
+        return worker
+
+    def execute(_plan, *, writer, collection_kernel, **_):
+        assert collection_kernel is kernel
+        assert writer() is worker
+        return "used worker"
+
+    monkeypatch.setattr(cli, "_single_worker_transport", bind)
+    monkeypatch.setattr(collection, "_execute_plan", execute)
+    assert cli._insight_run_locked(
+        args, {"followup_cells": 1}, collection_kernel=kernel
+    ) == "used worker"
+
+
 @pytest.mark.parametrize(("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")])
 def test_subscription_unit_uses_only_provisioned_access(
     tmp_path, monkeypatch, arm, harness
@@ -320,7 +432,7 @@ def test_resume_terminal_metered_unit_does_not_retry(tmp_path, monkeypatch, stat
     run_dir = Path(plan["run_dir"])
     outcome_pending, release = Event(), Event()
 
-    def fail(*_):
+    def fail(*_, **_options):
         outcome_pending.set()
         assert release.wait(5)
         raise RunnerStop("failed", "deadline_exceeded")
@@ -361,7 +473,7 @@ def test_failed_metered_unit_reconciles_without_a_cell(tmp_path, monkeypatch):
     plan = _plan(tmp_path)
     run_dir = Path(plan["run_dir"])
 
-    def fail(*_):
+    def fail(*_, **_options):
         raise RunnerStop("failed", "deadline_exceeded")
 
     monkeypatch.setattr(native, "_check_unit_outcome", fail)

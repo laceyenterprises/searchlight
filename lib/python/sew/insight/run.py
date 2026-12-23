@@ -3579,7 +3579,19 @@ def _run_plan(
             return record
 
         if cell_unit is not None:
-            result, reply = units.collect(cell_unit, retry_terminal=subscription)
+            def mark_admitted():
+                if not reservation["submitted"]:
+                    reservation["submitted"] = True
+                    ledger._save()
+
+            if not subscription and reservation["submitted"] and cell_unit[2] is None:
+                result, reply = {"status": "unknown"}, None
+            else:
+                result, reply = units.collect(
+                    cell_unit,
+                    retry_terminal=subscription,
+                    on_admitted=mark_admitted,
+                )
             if reply is None:
                 if subscription:
                     ledger.settle(

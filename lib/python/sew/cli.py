@@ -1569,6 +1569,10 @@ def _insight_run_locked(args, plan, worker=None, collection_kernel=None):
     from .insight.run import _execute_plan
 
     model_id = plan.get("extractor_model", args.extractor_model)
+    if collection_kernel is not None and plan.get("followup_cells") and model_id:
+        worker = _single_worker_transport(
+            args, "extractor", model_id, contract="json", retry_non_json=False
+        )
     needs_writer = (
         collection_kernel is None and plan["query_writer_questions"]
     ) or plan.get("followup_cells")

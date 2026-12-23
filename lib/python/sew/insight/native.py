@@ -307,7 +307,7 @@ def _unit_credentials(harness, auth_mode):
     raise RunnerStop("held", "sign_in_required")
 
 
-def _check_unit_outcome(outcome, summary, codex, secrets):
+def _check_unit_outcome(outcome, summary, codex, secrets, *, billable):
     from ..judge_transport import (
         _WORK_UNIT_QUOTA,
         HarnessUsageLimit,
@@ -328,15 +328,22 @@ def _check_unit_outcome(outcome, summary, codex, secrets):
         else _claude_usage_limit(outcome, tuple(secrets))
     )
     if isinstance(refusal, HarnessUsageLimit):
+        if billable:
+            return True
         raise RunnerStop(
             "held", "provider_quota_exhausted", retry_timestamp(refusal.reset_at)
         )
     if outcome.exit_code != 0 or summary.reported_error:
         diagnostics = "\n".join((*summary.error_messages, outcome.stderr_tail))
         if refusal or AUTH_ERROR_RE.search(diagnostics):
+            if billable:
+                return True
             raise RunnerStop("held", "sign_in_required")
         if _WORK_UNIT_QUOTA.search(diagnostics):
+            if billable:
+                return True
             raise RunnerStop("held", "provider_quota_exhausted")
+    return False
 
 
 def harness_cell(
@@ -548,10 +555,36 @@ def harness_cell(
         )
 
     summary = protocol.summarize(events, last)
+    billed_refusal = False
     if unit_budget is not None:
         from ..kernel.runner import RunnerStop, model_matches_pin
 
-        _check_unit_outcome(outcome, summary, codex, secrets)
+        billable = auth_mode == "api-key" and (
+            any(n > 0 for n in (summary.usage or {}).values())
+            or any(
+                event.get("type") == "turn.completed"
+                or (
+                    event.get("type") == "result"
+                    and any(
+                        type(n) in (int, float) and n > 0
+                        for n in (event.get("total_cost_usd"), event.get("num_turns"))
+                    )
+                )
+                or (
+                    event.get("type") == "assistant"
+                    and any(
+                        type(n) in (int, float) and n > 0
+                        for n in _dict(_dict(event.get("message")).get("usage")).values()
+                    )
+                )
+                for event in events
+            )
+        )
+        # A hold can replay the attempt. Return a cell receipt when the
+        # transcript shows paid work so the caller can settle it.
+        billed_refusal = _check_unit_outcome(
+            outcome, summary, codex, secrets, billable=billable
+        )
         serving_events = (
             events
             if codex
@@ -647,7 +680,7 @@ def harness_cell(
         or audit_transcript(surface.contract, events).contaminated
     ):
         status, error = "failed", "harness_capture_or_isolation"
-    elif outcome.exit_code != 0 or summary.reported_error:
+    elif billed_refusal or outcome.exit_code != 0 or summary.reported_error:
         status, error = "failed", "harness_failed"
     elif (status := _answer_status(response if codex else summary.final_text)) != "ok":
         error = status

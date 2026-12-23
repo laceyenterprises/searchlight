@@ -182,7 +182,7 @@ class CollectionUnits:
             "files": [{"path": INPUT, "sha256": hashlib.sha256(payload).hexdigest()}]
         }
         observed = None
-        if path.is_file():
+        if path.is_file() and (stage != "native-cell" or pending_id is not None):
             saved = read_json(path)
             if saved["bundle"] == bundle and saved["model"] == model:
                 try:
@@ -193,7 +193,8 @@ class CollectionUnits:
                     if exc.code != "unknown_unit":
                         raise
                     if pending_id == saved["unit_id"]:
-                        # The reservation was recorded before submitting.
+                        # The caller decides whether the missing unit can be
+                        # submitted again using its durable admission marker.
                         return (
                             {
                                 **saved,
@@ -218,7 +219,9 @@ class CollectionUnits:
         unit = {
             "contract": CONTRACT,
             "app": APP,
-            "job": self.job,
+            # A new native reservation starts a new execution, even when a
+            # settled but incomplete cell has the same inputs.
+            "job": f"{self.job}:{uuid4().hex}" if stage == "native-cell" else self.job,
             "role": role,
             "stage": stage,
             "worker_classes": list(self.config.classes[role]),
@@ -234,11 +237,21 @@ class CollectionUnits:
         write_json(path, unit, private=True, durable=True)
         return unit, payload, None
 
-    def collect(self, plan, *, account=None, question_id=None, retry_terminal=True):
+    def collect(
+        self,
+        plan,
+        *,
+        account=None,
+        question_id=None,
+        retry_terminal=True,
+        on_admitted=None,
+    ):
         unit, payload, observed = plan
         uid = unit["unit_id"]
 
         def state_changed(_item, state):
+            if on_admitted is not None:
+                on_admitted()
             if self.progress is not None:
                 reason = state.get("reason")
                 description = (
