@@ -388,6 +388,8 @@ class _Calls:
             path = self.path / f"{identity}.json"
             if path.is_file():
                 saved = read_json(path)
+                if self.meter is not None:
+                    self.meter.reuse(path, saved)
                 if metadata is not None:
                     metadata["repair_turns"] = saved.get("repair_turns", 0)
                 return saved["reply"]
@@ -396,11 +398,11 @@ class _Calls:
             def invoke(model, before_retry=None):
                 options = {}
                 measured = []
-                last_recorded_attempt = 0
+                attempts = 0
 
-                def record(_reply=None):
-                    nonlocal last_recorded_attempt
-                    last_recorded_attempt = getattr(model, "attempts", 1)
+                def record(launched):
+                    nonlocal attempts
+                    attempts += launched
                     usage = getattr(model, "usage", None)
                     served = getattr(model, "reported_models", ())
                     measured.append(
@@ -416,28 +418,29 @@ class _Calls:
                         )
                     )
 
-                if isinstance(model, grade.HarnessJudgeTransport):
+                harness = isinstance(model, grade.HarnessJudgeTransport)
+                if harness:
                     if stage == "claim_inventory":
                         options["delegate_reply_retry"] = True
                     if before_retry is not None:
                         options["before_retry"] = before_retry
                     if self.meter is not None:
-                        options["record_reply"] = record
-                count_attempts = False
+                        options["record_attempt"] = record
                 try:
                     reply = model(payload, **options)
-                    count_attempts = True
+                    if self.meter is not None and not harness:
+                        record(getattr(model, "attempts", 1))
                     return reply
                 except JudgeTransportError as exc:
-                    count_attempts = str(exc) in grade.HARNESS_RETRY_REASONS
+                    if (
+                        self.meter is not None
+                        and not harness
+                        and str(exc) in grade.HARNESS_RETRY_REASONS
+                    ):
+                        record(getattr(model, "attempts", 1))
                     raise
                 finally:
                     if self.meter is not None:
-                        attempts = len(measured)
-                        if count_attempts:
-                            attempts = max(attempts, getattr(model, "attempts", 1))
-                            if attempts > last_recorded_attempt:
-                                record()
                         self.meter.local(
                             identity,
                             role,
@@ -506,6 +509,11 @@ class _Calls:
                     "model": _role_identity(self.schedule, role),
                     "input_sha256": identity,
                     "reply": reply,
+                    **(
+                        {"metered": True}
+                        if self.meter is not None and f"local-{identity}" in self.meter.units
+                        else {}
+                    ),
                     **(metadata or {}),
                 },
             )
@@ -1350,7 +1358,7 @@ def _grade_locked(
                 raise InsightError(IDENTITY_CHANGED)
     else:
         schedule["local_models"] = previous.get(
-            "local_models", previous.get("requests", previous.get("models", {}))
+            "local_models", previous.get("models", {})
         )
 
     def persist():
@@ -1425,13 +1433,7 @@ def _grade_locked(
         )
         if router is not None:
             router.other_switches = lambda: workers_router.switches
-    meter = RubricMeter(
-        schedule,
-        previous,
-        persist,
-        legacy_unmetered="rubric_cost" not in previous
-        and any(checkpoint.glob("*.json")),
-    )
+    meter = RubricMeter(schedule, previous, persist)
     if rubric_kernel is None:
         calls = _Calls(
             checkpoint,

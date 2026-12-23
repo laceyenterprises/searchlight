@@ -123,15 +123,34 @@ def run_rubric_tasks(unit, attempt, inputs, out, checkpoint, usage, model, **exe
 
 
 class RubricMeter:
-    def __init__(self, schedule, previous, persist, *, legacy_unmetered):
+    def __init__(self, schedule, previous, persist):
         self.schedule = schedule
         self.persist = persist
         self.prices = load_price_table()
         self.units = schedule["units"] = previous.get("units", {})
         self.legacy_unmetered = previous.get("rubric_cost", {}).get(
-            "legacy_unmetered", legacy_unmetered
+            "legacy_unmetered", False
         )
         self._rebuild()
+
+    def reuse(self, path, saved):
+        if self.legacy_unmetered or saved.get("metered") is True:
+            return
+        # Local receipts also identify metered replies written before the marker.
+        uid = f"local-{path.stem}"
+        if uid in self.units:
+            return
+        for plan in path.parent.parent.glob("*/schedule.json"):
+            if plan.is_symlink() or plan.parent.is_symlink():
+                continue
+            try:
+                saved_plan = read_json(plan)
+            except (OSError, ValueError):
+                continue
+            if isinstance(saved_plan, dict) and uid in (saved_plan.get("units") or {}):
+                return
+        self.legacy_unmetered = self.meter["legacy_unmetered"] = True
+        self.persist()
 
     def _rebuild(self):
         self.schedule.pop("rubric_cost", None)
@@ -523,6 +542,7 @@ class RubricUnits:
                             "job": task.job,
                             "model": rubric._role_identity(self.schedule, task.role),
                             "input_sha256": key,
+                            "metered": True,
                             **row,
                         },
                     )
@@ -531,5 +551,7 @@ class RubricUnits:
             if errors:
                 raise InsightError(errors[0])
         for key, task in ordered:
-            row = read_json(self.checkpoint / f"{key}.json")
+            path = self.checkpoint / f"{key}.json"
+            row = read_json(path)
+            self.meter.reuse(path, row)
             yield task.read_reply(row["reply"], row.get("repair_turns", 0))

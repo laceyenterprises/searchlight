@@ -859,7 +859,11 @@ def test_claim_inventory_counts_malformed_harness_replies(inventory_run):
 
 @pytest.mark.parametrize(
     ("reason", "failed_usage"),
-    [("timed_out", None), ("process_failed", {"input": 7, "output": 2})],
+    [
+        ("timed_out", None),
+        ("process_failed", {"input": 7, "output": 2}),
+        ("response_not_json", {"input": 7, "output": 2}),
+    ],
 )
 def test_claim_inventory_meters_transport_failure(inventory_run, reason, failed_usage):
     output, invoke = inventory_run
@@ -868,17 +872,15 @@ def test_claim_inventory_meters_transport_failure(inventory_run, reason, failed_
     class Transport(HarnessJudgeTransport):
         failed = False
 
-        def _call_once(self, payload, *, record_reply=None, **options):
+        def _call_once(self, payload, **options):
+            self._launched_attempts = 1
             self.last_error = None
             if "claims" in payload["response_contract"] and not self.failed:
                 self.failed = True
                 self.usage = failed_usage
                 self._fail(reason)
             self.usage = {"input": 11, "output": 3}
-            reply = fixture(payload)
-            if record_reply:
-                record_reply(reply)
-            return reply
+            return fixture(payload)
 
     invoke(
         Transport(
@@ -895,6 +897,64 @@ def test_claim_inventory_meters_transport_failure(inventory_run, reason, failed_
     assert inventory["unmeasured_calls"] == (1 if failed_usage is None else 0)
     assert [row["tokens_in"] for row in inventory["usage"]] == (
         [11] if failed_usage is None else [7, 11]
+    )
+
+
+@pytest.mark.parametrize(
+    ("reason", "failed_usage"),
+    [("timed_out", None), ("process_failed", {"input": 7, "output": 2})],
+)
+def test_coverage_meters_internal_retry_separately(inventory_run, reason, failed_usage):
+    output, invoke = inventory_run
+    fixture = InventoryJudge([None])
+
+    class Transport(HarnessJudgeTransport):
+        coverage_attempts = 0
+
+        def _call_once(self, payload, **options):
+            self._launched_attempts = 1
+            self.last_error = None
+            if "present" in payload["response_contract"]:
+                self.coverage_attempts += 1
+                if self.coverage_attempts == 1:
+                    self.usage = {"input": 5, "output": 1, "total_billable": 6}
+                    self._fail("response_not_json")
+                if self.coverage_attempts == 2:
+                    assert "max_total_tokens" in options
+                    self.usage = failed_usage
+                    self._fail(reason)
+            self.usage = {"input": 11, "output": 3}
+            return fixture(payload)
+
+    invoke(
+        Transport(
+            "claude-code", fixture.model_id, contract="json", harness_auth="account"
+        )
+    )
+    [schedule_path] = output.glob("*/schedule.json")
+    schedule = read_json(schedule_path)
+    [retried] = [
+        unit
+        for unit in schedule["units"].values()
+        if unit["stage"] == "coverage" and unit["usage"][0]["tokens_in"] == 5
+    ]
+    expected = [(5, 1)]
+    if failed_usage is not None:
+        expected.append((7, 2))
+    expected.append((11, 3))
+    assert [
+        (row["tokens_in"], row["tokens_out"]) for row in retried["usage"]
+    ] == expected
+    assert retried["unmeasured_calls"] == (1 if failed_usage is None else 0)
+    costs = schedule["rubric_cost"]["by_role"]["judge"]
+    other_rows = [
+        row
+        for unit in schedule["units"].values()
+        if unit is not retried and unit["role"] == "judge"
+        for row in unit["usage"]
+    ]
+    assert costs["tokens"]["input"] == sum(row["tokens_in"] for row in other_rows) + sum(
+        tokens_in for tokens_in, _ in expected
     )
 
 
