@@ -59,7 +59,11 @@ The estimate combines the sourced price table with conservative request, tool an
 | Technical | `technology` and `version` are optional. Prefers upstream documentation and standards. Offers developer and research-paper indexes. |
 | General | No domain-specific intake or source preferences. |
 
-Kit definitions use `rod-kit/v1`. `id` matches the YAML filename and `label` is the display name. `intake` maps field names to `label`, `type` (`string` or `date`) and `required`. The planner adds `sources.prefer`, `sources.avoid` and `sources.primary_source_rules` to the TRP topic's source preferences and research context. An avoid preference takes precedence over a preferred domain.
+Kit definitions use `rod-kit/v1`. `id` matches the YAML filename and `label` is the display name. `intake` maps field names to `label`, `type` (`string` or `date`) and `required`. The planner combines the kit's `sources.prefer` and `sources.avoid` with the topic's preferences. An avoid preference takes precedence. Preferred domains also receive a higher evidence tier. The practitioner and technical kits leave community sites such as GitHub and Stack Overflow eligible for retrieval at the ordinary evidence tier.
+
+Kit intake and `sources.primary_source_rules` provide judging and report context. Collection uses the question text, so include any jurisdiction, as-of date, version or other constraint the provider needs in the question itself.
+
+An optional `source_freshness_days` sets the window on frozen questions for profiles that support date filtering. A kit can set it to `null` to disable the publication-date window. Legal plans use `null` so older controlling authority remains eligible. The legal `as_of` field gives the date for evaluating which law applied. When the publication window is disabled, refresh uses the topic's freshness default to check the age of evidence captures.
 
 Each entry in `routes` lists offered `setups` and named `data_sources` with a `label`, `profile` and `sha256` pin. A data-source profile is selected as a setup on its route. The legal search profile filters to official sites in its pinned domain list. Other jurisdictions can use the kit's general search and research endpoint setups. `defaults` suggests setup IDs for `quick`, `cited` and `verified`. `default_sharing` is `private` for every shipped kit. Requests specify their selected setups and routes explicitly. `evaluate` checks the choices against the kit and deployment.
 
@@ -78,7 +82,7 @@ Set `SEW_ROD_OVERLAY` to a private JSON file outside every Git checkout. The loa
 | `cost_priors` | Optional measured token workloads per route. `endpoint` and `agent` each take `low` and `high` pairs. `search_writer` can supply separate pairs for `query_writer` and `report_writer`. |
 | `low`, `high` | Each pair is `[input_tokens, output_tokens]` per modeled call. Counts are integers from 0 through 2,147,483,647. The lower pair must contain a positive count and each upper count must be at least its corresponding lower count. |
 
-Estimates apply the relevant private workload bounds at list price, falling back to the shipped assumptions for any missing bounds. Recommendations leave kit defaults and request selections intact. The plan includes `manifest_fields.overlay_digest` when it uses a deployment with an overlay. A caller executing the plan's frozen topic passes `**plan["manifest_fields"]` to `sew.topic.run.plan_topic_run` so the run manifest records the same digest and resume can verify it. The overlay's location, ranks and raw measurements stay out of the manifest.
+Estimates apply the relevant private workload bounds at list price, falling back to the shipped assumptions for any missing bounds. Recommendations leave kit defaults and request selections intact. The plan includes `manifest_fields.overlay_digest` when it uses a deployment with an overlay. When starting a run from the plan's extracted artifacts, pass that value as `sew topic run --overlay-digest DIGEST` or pass `**plan["manifest_fields"]` to `sew.topic.run.plan_topic_run`. The run manifest records the digest. `--run` uses the saved digest when the flag is omitted and refuses a conflicting value before resuming or releasing a hold. Refresh carries the digest forward. The overlay's location, ranks and raw measurements stay out of the manifest.
 
 ## Review a topic draft
 

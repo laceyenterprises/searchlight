@@ -5,7 +5,7 @@ intake:
   practice: {label: Practice or workflow, type: string, required: false}
   context: {label: Operating context, type: string, required: false}
 sources:
-  prefer: [github.com, stackoverflow.com]
+  prefer: []
   avoid: []
   primary_source_rules:
     - Prefer firsthand accounts, public artifacts and independent accounts of how the work is done.
@@ -20,7 +20,7 @@ routes:
       papers:
         label: Research-paper index
         profile: exa.search.papers
-        sha256: 8177b63e18cdd6bc82619704de56bd4d9aaa768dfdaaefa04e12cc224cfc1614
+        sha256: 0cecedf316ef66a9029eda20a60d41d4216dcc4057afe0b4d0e653726a649fc3
   agent:
     setups: [claude-native.research.cli, codex-native.research, grok-native.research]
     data_sources: {}

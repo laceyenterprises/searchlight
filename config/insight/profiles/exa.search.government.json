@@ -32,6 +32,9 @@
     }
   },
   "post_steps": [],
+  "rationale": {
+    "freshness_overlay": "Allow older statutes, regulations and cases."
+  },
   "text_fields": [
     "text"
   ],

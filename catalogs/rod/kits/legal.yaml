@@ -1,6 +1,7 @@
 schema: rod-kit/v1
 id: legal
 label: Legal
+source_freshness_days: null
 intake:
   jurisdiction: {label: Jurisdiction, type: string, required: true}
   as_of: {label: As-of date, type: date, required: true}
@@ -20,7 +21,7 @@ routes:
       primary_law:
         label: Government primary-law index
         profile: exa.search.government
-        sha256: bf30a58afd156bd95b3346430889350148ba98e1f37d22ef8674e295cc7ee8cc
+        sha256: f8f407edd3d8fca71226a41d6fb7e11a94eb84c19ac3a03a64dbf741c1306ddd
   agent:
     setups: [claude-native.research.cli, codex-native.research, grok-native.research]
     data_sources: {}

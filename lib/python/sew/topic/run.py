@@ -220,6 +220,8 @@ def _plan_frozen_run(
     manifest_path = runs / run_id / "manifest.json"
     if resume and manifest_path.is_file():
         saved = read_json(manifest_path)
+        if overlay_digest is None:
+            overlay_digest = saved.get("overlay_digest")
         if saved.get("previous_run"):
             lineage = {
                 field: saved[field]

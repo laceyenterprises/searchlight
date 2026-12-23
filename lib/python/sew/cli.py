@@ -1238,6 +1238,7 @@ def _topic_run(args):
         state_root=args.state_root,
         expect_topic_digest=args.expect_topic_digest,
         expect_set_digest=args.expect_set_digest,
+        overlay_digest=args.overlay_digest,
     )
     if args.release_confirmed_hold is not None:
         if not args.run or args.dry_run:
@@ -3110,6 +3111,10 @@ def build_parser() -> argparse.ArgumentParser:
     topic_run.add_argument("--clusters", help="comma-separated cluster IDs")
     topic_run.add_argument("--questions", help="comma-separated question IDs")
     topic_run.add_argument("--run", help="existing topic run ID to resume")
+    topic_run.add_argument(
+        "--overlay-digest",
+        help="overlay digest from the research desk plan (defaults to the saved digest on resume)",
+    )
     topic_run.add_argument(
         "--release-confirmed-hold", metavar="ARM=USD",
         help="release a hold confirmed unbilled by the provider, without making calls",

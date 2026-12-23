@@ -5,7 +5,7 @@ intake:
   technology: {label: Software or technology, type: string, required: false}
   version: {label: Version or target environment, type: string, required: false}
 sources:
-  prefer: [github.com, rfc-editor.org, developer.mozilla.org]
+  prefer: [rfc-editor.org, developer.mozilla.org]
   avoid: []
   primary_source_rules:
     - Prefer upstream documentation, source code, release notes and standards applicable to the requested version.
@@ -20,11 +20,11 @@ routes:
       developer:
         label: Developer index
         profile: firecrawl.search.developer
-        sha256: 767bb6c64a8aa15124104cb80cb24857fb9ddffe6fd20623ede75f4a0a778171
+        sha256: 81436968a92726cbda9b48606cfb000b2243d0d6a599b8a81eb14261aa8b5200
       papers:
         label: Research-paper index
         profile: exa.search.papers
-        sha256: 8177b63e18cdd6bc82619704de56bd4d9aaa768dfdaaefa04e12cc224cfc1614
+        sha256: 0cecedf316ef66a9029eda20a60d41d4216dcc4057afe0b4d0e653726a649fc3
   agent:
     setups: [claude-native.research.cli, codex-native.research, grok-native.research]
     data_sources: {}

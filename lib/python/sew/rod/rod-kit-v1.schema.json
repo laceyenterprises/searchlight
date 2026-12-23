@@ -8,6 +8,7 @@
     "schema": {"const": "rod-kit/v1"},
     "id": {"$ref": "#/$defs/id"},
     "label": {"$ref": "#/$defs/text"},
+    "source_freshness_days": {"type": ["integer", "null"], "minimum": 1},
     "intake": {
       "type": "object",
       "propertyNames": {"$ref": "#/$defs/id"},

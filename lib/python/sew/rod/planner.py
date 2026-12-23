@@ -107,6 +107,14 @@ def plan(
         }
     else:
         frozen = frozen_document(topic, topic_digest=digest, set_id=topic.topic)
+    if "source_freshness_days" in kit.document:
+        frozen = {
+            **frozen,
+            "questions": [
+                {**question, "freshness_days": kit.document["source_freshness_days"]}
+                for question in frozen["questions"]
+            ],
+        }
     try:
         OutboundGuard(topic.never_send).check(
             [

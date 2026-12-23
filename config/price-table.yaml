@@ -36,7 +36,7 @@ search_profiles:
     as_of: "2026-09-21"
   firecrawl.search.developer:
     meter: credits
-    credits_per_request: 1
+    credits_per_request: 2
     source: https://docs.firecrawl.dev/billing
     as_of: "2026-11-11"
 

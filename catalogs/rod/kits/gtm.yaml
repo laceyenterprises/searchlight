@@ -20,11 +20,11 @@ routes:
       company:
         label: Company lookups
         profile: exa.search.company
-        sha256: f639153b7cc22dc2cdc07dfdd9c49af9dc39ef13e84a205274277bcd59c49a45
+        sha256: 86585565eeb2ecb9d0f512b51eb65c036ce8cea6a921a8018a91b6fb841db2dd
       people:
         label: People lookups
         profile: exa.search.people
-        sha256: 988e15ee9086f5d871a7bf2c59a3af767866d1cdb1b0c65a1ab0ea839a9fdb0a
+        sha256: 959a7ad3110140db4013031bb959f6d1214ad4b8f742a9770bb1fea383a63ccc
   agent:
     setups: [claude-native.research.cli, codex-native.research, grok-native.research]
     data_sources: {}

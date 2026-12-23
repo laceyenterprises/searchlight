@@ -19,6 +19,9 @@
     }
   },
   "post_steps": [],
+  "rationale": {
+    "freshness_overlay": "The people category rejects publication-date filters."
+  },
   "text_fields": [
     "text"
   ],
