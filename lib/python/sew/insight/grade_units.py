@@ -16,7 +16,7 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 from ..judge import BlindingError
-from ..judge_transport import DEFAULT_JUDGE_TIMEOUT_SECONDS
+from ..judge_transport import DEFAULT_JUDGE_TIMEOUT_SECONDS, JudgeTransportError
 from ..kernel import Kernel, KernelError, PlannedUnit, run_units, unit_id
 from ..kernel.contract import (
     CONTRACT,
@@ -96,10 +96,10 @@ def run_grading_tasks(
 
             def model(payload):
                 reply = invoke(payload)
-                if reply["error"] == "response_not_json":
+                if stage == "extract" and reply["error"] == "response_not_json":
                     reply = invoke(payload)
                 if reply["error"] is not None:
-                    raise RunnerStop("failed", "grading_reply_unusable")
+                    raise JudgeTransportError(reply["error"], retryable_reply=True)
                 return reply["value"]
 
             if stage == "extract":
@@ -131,7 +131,16 @@ def run_grading_tasks(
         try:
             values = {key: execute(key, task) for key, task in tasks.items()}
             return {"values": values, "call_digests": digests}
-        except (InsightError, BlindingError, KeyError, TypeError, ValueError):
+        except BlindingError:
+            raise RunnerStop("failed", "grading_blinding_error") from None
+        except JudgeTransportError as exc:
+            reason = (
+                "deadline_exceeded"
+                if str(exc) == "timed_out"
+                else "grading_reply_unusable"
+            )
+            raise RunnerStop("failed", reason) from None
+        except (InsightError, KeyError, TypeError, ValueError):
             raise RunnerStop("failed", "grading_reply_unusable") from None
 
     return execute_program(
@@ -259,7 +268,14 @@ class GradeUnits:
             )
 
     def _save_receipt(self, unit, result):
-        self.receipts[unit["unit_id"]] = {
+        uid = unit["unit_id"]
+        seed = self.root / "seeds" / f"{uid}.json"
+        self.receipts[uid] = {
+            **(
+                {"carried_calls": len(read_json(seed)["usage"])}
+                if seed.is_file()
+                else {}
+            ),
             "stage": unit["stage"],
             "role": unit["role"],
             "worker_classes": unit["worker_classes"],
@@ -344,10 +360,19 @@ class GradeUnits:
         pending = {key: task.inputs for key, task in tasks.items()}
         generations = Counter()
         plans = []
-        for path in sorted((self.root / "plans" / stage).glob("*.json")):
+        saved_plans = map(
+            read_json, sorted((self.root / "plans" / stage).glob("*.json"))
+        )
+        for saved in sorted(
+            saved_plans,
+            key=lambda plan: (
+                plan["call_timeout"] == self.config.call_timeout,
+                plan.get("retry_generation", 0),
+            ),
+            reverse=True,
+        ):
             if not pending:
                 break
-            saved = read_json(path)
             keys = saved["tasks"].keys() & pending.keys()
             if not keys or any(saved["tasks"][key] != pending[key] for key in keys):
                 continue
@@ -355,7 +380,24 @@ class GradeUnits:
             options = self.settings["roles"][unit["role"]]
             if unit["model_change_reason"] != options["model_change_reason"]:
                 continue
-            state = self._observe(unit["unit_id"])
+            uid = unit["unit_id"]
+            receipt = self.receipts.get(uid)
+            if unit["code_ref"] == self.ref and (
+                receipt and receipt.get("reason") == "grading_blinding_error"
+            ):
+                plans.append(
+                    (saved, {"status": "failed", "reason": receipt["reason"]}, keys)
+                )
+                for key in keys:
+                    del pending[key]
+                continue
+            state = self._observe(uid)
+            if state is None and receipt:
+                for key in keys:
+                    generations[key] = max(
+                        generations[key], saved.get("retry_generation", 0) + 1
+                    )
+                continue
             if unit["code_ref"] != self.ref:
                 if state is None:
                     continue
@@ -372,9 +414,29 @@ class GradeUnits:
                             generations[key], saved.get("retry_generation", 0) + 1
                         )
                     continue
-                if saved["call_timeout"] != self.config.call_timeout:
-                    self._record_retired(saved, state)
-                    continue
+                if state["reason"] != "grading_blinding_error" and (
+                    saved["call_timeout"] != self.config.call_timeout
+                ):
+                    if state["reason"] != "deadline_exceeded":
+                        self._record_retired(saved, state)
+                        continue
+                    root = self.root / "work" / uid
+                    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+                    previous = self._collect_terminal(unit, state, root)
+                    rmtree(root)
+                    saved = self._unit(
+                        stage, saved["tasks"], saved.get("retry_generation", 0)
+                    )
+                    new_id = saved["unit"]["unit_id"]
+                    seed = self.root / "seeds" / f"{new_id}.json"
+                    seed.parent.mkdir(mode=0o700, exist_ok=True)
+                    write_json(
+                        seed,
+                        {key: previous[key] for key in ("checkpoint", "usage")},
+                        private=True,
+                        durable=True,
+                    )
+                    state = None
             plans.append((saved, state, keys))
             for key in keys:
                 del pending[key]
@@ -463,18 +525,30 @@ class GradeUnits:
         root.parent.mkdir(mode=0o700, exist_ok=True)
         root.mkdir(mode=0o700, exist_ok=True)
         attempt = None
-        baseline = plan.get("baseline", 0)
+        seed_path = self.root / "seeds" / f"{uid}.json"
+        seed = read_json(seed_path) if seed_path.is_file() else None
+        baseline = (
+            (len(seed["usage"]) if seed else 0)
+            if state is None
+            else plan.get("baseline", 0)
+        )
         remaining = (
             None
             if self.max_calls is None
             else (0 if self.exhausted else self.max_calls - self.calls)
         )
-        if state is not None and state["status"] in {"failed", "cancelled"}:
+        if state is not None and (
+            state["status"] == "cancelled"
+            or (
+                state["status"] == "failed"
+                and state["reason"] != "grading_blinding_error"
+            )
+        ):
             previous = self._collect_terminal(unit, state, root)
             baseline = len(previous["usage"])
             attempt = state["attempt"]
             state = None
-        elif state is not None and state["status"] == "succeeded":
+        elif state is not None and state["status"] in TERMINAL:
             baseline = (
                 None  # Recollect an already completed unit without charging it again.
             )
@@ -519,6 +593,7 @@ class GradeUnits:
                         }
                     )
                 },
+                **(seed or {}),
             )
         return PlannedUnit(unit, bundle, root / "out", attempt, state), baseline
 
@@ -540,6 +615,20 @@ class GradeUnits:
         def collect(group):
             by_id = {}
             for plan, state, keys in group:
+                uid = plan["unit"]["unit_id"]
+                if (
+                    state
+                    and state.get("reason") == "grading_blinding_error"
+                    and (
+                        self.receipts.get(uid, {}).get("reason")
+                        == "grading_blinding_error"
+                    )
+                ):
+                    yield from (
+                        (key, f"{stage} unit {uid}: grading_blinding_error")
+                        for key in keys
+                    )
+                    continue
                 item, baseline = self._prepare(plan, state)
                 if item is None:
                     yield from (
@@ -573,9 +662,13 @@ class GradeUnits:
                     self._save_checkpoint(item, result)
                     # An uncommitted provider call is not in the usage rows.
                     # Leave the rest of a finite allowance unspent in this invocation.
-                    if self.max_calls is not None:
-                        self.exhausted = True
                     reason = result.get("reason", result["status"])
+                    if (
+                        self.max_calls is not None
+                        and baseline is not None
+                        and reason != "grading_blinding_error"
+                    ):
+                        self.exhausted = True
                     rmtree(item.out_dir.parent)
                     yield from ((key, f"{stage} unit {uid}: {reason}") for key in keys)
                     continue
@@ -609,7 +702,7 @@ class GradeUnits:
 
         meter = copy.deepcopy(self.settings["base_meter"])
         for unit in self.receipts.values():
-            for row in unit["usage"]:
+            for row in unit["usage"][unit.get("carried_calls", 0) :]:
                 usage = {
                     "input": row["tokens_in"] - row["tokens_cached"],
                     "cached_input": row["tokens_cached"],

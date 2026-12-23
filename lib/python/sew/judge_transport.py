@@ -240,7 +240,7 @@ _CODEX_RESET = re.compile(
 )
 _CODEX_STDERR_AUTH = re.compile(
     r"\b(?:token refresh|refresh(?:ing)? (?:the )?(?:access |oauth )?token)\b[^\n]*"
-    r"(?:\b401\b|unauthori[sz]ed|failed)|"
+    r"(?:\b401\b|unauthori[sz]ed|\bexpired\b|\brevoked\b)|"
     r"not logged in|log out and sign in|access token could not be refreshed|"
     r"oauth token has expired",
     re.IGNORECASE,
@@ -629,10 +629,23 @@ class HarnessJudgeTransport:
                 "matching its response_contract, or the output requirements in instructions "
                 "if response_contract is absent. Do not use tools.\n"
             ) + json.dumps(payload, sort_keys=not preserve_payload_order)
-            child_env = judge_environment(config, source_env)
+            child_env = (
+                child_environment(config, source_env)
+                if self.work_unit and self.environment is not None
+                else judge_environment(config, source_env)
+            )
             if auth_source == "broker":
                 child_env.pop("ANTHROPIC_API_KEY", None)
                 child_env.pop("OPENAI_API_KEY", None)
+            if (
+                self.work_unit
+                and self.environment is not None
+                and self.harness_id == "codex"
+                and auth_source == "account"
+                and not self.subscription_only
+            ):
+                if key := child_env.pop("OPENAI_API_KEY", None):
+                    child_env["CODEX_API_KEY"] = key
             if self.subscription_only:
                 for key in (
                     "ANTHROPIC_API_KEY",

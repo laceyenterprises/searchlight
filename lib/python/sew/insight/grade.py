@@ -2644,8 +2644,6 @@ def grade_run(
             )
 
             by_url: dict[str, set[str]] = {}
-            if units is not None and errors:
-                break
             questions_by_url: dict[str, set[str]] = {}
             late_cells: set[str] = set()
 
@@ -2815,14 +2813,21 @@ def grade_run(
                 worker_limit=question_workers,
             )
             meta["cluster_version"] = CLUSTER_VERSION
-            if units is not None and errors:
-                break
 
             # 3. verify, once per cited page
             def verify(url: str) -> GradeTask | None:
                 key = _page_key(url)
                 out = gdir / "verify" / f"{key}.json"
                 texts = sorted(by_url[url])
+                if units is not None and questions_by_url[url] & failed_questions:
+                    texts = sorted(
+                        {
+                            claim["text"]
+                            for qid in questions_by_url[url] - failed_questions
+                            for claim in claims[qid]
+                            if claim.get("url") == url
+                        }
+                    )
                 page = grounding_pages.get(url) or ensure_page(url)
                 evidence = _digest_page(page)
                 verdicts = {}
@@ -2886,10 +2891,18 @@ def grade_run(
                         )
                     )
 
-            run_stage("verify", verify, sorted(by_url), questions_by_url.__getitem__)
+            verify_questions = (
+                {url: qids - failed_questions for url, qids in questions_by_url.items()}
+                if units is not None
+                else questions_by_url
+            )
+            run_stage(
+                "verify",
+                verify,
+                sorted(url for url, qids in verify_questions.items() if qids),
+                verify_questions.__getitem__,
+            )
             meta["verify_version"] = VERIFY_VERSION
-            if units is not None and errors:
-                break
 
             # 4. value the clusters that have at least one supported claim
             def value(qid: str) -> GradeTask | None:

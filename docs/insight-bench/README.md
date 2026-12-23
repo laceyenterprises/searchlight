@@ -151,7 +151,10 @@ before a new comparison starts, rerun the command to plan it for the new date.
 Dry runs show that saved date and flag a later-day resume with work left. You can still recover
 an interrupted reservation, reconcile spend, grade and report after that date.
 Collection reconnects to an admitted unit and releases an unadmitted reservation
-without starting a new unit after midnight.
+without starting a new unit after midnight. An admitted unit that leaves a
+quota hold after midnight can incur spend. The report excludes that receipt as
+`off_day`. If other cells remain after recovery, collection stops with
+`study_day_ended` and reports how many cells remain.
 [December pre-registration](preregistration-2026-12.md)
 
 Supply the study's seed and both model identities explicitly when grading:
@@ -471,6 +474,11 @@ before running the study. Both are opt-in and excluded from baseline arms.
   the first, within the same limit of 10 unique URLs. A full first round can leave no room for new
   results. The runner makes at most one planning call per cell and counts it, including failures,
   against `--max-model-calls`. Once the bound is reached the cell keeps its first-round results.
+  An extractor-class stop during the gap check saves the first round as `partial`.
+  If its POST was billed or could have been billed, resume retains that cell and
+  neither grading nor rubric scoring includes it. To collect the question again,
+  start a new run for that question and arm once the extractor is available, and
+  budget for another first round.
   Gap-planning calls serialize across arms because the shared harness transport stores usage and
   error details on the instance. Serial calls keep those details associated with the correct cell.
 
@@ -599,7 +607,11 @@ the original unit ID and committed replies. After a checkout change, retrying
 failed or cancelled work starts a fresh unit at the current ref and retains
 the old unit's usage in its receipt. A unit that failed with
 `grading_reply_unusable` starts fresh on retry. A changed
-`--judge-timeout-seconds` also starts a fresh unit for failed work. Uncaptured
+`--judge-timeout-seconds` starts a replacement unit for failed work. For a
+same-checkout deadline failure, it carries forward committed replies and usage.
+Billing totals count those carried calls once. A kernel that has forgotten a unit
+leaves its old receipt intact and starts work with a fresh call allowance.
+Uncaptured
 pages and questions with no findings to value are recorded without submitting
 model work. For `regrade`, use the same output directory with `--resume`.
 
@@ -1148,7 +1160,10 @@ manually) and provides model access in its environment.
 - For harness credentials, set `WORK_UNIT_HARNESS` to `claude-code` or `codex`.
   The runner accepts `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY` for Claude
   Code, and an explicit `CODEX_HOME` with provisioned `auth.json` or
-  `OPENAI_API_KEY` for Codex.
+  `OPENAI_API_KEY` for Codex. The runner supplies it to `codex exec` as
+  `CODEX_API_KEY`. Harness children receive their provider's base URL override
+  (`ANTHROPIC_BASE_URL` or `OPENAI_BASE_URL`), HTTP and HTTPS proxy settings,
+  proxy exclusions, and CA overrides when provisioned.
 - For a model route, set `WORK_UNIT_MODEL_BASE_URL` and `WORK_UNIT_MODEL_TOKEN`.
   The base URL ends at the API prefix, such as `/v1`. The runner posts to its
   OpenAI-compatible `chat/completions` endpoint using bearer auth. Set
@@ -1170,13 +1185,19 @@ matched snapshot for the associated Unit and attempt. Copy them respectively
 to `checkpoint.json` and `usage.json` in the next attempt's bundle, and use a
 fresh output directory. If no progress file was written, reuse the previous
 bundle's matched pair. Rerunning with the same `--out` does not import it.
+Each committed call rewrites and syncs the full snapshot. Prefer tens of calls
+per unit for long fixed call lists, and use smaller extraction or verification
+batches when replies are large. With similarly sized replies, total checkpoint
+writes grow quadratically in the number of calls.
 
 An explicit retry can revise
 the budget or worker classes and skips committed calls. `sew.kernel.run_units`
 keeps submissions within the app's cap and retries capacity refusals. Missing
 and zero retry hints use exponential backoff. Submissions and polls retry
 transient internal errors up to three times. Collection of a terminal unit also
-stops after three retries when the result remains unavailable. Local retries a
+stops after three retries when the result remains unavailable or consistently
+mismatches the same terminal State. Command polling defaults to five seconds
+because each observation starts a subprocess for the unit. Local retries a
 provider hold no earlier than its reported reset and applies a 30-second to
 15-minute backoff across consecutive holds without progress. A Result
 collected during a retry can still belong to the previous attempt. Match the

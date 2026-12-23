@@ -12,7 +12,8 @@ capacity or requesting a credential. They preview the first compatible class
 in candidate order. Persona approval still pins the previewed class, harness
 and model, so review a new preview if the live selection changes. Persona run
 requires a Claude Code extractor class. Topic grade uses the run's saved
-extractor model when the worker class has no explicit model pin.
+extractor model when the worker class has no explicit model pin. Topic brief
+uses the same pin for live selection and preview.
 
 GAP keeps its Claude Code primary and Codex second or agreement judge.
 Insight rubric skips classes that match the other judge's harness on initial
@@ -25,3 +26,7 @@ completed writer caches and saves a completed first search round as partial
 if its follow-up gap check stopped. Resume with the same command to continue
 pending cells. A cell with a billed search POST retains its partial evidence
 under the existing protection against replaying paid searches.
+
+Those retained partial cells remain ungraded and are excluded from rubric
+scoring. To recover a question after the extractor is available, run that
+question and arm again under a new run ID with a budget for the first round.

@@ -173,7 +173,17 @@ class CollectionUnits:
             )
         self.job = read_json(path)
 
-    def plan(self, stage, role, model, inputs, *, budget, pending_id=None):
+    def plan(
+        self,
+        stage,
+        role,
+        model,
+        inputs,
+        *,
+        budget,
+        pending_id=None,
+        replace_stale=False,
+    ):
         self.config.require_class(role)
         key = [stage, inputs["question"]["id"], inputs.get("profile", {})]
         path = self.root / f"{call_digest(0, key)}.json"
@@ -182,7 +192,11 @@ class CollectionUnits:
             "files": [{"path": INPUT, "sha256": hashlib.sha256(payload).hexdigest()}]
         }
         observed = None
-        if path.is_file() and (stage != "native-cell" or pending_id is not None):
+        if (
+            not replace_stale
+            and path.is_file()
+            and (stage != "native-cell" or pending_id is not None)
+        ):
             saved = read_json(path)
             if saved["bundle"] == bundle and saved["model"] == model:
                 try:
@@ -239,6 +253,39 @@ class CollectionUnits:
         write_json(path, unit, private=True, durable=True)
         return unit, payload, None
 
+    @staticmethod
+    def needs_new_ref(plan):
+        unit, _, state = plan
+        if state is not None and state["status"] not in {"failed", "cancelled"}:
+            return False
+        ref = code_ref()
+        if ref is None:
+            raise InsightError("Could not resolve this checkout's work-unit code ref")
+        return unit["code_ref"] != ref
+
+    def _terminal_result(self, uid, observed, out):
+        result = retry_internal_error(self.kernel.collect, APP, uid, out)
+        if (result["attempt"], result["status"]) != (
+            observed["attempt"],
+            observed["status"],
+        ):
+            raise InsightError("The unit changed during collection")
+        return result
+
+    def record_retired_cell(self, plan):
+        unit, _, observed = plan
+        if observed is None:
+            return
+        uid = unit["unit_id"]
+        with TemporaryDirectory(dir=self.root) as scratch:
+            result = self._terminal_result(uid, observed, Path(scratch) / "out")
+        write_json(
+            self.root / f"retired-{uid}.json",
+            {key: result[key] for key in ("attempt", "status", "usage")},
+            private=True,
+            durable=True,
+        )
+
     def collect(
         self,
         plan,
@@ -279,16 +326,13 @@ class CollectionUnits:
                         "The active query writer needs its original model-call allowance"
                     )
             if observed and observed["status"] in {"failed", "cancelled"}:
-                if not retry_terminal:
+                if not retry_terminal and account is None:
                     return observed, None
                 if account is not None:
-                    previous = retry_internal_error(self.kernel.collect, APP, uid, out)
-                    if (previous["attempt"], previous["status"]) != (
-                        observed["attempt"],
-                        observed["status"],
-                    ):
-                        raise InsightError("The writer unit changed during collection")
+                    previous = self._terminal_result(uid, observed, out)
                     account.record_unit_calls(uid, previous)
+                    if not retry_terminal:
+                        return previous, None
                     completed = len(previous["usage"])
                     remaining = account.limit - account.calls
                     if completed < 2 and remaining <= 0:
@@ -344,7 +388,7 @@ class CollectionUnits:
                 )
             return result, decode_json(read_file(out, OUTPUT))
 
-    def writer(self, shared, question, model):
+    def writer(self, shared, question, model, *, replace_stale=False):
         if not model.model_id:
             raise InsightError("Kernel collection requires --extractor-model")
         plan = self.plan(
@@ -362,7 +406,13 @@ class CollectionUnits:
                 "deadline_seconds": math.ceil(2 * DEFAULT_JUDGE_TIMEOUT_SECONDS + 10),
             },
             pending_id=model.active_writer["unit_id"] if model.active_writer else None,
+            replace_stale=replace_stale,
         )
+        if self.needs_new_ref(plan):
+            if plan[2] is not None:
+                self.collect(plan, account=model, retry_terminal=False)
+            model.set_active_writer(None)
+            return self.writer(shared, question, model, replace_stale=True)
         return self.collect(plan, account=model, question_id=question["id"])
 
     def cell(self, profile, question, values, auth_mode, legacy_content, pending_id):

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import errno
 import json
 import os
 import socket
+import ssl
 import time
 from concurrent.futures import Future, wait
 from datetime import UTC, datetime, timedelta
@@ -75,6 +77,8 @@ def judge_model(unit, harness, cancelled, **options):
                 (grading and code == "response_not_json")
                 or (writer and code in {"response_not_json", "response_not_object"})
             ) and transport.usage:
+                reply, error = None, code
+            elif extract_v2 and code == "timed_out" and transport.usage:
                 reply, error = None, code
             elif code in {"subscription_login_required", "harness_auth_failed"}:
                 raise RunnerStop("held", "sign_in_required") from None
@@ -153,6 +157,7 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
     opener = build_opener(_NoRedirects())
 
     def request_reply(payload, tokens, seconds):
+        deadline = time.monotonic() + seconds
         body = {
             "model": unit["model"],
             "max_completion_tokens": min(tokens, max_output_tokens),
@@ -239,18 +244,28 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
                     raise RunnerStop("held", "sign_in_required") from None
                 if 500 <= exc.code < 600:
                     raise RunnerStop("failed", "provider_unavailable") from None
-        except TimeoutError:
-            raise RunnerStop("failed", "deadline_exceeded") from None
-        except URLError as exc:
-            if isinstance(exc.reason, TimeoutError):
-                raise RunnerStop("failed", "deadline_exceeded") from None
-            if isinstance(
-                exc.reason, (ConnectionError, socket.gaierror, HTTPException)
+        except (OSError, HTTPException) as exc:
+            cause = exc.reason if isinstance(exc, URLError) else exc
+            if isinstance(cause, TimeoutError):
+                reason = (
+                    "deadline_exceeded"
+                    if time.monotonic() >= deadline
+                    else "provider_unavailable"
+                )
+                raise RunnerStop("failed", reason) from None
+            if (
+                isinstance(cause, (ConnectionError, socket.gaierror, HTTPException))
+                or (
+                    isinstance(cause, OSError)
+                    and cause.errno in {errno.EHOSTUNREACH, errno.ENETUNREACH}
+                )
+                or (
+                    isinstance(cause, ssl.SSLError)
+                    and not isinstance(cause, ssl.SSLCertVerificationError)
+                )
             ):
                 raise RunnerStop("failed", "provider_unavailable") from None
-        except (ConnectionError, HTTPException):
-            raise RunnerStop("failed", "provider_unavailable") from None
-        except (OSError, AttributeError, KeyError, TypeError, ValueError, IndexError):
+        except (AttributeError, KeyError, TypeError, ValueError, IndexError):
             pass
         raise RunnerStop("failed", "runner_failure")
 
@@ -311,17 +326,24 @@ def environment_model(unit, cancelled):
         "LANG",
         "SSL_CERT_FILE",
         "SSL_CERT_DIR",
+        "NODE_EXTRA_CA_CERTS",
+        "HTTP_PROXY",
+        "HTTPS_PROXY",
+        "NO_PROXY",
+        "http_proxy",
+        "https_proxy",
+        "no_proxy",
         "SEW_CLAUDE_CODE_BIN",
         "SEW_CODEX_BIN",
     }
     if harness == claude_code.SPEC.id:
-        keys.update({"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"})
+        keys.update({"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"})
         if not any(
             env.get(key) for key in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
         ):
             raise RunnerStop("held", "sign_in_required")
     elif harness == codex.SPEC.id:
-        keys.update({"CODEX_HOME", "OPENAI_API_KEY"})
+        keys.update({"CODEX_HOME", "OPENAI_API_KEY", "OPENAI_BASE_URL"})
         codex_home = env.get("CODEX_HOME")
         if not env.get("OPENAI_API_KEY") and not (
             codex_home and os.path.isfile(os.path.join(codex_home, "auth.json"))

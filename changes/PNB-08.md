@@ -13,7 +13,11 @@ on resume. Quota and auth refusals after billable activity produce a failed
 cell receipt that is settled once. Terminal query-writer and subscription
 retries use the currently selected worker classes.
 November comparisons recover admitted native units after UTC midnight and release
-unadmitted reservations without submitting new work. On the study day, an
+unadmitted reservations without submitting new work. A previously admitted cell
+can leave a quota hold after midnight. Its actual execution date is recorded,
+any incurred spend is settled, and the comparison excludes it as `off_day`.
+Recovery reports `study_day_ended` with the remaining cell count when it cannot
+finish the planned comparison. On the study day, an
 unadmitted reservation takes a fresh unit with the current checkout's code ref.
 A later writer invocation can retry invalid replies within the remaining call
 allowance. Arm reports include verified reconciliation spend even when the

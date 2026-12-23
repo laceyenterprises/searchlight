@@ -223,7 +223,12 @@ def test_retry_retains_unit_id_and_terminal_batch_has_no_verdict(
         assert all(
             not (run / "grading" / "extract" / key).exists() for key in failed["tasks"]
         )
-        assert {unit["stage"] for unit, _ in server.submitted} == {"extract"}
+        assert {unit["stage"] for unit, _ in server.submitted} == {
+            "extract",
+            "cluster",
+            "verify",
+            "value",
+        }
         _, summary = run_fixture(tmp_path, config, run=run)
         assert not summary["errors"]
         attempts = [
@@ -397,6 +402,10 @@ def test_retry_replaces_unusable_or_timed_out_plan(tmp_path, stop):
             for unit, _ in server.submitted[before:]:
                 plan = run / ".grade-units" / "grading" / "plans" / unit["stage"]
                 assert read_json(plan / f"{unit['unit_id']}.json")["call_timeout"] == 2
+            carried = [row for row in receipts.values() if row.get("carried_calls")]
+            assert len(carried) == 1 and carried[0]["carried_calls"] == 1
+            new_uid = next(key for key, row in receipts.items() if row == carried[0])
+            assert len(server.replies[new_uid]) == len(carried[0]["usage"]) - 1
     checkpoint = run / ".grade-units" / "grading" / "replay"
     replay_grade(
         tmp_path / "state", checkpoint, tmp_path / "replay", run.name,
@@ -623,3 +632,97 @@ def test_comparison_rejects_verdict_bytes_and_unexcluded_method_keys(tmp_path):
     write_json(after / "verify" / "page.json", {"verdicts": {"claim": 0}})
     with pytest.raises(grade.InsightError, match="verify/page.json"):
         compare_grading_trees(before, after)
+
+
+@pytest.mark.parametrize("followup_error", ["response_not_json", "timed_out"])
+def test_kernel_extraction_keeps_first_reply_after_unusable_followup(
+    tmp_path, followup_error
+):
+    unit = {
+        "stage": "extract",
+        "role": "extractor",
+        "model": "fake-1",
+        "allow_model_change": False,
+        "budget": {"max_calls": 3, "max_tokens": 100, "deadline_seconds": 10},
+    }
+    replies = iter(
+        [
+            Reply({"claims": [{"text": "Uncited claim"}]}, 1, 1),
+            Reply(None, 1, 1, error=followup_error),
+            Reply(None, 1, 1, error=followup_error),
+        ]
+    )
+    record = {
+        "kind": "results",
+        "items": [{"url": "https://example.test", "text": "Evidence"}],
+    }
+    inputs = {
+        "call_timeout": 1,
+        "tasks": {
+            "cell": {
+                "question": "Which evidence?",
+                "record": record,
+                "rendered": None,
+            }
+        },
+    }
+    code = grade_units.run_grading_tasks(
+        unit,
+        1,
+        inputs,
+        tmp_path,
+        {},
+        [],
+        lambda *_: next(replies),
+        started=0,
+        clock=lambda: 0,
+    )
+    assert code == 0
+    result = read_json(tmp_path / grade_units.OUTPUT)
+    assert result["values"]["cell"]["claims"][0]["text"] == "Uncited claim"
+
+
+def test_forgotten_retry_gets_fresh_call_budget_and_keeps_receipt(tmp_path):
+    with FixtureKernel(stop="fail") as first:
+        config = grade_units.GradeKernel(first, ROLES, 2)
+        run, _ = run_fixture(tmp_path, config)
+        uid = first.stopped_uid
+        # Fail the terminal retry before it can commit another reply.
+        first.stopped_uid = None
+        run_fixture(tmp_path, config, run=run, max_model_calls=1)
+        path = run / "grading" / "units.json"
+        old = read_json(path)[uid]
+        saved = read_json(
+            run / ".grade-units" / "grading" / "plans" / "extract" / f"{uid}.json"
+        )
+        assert saved["baseline"] == len(old["usage"]) == 1
+    with FixtureKernel() as second:
+        config = grade_units.GradeKernel(second, ROLES, 2)
+        _, summary = run_fixture(tmp_path, config, run=run, max_model_calls=1)
+        assert summary["model_calls"] == 1
+        [(new, retry)] = second.submitted
+        assert retry is None and new["unit_id"] != uid
+        assert new["budget"]["max_calls"] == 1
+        assert read_json(path)[uid] == old
+
+
+def test_blinding_failure_leaves_other_question_gradeable(tmp_path, monkeypatch):
+    cluster = grade.cluster_claims
+    failed = []
+
+    def cluster_one(model, claims, **kwargs):
+        if claims[0]["question_id"] == "Q1":
+            failed.append("Q1")
+            raise grade.BlindingError("fixture")
+        return cluster(model, claims, **kwargs)
+
+    monkeypatch.setattr(grade, "cluster_claims", cluster_one)
+    with FixtureKernel() as kernel:
+        config = grade_units.GradeKernel(kernel, ROLES, 1)
+        run, summary = run_fixture(tmp_path, config)
+        assert any("grading_blinding_error" in error for error in summary["errors"])
+        assert (run / "grading" / "judge" / "Q2.json").exists()
+        assert not (run / "grading" / "judge" / "Q1.json").exists()
+        _, summary = run_fixture(tmp_path, config, run=run)
+        assert any("grading_blinding_error" in error for error in summary["errors"])
+    assert failed == ["Q1"]

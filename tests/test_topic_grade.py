@@ -829,10 +829,11 @@ def test_cli_resolves_a_topic_run_and_requires_live_gate(
     assert seen == []
 
 
-def test_topic_grade_binds_worker_to_saved_extractor_model(
-    topic_grade_case, class_host, monkeypatch
+@pytest.mark.parametrize("command", ["grade", "brief"])
+def test_topic_binds_worker_to_saved_extractor_model(
+    topic_grade_case, class_host, monkeypatch, command
 ):
-    from sew.topic import grade as topic_grade
+    from sew.topic import brief as topic_brief, grade as topic_grade
 
     run_dir, root, _, _, _ = topic_grade_case
     pinned = read_json(run_dir / "manifest.json")["extractor_model"]
@@ -846,16 +847,30 @@ def test_topic_grade_binds_worker_to_saved_extractor_model(
     def check_model(path, **options):
         assert path == run_dir
         assert options["extractor_model"] == options["extractor"]().model_id == pinned
-        return {"errors": []}
+        return {"errors": [], "questions": []}
 
     class_host.models["class-a"] = pinned
     monkeypatch.setattr(class_host, "resolve_worker_class", resolve_class)
     monkeypatch.setattr(topic_grade, "grade_topic_run", check_model)
+    monkeypatch.setattr(topic_brief, "brief_topic_run", check_model)
     monkeypatch.setenv(cli.LIVE_ENV, "1")
-    assert cli.main([
-        "topic", "grade", "--run", run_dir.name, "--state-root", str(root),
-        "--extractor-worker-class", "class-a", "--judge-model", "fake-2",
-    ]) == 0
+    assert (
+        cli.main(
+            [
+                "topic",
+                command,
+                "--run",
+                run_dir.name,
+                "--state-root",
+                str(root),
+                "--extractor-worker-class",
+                "class-a",
+                "--judge-model",
+                "fake-2",
+            ]
+        )
+        == 0
+    )
     assert model_requests == [None, pinned]
 
 

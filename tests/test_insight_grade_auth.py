@@ -1411,7 +1411,14 @@ def test_codex_refusal_prefers_structured_auth_errors(message):
         assert refusal is None
 
 
-@pytest.mark.parametrize("stderr", ["read 401 bytes", "tool: HTTP 401 Unauthorized"])
+@pytest.mark.parametrize(
+    "stderr",
+    [
+        "read 401 bytes",
+        "tool: HTTP 401 Unauthorized",
+        "token refresh failed: connection reset",
+    ],
+)
 def test_codex_refusal_ignores_unrelated_stderr_auth(stderr):
     outcome = ProcessOutcome(
         exit_code=1,

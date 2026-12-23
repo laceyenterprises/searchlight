@@ -307,6 +307,14 @@ def _unit_credentials(harness, auth_mode):
     raise RunnerStop("held", "sign_in_required")
 
 
+def _claude_result_billable(event, usage):
+    cost = event.get("total_cost_usd")
+    if type(cost) in (int, float):
+        return cost > 0
+    turns = event.get("num_turns")
+    return usage is None and type(turns) is int and turns > 0
+
+
 def _check_unit_outcome(outcome, summary, codex, secrets, *, billable):
     from ..judge_transport import (
         _WORK_UNIT_QUOTA,
@@ -571,10 +579,7 @@ def harness_cell(
                 )
                 or (
                     event.get("type") == "result"
-                    and any(
-                        type(n) in (int, float) and n > 0
-                        for n in (event.get("total_cost_usd"), event.get("num_turns"))
-                    )
+                    and _claude_result_billable(event, summary.usage)
                 )
                 or (
                     event.get("type") == "assistant"

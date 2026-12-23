@@ -1412,6 +1412,7 @@ def _topic_grade(args):
 
 
 def _topic_brief(args):
+    from .insight.run import read_json
     from .topic.brief import brief_model_ids, brief_topic_run
     from .topic.grade import resolve_topic_run
 
@@ -1420,6 +1421,8 @@ def _topic_brief(args):
         _role_model(args, "judge"),
     )
     run_dir = resolve_topic_run(args.run, args.state_root)
+    if extractor_model is None:
+        extractor_model = read_json(run_dir / "manifest.json")["extractor_model"]
     live = os.environ.get(LIVE_ENV) == "1"
     workers = _topic_workers(args, extractor_model, judge_model) if live else {}
     if not live:

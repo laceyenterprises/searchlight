@@ -3,7 +3,7 @@
 import importlib
 import shlex
 from dataclasses import replace
-from datetime import date
+from datetime import date, datetime
 from functools import partial
 from pathlib import Path
 from threading import Event
@@ -282,16 +282,35 @@ def test_native_runtime_hold_leaves_no_cell_and_resume_settles_once(
         assert held["reason"] == "provider_quota_exhausted"
         assert held["outputs"] == [] and held["usage"] == []
         assert read_json(run_dir / "ledger.json")["reserved"] == {CLAUDE: 2.0}
+        if overnight:
+
+            class NextDay(datetime):
+                @classmethod
+                def now(cls, tz=None):
+                    return cls(2026, 12, 23, tzinfo=tz)
+
+            monkeypatch.setattr(collection, "datetime", NextDay)
         kernel.clock = 60
         kernel._wake.set()
-        result = collection.run(plan_for(23), progress=None, **options)
+        resumed_plan = plan_for(23)
+        result = collection.run(resumed_plan, progress=None, **options)
         assert len(kernel.submitted) == 1
     assert result["status_counts"] == {"ok": 1} and len(calls) == 2
+    if overnight:
+        assert result["stopped"] == {
+            "reason": "study_day_ended",
+            "remaining_cells": sum(not cell["done"] for cell in resumed_plan["cells"])
+            - 1,
+        }
     ledger = read_json(run_dir / "ledger.json")
     assert ledger["spent"][CLAUDE] == 0.22
     assert sum(ledger["spent"].values()) == 0.22
     assert ledger["reserved"] == {} and "pending" not in ledger
-    assert "unit_id" not in read_json(cell_path(run_dir, "Q01", CLAUDE))
+    receipt = read_json(cell_path(run_dir, "Q01", CLAUDE))
+    assert "unit_id" not in receipt
+    if overnight:
+        assert receipt["date"] == "2026-12-23"
+        assert read_json(run_dir / "manifest.json")["run_date"] == "2026-12-22"
 
 
 @pytest.mark.parametrize(
@@ -693,3 +712,108 @@ def test_handled_invalid_writer_reply_allows_new_unit(tmp_path, monkeypatch):
         ]
         assert first["unit_id"] != second["unit_id"]
     assert len(attempts) == 3
+
+
+def test_zero_cost_claude_refusal_holds_without_settlement(tmp_path, monkeypatch):
+    _spawn(monkeypatch, "claude-code", usd=0)
+    spawn = live_harness.spawn_and_capture
+
+    def quota(*args, **kwargs):
+        normal = spawn(*args, **kwargs)
+        event = normal.events[-1]["event"]
+        event.update(is_error=True, api_error_status=429)
+        event["usage"] = dict.fromkeys(event["usage"], 0)
+        return replace(normal, exit_code=1)
+
+    def interrupt(line):
+        if " held (provider_quota_exhausted)" in line:
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(live_harness, "spawn_and_capture", quota)
+    plan = _plan(tmp_path)
+    with FixtureKernel() as kernel, pytest.raises(KeyboardInterrupt):
+        collection.run(plan, progress=interrupt, collection_kernel=_config(kernel))
+    run_dir = Path(plan["run_dir"])
+    assert not cell_path(run_dir, "Q01", CLAUDE).exists()
+    assert read_json(run_dir / "ledger.json")["reserved"] == {CLAUDE: 2.0}
+
+
+@pytest.mark.parametrize("stage", ["query-writer", "native-cell"])
+def test_terminal_collection_retries_use_current_checkout(tmp_path, monkeypatch, stage):
+    calls = _spawn(monkeypatch, "claude-code", subscription=True)
+    old_execute = collection_units.execute_cell
+    failing = True
+
+    def cell(*args, **kwargs):
+        if failing and stage == "native-cell":
+            raise RunnerStop("failed", "provider_unavailable")
+        return old_execute(*args, **kwargs)
+
+    def writer(*args):
+        if failing:
+            raise RunnerStop("failed", "provider_unavailable")
+        return Reply(WRITTEN, 10, 4)
+
+    def disconnect(line):
+        if line.endswith(" failed"):
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(collection_units, "execute_cell", cell)
+    plan_options = {"harness_auth": "broker"}
+    if stage == "query-writer":
+        plan_options.update(
+            profile_dir=_writer_profiles(tmp_path / "profiles"),
+            extractor_model=EXTRACTOR,
+        )
+    plan = _plan(tmp_path, **plan_options)
+    run_dir = Path(plan["run_dir"])
+    with FixtureKernel(writer=writer) as kernel:
+        with pytest.raises(KeyboardInterrupt):
+            collection.run(plan, progress=disconnect, collection_kernel=_config(kernel))
+        [(old, _)] = kernel.submitted
+        assert old["stage"] == stage
+        failing = False
+        new_ref = "9" * 40
+        monkeypatch.setattr(collection_units, "code_ref", lambda: new_ref)
+        monkeypatch.setattr("sew.kernel.runner.code_ref", lambda: new_ref)
+        monkeypatch.setattr(kernel, "_ref", new_ref)
+        result = collection.run(
+            _plan(tmp_path, **plan_options),
+            progress=None,
+            collection_kernel=_config(kernel),
+        )
+        new, retry = kernel.submitted[1]
+        assert new["stage"] == stage and new["code_ref"] == new_ref
+        assert new["unit_id"] != old["unit_id"] and retry is None
+    if stage == "query-writer":
+        saved = read_json(run_dir / "model-calls.json")
+        assert saved["collection_units"][old["unit_id"]]["unconfirmed"] == [1]
+    else:
+        assert (
+            run_dir / ".collection-units" / f"retired-{old['unit_id']}.json"
+        ).is_file()
+    assert result["status_counts"] == {"ok": 1} and len(calls) == 1
+
+
+def test_permanent_subscription_failure_records_cell_and_continues(
+    tmp_path, monkeypatch
+):
+    calls = _spawn(monkeypatch, "claude-code", subscription=True)
+    execute = collection_units.execute_cell
+
+    def cell(profile, question, **kwargs):
+        if question["id"] == "Q01":
+            raise RunnerStop("failed", "model_pin_mismatch")
+        return execute(profile, question, **kwargs)
+
+    monkeypatch.setattr(collection_units, "execute_cell", cell)
+    options = {"question_ids": ["Q01", "Q02"], "harness_auth": "broker"}
+    plan = _plan(tmp_path, **options)
+    with FixtureKernel() as kernel:
+        config = {"progress": None, "collection_kernel": _config(kernel)}
+        result = collection.run(plan, **config)
+        assert result["status_counts"] == {"failed": 1, "ok": 1}
+        record = read_json(cell_path(Path(plan["run_dir"]), "Q01", CLAUDE))
+        assert record["error_class"] == "model_pin_mismatch"
+        collection.run(_plan(tmp_path, **options), **config)
+        assert len(kernel.submitted) == 2 and len(calls) == 1

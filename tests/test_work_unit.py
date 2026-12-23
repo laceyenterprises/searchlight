@@ -383,7 +383,11 @@ def test_local_insight_bytes_and_checkpoint_skip(
     assert (tmp_path / "out/replies.json").read_bytes() == direct_path.read_bytes()
 
 
-def test_runner_cli_refuses_mismatch_before_access(tmp_path, monkeypatch):
+@pytest.mark.parametrize("available", [False, True])
+def test_runner_cli_refuses_mismatch_before_access(tmp_path, monkeypatch, available):
+    monkeypatch.setenv("WORK_UNIT_RUNNER_CODE_REF", "fixture-ref")
+    if not available:
+        monkeypatch.setattr("sew.kernel.runner.code_ref", lambda: None)
     unit = fixture_unit(tmp_path / "bundle", changes={"code_ref": "different-ref"})
     monkeypatch.setenv("WORK_UNIT_ATTEMPT", "7")
     out = tmp_path / "out"
@@ -404,7 +408,9 @@ def test_runner_cli_refuses_mismatch_before_access(tmp_path, monkeypatch):
     result = read_json(out / "result.json")
     assert result["attempt"] == 7
     assert result["status"] == "failed"
-    assert result["reason"] == "code_ref_mismatch"
+    assert result["reason"] == (
+        "code_ref_mismatch" if available else "code_ref_unavailable"
+    )
     assert not result["checkpoint"]
     assert unit["code_ref"] != code_ref()
 
@@ -843,6 +849,7 @@ def test_local_hold_relaunch_and_cleanup(tmp_path, monkeypatch, reset_offset):
 
     from sew.kernel.runner import RunnerStop
 
+    monkeypatch.setenv("WORK_UNIT_RUNNER_CODE_REF", "fixture-ref")
     clock = FakeClock()
     clock.time = 1_800_000_000
     started = clock.time
@@ -1012,18 +1019,24 @@ def test_submission_paces_dated_hold_and_retries_poll_errors(tmp_path):
     assert kernel.collections == [123, 124, 126]
 
 
-def test_submission_stops_retrying_a_missing_terminal_result(tmp_path):
+@pytest.mark.parametrize("stale", [False, True])
+def test_submission_stops_retrying_a_missing_terminal_result(tmp_path, stale):
     clock = FakeClock()
     attempts = []
 
     class MissingResultKernel(SubmissionKernel):
+        def observe(self, app, unit_id):
+            return {"status": "succeeded", "attempt": 2}
+
         def collect(self, app, unit_id, out_dir):
             attempts.append(clock.time)
+            if stale:
+                return {"status": "succeeded", "attempt": 1}
             raise KernelError("result_unavailable", "Missing result")
 
     kernel = MissingResultKernel(clock, cap=1, refuses={}, delay=None)
     item = PlannedUnit({"app": "fixture", "unit_id": "a"}, tmp_path, tmp_path / "a")
-    with pytest.raises(KernelError, match="Missing result"):
+    with pytest.raises(KernelError, match="Missing result|Result does not match"):
         list(run_units(kernel, "fixture", [item], clock=clock.clock, sleep=clock.sleep))
     assert attempts == [0, 1, 3, 7]
 
@@ -1132,3 +1145,242 @@ def test_model_snapshot_matches_only_its_undated_pin(pin, served, matches):
     from sew.kernel.runner import model_matches_pin
 
     assert model_matches_pin(pin, served) is matches
+
+
+@pytest.mark.parametrize("harness", ["codex", "claude-code"])
+def test_environment_credentials_reach_isolated_child(monkeypatch, harness):
+    from sew import judge_transport
+    from sew.live_harness import ProcessOutcome
+
+    monkeypatch.setenv("WORK_UNIT_HARNESS", harness)
+    monkeypatch.setenv("OPENAI_API_KEY", "fixture-key")
+    monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "fixture-token")
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://gateway.example")
+    monkeypatch.setenv("HTTPS_PROXY", "https://proxy.example")
+    monkeypatch.setenv("NODE_EXTRA_CA_CERTS", "/fixture/ca.pem")
+    seen = {}
+
+    def spawn(*args, env, **kwargs):
+        seen.update(env)
+        if harness == "codex":
+            events = [
+                {
+                    "type": "item.completed",
+                    "item": {"type": "agent_message", "text": '{"echo":"fixture-key"}'},
+                },
+                {
+                    "type": "turn.completed",
+                    "usage": {"input_tokens": 1, "output_tokens": 1},
+                },
+            ]
+        else:
+            events = [
+                {
+                    "type": "result",
+                    "subtype": "success",
+                    "result": '{"echo":"fixture-token"}',
+                    "usage": {"input_tokens": 1, "output_tokens": 1},
+                }
+            ]
+        return ProcessOutcome(
+            exit_code=0, events=[{"event": event} for event in events]
+        )
+
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    unit = {"stage": "cluster", "model": "fixture", "allow_model_change": False}
+    reply = kernel_model.environment_model(unit, Event())({}, 10, 5)
+    assert reply.value == {"echo": "<redacted:broker-token>"}
+    assert seen["HTTPS_PROXY"] == "https://proxy.example"
+    assert seen["NODE_EXTRA_CA_CERTS"] == "/fixture/ca.pem"
+    assert "OPENAI_API_KEY" not in seen
+    if harness == "codex":
+        assert seen["CODEX_API_KEY"] == "fixture-key"
+        assert "ANTHROPIC_AUTH_TOKEN" not in seen
+    else:
+        assert seen["ANTHROPIC_AUTH_TOKEN"] == "fixture-token"
+        assert seen["ANTHROPIC_BASE_URL"] == "https://gateway.example"
+
+
+@pytest.mark.parametrize("direct_hold", [False, True])
+def test_local_resolves_backup_only_after_direct_hold(monkeypatch, direct_hold):
+    from sew.kernel import local
+    from sew.kernel.runner import RunnerStop
+
+    looked_up = []
+
+    def resolve(name, *, model):
+        looked_up.append(name)
+        return {"harness": "codex"}
+
+    def judge(unit, harness, cancelled, **options):
+        def call(payload, tokens, seconds):
+            if harness == "claude-code" and direct_hold:
+                raise RunnerStop("held", "provider_quota_exhausted")
+            return Reply({"harness": harness}, 1, 1)
+
+        return call
+
+    monkeypatch.setattr(
+        local,
+        "worker_class_sdk",
+        lambda: SimpleNamespace(
+            resolve_worker_class=resolve,
+            worker_class_auth=lambda names, **kwargs: {
+                "worker_class": names[0],
+                "harness": "codex",
+                "model": kwargs["model"],
+            },
+        ),
+    )
+    monkeypatch.setattr(local, "judge_model", judge)
+    with LocalKernel() as kernel:
+        unit = {
+            "app": "searchlight",
+            "model": "fixture",
+            "worker_classes": ["claude-code", "backup"],
+        }
+        value = kernel._model(unit, Event())({}, 10, 5).value
+    assert looked_up == (["backup"] if direct_hold else [])
+    assert value["harness"] == ("codex" if direct_hold else "claude-code")
+
+
+@pytest.mark.parametrize("phase", ["resolve", "auth"])
+@pytest.mark.parametrize("recovers", [False, True])
+def test_local_retries_transient_host_failures(tmp_path, monkeypatch, phase, recovers):
+    from sew.kernel import local
+    from sew.kernel.runner import RunnerStop
+
+    attempts = []
+
+    def fail_then_recover():
+        attempts.append(1)
+        if not recovers or len(attempts) < 3:
+            raise TimeoutError
+
+    def resolve(name, *, model):
+        if phase == "resolve":
+            fail_then_recover()
+        return {"harness": "codex"}
+
+    def auth(names, *, model, consumer):
+        if phase == "auth":
+            fail_then_recover()
+        return {"worker_class": names[0], "model": model, "harness": "codex"}
+
+    monkeypatch.setattr(
+        local,
+        "worker_class_sdk",
+        lambda: SimpleNamespace(
+            resolve_worker_class=resolve,
+            worker_class_auth=auth,
+        ),
+    )
+    monkeypatch.setattr(
+        local, "judge_model", lambda *a, **kw: lambda *a: Reply({}, 1, 1)
+    )
+    with LocalKernel() as kernel:
+        unit = {"app": "searchlight", "model": "fixture", "worker_classes": ["worker"]}
+        call = kernel._model(unit, Event())
+        if recovers:
+            assert call({}, 10, 5).value == {}
+        else:
+            with pytest.raises(RunnerStop) as stopped:
+                call({}, 10, 5)
+            assert stopped.value.reason == "provider_unavailable"
+        assert len(attempts) == 3
+        if phase == "resolve" and not recovers:
+            attempts.clear()
+            bundle = tmp_path / "bundle"
+            proposal = fixture_unit(
+                bundle,
+                changes={
+                    **unit,
+                    "command": "insight-unit",
+                    "code_ref": code_ref(),
+                },
+            )
+            with pytest.raises(KernelError) as rejected:
+                kernel.submit(proposal, bundle)
+            assert rejected.value.code == "internal_error"
+            assert len(attempts) == 3
+
+
+@pytest.mark.parametrize("recovers", [False, True])
+def test_code_ref_retries_git_timeouts(tmp_path, monkeypatch, recovers):
+    from sew.kernel import runner
+
+    (tmp_path / ".git").mkdir()
+    trials = []
+
+    def git(*args, **kwargs):
+        trials.append(1)
+        if len(trials) == 1 or not recovers:
+            raise runner.subprocess.TimeoutExpired("git", 5)
+        return "fixture-ref\n"
+
+    monkeypatch.setattr(runner, "module_root", lambda: tmp_path)
+    monkeypatch.setattr(runner.subprocess, "check_output", git)
+    assert code_ref() == ("fixture-ref" if recovers else None)
+    assert len(trials) == (2 if recovers else 3)
+
+
+@pytest.mark.parametrize(
+    "failure", ["host", "network", "ssl", "connect_timeout", "deadline"]
+)
+def test_route_failure_classification(monkeypatch, failure):
+    import errno
+    import ssl
+    from urllib.error import URLError
+
+    from sew.kernel.runner import RunnerStop
+
+    errors = {
+        "host": OSError(errno.EHOSTUNREACH, "host unavailable"),
+        "network": OSError(errno.ENETUNREACH, "network unavailable"),
+        "ssl": ssl.SSLEOFError("handshake interrupted"),
+        "connect_timeout": TimeoutError(errno.ETIMEDOUT, "connect timed out"),
+        "deadline": TimeoutError("request timed out"),
+    }
+
+    def request(*args, **kwargs):
+        raise URLError(errors[failure])
+
+    clock = iter((0, 2 if failure == "deadline" else 0))
+    monkeypatch.setattr(kernel_model.time, "monotonic", lambda: next(clock))
+    monkeypatch.setattr(
+        kernel_model, "build_opener", lambda *a: SimpleNamespace(open=request)
+    )
+    call = kernel_model._route_model(
+        {"model": "fixture"}, "https://fixture.example", "token"
+    )
+    with pytest.raises(RunnerStop) as stopped:
+        call({}, 10, 1)
+    assert stopped.value.reason == (
+        "deadline_exceeded" if failure == "deadline" else "provider_unavailable"
+    )
+
+
+def test_command_kernel_uses_slower_default_poll(tmp_path):
+    clock = FakeClock()
+    observations = []
+
+    class PollingCommandKernel(SubmissionKernel, CommandKernel):
+        def observe(self, app, unit_id):
+            observations.append(clock.time)
+            if len(observations) < 3:
+                return {"status": "running", "attempt": 1}
+            return super().observe(app, unit_id)
+
+    kernel = PollingCommandKernel(clock, cap=1, refuses={}, delay=None)
+    item = PlannedUnit({"app": "fixture", "unit_id": "a"}, tmp_path, tmp_path / "a")
+    assert (
+        len(
+            list(
+                run_units(
+                    kernel, "fixture", [item], clock=clock.clock, sleep=clock.sleep
+                )
+            )
+        )
+        == 1
+    )
+    assert observations == [0, 5, 10]
