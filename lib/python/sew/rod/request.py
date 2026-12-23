@@ -103,13 +103,17 @@ def _invalid_constant(_):
 
 def read_json(path: str | Path) -> Any:
     try:
-        return json.loads(
-            Path(path).read_text(encoding="utf-8"),
-            object_pairs_hook=_unique_object,
-            parse_constant=_invalid_constant,
-        )
+        return decode_json(Path(path).read_bytes())
     except (OSError, ValueError, RecursionError):
         raise RodError("Cannot read a valid JSON document.") from None
+
+
+def decode_json(data: bytes) -> Any:
+    return json.loads(
+        data.decode("utf-8"),
+        object_pairs_hook=_unique_object,
+        parse_constant=_invalid_constant,
+    )
 
 
 def finite_amount(value: object) -> bool:

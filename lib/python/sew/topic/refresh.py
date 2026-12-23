@@ -101,8 +101,9 @@ def _lock_evidence(run_dir, run_id):
 
 
 def _stale_questions(run_dir, manifest, frozen, freshness_days, today):
+    # A null publication window still uses the topic default for capture age.
     remaining = {
-        q["id"]: q.get("freshness_days", freshness_days) for q in frozen.questions
+        q["id"]: q.get("freshness_days") or freshness_days for q in frozen.questions
     }
     stale = []
     seen = set()
@@ -210,4 +211,5 @@ def plan_topic_refresh(
             "previous_run_dir": str(run_dir),
         },
         today=today,
+        overlay_digest=manifest.get("overlay_digest"),
     )

@@ -27,7 +27,7 @@ With zero successes it is undefined (``None``), never infinity.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Iterable, Mapping
@@ -64,6 +64,7 @@ class PriceTable:
     vendors: Mapping[str, Mapping[str, Any]]
     models: Mapping[str, Mapping[str, Any]]
     oss_models: Mapping[str, Mapping[str, Any]] | None = None
+    search_profiles: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
 
 
 def default_price_table_path() -> Path:
@@ -162,7 +163,24 @@ def parse_price_table(document: Any) -> PriceTable:
             raise PriceTableError(
                 f"{where}.max_short_context_input_tokens must be a positive integer"
             )
-    return PriceTable(vendors=vendors, models=models)
+    profiles = (
+        _entries(document, "search_profiles") if "search_profiles" in document else {}
+    )
+    for profile, entry in profiles.items():
+        where = f"search_profiles.{profile}"
+        _require_source_date(entry, where)
+        meter = entry.get("meter")
+        if meter not in ("vendor_rate", "credits", "unpriced"):
+            raise PriceTableError(
+                f"{where}.meter must be vendor_rate, credits or unpriced"
+            )
+        if meter == "credits":
+            credits = entry.get("credits_per_request")
+            if type(credits) is not int or credits < 1:
+                raise PriceTableError(
+                    f"{where}.credits_per_request must be a positive integer"
+                )
+    return PriceTable(vendors=vendors, models=models, search_profiles=profiles)
 
 
 def vendor_call(
@@ -728,15 +746,21 @@ def _entries(document: Mapping[str, Any], key: str) -> dict[str, Mapping[str, An
     return {str(name): dict(entry) for name, entry in section.items()}
 
 
-def _require_receipt(entry: Mapping[str, Any], where: str) -> None:
-    for field in ("source", "as_of"):
-        value = entry.get(field)
+def _require_source_date(entry: Mapping[str, Any], where: str) -> None:
+    for key in ("source", "as_of"):
+        value = entry.get(key)
         if not isinstance(value, str) or not value.strip():
-            raise PriceTableError(f"{where}.{field} is required: a rate without a receipt")
+            raise PriceTableError(
+                f"{where}.{key} is required: a rate without a receipt"
+            )
     try:
         date.fromisoformat(entry["as_of"])
     except ValueError as exc:
         raise PriceTableError(f"{where}.as_of must be an ISO date") from exc
+
+
+def _require_receipt(entry: Mapping[str, Any], where: str) -> None:
+    _require_source_date(entry, where)
     if entry.get("rate_basis") not in RATE_BASES:
         raise PriceTableError(f"{where}.rate_basis must be one of {sorted(RATE_BASES)}")
     if entry["rate_basis"] == "self-hosted" and any(

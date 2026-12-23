@@ -1,0 +1,40 @@
+schema: rod-kit/v1
+id: technical
+label: Technical
+intake:
+  technology: {label: Software or technology, type: string, required: false}
+  version: {label: Version or target environment, type: string, required: false}
+sources:
+  prefer: [rfc-editor.org, developer.mozilla.org]
+  avoid: []
+  primary_source_rules:
+    - Prefer upstream documentation, source code, release notes and standards applicable to the requested version.
+    - Identify preprints and independently check behavior that may differ by version or environment.
+routes:
+  endpoint:
+    setups: [parallel.research.pro, exa.research.medium, perplexity.research, tavily.research, firecrawl.research]
+    data_sources: {}
+  search_writer:
+    setups: [brave.search, exa.search, parallel.search, tavily.search, firecrawl.search, firecrawl.search.developer, exa.search.papers]
+    data_sources:
+      developer:
+        label: Developer index
+        profile: firecrawl.search.developer
+        sha256: 81436968a92726cbda9b48606cfb000b2243d0d6a599b8a81eb14261aa8b5200
+      papers:
+        label: Research-paper index
+        profile: exa.search.papers
+        sha256: 0cecedf316ef66a9029eda20a60d41d4216dcc4057afe0b4d0e653726a649fc3
+  agent:
+    setups: [claude-native.research.cli, codex-native.research, grok-native.research]
+    data_sources: {}
+defaults:
+  quick: [firecrawl.search.developer]
+  cited: [firecrawl.search.developer, exa.search]
+  verified: [firecrawl.search.developer, parallel.research.pro]
+report_template:
+  sections: [summary, technical_findings, applicability, limitations, sources]
+  required_fields: []
+  disclaimers: []
+  every_page: false
+default_sharing: private

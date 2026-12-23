@@ -1,0 +1,40 @@
+schema: rod-kit/v1
+id: gtm
+label: GTM
+intake:
+  company_market: {label: Company or market, type: string, required: false}
+  region: {label: Region, type: string, required: false}
+sources:
+  prefer: [sec.gov]
+  avoid: []
+  primary_source_rules:
+    - Prefer company filings, official pricing and product documentation for company claims.
+    - Verify company and professional profiles against public sources before relying on them.
+routes:
+  endpoint:
+    setups: [parallel.research.pro, exa.research.medium, perplexity.research, tavily.research, firecrawl.research]
+    data_sources: {}
+  search_writer:
+    setups: [brave.search, exa.search, parallel.search, tavily.search, firecrawl.search, exa.search.company, exa.search.people]
+    data_sources:
+      company:
+        label: Company lookups
+        profile: exa.search.company
+        sha256: 86585565eeb2ecb9d0f512b51eb65c036ce8cea6a921a8018a91b6fb841db2dd
+      people:
+        label: People lookups
+        profile: exa.search.people
+        sha256: 959a7ad3110140db4013031bb959f6d1214ad4b8f742a9770bb1fea383a63ccc
+  agent:
+    setups: [claude-native.research.cli, codex-native.research, grok-native.research]
+    data_sources: {}
+defaults:
+  quick: [brave.search]
+  cited: [brave.search, parallel.research.pro]
+  verified: [parallel.research.pro, exa.search]
+report_template:
+  sections: [summary, market_context, findings, limitations, sources]
+  required_fields: []
+  disclaimers: []
+  every_page: false
+default_sharing: private

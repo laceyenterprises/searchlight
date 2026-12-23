@@ -15,6 +15,31 @@
 # `config/mcp-meter-tariffs.yaml` names the row below that prices it.
 version: 1
 
+# Search profile provenance. `vendor_rate` uses the corresponding vendor
+# tariff below. `unpriced` records the surface without assuming its tariff.
+search_profiles:
+  exa.search.government:
+    meter: vendor_rate
+    source: https://exa.ai/pricing
+    as_of: "2026-12-06"
+  exa.search.papers:
+    meter: unpriced
+    source: https://exa.ai/docs/reference/search
+    as_of: "2026-11-11"
+  exa.search.company:
+    meter: unpriced
+    source: https://exa.ai/docs/reference/search
+    as_of: "2026-09-21"
+  exa.search.people:
+    meter: unpriced
+    source: https://exa.ai/docs/reference/search
+    as_of: "2026-09-21"
+  firecrawl.search.developer:
+    meter: credits
+    credits_per_request: 2
+    source: https://docs.firecrawl.dev/billing
+    as_of: "2026-11-11"
+
 vendors:
   exa:
     meter: requests
