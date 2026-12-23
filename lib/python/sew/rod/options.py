@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from copy import deepcopy
+from dataclasses import dataclass
 from datetime import date
 
 from .budget import BudgetContext
-from .deployment import RETENTION_MODES, ROUTES, Deployment, Kit, ModelRoute, Setup
+from .deployment import RETENTION_MODES, Deployment, ModelRoute, Setup
 from .estimate import estimate, judge_pair, setup_range, steps
+from .kits import DILIGENCE_LIMITS, ROUTES, Kit
 from .request import Keys, Request, Retention, Sharing, finite_amount
-
-DILIGENCE_LIMITS = {"quick": (1, 1), "cited": (1, 2), "verified": (2, 4)}
 
 
 @dataclass(frozen=True)
@@ -173,26 +173,23 @@ def _budget(
     return _option()
 
 
-def _intake(request: Request, kit: Kit) -> dict:
-    if any(key not in kit.fields for key in request.kit_fields):
+def _intake(fields: dict, kit: Kit) -> dict:
+    if fields.keys() - kit.intake.keys():
         return _option("An intake field is not offered by the selected kit.")
-    if any(
-        not isinstance(value, str) or not value.strip()
-        for value in request.kit_fields.values()
-    ):
-        return _option("Kit intake fields must be non-empty strings.")
-    if request.kit != "legal":
-        return _option()
-    jurisdiction = request.kit_fields.get("jurisdiction")
-    if not isinstance(jurisdiction, str) or not jurisdiction.strip():
-        return _option("The legal kit requires a jurisdiction.")
-    as_of = request.kit_fields.get("as_of")
-    try:
-        if date.fromisoformat(as_of).isoformat() == as_of:
-            return _option()
-    except (ValueError, TypeError):
-        pass
-    return _option("The legal kit requires an as-of date (YYYY-MM-DD).")
+    for key, spec in kit.intake.items():
+        if key not in fields and not spec["required"]:
+            continue
+        value, label = fields.get(key), spec["label"]
+        if spec["type"] == "date":
+            try:
+                if date.fromisoformat(value).isoformat() == value:
+                    continue
+            except (ValueError, TypeError):
+                pass
+            return _option(f"Enter a valid {label.lower()} (YYYY-MM-DD).")
+        if not isinstance(value, str) or not value.strip():
+            return _option(f"Enter a non-empty value for {label.lower()}.")
+    return _option()
 
 
 def _diligence(level: str, count: int) -> dict:
@@ -288,8 +285,7 @@ def evaluate(
     count = question_count if question_count is not None else len(request.questions)
     kit = deployment.kits.get(request.kit)
     kits = {
-        key: _intake(replace(request, kit=key), spec)
-        for key, spec in deployment.kits.items()
+        key: _intake(request.kit_fields, spec) for key, spec in deployment.kits.items()
     }
     selected.append(
         kits.get(request.kit, _option("This kit is not offered by the deployment."))
@@ -380,6 +376,20 @@ def evaluate(
     )
 
 
+def kit_catalog(deployment: Deployment) -> dict:
+    return {
+        key: {
+            **deepcopy(kit.document),
+            "setups": sorted(
+                kit.setups if kit.setups is not None else deployment.setups
+            ),
+            "fields": list(kit.intake),
+            "recommendations": list(deployment.overlay.recommendations.get(key, ())),
+        }
+        for key, kit in deployment.kits.items()
+    }
+
+
 def catalog(deployment: Deployment) -> dict:
     """Describe the deployment inventory and per-cell collection prices offline."""
     setups = {}
@@ -387,7 +397,9 @@ def catalog(deployment: Deployment) -> dict:
         keys="byok" if deployment.profile == "public" else "host"
     )
     for key, setup in deployment.setups.items():
-        low, high = setup_range(setup, deployment.prices)
+        low, high = setup_range(
+            setup, deployment.prices, deployment.overlay.cost_priors
+        )
         setups[key] = {
             **_setup(baseline, deployment, setup),
             "route": setup.route,
@@ -399,13 +411,7 @@ def catalog(deployment: Deployment) -> dict:
             "priced": low is not None and high is not None,
         }
     return {
-        "kits": {
-            key: {
-                "setups": sorted(kit.setups if kit.setups is not None else setups),
-                "fields": list(kit.fields),
-            }
-            for key, kit in deployment.kits.items()
-        },
+        "kits": kit_catalog(deployment),
         "routes": list(ROUTES),
         "setups": setups,
         "diligence": {

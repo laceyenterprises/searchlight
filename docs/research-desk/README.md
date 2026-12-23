@@ -21,17 +21,21 @@ Save a `rod-request/v1` object as `request.json`.
 ```
 
 ```sh
+hq-sew rod kits
+hq-sew rod kits --json
 hq-sew rod catalog --json
 hq-sew rod plan --request request.json
 hq-sew rod plan --request request.json --json
 ```
 
-`catalog` prints JSON with the deployment's kits, routes, profile IDs, diligence levels, retention modes and per-cell collection prices. An unpriced component has a null price. `plan` prints a summary. `--json` includes `topic_yaml`, the TRP `frozen_set`, cells with profile digests, ordered pipeline steps, estimates, caps and compatibility reasons. To extract the TRP artifacts, use the frozen set's `set_id` as the basename for the `.yaml` and `.set.json` files. Both commands run offline and leave the filesystem untouched. Explicit questions use the same TRP frozen-set format with a null expansion digest.
+`kits` lists kit IDs and labels. `kits --json` shows the full definitions, which also appear under `kits` in `catalog --json`. The rest of the catalog describes the deployment's routes, profile IDs, diligence levels, retention modes and per-cell collection prices. An unpriced component has a null price.
+
+`plan` prints a summary. `--json` includes `topic_yaml`, the TRP `frozen_set`, cells with profile digests, ordered pipeline steps, estimates, caps, compatibility reasons, the kit's `report_template` and run `manifest_fields`. To extract the TRP artifacts, use the frozen set's `set_id` as the basename for the `.yaml` and `.set.json` files. These commands run offline and leave the filesystem untouched. Explicit questions use the same TRP frozen-set format with a null expansion digest.
 
 | Request field | Accepted values |
 | --- | --- |
-| `kit` | A catalog kit ID. The initial intake supports `general`, `gtm`, `legal`, `practitioner` and `technical`. |
-| `input` | `questions` with one to ten strings, or `topic_draft` with a frozen draft ID. Either can include `kit_fields`. The legal kit requires `jurisdiction` and `as_of` as `YYYY-MM-DD`. GTM accepts `company_market` and `region`. |
+| `kit` | A catalog kit ID. Choose `general`, `gtm`, `legal`, `practitioner` or `technical`. |
+| `input` | `questions` with one to ten strings, or `topic_draft` with a frozen draft ID. Either can include `kit_fields`. Use `kits --json` to see the field names, types and requirements. |
 | `routes` | `endpoint` collects a vendor-written answer. `search_writer` uses search results with the existing query and report writers. `agent` uses an agent profile. |
 | `setups` | Profile IDs from the selected kit and routes. |
 | `diligence` | `quick` uses one setup with collection and any search writers. `cited` uses one or two setups and adds a brief and citation support check by a second model. `verified` uses two to four setups and adds claim extraction, clustering, page verification, agreement, conflict and source grading, and a brief. |
@@ -44,6 +48,41 @@ hq-sew rod plan --request request.json --json
 | `budget` | `max_usd` is required. `max_model_calls` and `deadline_minutes` are optional. An estimate above the spend cap is refused. If the caller supplies a user budget, the requested cap must also fit the per-run limit and remaining monthly budget after open reservations. |
 
 The estimate combines the sourced price table with conservative request, tool and token counts. It reports unknown prices by setup and step and exposes the known subtotal for a partial estimate. When long-context rates can apply, the high figure describes an upper bound for the modeled workload. A plan contains no launch acknowledgement. The spend and call caps are carried to execution.
+
+## Choose a kit
+
+| Kit | Intake and source preferences |
+| --- | --- |
+| GTM | `company_market` and `region` are optional. Prefers company filings and other original disclosures. Offers company and people search. |
+| Legal | `jurisdiction` and `as_of` are required. Use a date in `YYYY-MM-DD` form. Prefers official statutes, regulations, opinions and guidance. |
+| Practitioner | `practice` and `context` are optional. Prefers firsthand accounts and community sources. Offers a research-paper index. |
+| Technical | `technology` and `version` are optional. Prefers upstream documentation and standards. Offers developer and research-paper indexes. |
+| General | No domain-specific intake or source preferences. |
+
+Kit definitions use `rod-kit/v1`. `id` matches the YAML filename and `label` is the display name. `intake` maps field names to `label`, `type` (`string` or `date`) and `required`. The planner combines the kit's `sources.prefer` and `sources.avoid` with the topic's preferences. An avoid preference takes precedence. Preferred domains also receive a higher evidence tier. The practitioner and technical kits leave community sites such as GitHub and Stack Overflow eligible for retrieval at the ordinary evidence tier.
+
+Kit intake and `sources.primary_source_rules` provide judging and report context. Collection uses the question text, so include any jurisdiction, as-of date, version or other constraint the provider needs in the question itself.
+
+An optional `source_freshness_days` sets the window on frozen questions for profiles that support date filtering. A kit can set it to `null` to disable the publication-date window. Legal plans use `null` so older controlling authority remains eligible. The legal `as_of` field gives the date for evaluating which law applied. When the publication window is disabled, refresh uses the topic's freshness default to check the age of evidence captures.
+
+Each entry in `routes` lists offered `setups` and named `data_sources` with a `label`, `profile` and `sha256` pin. A data-source profile is selected as a setup on its route. The legal search profile filters to official sites in its pinned domain list. Other jurisdictions can use the kit's general search and research endpoint setups. `defaults` suggests setup IDs for `quick`, `cited` and `verified`. `default_sharing` is `private` for every shipped kit. Requests specify their selected setups and routes explicitly. `evaluate` checks the choices against the kit and deployment.
+
+`report_template.sections` gives the section order. `required_fields` names required intake values for the report and `disclaimers` lists the report notices. When `every_page` is true, the renderer repeats those fields and notices on each page. The legal template specifies the jurisdiction, as-of date and research-not-legal-advice notice on every page.
+
+`search_profiles` in `config/price-table.yaml` records each data-source profile's `source`, `as_of` and `meter`. `vendor_rate` uses the existing list tariff. `credits` uses `credits_per_request` and the vendor's credit rates. `unpriced` keeps the amount unknown. The paper, company and people profiles have no confirmed category price in the table.
+
+## Private overlay
+
+Set `SEW_ROD_OVERLAY` to a private JSON file outside every Git checkout. The loader rejects paths in ordinary checkouts and linked worktrees, including symlinks into or out of them. An unset or empty variable runs with the shipped defaults. `load_deployment` reads and validates the overlay once when it builds a deployment snapshot.
+
+| Overlay key | Value |
+| --- | --- |
+| `schema` | Required. Set to `rod-overlay/v1`. |
+| `recommendations` | Optional map of kit IDs to setup IDs ordered by rank. IDs must be distinct and offered by the kit. `kits --json` and `catalog --json` surface the ranks when the overlay is loaded. |
+| `cost_priors` | Optional measured token workloads per route. `endpoint` and `agent` each take `low` and `high` pairs. `search_writer` can supply separate pairs for `query_writer` and `report_writer`. |
+| `low`, `high` | Each pair is `[input_tokens, output_tokens]` per modeled call. Counts are integers from 0 through 2,147,483,647. The lower pair must contain a positive count and each upper count must be at least its corresponding lower count. |
+
+Estimates apply the relevant private workload bounds at list price, falling back to the shipped assumptions for any missing bounds. Recommendations leave kit defaults and request selections intact. The plan includes `manifest_fields.overlay_digest` when it uses a deployment with an overlay. When starting a run from the plan's extracted artifacts, pass that value as `sew topic run --overlay-digest DIGEST` or pass `**plan["manifest_fields"]` to `sew.topic.run.plan_topic_run`. The run manifest records the digest. `--run` uses the saved digest when the flag is omitted and refuses a conflicting value before resuming or releasing a hold. Refresh carries the digest forward. The overlay's location, ranks and raw measurements stay out of the manifest.
 
 ## Review a topic draft
 
@@ -81,3 +120,23 @@ The commands read the bench's own `SEW_CONFIG` file. The `rod` settings used her
 Use `sew.rod.request.load_request` to load the schema-validated request and `sew.rod.options.evaluate` to get availability and reasons. `sew.rod.planner.plan` uses that same decision. Pass a draft resolver to `plan` and the frozen question count to `evaluate` when evaluating a frozen draft without compiling it. Both accept the same optional `BudgetContext` from `sew.rod.budget`.
 
 The `Deployment` input supplies kits, provider availability, model choices, ZDR route rules and account attestations. A missing ZDR rule is refused. The standalone configuration supplies no provider ZDR registry or account attestations in this release. `sew.rod.drafts.expand` takes an injected model adapter and operation-scoped `BudgetHooks`. The adapter receives the retention controls and output bound. The hooks admit the cap and meter the call with a matching ID on success or failure. The caller owns settlement, and the default `NO_BUDGET` holds and charges nothing.
+
+## Grok agent work units
+
+The `grok-native.search` and `grok-native.research` profiles use the existing
+native collection runner. For a Host or Command kernel, select an ordered
+list of eligible classes with `insight run --grok-worker-class A[,B,...]` or
+the `SEW_GROK_WORKER_CLASS` environment variable. Every candidate must serve
+the profile's `grok-4.6` pin. The kernel must provision the Grok harness and
+its `GROK_HOME` in the runner environment.
+
+Before any model work, Grok quota and sign-in diagnostics hold the unit and
+keep its reservation with no cell receipt. This includes diagnostics in an
+error result and sign-in diagnostics from a boot timeout. After recovery,
+resume the existing unit to settle the reservation.
+
+Local collection remains the default and uses the local Grok login. Both paths
+write subscription cell and ledger receipts. A unit's token usage supports a
+separate API list-price estimate for uncached input, cache reads, and output.
+The estimate is unavailable when aggregate prompt usage reaches the
+long-context threshold and per-request counts are unavailable.

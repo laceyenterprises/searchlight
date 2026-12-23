@@ -280,6 +280,15 @@ class LocalKernel:
                     )
                 except RunnerStop as stop:
                     if stop.status != "held":
+                        if (
+                            next_hold is not None
+                            and stop.status == "failed"
+                            and stop.reason == "provider_unavailable"
+                        ):
+                            logging.getLogger(__name__).warning(
+                                "Could not run fallback worker class %s", name
+                            )
+                            continue
                         raise
                     if next_hold is None or (
                         stop.retry_at is not None

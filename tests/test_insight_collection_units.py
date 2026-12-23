@@ -13,8 +13,11 @@ from uuid import UUID
 import pytest
 
 from sew import cli, live_harness
+from sew.cost_model import load_price_table, model_cost
 from sew.insight import collection_units
 from sew.insight.catalog import InsightError, load_profiles, load_shared
+from sew.insight.grok import _MessagesProtocol
+from sew.insight.publish import sanitize_cell
 from sew.insight.run import cell_path, plan_run, read_json
 from sew.kernel import HostKernel, KernelError, LocalKernel, run_units
 from sew.kernel.runner import Reply, RunnerStop
@@ -25,8 +28,15 @@ from test_work_unit import awaited, command_fixture
 collection = importlib.import_module("sew.insight.run")
 CLAUDE = "claude-native.search"
 CODEX = "codex-native.search"
+GROK_SEARCH = "grok-native.search"
+GROK_RESEARCH = "grok-native.research"
 EXTRACTOR = "fixture-extractor"
-CLASSES = {"claude-code": ("first",), "codex": ("second",), "extractor": ("third",)}
+CLASSES = {
+    "claude-code": ("first",),
+    "codex": ("second",),
+    "extractor": ("third",),
+    "grok": ("fourth",),
+}
 
 
 class FixtureKernel(LocalKernel):
@@ -40,6 +50,7 @@ class FixtureKernel(LocalKernel):
                 "first": {load_profiles([CLAUDE])[CLAUDE].params["model"]},
                 "second": {load_profiles([CODEX])[CODEX].params["model"]},
                 "third": {EXTRACTOR},
+                "fourth": {"grok-4.6"},
                 "replacement": {EXTRACTOR},
             },
             max_inflight=1,
@@ -160,6 +171,60 @@ def _spawn(
     return calls
 
 
+def _spawn_grok(monkeypatch, login, *, first_outcome=None):
+    calls = []
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setenv("WORK_UNIT_HARNESS", "grok")
+    monkeypatch.setenv("GROK_HOME", str(login))
+    monkeypatch.setattr(collection, "now", lambda: "2026-12-22T00:00:00+00:00")
+    monkeypatch.setattr(collection, "uuid4", lambda: UUID(int=1))
+    executor = partial(collection.execute_cell, clock=lambda: 1)
+    monkeypatch.setattr(collection, "execute_cell", executor)
+    monkeypatch.setattr(collection_units, "execute_cell", executor)
+
+    def spawn(argv, *, prompt, cwd, env, protocol, limits, cancel_event=None):
+        assert protocol.harness_id == "grok"
+        assert env["GROK_HOME"] == str(login) and Path(env["HOME"]) == cwd
+        assert argv[argv.index("--tools") + 1] == "web_search,web_fetch"
+        assert "--no-subagents" in argv and prompt == ""
+        model = argv[argv.index("--model") + 1]
+        brief = Path(argv[argv.index("--prompt-file") + 1]).read_text()
+        turns = int(argv[argv.index("--max-turns") + 1])
+        calls.append((brief, model, turns, limits.timeout_seconds))
+        if cancel_event is not None:
+            assert limits.max_total_tokens == 100_000_000
+        if first_outcome is not None and len(calls) == 1:
+            return first_outcome
+        usage = {
+            "input_tokens": 100,
+            "cache_read_input_tokens": 60,
+            "output_tokens": 10,
+        }
+        events = [
+            {"type": "message_start", "message": {"model": model, "usage": usage}},
+            {"type": "message_stop"},
+            {
+                "type": "assistant",
+                "message": {
+                    "model": model,
+                    "content": [{"type": "text", "text": "Synthetic result."}],
+                    "usage": usage,
+                },
+            },
+            {"type": "result", "subtype": "success", "num_turns": 1, "usage": usage},
+        ]
+        seen = {}
+        for event in events:
+            protocol.running_usage(event, seen)
+        assert sum(seen.values()) == 170
+        return live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=0
+        )
+
+    monkeypatch.setattr(live_harness, "spawn_and_capture", spawn)
+    return calls
+
+
 @pytest.mark.parametrize(
     ("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")]
 )
@@ -216,6 +281,273 @@ def test_native_command_cell_matches_local_bytes(tmp_path, monkeypatch, arm, har
             Path(local["run_dir"]) / path
         ).read_bytes()
     assert calls[0] == calls[1]
+
+
+@pytest.mark.parametrize("arm", [GROK_SEARCH, GROK_RESEARCH])
+def test_grok_command_cell_and_ledger_match_local_bytes(tmp_path, monkeypatch, arm):
+    calls = _spawn_grok(monkeypatch, tmp_path / "fixture-login")
+    local = _plan(tmp_path / "local", arm)
+    remote = _plan(tmp_path / "remote", arm)
+    assert collection.run(local, progress=None)["status_counts"] == {"ok": 1}
+
+    with FixtureKernel() as kernel, command_fixture(tmp_path, kernel) as (prefix, _):
+        assert (
+            cli.main(
+                [
+                    "insight",
+                    "run",
+                    "--set",
+                    SET_ID,
+                    "--state-root",
+                    str(tmp_path / "remote"),
+                    "--arms",
+                    arm,
+                    "--questions",
+                    "Q01",
+                    "--kernel",
+                    "command",
+                    "--kernel-command",
+                    shlex.join(prefix),
+                    "--grok-worker-class",
+                    "fourth",
+                ]
+            )
+            == 0
+        )
+        [(unit, retry)] = kernel.submitted
+        assert (unit["stage"], unit["role"], unit["model"], retry) == (
+            "native-cell",
+            "grok",
+            "grok-4.6",
+            None,
+        )
+        assert unit["budget"]["max_calls"] == 1
+        result = kernel.collect("searchlight", unit["unit_id"], tmp_path / "result")
+
+    for path in ("ledger.json", f"cells/Q01/{arm}.json"):
+        assert (Path(remote["run_dir"]) / path).read_bytes() == (
+            Path(local["run_dir"]) / path
+        ).read_bytes()
+    assert len(calls) == 2 and calls[0] == calls[1]
+    [row] = result["usage"]
+    assert row["model"] == "grok-4.6"
+    assert (row["tokens_in"], row["tokens_cached"], row["tokens_out"]) == (160, 60, 10)
+    assert row["tokens_cache_write"] is None
+    assert row["billing_basis"] == "subscription"
+    usage = {
+        "input": row["tokens_in"] - row["tokens_cached"],
+        "cached_input": row["tokens_cached"],
+        "output": row["tokens_out"],
+        "accounting_source": "measured",
+    }
+    table = load_price_table()
+    price = model_cost(row["model"], usage, table)
+    assert price["amount_usd"] == pytest.approx(0.00029)
+    assert price["price_as_of"] == "2026-11-17"
+    assert price["price_source"] == "https://docs.x.ai/developers/pricing"
+    long_context = model_cost(row["model"], {**usage, "input": 199_940}, table)
+    assert long_context["amount_usd"] is None
+    assert (
+        long_context["reason"]
+        == "model:grok-4.6:long_context_rate_requires_per_request_usage"
+    )
+
+
+@pytest.mark.parametrize(
+    ("diagnostic", "reason"),
+    [
+        ("quota_errors", "provider_quota_exhausted"),
+        ("quota_result", "provider_quota_exhausted"),
+        ("quota_error_type", "provider_quota_exhausted"),
+        ("auth_error_code", "sign_in_required"),
+        ("auth_result", "sign_in_required"),
+        ("auth_blank_model", "sign_in_required"),
+        ("auth_boot_timeout", "sign_in_required"),
+        ("auth_stdout", "sign_in_required"),
+        ("missing_home", "sign_in_required"),
+    ],
+)
+def test_grok_host_hold_leaves_no_cell_and_resumes(
+    tmp_path, monkeypatch, diagnostic, reason
+):
+    login = tmp_path / "fixture-login"
+    first_outcome = None
+    if diagnostic == "auth_boot_timeout":
+        first_outcome = live_harness.ProcessOutcome(
+            boot_timed_out=True, stderr_tail="Please sign in"
+        )
+    elif diagnostic == "auth_stdout":
+        first_outcome = live_harness.ProcessOutcome(exit_code=1)
+        live_harness._absorb_line(
+            first_outcome,
+            _MessagesProtocol(),
+            b"Please sign in\n",
+            datetime.now(UTC),
+            {},
+        )
+    elif diagnostic in {"quota_error_type", "auth_error_code"}:
+        label = (
+            {"type": "rate_limit_error"}
+            if diagnostic == "quota_error_type"
+            else {"code": "authentication_error"}
+        )
+        event = {"type": "error", "error": {**label, "message": "Please try again later"}}
+        first_outcome = live_harness.ProcessOutcome(
+            events=[{"event": event}], exit_code=1
+        )
+    elif diagnostic != "missing_home":
+        result = {"type": "result", "is_error": True}
+        if diagnostic == "quota_errors":
+            result.update(subtype="error", errors=["Usage limit reached"])
+        elif diagnostic == "quota_result":
+            result.update(subtype="error", result="Usage limit reached")
+        elif diagnostic == "auth_blank_model":
+            result["errors"] = ["Please sign in"]
+        else:
+            result["result"] = "Please sign in"
+        events = []
+        if diagnostic == "auth_blank_model":
+            events.append(
+                {"event": {"type": "message_start", "message": {"model": " "}}}
+            )
+        first_outcome = live_harness.ProcessOutcome(
+            events=[*events, {"event": result}], exit_code=1
+        )
+    calls = _spawn_grok(monkeypatch, login, first_outcome=first_outcome)
+    if diagnostic == "missing_home":
+        monkeypatch.delenv("GROK_HOME")
+    plan = _plan(tmp_path, GROK_SEARCH)
+    run_dir = Path(plan["run_dir"])
+    cell = cell_path(run_dir, "Q01", GROK_SEARCH)
+
+    def disconnect(line):
+        if f" held ({reason})" in line:
+            raise KeyboardInterrupt
+
+    with FixtureKernel() as kernel:
+        options = {"collection_kernel": _config(kernel)}
+        with pytest.raises(KeyboardInterrupt):
+            collection.run(plan, progress=disconnect, **options)
+        [(unit, _)] = kernel.submitted
+        assert not cell.exists()
+        held = kernel.collect("searchlight", unit["unit_id"], tmp_path / "held")
+        assert held["reason"] == reason
+        assert (
+            held["outputs"] == [] and held["usage"] == [] and held["checkpoint"] == {}
+        )
+        ledger = read_json(run_dir / "ledger.json")
+        assert ledger["pending"]["unit_id"] == unit["unit_id"]
+        assert ledger["spent"] == {}
+        assert len(calls) == (0 if diagnostic == "missing_home" else 1)
+        monkeypatch.setenv("GROK_HOME", str(login))
+        kernel.clock = 60
+        assert collection.run(_plan(tmp_path, GROK_SEARCH), progress=None, **options)[
+            "status_counts"
+        ] == {"ok": 1}
+        assert len(kernel.submitted) == 1
+
+    assert read_json(cell)["status"] == "ok"
+    assert "pending" not in read_json(run_dir / "ledger.json")
+
+
+@pytest.mark.parametrize("close_first_turn", [True, False])
+def test_grok_usage_keeps_prompt_tokens_across_turns(
+    tmp_path, monkeypatch, close_first_turn
+):
+    protocol = _MessagesProtocol()
+    seen = {}
+    events = [
+        {
+            "type": "message_start",
+            "message": {
+                "usage": {
+                    "input_tokens": 100,
+                    "cache_read_input_tokens": 60,
+                    "server_tool_use": {"web_search_requests": 2},
+                }
+            },
+        },
+        {
+            "type": "message_delta",
+            "usage": {
+                "input_tokens": None,
+                "cache_read_input_tokens": None,
+                "output_tokens": 50,
+                "server_tool_use": {
+                    "web_search_requests": None,
+                    "web_fetch_requests": 1,
+                },
+            },
+        },
+    ]
+    if close_first_turn:
+        events.append({"type": "message_stop"})
+    events.append({"type": "message_start", "message": {"usage": {"input_tokens": 40}}})
+    for event in events:
+        protocol.running_usage(event, seen)
+    assert seen["tokens"] == 250
+    events.append({"type": "result", "subtype": "success", "result": "Completed."})
+    _spawn_grok(
+        monkeypatch,
+        tmp_path / "fixture-login",
+        first_outcome=live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=0
+        ),
+    )
+    plan = _plan(tmp_path, GROK_SEARCH)
+    assert collection.run(plan, progress=None)["status_counts"] == {"ok": 1}
+    cell = read_json(cell_path(Path(plan["run_dir"]), "Q01", GROK_SEARCH))
+    assert cell["usage"] == {
+        "input_tokens": 140,
+        "cache_read_input_tokens": 60,
+        "output_tokens": 50,
+    }
+    assert cell["tool_counts"]["searches"] == 2
+    assert cell["tool_counts"]["fetches"] == 1
+
+
+@pytest.mark.parametrize("duration_ms", [401, 429])
+@pytest.mark.parametrize("use_kernel", [False, True])
+def test_grok_failure_preserves_scrubbed_detail_without_hold(
+    tmp_path, monkeypatch, duration_ms, use_kernel
+):
+    failure = {
+        "type": "result",
+        "subtype": "error",
+        "result": "Unexpected failure. Authorization: Bearer fixture-secret",
+        "duration_ms": duration_ms,
+    }
+    _spawn_grok(
+        monkeypatch,
+        tmp_path / "fixture-login",
+        first_outcome=live_harness.ProcessOutcome(
+            events=[{"event": failure}], exit_code=1
+        ),
+    )
+    plan = _plan(tmp_path, GROK_SEARCH)
+
+    def reject_hold(line):
+        assert " held (" not in line
+
+    with FixtureKernel() as kernel:
+        options = {"collection_kernel": _config(kernel)} if use_kernel else {}
+        assert collection.run(plan, progress=reject_hold, **options)[
+            "status_counts"
+        ] == {"failed": 1}
+    cell = read_json(cell_path(Path(plan["run_dir"]), "Q01", GROK_SEARCH))
+    assert cell["error_class"] == "harness_failed"
+    assert cell["response"] == ""
+    assert cell["detail"].startswith("Unexpected failure.")
+    assert "fixture-secret" not in cell["detail"]
+
+
+@pytest.mark.parametrize("error_class", ["harness_failed", "harness_timeout"])
+def test_grok_diagnostics_stay_local_on_publication(error_class):
+    detail = "Partial synthetic answer. Could not read /Users/example/.grok/auth.json"
+    cell = {"arm_id": GROK_SEARCH, "error_class": error_class, "detail": detail}
+    public = sanitize_cell(cell)
+    assert "detail" not in public
+    assert cell["detail"] == detail
 
 
 @pytest.mark.parametrize("cap", ["run", "arm", "cell"])
@@ -356,7 +688,9 @@ def test_resume_recollects_settled_incomplete_cell(
         assert len({unit["unit_id"] for unit, _ in kernel.submitted}) == len(calls) == 2
 
 
-@pytest.mark.parametrize(("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")])
+@pytest.mark.parametrize(
+    ("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")]
+)
 def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch, arm, harness):
     calls = _spawn(monkeypatch, harness, usd=0.75)
     spawn = live_harness.spawn_and_capture
@@ -367,7 +701,12 @@ def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch, arm, ha
             events = [
                 normal.events[0],
                 {"event": {"type": "item.completed", "item": {"type": "web_search"}}},
-                {"event": {"type": "turn.failed", "error": {"message": "429 Too Many Requests"}}},
+                {
+                    "event": {
+                        "type": "turn.failed",
+                        "error": {"message": "429 Too Many Requests"},
+                    }
+                },
             ]
             return replace(normal, events=events, exit_code=1)
         event = normal.events[-1]["event"]
@@ -389,7 +728,9 @@ def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch, arm, ha
             assert spent == receipt["cost"]["usd"] > 0
         else:
             assert spent == 0.75
-        assert collection.run(_plan(tmp_path, arm), **options)["spent_usd_total"] == spent
+        assert (
+            collection.run(_plan(tmp_path, arm), **options)["spent_usd_total"] == spent
+        )
         assert len(kernel.submitted) == len(calls) == 1
 
 
@@ -462,12 +803,15 @@ def test_kernel_followup_uses_extractor_worker(monkeypatch):
 
     monkeypatch.setattr(cli, "_single_worker_transport", bind)
     monkeypatch.setattr(collection, "_execute_plan", execute)
-    assert cli._insight_run_locked(
-        args, {"followup_cells": 1}, collection_kernel=kernel
-    ) == "used worker"
+    assert (
+        cli._insight_run_locked(args, {"followup_cells": 1}, collection_kernel=kernel)
+        == "used worker"
+    )
 
 
-@pytest.mark.parametrize(("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")])
+@pytest.mark.parametrize(
+    ("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")]
+)
 def test_subscription_unit_uses_only_provisioned_access(
     tmp_path, monkeypatch, arm, harness
 ):
@@ -575,7 +919,6 @@ def test_failed_metered_unit_reconciles_without_a_cell(tmp_path, monkeypatch):
 @pytest.mark.parametrize(
     ("arm", "auth"),
     [
-        ("grok-native.search", "account"),
         ("claude-native.research", "api-key"),
         ("openai-responses.research", "api-key"),
         (CLAUDE, "account"),
@@ -620,15 +963,24 @@ def test_kernel_query_writer_requires_extractor_model(tmp_path, capsys, monkeypa
             [
                 "insight",
                 "run",
-                "--set", SET_ID,
-                "--state-root", str(tmp_path),
-                "--profile-dir", str(profiles),
-                "--arms", CLAUDE,
-                "--questions", "Q01",
-                "--kernel", "command",
-                "--kernel-command", shlex.join(prefix),
-                "--extractor-worker-class", CLASSES["extractor"][0],
-                "--claude-code-worker-class", CLASSES["claude-code"][0],
+                "--set",
+                SET_ID,
+                "--state-root",
+                str(tmp_path),
+                "--profile-dir",
+                str(profiles),
+                "--arms",
+                CLAUDE,
+                "--questions",
+                "Q01",
+                "--kernel",
+                "command",
+                "--kernel-command",
+                shlex.join(prefix),
+                "--extractor-worker-class",
+                CLASSES["extractor"][0],
+                "--claude-code-worker-class",
+                CLASSES["claude-code"][0],
             ]
         )
         assert not kernel.submitted

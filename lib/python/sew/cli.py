@@ -16,6 +16,7 @@ from . import broker_auth, load_gate
 from . import harnesses as harness_registry
 from .harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from .harnesses.codex import SPEC as CODEX_SPEC
+from .harnesses.grok import SPEC as GROK_SPEC
 from .host import HostUnavailable
 from .agent_lane import AGENT_ARMS, CONTROL_ARM, TIERS, AgentLaneError
 from .agent_lane import run_lane as run_agent_lane
@@ -671,7 +672,7 @@ def _add_worker_class_flags(parser, *roles, swaps=False):
         parser.add_argument(
             f"--{role}-worker-class",
             metavar="A[,B,...]",
-            help=f"ordered Agent OS classes (or SEW_{role.upper().replace('-', '_')}_WORKER_CLASS)",
+            help=f"ordered worker classes (or SEW_{role.upper().replace('-', '_')}_WORKER_CLASS)",
         )
     if swaps:
         parser.add_argument(
@@ -702,7 +703,7 @@ def _worker_class_options(args):
         if (
             getattr(args, "insight_command", None) == "run"
             and args.kernel == "local"
-            and role in {CLAUDE_CODE_SPEC.id, CODEX_SPEC.id}
+            and role in {CLAUDE_CODE_SPEC.id, CODEX_SPEC.id, GROK_SPEC.id}
         ):
             if value is not None:
                 raise SchemaError(
@@ -1238,6 +1239,7 @@ def _topic_run(args):
         state_root=args.state_root,
         expect_topic_digest=args.expect_topic_digest,
         expect_set_digest=args.expect_set_digest,
+        overlay_digest=args.overlay_digest,
     )
     if args.release_confirmed_hold is not None:
         if not args.run or args.dry_run:
@@ -2918,7 +2920,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_insight_lock_flag(insight_run)
     _add_load_flags(insight_run)
-    _add_worker_class_flags(insight_run, "extractor", "claude-code", "codex")
+    _add_worker_class_flags(
+        insight_run, "extractor", "claude-code", "codex", GROK_SPEC.id
+    )
     insight_run.add_argument(
         "--kernel",
         choices=("local", "host", "command"),
@@ -3177,6 +3181,10 @@ def build_parser() -> argparse.ArgumentParser:
     topic_run.add_argument("--clusters", help="comma-separated cluster IDs")
     topic_run.add_argument("--questions", help="comma-separated question IDs")
     topic_run.add_argument("--run", help="existing topic run ID to resume")
+    topic_run.add_argument(
+        "--overlay-digest",
+        help="overlay digest from the research desk plan (defaults to the saved digest on resume)",
+    )
     topic_run.add_argument(
         "--release-confirmed-hold", metavar="ARM=USD",
         help="release a hold confirmed unbilled by the provider, without making calls",

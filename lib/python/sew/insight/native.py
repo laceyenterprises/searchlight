@@ -277,6 +277,11 @@ def _unit_credentials(harness, auth_mode):
         raise RunnerStop("held", "sign_in_required")
     if provisioned != harness:
         raise RunnerStop("failed", "harness_mismatch")
+    if harness == grok_harness.SPEC.id:
+        home = source.get("GROK_HOME")
+        if home and Path(home).is_absolute():
+            return None, {"GROK_HOME": home}, []
+        raise RunnerStop("held", "sign_in_required")
     codex = harness == codex_harness.SPEC.id
     if auth_mode == "api-key":
         key = source.get("OPENAI_API_KEY" if codex else "ANTHROPIC_API_KEY")
@@ -313,6 +318,18 @@ def _claude_result_billable(event, usage):
         return cost > 0
     turns = event.get("num_turns")
     return usage is None and type(turns) is int and turns > 0
+
+
+def _unit_limits(limits, budget):
+    tokens, seconds = budget
+    if limits.max_total_tokens is not None:
+        tokens = min(limits.max_total_tokens, tokens)
+    return replace(
+        limits,
+        max_total_tokens=tokens,
+        timeout_seconds=min(limits.timeout_seconds, seconds),
+        boot_timeout_seconds=min(limits.boot_timeout_seconds, seconds),
+    )
 
 
 def _check_unit_outcome(outcome, summary, codex, secrets, *, billable):
@@ -407,7 +424,14 @@ def harness_cell(
     if profile.harness == grok_harness.SPEC.id:
         from .grok import grok_cell
 
-        return grok_cell(profile, record, prompt=prompt, clock=clock)
+        return grok_cell(
+            profile,
+            record,
+            prompt=prompt,
+            clock=clock,
+            unit_budget=unit_budget,
+            cancelled=cancelled,
+        )
     config = HarnessRunConfig(
         harness_id=profile.harness,
         provider_id="native",
@@ -534,15 +558,7 @@ def harness_cell(
             ]
         limits = resolve_live_limits(config)
         if unit_budget is not None:
-            tokens, seconds = unit_budget
-            if limits.max_total_tokens is not None:
-                tokens = min(limits.max_total_tokens, tokens)
-            limits = replace(
-                limits,
-                max_total_tokens=tokens,
-                timeout_seconds=min(limits.timeout_seconds, seconds),
-                boot_timeout_seconds=min(limits.boot_timeout_seconds, seconds),
-            )
+            limits = _unit_limits(limits, unit_budget)
         outcome = spawn_and_capture(
             argv,
             prompt=prompt,
@@ -585,7 +601,9 @@ def harness_cell(
                     event.get("type") == "assistant"
                     and any(
                         type(n) in (int, float) and n > 0
-                        for n in _dict(_dict(event.get("message")).get("usage")).values()
+                        for n in _dict(
+                            _dict(event.get("message")).get("usage")
+                        ).values()
                     )
                 )
                 for event in events
@@ -737,14 +755,20 @@ def _gemini_metadata(profile, body, cost, table):
     evidence = usage_evidence(body)
     counts = {"unique_queries": evidence.get("grounding_query_count", 0)}
     fields = {
-        "model": body.get("modelVersion") or body.get("model") or profile.params.get("model"),
+        "model": body.get("modelVersion")
+        or body.get("model")
+        or profile.params.get("model"),
         "usage": _dict(body.get("usage")) or _dict(body.get("usageMetadata")),
         "tool_counts": counts,
     }
     searches = cost.get("tool_counts", {}).get("searches")
     if searches is not None:
         counts["searches"] = searches
-        rate = table.vendors.get("gemini", {}).get("usd_per_request", {}).get("google_search")
+        rate = (
+            table.vendors.get("gemini", {})
+            .get("usd_per_request", {})
+            .get("google_search")
+        )
         if rate is not None:
             fields["grounding_list_usd"] = searches * rate
     return fields

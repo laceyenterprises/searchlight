@@ -64,11 +64,96 @@ def _blinding_reason(key, tasks):
     )
 
 
+def _execute_task(stage, key, original, call, calls):
+    from . import answers, grade
+
+    config = copy.deepcopy(original)
+    config.pop("input_digest", None)
+    scope = [stage, key, _task_digest(original)]
+    index = 0
+    raw = []
+
+    def invoke(payload):
+        nonlocal index
+        digest = call_digest(index, {"scope": scope, "payload": payload})
+        index += 1
+        calls.append(digest)
+        reply = call(digest, payload)
+        if stage == "extract":
+            raw.extend(
+                {
+                    "sources": [s["n"] for s in payload["sources"]],
+                    "reply": value,
+                }
+                for value in (
+                    reply["raw"] or ([reply["value"]] if reply["error"] is None else [])
+                )
+            )
+        return reply
+
+    def model(payload):
+        reply = invoke(payload)
+        if stage == "extract" and reply["error"] == "response_not_json":
+            reply = invoke(payload)
+        if reply["error"] is not None:
+            raise JudgeTransportError(reply["error"], retryable_reply=True)
+        return reply["value"]
+
+    if stage == "extract":
+        rendered = config.pop("rendered")
+        if rendered is not None:
+            config["record"]["_rendered_answer"] = answers.RenderedAnswer(*rendered)
+        claims = grade.extract_cell(model, **config)
+        return {"claims": claims, "attempts": raw}
+    rng = random.Random(config.pop("seed"))
+    if stage == "cluster":
+        latest = {}
+
+        def record(stats):
+            latest.clear()
+            latest.update(stats)
+
+        grade.cluster_claims(model, rng=rng, record_progress=record, **config)
+        return latest
+    if stage == "verify":
+        if not config.pop("captured"):
+            return dict.fromkeys(config["texts"])
+        return grade.verify_page(model, rng=rng, **config)
+    if not config["findings"]:
+        return {}
+    return grade.value_findings(model, rng=rng, **config)
+
+
+def _extraction_seed(tasks, checkpoint):
+    # Reconstruct each task's call sequence up to the first missing reply or
+    # timeout. Replacing that timeout can change all subsequent call digests.
+    reusable = {}
+
+    def lookup(digest, payload):
+        reply = checkpoint.get(digest)
+        if reply is None or reply.get("error") == "timed_out":
+            raise RunnerStop("failed", "deadline_exceeded")
+        reusable[digest] = reply
+        return reply
+
+    for key, task in tasks.items():
+        try:
+            _execute_task("extract", key, task, lookup, [])
+        except (
+            RunnerStop,
+            JudgeTransportError,
+            InsightError,
+            KeyError,
+            TypeError,
+            ValueError,
+        ):
+            continue
+    return reusable
+
+
 def run_grading_tasks(
     unit, attempt, inputs, out, checkpoint, usage, model, **execution
 ):
-    from . import answers, grade
-
     stage = unit["stage"]
     timeout, tasks = inputs["call_timeout"], inputs["tasks"]
     if (
@@ -81,72 +166,12 @@ def run_grading_tasks(
     def program(call):
         digests = {}
 
-        def execute(key, original):
-            config = copy.deepcopy(original)
-            config.pop("input_digest", None)
-            scope = [stage, key, _task_digest(original)]
-            index = 0
-            raw = []
-            calls = digests[key] = []
-
-            def invoke(payload):
-                nonlocal index
-                digest = call_digest(index, {"scope": scope, "payload": payload})
-                index += 1
-                calls.append(digest)
-                reply = call(digest, payload)
-                if stage == "extract":
-                    raw.extend(
-                        {
-                            "sources": [s["n"] for s in payload["sources"]],
-                            "reply": value,
-                        }
-                        for value in (
-                            reply["raw"]
-                            or ([reply["value"]] if reply["error"] is None else [])
-                        )
-                    )
-                return reply
-
-            def model(payload):
-                reply = invoke(payload)
-                if stage == "extract" and reply["error"] == "response_not_json":
-                    reply = invoke(payload)
-                if reply["error"] is not None:
-                    raise JudgeTransportError(reply["error"], retryable_reply=True)
-                return reply["value"]
-
-            if stage == "extract":
-                rendered = config.pop("rendered")
-                if rendered is not None:
-                    config["record"]["_rendered_answer"] = answers.RenderedAnswer(
-                        *rendered
-                    )
-                claims = grade.extract_cell(model, **config)
-                return {"claims": claims, "attempts": raw}
-            rng = random.Random(config.pop("seed"))
-            if stage == "cluster":
-                latest = {}
-
-                def record(stats):
-                    latest.clear()
-                    latest.update(stats)
-
-                grade.cluster_claims(model, rng=rng, record_progress=record, **config)
-                return latest
-            if stage == "verify":
-                if not config.pop("captured"):
-                    return dict.fromkeys(config["texts"])
-                return grade.verify_page(model, rng=rng, **config)
-            if not config["findings"]:
-                return {}
-            return grade.value_findings(model, rng=rng, **config)
-
         try:
             values = {}
             for key, task in tasks.items():
                 try:
-                    values[key] = execute(key, task)
+                    digests[key] = []
+                    values[key] = _execute_task(stage, key, task, call, digests[key])
                 except BlindingError:
                     raise RunnerStop("failed", _blinding_reason(key, tasks)) from None
             return {"values": values, "call_digests": digests}
@@ -277,7 +302,8 @@ class GradeUnits:
                     },
                     **(
                         {"call_digests": call_digests}
-                        if call_digests is not None else {}
+                        if call_digests is not None
+                        else {}
                     ),
                 },
                 private=True,
@@ -378,6 +404,7 @@ class GradeUnits:
         generations = Counter()
         plans = []
         candidates = []
+        deadlines = []
         for path in sorted((self.root / "plans" / stage).glob("*.json")):
             saved = read_json(path)
             keys = saved["tasks"].keys() & pending.keys()
@@ -396,8 +423,6 @@ class GradeUnits:
             else:
                 state = self._observe(uid)
             timeout_matches = saved["call_timeout"] == self.config.call_timeout
-            seed = None
-            committed = 0
             priority = 0
             if state and state["status"] in {"failed", "cancelled"}:
                 reason = state.get("reason", "")
@@ -417,31 +442,14 @@ class GradeUnits:
                         generations[key] = max(generations[key], generation + 1)
                     continue
                 elif reason == "deadline_exceeded":
-                    root = self.root / "work" / uid
-                    root.mkdir(mode=0o700, parents=True, exist_ok=True)
-                    previous = self._collect_terminal(unit, state, root)
-                    rmtree(root)
-                    checkpoint = {
-                        digest: reply
-                        for digest, reply in previous["checkpoint"].items()
-                        if stage != "extract" or reply.get("error") != "timed_out"
-                    }
-                    if not timeout_matches or len(checkpoint) < len(
-                        previous["checkpoint"]
-                    ):
-                        seed = {
-                            "checkpoint": checkpoint,
-                            "usage": [
-                                row
-                                for row in previous["usage"]
-                                if row["call_digest"] in checkpoint
-                            ],
-                        }
-                    committed = len(checkpoint)
-                    priority = 1
+                    deadlines.append((saved, state, keys, generation))
+                    continue
                 elif not timeout_matches:
                     self._record_retired(saved, state)
                     continue
+                else:
+                    for key in keys:
+                        generations[key] = max(generations[key], generation)
             elif state is not None:
                 priority = 3
             elif receipt:
@@ -450,30 +458,61 @@ class GradeUnits:
                 continue
             elif unit["code_ref"] != self.ref or not timeout_matches:
                 continue
-            rank = (priority, committed, timeout_matches, generation)
-            candidates.append((rank, saved, state, keys, seed))
+            rank = (priority, timeout_matches, generation)
+            candidates.append((rank, saved, state, keys))
 
-        # Resolve all overlapping plans before using a failed attempt to seed
-        # a replacement. A previous replacement may already be live or done.
-        for rank, saved, state, keys, seed in sorted(
-            candidates, key=lambda row: row[0], reverse=True
+        def assign(saved, state, keys):
+            plans.append((saved, state, keys))
+            for key in keys:
+                del pending[key]
+
+        def eligible(keys, generation):
+            keys = keys & pending.keys()
+            if any(generations[key] > generation for key in keys):
+                return set()
+            return keys
+
+        ordered = sorted(candidates, key=lambda row: row[0], reverse=True)
+        # Collect active or completed work before fetching any deadline results.
+        for (priority, _, _), saved, state, keys in ordered:
+            if priority and (keys := keys & pending.keys()):
+                assign(saved, state, keys)
+
+        seeds = []
+        for saved, state, keys, generation in deadlines:
+            if keys := eligible(keys, generation):
+                seed, committed = self._deadline_seed(stage, saved, state)
+                rank = (
+                    committed,
+                    saved["call_timeout"] == self.config.call_timeout,
+                    generation,
+                )
+                seeds.append((rank, saved, state, keys, seed))
+        for (_, _, generation), saved, state, keys, seed in sorted(
+            seeds, key=lambda row: row[0], reverse=True
         ):
-            priority, _, _, generation = rank
-            keys &= pending.keys()
-            if not keys or (
-                priority < 2 and any(generations[key] > generation for key in keys)
-            ):
+            if not (keys := eligible(keys, generation)):
                 continue
             if seed is not None:
                 saved = self._unit(stage, saved["tasks"], generation + 1)
                 new_id = saved["unit"]["unit_id"]
-                path = self.root / "seeds" / f"{new_id}.json"
-                path.parent.mkdir(mode=0o700, exist_ok=True)
-                write_json(path, seed, private=True, durable=True)
-                state = None
-            plans.append((saved, state, keys))
-            for key in keys:
-                del pending[key]
+                state = self._observe(new_id)
+                if state is None:
+                    path = self.root / "seeds" / f"{new_id}.json"
+                    path.parent.mkdir(mode=0o700, exist_ok=True)
+                    write_json(path, seed, private=True, durable=True)
+                else:
+                    path = self.root / "plans" / stage / f"{new_id}.json"
+                    if not path.is_file():
+                        raise InsightError(
+                            "Missing plan for an existing grading replacement"
+                        )
+                    saved = read_json(path)
+            assign(saved, state, keys)
+
+        for (priority, _, generation), saved, state, keys in ordered:
+            if not priority and (keys := eligible(keys, generation)):
+                assign(saved, state, keys)
         size = self.config.unit_size if stage in {"extract", "verify"} else 1
         batch = {}
 
@@ -482,11 +521,17 @@ class GradeUnits:
             return self._unit(stage, batch, generation), None, batch.keys()
 
         overhead = len(
-            _encoded({
-                "call_timeout": self.config.call_timeout,
-                "tasks": {},
-                **({"retry_generation": max(generations.values())} if generations else {}),
-            })
+            _encoded(
+                {
+                    "call_timeout": self.config.call_timeout,
+                    "tasks": {},
+                    **(
+                        {"retry_generation": max(generations.values())}
+                        if generations
+                        else {}
+                    ),
+                }
+            )
         )
         bytes_in_batch = overhead
         for key, inputs in pending.items():
@@ -509,6 +554,34 @@ class GradeUnits:
         return sorted(
             plans, key=lambda plan: not (plan[1] and plan[1]["status"] not in TERMINAL)
         )
+
+    def _deadline_seed(self, stage, plan, state):
+        unit = plan["unit"]
+        root = self.root / "work" / unit["unit_id"]
+        root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        try:
+            previous = self._collect_terminal(unit, state, root)
+        except KernelError as exc:
+            if exc.code != "result_unavailable":
+                raise
+            return {"checkpoint": {}, "usage": []}, 0
+        finally:
+            rmtree(root)
+        checkpoint = previous["checkpoint"]
+        if stage == "extract" and any(
+            reply.get("error") == "timed_out" for reply in checkpoint.values()
+        ):
+            checkpoint = _extraction_seed(plan["tasks"], checkpoint)
+        if plan["call_timeout"] == self.config.call_timeout and len(checkpoint) == len(
+            previous["checkpoint"]
+        ):
+            return None, len(checkpoint)
+        return {
+            "checkpoint": checkpoint,
+            "usage": [
+                row for row in previous["usage"] if row["call_digest"] in checkpoint
+            ],
+        }, len(checkpoint)
 
     def _collect_terminal(self, unit, state, root):
         uid = unit["unit_id"]
@@ -711,7 +784,10 @@ class GradeUnits:
                     raise InsightError("Grading unit did not return its verdict output")
                 values = decode_json(read_file(item.out_dir, OUTPUT))
                 call_digests = None
-                if isinstance(values, dict) and values.keys() == {"values", "call_digests"}:
+                if isinstance(values, dict) and values.keys() == {
+                    "values",
+                    "call_digests",
+                }:
                     call_digests = values["call_digests"]
                     values = values["values"]
                 if not isinstance(values, dict) or values.keys() != original.keys():

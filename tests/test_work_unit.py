@@ -1261,6 +1261,7 @@ def test_local_resolves_backup_only_after_direct_hold(monkeypatch, direct_hold):
         ("resolve", TimeoutError),
         ("auth", TimeoutError),
         ("auth", ConnectionError),
+        ("run", None),
     ],
 )
 def test_local_preserves_hold_when_backup_fails(monkeypatch, caplog, phase, error):
@@ -1275,10 +1276,14 @@ def test_local_preserves_hold_when_backup_fails(monkeypatch, caplog, phase, erro
         return {"harness": "codex"}
 
     def auth(names, *, model, consumer):
-        raise error
+        if phase == "auth":
+            raise error
+        return {"worker_class": names[0], "harness": "codex", "model": model}
 
     def judge(unit, harness, cancelled, **options):
         def call(payload, tokens, seconds):
+            if harness == "codex":
+                raise RunnerStop("failed", "provider_unavailable")
             raise RunnerStop("held", "provider_quota_exhausted", retry_at)
 
         return call
@@ -1297,8 +1302,9 @@ def test_local_preserves_hold_when_backup_fails(monkeypatch, caplog, phase, erro
         }
         kernel._model(unit, Event())({}, 10, 5)
     assert stopped.value.status == "held"
+    assert stopped.value.reason == "provider_quota_exhausted"
     assert stopped.value.retry_at == retry_at
-    operation = "resolve" if phase == "resolve" else "authenticate"
+    operation = {"resolve": "resolve", "auth": "authenticate", "run": "run"}[phase]
     assert f"Could not {operation} fallback worker class backup" in caplog.text
 
 

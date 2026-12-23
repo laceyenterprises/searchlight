@@ -1,0 +1,50 @@
+{
+  "arm": "exa",
+  "operation": "search",
+  "variant": "government",
+  "variant_of": "exa.search",
+  "endpoint": "POST https://api.exa.ai/search",
+  "headers": {
+    "x-api-key": "<EXA_API_KEY>"
+  },
+  "params": {
+    "query": "{{QUERY}}",
+    "type": "auto",
+    "numResults": 10,
+    "includeDomains": [
+      "congress.gov",
+      "govinfo.gov",
+      "ecfr.gov",
+      "supremecourt.gov",
+      "legislation.gov.uk",
+      "judiciary.uk",
+      "eur-lex.europa.eu",
+      "curia.europa.eu",
+      "laws-lois.justice.gc.ca",
+      "decisions.scc-csc.ca",
+      "legislation.gov.au",
+      "hcourt.gov.au"
+    ],
+    "contents": {
+      "text": {
+        "maxCharacters": 6000
+      }
+    }
+  },
+  "post_steps": [],
+  "rationale": {
+    "freshness_overlay": "Allow older statutes, regulations and cases."
+  },
+  "text_fields": [
+    "text"
+  ],
+  "top_k": 10,
+  "pace_seconds": 0.2,
+  "est_cost_usd_per_question": 0.017,
+  "cost_model": "Auto Search plus up to ten text views at the listed Contents rate.",
+  "docs": [
+    {
+      "url": "https://exa.ai/docs/reference/search"
+    }
+  ]
+}

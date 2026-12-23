@@ -15,6 +15,31 @@
 # `config/mcp-meter-tariffs.yaml` names the row below that prices it.
 version: 1
 
+# Search profile provenance. `vendor_rate` uses the corresponding vendor
+# tariff below. `unpriced` records the surface without assuming its tariff.
+search_profiles:
+  exa.search.government:
+    meter: vendor_rate
+    source: https://exa.ai/pricing
+    as_of: "2026-12-06"
+  exa.search.papers:
+    meter: unpriced
+    source: https://exa.ai/docs/reference/search
+    as_of: "2026-11-11"
+  exa.search.company:
+    meter: unpriced
+    source: https://exa.ai/docs/reference/search
+    as_of: "2026-09-21"
+  exa.search.people:
+    meter: unpriced
+    source: https://exa.ai/docs/reference/search
+    as_of: "2026-09-21"
+  firecrawl.search.developer:
+    meter: credits
+    credits_per_request: 2
+    source: https://docs.firecrawl.dev/billing
+    as_of: "2026-11-11"
+
 vendors:
   exa:
     meter: requests
@@ -427,6 +452,20 @@ models:
     rate_basis: published_list_price
     source: https://platform.claude.com/docs/en/about-claude/pricing
     as_of: "2026-12-06"
+  grok-4.6:
+    # API list-price equivalent for the subscription CLI's token usage.
+    # Aggregate unit usage cannot tell which requests reached the higher band.
+    max_short_context_input_tokens: 199999
+    input_usd_per_mtok: 2.00
+    cached_input_usd_per_mtok: 0.50
+    output_usd_per_mtok: 6.00
+    at_or_over_200k_prompt_band:
+      input_usd_per_mtok: 4.00
+      cached_input_usd_per_mtok: 1.00
+      output_usd_per_mtok: 12.00
+    rate_basis: published_list_price
+    source: https://docs.x.ai/developers/pricing
+    as_of: "2026-11-17"
   grok-4.7:
     # xAI bills a request at the higher band when its prompt reaches 200K
     # tokens: $4.00 input, $1.00 cached, $12.00 output for every token.

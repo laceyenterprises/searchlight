@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
 from math import comb
 
 from ..cost_model import PriceTable, model_cost, vendor_call, vendor_call_cost
 from .deployment import Deployment, ModelRoute, Setup
+from .overlay import TokenRange
 from .request import Request
 
 # Input/output tokens per call at the low and high ends. No cache discount.
@@ -44,6 +46,7 @@ def judge_pair(deployment: Deployment) -> tuple[ModelRoute, ...]:
 
 
 def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, ...]:
+    priors = deployment.overlay.cost_priors
     setups = [
         deployment.setups[key] for key in request.setups if key in deployment.setups
     ]
@@ -60,7 +63,7 @@ def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, .
                 "query_writer",
                 calls,
                 deployment.query_writer,
-                QUERY_TOKENS,
+                priors.get("query_writer", QUERY_TOKENS),
                 "sew.insight.queries.write_queries",
             )
         )
@@ -71,7 +74,7 @@ def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, .
                 "report_writer",
                 count * len(search),
                 deployment.writer,
-                REPORT_TOKENS,
+                priors.get("report_writer", REPORT_TOKENS),
                 "sew.insight.rubric_reports.writer_payload",
             )
         )
@@ -153,6 +156,19 @@ def _collection_fee(
     row = table.vendors.get(provider, {})
     low_calls = 1
     high_calls = max(profile.fanout, 1) * (2 if profile.followup else 1)
+    profile_price = table.search_profiles.get(profile.arm_id, {})
+    if profile_price.get("meter") == "unpriced":
+        return None, None
+    if profile_price.get("meter") == "credits":
+        if row.get("meter") != "credits":
+            return None, None
+        credits = profile_price["credits_per_request"]
+        return (
+            credits * low_calls * row["usd_per_credit"],
+            credits
+            * high_calls
+            * row.get("usd_per_credit_upper_bound", row["usd_per_credit"]),
+        )
     if provider == "parallel-web":
         if profile.operation == "search":
             tier = f"search:{params.get('mode', 'advanced')}"
@@ -232,7 +248,9 @@ def _collection_fee(
     return None, None
 
 
-def setup_range(setup: Setup, table: PriceTable) -> tuple[float | None, float | None]:
+def setup_range(
+    setup: Setup, table: PriceTable, priors: Mapping[str, TokenRange] | None = None
+) -> tuple[float | None, float | None]:
     profile = setup.profile
     model = profile.params.get("model")
     if setup.route == "agent" or setup.provider in {
@@ -241,7 +259,8 @@ def setup_range(setup: Setup, table: PriceTable) -> tuple[float | None, float | 
         "xai",
         "gemini",
     }:
-        tokens = AGENT_TOKENS if setup.route == "agent" else ENDPOINT_TOKENS
+        defaults = AGENT_TOKENS if setup.route == "agent" else ENDPOINT_TOKENS
+        tokens = (priors or {}).get(setup.route, defaults)
         low, high = model_range(model, tokens, table)
         if low is None or high is None:
             return None, None
@@ -301,7 +320,9 @@ def estimate(
         if key not in deployment.setups:
             continue
         setup = deployment.setups[key]
-        low, high = setup_range(setup, deployment.prices)
+        low, high = setup_range(
+            setup, deployment.prices, deployment.overlay.cost_priors
+        )
         if low is None or high is None:
             unpriced_setups.append(key)
             by_setup[key] = {"low_usd": None, "high_usd": None}
@@ -327,8 +348,11 @@ def estimate(
         )
     complete = not (unpriced_setups or unpriced_steps)
     low, high = math.fsum(known_low), math.fsum(known_high)
+    basis = "list price, conservative token and call estimates"
+    if deployment.overlay.cost_priors:
+        basis += " with configured measured token bounds where applicable"
     return {
-        "basis": "list price, conservative token and call estimates",
+        "basis": basis,
         "high_is_modeled_upper_bound": long_context,
         "low_usd": low if complete else None,
         "high_usd": high if complete else None,

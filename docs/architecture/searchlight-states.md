@@ -227,4 +227,5 @@ Snapshots/observations do not transfer ownership from the referenced runtime. Sy
 ## Work unit fallback
 
 After a provider hold, Local preserves the hold and its retry time if a later
-fallback class cannot resolve or its credential service is transiently unavailable.
+fallback class cannot resolve or its credential lookup or execution reports
+that the provider is unavailable.

@@ -4,17 +4,18 @@ from __future__ import annotations
 
 import os
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 from urllib.parse import urlsplit
 
 from ..cost_model import PriceTable, load_price_table
 from ..host import read_config
 from ..insight.catalog import Profile, load_profiles
+from .kits import Kit, load_kits
+from .overlay import Overlay, load_overlay
 from .request import Retention, RodError, Route
 
 RETENTION_MODES = ("standard", "no_capture", "zdr")
-ROUTES = ("endpoint", "search_writer", "agent")
 
 
 @dataclass(frozen=True)
@@ -71,12 +72,6 @@ def _setups() -> dict[str, Setup]:
 
 
 @dataclass(frozen=True)
-class Kit:
-    setups: frozenset[str] | None = None
-    fields: tuple[str, ...] = ()
-
-
-@dataclass(frozen=True)
 class ZdrRule:
     basis: Literal[
         "per_request",
@@ -101,15 +96,7 @@ class Attestation:
 @dataclass(frozen=True)
 class Deployment:
     setups: Mapping[str, Setup] = field(default_factory=_setups)
-    kits: Mapping[str, Kit] = field(
-        default_factory=lambda: {
-            "gtm": Kit(fields=("company_market", "region")),
-            "legal": Kit(fields=("jurisdiction", "as_of")),
-            "practitioner": Kit(),
-            "technical": Kit(),
-            "general": Kit(),
-        }
-    )
+    kits: Mapping[str, Kit] = field(default_factory=dict)
     prices: PriceTable = field(default_factory=load_price_table)
     profile: Literal["team", "public"] = "team"
     team_mode: bool = False
@@ -129,6 +116,11 @@ class Deployment:
         ModelRoute("openai", "gpt-6.2-sol"),
     )
     reference_tier: ModelRoute | None = None
+    overlay: Overlay = field(default_factory=Overlay, repr=False)
+
+    def __post_init__(self) -> None:
+        if not self.kits:
+            object.__setattr__(self, "kits", load_kits(self.setups))
 
 
 def load_deployment(env: Mapping[str, str] | None = None) -> Deployment:
@@ -148,7 +140,7 @@ def load_deployment(env: Mapping[str, str] | None = None) -> Deployment:
         raise RodError("Invalid rod.retention_modes.")
     if not isinstance(self_attestation, bool):
         raise RodError("rod.byok_self_attestation must be a boolean.")
-    return Deployment(
+    deployment = Deployment(
         profile=profile,
         team_mode=profile == "team"
         and (env.get("SEW_MODE") == "agent-os" or kernel != "local"),
@@ -156,3 +148,8 @@ def load_deployment(env: Mapping[str, str] | None = None) -> Deployment:
         retention_modes=tuple(retention_modes),
         byok_self_attestation=self_attestation,
     )
+    if overlay_path := env.get("SEW_ROD_OVERLAY"):
+        deployment = replace(
+            deployment, overlay=load_overlay(overlay_path, deployment.kits)
+        )
+    return deployment

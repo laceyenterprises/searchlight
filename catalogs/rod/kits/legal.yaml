@@ -1,0 +1,37 @@
+schema: rod-kit/v1
+id: legal
+label: Legal
+source_freshness_days: null
+intake:
+  jurisdiction: {label: Jurisdiction, type: string, required: true}
+  as_of: {label: As-of date, type: date, required: true}
+sources:
+  prefer: [govinfo.gov, ecfr.gov, supremecourt.gov, legislation.gov.uk, eur-lex.europa.eu, laws-lois.justice.gc.ca, legislation.gov.au]
+  avoid: []
+  primary_source_rules:
+    - Start with official statutes, regulations, court opinions and agency guidance for the requested jurisdiction.
+    - Check effective dates and controlling authority as of the requested date. Distinguish binding law from guidance and commentary.
+routes:
+  endpoint:
+    setups: [parallel.research.pro, exa.research.medium, perplexity.research]
+    data_sources: {}
+  search_writer:
+    setups: [exa.search.government, brave.search, exa.search, parallel.search, tavily.search, firecrawl.search]
+    data_sources:
+      primary_law:
+        label: Government primary-law index
+        profile: exa.search.government
+        sha256: f8f407edd3d8fca71226a41d6fb7e11a94eb84c19ac3a03a64dbf741c1306ddd
+  agent:
+    setups: [claude-native.research.cli, codex-native.research, grok-native.research]
+    data_sources: {}
+defaults:
+  quick: [exa.search.government]
+  cited: [exa.search.government, parallel.research.pro]
+  verified: [exa.search.government, parallel.research.pro]
+report_template:
+  sections: [summary, primary_authorities, analysis, limitations, sources]
+  required_fields: [jurisdiction, as_of]
+  disclaimers: ["This report is research, not legal advice."]
+  every_page: true
+default_sharing: private

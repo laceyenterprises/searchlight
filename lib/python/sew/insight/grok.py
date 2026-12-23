@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,19 +19,72 @@ from ..live_harness import (
     scrub_value,
 )
 from .answers import render
-from .native import _cost, _count, _dict, _objects
+from .native import _cost, _count, _dict, _objects, _unit_credentials, _unit_limits
 
 TOOLS = ("web_search", "web_fetch")
+_TOKEN_FIELDS = ("input_tokens", "cache_read_input_tokens", "output_tokens")
+_QUOTA_ERROR = re.compile(
+    r"\b429\b|rate.?limit|usage limit|quota exhausted", re.IGNORECASE
+)
+_SIGN_IN_PROMPT = re.compile(r"\bplease sign in\b", re.IGNORECASE)
+
+
+def _total_tokens(usage):
+    return sum(_count(usage.get(key)) for key in _TOKEN_FIELDS)
+
+
+def _merge_turn_usage(usage, delta):
+    for name, count in _dict(delta).items():
+        if type(count) is int and count >= 0:
+            usage[name] = count
+        elif name == "server_tool_use" and isinstance(count, dict):
+            tools = dict(_dict(usage.get(name)))
+            tools.update(
+                (tool, total)
+                for tool, total in count.items()
+                if type(total) is int and total >= 0
+            )
+            usage[name] = tools
 
 
 class _MessagesProtocol(HarnessProtocol):
     harness_id = grok_harness.SPEC.id
+
+    def __init__(self):
+        self.whole_tokens = 0
+        self.stream_tokens = 0
+        self.turn_usage = {}
 
     def is_ready(self, event):
         return event.get("type") in ("message_start", "system", "assistant")
 
     def is_output(self, event):
         return event.get("type") in ("content_block_delta", "assistant")
+
+    def running_usage(self, event, seen):
+        match event.get("type"):
+            case "assistant":
+                self.whole_tokens += _total_tokens(
+                    _dict(_dict(event.get("message")).get("usage"))
+                )
+            case "message_start":
+                self.stream_tokens += _total_tokens(self.turn_usage)
+                self.turn_usage = dict(_dict(_dict(event.get("message")).get("usage")))
+            case "message_delta":
+                _merge_turn_usage(self.turn_usage, event.get("usage"))
+            case "message_stop":
+                self.stream_tokens += _total_tokens(self.turn_usage)
+                self.turn_usage = {}
+            case "result":
+                seen["tokens"] = max(
+                    seen.get("tokens", 0), _total_tokens(_dict(event.get("usage")))
+                )
+        # A turn can be emitted in both stream and whole-message form.
+        seen["tokens"] = max(
+            seen.get("tokens", 0),
+            self.whole_tokens,
+            self.stream_tokens + _total_tokens(self.turn_usage),
+        )
 
 
 _TOOL_NAMES = {"websearch": "web_search", "webfetch": "web_fetch"}
@@ -111,6 +165,36 @@ def _answer_text(blocks):
     )
 
 
+def _failed_result(event):
+    return event.get("subtype") != "success" or bool(event.get("is_error"))
+
+
+def _error_text(value):
+    if isinstance(value, str) and value.strip():
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from _error_text(item)
+    elif isinstance(value, dict):
+        for field in ("result", "errors", "error", "message"):
+            yield from _error_text(value.get(field))
+        for field in ("type", "code"):
+            label = value.get(field)
+            if isinstance(label, str) and label.strip():
+                yield label
+
+
+def _diagnostics(events, stderr):
+    for event in events:
+        kind = event.get("type")
+        if kind == "error" or (kind == "result" and _failed_result(event)):
+            yield from _error_text(event)
+        elif kind == "sew.raw_stdout":
+            yield from _error_text(event.get("text"))
+    if stderr.strip():
+        yield stderr
+
+
 def _receipt(events):
     """Read a Grok CLI run: whole ``assistant`` messages, else Anthropic stream events.
 
@@ -128,12 +212,21 @@ def _receipt(events):
     turns, reported_turns = 0, None
     failed, result_text = False, ""
 
+    def tally_usage(message_usage):
+        for name, count in message_usage.items():
+            if name.endswith("_tokens"):
+                usage[name] += _count(count)
+        for name, count in _dict(message_usage.get("server_tool_use")).items():
+            server_tools[name] += _count(count)
+
     def end_turn(turn_blocks, stop):
         nonlocal answer
         for index, block in turn_blocks.items():
             if block.get("type") in ("tool_use", "server_tool_use"):
                 call_id = block.get("id")
-                key = call_id if isinstance(call_id, str) and call_id else (turns, index)
+                key = (
+                    call_id if isinstance(call_id, str) and call_id else (turns, index)
+                )
                 name = _tool_name(block)
                 if name in _META_TOOLS:
                     meta_calls[key] = name
@@ -152,9 +245,7 @@ def _receipt(events):
     for event in events:
         kind = event.get("type")
         if kind == "result":
-            failed = failed or event.get("subtype") != "success" or bool(
-                event.get("is_error")
-            )
+            failed = failed or _failed_result(event)
             result_usage = _dict(event.get("usage")) or result_usage
             if type(event.get("num_turns")) is int and event["num_turns"] >= 0:
                 reported_turns = event["num_turns"]
@@ -164,7 +255,11 @@ def _receipt(events):
         elif kind == "user":
             for block in _objects(_dict(event.get("message")).get("content")):
                 call_id = block.get("tool_use_id")
-                if block.get("type") == "tool_result" and isinstance(call_id, str) and call_id:
+                if (
+                    block.get("type") == "tool_result"
+                    and isinstance(call_id, str)
+                    and call_id
+                ):
                     step_results[call_id] = block.get("content")
         elif whole:
             if kind != "assistant":
@@ -173,12 +268,7 @@ def _receipt(events):
             turns += 1
             model = message.get("model") or model
             stop_reason = message.get("stop_reason")
-            message_usage = _dict(message.get("usage"))
-            for name, count in message_usage.items():
-                if name.endswith("_tokens"):
-                    usage[name] += _count(count)
-            for name, count in _dict(message_usage.get("server_tool_use")).items():
-                server_tools[name] += _count(count)
+            tally_usage(_dict(message.get("usage")))
             end_turn(
                 {
                     index: dict(block)
@@ -189,6 +279,7 @@ def _receipt(events):
         else:
             match kind:
                 case "message_start":
+                    tally_usage(turn_usage)
                     message = _dict(event.get("message"))
                     model = message.get("model") or model
                     blocks = {
@@ -210,7 +301,9 @@ def _receipt(events):
                         text = block.get("text")
                         fragment = delta.get("text")
                         if isinstance(fragment, str):
-                            block["text"] = (text if isinstance(text, str) else "") + fragment
+                            block["text"] = (
+                                text if isinstance(text, str) else ""
+                            ) + fragment
                     elif block is not None and delta.get("type") == "citations_delta":
                         if url := _dict(delta.get("citation")).get("url"):
                             block.setdefault("citation_urls", []).append(url)
@@ -218,17 +311,13 @@ def _receipt(events):
                         if isinstance((fragment := delta.get("partial_json")), str):
                             partial_inputs.setdefault(index, []).append(fragment)
                 case "message_delta":
-                    turn_usage.update(_dict(event.get("usage")))
+                    _merge_turn_usage(turn_usage, event.get("usage"))
                     stop_reason = (
                         _dict(event.get("delta")).get("stop_reason") or stop_reason
                     )
                 case "message_stop":
                     turns += 1
-                    for name, count in turn_usage.items():
-                        if name.endswith("_tokens"):
-                            usage[name] += _count(count)
-                    for name, count in _dict(turn_usage.get("server_tool_use")).items():
-                        server_tools[name] += _count(count)
+                    tally_usage(turn_usage)
                     for index, fragments in partial_inputs.items():
                         block = blocks.get(index)
                         if block is None:
@@ -239,7 +328,8 @@ def _receipt(events):
                             block["input"] = None
                     end_turn(blocks, stop_reason)
                     blocks, partial_inputs, turn_usage = {}, {}, {}
-    if not answer and result_text.strip():
+    tally_usage(turn_usage)
+    if not answer and not failed and result_text.strip():
         answer = result_text
     if not any(usage.values()):
         for name, count in result_usage.items():
@@ -248,7 +338,11 @@ def _receipt(events):
     for name, count in _dict(result_usage.get("server_tool_use")).items():
         server_tools[name] = max(server_tools[name], _count(count))
     for key in steps:
-        name = "web_fetch" if _result_action(step_results.get(key)) == "open_page" else "web_search"
+        name = (
+            "web_fetch"
+            if _result_action(step_results.get(key)) == "open_page"
+            else "web_search"
+        )
         calls[key] = name
     counts = Counter(calls.values())
     counts.update(name for _, name in foreign_calls)
@@ -261,11 +355,40 @@ def _receipt(events):
     return answer, model, dict(usage), observed, counts, stop_reason, failed, meta
 
 
-def grok_cell(profile, record, *, prompt, clock):
+def _check_unit_outcome(outcome, events, model_id, *, diagnostics, worked):
+    from ..judge_transport import _WORK_UNIT_QUOTA
+    from ..kernel.runner import RunnerStop, model_matches_pin
+    from ..live_harness import AUTH_ERROR_RE
+
+    if outcome.cancelled:
+        raise RunnerStop("cancelled")
+    if outcome.budget_killed:
+        raise RunnerStop("failed", "max_tokens_exhausted")
+    for event in events:
+        if event.get("type") in {"assistant", "message_start"}:
+            served = _dict(event.get("message")).get("model")
+            if (
+                isinstance(served, str)
+                and served.strip()
+                and not model_matches_pin(model_id, served)
+            ):
+                raise RunnerStop("failed", "model_pin_mismatch")
+    if not worked:
+        if AUTH_ERROR_RE.search(diagnostics) or _SIGN_IN_PROMPT.search(diagnostics):
+            raise RunnerStop("held", "sign_in_required")
+        if _QUOTA_ERROR.search(diagnostics) or _WORK_UNIT_QUOTA.search(diagnostics):
+            raise RunnerStop("held", "provider_quota_exhausted")
+
+
+def grok_cell(profile, record, *, prompt, clock, unit_budget=None, cancelled=None):
     from ..live_harness import spawn_and_capture
     from .run import _answer_status, now
 
-    login_home = os.environ.get("GROK_HOME")
+    if unit_budget is None:
+        login_home = os.environ.get("GROK_HOME")
+    else:
+        _, auth_env, _ = _unit_credentials(profile.harness, "account")
+        login_home = auth_env["GROK_HOME"]
     if not login_home or not Path(login_home).is_absolute():
         return {**record, "status": "unavailable", "error_class": "missing_grok_home"}
     model_id = record["request"]["body"]["model"]
@@ -291,7 +414,11 @@ def grok_cell(profile, record, *, prompt, clock):
             ):
                 del env[name]
         env.update(HOME=directory, TMPDIR=directory, GROK_HOME=login_home)
-        load_gate.wait()  # With --max-load, start only when the host is quiet.
+        if unit_budget is None:
+            load_gate.wait()  # With --max-load, start only when the host is quiet.
+        limits = resolve_live_limits(config)
+        if unit_budget is not None:
+            limits = _unit_limits(limits, unit_budget)
         outcome = spawn_and_capture(
             [
                 "grok",
@@ -315,8 +442,9 @@ def grok_cell(profile, record, *, prompt, clock):
             prompt="",
             cwd=scratch,
             env=env,
-            limits=resolve_live_limits(config),
+            limits=limits,
             protocol=_MessagesProtocol(),
+            **({"cancel_event": cancelled} if unit_budget is not None else {}),
         )
     events = [entry["event"] for entry in outcome.events]
     answer, model, usage, counts, tools, stop_reason, result_failed, meta = _receipt(
@@ -337,6 +465,20 @@ def grok_cell(profile, record, *, prompt, clock):
         or any(event.get("type") == "error" for event in events)
     ):
         status, error = "failed", "harness_failed"
+    diagnostics = ""
+    if error == "harness_failed" or outcome.boot_timed_out:
+        diagnostics = "\n".join(_diagnostics(events, outcome.stderr_tail))
+    if unit_budget is not None:
+        # A hold can replay the prompt. Keep the failed cell if work already ran.
+        _check_unit_outcome(
+            outcome,
+            events,
+            model_id,
+            diagnostics=diagnostics,
+            worked=bool(
+                answer or tools or _total_tokens(usage) or outcome.running_tokens
+            ),
+        )
     result = {
         **record,
         "status": status,
@@ -351,7 +493,9 @@ def grok_cell(profile, record, *, prompt, clock):
         "tools_enabled": list(TOOLS),
         "subagents_enabled": False,
         "stop_reason": stop_reason,
-        "cost": _cost(0.0, "none" if outcome.spawn_error is not None else "subscription"),
+        "cost": _cost(
+            0.0, "none" if outcome.spawn_error is not None else "subscription"
+        ),
         "latency_ms": round((clock() - started) * 1000, 1),
         "ended_at": now(),
     }
@@ -359,5 +503,7 @@ def grok_cell(profile, record, *, prompt, clock):
         result["harness_meta_calls"] = dict(meta)
     if error == "harness_capture_or_isolation" and foreign:
         result["foreign_tools"] = foreign
+    if diagnostics:
+        result["detail"] = scrub_value(diagnostics)[:500]
     result["cited_urls"] = [source["url"] for source in render(result).sources]
     return scrub_value(result)

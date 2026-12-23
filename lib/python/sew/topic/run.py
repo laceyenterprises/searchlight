@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import os
+import re
 from datetime import UTC, date, datetime
 from errno import ELOOP
 from fcntl import LOCK_EX, flock
@@ -95,6 +96,7 @@ def _resume_manifest(plan):
         return {}
     manifest = read_json(path)
     required = {
+        "overlay_digest": None,
         **plan["identity"],
         "shared_sha256": plan["shared"].sha256,
         "extractor_model": plan["extractor_model"],
@@ -133,7 +135,13 @@ def plan_topic_run(
     expect_set_digest=None,
     profile_dir=None,
     today=None,
+    overlay_digest=None,
 ):
+    if overlay_digest is not None and (
+        not isinstance(overlay_digest, str)
+        or not re.fullmatch(r"sha256:[a-f0-9]{64}", overlay_digest)
+    ):
+        raise TopicError("overlay_digest must be sha256:<64 lowercase hex digits>")
     topic, frozen, set_digest = read_frozen_topic(
         topic_path,
         expect_topic_digest=expect_topic_digest,
@@ -155,6 +163,7 @@ def plan_topic_run(
         state_root=state_root,
         profile_dir=profile_dir,
         today=today,
+        overlay_digest=overlay_digest,
     )
 
 
@@ -175,6 +184,7 @@ def _plan_frozen_run(
     today=None,
     lineage=None,
     arms=None,
+    overlay_digest=None,
 ):
     arms = arms or list(
         topic.arms or read_json(module_root() / "config/topic/defaults.json")["arms"]
@@ -210,6 +220,8 @@ def _plan_frozen_run(
     manifest_path = runs / run_id / "manifest.json"
     if resume and manifest_path.is_file():
         saved = read_json(manifest_path)
+        if overlay_digest is None:
+            overlay_digest = saved.get("overlay_digest")
         if saved.get("previous_run"):
             lineage = {
                 field: saved[field]
@@ -255,6 +267,9 @@ def _plan_frozen_run(
             },
             "set_digest": set_digest,
             "arms": list(plan["profiles"]),
+            **(
+                {"overlay_digest": overlay_digest} if overlay_digest is not None else {}
+            ),
             **(lineage or {}),
         },
         set_path=str(frozen_set_path(topic_path).absolute()),

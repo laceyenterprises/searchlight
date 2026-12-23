@@ -393,7 +393,9 @@ def test_host_hold_and_private_replay(tmp_path, monkeypatch):
 @pytest.mark.parametrize("stop", ["response_not_json", "invalid_schema", "deadline"])
 def test_retry_replaces_unusable_or_timed_out_plan(tmp_path, stop):
     with FixtureKernel(stop=stop) as server:
-        config = partial(grade_units.GradeKernel, server, ROLES, 2, save_checkpoints=True)
+        config = partial(
+            grade_units.GradeKernel, server, ROLES, 2, save_checkpoints=True
+        )
         run, summary = run_fixture(tmp_path, config(call_timeout=1))
         uid = server.stopped_uid
         reason = "deadline_exceeded" if stop == "deadline" else "grading_reply_unusable"
@@ -404,7 +406,9 @@ def test_retry_replaces_unusable_or_timed_out_plan(tmp_path, stop):
             tmp_path, config(call_timeout=2 if stop == "deadline" else 1), run=run
         )
         assert not summary["errors"]
-        assert len([unit for unit, _ in server.submitted if unit["unit_id"] == uid]) == 1
+        assert (
+            len([unit for unit, _ in server.submitted if unit["unit_id"] == uid]) == 1
+        )
         receipts = read_json(run / "grading" / "units.json")
         assert receipts[uid]["status"] == "failed"
         assert len(receipts[uid]["usage"]) == (1 if stop == "deadline" else 2)
@@ -418,8 +422,12 @@ def test_retry_replaces_unusable_or_timed_out_plan(tmp_path, stop):
             assert len(server.replies[new_uid]) == len(carried[0]["usage"]) - 1
     checkpoint = run / ".grade-units" / "grading" / "replay"
     replay_grade(
-        tmp_path / "state", checkpoint, tmp_path / "replay", run.name,
-        set_root=tmp_path, progress=None,
+        tmp_path / "state",
+        checkpoint,
+        tmp_path / "replay",
+        run.name,
+        set_root=tmp_path,
+        progress=None,
     )
 
 
@@ -520,10 +528,135 @@ def test_third_timeout_collects_unmerged_replacement(tmp_path, monkeypatch):
         plans = run / ".grade-units" / "grading" / "plans" / "extract"
         (plans / f"{old_uid}.json").rename(plans / "0.json")
         before = len(kernel.submitted)
+
+        def missing_source(app, uid, out):
+            assert uid != old_uid, (
+                "an active replacement supersedes the deadline result"
+            )
+            return collect(app, uid, out)
+
+        monkeypatch.setattr(kernel, "collect", missing_source)
         _, summary = run_fixture(tmp_path, config(call_timeout=3), run=run)
         assert not summary["errors"]
         assert all(unit["stage"] != "extract" for unit, _ in kernel.submitted[before:])
         assert read_json(run / "grading" / "units.json")[uid]["status"] == "succeeded"
+
+
+def test_missing_deadline_result_starts_replacement(tmp_path, monkeypatch):
+    with FixtureKernel(stop="deadline") as kernel:
+        config = grade_units.GradeKernel(kernel, ROLES, 2)
+        run, summary = run_fixture(tmp_path, config)
+        assert summary["errors"]
+        old_uid = kernel.stopped_uid
+        receipts_path = run / "grading" / "units.json"
+        old_receipt = read_json(receipts_path)[old_uid]
+        collect = kernel.collect
+
+        def missing_source(app, uid, out):
+            if uid == old_uid:
+                raise KernelError("result_unavailable", "Missing test result")
+            return collect(app, uid, out)
+
+        monkeypatch.setattr(kernel, "collect", missing_source)
+        kernel.stop = None
+        _, summary = run_fixture(tmp_path, config, run=run)
+        assert not summary["errors"]
+        assert read_json(receipts_path)[old_uid] == old_receipt
+
+
+@pytest.mark.parametrize(
+    "failure", ["provider_unavailable", "cancelled", "max_calls_exhausted"]
+)
+def test_deadline_replacement_retries_terminal_attempt(tmp_path, failure):
+    class ReplacementFailure(FixtureKernel):
+        fail_next = False
+
+        def fake_model(self, unit, cancelled):
+            model = super().fake_model(unit, cancelled)
+
+            def call(payload, tokens, seconds):
+                if self.fail_next and unit["stage"] == "extract":
+                    self.fail_next = False
+                    if failure == "cancelled":
+                        raise RunnerStop("cancelled")
+                    raise RunnerStop("failed", failure)
+                return model(payload, tokens, seconds)
+
+            return call
+
+    with ReplacementFailure(stop="deadline") as kernel:
+        config = partial(grade_units.GradeKernel, kernel, ROLES, 2)
+        run, summary = run_fixture(
+            tmp_path, config(call_timeout=1), extract_mode="per-result"
+        )
+        assert any("deadline_exceeded" in error for error in summary["errors"])
+        kernel.stop = None
+        kernel.fail_next = failure != "max_calls_exhausted"
+        before = len(kernel.submitted)
+        _, summary = run_fixture(
+            tmp_path,
+            config(call_timeout=2),
+            run=run,
+            extract_mode="per-result",
+            max_model_calls=1,
+        )
+        [(replacement, attempt)] = kernel.submitted[before:]
+        assert attempt is None
+        uid = replacement["unit_id"]
+        assert any(uid in error and failure in error for error in summary["errors"])
+        receipts = read_json(run / "grading" / "units.json")
+        assert receipts[uid]["carried_calls"] == 1
+
+        before = len(kernel.submitted)
+        _, summary = run_fixture(
+            tmp_path,
+            config(call_timeout=2),
+            run=run,
+            extract_mode="per-result",
+            max_model_calls=100,
+        )
+        assert not summary["errors"]
+        assert [
+            (unit["unit_id"], attempt)
+            for unit, attempt in kernel.submitted[before:]
+            if unit["stage"] == "extract"
+        ] == [(uid, 1)]
+
+
+def test_extraction_seed_keeps_independent_task_after_absorbed_timeout(monkeypatch):
+    def extract(model, question, **config):
+        model({"part": "first", "question": question, "sources": []})
+        if question == "affected":
+            try:
+                model({"part": "follow-up", "question": question, "sources": []})
+            except grade_units.JudgeTransportError:
+                pass
+            model({"part": "later", "question": question, "sources": []})
+        return []
+
+    monkeypatch.setattr(grade, "extract_cell", extract)
+    tasks = {
+        key: {"question": key, "rendered": None} for key in ("affected", "neighbor")
+    }
+    checkpoint = {}
+    expected = {}
+
+    def record(digest, payload):
+        part = payload["part"]
+        reply = {
+            "value": None,
+            "raw": [],
+            "error": "timed_out" if part == "follow-up" else None,
+        }
+        checkpoint[digest] = reply
+        if part == "first":
+            expected[digest] = reply
+        return reply
+
+    for key, task in tasks.items():
+        grade_units._execute_task("extract", key, task, record, [])
+    assert len(checkpoint) == 4
+    assert grade_units._extraction_seed(tasks, checkpoint) == expected
 
 
 def test_partial_extraction_defers_shared_page_until_replayable(tmp_path, monkeypatch):
@@ -553,8 +686,12 @@ def test_partial_extraction_defers_shared_page_until_replayable(tmp_path, monkey
         assert any(text.startswith("What changed") for text in verdicts)
     checkpoint = run / ".grade-units" / "grading" / "replay"
     replay_grade(
-        tmp_path / "state", checkpoint, tmp_path / "replay", run.name,
-        set_root=tmp_path, progress=None,
+        tmp_path / "state",
+        checkpoint,
+        tmp_path / "replay",
+        run.name,
+        set_root=tmp_path,
+        progress=None,
     )
 
 
@@ -626,12 +763,18 @@ def test_replay_uses_final_sweep_value_unit(tmp_path, monkeypatch):
         value_units = [unit for unit, _ in server.submitted if unit["stage"] == "value"]
     checkpoint = run / ".grade-units" / "grading" / "replay"
     active = read_json(checkpoint.parent / "replay-units.json")["value"].values()
-    superseded = [unit["unit_id"] for unit in value_units if unit["unit_id"] not in active]
+    superseded = [
+        unit["unit_id"] for unit in value_units if unit["unit_id"] not in active
+    ]
     assert superseded
     assert all(read_json(checkpoint / f"{uid}.json")["usage"] for uid in superseded)
     replay_grade(
-        tmp_path / "state", checkpoint, tmp_path / "replay", run.name,
-        set_root=tmp_path, progress=None,
+        tmp_path / "state",
+        checkpoint,
+        tmp_path / "replay",
+        run.name,
+        set_root=tmp_path,
+        progress=None,
     )
 
 
@@ -650,13 +793,17 @@ def test_zero_call_verify_and_value_finish_at_cap(tmp_path):
         )
         before = len(server.submitted)
         _, summary = run_fixture(
-            tmp_path, config, capture=uncapturable, max_model_calls=cap,
+            tmp_path,
+            config,
+            capture=uncapturable,
+            max_model_calls=cap,
             run=clone_inputs(run, tmp_path / "uncapturable"),
         )
         assert not summary["errors"]
         assert summary["model_calls"] == cap
         assert {unit["stage"] for unit, _ in server.submitted[before:]} == {
-            "extract", "cluster"
+            "extract",
+            "cluster",
         }
 
 
@@ -716,9 +863,20 @@ def test_local_cli_accepts_mixed_worker_class_and_legacy_roles(
 
     monkeypatch.setattr(cli, "_insight_grade", check_dispatch)
     args = [
-        "insight", command, "--run", "fixture", "--extraction", "extract-v2",
-        f"--{role}-worker-class", "first", f"--{legacy}-model", "fake-1",
-        "--harness-auth", "broker", selector, value,
+        "insight",
+        command,
+        "--run",
+        "fixture",
+        "--extraction",
+        "extract-v2",
+        f"--{role}-worker-class",
+        "first",
+        f"--{legacy}-model",
+        "fake-1",
+        "--harness-auth",
+        "broker",
+        selector,
+        value,
     ]
     assert cli.main(args) == 0
 

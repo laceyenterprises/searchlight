@@ -780,7 +780,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "Local backs off when a quota or sign-in reset is missing or elapsed. A hold has no fixed total duration. After a provider hold, a transient failure resolving or authenticating a later fallback class preserves the hold and its retry time."
+          "deadEndEvidence": "Local backs off when a quota or sign-in reset is missing or elapsed. A hold has no fixed total duration. After a provider hold, a failure resolving a later fallback class, or provider unavailability during its credential lookup or execution, preserves the hold and its retry time."
         },
         {
           "name": "running",
@@ -1758,7 +1758,7 @@
       "status='error'"
     ],
     "insight/grok.py": [
-      "outcome = spawn_and_capture(['grok', '--prompt-file', str(prompt_file), '--cwd', directory, '--model', model_id, '--output-format', 'streaming-messages-json', '--always-approve', '--no-auto-update', '--no-subagents', '--no-memory', '--max-turns', str(record['budget']['max_turns']), '--tools', ','.join(TOOLS)], prompt='', cwd=scratch, env=env, limits=resolve_live_limits(config), protocol=_MessagesProtocol())",
+      "outcome = spawn_and_capture(['grok', '--prompt-file', str(prompt_file), '--cwd', directory, '--model', model_id, '--output-format', 'streaming-messages-json', '--always-approve', '--no-auto-update', '--no-subagents', '--no-memory', '--max-turns', str(record['budget']['max_turns']), '--tools', ','.join(TOOLS)], prompt='', cwd=scratch, env=env, limits=limits, protocol=_MessagesProtocol(), **{'cancel_event': cancelled} if unit_budget is not None else {})",
       "outcome.exit_code != 0",
       "outcome.spawn_error is not None",
       "status = _answer_status(answer)",
