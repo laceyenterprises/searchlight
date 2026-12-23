@@ -1409,6 +1409,7 @@
       "status: 'skipped_cap'",
       "status: 'skipped_model_cap'",
       "status: 'unavailable'",
+      "status: 'unknown'",
       "status: VENDOR_TERMS_STATUS",
       "status='model_error'",
       "status='worker_class_stopped'",
