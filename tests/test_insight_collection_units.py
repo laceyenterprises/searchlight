@@ -16,6 +16,7 @@ from sew import cli, live_harness
 from sew.cost_model import load_price_table, model_cost
 from sew.insight import collection_units
 from sew.insight.catalog import InsightError, load_profiles, load_shared
+from sew.insight.grok import _MessagesProtocol
 from sew.insight.run import cell_path, plan_run, read_json
 from sew.kernel import HostKernel, LocalKernel, run_units
 from sew.kernel.runner import Reply, RunnerStop
@@ -169,7 +170,7 @@ def _spawn(
     return calls
 
 
-def _spawn_grok(monkeypatch, login, *, first_hold=False):
+def _spawn_grok(monkeypatch, login, *, first_outcome=None):
     calls = []
     monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
     monkeypatch.setenv("WORK_UNIT_HARNESS", "grok")
@@ -191,20 +192,8 @@ def _spawn_grok(monkeypatch, login, *, first_hold=False):
         calls.append((brief, model, turns, limits.timeout_seconds))
         if cancel_event is not None:
             assert limits.max_total_tokens == 100_000_000
-        if first_hold and len(calls) == 1:
-            return live_harness.ProcessOutcome(
-                events=[
-                    {
-                        "event": {
-                            "type": "result",
-                            "subtype": "error",
-                            "is_error": True,
-                            "errors": ["Usage limit reached"],
-                        }
-                    }
-                ],
-                exit_code=1,
-            )
+        if first_outcome is not None and len(calls) == 1:
+            return first_outcome
         usage = {
             "input_tokens": 100,
             "cache_read_input_tokens": 60,
@@ -363,13 +352,44 @@ def test_grok_command_cell_and_ledger_match_local_bytes(tmp_path, monkeypatch, a
     )
 
 
-@pytest.mark.parametrize("reason", ["provider_quota_exhausted", "sign_in_required"])
-def test_grok_host_hold_leaves_no_cell_and_resumes(tmp_path, monkeypatch, reason):
+@pytest.mark.parametrize(
+    ("diagnostic", "reason"),
+    [
+        ("quota_errors", "provider_quota_exhausted"),
+        ("quota_result", "provider_quota_exhausted"),
+        ("auth_result", "sign_in_required"),
+        ("auth_blank_model", "sign_in_required"),
+        ("auth_boot_timeout", "sign_in_required"),
+        ("missing_home", "sign_in_required"),
+    ],
+)
+def test_grok_host_hold_leaves_no_cell_and_resumes(
+    tmp_path, monkeypatch, diagnostic, reason
+):
     login = tmp_path / "fixture-login"
-    calls = _spawn_grok(
-        monkeypatch, login, first_hold=reason == "provider_quota_exhausted"
-    )
-    if reason == "sign_in_required":
+    first_outcome = None
+    if diagnostic == "auth_boot_timeout":
+        first_outcome = live_harness.ProcessOutcome(
+            boot_timed_out=True, stderr_tail="Please sign in"
+        )
+    elif diagnostic != "missing_home":
+        result = {"type": "result", "is_error": True}
+        if diagnostic == "quota_errors":
+            result.update(subtype="error", errors=["Usage limit reached"])
+        elif diagnostic == "quota_result":
+            result.update(subtype="error", result="Usage limit reached")
+        elif diagnostic == "auth_blank_model":
+            result["errors"] = ["Please sign in"]
+        else:
+            result["result"] = "Please sign in"
+        events = []
+        if diagnostic == "auth_blank_model":
+            events.append({"event": {"type": "message_start", "message": {"model": " "}}})
+        first_outcome = live_harness.ProcessOutcome(
+            events=[*events, {"event": result}], exit_code=1
+        )
+    calls = _spawn_grok(monkeypatch, login, first_outcome=first_outcome)
+    if diagnostic == "missing_home":
         monkeypatch.delenv("GROK_HOME")
     plan = _plan(tmp_path, GROK_SEARCH)
     run_dir = Path(plan["run_dir"])
@@ -393,7 +413,7 @@ def test_grok_host_hold_leaves_no_cell_and_resumes(tmp_path, monkeypatch, reason
         ledger = read_json(run_dir / "ledger.json")
         assert ledger["pending"]["unit_id"] == unit["unit_id"]
         assert ledger["spent"] == {}
-        assert len(calls) == (1 if reason == "provider_quota_exhausted" else 0)
+        assert len(calls) == (0 if diagnostic == "missing_home" else 1)
         monkeypatch.setenv("GROK_HOME", str(login))
         kernel.clock = 60
         assert collection.run(_plan(tmp_path, GROK_SEARCH), progress=None, **options)[
@@ -403,6 +423,32 @@ def test_grok_host_hold_leaves_no_cell_and_resumes(tmp_path, monkeypatch, reason
 
     assert read_json(cell)["status"] == "ok"
     assert "pending" not in read_json(run_dir / "ledger.json")
+
+
+@pytest.mark.parametrize("close_first_turn", [True, False])
+def test_grok_running_usage_keeps_prompt_tokens_across_turns(close_first_turn):
+    protocol = _MessagesProtocol()
+    seen = {}
+    events = [
+        {
+            "type": "message_start",
+            "message": {"usage": {"input_tokens": 100, "cache_read_input_tokens": 60}},
+        },
+        {
+            "type": "message_delta",
+            "usage": {
+                "input_tokens": None,
+                "cache_read_input_tokens": None,
+                "output_tokens": 50,
+            },
+        },
+    ]
+    if close_first_turn:
+        events.append({"type": "message_stop"})
+    events.append({"type": "message_start", "message": {"usage": {"input_tokens": 40}}})
+    for event in events:
+        protocol.running_usage(event, seen)
+    assert seen["tokens"] == 250
 
 
 @pytest.mark.parametrize("cap", ["run", "arm", "cell"])

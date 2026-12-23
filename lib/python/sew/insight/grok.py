@@ -26,6 +26,7 @@ _TOKEN_FIELDS = ("input_tokens", "cache_read_input_tokens", "output_tokens")
 _QUOTA_ERROR = re.compile(
     r"\b429\b|rate.?limit|usage limit|quota exhausted", re.IGNORECASE
 )
+_SIGN_IN_PROMPT = re.compile(r"\bplease sign in\b", re.IGNORECASE)
 
 
 def _total_tokens(usage):
@@ -53,9 +54,14 @@ class _MessagesProtocol(HarnessProtocol):
                     _dict(_dict(event.get("message")).get("usage"))
                 )
             case "message_start":
+                self.stream_tokens += _total_tokens(self.turn_usage)
                 self.turn_usage = dict(_dict(_dict(event.get("message")).get("usage")))
             case "message_delta":
-                self.turn_usage.update(_dict(event.get("usage")))
+                self.turn_usage.update(
+                    (key, count)
+                    for key, count in _dict(event.get("usage")).items()
+                    if type(count) is int and count >= 0
+                )
             case "message_stop":
                 self.stream_tokens += _total_tokens(self.turn_usage)
                 self.turn_usage = {}
@@ -277,7 +283,7 @@ def _receipt(events):
                             block["input"] = None
                     end_turn(blocks, stop_reason)
                     blocks, partial_inputs, turn_usage = {}, {}, {}
-    if not answer and result_text.strip():
+    if not answer and not failed and result_text.strip():
         answer = result_text
     if not any(usage.values()):
         for name, count in result_usage.items():
@@ -311,7 +317,11 @@ def _check_unit_outcome(outcome, events, model_id, *, failed, worked):
     for event in events:
         if event.get("type") in {"assistant", "message_start"}:
             served = _dict(event.get("message")).get("model")
-            if isinstance(served, str) and not model_matches_pin(model_id, served):
+            if (
+                isinstance(served, str)
+                and served.strip()
+                and not model_matches_pin(model_id, served)
+            ):
                 raise RunnerStop("failed", "model_pin_mismatch")
     if failed and not worked:
         diagnostics = "\n".join(
@@ -324,7 +334,7 @@ def _check_unit_outcome(outcome, events, model_id, *, failed, worked):
                 ),
             ]
         )
-        if AUTH_ERROR_RE.search(diagnostics):
+        if AUTH_ERROR_RE.search(diagnostics) or _SIGN_IN_PROMPT.search(diagnostics):
             raise RunnerStop("held", "sign_in_required")
         if _QUOTA_ERROR.search(diagnostics) or _WORK_UNIT_QUOTA.search(diagnostics):
             raise RunnerStop("held", "provider_quota_exhausted")
@@ -421,7 +431,7 @@ def grok_cell(profile, record, *, prompt, clock, unit_budget=None, cancelled=Non
             outcome,
             events,
             model_id,
-            failed=error == "harness_failed",
+            failed=error == "harness_failed" or outcome.boot_timed_out,
             worked=bool(
                 answer or tools or _total_tokens(usage) or outcome.running_tokens
             ),

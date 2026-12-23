@@ -91,6 +91,11 @@ the `SEW_GROK_WORKER_CLASS` environment variable. Every candidate must serve
 the profile's `grok-4.6` pin. The kernel must provision the Grok harness and
 its `GROK_HOME` in the runner environment.
 
+Before any model work, Grok quota and sign-in diagnostics hold the unit and
+keep its reservation with no cell receipt. This includes diagnostics in an
+error result and sign-in diagnostics from a boot timeout. After recovery,
+resume the existing unit to settle the reservation.
+
 Local collection remains the default and uses the local Grok login. Both paths
 write subscription cell and ledger receipts. A unit's token usage supports a
 separate API list-price estimate for uncached input, cache reads, and output.
