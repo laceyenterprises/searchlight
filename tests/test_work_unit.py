@@ -1147,12 +1147,20 @@ def test_model_snapshot_matches_only_its_undated_pin(pin, served, matches):
     assert model_matches_pin(pin, served) is matches
 
 
-@pytest.mark.parametrize("harness", ["codex", "claude-code"])
-def test_environment_credentials_reach_isolated_child(monkeypatch, harness):
+@pytest.mark.parametrize(
+    "harness,login", [("codex", False), ("codex", True), ("claude-code", False)]
+)
+def test_environment_credentials_reach_isolated_child(
+    tmp_path, monkeypatch, harness, login
+):
     from sew import judge_transport
     from sew.live_harness import ProcessOutcome
 
     monkeypatch.setenv("WORK_UNIT_HARNESS", harness)
+    monkeypatch.delenv("CODEX_HOME", raising=False)
+    if login:
+        (tmp_path / "auth.json").write_text('{"tokens": {}}', encoding="utf-8")
+        monkeypatch.setenv("CODEX_HOME", str(tmp_path))
     monkeypatch.setenv("OPENAI_API_KEY", "fixture-key")
     monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "fixture-token")
     monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://gateway.example")
@@ -1163,6 +1171,7 @@ def test_environment_credentials_reach_isolated_child(monkeypatch, harness):
     def spawn(*args, env, **kwargs):
         seen.update(env)
         if harness == "codex":
+            assert (Path(env["CODEX_HOME"]) / "auth.json").is_file() is login
             events = [
                 {
                     "type": "item.completed",
@@ -1194,7 +1203,7 @@ def test_environment_credentials_reach_isolated_child(monkeypatch, harness):
     assert seen["NODE_EXTRA_CA_CERTS"] == "/fixture/ca.pem"
     assert "OPENAI_API_KEY" not in seen
     if harness == "codex":
-        assert seen["CODEX_API_KEY"] == "fixture-key"
+        assert seen.get("CODEX_API_KEY") == (None if login else "fixture-key")
         assert "ANTHROPIC_AUTH_TOKEN" not in seen
     else:
         assert seen["ANTHROPIC_AUTH_TOKEN"] == "fixture-token"
@@ -1242,6 +1251,38 @@ def test_local_resolves_backup_only_after_direct_hold(monkeypatch, direct_hold):
         value = kernel._model(unit, Event())({}, 10, 5).value
     assert looked_up == (["backup"] if direct_hold else [])
     assert value["harness"] == ("codex" if direct_hold else "claude-code")
+
+
+@pytest.mark.parametrize("error", [LookupError, ValueError, TimeoutError])
+def test_local_preserves_hold_when_backup_resolution_fails(monkeypatch, caplog, error):
+    from sew.kernel import local
+    from sew.kernel.runner import RunnerStop
+
+    retry_at = "2026-12-23T08:00:00Z"
+
+    def resolve(name, *, model):
+        raise error
+
+    def judge(unit, harness, cancelled, **options):
+        def call(payload, tokens, seconds):
+            raise RunnerStop("held", "provider_quota_exhausted", retry_at)
+
+        return call
+
+    monkeypatch.setattr(
+        local, "worker_class_sdk", lambda: SimpleNamespace(resolve_worker_class=resolve)
+    )
+    monkeypatch.setattr(local, "judge_model", judge)
+    with LocalKernel() as kernel, pytest.raises(RunnerStop) as stopped:
+        unit = {
+            "app": "searchlight",
+            "model": "fixture",
+            "worker_classes": ["claude-code", "backup"],
+        }
+        kernel._model(unit, Event())({}, 10, 5)
+    assert stopped.value.status == "held"
+    assert stopped.value.retry_at == retry_at
+    assert "Could not resolve fallback worker class backup" in caplog.text
 
 
 @pytest.mark.parametrize("phase", ["resolve", "auth"])

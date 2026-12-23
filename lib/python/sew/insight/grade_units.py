@@ -376,6 +376,9 @@ class GradeUnits:
             keys = saved["tasks"].keys() & pending.keys()
             if not keys or any(saved["tasks"][key] != pending[key] for key in keys):
                 continue
+            generation = saved.get("retry_generation", 0)
+            if any(generations[key] > generation for key in keys):
+                continue
             unit = saved["unit"]
             options = self.settings["roles"][unit["role"]]
             if unit["model_change_reason"] != options["model_change_reason"]:
@@ -394,9 +397,7 @@ class GradeUnits:
             state = self._observe(uid)
             if state is None and receipt:
                 for key in keys:
-                    generations[key] = max(
-                        generations[key], saved.get("retry_generation", 0) + 1
-                    )
+                    generations[key] = generation + 1
                 continue
             if unit["code_ref"] != self.ref:
                 if state is None:
@@ -410,33 +411,40 @@ class GradeUnits:
                     # identity starts with an empty checkpoint.
                     self._record_retired(saved, state)
                     for key in keys:
-                        generations[key] = max(
-                            generations[key], saved.get("retry_generation", 0) + 1
-                        )
+                        generations[key] = generation + 1
                     continue
-                if state["reason"] != "grading_blinding_error" and (
-                    saved["call_timeout"] != self.config.call_timeout
+                timeout_changed = saved["call_timeout"] != self.config.call_timeout
+                if state["reason"] == "deadline_exceeded" and (
+                    stage == "extract" or timeout_changed
                 ):
-                    if state["reason"] != "deadline_exceeded":
-                        self._record_retired(saved, state)
-                        continue
                     root = self.root / "work" / uid
                     root.mkdir(mode=0o700, parents=True, exist_ok=True)
                     previous = self._collect_terminal(unit, state, root)
                     rmtree(root)
-                    saved = self._unit(
-                        stage, saved["tasks"], saved.get("retry_generation", 0)
-                    )
-                    new_id = saved["unit"]["unit_id"]
-                    seed = self.root / "seeds" / f"{new_id}.json"
-                    seed.parent.mkdir(mode=0o700, exist_ok=True)
-                    write_json(
-                        seed,
-                        {key: previous[key] for key in ("checkpoint", "usage")},
-                        private=True,
-                        durable=True,
-                    )
-                    state = None
+                    # Every checkpoint reply has a matching usage row. Keep
+                    # the billed timeout in its receipt and retry in a new unit.
+                    if stage == "extract" and any(
+                        reply.get("error") == "timed_out"
+                        for reply in previous["checkpoint"].values()
+                    ):
+                        for key in keys:
+                            generations[key] = generation + 1
+                        continue
+                    if timeout_changed:
+                        saved = self._unit(stage, saved["tasks"], generation)
+                        new_id = saved["unit"]["unit_id"]
+                        seed = self.root / "seeds" / f"{new_id}.json"
+                        seed.parent.mkdir(mode=0o700, exist_ok=True)
+                        write_json(
+                            seed,
+                            {key: previous[key] for key in ("checkpoint", "usage")},
+                            private=True,
+                            durable=True,
+                        )
+                        state = None
+                elif state["reason"] != "grading_blinding_error" and timeout_changed:
+                    self._record_retired(saved, state)
+                    continue
             plans.append((saved, state, keys))
             for key in keys:
                 del pending[key]

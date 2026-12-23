@@ -12,6 +12,9 @@ records kernel admission. A settled but incomplete cell gets a fresh unit
 on resume. Quota and auth refusals after billable activity produce a failed
 cell receipt that is settled once. Terminal query-writer and subscription
 retries use the currently selected worker classes.
+Permanent subscription failures record the attempt, UTC receipt date and
+available kernel usage. Stale subscription cells can start a replacement when
+the old Result is unavailable, with unknown usage in the retired receipt.
 November comparisons recover admitted native units after UTC midnight and release
 unadmitted reservations without submitting new work. A previously admitted cell
 can leave a quota hold after midnight. Its actual execution date is recorded,

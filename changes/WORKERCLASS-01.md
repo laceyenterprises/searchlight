@@ -20,6 +20,8 @@ Insight rubric skips classes that match the other judge's harness on initial
 selection and keeps each judge on its initial harness across swaps.
 Grading records credential provider rotation within
 a class while preserving its harness and model pins.
+The local kernel preserves an existing provider hold if a later fallback class
+cannot be resolved. It logs the unresolved class and tries any remaining classes.
 
 Insight run pauses when its extractor class reaches a limit. The run keeps
 completed writer caches and saves a completed first search round as partial

@@ -606,9 +606,11 @@ Ordinary failures and cancellations at the current code ref can retry with
 the original unit ID and committed replies. After a checkout change, retrying
 failed or cancelled work starts a fresh unit at the current ref and retains
 the old unit's usage in its receipt. A unit that failed with
-`grading_reply_unusable` starts fresh on retry. A changed
+`grading_reply_unusable` or a committed extraction timeout starts fresh on
+retry, with its usage retained in the old receipt. A changed
 `--judge-timeout-seconds` starts a replacement unit for failed work. For a
-same-checkout deadline failure, it carries forward committed replies and usage.
+same-checkout deadline failure with no committed timeout reply, it carries
+forward committed replies and usage.
 Billing totals count those carried calls once. A kernel that has forgotten a unit
 leaves its old receipt intact and starts work with a fresh call allowance.
 Uncaptured
@@ -1160,7 +1162,8 @@ manually) and provides model access in its environment.
 - For harness credentials, set `WORK_UNIT_HARNESS` to `claude-code` or `codex`.
   The runner accepts `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY` for Claude
   Code, and an explicit `CODEX_HOME` with provisioned `auth.json` or
-  `OPENAI_API_KEY` for Codex. The runner supplies it to `codex exec` as
+  `OPENAI_API_KEY` for Codex. If both are provisioned, Codex uses the isolated
+  copy of `auth.json`. Otherwise the runner supplies the key to `codex exec` as
   `CODEX_API_KEY`. Harness children receive their provider's base URL override
   (`ANTHROPIC_BASE_URL` or `OPENAI_BASE_URL`), HTTP and HTTPS proxy settings,
   proxy exclusions, and CA overrides when provisioned.

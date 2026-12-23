@@ -54,6 +54,16 @@ class FixtureKernel(LocalKernel):
         def call(payload, tokens, seconds):
             with self.call_lock:
                 if (
+                    self.stop in {"first_deadline", "billed_timeout"}
+                    and unit["stage"] == "extract"
+                    and self.stopped_uid is None
+                ):
+                    self.stopped_uid = uid
+                    calls.append(payload)
+                    if self.stop == "billed_timeout":
+                        return Reply(None, 10, 4, error="timed_out")
+                    raise RunnerStop("failed", "deadline_exceeded")
+                if (
                     self.stop in {"response_not_json", "invalid_schema"}
                     and unit["stage"] == "extract"
                     and (self.stopped_uid is None or self.stopped_uid == uid)
@@ -411,6 +421,63 @@ def test_retry_replaces_unusable_or_timed_out_plan(tmp_path, stop):
         tmp_path / "state", checkpoint, tmp_path / "replay", run.name,
         set_root=tmp_path, progress=None,
     )
+
+
+@pytest.mark.parametrize("retry_timeout", [1, 2])
+def test_retry_first_extraction_timeout_with_usage(tmp_path, retry_timeout):
+    with FixtureKernel(stop="billed_timeout") as server:
+        config = partial(grade_units.GradeKernel, server, ROLES, 2)
+        run, summary = run_fixture(tmp_path, config(call_timeout=1))
+        uid = server.stopped_uid
+        assert any(
+            uid in error and "deadline_exceeded" in error for error in summary["errors"]
+        )
+
+        server.stop = None
+        before = len(server.submitted)
+        _, summary = run_fixture(tmp_path, config(call_timeout=retry_timeout), run=run)
+        assert not summary["errors"]
+        [(replacement, attempt)] = [
+            (unit, attempt)
+            for unit, attempt in server.submitted[before:]
+            if unit["stage"] == "extract"
+        ]
+        assert replacement["unit_id"] != uid
+        assert attempt is None
+        assert server.replies[replacement["unit_id"]][0] == server.replies[uid][0]
+        receipts = read_json(run / "grading" / "units.json")
+        assert len(receipts[uid]["usage"]) == 1
+        assert not receipts[replacement["unit_id"]].get("carried_calls")
+
+
+def test_retry_after_deadline_replacement_has_unusable_reply(tmp_path):
+    with FixtureKernel(stop="first_deadline") as server:
+        config = partial(grade_units.GradeKernel, server, ROLES, 2)
+        run, summary = run_fixture(tmp_path, config(call_timeout=1))
+        assert any("deadline_exceeded" in error for error in summary["errors"])
+
+        server.stop = "response_not_json"
+        server.stopped_uid = None
+        _, summary = run_fixture(tmp_path, config(call_timeout=2), run=run)
+        uid = server.stopped_uid
+        assert any(
+            uid in error and "grading_reply_unusable" in error
+            for error in summary["errors"]
+        )
+
+        server.stop = None
+        before = len(server.submitted)
+        _, summary = run_fixture(tmp_path, config(call_timeout=2), run=run)
+        assert not summary["errors"]
+        [(replacement, attempt)] = [
+            (unit, attempt)
+            for unit, attempt in server.submitted[before:]
+            if unit["stage"] == "extract"
+        ]
+        assert replacement["unit_id"] != uid
+        assert attempt is None
+        receipts = read_json(run / "grading" / "units.json")
+        assert receipts[uid]["reason"] == "grading_reply_unusable"
 
 
 def test_resume_with_legacy_held_receipt(tmp_path):

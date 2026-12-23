@@ -644,7 +644,9 @@ class HarnessJudgeTransport:
                 and auth_source == "account"
                 and not self.subscription_only
             ):
-                if key := child_env.pop("OPENAI_API_KEY", None):
+                key = child_env.pop("OPENAI_API_KEY", None)
+                login = Path(surface.env["CODEX_HOME"]) / "auth.json"
+                if key and not login.is_file():
                     child_env["CODEX_API_KEY"] = key
             if self.subscription_only:
                 for key in (

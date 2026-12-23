@@ -278,7 +278,12 @@ class CollectionUnits:
             return
         uid = unit["unit_id"]
         with TemporaryDirectory(dir=self.root) as scratch:
-            result = self._terminal_result(uid, observed, Path(scratch) / "out")
+            try:
+                result = self._terminal_result(uid, observed, Path(scratch) / "out")
+            except KernelError as exc:
+                if exc.code != "result_unavailable":
+                    raise
+                result = {**observed, "usage": None}
         write_json(
             self.root / f"retired-{uid}.json",
             {key: result[key] for key in ("attempt", "status", "usage")},

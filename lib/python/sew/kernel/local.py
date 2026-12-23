@@ -235,8 +235,23 @@ class LocalKernel:
                         if name not in resolved:
                             resolved[name] = self._worker(name, model)
                         harness = resolved[name]
-                    except (HostUnavailable, TimeoutError, ConnectionError):
-                        raise RunnerStop("failed", "provider_unavailable") from None
+                    except (
+                        HostUnavailable,
+                        TimeoutError,
+                        ConnectionError,
+                        LookupError,
+                        ValueError,
+                    ) as exc:
+                        if next_hold is not None:
+                            logging.getLogger(__name__).warning(
+                                "Could not resolve fallback worker class %s", name
+                            )
+                            continue
+                        if isinstance(
+                            exc, (HostUnavailable, TimeoutError, ConnectionError)
+                        ):
+                            raise RunnerStop("failed", "provider_unavailable") from None
+                        raise
                     options = {}
                     if name != harness:
                         receipt = credentials(name, harness)

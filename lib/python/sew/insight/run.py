@@ -3554,6 +3554,9 @@ def _run_plan(
                         "reservation_id": reservation["reservation_id"],
                         "status": "failed",
                         "error_class": reason,
+                        "attempted": True,
+                        "date": datetime.now(UTC).date().isoformat(),
+                        "unit_usage": result.get("usage"),
                         "cost": estimate_cost,
                     }
                     save(record)

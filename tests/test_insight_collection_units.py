@@ -3,7 +3,7 @@
 import importlib
 import shlex
 from dataclasses import replace
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from functools import partial
 from pathlib import Path
 from threading import Event
@@ -16,7 +16,7 @@ from sew import cli, live_harness
 from sew.insight import collection_units
 from sew.insight.catalog import InsightError, load_profiles, load_shared
 from sew.insight.run import cell_path, plan_run, read_json
-from sew.kernel import HostKernel, LocalKernel, run_units
+from sew.kernel import HostKernel, KernelError, LocalKernel, run_units
 from sew.kernel.runner import Reply, RunnerStop
 from test_insight_native import SET_ID, _resolver
 from test_insight_queries import WRITTEN
@@ -738,8 +738,13 @@ def test_zero_cost_claude_refusal_holds_without_settlement(tmp_path, monkeypatch
     assert read_json(run_dir / "ledger.json")["reserved"] == {CLAUDE: 2.0}
 
 
-@pytest.mark.parametrize("stage", ["query-writer", "native-cell"])
-def test_terminal_collection_retries_use_current_checkout(tmp_path, monkeypatch, stage):
+@pytest.mark.parametrize(
+    "stage,missing_result",
+    [("query-writer", False), ("native-cell", False), ("native-cell", True)],
+)
+def test_terminal_collection_retries_use_current_checkout(
+    tmp_path, monkeypatch, stage, missing_result
+):
     calls = _spawn(monkeypatch, "claude-code", subscription=True)
     old_execute = collection_units.execute_cell
     failing = True
@@ -772,6 +777,14 @@ def test_terminal_collection_retries_use_current_checkout(tmp_path, monkeypatch,
             collection.run(plan, progress=disconnect, collection_kernel=_config(kernel))
         [(old, _)] = kernel.submitted
         assert old["stage"] == stage
+        original_collect = kernel.collect
+
+        def collect(app, unit_id, out_dir):
+            if missing_result and unit_id == old["unit_id"]:
+                raise KernelError("result_unavailable", "Fixture lost the result")
+            return original_collect(app, unit_id, out_dir)
+
+        monkeypatch.setattr(kernel, "collect", collect)
         failing = False
         new_ref = "9" * 40
         monkeypatch.setattr(collection_units, "code_ref", lambda: new_ref)
@@ -789,9 +802,14 @@ def test_terminal_collection_retries_use_current_checkout(tmp_path, monkeypatch,
         saved = read_json(run_dir / "model-calls.json")
         assert saved["collection_units"][old["unit_id"]]["unconfirmed"] == [1]
     else:
-        assert (
+        retired = read_json(
             run_dir / ".collection-units" / f"retired-{old['unit_id']}.json"
-        ).is_file()
+        )
+        assert retired == {
+            "attempt": 1,
+            "status": "failed",
+            "usage": None if missing_result else [],
+        }
     assert result["status_counts"] == {"ok": 1} and len(calls) == 1
 
 
@@ -815,5 +833,8 @@ def test_permanent_subscription_failure_records_cell_and_continues(
         assert result["status_counts"] == {"failed": 1, "ok": 1}
         record = read_json(cell_path(Path(plan["run_dir"]), "Q01", CLAUDE))
         assert record["error_class"] == "model_pin_mismatch"
+        assert record["attempted"] is True
+        assert record["date"] == datetime.now(UTC).date().isoformat()
+        assert record["unit_usage"] == []
         collection.run(_plan(tmp_path, **options), **config)
         assert len(kernel.submitted) == 2 and len(calls) == 1
