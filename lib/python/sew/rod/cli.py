@@ -11,6 +11,8 @@ from dataclasses import asdict
 from fcntl import LOCK_EX, flock
 from pathlib import Path
 
+import yaml
+
 from ..governed_credentials import SOURCE as GOVERNED_SOURCE
 from ..host import StandaloneHost
 from ..kernel.model import _contains_token
@@ -65,14 +67,15 @@ def _read_draft(draft_id: str) -> Draft | None:
     try:
         if row["id"] != draft_id or row["keys"] not in {"host", "byok"}:
             raise ValueError
+        # YAML decodes JSON's escaped surrogate pairs as separate code points.
         return Draft(
             row["id"],
             row["state"],
-            parse_topic(json.dumps(row["topic"])),
+            parse_topic(yaml.safe_dump(row["topic"], allow_unicode=True)),
             "standard",
             row["keys"],
             None,
-            reviewed=parse_topic(json.dumps(row["reviewed"]))
+            reviewed=parse_topic(yaml.safe_dump(row["reviewed"], allow_unicode=True))
             if row["reviewed"]
             else None,
             receipt=row["receipt"],

@@ -14,7 +14,7 @@ from sew.rod.drafts import ExpansionReply, expand, freeze
 from sew.rod.options import ExpansionOptions
 from sew.rod.planner import plan
 from sew.rod.request import RodError, validate_request
-from sew.topic.catalog import Topic, TopicError
+from sew.topic.catalog import Topic, TopicError, parse_topic
 
 
 @pytest.fixture(scope="module")
@@ -387,3 +387,41 @@ def test_cli_expands_and_freezes_standard_draft_and_keeps_no_capture_in_memory(
     assert (
         QUESTION not in receipt.read_text() and TOPIC.context not in receipt.read_text()
     )
+
+
+def test_cli_preserves_supplementary_characters_in_saved_drafts(
+    deployment, tmp_path, monkeypatch, capsys
+):
+    monkeypatch.setenv("SEW_STATE_ROOT", str(tmp_path / "state"))
+    monkeypatch.setenv("SEW_CONFIG", str(tmp_path / "desk.yaml"))
+    term = "𠮷野家"
+    draft = expand(replace(TOPIC, never_send=(term,)), deployment, model=fake_model)
+    cli._persist(draft)
+    questions = tmp_path / "review.json"
+    freeze_args = ["rod", "freeze", "--draft", draft.id, "--questions", str(questions)]
+    blocked = "request blocked by never_send term at index 0"
+    questions.write_text(json.dumps([f"What about {term} today?"]))
+    assert main(freeze_args) == 2
+    assert blocked in capsys.readouterr().err
+
+    safe_question = "Which standards apply to 🛰 networks?"
+    questions.write_text(json.dumps([safe_question]))
+    assert main(freeze_args) == 0
+    capsys.readouterr()
+
+    request_path = tmp_path / "request.json"
+    request = draft_request(draft).to_dict()
+    plan_args = ["rod", "plan", "--request", str(request_path), "--json"]
+    request_path.write_text(json.dumps(request))
+    assert main(plan_args) == 0
+    planned = json.loads(capsys.readouterr().out)
+    assert planned["frozen_set"]["questions"][0]["text"] == safe_question
+    topic = parse_topic(planned["topic_yaml"])
+    assert topic.questions[0].text == safe_question
+    assert topic.never_send == (term,)
+
+    request["kit"] = "gtm"
+    request["input"]["kit_fields"] = {"company_market": term}
+    request_path.write_text(json.dumps(request))
+    assert main(plan_args) == 2
+    assert blocked in capsys.readouterr().err
