@@ -233,14 +233,14 @@ def test_retry_retains_unit_id_and_terminal_batch_has_no_verdict(
         assert all(
             not (run / "grading" / "extract" / key).exists() for key in failed["tasks"]
         )
+        _, summary = run_fixture(tmp_path, config, run=run)
+        assert not summary["errors"]
         assert {unit["stage"] for unit, _ in server.submitted} == {
             "extract",
             "cluster",
             "verify",
             "value",
         }
-        _, summary = run_fixture(tmp_path, config, run=run)
-        assert not summary["errors"]
         attempts = [
             (unit["unit_id"], attempt)
             for unit, attempt in server.submitted

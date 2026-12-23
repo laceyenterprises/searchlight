@@ -1827,18 +1827,21 @@
       "previous['status'] != state['status']",
       "result['status'] != 'succeeded'",
       "s['status'] == 'held'",
+      "state['status'] == 'cancelled'",
       "state['status'] == 'failed'",
-      "state['status'] == 'succeeded'",
+      "state['status'] in TERMINAL",
       "state['status'] in {'failed', 'cancelled'}",
       "state['status'] not in TERMINAL",
+      "status: 'failed'",
       "status: 'planned'"
     ],
     "insight/collection_units.py": [
-      "(previous['attempt'], previous['status']) != (observed['attempt'], observed['status'])",
+      "(result['attempt'], result['status']) != (observed['attempt'], observed['status'])",
       "observed['status'] != 'succeeded'",
       "observed['status'] in {'failed', 'cancelled'}",
       "observed['status'] not in TERMINAL",
-      "result['status'] != 'succeeded'"
+      "result['status'] != 'succeeded'",
+      "state['status'] not in {'failed', 'cancelled'}"
     ],
     "rod/cli.py": [
       "response.status_code != 200",
