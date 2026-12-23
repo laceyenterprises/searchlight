@@ -1623,6 +1623,7 @@ def test_command_rubric_matches_local_and_records_usage(
     )
     [skipped] = remote_schedule.pop("skipped_model_roles")
     assert skipped["roles"] == ["agreement", "judge", "writer"]
+    assert remote_schedule.pop("local_models") == {}
     for key in ("rubric_cost", "units"):
         del local_schedule[key], remote_schedule[key]
     assert remote_schedule == local_schedule
