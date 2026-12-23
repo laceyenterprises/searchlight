@@ -10,8 +10,14 @@ the in-process transport and report artifacts.
 The rubric plan's `schedule.json` records per-role call counts, tokens, known
 USD and unpriced calls. It also keeps cumulative unit usage and any optional
 kernel cost. Unit snapshots replace earlier attempts, so resumed replies are
-counted once. Local replies with no available usage remain unpriced. Cached
+counted once. Local transport failures count toward calls and preserve reported
+usage. Calls with no available usage remain unpriced. Cached
 replies from older runs can still be used, with their original spend unavailable.
+
+Repeat the kernel command after a transport failure to resume completed calls.
+If a succeeded unit's output is unusable, its usage remains in the schedule and
+its affected calls can be replanned. Kernel runs retain the last Local provider
+identity for a later provider-pinned Local resume.
 
 Offline fixtures compare Command and Local report files, calibration exports
 and call caches byte for byte. They verify an interrupted repair resumes in

@@ -598,12 +598,17 @@ resume outstanding units. Keep the run's private `.rubric-units/` directory
 for that resume. Active and successful units take precedence over failed
 or cancelled retries. When a failed or cancelled batch is superseded,
 the rubric saves its usage in `schedule.json` before removing its bundle.
+If a kernel call times out or its process fails, repeat the rubric command
+to resume the interrupted unit and reuse its completed calls. A succeeded
+unit with unusable output keeps its usage receipt, and the next run plans
+replacement work for the affected call keys.
 
 Each rubric plan's `schedule.json` records `rubric_cost` totals for the
 writer, judge and agreement roles. Its `units` map records per-call usage,
 the kernel and any cost supplied by the kernel. `known_usd` prices available
 usage at the bench's listed rates. Calls without price or usage are counted
-as unpriced. Cache hits do not add spend to the current plan. Older cached
+as unpriced, including Local transport failures with no usage. Cache hits
+do not add spend to the current plan. Older cached
 replies can still be used, with their historical spend unavailable.
 
 ## Grading

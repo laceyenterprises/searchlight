@@ -463,7 +463,7 @@ class RubricUnits:
                     )
                     continue
                 validate("result", result)
-                unusable = self.meter.units.get(uid, {}).get("unusable_calls", ())
+                tasks = by_id[uid]
                 try:
                     if result["outputs"] != [OUTPUT]:
                         raise InsightError("Rubric unit did not return its replies")
@@ -481,10 +481,15 @@ class RubricUnits:
                         raise InsightError(
                             "Rubric unit returned replies for different inputs"
                         )
-                    unusable = [key for key, row in entries.items() if row is None]
-                finally:
-                    self._receipt(item, result, unusable)
-                for key, task in by_id[uid].items():
+                except InsightError as exc:
+                    self._receipt(item, result, tasks)
+                    rmtree(item.bundle_dir.parent)
+                    errors.append(str(exc))
+                    continue
+                unusable = set(self.meter.units.get(uid, {}).get("unusable_calls", ()))
+                unusable.update(key for key, row in entries.items() if row is None)
+                self._receipt(item, result, unusable)
+                for key, task in tasks.items():
                     row = entries[key]
                     if row is None:
                         errors.append(
@@ -493,24 +498,22 @@ class RubricUnits:
                         continue
                     inventory = task.stage == "claim_inventory"
                     fields = {"reply", "repair_turns"} if inventory else {"reply"}
-                    if not isinstance(row, dict) or row.keys() != fields:
-                        raise InsightError(
-                            "Rubric unit returned a malformed reply record"
-                        )
-                    turns = row.get("repair_turns", 0)
-                    if (
-                        type(turns) is not int
-                        or not 0 <= turns <= rubric.CLAIM_REPAIR_TURNS
-                    ):
-                        raise InsightError(
-                            "Rubric unit returned an invalid repair count"
-                        )
                     try:
+                        if not isinstance(row, dict) or row.keys() != fields:
+                            raise ValueError("malformed reply record")
+                        turns = row.get("repair_turns", 0)
+                        if (
+                            type(turns) is not int
+                            or not 0 <= turns <= rubric.CLAIM_REPAIR_TURNS
+                        ):
+                            raise ValueError("invalid repair count")
                         task.read_reply(row["reply"], turns)
                     except grade._REPLY_ERRORS:
-                        raise InsightError(
-                            "Rubric unit returned an unusable reply"
-                        ) from None
+                        unusable.add(key)
+                        errors.append(
+                            f"model reply unusable (stage {task.stage}, question {task.job[0]})"
+                        )
+                        continue
                     self.used_roles.add(task.role)
                     self.save(
                         self.checkpoint / f"{key}.json",
@@ -523,6 +526,7 @@ class RubricUnits:
                             **row,
                         },
                     )
+                self._receipt(item, result, unusable)
                 rmtree(item.bundle_dir.parent)
             if errors:
                 raise InsightError(errors[0])

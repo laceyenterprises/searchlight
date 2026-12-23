@@ -14,7 +14,7 @@ from ..catalog import _load_mapping, module_root
 from ..gap.brief_grade import SOURCE_CHAR_CAP, SOURCES_CHAR_BUDGET
 from ..harnesses.codex import SPEC as CODEX_SPEC
 from ..judge import BlindingError
-from ..judge_transport import CodexProviderChanged, HarnessUsageLimit
+from ..judge_transport import CodexProviderChanged, HarnessUsageLimit, JudgeTransportError
 from ..worker_classes import WorkerClassRouter, WorkerClassStop, model_change_caveats
 from . import grade, rubric_stats as stats
 from .accounts import (
@@ -396,8 +396,11 @@ class _Calls:
             def invoke(model, before_retry=None):
                 options = {}
                 measured = []
+                last_recorded_attempt = 0
 
                 def record(_reply=None):
+                    nonlocal last_recorded_attempt
+                    last_recorded_attempt = getattr(model, "attempts", 1)
                     usage = getattr(model, "usage", None)
                     served = getattr(model, "reported_models", ())
                     measured.append(
@@ -420,18 +423,21 @@ class _Calls:
                         options["before_retry"] = before_retry
                     if self.meter is not None:
                         options["record_reply"] = record
-                replied = False
+                count_attempts = False
                 try:
                     reply = model(payload, **options)
-                    replied = True
+                    count_attempts = True
                     return reply
+                except JudgeTransportError as exc:
+                    count_attempts = str(exc) in grade.HARNESS_RETRY_REASONS
+                    raise
                 finally:
                     if self.meter is not None:
                         attempts = len(measured)
-                        if replied:
+                        if count_attempts:
                             attempts = max(attempts, getattr(model, "attempts", 1))
-                        if replied and not measured and attempts:
-                            record()
+                            if attempts > last_recorded_attempt:
+                                record()
                         self.meter.local(
                             identity,
                             role,
@@ -1329,7 +1335,10 @@ def _grade_locked(
             schedule[key] = previous[key]
     if rubric_kernel is None:
         previous_models = adopt_legacy_codex_providers(
-            previous.get("requests", previous.get("models", {})), identities
+            previous.get(
+                "local_models", previous.get("requests", previous.get("models", {}))
+            ),
+            identities,
         )
         for role, identity in identities.items():
             if identity["harness"] != CODEX_SPEC.id or role not in previous_models:
@@ -1339,6 +1348,10 @@ def _grade_locked(
                 identity["broker_provider"] = saved_provider
             if identity["broker_provider"] != saved_provider:
                 raise InsightError(IDENTITY_CHANGED)
+    else:
+        schedule["local_models"] = previous.get(
+            "local_models", previous.get("requests", previous.get("models", {}))
+        )
 
     def persist():
         if "requests" in schedule:

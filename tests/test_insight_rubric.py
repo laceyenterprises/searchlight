@@ -857,6 +857,47 @@ def test_claim_inventory_counts_malformed_harness_replies(inventory_run):
     assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 3}
 
 
+@pytest.mark.parametrize(
+    ("reason", "failed_usage"),
+    [("timed_out", None), ("process_failed", {"input": 7, "output": 2})],
+)
+def test_claim_inventory_meters_transport_failure(inventory_run, reason, failed_usage):
+    output, invoke = inventory_run
+    fixture = InventoryJudge([None])
+
+    class Transport(HarnessJudgeTransport):
+        failed = False
+
+        def _call_once(self, payload, *, record_reply=None, **options):
+            self.last_error = None
+            if "claims" in payload["response_contract"] and not self.failed:
+                self.failed = True
+                self.usage = failed_usage
+                self._fail(reason)
+            self.usage = {"input": 11, "output": 3}
+            reply = fixture(payload)
+            if record_reply:
+                record_reply(reply)
+            return reply
+
+    invoke(
+        Transport(
+            "claude-code", fixture.model_id, contract="json", harness_auth="account"
+        )
+    )
+    [schedule] = output.glob("*/schedule.json")
+    [inventory] = [
+        unit
+        for unit in read_json(schedule)["units"].values()
+        if unit["stage"] == "claim_inventory"
+    ]
+    assert len(inventory["usage"]) + inventory["unmeasured_calls"] == 2
+    assert inventory["unmeasured_calls"] == (1 if failed_usage is None else 0)
+    assert [row["tokens_in"] for row in inventory["usage"]] == (
+        [11] if failed_usage is None else [7, 11]
+    )
+
+
 def test_claim_inventory_repairs_after_missing_ordinary_claims(inventory_run):
     _, invoke = inventory_run
     rejected = {"claims": [{"text": "A claim.", "quote": "", "sources": [1]}]}
@@ -1622,7 +1663,7 @@ def test_inventory_repair_resumes_inside_one_unit(bench, rubric_unit_options):
     run, set_file = bench
     classes, harnesses = rubric_unit_options
     malformed = {"claims": [{"text": "Wrong quote.", "quote": "", "sources": [1]}]}
-    primary = InventoryJudge([malformed] * 4 + [None])
+    primary = InventoryJudge([malformed] * 3 + [None])
     judges = {"judge": primary, "agreement": Judge("codex")}
     inventory_calls = []
     interrupted = False
@@ -1633,7 +1674,9 @@ def test_inventory_repair_resumes_inside_one_unit(bench, rubric_unit_options):
             if unit["stage"] == "rubric-claim_inventory":
                 inventory_calls.append((unit["unit_id"], payload))
                 if len(inventory_calls) == 1:
-                    return Reply(None, 10, 4, billing_basis="local", error="timed_out")
+                    return Reply(
+                        None, 10, 4, billing_basis="local", error="response_not_json"
+                    )
                 if "repair" in payload and not interrupted:
                     interrupted = True
                     raise RunnerStop("failed", "provider_unavailable")
@@ -1659,18 +1702,18 @@ def test_inventory_repair_resumes_inside_one_unit(bench, rubric_unit_options):
         [schedule_path] = (run / "report-rubric").glob("*/*/schedule.json")
         uid = inventory_calls[0][0]
         stopped = read_json(schedule_path)["units"][uid]
-        assert stopped["attempt"] == 1 and len(stopped["usage"]) == 3
+        assert stopped["attempt"] == 1 and len(stopped["usage"]) == 2
         result = rubric.grade_reports(run, **options)
 
     assert result["claim_inventory_repairs"] == {"inventories": 1, "max_turns": 3}
-    assert [key for key, _ in inventory_calls] == [uid] * 7
-    assert inventory_calls[0][1] == inventory_calls[1][1] == inventory_calls[2][1]
-    assert inventory_calls[3][1] == inventory_calls[4][1]
-    assert all("repair" in payload for _, payload in inventory_calls[3:])
+    assert [key for key, _ in inventory_calls] == [uid] * 6
+    assert inventory_calls[0][1] == inventory_calls[1][1]
+    assert inventory_calls[2][1] == inventory_calls[3][1]
+    assert all("repair" in payload for _, payload in inventory_calls[2:])
     completed = read_json(schedule_path)["units"][uid]
     assert completed["attempt"] == 2 and completed["status"] == "succeeded"
-    assert completed["usage"][:3] == stopped["usage"]
-    assert len(completed["usage"]) == 6
+    assert completed["usage"][:2] == stopped["usage"]
+    assert len(completed["usage"]) == 5
 
 
 def test_resume_collects_replacement_before_retrying_old_bundle(
@@ -1757,13 +1800,16 @@ def test_resume_collects_replacement_before_retrying_old_bundle(
         assert kernel.observe("searchlight", replacement_id)["status"] == "succeeded"
         replacement = read_json(schedule_path)["units"][replacement_id]
         assert len(replacement["usage"]) == 1
+        assert len(replacement["unusable_calls"]) == 1
 
         # Simulate a run created before superseded bundles were removed.
         copytree(old_copy, old_bundle)
         corrupt_output = False
-        resume(60)
+        resume(timeout)
 
-    assert inventory_calls == [old_id, old_id, replacement_id]
+    assert inventory_calls[:3] == [old_id, old_id, replacement_id]
+    assert len(inventory_calls) == 4
+    assert inventory_calls[-1] not in {old_id, replacement_id}
     assert not old_bundle.exists()
     receipts = read_json(schedule_path)["units"]
     assert receipts[old_id] == stopped
