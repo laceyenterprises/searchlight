@@ -19,6 +19,7 @@ from sew.judge_transport import (
     HarnessJudgeTransport,
     JudgeTransportError,
 )
+from sew.live_harness import ProcessOutcome
 
 SEARCH = "parallel.search"
 INDEX = "tavily.search"
@@ -636,13 +637,13 @@ class InventoryJudge(Judge):
 def inventory_run(bench):
     run, set_file = bench
 
-    def invoke(primary):
+    def invoke(primary, *, agreement=None):
         return rubric.grade_reports(
             run,
             set_file=set_file,
             writer=Writer(),
             primary=primary,
-            agreement=Judge("codex"),
+            agreement=agreement or Judge("codex"),
             questions=["Q2"],
             arms=[NATIVE],
         )
@@ -898,6 +899,118 @@ def test_claim_inventory_meters_transport_failure(inventory_run, reason, failed_
     assert [row["tokens_in"] for row in inventory["usage"]] == (
         [11] if failed_usage is None else [7, 11]
     )
+
+
+@pytest.mark.parametrize(
+    ("outcome", "error", "tokens", "unmeasured"),
+    [
+        pytest.param(
+            ProcessOutcome(exit_code=-9, budget_killed=True),
+            "budget_killed",
+            [],
+            1,
+            id="budget-kill",
+        ),
+        pytest.param(
+            ProcessOutcome(
+                exit_code=0,
+                events=[
+                    {
+                        "event": {
+                            "type": "turn.completed",
+                            "usage": {
+                                "input_tokens": 7,
+                                "output_tokens": 2,
+                            },
+                        }
+                    }
+                ],
+            ),
+            None,
+            [(7, 2), (11, 3)],
+            0,
+            id="empty-codex-message",
+        ),
+        pytest.param(
+            ProcessOutcome(exit_code=1, stderr_tail="usage_limit_reached"),
+            "Codex usage limit reached",
+            [],
+            None,
+            id="quota-refusal",
+        ),
+        pytest.param(
+            ProcessOutcome(exit_code=1, stderr_tail="not logged in"),
+            "sign-in failed",
+            [],
+            None,
+            id="sign-in-refusal",
+        ),
+    ],
+)
+def test_inventory_meters_launched_codex_failures(
+    inventory_run, monkeypatch, outcome, error, tokens, unmeasured
+):
+    output, invoke = inventory_run
+    fixture = InventoryJudge([None])
+    refused = False
+
+    def spawn(_argv, *, prompt, **_options):
+        nonlocal refused
+        payload = json.loads(prompt.rsplit("\n", 1)[1])
+        if "claims" in payload["response_contract"] and not refused:
+            refused = True
+            return outcome
+        return ProcessOutcome(
+            exit_code=0,
+            events=[
+                {
+                    "event": {
+                        "type": "turn.completed",
+                        "usage": {
+                            "input_tokens": 11,
+                            "output_tokens": 3,
+                        },
+                    }
+                },
+                {
+                    "event": {
+                        "type": "item.completed",
+                        "item": {
+                            "type": "agent_message",
+                            "text": json.dumps(fixture(payload)),
+                        },
+                    }
+                },
+            ],
+        )
+
+    monkeypatch.setattr("sew.judge_transport.spawn_and_capture", spawn)
+    monkeypatch.setattr("sew.judge_transport.resolve_binary", lambda *_: "fixture")
+    monkeypatch.setattr("sew.judge_transport.load_gate.wait", lambda: 0)
+    primary = HarnessJudgeTransport(
+        "codex", "gpt-5.4", contract="json", harness_auth="account", environment={}
+    )
+    agreement = Judge("claude-code")
+    if error:
+        with pytest.raises(InsightError, match=error):
+            invoke(primary, agreement=agreement)
+    else:
+        invoke(primary, agreement=agreement)
+    [path] = output.glob("*/schedule.json")
+    receipts = [
+        unit
+        for unit in read_json(path)["units"].values()
+        if unit["stage"] == "claim_inventory"
+    ]
+    assert refused
+    if unmeasured is None:
+        assert receipts == []
+    else:
+        [receipt] = receipts
+        assert receipt["unmeasured_calls"] == unmeasured
+        assert [
+            (row["tokens_in"], row["tokens_out"]) for row in receipt["usage"]
+        ] == tokens
 
 
 @pytest.mark.parametrize(

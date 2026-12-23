@@ -455,6 +455,7 @@ class HarnessJudgeTransport:
                 if (
                     record_attempt is not None
                     and self._launched_attempts
+                    and not isinstance(exc, HarnessUsageLimit)
                     and not str(exc).startswith(
                         ("harness_auth_failed", "subscription_login")
                     )
