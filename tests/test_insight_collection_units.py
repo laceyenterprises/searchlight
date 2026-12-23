@@ -3,7 +3,7 @@
 import importlib
 import shlex
 from dataclasses import replace
-from datetime import date
+from datetime import UTC, date, datetime
 from functools import partial
 from pathlib import Path
 from threading import Event
@@ -360,6 +360,7 @@ def test_grok_command_cell_and_ledger_match_local_bytes(tmp_path, monkeypatch, a
         ("auth_result", "sign_in_required"),
         ("auth_blank_model", "sign_in_required"),
         ("auth_boot_timeout", "sign_in_required"),
+        ("auth_stdout", "sign_in_required"),
         ("missing_home", "sign_in_required"),
     ],
 )
@@ -371,6 +372,15 @@ def test_grok_host_hold_leaves_no_cell_and_resumes(
     if diagnostic == "auth_boot_timeout":
         first_outcome = live_harness.ProcessOutcome(
             boot_timed_out=True, stderr_tail="Please sign in"
+        )
+    elif diagnostic == "auth_stdout":
+        first_outcome = live_harness.ProcessOutcome(exit_code=1)
+        live_harness._absorb_line(
+            first_outcome,
+            _MessagesProtocol(),
+            b"Please sign in\n",
+            datetime.now(UTC),
+            {},
         )
     elif diagnostic != "missing_home":
         result = {"type": "result", "is_error": True}
@@ -384,7 +394,9 @@ def test_grok_host_hold_leaves_no_cell_and_resumes(
             result["result"] = "Please sign in"
         events = []
         if diagnostic == "auth_blank_model":
-            events.append({"event": {"type": "message_start", "message": {"model": " "}}})
+            events.append(
+                {"event": {"type": "message_start", "message": {"model": " "}}}
+            )
         first_outcome = live_harness.ProcessOutcome(
             events=[*events, {"event": result}], exit_code=1
         )
@@ -426,13 +438,21 @@ def test_grok_host_hold_leaves_no_cell_and_resumes(
 
 
 @pytest.mark.parametrize("close_first_turn", [True, False])
-def test_grok_running_usage_keeps_prompt_tokens_across_turns(close_first_turn):
+def test_grok_usage_keeps_prompt_tokens_across_turns(
+    tmp_path, monkeypatch, close_first_turn
+):
     protocol = _MessagesProtocol()
     seen = {}
     events = [
         {
             "type": "message_start",
-            "message": {"usage": {"input_tokens": 100, "cache_read_input_tokens": 60}},
+            "message": {
+                "usage": {
+                    "input_tokens": 100,
+                    "cache_read_input_tokens": 60,
+                    "server_tool_use": {"web_search_requests": 2},
+                }
+            },
         },
         {
             "type": "message_delta",
@@ -440,6 +460,10 @@ def test_grok_running_usage_keeps_prompt_tokens_across_turns(close_first_turn):
                 "input_tokens": None,
                 "cache_read_input_tokens": None,
                 "output_tokens": 50,
+                "server_tool_use": {
+                    "web_search_requests": None,
+                    "web_fetch_requests": 1,
+                },
             },
         },
     ]
@@ -449,6 +473,59 @@ def test_grok_running_usage_keeps_prompt_tokens_across_turns(close_first_turn):
     for event in events:
         protocol.running_usage(event, seen)
     assert seen["tokens"] == 250
+    events.append({"type": "result", "subtype": "success", "result": "Completed."})
+    _spawn_grok(
+        monkeypatch,
+        tmp_path / "fixture-login",
+        first_outcome=live_harness.ProcessOutcome(
+            events=[{"event": event} for event in events], exit_code=0
+        ),
+    )
+    plan = _plan(tmp_path, GROK_SEARCH)
+    assert collection.run(plan, progress=None)["status_counts"] == {"ok": 1}
+    cell = read_json(cell_path(Path(plan["run_dir"]), "Q01", GROK_SEARCH))
+    assert cell["usage"] == {
+        "input_tokens": 140,
+        "cache_read_input_tokens": 60,
+        "output_tokens": 50,
+    }
+    assert cell["tool_counts"]["searches"] == 2
+    assert cell["tool_counts"]["fetches"] == 1
+
+
+@pytest.mark.parametrize("duration_ms", [401, 429])
+@pytest.mark.parametrize("use_kernel", [False, True])
+def test_grok_failure_preserves_scrubbed_detail_without_hold(
+    tmp_path, monkeypatch, duration_ms, use_kernel
+):
+    failure = {
+        "type": "result",
+        "subtype": "error",
+        "result": "Unexpected failure. Authorization: Bearer fixture-secret",
+        "duration_ms": duration_ms,
+    }
+    _spawn_grok(
+        monkeypatch,
+        tmp_path / "fixture-login",
+        first_outcome=live_harness.ProcessOutcome(
+            events=[{"event": failure}], exit_code=1
+        ),
+    )
+    plan = _plan(tmp_path, GROK_SEARCH)
+
+    def reject_hold(line):
+        assert " held (" not in line
+
+    with FixtureKernel() as kernel:
+        options = {"collection_kernel": _config(kernel)} if use_kernel else {}
+        assert collection.run(plan, progress=reject_hold, **options)[
+            "status_counts"
+        ] == {"failed": 1}
+    cell = read_json(cell_path(Path(plan["run_dir"]), "Q01", GROK_SEARCH))
+    assert cell["error_class"] == "harness_failed"
+    assert cell["response"] == ""
+    assert cell["detail"].startswith("Unexpected failure.")
+    assert "fixture-secret" not in cell["detail"]
 
 
 @pytest.mark.parametrize("cap", ["run", "arm", "cell"])
@@ -570,7 +647,9 @@ def test_resume_recollects_settled_incomplete_cell(
         assert len({unit["unit_id"] for unit, _ in kernel.submitted}) == len(calls) == 2
 
 
-@pytest.mark.parametrize(("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")])
+@pytest.mark.parametrize(
+    ("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")]
+)
 def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch, arm, harness):
     calls = _spawn(monkeypatch, harness, usd=0.75)
     spawn = live_harness.spawn_and_capture
@@ -581,7 +660,12 @@ def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch, arm, ha
             events = [
                 normal.events[0],
                 {"event": {"type": "item.completed", "item": {"type": "web_search"}}},
-                {"event": {"type": "turn.failed", "error": {"message": "429 Too Many Requests"}}},
+                {
+                    "event": {
+                        "type": "turn.failed",
+                        "error": {"message": "429 Too Many Requests"},
+                    }
+                },
             ]
             return replace(normal, events=events, exit_code=1)
         event = normal.events[-1]["event"]
@@ -603,7 +687,9 @@ def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch, arm, ha
             assert spent == receipt["cost"]["usd"] > 0
         else:
             assert spent == 0.75
-        assert collection.run(_plan(tmp_path, arm), **options)["spent_usd_total"] == spent
+        assert (
+            collection.run(_plan(tmp_path, arm), **options)["spent_usd_total"] == spent
+        )
         assert len(kernel.submitted) == len(calls) == 1
 
 
@@ -676,12 +762,15 @@ def test_kernel_followup_uses_extractor_worker(monkeypatch):
 
     monkeypatch.setattr(cli, "_single_worker_transport", bind)
     monkeypatch.setattr(collection, "_execute_plan", execute)
-    assert cli._insight_run_locked(
-        args, {"followup_cells": 1}, collection_kernel=kernel
-    ) == "used worker"
+    assert (
+        cli._insight_run_locked(args, {"followup_cells": 1}, collection_kernel=kernel)
+        == "used worker"
+    )
 
 
-@pytest.mark.parametrize(("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")])
+@pytest.mark.parametrize(
+    ("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")]
+)
 def test_subscription_unit_uses_only_provisioned_access(
     tmp_path, monkeypatch, arm, harness
 ):
@@ -833,15 +922,24 @@ def test_kernel_query_writer_requires_extractor_model(tmp_path, capsys, monkeypa
             [
                 "insight",
                 "run",
-                "--set", SET_ID,
-                "--state-root", str(tmp_path),
-                "--profile-dir", str(profiles),
-                "--arms", CLAUDE,
-                "--questions", "Q01",
-                "--kernel", "command",
-                "--kernel-command", shlex.join(prefix),
-                "--extractor-worker-class", CLASSES["extractor"][0],
-                "--claude-code-worker-class", CLASSES["claude-code"][0],
+                "--set",
+                SET_ID,
+                "--state-root",
+                str(tmp_path),
+                "--profile-dir",
+                str(profiles),
+                "--arms",
+                CLAUDE,
+                "--questions",
+                "Q01",
+                "--kernel",
+                "command",
+                "--kernel-command",
+                shlex.join(prefix),
+                "--extractor-worker-class",
+                CLASSES["extractor"][0],
+                "--claude-code-worker-class",
+                CLASSES["claude-code"][0],
             ]
         )
         assert not kernel.submitted
