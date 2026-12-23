@@ -51,6 +51,66 @@ def _task_digest(task):
     return hashlib.sha256(_encoded(task)).hexdigest()
 
 
+def grading_unit(stage, job, ref, model, classes, reason, inputs, deadline_seconds):
+    unit = {
+        "contract": CONTRACT,
+        "app": APP,
+        "job": job,
+        "role": ROLES[stage],
+        "stage": stage,
+        "code_ref": ref,
+        "command": "insight-unit",
+        "model": model,
+        "allow_model_change": reason is not None,
+        "model_change_reason": reason,
+        "worker_classes": classes,
+        "bundle": {"files": [{"path": "grade.json", "sha256": _task_digest(inputs)}]},
+        "budget": {
+            "max_calls": 100_000,
+            "max_tokens": 100_000_000,
+            "deadline_seconds": deadline_seconds,
+        },
+    }
+    return {**unit, "unit_id": unit_id(unit)}
+
+
+def extract_task_inputs(
+    record, question, digest, rendered, extraction_version, extract_mode
+):
+    from .grade import EXTRACT_V2, _rendered
+
+    # Pass only the material used by extract_cell to the runner.
+    material = {key: record[key] for key in ("kind", "notices") if key in record}
+    material["items"] = [
+        {
+            key: item[key]
+            for key in ("url", "title", "published", "text", "page_text")
+            if key in item
+        }
+        for item in record.get("items") or ()
+    ]
+    material["response"] = bool(record.get("response"))
+    if (
+        rendered is None
+        and material["response"]
+        and (
+            not material["items"]
+            or (extraction_version == EXTRACT_V2 and record.get("kind") == "answer")
+        )
+    ):
+        rendered = _rendered(record)
+    return {
+        "input_digest": digest,
+        "question": question,
+        "record": material,
+        "rendered": [rendered.answer_text, rendered.sources, rendered.render]
+        if rendered
+        else None,
+        "extraction_version": extraction_version,
+        "extract_mode": extract_mode,
+    }
+
+
 def _blinding_keys(reason, tasks):
     if reason == BLINDING_ERROR:
         # Older runners did not identify the task. Replan old multi-task batches.
@@ -366,28 +426,17 @@ class GradeUnits:
         inputs = {"call_timeout": self.config.call_timeout, "tasks": tasks}
         if generation:
             inputs["retry_generation"] = generation
-        unit = {
-            "contract": CONTRACT,
-            "app": APP,
-            "job": self.settings["job"],
-            "role": role,
-            "stage": stage,
-            "code_ref": self.ref,
-            "command": "insight-unit",
-            "model": options["model"],
-            "allow_model_change": reason is not None,
-            "model_change_reason": reason,
-            "worker_classes": options["worker_classes"],
-            "bundle": {
-                "files": [{"path": "grade.json", "sha256": _task_digest(inputs)}]
-            },
-            "budget": {
-                "max_calls": 100_000,
-                "max_tokens": 100_000_000,
-                "deadline_seconds": self.config.deadline_seconds,
-            },
-        }
-        return {"unit": {**unit, "unit_id": unit_id(unit)}, **inputs}
+        unit = grading_unit(
+            stage,
+            self.settings["job"],
+            self.ref,
+            options["model"],
+            options["worker_classes"],
+            reason,
+            inputs,
+            self.config.deadline_seconds,
+        )
+        return {"unit": unit, **inputs}
 
     def _observe(self, uid):
         try:

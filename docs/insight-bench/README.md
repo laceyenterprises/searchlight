@@ -1034,6 +1034,83 @@ runs on harness auth. Extraction starts with one model call per search result in
 mode and one per cell otherwise. Clustering batches 50 candidate pairs per call, verification
 batches claims by cited page, and valuation runs by question.
 
+### Grading and rubric cost receipt
+
+```sh
+sew insight cost-receipt --run RUN --reference-model claude-fable-5-2
+```
+
+The offline command reads grading unit usage and report rubric schedules. It
+excludes collection and writes `cost-receipt.json` and `cost-receipt.md` under
+`<run>/report/`. `--run` accepts a run directory or run ID. `--state-root`
+selects the state directory used to resolve an ID.
+
+`--reference-model` defaults to `claude-fable-5-2`. The receipt prices the
+recorded tokens at each model's own rates and at the reference rate using
+`config/price-table.yaml` or the table supplied with `--price-table FILE`.
+Both columns are estimates with rate bases and sources. Input token counts
+include cache reads and writes. Those tokens use the corresponding cache
+rates when available and the input rate otherwise. With multiple priced write
+retentions, the estimate assumes the shortest because unit usage only records
+aggregate writes. Legacy and unpriced calls leave coverage gaps in the totals.
+Subscription and local calls have zero incremental per-call billing in the
+receipt. Metered charges without recorded dollar amounts show as unavailable.
+
+The amortized estimate uses kernel cost data first. `--plan-prices FILE` can
+supply missing estimates using actual quota attribution recorded per unit.
+Supply one quota window per unit and a share between zero and one. The formula
+is `plan_usd × window_seconds / billing_period_seconds × window_share`. Costs
+with neither source show as unavailable.
+
+```yaml
+version: 1
+units:
+  "<unit id from the grading index or rubric schedule>":
+    plan_usd: 100
+    window_seconds: 18000
+    billing_period_seconds: 2592000
+    window_share: 0.25
+```
+
+### Reference model spot check
+
+```sh
+SEW_HARNESS_LIVE=1 sew insight spot-check --run RUN --reference-model MODEL --sample 20
+```
+
+`--sample N` draws up to N eligible cells, balancing the sample across arms
+and questions. `--seed S` defaults to `0` and reproduces the selection for
+the same eligible cells. `--role judge` is the default. It holds the
+production clusters and support verdicts fixed and reruns valuation. A cell
+agrees when every credited finding receives the same 0–3 score. Cells need
+at least one current valued finding. `--role extractor` reruns claim
+extraction and compares normalized claim text and source URLs. Its score is
+distinct claim count. Use `--set-root PATH` for a custom frozen question set
+and `--state-root PATH` to resolve a run ID from another state directory.
+
+`--kernel` accepts `local`, `host`, or `command`. Local is the default and
+can infer the native worker class from recognized Claude and OpenAI model
+IDs. Use `--reference-worker-class CLASS` to set it explicitly. Host and
+Command require that flag. Command also requires `--kernel-command PREFIX`,
+the command protocol CLI prefix. A configured resolver checks whether the
+class serves the requested model. A standalone Command kernel checks its
+class pins at admission.
+
+`--noise-reruns K` defaults to `1`. The production model reruns on the same
+sample and on the recorded class for each task. Override those classes with
+`--production-worker-class CLASS`, which must serve the production model.
+The override is required for noise reruns when sampled tasks lack a recorded
+class, including legacy Local grades. Use `--noise-reruns 0` to skip those
+calls and report production noise as unavailable.
+Production reruns require a recorded model pin. Validating an override
+without a rerun requires a resolver that knows the class.
+
+The Markdown and JSON reports live in `<run>/report/spot-check/` under a
+directory for the experiment. They show agreement and rerun disagreement
+with descriptive 95% Wilson intervals, score differences, the portion of
+reference disagreements within observed cell-level rerun noise, and separate
+reference, noise, and total spend. The grade and its pins are read-only.
+
 ## Native and Gemini arms
 
 The insight bench can send one question per cell to Anthropic Messages, OpenAI Responses or xAI
