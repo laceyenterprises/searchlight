@@ -920,7 +920,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "The adapter supplies its own request timeout. The draft is held in memory during the call."
+          "deadEndEvidence": "The expansion adapter supplies a request timeout. The desk records a sanitized failure reason after an expansion fails or the process restarts."
         },
         {
           "name": "awaiting_review",
@@ -933,7 +933,12 @@
         },
         {
           "name": "frozen",
-          "terminal": true
+          "terminal": false,
+          "exitOwner": "Draft owner",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "The owner can revise the frozen questions, which invalidates earlier plans. Private drafts expire one hour after expansion."
         }
       ],
       "transitions": [
@@ -956,6 +961,13 @@
           "from": "awaiting_review",
           "to": "frozen",
           "trigger": "freeze",
+          "codeSource": "lib/python/sew/rod/drafts.py:freeze"
+        },
+        {
+          "id": "searchlight.rod-topic-draft.revise",
+          "from": "frozen",
+          "to": "frozen",
+          "trigger": "revise",
           "codeSource": "lib/python/sew/rod/drafts.py:freeze"
         }
       ]
@@ -1015,6 +1027,385 @@
           "to": "failed",
           "trigger": "restart",
           "codeSource": "lib/python/sew/rod/retention.py:PrivateRunStore.__init__"
+        }
+      ]
+    },
+    {
+      "id": "searchlight.rod-job",
+      "owner": "tools/searchlight",
+      "codeSources": [
+        "lib/python/sew/rod/desk.py:Desk",
+        "lib/python/sew/rod/pipeline.py:RunControl"
+      ],
+      "states": [
+        {
+          "name": "planned",
+          "terminal": false,
+          "exitOwner": "Confirmation owner",
+          "maxDurationSeconds": 3600,
+          "overdueRecipient": "Research desk",
+          "enforcement": "present",
+          "deadEndEvidence": "An unused confirmation expires after one hour or a restart."
+        },
+        {
+          "name": "queued",
+          "terminal": false,
+          "exitOwner": "Desk workers",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "Queued runs start when a worker is free or end on cancellation."
+        },
+        {
+          "name": "collecting",
+          "terminal": false,
+          "exitOwner": "Desk pipeline",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "Launch can bound runtime with a deadline. On restart the desk checks retention and key mode."
+        },
+        {
+          "name": "grading",
+          "terminal": false,
+          "exitOwner": "Desk pipeline",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "Launch can bound runtime with a deadline. On restart checkpoints retain completed steps for standard runs."
+        },
+        {
+          "name": "writing",
+          "terminal": false,
+          "exitOwner": "Desk pipeline",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "Launch can bound runtime with a deadline. On restart checkpoints retain completed steps for standard runs."
+        },
+        {
+          "name": "held",
+          "terminal": false,
+          "exitOwner": "Run owner or SDK kernel",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "The owner must supply fresh BYOK keys or the SDK kernel must release its own hold. Some holds have no retry time."
+        },
+        {
+          "name": "succeeded",
+          "terminal": true
+        },
+        {
+          "name": "failed",
+          "terminal": true
+        },
+        {
+          "name": "cancelled",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "id": "searchlight.rod-job.plan",
+          "from": "[*]",
+          "to": "planned",
+          "trigger": "plan",
+          "codeSource": "lib/python/sew/rod/desk.py:make_plan"
+        },
+        {
+          "id": "searchlight.rod-job.admit",
+          "from": "planned",
+          "to": "queued",
+          "trigger": "admit",
+          "codeSource": "lib/python/sew/rod/desk.py:_launch"
+        },
+        {
+          "id": "searchlight.rod-job.start",
+          "from": "queued",
+          "to": "collecting",
+          "trigger": "start",
+          "codeSource": "lib/python/sew/rod/desk.py:_work"
+        },
+        {
+          "id": "searchlight.rod-job.grade",
+          "from": "collecting",
+          "to": "grading",
+          "trigger": "grade",
+          "codeSource": "lib/python/sew/rod/pipeline.py:_run_steps"
+        },
+        {
+          "id": "searchlight.rod-job.write-quick",
+          "from": "collecting",
+          "to": "writing",
+          "trigger": "write-quick",
+          "codeSource": "lib/python/sew/rod/pipeline.py:_run_steps"
+        },
+        {
+          "id": "searchlight.rod-job.write",
+          "from": "grading",
+          "to": "writing",
+          "trigger": "write",
+          "codeSource": "lib/python/sew/rod/pipeline.py:_run_steps"
+        },
+        {
+          "id": "searchlight.rod-job.rubric",
+          "from": "writing",
+          "to": "grading",
+          "trigger": "rubric",
+          "codeSource": "lib/python/sew/rod/pipeline.py:_run_steps"
+        },
+        {
+          "id": "searchlight.rod-job.complete",
+          "from": "writing",
+          "to": "succeeded",
+          "trigger": "complete",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.resume",
+          "from": "held",
+          "to": "queued",
+          "trigger": "resume",
+          "codeSource": "lib/python/sew/rod/desk.py:resume"
+        },
+        {
+          "id": "searchlight.rod-job.hold-collecting",
+          "from": "collecting",
+          "to": "held",
+          "trigger": "hold-collecting",
+          "codeSource": "lib/python/sew/rod/pipeline.py:RunControl._unit_state"
+        },
+        {
+          "id": "searchlight.rod-job.hold-grading",
+          "from": "grading",
+          "to": "held",
+          "trigger": "hold-grading",
+          "codeSource": "lib/python/sew/rod/pipeline.py:RunControl._unit_state"
+        },
+        {
+          "id": "searchlight.rod-job.hold-writing",
+          "from": "writing",
+          "to": "held",
+          "trigger": "hold-writing",
+          "codeSource": "lib/python/sew/rod/pipeline.py:RunControl._unit_state"
+        },
+        {
+          "id": "searchlight.rod-job.release-collecting",
+          "from": "held",
+          "to": "collecting",
+          "trigger": "release-collecting",
+          "codeSource": "lib/python/sew/rod/pipeline.py:RunControl._unit_state"
+        },
+        {
+          "id": "searchlight.rod-job.release-grading",
+          "from": "held",
+          "to": "grading",
+          "trigger": "release-grading",
+          "codeSource": "lib/python/sew/rod/pipeline.py:RunControl._unit_state"
+        },
+        {
+          "id": "searchlight.rod-job.release-writing",
+          "from": "held",
+          "to": "writing",
+          "trigger": "release-writing",
+          "codeSource": "lib/python/sew/rod/pipeline.py:RunControl._unit_state"
+        },
+        {
+          "id": "searchlight.rod-job.cancel-queued",
+          "from": "queued",
+          "to": "cancelled",
+          "trigger": "cancel-queued",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.cancel-held",
+          "from": "held",
+          "to": "cancelled",
+          "trigger": "cancel-held",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.cancel-collecting",
+          "from": "collecting",
+          "to": "cancelled",
+          "trigger": "cancel-collecting",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.cancel-grading",
+          "from": "grading",
+          "to": "cancelled",
+          "trigger": "cancel-grading",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.cancel-writing",
+          "from": "writing",
+          "to": "cancelled",
+          "trigger": "cancel-writing",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.fail-queued",
+          "from": "queued",
+          "to": "failed",
+          "trigger": "fail-queued",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.fail-held",
+          "from": "held",
+          "to": "failed",
+          "trigger": "fail-held",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.fail-collecting",
+          "from": "collecting",
+          "to": "failed",
+          "trigger": "fail-collecting",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.fail-grading",
+          "from": "grading",
+          "to": "failed",
+          "trigger": "fail-grading",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.fail-writing",
+          "from": "writing",
+          "to": "failed",
+          "trigger": "fail-writing",
+          "codeSource": "lib/python/sew/rod/desk.py:_finish"
+        },
+        {
+          "id": "searchlight.rod-job.recover-queued",
+          "from": "queued",
+          "to": "queued",
+          "trigger": "recover-queued",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-held",
+          "from": "held",
+          "to": "queued",
+          "trigger": "recover-held",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-collecting",
+          "from": "collecting",
+          "to": "queued",
+          "trigger": "recover-collecting",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-grading",
+          "from": "grading",
+          "to": "queued",
+          "trigger": "recover-grading",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-writing",
+          "from": "writing",
+          "to": "queued",
+          "trigger": "recover-writing",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-keys-queued",
+          "from": "queued",
+          "to": "held",
+          "trigger": "recover-keys-queued",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-keys-held",
+          "from": "held",
+          "to": "held",
+          "trigger": "recover-keys-held",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-keys-collecting",
+          "from": "collecting",
+          "to": "held",
+          "trigger": "recover-keys-collecting",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-keys-grading",
+          "from": "grading",
+          "to": "held",
+          "trigger": "recover-keys-grading",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-keys-writing",
+          "from": "writing",
+          "to": "held",
+          "trigger": "recover-keys-writing",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-lost-cancelled",
+          "from": "cancelled",
+          "to": "failed",
+          "trigger": "recover-lost-cancelled",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-lost-collecting",
+          "from": "collecting",
+          "to": "failed",
+          "trigger": "recover-lost-collecting",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-lost-failed",
+          "from": "failed",
+          "to": "failed",
+          "trigger": "recover-lost-failed",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-lost-grading",
+          "from": "grading",
+          "to": "failed",
+          "trigger": "recover-lost-grading",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-lost-held",
+          "from": "held",
+          "to": "failed",
+          "trigger": "recover-lost-held",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-lost-queued",
+          "from": "queued",
+          "to": "failed",
+          "trigger": "recover-lost-queued",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-lost-succeeded",
+          "from": "succeeded",
+          "to": "failed",
+          "trigger": "recover-lost-succeeded",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
+        },
+        {
+          "id": "searchlight.rod-job.recover-lost-writing",
+          "from": "writing",
+          "to": "failed",
+          "trigger": "recover-lost-writing",
+          "codeSource": "lib/python/sew/rod/desk.py:_recover"
         }
       ]
     }
@@ -1919,6 +2310,7 @@
       "state['status'] not in {'failed', 'cancelled'}"
     ],
     "rod/cli.py": [
+      "response.status != 202",
       "response.status_code != 200",
       "response.status_code == 429",
       "response.status_code in {401, 403}",
@@ -1945,6 +2337,23 @@
     ],
     "rod/transport.py": [
       "response.status_code == 403"
+    ],
+    "rod/desk.py": [
+      "self.status = status",
+      "state: 'planned'",
+      "state: 'queued'",
+      "state: draft.state",
+      "state: result.state",
+      "state=frozen.state",
+      "state=state",
+      "status=state"
+    ],
+    "rod/pipeline.py": [
+      "page['status'] == 'captured'",
+      "sources[url]['capture_status'] = page['status']",
+      "state['status'] == 'held'",
+      "state['status'] in TERMINAL",
+      "status: 'ok'"
     ]
   },
   "inventoryNotes": [

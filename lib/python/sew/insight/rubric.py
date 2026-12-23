@@ -112,46 +112,51 @@ def _pool(run_dir, gdir, method, iset, qids, cells, pages):
             values, grade.judged_texts(cluster, rows, support, qid), iset
         ):
             raise InsightError(f"insight valuation is stale for {qid}")
-        by_id = {row["id"]: row for row in rows}
-        candidates = []
-        for item in cluster.get("clusters", ()):
-            members = [by_id[m] for m in item["members"] if m in by_id]
-            found = sorted({row["arm_id"] for row in members})
-            value = values.get("values", {}).get(item["id"], {}).get("score")
-            if value == 3 and len(found) >= 2:
-                verified = [r for r in members if support.get((qid, r["id"])) == 1]
-                if verified:
-                    representative = min(
-                        verified, key=lambda r: (-len(r["text"]), r["text"], r["id"])
-                    )
-                    candidates.append((item["id"], value, found, representative))
-        candidates.sort(key=lambda row: (-row[1], -len(row[2]), row[0]))
-        facts = []
-        for cid, value, found, row in candidates[:KEY_FACT_CAP]:
-            page = pages.get(row["url"])
-            if page.get("status") != "captured" or not page.get("text"):
-                raise InsightError(
-                    f"a pooled key fact for {qid} has no captured source snapshot"
-                )
-            facts.append(
-                {
-                    "id": f"fact_{len(facts)}",
-                    "cluster_id": cid,
-                    "weight": value,
-                    "found_by": found,
-                    "text": row["text"],
-                    "source_url": row["url"],
-                    "snapshot_date": page.get("capture_date"),
-                    "snapshot_sha256": sha(page["text"]),
-                    "snapshot_excerpted": len(page["text"]) > SOURCE_CHAR_CAP,
-                }
-            )
-        pool[qid] = {
-            "qualified": len(candidates),
-            "dropped": max(0, len(candidates) - KEY_FACT_CAP),
-            "facts": facts,
-        }
+        pool[qid] = pooled_facts(qid, rows, cluster, values, support, pages)
     return pool
+
+
+def pooled_facts(qid, rows, cluster, values, support, pages):
+    """Select rubric facts from current cluster, valuation and page evidence."""
+    by_id = {row["id"]: row for row in rows}
+    candidates = []
+    for item in cluster.get("clusters", ()):
+        members = [by_id[m] for m in item["members"] if m in by_id]
+        found = sorted({row["arm_id"] for row in members})
+        value = values.get("values", {}).get(item["id"], {}).get("score")
+        if value == 3 and len(found) >= 2:
+            verified = [r for r in members if support.get((qid, r["id"])) == 1]
+            if verified:
+                representative = min(
+                    verified, key=lambda r: (-len(r["text"]), r["text"], r["id"])
+                )
+                candidates.append((item["id"], value, found, representative))
+    candidates.sort(key=lambda row: (-row[1], -len(row[2]), row[0]))
+    facts = []
+    for cid, value, found, row in candidates[:KEY_FACT_CAP]:
+        page = pages.get(row["url"])
+        if page.get("status") != "captured" or not page.get("text"):
+            raise InsightError(
+                f"a pooled key fact for {qid} has no captured source snapshot"
+            )
+        facts.append(
+            {
+                "id": f"fact_{len(facts)}",
+                "cluster_id": cid,
+                "weight": value,
+                "found_by": found,
+                "text": row["text"],
+                "source_url": row["url"],
+                "snapshot_date": page.get("capture_date"),
+                "snapshot_sha256": sha(page["text"]),
+                "snapshot_excerpted": len(page["text"]) > SOURCE_CHAR_CAP,
+            }
+        )
+    return {
+        "qualified": len(candidates),
+        "dropped": max(0, len(candidates) - KEY_FACT_CAP),
+        "facts": facts,
+    }
 
 
 def _fact_batches(facts, pages, blind):

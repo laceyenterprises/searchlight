@@ -28,6 +28,7 @@ class Step:
     model: ModelRoute | None = None
     tokens: tuple[tuple[int, int], tuple[int, int]] = GRADE_TOKENS
     implementation: str | None = None
+    call_limit: int | None = None
 
     def to_dict(self) -> dict:
         row = {"id": self.id, "count": self.count}
@@ -35,6 +36,8 @@ class Step:
             row.update(model=self.model.model, provider=self.model.provider)
         if self.implementation is not None:
             row["implementation"] = self.implementation
+        if self.call_limit is not None:
+            row["call_limit"] = self.call_limit
         return row
 
 
@@ -85,13 +88,26 @@ def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, .
                 Step("extract", cells, deployment.writer),
                 Step("cluster", count, deployment.writer),
                 Step("page_verify", 12 * cells, deployment.writer),
-                Step("agreement_conflict_source_grade", count),
+                Step(
+                    "agreement_conflict_source_grade",
+                    count,
+                    deployment.writer,
+                    call_limit=2 * count,
+                ),
             )
         )
     if request.diligence != "quick":
-        result.append(Step("brief", count, deployment.writer, REPORT_TOKENS))
-    if request.diligence == "cited":
-        result.append(Step("citation_support", count, deployment.query_writer))
+        result.append(
+            Step("brief", count, deployment.writer, REPORT_TOKENS, call_limit=2 * count)
+        )
+        result.append(
+            Step(
+                "citation_support",
+                count,
+                deployment.query_writer,
+                call_limit=12 * count,
+            )
+        )
     if request.publication_grade:
         for role, judge in zip(
             ("rubric_primary", "rubric_agreement"), judge_pair(deployment)
@@ -103,6 +119,7 @@ def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, .
                     judge,
                     REPORT_TOKENS,
                     "report-quality-v1",
+                    call_limit=count * (4 * comb(len(setups), 2) + 12 * len(setups)),
                 )
             )
         if deployment.reference_tier is not None:
@@ -315,7 +332,9 @@ def private_collection_upper(setup: Setup, table: PriceTable) -> float | None:
             if isinstance(parser, dict) and parser.get("type") == "pdf"
         )
         credits = max(10, results) + results * (1 + pdf_pages)
-        searches = max(profile.fanout, 1) + (profile.followup or {}).get("max_queries", 0)
+        searches = max(profile.fanout, 1) + (profile.followup or {}).get(
+            "max_queries", 0
+        )
         return rate * credits * searches + (
             GAP_CALL_ESTIMATE_USD if profile.followup else 0
         )

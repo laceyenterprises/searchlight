@@ -6,6 +6,7 @@ import copy
 import re
 import time
 from collections.abc import Mapping
+from contextvars import ContextVar
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -317,6 +318,7 @@ class RunTransport:
         hooks=NO_BUDGET,
         record_probe=None,
         deadline=None,
+        before_send=None,
     ):
         if request.keys != keys.mode:
             raise TransportError("key_mode_mismatch")
@@ -329,6 +331,8 @@ class RunTransport:
         self._record_probe = record_probe
         self._cap = cap
         self._deadline = deadline
+        self._before_send = before_send
+        self.meter_http = ContextVar("meter_http", default=None)
         self._spent = 0.0
         self._probes = {}
         self._ready = False
@@ -391,7 +395,9 @@ class RunTransport:
         self._failed = reason
         raise TransportError(reason)
 
-    def _send(self, target, method, url, headers, body, timeout):
+    def _send(self, target, method, url, headers, body, timeout, *, meter=None):
+        if self._before_send is not None:
+            self._before_send()
         key, _ = self._keys.resolve(target.credential)
         headers = {
             name: value
@@ -411,6 +417,10 @@ class RunTransport:
             for name, value in auth_headers(target.provider, key).items()
             if name.lower() not in supplied_headers
         }
+        response = None
+        call_id = uuid4().hex if meter is not None else None
+        if call_id is not None:
+            self._hooks.call_started(call_id)
         try:
             response = self._transport.request(
                 method,
@@ -420,7 +430,14 @@ class RunTransport:
                 timeout_seconds=timeout,
             )
         except Exception:
-            response = None
+            pass
+        finally:
+            if call_id is not None:
+                cost = "unknown"
+                try:
+                    cost = meter(response, url, body)
+                finally:
+                    self._hooks.call_finished(call_id, cost)
         if response is not None and self._keys.contains(
             [response.body, dict(response.headers)]
         ):
@@ -516,7 +533,15 @@ class RunTransport:
             rule = self._rule(target)
             json_body = apply_controls(target, rule, json_body)
         self._guard.check([url, dict(headers), json_body])
-        response = self._send(target, method, url, headers, json_body, timeout_seconds)
+        response = self._send(
+            target,
+            method,
+            url,
+            headers,
+            json_body,
+            timeout_seconds,
+            meter=self.meter_http.get(),
+        )
         if response is None:
             raise OSError("provider_transport_unavailable")
         if rule is not None and (failure := _failure(target, rule, response)):

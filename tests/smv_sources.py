@@ -191,14 +191,16 @@ def audit(src):
         *((status, "running", status) for status in sorted(terminal)),
     ]
     drafts = ast.unparse(ast.parse(src["rod/drafts.py"]))
-    assert "Draft(uuid4().hex, 'expanding'" in drafts
+    assert "Draft(draft_id or uuid4().hex, 'expanding'" in drafts
     assert "replace(draft, state='awaiting_review'" in drafts
     assert "draft.state != 'awaiting_review'" in drafts
+    assert "draft.state == 'frozen' and questions is not None" in drafts
     assert "replace(draft, state='frozen'" in drafts
     result["searchlight.rod-topic-draft"] = [
         ("admit", "[*]", "expanding"),
         ("propose", "expanding", "awaiting_review"),
         ("freeze", "awaiting_review", "frozen"),
+        ("revise", "frozen", "frozen"),
     ]
     receipts = ast.unparse(ast.parse(src["rod/retention.py"]))
     runtime = ast.unparse(ast.parse(src["rod/runtime.py"]))
@@ -218,6 +220,47 @@ def audit(src):
         ("store-report", "running", "succeeded"),
         ("fail", "running", "failed"),
         ("restart", "running", "failed"),
+    ]
+    desk = ast.unparse(ast.parse(src["rod/desk.py"]))
+    pipeline = ast.unparse(ast.parse(src["rod/pipeline.py"]))
+    endings = literal(src["rod/jobs.py"], "TERMINAL")
+    assert "return {'state': 'planned'" in desk
+    assert "'state': 'queued'" in desk and "hooks.admit(request.budget.max_usd)" in desk
+    assert "control.update('collecting')" in desk
+    assert (
+        "control.update('grading')" in pipeline
+        and "control.update('writing')" in pipeline
+    )
+    assert "self.update('held', reason=reason, retry_at=retry)" in pipeline
+    assert "self.update(stage)" in pipeline
+    assert "self._finish(control, 'succeeded', None)" in desk
+    assert "state, reason = ('failed', 'run_failed')" in desk
+    assert "state, reason = ('cancelled', None)" in desk
+    assert "self._set_state(record, 'held', 'keys_required')" in desk
+    assert "self._set_state(record, 'queued')" in desk
+    assert "self._set_state(record, 'failed', 'not_resumable')" in desk
+    stages = ("collecting", "grading", "writing")
+    active = ("queued", "held", *stages)
+    result["searchlight.rod-job"] = [
+        ("plan", "[*]", "planned"),
+        ("admit", "planned", "queued"),
+        ("start", "queued", "collecting"),
+        ("grade", "collecting", "grading"),
+        ("write-quick", "collecting", "writing"),
+        ("write", "grading", "writing"),
+        ("rubric", "writing", "grading"),
+        ("complete", "writing", "succeeded"),
+        ("resume", "held", "queued"),
+        *((f"hold-{stage}", stage, "held") for stage in stages),
+        *((f"release-{stage}", "held", stage) for stage in stages),
+        *((f"cancel-{stage}", stage, "cancelled") for stage in active),
+        *((f"fail-{stage}", stage, "failed") for stage in active),
+        *((f"recover-{stage}", stage, "queued") for stage in active),
+        *((f"recover-keys-{stage}", stage, "held") for stage in active),
+        *(
+            (f"recover-lost-{stage}", stage, "failed")
+            for stage in sorted(set(active) | set(endings))
+        ),
     ]
     return result
 
@@ -277,8 +320,19 @@ def verify(doc, src=None):
                 if state["maxDurationSeconds"] is None:
                     unbounded = {
                         "searchlight.work-unit": {"queued", "held", "running"},
-                        "searchlight.rod-topic-draft": {"expanding", "awaiting_review"},
+                        "searchlight.rod-topic-draft": {
+                            "expanding",
+                            "awaiting_review",
+                            "frozen",
+                        },
                         "searchlight.rod-private-run-receipt": {"running"},
+                        "searchlight.rod-job": {
+                            "queued",
+                            "collecting",
+                            "grading",
+                            "writing",
+                            "held",
+                        },
                     }
                     assert state["name"] in unbounded.get(obj["id"], set())
                     assert (

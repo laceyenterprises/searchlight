@@ -81,12 +81,16 @@ class Request:
 
 
 @cache
-def request_validator() -> Draft202012Validator:
+def request_validator(*, draft: bool = False) -> Draft202012Validator:
     schema = json.loads(
         files(__package__)
         .joinpath("rod-request-v1.schema.json")
         .read_text(encoding="utf-8")
     )
+    if draft:
+        for field in ("routes", "setups"):
+            schema["properties"][field]["minItems"] = 0
+        schema["$defs"]["questions"].update(minItems=0, items={"type": "string"})
     return Draft202012Validator(schema)
 
 
@@ -123,8 +127,8 @@ def finite_amount(value: object) -> bool:
         return False
 
 
-def validate_request(document: Any) -> Request:
-    error = next(request_validator().iter_errors(document), None)
+def validate_request(document: Any, *, draft: bool = False) -> Request:
+    error = next(request_validator(draft=draft).iter_errors(document), None)
     if error is not None:
         # Schema paths are authored metadata. Instance paths can contain user keys.
         fields = list(error.absolute_schema_path)
@@ -143,7 +147,9 @@ def validate_request(document: Any) -> Request:
         retention=document["retention"],
         keys=document["keys"],
         budget=Budget(**caps),
-        questions=tuple(intake.get("questions", ())),
+        questions=tuple(
+            question for question in intake.get("questions", ()) if question.strip()
+        ),
         topic_draft=intake.get("topic_draft"),
         kit_fields=dict(intake.get("kit_fields", {})),
         publication_grade=document.get("publication_grade", False),

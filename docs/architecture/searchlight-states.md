@@ -189,6 +189,7 @@ stateDiagram-v2
     [*] --> s_657870616e64696e67: searchlight.rod-topic-draft.admit
     s_657870616e64696e67 --> s_6177616974696e675f726576696577: searchlight.rod-topic-draft.propose
     s_6177616974696e675f726576696577 --> s_66726f7a656e: searchlight.rod-topic-draft.freeze
+    s_66726f7a656e --> s_66726f7a656e: searchlight.rod-topic-draft.revise
 ```
 
 #### searchlight.rod-private-run-receipt
@@ -204,6 +205,64 @@ stateDiagram-v2
     s_72756e6e696e67 --> s_6661696c6564: searchlight.rod-private-run-receipt.restart
 ```
 
+#### searchlight.rod-job
+
+```mermaid
+stateDiagram-v2
+    state "planned" as s_706c616e6e6564
+    state "queued" as s_717565756564
+    state "collecting" as s_636f6c6c656374696e67
+    state "grading" as s_67726164696e67
+    state "writing" as s_77726974696e67
+    state "held" as s_68656c64
+    state "succeeded" as s_737563636565646564
+    state "failed" as s_6661696c6564
+    state "cancelled" as s_63616e63656c6c6564
+    [*] --> s_706c616e6e6564: searchlight.rod-job.plan
+    s_706c616e6e6564 --> s_717565756564: searchlight.rod-job.admit
+    s_717565756564 --> s_636f6c6c656374696e67: searchlight.rod-job.start
+    s_636f6c6c656374696e67 --> s_67726164696e67: searchlight.rod-job.grade
+    s_636f6c6c656374696e67 --> s_77726974696e67: searchlight.rod-job.write-quick
+    s_67726164696e67 --> s_77726974696e67: searchlight.rod-job.write
+    s_77726974696e67 --> s_67726164696e67: searchlight.rod-job.rubric
+    s_77726974696e67 --> s_737563636565646564: searchlight.rod-job.complete
+    s_68656c64 --> s_717565756564: searchlight.rod-job.resume
+    s_636f6c6c656374696e67 --> s_68656c64: searchlight.rod-job.hold-collecting
+    s_67726164696e67 --> s_68656c64: searchlight.rod-job.hold-grading
+    s_77726974696e67 --> s_68656c64: searchlight.rod-job.hold-writing
+    s_68656c64 --> s_636f6c6c656374696e67: searchlight.rod-job.release-collecting
+    s_68656c64 --> s_67726164696e67: searchlight.rod-job.release-grading
+    s_68656c64 --> s_77726974696e67: searchlight.rod-job.release-writing
+    s_717565756564 --> s_63616e63656c6c6564: searchlight.rod-job.cancel-queued
+    s_68656c64 --> s_63616e63656c6c6564: searchlight.rod-job.cancel-held
+    s_636f6c6c656374696e67 --> s_63616e63656c6c6564: searchlight.rod-job.cancel-collecting
+    s_67726164696e67 --> s_63616e63656c6c6564: searchlight.rod-job.cancel-grading
+    s_77726974696e67 --> s_63616e63656c6c6564: searchlight.rod-job.cancel-writing
+    s_717565756564 --> s_6661696c6564: searchlight.rod-job.fail-queued
+    s_68656c64 --> s_6661696c6564: searchlight.rod-job.fail-held
+    s_636f6c6c656374696e67 --> s_6661696c6564: searchlight.rod-job.fail-collecting
+    s_67726164696e67 --> s_6661696c6564: searchlight.rod-job.fail-grading
+    s_77726974696e67 --> s_6661696c6564: searchlight.rod-job.fail-writing
+    s_717565756564 --> s_717565756564: searchlight.rod-job.recover-queued
+    s_68656c64 --> s_717565756564: searchlight.rod-job.recover-held
+    s_636f6c6c656374696e67 --> s_717565756564: searchlight.rod-job.recover-collecting
+    s_67726164696e67 --> s_717565756564: searchlight.rod-job.recover-grading
+    s_77726974696e67 --> s_717565756564: searchlight.rod-job.recover-writing
+    s_717565756564 --> s_68656c64: searchlight.rod-job.recover-keys-queued
+    s_68656c64 --> s_68656c64: searchlight.rod-job.recover-keys-held
+    s_636f6c6c656374696e67 --> s_68656c64: searchlight.rod-job.recover-keys-collecting
+    s_67726164696e67 --> s_68656c64: searchlight.rod-job.recover-keys-grading
+    s_77726974696e67 --> s_68656c64: searchlight.rod-job.recover-keys-writing
+    s_63616e63656c6c6564 --> s_6661696c6564: searchlight.rod-job.recover-lost-cancelled
+    s_636f6c6c656374696e67 --> s_6661696c6564: searchlight.rod-job.recover-lost-collecting
+    s_6661696c6564 --> s_6661696c6564: searchlight.rod-job.recover-lost-failed
+    s_67726164696e67 --> s_6661696c6564: searchlight.rod-job.recover-lost-grading
+    s_68656c64 --> s_6661696c6564: searchlight.rod-job.recover-lost-held
+    s_717565756564 --> s_6661696c6564: searchlight.rod-job.recover-lost-queued
+    s_737563636565646564 --> s_6661696c6564: searchlight.rod-job.recover-lost-succeeded
+    s_77726974696e67 --> s_6661696c6564: searchlight.rod-job.recover-lost-writing
+```
+
 ### Exit owners and known dead ends
 
 | Object | Non-terminal states | Proposed exit owner | Proposed maximum | Recipient | Enforcement |
@@ -216,7 +275,14 @@ stateDiagram-v2
 | searchlight.work-unit | `running` | Local unit runner | unbounded | none | present |
 | searchlight.rod-topic-draft | `expanding` | Topic expansion adapter | unbounded | none | missing |
 | searchlight.rod-topic-draft | `awaiting_review` | Draft owner | unbounded | none | missing |
+| searchlight.rod-topic-draft | `frozen` | Draft owner | unbounded | none | missing |
 | searchlight.rod-private-run-receipt | `running` | Private run adapter | unbounded | none | missing |
+| searchlight.rod-job | `planned` | Confirmation owner | 3600s | Research desk | present |
+| searchlight.rod-job | `queued` | Desk workers | unbounded | none | missing |
+| searchlight.rod-job | `collecting` | Desk pipeline | unbounded | none | missing |
+| searchlight.rod-job | `grading` | Desk pipeline | unbounded | none | missing |
+| searchlight.rod-job | `writing` | Desk pipeline | unbounded | none | missing |
+| searchlight.rod-job | `held` | Run owner or SDK kernel | unbounded | none | missing |
 
 Each missing row has source evidence in its definition. No general overdue enforcer is added here.
 Proposed lifetime/expiry bounds above are not repairs. See each state deadEndEvidence selector.

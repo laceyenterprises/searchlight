@@ -1,0 +1,611 @@
+"""Research desk application shared by the HTTP and CLI adapters."""
+
+import json
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+from datetime import UTC, datetime
+from hashlib import sha256
+from uuid import uuid4
+
+import yaml
+
+from ..topic.artifacts import json_bytes, write_artifact
+from ..topic.catalog import TopicError, parse_topic
+from ..topic.expansion import topic_document
+from .credentials import HOSTS, RunKeys, check_key, redact
+from .drafts import Draft, expand, freeze, require_acknowledgements
+from .jobs import TERMINAL, JobStore, encode, now
+from .options import ExpansionOptions, evaluate
+from .pipeline import RunControl, run_pipeline, validate_execution, validate_keys
+from .planner import plan
+from .request import RodError, finite_amount, validate_request
+from .retention import Receipt
+from .transport import TransportError
+
+
+class Refusal(RodError):
+    def __init__(self, status, reason):
+        super().__init__(reason)
+        self.status = status
+
+
+def missing():
+    return Refusal(404, "Not found.")
+
+
+def _draft_document(draft):
+    return {
+        "topic": topic_document(draft.topic),
+        "reviewed": topic_document(draft.reviewed) if draft.reviewed else None,
+        "frozen_set": draft.frozen_set,
+    }
+
+
+def _restore_draft(record, document):
+    return Draft(
+        record["id"],
+        record["state"],
+        _topic(document["topic"]),
+        record["retention"],
+        record["keys"],
+        None,
+        reviewed=_topic(document["reviewed"]) if document["reviewed"] else None,
+        receipt=record["receipt"],
+        frozen_set=document["frozen_set"],
+    )
+
+
+def _topic(value):
+    if not isinstance(value, (str, dict)):
+        raise RodError("Provide a topic document.")
+    try:
+        return parse_topic(
+            yaml.safe_dump(value, allow_unicode=True)
+            if isinstance(value, dict)
+            else value
+        )
+    except (TopicError, ValueError, yaml.YAMLError):
+        raise RodError("Invalid topic document.") from None
+
+
+def _acknowledge(retention, body):
+    require_acknowledgements(
+        retention,
+        acknowledged_no_retention=body.get("acknowledged_no_retention", False),
+        acknowledged_non_reproducible=body.get("acknowledged_non_reproducible", False),
+    )
+
+
+def _digest(document):
+    return sha256(encode(document).encode()).hexdigest()
+
+
+class Desk:
+    def __init__(
+        self,
+        config,
+        *,
+        store=None,
+        pipeline=run_pipeline,
+        expander=None,
+        transport=None,
+        kernel=None,
+    ):
+        self.config = config
+        self.deployment = config.deployment
+        self.store = (
+            store
+            if store is not None
+            else JobStore(config.host.state_root("sew") / "rod")
+        )
+        self.pipeline = pipeline
+        self.expander = expander
+        self.transport = transport
+        self.kernel = kernel
+        self._executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="desk")
+        self._active = {}
+        try:
+            self._recover()
+        except Exception:
+            self.close()
+            raise
+
+    def close(self):
+        with self.store.lock:
+            for control in self._active.values():
+                control.stopping.set()
+        self._executor.shutdown(wait=True)
+        self.store.close()
+
+    def _recover(self):
+        ready = []
+        with self.store.transaction():
+            for identifier, owner, record, document in self.store.rows("jobs"):
+                if (
+                    record["retention"] != "standard"
+                    and record["reason"] != "not_resumable"
+                ):
+                    hooks = self.store.hooks("run", owner, identifier)
+                    self._set_state(record, "failed", "not_resumable")
+                    self.store.put_job(owner, record, None)
+                    self.store.save_receipt(identifier, record["receipt"])
+                    hooks.settle()
+                elif (
+                    record["retention"] == "standard"
+                    and record["state"] not in TERMINAL
+                ):
+                    hooks = self.store.hooks("run", owner, identifier)
+                    if record["keys"] == "byok":
+                        self._set_state(record, "held", "keys_required")
+                    else:
+                        self._set_state(record, "queued")
+                        ready.append((owner, record, document, {}, hooks))
+                    self.store.put_job(owner, record, document)
+            for identifier, owner, record, _ in self.store.rows("topics"):
+                if record["state"] == "expanding":
+                    record["reason"] = "not_resumable"
+                    self.store.put_topic(owner, record)
+                    self.store.hooks("expansion", owner, identifier).settle()
+        for args in ready:
+            self._queue(*args)
+
+    def _draft(self, owner, identifier):
+        rows = self.store.rows("topics", identifier)
+        if not rows or rows[0][1] != owner:
+            raise missing()
+        _, _, record, document = rows[0]
+        if record["retention"] != "standard":
+            draft = self.store.artifacts.get(owner, f"topic:{identifier}")
+            if draft is None:
+                raise missing()
+            if draft.expires_at is not None and draft.expires_at <= datetime.now(UTC):
+                raise missing()
+        else:
+            draft = _restore_draft(record, document) if document else None
+        return record, draft
+
+    def topic(self, owner, identifier, fetch_site):
+        with self.store.lock:
+            record, draft = self._draft(owner, identifier)
+            self._private_read(record, fetch_site)
+            return {**record, **(_draft_document(draft) if draft else {})}
+
+    def _draft_for(self, owner, request):
+        if request.topic_draft is None:
+            return None, None
+        try:
+            record, draft = self._draft(owner, request.topic_draft)
+        except Refusal:
+            return None, None
+        return draft, record["revision"]
+
+    def evaluate(self, owner, body):
+        request = validate_request(body["request"], draft=True)
+        with self.store.lock:
+            draft, _ = self._draft_for(owner, request)
+            count = (
+                len(draft.frozen_set["questions"])
+                if draft and draft.frozen_set
+                else None
+            )
+            return evaluate(
+                request,
+                self.deployment,
+                self.store.budget_context(owner),
+                question_count=count,
+            )
+
+    def make_plan(self, owner, body):
+        request = validate_request(body["request"])
+        with self.store.lock:
+            draft, revision = self._draft_for(owner, request)
+            document = plan(
+                request,
+                self.deployment,
+                self.store.budget_context(owner),
+                get_draft=lambda _: draft,
+            )
+            token = uuid4().hex
+            digest = _digest(document)
+            self.store.artifacts.put(
+                owner, f"plan:{token}", (request, digest, revision)
+            )
+        return {
+            "state": "planned",
+            "plan": document,
+            "estimate": document["estimate"],
+            "plan_digest": digest,
+            "confirm_token": token,
+        }
+
+    def create_topic(self, owner, body):
+        # An expansion accepts a TRP topic in `topic` and the launch settings
+        # in `request`, or accepts the expansion settings beside `topic`.
+        settings = body.get("request", body)
+        if not isinstance(settings, dict):
+            raise RodError("Invalid expansion request.")
+        topic = _topic(body.get("topic", settings.get("topic")))
+        retention = settings.get("retention", "standard")
+        keys = settings.get("keys", "host")
+        sharing = settings.get("sharing", "private")
+        attested = body.get("zdr_self_attested", settings.get("zdr_self_attested", []))
+        cap = settings.get("max_usd", 0.25)
+        if (
+            retention not in ("standard", "no_capture", "zdr")
+            or keys not in ("host", "byok")
+            or sharing not in ("private", "team")
+            or not finite_amount(cap)
+            or not isinstance(attested, list)
+            or not all(isinstance(item, str) and item in HOSTS for item in attested)
+        ):
+            raise RodError("Invalid expansion settings.")
+        options = ExpansionOptions(retention, keys, tuple(attested), sharing, cap)
+        _acknowledge(retention, body)
+        byok = body.get("byok", {})
+        if not isinstance(byok, dict):
+            raise RodError("Provide BYOK keys as a provider-to-key object.")
+        with RunKeys(keys, byok).scope() as key_scope:
+            if key_scope.contains(topic_document(topic)):
+                raise RodError("An API key appears in the topic.")
+            if keys == "byok":
+                key_scope.resolve(self.deployment.expansion.provider)
+        identifier = uuid4().hex
+        hooks = self.store.hooks("expansion", owner, identifier)
+        draft = Draft(identifier, "expanding", topic, retention, keys, None)
+        record = {
+            "id": identifier,
+            "state": draft.state,
+            "retention": retention,
+            "keys": keys,
+            "reason": None,
+            "revision": 0,
+            "receipt": {
+                "draft_id": identifier,
+                "tokens": {},
+                "cost_usd": 0.0,
+                "max_usd": cap,
+            },
+        }
+        with self.store.transaction():
+            context = self.store.budget_context(owner)
+            decision = evaluate(options, self.deployment, context)
+            if not decision["available"]:
+                raise RodError(decision["reason"])
+            if not hooks.admit(cap):
+                raise Refusal(409, "The budget did not admit the expansion cap.")
+            self.store.put_topic(
+                owner,
+                record,
+                _draft_document(draft) if retention == "standard" else None,
+            )
+        if retention != "standard":
+            self.store.artifacts.put(owner, f"topic:{identifier}", draft)
+        self._executor.submit(
+            self._expand, owner, draft, options, dict(byok), hooks, record, context
+        )
+        return record
+
+    def _expand(self, owner, draft, options, byok, hooks, record, context):
+        from .cli import _direct_expansion
+
+        receipt = record["receipt"]
+
+        def save(value):
+            nonlocal receipt
+            receipt = value
+            with self.store.transaction():
+                # Preserve a completed call's receipt even if expansion fails
+                # validation or the process stops before publishing the draft.
+                self.store.put_topic(
+                    owner,
+                    {**record, "receipt": receipt},
+                    _draft_document(draft) if options.retention == "standard" else None,
+                )
+
+        try:
+            result = expand(
+                draft.topic,
+                self.deployment,
+                model=self.expander or _direct_expansion,
+                options=options,
+                hooks=hooks,
+                budget_context=context,
+                byok=byok,
+                draft_id=draft.id,
+                acknowledged_no_retention=True,
+                acknowledged_non_reproducible=True,
+                record_receipt=save,
+            )
+            final = {**record, "state": result.state, "receipt": receipt}
+        except Exception:
+            result = None
+            final = {**record, "reason": "expansion_failed", "receipt": receipt}
+        finally:
+            byok.clear()
+        with self.store.transaction():
+            content = (
+                _draft_document(result or draft)
+                if options.retention == "standard"
+                else None
+            )
+            self.store.put_topic(owner, final, content)
+            hooks.settle()
+            if result and options.retention != "standard":
+                self.store.artifacts.put(owner, f"topic:{draft.id}", result)
+
+    def freeze_topic(self, owner, identifier, body):
+        with self.store.transaction():
+            record, draft = self._draft(owner, identifier)
+            if draft is None or record["reason"]:
+                raise Refusal(409, "Topic draft is unavailable for review.")
+            try:
+                frozen = freeze(draft, questions=body.get("questions"))
+            except TopicError:
+                raise RodError("The reviewed questions could not be frozen.") from None
+            record.update(state=frozen.state, revision=record["revision"] + 1)
+            self.store.put_topic(
+                owner,
+                record,
+                _draft_document(frozen) if frozen.retention == "standard" else None,
+            )
+            if frozen.retention != "standard":
+                ttl = max(0, (frozen.expires_at - datetime.now(UTC)).total_seconds())
+                self.store.artifacts.put(owner, f"topic:{identifier}", frozen, ttl=ttl)
+        return {**record, **_draft_document(frozen)}
+
+    @staticmethod
+    def check_key(body, *, transport=None):
+        if not isinstance(body.get("provider"), str):
+            raise RodError("Provide a provider and key.")
+        return check_key(body["provider"], body.get("key"), transport=transport)
+
+    def launch(self, owner, body):
+        with self.store.lock:
+            return self._launch(owner, body)
+
+    def _launch(self, owner, body):
+        token = body.get("confirm_token")
+        if not isinstance(token, str) or len(token) != 32:
+            raise Refusal(409, "Invalid or expired confirmation.")
+        identifier = uuid4().hex
+        with self.store.transaction():
+            entry = self.store.artifacts.get(owner, f"plan:{token}")
+            if entry is None:
+                raise Refusal(409, "Invalid or expired confirmation.")
+            request, digest, revision = entry
+            _acknowledge(request.retention, body)
+            draft, current = self._draft_for(owner, request)
+            if current != revision:
+                raise Refusal(409, "The topic draft has changed. Create a new plan.")
+            document = plan(
+                request,
+                self.deployment,
+                self.store.budget_context(owner),
+                get_draft=lambda _: draft,
+            )
+            if _digest(document) != digest or (
+                "plan" in body and _digest(body["plan"]) != digest
+            ):
+                raise Refusal(409, "The plan has changed. Create a new plan.")
+            if self.pipeline is run_pipeline:
+                validate_execution(document, self.deployment)
+            byok = body.get("byok", {})
+            validate_keys(request.keys, byok, document, self.deployment)
+            receipt = Receipt(request.setups)
+            receipt.run_id = identifier
+            record = {
+                "id": identifier,
+                "state": "queued",
+                "reason": None,
+                "retry_at": None,
+                "retention": request.retention,
+                "keys": request.keys,
+                "sharing": request.sharing,
+                "publication_grade": request.publication_grade,
+                "created_at": now(),
+                "progress": {"collect": {"done": 0, "total": len(document["cells"])}},
+                "spend_usd": 0.0,
+                "pool_cost": [],
+                "receipt": asdict(receipt),
+            }
+            hooks = self.store.hooks("run", owner, identifier)
+            if not hooks.admit(request.budget.max_usd):
+                raise Refusal(409, "The budget did not admit the run cap.")
+            self.store.put_job(
+                owner, record, document if request.retention == "standard" else None
+            )
+        # A subsequent launch must hold this same lock until confirmation is consumed.
+        self.store.artifacts.discard(owner, f"plan:{token}")
+        self._queue(owner, record, document, dict(byok), hooks, request=request)
+        return record
+
+    def _queue(self, owner, record, document, byok, hooks, *, request=None):
+        identifier = record["id"]
+        control = RunControl(self, owner, identifier, hooks, request=request)
+        with self.store.lock:
+            self._active[identifier] = control
+            self._executor.submit(self._work, control, document, byok)
+
+    def _work(self, control, document, byok):
+        state, reason = "failed", "run_failed"
+        try:
+            with redact(byok.values(), private=document["retention"] != "standard"):
+                control.update("collecting")
+                bundle = self.pipeline(control, document, byok)
+                control.check()
+                with self.store.lock:
+                    control.check()
+                    if document["retention"] == "standard":
+                        control.run_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+                        write_artifact(
+                            control.run_dir / "report.json", json_bytes(bundle)
+                        )
+                    else:
+                        self.store.artifacts.put(
+                            control.owner, f"report:{control.id}", bundle
+                        )
+                    self._finish(control, "succeeded", None)
+                    return
+        except TransportError as exc:
+            if exc.reason in {
+                "deadline_exceeded",
+                "run_model_call_limit",
+                "run_budget_exhausted",
+                "zdr_preflight_unavailable",
+                "zdr_attestation_required",
+                "collection_failed",
+                "model_call_failed",
+                "credential_in_response",
+                "kernel_unavailable",
+            }:
+                reason = exc.reason
+        except Exception:
+            pass
+        finally:
+            byok.clear()
+        with self.store.lock:
+            if control.cancelled.is_set():
+                state, reason = "cancelled", None
+            elif control.stopping.is_set():
+                self._active.pop(control.id, None)
+                return
+            self._finish(control, state, reason)
+
+    @staticmethod
+    def _set_state(record, state, reason=None, retry_at=None):
+        record.update(state=state, reason=reason, retry_at=retry_at)
+        if state in TERMINAL:
+            record["receipt"].update(status=state, reason=reason, finished_at=now())
+
+    def _finish(self, control, state, reason):
+        with self.store.transaction():
+            _, owner, record, document = self.store.rows("jobs", control.id)[0]
+            if record["state"] not in TERMINAL:
+                self._set_state(record, state, reason)
+                self.store.put_job(owner, record, document)
+                self.store.save_receipt(control.id, record["receipt"])
+                control.hooks.settle()
+            self._active.pop(control.id, None)
+
+    @staticmethod
+    def _private_read(record, fetch_site):
+        if record["retention"] != "standard" and fetch_site in {
+            "cross-site",
+            "same-site",
+        }:
+            raise Refusal(403, "Private retention requires a same-origin read.")
+
+    def _job(self, owner, identifier, *, write=False, fetch_site=None):
+        rows = self.store.rows("jobs", identifier)
+        if not rows:
+            raise missing()
+        _, actual, record, document = rows[0]
+        if actual != owner and (
+            write or record["sharing"] != "team" or record["retention"] != "standard"
+        ):
+            raise missing()
+        if not write:
+            self._private_read(record, fetch_site)
+        return record, document
+
+    def runs(self, owner, fetch_site):
+        visible = []
+        for _, actual, record, _ in reversed(self.store.rows("jobs")):
+            if actual == owner or (
+                record["retention"] == "standard" and record["sharing"] == "team"
+            ):
+                self._private_read(record, fetch_site)
+                visible.append(record)
+        return visible
+
+    def run(self, owner, identifier, fetch_site):
+        return self._job(owner, identifier, fetch_site=fetch_site)[0]
+
+    def cancel(self, owner, identifier):
+        with self.store.lock:
+            record, _ = self._job(owner, identifier, write=True)
+            if record["state"] in TERMINAL:
+                return record
+            control = self._active.get(identifier)
+            if control:
+                control.cancelled.set()
+            if not control or record["state"] == "queued":
+                self._finish(
+                    control
+                    or RunControl(
+                        self,
+                        owner,
+                        identifier,
+                        self.store.hooks("run", owner, identifier),
+                    ),
+                    "cancelled",
+                    None,
+                )
+            return self.run(owner, identifier, None)
+
+    def resume(self, owner, identifier, body):
+        with self.store.lock:
+            with self.store.transaction():
+                record, document = self._job(owner, identifier, write=True)
+                if record["state"] != "held" or record["reason"] != "keys_required":
+                    raise Refusal(409, "The run is not waiting for keys.")
+                byok = body.get("byok", {})
+                validate_keys("byok", byok, document, self.deployment)
+                self._set_state(record, "queued")
+                self.store.put_job(owner, record, document)
+            self._queue(
+                owner,
+                record,
+                document,
+                dict(byok),
+                self.store.hooks("run", owner, identifier),
+            )
+        return record
+
+    def share(self, owner, identifier, body):
+        with self.store.transaction():
+            record, document = self._job(owner, identifier, write=True)
+            sharing = body.get("sharing")
+            if record["retention"] != "standard" or sharing not in ("private", "team"):
+                raise RodError("Set private or team sharing on a standard run.")
+            record["sharing"] = sharing
+            self.store.put_job(owner, record, document)
+        return record
+
+    def discard(self, owner, identifier):
+        with self.store.lock:
+            record, _ = self._job(owner, identifier, write=True)
+            if record["retention"] == "standard" or record["state"] not in TERMINAL:
+                raise Refusal(
+                    409, "Only a finished no-capture or ZDR report can be discarded."
+                )
+            self.store.artifacts.discard(owner, f"report:{identifier}")
+        return {"discarded": True}
+
+    def report(self, owner, identifier, fetch_site):
+        with self.store.lock:
+            record, _ = self._job(owner, identifier, fetch_site=fetch_site)
+            if record["state"] != "succeeded":
+                raise missing()
+            if record["retention"] != "standard":
+                bundle = self.store.artifacts.get(owner, f"report:{identifier}")
+                if bundle is None:
+                    raise missing()
+                return bundle
+            return self._artifact(identifier, "report.json")
+
+    def evidence(self, owner, identifier, fetch_site):
+        record, _ = self._job(owner, identifier, fetch_site=fetch_site)
+        if (
+            record["retention"] != "standard"
+            or not record["publication_grade"]
+            or record["state"] != "succeeded"
+        ):
+            raise missing()
+        return self._artifact(identifier, "evidence.json")
+
+    def _artifact(self, identifier, filename):
+        try:
+            return json.loads((self.store.run_dir(identifier) / filename).read_bytes())
+        except FileNotFoundError:
+            raise missing() from None

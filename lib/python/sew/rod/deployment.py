@@ -41,6 +41,7 @@ def _setup(profile: Profile) -> Setup:
         "parallel-web": "parallel",
         "brave-answers": "brave",
         "gemini-platform": "gemini",
+        "grok-native": "xai",
     }.get(provider, provider)
     route = (
         "agent"
@@ -105,9 +106,11 @@ class Deployment:
             object.__setattr__(self, "kits", load_kits(self.setups))
 
 
-def load_deployment(env: Mapping[str, str] | None = None) -> Deployment:
+def load_deployment(
+    env: Mapping[str, str] | None = None, *, section: dict | None = None
+) -> Deployment:
     env = os.environ if env is None else env
-    config = read_config(env).get("rod", {})
+    config = read_config(env).get("rod", {}) if section is None else section
     if not isinstance(config, dict):
         raise RodError("rod configuration must be an object.")
     profile = config.get("profile", "team")

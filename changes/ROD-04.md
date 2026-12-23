@@ -1,0 +1,7 @@
+# ROD-04 — Research desk service and job API
+
+The desk now serves its catalog, topic review, confirmed launches, job progress and report downloads over a local HTTP listener. It uses the existing research collection, grading and brief routines. The CLI can launch a confirmed plan with the same checks as the API.
+
+Standard jobs persist checkpoints and reports in private run directories. BYOK keys stay in memory and have to be re-entered after a restart. No-capture and ZDR jobs persist content-free receipts and retain their reports temporarily in memory. Proxy authentication, origin checks and private socket permissions protect the API boundary.
+
+Offline service fixtures exercise startup refusals, origin and body checks, confirmation binding, draft review, admission and metering order, cancellation, kernel holds, restart and report visibility. The first desk release uses no-op user budget hooks and a basic report bundle. User reservation accounting, polished report rendering and the complete SDK role mapping build on these interfaces.

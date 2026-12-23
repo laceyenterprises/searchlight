@@ -13,14 +13,14 @@ from uuid import uuid4
 from ..cost_model import model_cost
 from ..insight.capture import capture_page
 from ..insight.catalog import load_shared, placeholders
-from ..insight.cost import _native_tokens, usage_evidence
+from ..insight.cost import _native_tokens, billing_request, price_usage, usage_evidence
 from ..insight.run import execute_cell
 from ..topic.catalog import parse_topic
 from ..topic.guards import OutboundGuard
 from .budget import NO_BUDGET
 from .credentials import RunKeys
 from .drafts import require_acknowledgements
-from .estimate import private_collection_upper, steps
+from .estimate import private_collection_upper, setup_range, steps
 from .planner import plan
 from .request import RodError, finite_amount
 from .retention import Receipt
@@ -49,6 +49,11 @@ class LocalRun:
         *,
         fetch_page,
         deadline,
+        before_call=None,
+        reserve=None,
+        release=None,
+        spent=0,
+        model_calls=0,
     ):
         self.plan = document
         self.checkpoints = {}
@@ -60,57 +65,102 @@ class LocalRun:
         self._hooks = hooks
         self._fetch_page = fetch_page
         self._deadline = deadline
-        self._remaining = document["caps"]["max_usd"] - gated.spent
-        self._model_calls = document["caps"]["max_model_calls"]
+        self._remaining = document["caps"]["max_usd"] - gated.spent - spent
+        self._model_calls = document["caps"]["max_model_calls"] - model_calls
+        self._before_call = before_call
+        self._reserve = reserve
+        self._release = release
         self._guard = OutboundGuard(parse_topic(document["topic_yaml"]).never_send)
         self._closed = False
         self._budget_lock = Lock()
 
     def _check(self):
+        if self._before_call is not None:
+            self._before_call()
         if self._closed:
             raise TransportError("run_closed")
         if self._deadline is not None and time.monotonic() >= self._deadline:
             raise TransportError("deadline_exceeded")
 
-    def _perform(self, upper, send, meter, *, model_call=False):
+    def _sleep(self, seconds):
+        stop = time.monotonic() + seconds
+        while (remaining := stop - time.monotonic()) > 0:
+            self._check()
+            time.sleep(min(remaining, 0.25))
+
+    def _perform(self, upper, send, meter, *, model_call=False, http_meter=None):
+        spent, unknown = 0.0, False
+
+        def finish(got, url, body):
+            nonlocal spent, unknown
+            cost, tokens = http_meter(got, url, body)
+            with self._budget_lock:
+                self._receipt.meter(cost, tokens)
+                if finite_amount(cost):
+                    spent += cost
+                else:
+                    unknown = True
+                self._save(self._receipt)
+            return cost if finite_amount(cost) else "unknown"
+
+        call_id = uuid4().hex if http_meter is None else None
         with self._budget_lock:
             self._check()
             if model_call and self._model_calls <= 0:
                 raise TransportError("run_model_call_limit")
             if not finite_amount(upper) or upper > self._remaining:
                 raise TransportError("run_budget_exhausted")
-            call_id = uuid4().hex
-            self._hooks.call_started(call_id)
+            if self._reserve is not None:
+                self._reserve(upper, model_call)
+            if call_id is not None:
+                self._hooks.call_started(call_id)
             self._remaining -= upper
             if model_call:
                 self._model_calls -= 1
+        meter_token = (
+            self._http.meter_http.set(finish) if http_meter is not None else None
+        )
         cost, tokens = None, {}
         try:
             got = send()
-            cost, tokens = meter(got)
+            if meter is not None:
+                cost, tokens = meter(got)
         finally:
+            if meter_token is not None:
+                self._http.meter_http.reset(meter_token)
             with self._budget_lock:
-                if finite_amount(cost):
-                    self._remaining += upper - cost
-                self._receipt.meter(cost, tokens)
-                try:
-                    self._save(self._receipt)
-                finally:
-                    self._hooks.call_finished(
-                        call_id, cost if finite_amount(cost) else "unknown"
-                    )
+                charged = cost if finite_amount(cost) else upper
+                if http_meter is not None:
+                    charged = max(spent, upper) if unknown else spent
+                self._remaining += upper - charged
+                if call_id is not None:
+                    self._receipt.meter(cost, tokens)
+                    try:
+                        self._save(self._receipt)
+                    finally:
+                        self._hooks.call_finished(
+                            call_id, cost if finite_amount(cost) else "unknown"
+                        )
+                if self._release is not None:
+                    self._release(upper, charged)
                 exceeded = self._remaining < 0
         if exceeded:
             raise TransportError("run_budget_exhausted")
         return got
 
-    def collect(self, setup_id, question, *, writer=None, followup_model=None):
+    def collect(
+        self, setup_id, question, *, writer=None, followup_model=None, avoid_domains=()
+    ):
         self._check()
         if setup_id not in self._receipt.setups:
             raise TransportError("unplanned_provider_route")
         setup = self._deployment.setups[setup_id]
         profile = setup.profile
         upper = private_collection_upper(setup, self._deployment.prices)
+        if upper is None and self.plan["retention"] == "standard":
+            _, upper = setup_range(
+                setup, self._deployment.prices, self._deployment.overlay.cost_priors
+            )
         if (
             self.plan["retention"] == "zdr"
             and profile.poll
@@ -119,7 +169,7 @@ class LocalRun:
             rule = find_rule(self._deployment, setup.provider, setup.provider_route)
             if "background" in rule.disabled_features:
                 profile = replace(profile, poll=None)
-        run_date = datetime.now(UTC).date()
+        run_date = self.plan.get("run_date") or datetime.now(UTC).date()
         values = placeholders(
             question,
             profile,
@@ -138,7 +188,9 @@ class LocalRun:
                 resolver=self._keys,
                 price_table=self._deployment.prices,
                 followup_model=followup_model,
+                avoid_domains=avoid_domains,
                 study_date=run_date,
+                sleep=self._sleep,
             )
 
         def settle(cell):
@@ -157,7 +209,28 @@ class LocalRun:
             )
             return cost, tokens
 
-        cell = self._perform(upper, collect, settle)
+        def meter_http(response, url, body):
+            if response is None or not 200 <= response.status_code < 300:
+                return None, {}
+            evidence = usage_evidence(response.body)
+            tokens = {}
+            if setup.provider in {"anthropic", "xai", "openai", "gemini"}:
+                tokens, _, _ = _native_tokens(setup.provider, evidence)
+            priced = price_usage(
+                profile,
+                [{"request": billing_request(url, body or {}), "response": evidence}],
+                1,
+                self._deployment.prices,
+            )
+            return priced["usd"] if priced["basis"] == "measured" else None, tokens
+
+        cell = self._perform(
+            upper,
+            collect,
+            settle if profile.harness else None,
+            model_call=bool(profile.harness),
+            http_meter=None if profile.harness else meter_http,
+        )
         if cell.get("status") not in {"ok", "partial"}:
             raise TransportError("collection_failed")
         return cell
@@ -206,8 +279,8 @@ class LocalRun:
                 timeout_seconds=max(0.01, timeout),
             )
 
-        def settle(response):
-            if response.status_code != 200:
+        def settle(response, _url, _body):
+            if response is None or response.status_code != 200:
                 return None, {}
             evidence = usage_evidence(response.body)
             if target.provider == "openai" and isinstance(response.body, Mapping):
@@ -225,7 +298,7 @@ class LocalRun:
             )
             return cost, tokens
 
-        response = self._perform(upper, send, settle, model_call=True)
+        response = self._perform(upper, send, None, model_call=True, http_meter=settle)
         if response.status_code != 200:
             raise TransportError("model_call_failed")
         return response.body

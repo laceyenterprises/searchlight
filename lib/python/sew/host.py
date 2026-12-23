@@ -66,7 +66,7 @@ def config_path(env: Mapping[str, str]) -> Path | None:
     return candidate if candidate.is_file() else None
 
 
-def read_config(env: Mapping[str, str]) -> dict[str, Any]:
+def read_config(env: Mapping[str, str], *, strict: bool = False) -> dict[str, Any]:
     path = config_path(env)
     if path is None:
         return {}
@@ -78,9 +78,13 @@ def read_config(env: Mapping[str, str]) -> dict[str, Any]:
     try:
         data = yaml.safe_load(path.read_text())
     except OSError:
+        if strict:
+            raise HostUnavailable("cannot read sew.yaml") from None
         return {}
     except yaml.YAMLError:
         raise HostUnavailable("invalid sew.yaml") from None
+    if strict and data is not None and not isinstance(data, Mapping):
+        raise HostUnavailable("sew.yaml must be an object")
     return dict(data) if isinstance(data, Mapping) else {}
 
 

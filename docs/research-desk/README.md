@@ -138,14 +138,66 @@ hq-sew rod freeze --draft DRAFT_ID --questions reviewed.json
 
 Standard CLI drafts and content-free receipts live under `rod/drafts` and `rod/receipts` in the standalone state root (`SEW_STATE_ROOT` can override it). For no capture and ZDR, the CLI prints the review in the current process and persists only the content-free receipt. A separate CLI invocation can freeze a standard draft. An embedding application can keep a non-standard draft in memory for review and freeze for up to one hour.
 
+## Run the desk
+
+```sh
+hq-sew rod serve
+hq-sew rod run --plan confirmed-plan.json --confirm "$CONFIRM_TOKEN"
+```
+
+`serve` exposes the API on a Unix socket or IPv4 loopback. Put an identity-aware reverse proxy in front of any shared deployment and terminate TLS there. The desk defaults to single-user mode on `127.0.0.1:8765`.
+
+`run` sends a confirmed plan to the configured single-user desk and prints the queued job record. Use the `plan` field or the whole response from `POST /v1/plans` for `--plan P`. Use `--plan -` to read it from standard input, which allows a no-capture or ZDR plan to pass through the CLI without a plan file on disk. Pass the `confirm_token` response field to `--confirm T`. The command prompts for BYOK keys on the terminal. For proxy authentication, launch through the authenticated API.
+
+For no capture or ZDR, pass both `--ack-no-retention` and `--ack-non-reproducible` when launching. The plan step accepts the request without these acknowledgements. The two flags acknowledge that the desk keeps no evidence or report and that the job cannot be reproduced or re-graded. The owner has up to one hour after completion to download the report.
+
+### HTTP API
+
+Send JSON for every `POST` and `PATCH`, with `{}` if the route takes no fields. Send a configured `Origin`, or let the browser send `Sec-Fetch-Site: same-origin` without an Origin. The desk rejects `cross-site` writes in every authentication mode. Reads are side-effect free. For no-capture and ZDR reads, including reports and topics, the owner must use same-origin or omit fetch metadata in a trusted API client. Responses carry `Cache-Control: no-store`.
+
+| Method and route | Request and response |
+| --- | --- |
+| `GET /healthz` | Returns `{ "ok": true }`. |
+| `GET /v1/catalog` | Returns deployment kits, routes, setups, prices and available choices. |
+| `POST /v1/options/evaluate` | Pass `{ "request": … }` to evaluate a tentative research request. Returns option availability and reasons without making provider calls or writing state. |
+| `POST /v1/topics` | Pass a TRP `topic` object or YAML string and optional `request` settings (`retention`, `keys`, `sharing`, `max_usd`). Also accepts these settings beside `topic`. The expansion cap defaults to `$0.25`. Send `byok`, `zdr_self_attested` and the two acknowledgements beside the request when applicable. Returns a topic ID in `expanding`. |
+| `GET /v1/topics/{id}` | Returns the owner's draft, proposals, expansion receipt and state. Poll for `awaiting_review` or an expansion failure reason. |
+| `POST /v1/topics/{id}/questions` | Send `{}` to accept proposed questions, or `{ "questions": […] }` to replace them. Returns the frozen set in `frozen`. Submitting replacement questions invalidates earlier confirmations for this topic. |
+| `POST /v1/keys/check` | Pass `provider` and `key`. Returns `ok` and a sanitized `reason` for key acceptance. Provider ZDR is evaluated separately. |
+| `POST /v1/plans` | Pass `{ "request": … }`. Returns `state`, `plan`, `estimate`, `plan_digest` and `confirm_token`. A topic-based request requires a frozen draft. The token is owner-bound, expires after an hour or a restart, and can admit one run. |
+| `POST /v1/runs` | Pass `confirm_token` and, for BYOK, a `byok` object mapping provider IDs to keys. An optional `plan` is compared with the confirmed digest. Under no capture or ZDR, set `acknowledged_no_retention` and `acknowledged_non_reproducible` to JSON `true`. Returns a queued job after compatibility and admission checks. |
+| `GET /v1/runs` | Returns `runs` visible to the requester. |
+| `GET /v1/runs/{id}` | Returns the job state, progress, spend, receipt and `pool_cost`. |
+| `POST /v1/runs/{id}/cancel` | The owner sends `{}`. Queued jobs cancel immediately. Active jobs stop between calls. |
+| `POST /v1/runs/{id}/resume` | The owner sends a fresh `byok` object for a job held with `keys_required`. |
+| `PATCH /v1/runs/{id}/sharing` | The owner sends `sharing` as `private` or `team` for a standard run. |
+| `GET /v1/runs/{id}/report?format=md\|html\|json\|bundle` | Returns the finished report. `bundle` contains `md` and `html` strings plus the `json` report object. Repeated reads are allowed. |
+| `POST /v1/runs/{id}/discard` | The owner sends `{}` to wipe a finished no-capture or ZDR report immediately. |
+| `GET /v1/runs/{id}/evidence` | Returns the manifest and captured pages with digests for a finished standard publication-grade run. |
+
+Job states include `planned`, `queued`, `collecting`, `grading`, `writing`, `held`, `succeeded`, `failed` and `cancelled`. A held job carries `reason` and `retry_at`, which may be null. The desk reopens standard host-key jobs from their checkpoints after restart. Standard BYOK jobs hold for fresh keys. No-capture and ZDR runs retain a content-free receipt and become `failed` with reason `not_resumable`. Private draft content expires after an hour. Generated reports for standard runs are saved under the host's private desk state directory.
+
+`pool_cost` is empty on Local runs. The SDK adapter can supply entries with `unit`, `role`, `worker_class`, `usd` and `tokens` by kind (`input`, `output`, `reasoning`, `cache_read`, `cache_write`). Omit unreported token kinds. The job store owns budget admission and settlement and exposes operation-scoped hooks. The desk ships no-op user budget hooks and enforces each run's spend and model-call caps.
+
 ## Deployment settings and Python interfaces
 
-The commands read the bench's own `SEW_CONFIG` file. The `rod` settings used here are:
+The commands read the bench's own `SEW_CONFIG` file. Use the following keys in the `rod` section. The desk rejects unknown keys, including nested keys.
 
 | Key | Behavior |
 | --- | --- |
 | `rod.profile` | `team` by default. `public` requires BYOK and disables the agent route. |
-| `rod.kernel` | `local` by default. `host` or `command` describe a team deployment. The standalone CLI expansion adapter uses a direct OpenAI API call. |
+| `rod.listen.socket` | Unix socket path. Its parent must be desk-owned with mode `0700`. The socket is created with mode `0600`. |
+| `rod.listen.loopback_port` | IPv4 loopback port. Defaults to `8765`. Configure either this key or `socket`. |
+| `rod.allowed_origins` | Exact HTTP origins, required for proxy authentication. Single-user TCP defaults to its configured loopback origin. |
+| `rod.auth.mode` | `single-user`, `proxy-header` for a private Unix socket, or `proxy-header+secret` for an authenticated proxy over either listener type. |
+| `rod.auth.unknown_identity` | Enrollment policy setting, `refuse` by default in `team` and `researcher` by default in `public`. |
+| `rod.auth.identity_header` | Trusted identity header, defaults to `Tailscale-User-Login`. The proxy replaces client-supplied copies. |
+| `rod.auth.secret_header` | Trusted secret header, defaults to `X-Rod-Proxy-Secret`. The proxy replaces client-supplied copies. |
+| `rod.auth.secret_env` | Environment variable name, defaults to `ROD_PROXY_SECRET`. In `proxy-header+secret` mode the value must be at least 32 UTF-8 bytes. |
+| `rod.kernel` | `local` by default, or `host` or `command` for a deployment with an SDK kernel adapter. No capture and ZDR use direct Local API routes. The desk's Local pipeline supports direct API models and configured local subscription routes. |
+| `rod.worker_classes` | Maps `query_writer`, `writer`, `extraction`, `verification`, `brief`, `judge` and `agent` to lists of `{ class, vendor }` entries for the SDK adapter. Use catalog provider IDs, including `xai` for Grok. |
+| `rod.budgets.monthly_usd` | Default monthly dollar cap for enrollment. |
+| `rod.budgets.per_run_usd` | Default per-run dollar cap for enrollment. |
 | `rod.retention_modes` | List of exposed retention modes, with all three enabled by default. |
 | `rod.byok_self_attestation` | Defaults to `true`. The catalog and compatibility responses expose the setting as read-only. |
 

@@ -28,15 +28,15 @@ class MemoryArtifacts:
         self._entries = {}
         self._timer = None
 
-    def put(self, owner, artifact_id, value):
+    def put(self, owner, artifact_id, value, *, ttl=3600):
         with self._lock:
             self._entries[artifact_id] = (
                 owner,
-                self._clock() + 3600,
+                self._clock() + ttl,
                 copy.deepcopy(value),
             )
             if self._timer is None:
-                self._schedule(3600)
+                self._schedule(ttl)
 
     def get(self, owner, artifact_id):
         with self._lock:
