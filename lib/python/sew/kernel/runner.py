@@ -39,6 +39,7 @@ class Reply:
     model: str | None = None
     raw: tuple[str, ...] = ()
     error: str | None = None
+    reported_models: tuple[str, ...] = ()
 
 
 def model_matches_pin(pin: str, served: str) -> bool:
@@ -251,6 +252,8 @@ def execute_program(
             if reply_envelope
             else reply.value
         )
+        if reply_envelope and unit["stage"] == "query-writer":
+            value["reported_models"] = list(reply.reported_models)
         validate_checkpoint({digest: value}, [row])
         json.dumps(value, allow_nan=False, ensure_ascii=False).encode("utf-8")
         committed = {**checkpoint, digest: value}
@@ -342,6 +345,20 @@ def run_bundle(
             )
         if reply_by_digest is not None:
             raise ValueError("digest replay requires a grading bundle")
+        if "collection.json" in files:
+            from ..insight.collection_units import run_collection_task
+
+            return run_collection_task(
+                unit,
+                attempt,
+                decode_json(files["collection.json"]),
+                out,
+                checkpoint,
+                usage,
+                call,
+                started=started,
+                cancelled=cancelled,
+            )
         calls = decode_json(files["calls.json"])
         if not isinstance(calls, list) or any(
             not isinstance(payload, dict) for payload in calls

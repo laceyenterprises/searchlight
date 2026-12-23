@@ -37,6 +37,7 @@ def retry_timestamp(value):
 def judge_model(unit, harness, cancelled, **options):
     def call(payload, tokens, seconds):
         grading = unit["stage"] in {"extract", "cluster", "verify", "value"}
+        writer = unit["stage"] == "query-writer"
         extract_v2 = (
             unit["stage"] == "extract"
             and "quote"
@@ -50,7 +51,7 @@ def judge_model(unit, harness, cancelled, **options):
             contract="json",
             retry_non_json=False,
             max_total_tokens=min(tokens, DEFAULT_JUDGE_MAX_TOTAL_TOKENS)
-            if grading
+            if grading or writer
             else tokens,
             timeout_seconds=seconds,
             cancel_event=cancelled,
@@ -70,7 +71,10 @@ def judge_model(unit, harness, cancelled, **options):
         except JudgeTransportError as exc:
             reason = transport.last_error or str(exc)
             code = reason.partition(":")[0]
-            if grading and code == "response_not_json" and transport.usage:
+            if (
+                (grading and code == "response_not_json")
+                or (writer and code in {"response_not_json", "response_not_object"})
+            ) and transport.usage:
                 reply, error = None, code
             elif code in {"subscription_login_required", "harness_auth_failed"}:
                 raise RunnerStop("held", "sign_in_required") from None
@@ -111,6 +115,7 @@ def judge_model(unit, harness, cancelled, **options):
             model,
             tuple(raw),
             error,
+            tuple(transport.reported_models) if writer else (),
         )
 
     return call
@@ -179,9 +184,21 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
             try:
                 reply = _parse_judge_json(raw)
             except json.JSONDecodeError:
-                if unit["stage"] not in {"extract", "cluster", "verify", "value"}:
+                if unit["stage"] not in {
+                    "extract",
+                    "cluster",
+                    "verify",
+                    "value",
+                    "query-writer",
+                }:
                     raise
                 reply, error = None, "response_not_json"
+            if (
+                unit["stage"] == "query-writer"
+                and error is None
+                and not isinstance(reply, dict)
+            ):
+                reply, error = None, "response_not_object"
             if (
                 (error is None and not isinstance(reply, dict))
                 or _contains_token(reply, token)
@@ -202,6 +219,9 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
                 model=served,
                 raw=(raw,) if unit["stage"] == "extract" else (),
                 error=error,
+                reported_models=(served,)
+                if unit["stage"] == "query-writer" and served
+                else (),
             )
         except HTTPError as exc:
             with exc:

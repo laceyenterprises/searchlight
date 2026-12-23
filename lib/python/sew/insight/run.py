@@ -273,6 +273,8 @@ class QueryModel:
         self.path = run_dir / "model-calls.json"
         saved = read_json(self.path) if self.path.is_file() else {}
         self.calls = saved.get("calls", 0)
+        self.unit_calls = saved.get("collection_units", {})
+        self.active_writer = saved.get("active_collection_writer")
         self.claude_calls_by_provider = Counter(
             saved.get("claude_calls_by_provider", {})
         )
@@ -289,7 +291,39 @@ class QueryModel:
         counters = {"calls": calls}
         if self.claude_calls_by_provider:
             counters["claude_calls_by_provider"] = dict(self.claude_calls_by_provider)
+        if self.unit_calls:
+            counters["collection_units"] = self.unit_calls
+        if self.active_writer is not None:
+            counters["active_collection_writer"] = self.active_writer
         write_json(self.path, counters, private=self.private, durable=True)
+
+    def set_active_writer(self, active):
+        if self.active_writer != active:
+            self.active_writer = active
+            self._save(self.calls)
+
+    def record_unit_calls(self, uid, result):
+        previous = self.unit_calls.get(uid, {"completed": 0, "unconfirmed": []})
+        completed = max(previous["completed"], len(result["usage"]))
+        unconfirmed = previous["unconfirmed"]
+        if (
+            result["status"] in {"failed", "cancelled"}
+            and result.get("reason") != "max_calls_exhausted"
+            and completed < 2
+            and result["attempt"] not in unconfirmed
+        ):
+            # A terminal attempt may have billed one call without a reply.
+            unconfirmed = [*unconfirmed, result["attempt"]]
+        delta = (
+            completed
+            - previous["completed"]
+            + len(unconfirmed)
+            - len(previous["unconfirmed"])
+        )
+        if delta:
+            self.unit_calls[uid] = {"completed": completed, "unconfirmed": unconfirmed}
+            self._save(self.calls + delta)
+            self.calls += delta
 
     def _count_call(self):
         if self.calls >= self.limit:
@@ -1681,6 +1715,8 @@ def execute_cell(
     on_async_handle: Callable[[str], None] | None = None,
     harness_auth: str | None = None,
     claude_broker_provider: str | None = None,
+    unit_budget: tuple[int, float] | None = None,
+    cancelled: threading.Event | None = None,
 ) -> dict[str, Any]:
     auth_mode = _native_auth(profile, harness_auth)
     auth = "subscription" if auth_mode != "api-key" else "api-key"
@@ -1753,7 +1789,7 @@ def execute_cell(
     if profile.kind == "results" and not legacy_content:
         record.update(duplicates_merged=0, dated_item_share=0.0)
     secret = None
-    if auth_mode == "api-key":
+    if auth_mode == "api-key" and unit_budget is None:
         if profile.credential is None:
             return {
                 **record,
@@ -1787,6 +1823,11 @@ def execute_cell(
             clock=clock,
             auth_mode=auth_mode,
             claude_broker_provider=claude_broker_provider,
+            **(
+                {"unit_budget": unit_budget, "cancelled": cancelled}
+                if unit_budget is not None
+                else {}
+            ),
         )
     headers = _headers(header_templates, secret)
     if profile.max_resumes is not None:
@@ -2459,6 +2500,10 @@ def plan_run(
     _check_other_run_holds(run_dir, set_id)
     manifest_path = run_dir / "manifest.json"
     saved = read_json(manifest_path) if manifest_path.is_file() else {}
+    ledger_path = run_dir / "ledger.json"
+    reconciled = (
+        read_json(ledger_path).get("reconciled", {}) if ledger_path.is_file() else {}
+    )
     budget = saved.get("budget", {})
     max_usd = budget.get("max_usd", 25.0) if max_usd is None else max_usd
     if arm_max_usd is None and arm_cap_multiplier is None:
@@ -2511,7 +2556,9 @@ def plan_run(
             if arm_id in baseline_entries and (arm_id, qid) not in baseline_values:
                 continue
             path = cell_path(run_dir, qid, arm_id)
-            done = _completed(path, completed_statuses)
+            done = "unit_id" in reconciled.get(f"{qid}/{arm_id}", {}) or _completed(
+                path, completed_statuses
+            )
             cell = {
                 "question_id": qid,
                 "arm_id": arm_id,
@@ -2738,9 +2785,10 @@ def _execute_plan(
     private: bool = False,
     followup_model: GapModel | None = None,
     claude_broker_provider: str | None = None,
+    collection_kernel=None,
 ) -> dict[str, Any]:
     """Execute with the caller holding the run and set locks."""
-    if any(
+    if collection_kernel is None and any(
         not cell["done"]
         and plan["profiles"][cell["arm_id"]].harness == CLAUDE_CODE_SPEC.id
         and plan["auth_modes"][cell["arm_id"]] == "broker"
@@ -2762,6 +2810,7 @@ def _execute_plan(
         private,
         followup_model,
         claude_broker_provider,
+        collection_kernel,
     )
 
 
@@ -2935,6 +2984,7 @@ def _run_plan(
     private,
     followup_model,
     claude_broker_provider,
+    collection_kernel,
 ):
     save_json = partial(write_json, private=private, durable=True)
     run_dir = Path(plan["run_dir"])
@@ -2950,6 +3000,19 @@ def _run_plan(
         private=private,
     )
     counts: dict[str, int] = {}
+    units = None
+    if collection_kernel is not None:
+        from .collection_units import CollectionUnits, native_unit
+
+        for cell in plan["cells"]:
+            arm_id = cell["arm_id"]
+            if not cell["done"] and native_unit(
+                profiles[arm_id], plan["auth_modes"][arm_id]
+            ):
+                collection_kernel.require_class(profiles[arm_id].harness)
+        if plan["query_writer_questions"]:
+            collection_kernel.require_class("extractor")
+        units = CollectionUnits(collection_kernel, run_dir, progress)
 
     def summary(stop=None):
         claude_calls = Counter(
@@ -3068,6 +3131,7 @@ def _run_plan(
             unreconciled=held,
         )
 
+    pending_unit = None
     if ledger.pending is not None:
         pending = ledger.pending
         path = cell_path(run_dir, pending["question_id"], pending["arm_id"])
@@ -3085,6 +3149,18 @@ def _run_plan(
             )
         ) is not None:
             record = staged  # The answer reached disk; finish it, never replace it.
+        elif "unit_id" in pending:
+            if units is None:
+                raise InsightError(
+                    "Resume the reserved cell with its collection kernel"
+                )
+            if not any(
+                cell["question_id"] == pending["question_id"]
+                and cell["arm_id"] == pending["arm_id"]
+                for cell in plan["cells"]
+            ):
+                raise InsightError("The run selection must include the reserved cell")
+            pending_unit = pending
         else:
             record = {
                 **pending,
@@ -3098,7 +3174,8 @@ def _run_plan(
                 if record.get("auth") != "subscription":
                     record["cost"] = {**pending["cost"], "usd": 0.0, "basis": "none"}
             save_cell(path, record, save_json, private=private)
-        settle(record, estimate)
+        if pending_unit is None:
+            settle(record, estimate)
 
     if ledger.unreconciled:
         manifest = read_json(manifest_path)
@@ -3110,7 +3187,7 @@ def _run_plan(
                 plan["max_model_calls"],
             )
         return summary()
-    if plan["query_writer_questions"] and writer is None:
+    if plan["query_writer_questions"] and writer is None and units is None:
         raise InsightError(
             "these profiles need the shared query-writer; pin --extractor-model"
         )
@@ -3208,14 +3285,17 @@ def _run_plan(
     version = manifest.get("version", LEGACY_RUN_VERSION)
     run_date = date.fromisoformat(manifest["run_date"])
 
-    def check_study_day():
+    def off_study_day():
         current_date = plan.get("today_override") or datetime.now(UTC).date()
-        if manifest.get("baseline") and current_date != run_date:
+        return bool(manifest.get("baseline")) and current_date != run_date
+
+    def check_study_day():
+        if off_study_day():
             raise InsightError(
                 f"November comparison calls are limited to {run_date} UTC"
             )
 
-    if any(not cell["done"] for cell in plan["cells"]):
+    if pending_unit is None and any(not cell["done"] for cell in plan["cells"]):
         check_study_day()
     transport = transport or UrllibTransport()
     resolver = resolver or CredentialResolver()
@@ -3225,46 +3305,6 @@ def _run_plan(
     if followup_model is None and model is not None:
         followup_model = model.gap
     invalid_questions = {}
-    for qid in plan["query_writer_questions"]:
-        path = run_dir / "query-writer" / f"{qid}.json"
-        if path.is_file():
-            continue  # The plan may predate a concurrent invocation that completed.
-        check_study_day()
-        try:
-            out = write_queries(model, shared, iset.question(qid))
-        except ModelCallLimit:
-            raise InsightError(
-                "query writer reached --max-model-calls for this run"
-            ) from None
-        except WorkerClassStop as exc:
-            return summary({
-                "reason": "worker_class_stopped",
-                "question_id": qid,
-                "reset_at": exc.reset_at,
-                "detail": exc.reason,
-            })
-        except WriterReplyError as exc:
-            invalid_questions[qid] = str(exc)
-            continue
-        save_json(
-            path,
-            {
-                **out,
-                "question_id": qid,
-                "shared_sha256": shared.sha256,
-                "model": {
-                    "harness": getattr(model.model, "harness_id", None),
-                    "model": getattr(model.model, "model_id", None)
-                    or manifest["extractor_model"],
-                    "reported_models": getattr(model.model, "reported_models", []),
-                    **(
-                        {"worker_class": name}
-                        if (name := getattr(model.model, "worker_class", None))
-                        else {}
-                    ),
-                },
-            },
-        )
 
     def save(record):
         arm_id, qid = record["arm_id"], record["question_id"]
@@ -3335,7 +3375,7 @@ def _run_plan(
                         }
                     )
 
-    def one(arm_id: str, qid: str) -> dict | None:
+    def one(arm_id: str, qid: str, pending=None) -> dict | None:
         if prepare_cell is None:
             archive_interrupted_cell(arm_id, qid)
         profile, question = profiles[arm_id], iset.question(qid)
@@ -3381,9 +3421,42 @@ def _run_plan(
             "cost": estimate_cost,
             "submitted": False,
         }
-        if (cell_cap is not None and estimate > cell_cap + 1e-9) or not ledger.reserve(
-            arm_id, estimate, cell=reservation
+        cell_unit = None
+        if (
+            units is not None
+            and native_unit(profile, auth_mode)
+            and (pending is not None or cell_cap is None or estimate <= cell_cap + 1e-9)
         ):
+            cell_unit = units.cell(
+                profile,
+                question,
+                values,
+                auth_mode,
+                version == LEGACY_RUN_VERSION,
+                pending["unit_id"] if pending else None,
+            )
+            reservation["unit_id"] = cell_unit[0]["unit_id"]
+        if pending is not None:
+            if cell_unit is None or pending["unit_id"] != reservation.get("unit_id"):
+                raise InsightError(
+                    "Resume the reserved cell with its original collection inputs"
+                )
+            reservation = pending
+            estimate = pending["cost"]["usd"]
+            if cell_unit[2] is None and reservation.get("submitted") is False:
+                ledger.settle(
+                    arm_id,
+                    estimate,
+                    0,
+                    reservation_id=reservation["reservation_id"],
+                    subscription=subscription,
+                )
+                if off_study_day():
+                    return
+                return one(arm_id, qid)
+        elif (
+            cell_cap is not None and estimate > cell_cap + 1e-9
+        ) or not ledger.reserve(arm_id, estimate, cell=reservation):
             save(
                 {
                     **identity,
@@ -3409,41 +3482,101 @@ def _run_plan(
                 reservation["async_run_handle"] = handle
                 ledger._save()
 
-        try:
-            record = execute_cell(
-                profile,
-                question,
-                values=values,
-                transport=transport,
-                resolver=resolver,
-                sleep=sleep,
-                avoid_domains=avoid_domains,
-                price_table=table,
-                study_date=run_date,
-                followup_model=followup_model,
-                bench=manifest.get("bench", shared.bench),
-                legacy_content=version == LEGACY_RUN_VERSION,
-                on_submission=track_submission,
-                on_async_handle=save_async_handle,
-                harness_auth=auth_mode,
-                claude_broker_provider=claude_broker_provider,
-            )
-        except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
-            record = {
-                **(reservation if prepare_cell is None else identity),
-                "status": "error",
-                "error_class": f"runner_exception:{type(exc).__name__}",
-                "cost": estimate_cost
-                if possibly_billed
-                else {
-                    "usd": 0.0,
-                    "basis": "none",
-                    **credit_price,
-                },
-            }
-            if possibly_billed:
-                record["uncertain_submission"] = True
-            record.pop("submitted", None)
+        def local_cell():
+            try:
+                record = execute_cell(
+                    profile,
+                    question,
+                    values=values,
+                    transport=transport,
+                    resolver=resolver,
+                    sleep=sleep,
+                    avoid_domains=avoid_domains,
+                    price_table=table,
+                    study_date=run_date,
+                    followup_model=followup_model,
+                    bench=manifest.get("bench", shared.bench),
+                    legacy_content=version == LEGACY_RUN_VERSION,
+                    on_submission=track_submission,
+                    on_async_handle=save_async_handle,
+                    harness_auth=auth_mode,
+                    claude_broker_provider=claude_broker_provider,
+                )
+            except Exception as exc:  # noqa: BLE001 - one bad cell must not end the run
+                record = {
+                    **(reservation if prepare_cell is None else identity),
+                    "status": "error",
+                    "error_class": f"runner_exception:{type(exc).__name__}",
+                    "cost": estimate_cost
+                    if possibly_billed
+                    else {
+                        "usd": 0.0,
+                        "basis": "none",
+                        **credit_price,
+                    },
+                }
+                if possibly_billed:
+                    record["uncertain_submission"] = True
+                record.pop("submitted", None)
+            return record
+
+        if cell_unit is not None:
+            def mark_admitted():
+                if not reservation["submitted"]:
+                    reservation["submitted"] = True
+                    ledger._save()
+
+            can_retry = subscription and not off_study_day()
+            if reservation["submitted"] and cell_unit[2] is None and not can_retry:
+                result, reply = {"status": "unknown"}, None
+            else:
+                result, reply = units.collect(
+                    cell_unit,
+                    retry_terminal=can_retry,
+                    on_admitted=mark_admitted,
+                )
+            if reply is None:
+                if subscription:
+                    ledger.settle(
+                        arm_id,
+                        estimate,
+                        0,
+                        reservation_id=reservation["reservation_id"],
+                        subscription=True,
+                    )
+                else:
+                    # A terminal unit may have reached the model without a
+                    # usable receipt. Keep the same paid-submission hold.
+                    ledger.settle(
+                        arm_id,
+                        estimate,
+                        estimate,
+                        reservation_id=reservation["reservation_id"],
+                        unreconciled={
+                            "reason": "unreconciled_submission",
+                            "question_id": qid,
+                            "arm_id": arm_id,
+                            "estimated_usd": estimate,
+                            "unit_id": reservation["unit_id"],
+                        },
+                    )
+                return {
+                    "reason": "unit_" + result["status"],
+                    "arm_id": arm_id,
+                    "question_id": qid,
+                }
+            record, attempted = reply["record"], reply["attempted"]
+            if (
+                record["arm_id"] != arm_id
+                or record["question_id"] != qid
+                or record["profile_sha256"] != profile.sha256
+                or record["auth"] != identity["auth"]
+            ):
+                raise InsightError(
+                    "Collection unit output does not match its reserved cell"
+                )
+        else:
+            record = local_cell()
         record["reservation_id"] = reservation["reservation_id"]
         if prepare_cell is None:
             record["auth_source"] = auth_mode
@@ -3473,7 +3606,89 @@ def _run_plan(
         (cell["arm_id"], cell["question_id"])
         for cell in plan["cells"]
         if not cell["done"]
+        and "unit_id"
+        not in ledger.reconciled.get(f"{cell['question_id']}/{cell['arm_id']}", {})
     }
+    if pending_unit is not None:
+        arm_id, qid = pending_unit["arm_id"], pending_unit["question_id"]
+        stop = one(arm_id, qid, pending=pending_unit)
+        if stop or ledger.unreconciled or off_study_day():
+            return summary(stop)
+        todo.discard((arm_id, qid))
+
+    writer_questions = list(plan["query_writer_questions"])
+    if model is not None and model.active_writer is not None:
+        active_qid = model.active_writer["question_id"]
+        if (run_dir / "query-writer" / f"{active_qid}.json").is_file():
+            model.set_active_writer(None)
+        elif units is None or active_qid not in writer_questions:
+            raise InsightError(
+                "Resume the active query writer with its kernel and question"
+            )
+        else:
+            writer_questions.remove(active_qid)
+            writer_questions.insert(0, active_qid)
+    for qid in writer_questions:
+        path = run_dir / "query-writer" / f"{qid}.json"
+        if path.is_file():
+            continue  # The plan may predate a concurrent invocation that completed.
+        check_study_day()
+        try:
+            if units is None:
+                out = write_queries(model, shared, iset.question(qid))
+            else:
+                result, reply = units.writer(shared, iset.question(qid), model)
+                if reply is None or "writer_error" in reply:
+                    model.set_active_writer(None)
+                if result.get("reason") == "max_calls_exhausted":
+                    raise ModelCallLimit
+                if reply is None:
+                    return summary(
+                        {"reason": "unit_" + result["status"], "question_id": qid}
+                    )
+                if "writer_error" in reply:
+                    raise WriterReplyError(reply["writer_error"])
+                out = reply["written"]
+        except ModelCallLimit:
+            raise InsightError(
+                "query writer reached --max-model-calls for this run"
+            ) from None
+        except WorkerClassStop as exc:
+            return summary(
+                {
+                    "reason": "worker_class_stopped",
+                    "question_id": qid,
+                    "reset_at": exc.reset_at,
+                    "detail": exc.reason,
+                }
+            )
+        except WriterReplyError as exc:
+            invalid_questions[qid] = str(exc)
+            continue
+        save_json(
+            path,
+            {
+                **out,
+                "question_id": qid,
+                "shared_sha256": shared.sha256,
+                "model": reply["model"]
+                if units is not None
+                else {
+                    "harness": getattr(model.model, "harness_id", None),
+                    "model": getattr(model.model, "model_id", None)
+                    or manifest["extractor_model"],
+                    "reported_models": getattr(model.model, "reported_models", []),
+                    **(
+                        {"worker_class": name}
+                        if (name := getattr(model.model, "worker_class", None))
+                        else {}
+                    ),
+                },
+            },
+        )
+        if units is not None:
+            model.set_active_writer(None)
+
     for qid in plan["questions"]:
         for arm_id in profiles:
             key = arm_id, qid
