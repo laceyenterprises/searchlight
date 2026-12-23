@@ -883,9 +883,11 @@ def test_cli_launch_uses_same_confirmation_and_acknowledgements(
         assert json.loads(got)["state"] == "queued"
 
 
-@pytest.mark.parametrize("retention", ["standard", "no_capture"])
+@pytest.mark.parametrize(
+    ("retention", "outages"), [("standard", 1), ("standard", 3), ("no_capture", 1)]
+)
 def test_publication_pipeline_uses_existing_grading_and_evidence(
-    config, monkeypatch, retention
+    config, monkeypatch, retention, outages
 ):
     make, _ = config
     cfg, setups = _two_setups(make())
@@ -896,6 +898,12 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
         ).read_bytes()
     )
     page_url = "https://example.org/capacity"
+    passage = " ".join(
+        f"Buffer {index} has a dedicated maintenance schedule for the published test configuration."
+        for index in range(180)
+    )
+    fixture["output"][1]["content"][0]["text"] = f"{passage} {page_url}"
+    monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
     fact = "A new buffer holds 32 entries."
     monkeypatch.setattr(
         "sew.rod.runtime.capture_page",
@@ -904,9 +912,13 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
 
     class Models:
         malformed = set()
+        collection_calls = 0
+        outages_remaining = outages
+        inventory_limits = []
 
         def request(self, method, url, *, json_body, **_):
             if "api.x.ai" in url:
+                self.collection_calls += 1
                 return HttpResponse(
                     200, {**fixture, "usage": {"cost_in_usd_ticks": 1000}}
                 )
@@ -914,8 +926,19 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
             contract = payload["response_contract"]
             if key := next(iter(contract)):
                 if key == "claims":
+                    if "report" not in payload and self.outages_remaining:
+                        self.outages_remaining -= 1
+                        if retention == "no_capture":
+                            raise TimeoutError
+                        return HttpResponse(429, {})
                     reply = {
-                        "claims": []
+                        "claims": [
+                            {
+                                "text": payload["report"]["brief"].rsplit(" [1]", 1)[0],
+                                "quote": payload["report"]["brief"],
+                                "sources": [1],
+                            }
+                        ]
                         if "report" in payload
                         else [
                             {
@@ -965,6 +988,19 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
                 else:
                     pytest.fail(f"Unexpected contract {key}")
             text = json.dumps(reply)
+            truncated = False
+            if key == "claims" and "report" in payload:
+                limit = (
+                    json_body.get("max_tokens") or json_body["max_completion_tokens"]
+                )
+                self.inventory_limits.append(limit)
+                # Approximate a provider's output budget with whitespace tokens.
+                words = text.split()
+                assert len(words) > 2048
+                tokens_per_word = 4 if len(self.inventory_limits) == 1 else 1
+                if len(words) * tokens_per_word > limit:
+                    truncated = True
+                    text = " ".join(words[: limit // tokens_per_word])
             if key in {"claims", "answer"} and key not in self.malformed:
                 self.malformed.add(key)
                 text = "Unstructured reply" if key == "claims" else "[]"
@@ -972,7 +1008,13 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
                 200,
                 {
                     "content": [{"type": "text", "text": text}],
-                    "choices": [{"message": {"content": text}}],
+                    "stop_reason": "max_tokens" if truncated else "end_turn",
+                    "choices": [
+                        {
+                            "message": {"content": text},
+                            "finish_reason": "length" if truncated else "stop",
+                        }
+                    ],
                     "usage": {
                         "input_tokens": 12,
                         "output_tokens": 9,
@@ -993,23 +1035,50 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
             "budget": {"max_usd": 40},
         }
         planned = desk.make_plan(OWNER, {"request": work})
+
+        def fresh_keys():
+            return {vendor: uuid4().hex for vendor in ("xai", "anthropic", "openai")}
+
         record = desk.launch(
             OWNER,
-            {
-                "confirm_token": planned["confirm_token"],
-                "byok": {
-                    vendor: uuid4().hex for vendor in ("xai", "anthropic", "openai")
-                },
-                **ACKS,
-            },
+            {"confirm_token": planned["confirm_token"], "byok": fresh_keys(), **ACKS},
         )
+        identifier = record["id"]
         desk._executor.drain()
-        assert desk.run(OWNER, record["id"], None)["state"] == "succeeded"
+        if outages == 3:
+            held = desk.run(OWNER, identifier, None)
+            assert (held["state"], held["reason"]) == (
+                "held",
+                "model_temporarily_unavailable",
+            )
+            assert held["accounting"]["model_calls"] == 3
+            desk.close()
+            desk = Desk(cfg, transport=models)
+            assert desk.run(OWNER, identifier, None)["reason"] == held["reason"]
+            with monkeypatch.context() as expired:
+                expired.setattr(desk_module, "seconds_until_deadline", lambda *_: -1)
+                with pytest.raises(desk_module.Refusal, match="deadline_exceeded"):
+                    desk.resume(OWNER, identifier, {"byok": fresh_keys()})
+                assert desk.run(OWNER, identifier, None)["state"] == "held"
+            desk.resume(OWNER, identifier, {"byok": fresh_keys()})
+            desk._executor.drain()
+        current = desk.run(OWNER, identifier, None)
+        assert current["state"] == "succeeded", current
+        assert models.collection_calls == 2
+        assert models.outages_remaining == 0
+        initial, expanded, other_report = models.inventory_limits
+        assert initial == other_report > 6000
+        assert expanded == 2 * initial
         report = desk.report(OWNER, record["id"], None)["json"]
         assert models.malformed == {"claims", "answer"}
         assert report["briefs"][0]["answer"]
         assert report["verification"]["supported"] == 2
         assert report["rubric"]["version"] == "report-quality-v1"
+        assert all(
+            judge["faithfulness"]["cited"] == 1
+            for row in report["rubric"]["rows"]
+            for judge in row["judges"].values()
+        )
         assert set(report["rubric"]["judges"].values()) == {"anthropic", "openai"}
         assert report["rubric"]["binary_agreement"]["coverage"]["exact_agreement"] == 1
         if retention == "standard":
@@ -1245,3 +1314,136 @@ def test_report_writer_retries_bad_reply(config, monkeypatch):
         assert "Published guidance" in desk.report(OWNER, job["id"], None)["md"]
     finally:
         desk.close()
+
+
+@pytest.mark.parametrize("query_stop", [False, True])
+def test_loop2_gap_and_query_stop(config, monkeypatch, query_stop):
+    make, _ = config
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    source = "https://example.org/standards"
+    events = []
+    if query_stop:
+
+        def stop_model(*_, **__):
+            raise desk_module.TransportError("run_budget_exhausted")
+
+        monkeypatch.setattr(LocalRun, "model", stop_model)
+
+    class ModelsAndSearch:
+        def request(self, method, url, *, json_body, **_):
+            if "api.firecrawl.dev" in url:
+                events.append("search")
+                return HttpResponse(
+                    200,
+                    {
+                        "success": True,
+                        "data": {
+                            "web": [
+                                {
+                                    "url": source,
+                                    "description": "Public lighting standards",
+                                }
+                            ]
+                        },
+                    },
+                )
+            payload = json.loads(json_body["messages"][0]["content"])
+            key = next(iter(payload["response_contract"]))
+            events.append(key)
+            if key == "objective":
+                text = json.dumps(
+                    {
+                        "objective": QUESTION,
+                        "keyword_queries": [
+                            "museum lighting standards",
+                            "gallery light limits",
+                        ],
+                        "facets": ["light levels", "exposure limits"],
+                    }
+                )
+            elif key == "queries":
+                text = "No structured reply"
+            else:
+                assert key == "brief"
+                assert source in json.dumps(payload)
+                text = '{"brief": "Public lighting standards are available [1]."}'
+            return HttpResponse(
+                200,
+                {
+                    "content": [{"type": "text", "text": text}],
+                    "choices": [{"message": {"content": text}}],
+                },
+            )
+
+    desk = Desk(make(), transport=ModelsAndSearch())
+    try:
+        planned = desk.make_plan(
+            OWNER,
+            {
+                "request": {
+                    **request(),
+                    "routes": ["search_writer"],
+                    "setups": ["firecrawl.search.loop2"],
+                }
+            },
+        )
+        providers = {
+            "firecrawl",
+            desk.deployment.writer.provider,
+            desk.deployment.query_writer.provider,
+        }
+        record = desk.launch(
+            OWNER,
+            {
+                "confirm_token": planned["confirm_token"],
+                "byok": {provider: uuid4().hex for provider in providers},
+            },
+        )
+        desk._executor.drain()
+        current = desk.run(OWNER, record["id"], None)
+        if query_stop:
+            assert (current["state"], current["reason"]) == (
+                "failed",
+                "run_budget_exhausted",
+            )
+            assert not events
+            return
+        assert current["state"] == "succeeded", (current, events)
+        assert events == ["objective", "search", "queries", "brief"]
+        assert (
+            "Public lighting standards" in desk.report(OWNER, record["id"], None)["md"]
+        )
+    finally:
+        desk.close()
+
+
+def test_restart_preserves_finished_private_failure_and_settlement(config, monkeypatch):
+    make, _ = config
+    cfg = make()
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    events = []
+    monkeypatch.setattr(JobStore, "budget_hooks", lambda *_: Hooks(events))
+
+    def pipeline(*_):
+        raise desk_module.TransportError("run_budget_exhausted")
+
+    first = Desk(cfg, pipeline=pipeline)
+    try:
+        planned = first.make_plan(OWNER, {"request": request("no_capture")})
+        record = first.launch(
+            OWNER,
+            {
+                "confirm_token": planned["confirm_token"],
+                "byok": {"xai": uuid4().hex},
+                **ACKS,
+            },
+        )
+        first._executor.drain()
+    finally:
+        first.close()
+    second = Desk(cfg)
+    try:
+        assert second.run(OWNER, record["id"], None)["reason"] == "run_budget_exhausted"
+        assert events.count(("settle",)) == 1
+    finally:
+        second.close()

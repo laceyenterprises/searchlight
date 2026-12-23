@@ -92,7 +92,7 @@ Estimates apply the relevant private workload bounds at list price, falling back
 | `no_capture` | Content-free receipt on disk. Report held in memory for its owner for one hour after the run or until discard. | The provider's normal terms apply. |
 | `zdr` | The same in-memory handling as no capture. | Only routes with a ZDR basis for the paying account are offered. |
 
-No-capture and ZDR runs use private sharing and direct API-key access through the in-process Local runner. They require both retention acknowledgements at launch or topic expansion. Evidence and reports from these runs cannot be reproduced or re-graded. Reading a report leaves it available to the owner until expiry. An interrupted run becomes `failed` with reason `not_resumable`. If the process exits before it can save the failure, startup recovers the `running` receipt. See the [private state model](../data-model/research-desk.md).
+No-capture and ZDR runs use private sharing and direct API-key access through the in-process Local runner. They require both retention acknowledgements at launch or topic expansion. Evidence and reports from these runs cannot be reproduced or re-graded. Reading a report leaves it available to the owner until expiry. An interrupted run becomes `failed` with reason `not_resumable`. On restart, finished runs retain their terminal receipt and their in-memory reports expire. If the process exits before it can save the failure, startup recovers the `running` receipt. See the [private state model](../data-model/research-desk.md).
 
 ### Provider registry
 
@@ -169,13 +169,13 @@ Send JSON for every `POST` and `PATCH`, with `{}` if the route takes no fields. 
 | `GET /v1/runs` | Returns `runs` visible to the requester. |
 | `GET /v1/runs/{id}` | Returns the job state, progress, spend, receipt and `pool_cost`. |
 | `POST /v1/runs/{id}/cancel` | The owner sends `{}`. Queued jobs cancel immediately. Active jobs stop between calls. |
-| `POST /v1/runs/{id}/resume` | The owner sends a fresh `byok` object for a job held with `keys_required`. |
+| `POST /v1/runs/{id}/resume` | The owner resumes a job held with `keys_required` or `model_temporarily_unavailable`. BYOK runs require a fresh `byok` object. An expired deadline returns 409 with `deadline_exceeded`. |
 | `PATCH /v1/runs/{id}/sharing` | The owner sends `sharing` as `private` or `team` for a standard run. |
 | `GET /v1/runs/{id}/report?format=md\|html\|json\|bundle` | Returns the finished report. `bundle` contains `md` and `html` strings plus the `json` report object. Repeated reads are allowed. |
 | `POST /v1/runs/{id}/discard` | The owner sends `{}` to wipe a finished no-capture or ZDR report immediately. |
 | `GET /v1/runs/{id}/evidence` | Returns the manifest and captured pages with digests for a finished standard publication-grade run. |
 
-Job states include `planned`, `queued`, `collecting`, `grading`, `writing`, `held`, `succeeded`, `failed` and `cancelled`. A held job carries `reason` and `retry_at`, which may be null. The desk reopens standard host-key jobs from their checkpoints after restart. Standard BYOK jobs hold for fresh keys. No-capture and ZDR runs retain a content-free receipt and become `failed` with reason `not_resumable`. Private draft content expires after an hour. Generated reports for standard runs are saved under the host's private desk state directory.
+Job states include `planned`, `queued`, `collecting`, `grading`, `writing`, `held`, `succeeded`, `failed` and `cancelled`. A held job carries `reason` and `retry_at`, which may be null. The desk reopens interrupted standard host-key jobs from their checkpoints after restart and holds interrupted standard BYOK jobs for fresh keys. For model requests, the Local runner retries HTTP 408, 429, 5xx and failures that return no HTTP response up to twice. Each attempt counts against the model-call and spend caps. If retries run out, a standard run holds for owner resume and a private run fails. Both record `model_temporarily_unavailable`. The original deadline includes queue and held time. No-capture and ZDR runs retain a content-free receipt and become `failed` with reason `not_resumable` if interrupted. Private draft content expires after an hour. Generated reports for standard runs are saved under the host's private desk state directory.
 
 `pool_cost` is empty on Local runs. The SDK adapter can supply entries with `unit`, `role`, `worker_class`, `usd` and `tokens` by kind (`input`, `output`, `reasoning`, `cache_read`, `cache_write`). Omit unreported token kinds. The job store owns budget admission and settlement and exposes operation-scoped hooks. The desk ships no-op user budget hooks and enforces each run's spend and model-call caps. Polled collection settles once per provider task using the finished cell receipt.
 

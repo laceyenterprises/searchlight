@@ -2,6 +2,8 @@
 
 When the desk restarts, unfinished topic expansions receive `not_resumable`. The desk preserves standard drafts and existing failure reasons and settles only the interrupted operations.
 
+When transient model retries run out, standard Desk jobs enter `held` with reason `model_temporarily_unavailable`. The owner can resume from completed checkpoints using the remaining caps and original wall-clock deadline. The admission stays open during the hold. Restart preserves the hold, and private jobs can only recover unfinished operations as `failed` with reason `not_resumable`. Finished private jobs keep their terminal state and receipt.
+
 <!-- smv:state-machines:start -->
 
 ### State machine contracts
@@ -252,16 +254,16 @@ stateDiagram-v2
     s_77726974696e67 --> s_717565756564: searchlight.rod-job.recover-writing
     s_717565756564 --> s_68656c64: searchlight.rod-job.recover-keys-queued
     s_68656c64 --> s_68656c64: searchlight.rod-job.recover-keys-held
+    s_636f6c6c656374696e67 --> s_68656c64: searchlight.rod-job.hold-model-unavailable-collecting
+    s_67726164696e67 --> s_68656c64: searchlight.rod-job.hold-model-unavailable-grading
+    s_77726974696e67 --> s_68656c64: searchlight.rod-job.hold-model-unavailable-writing
     s_636f6c6c656374696e67 --> s_68656c64: searchlight.rod-job.recover-keys-collecting
     s_67726164696e67 --> s_68656c64: searchlight.rod-job.recover-keys-grading
     s_77726974696e67 --> s_68656c64: searchlight.rod-job.recover-keys-writing
-    s_63616e63656c6c6564 --> s_6661696c6564: searchlight.rod-job.recover-lost-cancelled
     s_636f6c6c656374696e67 --> s_6661696c6564: searchlight.rod-job.recover-lost-collecting
-    s_6661696c6564 --> s_6661696c6564: searchlight.rod-job.recover-lost-failed
     s_67726164696e67 --> s_6661696c6564: searchlight.rod-job.recover-lost-grading
     s_68656c64 --> s_6661696c6564: searchlight.rod-job.recover-lost-held
     s_717565756564 --> s_6661696c6564: searchlight.rod-job.recover-lost-queued
-    s_737563636565646564 --> s_6661696c6564: searchlight.rod-job.recover-lost-succeeded
     s_77726974696e67 --> s_6661696c6564: searchlight.rod-job.recover-lost-writing
 ```
 

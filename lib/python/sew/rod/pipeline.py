@@ -25,14 +25,28 @@ from ..topic.grade import _redact_stance_text, stance_pairs, source_tier
 from ..topic.guards import OutboundGuard
 from .credentials import RunKeys
 from .deployment import ModelRoute
-from .estimate import REPORT_TOKENS
+from .estimate import GRADE_TOKENS, QUERY_TOKENS, REPORT_TOKENS
 from .jobs import TERMINAL
 from .request import RodError, decode_json
 from .retention import Receipt
-from .runtime import LocalRun
+from .runtime import MAX_MODEL_OUTPUT_TOKENS, LocalRun, ModelCallFailed
 from .transport import RunTransport, TransportError, model_target, profile_targets
 
 HTML_POLICY = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+
+
+class _QueryStop(Exception):
+    """Pass run stops through the shared writer's ValueError handler."""
+
+
+def seconds_until_deadline(document, record):
+    minutes = document["caps"]["deadline_minutes"]
+    if minutes is None:
+        return None
+    elapsed = (
+        datetime.now(UTC) - datetime.fromisoformat(record["created_at"])
+    ).total_seconds()
+    return minutes * 60 - elapsed
 
 
 class RunControl:
@@ -42,6 +56,7 @@ class RunControl:
         self.id = identifier
         self.hooks = hooks
         self.request = request
+        self.stage = "queued"
         self.cancelled = Event()
         self.stopping = Event()
         self.run_dir = desk.store.run_dir(identifier)
@@ -67,6 +82,7 @@ class RunControl:
         self._update(
             lambda record: self.desk._set_state(record, state, reason, retry_at)
         )
+        self.stage = state
 
     def progress(self, stage, done, total):
         self._update(
@@ -225,6 +241,17 @@ class _Checkpoints:
         return result
 
 
+def _output_limit_reached(target, body):
+    try:
+        if target.provider == "anthropic":
+            return body.get("stop_reason") == "max_tokens"
+        if target.provider == "xai":
+            return body["incomplete_details"]["reason"] == "max_output_tokens"
+        return body["choices"][0].get("finish_reason") == "length"
+    except (AttributeError, IndexError, KeyError, TypeError):
+        return False
+
+
 def _json_reply(target, body):
     try:
         if target.provider == "anthropic":
@@ -247,7 +274,14 @@ def _json_reply(target, body):
         if not isinstance(reply, dict):
             raise ValueError
         return reply
-    except (AttributeError, IndexError, KeyError, RecursionError, TypeError, ValueError):
+    except (
+        AttributeError,
+        IndexError,
+        KeyError,
+        RecursionError,
+        TypeError,
+        ValueError,
+    ):
         raise JudgeTransportError("response_not_json", retryable_reply=True) from None
 
 
@@ -259,11 +293,8 @@ def run_pipeline(control, document, byok):
         retention="standard", keys=document["keys"]
     )
     validate_execution(document, deployment)
-    minutes = document["caps"]["deadline_minutes"]
-    elapsed = (
-        datetime.now(UTC) - datetime.fromisoformat(record["created_at"])
-    ).total_seconds()
-    deadline = time.monotonic() + minutes * 60 - elapsed if minutes else None
+    remaining = seconds_until_deadline(document, record)
+    deadline = time.monotonic() + remaining if remaining is not None else None
     topic = parse_topic(document["topic_yaml"])
     receipt = Receipt(tuple(record["receipt"]["setups"]))
     for attr in fields(Receipt):
@@ -340,33 +371,50 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
     shared = load_shared()
     guard = OutboundGuard(topic.never_send)
 
-    def model(target, limit):
-        return lambda payload: _json_reply(
-            target, local.model(target, payload, max_output_tokens=limit)
-        )
+    def model(target, limit, *, grow_on_length=False):
+        def send(payload):
+            nonlocal limit
+            body = local.model(target, payload, max_output_tokens=limit)
+            if grow_on_length and _output_limit_reached(target, body):
+                limit = min(MAX_MODEL_OUTPUT_TOKENS, 2 * limit)
+                raise JudgeTransportError("model_output_limit", retryable_reply=True)
+            return _json_reply(target, body)
 
-    query = model(deployment.query_writer, 1500)
-    writer = model(deployment.writer, 2048)
-    verify = model(deployment.writer, 2048)
+        return send
+
+    query = model(deployment.query_writer, QUERY_TOKENS[1][1])
+    writer = verify = model(deployment.writer, GRADE_TOKENS[1][1])
     report_writer = model(deployment.writer, REPORT_TOKENS[1][1])
+
+    def query_for_writer(payload):
+        try:
+            return query(payload)
+        except TransportError as exc:
+            raise _QueryStop from exc
 
     def collect(qid, arm):
         setup = deployment.setups[arm]
         question = questions[qid]
         written = None
         if setup.profile.needs_writer:
-            written = checkpoints.get(
-                f"query:{qid}",
-                lambda: write_queries(
-                    query,
-                    shared,
-                    question,
-                    blocked_text=lambda text: guard.match(text) is not None,
-                ),
-            )
+            try:
+                written = checkpoints.get(
+                    f"query:{qid}",
+                    lambda: write_queries(
+                        query_for_writer,
+                        shared,
+                        question,
+                        blocked_text=lambda text: guard.match(text) is not None,
+                    ),
+                )
+            except _QueryStop as exc:
+                raise exc.__cause__ from None
 
         def gap(payload):
-            return query(payload), {"model_calls": 1, "status": "ok"}
+            try:
+                return query(payload), {"model_calls": 1, "status": "ok"}
+            except (JudgeTransportError, ModelCallFailed):
+                return None, {"model_calls": 1, "status": "model_error"}
 
         return local.collect(
             arm,
@@ -692,7 +740,13 @@ def _publication(
         def batch(self, tasks):
             for task in tasks:
                 target = pins[task.role]
-                send = model(target, 2048)
+                limit = REPORT_TOKENS[1][1]
+                if task.stage == "claim_inventory":
+                    # Allow for the verbatim quote, restated claim and JSON fields.
+                    report_bytes = len(task.payload["report"]["brief"].encode("utf-8"))
+                    limit = min(MAX_MODEL_OUTPUT_TOKENS, max(limit, report_bytes))
+
+                send = model(target, limit, grow_on_length=True)
 
                 def invoke():
                     if task.stage == "claim_inventory":

@@ -1,6 +1,7 @@
 """Research desk application shared by the HTTP and CLI adapters."""
 
 import json
+import logging
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -16,11 +17,21 @@ from .credentials import HOSTS, RunKeys, check_key, redact
 from .drafts import Draft, expand, freeze, require_acknowledgements
 from .jobs import TERMINAL, JobStore, encode, now
 from .options import ExpansionOptions, evaluate
-from .pipeline import RunControl, run_pipeline, validate_execution, validate_keys
+from .pipeline import (
+    RunControl,
+    run_pipeline,
+    seconds_until_deadline,
+    validate_execution,
+    validate_keys,
+)
 from .planner import plan
 from .request import RodError, finite_amount, validate_request
 from .retention import Receipt
+from .runtime import ModelTemporarilyUnavailable
 from .transport import TransportError
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class Refusal(RodError):
@@ -123,7 +134,7 @@ class Desk:
             for identifier, owner, record, document in self.store.rows("jobs"):
                 if (
                     record["retention"] != "standard"
-                    and record["reason"] != "not_resumable"
+                    and record["state"] not in TERMINAL
                 ):
                     hooks = self.store.hooks("run", owner, identifier)
                     self._set_state(record, "failed", "not_resumable")
@@ -133,6 +144,7 @@ class Desk:
                 elif (
                     record["retention"] == "standard"
                     and record["state"] not in TERMINAL
+                    and record["reason"] != "model_temporarily_unavailable"
                 ):
                     hooks = self.store.hooks("run", owner, identifier)
                     if record["keys"] == "byok":
@@ -446,6 +458,10 @@ class Desk:
                         )
                     self._finish(control, "succeeded", None)
                     return
+        except ModelTemporarilyUnavailable as exc:
+            reason = exc.reason
+            if document["retention"] == "standard":
+                state = "held"
         except TransportError as exc:
             if exc.reason in {
                 "deadline_exceeded",
@@ -459,8 +475,13 @@ class Desk:
                 "kernel_unavailable",
             }:
                 reason = exc.reason
-        except Exception:
-            pass
+        except Exception as exc:
+            LOGGER.warning(
+                "Desk run %s failed during %s (%s)",
+                control.id,
+                control.stage,
+                type(exc).__name__,
+            )
         finally:
             byok.clear()
         with self.store.lock:
@@ -484,7 +505,8 @@ class Desk:
                 self._set_state(record, state, reason)
                 self.store.put_job(owner, record, document)
                 self.store.save_receipt(control.id, record["receipt"])
-                control.hooks.settle()
+                if state in TERMINAL:
+                    control.hooks.settle()
             self._active.pop(control.id, None)
 
     @staticmethod
@@ -547,10 +569,18 @@ class Desk:
         with self.store.lock:
             with self.store.transaction():
                 record, document = self._job(owner, identifier, write=True)
-                if record["state"] != "held" or record["reason"] != "keys_required":
-                    raise Refusal(409, "The run is not waiting for keys.")
+                if record["state"] != "held" or record["reason"] not in {
+                    "keys_required",
+                    "model_temporarily_unavailable",
+                }:
+                    raise Refusal(409, "The run is not ready to resume.")
+                remaining = seconds_until_deadline(document, record)
+                if remaining is not None and remaining <= 0:
+                    raise Refusal(
+                        409, "The run deadline has expired (deadline_exceeded)."
+                    )
                 byok = body.get("byok", {})
-                validate_keys("byok", byok, document, self.deployment)
+                validate_keys(record["keys"], byok, document, self.deployment)
                 self._set_state(record, "queued")
                 self.store.put_job(owner, record, document)
             self._queue(

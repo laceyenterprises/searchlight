@@ -43,6 +43,10 @@ class TransportError(RodError):
         )
 
 
+class ProviderTransportUnavailable(OSError):
+    """The outbound transport returned no HTTP response."""
+
+
 @dataclass(frozen=True)
 class Target:
     provider: str
@@ -543,7 +547,7 @@ class RunTransport:
             meter=self.meter_http.get(),
         )
         if response is None:
-            raise OSError("provider_transport_unavailable")
+            raise ProviderTransportUnavailable("provider_transport_unavailable")
         if rule is not None and (failure := _failure(target, rule, response)):
             self._stop(failure)
         if not 200 <= response.status_code < 300:

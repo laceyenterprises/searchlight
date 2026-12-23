@@ -1090,7 +1090,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "The owner must supply fresh BYOK keys or the SDK kernel must release its own hold. Some holds have no retry time."
+          "deadEndEvidence": "The SDK kernel releases its own holds. The owner can resume a standard run held for keys or after transient model retries are exhausted, with fresh BYOK keys where required and before the original deadline."
         },
         {
           "name": "succeeded",
@@ -1331,6 +1331,27 @@
           "codeSource": "lib/python/sew/rod/desk.py:_recover"
         },
         {
+          "id": "searchlight.rod-job.hold-model-unavailable-collecting",
+          "from": "collecting",
+          "to": "held",
+          "trigger": "hold-model-unavailable-collecting",
+          "codeSource": "lib/python/sew/rod/desk.py:_work"
+        },
+        {
+          "id": "searchlight.rod-job.hold-model-unavailable-grading",
+          "from": "grading",
+          "to": "held",
+          "trigger": "hold-model-unavailable-grading",
+          "codeSource": "lib/python/sew/rod/desk.py:_work"
+        },
+        {
+          "id": "searchlight.rod-job.hold-model-unavailable-writing",
+          "from": "writing",
+          "to": "held",
+          "trigger": "hold-model-unavailable-writing",
+          "codeSource": "lib/python/sew/rod/desk.py:_work"
+        },
+        {
           "id": "searchlight.rod-job.recover-keys-collecting",
           "from": "collecting",
           "to": "held",
@@ -1352,24 +1373,10 @@
           "codeSource": "lib/python/sew/rod/desk.py:_recover"
         },
         {
-          "id": "searchlight.rod-job.recover-lost-cancelled",
-          "from": "cancelled",
-          "to": "failed",
-          "trigger": "recover-lost-cancelled",
-          "codeSource": "lib/python/sew/rod/desk.py:_recover"
-        },
-        {
           "id": "searchlight.rod-job.recover-lost-collecting",
           "from": "collecting",
           "to": "failed",
           "trigger": "recover-lost-collecting",
-          "codeSource": "lib/python/sew/rod/desk.py:_recover"
-        },
-        {
-          "id": "searchlight.rod-job.recover-lost-failed",
-          "from": "failed",
-          "to": "failed",
-          "trigger": "recover-lost-failed",
           "codeSource": "lib/python/sew/rod/desk.py:_recover"
         },
         {
@@ -1391,13 +1398,6 @@
           "from": "queued",
           "to": "failed",
           "trigger": "recover-lost-queued",
-          "codeSource": "lib/python/sew/rod/desk.py:_recover"
-        },
-        {
-          "id": "searchlight.rod-job.recover-lost-succeeded",
-          "from": "succeeded",
-          "to": "failed",
-          "trigger": "recover-lost-succeeded",
           "codeSource": "lib/python/sew/rod/desk.py:_recover"
         },
         {

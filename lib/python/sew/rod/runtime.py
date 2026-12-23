@@ -24,8 +24,26 @@ from .estimate import private_collection_upper, setup_range, steps
 from .planner import plan
 from .request import RodError, finite_amount
 from .retention import Receipt
-from .transport import RunTransport, TransportError, model_target, profile_targets
+from .transport import (
+    ProviderTransportUnavailable,
+    RunTransport,
+    TransportError,
+    model_target,
+    profile_targets,
+)
 from .zdr import find_rule
+
+
+MAX_MODEL_OUTPUT_TOKENS = 65_536
+
+
+class ModelCallFailed(TransportError):
+    """An ordinary model failure that optional stages can skip."""
+
+
+class ModelTemporarilyUnavailable(ModelCallFailed):
+    def __init__(self):
+        super().__init__("model_temporarily_unavailable")
 
 
 class LocalRun:
@@ -241,8 +259,10 @@ class LocalRun:
 
     def model(self, target, payload, *, max_output_tokens):
         """Send one bounded Local model call, using the caller's existing payload."""
-        self._check()
-        if type(max_output_tokens) is not int or not 1 <= max_output_tokens <= 65_536:
+        if (
+            type(max_output_tokens) is not int
+            or not 1 <= max_output_tokens <= MAX_MODEL_OUTPUT_TOKENS
+        ):
             raise TransportError("invalid_model_output_limit")
         endpoint = model_target(target)
         content = json.dumps(payload, ensure_ascii=False)
@@ -275,13 +295,16 @@ class LocalRun:
             timeout = (
                 min(120, self._deadline - time.monotonic()) if self._deadline else 120
             )
-            return self._http.request(
-                "POST",
-                endpoint.url,
-                headers={},
-                json_body=body,
-                timeout_seconds=max(0.01, timeout),
-            )
+            try:
+                return self._http.request(
+                    "POST",
+                    endpoint.url,
+                    headers={},
+                    json_body=body,
+                    timeout_seconds=max(0.01, timeout),
+                )
+            except ProviderTransportUnavailable:
+                return None
 
         def settle(response, _url, _body):
             if response is None or response.status_code != 200:
@@ -302,10 +325,24 @@ class LocalRun:
             )
             return cost, tokens
 
-        response = self._perform(upper, send, None, model_call=True, http_meter=settle)
-        if response.status_code != 200:
-            raise TransportError("model_call_failed")
-        return response.body
+        for delay in (0, 0.5, 1):
+            if delay:
+                self._sleep(delay)
+            response = self._perform(
+                upper, send, None, model_call=True, http_meter=settle
+            )
+            self._check()
+            if response is None:
+                continue
+            status = response.status_code
+            if status == 200:
+                return response.body
+            if status in (408, 429) or 500 <= status < 600:
+                continue
+            if status in (401, 403):
+                raise TransportError("model_call_failed")
+            raise ModelCallFailed("model_call_failed")
+        raise ModelTemporarilyUnavailable()
 
     def capture(self, url):
         self._check()
