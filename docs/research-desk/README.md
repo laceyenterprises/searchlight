@@ -177,7 +177,7 @@ Send JSON for every `POST` and `PATCH`, with `{}` if the route takes no fields. 
 
 Job states include `planned`, `queued`, `collecting`, `grading`, `writing`, `held`, `succeeded`, `failed` and `cancelled`. A held job carries `reason` and `retry_at`, which may be null. The desk reopens standard host-key jobs from their checkpoints after restart. Standard BYOK jobs hold for fresh keys. No-capture and ZDR runs retain a content-free receipt and become `failed` with reason `not_resumable`. Private draft content expires after an hour. Generated reports for standard runs are saved under the host's private desk state directory.
 
-`pool_cost` is empty on Local runs. The SDK adapter can supply entries with `unit`, `role`, `worker_class`, `usd` and `tokens` by kind (`input`, `output`, `reasoning`, `cache_read`, `cache_write`). Omit unreported token kinds. The job store owns budget admission and settlement and exposes operation-scoped hooks. The desk ships no-op user budget hooks and enforces each run's spend and model-call caps.
+`pool_cost` is empty on Local runs. The SDK adapter can supply entries with `unit`, `role`, `worker_class`, `usd` and `tokens` by kind (`input`, `output`, `reasoning`, `cache_read`, `cache_write`). Omit unreported token kinds. The job store owns budget admission and settlement and exposes operation-scoped hooks. The desk ships no-op user budget hooks and enforces each run's spend and model-call caps. Polled collection settles once per provider task using the finished cell receipt.
 
 ## Deployment settings and Python interfaces
 
@@ -188,16 +188,16 @@ The commands read the bench's own `SEW_CONFIG` file. Use the following keys in t
 | `rod.profile` | `team` by default. `public` requires BYOK and disables the agent route. |
 | `rod.listen.socket` | Unix socket path. Its parent must be desk-owned with mode `0700`. The socket is created with mode `0600`. |
 | `rod.listen.loopback_port` | IPv4 loopback port. Defaults to `8765`. Configure either this key or `socket`. |
-| `rod.allowed_origins` | Exact HTTP origins, required for proxy authentication. Single-user TCP defaults to its configured loopback origin. |
+| `rod.allowed_origins` | Exact HTTP origins, required for proxy authentication. Single-user TCP defaults to its configured loopback origin. TCP requests must also carry the bound loopback authority or an authority from this list in `Host`. |
 | `rod.auth.mode` | `single-user`, `proxy-header` for a private Unix socket, or `proxy-header+secret` for an authenticated proxy over either listener type. |
-| `rod.auth.unknown_identity` | Enrollment policy setting, `refuse` by default in `team` and `researcher` by default in `public`. |
+| `rod.auth.unknown_identity` | Defaults to `refuse` in `team` and `researcher` in `public`. Enrollment is unavailable in this release. Proxy modes refuse to start with `refuse`. With `researcher`, every authenticated identity forwarded by the proxy is admitted, so the proxy must enforce desk access. |
 | `rod.auth.identity_header` | Trusted identity header, defaults to `Tailscale-User-Login`. The proxy replaces client-supplied copies. |
 | `rod.auth.secret_header` | Trusted secret header, defaults to `X-Rod-Proxy-Secret`. The proxy replaces client-supplied copies. |
 | `rod.auth.secret_env` | Environment variable name, defaults to `ROD_PROXY_SECRET`. In `proxy-header+secret` mode the value must be at least 32 UTF-8 bytes. |
 | `rod.kernel` | `local` by default, or `host` or `command` for a deployment with an SDK kernel adapter. No capture and ZDR use direct Local API routes. The desk's Local pipeline supports direct API models and configured local subscription routes. |
 | `rod.worker_classes` | Maps `query_writer`, `writer`, `extraction`, `verification`, `brief`, `judge` and `agent` to lists of `{ class, vendor }` entries for the SDK adapter. Use catalog provider IDs, including `xai` for Grok. |
-| `rod.budgets.monthly_usd` | Default monthly dollar cap for enrollment. |
-| `rod.budgets.per_run_usd` | Default per-run dollar cap for enrollment. |
+| `rod.budgets.monthly_usd` | Reserved monthly enrollment cap. The built-in budget hooks do not enforce it. |
+| `rod.budgets.per_run_usd` | Reserved per-run enrollment cap. The built-in budget hooks do not enforce it. |
 | `rod.retention_modes` | List of exposed retention modes, with all three enabled by default. |
 | `rod.byok_self_attestation` | Defaults to `true`. The catalog and compatibility responses expose the setting as read-only. |
 

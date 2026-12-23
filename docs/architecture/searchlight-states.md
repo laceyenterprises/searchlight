@@ -1,5 +1,7 @@
 # Searchlight state machines
 
+When the desk restarts, unfinished topic expansions receive `not_resumable`. The desk preserves standard drafts and existing failure reasons and settles only the interrupted operations.
+
 <!-- smv:state-machines:start -->
 
 ### State machine contracts

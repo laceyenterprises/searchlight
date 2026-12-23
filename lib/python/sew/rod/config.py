@@ -125,6 +125,11 @@ def load_config(env=None):
             pass
         if len(secret) < 32:
             raise RodError("Proxy secret must contain at least 32 UTF-8 bytes.")
+    if mode != "single-user" and unknown == "refuse":
+        raise RodError(
+            "Proxy mode cannot enforce rod.auth.unknown_identity=refuse without "
+            "enrollment. Set researcher only behind a proxy that authorizes desk users."
+        )
     classes = _section(
         section.get("worker_classes", {}), " ".join(ROLES), "rod.worker_classes"
     )

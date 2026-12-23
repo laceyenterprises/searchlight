@@ -199,7 +199,11 @@ class LocalRun:
             if setup.provider in {"anthropic", "xai", "openai", "gemini"}:
                 tokens, _, _ = _native_tokens(setup.provider, evidence)
             metering = cell.get("cost", {})
-            accepted = cell.get("status") in {"ok", "partial", "empty", "refused"}
+            accepted = (
+                metering.get("basis") == "measured"
+                if profile.poll and not profile.harness
+                else cell.get("status") in {"ok", "partial", "empty", "refused"}
+            )
             cost = (
                 metering.get("usd")
                 if accepted
@@ -227,9 +231,9 @@ class LocalRun:
         cell = self._perform(
             upper,
             collect,
-            settle if profile.harness else None,
+            settle if profile.harness or profile.poll else None,
             model_call=bool(profile.harness),
-            http_meter=None if profile.harness else meter_http,
+            http_meter=None if profile.harness or profile.poll else meter_http,
         )
         if cell.get("status") not in {"ok", "partial"}:
             raise TransportError("collection_failed")

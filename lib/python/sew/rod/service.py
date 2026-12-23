@@ -110,6 +110,10 @@ class DeskHandler(BaseHTTPRequestHandler):
 
     def _handle(self):
         try:
+            if self.server.address_family == socket.AF_INET:
+                host = self._header("Host")
+                if host is None or host.lower() not in self.server.allowed_hosts:
+                    raise Refusal(403, "A trusted Host is required.")
             route = urlsplit(self.path)
             if route.scheme or route.netloc:
                 raise missing()
@@ -292,7 +296,13 @@ def listener(config, stack):
             raise RodError(
                 "Could not open the configured private desk socket."
             ) from None
-    return stack.enter_context(_Server(("127.0.0.1", config.port), DeskHandler))
+    server = stack.enter_context(_Server(("127.0.0.1", config.port), DeskHandler))
+    host, port = server.server_address
+    server.allowed_hosts = {urlsplit(origin).netloc.lower() for origin in config.origins}
+    server.allowed_hosts.add(f"{host}:{port}")
+    if port == 80:
+        server.allowed_hosts.add(host)
+    return server
 
 
 def serve(config):

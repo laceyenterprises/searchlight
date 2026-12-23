@@ -920,7 +920,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "The expansion adapter supplies a request timeout. The desk records a sanitized failure reason after an expansion fails or the process restarts."
+          "deadEndEvidence": "The expansion adapter supplies a request timeout. The desk records a sanitized failure reason after an expansion fails. On restart it marks unfinished expansion not_resumable and preserves stored standard drafts and existing failure reasons."
         },
         {
           "name": "awaiting_review",

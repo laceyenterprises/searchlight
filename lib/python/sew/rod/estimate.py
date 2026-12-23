@@ -80,6 +80,7 @@ def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, .
                 deployment.writer,
                 priors.get("report_writer", REPORT_TOKENS),
                 "sew.insight.rubric_reports.writer_payload",
+                call_limit=2 * count * len(search),
             )
         )
     if request.diligence == "verified":

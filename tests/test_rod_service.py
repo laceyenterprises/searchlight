@@ -1,4 +1,5 @@
 import json
+import os
 import socket
 import stat
 from contextlib import ExitStack, closing, contextmanager
@@ -22,8 +23,9 @@ from sew.rod.budget import BudgetContext
 from sew.rod.config import load_config
 from sew.rod.desk import Desk
 from sew.rod.drafts import ExpansionReply
-from sew.rod.jobs import owner_id
+from sew.rod.jobs import JobStore, owner_id
 from sew.rod.request import RodError
+from sew.rod.runtime import LocalRun
 from sew.rod.service import UnixConnection, listener
 
 ORIGIN = "https://desk.example"
@@ -206,7 +208,7 @@ def test_startup_and_socket_permissions(config):
     with pytest.raises(RodError, match="allowed_origins"):
         make(auth={"mode": "proxy-header+secret"}, allowed_origins=[])
     with pytest.raises(RodError, match="Unix socket"):
-        make(auth={"mode": "proxy-header"})
+        make(auth={"mode": "proxy-header", "unknown_identity": "researcher"})
     for secret in (None, "", "é" * 15 + "x"):
         env.clear()
         if secret is not None:
@@ -214,7 +216,10 @@ def test_startup_and_socket_permissions(config):
         with pytest.raises(RodError, match="32 UTF-8 bytes"):
             make(auth={"mode": "proxy-header+secret", "secret_env": "DESK_TEST_SECRET"})
     env["DESK_TEST_SECRET"] = "é" * 16
-    make(auth={"mode": "proxy-header+secret", "secret_env": "DESK_TEST_SECRET"})
+    with pytest.raises(
+        RodError, match="cannot enforce rod.auth.unknown_identity=refuse"
+    ):
+        make(auth={"mode": "proxy-header+secret", "secret_env": "DESK_TEST_SECRET"})
     with pytest.raises(RodError, match="canonical"):
         make(worker_classes={"agent": [{"class": "test", "vendor": "grok"}]})
     make(worker_classes={"agent": [{"class": "test", "vendor": "xai"}]})
@@ -234,7 +239,14 @@ def test_startup_and_socket_permissions(config):
             make(**row)
     with TemporaryDirectory(prefix="rod-") as root:
         path = Path(root) / "desk.sock"
-        cfg = make(listen={"socket": str(path)}, auth={"mode": "proxy-header"})
+        with pytest.raises(
+            RodError, match="cannot enforce rod.auth.unknown_identity=refuse"
+        ):
+            make(listen={"socket": str(path)}, auth={"mode": "proxy-header"})
+        cfg = make(
+            listen={"socket": str(path)},
+            auth={"mode": "proxy-header", "unknown_identity": "researcher"},
+        )
         with ExitStack() as stack:
             server = listener(cfg, stack)
             assert server.address_family == socket.AF_UNIX
@@ -258,7 +270,14 @@ def test_every_write_enforces_csrf(config, mode):
             if mode == "proxy-header"
             else {}
         )
-        cfg = make(auth={"mode": mode, "secret_env": "DESK_TEST_SECRET"}, **options)
+        cfg = make(
+            auth={
+                "mode": mode,
+                "secret_env": "DESK_TEST_SECRET",
+                "unknown_identity": "researcher",
+            },
+            **options,
+        )
         credentials = (
             {
                 "Tailscale-User-Login": "owner",
@@ -438,7 +457,13 @@ def test_expansion_hooks(config, monkeypatch, retention, error):
 
 def test_api_plan_confirmation_and_private_reports(config, tmp_path):
     make, env = config
-    cfg = make(auth={"mode": "proxy-header+secret", "secret_env": "DESK_TEST_SECRET"})
+    cfg = make(
+        auth={
+            "mode": "proxy-header+secret",
+            "secret_env": "DESK_TEST_SECRET",
+            "unknown_identity": "researcher",
+        }
+    )
     transport = FakeTransport()
     secret = uuid4().hex
     headers = {
@@ -533,6 +558,7 @@ def test_api_plan_confirmation_and_private_reports(config, tmp_path):
         assert client("GET", path + "/evidence")[0] == 404
         assert client("PATCH", path + "/sharing", {"sharing": "team"})[0] == 400
         bundle = client("GET", path + "/report?format=bundle")[2]
+        assert bundle["json"]["receipt"] == result[2]["receipt"]
         for kind in ("md", "json", "html"):
             assert client("GET", path + f"/report?format={kind}")[2] == bundle[kind]
         assert "cannot be reproduced" in bundle["md"]
@@ -546,7 +572,13 @@ def test_api_plan_confirmation_and_private_reports(config, tmp_path):
 
 def test_frozen_topic_revision_and_private_visibility(config):
     make, env = config
-    cfg = make(auth={"mode": "proxy-header+secret", "secret_env": "DESK_TEST_SECRET"})
+    cfg = make(
+        auth={
+            "mode": "proxy-header+secret",
+            "secret_env": "DESK_TEST_SECRET",
+            "unknown_identity": "researcher",
+        }
+    )
     headers = {
         "Origin": ORIGIN,
         "Content-Type": "application/json",
@@ -871,6 +903,8 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
     )
 
     class Models:
+        malformed = set()
+
         def request(self, method, url, *, json_body, **_):
             if "api.x.ai" in url:
                 return HttpResponse(
@@ -931,6 +965,9 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
                 else:
                     pytest.fail(f"Unexpected contract {key}")
             text = json.dumps(reply)
+            if key in {"claims", "answer"} and key not in self.malformed:
+                self.malformed.add(key)
+                text = "Unstructured reply" if key == "claims" else "[]"
             return HttpResponse(
                 200,
                 {
@@ -945,7 +982,8 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
                 },
             )
 
-    desk = Desk(cfg, transport=Models())
+    models = Models()
+    desk = Desk(cfg, transport=models)
     try:
         work = {
             **request(retention),
@@ -968,6 +1006,8 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
         desk._executor.drain()
         assert desk.run(OWNER, record["id"], None)["state"] == "succeeded"
         report = desk.report(OWNER, record["id"], None)["json"]
+        assert models.malformed == {"claims", "answer"}
+        assert report["briefs"][0]["answer"]
         assert report["verification"]["supported"] == 2
         assert report["rubric"]["version"] == "report-quality-v1"
         assert set(report["rubric"]["judges"].values()) == {"anthropic", "openai"}
@@ -979,5 +1019,229 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
             assert {p.name for p in desk.store.run_dir(record["id"]).iterdir()} == {
                 "receipt.json"
             }
+    finally:
+        desk.close()
+
+
+def test_tcp_host_allowlist(config):
+    make, _ = config
+    with api(make(), transport=FakeTransport()) as (call, _):
+        assert call("GET", "/v1/runs")[0] == 200
+        assert call("GET", "/v1/runs", headers={"Host": "desk.example"})[0] == 200
+        plan = call("POST", "/v1/plans", {"request": request("no_capture")})[2]
+        run = call(
+            "POST",
+            "/v1/runs",
+            {
+                "confirm_token": plan["confirm_token"],
+                "byok": {"xai": uuid4().hex},
+                **ACKS,
+            },
+        )[2]
+        report = f"/v1/runs/{run['id']}/report"
+        eventually(lambda: call("GET", report), lambda result: result[0] == 200)
+        headers = {
+            "Host": "untrusted.example",
+            "Origin": ORIGIN,
+            "Content-Type": "application/json",
+        }
+        for path in ("/v1/runs", report, f"/v1/topics/{uuid4().hex}"):
+            assert call("GET", path, headers=headers)[0] == 403
+        assert call("POST", "/v1/topics", {"topic": TOPIC}, headers)[0] == 403
+
+
+def test_cli_expansion_state_can_open_desk(config, monkeypatch, tmp_path):
+    make, _ = config
+    cfg = make()
+    root = cfg.host.state_root("sew")
+    monkeypatch.setenv("SEW_STATE_ROOT", str(root))
+    monkeypatch.setenv("SEW_MODE", "standalone")
+    monkeypatch.setattr(
+        "sew.rod.cli._direct_expansion",
+        lambda _: ExpansionReply(
+            {"questions": [QUESTION]}, {"input": 60, "output": 10}
+        ),
+    )
+    monkeypatch.setenv("OPENAI_API_KEY", uuid4().hex)
+    topic = tmp_path / "topic.yaml"
+    topic.write_text(yaml.safe_dump(TOPIC))
+    mask = os.umask(0o022)
+    try:
+        assert main(["rod", "expand", "--topic", str(topic)]) == 0
+    finally:
+        os.umask(mask)
+    state = root / "rod"
+    assert stat.S_IMODE(state.stat().st_mode) == 0o700
+    assert list((state / "drafts").glob("*.json"))
+    state.chmod(0o755)
+    store = JobStore(state)
+    try:
+        assert stat.S_IMODE(state.stat().st_mode) == 0o700
+    finally:
+        store.close()
+    alias = root / "alias"
+    alias.symlink_to(state, target_is_directory=True)
+    with pytest.raises(RodError, match="desk-owned directory"):
+        JobStore(alias)
+
+
+def test_restart_keeps_interrupted_and_failed_topic_documents(config, monkeypatch):
+    make, _ = config
+    cfg = make()
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    events = []
+    monkeypatch.setattr(JobStore, "budget_hooks", lambda *_: Hooks(events))
+
+    def fail(_call):
+        raise RuntimeError
+
+    body = {"topic": TOPIC, "keys": "byok", "byok": {"openai": uuid4().hex}}
+    desk = Desk(cfg, expander=fail)
+    try:
+        failed = desk.create_topic(OWNER, body)["id"]
+        desk._executor.drain()
+        interrupted = desk.create_topic(OWNER, body)["id"]
+        before = {i: draft for i, _, _, draft in desk.store.rows("topics")}
+        assert all(before.values())
+    finally:
+        desk.close()
+    for _ in range(2):
+        desk = Desk(cfg)
+        try:
+            topics = {
+                i: (record, draft) for i, _, record, draft in desk.store.rows("topics")
+            }
+            assert {i: draft for i, (_, draft) in topics.items()} == before
+            assert topics[failed][0]["reason"] == "expansion_failed"
+            assert topics[interrupted][0]["reason"] == "not_resumable"
+            assert events.count(("settle",)) == 2
+        finally:
+            desk.close()
+
+
+@pytest.mark.parametrize(
+    "setup,vendor",
+    [
+        ("parallel.research.pro", "parallel"),
+        ("openai-responses.research", "openai"),
+    ],
+)
+def test_polled_collection_settles_once(config, monkeypatch, setup, vendor):
+    make, _ = config
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
+    events = []
+    if vendor == "parallel":
+        complete = {"status": "completed", "processor": "pro"}
+        replies = [
+            {"run_id": "run_123", "status": "queued"},
+            {"status": "running"},
+            complete,
+            {"run": complete, "output": {"content": "Published public standards."}},
+        ]
+    else:
+        replies = [
+            {"id": "resp_123", "status": "queued"},
+            {"status": "in_progress"},
+            {
+                "status": "completed",
+                "output_text": "Published public standards.",
+                "usage": {"input_tokens": 100, "output_tokens": 50},
+            },
+        ]
+    responses = iter(replies)
+
+    class Polling:
+        def request(self, method, url, **_):
+            events.append(("provider", method))
+            return HttpResponse(200, next(responses))
+
+    desk = Desk(make(), transport=Polling())
+    monkeypatch.setattr(desk.store, "budget_hooks", lambda *_: Hooks(events))
+    try:
+        work = {**request(), "setups": [setup], "budget": {"max_usd": 50}}
+        planned = desk.make_plan(OWNER, {"request": work})
+        job = desk.launch(
+            OWNER,
+            {
+                "confirm_token": planned["confirm_token"],
+                "byok": {vendor: uuid4().hex},
+            },
+        )
+        desk._executor.drain()
+        record, _ = desk._job(OWNER, job["id"])
+        assert record["state"] == "succeeded", (record, events)
+        admit, start, *calls, finish, settle = events
+        assert admit[0] == "admit" and start[0] == "start"
+        assert calls == [("provider", "POST")] + [("provider", "GET")] * (
+            len(replies) - 1
+        )
+        assert finish == ("finish", start[1], record["spend_usd"])
+        assert settle == ("settle",)
+        assert 0 < record["spend_usd"] < work["budget"]["max_usd"]
+        assert not record["receipt"]["cost_unknown"]
+        assert record["accounting"]["allowance_usd"] == pytest.approx(
+            record["spend_usd"]
+        )
+    finally:
+        desk.close()
+
+
+def test_report_writer_retries_bad_reply(config, monkeypatch):
+    make, _ = config
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    monkeypatch.setattr("sew.rod.pipeline.write_queries", lambda *_, **__: {})
+    monkeypatch.setattr(
+        LocalRun,
+        "collect",
+        lambda *_, **__: {
+            "items": [
+                {"url": "https://example.org/standards", "text": "Public standards"}
+            ],
+        },
+    )
+    limits = []
+
+    def model(_self, _target, payload, *, max_output_tokens):
+        assert "brief" in payload["response_contract"]
+        limits.append(max_output_tokens)
+        text = (
+            "unfinished" if len(limits) == 1 else '{"brief": "Published guidance [1]."}'
+        )
+        return {
+            "choices": [{"message": {"content": text}}],
+            "content": [{"type": "text", "text": text}],
+        }
+
+    monkeypatch.setattr(LocalRun, "model", model)
+    desk = Desk(make())
+    try:
+        planned = desk.make_plan(
+            OWNER,
+            {
+                "request": {
+                    **request(),
+                    "routes": ["search_writer"],
+                    "setups": ["brave.search"],
+                }
+            },
+        )
+        vendors = {
+            "brave",
+            desk.deployment.writer.provider,
+            desk.deployment.query_writer.provider,
+        }
+        job = desk.launch(
+            OWNER,
+            {
+                "confirm_token": planned["confirm_token"],
+                "byok": {vendor: uuid4().hex for vendor in vendors},
+            },
+        )
+        desk._executor.drain()
+        record = desk.run(OWNER, job["id"], None)
+        assert record["state"] == "succeeded", record
+        assert limits == [6000, 6000]
+        assert "Published guidance" in desk.report(OWNER, job["id"], None)["md"]
     finally:
         desk.close()

@@ -34,6 +34,7 @@ from .drafts import (
     expand,
     freeze,
 )
+from .jobs import prepare_state_root
 from .options import ExpansionOptions, catalog, kit_catalog
 from .planner import plan
 from .request import RodError, decode_json, load_request, read_json
@@ -54,6 +55,7 @@ def _persist(draft: Draft) -> None:
     if draft.retention != "standard":
         raise RodError("No capture and ZDR drafts stay in memory.")
     path = _draft_path(draft.id)
+    prepare_state_root(StandaloneHost().state_root() / "rod")
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     write_artifact(
         path,
@@ -98,6 +100,7 @@ def _read_draft(draft_id: str) -> Draft | None:
 
 
 def _record_receipt(receipt: dict) -> None:
+    prepare_state_root(StandaloneHost().state_root() / "rod")
     root = _state_dir("receipts")
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     write_artifact(

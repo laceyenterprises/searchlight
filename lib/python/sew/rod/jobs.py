@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import UTC, datetime
 from fcntl import LOCK_EX, LOCK_NB, flock
+from pathlib import Path
 from threading import RLock
 
 from ..insight.receipts import _write_atomic
@@ -55,15 +56,29 @@ class OperationHooks:
             self._settled = True
 
 
+def prepare_state_root(root):
+    root = Path(root).expanduser()
+    private_path(root)
+    error = "The desk state requires a desk-owned directory with mode 0700."
+    try:
+        root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            info = os.fstat(fd)
+            if info.st_uid != os.geteuid():
+                raise RodError(error)
+            if stat.S_IMODE(info.st_mode) != 0o700:
+                os.fchmod(fd, 0o700)
+        finally:
+            os.close(fd)
+    except OSError:
+        raise RodError(error) from None
+    return private_path(root)
+
+
 class JobStore:
     def __init__(self, root):
-        self.root = private_path(root)
-        self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
-        info = self.root.stat()
-        if info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o700:
-            raise RodError(
-                "The desk state requires a desk-owned directory with mode 0700."
-            )
+        self.root = prepare_state_root(root)
         self._lock_fd = os.open(
             self.root / "desk.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600
         )

@@ -141,10 +141,10 @@ class Desk:
                         self._set_state(record, "queued")
                         ready.append((owner, record, document, {}, hooks))
                     self.store.put_job(owner, record, document)
-            for identifier, owner, record, _ in self.store.rows("topics"):
-                if record["state"] == "expanding":
+            for identifier, owner, record, document in self.store.rows("topics"):
+                if record["state"] == "expanding" and record["reason"] is None:
                     record["reason"] = "not_resumable"
-                    self.store.put_topic(owner, record)
+                    self.store.put_topic(owner, record, document)
                     self.store.hooks("expansion", owner, identifier).settle()
         for args in ready:
             self._queue(*args)
@@ -591,8 +591,11 @@ class Desk:
                 bundle = self.store.artifacts.get(owner, f"report:{identifier}")
                 if bundle is None:
                     raise missing()
-                return bundle
-            return self._artifact(identifier, "report.json")
+            else:
+                bundle = self._artifact(identifier, "report.json")
+            if isinstance(bundle.get("json"), dict) and "receipt" in bundle["json"]:
+                bundle["json"]["receipt"] = record["receipt"]
+            return bundle
 
     def evidence(self, owner, identifier, fetch_site):
         record, _ = self._job(owner, identifier, fetch_site=fetch_site)

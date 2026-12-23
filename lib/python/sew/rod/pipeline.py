@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from ..insight import grade, rubric, rubric_reports
 from ..insight.catalog import load_shared
 from ..insight.queries import write_queries
+from ..judge_transport import JudgeTransportError
 from ..kernel import HostKernel, KernelError, run_units
 from ..kernel.contract import parse_timestamp
 from ..topic.artifacts import json_bytes, sha256, write_artifact
@@ -24,8 +25,9 @@ from ..topic.grade import _redact_stance_text, stance_pairs, source_tier
 from ..topic.guards import OutboundGuard
 from .credentials import RunKeys
 from .deployment import ModelRoute
+from .estimate import REPORT_TOKENS
 from .jobs import TERMINAL
-from .request import RodError
+from .request import RodError, decode_json
 from .retention import Receipt
 from .runtime import LocalRun
 from .transport import RunTransport, TransportError, model_target, profile_targets
@@ -224,23 +226,29 @@ class _Checkpoints:
 
 
 def _json_reply(target, body):
-    if target.provider == "anthropic":
-        text = "".join(
-            part["text"] for part in body["content"] if part["type"] == "text"
-        )
-    elif target.provider == "xai":
-        text = body.get("output_text") or "".join(
-            part["text"]
-            for item in body["output"]
-            for part in item.get("content", [])
-            if part["type"] == "output_text"
-        )
-    else:
-        text = body["choices"][0]["message"]["content"]
-    text = text.strip()
-    if text.startswith("```json\n") and text.endswith("```"):
-        text = text[8:-3]
-    return json.loads(text)
+    try:
+        if target.provider == "anthropic":
+            text = "".join(
+                part["text"] for part in body["content"] if part["type"] == "text"
+            )
+        elif target.provider == "xai":
+            text = body.get("output_text") or "".join(
+                part["text"]
+                for item in body["output"]
+                for part in item.get("content", [])
+                if part["type"] == "output_text"
+            )
+        else:
+            text = body["choices"][0]["message"]["content"]
+        text = text.strip()
+        if text.startswith("```json\n") and text.endswith("```"):
+            text = text[8:-3]
+        reply = decode_json(text.encode("utf-8"))
+        if not isinstance(reply, dict):
+            raise ValueError
+        return reply
+    except (AttributeError, IndexError, KeyError, RecursionError, TypeError, ValueError):
+        raise JudgeTransportError("response_not_json", retryable_reply=True) from None
 
 
 def run_pipeline(control, document, byok):
@@ -340,6 +348,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
     query = model(deployment.query_writer, 1500)
     writer = model(deployment.writer, 2048)
     verify = model(deployment.writer, 2048)
+    report_writer = model(deployment.writer, REPORT_TOKENS[1][1])
 
     def collect(qid, arm):
         setup = deployment.setups[arm]
@@ -498,8 +507,10 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
         if deployment.setups[arm].profile.kind == "results":
             material = checkpoints.get(
                 f"report:{qid}:{arm}",
-                lambda: rubric_reports.writer_brief(
-                    writer(rubric_reports.writer_payload(questions[qid]["text"], cell))
+                lambda: grade._ask(
+                    report_writer,
+                    rubric_reports.writer_payload(questions[qid]["text"], cell),
+                    rubric_reports.writer_brief,
                 ),
             )
             reports[qid, arm] = material, [item["url"] for item in cell["items"]]
