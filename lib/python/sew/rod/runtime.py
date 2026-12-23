@@ -5,11 +5,12 @@ from __future__ import annotations
 import json
 import time
 from collections.abc import Mapping
+from dataclasses import replace
 from datetime import UTC, datetime
 from uuid import uuid4
 
 from ..cost_model import model_cost
-from ..insight.capture import capture_direct
+from ..insight.capture import capture_page
 from ..insight.catalog import load_shared, placeholders
 from ..insight.cost import _native_tokens, usage_evidence
 from ..insight.run import execute_cell
@@ -18,11 +19,12 @@ from ..topic.guards import OutboundGuard
 from .budget import NO_BUDGET
 from .credentials import RunKeys
 from .drafts import require_acknowledgements
-from .estimate import setup_range, steps
+from .estimate import private_collection_upper, steps
 from .planner import plan
 from .request import RodError, finite_amount
 from .retention import Receipt
 from .transport import RunTransport, TransportError, model_target, profile_targets
+from .zdr import find_rule
 
 
 class LocalRun:
@@ -35,7 +37,17 @@ class LocalRun:
     kernel = "local"
 
     def __init__(
-        self, document, deployment, keys, gated, receipt, save, hooks, *, fetch_page
+        self,
+        document,
+        deployment,
+        keys,
+        gated,
+        receipt,
+        save,
+        hooks,
+        *,
+        fetch_page,
+        deadline,
     ):
         self.plan = document
         self.checkpoints = {}
@@ -46,9 +58,7 @@ class LocalRun:
         self._save = save
         self._hooks = hooks
         self._fetch_page = fetch_page
-        self._deadline = None
-        if minutes := document["caps"]["deadline_minutes"]:
-            self._deadline = time.monotonic() + minutes * 60
+        self._deadline = deadline
         self._remaining = document["caps"]["max_usd"] - gated.spent
         self._model_calls = document["caps"]["max_model_calls"]
         self._guard = OutboundGuard(parse_topic(document["topic_yaml"]).never_send)
@@ -89,20 +99,15 @@ class LocalRun:
             raise TransportError("unplanned_provider_route")
         setup = self._deployment.setups[setup_id]
         profile = setup.profile
-        _, upper = setup_range(setup, self._deployment.prices)
-        if setup.provider == "firecrawl" and profile.operation == "search":
-            rate = self._deployment.prices.vendors["firecrawl"][
-                "usd_per_credit_upper_bound"
-            ]
-            results = profile.params.get("limit", profile.top_k)
-            # Plan for end-to-end search and a scrape per result, including
-            # repeat queries from profile variants.
-            upper = (
-                rate
-                * (max(10, results) + results)
-                * max(profile.fanout, 1)
-                * (2 if profile.followup else 1)
-            )
+        upper = private_collection_upper(setup, self._deployment.prices)
+        if (
+            self.plan["retention"] == "zdr"
+            and profile.poll
+            and setup.provider == "openai"
+        ):
+            rule = find_rule(self._deployment, setup.provider, setup.provider_route)
+            if "background" in rule.disabled_features:
+                profile = replace(profile, poll=None)
         run_date = datetime.now(UTC).date()
         values = placeholders(
             question,
@@ -218,7 +223,10 @@ class LocalRun:
                 raise TransportError("credential_in_content")
 
         guard(url)
-        page = self._fetch_page(url, guard=guard)
+        if self._fetch_page is None:
+            page = capture_page(url, guard=guard, stop_at=self._deadline)
+        else:
+            page = self._fetch_page(url, guard=guard)
         if self._keys.contains(page):
             raise TransportError("credential_in_response")
         return page
@@ -240,7 +248,7 @@ def run_private(
     byok=None,
     resolver=None,
     transport=None,
-    fetch_page=capture_direct,
+    fetch_page=None,
     get_draft=None,
     hooks=NO_BUDGET,
     budget_context=None,
@@ -290,7 +298,7 @@ def _run_private(
         raise RodError("An API key appears in the request.")
     guarded = None
     local = None
-    reason = None
+    reason = "not_resumable"
     admitted = False
 
     def save_probe(fee):
@@ -314,6 +322,8 @@ def _run_private(
             )
             if step.model
         ]
+        minutes = document["caps"]["deadline_minutes"]
+        deadline = time.monotonic() + minutes * 60 if minutes else None
         guarded = RunTransport(
             request,
             deployment,
@@ -324,6 +334,7 @@ def _run_private(
             transport=transport,
             hooks=hooks,
             record_probe=save_probe,
+            deadline=deadline,
         )
         if not hooks.admit(request.budget.max_usd):
             raise TransportError("budget_refused")
@@ -340,6 +351,7 @@ def _run_private(
             store.save,
             hooks,
             fetch_page=fetch_page,
+            deadline=deadline,
         )
         report = pipeline(local)
         if guarded.failure:
@@ -347,8 +359,13 @@ def _run_private(
         if keys.contains(report):
             raise TransportError("credential_in_response")
         store.artifacts.put(owner, receipt.run_id, report)
+        reason = None
     except TransportError as exc:
         reason = exc.reason if exc.reason in _PUBLIC_REASONS else "run_failed"
+    except RodError:
+        reason = "run_failed"
+        if not admitted:
+            raise
     except Exception:
         reason = "run_failed"
     finally:

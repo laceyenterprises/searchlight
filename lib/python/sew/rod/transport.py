@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import re
+import time
 from collections.abc import Mapping
 from dataclasses import dataclass
 from urllib.parse import urlsplit
@@ -165,10 +166,10 @@ def apply_controls(target, rule, body):
     if target.provider in {"openai", "xai"}:
         payload["store"] = False
     if rule.basis == "default_endpoint" and target.provider == "parallel":
-        if (
-            urlsplit(target.url).hostname != "api.eu.parallel.ai"
-            or payload.get("mode") != "basic"
-        ):
+        if urlsplit(target.url).hostname != "eu.parallel.ai" or (
+            target.route,
+            payload.get("mode"),
+        ) not in {("search.eu.basic", "basic"), ("extract.eu.fast", "fast")}:
             raise TransportError("zdr_route_unavailable")
         payload.pop("advanced_settings", None)
     if "tools" in payload:
@@ -216,7 +217,7 @@ def _failure(target, rule, response, *, probe=False):
         field, value = rule.refusal
         if isinstance(body, Mapping) and body.get(field) == value:
             return "zdr_attestation_required"
-    if rule.basis == "verified_header" and (ok or not probe):
+    if rule.basis == "verified_header" and ok:
         headers = {name.lower(): value for name, value in response.headers.items()}
         header = (
             rule.verification
@@ -288,6 +289,7 @@ class RunTransport:
         transport=None,
         hooks=NO_BUDGET,
         record_probe=None,
+        deadline=None,
     ):
         if request.keys != keys.mode:
             raise TransportError("key_mode_mismatch")
@@ -299,6 +301,7 @@ class RunTransport:
         self._hooks = hooks
         self._record_probe = record_probe
         self._cap = cap
+        self._deadline = deadline
         self._spent = 0.0
         self._probes = {}
         self._ready = False
@@ -373,6 +376,11 @@ class RunTransport:
         }
         if self._keys.contains([url, headers, body]):
             self._stop("credential_in_content")
+        if self._deadline is not None:
+            remaining = self._deadline - time.monotonic()
+            if remaining <= 0:
+                self._stop("deadline_exceeded")
+            timeout = min(timeout, remaining)
         try:
             response = self._transport.request(
                 method,
@@ -483,6 +491,6 @@ class RunTransport:
             raise OSError("provider_transport_unavailable")
         if rule is not None and (failure := _failure(target, rule, response)):
             self._stop(failure)
-        if response.status_code >= 300:
+        if not 200 <= response.status_code < 300:
             return HttpResponse(response.status_code, None)
         return response

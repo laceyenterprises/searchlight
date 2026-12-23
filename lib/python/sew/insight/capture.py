@@ -352,19 +352,22 @@ def capture_direct(url: str, *, guard=None) -> dict:
     raise AssertionError("unreachable")
 
 
-def _child_command() -> list[str]:
-    return [
+def _child_command(*, guarded=False) -> list[str]:
+    command = [
         sys.executable,
         "-c",
         "import sys; sys.path.insert(0, sys.argv[1]); "
-        "from sew.insight.capture import child_main; child_main()",
+        "from sew.insight.capture import child_main; child_main(guarded=len(sys.argv) > 2)",
         str(Path(__file__).resolve().parents[2]),
     ]
+    if guarded:
+        command.append("guarded")
+    return command
 
 
-def child_main() -> None:
+def child_main(*, guarded=False) -> None:
     """Run in the capture child. An expected network failure is a typed result."""
-    page_capture.serve(capture_direct, capture_failed)
+    page_capture.serve(capture_direct, capture_failed, guarded=guarded)
 
 
 def capture_page(
@@ -372,11 +375,36 @@ def capture_page(
     *,
     startup_seconds: float = page_capture.STARTUP_SECONDS,
     fetch_seconds: float = page_capture.FETCH_SECONDS,
+    guard=None,
+    stop_at: float | None = None,
 ) -> dict:
     """One capture attempt in a child process. It records a failure and never raises one."""
-    result = page_capture.run_child(
-        _child_command(), url, startup_seconds=startup_seconds, fetch_seconds=fetch_seconds
-    )
+    if guard is None and stop_at is None:
+        result = page_capture.run_child(
+            _child_command(),
+            url,
+            startup_seconds=startup_seconds,
+            fetch_seconds=fetch_seconds,
+        )
+    else:
+
+        def attempt():
+            return page_capture.run_child(
+                _child_command(guarded=guard is not None),
+                url,
+                startup_seconds=startup_seconds,
+                fetch_seconds=fetch_seconds,
+                guard=guard,
+            )
+
+        page_budget = startup_seconds + fetch_seconds
+        result, _, _ = page_capture.with_retries(
+            attempt,
+            lambda child: child.reason,
+            delays=(),
+            budget=page_budget,
+            stop_at=stop_at if stop_at is not None else time.monotonic() + page_budget,
+        )
     if result.payload is None:
         return {**capture_failed(result.reason), **result.failure()}
     try:

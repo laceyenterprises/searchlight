@@ -40,12 +40,12 @@ providers:
         basis: default_endpoint
         controls: {mode: basic}
         verification: eu_basic
-        source: https://docs.parallel.ai/search/search-quickstart
-      extract.eu.basic:
+        source: https://docs.parallel.ai/resources/eu-data-residency
+      extract.eu.fast:
         basis: default_endpoint
-        controls: {mode: basic}
-        verification: eu_basic
-        source: https://docs.parallel.ai/extract/extract-quickstart
+        controls: {mode: fast}
+        verification: eu_fast
+        source: https://docs.parallel.ai/resources/eu-data-residency
   exa:
     basis: account_attested
     controls: {}

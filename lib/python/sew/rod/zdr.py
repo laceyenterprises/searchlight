@@ -60,7 +60,7 @@ def load_registry(path: Path | None = None) -> dict[tuple[str, str | None], ZdrR
 def route_name(provider: str, operation: str, endpoint: str, params: Mapping) -> str:
     target = urlsplit(endpoint)
     if provider == "parallel" and operation in {"search", "extract"}:
-        suffix = ".eu" if target.hostname == "api.eu.parallel.ai" else ""
+        suffix = ".eu" if target.hostname == "eu.parallel.ai" else ""
         mode = params.get("mode", "advanced")
         return f"{operation}{suffix}.{mode}"
     if provider == "perplexity" and target.path == "/v1/agent":

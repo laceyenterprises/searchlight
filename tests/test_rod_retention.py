@@ -2,12 +2,16 @@ import json
 import logging
 import socket
 import sqlite3
+import sys
+import time
 from contextlib import closing
 from dataclasses import replace
 from uuid import uuid4
 
 import pytest
 
+from sew.insight import capture
+from sew.insight.queries import search_round
 from sew.providers import HttpResponse
 from sew.rod.attestations import AttestationStore
 from sew.rod.credentials import CHECKS, RunKeys, check_key, redact
@@ -55,9 +59,11 @@ class FakeTransport:
     def __init__(self, *responses):
         self.responses = iter(responses)
         self.requests = []
+        self.timeouts = []
 
     def request(self, method, url, *, headers, json_body, timeout_seconds):
         self.requests.append((method, url, json_body))
+        self.timeouts.append(timeout_seconds)
         response = next(self.responses)
         if isinstance(response, Exception):
             raise response
@@ -225,7 +231,7 @@ def test_registry_routes_and_basis(deployment):
         for route, row in eu["setups"]["parallel.search.eu-basic"]["zdr_routes"].items()
     } == {
         "search.eu.basic": "default_endpoint",
-        "extract.eu.basic": "default_endpoint",
+        "extract.eu.fast": "default_endpoint",
     }
     refused = evaluate(request("parallel.research.pro"), deployment)
     assert not refused["available"] and "self-attestation" in refused["reason"]
@@ -320,15 +326,12 @@ def test_parallel_eu_search_and_extract_on_real_request_builders(
     receipt = run(research, deployment, store, fake, keys, collect)
     assert receipt.status == "succeeded"
     assert [url for _, url, _ in fake.requests] == [
-        "https://api.eu.parallel.ai/v1/search",
-        "https://api.eu.parallel.ai/v1/extract",
+        "https://eu.parallel.ai/v1/search",
+        "https://eu.parallel.ai/v1/extract",
     ]
+    assert [body["mode"] for _, _, body in fake.requests] == ["basic", "fast"]
     for _, _, body in fake.requests:
-        assert (
-            body["mode"] == "basic"
-            and "advanced_settings" not in body
-            and "session_id" not in body
-        )
+        assert not body.keys() & {"max_results", "advanced_settings", "session_id"}
 
 
 @pytest.mark.parametrize("retention", ["zdr", "no_capture"])
@@ -560,3 +563,202 @@ def test_redacts_on_handlers_installed_during_standard_run(keys, tmp_path):
             logger.removeHandler(handler)
             handler.close()
     assert path.read_text().strip() == "Visible non-secret marker"
+
+
+@pytest.mark.parametrize("interrupt", [KeyboardInterrupt, SystemExit])
+def test_private_interruption_records_failure(deployment, store, keys, interrupt):
+    def pipeline(_):
+        raise interrupt
+
+    with pytest.raises(interrupt):
+        run(
+            request("firecrawl.search", retention="no_capture"),
+            deployment,
+            store,
+            FakeTransport(),
+            keys,
+            pipeline,
+        )
+    with closing(store._connect()) as db:
+        [(text,)] = db.execute("SELECT receipt FROM receipts").fetchall()
+    receipt = json.loads(text)
+    assert (receipt["status"], receipt["reason"]) == ("failed", "not_resumable")
+    assert store.artifacts.get("owner", receipt["run_id"]) is None
+
+
+@pytest.mark.parametrize("setup", ["tavily.search", "brave.answers"])
+def test_unpriced_setup_is_refused_before_admission(deployment, store, keys, setup):
+    research = request(setup, retention="no_capture", cap=100, attested=())
+    reason = "This setup has no collection cost bound for private runs."
+    assert evaluate(research, deployment)["setups"][setup]["reason"] == reason
+    transport = FakeTransport()
+    with pytest.raises(RodError, match=reason):
+        run(research, deployment, store, transport, keys, no_pipeline)
+    assert not transport.requests
+    with closing(store._connect()) as db:
+        assert not db.execute("SELECT run_id FROM receipts").fetchall()
+
+
+@pytest.mark.parametrize("minutes", [None, 10])
+def test_openai_zdr_research_uses_synchronous_timeout(deployment, store, keys, minutes):
+    research = request("openai-responses.research", cap=100)
+    research = replace(
+        research, budget=replace(research.budget, deadline_minutes=minutes)
+    )
+    transport = FakeTransport(xai_response())
+
+    def collect(local):
+        return local.collect(
+            research.setups[0], local.plan["frozen_set"]["questions"][0]
+        )
+
+    receipt = run(research, deployment, store, transport, keys, collect)
+    assert receipt.status == "succeeded"
+    assert len(transport.requests) == 1
+    assert "background" not in transport.requests[0][2]
+    assert transport.timeouts == (
+        [1200] if minutes is None else [pytest.approx(600, abs=2)]
+    )
+
+
+@pytest.mark.parametrize(
+    "kind, reason", [("trickle", "fetch_timeout"), ("dns", "connection_failed")]
+)
+def test_private_capture_bounds_worker(
+    deployment, store, keys, monkeypatch, kind, reason
+):
+    code = """
+import socket, sys, time
+from sew.page_capture import serve
+from sew.insight.capture import capture_failed
+
+def fetch(url, *, guard):
+    guard(url)
+    if sys.argv[1] == 'dns':
+        raise socket.gaierror('offline fixture')
+    for _ in range(100):
+        sys.stdout.write(' ')
+        sys.stdout.flush()
+        time.sleep(0.05)
+
+serve(fetch, capture_failed, guarded=True)
+"""
+    monkeypatch.setattr(
+        capture, "_child_command", lambda *, guarded: [sys.executable, "-c", code, kind]
+    )
+    research = request("firecrawl.search", retention="no_capture")
+
+    def pipeline(local):
+        local._deadline = time.monotonic() + 1.5
+        return local.capture("https://example.com/")
+
+    receipt = run(research, deployment, store, FakeTransport(), keys, pipeline)
+    assert receipt.status == "succeeded"
+    assert store.artifacts.get("owner", receipt.run_id) == capture.capture_failed(
+        reason
+    )
+
+
+def test_private_worker_rejects_redirect_before_fetch(monkeypatch):
+    code = """
+from sew.page_capture import serve
+from sew.insight.capture import capture_failed
+
+def fetch(url, *, guard):
+    guard(url)
+    guard('https://example.com/orchid-launch-phrase')
+    raise AssertionError('redirect was allowed')
+
+serve(fetch, capture_failed, guarded=True)
+"""
+    monkeypatch.setattr(
+        capture, "_child_command", lambda *, guarded: [sys.executable, "-c", code]
+    )
+    checked = []
+
+    def guard(url):
+        checked.append(url)
+        OutboundGuard([NEVER_SEND]).check(url)
+
+    with pytest.raises(ValueError, match="never_send"):
+        capture.capture_page("https://example.com/", guard=guard)
+    assert len(checked) == 2
+
+
+def test_private_search_threads_suppress_content(caplog):
+    def search(query):
+        logging.getLogger("private-search").warning("%s", query)
+        return {"query": query}
+
+    with redact(private=True):
+        assert (
+            len(search_round([TOPIC, QUESTION], search, pace_seconds=0, sleep=None))
+            == 2
+        )
+    assert not caplog.records
+
+
+def test_resolved_host_key_is_redacted(keys, caplog):
+    key = keys["openai"]
+
+    class Resolver:
+        def resolve(self, credential):
+            return key, "fixture"
+
+    with RunKeys("host", resolver=Resolver()).scope() as scope:
+        scope.resolve("openai")
+        logging.getLogger("host-key").warning("%s", key)
+    assert not caplog.records
+
+
+def test_xai_http_error_does_not_claim_missing_attestation(deployment, store, keys):
+    research = request("xai-grok.research")
+    transport = FakeTransport(xai_response(), HttpResponse(503, {"error": "outage"}))
+
+    def pipeline(local):
+        return local.collect(
+            research.setups[0], local.plan["frozen_set"]["questions"][0]
+        )
+
+    receipt = run(research, deployment, store, transport, keys, pipeline)
+    assert receipt.reason == "collection_failed"
+    assert len(transport.requests) == 2
+
+
+def test_firecrawl_pdf_allowance_is_reserved_before_send(deployment, store, keys):
+    research = request("firecrawl.search", retention="no_capture")
+    transport = FakeTransport()
+
+    def pipeline(local):
+        # Simulate the balance left after earlier calls in the admitted run.
+        local._remaining = 0.30
+        return local.collect(
+            research.setups[0], local.plan["frozen_set"]["questions"][0]
+        )
+
+    receipt = run(research, deployment, store, transport, keys, pipeline)
+    assert receipt.reason == "run_budget_exhausted"
+    assert not transport.requests
+
+
+def test_startup_skips_current_mirrors_and_repairs_missing_ones(store, monkeypatch):
+    receipts = [Receipt(("firecrawl.search",)) for _ in range(3)]
+    for receipt in receipts:
+        receipt.finish()
+        store.save(receipt)
+    for receipt in receipts[1:]:
+        (store._root / "runs" / receipt.run_id / "receipt.json").unlink()
+    mirror = PrivateRunStore._mirror
+    repairs = []
+
+    def repair(self, run_id, text):
+        repairs.append(run_id)
+        if run_id == receipts[1].run_id:
+            raise PermissionError("fixture denies write")
+        mirror(self, run_id, text)
+
+    monkeypatch.setattr(PrivateRunStore, "_mirror", repair)
+    reopened = PrivateRunStore(store._root)
+    reopened.close()
+    assert set(repairs) == {receipt.run_id for receipt in receipts[1:]}
+    assert (store._root / "runs" / receipts[2].run_id / "receipt.json").is_file()

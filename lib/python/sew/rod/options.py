@@ -8,7 +8,7 @@ from datetime import date
 
 from .budget import BudgetContext
 from .deployment import RETENTION_MODES, Deployment, ModelRoute, Setup
-from .estimate import estimate, judge_pair, setup_range, steps
+from .estimate import estimate, judge_pair, private_collection_upper, setup_range, steps
 from .kits import DILIGENCE_LIMITS, ROUTES, Kit
 from .request import Keys, Request, Retention, Sharing, finite_amount
 from .zdr import find_rule, route_name
@@ -140,6 +140,10 @@ def _setup(request, deployment: Deployment, setup: Setup) -> dict:
     )
     if not provider["available"]:
         return provider
+    if request.retention != "standard" and not finite_amount(
+        private_collection_upper(setup, deployment.prices)
+    ):
+        return _option("This setup has no collection cost bound for private runs.")
     controls = {setup.provider_route: provider["zdr"]} if "zdr" in provider else {}
     # Post-collection API calls also need a basis on the route they will use.
     if setup.provider == "parallel":

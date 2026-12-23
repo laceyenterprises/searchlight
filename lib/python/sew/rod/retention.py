@@ -129,10 +129,19 @@ class PrivateRunStore:
                            '$.reason', 'not_resumable', '$.status', 'failed', '$.finished_at', ?) WHERE status='running'""",
                 (_now(),),
             )
-            # Repair receipt files if the previous process stopped between the
-            # database commit and the atomic file replacement.
+        # SQLite remains authoritative if a single mirror cannot be repaired.
+        with closing(self._connect()) as db:
             for run_id, receipt in db.execute("SELECT run_id, receipt FROM receipts"):
-                self._mirror(run_id, receipt)
+                try:
+                    path = self._root / "runs" / run_id / "receipt.json"
+                    try:
+                        if path.read_bytes() == receipt.encode("utf-8"):
+                            continue
+                    except FileNotFoundError:
+                        pass
+                    self._mirror(run_id, receipt)
+                except OSError:
+                    continue
 
     def _connect(self):
         return sqlite3.connect(self._db)

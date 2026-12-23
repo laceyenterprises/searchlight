@@ -21,7 +21,7 @@ HOSTS = {
     "openai": {"api.openai.com"},
     "xai": {"api.x.ai"},
     "gemini": {"generativelanguage.googleapis.com"},
-    "parallel": {"api.parallel.ai", "api.eu.parallel.ai"},
+    "parallel": {"api.parallel.ai", "eu.parallel.ai"},
     "exa": {"api.exa.ai"},
     "tavily": {"api.tavily.com"},
     "brave": {"api.search.brave.com"},
@@ -157,6 +157,7 @@ class RunKeys:
         self._mode = mode
         self._byok = dict(byok or {})
         self._resolved = {}
+        self._host_redactions = None
         self._resolver = resolver
         self._closed = False
 
@@ -181,7 +182,12 @@ class RunKeys:
                 pass
             if not _valid_key(key):
                 raise RodError("A direct API key is required for this provider route.")
-            self._resolved[credential] = key
+            with _log_lock:
+                registered = self._host_redactions
+                if registered is not None and key not in registered:
+                    _active[key] += 1
+                    registered.add(key)
+                self._resolved[credential] = key
         return self._resolved[credential], "run"
 
     def contains(self, value):
@@ -206,9 +212,17 @@ class RunKeys:
     def scope(self, *, private=False):
         try:
             with redact(self._byok.values(), private=private):
+                if self._mode == "host":
+                    self._host_redactions = set()
                 yield self
         finally:
             self._closed = True
+            with _log_lock:
+                for key in self._host_redactions or ():
+                    _active[key] -= 1
+                    if not _active[key]:
+                        del _active[key]
+                self._host_redactions = None
             self._resolved.clear()
             self._byok.clear()
 

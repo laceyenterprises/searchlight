@@ -200,6 +200,25 @@ def audit(src):
         ("propose", "expanding", "awaiting_review"),
         ("freeze", "awaiting_review", "frozen"),
     ]
+    receipts = ast.unparse(ast.parse(src["rod/retention.py"]))
+    runtime = ast.unparse(ast.parse(src["rod/runtime.py"]))
+    assert "status: str = field(default='running'" in receipts
+    assert "self.status = 'failed' if reason else 'succeeded'" in receipts
+    assert "UPDATE receipts SET status='failed'" in receipts
+    assert "'$.reason', 'not_resumable', '$.status', 'failed'" in receipts
+    assert "WHERE status='running'" in receipts
+    assert "store.save(receipt)\n        guarded.preflight()" in runtime
+    assert (
+        "store.artifacts.put(owner, receipt.run_id, report)\n        reason = None"
+        in runtime
+    )
+    assert "receipt.finish(reason)" in runtime
+    result["searchlight.rod-private-run-receipt"] = [
+        ("admit", "[*]", "running"),
+        ("store-report", "running", "succeeded"),
+        ("fail", "running", "failed"),
+        ("restart", "running", "failed"),
+    ]
     return result
 
 
@@ -259,14 +278,18 @@ def verify(doc, src=None):
                     unbounded = {
                         "searchlight.work-unit": {"queued", "held", "running"},
                         "searchlight.rod-topic-draft": {"expanding", "awaiting_review"},
+                        "searchlight.rod-private-run-receipt": {"running"},
                     }
                     assert state["name"] in unbounded.get(obj["id"], set())
                     assert (
                         state["overdueRecipient"] is None and state["deadEndEvidence"]
                     )
-                    # Running enforces the deadline supplied by each Unit.
+                    # The Local kernel enforces the deadline supplied by each Unit.
                     assert state["enforcement"] == (
-                        "present" if state["name"] == "running" else "missing"
+                        "present"
+                        if obj["id"] == "searchlight.work-unit"
+                        and state["name"] == "running"
+                        else "missing"
                     )
                 else:
                     assert state["overdueRecipient"]

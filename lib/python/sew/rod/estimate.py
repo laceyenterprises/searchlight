@@ -298,6 +298,24 @@ def setup_range(
     return _collection_fee(setup, table)
 
 
+def private_collection_upper(setup: Setup, table: PriceTable) -> float | None:
+    profile = setup.profile
+    if setup.provider == "firecrawl" and profile.operation == "search":
+        rate = table.vendors.get("firecrawl", {}).get("usd_per_credit_upper_bound")
+        if rate is None:
+            return None
+        results = profile.params.get("limit", profile.top_k)
+        scrape = profile.params.get("scrapeOptions")
+        pdf_pages = sum(
+            parser.get("maxPages", 0)
+            for parser in (scrape or {}).get("parsers", [])
+            if isinstance(parser, dict) and parser.get("type") == "pdf"
+        )
+        credits = max(10, results) + results * (1 + pdf_pages)
+        return rate * credits * max(profile.fanout, 1) * (2 if profile.followup else 1)
+    return setup_range(setup, table)[1]
+
+
 def estimate(
     request: Request,
     deployment: Deployment,

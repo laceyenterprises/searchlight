@@ -92,7 +92,7 @@ Estimates apply the relevant private workload bounds at list price, falling back
 | `no_capture` | Content-free receipt on disk. Report held in memory for its owner for one hour after the run or until discard. | The provider's normal terms apply. |
 | `zdr` | The same in-memory handling as no capture. | Only routes with a ZDR basis for the paying account are offered. |
 
-No-capture and ZDR runs use private sharing and direct API-key access through the in-process Local runner. They require both retention acknowledgements at launch or topic expansion. Evidence and reports from these runs cannot be reproduced or re-graded. Reading a report leaves it available to the owner until expiry. An interrupted run becomes `failed` with reason `not_resumable` after restart. See the [private state model](../data-model/research-desk.md).
+No-capture and ZDR runs use private sharing and direct API-key access through the in-process Local runner. They require both retention acknowledgements at launch or topic expansion. Evidence and reports from these runs cannot be reproduced or re-graded. Reading a report leaves it available to the owner until expiry. An interrupted run becomes `failed` with reason `not_resumable`. If the process exits before it can save the failure, startup recovers the `running` receipt. See the [private state model](../data-model/research-desk.md).
 
 ### Provider registry
 
@@ -101,8 +101,8 @@ The versioned [ZDR registry](../../config/rod/zdr.yaml) describes each provider 
 | Basis | Check |
 | --- | --- |
 | `per_request` | Apply the route's documented controls and run the required preflight. |
-| `default_endpoint` | Use a route documented to provide ZDR by default. `parallel.search.eu-basic` uses Parallel's EU Search and Extract APIs in basic mode. Parallel Research requires an account attestation. |
-| `verified_header` | xAI must return `x-zero-data-retention: true` in the preflight and on subsequent responses. |
+| `default_endpoint` | Use a route documented to provide ZDR by default. `parallel.search.eu-basic` uses Parallel's EU Search API in basic mode and its EU Extract API in fast mode. Parallel Research requires an account attestation. |
+| `verified_header` | xAI must return `x-zero-data-retention: true` on successful preflight and content responses. HTTP error bodies are discarded and their status is handled as a provider error. |
 | `account_attested` | Match the admin attestation to the host credential's account or require the BYOK user's self-attestation for this run. |
 | `unavailable` | Refuse the route. Firecrawl Research uses agent threads and falls here. |
 
@@ -149,7 +149,7 @@ Use `sew.rod.request.load_request` to load the schema-validated request and `sew
 
 The `Deployment` input supplies kits, provider availability, model choices, ZDR route rules and account attestations. A missing ZDR rule is refused. The standalone configuration loads the shipped registry. `sew.rod.drafts.expand` takes an injected model adapter and operation-scoped `BudgetHooks`. The adapter receives the retention controls and output bound. The hooks admit the cap and meter the call with a matching ID on success or failure. The caller owns settlement, and the default `NO_BUDGET` holds and charges nothing.
 
-Desk callers pass BYOK secrets as a separate `byok` mapping to `expand()` or `run_private()`. `run_private()` keeps the plan and checkpoints in process and runs collection, direct model calls and page capture through `LocalRun`. Pipelines return a report bundle to the owner-scoped artifact store. The same in-memory store can hold pending plans, confirm tokens and drafts for the desk service. `check_key(provider, key)` uses a model listing, an account usage endpoint or a minimal search and returns a sanitized credential verdict. A key check establishes credential acceptance. Provider ZDR is evaluated separately when launching a run.
+Desk callers pass BYOK secrets as a separate `byok` mapping to `expand()` or `run_private()`. `run_private()` keeps the plan and checkpoints in process and runs collection, direct model calls and page capture through `LocalRun`. Private setups require a finite collection reservation, so setups without a priced bound are unavailable. ZDR OpenAI research runs synchronously with the research timeout capped by the remaining run deadline. Page capture runs in a disposable worker under the same deadline and checks redirects in the desk process before following them. Pipelines return a report bundle to the owner-scoped artifact store. The same in-memory store can hold pending plans, confirm tokens and drafts for the desk service. `check_key(provider, key)` uses a model listing, an account usage endpoint or a minimal search and returns a sanitized credential verdict. A key check establishes credential acceptance. Provider ZDR is evaluated separately when launching a run.
 
 ## Grok agent work units
 
