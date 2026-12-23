@@ -150,6 +150,8 @@ At UTC midnight, it stops starting new work in that comparison. If planning cros
 before a new comparison starts, rerun the command to plan it for the new date.
 Dry runs show that saved date and flag a later-day resume with work left. You can still recover
 an interrupted reservation, reconcile spend, grade and report after that date.
+Collection reconnects to an admitted unit and releases an unadmitted reservation
+without starting a new unit after midnight.
 [December pre-registration](preregistration-2026-12.md)
 
 Supply the study's seed and both model identities explicitly when grading:

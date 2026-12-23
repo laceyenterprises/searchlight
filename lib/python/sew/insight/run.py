@@ -3285,14 +3285,17 @@ def _run_plan(
     version = manifest.get("version", LEGACY_RUN_VERSION)
     run_date = date.fromisoformat(manifest["run_date"])
 
-    def check_study_day():
+    def off_study_day():
         current_date = plan.get("today_override") or datetime.now(UTC).date()
-        if manifest.get("baseline") and current_date != run_date:
+        return bool(manifest.get("baseline")) and current_date != run_date
+
+    def check_study_day():
+        if off_study_day():
             raise InsightError(
                 f"November comparison calls are limited to {run_date} UTC"
             )
 
-    if any(not cell["done"] for cell in plan["cells"]):
+    if pending_unit is None and any(not cell["done"] for cell in plan["cells"]):
         check_study_day()
     transport = transport or UrllibTransport()
     resolver = resolver or CredentialResolver()
@@ -3302,78 +3305,6 @@ def _run_plan(
     if followup_model is None and model is not None:
         followup_model = model.gap
     invalid_questions = {}
-    writer_questions = list(plan["query_writer_questions"])
-    if model is not None and model.active_writer is not None:
-        active_qid = model.active_writer["question_id"]
-        if (run_dir / "query-writer" / f"{active_qid}.json").is_file():
-            model.set_active_writer(None)
-        elif units is None or active_qid not in writer_questions:
-            raise InsightError(
-                "Resume the active query writer with its kernel and question"
-            )
-        else:
-            writer_questions.remove(active_qid)
-            writer_questions.insert(0, active_qid)
-    for qid in writer_questions:
-        path = run_dir / "query-writer" / f"{qid}.json"
-        if path.is_file():
-            continue  # The plan may predate a concurrent invocation that completed.
-        check_study_day()
-        try:
-            if units is None:
-                out = write_queries(model, shared, iset.question(qid))
-            else:
-                result, reply = units.writer(shared, iset.question(qid), model)
-                if reply is None or "writer_error" in reply:
-                    model.set_active_writer(None)
-                if result.get("reason") == "max_calls_exhausted":
-                    raise ModelCallLimit
-                if reply is None:
-                    return summary(
-                        {"reason": "unit_" + result["status"], "question_id": qid}
-                    )
-                if "writer_error" in reply:
-                    raise WriterReplyError(reply["writer_error"])
-                out = reply["written"]
-        except ModelCallLimit:
-            raise InsightError(
-                "query writer reached --max-model-calls for this run"
-            ) from None
-        except WorkerClassStop as exc:
-            return summary(
-                {
-                    "reason": "worker_class_stopped",
-                    "question_id": qid,
-                    "reset_at": exc.reset_at,
-                    "detail": exc.reason,
-                }
-            )
-        except WriterReplyError as exc:
-            invalid_questions[qid] = str(exc)
-            continue
-        save_json(
-            path,
-            {
-                **out,
-                "question_id": qid,
-                "shared_sha256": shared.sha256,
-                "model": reply["model"]
-                if units is not None
-                else {
-                    "harness": getattr(model.model, "harness_id", None),
-                    "model": getattr(model.model, "model_id", None)
-                    or manifest["extractor_model"],
-                    "reported_models": getattr(model.model, "reported_models", []),
-                    **(
-                        {"worker_class": name}
-                        if (name := getattr(model.model, "worker_class", None))
-                        else {}
-                    ),
-                },
-            },
-        )
-        if units is not None:
-            model.set_active_writer(None)
 
     def save(record):
         arm_id, qid = record["arm_id"], record["question_id"]
@@ -3512,6 +3443,17 @@ def _run_plan(
                 )
             reservation = pending
             estimate = pending["cost"]["usd"]
+            if cell_unit[2] is None and reservation.get("submitted") is False:
+                ledger.settle(
+                    arm_id,
+                    estimate,
+                    0,
+                    reservation_id=reservation["reservation_id"],
+                    subscription=subscription,
+                )
+                if off_study_day():
+                    return
+                return one(arm_id, qid)
         elif (
             cell_cap is not None and estimate > cell_cap + 1e-9
         ) or not ledger.reserve(arm_id, estimate, cell=reservation):
@@ -3584,12 +3526,13 @@ def _run_plan(
                     reservation["submitted"] = True
                     ledger._save()
 
-            if not subscription and reservation["submitted"] and cell_unit[2] is None:
+            can_retry = subscription and not off_study_day()
+            if reservation["submitted"] and cell_unit[2] is None and not can_retry:
                 result, reply = {"status": "unknown"}, None
             else:
                 result, reply = units.collect(
                     cell_unit,
-                    retry_terminal=subscription,
+                    retry_terminal=can_retry,
                     on_admitted=mark_admitted,
                 )
             if reply is None:
@@ -3668,11 +3611,84 @@ def _run_plan(
     }
     if pending_unit is not None:
         arm_id, qid = pending_unit["arm_id"], pending_unit["question_id"]
-        check_study_day()
         stop = one(arm_id, qid, pending=pending_unit)
-        if stop or ledger.unreconciled:
+        if stop or ledger.unreconciled or off_study_day():
             return summary(stop)
         todo.discard((arm_id, qid))
+
+    writer_questions = list(plan["query_writer_questions"])
+    if model is not None and model.active_writer is not None:
+        active_qid = model.active_writer["question_id"]
+        if (run_dir / "query-writer" / f"{active_qid}.json").is_file():
+            model.set_active_writer(None)
+        elif units is None or active_qid not in writer_questions:
+            raise InsightError(
+                "Resume the active query writer with its kernel and question"
+            )
+        else:
+            writer_questions.remove(active_qid)
+            writer_questions.insert(0, active_qid)
+    for qid in writer_questions:
+        path = run_dir / "query-writer" / f"{qid}.json"
+        if path.is_file():
+            continue  # The plan may predate a concurrent invocation that completed.
+        check_study_day()
+        try:
+            if units is None:
+                out = write_queries(model, shared, iset.question(qid))
+            else:
+                result, reply = units.writer(shared, iset.question(qid), model)
+                if reply is None or "writer_error" in reply:
+                    model.set_active_writer(None)
+                if result.get("reason") == "max_calls_exhausted":
+                    raise ModelCallLimit
+                if reply is None:
+                    return summary(
+                        {"reason": "unit_" + result["status"], "question_id": qid}
+                    )
+                if "writer_error" in reply:
+                    raise WriterReplyError(reply["writer_error"])
+                out = reply["written"]
+        except ModelCallLimit:
+            raise InsightError(
+                "query writer reached --max-model-calls for this run"
+            ) from None
+        except WorkerClassStop as exc:
+            return summary(
+                {
+                    "reason": "worker_class_stopped",
+                    "question_id": qid,
+                    "reset_at": exc.reset_at,
+                    "detail": exc.reason,
+                }
+            )
+        except WriterReplyError as exc:
+            invalid_questions[qid] = str(exc)
+            continue
+        save_json(
+            path,
+            {
+                **out,
+                "question_id": qid,
+                "shared_sha256": shared.sha256,
+                "model": reply["model"]
+                if units is not None
+                else {
+                    "harness": getattr(model.model, "harness_id", None),
+                    "model": getattr(model.model, "model_id", None)
+                    or manifest["extractor_model"],
+                    "reported_models": getattr(model.model, "reported_models", []),
+                    **(
+                        {"worker_class": name}
+                        if (name := getattr(model.model, "worker_class", None))
+                        else {}
+                    ),
+                },
+            },
+        )
+        if units is not None:
+            model.set_active_writer(None)
+
     for qid in plan["questions"]:
         for arm_id in profiles:
             key = arm_id, qid

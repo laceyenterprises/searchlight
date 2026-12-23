@@ -206,7 +206,10 @@ class CollectionUnits:
                 if observed is not None:
                     if pending_id is not None and saved["unit_id"] != pending_id:
                         raise InsightError("The reserved cell's unit does not match")
-                    return saved, payload, observed
+                    # A completed writer with no active marker has already
+                    # been handled. A missing receipt can mean invalid replies.
+                    if pending_id is not None or observed["status"] != "succeeded":
+                        return saved, payload, observed
         if pending_id is not None:
             raise InsightError(
                 "Resume the reserved cell with its original collection inputs"
@@ -219,9 +222,8 @@ class CollectionUnits:
         unit = {
             "contract": CONTRACT,
             "app": APP,
-            # A new native reservation starts a new execution, even when a
-            # settled but incomplete cell has the same inputs.
-            "job": f"{self.job}:{uuid4().hex}" if stage == "native-cell" else self.job,
+            # A new execution can have the same inputs as a settled one.
+            "job": f"{self.job}:{uuid4().hex}",
             "role": role,
             "stage": stage,
             "worker_classes": list(self.config.classes[role]),

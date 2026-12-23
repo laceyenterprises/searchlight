@@ -564,6 +564,12 @@ def harness_cell(
             or any(
                 event.get("type") == "turn.completed"
                 or (
+                    codex
+                    and event.get("type") in {"item.started", "item.completed"}
+                    and _dict(event.get("item")).get("type")
+                    in {"web_search", "reasoning", "agent_message"}
+                )
+                or (
                     event.get("type") == "result"
                     and any(
                         type(n) in (int, float) and n > 0

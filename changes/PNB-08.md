@@ -12,6 +12,12 @@ records kernel admission. A settled but incomplete cell gets a fresh unit
 on resume. Quota and auth refusals after billable activity produce a failed
 cell receipt that is settled once. Terminal query-writer and subscription
 retries use the currently selected worker classes.
+November comparisons recover admitted native units after UTC midnight and release
+unadmitted reservations without submitting new work. On the study day, an
+unadmitted reservation takes a fresh unit with the current checkout's code ref.
+A later writer invocation can retry invalid replies within the remaining call
+allowance. Arm reports include verified reconciliation spend even when the
+kernel produced no cell receipt.
 
 Local stays the default. HTTP retrieval, its follow-up checks, Grok, and
 explicit account-auth native cells stay in process. Local follow-up checks

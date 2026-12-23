@@ -488,6 +488,7 @@ def score(
             a: [q for q in scored[a] if cells[q, a].get("status") not in {"empty", "refused"}]
             for a in arms
         }
+    reconciled = ledger.get("reconciled", {})
     for arm in arms:
         entry = manifest["profiles"][arm]
         profile, imported = entry.get("profile", {}), bool(entry.get("imported"))
@@ -495,6 +496,12 @@ def score(
             "results" if arm.split(".")[1] == "search" else "answer"
         )
         arm_cells = [(q, cells[(q, arm)]) for q in qids if (q, arm) in cells]
+        reconciled_without_cells = [
+            receipt
+            for q in qids
+            if (q, arm) not in cells
+            and "unit_id" in (receipt := reconciled.get(f"{q}/{arm}", {}))
+        ]
         ok = [c for _, c in arm_cells if c.get("status") == "ok"]
         own = [c for qc in claims.values() for c in qc if c["arm_id"] == arm]
         verdicts = [verdict(c) for c in own]
@@ -521,17 +528,17 @@ def score(
             counts["questions_assigned"] = len(assigned[arm])
             counts["questions_attempted"] = sum(
                 bool(c.get("attempted", c.get("status") == "ok")) for _, c in arm_cells
-            )
+            ) + len(reconciled_without_cells)
         checked = counts["supported"] + counts["unsupported"]
         cost_known = not (imported and entry.get("cost_basis") == "unknown")
         cost = sum(
             float(
-                ledger.get("reconciled", {})
-                .get(f"{q}/{arm}", {})
-                .get("actual_usd", c.get("cost", {}).get("usd") or 0.0)
+                reconciled.get(f"{q}/{arm}", {}).get(
+                    "actual_usd", c.get("cost", {}).get("usd") or 0.0
+                )
             )
             for q, c in arm_cells
-        )
+        ) + sum(float(receipt["actual_usd"]) for receipt in reconciled_without_cells)
         latency = [
             float(c["latency_ms"]) for c in ok if c.get("latency_ms") is not None
         ]
@@ -579,7 +586,9 @@ def score(
             unsupported_rate=rate("unsupported", checked),
             unverifiable_rate=rate("unverifiable", len(own) - counts["uncited"]),
             cost_usd=plain(
-                round(cost, 4) if cost_known else None, len(arm_cells), cell_links
+                round(cost, 4) if cost_known else None,
+                len(arm_cells) + len(reconciled_without_cells),
+                cell_links,
             ),
             cost_per_insight=plain(
                 round(cost / m["insights"]["value"], 4)

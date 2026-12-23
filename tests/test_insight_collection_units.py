@@ -3,6 +3,7 @@
 import importlib
 import shlex
 from dataclasses import replace
+from datetime import date
 from functools import partial
 from pathlib import Path
 from threading import Event
@@ -244,11 +245,27 @@ def test_native_units_obey_existing_spend_caps(tmp_path, monkeypatch, cap):
     assert sum(ledger["spent"].values()) == 5
 
 
+@pytest.mark.parametrize("overnight", [False, True])
 def test_native_runtime_hold_leaves_no_cell_and_resume_settles_once(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, overnight
 ):
     calls = _spawn(monkeypatch, "claude-code", first_hold=True)
-    plan = _plan(tmp_path)
+
+    def plan_for(day):
+        if not overnight:
+            return _plan(tmp_path)
+        return plan_run(
+            SET_ID,
+            arms=[CLAUDE, "brave.search"],
+            question_ids=["Q01", "Q02"],
+            state_root=tmp_path,
+            run_id="overnight",
+            baseline_profile_dir=Path(__file__).resolve().parents[1]
+            / "config/insight/profiles@2026-11",
+            today=date(2026, 12, day),
+        )
+
+    plan = plan_for(22)
     run_dir = Path(plan["run_dir"])
 
     def interrupt_on_hold(line):
@@ -267,11 +284,12 @@ def test_native_runtime_hold_leaves_no_cell_and_resume_settles_once(
         assert read_json(run_dir / "ledger.json")["reserved"] == {CLAUDE: 2.0}
         kernel.clock = 60
         kernel._wake.set()
-        result = collection.run(_plan(tmp_path), progress=None, **options)
+        result = collection.run(plan_for(23), progress=None, **options)
         assert len(kernel.submitted) == 1
     assert result["status_counts"] == {"ok": 1} and len(calls) == 2
     ledger = read_json(run_dir / "ledger.json")
-    assert ledger["spent"] == {CLAUDE: 0.22}
+    assert ledger["spent"][CLAUDE] == 0.22
+    assert sum(ledger["spent"].values()) == 0.22
     assert ledger["reserved"] == {} and "pending" not in ledger
     assert "unit_id" not in read_json(cell_path(run_dir, "Q01", CLAUDE))
 
@@ -319,12 +337,20 @@ def test_resume_recollects_settled_incomplete_cell(
         assert len({unit["unit_id"] for unit, _ in kernel.submitted}) == len(calls) == 2
 
 
-def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch):
-    calls = _spawn(monkeypatch, "claude-code", usd=0.75)
+@pytest.mark.parametrize(("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")])
+def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch, arm, harness):
+    calls = _spawn(monkeypatch, harness, usd=0.75)
     spawn = live_harness.spawn_and_capture
 
     def quota(*args, **kwargs):
         normal = spawn(*args, **kwargs)
+        if arm == CODEX:
+            events = [
+                normal.events[0],
+                {"event": {"type": "item.completed", "item": {"type": "web_search"}}},
+                {"event": {"type": "turn.failed", "error": {"message": "429 Too Many Requests"}}},
+            ]
+            return replace(normal, events=events, exit_code=1)
         event = normal.events[-1]["event"]
         del event["usage"], event["num_turns"]
         event.update(is_error=True, api_error_status=429)
@@ -333,10 +359,18 @@ def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch):
     monkeypatch.setattr(live_harness, "spawn_and_capture", quota)
     with FixtureKernel() as kernel:
         options = {"progress": None, "collection_kernel": _config(kernel)}
-        result = collection.run(_plan(tmp_path), **options)
+        plan = _plan(tmp_path, arm)
+        result = collection.run(plan, **options)
         assert result["status_counts"] == {"failed": 1}
-        assert result["spent_usd_total"] == 0.75
-        assert collection.run(_plan(tmp_path), **options)["spent_usd_total"] == 0.75
+        spent = result["spent_usd_total"]
+        if arm == CODEX:
+            receipt = read_json(cell_path(Path(plan["run_dir"]), "Q01", arm))
+            assert receipt["tool_counts"]["searches"] == 1
+            assert receipt["cost"]["search_proxy_usd"] > 0
+            assert spent == receipt["cost"]["usd"] > 0
+        else:
+            assert spent == 0.75
+        assert collection.run(_plan(tmp_path, arm), **options)["spent_usd_total"] == spent
         assert len(kernel.submitted) == len(calls) == 1
 
 
@@ -362,6 +396,31 @@ def test_unknown_acknowledged_metered_unit_reconciles(tmp_path, monkeypatch):
         assert len(calls) == 1 and not fresh.submitted
         unreconciled = read_json(run_dir / "ledger.json")["unreconciled"]
         assert unreconciled["unit_id"] == pending["unit_id"]
+
+
+def test_unadmitted_reservation_uses_current_code_ref(tmp_path, monkeypatch):
+    calls = _spawn(monkeypatch, "claude-code")
+    plan = _plan(tmp_path)
+    run_dir = Path(plan["run_dir"])
+    current_code_ref = collection_units.code_ref()
+
+    def interrupt_before_admission(*args, **kwargs):
+        raise KeyboardInterrupt
+
+    with FixtureKernel() as kernel:
+        options = {"progress": None, "collection_kernel": _config(kernel)}
+        with monkeypatch.context() as patch:
+            patch.setattr(collection_units, "code_ref", lambda: "0" * 40)
+            patch.setattr(kernel, "submit", interrupt_before_admission)
+            with pytest.raises(KeyboardInterrupt):
+                collection.run(plan, **options)
+        pending = read_json(run_dir / "ledger.json")["pending"]
+        assert pending["submitted"] is False
+        result = collection.run(_plan(tmp_path), **options)
+        [(new_unit, _)] = kernel.submitted
+        assert new_unit["unit_id"] != pending["unit_id"]
+        assert new_unit["code_ref"] == current_code_ref
+        assert len(calls) == 1 and result["spent_usd_total"] == 0.22
 
 
 def test_kernel_followup_uses_extractor_worker(monkeypatch):
@@ -468,6 +527,7 @@ def test_resume_terminal_metered_unit_does_not_retry(tmp_path, monkeypatch, stat
 
 def test_failed_metered_unit_reconciles_without_a_cell(tmp_path, monkeypatch):
     from sew.insight import native
+    from sew.insight.report import score
 
     calls = _spawn(monkeypatch, "claude-code")
     plan = _plan(tmp_path)
@@ -486,6 +546,11 @@ def test_failed_metered_unit_reconciles_without_a_cell(tmp_path, monkeypatch):
         collection.reconcile_submission(run_dir, f"Q01/{CLAUDE}", 0.22)
         resumed = collection.run(_plan(tmp_path), **options)
         assert resumed["spent_usd_total"] == 0.22 and len(kernel.submitted) == 1
+    collection.write_json(run_dir / "grading" / "grading.json", {"seed": 1})
+    report = score(run_dir)
+    assert report["metrics"][CLAUDE]["cost_usd"]["value"] == 0.22
+    [arm] = report["arms"]
+    assert arm["counts"]["questions_attempted"] == 1
 
 
 @pytest.mark.parametrize(
@@ -595,3 +660,36 @@ def test_query_writer_cap_counts_checkpoints_once_across_questions(
         read_json(run_dir / "query-writer" / "Q02.json")["objective"]
         == WRITTEN["objective"]
     )
+
+
+def test_handled_invalid_writer_reply_allows_new_unit(tmp_path, monkeypatch):
+    _spawn(monkeypatch, "claude-code")
+    profiles = _writer_profiles(tmp_path / "profiles")
+    variant = f"{CLAUDE}.fixture"
+    doc = read_json(profiles / f"{CLAUDE}.json")
+    doc["variant"] = "fixture"
+    collection.write_json(profiles / f"{variant}.json", doc)
+    attempts = []
+
+    def writer(payload, _tokens, _seconds):
+        attempts.append(payload)
+        return Reply({} if len(attempts) <= 2 else WRITTEN, 10, 4)
+
+    def plan(arm, limit):
+        return _plan(
+            tmp_path,
+            arm,
+            profile_dir=profiles,
+            extractor_model=EXTRACTOR,
+            max_model_calls=limit,
+        )
+
+    with FixtureKernel(writer=writer) as kernel:
+        options = {"progress": None, "collection_kernel": _config(kernel)}
+        assert collection.run(plan(CLAUDE, 2), **options)["model_calls_used"] == 2
+        assert collection.run(plan(variant, 3), **options)["model_calls_used"] == 3
+        first, second = [
+            unit for unit, _ in kernel.submitted if unit["stage"] == "query-writer"
+        ]
+        assert first["unit_id"] != second["unit_id"]
+    assert len(attempts) == 3
