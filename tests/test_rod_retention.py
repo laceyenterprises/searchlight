@@ -3,9 +3,10 @@ import logging
 import socket
 import sqlite3
 import sys
-import time
 from contextlib import closing
 from dataclasses import replace
+from functools import partial
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -16,11 +17,19 @@ from sew.providers import HttpResponse
 from sew.rod.attestations import AttestationStore
 from sew.rod.credentials import CHECKS, RunKeys, check_key, redact
 from sew.rod.deployment import Deployment
+from sew.rod.estimate import private_collection_upper
 from sew.rod.options import evaluate
 from sew.rod.request import RodError, validate_request
 from sew.rod.retention import PrivateRunStore, Receipt
 from sew.rod.runtime import run_private
-from sew.rod.transport import ATTESTATION, RunTransport, TransportError, profile_targets
+from sew.rod.transport import (
+    ATTESTATION,
+    RunTransport,
+    TransportError,
+    apply_controls,
+    profile_targets,
+)
+from sew.rod.zdr import find_rule
 from sew.topic.guards import OutboundGuard
 
 QUESTION = "Which draft standard covers museum lighting?"
@@ -59,10 +68,12 @@ class FakeTransport:
     def __init__(self, *responses):
         self.responses = iter(responses)
         self.requests = []
+        self.headers = []
         self.timeouts = []
 
     def request(self, method, url, *, headers, json_body, timeout_seconds):
         self.requests.append((method, url, json_body))
+        self.headers.append(headers)
         self.timeouts.append(timeout_seconds)
         response = next(self.responses)
         if isinstance(response, Exception):
@@ -208,16 +219,102 @@ def test_firecrawl_exact_discriminator_policy_branch(deployment, store, keys):
 
 
 def test_probes_consume_run_cap_before_run_content(deployment, store, keys):
-    # Both model estimates and the cap are tiny here. A second retry cannot
-    # fit after the first search preflight has used its reserved allowance.
-    fake = FakeTransport(HttpResponse(200, {"success": True}), TimeoutError())
-    research = request("firecrawl.search", cap=0.08)
+    # Simulate a costly scrape probe and an uncertain search probe.
+    price = deployment.prices.vendors["firecrawl"]["usd_per_credit"]
+    fake = FakeTransport(
+        HttpResponse(200, {"success": True, "creditsUsed": int(0.54 / price)}),
+        TimeoutError(),
+    )
+    research = request("firecrawl.search", cap=0.60)
     deployment = replace(deployment, prices=replace(deployment.prices, models={}))
     receipt = run(research, deployment, store, fake, keys, no_pipeline)
     assert receipt.reason == "zdr_preflight_budget"
     assert len(fake.requests) == 2
     assert len(receipt.collection_fees) == 2
     assert_no_content(fake)
+
+
+def test_private_admission_includes_unpriced_collection_reservation(deployment):
+    research = request("firecrawl.search", retention="no_capture", cap=0.50)
+    decision = evaluate(research, deployment)
+    assert decision["setups"]["firecrawl.search"]["available"]
+    assert not decision["available"]
+    assert "collection reservation" in decision["budget"]["reason"]
+
+
+def test_private_reservation_covers_both_firecrawl_followups(deployment):
+    setup = deployment.setups["firecrawl.search.loop2"]
+    upper = private_collection_upper(setup, deployment.prices)
+    assert upper == pytest.approx(1.81)
+
+
+@pytest.mark.parametrize(
+    "setup_id", ["claude-native.research", "claude-native.research.sonnet"]
+)
+def test_zdr_claude_research_requires_its_tools(deployment, store, keys, setup_id):
+    research = request(setup_id, cap=100)
+    reason = "ZDR policy disables all retrieval tools for this setup."
+    assert evaluate(research, deployment)["setups"][setup_id]["reason"] == reason
+    transport = FakeTransport()
+    with pytest.raises(RodError, match=reason):
+        run(research, deployment, store, transport, keys, no_pipeline)
+    assert not transport.requests
+
+    setup = deployment.setups[setup_id]
+    target = next(profile_targets(setup))
+    rule = find_rule(deployment, target.provider, target.route)
+    with pytest.raises(TransportError, match="zdr_route_unavailable"):
+        apply_controls(target, rule, setup.profile.params)
+
+    standard = replace(research, retention="standard")
+    assert evaluate(standard, deployment)["setups"][setup_id]["available"]
+
+
+@pytest.mark.parametrize("pinned", [False, True])
+def test_private_anthropic_request_preserves_api_version(deployment, keys, pinned):
+    research = request("claude-native.research", retention="no_capture", cap=100)
+    profile = deployment.setups[research.setups[0]].profile
+    headers = dict(profile.headers) if pinned else {}
+    fake = FakeTransport(HttpResponse(200, {}))
+    with RunKeys("byok", keys).scope() as key_scope:
+        gate = RunTransport(
+            research,
+            deployment,
+            key_scope,
+            tuple(profile_targets(deployment.setups[research.setups[0]])),
+            guard=OutboundGuard(()),
+            cap=100,
+            transport=fake,
+        )
+        gate.preflight()
+        gate.request(
+            profile.method,
+            profile.endpoint,
+            headers=headers,
+            json_body=profile.params,
+            timeout_seconds=1,
+        )
+    version = profile.headers["anthropic-version"] if pinned else "2023-06-01"
+    assert fake.headers == [
+        {"anthropic-version": version, "x-api-key": keys["anthropic"]}
+    ]
+
+
+def test_empty_private_search_settles_known_credits(deployment, store, keys):
+    research = request("firecrawl.search", retention="no_capture")
+    fake = FakeTransport(
+        HttpResponse(200, {"success": True, "creditsUsed": 1, "data": {"web": []}})
+    )
+
+    def collect(local):
+        return local.collect(
+            research.setups[0], local.plan["frozen_set"]["questions"][0]
+        )
+
+    receipt = run(research, deployment, store, fake, keys, collect)
+    assert receipt.reason == "collection_failed"
+    assert not receipt.cost_unknown
+    assert receipt.cost_usd == deployment.prices.vendors["firecrawl"]["usd_per_credit"]
 
 
 def test_registry_routes_and_basis(deployment):
@@ -644,12 +741,14 @@ def fetch(url, *, guard):
 serve(fetch, capture_failed, guarded=True)
 """
     monkeypatch.setattr(
-        capture, "_child_command", lambda *, guarded: [sys.executable, "-c", code, kind]
+        capture, "_child_command", lambda *, guarded: fixture_capture_child(code, kind)
+    )
+    monkeypatch.setattr(
+        "sew.rod.runtime.capture_page", partial(capture.capture_page, fetch_seconds=1.5)
     )
     research = request("firecrawl.search", retention="no_capture")
 
     def pipeline(local):
-        local._deadline = time.monotonic() + 1.5
         return local.capture("https://example.com/")
 
     receipt = run(research, deployment, store, FakeTransport(), keys, pipeline)
@@ -657,6 +756,17 @@ serve(fetch, capture_failed, guarded=True)
     assert store.artifacts.get("owner", receipt.run_id) == capture.capture_failed(
         reason
     )
+
+
+def fixture_capture_child(code, *args):
+    lib = Path(__file__).resolve().parents[1] / "lib" / "python"
+    return [
+        sys.executable,
+        "-c",
+        "import sys; sys.path.insert(0, sys.argv.pop(1))\n" + code,
+        str(lib),
+        *args,
+    ]
 
 
 def test_private_worker_rejects_redirect_before_fetch(monkeypatch):
@@ -672,7 +782,7 @@ def fetch(url, *, guard):
 serve(fetch, capture_failed, guarded=True)
 """
     monkeypatch.setattr(
-        capture, "_child_command", lambda *, guarded: [sys.executable, "-c", code]
+        capture, "_child_command", lambda *, guarded: fixture_capture_child(code)
     )
     checked = []
 

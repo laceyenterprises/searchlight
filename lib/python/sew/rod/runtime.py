@@ -136,7 +136,13 @@ class LocalRun:
             if setup.provider in {"anthropic", "xai", "openai", "gemini"}:
                 tokens, _, _ = _native_tokens(setup.provider, evidence)
             metering = cell.get("cost", {})
-            return metering.get("usd") if cell.get("status") == "ok" else None, tokens
+            accepted = cell.get("status") in {"ok", "empty", "refused"}
+            cost = (
+                metering.get("usd")
+                if accepted and not cell.get("uncertain_submission")
+                else None
+            )
+            return cost, tokens
 
         cell = self._perform(upper, collect, settle)
         if cell.get("status") != "ok":

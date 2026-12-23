@@ -70,3 +70,14 @@ def route_name(provider: str, operation: str, endpoint: str, params: Mapping) ->
 
 def find_rule(deployment, provider: str, route: str) -> ZdrRule | None:
     return deployment.zdr.get((provider, route), deployment.zdr.get((provider, None)))
+
+
+def allowed_tools(tools, disabled_features):
+    blocked = tuple(disabled_features)
+    if "tools" in blocked:
+        return []
+    return [
+        tool
+        for tool in tools
+        if not str(tool.get("type") or tool.get("name") or "").startswith(blocked)
+    ]

@@ -98,6 +98,10 @@ No-capture and ZDR runs use private sharing and direct API-key access through th
 
 The versioned [ZDR registry](../../config/rod/zdr.yaml) describes each provider with `basis`, `controls`, `disabled_features`, `verification`, `source` and `as_of`. The `providers` mapping uses canonical provider IDs. `routes` overrides a provider row by endpoint and mode. Each override inherits any omitted fields from the provider. A missing provider or an `unavailable` row is refused. A source-backed `refusal` may specify `field`, `value` and `source` for a Firecrawl ZDR-specific HTTP 403. No discriminator is configured for the published Firecrawl rows.
 
+Under the shipped ZDR policy, both Claude native research setups are unavailable because Anthropic web search and fetch are disabled. The planner refuses setups whose configured tools would all be removed, and the Local transport refuses to send a request if policy removes all its tools.
+
+Private budget admission adds the largest collection reservation not already covered by the known estimate. If the cap is too low to cover that amount, the desk shows the minimum before making provider calls.
+
 | Basis | Check |
 | --- | --- |
 | `per_request` | Apply the route's documented controls and run the required preflight. |

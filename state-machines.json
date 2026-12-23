@@ -1925,7 +1925,7 @@
     ],
     "rod/runtime.py": [
       "cell.get('status') != 'ok'",
-      "cell.get('status') == 'ok'",
+      "cell.get('status') in {'ok', 'empty', 'refused'}",
       "response.status_code != 200"
     ],
     "rod/transport.py": [

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from math import comb
 
 from ..cost_model import PriceTable, model_cost, vendor_call, vendor_call_cost
+from ..insight.queries import GAP_CALL_ESTIMATE_USD
 from .deployment import Deployment, ModelRoute, Setup
 from .overlay import TokenRange
 from .request import Request
@@ -312,7 +313,10 @@ def private_collection_upper(setup: Setup, table: PriceTable) -> float | None:
             if isinstance(parser, dict) and parser.get("type") == "pdf"
         )
         credits = max(10, results) + results * (1 + pdf_pages)
-        return rate * credits * max(profile.fanout, 1) * (2 if profile.followup else 1)
+        searches = max(profile.fanout, 1) + (profile.followup or {}).get("max_queries", 0)
+        return rate * credits * searches + (
+            GAP_CALL_ESTIMATE_USD if profile.followup else 0
+        )
     return setup_range(setup, table)[1]
 
 

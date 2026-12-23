@@ -17,7 +17,7 @@ from .budget import NO_BUDGET
 from .credentials import HOSTS, auth_headers, direct_transport
 from .options import provider_option
 from .request import RodError, finite_amount
-from .zdr import find_rule, route_name
+from .zdr import allowed_tools, find_rule, route_name
 
 FIRECRAWL_SCRAPE = "https://api.firecrawl.dev/v2/scrape"
 ATTESTATION = "The paying account must enable provider ZDR before this route can run."
@@ -172,14 +172,13 @@ def apply_controls(target, rule, body):
         ) not in {("search.eu.basic", "basic"), ("extract.eu.fast", "fast")}:
             raise TransportError("zdr_route_unavailable")
         payload.pop("advanced_settings", None)
+    tools = payload.get("tools") or []
     if "tools" in payload:
-        blocked = tuple(rule.disabled_features)
-        payload["tools"] = [
-            tool
-            for tool in payload["tools"]
-            if not str(tool.get("type") or tool.get("name") or "").startswith(blocked)
-        ]
-        if not payload["tools"]:
+        payload["tools"] = allowed_tools(tools, rule.disabled_features)
+    if not payload.get("tools"):
+        if body.get("tools") or tools:
+            raise TransportError("zdr_route_unavailable")
+        if "tools" in body or "tools" in payload:
             payload.pop("tool_choice", None)
     if target.provider == "firecrawl":
         _strip_firecrawl_media(payload)
@@ -381,11 +380,17 @@ class RunTransport:
             if remaining <= 0:
                 self._stop("deadline_exceeded")
             timeout = min(timeout, remaining)
+        supplied_headers = {name.lower() for name in headers}
+        defaults = {
+            name: value
+            for name, value in auth_headers(target.provider, key).items()
+            if name.lower() not in supplied_headers
+        }
         try:
             response = self._transport.request(
                 method,
                 url,
-                headers={**headers, **auth_headers(target.provider, key)},
+                headers={**headers, **defaults},
                 json_body=body,
                 timeout_seconds=timeout,
             )
