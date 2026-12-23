@@ -633,6 +633,42 @@ class InventoryJudge(Judge):
         return default if reply is None else reply
 
 
+@pytest.mark.parametrize("cache", ["metered", "receipt-only", "legacy"])
+def test_legacy_unmetered_only_marks_reused_replies_without_receipts(bench, cache):
+    run, set_file = bench
+    models = {
+        "writer": Writer(),
+        "primary": Judge("claude-code"),
+        "agreement": Judge("codex"),
+    }
+    options = {"set_file": set_file, "questions": ["Q2"], **models}
+    source = rubric.grade_reports(run, **options)
+    output = run / "report-rubric" / rubric.VERSION
+    source_path = output / source["plan_id"] / "schedule.json"
+    old_schedule = read_json(source_path)
+    call_paths = list((output / "calls").glob("*.json"))
+    assert call_paths and all(read_json(path)["metered"] for path in call_paths)
+    if cache != "metered":
+        for path in call_paths:
+            reply = read_json(path)
+            del reply["metered"]
+            write_json(path, reply)
+    if cache == "legacy":
+        del old_schedule["rubric_cost"], old_schedule["units"]
+        write_json(source_path, old_schedule)
+    # Unrelated unmetered replies in the shared directory cannot taint a plan.
+    write_json(output / "calls" / "unrelated.json", {"reply": {}})
+    calls = {role: len(model.calls) for role, model in models.items()}
+
+    subset = rubric.grade_reports(run, arms=[NATIVE], **options)
+
+    assert subset["plan_id"] != source["plan_id"]
+    subset_schedule = read_json(output / subset["plan_id"] / "schedule.json")
+    assert subset_schedule["rubric_cost"]["legacy_unmetered"] is (cache == "legacy")
+    assert subset_schedule["units"] == {}
+    assert {role: len(model.calls) for role, model in models.items()} == calls
+
+
 @pytest.fixture
 def inventory_run(bench):
     run, set_file = bench
