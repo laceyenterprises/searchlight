@@ -17,6 +17,7 @@ from sew.cost_model import load_price_table, model_cost
 from sew.insight import collection_units
 from sew.insight.catalog import InsightError, load_profiles, load_shared
 from sew.insight.grok import _MessagesProtocol
+from sew.insight.publish import sanitize_cell
 from sew.insight.run import cell_path, plan_run, read_json
 from sew.kernel import HostKernel, LocalKernel, run_units
 from sew.kernel.runner import Reply, RunnerStop
@@ -357,6 +358,8 @@ def test_grok_command_cell_and_ledger_match_local_bytes(tmp_path, monkeypatch, a
     [
         ("quota_errors", "provider_quota_exhausted"),
         ("quota_result", "provider_quota_exhausted"),
+        ("quota_error_type", "provider_quota_exhausted"),
+        ("auth_error_code", "sign_in_required"),
         ("auth_result", "sign_in_required"),
         ("auth_blank_model", "sign_in_required"),
         ("auth_boot_timeout", "sign_in_required"),
@@ -381,6 +384,16 @@ def test_grok_host_hold_leaves_no_cell_and_resumes(
             b"Please sign in\n",
             datetime.now(UTC),
             {},
+        )
+    elif diagnostic in {"quota_error_type", "auth_error_code"}:
+        label = (
+            {"type": "rate_limit_error"}
+            if diagnostic == "quota_error_type"
+            else {"code": "authentication_error"}
+        )
+        event = {"type": "error", "error": {**label, "message": "Please try again later"}}
+        first_outcome = live_harness.ProcessOutcome(
+            events=[{"event": event}], exit_code=1
         )
     elif diagnostic != "missing_home":
         result = {"type": "result", "is_error": True}
@@ -526,6 +539,15 @@ def test_grok_failure_preserves_scrubbed_detail_without_hold(
     assert cell["response"] == ""
     assert cell["detail"].startswith("Unexpected failure.")
     assert "fixture-secret" not in cell["detail"]
+
+
+@pytest.mark.parametrize("error_class", ["harness_failed", "harness_timeout"])
+def test_grok_diagnostics_stay_local_on_publication(error_class):
+    detail = "Partial synthetic answer. Could not read /Users/example/.grok/auth.json"
+    cell = {"arm_id": GROK_SEARCH, "error_class": error_class, "detail": detail}
+    public = sanitize_cell(cell)
+    assert "detail" not in public
+    assert cell["detail"] == detail
 
 
 @pytest.mark.parametrize("cap", ["run", "arm", "cell"])

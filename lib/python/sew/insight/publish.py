@@ -62,6 +62,8 @@ def sanitize_cell(
         out["exchange"] = _exchange_receipt(exchange)
     if out.get("error_class") == "writer_invalid":
         out.pop("error", None)
+    if out.get("error_class") in {"harness_failed", "harness_timeout"}:
+        out.pop("detail", None)
     if "harness_events" in out:
         out["harness_event_count"] = len(out.pop("harness_events"))
     items = cell.get("items") or []

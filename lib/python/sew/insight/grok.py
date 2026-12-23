@@ -178,6 +178,10 @@ def _error_text(value):
     elif isinstance(value, dict):
         for field in ("result", "errors", "error", "message"):
             yield from _error_text(value.get(field))
+        for field in ("type", "code"):
+            label = value.get(field)
+            if isinstance(label, str) and label.strip():
+                yield label
 
 
 def _diagnostics(events, stderr):
