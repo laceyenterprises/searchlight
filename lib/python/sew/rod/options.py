@@ -11,6 +11,7 @@ from .deployment import RETENTION_MODES, Deployment, ModelRoute, Setup
 from .estimate import estimate, judge_pair, setup_range, steps
 from .kits import DILIGENCE_LIMITS, ROUTES, Kit
 from .request import Keys, Request, Retention, Sharing, finite_amount
+from .zdr import find_rule, route_name
 
 
 @dataclass(frozen=True)
@@ -38,7 +39,12 @@ def _keys(deployment: Deployment, keys: Keys) -> dict:
     return _option()
 
 
-def _provider(request, deployment, provider, route, execution) -> dict:
+def provider_option(
+    request, deployment, provider, route, execution, *, credential=None
+) -> dict:
+    key_mode = _keys(deployment, request.keys)
+    if not key_mode["available"]:
+        return key_mode
     if provider in deployment.disabled_providers:
         return _option("The provider is disabled for this deployment.")
     if request.retention != "standard" and execution in {"pool", "subscription"}:
@@ -47,7 +53,7 @@ def _provider(request, deployment, provider, route, execution) -> dict:
         )
     if request.retention != "zdr":
         return _option()
-    rule = deployment.zdr.get((provider, route), deployment.zdr.get((provider, None)))
+    rule = find_rule(deployment, provider, route)
     if rule is None or rule.basis == "unavailable":
         return _option("This provider route has no ZDR basis.")
     if rule.basis == "account_attested":
@@ -59,7 +65,9 @@ def _provider(request, deployment, provider, route, execution) -> dict:
             label = "self-attested by the user"
             metadata = {}
         else:
-            account = deployment.host_accounts.get(provider)
+            account = deployment.host_accounts.get(
+                "brave-answers" if credential == "brave-answers" else provider
+            )
             attestation = next(
                 (
                     row
@@ -99,7 +107,9 @@ def _provider(request, deployment, provider, route, execution) -> dict:
 
 
 def _model(request, deployment: Deployment, model: ModelRoute) -> dict:
-    return _provider(request, deployment, model.provider, model.route, model.execution)
+    return provider_option(
+        request, deployment, model.provider, model.route, model.execution
+    )
 
 
 def _agent_route(deployment: Deployment) -> dict:
@@ -120,24 +130,33 @@ def _setup(request, deployment: Deployment, setup: Setup) -> dict:
             if setup.profile.arm_id not in deployment.pool_agents:
                 return _option("This agent setup is not available as a team pool unit.")
             execution = "pool"
-    provider = _provider(
-        request, deployment, setup.provider, setup.provider_route, execution
+    provider = provider_option(
+        request,
+        deployment,
+        setup.provider,
+        setup.provider_route,
+        execution,
+        credential=setup.profile.credential,
     )
     if not provider["available"]:
         return provider
     controls = {setup.provider_route: provider["zdr"]} if "zdr" in provider else {}
     # Post-collection API calls also need a basis on the route they will use.
-    if setup.provider == "parallel" and setup.profile.post_steps:
-        extract_route = "extract" + setup.provider_route.removeprefix("search")
-        extract = _provider(
-            request, deployment, setup.provider, extract_route, execution
-        )
-        if not extract["available"]:
-            return extract
-        if "zdr" in extract:
-            controls[extract_route] = extract["zdr"]
+    if setup.provider == "parallel":
+        for step in setup.profile.post_steps:
+            _, _, endpoint = step["endpoint"].rpartition(" ")
+            route = route_name(setup.provider, "extract", endpoint, step["params"])
+            extract = provider_option(
+                request, deployment, setup.provider, route, execution
+            )
+            if not extract["available"]:
+                return extract
+            if "zdr" in extract:
+                controls[route] = extract["zdr"]
     if setup.provider == "firecrawl" and setup.profile.params.get("scrapeOptions"):
-        scrape = _provider(request, deployment, setup.provider, "scrape", execution)
+        scrape = provider_option(
+            request, deployment, setup.provider, "scrape", execution
+        )
         if not scrape["available"]:
             return scrape
         if "zdr" in scrape:

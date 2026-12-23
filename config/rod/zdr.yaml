@@ -1,0 +1,105 @@
+version: 1
+providers:
+  anthropic:
+    basis: account_attested
+    controls: {}
+    disabled_features: [batch, files, code_execution, mcp_servers, web_search, web_fetch]
+    verification: account_attestation
+    source: https://platform.claude.com/docs/en/build-with-claude/zero-data-retention
+    as_of: '2026-12-22'
+  openai:
+    basis: account_attested
+    controls: {store: false}
+    disabled_features: [files, batch, background, conversation, previous_response_id, code_interpreter, file_search, mcp]
+    verification: account_attestation
+    source: https://platform.openai.com/docs/guides/your-data
+    as_of: '2026-12-22'
+  xai:
+    basis: verified_header
+    controls: {store: false}
+    disabled_features: [files, batch, background, previous_response_id, deferred, code_interpreter, file_search, mcp]
+    verification: x-zero-data-retention
+    source: https://docs.x.ai/developers/enterprise/zero-data-retention
+    as_of: '2026-12-22'
+  gemini:
+    basis: unavailable
+    controls: {store: false}
+    disabled_features: [google_search, files, cached_content]
+    verification: none
+    source: https://ai.google.dev/gemini-api/docs/zdr
+    as_of: '2026-12-22'
+  parallel:
+    basis: account_attested
+    controls: {}
+    disabled_features: [previous_response_id, interactions, session_id]
+    verification: account_attestation
+    source: https://docs.parallel.ai/
+    as_of: '2026-12-22'
+    routes:
+      search.eu.basic:
+        basis: default_endpoint
+        controls: {mode: basic}
+        verification: eu_basic
+        source: https://docs.parallel.ai/search/search-quickstart
+      extract.eu.basic:
+        basis: default_endpoint
+        controls: {mode: basic}
+        verification: eu_basic
+        source: https://docs.parallel.ai/extract/extract-quickstart
+  exa:
+    basis: account_attested
+    controls: {}
+    disabled_features: [websets, continuation, previous_run_id]
+    verification: account_attestation
+    source: https://exa.ai/pricing
+    as_of: '2026-12-22'
+  tavily:
+    basis: unavailable
+    controls: {}
+    disabled_features: [research_tasks]
+    verification: none
+    source: https://docs.tavily.com/documentation/api-reference/endpoint/research
+    as_of: '2026-12-22'
+  brave:
+    basis: account_attested
+    controls: {}
+    disabled_features: []
+    verification: account_attestation
+    source: https://brave.com/search/api/
+    as_of: '2026-12-22'
+  perplexity:
+    basis: account_attested
+    controls: {}
+    disabled_features: [background, previous_response_id, non_zdr_models]
+    verification: account_attestation
+    source: https://docs.perplexity.ai/docs/sonar/data-retention
+    as_of: '2026-12-22'
+    routes:
+      agent:
+        basis: unavailable
+        controls: {}
+        verification: none
+        source: https://docs.perplexity.ai/docs/agent-api/models
+  firecrawl:
+    basis: unavailable
+    controls: {}
+    disabled_features: [screenshots, media, agent_threads, alexandria]
+    verification: none
+    source: https://docs.firecrawl.dev/
+    as_of: '2026-12-22'
+    routes:
+      search:
+        basis: per_request
+        controls: {enterprise: [zdr]}
+        verification: search_probe
+        source: https://github.com/firecrawl/firecrawl/blob/main/apps/elixir-sdk/openapi.json
+      scrape:
+        basis: per_request
+        controls: {zeroDataRetention: true}
+        verification: scrape_probe
+        source: https://github.com/firecrawl/firecrawl/blob/main/apps/api/src/controllers/v2/types.ts
+      research:
+        basis: unavailable
+        controls: {}
+        verification: none
+        source: https://docs.firecrawl.dev/features/agent

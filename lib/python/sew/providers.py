@@ -201,7 +201,10 @@ class ProviderResult:
 class UrllibTransport:
     """Small stdlib transport used only when explicit live mode is enabled."""
 
-    def __init__(self, *, follow_redirects: bool = True) -> None:
+    def __init__(
+        self, *, follow_redirects: bool = True, return_http_errors: bool = False
+    ) -> None:
+        self._return_http_errors = return_http_errors
         if follow_redirects:
             self._open = None
         else:
@@ -225,8 +228,16 @@ class UrllibTransport:
         request_headers = {"User-Agent": DEFAULT_USER_AGENT, **headers}
         req = urlrequest.Request(url, data=data, method=method, headers=request_headers)
         open_request = self._open or urlrequest.urlopen
-        with open_request(req, timeout=timeout_seconds) as response:
-            raw = response.read(MAX_HTTP_RESPONSE_BYTES).decode("utf-8", errors="replace")
+        try:
+            response = open_request(req, timeout=timeout_seconds)
+        except urllib.error.HTTPError as exc:
+            if not self._return_http_errors:
+                raise
+            response = exc
+        with response:
+            raw = response.read(MAX_HTTP_RESPONSE_BYTES).decode(
+                "utf-8", errors="replace"
+            )
             try:
                 body: Mapping[str, Any] | list[Any] | str | None = json.loads(raw)
             except json.JSONDecodeError:

@@ -6,7 +6,6 @@ import os
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 from typing import Literal
-from urllib.parse import urlsplit
 
 from ..cost_model import PriceTable, load_price_table
 from ..host import read_config
@@ -14,6 +13,7 @@ from ..insight.catalog import Profile, load_profiles
 from .kits import Kit, load_kits
 from .overlay import Overlay, load_overlay
 from .request import Retention, RodError, Route
+from .zdr import ZdrRule, load_registry, route_name
 
 RETENTION_MODES = ("standard", "no_capture", "zdr")
 
@@ -49,17 +49,11 @@ def _setup(profile: Profile) -> Setup:
         if profile.kind == "answer"
         else "search_writer"
     )
-    provider_route = profile.operation
-    if provider == "parallel" and profile.operation in {"search", "extract"}:
-        region = (
-            ".eu" if urlsplit(profile.endpoint).hostname == "api.eu.parallel.ai" else ""
-        )
-        provider_route += f"{region}.{profile.params.get('mode', 'advanced')}"
     return Setup(
         profile,
         route,
         provider,
-        provider_route,
+        route_name(provider, profile.operation, profile.endpoint, profile.params),
         "subscription" if profile.harness else "api",
     )
 
@@ -72,25 +66,13 @@ def _setups() -> dict[str, Setup]:
 
 
 @dataclass(frozen=True)
-class ZdrRule:
-    basis: Literal[
-        "per_request",
-        "default_endpoint",
-        "verified_header",
-        "account_attested",
-        "unavailable",
-    ]
-    controls: Mapping[str, object] = field(default_factory=dict)
-    disabled_features: tuple[str, ...] = ()
-
-
-@dataclass(frozen=True)
 class Attestation:
     provider: str
     account: str
     attested_by: str = ""
     attested_at: str = ""
     revoked: bool = False
+    note: str = ""
 
 
 @dataclass(frozen=True)
@@ -105,7 +87,7 @@ class Deployment:
     byok_self_attestation: bool = True
     disabled_providers: frozenset[str] = frozenset()
     pool_agents: frozenset[str] = frozenset()
-    zdr: Mapping[tuple[str, str | None], ZdrRule] = field(default_factory=dict)
+    zdr: Mapping[tuple[str, str | None], ZdrRule] = field(default_factory=load_registry)
     host_accounts: Mapping[str, str] = field(default_factory=dict)
     attestations: tuple[Attestation, ...] = ()
     writer: ModelRoute = ModelRoute("anthropic", "claude-sonnet-5-5")

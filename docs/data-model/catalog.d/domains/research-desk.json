@@ -1,0 +1,24 @@
+{
+  "slug": "research-desk",
+  "file": "research-desk.md",
+  "title": "Research desk private state",
+  "lane": "Searchlight research desk",
+  "db": "Private run receipts and host attestations (SQLite)",
+  "summary": "Content-free run receipts mirrored as JSON and separate admin-managed host account attestations.",
+  "tables": [
+    {
+      "name": "receipts",
+      "purpose": "Retain setup, metering and lifecycle metadata for private runs.",
+      "primaryKey": "run_id",
+      "keyFields": ["run_id:TEXT", "status:TEXT", "receipt:TEXT"],
+      "references": []
+    },
+    {
+      "name": "host_attestations",
+      "purpose": "Record and revoke a provider ZDR attestation for one host account.",
+      "primaryKey": "provider, account",
+      "keyFields": ["provider:TEXT", "account:TEXT", "attested_by:TEXT", "attested_at:TEXT", "revoked:INTEGER", "note:TEXT"],
+      "references": []
+    }
+  ]
+}

@@ -323,15 +323,21 @@ def is_bot_challenge(headers) -> bool:
     )
 
 
-def capture_direct(url: str) -> dict:
-    url = https_url(url)
+def capture_direct(url: str, *, guard=None) -> dict:
+    def rewrite(target):
+        target = https_url(target)
+        if guard is not None:
+            guard(target)
+        return target
+
+    url = rewrite(url)
     started = time.monotonic()
     for attempt in (1, 2):
         try:
             # Every redirect target, including a meta refresh, is upgraded to
             # https before the next hop: plaintext is never fetched.
             return _with_source_response(
-                url, _read_page, rewrite_url=https_url, stop_redirect=is_bot_challenge
+                url, _read_page, rewrite_url=rewrite, stop_redirect=is_bot_challenge
             )
         except HTTPError as exc:
             if is_bot_challenge(exc.headers):

@@ -18,6 +18,7 @@ from ..topic.expansion import single_expansion, topic_document
 from ..topic.freeze import frozen_document
 from ..topic.guards import OutboundGuard
 from .budget import NO_BUDGET, BudgetContext, BudgetHooks, Cost
+from .credentials import RunKeys, redact
 from .deployment import Deployment, ModelRoute
 from .options import ExpansionOptions, evaluate
 from .request import Keys, Retention, RodError, finite_amount, request_validator
@@ -34,6 +35,9 @@ class ExpansionCall:
     keys: Keys
     zdr: dict | None
     guard: OutboundGuard
+    options: ExpansionOptions
+    deployment: Deployment
+    key_scope: RunKeys | None
 
 
 @dataclass(frozen=True, repr=False)
@@ -97,8 +101,39 @@ def expand(
     acknowledged_no_retention: bool = False,
     acknowledged_non_reproducible: bool = False,
     record_receipt: Callable[[dict], None] | None = None,
+    byok: Mapping[str, str] | None = None,
 ) -> Draft:
     """Admit and meter a single call. The caller settles the operation."""
+    keys = RunKeys(options.keys, byok) if byok is not None else None
+    private = options.retention != "standard"
+    scope = keys.scope(private=private) if keys is not None else redact(private=private)
+    with scope:
+        return _expand(
+            topic,
+            deployment,
+            model,
+            options,
+            hooks,
+            budget_context,
+            acknowledged_no_retention,
+            acknowledged_non_reproducible,
+            record_receipt,
+            keys,
+        )
+
+
+def _expand(
+    topic,
+    deployment,
+    model,
+    options,
+    hooks,
+    budget_context,
+    acknowledged_no_retention,
+    acknowledged_non_reproducible,
+    record_receipt,
+    keys,
+):
     decision = evaluate(options, deployment, budget_context)
     if not decision["available"]:
         raise RodError(decision["reason"])
@@ -109,6 +144,8 @@ def expand(
     )
     target = deployment.expansion
     payload, accept = single_expansion(topic, target.model, max_questions=10)
+    if keys is not None and keys.contains(payload):
+        raise RodError("An API key appears in the topic.")
     upper_cost = _upper_cost(payload, target.model, deployment)
     if upper_cost is None:
         raise RodError(
@@ -133,6 +170,9 @@ def expand(
         options.keys,
         basis,
         OutboundGuard(topic.never_send),
+        options,
+        deployment,
+        keys,
     )
     cost: Cost = "unknown"
     counts = {}
@@ -141,6 +181,8 @@ def expand(
     hooks.call_started(call_id)
     try:
         reply = model(call)
+        if keys is not None and keys.contains(reply.document):
+            raise RodError("Unusable expansion response.")
         if reply.usage is not None:
             counts = {
                 key: reply.usage[key]
@@ -156,7 +198,7 @@ def expand(
                 if finite_amount(price):
                     cost = price
     except Exception:
-        raise RodError("The expansion model call failed.") from None
+        reply = None
     finally:
         hooks.call_finished(call_id, cost)
         finished_at = datetime.now(UTC)
@@ -175,9 +217,16 @@ def expand(
             receipt["zdr_basis"] = basis["label"]
         if record_receipt is not None:
             record_receipt(receipt)
+    if reply is None:
+        raise RodError("The expansion model call failed.")
     if cost != "unknown" and cost > options.max_usd:
         raise RodError("The provider reported expansion spend above the cap.")
-    reviewed = accept(reply.document)
+    try:
+        reviewed = accept(reply.document)
+    except Exception:
+        reviewed = None
+    if reviewed is None:
+        raise RodError("Unusable expansion reply.")
     expires = (
         finished_at + timedelta(hours=1) if options.retention != "standard" else None
     )

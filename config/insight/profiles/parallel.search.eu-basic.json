@@ -1,0 +1,20 @@
+{
+  "arm": "parallel",
+  "operation": "search",
+  "variant": "eu-basic",
+  "variant_of": "parallel.search",
+  "endpoint": "POST https://api.eu.parallel.ai/v1/search",
+  "headers": {"x-api-key": "<PARALLEL_API_KEY>"},
+  "params": {"objective": "{{OBJECTIVE}}", "search_queries": "{{KEYWORD_QUERIES}}", "mode": "basic", "max_results": 10},
+  "query_transform": "objective+subqueries",
+  "post_steps": [
+    {
+      "op": "fetch",
+      "endpoint": "POST https://api.eu.parallel.ai/v1/extract",
+      "params": {"urls": "{{TOP_K_URLS}}", "mode": "basic"},
+      "top_k": 3
+    }
+  ],
+  "est_cost_usd_per_question": 0.008,
+  "est_cost_usd_post_steps": 0.003
+}

@@ -210,7 +210,7 @@ def test_zdr_refuses_missing_basis_before_model_or_admission(deployment):
     with pytest.raises(RodError, match="no ZDR basis"):
         expand(
             TOPIC,
-            deployment,
+            replace(deployment, zdr={}),
             model=no_call,
             hooks=hooks,
             options=ExpansionOptions(retention="zdr"),
