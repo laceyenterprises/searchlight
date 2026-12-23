@@ -1684,6 +1684,61 @@ def rubric_unit_options(monkeypatch, rubric_unit_models):
     return classes, {role: model.harness_id for role, model in models.items()}
 
 
+@pytest.mark.parametrize("starts_in_pool", [True, False])
+def test_rubric_refuses_token_pool_kernel_switch_before_changes(
+    bench, insight_token_pool, rubric_unit_models, rubric_unit_options, starts_in_pool
+):
+    from sew.insight.rubric_units import RubricKernel
+    from sew.kernel import LocalKernel
+    from sew.kernel.runner import Reply
+
+    run, set_file = bench
+    classes, harnesses = rubric_unit_options
+    primary = rubric_unit_models["judge"]
+    primary.harness_auth = "broker"
+    options = {"set_file": set_file, "questions": ["Q2"], "arms": [NATIVE]}
+    local = {
+        "writer": rubric_unit_models["writer"],
+        "primary": primary,
+        "agreement": rubric_unit_models["agreement"],
+        "claude_token_pool": "pool-a",
+    }
+
+    def model_factory(unit, _cancelled):
+        return lambda payload, *_: Reply(
+            rubric_unit_models[unit["role"]](payload), 10, 4
+        )
+
+    with LocalKernel(
+        model_factory=model_factory,
+        worker_models={
+            config.candidates[0]: {config.model} for config in classes.values()
+        },
+    ) as kernel:
+        remote = {
+            "worker_classes": classes,
+            "rubric_kernel": RubricKernel(kernel, harnesses, 60),
+        }
+        first, second = (local, remote) if starts_in_pool else (remote, local)
+        rubric.grade_reports(run, **options, **first)
+        output = run / "report-rubric" / rubric.VERSION
+        [schedule] = output.glob("*/schedule.json")
+        paths = [schedule, *(output / "calls").glob("*.json")]
+        saved = {path: path.read_bytes() for path in paths}
+        pool_lookups = len(insight_token_pool.requests)
+        calls = {role: len(model.calls) for role, model in rubric_unit_models.items()}
+
+        with pytest.raises(InsightError, match="Use a separate run directory"):
+            rubric.grade_reports(run, **options, **second)
+
+        assert {path: path.read_bytes() for path in paths} == saved
+        assert sorted(output.glob("*/schedule.json")) == [schedule]
+        assert len(insight_token_pool.requests) == pool_lookups
+        assert {
+            role: len(model.calls) for role, model in rubric_unit_models.items()
+        } == calls
+
+
 def test_command_rubric_matches_local_and_records_usage(
     bench,
     tmp_path,

@@ -19,10 +19,13 @@ Repeat the kernel command after a transport failure to resume completed calls.
 If a succeeded unit's output is unusable, its usage remains in the schedule and
 its affected calls can be replanned. Kernel runs retain the last Local provider
 identity for a later provider-pinned Local resume. Plans using a Claude token
-pool resume in Local mode with that pool.
+pool retain their pool-specific call keys and require a separate run directory
+when switching between Local with a token pool and Host or Command.
 
 Offline fixtures compare Command and Local report files, calibration exports
 and call caches byte for byte. They verify an interrupted repair resumes in
 the same unit, the schedule keeps exact cumulative token and call counts, and
 kernel cost survives collection. Batches contain up to four call keys. A
 smaller final batch or a split at the bundle limit can run with fewer calls.
+Fixtures also cover Local transport failure receipts, shared cache metering
+across plans, and refusal of switches between a Local token pool and a kernel.

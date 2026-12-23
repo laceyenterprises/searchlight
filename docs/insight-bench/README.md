@@ -601,9 +601,10 @@ the rubric saves its usage in `schedule.json` before removing its bundle.
 If a kernel call times out or its process fails, repeat the rubric command
 to resume the interrupted unit and reuse its completed calls. A succeeded
 unit with unusable output keeps its usage receipt, and the next run plans
-replacement work for the affected call keys. Resume a Local plan that uses
-`--claude-token-pool` in Local mode with that pool. Use a separate run
-directory to run the same plan with Host or Command.
+replacement work for the affected call keys. Local plans using
+`--claude-token-pool` resume with the original pool. Their call keys include
+the Local pool identity. Use a separate run directory to switch between
+Local with a token pool and Host or Command, in either direction.
 
 Each rubric plan's `schedule.json` records `rubric_cost` totals for the
 writer, judge and agreement roles. Its `units` map records per-call usage,

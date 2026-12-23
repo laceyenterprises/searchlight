@@ -1332,6 +1332,13 @@ def _grade_locked(
     out = _safe_directory(out / plan_id, create=True, private=private)
     schedule_path = out / "schedule.json"
     previous = read_json(schedule_path) if schedule_path.is_file() else {}
+    if (rubric_kernel is not None and "requests" in previous) or (
+        claude_token_pool and "local_models" in previous
+    ):
+        raise InsightError(
+            "A rubric plan using --claude-token-pool cannot switch between Local "
+            "and Host or Command. Use a separate run directory to change modes."
+        )
     for key in (
         "worker_class_roles",
         "worker_class_switches",
