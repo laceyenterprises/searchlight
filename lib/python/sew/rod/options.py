@@ -5,12 +5,14 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass
 from datetime import date
+from math import ceil
 
 from .budget import BudgetContext
 from .deployment import RETENTION_MODES, Deployment, ModelRoute, Setup
-from .estimate import estimate, judge_pair, setup_range, steps
+from .estimate import estimate, judge_pair, private_collection_upper, setup_range, steps
 from .kits import DILIGENCE_LIMITS, ROUTES, Kit
 from .request import Keys, Request, Retention, Sharing, finite_amount
+from .zdr import allowed_tools, find_rule, route_name
 
 
 @dataclass(frozen=True)
@@ -38,7 +40,12 @@ def _keys(deployment: Deployment, keys: Keys) -> dict:
     return _option()
 
 
-def _provider(request, deployment, provider, route, execution) -> dict:
+def provider_option(
+    request, deployment, provider, route, execution, *, credential=None
+) -> dict:
+    key_mode = _keys(deployment, request.keys)
+    if not key_mode["available"]:
+        return key_mode
     if provider in deployment.disabled_providers:
         return _option("The provider is disabled for this deployment.")
     if request.retention != "standard" and execution in {"pool", "subscription"}:
@@ -47,7 +54,7 @@ def _provider(request, deployment, provider, route, execution) -> dict:
         )
     if request.retention != "zdr":
         return _option()
-    rule = deployment.zdr.get((provider, route), deployment.zdr.get((provider, None)))
+    rule = find_rule(deployment, provider, route)
     if rule is None or rule.basis == "unavailable":
         return _option("This provider route has no ZDR basis.")
     if rule.basis == "account_attested":
@@ -59,7 +66,9 @@ def _provider(request, deployment, provider, route, execution) -> dict:
             label = "self-attested by the user"
             metadata = {}
         else:
-            account = deployment.host_accounts.get(provider)
+            account = deployment.host_accounts.get(
+                "brave-answers" if credential == "brave-answers" else provider
+            )
             attestation = next(
                 (
                     row
@@ -99,7 +108,9 @@ def _provider(request, deployment, provider, route, execution) -> dict:
 
 
 def _model(request, deployment: Deployment, model: ModelRoute) -> dict:
-    return _provider(request, deployment, model.provider, model.route, model.execution)
+    return provider_option(
+        request, deployment, model.provider, model.route, model.execution
+    )
 
 
 def _agent_route(deployment: Deployment) -> dict:
@@ -120,24 +131,43 @@ def _setup(request, deployment: Deployment, setup: Setup) -> dict:
             if setup.profile.arm_id not in deployment.pool_agents:
                 return _option("This agent setup is not available as a team pool unit.")
             execution = "pool"
-    provider = _provider(
-        request, deployment, setup.provider, setup.provider_route, execution
+    provider = provider_option(
+        request,
+        deployment,
+        setup.provider,
+        setup.provider_route,
+        execution,
+        credential=setup.profile.credential,
     )
     if not provider["available"]:
         return provider
+    tools = setup.profile.params.get("tools")
+    zdr = provider.get("zdr")
+    if zdr and tools and not allowed_tools(
+        zdr["controls"].get("tools", tools), zdr["disabled_features"]
+    ):
+        return _option("ZDR policy disables all retrieval tools for this setup.")
+    if request.retention != "standard" and not finite_amount(
+        private_collection_upper(setup, deployment.prices)
+    ):
+        return _option("This setup has no collection cost bound for private runs.")
     controls = {setup.provider_route: provider["zdr"]} if "zdr" in provider else {}
     # Post-collection API calls also need a basis on the route they will use.
-    if setup.provider == "parallel" and setup.profile.post_steps:
-        extract_route = "extract" + setup.provider_route.removeprefix("search")
-        extract = _provider(
-            request, deployment, setup.provider, extract_route, execution
-        )
-        if not extract["available"]:
-            return extract
-        if "zdr" in extract:
-            controls[extract_route] = extract["zdr"]
+    if setup.provider == "parallel":
+        for step in setup.profile.post_steps:
+            _, _, endpoint = step["endpoint"].rpartition(" ")
+            route = route_name(setup.provider, "extract", endpoint, step["params"])
+            extract = provider_option(
+                request, deployment, setup.provider, route, execution
+            )
+            if not extract["available"]:
+                return extract
+            if "zdr" in extract:
+                controls[route] = extract["zdr"]
     if setup.provider == "firecrawl" and setup.profile.params.get("scrapeOptions"):
-        scrape = _provider(request, deployment, setup.provider, "scrape", execution)
+        scrape = provider_option(
+            request, deployment, setup.provider, "scrape", execution
+        )
         if not scrape["available"]:
             return scrape
         if "zdr" in scrape:
@@ -354,11 +384,27 @@ def evaluate(
         if not option["available"]
     )
     prices = estimate(request, deployment, count, pipeline) if count else None
+    estimated_high = prices["known_high_usd"] if prices else None
     budget = _budget(
         request.budget.max_usd,
-        prices["known_high_usd"] if prices else None,
+        estimated_high,
         budget_context,
     )
+    if budget["available"] and prices and request.retention != "standard":
+        extra = 0.0
+        for key in request.setups:
+            if key not in setups or not setups[key]["available"]:
+                continue
+            upper = private_collection_upper(deployment.setups[key], deployment.prices)
+            priced = prices["collection_by_setup"][key]["high_usd"] or 0
+            extra = max(extra, upper - priced / count)
+        minimum = (estimated_high or 0) + extra
+        if request.budget.max_usd < minimum:
+            displayed_minimum = ceil(minimum * 10_000) / 10_000
+            budget = _option(
+                f"The estimated cost with the collection reservation requires "
+                f"budget.max_usd of at least ${displayed_minimum:.4f}."
+            )
     selected.append(budget)
     return _result(
         {

@@ -9,7 +9,8 @@ Child protocol: the child imports its modules, writes ``ready`` on its own line,
 reads the URL from stdin, and writes one JSON document. The parent starts the
 fetch clock when it reads the ready line, so a slow interpreter start-up under
 host load is not counted as a slow site. An expected network failure is a typed
-JSON result and exit code 0. Any other exception exits non-zero.
+JSON result and exit code 0. Any other exception exits non-zero. Guarded workers
+use line-framed input and wait for parent approval before fetching each URL.
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ RETRY_DELAYS = (2.0, 8.0)  # Two more attempts after the first, with these backo
 PAGE_BUDGET_SECONDS = 120.0
 DETAIL_CHARS = 200
 READY = b"ready"
+GUARD = b"guard "
 ADDRESS_MESSAGE = "source must resolve only to public addresses"
 
 
@@ -164,14 +166,27 @@ def scrub_line(text: str | bytes | None) -> str | None:
     return line[:DETAIL_CHARS] or None
 
 
-def serve(work: Callable[[str], Any], failure: Callable[[str], Any]) -> None:
+def serve(
+    work: Callable[..., Any], failure: Callable[[str], Any], *, guarded=False
+) -> None:
     """Run in the capture child: report ready, then ``work`` on the URL from stdin."""
     out = sys.stdout.buffer
     out.write(READY + b"\n")
     out.flush()
-    url = sys.stdin.buffer.read().decode("utf-8")
+
+    def check_target(target):
+        out.write(GUARD + json.dumps(target).encode("utf-8") + b"\n")
+        out.flush()
+        if sys.stdin.buffer.readline() != b"ok\n":
+            raise CaptureFailure("blocked_url")
+
     try:
-        output = work(url)
+        if guarded:
+            url = json.loads(sys.stdin.buffer.readline())
+            output = work(url, guard=check_target)
+        else:
+            url = sys.stdin.buffer.read().decode("utf-8")
+            output = work(url)
     except Exception as exc:
         reason = classify_failure(exc)
         if reason is None:
@@ -247,7 +262,24 @@ def _send_url(proc, url: str) -> None:
             pass
 
 
-def _supervise(proc, stderr, url, startup_seconds, fetch_seconds, window) -> ChildResult:
+def _write_before(fd: int, data: bytes, stop_at: float) -> bool:
+    remaining = memoryview(data)
+    with selectors.DefaultSelector() as selector:
+        selector.register(fd, selectors.EVENT_WRITE)
+        while remaining:
+            timeout = stop_at - monotonic()
+            if timeout <= 0 or not selector.select(timeout):
+                return False
+            try:
+                remaining = remaining[os.write(fd, remaining) :]
+            except BlockingIOError:
+                continue
+    return True
+
+
+def _supervise(
+    proc, stderr, url, startup_seconds, fetch_seconds, window, guard
+) -> ChildResult:
     fd = proc.stdout.fileno()
     buffer, ready_at, started = bytearray(), None, monotonic()
     window_end = window.deadline if window is not None else float("inf")
@@ -281,7 +313,34 @@ def _supervise(proc, stderr, url, startup_seconds, fetch_seconds, window) -> Chi
                 del buffer[: end + 1]
                 if window is not None and window.closed():
                     return ChildResult(reason="observation_day_ended")
-                _send_url(proc, url)
+                if guard is None:
+                    _send_url(proc, url)
+                else:
+                    message = json.dumps(url).encode("utf-8") + b"\n"
+                    stdin = proc.stdin.fileno()
+                    os.set_blocking(stdin, False)
+                    try:
+                        if not _write_before(stdin, message, deadline()):
+                            return timed_out()
+                    except OSError:
+                        return ChildResult(reason="capture_worker_failed")
+            if guard is not None and ready_at is not None and buffer.startswith(GUARD):
+                end = buffer.find(b"\n")
+                if end >= 0:
+                    try:
+                        target = json.loads(buffer[len(GUARD) : end])
+                        if not isinstance(target, str):
+                            raise ValueError("invalid guard target")
+                    except ValueError:
+                        return ChildResult(reason="capture_worker_failed")
+                    guard(target)
+                    if monotonic() >= deadline():
+                        return timed_out()
+                    del buffer[: end + 1]
+                    try:
+                        os.write(proc.stdin.fileno(), b"ok\n")
+                    except OSError:
+                        return ChildResult(reason="capture_worker_failed")
     try:
         code = proc.wait(timeout=max(0.0, deadline() - monotonic()))
     except subprocess.TimeoutExpired:
@@ -290,6 +349,8 @@ def _supervise(proc, stderr, url, startup_seconds, fetch_seconds, window) -> Chi
         return timed_out()
     if code == 0:
         return ChildResult(payload=bytes(buffer))
+    if guard is not None:
+        return ChildResult(reason="capture_worker_failed")
     return _worker_failed(code, bytes(buffer), _stderr_tail(stderr))
 
 
@@ -299,6 +360,7 @@ def run_child(
     *,
     startup_seconds: float = STARTUP_SECONDS,
     fetch_seconds: float = FETCH_SECONDS,
+    guard: Callable[[str], None] | None = None,
 ) -> ChildResult:
     """Run one capture child. A timed-out child is killed and reaped before returning."""
     window = _window.get()
@@ -310,7 +372,7 @@ def run_child(
         )
         window.page_deadline += waited
     try:
-        stderr = tempfile.TemporaryFile()
+        stderr = tempfile.TemporaryFile() if guard is None else None
     except OSError as exc:
         return _spawn_failed(exc)
     try:
@@ -321,13 +383,16 @@ def run_child(
                 return ChildResult(reason="capture_worker_timeout")
         try:
             proc = subprocess.Popen(
-                command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr
+                command,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=stderr if stderr is not None else subprocess.DEVNULL,
             )
         except OSError as exc:
             return _spawn_failed(exc)
         try:
             return _supervise(
-                proc, stderr, url, startup_seconds, fetch_seconds, window
+                proc, stderr, url, startup_seconds, fetch_seconds, window, guard
             )
         finally:
             if proc.poll() is None:
@@ -336,7 +401,8 @@ def run_child(
             proc.stdin.close()
             proc.stdout.close()
     finally:
-        stderr.close()
+        if stderr is not None:
+            stderr.close()
 
 
 def with_retries(

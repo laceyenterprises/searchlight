@@ -1,0 +1,24 @@
+{
+  "arm": "parallel",
+  "operation": "search",
+  "variant": "eu-basic",
+  "variant_of": "parallel.search",
+  "endpoint": "POST https://eu.parallel.ai/v1/search",
+  "headers": {"x-api-key": "<PARALLEL_API_KEY>"},
+  "params": {"objective": "{{OBJECTIVE}}", "search_queries": "{{KEYWORD_QUERIES}}", "mode": "basic"},
+  "query_transform": "objective+subqueries",
+  "post_steps": [
+    {
+      "op": "fetch",
+      "endpoint": "POST https://eu.parallel.ai/v1/extract",
+      "params": {"urls": "{{TOP_K_URLS}}", "mode": "fast"},
+      "top_k": 3
+    }
+  ],
+  "est_cost_usd_per_question": 0.008,
+  "est_cost_usd_post_steps": 0.003,
+  "docs": [
+    {"url": "https://docs.parallel.ai/resources/eu-data-residency", "read_on": "2026-12-22", "supports": "EU hostname, basic Search and fast Extract"},
+    {"url": "https://docs.parallel.ai/api-reference/search/web", "read_on": "2026-12-22", "supports": "Search result count defaults to 10 when advanced_settings.max_results is omitted"}
+  ]
+}

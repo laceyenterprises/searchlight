@@ -959,6 +959,64 @@
           "codeSource": "lib/python/sew/rod/drafts.py:freeze"
         }
       ]
+    },
+    {
+      "id": "searchlight.rod-private-run-receipt",
+      "owner": "tools/searchlight",
+      "codeSources": [
+        "lib/python/sew/rod/runtime.py:_run_private",
+        "lib/python/sew/rod/retention.py:Receipt.finish",
+        "lib/python/sew/rod/retention.py:PrivateRunStore.__init__"
+      ],
+      "states": [
+        {
+          "name": "running",
+          "terminal": false,
+          "exitOwner": "Private run adapter",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "The request deadline is optional. If the process exits before finalization, the store closes the receipt at startup."
+        },
+        {
+          "name": "succeeded",
+          "terminal": true
+        },
+        {
+          "name": "failed",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "id": "searchlight.rod-private-run-receipt.admit",
+          "from": "[*]",
+          "to": "running",
+          "trigger": "admit",
+          "codeSource": "lib/python/sew/rod/runtime.py:_run_private"
+        },
+        {
+          "id": "searchlight.rod-private-run-receipt.store-report",
+          "from": "running",
+          "to": "succeeded",
+          "trigger": "store-report",
+          "codeSource": "lib/python/sew/rod/runtime.py:_run_private"
+        },
+        {
+          "id": "searchlight.rod-private-run-receipt.fail",
+          "from": "running",
+          "to": "failed",
+          "trigger": "fail",
+          "codeSource": "lib/python/sew/rod/runtime.py:_run_private"
+        },
+        {
+          "id": "searchlight.rod-private-run-receipt.restart",
+          "from": "running",
+          "to": "failed",
+          "trigger": "restart",
+          "codeSource": "lib/python/sew/rod/retention.py:PrivateRunStore.__init__"
+        }
+      ]
     }
   ],
   "dispositions": [
@@ -1857,6 +1915,21 @@
     ],
     "rod/estimate.py": [
       "status='ok'"
+    ],
+    "rod/credentials.py": [
+      "response.status_code in {401, 403}"
+    ],
+    "rod/retention.py": [
+      "self.status = 'failed' if reason else 'succeeded'",
+      "status: str = field(default='running', init=False)"
+    ],
+    "rod/runtime.py": [
+      "cell.get('status') != 'ok'",
+      "cell.get('status') in {'ok', 'empty', 'refused'}",
+      "response.status_code != 200"
+    ],
+    "rod/transport.py": [
+      "response.status_code == 403"
     ]
   },
   "inventoryNotes": [

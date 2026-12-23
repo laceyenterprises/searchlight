@@ -84,6 +84,38 @@ Set `SEW_ROD_OVERLAY` to a private JSON file outside every Git checkout. The loa
 
 Estimates apply the relevant private workload bounds at list price, falling back to the shipped assumptions for any missing bounds. Recommendations leave kit defaults and request selections intact. The plan includes `manifest_fields.overlay_digest` when it uses a deployment with an overlay. When starting a run from the plan's extracted artifacts, pass that value as `sew topic run --overlay-digest DIGEST` or pass `**plan["manifest_fields"]` to `sew.topic.run.plan_topic_run`. The run manifest records the digest. `--run` uses the saved digest when the flag is omitted and refuses a conflicting value before resuming or releasing a hold. Refresh carries the digest forward. The overlay's location, ranks and raw measurements stay out of the manifest.
 
+## Retention and provider policy
+
+| Mode | Searchlight retention | Provider policy |
+| --- | --- | --- |
+| `standard` | Standard evidence and report retention | The provider's normal terms apply. |
+| `no_capture` | Content-free receipt on disk. Report held in memory for its owner for one hour after the run or until discard. | The provider's normal terms apply. |
+| `zdr` | The same in-memory handling as no capture. | Only routes with a ZDR basis for the paying account are offered. |
+
+No-capture and ZDR runs use private sharing and direct API-key access through the in-process Local runner. They require both retention acknowledgements at launch or topic expansion. Evidence and reports from these runs cannot be reproduced or re-graded. Reading a report leaves it available to the owner until expiry. An interrupted run becomes `failed` with reason `not_resumable`. If the process exits before it can save the failure, startup recovers the `running` receipt. See the [private state model](../data-model/research-desk.md).
+
+### Provider registry
+
+The versioned [ZDR registry](../../config/rod/zdr.yaml) describes each provider with `basis`, `controls`, `disabled_features`, `verification`, `source` and `as_of`. The `providers` mapping uses canonical provider IDs. `routes` overrides a provider row by endpoint and mode. Each override inherits any omitted fields from the provider. A missing provider or an `unavailable` row is refused. A source-backed `refusal` may specify `field`, `value` and `source` for a Firecrawl ZDR-specific HTTP 403. No discriminator is configured for the published Firecrawl rows.
+
+Under the shipped ZDR policy, both Claude native research setups are unavailable because Anthropic web search and fetch are disabled. The planner refuses setups whose configured tools would all be removed, and the Local transport refuses to send a request if policy removes all its tools.
+
+Private budget admission adds the largest collection reservation not already covered by the known estimate. If the cap is too low to cover that amount, the desk shows the minimum before making provider calls.
+
+| Basis | Check |
+| --- | --- |
+| `per_request` | Apply the route's documented controls and run the required preflight. |
+| `default_endpoint` | Use a route documented to provide ZDR by default. `parallel.search.eu-basic` uses Parallel's EU Search API in basic mode and its EU Extract API in fast mode. Parallel Research requires an account attestation. |
+| `verified_header` | xAI must return `x-zero-data-retention: true` on successful preflight and content responses. HTTP error bodies are discarded and their status is handled as a provider error. |
+| `account_attested` | Match the admin attestation to the host credential's account or require the BYOK user's self-attestation for this run. |
+| `unavailable` | Refuse the route. Firecrawl Research uses agent threads and falls here. |
+
+For Firecrawl the run probes Search with `enterprise: [zdr]` and Scrape with `zeroDataRetention: true` whenever the plan uses those routes. A search with `scrapeOptions` requires both probes. The probes send fixed public input. General failures get one retry if the spend cap permits it, then return `zdr_preflight_unavailable`. Missing xAI verification and a Firecrawl refusal matching a sourced rule return `zdr_attestation_required`. Each attempt appears in the receipt with its fee or an unknown cost and an admission allowance.
+
+The `rod.byok_self_attestation` deployment setting controls whether self-attestation is available. The request's `zdr_self_attested` list applies only to its BYOK keys. The receipt stores the basis label. For host keys, the desk supplies `Deployment.host_accounts` and current `AttestationStore.list()` records to evaluation and execution. Each mapping names the account behind the resolved credential. The separate `brave-answers` credential has its own account mapping. `AttestationStore.attest()` records who attested and when, the provider, account and note. `revoke()` invalidates that statement. The admin caller is responsible for authorizing these actions.
+
+The provider registry tracks available documentation and account statements. Direct citation fetches contact source sites over HTTPS and hold returned pages in memory. Site operators can see requests to their pages.
+
 ## Review a topic draft
 
 ```sh
@@ -119,7 +151,9 @@ The commands read the bench's own `SEW_CONFIG` file. The `rod` settings used her
 
 Use `sew.rod.request.load_request` to load the schema-validated request and `sew.rod.options.evaluate` to get availability and reasons. `sew.rod.planner.plan` uses that same decision. Pass a draft resolver to `plan` and the frozen question count to `evaluate` when evaluating a frozen draft without compiling it. Both accept the same optional `BudgetContext` from `sew.rod.budget`.
 
-The `Deployment` input supplies kits, provider availability, model choices, ZDR route rules and account attestations. A missing ZDR rule is refused. The standalone configuration supplies no provider ZDR registry or account attestations in this release. `sew.rod.drafts.expand` takes an injected model adapter and operation-scoped `BudgetHooks`. The adapter receives the retention controls and output bound. The hooks admit the cap and meter the call with a matching ID on success or failure. The caller owns settlement, and the default `NO_BUDGET` holds and charges nothing.
+The `Deployment` input supplies kits, provider availability, model choices, ZDR route rules and account attestations. A missing ZDR rule is refused. The standalone configuration loads the shipped registry. `sew.rod.drafts.expand` takes an injected model adapter and operation-scoped `BudgetHooks`. The adapter receives the retention controls and output bound. The hooks admit the cap and meter the call with a matching ID on success or failure. The caller owns settlement, and the default `NO_BUDGET` holds and charges nothing.
+
+Desk callers pass BYOK secrets as a separate `byok` mapping to `expand()` or `run_private()`. `run_private()` keeps the plan and checkpoints in process and runs collection, direct model calls and page capture through `LocalRun`. Private setups require a finite collection reservation, so setups without a priced bound are unavailable. ZDR OpenAI research runs synchronously with the research timeout capped by the remaining run deadline. Page capture runs in a disposable worker under the same deadline and checks redirects in the desk process before following them. Pipelines return a report bundle to the owner-scoped artifact store. The same in-memory store can hold pending plans, confirm tokens and drafts for the desk service. `check_key(provider, key)` uses a model listing, an account usage endpoint or a minimal search and returns a sanitized credential verdict. A key check establishes credential acceptance. Provider ZDR is evaluated separately when launching a run.
 
 ## Grok agent work units
 

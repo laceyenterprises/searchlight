@@ -247,7 +247,8 @@ def test_account_attestations_are_scoped_to_paying_credentials(deployment):
 
 def test_zdr_routes_and_model_dependencies(deployment):
     baseline = validate_request(request_document(retention="zdr"))
-    assert "no ZDR basis" in evaluate(baseline, deployment)["reason"]
+    assert "paying host account" in evaluate(baseline, deployment)["reason"]
+    assert "no ZDR basis" in evaluate(baseline, replace(deployment, zdr={}))["reason"]
     registry = {
         ("firecrawl", None): ZdrRule("per_request"),
         ("firecrawl", "research"): ZdrRule("unavailable"),

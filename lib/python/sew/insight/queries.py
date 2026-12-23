@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from itertools import zip_longest
 from typing import Any, Callable, Mapping
 from urllib.parse import parse_qsl, urlencode, urlsplit
@@ -297,7 +298,7 @@ def search_round(
         for query in queries:
             if calls and pace_seconds:
                 sleep(pace_seconds)
-            calls.append(pool.submit(search, query))
+            calls.append(pool.submit(copy_context().run, search, query))
         return [call.result() for call in calls]
 
 

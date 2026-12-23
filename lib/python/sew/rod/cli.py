@@ -7,25 +7,26 @@ import json
 import os
 import re
 import warnings
+from contextlib import nullcontext
 from dataclasses import asdict
 from fcntl import LOCK_EX, flock
 from pathlib import Path
 
 import yaml
 
-from ..governed_credentials import SOURCE as GOVERNED_SOURCE
 from ..host import StandaloneHost
-from ..kernel.model import _contains_token
-from ..providers import CredentialResolver, UrllibTransport
+from ..providers import UrllibTransport
 from ..topic.artifacts import json_bytes, write_artifact
 from ..topic.catalog import load_topic, parse_topic
 from ..topic.expansion import topic_document
 from ..topic.guards import private_path
+from .credentials import RunKeys
 from .deployment import RETENTION_MODES, load_deployment
 from .drafts import Draft, ExpansionCall, ExpansionReply, expand, freeze
 from .options import ExpansionOptions, catalog, kit_catalog
 from .planner import plan
 from .request import RodError, load_request, read_json
+from .transport import RunTransport, model_target
 
 
 def _state_dir(kind: str) -> Path:
@@ -105,36 +106,41 @@ def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
         "messages": [{"role": "user", "content": json.dumps(call.payload)}],
         "response_format": {"type": "json_object"},
     }
-    if call.zdr is not None:
-        if call.zdr["basis"] != "account_attested" or any(
-            key != "store" or value is not False
-            for key, value in call.zdr["controls"].items()
-        ):
-            raise RodError(
-                "The expansion adapter cannot enforce the selected ZDR controls."
-            )
-        body["store"] = False
-    call.guard.check(body)
-    if call.keys == "byok":
+    key_scope = call.key_scope
+    if key_scope is None and call.keys == "byok":
         with warnings.catch_warnings():
             warnings.simplefilter("error", getpass.GetPassWarning)
-            key = getpass.getpass("OpenAI API key: ")
-    else:
-        key, source = CredentialResolver().resolve("openai")
-        if source == GOVERNED_SOURCE:
-            raise RodError("The direct expansion adapter requires a local API key.")
-    if not key:
-        raise RodError("An API key is required.")
-    response = UrllibTransport(follow_redirects=False).request(
-        "POST",
-        "https://api.openai.com/v1/chat/completions",
-        headers={"Authorization": f"Bearer {key}"},
-        json_body=body,
-        timeout_seconds=60,
-    )
-    if response.status_code != 200 or _contains_token(response.body, key):
-        raise RodError("Unusable expansion response.")
-    data = response.body
+            key_scope = RunKeys("byok", {"openai": getpass.getpass("OpenAI API key: ")})
+    owns_scope = call.key_scope is None
+    key_scope = key_scope or RunKeys(call.keys)
+    target = model_target(call.target)
+    with key_scope.scope() if owns_scope else nullcontext(key_scope):
+        transport = RunTransport(
+            call.options,
+            call.deployment,
+            key_scope,
+            [target],
+            guard=call.guard,
+            cap=call.options.max_usd,
+            transport=UrllibTransport(follow_redirects=False),
+        )
+        try:
+            transport.preflight()
+            response = transport.request(
+                "POST", target.url, headers={}, json_body=body, timeout_seconds=60
+            )
+            if response.status_code != 200:
+                raise RodError("Unusable expansion response.")
+            # Keep the scope active through decoding and credential echo checks.
+            reply = _expansion_reply(response.body)
+            if key_scope.contains(reply.document):
+                raise RodError("Unusable expansion response.")
+            return reply
+        finally:
+            transport.close()
+
+
+def _expansion_reply(data) -> ExpansionReply:
     choice = data["choices"][0]
     if choice["finish_reason"] != "stop":
         raise RodError("Incomplete expansion response.")
@@ -159,8 +165,6 @@ def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
             "cache_write": 0,
         }
     document = json.loads(choice["message"]["content"])
-    if _contains_token(document, key):
-        raise RodError("Unusable expansion response.")
     return ExpansionReply(document, usage)
 
 
