@@ -928,7 +928,7 @@ def test_coverage_meters_internal_retry_separately(inventory_run, reason, failed
 
     invoke(
         Transport(
-            "claude-code", fixture.model_id, contract="json", harness_auth="account"
+            "claude-code", "claude-sonnet-5-5", contract="json", harness_auth="account"
         )
     )
     [schedule_path] = output.glob("*/schedule.json")
@@ -936,7 +936,7 @@ def test_coverage_meters_internal_retry_separately(inventory_run, reason, failed
     [retried] = [
         unit
         for unit in schedule["units"].values()
-        if unit["stage"] == "coverage" and unit["usage"][0]["tokens_in"] == 5
+        if unit["stage"] == "coverage" and unit["role"] == "judge"
     ]
     expected = [(5, 1)]
     if failed_usage is not None:
@@ -946,16 +946,25 @@ def test_coverage_meters_internal_retry_separately(inventory_run, reason, failed
         (row["tokens_in"], row["tokens_out"]) for row in retried["usage"]
     ] == expected
     assert retried["unmeasured_calls"] == (1 if failed_usage is None else 0)
-    costs = schedule["rubric_cost"]["by_role"]["judge"]
+    meter = schedule["rubric_cost"]["by_role"]["judge"]
     other_rows = [
         row
         for unit in schedule["units"].values()
         if unit is not retried and unit["role"] == "judge"
         for row in unit["usage"]
     ]
-    assert costs["tokens"]["input"] == sum(row["tokens_in"] for row in other_rows) + sum(
-        tokens_in for tokens_in, _ in expected
-    )
+    assert meter["usage_records"] == len(other_rows) + len(expected)
+    assert meter["calls"] == len(other_rows) + 3
+    assert meter["unpriced_calls"] == retried["unmeasured_calls"]
+    assert meter["known_usd"] > 0
+    assert meter["tokens"] == {
+        "input": sum(row["tokens_in"] for row in other_rows)
+        + sum(tokens_in for tokens_in, _ in expected),
+        "output": sum(row["tokens_out"] for row in other_rows)
+        + sum(tokens_out for _, tokens_out in expected),
+        "cached_input": 0,
+        "reasoning": 0,
+    }
 
 
 def test_claim_inventory_repairs_after_missing_ordinary_claims(inventory_run):
