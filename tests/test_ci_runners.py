@@ -390,7 +390,7 @@ def test_workflow_event_matrices(event, oses, versions):
         (
             "lib/python/sew/insight/dashboard.py",
             "tests/test_dashboard_leaderboard.py",
-            "tests/test_gap_code_corpus.py",
+            "tests/test_repository.py",
         ),
         (
             "tests/test_build_site.py",

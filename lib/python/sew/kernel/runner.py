@@ -321,11 +321,12 @@ def run_bundle(
         if unit["app"] != "searchlight" or unit["command"] != "insight-unit":
             raise RunnerStop("failed", "runner_failure")
         model = None
+        model_unit = unit
 
         def call(payload, tokens, seconds):
             nonlocal model
             if model is None:
-                model = factory(unit)
+                model = factory(model_unit)
             return model(payload, tokens, seconds)
 
         if "grade.json" in files:
@@ -352,6 +353,22 @@ def run_bundle(
                 unit,
                 attempt,
                 decode_json(files["collection.json"]),
+                out,
+                checkpoint,
+                usage,
+                call,
+                started=started,
+                cancelled=cancelled,
+            )
+        if "rubric.json" in files:
+            from ..insight.rubric_units import run_rubric_tasks
+
+            inputs = decode_json(files["rubric.json"])
+            model_unit = {**unit, "rubric_harness": inputs["harness"]}
+            return run_rubric_tasks(
+                unit,
+                attempt,
+                inputs,
                 out,
                 checkpoint,
                 usage,
