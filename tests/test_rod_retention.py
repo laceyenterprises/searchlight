@@ -82,12 +82,18 @@ class FakeTransport:
 
 
 def request(
-    setup, *, retention="zdr", key_mode="byok", attested=("anthropic", "openai"), cap=5
+    setup,
+    *,
+    retention="zdr",
+    key_mode="byok",
+    attested=("anthropic", "openai"),
+    cap=5,
+    kit="general",
 ):
     return validate_request(
         {
             "schema": "rod-request/v1",
-            "kit": "gtm",
+            "kit": kit,
             "retention": retention,
             "keys": key_mode,
             "sharing": "private",
@@ -96,7 +102,10 @@ def request(
             "routes": ["search_writer" if ".search" in setup else "endpoint"],
             "setups": [setup],
             "never_send": [NEVER_SEND],
-            "input": {"questions": [QUESTION], "kit_fields": {"region": TOPIC}},
+            "input": {
+                "questions": [QUESTION],
+                "kit_fields": {"region": TOPIC} if kit == "gtm" else {},
+            },
             "budget": {"max_usd": cap},
         }
     )
@@ -437,7 +446,7 @@ def test_fixture_run_artifacts_diagnostics_and_restart(
 ):
     key = keys["firecrawl"]
     page = {"text": TOPIC + " sample source", "status": "ok"}
-    research = request("firecrawl.search", retention=retention)
+    research = request("firecrawl.search", retention=retention, kit="gtm")
     probes = [HttpResponse(200, {"success": True})] * (2 if retention == "zdr" else 0)
     response = HttpResponse(
         200,

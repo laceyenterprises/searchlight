@@ -9,3 +9,5 @@ ZDR admission and transport reject requests whose configured tools would all be 
 Offline tests cover the built request objects, verification and retry failures, fee accounting, account scope, owner-only report access, and content and key scans across SQLite journals, receipts and logs.
 
 Firecrawl's public API reference confirms the search control and no qualifying 403 discriminator was found. Generic Firecrawl 403s follow the retry path. Provider documentation sites outside the worker's egress allowlist could not be rechecked directly. The registry retains the spec's dated evidence for those rows.
+
+The General kit offers `parallel.search.eu-basic` on the Search Writer route when explicitly selected.
