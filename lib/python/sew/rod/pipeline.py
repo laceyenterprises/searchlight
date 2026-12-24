@@ -123,7 +123,7 @@ class RunControl:
             self._kernel = self.desk.unit_kernel()
         return self._kernel
 
-    def run_units(self, app, planned, *, stage):
+    def run_units(self, app, planned, *, stage, on_state=None):
         """Drive an SDK unit batch and publish its live holds on the run."""
         self.check()
         if self.record()["retention"] != "standard":
@@ -132,6 +132,8 @@ class RunControl:
         active = set()
 
         def state_changed(item, state):
+            if on_state is not None:
+                on_state(item, state)
             unit = item.unit["unit_id"]
             if state["status"] in TERMINAL:
                 active.discard(unit)
@@ -209,13 +211,19 @@ def _targets(document, deployment):
     ]
 
 
-def validate_execution(document, deployment):
-    """Refuse a team-mode run whose roles have no configured worker class."""
+def validate_execution(document, deployment, kernel=None):
+    """Refuse a team-mode run whose roles have no worker class or kernel.
+
+    `kernel` returns the run's unit kernel. It is checked only when the run
+    sends units, so a refusal comes before any provider call.
+    """
     if not pooled(deployment, document["retention"], document["keys"]):
         return
+    units = False
     try:
         for step in document["steps"]:
             if "model" in step and step["id"] in STEP_ROLES:
+                units = True
                 pool_route(
                     deployment,
                     STEP_ROLES[step["id"]],
@@ -225,6 +233,7 @@ def validate_execution(document, deployment):
                 )
         for setup in _setups(document, deployment):
             if setup.route == "agent":
+                units = True
                 if not unit_agent(setup):
                     raise RodError("This agent setup is not a pool unit.")
                 pool_route(
@@ -235,6 +244,8 @@ def validate_execution(document, deployment):
                 )
     except RodError:
         raise TransportError("kernel_unavailable") from None
+    if units and kernel is not None:
+        kernel()
 
 
 def validate_keys(mode, byok, document, deployment, *, check_host=False):
@@ -326,7 +337,7 @@ def run_pipeline(control, document, byok):
     request = control.request or SimpleNamespace(
         retention="standard", keys=document["keys"]
     )
-    validate_execution(document, deployment)
+    validate_execution(document, deployment, control.kernel)
     if any(
         setup.profile.harness and setup.provider in deployment.disabled_providers
         for setup in _setups(document, deployment)

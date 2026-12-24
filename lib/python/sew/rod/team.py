@@ -117,8 +117,13 @@ def list_price(result, prices, on_date=None):
     return math.fsum(amounts) if all(map(finite_amount, amounts)) else None
 
 
-def submit_unit(kernel, root, route, stage, role, job, files, budget, output, on_state):
-    """Submit one unit, wait for its terminal Result and read its output."""
+def submit_unit(root, route, stage, role, job, files, budget, output, drive):
+    """Submit one unit, wait for its terminal Result and read its output.
+
+    `drive(item, on_state)` runs the unit through `run_units` and passes it
+    `on_state`. A host refusal counts as made before any call only when the
+    host never admitted the unit.
+    """
     ref = code_ref()
     if ref is None:
         raise TransportError("kernel_unavailable")
@@ -147,10 +152,14 @@ def submit_unit(kernel, root, route, stage, role, job, files, budget, output, on
     with TemporaryDirectory(dir=root) as scratch:
         bundle, out = Path(scratch) / "bundle", Path(scratch) / "out"
         write_bundle(bundle, unit, files)
+        admitted = []
         try:
-            ((_, result),) = on_state(PlannedUnit(unit, bundle, out))
+            ((_, result),) = drive(
+                PlannedUnit(unit, bundle, out),
+                lambda item, state: admitted.append(state["status"]),
+            )
         except KernelError as exc:
-            if exc.code == "invalid_request":
+            if exc.code == "invalid_request" and not admitted:
                 message = " ".join(scrub_text(str(exc)).split())[:300]
                 raise UnitRefused(
                     f"The host refused the {role} unit for worker class "
@@ -202,7 +211,6 @@ class TeamUnits:
     def _submit(self, route, stage, role, files, budget, output):
         job = self._job(stage, route, files)
         return submit_unit(
-            self.control.kernel(),
             self.root,
             route,
             stage,
@@ -211,7 +219,9 @@ class TeamUnits:
             files,
             budget,
             output,
-            lambda item: self.control.run_units(APP, [item], stage=self.control.phase),
+            lambda item, on_state: self.control.run_units(
+                APP, [item], stage=self.control.phase, on_state=on_state
+            ),
         )
 
     def _record(self, unit, route, result):
@@ -287,9 +297,12 @@ class TeamUnits:
                 raise ModelCallFailed("model_call_failed")
         raise ModelTemporarilyUnavailable()
 
+    def _on_date(self):
+        return self.local.plan.get("run_date") if self.local.plan else None
+
     def _metered(self, upper, charge, route, send):
         """Reserve, meter and record one unit through the run's call budget."""
-        on_date = self.local.plan.get("run_date") if self.local.plan else None
+        on_date = self._on_date()
 
         def sent():
             try:
@@ -356,7 +369,7 @@ class TeamUnits:
         meta = {
             "unit": unit["unit_id"],
             "worker_class": result.get("worker_class") or route.worker_class.name,
-            "usd": list_price(result, self.deployment.prices),
+            "usd": list_price(result, self.deployment.prices, self._on_date()),
             "seen": self._seen(unit),
         }
         if result["status"] == "succeeded" and isinstance(value, dict):
@@ -382,7 +395,6 @@ def unit_expansion(kernel, root, route, job, *, sleep=time.sleep):
         }
         try:
             _, result, replies = submit_unit(
-                kernel,
                 root,
                 route,
                 STAGES["query_writer"],
@@ -391,7 +403,9 @@ def unit_expansion(kernel, root, route, job, *, sleep=time.sleep):
                 {CALLS: data},
                 budget,
                 REPLIES,
-                lambda item: list(run_units(kernel, APP, [item], sleep=sleep)),
+                lambda item, on_state: list(
+                    run_units(kernel, APP, [item], sleep=sleep, on_state=on_state)
+                ),
             )
         except UnitRefused as exc:
             raise ExpansionNotSent(exc.detail) from None

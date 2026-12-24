@@ -15,7 +15,6 @@ from .deployment import (
     ModelRoute,
     Setup,
     judge_routes,
-    local_judges,
     pool_route,
     pooled,
 )
@@ -63,11 +62,6 @@ STEP_ROLES = {
     "rubric_primary": "judge",
     "rubric_agreement": "judge",
 }
-
-
-def judge_pair(deployment: Deployment) -> tuple[ModelRoute, ...]:
-    """The Local primary and agreement judges."""
-    return local_judges(deployment)
 
 
 def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, ...]:

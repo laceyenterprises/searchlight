@@ -181,7 +181,7 @@ Send JSON for every `POST`, `PATCH` and `DELETE`, with `{}` if the route takes n
 | `POST /v1/plans` | Pass `{ "request": … }`. Returns `state`, `plan`, `estimate`, `plan_digest` and `confirm_token`. A topic-based request requires a frozen draft. The token is owner-bound, expires after an hour or a restart, and can admit one run. |
 | `POST /v1/runs` | Pass `confirm_token` and, for BYOK, a `byok` object mapping provider IDs to keys. An optional `plan` is compared with the confirmed digest. Under no capture or ZDR, set `acknowledged_no_retention` and `acknowledged_non_reproducible` to JSON `true`. Returns a queued job after compatibility and admission checks. |
 | `GET /v1/runs` | Returns `runs` visible to the requester. Each receipt omits its per-call `calls` rows, which the single-run and report routes keep. Use `limit` from 1 to 100 (default 100) and pass the returned `next_cursor` as `before` to fetch the next page. |
-| `GET /v1/runs/{id}` | Returns the job state, progress, spend, receipt and `pool_cost`. |
+| `GET /v1/runs/{id}` | Returns the job state, progress, spend, receipt and `pool_cost`. A team-mode run that failed with `unit_refused` also carries `detail`, the host's refusal reason. |
 | `POST /v1/runs/{id}/cancel` | The owner sends `{}`. Queued jobs cancel immediately. Active jobs stop between calls. |
 | `POST /v1/runs/{id}/resume` | The owner resumes a job held for keys, provider availability, collection, model replies or SDK pacing. BYOK runs require a fresh `byok` object. An expired hold is settled as failed with `deadline_exceeded`, and resume returns 409. |
 | `PATCH /v1/runs/{id}/sharing` | The owner sends `sharing` as `private` or `team` for a standard run. |
@@ -205,7 +205,7 @@ Private runs skip cells with transient collection outages and can finish if anot
 
 Job states include `planned`, `queued`, `collecting`, `grading`, `writing`, `held`, `succeeded`, `failed` and `cancelled`. A held job carries `reason` and `retry_at`, which may be null. The desk reopens interrupted standard host-key jobs from their checkpoints after restart and holds interrupted standard BYOK jobs for fresh keys. For model requests, the Local runner retries HTTP 408, 429, 5xx and failures that return no HTTP response up to twice. Attempts count against the model-call and spend caps unless the transport confirms the request failed before dispatch. With the default call cap, each subscription agent cell has one retry allowance. If retries run out, a standard run holds for owner resume and a private run fails. Both record `model_temporarily_unavailable`. A transient collection outage with no usable material holds a standard run for owner resume. Completed cells are reused. When a provider accepts a polled task, the desk saves its handle with the standard run checkpoints and polls that task on resume. Uncertain spend retains its reserved charge. A standard run also holds when model replies remain unusable after retries or when a required host credential cannot be resolved. Empty and refused cells are skipped, and partial cells can contribute usable results. The original deadline includes queue and held time. Restart settles expired holds. Topic expansions use a separate worker pool. No-capture and ZDR runs retain a content-free receipt and become `failed` with reason `not_resumable` if interrupted. Private draft content expires after an hour. Generated reports for standard runs are saved under the host's private desk state directory.
 
-`pool_cost` is empty on Local runs. The SDK adapter can supply entries with `unit`, `role`, `worker_class`, `usd` and `tokens` by kind (`input`, `output`, `reasoning`, `cache_read`, `cache_write`). Omit unreported token kinds. The job store owns budget admission and settlement and exposes operation-scoped hooks. Proxy-authenticated requests use the same user cap check in evaluation, planning and admission. Single-user mode applies the request's own caps. Polled collection reserves once per accepted provider task. If an outage leaves spend unknown, the original charge remains reserved while the desk polls the task on resume. The resumed poll records recovered usage and pricing in the same receipt row for that task. If the original charge was uncertain, the run receipt retains that uncertainty and budget settlement still uses the reservation.
+`pool_cost` is empty on Local runs. In team mode the desk writes one entry per work unit from the unit's `Result.cost`: `unit`, `role`, `worker_class`, `usd` (the list-price equivalent) and `tokens` by kind (`input`, `output`, `reasoning`, `cache_read`, `cache_write`). Token kinds the unit does not report are omitted. The job store owns budget admission and settlement and exposes operation-scoped hooks. Proxy-authenticated requests use the same user cap check in evaluation, planning and admission. Single-user mode applies the request's own caps. Polled collection reserves once per accepted provider task. If an outage leaves spend unknown, the original charge remains reserved while the desk polls the task on resume. The resumed poll records recovered usage and pricing in the same receipt row for that task. If the original charge was uncertain, the run receipt retains that uncertainty and budget settlement still uses the reservation.
 
 ### Admin API
 
@@ -222,7 +222,7 @@ These routes require an enrolled admin. Use the same JSON and origin checks for 
 | `POST /v1/admin/zdr-attestations` | Pass `provider`, `account` and `note` for a configured host API credential. Optional `credential` defaults to the provider ID, with `parallel-web` for Parallel. Returns the current statements and self-attestation setting. |
 | `DELETE /v1/admin/zdr-attestations` | Pass `provider` and `account` as JSON to revoke the statement. Returns the updated statements and self-attestation setting. |
 | `GET /v1/admin/models` | Returns model defaults as a mapping from role to worker class to model ID. |
-| `PATCH /v1/admin/models` | Pass changes in the same nested format. Each pair must be in `rod.worker_classes`, with a non-empty model ID. SDK unit adapters can read defaults when they build a unit. Local continues to use the setup and existing model defaults. |
+| `PATCH /v1/admin/models` | Pass changes in the same nested format. Each pair must be in `rod.worker_classes`, with a non-empty model ID. Team mode reads the default when it builds each unit, so a change applies from the next unit. Local runs keep the setup and existing model defaults. |
 | `GET /v1/admin/audit` | Returns the 50 most recent `audit` entries, newest first, with the user, action, plan digest, cost, timestamp and `target`. Launch cost starts at zero and cancel records the settled cost. Admin changes have no run digest or cost. Their `target` names the changed login, the sorted provider IDs or model roles, or `provider/account` for an attestation. First-use enrollment records `enroll` with the new login. |
 
 ## Deployment settings and Python interfaces
@@ -240,8 +240,8 @@ The commands read the bench's own `SEW_CONFIG` file. Use the following keys in t
 | `rod.auth.identity_header` | Trusted identity header, defaults to `Tailscale-User-Login`. The proxy replaces client-supplied copies. |
 | `rod.auth.secret_header` | Trusted secret header, defaults to `X-Rod-Proxy-Secret`. The proxy replaces client-supplied copies. |
 | `rod.auth.secret_env` | Environment variable name, defaults to `ROD_PROXY_SECRET`. In `proxy-header+secret` mode the value must be at least 32 UTF-8 bytes. |
-| `rod.kernel` | `local` by default, or `host` or `command` for a deployment with an SDK kernel adapter. No capture and ZDR use direct Local API routes. The desk's Local pipeline supports direct API models and configured local subscription routes. |
-| `rod.worker_classes` | Maps `query_writer`, `writer`, `extraction`, `verification`, `brief`, `judge` and `agent` to lists of `{ class, vendor }` entries for the SDK adapter. Use catalog provider IDs, including `xai` for Grok. |
+| `rod.kernel` | `local` by default. `host` runs standard host-key runs in team mode on the host's work-unit kernel; see [Team mode](#team-mode). `command` needs an embedding caller that passes the kernel client to `Desk(kernel=...)`; without one, team-mode launches are refused with `kernel_unavailable`. No capture, ZDR and BYOK runs use direct Local API routes. |
+| `rod.worker_classes` | Maps `query_writer`, `writer`, `extraction`, `verification`, `brief`, `judge` and `agent` to lists of `{ class, vendor }` entries for team mode. The admin sets them; users never choose a worker class. `vendor` must be a provider ID from the setup catalog, including `xai` for Grok, and the desk refuses to start with an unknown vendor or key. |
 | `rod.budgets.monthly_usd` | Default monthly enrollment cap in USD. Defaults to `50`. |
 | `rod.budgets.per_run_usd` | Default per-run or expansion enrollment cap in USD. Defaults to `5`. |
 | `rod.retention_modes` | List of exposed retention modes, with all three enabled by default. |
@@ -252,6 +252,36 @@ Use `sew.rod.request.load_request` to load the schema-validated request and `sew
 The `Deployment` input supplies kits, provider availability, model choices, ZDR route rules and account attestations. A missing ZDR rule is refused. The standalone configuration loads the shipped registry. `sew.rod.drafts.expand` takes an injected model adapter and operation-scoped `BudgetHooks`. The adapter receives the retention controls and output bound. The hooks admit the cap and meter the call with a matching ID on success or failure. The caller owns settlement, and the default `NO_BUDGET` holds and charges nothing.
 
 Desk callers pass BYOK secrets as a separate `byok` mapping to `expand()` or `run_private()`. `run_private()` keeps the plan and checkpoints in process and runs collection, direct model calls and page capture through `LocalRun`. Private setups require a finite collection reservation, so setups without a priced bound are unavailable. ZDR OpenAI research runs synchronously with the research timeout capped by the remaining run deadline. Page capture runs in a disposable worker under the same deadline and checks redirects in the desk process before following them. Pipelines return a report bundle to the owner-scoped artifact store. The same in-memory store can hold pending plans, confirm tokens and drafts for the desk service. `check_key(provider, key)` uses a model listing, an account usage endpoint or a minimal search and returns a sanitized credential verdict. A key check establishes credential acceptance. Provider ZDR is evaluated separately when launching a run.
+
+## Team mode
+
+Team mode runs on a host. Select the bench's host mode with `SEW_MODE` (see the [bench README](../../README.md)) and set `rod.kernel: host`. The desk finds the host with `sew.host.resolve_host()`. Model work then runs as work units on the host's kernel. HTTP collection arms (endpoint and search APIs) stay in the desk process. Their vendor keys come from the host's credential service.
+
+Only standard runs with host keys use team mode. No capture and ZDR runs keep their content in the desk process, so they use the Local kernel with direct API keys, even in a team deployment. BYOK runs do the same, because their keys never leave the desk. These runs use the setup and the existing Local model defaults. Admin model defaults do not apply to them. `evaluate` reports the kernel a request will use in `kernel`.
+
+Each model call becomes one work unit on one worker class from `rod.worker_classes`:
+
+| Role | Pipeline work | Worker class |
+| --- | --- | --- |
+| `query_writer` | Search queries and topic expansion | First entry |
+| `writer` | Search-writer reports | First entry |
+| `extraction` | Claim extraction | First entry |
+| `verification` | Clustering, page verification, agreement and source grading, and citation support | First entry |
+| `brief` | Briefs | First entry |
+| `judge` | Publication-grade rubric | The primary judge uses the first entry. The agreement judge uses the first entry with a different vendor. |
+| `agent` | Native agent setups (Claude, Codex and Grok) | The entry whose vendor matches the setup |
+
+A unit's model is the admin default for its role and worker class (`PATCH /v1/admin/models`), read when the unit is built. With no admin default, the unit uses the worker class's default model. For an agent unit that is the setup's pinned model. For any other role it is the desk's own model from the worker class's vendor. If a vendor has no such model, set an admin default. Units never let the host change the model. If the host refuses a model for its worker class, the run fails with reason `unit_refused` before any provider call. The job's `detail` field gives the host's reason. A host error after the host admitted a unit fails the run with `kernel_unavailable` instead. That unit's cost is recorded as unknown, so its full reservation is charged.
+
+`evaluate` greys out options that team mode cannot run, and gives the reason:
+
+- if no judge entries come from two different vendors, publication grade shows "Publication grade in team mode needs judge worker classes from two vendors.";
+- if no `agent` entry matches an agent setup's vendor, the setup shows "Team mode needs an agent worker class for <vendor>.";
+- if a role has no entry, its steps show "Team mode needs a <role> worker class.".
+
+Launch repeats these checks. It also checks that the host provides a kernel, and refuses with `kernel_unavailable` if it does not. Nothing is queued and no provider call is made.
+
+A held unit puts the job in `held`, with the unit's reason (`provider_quota_exhausted`, `sign_in_required`, `window_pacing`, `worker_unavailable` or `unit_held`) and its `retry_at`. When the host resumes the unit, the job returns to its working stage. After a desk restart, the run submits its units again in the same order. The host matches them to the units it already holds, and the desk counts each unit's cost once. Each unit's `Result.cost` goes into `pool_cost` and the run receipt at its list-price equivalent.
 
 ## Grok agent work units
 

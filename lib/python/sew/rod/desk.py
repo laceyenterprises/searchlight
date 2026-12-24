@@ -598,7 +598,7 @@ class Desk:
             ):
                 raise Refusal(409, "The plan has changed. Create a new plan.")
             if self.pipeline is run_pipeline:
-                validate_execution(document, self.deployment)
+                validate_execution(document, self.deployment, self.unit_kernel)
             byok = body.get("byok", {})
             validate_keys(request.keys, byok, document, self.deployment)
             receipt = Receipt(request.setups)

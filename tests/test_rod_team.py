@@ -577,6 +577,28 @@ def test_admin_writer_default_reaches_next_unit_and_refusal_fails_first(
         assert record["pool_cost"] == []
 
 
+class LostResultKernel(FakeKernel):
+    """The host admits the unit, then rejects the Result read."""
+
+    def collect(self, *, app, unit_id, out_dir):
+        raise KernelError("invalid_request", "Result read refused.")
+
+
+def test_rejection_after_admission_is_not_a_refusal_before_any_call(team, monkeypatch):
+    work = _writer_run(monkeypatch)
+    kernel = LostResultKernel(respond)
+    with api(team(kernel)) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, work)
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        # The unit may have made calls, so its cost is unknown, not zero.
+        assert (record["state"], record["reason"]) == ("failed", "kernel_unavailable")
+        assert "detail" not in record
+        assert len(kernel.units) == 1
+        assert record["receipt"]["cost_unknown"]
+
+
 @pytest.mark.parametrize("retention", ["no_capture", "zdr"])
 def test_private_team_request_uses_local_models_or_is_refused(team, retention):
     kernel = FakeKernel(respond)
@@ -650,6 +672,27 @@ def test_team_mode_needs_standard_retention_and_host_keys(team):
         assert desk.evaluate(ADMIN, {"request": byok})["kernel"] == "local"
         host = {**byok, "keys": "host"}
         assert desk.evaluate(ADMIN, {"request": host})["kernel"] == "host"
+    finally:
+        desk.close()
+
+
+def test_team_launch_without_a_host_kernel_is_refused_before_queueing(team):
+    # The host provides no unit kernel, so HostKernel cannot be built.
+    cfg, setups = _two_setups(team(None))
+    transport = NoModelTransport()
+    desk = _desk(cfg, transport=transport)
+    try:
+        work = {
+            **request(keys="host"),
+            "diligence": "verified",
+            "setups": setups,
+            "budget": {"max_usd": 40},
+        }
+        planned = desk.make_plan(ADMIN, {"request": work})
+        with pytest.raises(RodError, match="kernel_unavailable"):
+            desk.launch(ADMIN, {"confirm_token": planned["confirm_token"]})
+        assert desk.store.rows("jobs") == []
+        assert transport.calls == []
     finally:
         desk.close()
 
