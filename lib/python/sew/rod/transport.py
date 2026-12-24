@@ -8,6 +8,7 @@ import time
 from collections.abc import Mapping
 from contextvars import ContextVar
 from dataclasses import dataclass
+from hashlib import sha256
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -363,6 +364,12 @@ class RunTransport:
                 raise RodError(option["reason"])
             if request.retention == "zdr":
                 rule = self._rule(target)
+                if request.keys == "host" and rule.basis == "account_attested":
+                    digest = deployment.host_account_keys.get(target.credential)
+                    if digest is not None:
+                        key, _ = keys.resolve(target.credential)
+                        if sha256(key.encode()).hexdigest() != digest:
+                            raise TransportError("zdr_attestation_required")
                 if target.provider == "firecrawl" and (
                     endpoint.path,
                     target.route,

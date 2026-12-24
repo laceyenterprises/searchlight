@@ -66,9 +66,7 @@ def provider_option(
             label = "self-attested by the user"
             metadata = {}
         else:
-            account = deployment.host_accounts.get(
-                "brave-answers" if credential == "brave-answers" else provider
-            )
+            account = deployment.host_accounts.get(credential or provider)
             attestation = next(
                 (
                     row
@@ -164,7 +162,12 @@ def _setup(request, deployment: Deployment, setup: Setup) -> dict:
             _, _, endpoint = step["endpoint"].rpartition(" ")
             route = route_name(setup.provider, "extract", endpoint, step["params"])
             extract = provider_option(
-                request, deployment, setup.provider, route, execution
+                request,
+                deployment,
+                setup.provider,
+                route,
+                execution,
+                credential=setup.profile.credential,
             )
             if not extract["available"]:
                 return extract

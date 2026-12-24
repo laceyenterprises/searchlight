@@ -90,6 +90,7 @@ class Deployment:
     pool_agents: frozenset[str] = frozenset()
     zdr: Mapping[tuple[str, str | None], ZdrRule] = field(default_factory=load_registry)
     host_accounts: Mapping[str, str] = field(default_factory=dict)
+    host_account_keys: Mapping[str, str] = field(default_factory=dict, repr=False)
     attestations: tuple[Attestation, ...] = ()
     writer: ModelRoute = ModelRoute("anthropic", "claude-sonnet-5-5")
     query_writer: ModelRoute = ModelRoute("openai", "gpt-6-sol")

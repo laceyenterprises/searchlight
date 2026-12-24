@@ -60,13 +60,39 @@ class DeskConfig:
     budgets: dict
 
 
-def load_config(env=None):
-    env = os.environ if env is None else env
-    section = _section(
+def _desk_section(env):
+    return _section(
         read_config(env, strict=True).get("rod", {}),
         "profile listen allowed_origins auth kernel worker_classes budgets retention_modes byok_self_attestation",
         "rod",
     )
+
+
+def _budget_defaults(section):
+    budgets = _section(
+        section.get("budgets", {}), "monthly_usd per_run_usd", "rod.budgets"
+    )
+    if not all(map(finite_amount, budgets.values())):
+        raise RodError("Invalid rod budget cap.")
+    return budgets
+
+
+def _desk_host(profile, env):
+    return StandaloneHost(env) if profile == "public" else resolve_host(env).host
+
+
+def load_enrollment_config(env=None):
+    env = os.environ if env is None else env
+    section = _desk_section(env)
+    profile = section.get("profile", "team")
+    if profile not in ("team", "public"):
+        raise RodError("Invalid rod profile.")
+    return _desk_host(profile, env), _budget_defaults(section)
+
+
+def load_config(env=None):
+    env = os.environ if env is None else env
+    section = _desk_section(env)
     deployment = load_deployment(env, section=section)
     listen = _section(section.get("listen", {}), "socket loopback_port", "rod.listen")
     if len(listen) > 1:
@@ -86,9 +112,16 @@ def load_config(env=None):
         "mode unknown_identity identity_header secret_header secret_env",
         "rod.auth",
     )
-    mode = auth.get("mode", "single-user")
+    mode = auth.get(
+        "mode",
+        "proxy-header+secret" if deployment.profile == "public" else "single-user",
+    )
     if mode not in ("single-user", "proxy-header", "proxy-header+secret"):
         raise RodError("Invalid rod.auth.mode.")
+    if deployment.profile == "public" and mode != "proxy-header+secret":
+        raise RodError("The public profile requires proxy-header+secret.")
+    if mode == "single-user" and socket is not None:
+        raise RodError("Single-user authentication requires TCP loopback.")
     if mode == "proxy-header" and socket is None:
         raise RodError("Plain proxy-header requires a private Unix socket.")
     origins = section.get(
@@ -125,11 +158,6 @@ def load_config(env=None):
             pass
         if len(secret) < 32:
             raise RodError("Proxy secret must contain at least 32 UTF-8 bytes.")
-    if mode != "single-user" and unknown == "refuse":
-        raise RodError(
-            "Proxy mode cannot enforce rod.auth.unknown_identity=refuse without "
-            "enrollment. Set researcher only behind a proxy that authorizes desk users."
-        )
     classes = _section(
         section.get("worker_classes", {}), " ".join(ROLES), "rod.worker_classes"
     )
@@ -149,19 +177,9 @@ def load_config(env=None):
                 raise RodError(
                     "Worker classes require a class and a canonical provider vendor."
                 )
-    budgets = _section(
-        section.get("budgets", {}), "monthly_usd per_run_usd", "rod.budgets"
-    )
-    if not all(map(finite_amount, budgets.values())):
-        raise RodError("Invalid rod budget cap.")
-    host = (
-        StandaloneHost(env)
-        if deployment.profile == "public"
-        else resolve_host(env).host
-    )
     return DeskConfig(
         deployment,
-        host,
+        _desk_host(deployment.profile, env),
         socket,
         port,
         tuple(origins),
@@ -171,5 +189,5 @@ def load_config(env=None):
         secret_header,
         secret,
         classes,
-        budgets,
+        _budget_defaults(section),
     )

@@ -13,9 +13,11 @@ import yaml
 from ..topic.artifacts import json_bytes, write_artifact
 from ..topic.catalog import TopicError, parse_topic
 from ..topic.expansion import topic_document
+from .accounts import Accounts
+from .admin import AdminSettings
 from .credentials import HOSTS, RunKeys, check_key, redact
 from .drafts import Draft, expand, freeze, require_acknowledgements
-from .jobs import TERMINAL, JobStore, encode, now
+from .jobs import TERMINAL, JobStore, encode, now, owner_id
 from .options import ExpansionOptions, evaluate
 from .pipeline import (
     RunControl,
@@ -103,12 +105,13 @@ class Desk:
         kernel=None,
     ):
         self.config = config
-        self.deployment = config.deployment
         self.store = (
             store
             if store is not None
             else JobStore(config.host.state_root("sew") / "rod")
         )
+        self.accounts = None
+        self.admin = None
         self.pipeline = pipeline
         self.expander = expander
         self.transport = transport
@@ -119,10 +122,110 @@ class Desk:
         )
         self._active = {}
         try:
+            if config.auth_mode != "single-user":
+                self.accounts = Accounts(self.store.root, config.budgets)
+                self.store.accounts = self.accounts
+                self.admin = AdminSettings(self.store, config)
             self._recover()
         except Exception:
             self.close()
             raise
+
+    @property
+    def deployment(self):
+        return self.admin.deployment() if self.admin else self.config.deployment
+
+    def model_defaults(self):
+        return self.admin.model_defaults() if self.admin else {}
+
+    def authenticate(self, login):
+        if self.accounts is None:
+            return None
+        user = self.accounts.users().get(login)
+        if user is None:
+            if self.config.unknown_identity == "refuse":
+                raise Refusal(403, "not enrolled; ask an admin")
+            user = self.accounts.candidate(login)
+        return user
+
+    def administer(self, user, method, resource, login, body):
+        with self.store.transaction():
+            if (
+                user is None
+                or self.accounts is None
+                or (current := self.accounts.users().get(user.login)) is None
+                or current.role != "admin"
+            ):
+                raise Refusal(403, "An enrolled admin is required.")
+            if resource == "users":
+                if method == "GET" and login is None:
+                    return 200, {
+                        "users": [
+                            self.admin.user_status(row)
+                            for row in self.accounts.users().values()
+                        ]
+                    }
+                allowed = {"role", "monthly_usd", "per_run_usd"}
+                if (
+                    method == "POST"
+                    and login is None
+                    and not body.keys() - (allowed | {"login"})
+                ):
+                    added = self.accounts.add(
+                        body.get("login"),
+                        body.get("role"),
+                        {
+                            field: body[field]
+                            for field in allowed - {"role"}
+                            if field in body
+                        },
+                        actor=user.login,
+                    )
+                    result = 201, self.admin.user_status(added)
+                elif (
+                    method == "PATCH"
+                    and login is not None
+                    and not body.keys() - allowed
+                ):
+                    result = (
+                        200,
+                        self.admin.user_status(
+                            self.accounts.update(login, body, actor=user.login)
+                        ),
+                    )
+                else:
+                    raise RodError(
+                        "Supply login, role and budget caps for a user change."
+                    )
+            elif (
+                resource in {"providers", "models"}
+                and login is None
+                and method in {"GET", "PATCH"}
+            ):
+                result = (
+                    200,
+                    self.admin.settings(resource, body if method == "PATCH" else None),
+                )
+            elif resource == "zdr-attestations" and login is None:
+                if method == "GET":
+                    return 200, self.admin.attestation_status()
+                if method not in {"POST", "DELETE"}:
+                    raise missing()
+                result = (
+                    (201 if method == "POST" else 200),
+                    self.admin.change_attestation(
+                        body, actor=user, revoke=method == "DELETE"
+                    ),
+                )
+            elif resource == "audit" and login is None and method == "GET":
+                return 200, {"audit": self.store.audit_entries()}
+            else:
+                raise missing()
+            if method != "GET":
+                self.store.audit(
+                    owner_id(user.login), f"admin.{resource}.{method.lower()}"
+                )
+            return result
 
     def close(self):
         with self.store.lock:
@@ -135,6 +238,7 @@ class Desk:
     def _recover(self):
         ready = []
         with self.store.transaction():
+            self.store.interrupt_calls()
             for identifier, owner, record, document in self.store.rows("jobs"):
                 if (
                     record["retention"] != "standard"
@@ -153,7 +257,10 @@ class Desk:
                         owner, record, document
                     ):
                         continue
-                    if record["reason"] in PROVIDER_HOLD_REASONS:
+                    if (
+                        record["keys"] == "host"
+                        and record["reason"] in PROVIDER_HOLD_REASONS
+                    ):
                         continue
                     hooks = self.store.hooks("run", owner, identifier)
                     if record["keys"] == "byok":
@@ -200,7 +307,7 @@ class Desk:
             return None, None
         return draft, record["revision"]
 
-    def evaluate(self, owner, body):
+    def evaluate(self, owner, body, *, user=None):
         request = validate_request(body["request"], draft=True)
         with self.store.lock:
             draft, _ = self._draft_for(owner, request)
@@ -212,7 +319,11 @@ class Desk:
             return evaluate(
                 request,
                 self.deployment,
-                self.store.budget_context(owner),
+                (
+                    self.store.budget_context(owner, user=user)
+                    if user is not None
+                    else self.store.budget_context(owner)
+                ),
                 question_count=count,
             )
 
@@ -271,7 +382,7 @@ class Desk:
             if keys == "byok":
                 key_scope.resolve(self.deployment.expansion.provider)
         identifier = uuid4().hex
-        hooks = self.store.hooks("expansion", owner, identifier)
+        hooks = self.store.hooks("expansion", owner, identifier, keys)
         draft = Draft(identifier, "expanding", topic, retention, keys, None)
         record = {
             "id": identifier,
@@ -422,6 +533,7 @@ class Desk:
                 "retention": request.retention,
                 "keys": request.keys,
                 "sharing": request.sharing,
+                "plan_digest": digest,
                 "publication_grade": request.publication_grade,
                 "created_at": now(),
                 "progress": {"collect": {"done": 0, "total": len(document["cells"])}},
@@ -429,12 +541,13 @@ class Desk:
                 "pool_cost": [],
                 "receipt": asdict(receipt),
             }
-            hooks = self.store.hooks("run", owner, identifier)
+            hooks = self.store.hooks("run", owner, identifier, request.keys)
             if not hooks.admit(request.budget.max_usd):
                 raise Refusal(409, "The budget did not admit the run cap.")
             self.store.put_job(
                 owner, record, document if request.retention == "standard" else None
             )
+            self.store.audit(owner, "launch", digest, 0.0)
         # A subsequent launch must hold this same lock until confirmation is consumed.
         self.store.artifacts.discard(owner, f"plan:{token}")
         self._queue(owner, record, document, dict(byok), hooks, request=request)
@@ -516,7 +629,15 @@ class Desk:
                 self.store.put_job(owner, record, document)
                 self.store.save_receipt(control.id, record["receipt"])
                 if state in TERMINAL:
-                    control.hooks.settle()
+                    charge = control.hooks.settle()
+                    if state == "cancelled":
+                        self.store.audit(
+                            owner,
+                            "cancel",
+                            record.get("plan_digest")
+                            or (_digest(document) if document else None),
+                            record["spend_usd"] if charge is None else charge,
+                        )
             self._active.pop(control.id, None)
 
     @staticmethod
@@ -527,12 +648,14 @@ class Desk:
         }:
             raise Refusal(403, "Private retention requires a same-origin read.")
 
-    def _job(self, owner, identifier, *, write=False, fetch_site=None):
+    def _job(
+        self, owner, identifier, *, write=False, fetch_site=None, shared_only=False
+    ):
         rows = self.store.rows("jobs", identifier)
         if not rows:
             raise missing()
         _, actual, record, document = rows[0]
-        if actual != owner and (
+        if (actual != owner or shared_only) and (
             write or record["sharing"] != "team" or record["retention"] != "standard"
         ):
             raise missing()
@@ -546,8 +669,10 @@ class Desk:
             self._private_read(record, fetch_site)
         return visible
 
-    def run(self, owner, identifier, fetch_site):
-        return self._job(owner, identifier, fetch_site=fetch_site)[0]
+    def run(self, owner, identifier, fetch_site, *, shared_only=False):
+        return self._job(
+            owner, identifier, fetch_site=fetch_site, shared_only=shared_only
+        )[0]
 
     def cancel(self, owner, identifier):
         with self.store.lock:
@@ -615,6 +740,12 @@ class Desk:
                 raise RodError("Set private or team sharing on a standard run.")
             record["sharing"] = sharing
             self.store.put_job(owner, record, document)
+            self.store.audit(
+                owner,
+                "share",
+                record.get("plan_digest") or (_digest(document) if document else None),
+                record["spend_usd"],
+            )
         return record
 
     def discard(self, owner, identifier):
@@ -627,9 +758,11 @@ class Desk:
             self.store.artifacts.discard(owner, f"report:{identifier}")
         return {"discarded": True}
 
-    def report(self, owner, identifier, fetch_site):
+    def report(self, owner, identifier, fetch_site, *, shared_only=False):
         with self.store.lock:
-            record, _ = self._job(owner, identifier, fetch_site=fetch_site)
+            record, _ = self._job(
+                owner, identifier, fetch_site=fetch_site, shared_only=shared_only
+            )
             if record["state"] != "succeeded":
                 raise missing()
             if record["retention"] != "standard":
@@ -642,8 +775,10 @@ class Desk:
                 bundle["json"]["receipt"] = record["receipt"]
             return bundle
 
-    def evidence(self, owner, identifier, fetch_site):
-        record, _ = self._job(owner, identifier, fetch_site=fetch_site)
+    def evidence(self, owner, identifier, fetch_site, *, shared_only=False):
+        record, _ = self._job(
+            owner, identifier, fetch_site=fetch_site, shared_only=shared_only
+        )
         if (
             record["retention"] != "standard"
             or not record["publication_grade"]

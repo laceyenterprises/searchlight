@@ -5,20 +5,40 @@ import json
 import os
 import sqlite3
 import stat
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from dataclasses import asdict
 from datetime import UTC, datetime
+from decimal import Decimal
 from fcntl import LOCK_EX, LOCK_NB, flock
 from pathlib import Path
 from threading import RLock
 
 from ..insight.receipts import _write_atomic
 from ..topic.guards import private_path
-from .budget import NO_BUDGET
-from .request import RodError
+from .budget import NO_BUDGET, BudgetContext
+from .request import RodError, finite_amount
 from .retention import MemoryArtifacts
 
 TERMINAL = frozenset({"succeeded", "failed", "cancelled"})
+
+
+_AUDIT_SCHEMA = """CREATE TABLE IF NOT EXISTS audit (
+    user TEXT NOT NULL, action TEXT NOT NULL, plan_digest TEXT,
+    cost_usd REAL, recorded_at TEXT NOT NULL
+)"""
+
+
+def audit_insert(db, user, action, plan_digest=None, cost=None):
+    db.execute(
+        "INSERT INTO audit VALUES (?,?,?,?,?)", (user, action, plan_digest, cost, now())
+    )
+
+
+def audit_cli_enrollment(root):
+    # The CLI can enroll users while the service holds the desk-state lock.
+    with closing(sqlite3.connect(root / "desk.sqlite3")) as db, db:
+        db.execute(_AUDIT_SCHEMA)
+        audit_insert(db, "local-operator", "admin.users.add")
 
 
 def now():
@@ -52,8 +72,142 @@ class OperationHooks:
 
     def settle(self):
         if not self._settled:
-            self._hooks.settle()
+            charge = self._hooks.settle()
             self._settled = True
+            return charge
+        return None
+
+
+def budget_month():
+    return now()[:7]
+
+
+class Reservation:
+    """Each hook writes through the admitting job store's SQLite transaction."""
+
+    def __init__(self, store, operation, owner, identifier, keys):
+        self.store = store
+        self.owner = owner
+        self.keys = keys
+        self.identity = (operation, identifier)
+
+    def admit(self, amount):
+        with self.store.transaction():
+            db = self.store.db
+            if db.execute(
+                "SELECT 1 FROM budget_operations WHERE operation=? AND id=? AND owner=?",
+                (*self.identity, self.owner),
+            ).fetchone():
+                return True
+            per_run, remaining = self.store.budget_limits(self.owner)
+            if not finite_amount(amount) or Decimal(str(amount)) > min(
+                per_run, remaining
+            ):
+                return False
+            db.execute(
+                """INSERT INTO budget_operations(operation,id,owner,keys,cap,receipt)
+                   VALUES (?,?,?,?,?,?)""",
+                (
+                    *self.identity,
+                    self.owner,
+                    self.keys,
+                    str(amount),
+                    encode(
+                        {
+                            "cost_usd": "0",
+                            "in_flight": [],
+                            "cost_unknown": False,
+                        }
+                    ),
+                ),
+            )
+            return True
+
+    @staticmethod
+    def read_receipt(raw):
+        try:
+            data = json.loads(raw)
+            cost = Decimal(data["cost_usd"])
+            calls = data["in_flight"]
+            unknown = data["cost_unknown"]
+            if (
+                not cost.is_finite()
+                or cost < 0
+                or not isinstance(calls, list)
+                or any(not isinstance(call, str) for call in calls)
+                or type(unknown) is not bool
+            ):
+                return None
+            return cost, set(calls), unknown
+        except (TypeError, ValueError, KeyError, ArithmeticError):
+            return None
+
+    def _open(self):
+        return self.store.db.execute(
+            """SELECT cap,receipt FROM budget_operations
+               WHERE operation=? AND id=? AND owner=? AND settled_month IS NULL""",
+            (*self.identity, self.owner),
+        ).fetchone()
+
+    def _record(self, cost, calls, unknown):
+        self.store.db.execute(
+            "UPDATE budget_operations SET receipt=? WHERE operation=? AND id=? AND owner=?",
+            (
+                encode(
+                    {
+                        "cost_usd": str(cost),
+                        "in_flight": sorted(calls),
+                        "cost_unknown": unknown,
+                    }
+                ),
+                *self.identity,
+                self.owner,
+            ),
+        )
+
+    def call_started(self, call_id):
+        with self.store.transaction():
+            row = self._open()
+            if row and (receipt := self.read_receipt(row[1])) is not None:
+                cost, calls, unknown = receipt
+                self._record(cost, calls | {call_id}, unknown)
+
+    def call_finished(self, call_id, cost):
+        with self.store.transaction():
+            row = self._open()
+            if row and (receipt := self.read_receipt(row[1])) is not None:
+                recorded, calls, unknown = receipt
+                if call_id in calls:
+                    known = finite_amount(cost)
+                    self._record(
+                        recorded + Decimal(str(cost)) if known else recorded,
+                        calls - {call_id},
+                        unknown or not known,
+                    )
+
+    def interrupt(self):
+        row = self._open()
+        if row and (receipt := self.read_receipt(row[1])) is not None:
+            cost, calls, _ = receipt
+            if calls:
+                self._record(cost, set(), True)
+
+    def settle(self):
+        with self.store.transaction():
+            row = self._open()
+            if row is None:
+                return None
+            cap, raw = row
+            receipt = self.read_receipt(raw)
+            charge = (
+                cap if receipt is None or receipt[1] or receipt[2] else str(receipt[0])
+            )
+            self.store.db.execute(
+                """UPDATE budget_operations SET charged_usd=?, settled_month=?
+                   WHERE operation=? AND id=? AND owner=?""",
+                (charge, budget_month(), *self.identity, self.owner),
+            )
+            return float(charge)
 
 
 def prepare_state_root(root):
@@ -89,6 +243,7 @@ class JobStore:
             raise RodError("The research desk state is already open.") from None
         self.lock = RLock()
         self.artifacts = MemoryArtifacts()
+        self.accounts = None
         try:
             self.db = sqlite3.connect(
                 self.root / "desk.sqlite3", check_same_thread=False
@@ -103,28 +258,112 @@ class JobStore:
                         id TEXT PRIMARY KEY, owner TEXT NOT NULL,
                         record TEXT NOT NULL, draft TEXT
                     );
+                    CREATE TABLE IF NOT EXISTS budget_operations (
+                        operation TEXT NOT NULL, id TEXT NOT NULL, owner TEXT NOT NULL,
+                        keys TEXT NOT NULL, cap TEXT NOT NULL, receipt TEXT,
+                        settled_month TEXT, charged_usd TEXT,
+                        PRIMARY KEY (operation, id)
+                    );
+                    CREATE INDEX IF NOT EXISTS budget_by_owner_month
+                        ON budget_operations(owner, settled_month);
                 """)
+                self.db.execute(_AUDIT_SCHEMA)
         except Exception:
             if hasattr(self, "db"):
                 self.db.close()
             os.close(self._lock_fd)
             raise
 
-    def budget_hooks(self, operation, owner, operation_id):
+    def budget_hooks(self, operation, owner, operation_id, keys="host"):
         """Build the budget implementation bound to a single admission."""
-        return NO_BUDGET
+        if self.accounts is None:
+            return NO_BUDGET
+        return Reservation(self, operation, owner, operation_id, keys)
 
-    def budget_context(self, owner):
+    def _user(self, owner):
+        if self.accounts is not None:
+            return next(
+                (
+                    user
+                    for user in self.accounts.users().values()
+                    if owner_id(user.login) == owner
+                ),
+                None,
+            )
         return None
 
-    def hooks(self, operation, owner, operation_id):
-        return OperationHooks(self.budget_hooks(operation, owner, operation_id))
+    def budget_totals(self, owner):
+        with self.lock:
+            amounts = self.db.execute(
+                """SELECT keys,cap,charged_usd FROM budget_operations
+                   WHERE owner=? AND (settled_month IS NULL OR settled_month=?)""",
+                (owner, budget_month()),
+            ).fetchall()
+        spent = {"host": Decimal(0), "byok": Decimal(0)}
+        reserved = Decimal(0)
+        for keys, cap, charged in amounts:
+            if charged is None:
+                reserved += Decimal(cap)
+            else:
+                spent[keys] += Decimal(charged)
+        return spent, reserved
+
+    def budget_limits(self, owner, *, user=None):
+        user = user or self._user(owner)
+        if user is None or user.role == "viewer":
+            return Decimal(0), Decimal(0)
+        spent, reserved = self.budget_totals(owner)
+        return (
+            Decimal(str(user.per_run_usd)),
+            max(
+                Decimal(0),
+                Decimal(str(user.monthly_usd)) - sum(spent.values()) - reserved,
+            ),
+        )
+
+    def budget_context(self, owner, *, user=None):
+        if self.accounts is not None:
+            limit, remaining = self.budget_limits(owner, user=user)
+            return BudgetContext(float(limit), float(remaining))
+        return None
+
+    def hooks(self, operation, owner, operation_id, keys="host"):
+        return OperationHooks(self.budget_hooks(operation, owner, operation_id, keys))
+
+    def interrupt_calls(self):
+        rows = self.db.execute(
+            "SELECT operation,id,owner,keys FROM budget_operations WHERE settled_month IS NULL"
+        ).fetchall()
+        for operation, identifier, owner, keys in rows:
+            Reservation(self, operation, owner, identifier, keys).interrupt()
+
+    def audit(self, owner, action, plan_digest=None, cost=None):
+        try:
+            user = self._user(owner)
+        except RodError:
+            user = None
+        actor = (
+            user.login if user else ("single-user" if self.accounts is None else owner)
+        )
+        audit_insert(self.db, actor, action, plan_digest, cost)
+
+    def audit_entries(self):
+        with self.lock:
+            rows = self.db.execute(
+                "SELECT * FROM audit ORDER BY rowid DESC LIMIT 50"
+            ).fetchall()
+        fields = ("user", "action", "plan_digest", "cost_usd", "recorded_at")
+        return [dict(zip(fields, row)) for row in rows]
 
     @contextmanager
     def transaction(self):
-        with self.lock, self.db:
-            self.db.execute("BEGIN IMMEDIATE")
-            yield
+        with self.lock:
+            if self.db.in_transaction:
+                yield
+            else:
+                with self.db:
+                    self.db.execute("BEGIN IMMEDIATE")
+                    yield
 
     def rows(self, table, identifier=None):
         if table == "jobs":
