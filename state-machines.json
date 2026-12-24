@@ -2346,9 +2346,12 @@
     ],
     "rod/runtime.py": [
       "cell.get('status') in {'ok', 'partial', 'empty', 'refused'}",
-      "cell.get('status') not in {'ok', 'partial'}",
+      "outcome.get('status') in {'timeout', 'rate_limited', 'transport_error', 'pre_send_error'}",
       "response.status_code != 200",
+      "status = cell.get('status')",
       "status = response.status_code",
+      "status == 'ok'",
+      "status == 'partial'",
       "status == 200",
       "status in (401, 403)",
       "status in (408, 429)"
@@ -2367,10 +2370,13 @@
       "status=state"
     ],
     "rod/pipeline.py": [
+      "cell.get('status') in {'ok', 'partial'}",
       "page['status'] == 'captured'",
       "sources[url]['capture_status'] = page['status']",
       "state['status'] == 'held'",
       "state['status'] in TERMINAL",
+      "status: 'blocked_term'",
+      "status: 'capture_failed'",
       "status: 'model_error'",
       "status: 'ok'"
     ]

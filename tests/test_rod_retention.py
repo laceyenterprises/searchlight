@@ -316,12 +316,16 @@ def test_empty_private_search_settles_known_credits(deployment, store, keys):
     )
 
     def collect(local):
-        return local.collect(
+        cell = local.collect(
             research.setups[0], local.plan["frozen_set"]["questions"][0]
         )
 
+        assert cell["status"] == "empty"
+        assert not cell.get("items")
+
     receipt = run(research, deployment, store, fake, keys, collect)
-    assert receipt.reason == "collection_failed"
+    assert receipt.status == "succeeded"
+    assert receipt.reason is None
     assert not receipt.cost_unknown
     assert receipt.cost_usd == deployment.prices.vendors["firecrawl"]["usd_per_credit"]
 

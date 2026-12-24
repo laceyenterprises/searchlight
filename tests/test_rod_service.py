@@ -388,7 +388,7 @@ def test_admission_and_provider_hooks_wrap_every_call(
         assert record["state"] == "queued"
         assert events == [("admit", 5)]
         desk._executor.drain()
-        held = error is TimeoutError and retention == "standard"
+        held = error is not None and retention == "standard"
         current = desk.run(OWNER, record["id"], None)
         assert current["state"] == (
             "held" if held else "failed" if error else "succeeded"
@@ -1272,7 +1272,7 @@ def test_restart_keeps_interrupted_and_failed_topic_documents(config, monkeypatc
     desk = Desk(cfg, expander=fail)
     try:
         failed = desk.create_topic(OWNER, body)["id"]
-        desk._executor.drain()
+        desk._expansions.drain()
         interrupted = desk.create_topic(OWNER, body)["id"]
         before = {i: draft for i, _, _, draft in desk.store.rows("topics")}
         assert all(before.values())
@@ -1310,7 +1310,10 @@ def test_polled_collection_settles_once(config, monkeypatch, setup, vendor):
             {"run_id": "run_123", "status": "queued"},
             {"status": "running"},
             complete,
-            {"run": complete, "output": {"content": "Published public standards."}},
+            {
+                "run": complete,
+                "output": {"content": "Published public standards.", "basis": []},
+            },
         ]
     else:
         replies = [
@@ -1368,6 +1371,7 @@ def test_report_writer_retries_bad_reply(config, monkeypatch):
         LocalRun,
         "collect",
         lambda *_, **__: {
+            "status": "ok",
             "items": [
                 {"url": "https://example.org/standards", "text": "Public standards"}
             ],
