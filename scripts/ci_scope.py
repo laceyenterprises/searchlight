@@ -59,6 +59,11 @@ def documentation_only(paths):
     return bool(paths) and all(content_path(path) for path in paths)
 
 
+def test_fixture_path(path):
+    parts = PurePosixPath(path).parts
+    return parts[0] == "tests" and "fixtures" in parts[1:-1]
+
+
 def path_literal(node):
     """Recognize both ROOT / 'scripts/file.py' and ROOT / 'scripts' / 'file.py'."""
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
@@ -105,11 +110,24 @@ def dependency_map(root, ambiguous=None):
         names, refs = set(), set()
         module = path_names[path]
         package = module if path.endswith("/__init__.py") else module.rpartition(".")[0]
-        for node in ast.walk(tree):
-            literal = path_literal(node)
+        path_fragments = set()
+        nodes = list(ast.walk(tree))
+        # Operands and f-string fragments are parts of a path expression,
+        # even when the complete expression cannot be resolved statically.
+        for node in nodes:
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+                path_fragments.update((node.left, node.right))
+            elif isinstance(node, ast.JoinedStr):
+                path_fragments.update(node.values)
+        for node in nodes:
+            literal = path_literal(node) if node not in path_fragments else ""
             if literal:
                 refs.add(literal)
-                if path.startswith("tests/") and literal.startswith("fixtures/"):
+                if (
+                    path.startswith("tests/")
+                    and literal.startswith("fixtures/")
+                    and literal.removeprefix("fixtures/").strip("/")
+                ):
                     # Test fixtures can be built relative to the test file.
                     refs.add(f"{PurePosixPath(path).parent}/{literal}")
                 if literal.startswith("sew."):
@@ -210,6 +228,8 @@ def select(paths, root=ROOT):
             and ("/" in ref or ref in DATA_ROOTS or ref in DATA_NAMES)
         }
         for ref in refs:
+            if ref.startswith("tests/") and PurePosixPath(ref).name == "fixtures":
+                continue
             data_owners.setdefault(ref, set()).add(test)
     selected, unreached = {}, []
     for path in paths:
@@ -222,9 +242,10 @@ def select(paths, root=ROOT):
         ):
             return full(f"shared fixture helper: {path}")
         affected = {test for test in tests if path in closures[test]}
+        is_test_fixture = test_fixture_path(path)
         if (
             data_path(path)
-            or path.startswith("tests/fixtures/")
+            or is_test_fixture
             or (
                 path.startswith(("lib/python/sew/", "scripts/", "tests/"))
                 and not path.endswith(".py")
@@ -239,7 +260,7 @@ def select(paths, root=ROOT):
             if (
                 path in closures
                 and path.endswith(".py")
-                and not path.startswith("tests/fixtures/")
+                and not is_test_fixture
             ):
                 unreached.append(f"no test reaches {path}")
                 continue

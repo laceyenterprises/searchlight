@@ -465,8 +465,9 @@ def test_path_loads_transitive_imports_and_data(tmp_path):
 
 
 @pytest.mark.parametrize("fixture", ["sample.json", "sample.py"])
-def test_test_relative_fixture_selects_reader(tmp_path, fixture):
-    tests = tmp_path / "tests"
+@pytest.mark.parametrize("test_dir", ["tests", "tests/sub"])
+def test_test_relative_fixture_selects_reader(tmp_path, fixture, test_dir):
+    tests = tmp_path / test_dir
     assets = tests / "fixtures" / "examples"
     assets.mkdir(parents=True)
     (assets / fixture).write_text("pass\n")
@@ -474,11 +475,45 @@ def test_test_relative_fixture_selects_reader(tmp_path, fixture):
         "ASSETS = Path(__file__).parent / 'fixtures' / 'examples'\n"
     )
     (tests / "test_other.py").write_text("pass\n")
-    result = ci_scope.select([f"tests/fixtures/examples/{fixture}"], tmp_path)
+    result = ci_scope.select([f"{test_dir}/fixtures/examples/{fixture}"], tmp_path)
     assert result["mode"] == "selected", result
-    assert list(result["tests"]) == ["tests/test_reader.py"]
+    assert list(result["tests"]) == [f"{test_dir}/test_reader.py"]
     assert not result["battery"]
-    assert ci_scope.select(["tests/fixtures/unmapped.py"], tmp_path)["mode"] == "full"
+    (tests / "fixtures" / "unmapped.py").write_text("pass\n")
+    result = ci_scope.select([f"{test_dir}/fixtures/unmapped.py"], tmp_path)
+    assert result["mode"] == "full", result
+
+
+@pytest.mark.parametrize(
+    "reference",
+    [
+        "'fixtures/'",
+        "f'fixtures/{name}'",
+        "f'fixtures/group/{name}'",
+        "'tests/fixtures/'",
+    ],
+)
+def test_fixture_prefix_does_not_claim_unmapped_file(tmp_path, reference):
+    fixtures = tmp_path / "tests/fixtures/group"
+    fixtures.mkdir(parents=True)
+    (fixtures / "unmapped.py").write_text("pass\n")
+    (tmp_path / "tests/test_reader.py").write_text(f"INPUT = {reference}\n")
+    result = ci_scope.select(["tests/fixtures/group/unmapped.py"], tmp_path)
+    assert result["mode"] == "full", result
+
+
+def test_chained_fixture_path_does_not_claim_sibling_directory(tmp_path):
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_reader.py").write_text(
+        "INPUT = Path(__file__).parent / 'fixtures' / 'group' / 'v1' / 'a.json'\n"
+    )
+    owned = "tests/fixtures/group/v1/a.json"
+    result = ci_scope.select([owned], tmp_path)
+    assert result["mode"] == "selected", result
+    assert result["tests"] == {"tests/test_reader.py": [owned]}
+    result = ci_scope.select(["tests/fixtures/group/v2/b.json"], tmp_path)
+    assert result["mode"] == "full", result
 
 
 def test_declared_state_documentation_selects_contract_tests():
