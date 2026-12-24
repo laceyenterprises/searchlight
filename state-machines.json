@@ -2408,6 +2408,7 @@
     "rod/team.py": [
       "result['status'] != 'succeeded'",
       "result['status'] == 'cancelled'",
+      "result['status'] == 'failed'",
       "result['status'] == 'succeeded'",
       "status = 'transport_error' if reason in _TRANSIENT else 'error'",
       "status == 'cancelled'",
