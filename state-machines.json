@@ -2413,6 +2413,7 @@
       "status: 'temporarily_unavailable'"
     ],
     "rod/team.py": [
+      "cancelled['status'] in TERMINAL",
       "result['status'] != 'succeeded'",
       "result['status'] == 'cancelled'",
       "result['status'] == 'failed'",
@@ -2421,7 +2422,8 @@
       "status == 'cancelled'",
       "status == 'succeeded'",
       "status, reason = (result['status'], result.get('reason'))",
-      "status: status"
+      "status: status",
+      "value['record'].get('status') not in {'ok', 'partial'}"
     ],
     "rod/transport.py": [
       "UNBILLED_HTTP_STATUSES = {401, 403, 429}",
@@ -2429,6 +2431,7 @@
       "response.status_code == 403"
     ],
     "rod/desk.py": [
+      "kernel.cancel(APP, uid)['status'] not in TERMINAL",
       "self.status = status",
       "state: 'planned'",
       "state: 'queued'",
