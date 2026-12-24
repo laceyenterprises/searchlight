@@ -90,13 +90,13 @@
     <div id="proposal-table"></div>
     <div class="actions">
       <button type="button" data-action="add-question">+ Add a question</button>
-      <button type="button" data-action="freeze">Freeze questions</button>
+      <button type="button" id="freeze-questions" data-action="freeze">Freeze questions</button>
     </div>
     <p id="expansion-cost"></p>
     <div id="frozen-estimate"></div>
     <div id="review-reasons" aria-live="polite"></div>
     <div class="actions">
-      <button type="button" id="review-next" class="primary" data-action="confirm" aria-describedby="review-reasons">Next →</button>
+      <button type="button" id="review-next" class="primary" data-action="confirm" aria-describedby="review-reasons" disabled>Next →</button>
     </div>
   </div>
 </section>

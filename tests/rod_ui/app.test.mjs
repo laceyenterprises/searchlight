@@ -102,6 +102,13 @@ async function browser(t, route, listing = catalog()) {
       get(id).listeners[type][0]({ target });
     },
     pagehide: () => windowEvents.get("pagehide")(),
+    async evaluate() {
+      const entry = [...timers].find(([, timer]) => timer.delay === 250);
+      assert.ok(entry, "expected a scheduled evaluation");
+      const [id, timer] = entry;
+      timers.delete(id);
+      await timer.fn();
+    },
     nextPoll() {
       const entry = [...timers].find(([, timer]) => timer.delay >= 1000);
       assert.ok(entry, "expected a scheduled poll");
@@ -127,9 +134,11 @@ test("a superseded confirmation cannot replace the active launch token", async (
     if (path === "/v1/runs/sample") return reply({ id: "sample", state: "succeeded" });
   });
   app.input("question", "First?");
+  await app.evaluate();
   app.action("review");
   app.action("back-new");
   app.input("question", "Second?");
+  await app.evaluate();
   app.action("review");
   const plan = { retention: "standard", keys: "host" };
   second.resolve(reply(planned({ confirm_token: "second", key_providers: [] }, plan)));
@@ -181,9 +190,148 @@ test("topic polling backs off on temporary errors and clears its error after rec
   assert.equal(app.hasPoll(), false);
 });
 
+function beginTopic(app, retention = "standard") {
+  app.emit("new-form", "change", { type: "checkbox", name: "topic", checked: true });
+  app.input("question", "Museum lighting");
+  app.emit("new-form", "change", { type: "radio", name: "retention", value: retention, checked: true });
+  app.action("review");
+  for (const box of elements(app.get("expansion-acks"))) {
+    const ack = box.getAttribute("data-ack");
+    if (ack !== null) app.emit("expansion-acks", "change", { dataset: { ack }, checked: true });
+  }
+  app.action("expand");
+}
+
+const proposal = { id: "draft", state: "awaiting_review", reviewed: { questions: ["Which standard applies?"] } };
+const frozen = (questions) => ({ ...proposal, state: "frozen", frozen_set: { questions } });
+
+for (const edit of ["topic", "row"]) {
+  test(`a delayed freeze cannot confirm a superseded ${edit}`, async (t) => {
+    const pending = deferred();
+    const reevaluation = deferred();
+    let writes = 0;
+    const app = await browser(t, (_, path, body) => {
+      if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+      if (path === "/v1/topics/draft") return reply(proposal);
+      if (path === "/v1/topics/draft/questions") {
+        return ++writes === 1 ? pending.promise : reply(frozen(body.questions));
+      }
+      if (path === "/v1/options/evaluate" && body.request.input.topic_draft) return reevaluation.promise;
+    });
+    beginTopic(app);
+    await setImmediate();
+    app.action("freeze");
+    if (edit === "topic") {
+      app.action("back-new");
+      app.input("question", "A different topic");
+      app.action("review");
+    } else {
+      app.emit("proposal-table", "input", { dataset: { question: "0" }, value: "Which revision applies?" });
+      assert.equal(app.get("freeze-questions").disabled, true);
+    }
+    pending.resolve(reply(frozen(proposal.reviewed.questions)));
+    await setImmediate();
+    assert.equal(app.get("review-next").disabled, true);
+    assert.ok(!app.requests.some(([, path, body]) => path === "/v1/options/evaluate" && body.request.input.topic_draft));
+    if (edit === "topic") {
+      assert.match(app.get("topic-summary").textContent, /A different topic/);
+      assert.equal(app.get("expand").disabled, false);
+    } else {
+      app.action("freeze");
+      await setImmediate();
+      assert.deepEqual(app.requests.findLast(([, path]) => path.endsWith("/questions"))[2].questions, ["Which revision applies?"]);
+      assert.equal(app.get("review-next").disabled, true);
+      reevaluation.resolve(reply(accepted()));
+      await setImmediate();
+      assert.equal(app.get("review-next").disabled, false);
+    }
+  });
+}
+
+test("a private topic lost during polling can be expanded again with fresh acknowledgements", async (t) => {
+  let reads = 0;
+  const app = await browser(t, (_, path) => {
+    if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+    if (path === "/v1/topics/draft") {
+      return ++reads === 1 ? reply({ id: "draft", state: "expanding" }) : reply({ error: "Missing." }, 404);
+    }
+  });
+  beginTopic(app, "no_capture");
+  await setImmediate();
+  app.nextPoll();
+  await setImmediate();
+  assert.equal(app.hasPoll(), false);
+  assert.equal(app.get("status").textContent, "");
+  assert.match(app.get("topic-summary").textContent, /Museum lighting/);
+  assert.match(app.get("expansion-reasons").textContent, /Expand the topic again/);
+  assert.equal(app.get("expand").disabled, true);
+  const boxes = elements(app.get("expansion-acks")).filter((node) => node.getAttribute("data-ack") !== null);
+  assert.deepEqual(boxes.map((box) => box.checked), [false, false]);
+  for (const box of boxes) {
+    app.emit("expansion-acks", "change", { dataset: { ack: box.getAttribute("data-ack") }, checked: true });
+  }
+  app.action("expand");
+  const expansions = app.requests.filter(([, path]) => path === "/v1/topics");
+  assert.equal(expansions.length, 2);
+  assert.deepEqual(expansions[1], expansions[0]);
+  await setImmediate();
+});
+
+for (const [name, value] of [["retention", "no_capture"], ["keys", "byok"]]) {
+  test(`changing ${name} detaches a frozen draft and preserves the topic`, async (t) => {
+    const app = await browser(t, (_, path, body) => {
+      if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+      if (path === "/v1/topics/draft") return reply(proposal);
+      if (path === "/v1/topics/draft/questions") return reply(frozen(body.questions));
+    });
+    beginTopic(app);
+    await setImmediate();
+    app.action("freeze");
+    await setImmediate();
+    assert.equal(app.get("review-next").disabled, false);
+    app.action("back-new");
+    app.emit("new-form", "change", { type: "radio", name, value, checked: true });
+    await app.evaluate();
+    assert.deepEqual(app.requests.at(-1)[2].request.input.questions, []);
+    app.action("review");
+    assert.equal(app.get("proposals").hidden, true);
+    assert.match(app.get("topic-summary").textContent, /Museum lighting/);
+    assert.match(app.get("expansion-reasons").textContent, /Expand this topic again/);
+  });
+}
+
 function openRun(app) {
   const row = elements(app.get("runs-body")).find((node) => node.tagName === "BUTTON");
   app.click(row);
+}
+
+for (const [action, endpoint] of [["cancel-run", "cancel"], ["resume-run", "resume"], ["toggle-sharing", "sharing"]]) {
+  test(`a late ${action} response leaves the next run selected`, async (t) => {
+    const pending = deferred();
+    const runs = [{ id: "first", state: "held", retention: "standard" }, { id: "second", state: "succeeded" }];
+    const app = await browser(t, (_, path) => {
+      if (path === "/v1/runs") return reply({ runs });
+      if (path === "/v1/runs/first") return reply(runs[0]);
+      if (path === "/v1/runs/second") return reply(runs[1]);
+      if (path === `/v1/runs/first/${endpoint}`) return pending.promise;
+    }, catalog({ user: { role: "researcher" } }));
+    app.click(app.get("nav-runs"));
+    await setImmediate();
+    const rows = () => elements(app.get("runs-body")).filter((node) => node.tagName === "BUTTON");
+    app.click(rows()[0]);
+    await setImmediate();
+    const button = elements(app.get("run-body")).find((node) => node.getAttribute("data-action") === action);
+    assert.ok(button);
+    app.click(button, true);
+    app.click(app.get("nav-runs"));
+    await setImmediate();
+    app.click(rows()[1]);
+    await setImmediate();
+    pending.resolve(reply(runs[0]));
+    await setImmediate();
+    assert.equal(app.get("run-heading").textContent, "Run second");
+    assert.equal(app.requests.filter(([, path]) => path === "/v1/runs/first").length, 1);
+  });
 }
 
 test("run polling recovers from a server error and stops when the run finishes", async (t) => {
@@ -334,6 +482,34 @@ test("pagehide wipes password values and check state even with a check in flight
   assert.equal(input().value, "");
   assert.match(app.get("key-rows").textContent, /not set/);
 });
+
+for (const change of ["replace", "remove", "forget", "pagehide"]) {
+  test(`${change} clears the ZDR attestation for the previous key`, async (t) => {
+    const app = await browser(t, () => undefined);
+    for (const [name, value] of [["keys", "byok"], ["retention", "zdr"]]) {
+      app.emit("new-form", "change", { type: "radio", name, value, checked: true });
+    }
+    app.click(app.get("nav-keys"));
+    const key = app.get("key-openai");
+    key.dataset = { key: "openai" };
+    key.value = "first-key";
+    app.emit("key-rows", "input", key);
+    app.emit("key-rows", "change", { name: "self_attested", value: "openai", checked: true });
+    await app.evaluate();
+    assert.deepEqual(app.requests.at(-1)[2].request.zdr_self_attested, ["openai"]);
+
+    if (change === "forget") app.action("forget-keys");
+    else if (change === "pagehide") app.pagehide();
+    else {
+      key.value = change === "replace" ? "second-key" : "";
+      app.emit("key-rows", "input", key);
+    }
+    assert.equal(app.get("attest-openai").checked, false);
+    assert.equal(app.get("attest-openai").disabled, change !== "replace");
+    await app.evaluate();
+    assert.deepEqual(app.requests.at(-1)[2].request.zdr_self_attested, []);
+  });
+}
 
 test("viewer startup opens Runs without evaluating the research form", async (t) => {
   const app = await browser(t, (_, path) => {

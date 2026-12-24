@@ -33,12 +33,36 @@ from sew.rod.service import UI_POLICY, listener
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "lib/python/sew/rod/static"
 UI_TESTS = ROOT / "tests/rod_ui"
-# Hosted Linux runners keep Node in /usr/local/bin, outside the clone proof's
-# minimal PATH. Without Node the browser modules cannot run here at all.
-NODE = shutil.which("node") or shutil.which("node", path="/usr/local/bin")
+MIN_NODE_MAJOR = 22
+
+
+def supported_node():
+    # The clone proof's minimal PATH can omit the hosted runner's Node.
+    for candidate in dict.fromkeys(
+        (shutil.which("node"), shutil.which("node", path="/usr/local/bin"))
+    ):
+        if candidate is None:
+            continue
+        try:
+            result = subprocess.run(
+                [candidate, "--version"],
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        version = re.fullmatch(r"v(\d+)\.\d+\.\d+", result.stdout.strip())
+        if result.returncode == 0 and version and int(version[1]) >= MIN_NODE_MAJOR:
+            return candidate
+    return None
+
+
+NODE = supported_node()
 needs_node = pytest.mark.skipif(
     NODE is None,
-    reason="node is not installed; the static, packaging and served-page tests still cover the UI",
+    reason=f"Research desk browser-module tests require Node.js {MIN_NODE_MAJOR} or later",
 )
 ORIGIN = "https://desk.example"
 QUESTION = "Which public standards describe museum lighting?"
@@ -136,6 +160,23 @@ def run_node(*args, stdin=None):
     )
     assert result.returncode == 0, result.stdout[-4000:] + result.stderr[-4000:]
     return result.stdout
+
+
+@pytest.mark.parametrize(
+    "fallback_version, expected", [("v21.7.3", None), ("v22.0.0", "fallback")]
+)
+def test_node_discovery_checks_versions(monkeypatch, fallback_version, expected):
+    monkeypatch.setattr(
+        shutil, "which", lambda _name, path=None: "old" if path is None else "fallback"
+    )
+    versions = {"old": "v16.20.2", "fallback": fallback_version}
+
+    def version(argv, **kwargs):
+        assert argv[1:] == ["--version"]
+        return subprocess.CompletedProcess(argv, 0, stdout=versions[argv[0]] + "\n")
+
+    monkeypatch.setattr(subprocess, "run", version)
+    assert supported_node() == expected
 
 
 def test_static_javascript_never_writes_markup_or_evaluates_strings():
@@ -332,6 +373,8 @@ def test_page_loads_before_proxy_sign_in_but_data_does_not(tmp_path):
         status, headers, _ = get("/")
         assert status == 200 and headers["Content-Security-Policy"] == UI_POLICY
         assert get("/static/app.mjs")[0] == 200
+        for path in ("/", "/static/app.mjs"):
+            assert get(path, {"Host": "untrusted.example"})[0] == 403
         status, headers, _ = get("/v1/catalog")
         assert status == 401
         assert headers["Content-Security-Policy"] != UI_POLICY
