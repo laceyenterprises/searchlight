@@ -397,7 +397,13 @@ test("a private topic lost during polling can be expanded again with fresh ackno
   app.action("expand");
   const expansions = app.requests.filter(([, path]) => path === "/v1/topics");
   assert.equal(expansions.length, 2);
-  assert.deepEqual(expansions[1], expansions[0]);
+  const [first, second] = expansions.map(([method, path, body]) => {
+    const { idempotency_key: key, ...settings } = body;
+    assert.match(key, /^[0-9a-f]{32}$/);
+    return { method, path, key, settings };
+  });
+  assert.notEqual(second.key, first.key);
+  assert.deepEqual(second, { ...first, key: second.key });
   await setImmediate();
 });
 
