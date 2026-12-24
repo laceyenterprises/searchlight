@@ -157,6 +157,8 @@ class LocalRun:
             cost, tokens, entry = http_meter(got, url, body)
             with self._budget_lock:
                 self._receipt.meter(cost, tokens)
+                # Each save rewrites every row; the run's call and budget caps
+                # bound them. GET /v1/runs omits them (Desk.runs).
                 self._receipt.calls.append(entry)
                 if finite_amount(cost):
                     spent += cost

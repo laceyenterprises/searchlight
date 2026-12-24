@@ -13,7 +13,7 @@ from uuid import uuid4
 
 from ..cost_model import model_cost
 from ..insight.cost import reported_usd, usage_evidence
-from .report_cost import response_tokens
+from .report_cost import _disjoint, response_tokens
 from ..providers import HttpResponse
 from .budget import NO_BUDGET
 from .credentials import HOSTS, auth_headers, direct_transport
@@ -276,7 +276,8 @@ def _probe_price(target, body, table, response=None):
     amount = model_cost(
         target.model, {**counts, "accounting_source": "estimate"}, table
     )["amount_usd"]
-    return amount, counts
+    # Price the inclusive output; record reasoning separately from it.
+    return amount, _disjoint(counts)
 
 
 PROBE_ATTEMPTS = 2

@@ -1,5 +1,6 @@
 """Render the desk's report contract using the ordered sections from a kit."""
 
+import re
 from html import escape
 
 from ..topic.brief_render import _linkable, _marked, _md, _md_link
@@ -23,7 +24,7 @@ _SECTION_TITLES = {
 _STYLE = """
 :root { font: 100%/1.5 system-ui, sans-serif; color: #182232; background: white; }
 body { margin: 0 auto; max-width: 54rem; padding: 1.5rem; overflow-wrap: anywhere; }
-h1, h2, h3 { line-height: 1.2; break-after: avoid; }
+h1, h2, h3, h4 { line-height: 1.2; break-after: avoid; }
 h2 { border-bottom: 1px solid #bac4ce; padding-bottom: .25rem; }
 p { white-space: pre-wrap; }
 table { width: 100%; border-collapse: collapse; }
@@ -39,11 +40,32 @@ th p { margin-top: 0; }
 """
 
 
+_HEADING = re.compile(r" {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*")
+_ITEM = re.compile(r"([ \t]*)([-*+]|[0-9]{1,9}[.)])[ \t]+(.*)")
+_EMPHASIS = re.compile(
+    r"\*\*(?=\S)(.+?)(?<=\S)\*\*|(?<![*\w])\*(?=[^\s*])([^*]+?)(?<=[^\s*])\*(?![*\w])"
+)
+_BULLETS = {"-", "*", "+"}
+_SNIPPET_CHARS = 300
+
+
 class _Markdown:
     @staticmethod
     def text(value):
         # Keep multiline answers while escaping Markdown and embedded HTML.
         return "\n".join(_md(line.strip()) for line in str(value).split("\n"))
+
+    @staticmethod
+    def inline(value):
+        return _md(value)
+
+    @staticmethod
+    def emphasis(text, strong):
+        return f"**{text}**" if strong else f"*{text}*"
+
+    @staticmethod
+    def item(indent, marker, text):
+        return f"{indent}{'-' if marker in _BULLETS else marker} {text}"
 
     @classmethod
     def link(cls, url, label=None):
@@ -67,6 +89,17 @@ class _HTML:
     @staticmethod
     def text(value):
         return escape(str(value), quote=True)
+
+    inline = text
+
+    @staticmethod
+    def emphasis(text, strong):
+        tag = "strong" if strong else "em"
+        return f"<{tag}>{text}</{tag}>"
+
+    @staticmethod
+    def item(indent, marker, text):
+        return f"{indent}{'•' if marker in _BULLETS else marker} {text}"
 
     @classmethod
     def link(cls, url, label=None):
@@ -98,6 +131,45 @@ class _HTML:
             f"<title>{title}</title><style>{_STYLE}</style></head>"
             f"<body><main><h1>{title}</h1>{layout}</main></body></html>\n"
         )
+
+
+def _inline(fmt, text):
+    parts, end = [], 0
+    for match in _EMPHASIS.finditer(text):
+        strong, em = match.groups()
+        parts.append(fmt.inline(text[end : match.start()]))
+        parts.append(fmt.emphasis(fmt.inline(strong or em), strong is not None))
+        end = match.end()
+    return "".join(parts) + fmt.inline(text[end:])
+
+
+def _answer(fmt, text):
+    """Render headings, list items and emphasis from escaped model Markdown.
+
+    Other syntax, tables included, stays visible as escaped source text.
+    """
+    lines = []
+    for line in str(text).splitlines():
+        if heading := _HEADING.fullmatch(line):
+            if lines:
+                yield fmt.block("\n".join(lines))
+                lines = []
+            yield fmt.block(_inline(fmt, heading[1]), 4)
+        elif item := _ITEM.fullmatch(line):
+            indent, marker, body = item.groups()
+            lines.append(fmt.item(indent, marker, _inline(fmt, body)))
+        else:
+            lines.append(_inline(fmt, line.strip()))
+    if lines:
+        yield fmt.block("\n".join(lines))
+
+
+def _snippet(text):
+    # The JSON keeps the full collected text; print an excerpt.
+    text = " ".join(str(text).split())
+    if len(text) <= _SNIPPET_CHARS:
+        return text
+    return text[:_SNIPPET_CHARS].rsplit(" ", 1)[0] + "…"
 
 
 def _money(amount):
@@ -152,9 +224,13 @@ def _grade_card(report):
         for route, basis in routes.items():
             yield f"Provider ZDR · {provider} / {route} · {basis}"
     if evidence["reproducible"]:
+        # `reproducible` reflects retention. Only captured pages earn the label.
         yield (
             f"Evidence · Reproducible · {evidence['captured_pages']} pages captured · "
             f"Manifest SHA-256 {evidence['manifest_digest']}"
+            if evidence["captured_pages"]
+            else "Evidence · No pages captured · Manifest retained by the research desk, "
+            f"SHA-256 {evidence['manifest_digest']}"
         )
         if evidence["pack_available"]:
             yield "Evidence pack available from the research desk."
@@ -209,6 +285,8 @@ def _source(fmt, url, row):
 
 
 def _sections(report, fmt, fields):
+    snippets_shown = set()
+
     def block(value, level=0):
         return fmt.block(fmt.text(value), level)
 
@@ -241,7 +319,7 @@ def _sections(report, fmt, fields):
         for row in report["questions"]:
             yield block(f"{row['question']} · {row['setup']}", 3)
             if row["answer"]:
-                yield block(row["answer"])
+                yield from _answer(fmt, row["answer"])
             if row["sources"]:
                 yield fmt.block(
                     " · ".join(
@@ -264,8 +342,10 @@ def _sections(report, fmt, fields):
             yield block("No sources in this section.")
         for url, row in matching:
             yield _source(fmt, url, row)
-            if row.get("snippet"):
-                yield block(row["snippet"])
+            # A source listed in two sections prints its excerpt once.
+            if row.get("snippet") and url not in snippets_shown:
+                snippets_shown.add(url)
+                yield block(_snippet(row["snippet"]))
 
     def limitations():
         yield block(

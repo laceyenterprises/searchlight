@@ -590,7 +590,10 @@ def test_api_plan_confirmation_and_private_reports(
             client("GET", path + "/report", **{"Tailscale-User-Login": "other"})[0]
             == 404
         )
-        assert len(client("GET", "/v1/runs")[2]["runs"]) == 1
+        listed = client("GET", "/v1/runs")[2]["runs"]
+        assert len(listed) == 1
+        # Per-call rows stay on the single-run route, out of the listing.
+        assert result[2]["receipt"]["calls"] and "calls" not in listed[0]["receipt"]
         assert client("GET", path + "/evidence")[0] == 404
         assert client("PATCH", path + "/sharing", {"sharing": "team"})[0] == 400
         bundle = client("GET", path + "/report?format=bundle")[2]

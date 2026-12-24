@@ -123,7 +123,8 @@ def model_charge(role, target, evidence, table, *, on_date):
     if complete:
         _record_model_price(entry, pricing)
     # Preserve existing budget accounting based on the bench's cost component.
-    return pricing["amount_usd"] if complete else None, tokens, entry
+    # The meter gets the same separated output and reasoning counts as the row.
+    return pricing["amount_usd"] if complete else None, _disjoint(tokens), entry
 
 
 def _collection_tariff(profile, call, table):
@@ -239,11 +240,25 @@ def collection_charge(entry, profile, calls, table, *, on_date):
     bills = [reported_usd(call["response"], entry["provider"]) for call in calls]
     if bills and all(amount is not None for amount in bills):
         entry["billed_usd"] = math.fsum(bills)
-    return tokens, entry
+    return _disjoint(tokens), entry
+
+
+_MESSAGES_USAGE = {
+    "input_tokens": "input",
+    "cache_read_input_tokens": "cached_input",
+    "output_tokens": "output",
+}
 
 
 def harness_charge(entry, cell, table, *, on_date):
     usage = _mapping(cell.get("usage"))
+    if "output" not in usage and "output_tokens" in usage:
+        # The Grok harness reports Messages-style counts; input excludes cache reads.
+        usage = {
+            bucket: usage[key]
+            for key, bucket in _MESSAGES_USAGE.items()
+            if key in usage
+        }
     if "output" in usage:
         component = _list_model_cost(entry.get("model"), usage, table, on_date=on_date)
         _record_model_price(entry, component)

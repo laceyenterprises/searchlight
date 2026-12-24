@@ -1,4 +1,5 @@
 import json
+from dataclasses import asdict
 from datetime import date
 from html.parser import HTMLParser
 from importlib.resources import files
@@ -8,6 +9,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from sew.cost_model import load_price_table, model_cost
+from sew.providers import HttpResponse
 from sew.rod.deployment import Deployment
 from sew.rod.report import HTML_POLICY, render_bundle
 from sew.rod.report_cost import (
@@ -17,6 +19,8 @@ from sew.rod.report_cost import (
     harness_charge,
     model_charge,
 )
+from sew.rod.retention import Receipt
+from sew.rod.transport import _probe_price
 
 
 class Markup(HTMLParser):
@@ -224,6 +228,182 @@ def test_untrusted_html_values_are_text_and_only_http_urls_are_links(deployment)
         "meta",
         {"http-equiv": "Content-Security-Policy", "content": HTML_POLICY},
     ) in tags
+
+
+def test_standard_run_without_captured_pages_is_not_labelled_reproducible(
+    deployment,
+):
+    report = sample_report(deployment, "general")
+    report["grade_card"]["evidence"]["captured_pages"] = 0
+    bundle = render_bundle(report)
+    for format_ in ("md", "html"):
+        assert "Reproducible" not in bundle[format_]
+        assert "Evidence · No pages captured · Manifest retained" in bundle[format_]
+    report["grade_card"]["evidence"]["captured_pages"] = 2
+    assert "Evidence · Reproducible · 2 pages captured" in render_bundle(report)["md"]
+
+
+def test_answer_headings_lists_and_emphasis_render_from_escaped_text(deployment):
+    report = sample_report(deployment, "general")
+    report["questions"][0]["answer"] = (
+        "## Key points\n"
+        "Growth was **12% <b>year</b> over year** and *steady*.\n"
+        "* First item\n"
+        "  1. Nested <script>x</script>\n"
+        "| Region | Share |"
+    )
+    bundle = render_bundle(report)
+    md, html = bundle["md"], bundle["html"]
+    assert "\n\n#### Key points\n\n" in md
+    assert (
+        "Growth was **12% \\<b\\>year\\</b\\> over year** and *steady*.\n"
+        "- First item\n"
+        "  1. Nested \\<script\\>x\\</script\\>\n"
+        "\\| Region \\| Share \\|"
+    ) in md
+    assert "<h4>Key points</h4>" in html
+    assert (
+        "<p>Growth was <strong>12% &lt;b&gt;year&lt;/b&gt; over year</strong> and "
+        "<em>steady</em>.\n"
+        "• First item\n"
+        "  1. Nested &lt;script&gt;x&lt;/script&gt;\n"
+        "| Region | Share |</p>"
+    ) in html
+
+
+def test_long_snippets_are_excerpted_once_per_source(deployment):
+    report = sample_report(deployment, "legal")
+    source = next(iter(report["sources"]))
+    snippet = "Opening marker. " + "word " * 1200 + "closing marker"
+    report["sources"][source]["snippet"] = snippet
+    bundle = render_bundle(report)
+    for format_ in ("md", "html"):
+        assert bundle[format_].count("Opening marker.") == 1
+        assert "closing marker" not in bundle[format_]
+        assert "word word…" in bundle[format_]
+    assert bundle["json"]["sources"][source]["snippet"] == snippet
+
+
+def test_meter_and_cost_receipt_count_reasoning_once(deployment):
+    table = deployment.prices
+    on_date = date(2026, 12, 24)
+    receipt = Receipt(("xai-grok.research",))
+    cost, tokens, writer = model_charge(
+        "writer",
+        SimpleNamespace(provider="openai", model="gpt-6.2-sol"),
+        {
+            "usage": {
+                "prompt_tokens": 1200,
+                "completion_tokens": 450,
+                "prompt_tokens_details": {"cached_tokens": 200},
+                "completion_tokens_details": {"reasoning_tokens": 150},
+            }
+        },
+        table,
+        on_date=on_date,
+    )
+    receipt.meter(cost, tokens)
+    receipt.calls.append(writer)
+    setup = deployment.setups["xai-grok.research"]
+    tokens, collected = collection_charge(
+        call_charge(
+            "collection",
+            "xai",
+            model=setup.profile.params["model"],
+            model_call=True,
+            collection=True,
+        ),
+        setup.profile,
+        [
+            {
+                "request": {},
+                "response": {
+                    "usage": {
+                        "input_tokens": 900,
+                        "output_tokens": 400,
+                        "output_tokens_details": {"reasoning_tokens": 100},
+                    }
+                },
+            }
+        ],
+        table,
+        on_date=on_date,
+    )
+    receipt.meter(None, tokens)
+    receipt.calls.append(collected)
+    usage = {
+        "input_tokens": 8,
+        "output_tokens": 64,
+        "output_tokens_details": {"reasoning_tokens": 50},
+    }
+    usd, counts = _probe_price(
+        SimpleNamespace(provider="xai", route="research", model="grok-4.7"),
+        {"max_output_tokens": 64},
+        table,
+        HttpResponse(200, {"usage": usage}),
+    )
+    # The probe fee is still priced on the provider's inclusive output count.
+    assert (
+        usd
+        == model_cost(
+            "grok-4.7",
+            {"input": 8, "output": 64, "accounting_source": "estimate"},
+            table,
+        )["amount_usd"]
+    )
+    receipt.collection_fees.append(
+        {
+            "provider": "xai",
+            "route": "research",
+            "usd": usd,
+            "billed_usd": None,
+            "reserved_usd": usd,
+            "tokens": counts,
+        }
+    )
+    receipt.meter(usd, counts)
+    priced = cost_receipt(asdict(receipt), [], keys="host")
+    assert priced["tokens"]["output"] == 300 + 300 + 14
+    assert priced["tokens"]["reasoning"] == 150 + 100 + 50
+    assert receipt.tokens == priced["tokens"]
+
+
+def test_grok_harness_messages_usage_is_priced_and_metered(deployment):
+    table = deployment.prices
+    on_date = date(2026, 12, 24)
+    usage, entry = harness_charge(
+        call_charge("agent", "xai", model="grok-4.6", model_call=True, collection=True),
+        {
+            "model": "grok-4.6",
+            "usage": {
+                "input_tokens": 12000,
+                "cache_read_input_tokens": 3000,
+                "output_tokens": 900,
+            },
+            "cost": {"usd": 0.0, "basis": "subscription", "credits": 0.0},
+            "tool_counts": {},
+        },
+        table,
+        on_date=on_date,
+    )
+    assert (
+        usage
+        == entry["tokens"]
+        == {
+            "input": 12000,
+            "cached_input": 3000,
+            "output": 900,
+        }
+    )
+    assert (
+        entry["model_list_usd"]
+        == model_cost(
+            "grok-4.6",
+            {**usage, "accounting_source": "measured"},
+            table,
+            on_date=on_date,
+        )["amount_usd"]
+    )
 
 
 def test_receipt_prices_reasoning_and_preserves_billed_and_unpriced_calls():
