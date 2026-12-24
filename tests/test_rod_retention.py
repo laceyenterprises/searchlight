@@ -838,13 +838,18 @@ def test_xai_http_error_does_not_claim_missing_attestation(deployment, store, ke
     research = request("xai-grok.research")
     transport = FakeTransport(xai_response(), HttpResponse(503, {"error": "outage"}))
 
+    collected = []
+
     def pipeline(local):
-        return local.collect(
+        cell = local.collect(
             research.setups[0], local.plan["frozen_set"]["questions"][0]
         )
+        collected.append(cell["status"])
+        return cell
 
     receipt = run(research, deployment, store, transport, keys, pipeline)
-    assert receipt.reason == "collection_failed"
+    assert collected == ["temporarily_unavailable"]
+    assert receipt.reason is None
     assert len(transport.requests) == 2
 
 

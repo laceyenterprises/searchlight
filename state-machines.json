@@ -2345,16 +2345,19 @@
       "status: str = field(default='running', init=False)"
     ],
     "rod/runtime.py": [
+      "_UNBILLED_HTTP_STATUSES = {401, 403, 429}",
       "cell.get('status') in {'ok', 'partial', 'empty', 'refused'}",
-      "outcome.get('status') in {'timeout', 'rate_limited', 'transport_error', 'pre_send_error'}",
+      "outcome.get('status') in transient",
       "response.status_code != 200",
+      "response.status_code in _UNBILLED_HTTP_STATUSES",
       "status = cell.get('status')",
       "status = response.status_code",
       "status == 'ok'",
       "status == 'partial'",
       "status == 200",
       "status in (401, 403)",
-      "status in (408, 429)"
+      "status in (408, 429)",
+      "status: 'temporarily_unavailable'"
     ],
     "rod/transport.py": [
       "response.status_code == 403"
@@ -2370,11 +2373,16 @@
       "status=state"
     ],
     "rod/pipeline.py": [
+      "'collection_status' in row",
       "cell.get('status') in {'ok', 'partial'}",
       "page['status'] == 'captured'",
       "sources[url]['capture_status'] = page['status']",
       "state['status'] == 'held'",
       "state['status'] in TERMINAL",
+      "status = cell.get('status')",
+      "status = row['collection_status'].replace('_', ' ')",
+      "status in {'empty', 'refused', 'temporarily_unavailable'}",
+      "status in {'ok', 'partial'}",
       "status: 'blocked_term'",
       "status: 'capture_failed'",
       "status: 'model_error'",

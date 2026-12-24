@@ -1578,7 +1578,15 @@ def test_oversized_native_cell_survives_checkpoint_reload(config, monkeypatch):
     desk = Desk(cfg, transport=provider)
     try:
         planned = desk.make_plan(
-            OWNER, {"request": {**request(), "setups": setups, "budget": {"max_usd": 12}}}
+            OWNER,
+            {
+                "request": {
+                    **request(),
+                    "diligence": "cited",
+                    "setups": setups,
+                    "budget": {"max_usd": 12},
+                }
+            },
         )
         byok = {"xai": uuid4().hex}
         identifier = desk.launch(
@@ -1623,7 +1631,10 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
                     raise TimeoutError
                 return HttpResponse(
                     200,
-                    {"run": complete, "output": {"content": "Public evidence."}},
+                    {
+                        "run": complete,
+                        "output": {"content": "Public evidence.", "basis": []},
+                    },
                 )
             return HttpResponse(200, complete)
 
@@ -1646,7 +1657,8 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
         provider.available = True
         desk.resume(OWNER, identifier, {"byok": byok})
         desk._executor.drain()
-        assert desk.run(OWNER, identifier, None)["state"] == "succeeded"
+        record = desk.run(OWNER, identifier, None)
+        assert record["state"] == "succeeded", record
         assert "Public evidence." in desk.report(OWNER, identifier, None)["md"]
         assert provider.result_calls == 5
     finally:
