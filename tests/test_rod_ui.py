@@ -279,6 +279,8 @@ def test_served_html_references_only_same_origin_assets_with_csp(tmp_path):
         assert headers["Cache-Control"] == "no-store"
         assert headers["Referrer-Policy"] == "no-referrer"
         assert headers["X-Frame-Options"] == "DENY"
+        assert headers["Cross-Origin-Opener-Policy"] == "same-origin"
+        assert headers["Cross-Origin-Resource-Policy"] == "same-origin"
         assets = check_markup(body.decode("utf-8"))
         assert "/static/app.mjs" in assets and "/static/desk.css" in assets
         pending, seen = list(assets), set()
@@ -290,6 +292,8 @@ def test_served_html_references_only_same_origin_assets_with_csp(tmp_path):
             status, headers, body = get(path)
             assert status == 200, path
             assert headers["Content-Security-Policy"] == UI_POLICY, path
+            assert headers["Cross-Origin-Opener-Policy"] == "same-origin", path
+            assert headers["Cross-Origin-Resource-Policy"] == "same-origin", path
             assert headers.get_content_type() == ASSET_TYPES[Path(path).suffix], path
             assert body == (STATIC / Path(path).name).read_bytes()
             if path.endswith(".mjs"):
@@ -505,9 +509,12 @@ def test_every_catalog_fixture_renders_each_unavailable_reason():
 
 
 @needs_node
-def test_node_unit_suites():
-    suites = sorted(UI_TESTS.glob("*.test.mjs"))
-    assert {path.name for path in suites} >= {
+@pytest.mark.parametrize(
+    "suite", sorted(UI_TESTS.glob("*.test.mjs")), ids=lambda path: path.name
+)
+def test_node_unit_suites(suite):
+    assert {path.name for path in UI_TESTS.glob("*.test.mjs")} >= {
+        "app.test.mjs",
         "form.test.mjs",
         "gating.test.mjs",
         "links.test.mjs",
@@ -515,8 +522,8 @@ def test_node_unit_suites():
         "report.test.mjs",
         "run.test.mjs",
     }
-    output = run_node("--test", *suites)
-    assert re.search(r"(?m)^ℹ fail 0$", output), output[-2000:]
+    # The exit status covers test failures across Node reporters and color settings.
+    run_node("--test", "--test-concurrency=1", suite)
 
 
 @needs_node
@@ -567,6 +574,11 @@ def test_byok_only_topic_expansion_carries_the_page_keys(tmp_path):
     assert result["keys"] == "byok"
     assert result["state"] == "awaiting_review" and result["reason"] is None
     assert [row["text"] for row in result["proposals"]] == [QUESTION]
+    assert result["frozen"]["state"] == "frozen"
+    assert result["frozen"]["frozen_set"] == result["reloaded"]["frozen_set"]
+    assert [q["text"] for q in result["frozen"]["frozen_set"]["questions"]] == [
+        QUESTION
+    ]
     [body] = received
     provider = result["provider"]
     # The key arrives beside the request, never inside the topic or settings.

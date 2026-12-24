@@ -21,6 +21,9 @@ for (let attempt = 0; attempt < 100 && draft.state === "expanding" && !draft.rea
   await new Promise((resolve) => setTimeout(resolve, 50));
   draft = await client.get(`/v1/topics/${created.id}`);
 }
+const proposals = F.proposals(draft);
+const frozen = await client.post(`/v1/topics/${created.id}/questions`, { questions: F.keptQuestions(proposals) });
+const reloaded = await client.get(`/v1/topics/${created.id}`);
 process.stdout.write(
-  JSON.stringify({ keys: form.keys, provider: catalog.expansion.provider, created, state: draft.state, reason: draft.reason, proposals: F.proposals(draft) }),
+  JSON.stringify({ keys: form.keys, provider: catalog.expansion.provider, created, state: draft.state, reason: draft.reason, proposals, frozen, reloaded }),
 );
