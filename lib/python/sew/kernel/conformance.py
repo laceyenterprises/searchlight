@@ -21,6 +21,9 @@ class VectorFailure(Exception):
     pass
 
 
+_VECTOR_ERRORS = (VectorFailure, KernelError, OSError, TypeError, ValueError)
+
+
 def _matches(value, expected):
     return all(key in value and value[key] == item for key, item in expected.items())
 
@@ -36,9 +39,9 @@ class _Wait:
         deadline = self.clock() + self.seconds
         while self.clock() <= deadline:
             value = read()
-            remaining = deadline - self.clock()
-            if remaining >= 0 and matches(value):
+            if matches(value):
                 return value
+            remaining = deadline - self.clock()
             if remaining <= 0:
                 break
             self.sleep(min(interval, remaining))
@@ -72,7 +75,9 @@ def _cancel(kernel, app, uid, entry):
         and isinstance(response, dict)
         and response.get("unit_id") == uid
         and response.get("attempt") == entry.held_attempt
+        and response.get("status") == "cancelled"
     ):
+        validate("state", response)
         entry.cancelled_hold = entry.held_attempt
     return response
 
@@ -137,6 +142,8 @@ def _lifecycle(kernel, vector, root, controls, job, wait):
     except Exception as exc:
         for uid, entry in submitted.items():
             with suppress(Exception):
+                entry.record_state(_observe(kernel, app, uid))
+            with suppress(Exception):
                 _cancel(kernel, app, uid, entry)
             for attempt in entry.attempts:
                 marker = control_path(controls, entry.unit, attempt, "finish")
@@ -146,7 +153,9 @@ def _lifecycle(kernel, vector, root, controls, job, wait):
         try:
             _settle(kernel, app, submitted, wait)
         except VectorFailure as settlement:
-            raise VectorFailure(f"{_failure_reason(exc)}. {settlement}") from exc
+            if isinstance(exc, _VECTOR_ERRORS):
+                raise VectorFailure(f"{exc}. {settlement}") from exc
+            exc.add_note(str(settlement))
         raise
     _settle(kernel, app, submitted, wait)
 
@@ -268,7 +277,7 @@ def conformance(
             else:
                 with tempfile.TemporaryDirectory(prefix="sew-conformance-") as tmp:
                     _lifecycle(kernel, vector, Path(tmp).resolve(), controls, job, wait)
-        except (VectorFailure, KernelError, OSError, TypeError, ValueError) as exc:
+        except _VECTOR_ERRORS as exc:
             print(f"FAIL {vector['name']} ({_failure_reason(exc)})", file=stream)
             failed = True
         else:

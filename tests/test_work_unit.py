@@ -159,12 +159,16 @@ def test_host_conformance_requires_fixture_controls(monkeypatch, capsys):
     ]
 
 
-@pytest.mark.parametrize("seconds", ["0", "901", "2.5"])
+@pytest.mark.parametrize("seconds", ["0", "901", "2.5", "abc"])
 def test_conformance_rejects_invalid_wait_seconds(seconds, capsys):
     with pytest.raises(SystemExit) as exc:
         main(["insight", "unit", "conformance", "--wait-seconds", seconds])
     assert exc.value.code == 2
-    assert "argument --wait-seconds" in capsys.readouterr().err
+    assert (
+        capsys.readouterr()
+        .err.splitlines()[-1]
+        .endswith("argument --wait-seconds: must be an integer from 1 to 900")
+    )
 
 
 def test_failing_vector_releases_inflight_unit(tmp_path):
@@ -596,6 +600,28 @@ class FakeClock:
         self.time += seconds
 
 
+@pytest.mark.parametrize("matched", [True, False])
+def test_conformance_wait_uses_the_result_of_a_read_in_progress(matched):
+    from sew.kernel.conformance import VectorFailure, _Wait
+
+    clock = FakeClock()
+    wait = _Wait(1, 1, clock.clock, clock.sleep)
+    read_times = []
+
+    def read():
+        read_times.append(clock.clock())
+        clock.time += 2
+        return matched
+
+    if matched:
+        assert wait.until(read, bool, "timed out")
+    else:
+        with pytest.raises(VectorFailure, match="timed out"):
+            wait.until(read, bool, "timed out")
+    assert read_times == [0]
+    assert clock.sleeps == []
+
+
 class TimedConformanceKernel:
     def __init__(self, clock, *, finish_after, cancel_after=0):
         self.clock = clock
@@ -732,12 +758,26 @@ def test_host_settles_before_next_vector(
         assert second_line == "PASS second"
 
 
-@pytest.mark.parametrize("cancelled", [True, False])
+@pytest.mark.parametrize(
+    ("cleanup", "cancel_status"),
+    [
+        (False, None),
+        (False, "running"),
+        (False, "cancelled"),
+        (True, "running"),
+        (True, "cancelled"),
+    ],
+)
 def test_host_settlement_accepts_only_a_cancelled_hold(
-    tmp_path, monkeypatch, capsys, cancelled
+    tmp_path, monkeypatch, capsys, cleanup, cancel_status
 ):
     clock = FakeClock()
     kernel = TimedConformanceKernel(clock, finish_after=60)
+    kernel.submit = lambda unit, bundle_dir: {
+        "unit_id": unit["unit_id"],
+        "attempt": 1,
+        "status": "running",
+    }
     kernel.observe = lambda app, unit_id: {
         "unit_id": unit_id,
         "attempt": 1,
@@ -748,21 +788,58 @@ def test_host_settlement_accepts_only_a_cancelled_hold(
     kernel.cancel = lambda app, unit_id: {
         "unit_id": unit_id,
         "attempt": 1,
-        "status": "cancelled",
+        "status": cancel_status,
     }
-    steps = [{"op": "observe", "expect": {"status": "held"}}]
-    if cancelled:
-        steps.append({"op": "cancel", "expect": {"status": "cancelled"}})
-    args = timed_conformance_cli(
-        monkeypatch, tmp_path, kernel, [conformance_vector("hold", *steps)]
-    )
-    assert main([*args, "--wait-seconds", "1"]) == int(not cancelled)
+    if cleanup:
+        vector = conformance_vector("hold", attempt=99)
+    else:
+        steps = [{"op": "observe", "expect": {"status": "held"}}]
+        if cancel_status is not None:
+            steps.append({"op": "cancel", "expect": {"status": cancel_status}})
+        vector = conformance_vector("hold", *steps)
+    args = timed_conformance_cli(monkeypatch, tmp_path, kernel, [vector])
+    cancelled = cancel_status == "cancelled"
+    assert main([*args, "--wait-seconds", "1"]) == int(cleanup or not cancelled)
     _, result = capsys.readouterr().out.splitlines()
-    assert result == (
-        "PASS hold"
-        if cancelled
-        else "FAIL hold (timed out waiting for submitted units to settle)"
+    if cleanup:
+        assert "step 1 submit returned unexpected state or Result fields" in result
+    elif cancelled:
+        assert result == "PASS hold"
+    assert ("timed out waiting for submitted units to settle" in result) == (
+        not cancelled
     )
+
+
+@pytest.mark.parametrize("host_unavailable", [True, False])
+def test_host_settlement_failure_preserves_original_reason(
+    tmp_path, monkeypatch, capsys, host_unavailable
+):
+    from sew.host import HostUnavailable
+
+    clock = FakeClock()
+    kernel = TimedConformanceKernel(clock, finish_after=60, cancel_after=60)
+    error_type = HostUnavailable if host_unavailable else ValueError
+
+    def collect(app, unit_id, out_dir):
+        raise error_type("collection service interrupted")
+
+    kernel.collect = collect
+    vectors = [
+        conformance_vector("first", {"op": "collect"}),
+        conformance_vector("next"),
+    ]
+    args = timed_conformance_cli(monkeypatch, tmp_path, kernel, vectors)
+    assert main([*args, "--wait-seconds", "1"]) == 1
+    output = capsys.readouterr()
+    if host_unavailable:
+        assert output.err.strip() == "collection service interrupted"
+        assert len(kernel.submits) == 1
+    else:
+        assert (
+            "FAIL first (collection service interrupted. "
+            "timed out waiting for submitted units to settle)" in output.out
+        )
+        assert len(kernel.submits) == 2
 
 
 class SubmissionKernel:

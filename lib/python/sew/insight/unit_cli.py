@@ -87,7 +87,10 @@ def _conformance(args):
 
 
 def _wait_seconds(value):
-    seconds = int(value)
+    try:
+        seconds = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("must be an integer from 1 to 900") from exc
     if not 1 <= seconds <= 900:
         raise argparse.ArgumentTypeError("must be an integer from 1 to 900")
     return seconds
