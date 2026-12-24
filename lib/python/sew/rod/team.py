@@ -28,9 +28,9 @@ from ..kernel.runner import code_ref
 from ..live_harness import scrub_text
 from .deployment import PoolRoute, pool_route
 from .drafts import ExpansionFailure, ExpansionNotSent, ExpansionReply
-from .report_cost import call_charge
+from .report_cost import call_charge, harness_charge
 from .request import finite_amount
-from .runtime import ModelCallFailed, ModelTemporarilyUnavailable
+from .runtime import ModelCallFailed, ModelTemporarilyUnavailable, collection_transient
 from .transport import TransportError
 
 APP = "searchlight"
@@ -118,14 +118,7 @@ def list_price(result, prices, on_date=None):
     return math.fsum(amounts) if all(map(finite_amount, amounts)) else None
 
 
-def submit_unit(root, route, stage, role, job, files, budget, output, drive):
-    """Submit one unit, wait for its terminal Result and read its output.
-
-    `drive(item, on_state)` runs the unit through `run_units` and passes it
-    `on_state`. A host refusal counts as made before any call only when the
-    host never admitted the unit.
-    """
-    ref = code_ref()
+def build_unit(route, stage, role, job, files, budget, ref):
     if ref is None:
         raise TransportError("kernel_unavailable")
     unit = {
@@ -149,6 +142,11 @@ def submit_unit(root, route, stage, role, job, files, budget, output, drive):
         "budget": budget,
     }
     unit["unit_id"] = unit_id(unit)
+    return unit
+
+
+def submit_unit(root, unit, files, output, drive):
+    """Submit or reattach to one unit and read its terminal output."""
     Path(root).mkdir(mode=0o700, parents=True, exist_ok=True)
     with TemporaryDirectory(dir=root) as scratch:
         bundle, out = Path(scratch) / "bundle", Path(scratch) / "out"
@@ -163,8 +161,8 @@ def submit_unit(root, route, stage, role, job, files, budget, output, drive):
             if exc.code == "invalid_request" and not admitted:
                 message = " ".join(scrub_text(str(exc)).split())[:300]
                 raise UnitRefused(
-                    f"The host refused the {role} unit for worker class "
-                    f"{route.worker_class.name} and model {route.model}: {message}"
+                    f"The host refused the {unit['role']} unit for worker class "
+                    f"{unit['worker_classes'][0]} and model {unit['model']}: {message}"
                 ) from None
             raise TransportError("kernel_unavailable") from None
         try:
@@ -189,6 +187,7 @@ class TeamUnits:
         self.root = control.run_dir / "units"
         self.job = f"rod:{control.id}"
         self._sent = Counter()
+        self._ref = code_ref()
         self._previous_units = {call.get("unit") for call in local.receipt.calls}
 
     def route(self, role, *, judge="primary", vendor=None, pinned=None):
@@ -210,30 +209,54 @@ class TeamUnits:
         self._sent[key] += 1
         return f"{self.job}:{self._sent[key]}"
 
-    def _submit(self, route, stage, role, files, budget, output):
+    def _submit(
+        self, route, stage, role, files, budget, output, upper, charge, *, native=False
+    ):
+        pending = self.control.record().get("accounting", {}).get("pending_units", {})
         while True:
+            now = self.control.unit_clock()
+            if self.control.deadline is not None:
+                budget = {
+                    **budget,
+                    "deadline_seconds": min(
+                        budget["deadline_seconds"],
+                        math.ceil(self.control.deadline - now),
+                    ),
+                }
             job = self._job(stage, route, files)
-            unit, result, value = submit_unit(
-                self.root,
-                route,
-                stage,
-                role,
-                job,
-                files,
-                budget,
-                output,
-                lambda item, on_state: self.control.run_units(
-                    APP, [item], stage=self.control.phase, on_state=on_state
-                ),
-            )
-            # A previously metered transient failure takes no fresh attempt.
-            # Keep the sequence stable for live and successful units.
-            if not (
-                unit["unit_id"] in self._previous_units
-                and result["status"] == "failed"
-                and result.get("reason") in _TRANSIENT
-            ):
-                return unit, result, value
+            unit = build_unit(route, stage, role, job, files, budget, self._ref)
+            uid = unit["unit_id"]
+
+            def send():
+                return submit_unit(
+                    self.root,
+                    unit,
+                    files,
+                    output,
+                    lambda item, on_state: self.control.run_units(
+                        APP,
+                        [item],
+                        stage=self.control.phase,
+                        on_state=on_state,
+                        reattach=uid in self._previous_units,
+                    ),
+                )
+
+            if uid not in self._previous_units:
+                return self._metered(
+                    upper, charge, route, send, uid, pending.get(uid), native=native
+                )
+
+            got = send()
+            _, result, value = got
+            # A cached transient outage is not a fresh attempt. Native cells
+            # can report an outage inside a successful outer unit result.
+            if result["status"] == "failed" and result.get("reason") in _TRANSIENT:
+                continue
+            if stage == "native-cell" and isinstance(value, dict):
+                if collection_transient(value["record"]):
+                    continue
+            return got
 
     def _record(self, unit, route, result):
         """Write the unit's Result.cost into the job's pool_cost once."""
@@ -256,11 +279,6 @@ class TeamUnits:
 
         self.control._update(apply)
         return entry
-
-    def _seen(self, unit):
-        return any(
-            call.get("unit") == unit["unit_id"] for call in self.local.receipt.calls
-        )
 
     def model(self, role, payload, *, max_output_tokens, judge="primary", route=None):
         """Send one desk model call as a unit and return its JSON reply."""
@@ -291,13 +309,8 @@ class TeamUnits:
         for delay in (0, 0.5, 1):
             if delay:
                 self.local._sleep(delay)
-            unit, result, replies = self._metered(
-                upper,
-                charge,
-                route,
-                lambda: self._submit(
-                    route, stage, role, {CALLS: data}, budget, REPLIES
-                ),
+            _, result, replies = self._submit(
+                route, stage, role, {CALLS: data}, budget, REPLIES, upper, charge
             )
             status, reason = result["status"], result.get("reason")
             if status == "succeeded":
@@ -317,8 +330,9 @@ class TeamUnits:
     def _on_date(self):
         return self.local.plan.get("run_date") if self.local.plan else None
 
-    def _metered(self, upper, charge, route, send):
+    def _metered(self, upper, charge, route, send, uid, reserved, *, native):
         """Reserve, meter and record one unit through the run's call budget."""
+
         def sent():
             try:
                 return send()
@@ -329,18 +343,25 @@ class TeamUnits:
             if isinstance(got, UnitRefused):
                 # The host refused the unit before any provider call.
                 return 0.0, {}, {**charge, "model_list_usd": 0.0}
-            unit, result, _ = got
+            unit, result, value = got
+            entry = charge.copy()
+            if native and isinstance(value, dict):
+                _, entry = harness_charge(
+                    entry,
+                    value["record"],
+                    self.deployment.prices,
+                    on_date=self._on_date(),
+                )
+                entry.pop("model_list_estimate_usd", None)
+                entry.pop("model_price_note", None)
             recorded = self._record(unit, route, result)
-            if self._seen(unit):
-                # A restart reattached to a unit this run already metered.
-                return 0.0, {}, None
             tokens, cost = recorded["tokens"], recorded["usd"]
             models = {row["model"] for row in result["usage"]}
             return (
                 cost,
                 _metered(tokens),
                 {
-                    **charge,
+                    **entry,
                     **({"model": models.pop()} if len(models) == 1 else {}),
                     "tokens": tokens,
                     "model_list_usd": cost,
@@ -349,12 +370,14 @@ class TeamUnits:
                 },
             )
 
-        got = self.local._perform(upper, sent, meter, model_call=True, charge=charge)
+        got = self.local._perform(
+            upper, sent, meter, model_call=True, charge=charge, unit=(uid, reserved)
+        )
         if isinstance(got, UnitRefused):
             raise got
         return got
 
-    def agent_cell(self, route, profile, question, values):
+    def agent_cell(self, route, profile, question, values, upper, charge):
         """Run one native agent cell on the agent worker class of its vendor."""
         raw = dict(profile.raw)
         if route.model != profile.params.get("model"):
@@ -373,25 +396,24 @@ class TeamUnits:
             "max_tokens": 100_000_000,
             "deadline_seconds": math.ceil(profile.timeout_seconds + 30),
         }
-        unit, result, value = self._submit(
-            route, "native-cell", profile.harness, {CELL: data}, budget, CELL_REPLY
+        _, result, value = self._submit(
+            route,
+            "native-cell",
+            profile.harness,
+            {CELL: data},
+            budget,
+            CELL_REPLY,
+            upper,
+            charge,
+            native=True,
         )
-        recorded = self._record(unit, route, result)
-        meta = {
-            "unit": unit["unit_id"],
-            "worker_class": recorded["worker_class"],
-            "usd": recorded["usd"],
-            "tokens": recorded["tokens"],
-            "metered_tokens": _metered(recorded["tokens"]),
-            "seen": self._seen(unit),
-        }
         if result["status"] == "succeeded" and isinstance(value, dict):
-            return value["record"], meta
+            return value["record"]
         if result["status"] == "cancelled":
             self.control.check()
         reason = result.get("reason")
         status = "transport_error" if reason in _TRANSIENT else "error"
-        return {"status": status, "error_class": f"unit_{reason or 'failed'}"}, meta
+        return {"status": status, "error_class": f"unit_{reason or 'failed'}"}
 
 
 def unit_expansion(kernel, root, route, job, *, sleep=time.sleep):
@@ -399,7 +421,9 @@ def unit_expansion(kernel, root, route, job, *, sleep=time.sleep):
 
     def call(expansion):
         data = json.dumps(
-            [expansion.payload], ensure_ascii=False, allow_nan=False
+            [{**expansion.payload, ROD_MAX_OUTPUT_TOKENS: expansion.max_output_tokens}],
+            ensure_ascii=False,
+            allow_nan=False,
         ).encode()
         budget = {
             "max_calls": 1,
@@ -407,14 +431,20 @@ def unit_expansion(kernel, root, route, job, *, sleep=time.sleep):
             "deadline_seconds": math.ceil(DEFAULT_JUDGE_TIMEOUT_SECONDS + 30),
         }
         try:
-            _, result, replies = submit_unit(
-                root,
+            payload = {CALLS: data}
+            unit = build_unit(
                 route,
                 STAGES["query_writer"],
                 "query_writer",
                 job,
-                {CALLS: data},
+                payload,
                 budget,
+                code_ref(),
+            )
+            _, result, replies = submit_unit(
+                root,
+                unit,
+                payload,
                 REPLIES,
                 lambda item, on_state: list(
                     run_units(kernel, APP, [item], sleep=sleep, on_state=on_state)

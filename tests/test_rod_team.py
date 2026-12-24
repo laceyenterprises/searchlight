@@ -3,12 +3,14 @@
 import ast
 import hashlib
 import json
+import time
 from contextlib import suppress
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -20,7 +22,7 @@ from sew.kernel import KernelError
 from sew.kernel.contract import CONTRACT, validate
 from sew.kernel.model import ROD_MAX_OUTPUT_TOKENS, environment_model
 from sew.providers import HttpResponse
-from sew.rod import desk as desk_module
+from sew.rod import desk as desk_module, pipeline
 from sew.rod.deployment import UNIT_HARNESSES
 from sew.rod.jobs import owner_id
 from sew.rod.overlay import Overlay
@@ -566,15 +568,116 @@ def _writer_run(monkeypatch):
     }
 
 
+@pytest.mark.parametrize("settled", [True, False])
+def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
+    kernel = FakeKernel(respond)
+    cfg = _bounded_agents(team(kernel))
+    work = {
+        **request(keys="host"),
+        "routes": ["agent"],
+        "setups": ["grok-native.research"],
+        "budget": {"max_usd": 40, "max_model_calls": 1},
+    }
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, work)
+        write_artifact = pipeline.write_artifact
+        collect = kernel.collect
+
+        def stop_before_checkpoint(path, data):
+            if path.parent.name == "checkpoints":
+                control = desk._active[identifier]
+                control.stopping.set()
+                control.check()
+            return write_artifact(path, data)
+
+        def stop_during_collection(**kwargs):
+            result = collect(**kwargs)
+            desk._active[identifier].stopping.set()
+            return result
+
+        with monkeypatch.context() as patch:
+            if settled:
+                patch.setattr(pipeline, "write_artifact", stop_before_checkpoint)
+            else:
+                patch.setattr(kernel, "collect", stop_during_collection)
+            desk._executor.drain()
+        _, _, recorded, _ = desk.store.rows("jobs", identifier)[0]
+        assert recorded["accounting"]["model_calls"] == 1
+        assert bool(recorded["receipt"]["calls"]) == settled
+        assert bool(recorded["accounting"]["pending_units"]) != settled
+
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk._executor.drain()
+        _, _, recorded, _ = desk.store.rows("jobs", identifier)[0]
+        assert recorded["state"] == "succeeded", recorded
+        assert recorded["accounting"]["model_calls"] == 1
+        assert not recorded["accounting"]["pending_units"]
+        assert recorded["spend_usd"] == UNIT_USD
+        (unit,) = kernel.units
+        (row,) = recorded["receipt"]["calls"]
+        assert row["unit"] == unit["unit_id"]
+
+
+def test_deadline_cancels_a_held_unit(team, monkeypatch):
+    kernel = FakeKernel(respond, holds=1)
+    now = time.monotonic()
+    tick = SimpleNamespace(monotonic=lambda: now)
+    monkeypatch.setattr(pipeline, "time", tick)
+    submit = kernel.submit
+
+    def submit_near_deadline(**kwargs):
+        nonlocal now
+        state = submit(**kwargs)
+        now += 61
+        return state
+
+    monkeypatch.setattr(kernel, "submit", submit_near_deadline)
+    desk = _desk(_bounded_agents(team(kernel)), transport=NoModelTransport())
+    try:
+        identifier = _launch(
+            desk,
+            {
+                **request(keys="host"),
+                "routes": ["agent"],
+                "setups": ["grok-native.research"],
+                "budget": {"max_usd": 40, "deadline_minutes": 1},
+            },
+        )
+        desk._executor.drain()
+        recorded = desk.run(ADMIN, identifier, None)
+        assert (recorded["state"], recorded["reason"]) == (
+            "failed",
+            "deadline_exceeded",
+        )
+        assert recorded["receipt"]["cost_unknown"]
+        (unit,) = kernel.units
+        assert unit["budget"]["deadline_seconds"] <= 60
+        assert kernel._states[unit["unit_id"]]["status"] == "cancelled"
+    finally:
+        desk.close()
+
+
 @pytest.mark.parametrize(
-    "stage,hold,attempts",
+    "stage,hold,attempts,nested_timeout",
     [
-        ("rod-writer", "model_temporarily_unavailable", 3),
-        ("native-cell", "collection_temporarily_unavailable", 1),
+        ("rod-writer", "model_temporarily_unavailable", 3, False),
+        ("native-cell", "collection_temporarily_unavailable", 1, False),
+        ("native-cell", "collection_temporarily_unavailable", 1, True),
     ],
 )
-def test_owner_resume_retries_failed_units(team, monkeypatch, stage, hold, attempts):
-    kernel = OutageKernel(stage)
+def test_owner_resume_retries_failed_units(
+    team, monkeypatch, stage, hold, attempts, nested_timeout
+):
+    outage = True
+
+    def respond_with_timeout(unit, bundle):
+        name, reply = respond(unit, bundle)
+        if outage:
+            reply["record"]["status"] = "timeout"
+        return name, reply
+
+    kernel = FakeKernel(respond_with_timeout) if nested_timeout else OutageKernel(stage)
     cfg = _bounded_agents(team(kernel))
     if stage == "native-cell":
         work = {
@@ -594,7 +697,9 @@ def test_owner_resume_retries_failed_units(team, monkeypatch, stage, hold, attem
         failed = {unit["unit_id"] for unit in kernel.units if unit["stage"] == stage}
         assert len(failed) == attempts
 
-    kernel.outage = False
+    outage = False
+    if isinstance(kernel, OutageKernel):
+        kernel.outage = False
     with api(cfg, transport=NoModelTransport()) as (call, desk):
         admin = client(call, cfg, "admin")
         status, _, body = admin("POST", f"/v1/runs/{identifier}/resume", {})
@@ -787,7 +892,12 @@ def test_team_launch_without_a_host_kernel_is_refused_before_queueing(team):
 
 
 def test_team_topic_expansion_runs_on_the_query_writer_class(team):
-    kernel = FakeKernel(respond)
+    def capped_reply(unit, bundle):
+        (payload,) = json.loads(bundle["calls.json"])
+        assert payload[ROD_MAX_OUTPUT_TOKENS] == 2048
+        return respond(unit, bundle)
+
+    kernel = FakeKernel(capped_reply)
     cfg = team(kernel)
     desk = _desk(cfg)
     try:
@@ -823,9 +933,13 @@ def test_team_topic_expansion_requires_kernel(team, monkeypatch, before_queue):
             assert desk.store.rows("topics") == []
         else:
             record = desk.create_topic(ADMIN, body)
-            desk.config = replace(desk.config, host=FakeHost(desk.config.host.env, None))
+            desk.config = replace(
+                desk.config, host=FakeHost(desk.config.host.env, None)
+            )
             desk._expansions.drain()
-            assert desk.topic(ADMIN, record["id"], None)["reason"] == "kernel_unavailable"
+            assert (
+                desk.topic(ADMIN, record["id"], None)["reason"] == "kernel_unavailable"
+            )
         assert transport.calls == transport.models == []
     finally:
         desk.close()

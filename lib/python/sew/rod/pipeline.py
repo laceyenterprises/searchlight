@@ -4,7 +4,7 @@ import json
 import random
 import time
 from collections import Counter, defaultdict
-from dataclasses import fields
+from dataclasses import fields, replace
 from datetime import UTC, datetime
 from threading import Event
 from types import SimpleNamespace
@@ -64,6 +64,7 @@ class RunControl:
         # The last working stage, which a resumed unit returns the job to.
         self.phase = "collecting"
         self._kernel = None
+        self.deadline = None
         self.cancelled = Event()
         self.stopping = Event()
         self.run_dir = desk.store.run_dir(identifier)
@@ -123,36 +124,63 @@ class RunControl:
             self._kernel = self.desk.unit_kernel()
         return self._kernel
 
-    def run_units(self, app, planned, *, stage, on_state=None):
-        """Drive an SDK unit batch and publish its live holds on the run."""
+    def unit_clock(self):
         self.check()
+        now = time.monotonic()
+        if self.deadline is not None and now >= self.deadline:
+            raise TransportError("deadline_exceeded")
+        return now
+
+    def run_units(self, app, planned, *, stage, on_state=None, reattach=False):
+        """Drive an SDK unit batch and publish its live holds on the run."""
+        self.unit_clock()
         if self.record()["retention"] != "standard":
             raise TransportError("local_api_route_required")
         kernel = self.kernel()
         active = set()
+        expired = False
 
         def state_changed(item, state):
-            if on_state is not None:
-                on_state(item, state)
             unit = item.unit["unit_id"]
             if state["status"] in TERMINAL:
                 active.discard(unit)
             else:
                 active.add(unit)
+            self.unit_clock()
+            if on_state is not None:
+                on_state(item, state)
             self._unit_state(state, stage)
 
         def pause(seconds):
-            stop = time.monotonic() + seconds
-            while (remaining := stop - time.monotonic()) > 0:
-                self.check()
+            stop = self.unit_clock() + seconds
+            if self.deadline is not None:
+                stop = min(stop, self.deadline)
+            while (remaining := stop - self.unit_clock()) > 0:
                 self.cancelled.wait(min(0.25, remaining))
 
         try:
-            return list(
-                run_units(kernel, app, planned, sleep=pause, on_state=state_changed)
+            if reattach:
+                planned = [
+                    replace(item, observed=kernel.observe(app, item.unit["unit_id"]))
+                    for item in planned
+                ]
+            results = list(
+                run_units(
+                    kernel,
+                    app,
+                    planned,
+                    clock=self.unit_clock,
+                    sleep=pause,
+                    on_state=state_changed,
+                )
             )
+            self.unit_clock()
+            return results
+        except TransportError as exc:
+            expired = exc.reason == "deadline_exceeded"
+            raise
         finally:
-            if self.cancelled.is_set():
+            if self.cancelled.is_set() or expired:
                 for unit in active:
                     try:
                         kernel.cancel(app, unit)
@@ -165,23 +193,31 @@ class RunControl:
             lambda record: record.update(receipt=document, spend_usd=receipt.cost_usd)
         )
 
-    def reserve(self, upper, model):
+    def reserve(self, upper, model, *, unit=None):
         def apply(record):
             accounting = record.setdefault(
                 "accounting", {"allowance_usd": 0.0, "model_calls": 0}
             )
             accounting["allowance_usd"] += upper
             accounting["model_calls"] += int(model)
+            if unit is not None:
+                accounting.setdefault("pending_units", {})[unit] = upper
 
         self._update(apply)
 
-    def release(self, upper, charged, *, refund_model=False):
+    def release(self, upper, charged, *, unit=None, receipt=None, cost=None, refund_model=False):
         def apply(record):
             accounting = record["accounting"]
             accounting["model_calls"] -= int(refund_model)
             accounting["allowance_usd"] = max(
                 0.0, accounting["allowance_usd"] - upper + charged
             )
+            if unit is not None:
+                accounting["pending_units"].pop(unit)
+                record.update(
+                    receipt=self.desk.store.receipt(receipt), spend_usd=receipt.cost_usd
+                )
+                self.hooks.call_finished(unit, cost)
 
         self._update(apply)
 
@@ -344,7 +380,9 @@ def run_pipeline(control, document, byok):
     ):
         raise TransportError("provider_disabled")
     remaining = seconds_until_deadline(document, record)
-    deadline = time.monotonic() + remaining if remaining is not None else None
+    deadline = control.deadline = (
+        time.monotonic() + remaining if remaining is not None else None
+    )
     topic = parse_topic(document["topic_yaml"])
     saved = record["receipt"]
     receipt = Receipt(tuple(saved["setups"]))

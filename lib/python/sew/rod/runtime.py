@@ -84,6 +84,17 @@ def _transient_collection(outcome):
     )
 
 
+def collection_transient(cell):
+    status = cell.get("status")
+    if status == "ok" or (status == "partial" and cell.get("items")):
+        return False
+    return _transient_collection(cell) or any(
+        _transient_collection(call)
+        for round_ in cell.get("search_rounds", ())
+        for call in round_
+    )
+
+
 class LocalRun:
     """Memory-only access to existing collection and direct model calls.
 
@@ -180,6 +191,7 @@ class LocalRun:
         model_call=False,
         http_meter=None,
         charge=None,
+        unit=None,
     ):
         spent, unknown = 0.0, False
 
@@ -198,51 +210,75 @@ class LocalRun:
                 self._save(self._receipt)
             return cost if finite_amount(cost) else "unknown"
 
-        call_id = uuid4().hex if http_meter is None else None
+        uid, reserved = unit if unit is not None else (None, None)
+        call_id = (uid or uuid4().hex) if http_meter is None else None
         with self._budget_lock:
             self._check()
-            if model_call and self._model_calls <= 0:
-                raise TransportError("run_model_call_limit")
-            if not finite_amount(upper) or upper > self._remaining:
-                raise TransportError("run_budget_exhausted")
-            if self._reserve is not None:
-                self._reserve(upper, model_call)
+            if reserved is None:
+                if model_call and self._model_calls <= 0:
+                    raise TransportError("run_model_call_limit")
+                if not finite_amount(upper) or upper > self._remaining:
+                    raise TransportError("run_budget_exhausted")
+                if self._reserve is not None:
+                    if uid is None:
+                        self._reserve(upper, model_call)
+                    else:
+                        self._reserve(upper, model_call, unit=uid)
+                self._remaining -= upper
+                if model_call:
+                    self._model_calls -= 1
+            else:
+                upper = reserved
             if call_id is not None:
                 self._hooks.call_started(call_id)
-            self._remaining -= upper
-            if model_call:
-                self._model_calls -= 1
         meter_token = (
             self._http.meter_http.set(finish) if http_meter is not None else None
         )
         cost, tokens = None, {}
         got = None
+        interrupted = False
         try:
             got = send()
             if meter is not None:
                 cost, tokens, charge = meter(got)
+        except TransportError as exc:
+            interrupted = uid is not None and exc.reason == "run_interrupted"
+            raise
         finally:
             if meter_token is not None:
                 self._http.meter_http.reset(meter_token)
-            with self._budget_lock:
-                charged = cost if finite_amount(cost) else upper
-                if http_meter is not None:
-                    charged = max(spent, upper) if unknown else spent
-                self._remaining += upper - charged
-                if call_id is not None:
-                    try:
-                        self._record_charge(cost, tokens, charge)
-                    finally:
-                        self._hooks.call_finished(
-                            call_id, cost if finite_amount(cost) else "unknown"
+            if not interrupted:
+                with self._budget_lock:
+                    charged = cost if finite_amount(cost) else upper
+                    if http_meter is not None:
+                        charged = max(spent, upper) if unknown else spent
+                    self._remaining += upper - charged
+                    if uid is not None:
+                        self._receipt.meter(cost, tokens)
+                        if charge is not None:
+                            self._receipt.calls.append(charge)
+                        self._release(
+                            upper,
+                            charged,
+                            unit=uid,
+                            receipt=self._receipt,
+                            cost=cost if finite_amount(cost) else "unknown",
                         )
-                refund_call = model_call and isinstance(
-                    got, (RequestNotSent, RequestBlocked)
-                )
-                self._model_calls += int(refund_call)
-                if self._release is not None:
-                    self._release(upper, charged, refund_model=refund_call)
-                exceeded = self._remaining < 0
+                    elif call_id is not None:
+                        try:
+                            self._record_charge(cost, tokens, charge)
+                        finally:
+                            self._hooks.call_finished(
+                                call_id, cost if finite_amount(cost) else "unknown"
+                            )
+                    if uid is None:
+                        refund_call = model_call and isinstance(
+                            got, (RequestNotSent, RequestBlocked)
+                        )
+                        self._model_calls += int(refund_call)
+                        if self._release is not None:
+                            self._release(upper, charged, refund_model=refund_call)
+                    exceeded = self._remaining < 0
         if exceeded:
             raise TransportError("run_budget_exhausted")
         return got
@@ -312,22 +348,17 @@ class LocalRun:
             extractor_model=self._deployment.writer.model,
         )
 
-        unit = {}
+        if route is not None:
+            cell = self.units.agent_cell(
+                route, profile, question, values, upper, charge
+            )
+            return self._finish_collection(cell)
 
         def save_handle(handle):
             on_async_handle(handle)
             charge["collection_id"] = collection_id
 
         def collect():
-            if route is not None:
-                try:
-                    cell, meta = self.units.agent_cell(route, profile, question, values)
-                except TransportError as exc:
-                    if exc.reason != "unit_refused":
-                        raise
-                    return exc
-                unit.update(meta)
-                return cell
             return execute_cell(
                 profile,
                 question,
@@ -348,12 +379,6 @@ class LocalRun:
             )
 
         def settle(cell):
-            if isinstance(cell, TransportError):
-                # The host refused the unit before any provider call.
-                return 0.0, {}, {**charge, "model_list_usd": 0.0}
-            if unit.get("seen"):
-                # A restart reattached to a unit this run already metered.
-                return 0.0, {}, None
             metering = cell.get("cost", {})
             entry = charge.copy()
             if profile.harness:
@@ -385,18 +410,6 @@ class LocalRun:
                 and not cell.get("uncertain_submission")
                 else None
             )
-            if unit:
-                # Pool units spend at their list-price equivalent.
-                cost = unit["usd"] if finite_amount(unit["usd"]) else None
-                tokens = unit["metered_tokens"]
-                entry.pop("model_list_estimate_usd", None)
-                entry.pop("model_price_note", None)
-                entry.update(
-                    unit=unit["unit"],
-                    worker_class=unit["worker_class"],
-                    model_list_usd=cost,
-                    tokens=unit["tokens"],
-                )
             return cost, tokens, entry
 
         def meter_http(response, url, body):
@@ -458,18 +471,12 @@ class LocalRun:
                 http_meter=None if profile.harness or profile.poll else meter_http,
                 charge=charge,
             )
-        if isinstance(cell, TransportError):
-            raise cell
+        return self._finish_collection(cell)
+
+    def _finish_collection(self, cell):
         if self._http.failure:
             raise TransportError(self._http.failure)
-        status = cell.get("status")
-        if status == "ok" or (status == "partial" and cell.get("items")):
-            return cell
-        transient = _transient_collection(cell) or any(
-            _transient_collection(call)
-            for round_ in cell.get("search_rounds", ())
-            for call in round_
-        )
+        transient = collection_transient(cell)
         if transient and self.plan["retention"] == "standard":
             raise TransportError("collection_temporarily_unavailable")
         if transient:

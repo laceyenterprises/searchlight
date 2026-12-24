@@ -8,7 +8,7 @@
   "tables": [
     {
       "name": "jobs",
-      "purpose": "Track desk runs, persist content-free per-call metering with stable row identifiers for checkpointed polled tasks and keep standard plans for checkpoint recovery.",
+      "purpose": "Track desk runs, persist content-free per-call metering with stable row identifiers for checkpointed polled tasks and keep standard plans for checkpoint recovery. The record can include sanitized host refusal detail alongside the fixed reason and pending unit IDs and allowances for recovery.",
       "primaryKey": "id",
       "keyFields": ["id:TEXT", "owner:TEXT", "record:TEXT", "plan:TEXT"],
       "references": []
