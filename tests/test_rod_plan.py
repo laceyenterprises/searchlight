@@ -229,7 +229,7 @@ def test_account_attestations_are_scoped_to_paying_credentials(deployment):
     deployment = replace(
         deployment,
         zdr={("parallel", None): ZdrRule("account_attested")},
-        host_accounts={"parallel": "paying"},
+        host_accounts={"parallel-web": "paying"},
         attestations=(Attestation("parallel", "paying", "admin", "2026-01-01"),),
     )
     request = validate_request(request_document(retention="zdr"))
@@ -400,25 +400,33 @@ def test_catalog_and_plan_cli_are_offline_and_read_config(
 
 
 def test_plan_refuses_call_cap_below_planned_calls(deployment):
-    request = validate_request(request_document(
-        routes=['search_writer'], setups=['brave.search'],
-        budget={'max_usd': 5, 'max_model_calls': 5},
-    ))
+    request = validate_request(
+        request_document(
+            routes=["search_writer"],
+            setups=["brave.search"],
+            budget={"max_usd": 5, "max_model_calls": 5},
+        )
+    )
     decision = evaluate(request, deployment)
-    assert decision['planned_model_calls'] == 6
-    assert not decision['budget']['available']
-    with pytest.raises(RodError, match='max_model_calls of at least 6'):
+    assert decision["planned_model_calls"] == 6
+    assert not decision["budget"]["available"]
+    with pytest.raises(RodError, match="max_model_calls of at least 6"):
         plan(request, deployment)
 
 
 def test_zero_cap_refuses_unpriced_work(deployment):
-    request = validate_request(request_document(
-        setups=['exa.research.auto'], budget={'max_usd': 0},
-    ))
-    assert 'unpriced work' in evaluate(request, deployment)['budget']['reason']
+    request = validate_request(
+        request_document(
+            setups=["exa.research.auto"],
+            budget={"max_usd": 0},
+        )
+    )
+    assert "unpriced work" in evaluate(request, deployment)["budget"]["reason"]
 
 
-@pytest.mark.parametrize('setup_id', ['openai-responses.research', 'claude-native.research'])
+@pytest.mark.parametrize(
+    "setup_id", ["openai-responses.research", "claude-native.research"]
+)
 def test_model_backed_collection_estimate_respects_profile_floor(deployment, setup_id):
     from sew.rod.estimate import setup_range
 

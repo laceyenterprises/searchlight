@@ -313,8 +313,8 @@ def test_direct_expansion_controls_caps_and_credential_handling(
     requests = []
 
     class FakeTransport:
-        def __init__(self, *, follow_redirects):
-            assert follow_redirects is False
+        def __init__(self, *, follow_redirects, return_http_errors):
+            assert follow_redirects is False and return_http_errors is True
 
         def request(self, method, url, *, headers, json_body, timeout_seconds):
             assert method == "POST" and url.endswith("/chat/completions")
@@ -452,7 +452,10 @@ def test_cli_preserves_supplementary_characters_in_saved_drafts(
     [
         (200, "length", "{}", "Incomplete expansion response", 0.002),
         (200, "stop", "{", "Unusable expansion response", 0.002),
-        (429, None, None, "rate limited", "unknown"),
+        (429, None, None, "rate limited", 0),
+        (401, None, None, "rejected the API credential", 0),
+        (403, None, None, "rejected the API credential", 0),
+        (503, None, None, "HTTP 503", "unknown"),
         (None, None, None, "local OpenAI API key", 0),
     ],
 )
@@ -462,11 +465,11 @@ def test_failed_direct_expansion_settles_reported_usage(
     monkeypatch.setattr(
         cli.getpass, "getpass", lambda _: "test-expansion-key" if status else ""
     )
-    requests = []
+    requests, transports = [], []
 
     class Transport:
         def __init__(self, **kwargs):
-            pass
+            transports.append(kwargs)
 
         def request(self, *args, **kwargs):
             requests.append(kwargs)
@@ -492,6 +495,8 @@ def test_failed_direct_expansion_settles_reported_usage(
             record_receipt=receipts.append,
         )
     assert len(requests) == (status is not None)
+    # Real HTTP errors must come back as responses, or every refusal is unknown.
+    assert all(kwargs["return_http_errors"] for kwargs in transports)
     expected = cost if cost == "unknown" else pytest.approx(cost)
     assert receipts[0]["cost_usd"] == hooks.events[-1][2] == expected
 

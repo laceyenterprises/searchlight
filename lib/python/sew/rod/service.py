@@ -10,7 +10,7 @@ from contextlib import ExitStack
 from fcntl import LOCK_EX, LOCK_NB, flock
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from .desk import Desk, Refusal, missing
 from .jobs import encode, owner_id
@@ -56,27 +56,29 @@ class DeskHandler(BaseHTTPRequestHandler):
             raise Refusal(400, "Duplicate HTTP header.")
         return values[0] if values else None
 
-    def _owner(self):
+    def _identity(self):
         config = self.server.config
         if config.auth_mode == "single-user":
-            return owner_id("single-user")
-        identity = self._header(config.identity_header)
-        if (
-            not identity
-            or len(identity) > 512
-            or any(ord(c) < 33 or ord(c) == 127 for c in identity)
-        ):
-            raise Refusal(401, "Proxy identity required.")
+            return "single-user"
         if config.auth_mode == "proxy-header+secret":
             value = self._header(config.secret_header) or ""
-            # BaseHTTPRequestHandler decodes HTTP field bytes as Latin-1.
+            # BaseHTTPRequestHandler decodes header bytes as Latin-1.
             try:
                 supplied = value.encode("latin-1").decode("utf-8").encode("utf-8")
             except UnicodeError:
                 supplied = b""
-            if not supplied or not hmac.compare_digest(config.secret, supplied):
+            if not hmac.compare_digest(config.secret, supplied) or not supplied:
                 raise Refusal(401, "Proxy authentication required.")
-        return owner_id(identity)
+        try:
+            value = self._header(config.identity_header) or ""
+            identity = value.encode("latin-1").decode("utf-8")
+        except UnicodeError:
+            identity = ""
+        if not 0 < len(identity) <= 512 or any(
+            not char.isprintable() or char.isspace() for char in identity
+        ):
+            raise Refusal(401, "Proxy identity required.")
+        return identity
 
     def _body(self, fetch_site):
         length = self._header("Content-Length") or ""
@@ -120,10 +122,15 @@ class DeskHandler(BaseHTTPRequestHandler):
             if self.command == "GET" and route.path == "/healthz":
                 self._reply(200, {"ok": True})
                 return
-            owner = self._owner()
+            identity = self._identity()
+            user = self.server.desk.authenticate(identity)
             fetch_site = self._header("Sec-Fetch-Site")
-            body = self._body(fetch_site) if self.command in {"POST", "PATCH"} else None
-            self._route(route, owner, fetch_site, body)
+            body = (
+                self._body(fetch_site)
+                if self.command in {"POST", "PATCH", "DELETE"}
+                else None
+            )
+            self._route(route, owner_id(identity), fetch_site, body, user)
         except Refusal as exc:
             self._reply(exc.status, {"error": str(exc)})
         except RodError as exc:
@@ -133,21 +140,49 @@ class DeskHandler(BaseHTTPRequestHandler):
         except Exception:
             self._reply(500, {"error": "Desk operation failed."})
 
-    def _route(self, route, owner, fetch_site, body):
+    def _route(self, route, owner, fetch_site, body, user):
         desk = self.server.desk
         method = self.command
         path = route.path
+        if path.startswith("/v1/admin/"):
+            resource, _, target = path.removeprefix("/v1/admin/").partition("/")
+            login = unquote(target, errors="strict") if target else None
+            return self._reply(*desk.administer(user, method, resource, login, body))
+        viewer = user is not None and user.role == "viewer"
+        if viewer and (
+            method != "GET"
+            or not (
+                path == "/v1/catalog"
+                or path == "/v1/runs"
+                or path.startswith("/v1/runs/")
+            )
+        ):
+            raise Refusal(403, "This route requires a researcher or admin.")
+        if (
+            method == "POST"
+            and user is not None
+            and path in {"/v1/topics", "/v1/plans"}
+        ):
+            if desk.enroll(user).role == "viewer":
+                raise Refusal(403, "This route requires a researcher or admin.")
         if method == "GET":
             if path == "/v1/catalog":
-                return self._reply(200, catalog(desk.deployment))
+                result = catalog(desk.deployment)
+                if user is not None:
+                    result["user"] = desk.admin.user_status(user)
+                return self._reply(200, result)
             if path == "/v1/runs":
-                return self._reply(200, {"runs": desk.runs(owner, fetch_site)})
+                return self._reply(
+                    200, {"runs": desk.runs(None if viewer else owner, fetch_site)}
+                )
         elif method == "POST":
             if path == "/v1/options/evaluate":
-                return self._reply(200, desk.evaluate(owner, body))
+                return self._reply(200, desk.evaluate(owner, body, user=user))
             if path == "/v1/topics":
                 return self._reply(202, desk.create_topic(owner, body))
             if path == "/v1/keys/check":
+                if body.get("provider") in desk.deployment.disabled_providers:
+                    raise Refusal(403, "The provider is disabled for this deployment.")
                 return self._reply(200, desk.check_key(body, transport=desk.transport))
             if path == "/v1/plans":
                 return self._reply(201, desk.make_plan(owner, body))
@@ -169,7 +204,9 @@ class DeskHandler(BaseHTTPRequestHandler):
                 return self._reply(200, desk.freeze_topic(owner, identifier, body))
         if resource == "runs":
             if (method, action) == ("GET", None):
-                return self._reply(200, desk.run(owner, identifier, fetch_site))
+                return self._reply(
+                    200, desk.run(owner, identifier, fetch_site, shared_only=viewer)
+                )
             if (method, action) == ("POST", "cancel"):
                 return self._reply(200, desk.cancel(owner, identifier))
             if (method, action) == ("POST", "resume"):
@@ -179,7 +216,10 @@ class DeskHandler(BaseHTTPRequestHandler):
             if (method, action) == ("POST", "discard"):
                 return self._reply(200, desk.discard(owner, identifier))
             if (method, action) == ("GET", "evidence"):
-                return self._reply(200, desk.evidence(owner, identifier, fetch_site))
+                return self._reply(
+                    200,
+                    desk.evidence(owner, identifier, fetch_site, shared_only=viewer),
+                )
             if (method, action) == ("GET", "report"):
                 format_ = parse_qs(route.query, keep_blank_values=True).get(
                     "format", ["md"]
@@ -191,7 +231,7 @@ class DeskHandler(BaseHTTPRequestHandler):
                     "bundle",
                 }:
                     raise Refusal(400, "Choose md, html, json or bundle.")
-                bundle = desk.report(owner, identifier, fetch_site)
+                bundle = desk.report(owner, identifier, fetch_site, shared_only=viewer)
                 kind = format_[0]
                 content_type = {
                     "md": "text/markdown; charset=utf-8",
@@ -207,6 +247,7 @@ class DeskHandler(BaseHTTPRequestHandler):
     do_GET = _handle
     do_POST = _handle
     do_PATCH = _handle
+    do_DELETE = _handle
 
 
 class _Server(ThreadingHTTPServer):
@@ -298,7 +339,9 @@ def listener(config, stack):
             ) from None
     server = stack.enter_context(_Server(("127.0.0.1", config.port), DeskHandler))
     host, port = server.server_address
-    server.allowed_hosts = {urlsplit(origin).netloc.lower() for origin in config.origins}
+    server.allowed_hosts = {
+        urlsplit(origin).netloc.lower() for origin in config.origins
+    }
     server.allowed_hosts.add(f"{host}:{port}")
     if port == 80:
         server.allowed_hosts.add(host)

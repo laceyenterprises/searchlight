@@ -3,8 +3,8 @@
   "file": "research-desk.md",
   "title": "Research desk private state",
   "lane": "Searchlight research desk",
-  "db": "Desk jobs, topic drafts, private run receipts and host attestations (SQLite)",
-  "summary": "Desk job and topic state, content-free receipts and separate admin-managed host account attestations.",
+  "db": "Desk jobs, topic drafts, budget operations, audit, private run receipts and host attestations (SQLite)",
+  "summary": "Desk job and topic state, private users and settings files, reservation accounting, audit and host account attestations.",
   "tables": [
     {
       "name": "jobs",
@@ -32,6 +32,27 @@
       "purpose": "Record and revoke a provider ZDR attestation for one host account.",
       "primaryKey": "provider, account",
       "keyFields": ["provider:TEXT", "account:TEXT", "attested_by:TEXT", "attested_at:TEXT", "revoked:INTEGER", "note:TEXT"],
+      "references": []
+    },
+    {
+      "name": "budget_operations",
+      "purpose": "Reserve and settle user caps from content-free per-operation metering.",
+      "primaryKey": "operation, id",
+      "keyFields": ["operation:TEXT", "id:TEXT", "owner:TEXT", "keys:TEXT", "cap:TEXT", "receipt:TEXT", "settled_month:TEXT", "charged_usd:TEXT"],
+      "references": []
+    },
+    {
+      "name": "audit",
+      "purpose": "Record desk actions with identity, target, digest, cost and timestamp.",
+      "primaryKey": "rowid",
+      "keyFields": ["user:TEXT", "action:TEXT", "plan_digest:TEXT", "cost_usd:REAL", "recorded_at:TEXT", "target:TEXT"],
+      "references": []
+    },
+    {
+      "name": "host_account_bindings",
+      "purpose": "Bind a provider and account statement to the configured host credential.",
+      "primaryKey": "credential",
+      "keyFields": ["credential:TEXT", "provider:TEXT", "account:TEXT", "key_digest:TEXT"],
       "references": []
     }
   ]

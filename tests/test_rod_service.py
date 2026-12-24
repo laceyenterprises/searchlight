@@ -235,10 +235,12 @@ def test_startup_and_socket_permissions(config):
         with pytest.raises(RodError, match="32 UTF-8 bytes"):
             make(auth={"mode": "proxy-header+secret", "secret_env": "DESK_TEST_SECRET"})
     env["DESK_TEST_SECRET"] = "é" * 16
-    with pytest.raises(
-        RodError, match="cannot enforce rod.auth.unknown_identity=refuse"
-    ):
-        make(auth={"mode": "proxy-header+secret", "secret_env": "DESK_TEST_SECRET"})
+    assert (
+        make(
+            auth={"mode": "proxy-header+secret", "secret_env": "DESK_TEST_SECRET"}
+        ).unknown_identity
+        == "refuse"
+    )
     with pytest.raises(RodError, match="canonical"):
         make(worker_classes={"agent": [{"class": "test", "vendor": "grok"}]})
     make(worker_classes={"agent": [{"class": "test", "vendor": "xai"}]})
@@ -258,17 +260,13 @@ def test_startup_and_socket_permissions(config):
             make(**row)
     with TemporaryDirectory(prefix="rod-") as root:
         path = Path(root) / "desk.sock"
-        with pytest.raises(
-            RodError, match="cannot enforce rod.auth.unknown_identity=refuse"
-        ):
-            make(listen={"socket": str(path)}, auth={"mode": "proxy-header"})
-        cfg = make(
-            listen={"socket": str(path)},
-            auth={"mode": "proxy-header", "unknown_identity": "researcher"},
-        )
+        with pytest.raises(RodError, match="TCP loopback"):
+            make(listen={"socket": str(path)})
+        cfg = make(listen={"socket": str(path)}, auth={"mode": "proxy-header"})
         with ExitStack() as stack:
             server = listener(cfg, stack)
             assert server.address_family == socket.AF_UNIX
+            assert path.stat().st_uid == path.parent.stat().st_uid == os.geteuid()
             assert stat.S_IMODE(path.stat().st_mode) == 0o600
             assert stat.S_IMODE(path.parent.stat().st_mode) == 0o700
         assert not path.exists()
@@ -320,7 +318,17 @@ def test_every_write_enforces_csrf(config, mode):
                 f"runs/{item}/discard",
             )
         ]
-        writes.append(("PATCH", f"/v1/runs/{item}/sharing"))
+        writes.extend(
+            [
+                ("PATCH", f"/v1/runs/{item}/sharing"),
+                ("POST", "/v1/admin/users"),
+                ("PATCH", "/v1/admin/users/someone"),
+                ("PATCH", "/v1/admin/providers"),
+                ("POST", "/v1/admin/zdr-attestations"),
+                ("DELETE", "/v1/admin/zdr-attestations"),
+                ("PATCH", "/v1/admin/models"),
+            ]
+        )
         transport = FakeTransport()
         with api(cfg, transport=transport) as (call, desk):
             for method, path in writes:
@@ -1181,7 +1189,7 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
                 assert held["accounting"]["model_calls"] > 3
             desk.close()
             desk = Desk(cfg, transport=models)
-            assert desk.run(OWNER, identifier, None)["reason"] == held["reason"]
+            assert desk.run(OWNER, identifier, None)["reason"] == "keys_required"
             desk.resume(OWNER, identifier, {"byok": fresh_keys()})
             desk._executor.drain()
         current = desk.run(OWNER, identifier, None)
@@ -1665,7 +1673,8 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
     desk = Desk(cfg, transport=provider)
     try:
         planned = desk.make_plan(
-            OWNER, {"request": {**request(), "setups": [setup], "budget": {"max_usd": 50}}}
+            OWNER,
+            {"request": {**request(), "setups": [setup], "budget": {"max_usd": 50}}},
         )
         byok = {"parallel": uuid4().hex}
         identifier = desk.launch(
@@ -1674,7 +1683,8 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
         desk._executor.drain()
         run = desk.run(OWNER, identifier, None)
         assert (run["state"], run["reason"]) == (
-            "held", "collection_temporarily_unavailable"
+            "held",
+            "collection_temporarily_unavailable",
         )
         assert provider.result_calls == 4
         provider.available = True

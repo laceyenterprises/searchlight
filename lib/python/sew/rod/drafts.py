@@ -55,6 +55,13 @@ class ExpansionNotSent(ExpansionFailure):
     """The direct adapter refused the call before contacting the provider."""
 
 
+class ExpansionRefused(ExpansionFailure):
+    """The provider refused the call with HTTP 401, 403 or 429 and billed nothing.
+
+    Runs record these statuses as zero spend, so expansions do too.
+    """
+
+
 @dataclass(frozen=True, repr=False)
 class Draft:
     id: str
@@ -212,7 +219,7 @@ def _expand(
                 )["amount_usd"]
                 if finite_amount(price):
                     cost = price
-    except ExpansionNotSent:
+    except (ExpansionNotSent, ExpansionRefused):
         cost = 0.0
         raise
     except ExpansionFailure:

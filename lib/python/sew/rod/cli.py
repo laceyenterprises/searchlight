@@ -30,11 +30,12 @@ from .drafts import (
     ExpansionCall,
     ExpansionFailure,
     ExpansionNotSent,
+    ExpansionRefused,
     ExpansionReply,
     expand,
     freeze,
 )
-from .jobs import prepare_state_root
+from .jobs import cli_audit, prepare_state_root
 from .options import ExpansionOptions, catalog, kit_catalog
 from .planner import plan
 from .request import RodError, decode_json, load_request, read_json
@@ -135,15 +136,20 @@ def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
     key_scope = key_scope or RunKeys(call.keys)
     target = model_target(call.target)
     with key_scope.scope() if owns_scope else nullcontext(key_scope):
-        transport = RunTransport(
-            call.options,
-            call.deployment,
-            key_scope,
-            [target],
-            guard=call.guard,
-            cap=call.options.max_usd,
-            transport=UrllibTransport(follow_redirects=False),
-        )
+        try:
+            transport = RunTransport(
+                call.options,
+                call.deployment,
+                key_scope,
+                [target],
+                guard=call.guard,
+                cap=call.options.max_usd,
+                transport=UrllibTransport(
+                    follow_redirects=False, return_http_errors=True
+                ),
+            )
+        except RodError as exc:
+            raise ExpansionNotSent(str(exc)) from None
         try:
             try:
                 transport.preflight()
@@ -156,9 +162,13 @@ def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
             except TransportError as exc:
                 raise ExpansionFailure(str(exc)) from None
             if response.status_code == 429:
-                raise ExpansionFailure("The expansion provider rate limited the request.")
+                raise ExpansionRefused(
+                    "The expansion provider rate limited the request."
+                )
             if response.status_code in {401, 403}:
-                raise ExpansionFailure("The expansion provider rejected the API credential.")
+                raise ExpansionRefused(
+                    "The expansion provider rejected the API credential."
+                )
             if response.status_code != 200:
                 raise ExpansionFailure(
                     f"The expansion provider returned HTTP {response.status_code}."
@@ -304,7 +314,9 @@ def _expand(args) -> int:
         if unsaved_cost is None:
             raise
         cost = "unknown" if unsaved_cost == "unknown" else f"${unsaved_cost:.6g}"
-        raise RodError(f"{exc} Could not save expansion receipt (cost {cost}).") from exc
+        raise RodError(
+            f"{exc} Could not save expansion receipt (cost {cost})."
+        ) from exc
     if draft.retention == "standard":
         try:
             _persist(draft)
@@ -361,11 +373,35 @@ def _serve(_args) -> int:
     return 0
 
 
+def _change_user(args) -> int:
+    from .accounts import Accounts
+    from .config import load_enrollment_config
+
+    host, defaults = load_enrollment_config()
+    root = prepare_state_root(host.state_root("sew") / "rod")
+    caps = {
+        field: getattr(args, field)
+        for field in ("monthly_usd", "per_run_usd")
+        if getattr(args, field) is not None
+    }
+    accounts = Accounts(root, defaults)
+    command = args.rod_users_command
+    changes = caps | ({"role": args.role} if args.role else {})
+    if command == "set" and not changes:
+        raise RodError("Supply a role or budget cap to change.")
+    with cli_audit(root, f"admin.users.{command}", args.login):
+        if command == "add":
+            accounts.add(args.login, args.role, caps)
+        else:
+            accounts.update(args.login, changes, actor=None)
+    print("User enrolled." if command == "add" else "User updated.")
+    return 0
+
+
 def _run(args) -> int:
     from .config import load_config
     from .drafts import require_acknowledgements
     from .pipeline import _targets
-    from .service import UnixConnection
 
     config = load_config()
     if config.auth_mode != "single-user":
@@ -411,15 +447,9 @@ def _run(args) -> int:
     headers = {"Content-Type": "application/json"}
     if config.origins:
         headers["Origin"] = config.origins[0]
-    elif config.socket is not None:
-        headers["Sec-Fetch-Site"] = "same-origin"
     else:
         raise RodError("Configure an allowed origin for the CLI client.")
-    connection = (
-        UnixConnection(config.socket)
-        if config.socket is not None
-        else HTTPConnection("127.0.0.1", config.port, timeout=15)
-    )
+    connection = HTTPConnection("127.0.0.1", config.port, timeout=15)
     try:
         with closing(connection):
             connection.request("POST", "/v1/runs", json.dumps(body), headers)
@@ -434,6 +464,8 @@ def _run(args) -> int:
 
 
 def register(sub) -> None:
+    from .accounts import USER_ROLES
+
     rod = sub.add_parser(
         "rod", help="plan research desk requests and review topic drafts"
     )
@@ -493,3 +525,21 @@ def register(sub) -> None:
     running.add_argument("--ack-no-retention", action="store_true")
     running.add_argument("--ack-non-reproducible", action="store_true")
     running.set_defaults(func=_run)
+    users = commands.add_parser("users", help="manage desk enrollment offline")
+    user_commands = users.add_subparsers(dest="rod_users_command", required=True)
+    adding = user_commands.add_parser(
+        "add", help="enroll a login in the private users file"
+    )
+    adding.add_argument("--login", required=True)
+    adding.add_argument("--role", choices=USER_ROLES, required=True)
+    adding.add_argument("--monthly-usd", type=float)
+    adding.add_argument("--per-run-usd", type=float)
+    adding.set_defaults(func=_change_user)
+    setting = user_commands.add_parser(
+        "set", help="change an enrolled login's role or budget caps"
+    )
+    setting.add_argument("--login", required=True)
+    setting.add_argument("--role", choices=USER_ROLES)
+    setting.add_argument("--monthly-usd", type=float)
+    setting.add_argument("--per-run-usd", type=float)
+    setting.set_defaults(func=_change_user)

@@ -8,6 +8,7 @@ import time
 from collections.abc import Mapping
 from contextvars import ContextVar
 from dataclasses import dataclass
+from hashlib import sha256
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -323,11 +324,14 @@ class RunTransport:
         record_probe=None,
         deadline=None,
         before_send=None,
+        current_deployment=None,
     ):
         if request.keys != keys.mode:
             raise TransportError("key_mode_mismatch")
         self._request = request
         self._deployment = deployment
+        # Admin revocations and provider changes apply to the next ZDR send.
+        self._current = current_deployment or (lambda: deployment)
         self._keys = keys
         self._transport = transport or direct_transport()
         self._guard = guard
@@ -363,6 +367,12 @@ class RunTransport:
                 raise RodError(option["reason"])
             if request.retention == "zdr":
                 rule = self._rule(target)
+                if request.keys == "host" and rule.basis == "account_attested":
+                    digest = deployment.host_account_keys.get(target.credential)
+                    if digest is not None:
+                        key, _ = keys.resolve(target.credential)
+                        if sha256(key.encode()).hexdigest() != digest:
+                            raise TransportError("zdr_attestation_required")
                 if target.provider == "firecrawl" and (
                     endpoint.path,
                     target.route,
@@ -526,7 +536,7 @@ class RunTransport:
         if self._request.retention == "zdr":
             option = provider_option(
                 self._request,
-                self._deployment,
+                self._current(),
                 target.provider,
                 target.route,
                 "api",
