@@ -643,6 +643,44 @@ def test_api_plan_confirmation_and_private_reports(
                 assert canary.encode() not in artifact.read_bytes()
 
 
+def test_topic_admission_replays_only_for_the_same_owner(config):
+    make, env = config
+    cfg = make(
+        auth={
+            "mode": "proxy-header+secret",
+            "secret_env": "DESK_TEST_SECRET",
+            "unknown_identity": "researcher",
+        }
+    )
+    headers = {
+        "Origin": ORIGIN,
+        "Content-Type": "application/json",
+        "Tailscale-User-Login": "owner",
+        "X-Rod-Proxy-Secret": env["DESK_TEST_SECRET"],
+    }
+    calls = []
+
+    def expand(topic):
+        calls.append(topic)
+        return ExpansionReply({"questions": [QUESTION]})
+
+    with api(cfg, expander=expand, transport=FakeTransport()) as (call, desk):
+        body = {"topic": TOPIC, "idempotency_key": uuid4().hex}
+        status, _, admitted = call("POST", "/v1/topics", body, headers)
+        assert status == 202
+        status, _, replay = call("POST", "/v1/topics", body, headers)
+        assert status == 202 and replay["id"] == admitted["id"]
+        other = {**headers, "Tailscale-User-Login": "other"}
+        status, _, distinct = call("POST", "/v1/topics", body, other)
+        assert status == 202 and distinct["id"] != admitted["id"]
+        for record, who in ((admitted, headers), (distinct, other)):
+            eventually(
+                lambda: call("GET", f"/v1/topics/{record['id']}", headers=who),
+                lambda reply: reply[2]["state"] == "awaiting_review",
+            )
+        assert len(calls) == len(desk.store.rows("topics")) == 2
+
+
 def test_frozen_topic_revision_and_private_visibility(config):
     make, env = config
     cfg = make(

@@ -223,7 +223,7 @@ test("a stale frozen response cannot approve questions that differ from the edit
     }
     if (path === "/v1/plans" && body.request.input.topic_draft === saved.id) {
       plannedQuestions = saved.frozen_set.questions;
-      return reply(planned());
+      return reply(planned({}, { frozen_set: { questions: plannedQuestions } }));
     }
   });
   const editQuestion = (value) => app.emit("proposal-table", "input", { dataset: { question: "0" }, value });
@@ -248,6 +248,65 @@ test("a stale frozen response cannot approve questions that differ from the edit
   await setImmediate();
   assert.deepEqual(plannedQuestions, [{ text: original }]);
   assert.equal(app.requests.filter(([, path]) => path === "/v1/plans").length, 1);
+});
+
+test("a different frozen question in the plan sends the user back to review", async (t) => {
+  let saved = proposal;
+  const app = await browser(t, (_, path) => {
+    if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+    if (path === "/v1/topics/draft") return reply(saved);
+    if (path === "/v1/topics/draft/questions") return reply(saved = frozen());
+    if (path === "/v1/plans") return reply(planned({}, { frozen_set: saved.frozen_set }));
+  });
+  beginTopic(app);
+  await setImmediate();
+  app.action("freeze");
+  await setImmediate();
+  assert.equal(app.get("review-next").disabled, false);
+  saved = frozen(["Which replacement standard applies?"]);
+  app.action("confirm");
+  await setImmediate();
+  assert.equal(app.get("screen-review").hidden, false);
+  assert.equal(app.get("review-next").disabled, true);
+  assert.equal(app.get("launch").disabled, true);
+  assert.match(app.get("error").textContent, /planned different questions/);
+  app.action("launch");
+  assert.equal(app.requests.some(([method, path]) => method === "POST" && path === "/v1/runs"), false);
+});
+
+test("a lost expansion response retries with the same idempotency key", async (t) => {
+  const keys = [];
+  const app = await browser(t, (_, path, body) => {
+    if (path === "/v1/topics") {
+      keys.push(body.idempotency_key);
+      if (keys.length === 1) throw new TypeError("Response lost after admission");
+      return reply({ id: "draft", state: "expanding" });
+    }
+    if (path === "/v1/topics/draft") return reply(proposal);
+  });
+  beginTopic(app);
+  await setImmediate();
+  assert.equal(app.get("expand").disabled, false);
+  app.action("expand");
+  await setImmediate();
+  assert.match(keys[0], /^[0-9a-f]{32}$/);
+  assert.deepEqual(keys, [keys[0], keys[0]]);
+  assert.equal(app.get("proposals").hidden, false);
+});
+
+test("an older Runs response cannot replace the refreshed list", async (t) => {
+  const first = deferred();
+  let reads = 0;
+  const app = await browser(t, (_, path) => {
+    if (path === "/v1/runs") return ++reads === 1 ? first.promise : reply({ runs: [{ id: "current", state: "queued" }] });
+  });
+  app.click(app.get("nav-runs"));
+  app.action("refresh-runs");
+  await setImmediate();
+  first.resolve(reply({ runs: [{ id: "older", state: "queued" }] }));
+  await setImmediate();
+  assert.match(app.get("runs-body").textContent, /current/);
+  assert.doesNotMatch(app.get("runs-body").textContent, /older/);
 });
 
 test("a lost freeze response recovers the saved proposals without replacing them", async (t) => {
@@ -636,7 +695,7 @@ function enterKey(app, provider) {
   app.emit("key-rows", "input", key);
 }
 
-for (const timing of ["before starting the next request", "while planning the next request"]) {
+for (const timing of ["before starting the next request", "after leaving confirmation"]) {
   test(`a ZDR launch clears its attestation ${timing}`, async (t) => {
     const firstLaunch = deferred();
     const app = await browser(t, (method, path, body) => {
@@ -663,6 +722,9 @@ for (const timing of ["before starting the next request", "while planning the ne
     }
     app.action("launch");
     assert.deepEqual(app.requests.find(([method, path]) => method === "POST" && path === "/v1/runs")[2].byok, { openai: "openai-test-key" });
+    assert.equal(app.get("plan-again").disabled, true);
+    app.click(app.get("plan-again"));
+    assert.equal(app.requests.filter(([, path]) => path === "/v1/plans").length, 1);
     if (timing === "before starting the next request") {
       firstLaunch.resolve(reply({ id: "first", state: "succeeded" }));
       await setImmediate();
@@ -677,10 +739,16 @@ for (const timing of ["before starting the next request", "while planning the ne
     await app.evaluate();
     app.action("review");
     await setImmediate();
+    if (timing === "after leaving confirmation") {
+      assert.equal(app.requests.filter(([, path]) => path === "/v1/plans").length, 1);
+      firstLaunch.resolve(reply({ id: "first", state: "succeeded" }));
+      await setImmediate();
+      assert.match(app.get("admitted-run").textContent, /Open admitted run first/);
+      app.action("review");
+      await setImmediate();
+    }
     const plans = app.requests.filter(([, path]) => path === "/v1/plans");
     assert.deepEqual(plans.map(([, , body]) => body.request.zdr_self_attested), [["openai"], []]);
-    firstLaunch.resolve(reply({ id: "first", state: "succeeded" }));
-    await setImmediate();
     assert.equal(app.get("screen-confirm").hidden, false);
     assert.equal(app.get("screen-run").hidden, true);
     app.click(app.get("nav-keys"));

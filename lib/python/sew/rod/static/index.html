@@ -23,6 +23,7 @@
   </nav>
 </header>
 <p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="admitted-run" aria-live="polite"></div>
 <p id="error" class="error" role="alert"></p>
 <noscript><p class="error">The research desk needs JavaScript from this desk to run.</p></noscript>
 <main id="main">
@@ -108,7 +109,7 @@
   <div id="launch-reasons" aria-live="polite"></div>
   <div class="actions">
     <button type="button" data-action="back-new">← Back</button>
-    <button type="button" data-action="confirm">Plan again</button>
+    <button type="button" id="plan-again" data-action="confirm">Plan again</button>
     <button type="button" id="launch" class="primary" data-action="launch" aria-describedby="launch-reasons" disabled>Launch</button>
   </div>
 </section>

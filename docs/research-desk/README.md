@@ -163,6 +163,8 @@ Enter BYOK keys on the Keys screen. The page keeps them in page memory only, nev
 
 The Report screen fetches the report with `format=bundle`. Standard Markdown, HTML and JSON downloads use those bundle members byte for byte. For no-capture and ZDR reports, the page clears the display at the desk’s expiry deadline or when you leave the report screen. Each private download fetches the requested format from the desk again, so a discarded report cannot be downloaded. Report fields are rendered as plain text. Only `http` and `https` source URLs become links.
 
+The page reuses an expansion attempt’s ID when retrying a lost response in the same tab. If the desk plans questions that differ from the frozen questions you reviewed, the page returns to question review. While Launch awaits admission, the page blocks replanning. If you navigate away within the page, it displays an Open admitted run button when the run is accepted.
+
 ### Enroll accounts
 
 ```sh
@@ -188,7 +190,7 @@ Send JSON for every `POST`, `PATCH` and `DELETE`, with `{}` if the route takes n
 | `GET /static/{file}` | Returns the page's stylesheet and module scripts. They are served before sign-in. Other names under `/static/` are not served. |
 | `GET /v1/catalog` | Returns deployment kits, routes, setups, prices and available choices. `key_providers` lists the provider IDs accepted in `byok` and by the key check. `expansion` gives the topic expansion's `provider`, `model` and default `max_usd`. In proxy modes, `user` shows the role, budget, `spent_usd`, `reserved_usd` and `remaining_monthly_usd`. |
 | `POST /v1/options/evaluate` | Pass `{ "request": … }` to evaluate a tentative research request. Returns option availability and reasons without making provider calls or writing state. |
-| `POST /v1/topics` | Pass a TRP `topic` object or YAML string and optional `request` settings (`retention`, `keys`, `sharing`, `max_usd`). Also accepts these settings beside `topic`. The expansion cap defaults to `$0.25`. Send `byok`, `zdr_self_attested` and the two acknowledgements beside the request when applicable. Returns a topic ID in `expanding`. |
+| `POST /v1/topics` | Pass a TRP `topic` object or YAML string and optional `request` settings (`retention`, `keys`, `sharing`, `max_usd`). Also accepts these settings beside `topic`. The expansion cap defaults to `$0.25`. Send `byok`, `zdr_self_attested` and the two acknowledgements beside the request when applicable. Returns a topic ID in `expanding`. Optionally send an `idempotency_key` UUID beside `topic`. Reusing the key under the same owner returns the first admitted draft’s current record without reserving again. Use a fresh key for a new expansion. |
 | `GET /v1/topics/{id}` | Returns the owner's draft, proposals, expansion receipt and state. Poll for `awaiting_review` or an expansion failure reason. |
 | `POST /v1/topics/{id}/questions` | Send `{}` to accept proposed questions, or `{ "questions": […] }` to replace them. Returns the frozen set in `frozen_set`, as does `GET /v1/topics/{id}` for a frozen draft. Submitting replacement questions invalidates earlier confirmations for this topic. |
 | `POST /v1/keys/check` | Pass `provider` and `key`. Returns `ok` and a sanitized `reason` for key acceptance. Provider ZDR is evaluated separately. |

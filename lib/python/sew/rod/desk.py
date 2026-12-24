@@ -7,7 +7,7 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from functools import partial
 from hashlib import sha256
-from uuid import uuid4
+from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
 import yaml
 
@@ -378,6 +378,26 @@ class Desk:
         }
 
     def create_topic(self, owner, body):
+        if "idempotency_key" not in body:
+            return self._create_topic(owner, body, uuid4().hex)
+        key = body["idempotency_key"]
+        try:
+            key = UUID(key).hex if isinstance(key, str) else None
+        except ValueError:
+            key = None
+        if key is None:
+            raise RodError("The expansion idempotency key must be a UUID.")
+        identifier = uuid5(NAMESPACE_URL, encode(["sew.rod.topic", owner, key])).hex
+        with self.store.lock:
+            rows = self.store.rows("topics", identifier)
+            if rows:
+                _, actual, record, _ = rows[0]
+                if actual != owner:
+                    raise Refusal(409, "The expansion identifier is unavailable.")
+                return record
+            return self._create_topic(owner, body, identifier)
+
+    def _create_topic(self, owner, body, identifier):
         # An expansion accepts a TRP topic in `topic` and the launch settings
         # in `request`, or accepts the expansion settings beside `topic`.
         settings = body.get("request", body)
@@ -408,7 +428,6 @@ class Desk:
                 raise RodError("An API key appears in the topic.")
             if keys == "byok":
                 key_scope.resolve(self.deployment.expansion.provider)
-        identifier = uuid4().hex
         hooks = self.store.hooks("expansion", owner, identifier, keys)
         draft = Draft(identifier, "expanding", topic, retention, keys, None)
         record = {
