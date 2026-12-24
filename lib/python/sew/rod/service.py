@@ -1,0 +1,320 @@
+"""Standard-library HTTP adapter for the research desk."""
+
+import errno
+import hmac
+import os
+import re
+import socket
+import stat
+from contextlib import ExitStack
+from fcntl import LOCK_EX, LOCK_NB, flock
+from http.client import HTTPConnection
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
+
+from .desk import Desk, Refusal, missing
+from .jobs import encode, owner_id
+from .options import catalog
+from .pipeline import HTML_POLICY
+from .request import RodError, decode_json
+
+_LIMIT = 1024 * 1024
+_ID = re.compile(r"[a-f0-9]{32}\Z")
+
+
+class DeskHandler(BaseHTTPRequestHandler):
+    server_version = "ResearchDesk"
+    sys_version = ""
+
+    def log_message(self, *_args):
+        pass
+
+    def send_error(self, code, *_args):
+        self._reply(code, {"error": "Invalid HTTP request."})
+
+    def _reply(self, status, value, *, content_type="application/json"):
+        try:
+            body = (
+                encode(value) if content_type == "application/json" else value
+            ).encode("utf-8")
+            self.close_connection = True
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Security-Policy", HTML_POLICY)
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(body)
+        except (OSError, ValueError):
+            pass
+
+    def _header(self, name):
+        values = self.headers.get_all(name, failobj=[])
+        if len(values) > 1:
+            raise Refusal(400, "Duplicate HTTP header.")
+        return values[0] if values else None
+
+    def _owner(self):
+        config = self.server.config
+        if config.auth_mode == "single-user":
+            return owner_id("single-user")
+        identity = self._header(config.identity_header)
+        if (
+            not identity
+            or len(identity) > 512
+            or any(ord(c) < 33 or ord(c) == 127 for c in identity)
+        ):
+            raise Refusal(401, "Proxy identity required.")
+        if config.auth_mode == "proxy-header+secret":
+            value = self._header(config.secret_header) or ""
+            # BaseHTTPRequestHandler decodes HTTP field bytes as Latin-1.
+            try:
+                supplied = value.encode("latin-1").decode("utf-8").encode("utf-8")
+            except UnicodeError:
+                supplied = b""
+            if not supplied or not hmac.compare_digest(config.secret, supplied):
+                raise Refusal(401, "Proxy authentication required.")
+        return owner_id(identity)
+
+    def _body(self, fetch_site):
+        length = self._header("Content-Length") or ""
+        if self._header("Transfer-Encoding") is not None or not re.fullmatch(
+            r"[0-9]{1,10}", length
+        ):
+            raise Refusal(400, "A JSON request body is required.")
+        size = int(length)
+        if not 0 < size <= _LIMIT:
+            raise Refusal(413, "Invalid JSON body size.")
+        data = self.rfile.read(size)
+        if len(data) != size:
+            raise Refusal(400, "Incomplete JSON request body.")
+        origin = self._header("Origin")
+        if fetch_site == "cross-site" or (
+            origin not in self.server.config.origins
+            if origin is not None
+            else fetch_site != "same-origin"
+        ):
+            raise Refusal(403, "A trusted origin is required.")
+        content_type = self._header("Content-Type") or ""
+        if content_type.split(";", 1)[0].strip().lower() != "application/json":
+            raise Refusal(415, "Use application/json.")
+        try:
+            body = decode_json(data)
+        except (ValueError, RecursionError, OSError):
+            body = None
+        if not isinstance(body, dict):
+            raise Refusal(400, "Provide a JSON object.")
+        return body
+
+    def _handle(self):
+        try:
+            if self.server.address_family == socket.AF_INET:
+                host = self._header("Host")
+                if host is None or host.lower() not in self.server.allowed_hosts:
+                    raise Refusal(403, "A trusted Host is required.")
+            route = urlsplit(self.path)
+            if route.scheme or route.netloc:
+                raise missing()
+            if self.command == "GET" and route.path == "/healthz":
+                self._reply(200, {"ok": True})
+                return
+            owner = self._owner()
+            fetch_site = self._header("Sec-Fetch-Site")
+            body = self._body(fetch_site) if self.command in {"POST", "PATCH"} else None
+            self._route(route, owner, fetch_site, body)
+        except Refusal as exc:
+            self._reply(exc.status, {"error": str(exc)})
+        except RodError as exc:
+            self._reply(400, {"error": str(exc)})
+        except (KeyError, TypeError, UnicodeError, ValueError):
+            self._reply(400, {"error": "Invalid request."})
+        except Exception:
+            self._reply(500, {"error": "Desk operation failed."})
+
+    def _route(self, route, owner, fetch_site, body):
+        desk = self.server.desk
+        method = self.command
+        path = route.path
+        if method == "GET":
+            if path == "/v1/catalog":
+                return self._reply(200, catalog(desk.deployment))
+            if path == "/v1/runs":
+                return self._reply(200, {"runs": desk.runs(owner, fetch_site)})
+        elif method == "POST":
+            if path == "/v1/options/evaluate":
+                return self._reply(200, desk.evaluate(owner, body))
+            if path == "/v1/topics":
+                return self._reply(202, desk.create_topic(owner, body))
+            if path == "/v1/keys/check":
+                return self._reply(200, desk.check_key(body, transport=desk.transport))
+            if path == "/v1/plans":
+                return self._reply(201, desk.make_plan(owner, body))
+            if path == "/v1/runs":
+                return self._reply(202, desk.launch(owner, body))
+        parts = path.split("/")
+        if (
+            len(parts) not in (4, 5)
+            or parts[:2] != ["", "v1"]
+            or not _ID.fullmatch(parts[3])
+        ):
+            raise missing()
+        _, _, resource, identifier, *suffix = parts
+        action = suffix[0] if suffix else None
+        if resource == "topics":
+            if (method, action) == ("GET", None):
+                return self._reply(200, desk.topic(owner, identifier, fetch_site))
+            if (method, action) == ("POST", "questions"):
+                return self._reply(200, desk.freeze_topic(owner, identifier, body))
+        if resource == "runs":
+            if (method, action) == ("GET", None):
+                return self._reply(200, desk.run(owner, identifier, fetch_site))
+            if (method, action) == ("POST", "cancel"):
+                return self._reply(200, desk.cancel(owner, identifier))
+            if (method, action) == ("POST", "resume"):
+                return self._reply(202, desk.resume(owner, identifier, body))
+            if (method, action) == ("PATCH", "sharing"):
+                return self._reply(200, desk.share(owner, identifier, body))
+            if (method, action) == ("POST", "discard"):
+                return self._reply(200, desk.discard(owner, identifier))
+            if (method, action) == ("GET", "evidence"):
+                return self._reply(200, desk.evidence(owner, identifier, fetch_site))
+            if (method, action) == ("GET", "report"):
+                format_ = parse_qs(route.query, keep_blank_values=True).get(
+                    "format", ["md"]
+                )
+                if len(format_) != 1 or format_[0] not in {
+                    "md",
+                    "html",
+                    "json",
+                    "bundle",
+                }:
+                    raise Refusal(400, "Choose md, html, json or bundle.")
+                bundle = desk.report(owner, identifier, fetch_site)
+                kind = format_[0]
+                content_type = {
+                    "md": "text/markdown; charset=utf-8",
+                    "html": "text/html; charset=utf-8",
+                }.get(kind, "application/json")
+                return self._reply(
+                    200,
+                    bundle if kind == "bundle" else bundle[kind],
+                    content_type=content_type,
+                )
+        raise missing()
+
+    do_GET = _handle
+    do_POST = _handle
+    do_PATCH = _handle
+
+
+class _Server(ThreadingHTTPServer):
+    def get_request(self):
+        connection, address = super().get_request()
+        connection.settimeout(15)
+        return connection, address
+
+    # HTTP handlers must finish before the shared SQLite connection is closed.
+    daemon_threads = False
+
+    def handle_error(self, _request, _address):
+        pass
+
+
+class _UnixServer(_Server):
+    address_family = socket.AF_UNIX
+
+    def server_bind(self):
+        self.socket.bind(self.server_address)
+        self.server_name = "research-desk"
+        self.server_port = 0
+
+
+def _unix_listener(stack, path):
+    parent = path.parent.resolve()
+    # macOS and Linux may alias their system temp directory. Bind and verify
+    # against the resolved parent so the final socket name has one owner.
+    parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    info = parent.stat()
+    if info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o700:
+        raise RodError(
+            "The desk socket requires a desk-owned directory with mode 0700."
+        )
+    path = parent / path.name
+    fd = os.open(
+        parent / f".{path.name}.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600
+    )
+    stack.callback(os.close, fd)
+    flock(fd, LOCK_EX | LOCK_NB)
+    if os.path.lexists(path):
+        info = path.lstat()
+        if not stat.S_ISSOCK(info.st_mode) or info.st_uid != os.geteuid():
+            raise RodError("The configured socket path is occupied.")
+        with socket.socket(socket.AF_UNIX) as probe:
+            probe.settimeout(1)
+            try:
+                probe.connect(str(path))
+            except OSError as exc:
+                if exc.errno != errno.ECONNREFUSED:
+                    raise
+            else:
+                raise RodError("The configured socket is already listening.")
+        path.unlink()
+    server = _UnixServer(str(path), DeskHandler, bind_and_activate=False)
+    stack.callback(server.server_close)
+    # Startup is single-threaded. Apply the restriction to the bind itself.
+    mask = os.umask(0o177)
+    try:
+        server.server_bind()
+    finally:
+        os.umask(mask)
+    stack.callback(path.unlink, missing_ok=True)
+    info = path.lstat()
+    if info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o600:
+        raise RodError("Could not establish a private desk socket.")
+    server.server_activate()
+    return server
+
+
+class UnixConnection(HTTPConnection):
+    def __init__(self, path, timeout=15):
+        super().__init__("localhost", timeout=timeout)
+        self.path = path
+
+    def connect(self):
+        self.sock = socket.socket(socket.AF_UNIX)
+        self.sock.settimeout(self.timeout)
+        self.sock.connect(str(self.path))
+
+
+def listener(config, stack):
+    if config.socket is not None:
+        try:
+            return _unix_listener(stack, config.socket)
+        except OSError:
+            raise RodError(
+                "Could not open the configured private desk socket."
+            ) from None
+    server = stack.enter_context(_Server(("127.0.0.1", config.port), DeskHandler))
+    host, port = server.server_address
+    server.allowed_hosts = {urlsplit(origin).netloc.lower() for origin in config.origins}
+    server.allowed_hosts.add(f"{host}:{port}")
+    if port == 80:
+        server.allowed_hosts.add(host)
+    return server
+
+
+def serve(config):
+    with ExitStack() as stack:
+        server = listener(config, stack)
+        server.config = config
+        desk = Desk(config)
+        try:
+            server.desk = desk
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
+            desk.close()

@@ -309,6 +309,16 @@ def _stance(gdir, qid, findings, arm_ids, seed, judge, *, private):
     digest = ins._sha([STANCE, MAX_STANCE_PAIRS, seed, findings])
     if out.is_file() and read_json(out).get("digest") == digest:
         return
+    results = stance_pairs(qid, findings, arm_ids, seed, judge)
+    write_json(
+        out,
+        {"question_id": qid, "seed": seed, "digest": digest, "pairs": results},
+        private=private,
+    )
+
+
+def stance_pairs(qid, findings, arm_ids, seed, judge):
+    """Judge topic stance independently of the caller's artifact storage."""
     pairs = ins.stance_candidate_pairs(findings)[:MAX_STANCE_PAIRS]
     random.Random(f"{seed}:{qid}:stance").shuffle(pairs)
     labels = [f"p{n + 1}" for n in range(len(pairs))]
@@ -352,15 +362,10 @@ def _stance(gdir, qid, findings, arm_ids, seed, judge, *, private):
             )
         return findings_by_pair
 
-    results = []
     if pairs:
         ins.assert_blind(payload, arm_ids)
-        results = ins._ask(judge, payload, check)
-    write_json(
-        out,
-        {"question_id": qid, "seed": seed, "digest": digest, "pairs": results},
-        private=private,
-    )
+        return ins._ask(judge, payload, check)
+    return []
 
 
 def _claim_kinds(gdir, qid, clusters, redact, arm_ids, judge, *, private):

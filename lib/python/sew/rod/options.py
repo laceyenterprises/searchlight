@@ -124,6 +124,8 @@ def _setup(request, deployment: Deployment, setup: Setup) -> dict:
         return _option("The underlying profile is not runnable in this deployment.")
     execution = setup.execution
     if setup.route == "agent":
+        if request.keys == "byok":
+            return _option("Subscription agent setups require host keys.")
         route = _agent_route(deployment)
         if not route["available"]:
             return route
@@ -143,8 +145,12 @@ def _setup(request, deployment: Deployment, setup: Setup) -> dict:
         return provider
     tools = setup.profile.params.get("tools")
     zdr = provider.get("zdr")
-    if zdr and tools and not allowed_tools(
-        zdr["controls"].get("tools", tools), zdr["disabled_features"]
+    if (
+        zdr
+        and tools
+        and not allowed_tools(
+            zdr["controls"].get("tools", tools), zdr["disabled_features"]
+        )
     ):
         return _option("ZDR policy disables all retrieval tools for this setup.")
     if request.retention != "standard" and not finite_amount(
@@ -313,6 +319,10 @@ def evaluate(
         )
 
     count = question_count if question_count is not None else len(request.questions)
+    intake = _option(
+        None if count else "Provide a frozen topic draft or at least one question."
+    )
+    selected.append(intake)
     kit = deployment.kits.get(request.kit)
     kits = {
         key: _intake(request.kit_fields, spec) for key, spec in deployment.kits.items()
@@ -384,7 +394,9 @@ def evaluate(
         if not option["available"]
     )
     prices = estimate(request, deployment, count, pipeline) if count else None
-    calls = sum(step.count for step in pipeline if step.model is not None)
+    calls = sum(
+        step.call_limit or step.count for step in pipeline if step.model is not None
+    )
     calls += count * sum(
         deployment.setups[key].route == "agent"
         for key in request.setups
@@ -444,6 +456,7 @@ def evaluate(
     return _result(
         {
             **defaults,
+            "input": intake,
             "kits": kits,
             "routes": routes,
             "setups": setups,

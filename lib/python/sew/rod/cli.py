@@ -6,12 +6,14 @@ import getpass
 import json
 import os
 import re
+import sys
 import warnings
-from tempfile import TemporaryFile
-from contextlib import nullcontext
+from contextlib import closing, nullcontext
 from dataclasses import asdict
 from fcntl import LOCK_EX, flock
+from http.client import HTTPConnection, HTTPException
 from pathlib import Path
+from tempfile import TemporaryFile
 
 import yaml
 
@@ -21,7 +23,7 @@ from ..topic.artifacts import json_bytes, write_artifact
 from ..topic.catalog import TopicError, load_topic, parse_topic
 from ..topic.expansion import topic_document
 from ..topic.guards import private_path
-from .credentials import RunKeys
+from .credentials import ALIASES, RunKeys
 from .deployment import RETENTION_MODES, load_deployment
 from .drafts import (
     Draft,
@@ -32,9 +34,10 @@ from .drafts import (
     expand,
     freeze,
 )
+from .jobs import prepare_state_root
 from .options import ExpansionOptions, catalog, kit_catalog
 from .planner import plan
-from .request import RodError, load_request, read_json
+from .request import RodError, decode_json, load_request, read_json
 from .transport import RunTransport, TransportError, model_target
 
 
@@ -52,6 +55,7 @@ def _persist(draft: Draft) -> None:
     if draft.retention != "standard":
         raise RodError("No capture and ZDR drafts stay in memory.")
     path = _draft_path(draft.id)
+    prepare_state_root(StandaloneHost().state_root() / "rod")
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     write_artifact(
         path,
@@ -96,6 +100,7 @@ def _read_draft(draft_id: str) -> Draft | None:
 
 
 def _record_receipt(receipt: dict) -> None:
+    prepare_state_root(StandaloneHost().state_root() / "rod")
     root = _state_dir("receipts")
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     write_artifact(
@@ -348,6 +353,86 @@ def _freeze(args) -> int:
     return 0
 
 
+def _serve(_args) -> int:
+    from .config import load_config
+    from .service import serve
+
+    serve(load_config())
+    return 0
+
+
+def _run(args) -> int:
+    from .config import load_config
+    from .drafts import require_acknowledgements
+    from .pipeline import _targets
+    from .service import UnixConnection
+
+    config = load_config()
+    if config.auth_mode != "single-user":
+        raise RodError("Use the authenticated HTTP API for a proxied desk.")
+    try:
+        supplied = (
+            decode_json(sys.stdin.buffer.read())
+            if args.plan == "-"
+            else read_json(args.plan)
+        )
+        document = supplied.get("plan", supplied)
+        if document["schema"] != "rod-plan/v1":
+            raise ValueError
+        retention, mode = document["retention"], document["keys"]
+        if retention not in RETENTION_MODES or mode not in ("host", "byok"):
+            raise ValueError
+    except (AttributeError, KeyError, TypeError, ValueError):
+        raise RodError("Provide the JSON plan issued by the desk.") from None
+    require_acknowledgements(
+        retention,
+        acknowledged_no_retention=args.ack_no_retention,
+        acknowledged_non_reproducible=args.ack_non_reproducible,
+    )
+    byok = {}
+    if mode == "byok":
+        try:
+            targets = _targets(document, config.deployment)
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", getpass.GetPassWarning)
+                for provider in sorted(
+                    {ALIASES.get(t.credential, t.credential) for t in targets}
+                ):
+                    byok[provider] = getpass.getpass(f"{provider} API key: ")
+        except (KeyError, TypeError, ValueError, EOFError, getpass.GetPassWarning):
+            raise RodError("Could not read the plan's API keys securely.") from None
+    body = {
+        "plan": document,
+        "confirm_token": args.confirm,
+        "byok": byok,
+        "acknowledged_no_retention": args.ack_no_retention,
+        "acknowledged_non_reproducible": args.ack_non_reproducible,
+    }
+    headers = {"Content-Type": "application/json"}
+    if config.origins:
+        headers["Origin"] = config.origins[0]
+    elif config.socket is not None:
+        headers["Sec-Fetch-Site"] = "same-origin"
+    else:
+        raise RodError("Configure an allowed origin for the CLI client.")
+    connection = (
+        UnixConnection(config.socket)
+        if config.socket is not None
+        else HTTPConnection("127.0.0.1", config.port, timeout=15)
+    )
+    try:
+        with closing(connection):
+            connection.request("POST", "/v1/runs", json.dumps(body), headers)
+            response = connection.getresponse()
+            result = decode_json(response.read())
+    except (OSError, HTTPException, ValueError):
+        raise RodError("Could not reach the research desk.") from None
+    if response.status != 202:
+        raise RodError(result.get("error", "The desk refused the launch."))
+    print(json.dumps(result, indent=2))
+    return 0
+
+
 def register(sub) -> None:
     rod = sub.add_parser(
         "rod", help="plan research desk requests and review topic drafts"
@@ -392,3 +477,19 @@ def register(sub) -> None:
         "--questions", help="JSON array of replacement questions after review"
     )
     freezing.set_defaults(func=_freeze)
+    serving = commands.add_parser("serve", help="start the research desk HTTP service")
+    serving.set_defaults(func=_serve)
+    running = commands.add_parser(
+        "run", help="launch a confirmed plan on the local desk"
+    )
+    running.add_argument(
+        "--plan", required=True, help="JSON plan issued by the desk, or - for stdin"
+    )
+    running.add_argument(
+        "--confirm",
+        required=True,
+        help="single-use confirmation token issued by the desk",
+    )
+    running.add_argument("--ack-no-retention", action="store_true")
+    running.add_argument("--ack-non-reproducible", action="store_true")
+    running.set_defaults(func=_run)

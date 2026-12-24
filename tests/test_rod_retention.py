@@ -13,7 +13,8 @@ import pytest
 
 from sew.insight import capture
 from sew.insight.queries import search_round
-from sew.providers import HttpResponse
+from sew.providers import CredentialResolver, HttpResponse
+from sew.rod import credentials as rod_credentials
 from sew.rod.attestations import AttestationStore
 from sew.rod.credentials import CHECKS, RunKeys, check_key, redact
 from sew.rod.deployment import Deployment
@@ -45,6 +46,22 @@ def offline(monkeypatch):
 
     monkeypatch.setattr(socket, "socket", no_network)
     monkeypatch.setattr(socket, "create_connection", no_network)
+
+
+@pytest.fixture(autouse=True)
+def no_host_keys(monkeypatch, tmp_path):
+    """Host-key routes find no key, as on an offline runner; patch one to supply it."""
+    absent = tmp_path / "no-host-keys"
+    empty = {
+        "SEW_CONFIG": str(absent / "sew.yaml"),
+        "SEW_ENV_FILE": str(absent / ".env"),
+    }
+
+    class NoHostKeys(CredentialResolver):
+        def __init__(self, *, environ=None, **kwargs):
+            super().__init__(environ=empty if environ is None else environ, **kwargs)
+
+    monkeypatch.setattr(rod_credentials, "CredentialResolver", NoHostKeys)
 
 
 @pytest.fixture
@@ -316,12 +333,16 @@ def test_empty_private_search_settles_known_credits(deployment, store, keys):
     )
 
     def collect(local):
-        return local.collect(
+        cell = local.collect(
             research.setups[0], local.plan["frozen_set"]["questions"][0]
         )
 
+        assert cell["status"] == "empty"
+        assert not cell.get("items")
+
     receipt = run(research, deployment, store, fake, keys, collect)
-    assert receipt.reason == "collection_failed"
+    assert receipt.status == "succeeded"
+    assert receipt.reason is None
     assert not receipt.cost_unknown
     assert receipt.cost_usd == deployment.prices.vendors["firecrawl"]["usd_per_credit"]
 
@@ -830,17 +851,32 @@ def test_resolved_host_key_is_redacted(keys, caplog):
     assert not caplog.records
 
 
+def test_host_keys_ignore_the_test_host(monkeypatch, tmp_path):
+    monkeypatch.setenv("SEW_XAI_API_KEY", uuid4().hex)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".env").write_text(f"SEW_OPENAI_API_KEY={uuid4().hex}\n")
+    with RunKeys("host").scope() as scope:
+        for credential in ("xai", "openai"):
+            with pytest.raises(RodError, match="direct API key"):
+                scope.resolve(credential)
+
+
 def test_xai_http_error_does_not_claim_missing_attestation(deployment, store, keys):
     research = request("xai-grok.research")
     transport = FakeTransport(xai_response(), HttpResponse(503, {"error": "outage"}))
 
+    collected = []
+
     def pipeline(local):
-        return local.collect(
+        cell = local.collect(
             research.setups[0], local.plan["frozen_set"]["questions"][0]
         )
+        collected.append(cell["status"])
+        return cell
 
     receipt = run(research, deployment, store, transport, keys, pipeline)
-    assert receipt.reason == "collection_failed"
+    assert collected == ["temporarily_unavailable"]
+    assert receipt.reason is None
     assert len(transport.requests) == 2
 
 
@@ -891,27 +927,43 @@ def test_zdr_admission_includes_xai_probe(deployment):
     assert 'ZDR probes' in decision['budget']['reason']
 
 
-@pytest.mark.parametrize('basis, known', [('usage', True), ('estimate', False)])
+@pytest.mark.parametrize("failed_status, known", [(429, True), (503, False)])
 def test_partial_private_collection_keeps_evidence_and_meters_cost(
-    deployment, store, keys, monkeypatch, basis, known
+    deployment, store, keys, monkeypatch, failed_status, known
 ):
     from sew.rod import runtime
 
-    research = request('brave.search.split', retention='no_capture')
-    cell = {'status': 'partial', 'cost': {'usd': 0.01, 'basis': basis}, 'items': [{}]}
-    monkeypatch.setattr(runtime, 'execute_cell', lambda *args, **kwargs: cell)
+    setup = "brave.search.split"
+    research = request(setup, retention="no_capture")
+    measured_cost = 0.01
+    transport = FakeTransport(
+        HttpResponse(200, {"total_cost_usd": measured_cost}),
+        HttpResponse(failed_status, {}),
+    )
+    cell = {"status": "partial", "items": [{}]}
+
+    def execute_partial_cell(profile, question, *, transport, **kwargs):
+        url = "https://api.search.brave.com/res/v1/llm/context"
+        for query in ("lighting standards", "museum lighting"):
+            transport.request(
+                "POST", url, headers={}, json_body={"q": query}, timeout_seconds=1
+            )
+        return cell
+
+    monkeypatch.setattr(runtime, "execute_cell", execute_partial_cell)
 
     def collect(local):
         before = local._remaining
-        assert local.collect(research.setups[0], local.plan['frozen_set']['questions'][0]) == cell
-        upper = private_collection_upper(deployment.setups[research.setups[0]], deployment.prices)
-        assert local._remaining == pytest.approx(before - (0.01 if known else upper))
-        return {'ok': True}
+        assert local.collect(setup, local.plan["frozen_set"]["questions"][0]) == cell
+        upper = private_collection_upper(deployment.setups[setup], deployment.prices)
+        assert local._remaining == pytest.approx(before - (measured_cost if known else upper))
+        return {"ok": True}
 
-    receipt = run(research, deployment, store, FakeTransport(), keys, collect)
+    receipt = run(research, deployment, store, transport, keys, collect)
     assert receipt.reason is None
+    assert len(transport.requests) == 2
     assert receipt.cost_unknown is not known
-    assert receipt.cost_usd == (0.01 if known else 0)
+    assert receipt.cost_usd == pytest.approx(measured_cost)
 
 
 def test_inflight_spend_and_model_slots_are_reserved(deployment):

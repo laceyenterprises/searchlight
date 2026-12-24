@@ -3,9 +3,23 @@
   "file": "research-desk.md",
   "title": "Research desk private state",
   "lane": "Searchlight research desk",
-  "db": "Private run receipts and host attestations (SQLite)",
-  "summary": "Content-free run receipts mirrored as JSON and separate admin-managed host account attestations.",
+  "db": "Desk jobs, topic drafts, private run receipts and host attestations (SQLite)",
+  "summary": "Desk job and topic state, content-free receipts and separate admin-managed host account attestations.",
   "tables": [
+    {
+      "name": "jobs",
+      "purpose": "Track desk runs and persist standard plans for checkpoint recovery.",
+      "primaryKey": "id",
+      "keyFields": ["id:TEXT", "owner:TEXT", "record:TEXT", "plan:TEXT"],
+      "references": []
+    },
+    {
+      "name": "topics",
+      "purpose": "Track expansions and store editable and frozen standard topic drafts.",
+      "primaryKey": "id",
+      "keyFields": ["id:TEXT", "owner:TEXT", "record:TEXT", "draft:TEXT"],
+      "references": []
+    },
     {
       "name": "receipts",
       "purpose": "Retain setup, metering and lifecycle metadata for private runs.",

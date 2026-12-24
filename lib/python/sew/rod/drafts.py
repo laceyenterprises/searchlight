@@ -111,6 +111,7 @@ def expand(
     acknowledged_non_reproducible: bool = False,
     record_receipt: Callable[[dict], None] | None = None,
     byok: Mapping[str, str] | None = None,
+    draft_id: str | None = None,
 ) -> Draft:
     """Admit and meter a single call. The caller settles the operation."""
     keys = RunKeys(options.keys, byok) if byok is not None else None
@@ -128,6 +129,7 @@ def expand(
             acknowledged_non_reproducible,
             record_receipt,
             keys,
+            draft_id,
         )
 
 
@@ -142,6 +144,7 @@ def _expand(
     acknowledged_non_reproducible,
     record_receipt,
     keys,
+    draft_id,
 ):
     decision = evaluate(options, deployment, budget_context)
     if not decision["available"]:
@@ -169,7 +172,12 @@ def _expand(
         raise RodError("The budget did not admit the expansion cap.")
 
     draft = Draft(
-        uuid4().hex, "expanding", topic, options.retention, options.keys, None
+        draft_id or uuid4().hex,
+        "expanding",
+        topic,
+        options.retention,
+        options.keys,
+        None,
     )
     basis = decision["expansion"].get("zdr")
     call = ExpansionCall(
@@ -260,7 +268,10 @@ def encode_topic(topic: Topic) -> str:
 def freeze(draft: Draft, *, questions: list[str] | None = None) -> Draft:
     """Freeze reviewed questions with the same document contract as TRP."""
     draft.require_current()
-    if draft.state != "awaiting_review" or draft.reviewed is None:
+    if draft.reviewed is None or (
+        draft.state != "awaiting_review"
+        and not (draft.state == "frozen" and questions is not None)
+    ):
         raise RodError("Only a topic draft awaiting review can be frozen.")
     reviewed = draft.reviewed
     if questions is not None:
@@ -278,6 +289,10 @@ def freeze(draft: Draft, *, questions: list[str] | None = None) -> Draft:
         reviewed=reviewed,
         set_id=draft.id,
         topic_digest=sha256(encode_topic(draft.topic).encode("utf-8")),
-        expansion_digest=sha256(json_bytes(topic_document(draft.reviewed))),
+        expansion_digest=(
+            draft.frozen_set["expansion_digest"]
+            if draft.frozen_set is not None
+            else sha256(json_bytes(topic_document(draft.reviewed)))
+        ),
     )
     return replace(draft, state="frozen", reviewed=reviewed, frozen_set=document)
