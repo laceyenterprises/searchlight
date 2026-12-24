@@ -388,12 +388,18 @@ def test_admission_and_provider_hooks_wrap_every_call(
         assert record["state"] == "queued"
         assert events == [("admit", 5)]
         desk._executor.drain()
-        assert desk.run(OWNER, record["id"], None)["state"] == (
-            "failed" if error else "succeeded"
+        held = error is TimeoutError and retention == "standard"
+        current = desk.run(OWNER, record["id"], None)
+        assert current["state"] == (
+            "held" if held else "failed" if error else "succeeded"
         )
-        entries = events[1:-1]
+        if held:
+            assert current["reason"] == "collection_temporarily_unavailable"
+            entries = events[1:]
+        else:
+            assert events[-1] == ("settle",)
+            entries = events[1:-1]
         assert len(entries) == 3 * len(transport.calls)
-        assert events[-1] == ("settle",)
         seen = set()
         for start, provider, finish in zip(
             entries[::3], entries[1::3], entries[2::3], strict=True
@@ -440,7 +446,8 @@ def test_expansion_hooks(config, monkeypatch, retention, error):
         )
         assert record["state"] == "expanding"
         assert events == [("admit", 0.25)]
-        desk._executor.drain()
+        assert not desk._executor.tasks
+        desk._expansions.drain()
         _, started, sent, finished, settled = events
         assert (
             started[0] == "start"
@@ -803,6 +810,84 @@ def _two_setups(cfg):
     return replace(cfg, deployment=deployment), ["xai-grok.research", second]
 
 
+@pytest.mark.parametrize(
+    "outcome", ["resume", "expire-on-resume", "expire-on-restart", "refused", "empty"]
+)
+def test_collection_preserves_earlier_cell(config, monkeypatch, outcome):
+    make, _ = config
+    cfg, setups = _two_setups(make())
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    monkeypatch.setattr(
+        "sew.rod.credentials.CredentialResolver.resolve",
+        lambda *_: ("fixture-host-key", "fixture"),
+    )
+    events = []
+
+    class Provider(FakeTransport):
+        def request(self, method, url, **kwargs):
+            result = super().request(method, url, **kwargs)
+            if len(self.calls) != 2:
+                return result
+            if outcome == "refused":
+                return HttpResponse(403, {})
+            if outcome == "empty":
+                return HttpResponse(200, {"output_text": ""})
+            return HttpResponse(503, {})
+
+    sent = Provider()
+    desk = Desk(cfg, transport=sent)
+    monkeypatch.setattr(desk.store, "budget_hooks", lambda *_: Hooks(events))
+    try:
+        work = {
+            **request(keys="host"),
+            "diligence": "cited",
+            "setups": setups,
+            "budget": {"max_usd": 12},
+        }
+        planned = desk.make_plan(OWNER, {"request": work})
+        identifier = desk.launch(OWNER, {"confirm_token": planned["confirm_token"]})[
+            "id"
+        ]
+        desk._executor.drain()
+        record = desk.run(OWNER, identifier, None)
+        assert len(sent.calls) == 2
+        if outcome in {"refused", "empty"}:
+            assert record["state"] == "succeeded", record
+            return
+        assert (record["state"], record["reason"]) == (
+            "held",
+            "collection_temporarily_unavailable",
+        )
+        assert events[-1][0] == "finish" and events[-1][-1] == "unknown"
+        if outcome == "expire-on-resume":
+            monkeypatch.setattr(desk_module, "seconds_until_deadline", lambda *_: -1)
+            with pytest.raises(desk_module.Refusal, match="deadline_exceeded"):
+                desk.resume(OWNER, identifier, {})
+            assert events[-1] == ("settle",)
+        else:
+            desk.close()
+            if outcome == "expire-on-restart":
+                monkeypatch.setattr(
+                    desk_module, "seconds_until_deadline", lambda *_: -1
+                )
+            desk = Desk(cfg, transport=sent)
+        if outcome != "resume":
+            record = desk.run(OWNER, identifier, None)
+            assert (record["state"], record["reason"]) == (
+                "failed",
+                "deadline_exceeded",
+            )
+            assert len(sent.calls) == 2
+            return
+        assert desk.run(OWNER, identifier, None)["reason"] == record["reason"]
+        desk.resume(OWNER, identifier, {})
+        desk._executor.drain()
+        assert desk.run(OWNER, identifier, None)["state"] == "succeeded"
+        assert len(sent.calls) == 3
+    finally:
+        desk.close()
+
+
 def test_host_restart_reuses_completed_cells(config, monkeypatch):
     make, _ = config
     cfg, setups = _two_setups(make())
@@ -884,10 +969,16 @@ def test_cli_launch_uses_same_confirmation_and_acknowledgements(
 
 
 @pytest.mark.parametrize(
-    ("retention", "outages"), [("standard", 1), ("standard", 3), ("no_capture", 1)]
+    ("retention", "outages", "outage_stage"),
+    [
+        ("standard", 1, "extract"),
+        ("standard", 3, "extract"),
+        ("standard", 3, "rubric"),
+        ("no_capture", 1, "extract"),
+    ],
 )
 def test_publication_pipeline_uses_existing_grading_and_evidence(
-    config, monkeypatch, retention, outages
+    config, monkeypatch, retention, outages, outage_stage
 ):
     make, _ = config
     cfg, setups = _two_setups(make())
@@ -915,8 +1006,9 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
         collection_calls = 0
         outages_remaining = outages
         inventory_limits = []
+        inventory_timeouts = []
 
-        def request(self, method, url, *, json_body, **_):
+        def request(self, method, url, *, json_body, timeout_seconds, **_):
             if "api.x.ai" in url:
                 self.collection_calls += 1
                 return HttpResponse(
@@ -926,7 +1018,11 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
             contract = payload["response_contract"]
             if key := next(iter(contract)):
                 if key == "claims":
-                    if "report" not in payload and self.outages_remaining:
+                    if (
+                        outage_stage == "extract"
+                        and "report" not in payload
+                        and self.outages_remaining
+                    ):
                         self.outages_remaining -= 1
                         if retention == "no_capture":
                             raise TimeoutError
@@ -955,6 +1051,14 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
                         ]
                     }
                 elif key in {"supported", "present"}:
+                    if (
+                        key == "supported"
+                        and outage_stage == "rubric"
+                        and self.inventory_limits
+                        and self.outages_remaining
+                    ):
+                        self.outages_remaining -= 1
+                        return HttpResponse(503, {})
                     reply = {key: dict.fromkeys(contract[key], 1)}
                 elif key == "value":
                     reply = {
@@ -994,6 +1098,7 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
                     json_body.get("max_tokens") or json_body["max_completion_tokens"]
                 )
                 self.inventory_limits.append(limit)
+                self.inventory_timeouts.append(timeout_seconds)
                 # Approximate a provider's output budget with whitespace tokens.
                 words = text.split()
                 assert len(words) > 2048
@@ -1051,15 +1156,13 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
                 "held",
                 "model_temporarily_unavailable",
             )
-            assert held["accounting"]["model_calls"] == 3
+            if outage_stage == "extract":
+                assert held["accounting"]["model_calls"] == 3
+            else:
+                assert held["accounting"]["model_calls"] > 3
             desk.close()
             desk = Desk(cfg, transport=models)
             assert desk.run(OWNER, identifier, None)["reason"] == held["reason"]
-            with monkeypatch.context() as expired:
-                expired.setattr(desk_module, "seconds_until_deadline", lambda *_: -1)
-                with pytest.raises(desk_module.Refusal, match="deadline_exceeded"):
-                    desk.resume(OWNER, identifier, {"byok": fresh_keys()})
-                assert desk.run(OWNER, identifier, None)["state"] == "held"
             desk.resume(OWNER, identifier, {"byok": fresh_keys()})
             desk._executor.drain()
         current = desk.run(OWNER, identifier, None)
@@ -1069,6 +1172,7 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
         initial, expanded, other_report = models.inventory_limits
         assert initial == other_report > 6000
         assert expanded == 2 * initial
+        assert models.inventory_timeouts == [300, 300, 300]
         report = desk.report(OWNER, record["id"], None)["json"]
         assert models.malformed == {"claims", "answer"}
         assert report["briefs"][0]["answer"]

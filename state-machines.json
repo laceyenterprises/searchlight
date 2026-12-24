@@ -1331,6 +1331,20 @@
           "codeSource": "lib/python/sew/rod/desk.py:_recover"
         },
         {
+          "id": "searchlight.rod-job.hold-collection-unavailable",
+          "from": "collecting",
+          "to": "held",
+          "trigger": "hold-collection-unavailable",
+          "codeSource": "lib/python/sew/rod/desk.py:_work"
+        },
+        {
+          "id": "searchlight.rod-job.expire-held",
+          "from": "held",
+          "to": "failed",
+          "trigger": "expire-held",
+          "codeSource": "lib/python/sew/rod/desk.py:_expire_hold"
+        },
+        {
           "id": "searchlight.rod-job.hold-model-unavailable-collecting",
           "from": "collecting",
           "to": "held",

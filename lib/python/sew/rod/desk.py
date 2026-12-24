@@ -27,7 +27,7 @@ from .pipeline import (
 from .planner import plan
 from .request import RodError, finite_amount, validate_request
 from .retention import Receipt
-from .runtime import ModelTemporarilyUnavailable
+from .runtime import PROVIDER_HOLD_REASONS
 from .transport import TransportError
 
 
@@ -114,6 +114,9 @@ class Desk:
         self.transport = transport
         self.kernel = kernel
         self._executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="desk")
+        self._expansions = ThreadPoolExecutor(
+            max_workers=2, thread_name_prefix="desk-topic"
+        )
         self._active = {}
         try:
             self._recover()
@@ -126,6 +129,7 @@ class Desk:
             for control in self._active.values():
                 control.stopping.set()
         self._executor.shutdown(wait=True)
+        self._expansions.shutdown(wait=True)
         self.store.close()
 
     def _recover(self):
@@ -144,8 +148,13 @@ class Desk:
                 elif (
                     record["retention"] == "standard"
                     and record["state"] not in TERMINAL
-                    and record["reason"] != "model_temporarily_unavailable"
                 ):
+                    if record["state"] == "held" and self._expire_hold(
+                        owner, record, document
+                    ):
+                        continue
+                    if record["reason"] in PROVIDER_HOLD_REASONS:
+                        continue
                     hooks = self.store.hooks("run", owner, identifier)
                     if record["keys"] == "byok":
                         self._set_state(record, "held", "keys_required")
@@ -292,7 +301,7 @@ class Desk:
             )
         if retention != "standard":
             self.store.artifacts.put(owner, f"topic:{identifier}", draft)
-        self._executor.submit(
+        self._expansions.submit(
             self._expand, owner, draft, options, dict(byok), hooks, record, context
         )
         return record
@@ -458,18 +467,19 @@ class Desk:
                         )
                     self._finish(control, "succeeded", None)
                     return
-        except ModelTemporarilyUnavailable as exc:
-            reason = exc.reason
-            if document["retention"] == "standard":
-                state = "held"
         except TransportError as exc:
-            if exc.reason in {
+            if exc.reason in PROVIDER_HOLD_REASONS:
+                reason = exc.reason
+                if document["retention"] == "standard":
+                    state = "held"
+            elif exc.reason in {
                 "deadline_exceeded",
                 "run_model_call_limit",
                 "run_budget_exhausted",
                 "zdr_preflight_unavailable",
                 "zdr_attestation_required",
                 "collection_failed",
+                "never_send_blocked",
                 "model_call_failed",
                 "credential_in_response",
                 "kernel_unavailable",
@@ -561,24 +571,33 @@ class Desk:
                 )
             return self.run(owner, identifier, None)
 
+    def _expire_hold(self, owner, record, document):
+        remaining = seconds_until_deadline(document, record)
+        if remaining is None or remaining > 0:
+            return False
+        identifier = record["id"]
+        self._set_state(record, "failed", "deadline_exceeded")
+        self.store.put_job(owner, record, document)
+        self.store.save_receipt(identifier, record["receipt"])
+        self.store.hooks("run", owner, identifier).settle()
+        return True
+
     def resume(self, owner, identifier, body):
         with self.store.lock:
             with self.store.transaction():
                 record, document = self._job(owner, identifier, write=True)
-                if record["state"] != "held" or record["reason"] not in {
-                    "keys_required",
-                    "model_temporarily_unavailable",
-                }:
+                if record["state"] != "held" or record["reason"] not in (
+                    PROVIDER_HOLD_REASONS | {"keys_required"}
+                ):
                     raise Refusal(409, "The run is not ready to resume.")
-                remaining = seconds_until_deadline(document, record)
-                if remaining is not None and remaining <= 0:
-                    raise Refusal(
-                        409, "The run deadline has expired (deadline_exceeded)."
-                    )
-                byok = body.get("byok", {})
-                validate_keys(record["keys"], byok, document, self.deployment)
-                self._set_state(record, "queued")
-                self.store.put_job(owner, record, document)
+                expired = self._expire_hold(owner, record, document)
+                if not expired:
+                    byok = body.get("byok", {})
+                    validate_keys(record["keys"], byok, document, self.deployment)
+                    self._set_state(record, "queued")
+                    self.store.put_job(owner, record, document)
+            if expired:
+                raise Refusal(409, "The run deadline has expired (deadline_exceeded).")
             self._queue(
                 owner,
                 record,

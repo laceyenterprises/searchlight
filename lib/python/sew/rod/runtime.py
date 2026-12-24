@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections.abc import Mapping
 from dataclasses import replace
@@ -44,6 +45,28 @@ class ModelCallFailed(TransportError):
 class ModelTemporarilyUnavailable(ModelCallFailed):
     def __init__(self):
         super().__init__("model_temporarily_unavailable")
+
+
+PROVIDER_HOLD_REASONS = {
+    "model_temporarily_unavailable",
+    "collection_temporarily_unavailable",
+}
+
+
+def _transient_collection(outcome):
+    if outcome.get("status") in {
+        "timeout",
+        "rate_limited",
+        "transport_error",
+        "pre_send_error",
+    }:
+        return True
+    return bool(
+        re.fullmatch(
+            r"(?:(?:poll|result)_)?http_(?:408|429|5[0-9]{2}|none)",
+            outcome.get("error_class") or "",
+        )
+    )
 
 
 class LocalRun:
@@ -253,7 +276,19 @@ class LocalRun:
             model_call=bool(profile.harness),
             http_meter=None if profile.harness or profile.poll else meter_http,
         )
-        if cell.get("status") not in {"ok", "partial"}:
+        if self._http.failure:
+            raise TransportError(self._http.failure)
+        status = cell.get("status")
+        if status == "ok" or (status == "partial" and cell.get("items")):
+            return cell
+        transient = _transient_collection(cell) or any(
+            _transient_collection(call)
+            for round_ in cell.get("search_rounds", ())
+            for call in round_
+        )
+        if transient and self.plan["retention"] == "standard":
+            raise TransportError("collection_temporarily_unavailable")
+        if transient:
             raise TransportError("collection_failed")
         return cell
 
@@ -291,10 +326,13 @@ class LocalRun:
                 }
             )
 
+        # Keep the existing ceiling for small replies and allow time for long inventories.
+        output_timeout = max(120, min(300, max_output_tokens / 20))
+
         def send():
-            timeout = (
-                min(120, self._deadline - time.monotonic()) if self._deadline else 120
-            )
+            timeout = output_timeout
+            if self._deadline is not None:
+                timeout = min(timeout, self._deadline - time.monotonic())
             try:
                 return self._http.request(
                     "POST",

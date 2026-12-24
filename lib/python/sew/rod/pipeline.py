@@ -18,7 +18,7 @@ from ..judge_transport import JudgeTransportError
 from ..kernel import HostKernel, KernelError, run_units
 from ..kernel.contract import parse_timestamp
 from ..topic.artifacts import json_bytes, sha256, write_artifact
-from ..topic.catalog import parse_topic
+from ..topic.catalog import TopicError, parse_topic
 from ..topic.brief import _question_brief
 from ..topic.citations import check_answer
 from ..topic.grade import _redact_stance_text, stance_pairs, source_tier
@@ -374,7 +374,10 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
     def model(target, limit, *, grow_on_length=False):
         def send(payload):
             nonlocal limit
-            body = local.model(target, payload, max_output_tokens=limit)
+            try:
+                body = local.model(target, payload, max_output_tokens=limit)
+            except TopicError:
+                raise TransportError("never_send_blocked") from None
             if grow_on_length and _output_limit_reached(target, body):
                 limit = min(MAX_MODEL_OUTPUT_TOKENS, 2 * limit)
                 raise JudgeTransportError("model_output_limit", retryable_reply=True)
@@ -411,6 +414,8 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
                 raise exc.__cause__ from None
 
         def gap(payload):
+            if guard.match(payload) is not None:
+                return None, {"model_calls": 0, "status": "blocked_term"}
             try:
                 return query(payload), {"model_calls": 1, "status": "ok"}
             except (JudgeTransportError, ModelCallFailed):
@@ -424,15 +429,34 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             avoid_domains=topic.sources.avoid,
         )
 
-    cells = {}
+    def capture(url):
+        try:
+            return local.capture(url)
+        except TopicError:
+            return {"status": "capture_failed"}
+
+    cells, available = {}, set()
     for index, cell in enumerate(document["cells"], 1):
         qid, arm = cell["question_id"], cell["arm_id"]
         if deployment.setups[arm].profile.sha256 != cell["profile_digest"]:
             raise TransportError("profile_changed")
-        cells[qid, arm] = checkpoints.get(
-            f"cell:{qid}:{arm}", lambda: collect(qid, arm)
-        )
+        cell = checkpoints.get(f"cell:{qid}:{arm}", lambda: collect(qid, arm))
+        if cell.get("status") in {"ok", "partial"}:
+            if deployment.setups[arm].profile.kind == "results":
+                items = [
+                    item for item in cell.get("items", ()) if guard.match(item) is None
+                ]
+                cell = {**cell, "items": items}
+                if items:
+                    available.add((qid, arm))
+            elif (material := rubric_reports.native_material(cell)) and guard.match(
+                material
+            ) is None:
+                available.add((qid, arm))
+        cells[qid, arm] = cell
         control.progress("collect", index, len(document["cells"]))
+    if not available:
+        raise TransportError("collection_failed")
 
     claims = defaultdict(list)
     clusters, pages, pairs, sources, pool = {}, {}, {}, {}, {}
@@ -443,6 +467,9 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             "grading-seed", lambda: random.SystemRandom().getrandbits(32)
         )
         for index, ((qid, arm), cell) in enumerate(cells.items(), 1):
+            if (qid, arm) not in available:
+                control.progress("extract", index, len(cells))
+                continue
             extracted = checkpoints.get(
                 f"extract:{qid}:{arm}",
                 lambda: grade.extract_cell(
@@ -463,9 +490,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
                 texts[claim["url"]].add(claim["text"])
         verified = {}
         for index, (url, values) in enumerate(sorted(texts.items()), 1):
-            page = pages[url] = checkpoints.get(
-                f"page:{url}", lambda: local.capture(url)
-            )
+            page = pages[url] = checkpoints.get(f"page:{url}", lambda: capture(url))
             sources[url] = _source(
                 url, topic.sources.prefer, [q["text"] for q in questions.values()]
             )
@@ -552,7 +577,9 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
     control.update("writing")
     reports = {}
     for (qid, arm), cell in cells.items():
-        if deployment.setups[arm].profile.kind == "results":
+        if (qid, arm) not in available:
+            reports[qid, arm] = ("", [])
+        elif deployment.setups[arm].profile.kind == "results":
             material = checkpoints.get(
                 f"report:{qid}:{arm}",
                 lambda: grade._ask(
@@ -729,7 +756,11 @@ def _publication(
         normalized[key] = {"report": report, "words": rubric_reports.length(report)}
         materials[key] = ("written", text, urls)
     fact_batches = {
-        qid: list(rubric._fact_batches(pool[qid]["facts"], pages, blinding[qid]))
+        qid: list(
+            rubric._fact_batches(
+                pool.get(qid, {}).get("facts", []), pages, blinding[qid]
+            )
+        )
         for qid in questions
     }
     schedule = rubric._plan(

@@ -238,9 +238,15 @@ def audit(src):
     assert "self._set_state(record, 'held', 'keys_required')" in desk
     assert "self._set_state(record, 'queued')" in desk
     assert "self._set_state(record, 'failed', 'not_resumable')" in desk
-    assert "record['retention'] != 'standard' and record['state'] not in TERMINAL" in desk
-    assert "except ModelTemporarilyUnavailable as exc:" in desk
-    assert "if document['retention'] == 'standard':\n                state = 'held'" in desk
+    assert (
+        "record['retention'] != 'standard' and record['state'] not in TERMINAL" in desk
+    )
+    assert "if exc.reason in PROVIDER_HOLD_REASONS:" in desk
+    assert "self._set_state(record, 'failed', 'deadline_exceeded')" in desk
+    assert (
+        "if document['retention'] == 'standard':\n                    state = 'held'"
+        in desk
+    )
     stages = ("collecting", "grading", "writing")
     active = ("queued", "held", *stages)
     result["searchlight.rod-job"] = [
@@ -255,6 +261,8 @@ def audit(src):
         ("resume", "held", "queued"),
         *((f"hold-{stage}", stage, "held") for stage in stages),
         *((f"hold-model-unavailable-{stage}", stage, "held") for stage in stages),
+        ("hold-collection-unavailable", "collecting", "held"),
+        ("expire-held", "held", "failed"),
         *((f"release-{stage}", "held", stage) for stage in stages),
         *((f"cancel-{stage}", stage, "cancelled") for stage in active),
         *((f"fail-{stage}", stage, "failed") for stage in active),
