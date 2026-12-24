@@ -141,6 +141,21 @@ class JobStore:
             for key, owner, record, content in rows
         ]
 
+    def visible_jobs(self, owner):
+        with self.lock:
+            rows = self.db.execute(
+                """
+                SELECT record FROM jobs
+                WHERE owner = ? OR (
+                    json_extract(record, '$.retention') = 'standard'
+                    AND json_extract(record, '$.sharing') = 'team'
+                )
+                ORDER BY rowid DESC
+                """,
+                (owner,),
+            ).fetchall()
+        return [json.loads(record) for (record,) in rows]
+
     def put_job(self, owner, record, plan):
         self.db.execute(
             "INSERT INTO jobs VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET record=excluded.record, plan=excluded.plan",

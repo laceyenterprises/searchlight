@@ -2333,7 +2333,11 @@
     "rod/runtime.py": [
       "cell.get('status') in {'ok', 'partial', 'empty', 'refused'}",
       "cell.get('status') not in {'ok', 'partial'}",
-      "response.status_code != 200"
+      "response.status_code != 200",
+      "status = response.status_code",
+      "status == 200",
+      "status in (401, 403)",
+      "status in (408, 429)"
     ],
     "rod/transport.py": [
       "response.status_code == 403"
@@ -2353,6 +2357,7 @@
       "sources[url]['capture_status'] = page['status']",
       "state['status'] == 'held'",
       "state['status'] in TERMINAL",
+      "status: 'model_error'",
       "status: 'ok'"
     ]
   },

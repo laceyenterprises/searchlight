@@ -531,13 +531,9 @@ class Desk:
         return record, document
 
     def runs(self, owner, fetch_site):
-        visible = []
-        for _, actual, record, _ in reversed(self.store.rows("jobs")):
-            if actual == owner or (
-                record["retention"] == "standard" and record["sharing"] == "team"
-            ):
-                self._private_read(record, fetch_site)
-                visible.append(record)
+        visible = self.store.visible_jobs(owner)
+        for record in visible:
+            self._private_read(record, fetch_site)
         return visible
 
     def run(self, owner, identifier, fetch_site):
