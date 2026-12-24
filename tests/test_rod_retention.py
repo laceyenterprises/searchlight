@@ -927,27 +927,43 @@ def test_zdr_admission_includes_xai_probe(deployment):
     assert 'ZDR probes' in decision['budget']['reason']
 
 
-@pytest.mark.parametrize('basis, known', [('usage', True), ('estimate', False)])
+@pytest.mark.parametrize("failed_status, known", [(429, True), (503, False)])
 def test_partial_private_collection_keeps_evidence_and_meters_cost(
-    deployment, store, keys, monkeypatch, basis, known
+    deployment, store, keys, monkeypatch, failed_status, known
 ):
     from sew.rod import runtime
 
-    research = request('brave.search.split', retention='no_capture')
-    cell = {'status': 'partial', 'cost': {'usd': 0.01, 'basis': basis}, 'items': [{}]}
-    monkeypatch.setattr(runtime, 'execute_cell', lambda *args, **kwargs: cell)
+    setup = "brave.search.split"
+    research = request(setup, retention="no_capture")
+    measured_cost = 0.01
+    transport = FakeTransport(
+        HttpResponse(200, {"total_cost_usd": measured_cost}),
+        HttpResponse(failed_status, {}),
+    )
+    cell = {"status": "partial", "items": [{}]}
+
+    def execute_partial_cell(profile, question, *, transport, **kwargs):
+        url = "https://api.search.brave.com/res/v1/llm/context"
+        for query in ("lighting standards", "museum lighting"):
+            transport.request(
+                "POST", url, headers={}, json_body={"q": query}, timeout_seconds=1
+            )
+        return cell
+
+    monkeypatch.setattr(runtime, "execute_cell", execute_partial_cell)
 
     def collect(local):
         before = local._remaining
-        assert local.collect(research.setups[0], local.plan['frozen_set']['questions'][0]) == cell
-        upper = private_collection_upper(deployment.setups[research.setups[0]], deployment.prices)
-        assert local._remaining == pytest.approx(before - (0.01 if known else upper))
-        return {'ok': True}
+        assert local.collect(setup, local.plan["frozen_set"]["questions"][0]) == cell
+        upper = private_collection_upper(deployment.setups[setup], deployment.prices)
+        assert local._remaining == pytest.approx(before - (measured_cost if known else upper))
+        return {"ok": True}
 
-    receipt = run(research, deployment, store, FakeTransport(), keys, collect)
+    receipt = run(research, deployment, store, transport, keys, collect)
     assert receipt.reason is None
+    assert len(transport.requests) == 2
     assert receipt.cost_unknown is not known
-    assert receipt.cost_usd == (0.01 if known else 0)
+    assert receipt.cost_usd == pytest.approx(measured_cost)
 
 
 def test_inflight_spend_and_model_slots_are_reserved(deployment):

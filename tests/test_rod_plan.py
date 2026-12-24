@@ -143,7 +143,7 @@ def test_diligence_steps_and_caps(deployment):
             setups=["brave.search", "parallel.research.pro"],
             diligence="verified",
             publication_grade=True,
-            budget={"max_usd": 50, "max_model_calls": 80, "deadline_minutes": 10},
+            budget={"max_usd": 50, "max_model_calls": 400, "deadline_minutes": 10},
         )
     )
     published = plan(verified, replace(deployment, reference_tier=deployment.writer))
@@ -165,7 +165,7 @@ def test_diligence_steps_and_caps(deployment):
     } <= set(ids)
     assert published["caps"] == {
         "max_usd": 50,
-        "max_model_calls": 80,
+        "max_model_calls": 400,
         "deadline_minutes": 10,
     }
     retained = plan(replace(verified, retention="no_capture"), deployment)
@@ -402,12 +402,12 @@ def test_catalog_and_plan_cli_are_offline_and_read_config(
 def test_plan_refuses_call_cap_below_planned_calls(deployment):
     request = validate_request(request_document(
         routes=['search_writer'], setups=['brave.search'],
-        budget={'max_usd': 5, 'max_model_calls': 0},
+        budget={'max_usd': 5, 'max_model_calls': 5},
     ))
     decision = evaluate(request, deployment)
-    assert decision['planned_model_calls'] == 5
+    assert decision['planned_model_calls'] == 6
     assert not decision['budget']['available']
-    with pytest.raises(RodError, match='max_model_calls of at least 5'):
+    with pytest.raises(RodError, match='max_model_calls of at least 6'):
         plan(request, deployment)
 
 
