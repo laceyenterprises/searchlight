@@ -619,9 +619,10 @@ def test_byok_only_topic_expansion_carries_the_page_keys(tmp_path):
     assert [row["text"] for row in result["proposals"]] == [QUESTION]
     assert result["frozen"]["state"] == "frozen"
     assert result["frozen"]["frozen_set"] == result["reloaded"]["frozen_set"]
-    assert [q["text"] for q in result["frozen"]["frozen_set"]["questions"]] == [
-        QUESTION
-    ]
+    [question] = result["frozen"]["frozen_set"]["questions"]
+    assert question["text"] == QUESTION
+    assert question["generated"] is True
+    assert (question["id"], question["cluster"]) == ("draft0-01", "draft0")
     [body] = received
     provider = result["provider"]
     # The key arrives beside the request, never inside the topic or settings.

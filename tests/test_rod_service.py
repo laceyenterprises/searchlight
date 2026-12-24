@@ -837,9 +837,24 @@ def test_restart_host_byok_and_private(config, monkeypatch):
         host, byok, *private = with_restart
         second._executor.drain()
         assert second.run(OWNER, host, None)["state"] == "succeeded"
-        held = second.run(OWNER, byok, None)
-        assert held["reason"] == "keys_required"
-        assert held["key_providers"] == ["xai"]
+        with monkeypatch.context() as patch:
+            def load_policy(_desk):
+                pytest.fail("Held-run status must use the base setup catalog")
+
+            patch.setattr(Desk, "deployment", property(load_policy))
+            held = second.run(OWNER, byok, None)
+            assert held["reason"] == "keys_required"
+            assert held["can_write"] is True
+            assert held["key_providers"] == ["xai"]
+            patch.setattr(
+                second, "config", replace(cfg, deployment=replace(cfg.deployment, setups={}))
+            )
+            unavailable = second.run(OWNER, byok, None)
+            assert unavailable["reason"] == held["reason"]
+            assert unavailable["receipt"] == held["receipt"]
+            assert unavailable["can_write"] is True
+            assert "no longer available" in unavailable["resume_unavailable"]
+            assert "key_providers" not in unavailable
         assert all(
             second.run(OWNER, identifier, None)["reason"] == "not_resumable"
             for identifier in private

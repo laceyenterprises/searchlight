@@ -703,7 +703,7 @@ class Desk:
         write=False,
         fetch_site=None,
         shared_only=False,
-        include_resume_keys=False,
+        include_run_access=False,
     ):
         rows = self.store.rows("jobs", identifier)
         if not rows:
@@ -715,15 +715,23 @@ class Desk:
             raise missing()
         if not write:
             self._private_read(record, fetch_site)
-        if (
-            include_resume_keys
-            and actual == owner
-            and not shared_only
-            and document is not None
-            and record["state"] == "held"
-            and record["keys"] == "byok"
-        ):
-            record = {**record, "key_providers": key_providers(document, self.deployment)}
+        if include_run_access:
+            record = {**record, "can_write": actual == owner and not shared_only}
+            if (
+                record["can_write"]
+                and document is not None
+                and record["state"] == "held"
+                and record["keys"] == "byok"
+            ):
+                deployment = self.config.deployment
+                if any(
+                    cell["arm_id"] not in deployment.setups for cell in document["cells"]
+                ):
+                    record["resume_unavailable"] = (
+                        "A setup used by this run is no longer available."
+                    )
+                else:
+                    record["key_providers"] = key_providers(document, deployment)
         return record, document
 
     def runs(self, owner, fetch_site, *, limit, before):
@@ -740,7 +748,7 @@ class Desk:
             identifier,
             fetch_site=fetch_site,
             shared_only=shared_only,
-            include_resume_keys=True,
+            include_run_access=True,
         )[0]
 
     def cancel(self, owner, identifier):

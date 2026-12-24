@@ -17,7 +17,7 @@ function actions(record) {
     .map((node) => node.getAttribute("data-action"));
 }
 
-const base = { created_at: "2026-01-01T00:00:00Z", spend_usd: 0.5, progress: { collect: { done: 1, total: 4 } } };
+const base = { can_write: true, created_at: "2026-01-01T00:00:00Z", spend_usd: 0.5, progress: { collect: { done: 1, total: 4 } } };
 
 test("a running standard run can be cancelled and shared", () => {
   assert.deepEqual(actions({ ...base, state: "running", retention: "standard", sharing: "private" }), ["cancel-run", "toggle-sharing"]);
@@ -30,6 +30,18 @@ test("a held run offers resume beside cancel", () => {
 test("a finished no-capture run can be opened and discarded but not cancelled", () => {
   assert.deepEqual(actions({ ...base, state: "succeeded", retention: "none" }), ["open-report", "discard-report"]);
   assert.deepEqual(actions({ ...base, state: "failed", retention: "zdr" }), ["discard-report"]);
+});
+
+test("shared read-only runs retain report access without write controls", () => {
+  const record = { ...base, can_write: false, retention: "standard", sharing: "team" };
+  assert.deepEqual(actions({ ...record, state: "held" }), []);
+  assert.deepEqual(actions({ ...record, state: "succeeded" }), ["open-report"]);
+});
+
+test("a held run with a missing setup can still be cancelled", () => {
+  const record = { ...base, state: "held", retention: "standard", resume_unavailable: "Setup unavailable." };
+  assert.deepEqual(actions(record), ["cancel-run", "toggle-sharing"]);
+  assert.match(render(record).map((node) => node.textContent).join(" "), /Resume unavailable: Setup unavailable/);
 });
 
 test("run status, progress and spend render as text", () => {

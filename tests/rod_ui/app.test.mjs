@@ -203,7 +203,71 @@ function beginTopic(app, retention = "standard") {
 }
 
 const proposal = { id: "draft", state: "awaiting_review", reviewed: { questions: ["Which standard applies?"] } };
-const frozen = (questions = proposal.reviewed.questions) => ({ ...proposal, state: "frozen", frozen_set: { questions } });
+const frozen = (questions = proposal.reviewed.questions) => ({
+  ...proposal, state: "frozen", reviewed: { questions }, frozen_set: { questions: questions.map((text) => ({ text })) },
+});
+
+test("a stale frozen response cannot approve questions that differ from the editor", async (t) => {
+  const pending = deferred();
+  const original = proposal.reviewed.questions[0];
+  const revised = "Which revision applies?";
+  let saved = proposal;
+  let plannedQuestions;
+  let writes = 0;
+  const app = await browser(t, (_, path, body) => {
+    if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+    if (path === "/v1/topics/draft") return reply(saved);
+    if (path === "/v1/topics/draft/questions") {
+      saved = frozen(body.questions);
+      return ++writes === 2 ? pending.promise : reply(saved);
+    }
+    if (path === "/v1/plans" && body.request.input.topic_draft === saved.id) {
+      plannedQuestions = saved.frozen_set.questions;
+      return reply(planned());
+    }
+  });
+  const editQuestion = (value) => app.emit("proposal-table", "input", { dataset: { question: "0" }, value });
+  beginTopic(app);
+  await setImmediate();
+  app.action("freeze");
+  await setImmediate();
+  assert.equal(app.get("review-next").disabled, false);
+  editQuestion(revised);
+  app.action("freeze");
+  editQuestion(original);
+  pending.resolve(reply(saved));
+  await setImmediate();
+  app.action("freeze");
+  await setImmediate();
+  assert.match(app.get("error").textContent, /different frozen questions/);
+  assert.equal(app.get("review-next").disabled, true);
+  app.action("freeze");
+  await setImmediate();
+  assert.equal(app.get("review-next").disabled, false);
+  app.action("confirm");
+  await setImmediate();
+  assert.deepEqual(plannedQuestions, [{ text: original }]);
+  assert.equal(app.requests.filter(([, path]) => path === "/v1/plans").length, 1);
+});
+
+test("a lost freeze response recovers the saved proposals without replacing them", async (t) => {
+  let saved = proposal;
+  const app = await browser(t, (_, path, body) => {
+    if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+    if (path === "/v1/topics/draft") return reply(saved);
+    if (path === "/v1/topics/draft/questions") {
+      assert.deepEqual(body, {});
+      saved = frozen();
+      throw new TypeError("Response lost after commit");
+    }
+  });
+  beginTopic(app);
+  await setImmediate();
+  app.action("freeze");
+  await setImmediate();
+  assert.equal(app.get("review-next").disabled, false);
+  assert.equal(app.requests.filter(([, path]) => path.endsWith("/questions")).length, 1);
+});
 
 for (const edit of ["topic", "row"]) {
   test(`a delayed freeze cannot confirm a superseded ${edit}`, async (t) => {
@@ -432,6 +496,44 @@ test("admin saves refresh the catalog, budget and form evaluation", async (t) =>
   assert.equal(app.get("review").disabled, true);
 });
 
+test("changing the effective topic ID clears the ZDR attestation but keeps the expansion key", async (t) => {
+  const app = await browser(t, (_, path, body) => {
+    if (path === "/v1/topics" && body.request.zdr_self_attested.includes("openai")) {
+      return reply({ id: "draft", state: "expanding" });
+    }
+    if (path === "/v1/topics") return reply({ error: "The key needs a ZDR self-attestation." }, 400);
+    if (path === "/v1/topics/draft") return reply(proposal);
+  });
+  const acknowledge = () => {
+    for (const box of elements(app.get("expansion-acks"))) {
+      const ack = box.getAttribute("data-ack");
+      if (ack !== null) app.emit("expansion-acks", "change", { dataset: { ack }, checked: true });
+    }
+  };
+  app.emit("new-form", "change", { type: "checkbox", name: "topic", checked: true });
+  app.input("question", "Museum lighting");
+  for (const [name, value] of [["keys", "byok"], ["retention", "zdr"]]) {
+    app.emit("new-form", "change", { type: "radio", name, value, checked: true });
+  }
+  app.click(app.get("nav-keys"));
+  enterKey(app, "openai");
+  app.emit("key-rows", "change", { name: "self_attested", value: "openai", checked: true });
+  app.click(app.get("nav-new"));
+  app.action("review");
+  acknowledge();
+  app.action("expand");
+  await setImmediate();
+  app.emit("topic-id", "input", { value: "revised-topic" });
+  acknowledge();
+  app.action("expand");
+  await setImmediate();
+  const bodies = app.requests.filter(([, path]) => path === "/v1/topics").map(([, , body]) => body);
+  assert.deepEqual(bodies.map((body) => body.topic.topic), ["museum-lighting", "revised-topic"]);
+  assert.deepEqual(bodies.map((body) => body.request.zdr_self_attested), [["openai"], []]);
+  assert.deepEqual(bodies[1].byok, bodies[0].byok);
+  assert.match(app.get("error").textContent, /needs a ZDR self-attestation/);
+});
+
 for (const change of ["topic", "topic ID", "retention"]) {
   test(`changing ${change} requires new expansion acknowledgements`, async (t) => {
     const app = await browser(t, () => undefined);
@@ -585,7 +687,7 @@ for (const timing of ["before starting the next request", "while planning the ne
 }
 
 test("a held BYOK run opened in a fresh page sends only its required keys", async (t) => {
-  const run = { id: "held", state: "held", keys: "byok", retention: "standard", key_providers: ["anthropic"] };
+  const run = { id: "held", state: "held", keys: "byok", retention: "standard", can_write: true, key_providers: ["anthropic"] };
   const app = await browser(t, (_, path) => {
     if (path === "/v1/runs") return reply({ runs: [{ id: run.id }] });
     if (path === "/v1/runs/held") return reply(run);
@@ -606,7 +708,7 @@ test("a held BYOK run opened in a fresh page sends only its required keys", asyn
 
 for (const end of ["expiry", "discard", "navigation"]) {
   test(`private report clears its display and downloads after ${end}`, async (t) => {
-    const run = { id: "private", state: "succeeded", retention: "zdr" };
+    const run = { id: "private", state: "succeeded", retention: "zdr", can_write: true };
     const app = await browser(t, (_, path) => {
       if (path === "/v1/runs") return reply({ runs: [run] });
       if (path === "/v1/runs/private") return reply(run);
