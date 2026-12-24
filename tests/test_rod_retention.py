@@ -1001,7 +1001,7 @@ def test_inflight_spend_and_model_slots_are_reserved(deployment):
         assert release.wait(5)
 
     def meter(_):
-        return 0.1, {}
+        return 0.1, {}, None
 
     with ThreadPoolExecutor(max_workers=1) as executor:
         future = executor.submit(local._perform, 0.8, send, meter, model_call=True)

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rod-report/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "title", "retention", "kit", "kit_label", "kit_fields", "field_labels", "template", "questions", "briefs", "sources", "grade_card", "cost_receipt", "estimate", "receipt"],
+  "properties": {
+    "schema": {"const": "rod-report/v1"},
+    "title": {"type": "string"},
+    "retention": {"enum": ["standard", "no_capture", "zdr"]},
+    "kit": {"type": "string"},
+    "kit_label": {"type": "string"},
+    "kit_fields": {"type": "object"},
+    "field_labels": {"type": "object", "additionalProperties": {"type": "string"}},
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sections", "required_fields", "disclaimers", "every_page"],
+      "properties": {
+        "sections": {"$ref": "#/$defs/texts"},
+        "required_fields": {"$ref": "#/$defs/texts"},
+        "disclaimers": {"$ref": "#/$defs/texts"},
+        "every_page": {"type": "boolean"}
+      }
+    },
+    "questions": {"type": "array", "items": {"$ref": "#/$defs/answer"}},
+    "briefs": {"type": "array", "items": {"$ref": "#/$defs/brief"}},
+    "sources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/source"}},
+    "grade_card": {"$ref": "#/$defs/grade_card"},
+    "cost_receipt": {"$ref": "#/$defs/cost_receipt"},
+    "estimate": {"type": "object", "description": "The plan's list-price estimate before launch."},
+    "receipt": {"type": "object", "description": "The desk job's operational receipt."}
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "amount": {"type": ["number", "null"], "minimum": 0},
+    "texts": {"type": "array", "items": {"type": "string"}},
+    "diligence": {"enum": ["quick", "cited", "verified"]},
+    "zdr_basis": {
+      "type": "object",
+      "additionalProperties": {"type": "object", "additionalProperties": {"type": "string"}}
+    },
+    "answer": {
+      "type": "object",
+      "required": ["id", "question", "setup", "answer", "sources"],
+      "properties": {
+        "id": {"type": "string"},
+        "question": {"type": "string"},
+        "setup": {"type": "string"},
+        "answer": {"type": "string"},
+        "sources": {"$ref": "#/$defs/texts"},
+        "collection_status": {"enum": ["empty", "refused", "temporarily_unavailable", "no_usable_material", "failed"]}
+      }
+    },
+    "brief": {
+      "type": "object",
+      "required": ["id", "question", "strength", "answer", "gaps", "for_an_expert", "unanswered_reason", "citations", "sources", "conflicts"],
+      "properties": {
+        "id": {"type": "string"},
+        "question": {"type": "string"},
+        "strength": {"type": "string"},
+        "answer": {"$ref": "#/$defs/texts"},
+        "gaps": {"$ref": "#/$defs/texts"},
+        "for_an_expert": {"$ref": "#/$defs/texts"},
+        "unanswered_reason": {"type": ["string", "null"]},
+        "citations": {"type": "object", "additionalProperties": {"$ref": "#/$defs/texts"}},
+        "sources": {"$ref": "#/$defs/texts"},
+        "conflicts": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["tier", "domain"],
+      "properties": {
+        "tier": {"type": "string"},
+        "domain": {"type": "string"},
+        "capture_status": {"type": "string"},
+        "title": {"type": "string"},
+        "snippet": {"type": "string"}
+      }
+    },
+    "grade_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diligence_requested", "diligence_reached", "setups", "claims", "contested_pairs", "rubric", "zdr_basis", "evidence"],
+      "properties": {
+        "diligence_requested": {"$ref": "#/$defs/diligence"},
+        "diligence_reached": {"$ref": "#/$defs/diligence"},
+        "setups": {"type": "array", "items": {
+          "type": "object", "required": ["id", "status"],
+          "properties": {
+            "id": {"type": "string"},
+            "status": {"enum": ["completed", "partial", "unavailable"]}
+          }
+        }},
+        "claims": {
+          "type": "object", "additionalProperties": {"$ref": "#/$defs/count"},
+          "required": ["extracted", "page_verified", "unsupported", "uncaptured", "uncited"]
+        },
+        "contested_pairs": {"$ref": "#/$defs/count"},
+        "rubric": {"type": ["object", "null"], "required": ["version", "sha256", "judges", "rows", "skipped_cells", "binary_agreement", "pairwise"],
+          "properties": {
+            "version": {"type": "string"},
+            "sha256": {"type": "string"},
+            "judges": {"type": "object", "additionalProperties": {"type": "string"}},
+            "rows": {"type": "array", "items": {"type": "object"}},
+            "skipped_cells": {"type": "array", "items": {"type": "object"}},
+            "binary_agreement": {"type": "object"},
+            "pairwise": {"type": "object"}
+          }
+        },
+        "zdr_basis": {"$ref": "#/$defs/zdr_basis"},
+        "evidence": {
+          "type": "object",
+          "required": ["reproducible", "reason", "manifest_digest", "captured_pages", "pack_available"],
+          "properties": {
+            "reproducible": {"type": "boolean"},
+            "reason": {"enum": [null, "no_capture", "zdr"]},
+            "manifest_digest": {"type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$"},
+            "captured_pages": {"type": ["integer", "null"], "minimum": 0},
+            "pack_available": {"type": "boolean"}
+          },
+          "if": {"properties": {"reproducible": {"const": false}}},
+          "then": {"properties": {"reason": {"enum": ["no_capture", "zdr"]}, "manifest_digest": {"const": null}, "captured_pages": {"const": null}, "pack_available": {"const": false}}},
+          "else": {"properties": {"reason": {"const": null}, "manifest_digest": {"type": "string"}, "captured_pages": {"type": "integer"}}}
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["usd", "known_usd"],
+      "properties": {"usd": {"$ref": "#/$defs/amount"}, "known_usd": {"$ref": "#/$defs/amount"}}
+    },
+    "tokens": {"type": "object", "additionalProperties": {"$ref": "#/$defs/count"}},
+    "charge": {
+      "type": "object",
+      "required": ["role", "provider", "tokens", "billed_usd"],
+      "properties": {
+        "role": {"type": "string"},
+        "provider": {"type": ["string", "null"]},
+        "model": {"type": ["string", "null"]},
+        "setup": {"type": "string"},
+        "route": {"type": "string"},
+        "unit": {"type": "string"},
+        "tokens": {"$ref": "#/$defs/tokens"},
+        "billed_usd": {"$ref": "#/$defs/amount"},
+        "collection_list_usd": {"$ref": "#/$defs/amount"},
+        "collection_list_estimate_usd": {"type": "number", "minimum": 0},
+        "model_list_usd": {"$ref": "#/$defs/amount"},
+        "model_list_estimate_usd": {"type": "number", "minimum": 0},
+        "model_price_note": {"type": "string"}
+      }
+    },
+    "cost_receipt": {
+      "type": "object",
+      "required": ["currency", "keys", "calls", "tokens", "collection_list", "model_list", "total_list", "total_billed", "unpriced_calls", "pool_cost", "pool_spend", "zdr_basis"],
+      "properties": {
+        "currency": {"const": "USD"},
+        "keys": {"enum": ["host", "byok"]},
+        "calls": {"type": "array", "items": {"$ref": "#/$defs/charge"}},
+        "tokens": {"$ref": "#/$defs/tokens"},
+        "collection_list": {"$ref": "#/$defs/totals"},
+        "model_list": {"$ref": "#/$defs/totals"},
+        "total_list": {"$ref": "#/$defs/totals"},
+        "total_billed": {"$ref": "#/$defs/totals"},
+        "unpriced_calls": {"type": "array", "items": {
+          "type": "object", "required": ["call", "components"],
+          "properties": {
+            "call": {"description": "Zero-based index into calls.", "$ref": "#/$defs/count"},
+            "components": {"type": "array", "items": {"enum": ["collection_list_usd", "model_list_usd"]}}
+          }
+        }},
+        "pool_cost": {"type": "array", "items": {
+          "type": "object", "required": ["unit", "role", "worker_class", "usd", "tokens"],
+          "properties": {
+            "unit": {"type": "string"}, "role": {"type": "string"}, "worker_class": {"type": "string"},
+            "usd": {"$ref": "#/$defs/amount"}, "tokens": {"$ref": "#/$defs/tokens"}
+          }
+        }},
+        "pool_spend": {"$ref": "#/$defs/totals"},
+        "zdr_basis": {"$ref": "#/$defs/zdr_basis"}
+      }
+    }
+  }
+}

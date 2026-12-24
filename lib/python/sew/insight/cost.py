@@ -16,7 +16,9 @@ from .catalog import SUCCESS_STATES, Profile
 
 FREE_ALLOWANCE = "list (free allowance used)"
 COUNTED_QUERIES = "list (queries counted)"
-_BRAVE_STREAMED_COST = re.compile(r'\\?"X-Request-Total-Cost\\?"\s*:\s*([0-9]+(?:\.[0-9]+)?)')
+_BRAVE_STREAMED_COST = re.compile(
+    r'\\?"X-Request-Total-Cost\\?"\s*:\s*([0-9]+(?:\.[0-9]+)?)'
+)
 _RECEIPT_FIELDS = (
     "costDollars",
     "creditsUsed",
@@ -67,7 +69,9 @@ def brave_event(body: str, tag: str) -> dict[str, Any]:
     chunks = []
     for frame in stream_frames(body):
         for choice in _objects(frame.get("choices")):
-            content = _mapping(choice.get("delta") or choice.get("message")).get("content")
+            content = _mapping(choice.get("delta") or choice.get("message")).get(
+                "content"
+            )
             if isinstance(content, str):
                 chunks.append(content)
     for text in ("".join(chunks), body):
@@ -81,7 +85,9 @@ def brave_event(body: str, tag: str) -> dict[str, Any]:
                 if isinstance(value, dict):
                     return value
     if tag == "usage":
-        costs = _BRAVE_STREAMED_COST.findall("".join(chunks)) or _BRAVE_STREAMED_COST.findall(body)
+        costs = _BRAVE_STREAMED_COST.findall(
+            "".join(chunks)
+        ) or _BRAVE_STREAMED_COST.findall(body)
         if costs:
             return {"X-Request-Total-Cost": float(costs[-1])}
     return {}
@@ -190,7 +196,7 @@ def billing_request(url: str, body: Mapping) -> dict[str, Any]:
 
 
 def _parallel_cost(
-    evidence: Mapping, request: Mapping, table: PriceTable
+    evidence: Mapping, request: Mapping, table: PriceTable, *, list_only=False
 ) -> float | None:
     entry = table.vendors.get("parallel-web", {})
     rates = entry.get("usd_per_request", {})
@@ -217,7 +223,7 @@ def _parallel_cost(
         count = number(sku.get("count"))
         if count is None:
             return None
-        amount = number(sku.get("cost_usd"))
+        amount = None if list_only else number(sku.get("cost_usd"))
         name = sku.get("name")
         if name == "sku_search":
             if amount is None:
@@ -285,9 +291,7 @@ def grounding_search_count(usage: Any) -> int | None:
     ]
     # Siblings are only validated when no Google Search entry was found, so an
     # unrelated malformed element cannot discard an established search count.
-    if any(
-        not valid_token_counts(entry.get("count")) for entry in search_entries
-    ) or (
+    if any(not valid_token_counts(entry.get("count")) for entry in search_entries) or (
         not search_entries
         and any(
             not isinstance(entry, Mapping)
@@ -461,6 +465,16 @@ def _native_cost(
         model if isinstance(model, str) else None, tokens, table, on_date=on_date
     )
     amount = component["amount_usd"] if component["basis"] == "inferred" else None
+    fee, fees_complete = native_tool_cost(vendor, counts, table)
+    complete = complete and amount is not None and fees_complete
+    if vendor != "gemini" and (amount is None or not fees_complete):
+        return None, counts, False
+    if fee:
+        amount = (amount or 0.0) + fee
+    return amount, counts, complete
+
+
+def native_tool_cost(vendor, counts, table):
     if vendor == "anthropic":
         rates = table.vendors.get("claude-code-native", {}).get("usd_per_request", {})
         fees = {
@@ -474,20 +488,15 @@ def _native_cost(
                 "google_search" if vendor == "gemini" else "web_search"
             )
         }
-    complete = complete and amount is not None
-    if vendor != "gemini" and (
-        amount is None or any(number(n) is None for n in counts.values())
-    ):
-        return None, counts, False
+    amount = 0.0
+    complete = vendor == "gemini" or all(number(n) is not None for n in counts.values())
     for kind, rate in fees.items():
         count = number(counts.get(kind))
         if count is None or (count and rate is None):
-            if vendor != "gemini":
-                return None, counts, False
             complete = False
         elif count and rate is not None:
-            amount = (amount or 0.0) + count * rate
-    return amount, counts, complete
+            amount += count * rate
+    return amount, complete
 
 
 def _gemini_estimate_reason(
@@ -506,7 +515,9 @@ def _gemini_estimate_reason(
             "inference at standard list rates without naming the model or giving "
             "a per-token or per-task agent rate"
         )
-    return f"no published rate for model {model if isinstance(model, str) else 'unknown'}"
+    return (
+        f"no published rate for model {model if isinstance(model, str) else 'unknown'}"
+    )
 
 
 def _native_vendor(profile: Profile) -> str | None:
@@ -523,6 +534,30 @@ def _native_vendor(profile: Profile) -> str | None:
     return None
 
 
+def reported_usd(evidence, vendor):
+    raw_usage = evidence.get("usage")
+    usage = _mapping(raw_usage)
+    if (
+        vendor == "xai"
+        and (ticks := number(usage.get("cost_in_usd_ticks"))) is not None
+    ):
+        return ticks / 10_000_000_000
+    for key in ("total_cost_usd", "X-Request-Total-Cost"):
+        if (amount := number(evidence.get(key, usage.get(key)))) is not None:
+            return amount
+    if vendor == "parallel":
+        skus = (
+            raw_usage
+            if raw_usage is not None
+            else _mapping(evidence.get("run")).get("usage")
+        )
+        if isinstance(skus, list) and skus:
+            amounts = [number(_mapping(sku).get("cost_usd")) for sku in skus]
+            if all(amount is not None for amount in amounts):
+                return sum(amounts)
+    return number(measured_spend([evidence]).get("provider_cost", {}).get("total"))
+
+
 def price_usage(
     profile: Profile,
     calls: list[dict],
@@ -530,6 +565,7 @@ def price_usage(
     table: PriceTable,
     *,
     on_date: date | None = None,
+    list_only: bool = False,
 ) -> dict[str, Any]:
     """Total one receipt per billed call, estimating any cell with incomplete usage."""
     credit_price = profile.credit_price(table)
@@ -539,22 +575,10 @@ def price_usage(
     for call in calls:
         complete = True
         evidence, request = call["response"], call["request"]
-        usage = _mapping(evidence.get("usage"))
-        direct = next(
-            (
-                n
-                for key in ("total_cost_usd", "X-Request-Total-Cost")
-                if (n := number(evidence.get(key, usage.get(key)))) is not None
-            ),
-            None,
-        )
         spend = measured_spend([evidence])
         vendor = _native_vendor(profile)
-        if (
-            vendor == "xai"
-            and (ticks := number(usage.get("cost_in_usd_ticks"))) is not None
-        ):
-            direct = ticks / 10_000_000_000
+        direct = None if list_only else reported_usd(evidence, vendor)
+        amount = None
         if vendor:
             token_amount, counts, native_complete = _native_cost(
                 vendor,
@@ -574,10 +598,6 @@ def price_usage(
             credits += units
         if direct is not None:
             amount = direct
-        elif (
-            amount := number(spend.get("provider_cost", {}).get("total"))
-        ) is not None:
-            pass
         elif units is not None and "credit_usd" in credit_price:
             amount = units * credit_price["credit_usd"]
             if (
@@ -598,7 +618,7 @@ def price_usage(
                     )
                 allowance_usd += amount
         elif profile.arm == "parallel":
-            amount = _parallel_cost(evidence, request, table)
+            amount = _parallel_cost(evidence, request, table, list_only=list_only)
         elif vendor:
             amount = token_amount
             complete = native_complete
@@ -614,7 +634,9 @@ def price_usage(
                     )
                     as_of = gemini_price_as_of(table, model)
                     if as_of is not None:
-                        extra["price_as_of"] = min(as_of, extra.get("price_as_of", as_of))
+                        extra["price_as_of"] = min(
+                            as_of, extra.get("price_as_of", as_of)
+                        )
                 else:
                     extra["estimate_reason"] = _gemini_estimate_reason(
                         profile, evidence, request, table

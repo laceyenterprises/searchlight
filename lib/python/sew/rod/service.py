@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from .desk import Desk, Refusal, missing
 from .jobs import encode, owner_id
 from .options import catalog
-from .pipeline import HTML_POLICY
+from .report import HTML_POLICY
 from .request import RodError, decode_json
 
 _LIMIT = 1024 * 1024

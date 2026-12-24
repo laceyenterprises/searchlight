@@ -692,6 +692,8 @@ class Desk:
         visible = self.store.visible_jobs(owner)
         for record in visible:
             self._private_read(record, fetch_site)
+            # Per-call rows stay on the single-run and report routes.
+            record["receipt"].pop("calls", None)
         return visible
 
     def run(self, owner, identifier, fetch_site, *, shared_only=False):
