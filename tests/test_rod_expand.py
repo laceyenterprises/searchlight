@@ -6,8 +6,9 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from sew.cli import main
-from sew.providers import HttpResponse
+from sew.providers import CredentialResolver, HttpResponse
 from sew.rod import cli
+from sew.rod import credentials as rod_credentials
 from sew.rod.budget import NO_BUDGET, BudgetContext
 from sew.rod.deployment import Deployment, ZdrRule
 from sew.rod.drafts import ExpansionReply, expand, freeze
@@ -30,6 +31,22 @@ def offline(monkeypatch):
     monkeypatch.setattr(socket, "socket", unexpected_socket)
     monkeypatch.setattr(socket, "create_connection", unexpected_socket)
     monkeypatch.setenv("SEW_MODE", "standalone")
+
+
+@pytest.fixture(autouse=True)
+def no_host_keys(monkeypatch, tmp_path):
+    """Host-key routes find no key, as on an offline runner; patch one to supply it."""
+    absent = tmp_path / "no-host-keys"
+    empty = {
+        "SEW_CONFIG": str(absent / "sew.yaml"),
+        "SEW_ENV_FILE": str(absent / ".env"),
+    }
+
+    class NoHostKeys(CredentialResolver):
+        def __init__(self, *, environ=None, **kwargs):
+            super().__init__(environ=empty if environ is None else environ, **kwargs)
+
+    monkeypatch.setattr(rod_credentials, "CredentialResolver", NoHostKeys)
 
 
 TOPIC = Topic(

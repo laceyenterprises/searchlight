@@ -13,6 +13,7 @@ from sew.cli import main
 from sew.insight.catalog import load_profiles, load_shared, placeholders, request_body
 from sew.insight.run import Ledger
 from sew.providers import CredentialResolver
+from sew.rod import credentials as rod_credentials
 from sew.rod.deployment import Deployment, load_deployment
 from sew.rod.kits import DILIGENCE_LIMITS, kit_validator, validate_kit
 from sew.rod.options import catalog, evaluate
@@ -38,6 +39,22 @@ def offline(monkeypatch):
     monkeypatch.setattr(socket, "create_connection", unexpected_socket)
     monkeypatch.setenv("SEW_MODE", "standalone")
     monkeypatch.delenv("SEW_ROD_OVERLAY", raising=False)
+
+
+@pytest.fixture(autouse=True)
+def no_host_keys(monkeypatch, tmp_path):
+    """Host-key routes find no key, as on an offline runner; patch one to supply it."""
+    absent = tmp_path / "no-host-keys"
+    empty = {
+        "SEW_CONFIG": str(absent / "sew.yaml"),
+        "SEW_ENV_FILE": str(absent / ".env"),
+    }
+
+    class NoHostKeys(CredentialResolver):
+        def __init__(self, *, environ=None, **kwargs):
+            super().__init__(environ=empty if environ is None else environ, **kwargs)
+
+    monkeypatch.setattr(rod_credentials, "CredentialResolver", NoHostKeys)
 
 
 def request_for(deployment, kit_id, level, **kwargs):

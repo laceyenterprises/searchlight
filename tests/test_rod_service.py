@@ -14,16 +14,19 @@ from uuid import uuid4
 import pytest
 import yaml
 
-from sew.providers import HttpResponse
+from sew.providers import CredentialResolver, HttpResponse
 from sew.kernel import PlannedUnit
 from sew.kernel.contract import CONTRACT
 from sew.cli import main
+from sew.rod import credentials as rod_credentials
 from sew.rod import desk as desk_module
 from sew.rod.budget import BudgetContext
 from sew.rod.config import load_config
+from sew.rod.credentials import ALIASES
 from sew.rod.desk import Desk
 from sew.rod.drafts import ExpansionReply
 from sew.rod.jobs import JobStore, owner_id
+from sew.rod.pipeline import _targets
 from sew.rod.request import RodError
 from sew.rod.runtime import LocalRun
 from sew.rod.service import UnixConnection, listener
@@ -38,6 +41,22 @@ TOPIC = {
     "keywords": ["lighting"],
 }
 OWNER = owner_id("single-user")
+
+
+@pytest.fixture(autouse=True)
+def no_host_keys(monkeypatch, tmp_path):
+    """Host-key routes find no key, as on an offline runner; patch one to supply it."""
+    absent = tmp_path / "no-host-keys"
+    empty = {
+        "SEW_CONFIG": str(absent / "sew.yaml"),
+        "SEW_ENV_FILE": str(absent / ".env"),
+    }
+
+    class NoHostKeys(CredentialResolver):
+        def __init__(self, *, environ=None, **kwargs):
+            super().__init__(environ=empty if environ is None else environ, **kwargs)
+
+    monkeypatch.setattr(rod_credentials, "CredentialResolver", NoHostKeys)
 
 
 @pytest.fixture
@@ -1588,7 +1607,11 @@ def test_oversized_native_cell_survives_checkpoint_reload(config, monkeypatch):
                 }
             },
         )
-        byok = {"xai": uuid4().hex}
+        # One fixture key per credential the plan routes to, as the CLI prompts.
+        byok = {
+            ALIASES.get(target.credential, target.credential): uuid4().hex
+            for target in _targets(planned["plan"], cfg.deployment)
+        }
         identifier = desk.launch(
             OWNER, {"confirm_token": planned["confirm_token"], "byok": byok}
         )["id"]

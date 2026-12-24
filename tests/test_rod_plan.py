@@ -7,6 +7,8 @@ from jsonschema import Draft202012Validator
 
 from sew.cli import main
 from sew.insight.catalog import load_set_file
+from sew.providers import CredentialResolver
+from sew.rod import credentials as rod_credentials
 from sew.rod.budget import BudgetContext
 from sew.rod.deployment import Attestation, Deployment, Kit, ZdrRule, load_deployment
 from sew.rod.options import catalog, evaluate
@@ -43,6 +45,22 @@ def offline(monkeypatch):
     monkeypatch.setattr(socket, "socket", unexpected_socket)
     monkeypatch.setattr(socket, "create_connection", unexpected_socket)
     monkeypatch.setenv("SEW_MODE", "standalone")
+
+
+@pytest.fixture(autouse=True)
+def no_host_keys(monkeypatch, tmp_path):
+    """Host-key routes find no key, as on an offline runner; patch one to supply it."""
+    absent = tmp_path / "no-host-keys"
+    empty = {
+        "SEW_CONFIG": str(absent / "sew.yaml"),
+        "SEW_ENV_FILE": str(absent / ".env"),
+    }
+
+    class NoHostKeys(CredentialResolver):
+        def __init__(self, *, environ=None, **kwargs):
+            super().__init__(environ=empty if environ is None else environ, **kwargs)
+
+    monkeypatch.setattr(rod_credentials, "CredentialResolver", NoHostKeys)
 
 
 def test_schema_round_trip(tmp_path):

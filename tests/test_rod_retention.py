@@ -13,7 +13,8 @@ import pytest
 
 from sew.insight import capture
 from sew.insight.queries import search_round
-from sew.providers import HttpResponse
+from sew.providers import CredentialResolver, HttpResponse
+from sew.rod import credentials as rod_credentials
 from sew.rod.attestations import AttestationStore
 from sew.rod.credentials import CHECKS, RunKeys, check_key, redact
 from sew.rod.deployment import Deployment
@@ -45,6 +46,22 @@ def offline(monkeypatch):
 
     monkeypatch.setattr(socket, "socket", no_network)
     monkeypatch.setattr(socket, "create_connection", no_network)
+
+
+@pytest.fixture(autouse=True)
+def no_host_keys(monkeypatch, tmp_path):
+    """Host-key routes find no key, as on an offline runner; patch one to supply it."""
+    absent = tmp_path / "no-host-keys"
+    empty = {
+        "SEW_CONFIG": str(absent / "sew.yaml"),
+        "SEW_ENV_FILE": str(absent / ".env"),
+    }
+
+    class NoHostKeys(CredentialResolver):
+        def __init__(self, *, environ=None, **kwargs):
+            super().__init__(environ=empty if environ is None else environ, **kwargs)
+
+    monkeypatch.setattr(rod_credentials, "CredentialResolver", NoHostKeys)
 
 
 @pytest.fixture
@@ -832,6 +849,16 @@ def test_resolved_host_key_is_redacted(keys, caplog):
         scope.resolve("openai")
         logging.getLogger("host-key").warning("%s", key)
     assert not caplog.records
+
+
+def test_host_keys_ignore_the_test_host(monkeypatch, tmp_path):
+    monkeypatch.setenv("SEW_XAI_API_KEY", uuid4().hex)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".env").write_text(f"SEW_OPENAI_API_KEY={uuid4().hex}\n")
+    with RunKeys("host").scope() as scope:
+        for credential in ("xai", "openai"):
+            with pytest.raises(RodError, match="direct API key"):
+                scope.resolve(credential)
 
 
 def test_xai_http_error_does_not_claim_missing_attestation(deployment, store, keys):
