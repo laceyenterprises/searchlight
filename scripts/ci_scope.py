@@ -25,6 +25,10 @@ DATA_NAMES = {
     "reproduce.md",
     "suite.yaml",
 }
+DATA_TESTS = {
+    # The declared documentation path is indirect through state-machines.json.
+    "docs/architecture/searchlight-states.md": {"tests/test_smv_contracts.py"},
+}
 
 
 def data_path(path):
@@ -44,6 +48,8 @@ def content_path(path):
     return (
         p.parts[0] in {"site", "docs", "changes"}
         or (len(p.parts) == 1 and p.suffix == ".md")
+        or (p.match("changes/*.md") and path.startswith("lib/python/sew/"))
+        or path == "tests/fixtures/work-unit/v1/README.md"
         or (p.parts[0] == "reports" and p.suffix not in {".py", ".sh", ".js", ".ts"})
         or (p.parts[0] == "design" and p.suffix not in {".py", ".sh", ".js", ".ts"})
     )
@@ -65,15 +71,13 @@ def path_literal(node):
 
 
 def dependency_map(root, ambiguous=None):
-    files = sorted(
-        {
-            p.relative_to(root).as_posix()
-            for directory in ("lib/python/sew", "scripts", "tests", "design")
-            for p in (root / directory).rglob("*.py")
-        }
-    )
+    files = {
+        p.relative_to(root).as_posix()
+        for directory in ("lib/python/sew", "scripts", "tests", "design")
+        for p in (root / directory).rglob("*.py")
+    }
     modules, path_names, claims = {}, {}, {}
-    for path in files:
+    for path in sorted(files):
         name = (
             path.removeprefix("lib/python/")
             .removeprefix("scripts/")
@@ -105,6 +109,9 @@ def dependency_map(root, ambiguous=None):
             literal = path_literal(node)
             if literal:
                 refs.add(literal)
+                if path.startswith("tests/") and literal.startswith("fixtures/"):
+                    # Test fixtures can be built relative to the test file.
+                    refs.add(f"{PurePosixPath(path).parent}/{literal}")
                 if literal.startswith("sew."):
                     names.add(literal)  # subprocess python -m module names.
             if isinstance(node, ast.Import):
@@ -190,7 +197,9 @@ def select(paths, root=ROOT):
         for p in closures
         if PurePosixPath(p).name.startswith("test_") and p.startswith("tests/")
     )
-    data_owners = {}
+    data_owners = {
+        path: owners & closures.keys() for path, owners in DATA_TESTS.items()
+    }
     for test in tests:
         refs = {
             ref.rstrip("/")
@@ -212,24 +221,26 @@ def select(paths, root=ROOT):
             and path in closures.get("tests/conftest.py", set())
         ):
             return full(f"shared fixture helper: {path}")
-        affected = [test for test in tests if path in closures[test]]
-        if data_path(path) or (
-            path.startswith(("lib/python/sew/", "scripts/", "tests/"))
-            and not path.endswith(".py")
+        affected = {test for test in tests if path in closures[test]}
+        if (
+            data_path(path)
+            or path.startswith("tests/fixtures/")
+            or (
+                path.startswith(("lib/python/sew/", "scripts/", "tests/"))
+                and not path.endswith(".py")
+            )
         ):
             # Literal directory references cover computed descendants too. If no
             # source gives evidence of ownership, retain the full-suite backstop.
             parts = PurePosixPath(path).parts
-            affected = sorted(
-                set().union(
-                    *(
-                        data_owners.get("/".join(parts[:size]), set())
-                        for size in range(1, len(parts) + 1)
-                    )
-                )
-            )
+            for size in range(1, len(parts) + 1):
+                affected.update(data_owners.get("/".join(parts[:size]), ()))
         if not affected:
-            if path in closures and path.endswith(".py"):
+            if (
+                path in closures
+                and path.endswith(".py")
+                and not path.startswith("tests/fixtures/")
+            ):
                 unreached.append(f"no test reaches {path}")
                 continue
             return full(f"unmapped path: {path}")
@@ -260,7 +271,13 @@ def effective_base(base, head, root, pr_head=None):
         return base_commit
     if pr_head and len(parents) == 2:
         try:
-            [pr_commit] = git("rev-parse", "--verify", "--quiet", "--end-of-options", f"{pr_head}^{{commit}}")
+            [pr_commit] = git(
+                "rev-parse",
+                "--verify",
+                "--quiet",
+                "--end-of-options",
+                f"{pr_head}^{{commit}}",
+            )
         except subprocess.CalledProcessError:
             pass
         else:

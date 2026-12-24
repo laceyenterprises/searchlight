@@ -290,6 +290,14 @@ def test_main_uses_existing_smoke_without_entering_clone_suite(tmp_path):
     [
         ([], False),
         (["docs/guide.md", "reports/example/summary.json"], True),
+        (
+            [
+                "lib/python/sew/kernel/changes/PNBFIX-10.md",
+                "tests/fixtures/work-unit/v1/README.md",
+            ],
+            True,
+        ),
+        (["tests/fixtures/work-unit/v1/vectors.json"], False),
         (["reports/example/REPORT.md", "reports/example/card.png"], True),
         (["reports/2026-09-26-search-api-head-to-head/code/sets/S1.json"], False),
         (
@@ -456,6 +464,30 @@ def test_path_loads_transitive_imports_and_data(tmp_path):
     assert ci_scope.select(["fixtures/unknown.json"], tmp_path)["mode"] == "full"
 
 
+@pytest.mark.parametrize("fixture", ["sample.json", "sample.py"])
+def test_test_relative_fixture_selects_reader(tmp_path, fixture):
+    tests = tmp_path / "tests"
+    assets = tests / "fixtures" / "examples"
+    assets.mkdir(parents=True)
+    (assets / fixture).write_text("pass\n")
+    (tests / "test_reader.py").write_text(
+        "ASSETS = Path(__file__).parent / 'fixtures' / 'examples'\n"
+    )
+    (tests / "test_other.py").write_text("pass\n")
+    result = ci_scope.select([f"tests/fixtures/examples/{fixture}"], tmp_path)
+    assert result["mode"] == "selected", result
+    assert list(result["tests"]) == ["tests/test_reader.py"]
+    assert not result["battery"]
+    assert ci_scope.select(["tests/fixtures/unmapped.py"], tmp_path)["mode"] == "full"
+
+
+def test_declared_state_documentation_selects_contract_tests():
+    path = "docs/architecture/searchlight-states.md"
+    result = ci_scope.select([path])
+    assert result["mode"] == "selected", result
+    assert result["tests"]["tests/test_smv_contracts.py"] == [path]
+
+
 def _git(root, *args):
     return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
 
@@ -510,7 +542,12 @@ def test_pr_scope_selects_only_the_prs_own_module_tests(tmp_path, merge):
 
 def test_pr_scope_same_merge_commit_preserves_empty_diff(tmp_path):
     _, merge_head, pr_head = _stale_pr_repo(tmp_path, "lib/python/sew/alpha.py")
-    assert ci_scope.scope("pull_request", merge_head, merge_head, tmp_path, pr_head)["mode"] == "full"
+    assert (
+        ci_scope.scope("pull_request", merge_head, merge_head, tmp_path, pr_head)[
+            "mode"
+        ]
+        == "full"
+    )
 
 
 def test_pr_scope_checks_the_second_parent_against_the_pr_head(tmp_path):
@@ -519,7 +556,9 @@ def test_pr_scope_checks_the_second_parent_against_the_pr_head(tmp_path):
     assert exact["mode"] == "content-only", exact
     _git(tmp_path, "branch", "pr-head", pr_head)
     for ref in (pr_head[:8], "pr-head"):
-        assert ci_scope.scope("pull_request", base, head, tmp_path, pr_head=ref) == exact
+        assert (
+            ci_scope.scope("pull_request", base, head, tmp_path, pr_head=ref) == exact
+        )
     # A merge commit that is not the checkout merge falls back to the merge-base,
     # which here is the stale base, so main's own change shows up.
     other = ci_scope.scope("pull_request", base, head, tmp_path, pr_head=base)
