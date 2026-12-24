@@ -26,7 +26,9 @@ The command runs offline without `SEW_HARNESS_LIVE`.
 
 Each answer sentence ends with a sorted set of provenance tags for its cited sources, such as
 `[extracted — example.org, 2026-12-08]`. The tags replace the brief's citation markers, and the closing table
-lists the domain, tier, capture date and URL. Distinct sources with identical tags share one tag.
+lists the domain, tier, capture date and URL. Distinct sources with identical tags share one tag. The default
+`stale_after` date uses the brief’s capture freshness limit, including the topic default for questions with
+no publication window.
 
 ## Schema
 
@@ -53,7 +55,8 @@ public visibility to `full`.
 `frontmatter` maps YAML field names to a `source` or literal JSON `value`. Sources include `run_date`, `topic_id`,
 `cluster_id`, `title`, `freshness_days`, `provenance_summary` and `visibility`. The index and the ungrouped page
 have a null `cluster_id`. Freshness appears as a value such as `180d`, or null in older briefs that lack it.
-New briefs use the shortest defined freshness window among the run’s questions.
+New briefs use the shortest freshness window among the run’s questions, substituting the topic default
+for any question without a publication window.
 The provenance summary counts sources and domains for the page. Every schema needs a visibility field with a
 `map` for both `public` and `private`. The optional top-level `tags` list writes a `tags` field.
 

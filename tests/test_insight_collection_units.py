@@ -359,6 +359,8 @@ def test_grok_command_cell_and_ledger_match_local_bytes(tmp_path, monkeypatch, a
         ("quota_errors", "provider_quota_exhausted"),
         ("quota_result", "provider_quota_exhausted"),
         ("quota_error_type", "provider_quota_exhausted"),
+        ("quota_numeric_code", "provider_quota_exhausted"),
+        ("quota_message", "provider_quota_exhausted"),
         ("auth_error_code", "sign_in_required"),
         ("auth_result", "sign_in_required"),
         ("auth_blank_model", "sign_in_required"),
@@ -384,6 +386,11 @@ def test_grok_host_hold_leaves_no_cell_and_resumes(
             b"Please sign in\n",
             datetime.now(UTC),
             {},
+        )
+    elif diagnostic in {"quota_numeric_code", "quota_message"}:
+        error = {"code": 429} if diagnostic == "quota_numeric_code" else {"message": "Too Many Requests"}
+        first_outcome = live_harness.ProcessOutcome(
+            events=[{"event": {"type": "error", "error": error}}], exit_code=1
         )
     elif diagnostic in {"quota_error_type", "auth_error_code"}:
         label = (

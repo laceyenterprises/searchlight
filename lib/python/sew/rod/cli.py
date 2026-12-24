@@ -7,6 +7,7 @@ import json
 import os
 import re
 import warnings
+from tempfile import TemporaryFile
 from contextlib import nullcontext
 from dataclasses import asdict
 from fcntl import LOCK_EX, flock
@@ -17,16 +18,24 @@ import yaml
 from ..host import StandaloneHost
 from ..providers import UrllibTransport
 from ..topic.artifacts import json_bytes, write_artifact
-from ..topic.catalog import load_topic, parse_topic
+from ..topic.catalog import TopicError, load_topic, parse_topic
 from ..topic.expansion import topic_document
 from ..topic.guards import private_path
 from .credentials import RunKeys
 from .deployment import RETENTION_MODES, load_deployment
-from .drafts import Draft, ExpansionCall, ExpansionReply, expand, freeze
+from .drafts import (
+    Draft,
+    ExpansionCall,
+    ExpansionFailure,
+    ExpansionNotSent,
+    ExpansionReply,
+    expand,
+    freeze,
+)
 from .options import ExpansionOptions, catalog, kit_catalog
 from .planner import plan
 from .request import RodError, load_request, read_json
-from .transport import RunTransport, model_target
+from .transport import RunTransport, TransportError, model_target
 
 
 def _state_dir(kind: str) -> Path:
@@ -97,20 +106,26 @@ def _record_receipt(receipt: dict) -> None:
 def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
     """Send one direct OpenAI request with no tools, redirects or retries."""
     if call.target.provider != "openai" or call.target.execution != "api":
-        raise RodError(
+        raise ExpansionNotSent(
             "The standalone expansion adapter requires a direct OpenAI API model."
         )
     body = {
         "model": call.target.model,
+        "store": False,
         "max_completion_tokens": call.max_output_tokens,
         "messages": [{"role": "user", "content": json.dumps(call.payload)}],
         "response_format": {"type": "json_object"},
     }
     key_scope = call.key_scope
     if key_scope is None and call.keys == "byok":
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", getpass.GetPassWarning)
-            key_scope = RunKeys("byok", {"openai": getpass.getpass("OpenAI API key: ")})
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", getpass.GetPassWarning)
+                key_scope = RunKeys(
+                    "byok", {"openai": getpass.getpass("OpenAI API key: ")}
+                )
+        except (RodError, getpass.GetPassWarning, EOFError, OSError):
+            raise ExpansionNotSent("A local OpenAI API key is required.") from None
     owns_scope = call.key_scope is None
     key_scope = key_scope or RunKeys(call.keys)
     target = model_target(call.target)
@@ -125,31 +140,42 @@ def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
             transport=UrllibTransport(follow_redirects=False),
         )
         try:
-            transport.preflight()
-            response = transport.request(
-                "POST", target.url, headers={}, json_body=body, timeout_seconds=60
-            )
+            try:
+                transport.preflight()
+            except RodError as exc:
+                raise ExpansionNotSent(str(exc)) from None
+            try:
+                response = transport.request(
+                    "POST", target.url, headers={}, json_body=body, timeout_seconds=60
+                )
+            except TransportError as exc:
+                raise ExpansionFailure(str(exc)) from None
+            if response.status_code == 429:
+                raise ExpansionFailure("The expansion provider rate limited the request.")
+            if response.status_code in {401, 403}:
+                raise ExpansionFailure("The expansion provider rejected the API credential.")
             if response.status_code != 200:
-                raise RodError("Unusable expansion response.")
+                raise ExpansionFailure(
+                    f"The expansion provider returned HTTP {response.status_code}."
+                )
             # Keep the scope active through decoding and credential echo checks.
             reply = _expansion_reply(response.body)
             if key_scope.contains(reply.document):
-                raise RodError("Unusable expansion response.")
+                return ExpansionReply(None, reply.usage, "Unusable expansion response.")
             return reply
         finally:
             transport.close()
 
 
 def _expansion_reply(data) -> ExpansionReply:
-    choice = data["choices"][0]
-    if choice["finish_reason"] != "stop":
-        raise RodError("Incomplete expansion response.")
-    raw_usage = data.get("usage") or {}
+    if not isinstance(data, dict):
+        return ExpansionReply(None, error="Unusable expansion response.")
+    raw_usage = data.get("usage")
+    raw_usage = raw_usage if isinstance(raw_usage, dict) else {}
     prompt_tokens = raw_usage.get("prompt_tokens")
     completion_tokens = raw_usage.get("completion_tokens")
-    cached_tokens = (raw_usage.get("prompt_tokens_details") or {}).get(
-        "cached_tokens", 0
-    )
+    details = raw_usage.get("prompt_tokens_details")
+    cached_tokens = details.get("cached_tokens", 0) if isinstance(details, dict) else 0
     usage = None
     if (
         type(prompt_tokens) is int
@@ -164,7 +190,13 @@ def _expansion_reply(data) -> ExpansionReply:
             "cached_input": cached_tokens,
             "cache_write": 0,
         }
-    document = json.loads(choice["message"]["content"])
+    try:
+        choice = data["choices"][0]
+        if choice["finish_reason"] != "stop":
+            return ExpansionReply(None, usage, "Incomplete expansion response.")
+        document = json.loads(choice["message"]["content"])
+    except (IndexError, KeyError, TypeError, ValueError):
+        return ExpansionReply(None, usage, "Unusable expansion response.")
     return ExpansionReply(document, usage)
 
 
@@ -210,6 +242,9 @@ def _plan(args) -> int:
         )
     if estimate["high_is_modeled_upper_bound"]:
         print("The high estimate is an upper bound for the modeled workload.")
+    minimum = document["compatibility"]["budget"].get("minimum_usd")
+    if minimum is not None:
+        print(f"Minimum cap with reservations ${minimum:.4f}")
     print(f"Caps ${caps['max_usd']:.2f} and {caps['max_model_calls']} model calls")
     if caps["deadline_minutes"] is not None:
         print(f"Deadline {caps['deadline_minutes']:g} minutes")
@@ -226,21 +261,50 @@ def _expand(args) -> int:
         zdr_self_attested=tuple(args.zdr_self_attested),
         max_usd=args.max_usd,
     )
-    # Check the receipt destination before authorizing a call.
-    _state_dir("receipts")
-    if args.retention == "standard":
-        _state_dir("drafts")
-    draft = expand(
-        topic,
-        deployment,
-        model=_direct_expansion,
-        options=options,
-        acknowledged_no_retention=args.ack_no_retention,
-        acknowledged_non_reproducible=args.ack_non_reproducible,
-        record_receipt=_record_receipt,
-    )
+    for kind in (
+        ("receipts", "drafts") if args.retention == "standard" else ("receipts",)
+    ):
+        path = _state_dir(kind)
+        try:
+            path.mkdir(mode=0o700, parents=True, exist_ok=True)
+            with TemporaryFile(dir=path):
+                pass
+        except OSError:
+            raise RodError(
+                f"Cannot write expansion {kind} in the state directory."
+            ) from None
+
+    failed_writes = []
+    unsaved_cost = None
+
+    def save_receipt(receipt):
+        nonlocal unsaved_cost
+        try:
+            _record_receipt(receipt)
+        except (OSError, TopicError):
+            failed_writes.append("receipt")
+            unsaved_cost = receipt["cost_usd"]
+
+    try:
+        draft = expand(
+            topic,
+            deployment,
+            model=_direct_expansion,
+            options=options,
+            acknowledged_no_retention=args.ack_no_retention,
+            acknowledged_non_reproducible=args.ack_non_reproducible,
+            record_receipt=save_receipt,
+        )
+    except RodError as exc:
+        if unsaved_cost is None:
+            raise
+        cost = "unknown" if unsaved_cost == "unknown" else f"${unsaved_cost:.6g}"
+        raise RodError(f"{exc} Could not save expansion receipt (cost {cost}).") from exc
     if draft.retention == "standard":
-        _persist(draft)
+        try:
+            _persist(draft)
+        except (OSError, TopicError):
+            failed_writes.append("draft")
     review = draft.reviewed
     questions = [
         *review.questions,
@@ -257,6 +321,8 @@ def _expand(args) -> int:
             indent=2,
         )
     )
+    if failed_writes:
+        raise RodError(f"Could not save expansion {' and '.join(failed_writes)}.")
     return 0
 
 

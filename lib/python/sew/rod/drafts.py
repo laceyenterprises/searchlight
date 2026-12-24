@@ -42,8 +42,17 @@ class ExpansionCall:
 
 @dataclass(frozen=True, repr=False)
 class ExpansionReply:
-    document: dict
+    document: dict | None
     usage: Mapping[str, object] | None = None
+    error: str | None = None
+
+
+class ExpansionFailure(RodError):
+    """A content-free error reported by the expansion adapter."""
+
+
+class ExpansionNotSent(ExpansionFailure):
+    """The direct adapter refused the call before contacting the provider."""
 
 
 @dataclass(frozen=True, repr=False)
@@ -181,8 +190,6 @@ def _expand(
     hooks.call_started(call_id)
     try:
         reply = model(call)
-        if keys is not None and keys.contains(reply.document):
-            raise RodError("Unusable expansion response.")
         if reply.usage is not None:
             counts = {
                 key: reply.usage[key]
@@ -197,8 +204,13 @@ def _expand(
                 )["amount_usd"]
                 if finite_amount(price):
                     cost = price
+    except ExpansionNotSent:
+        cost = 0.0
+        raise
+    except ExpansionFailure:
+        raise
     except Exception:
-        reply = None
+        raise RodError("The expansion model call failed.") from None
     finally:
         hooks.call_finished(call_id, cost)
         finished_at = datetime.now(UTC)
@@ -217,10 +229,12 @@ def _expand(
             receipt["zdr_basis"] = basis["label"]
         if record_receipt is not None:
             record_receipt(receipt)
-    if reply is None:
-        raise RodError("The expansion model call failed.")
     if cost != "unknown" and cost > options.max_usd:
         raise RodError("The provider reported expansion spend above the cap.")
+    if reply.error:
+        raise RodError(reply.error)
+    if keys is not None and keys.contains(reply.document):
+        raise RodError("Unusable expansion response.")
     try:
         reviewed = accept(reply.document)
     except Exception:

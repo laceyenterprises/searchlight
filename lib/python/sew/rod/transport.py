@@ -273,6 +273,34 @@ def _probe_price(target, body, table, response=None):
     return amount, counts
 
 
+PROBE_ATTEMPTS = 2
+
+
+def _requires_probe(target, rule):
+    return (
+        not target.handle
+        and rule is not None
+        and rule.basis in {"per_request", "verified_header"}
+    )
+
+
+def zdr_probe_reservation(deployment, targets):
+    probes = {}
+    for target in targets:
+        rule = find_rule(deployment, target.provider, target.route)
+        if _requires_probe(target, rule):
+            probes[target.credential, target.url, target.model] = target
+    total = 0.0
+    for target in probes.values():
+        rule = find_rule(deployment, target.provider, target.route)
+        body = apply_controls(target, rule, _probe_body(target))
+        upper, _ = _probe_price(target, body, deployment.prices)
+        if upper is None:
+            raise RodError("A planned ZDR probe has no price for admission.")
+        total += upper * PROBE_ATTEMPTS
+    return total
+
+
 class RunTransport:
     """Admit content only after every planned verification probe has passed."""
 
@@ -339,10 +367,7 @@ class RunTransport:
                 self.bases.setdefault(target.provider, {})[target.route] = option[
                     "zdr"
                 ]["label"]
-                if not target.handle and rule.basis in {
-                    "per_request",
-                    "verified_header",
-                }:
+                if _requires_probe(target, rule):
                     self._probes[target.credential, target.url, target.model] = target
 
     def close(self):
@@ -421,7 +446,7 @@ class RunTransport:
         body = apply_controls(target, rule, _probe_body(target))
         self._guard.check(body)
         upper, _ = _probe_price(target, body, self._deployment.prices)
-        for _ in range(2):
+        for _ in range(PROBE_ATTEMPTS):
             if upper is None or self._spent + upper > self._cap:
                 self._stop("zdr_preflight_budget")
             call_id = uuid4().hex

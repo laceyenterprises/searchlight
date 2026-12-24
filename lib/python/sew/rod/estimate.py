@@ -294,7 +294,9 @@ def setup_range(
         )
         return (
             low + fee_low if fee_low is not None else None,
-            high + fee_high if fee_high is not None else None,
+            max(high + fee_high, profile.est_cost_usd)
+            if fee_high is not None
+            else None,
         )
     return _collection_fee(setup, table)
 
@@ -370,7 +372,7 @@ def estimate(
         )
     complete = not (unpriced_setups or unpriced_steps)
     low, high = math.fsum(known_low), math.fsum(known_high)
-    basis = "list price, conservative token and call estimates"
+    basis = "list price, conservative token and call estimates with profile cost floors for model-backed collection"
     if deployment.overlay.cost_priors:
         basis += " with configured measured token bounds where applicable"
     return {

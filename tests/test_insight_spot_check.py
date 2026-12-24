@@ -12,7 +12,7 @@ from sew import cli
 from sew.insight import grade, grade_units, spot_check as spot
 from sew.insight.catalog import InsightError
 from sew.insight.run import read_json, write_json
-from sew.kernel import LocalKernel, run_units
+from sew.kernel import KernelError, LocalKernel, run_units
 from sew.kernel.runner import Reply
 from sew.live_harness import LIVE_ENV
 from sew.worker_classes import WorkerClassRole
@@ -361,3 +361,144 @@ def test_standalone_command_validates_pins_at_admission(study, monkeypatch):
         assert [op for op, _ in requests].count("submit") == 2
     [report] = _reports(run)
     assert report["agreement"]["rate"] == 0
+
+
+@pytest.mark.parametrize("persistent", [False, True])
+def test_spot_check_reuses_paid_units_and_replaces_unusable_reply(
+    study, monkeypatch, persistent
+):
+    run, root, _ = study
+
+    class FailingKernel(FakeKernel):
+        broken = None
+        fail = True
+
+        def fake(self, unit, cancelled):
+            if self.fail and self.broken is None:
+                self.broken = unit["unit_id"]
+            if self.fail and self.broken == unit["unit_id"]:
+                return lambda *args: Reply({}, 10, 4)
+            return super().fake(unit, cancelled)
+
+    first = FailingKernel()
+    second = first if persistent else FakeKernel()
+    monkeypatch.setattr(
+        spot,
+        "worker_class_sdk",
+        lambda: SimpleNamespace(resolve_worker_class=_resolver),
+    )
+
+    def check():
+        return spot.spot_check(
+            run,
+            reference_model=REFERENCE,
+            reference_worker_class="ref",
+            kernel_kind="host",
+            sample=2,
+            noise_reruns=0,
+            set_root=root,
+        )
+
+    with first, second if second is not first else spot.nullcontext():
+        monkeypatch.setattr(spot, "HostKernel", lambda: first)
+        with pytest.raises(InsightError, match="grading_reply_unusable") as error:
+            check()
+        assert first.broken in str(error.value)
+        assert len(first.submitted) == 2
+        saved = next((run / "report" / "spot-check").glob(f"*/{first.broken}.json"))
+        assert read_json(saved)["reason"] == "grading_reply_unusable"
+        before = set(second.submitted)
+        first.fail = False
+        monkeypatch.setattr(spot, "HostKernel", lambda: second)
+        check()
+        assert len(set(second.submitted) - before) == 1
+        (report,) = _reports(run)
+        assert len(report["unit_costs"]) == 3
+
+
+def test_spot_check_retries_terminal_unit_with_unavailable_result(study, monkeypatch):
+    run, root, _ = study
+
+    class MissingResultKernel(FakeKernel):
+        fail = True
+        retry = None
+
+        def fake(self, unit, cancelled):
+            if self.fail:
+                raise RuntimeError("fixture worker failure")
+            return super().fake(unit, cancelled)
+
+        def collect(self, app, unit_id, out_dir):
+            if out_dir.name == "prior":
+                raise KernelError("result_unavailable", "fixture result was lost")
+            return super().collect(app, unit_id, out_dir)
+
+        def submit(self, unit, bundle_dir, retry_after_attempt=None):
+            if retry_after_attempt is not None:
+                self.retry = unit["unit_id"], retry_after_attempt
+            return super().submit(unit, bundle_dir, retry_after_attempt)
+
+    monkeypatch.setattr(
+        spot,
+        "worker_class_sdk",
+        lambda: SimpleNamespace(resolve_worker_class=_resolver),
+    )
+    check = partial(
+        spot.spot_check,
+        run,
+        reference_model=REFERENCE,
+        reference_worker_class="ref",
+        kernel_kind="host",
+        sample=1,
+        noise_reruns=0,
+        set_root=root,
+    )
+    with MissingResultKernel() as kernel:
+        monkeypatch.setattr(spot, "HostKernel", lambda: kernel)
+        with pytest.raises(InsightError, match="did not complete the sample"):
+            check()
+        [uid] = kernel.submitted
+        [receipt] = (run / "report" / "spot-check").glob(f"*/{uid}.json")
+        assert read_json(receipt)["status"] == "failed"
+        kernel.fail = False
+        check()
+        assert kernel.retry == (uid, 1)
+        assert read_json(receipt)["attempt"] == 2
+    assert len(_reports(run)) == 1
+
+
+def test_spot_check_retries_class_resolution(monkeypatch):
+    attempts = 0
+
+    def resolve(name, *, model):
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise TimeoutError
+        return _resolver(name, model=model)
+
+    monkeypatch.setattr(
+        spot, "worker_class_sdk", lambda: SimpleNamespace(resolve_worker_class=resolve)
+    )
+    assert spot._resolve_class("ref", REFERENCE, "host") == "ref"
+    assert attempts == 2
+
+
+def test_spot_check_loads_prices_before_kernel(study, monkeypatch):
+    from sew.schema import SchemaError
+
+    run, root, _ = study
+
+    def missing_prices():
+        raise FileNotFoundError
+
+    monkeypatch.setattr(spot, "load_price_table", missing_prices)
+    monkeypatch.setattr(
+        spot,
+        "LocalKernel",
+        lambda: pytest.fail("Started kernel before checking prices"),
+    )
+    with pytest.raises(SchemaError, match="Could not load spot-check prices"):
+        spot.spot_check(
+            run, reference_model=REFERENCE, sample=1, noise_reruns=0, set_root=root
+        )

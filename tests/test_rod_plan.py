@@ -379,3 +379,31 @@ def test_catalog_and_plan_cli_are_offline_and_read_config(
     assert set(tmp_path.iterdir()) == before
     assert main(["rod", "plan", "--request", str(path)]) == 0
     assert "No calls made. Nothing written." in capsys.readouterr().out
+
+
+def test_plan_refuses_call_cap_below_planned_calls(deployment):
+    request = validate_request(request_document(
+        routes=['search_writer'], setups=['brave.search'],
+        budget={'max_usd': 5, 'max_model_calls': 0},
+    ))
+    decision = evaluate(request, deployment)
+    assert decision['planned_model_calls'] == 5
+    assert not decision['budget']['available']
+    with pytest.raises(RodError, match='max_model_calls of at least 5'):
+        plan(request, deployment)
+
+
+def test_zero_cap_refuses_unpriced_work(deployment):
+    request = validate_request(request_document(
+        setups=['exa.research.auto'], budget={'max_usd': 0},
+    ))
+    assert 'unpriced work' in evaluate(request, deployment)['budget']['reason']
+
+
+@pytest.mark.parametrize('setup_id', ['openai-responses.research', 'claude-native.research'])
+def test_model_backed_collection_estimate_respects_profile_floor(deployment, setup_id):
+    from sew.rod.estimate import setup_range
+
+    setup = deployment.setups[setup_id]
+    _, high = setup_range(setup, deployment.prices)
+    assert high >= setup.profile.est_cost_usd

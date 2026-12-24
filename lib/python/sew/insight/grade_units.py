@@ -153,7 +153,11 @@ def _execute_task(stage, key, original, call, calls):
 
     def model(payload):
         reply = invoke(payload)
-        if stage == "extract" and reply["error"] == "response_not_json":
+        if (
+            stage == "extract"
+            and config.get("extraction_version", grade.EXTRACT_V2) == grade.EXTRACT_V2
+            and reply["error"] == "response_not_json"
+        ):
             reply = invoke(payload)
         if reply["error"] is not None:
             raise JudgeTransportError(reply["error"], retryable_reply=True)
@@ -454,6 +458,7 @@ class GradeUnits:
         plans = []
         candidates = []
         deadlines = []
+        deadline_generations = Counter()
         for path in sorted((self.root / "plans" / stage).glob("*.json")):
             saved = read_json(path)
             keys = saved["tasks"].keys() & pending.keys()
@@ -492,6 +497,10 @@ class GradeUnits:
                     continue
                 elif reason == "deadline_exceeded":
                     deadlines.append((saved, state, keys, generation))
+                    for key in saved["tasks"]:
+                        deadline_generations[key] = max(
+                            deadline_generations[key], generation + 1
+                        )
                     continue
                 elif not timeout_matches:
                     self._record_retired(saved, state)
@@ -543,7 +552,11 @@ class GradeUnits:
             if not (keys := eligible(keys, generation)):
                 continue
             if seed is not None:
-                saved = self._unit(stage, saved["tasks"], generation + 1)
+                replacement = max(
+                    max(generations[key], deadline_generations[key])
+                    for key in saved["tasks"]
+                )
+                saved = self._unit(stage, saved["tasks"], replacement)
                 new_id = saved["unit"]["unit_id"]
                 state = self._observe(new_id)
                 if state is None:

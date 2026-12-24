@@ -131,6 +131,7 @@ class RubricMeter:
         self.legacy_unmetered = previous.get("rubric_cost", {}).get(
             "legacy_unmetered", False
         )
+        self._sibling_local_units = None
         self._rebuild()
 
     def reuse(self, path, saved):
@@ -140,15 +141,22 @@ class RubricMeter:
         uid = f"local-{path.stem}"
         if uid in self.units:
             return
-        for plan in path.parent.parent.glob("*/schedule.json"):
-            if plan.is_symlink() or plan.parent.is_symlink():
-                continue
-            try:
-                saved_plan = read_json(plan)
-            except (OSError, ValueError):
-                continue
-            if isinstance(saved_plan, dict) and uid in (saved_plan.get("units") or {}):
-                return
+        if self._sibling_local_units is None:
+            self._sibling_local_units = set()
+            for plan in path.parent.parent.glob("*/schedule.json"):
+                if plan.is_symlink() or plan.parent.is_symlink():
+                    continue
+                try:
+                    saved_plan = read_json(plan)
+                except (OSError, ValueError):
+                    continue
+                units = (
+                    saved_plan.get("units") if isinstance(saved_plan, dict) else None
+                )
+                if isinstance(units, dict):
+                    self._sibling_local_units.update(units)
+        if uid in self._sibling_local_units:
+            return
         self.legacy_unmetered = self.meter["legacy_unmetered"] = True
         self.persist()
 
@@ -389,6 +397,8 @@ class RubricUnits:
             except KernelError as exc:
                 if exc.code != "unknown_unit":
                     raise
+                if uid not in self.meter.units:
+                    rmtree(bundle.parent)
                 continue
             out = bundle.parent / "out"
             if state["status"] in {"failed", "cancelled"}:

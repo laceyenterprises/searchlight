@@ -231,10 +231,10 @@ def test_probes_consume_run_cap_before_run_content(deployment, store, keys):
     # Simulate a costly scrape probe and an uncertain search probe.
     price = deployment.prices.vendors["firecrawl"]["usd_per_credit"]
     fake = FakeTransport(
-        HttpResponse(200, {"success": True, "creditsUsed": int(0.54 / price)}),
+        HttpResponse(200, {"success": True, "creditsUsed": int(0.66 / price)}),
         TimeoutError(),
     )
-    research = request("firecrawl.search", cap=0.60)
+    research = request("firecrawl.search", cap=0.72)
     deployment = replace(deployment, prices=replace(deployment.prices, models={}))
     receipt = run(research, deployment, store, fake, keys, no_pipeline)
     assert receipt.reason == "zdr_preflight_budget"
@@ -881,3 +881,71 @@ def test_startup_skips_current_mirrors_and_repairs_missing_ones(store, monkeypat
     reopened.close()
     assert set(repairs) == {receipt.run_id for receipt in receipts[1:]}
     assert (store._root / "runs" / receipts[2].run_id / "receipt.json").is_file()
+
+
+def test_zdr_admission_includes_xai_probe(deployment):
+    setup = 'xai-grok.research'
+    upper = private_collection_upper(deployment.setups[setup], deployment.prices)
+    decision = evaluate(request(setup, cap=upper), deployment)
+    assert not decision['available']
+    assert 'ZDR probes' in decision['budget']['reason']
+
+
+@pytest.mark.parametrize('basis, known', [('usage', True), ('estimate', False)])
+def test_partial_private_collection_keeps_evidence_and_meters_cost(
+    deployment, store, keys, monkeypatch, basis, known
+):
+    from sew.rod import runtime
+
+    research = request('brave.search.split', retention='no_capture')
+    cell = {'status': 'partial', 'cost': {'usd': 0.01, 'basis': basis}, 'items': [{}]}
+    monkeypatch.setattr(runtime, 'execute_cell', lambda *args, **kwargs: cell)
+
+    def collect(local):
+        before = local._remaining
+        assert local.collect(research.setups[0], local.plan['frozen_set']['questions'][0]) == cell
+        upper = private_collection_upper(deployment.setups[research.setups[0]], deployment.prices)
+        assert local._remaining == pytest.approx(before - (0.01 if known else upper))
+        return {'ok': True}
+
+    receipt = run(research, deployment, store, FakeTransport(), keys, collect)
+    assert receipt.reason is None
+    assert receipt.cost_unknown is not known
+    assert receipt.cost_usd == (0.01 if known else 0)
+
+
+def test_inflight_spend_and_model_slots_are_reserved(deployment):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    from types import SimpleNamespace
+
+    from sew.rod.budget import NO_BUDGET
+    from sew.rod.runtime import LocalRun
+
+    from sew.rod.planner import plan
+
+    document = plan(request("brave.search", retention="no_capture"), deployment)
+    document["caps"].update(max_usd=1, max_model_calls=1)
+    local = LocalRun(document, deployment, None, SimpleNamespace(spent=0), Receipt(()),
+                     lambda _: None, NO_BUDGET, fetch_page=None, deadline=None)
+    started, release = Event(), Event()
+
+    def send():
+        started.set()
+        assert release.wait(5)
+
+    def meter(_):
+        return 0.1, {}
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        future = executor.submit(local._perform, 0.8, send, meter, model_call=True)
+        try:
+            assert started.wait(5)
+            with pytest.raises(TransportError, match='run_budget_exhausted'):
+                local._perform(0.8, send, meter)
+            with pytest.raises(TransportError, match='run_model_call_limit'):
+                local._perform(0.1, send, meter, model_call=True)
+        finally:
+            release.set()
+        future.result()
+    assert local._remaining == pytest.approx(0.9)

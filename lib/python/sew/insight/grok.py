@@ -24,7 +24,7 @@ from .native import _cost, _count, _dict, _objects, _unit_credentials, _unit_lim
 TOOLS = ("web_search", "web_fetch")
 _TOKEN_FIELDS = ("input_tokens", "cache_read_input_tokens", "output_tokens")
 _QUOTA_ERROR = re.compile(
-    r"\b429\b|rate.?limit|usage limit|quota exhausted", re.IGNORECASE
+    r"\b429\b|rate.?limit|usage limit|quota exhausted|too many requests", re.IGNORECASE
 )
 _SIGN_IN_PROMPT = re.compile(r"\bplease sign in\b", re.IGNORECASE)
 
@@ -169,26 +169,28 @@ def _failed_result(event):
     return event.get("subtype") != "success" or bool(event.get("is_error"))
 
 
-def _error_text(value):
+def _error_text(value, *, error=False):
     if isinstance(value, str) and value.strip():
         yield value
     elif isinstance(value, list):
         for item in value:
-            yield from _error_text(item)
+            yield from _error_text(item, error=error)
     elif isinstance(value, dict):
         for field in ("result", "errors", "error", "message"):
-            yield from _error_text(value.get(field))
-        for field in ("type", "code"):
+            yield from _error_text(value.get(field), error=field in {"error", "errors"})
+        for field in ("type", "code", "status") if error else ("type", "code"):
             label = value.get(field)
             if isinstance(label, str) and label.strip():
                 yield label
+            elif error and field in {"code", "status"} and type(label) is int:
+                yield str(label)
 
 
 def _diagnostics(events, stderr):
     for event in events:
         kind = event.get("type")
         if kind == "error" or (kind == "result" and _failed_result(event)):
-            yield from _error_text(event)
+            yield from _error_text(event, error=kind == "error")
         elif kind == "sew.raw_stdout":
             yield from _error_text(event.get("text"))
     if stderr.strip():

@@ -128,10 +128,7 @@ def plan(
         raise RodError(str(exc)) from None
 
     pipeline = steps(request, deployment, count)
-    calls = sum(step.count for step in pipeline if step.model is not None)
-    calls += count * sum(
-        deployment.setups[arm].route == "agent" for arm in request.setups
-    )
+    calls = compatibility["planned_model_calls"]
     requested_cap = request.budget.max_model_calls
     return {
         "schema": "rod-plan/v1",

@@ -13,7 +13,9 @@ from ..insight.grade import load_claims, supported_claims
 from ..insight.report import validate
 from ..insight.run import read_json, write_json
 from ..judge_transport import HarnessJudgeTransport, JudgeTransportError
-from .artifacts import artifact_destinations, json_bytes, sha256, write_artifacts
+from .artifacts import (
+    artifact_destinations, decode_topic, json_bytes, sha256, topic_bytes, write_artifacts,
+)
 from .brief_render import render_html, render_markdown, render_playbook
 from .catalog import TopicError
 from .citations import MARKER, CitationError, check_answer, check_urls, dotted_terms
@@ -560,6 +562,21 @@ def _playbook(brief, evidence, claim_kinds, *, writer, checker, arms):
     }
 
 
+def _capture_freshness(manifest, frozen, private):
+    windows = [frozen.question(qid).get("freshness_days") for qid in manifest["questions"]]
+    default = manifest.get("default_freshness_days")
+    if default is None and None in windows and manifest.get("topic_path"):
+        try:
+            path = Path(manifest["topic_path"])
+            data = topic_bytes(private_path(path) if private else path)
+            if sha256(data) == manifest["topic"].get("digest"):
+                default = decode_topic(data).defaults.freshness_days
+        except TopicError:
+            # Older runs can still render when their original topic is unavailable.
+            pass
+    return min((days or default for days in windows if days or default), default=None)
+
+
 def brief_topic_run(
     run_dir: Path,
     *,
@@ -715,14 +732,7 @@ def brief_topic_run(
                 for url in urls
             },
         }
-        freshness_days = min(
-            (
-                days
-                for qid in manifest["questions"]
-                if (days := frozen.question(qid).get("freshness_days")) is not None
-            ),
-            default=None,
-        )
+        freshness_days = _capture_freshness(manifest, frozen, private)
         if freshness_days is not None:
             brief["freshness_days"] = freshness_days
         schema = read_json(module_root() / "config/topic/brief.schema.json")

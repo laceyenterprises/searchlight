@@ -103,6 +103,11 @@ def _resume_manifest(plan):
     }
     for field, value in required.items():
         if manifest.get(field) != value:
+            if field == "overlay_digest" and value is None:
+                raise TopicError(
+                    f"run {plan['run_id']} has a saved overlay_digest; pass "
+                    f"--run {plan['run_id']} or the original --overlay-digest to resume"
+                )
             raise TopicError(
                 f"run {plan['run_id']} has different {field}; use a fresh state root"
             )
@@ -137,11 +142,6 @@ def plan_topic_run(
     today=None,
     overlay_digest=None,
 ):
-    if overlay_digest is not None and (
-        not isinstance(overlay_digest, str)
-        or not re.fullmatch(r"sha256:[a-f0-9]{64}", overlay_digest)
-    ):
-        raise TopicError("overlay_digest must be sha256:<64 lowercase hex digits>")
     topic, frozen, set_digest = read_frozen_topic(
         topic_path,
         expect_topic_digest=expect_topic_digest,
@@ -186,6 +186,11 @@ def _plan_frozen_run(
     arms=None,
     overlay_digest=None,
 ):
+    if overlay_digest is not None and (
+        not isinstance(overlay_digest, str)
+        or not re.fullmatch(r"sha256:[a-f0-9]{64}", overlay_digest)
+    ):
+        raise TopicError("overlay_digest must be sha256:<64 lowercase hex digits>")
     arms = arms or list(
         topic.arms or read_json(module_root() / "config/topic/defaults.json")["arms"]
     )
@@ -602,6 +607,7 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
                 **plan["identity"],
                 "topic_path": previous.get("topic_path", plan["topic_path"]),
                 "set_path": plan["set_path"],
+                "default_freshness_days": topic.defaults.freshness_days,
                 "question_clusters": clusters,
                 "max_usd": previous.get("max_usd", plan["max_usd"]),
                 "max_model_calls": previous.get(

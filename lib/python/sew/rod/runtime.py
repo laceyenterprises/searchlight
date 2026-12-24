@@ -7,6 +7,7 @@ import time
 from collections.abc import Mapping
 from dataclasses import replace
 from datetime import UTC, datetime
+from threading import Lock
 from uuid import uuid4
 
 from ..cost_model import model_cost
@@ -63,6 +64,7 @@ class LocalRun:
         self._model_calls = document["caps"]["max_model_calls"]
         self._guard = OutboundGuard(parse_topic(document["topic_yaml"]).never_send)
         self._closed = False
+        self._budget_lock = Lock()
 
     def _check(self):
         if self._closed:
@@ -70,26 +72,35 @@ class LocalRun:
         if self._deadline is not None and time.monotonic() >= self._deadline:
             raise TransportError("deadline_exceeded")
 
-    def _perform(self, upper, send, meter):
-        self._check()
-        if not finite_amount(upper) or upper > self._remaining:
-            raise TransportError("run_budget_exhausted")
-        call_id = uuid4().hex
+    def _perform(self, upper, send, meter, *, model_call=False):
+        with self._budget_lock:
+            self._check()
+            if model_call and self._model_calls <= 0:
+                raise TransportError("run_model_call_limit")
+            if not finite_amount(upper) or upper > self._remaining:
+                raise TransportError("run_budget_exhausted")
+            call_id = uuid4().hex
+            self._hooks.call_started(call_id)
+            self._remaining -= upper
+            if model_call:
+                self._model_calls -= 1
         cost, tokens = None, {}
-        self._hooks.call_started(call_id)
         try:
             got = send()
             cost, tokens = meter(got)
         finally:
-            self._remaining -= cost if finite_amount(cost) else upper
-            self._receipt.meter(cost, tokens)
-            try:
-                self._save(self._receipt)
-            finally:
-                self._hooks.call_finished(
-                    call_id, cost if finite_amount(cost) else "unknown"
-                )
-        if self._remaining < 0:
+            with self._budget_lock:
+                if finite_amount(cost):
+                    self._remaining += upper - cost
+                self._receipt.meter(cost, tokens)
+                try:
+                    self._save(self._receipt)
+                finally:
+                    self._hooks.call_finished(
+                        call_id, cost if finite_amount(cost) else "unknown"
+                    )
+                exceeded = self._remaining < 0
+        if exceeded:
             raise TransportError("run_budget_exhausted")
         return got
 
@@ -136,24 +147,24 @@ class LocalRun:
             if setup.provider in {"anthropic", "xai", "openai", "gemini"}:
                 tokens, _, _ = _native_tokens(setup.provider, evidence)
             metering = cell.get("cost", {})
-            accepted = cell.get("status") in {"ok", "empty", "refused"}
+            accepted = cell.get("status") in {"ok", "partial", "empty", "refused"}
             cost = (
                 metering.get("usd")
-                if accepted and not cell.get("uncertain_submission")
+                if accepted
+                and metering.get("basis") != "estimate"
+                and not cell.get("uncertain_submission")
                 else None
             )
             return cost, tokens
 
         cell = self._perform(upper, collect, settle)
-        if cell.get("status") != "ok":
+        if cell.get("status") not in {"ok", "partial"}:
             raise TransportError("collection_failed")
         return cell
 
     def model(self, target, payload, *, max_output_tokens):
         """Send one bounded Local model call, using the caller's existing payload."""
         self._check()
-        if self._model_calls <= 0:
-            raise TransportError("run_model_call_limit")
         if type(max_output_tokens) is not int or not 1 <= max_output_tokens <= 65_536:
             raise TransportError("invalid_model_output_limit")
         endpoint = model_target(target)
@@ -184,7 +195,6 @@ class LocalRun:
             )
 
         def send():
-            self._model_calls -= 1
             timeout = (
                 min(120, self._deadline - time.monotonic()) if self._deadline else 120
             )
@@ -215,7 +225,7 @@ class LocalRun:
             )
             return cost, tokens
 
-        response = self._perform(upper, send, settle)
+        response = self._perform(upper, send, settle, model_call=True)
         if response.status_code != 200:
             raise TransportError("model_call_failed")
         return response.body

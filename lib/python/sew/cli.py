@@ -1290,6 +1290,7 @@ def _topic_refresh(args):
     plan = plan_topic_refresh(
         resolve_topic_run(args.run, args.state_root),
         all_questions=args.all,
+        overlay_digest=args.overlay_digest,
         topic_path=args.topic,
         state_root=args.state_root,
     )
@@ -3293,6 +3294,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     topic_refresh.add_argument(
         "--state-root", help="state root (default: the previous run's or the host's)"
+    )
+    topic_refresh.add_argument(
+        "--overlay-digest", help="overlay digest from the refreshed research desk plan"
     )
     topic_refresh.set_defaults(func=_topic_refresh)
     topic_diff = topic_sub.add_parser("diff", help="compare two completed topic briefs")
