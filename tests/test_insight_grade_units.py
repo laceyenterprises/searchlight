@@ -1096,3 +1096,44 @@ def test_verify_blinding_failure_only_pins_offending_page(tmp_path, monkeypatch)
         assert len(summary["errors"]) == 1
         assert offending_page in summary["errors"][0]
     assert len(rejected) == 1
+
+
+def test_kernel_extract_v1_limits_malformed_reply_to_two_calls(tmp_path):
+    with FixtureKernel(stop='response_not_json') as kernel:
+        _, summary = run_fixture(tmp_path, grade_units.GradeKernel(kernel, ROLES, 2),
+                                 extraction_version=grade.EXTRACT_V1)
+        assert any('grading_reply_unusable' in error for error in summary['errors'])
+        assert len(kernel.replies[kernel.stopped_uid]) == 2
+
+
+def test_best_deadline_seed_uses_generation_above_missing_replacement(tmp_path, monkeypatch):
+    class ReplacementDeadline(FixtureKernel):
+        def fake_model(self, unit, cancelled):
+            if getattr(self, 'fail_replacement', False) and unit['stage'] == 'extract':
+                self.replacement = unit['unit_id']
+                def stop(*args):
+                    raise RunnerStop('failed', 'deadline_exceeded')
+                return stop
+            return super().fake_model(unit, cancelled)
+
+    with ReplacementDeadline(stop='deadline') as kernel:
+        config = partial(grade_units.GradeKernel, kernel, ROLES, 2)
+        run, summary = run_fixture(tmp_path, config(call_timeout=1), extract_mode='per-result')
+        assert any('deadline_exceeded' in error for error in summary['errors'])
+        kernel.stop = None
+        kernel.fail_replacement = True
+        _, summary = run_fixture(tmp_path, config(call_timeout=2), run=run, extract_mode='per-result')
+        assert any(kernel.replacement in error for error in summary['errors'])
+        kernel.fail_replacement = False
+        original_collect = kernel.collect
+
+        def collect(app, uid, out):
+            if uid == kernel.replacement:
+                raise KernelError('result_unavailable', 'Missing replacement result')
+            return original_collect(app, uid, out)
+
+        monkeypatch.setattr(kernel, 'collect', collect)
+        _, summary = run_fixture(tmp_path, config(call_timeout=2), run=run, extract_mode='per-result')
+        assert not summary['errors']
+        plans = run / '.grade-units' / 'grading' / 'plans' / 'extract'
+        assert any(read_json(file).get('retry_generation') == 2 for file in plans.glob('*.json'))

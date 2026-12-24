@@ -575,3 +575,16 @@ def test_private_diff_checks_resolved_destinations_before_writing(tmp_path, caps
     assert cli.main(args) == 0
     assert read_json(out / "diff.json")["visibility"] == "private"
     assert S_IMODE((out / "DIFF.md").stat().st_mode) == 0o600
+
+
+def test_refresh_replaces_overlay_provenance_when_topic_changes(history):
+    topic, run, manifest = history
+    manifest['overlay_digest'] = 'sha256:' + 'a' * 64
+    write_json(run / 'manifest.json', manifest)
+    topic.write_text(topic.read_text().replace('Plan a fixture visit.', 'Plan a second visit.'))
+    freeze_topic(topic)
+    plan = plan_topic_refresh(run, today=TODAY, all_questions=True)
+    assert 'overlay_digest' not in plan['identity']
+    new_digest = 'sha256:' + 'b' * 64
+    plan = plan_topic_refresh(run, today=TODAY, all_questions=True, overlay_digest=new_digest)
+    assert plan['identity']['overlay_digest'] == new_digest

@@ -9,7 +9,9 @@ from pathlib import Path
 from statistics import mean
 from tempfile import TemporaryDirectory
 
-from ..cost_model import load_price_table
+import yaml
+
+from ..cost_model import PriceTableError, load_price_table
 from ..host import HostUnavailable
 from ..judge_transport import DEFAULT_JUDGE_TIMEOUT_SECONDS, HarnessJudgeTransport
 from ..kernel import (
@@ -21,9 +23,11 @@ from ..kernel import (
     run_units,
 )
 from ..kernel.contract import decode_json, read_file, validate, write_bundle
+from ..kernel.local import _retry_host
 from ..kernel.runner import code_ref, model_matches_pin
 from ..kernel.submission import retry_internal_error
 from ..retrieval_lane import wilson
+from ..schema import SchemaError
 from ..worker_classes import worker_class_sdk
 from . import grade
 from .catalog import InsightError, load_set
@@ -43,7 +47,7 @@ from .grade_units import (
     extract_task_inputs,
     grading_unit,
 )
-from .run import read_cells, read_json, run_locks, write_json
+from .run import _run_lock, read_cells, read_json, run_locks, write_json
 
 
 @dataclass(frozen=True)
@@ -215,7 +219,9 @@ def _resolve_class(name, model, kernel_kind, *, admission_can_validate=True):
             return name
         raise InsightError("Worker class does not serve the requested model")
     try:
-        facts = worker_class_sdk().resolve_worker_class(name, model=model)
+        facts = _retry_host(
+            lambda: worker_class_sdk().resolve_worker_class(name, model=model)
+        )
     except HostUnavailable:
         # A standalone Command kernel validates its own class pins at submit.
         if kernel_kind == "command" and admission_can_validate:
@@ -223,6 +229,8 @@ def _resolve_class(name, model, kernel_kind, *, admission_can_validate=True):
         raise InsightError(
             "Worker-class validation requires a configured class resolver"
         ) from None
+    except (TimeoutError, ConnectionError):
+        raise InsightError("Worker-class resolver temporarily unavailable") from None
     except (LookupError, ValueError):
         raise InsightError("Worker class does not serve the requested model") from None
     harness = facts.get("harness") if isinstance(facts, dict) else facts.harness
@@ -269,8 +277,29 @@ def _difference(item, output):
     }
 
 
+def _spot_receipt(unit, result):
+    validate("result", result)
+    return {
+        **{
+            key: result[key]
+            for key in ("status", "reason", "attempt", "usage", "cost")
+            if key in result
+        },
+        "role": unit["role"],
+        "worker_class": result.get("worker_class") or unit["worker_classes"][0],
+    }
+
+
 def _regrade(kernel, out, app_job, ref, stage, tasks, routes):
-    outputs, receipts = {}, []
+    outputs, receipts = {}, {}
+    source = app_job.rsplit(":", 1)[1]
+
+    def save(unit, result):
+        uid = unit["unit_id"]
+        receipt = _spot_receipt(unit, result)
+        write_json(out / f"{uid}.json", receipt, private=True, durable=True)
+        receipts[uid] = receipt
+
     with TemporaryDirectory(prefix="work-", dir=out) as scratch:
         plans = []
         for key, inputs in tasks.items():
@@ -280,55 +309,90 @@ def _regrade(kernel, out, app_job, ref, stage, tasks, routes):
                 "call_timeout": timeout,
                 "spot_check_class": worker,
             }
-            unit = grading_unit(
-                stage, app_job, ref, model, [worker], None, payload, 1800
-            )
-            uid = unit["unit_id"]
-            root = Path(scratch) / uid
-            root.mkdir(mode=0o700)
-            bundle = root / "bundle"
-            write_bundle(bundle, unit, {"grade.json": _encoded(payload)})
-            try:
-                state = retry_internal_error(kernel.observe, APP, uid)
-            except KernelError as exc:
-                if exc.code != "unknown_unit":
-                    raise
-                state = None
-            retry = (
-                state["attempt"]
-                if state and state["status"] in {"failed", "cancelled"}
-                else None
-            )
-            plans.append(
-                PlannedUnit(unit, bundle, root / "out", retry, None if retry else state)
-            )
+            generation = 0
+            while True:
+                if generation:
+                    payload["retry_generation"] = generation
+                unit = grading_unit(
+                    stage, app_job, ref, model, [worker], None, payload, 1800
+                )
+                uid = unit["unit_id"]
+                receipt_path = out / f"{uid}.json"
+                saved = read_json(receipt_path) if receipt_path.is_file() else None
+                if saved is not None:
+                    receipts[uid] = saved
+                    values_path = out / f"{uid}.values.json"
+                    if saved["status"] == "succeeded" and values_path.is_file():
+                        outputs.update(read_json(values_path))
+                        break
+                root = Path(scratch) / uid
+                root.mkdir(mode=0o700)
+                try:
+                    state = retry_internal_error(kernel.observe, APP, uid)
+                except KernelError as exc:
+                    if exc.code != "unknown_unit":
+                        raise
+                    if saved is not None:
+                        # Local state is process-scoped. Preserve its receipt
+                        # under the previous ID when starting fresh.
+                        generation += 1
+                        continue
+                    state = None
+                retry = None
+                if state and state["status"] in {"failed", "cancelled"}:
+                    # Collect usage before retrying or retiring this ID.
+                    result = retry_internal_error(
+                        kernel.collect, APP, uid, root / "prior"
+                    )
+                    if (result["attempt"], result["status"]) != (
+                        state["attempt"],
+                        state["status"],
+                    ):
+                        raise InsightError(
+                            f"Spot-check unit {uid} changed during resume"
+                        )
+                    save(unit, result)
+                    if result.get("reason") == "grading_reply_unusable" or (
+                        result.get("reason") == "deadline_exceeded"
+                        and any(
+                            row.get("error") == "timed_out"
+                            for row in result["checkpoint"].values()
+                        )
+                    ):
+                        generation += 1
+                        continue
+                    retry = state["attempt"]
+                bundle = root / "bundle"
+                write_bundle(bundle, unit, {"grade.json": _encoded(payload)})
+                plans.append(
+                    PlannedUnit(
+                        unit, bundle, root / "out", retry, None if retry else state
+                    )
+                )
+                break
 
         failures = []
-        for item, result in run_units(kernel, APP, plans):
-            validate("result", result)
-            uid = item.unit["unit_id"]
-            receipt = {
-                **{
-                    key: result[key]
-                    for key in ("status", "attempt", "usage", "cost")
-                    if key in result
-                },
-                "role": item.unit["role"],
-                "worker_class": result.get("worker_class")
-                or item.unit["worker_classes"][0],
-            }
-            write_json(out / f"{uid}.json", receipt, private=True)
-            receipts.append((app_job.rsplit(":", 1)[1], uid, receipt))
-            if result["status"] != "succeeded" or result["outputs"] != [OUTPUT]:
-                failures.append(uid)
-                continue
-            values = decode_json(read_file(item.out_dir, OUTPUT))["values"]
-            outputs.update(values)
+        if plans:
+            for item, result in run_units(kernel, APP, plans):
+                uid = item.unit["unit_id"]
+                save(item.unit, result)
+                if result["status"] != "succeeded" or result["outputs"] != [OUTPUT]:
+                    reason = result.get("reason") or (
+                        "missing output" if result["status"] == "succeeded" else result["status"]
+                    )
+                    failures.append(f"{uid}: {reason}")
+                    continue
+                values = decode_json(read_file(item.out_dir, OUTPUT))["values"]
+                write_json(
+                    out / f"{uid}.values.json", values, private=True, durable=True
+                )
+                outputs.update(values)
         if failures or outputs.keys() != tasks.keys():
+            detail = "; ".join(failures) if failures else "missing sample outputs"
             raise InsightError(
-                "Spot-check units did not complete the sample. Rerun the same command to retry."
+                f"Spot-check units did not complete the sample ({detail}). Rerun the same command to retry."
             )
-    return outputs, receipts
+    return outputs, [(source, uid, receipt) for uid, receipt in receipts.items()]
 
 
 def _markdown(report):
@@ -476,6 +540,11 @@ def spot_check(
     ref = code_ref()
     if not ref:
         raise InsightError("Could not resolve this checkout's work-unit code ref")
+    try:
+        price_table = load_price_table()
+    except (OSError, PriceTableError, yaml.YAMLError) as exc:
+        detail = str(exc) if isinstance(exc, PriceTableError) else type(exc).__name__
+        raise SchemaError(f"Could not load spot-check prices ({detail})") from None
     kernel = (
         LocalKernel()
         if kernel_kind == "local"
@@ -492,16 +561,17 @@ def spot_check(
         out = report_directory(
             run_dir, "spot-check", f"{role}-{seed}-{experiment[:16]}"
         )
-        ref_values, receipts = _regrade(
-            kernel, out, f"{job}:ref", ref, stage, tasks, reference
-        )
-        noise_values = []
-        for index in range(1, noise_reruns + 1):
-            values, extra = _regrade(
-                kernel, out, f"{job}:noise-{index}", ref, stage, tasks, production
+        with _run_lock(out):
+            ref_values, receipts = _regrade(
+                kernel, out, f"{job}:ref", ref, stage, tasks, reference
             )
-            receipts.extend(extra)
-            noise_values.append(values)
+            noise_values = []
+            for index in range(1, noise_reruns + 1):
+                values, extra = _regrade(
+                    kernel, out, f"{job}:noise-{index}", ref, stage, tasks, production
+                )
+                receipts.extend(extra)
+                noise_values.append(values)
     cells = []
     for qid, arm in selected:
         item = candidates[qid, arm]
@@ -525,7 +595,7 @@ def spot_check(
         )
     disagreements = [cell for cell in cells if not cell["reference"]["agrees"]]
     noise = [row for cell in cells for row in cell["noise"]]
-    costs, rates, on_date = price_units(receipts, load_price_table())
+    costs, rates, on_date = price_units(receipts, price_table)
     report = {
         "run": run_name,
         "role": role,

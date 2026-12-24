@@ -26,7 +26,9 @@ The command runs offline without `SEW_HARNESS_LIVE`.
 
 Each answer sentence ends with a sorted set of provenance tags for its cited sources, such as
 `[extracted — example.org, 2026-12-08]`. The tags replace the brief's citation markers, and the closing table
-lists the domain, tier, capture date and URL. Distinct sources with identical tags share one tag.
+lists the domain, tier, capture date and URL. Distinct sources with identical tags share one tag. The default
+`stale_after` date uses the brief’s capture freshness limit, including the topic default for questions with
+no publication window.
 
 ## Schema
 

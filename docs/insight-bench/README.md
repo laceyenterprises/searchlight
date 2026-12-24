@@ -1111,7 +1111,9 @@ The Markdown and JSON reports live in `<run>/report/spot-check/` under a
 directory for the experiment. They show agreement and rerun disagreement
 with descriptive 95% Wilson intervals, score differences, the portion of
 reference disagreements within observed cell-level rerun noise, and separate
-reference, noise, and total spend. The grade and its pins are read-only.
+reference, noise, and total spend. Repeat the same command after a partial failure to reuse completed unit
+outputs from the experiment directory and include recorded spend from previous attempts. The grade and its
+pins are read-only.
 
 ## Native and Gemini arms
 

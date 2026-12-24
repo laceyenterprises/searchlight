@@ -634,7 +634,9 @@ class InventoryJudge(Judge):
 
 
 @pytest.mark.parametrize("cache", ["metered", "receipt-only", "legacy"])
-def test_legacy_unmetered_only_marks_reused_replies_without_receipts(bench, cache):
+def test_legacy_unmetered_only_marks_reused_replies_without_receipts(bench, cache, monkeypatch):
+    from sew.insight import rubric_units
+
     run, set_file = bench
     models = {
         "writer": Writer(),
@@ -660,8 +662,17 @@ def test_legacy_unmetered_only_marks_reused_replies_without_receipts(bench, cach
     write_json(output / "calls" / "unrelated.json", {"reply": {}})
     calls = {role: len(model.calls) for role, model in models.items()}
 
+    sibling_reads = []
+
+    def count_reads(path):
+        if path == source_path:
+            sibling_reads.append(path)
+        return read_json(path)
+
+    monkeypatch.setattr(rubric_units, "read_json", count_reads)
     subset = rubric.grade_reports(run, arms=[NATIVE], **options)
 
+    assert len(sibling_reads) == (0 if cache == "metered" else 1)
     assert subset["plan_id"] != source["plan_id"]
     subset_schedule = read_json(output / subset["plan_id"] / "schedule.json")
     assert subset_schedule["rubric_cost"]["legacy_unmetered"] is (cache == "legacy")
@@ -2088,3 +2099,25 @@ def test_resume_collects_replacement_before_retrying_old_bundle(
     receipts = read_json(schedule_path)["units"]
     assert receipts[old_id] == stopped
     assert receipts[replacement_id] == replacement
+
+
+@pytest.mark.parametrize('has_receipt', [False, True])
+def test_rubric_resume_reaps_unsubmitted_bundle_without_receipt(tmp_path, monkeypatch, has_receipt):
+    from types import SimpleNamespace
+
+    from sew.insight.rubric_units import INPUT, RubricUnits
+    from sew.kernel import KernelError
+
+    def unknown(*args):
+        raise KernelError('unknown_unit', 'Fixture unit was never registered')
+
+    units = RubricUnits.__new__(RubricUnits)
+    units.root = tmp_path
+    units.meter = SimpleNamespace(units={'old-id': {}} if has_receipt else {})
+    units.kernel = SimpleNamespace(observe=unknown)
+    bundle = tmp_path / 'old-id' / 'bundle'
+    write_json(bundle / 'unit.json', {'unit_id': 'old-id'})
+    write_json(bundle / 'files' / INPUT, {'tasks': [{'key': 'key'}]})
+    monkeypatch.setattr(units, '_plan', lambda *args: iter(()))
+    assert not list(units._plans({'key': SimpleNamespace(role='judge', stage='verify')}))
+    assert bundle.exists() is has_receipt

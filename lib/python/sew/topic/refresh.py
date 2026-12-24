@@ -162,6 +162,7 @@ def plan_topic_refresh(
     state_root=None,
     profile_dir=None,
     today=None,
+    overlay_digest=None,
 ):
     """Return a run plan, or None when the topic has no stale questions."""
     run_dir = Path(run_dir).resolve()
@@ -192,6 +193,9 @@ def plan_topic_refresh(
     cap = manifest["max_usd"]
     if topic.max_usd is not None:
         cap = min(cap, topic.max_usd)
+    same_topic = frozen.raw["topic_digest"] == manifest["topic"]["digest"]
+    if overlay_digest is None and same_topic:
+        overlay_digest = manifest.get("overlay_digest")
     return _plan_frozen_run(
         path,
         topic,
@@ -201,9 +205,7 @@ def plan_topic_refresh(
         questions=questions,
         max_usd=cap,
         max_model_calls=manifest["max_model_calls"],
-        arms=manifest["arms"]
-        if frozen.raw["topic_digest"] == manifest["topic"]["digest"]
-        else None,
+        arms=manifest["arms"] if same_topic else None,
         state_root=state_root,
         profile_dir=profile_dir,
         lineage={
@@ -211,5 +213,5 @@ def plan_topic_refresh(
             "previous_run_dir": str(run_dir),
         },
         today=today,
-        overlay_digest=manifest.get("overlay_digest"),
+        overlay_digest=overlay_digest,
     )

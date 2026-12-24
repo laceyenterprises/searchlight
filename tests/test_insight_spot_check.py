@@ -361,3 +361,93 @@ def test_standalone_command_validates_pins_at_admission(study, monkeypatch):
         assert [op for op, _ in requests].count("submit") == 2
     [report] = _reports(run)
     assert report["agreement"]["rate"] == 0
+
+
+@pytest.mark.parametrize("persistent", [False, True])
+def test_spot_check_reuses_paid_units_and_replaces_unusable_reply(
+    study, monkeypatch, persistent
+):
+    run, root, _ = study
+
+    class FailingKernel(FakeKernel):
+        broken = None
+        fail = True
+
+        def fake(self, unit, cancelled):
+            if self.fail and self.broken is None:
+                self.broken = unit["unit_id"]
+            if self.fail and self.broken == unit["unit_id"]:
+                return lambda *args: Reply({}, 10, 4)
+            return super().fake(unit, cancelled)
+
+    first = FailingKernel()
+    second = first if persistent else FakeKernel()
+    monkeypatch.setattr(
+        spot,
+        "worker_class_sdk",
+        lambda: SimpleNamespace(resolve_worker_class=_resolver),
+    )
+
+    def check():
+        return spot.spot_check(
+            run,
+            reference_model=REFERENCE,
+            reference_worker_class="ref",
+            kernel_kind="host",
+            sample=2,
+            noise_reruns=0,
+            set_root=root,
+        )
+
+    with first, second if second is not first else spot.nullcontext():
+        monkeypatch.setattr(spot, "HostKernel", lambda: first)
+        with pytest.raises(InsightError, match="grading_reply_unusable") as error:
+            check()
+        assert first.broken in str(error.value)
+        assert len(first.submitted) == 2
+        saved = next((run / "report" / "spot-check").glob(f"*/{first.broken}.json"))
+        assert read_json(saved)["reason"] == "grading_reply_unusable"
+        before = set(second.submitted)
+        first.fail = False
+        monkeypatch.setattr(spot, "HostKernel", lambda: second)
+        check()
+        assert len(set(second.submitted) - before) == 1
+        (report,) = _reports(run)
+        assert len(report["unit_costs"]) == 3
+
+
+def test_spot_check_retries_class_resolution(monkeypatch):
+    attempts = 0
+
+    def resolve(name, *, model):
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise TimeoutError
+        return _resolver(name, model=model)
+
+    monkeypatch.setattr(
+        spot, "worker_class_sdk", lambda: SimpleNamespace(resolve_worker_class=resolve)
+    )
+    assert spot._resolve_class("ref", REFERENCE, "host") == "ref"
+    assert attempts == 2
+
+
+def test_spot_check_loads_prices_before_kernel(study, monkeypatch):
+    from sew.schema import SchemaError
+
+    run, root, _ = study
+
+    def missing_prices():
+        raise FileNotFoundError
+
+    monkeypatch.setattr(spot, "load_price_table", missing_prices)
+    monkeypatch.setattr(
+        spot,
+        "LocalKernel",
+        lambda: pytest.fail("Started kernel before checking prices"),
+    )
+    with pytest.raises(SchemaError, match="Could not load spot-check prices"):
+        spot.spot_check(
+            run, reference_model=REFERENCE, sample=1, noise_reruns=0, set_root=root
+        )

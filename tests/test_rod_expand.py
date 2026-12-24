@@ -284,8 +284,9 @@ def test_zdr_expansion_delivers_controls_and_only_records_content_free_receipt(
         freeze(replace(draft, expires_at=datetime.now(UTC) - timedelta(seconds=1)))
 
 
+@pytest.mark.parametrize("retention", ["zdr", "no_capture"])
 def test_direct_expansion_controls_caps_and_credential_handling(
-    deployment, monkeypatch
+    deployment, monkeypatch, retention
 ):
     deployment = replace(
         deployment, zdr={("openai", "model"): ZdrRule("account_attested")}
@@ -321,7 +322,9 @@ def test_direct_expansion_controls_caps_and_credential_handling(
 
     monkeypatch.setattr(cli, "UrllibTransport", FakeTransport)
     options = ExpansionOptions(
-        retention="zdr", keys="byok", zdr_self_attested=("openai",)
+        retention=retention,
+        keys="byok",
+        zdr_self_attested=("openai",) if retention == "zdr" else (),
     )
     draft = expand(
         TOPIC, deployment, model=cli._direct_expansion, options=options, **ACKS
@@ -425,3 +428,87 @@ def test_cli_preserves_supplementary_characters_in_saved_drafts(
     request_path.write_text(json.dumps(request))
     assert main(plan_args) == 2
     assert blocked in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "status, finish, content, message, cost",
+    [
+        (200, "length", "{}", "Incomplete expansion response", 0.002),
+        (200, "stop", "{", "Unusable expansion response", 0.002),
+        (429, None, None, "rate limited", "unknown"),
+        (None, None, None, "local OpenAI API key", 0),
+    ],
+)
+def test_failed_direct_expansion_settles_reported_usage(
+    deployment, monkeypatch, status, finish, content, message, cost
+):
+    monkeypatch.setattr(
+        cli.getpass, "getpass", lambda _: "test-expansion-key" if status else ""
+    )
+    requests = []
+
+    class Transport:
+        def __init__(self, **kwargs):
+            pass
+
+        def request(self, *args, **kwargs):
+            requests.append(kwargs)
+            return HttpResponse(
+                status,
+                {
+                    "choices": [
+                        {"finish_reason": finish, "message": {"content": content}}
+                    ],
+                    "usage": {"prompt_tokens": 500, "completion_tokens": 100},
+                },
+            )
+
+    monkeypatch.setattr(cli, "UrllibTransport", Transport)
+    receipts, hooks = [], Hooks()
+    with pytest.raises(RodError, match=message):
+        expand(
+            TOPIC,
+            deployment,
+            model=cli._direct_expansion,
+            options=ExpansionOptions(keys="byok"),
+            hooks=hooks,
+            record_receipt=receipts.append,
+        )
+    assert len(requests) == (status is not None)
+    expected = cost if cost == "unknown" else pytest.approx(cost)
+    assert receipts[0]["cost_usd"] == hooks.events[-1][2] == expected
+
+
+@pytest.mark.parametrize("failure", ["preflight", "receipt", "draft"])
+def test_expansion_storage_failure_keeps_paid_questions(
+    tmp_path, monkeypatch, capsys, failure
+):
+    state = tmp_path / "state"
+    monkeypatch.setenv("SEW_STATE_ROOT", str(state))
+    monkeypatch.setenv("SEW_CONFIG", str(tmp_path / "desk.yaml"))
+    path = tmp_path / "topic.yaml"
+    path.write_text(
+        f"topic: {TOPIC.topic}\ntitle: {TOPIC.title}\ncontext: {TOPIC.context}\nkeywords: [standards governance]\n"
+    )
+
+    def broken(*args):
+        raise OSError("fixture storage failure")
+
+    monkeypatch.setattr(
+        cli, "_direct_expansion", no_call if failure == "preflight" else fake_model
+    )
+    if failure == "preflight":
+        (state / "rod").mkdir(parents=True)
+        (state / "rod" / "receipts").touch()
+    else:
+        monkeypatch.setattr(
+            cli, "_record_receipt" if failure == "receipt" else "_persist", broken
+        )
+    assert main(["rod", "expand", "--topic", str(path)]) == 2
+    captured = capsys.readouterr()
+    if failure == "preflight":
+        assert not captured.out
+        assert "Cannot write expansion receipts" in captured.err
+    else:
+        assert json.loads(captured.out)["questions"][0]["text"] == QUESTION
+        assert f"Could not save expansion {failure}" in captured.err

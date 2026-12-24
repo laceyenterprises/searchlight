@@ -622,6 +622,20 @@ def test_brief_uses_shortest_defined_freshness(graded_run, stub_models, first_da
     assert _brief(graded_run, *stub_models())["freshness_days"] == 30
 
 
+def test_brief_uses_capture_freshness_when_publication_window_is_disabled(graded_run, stub_models):
+    manifest_path = graded_run / 'manifest.json'
+    manifest = read_json(manifest_path)
+    set_path = Path(manifest['set_path'])
+    frozen = read_json(set_path)
+    for question in frozen['questions']:
+        question['freshness_days'] = None
+    write_json(set_path, frozen)
+    manifest['set_digest'] = sha256(set_path.read_bytes())
+    manifest['default_freshness_days'] = 365
+    write_json(manifest_path, manifest)
+    assert _brief(graded_run, *stub_models())['freshness_days'] == 365
+
+
 def test_retry_uses_checker_reason_and_writes_validated_brief(
     graded_run, stub_models, tmp_path
 ):

@@ -1889,9 +1889,12 @@
       "data['status'] != 'succeeded'"
     ],
     "insight/spot_check.py": [
+      "(result['attempt'], result['status']) != (state['attempt'], state['status'])",
       "record['status'] != 'ok'",
       "result['status'] != 'succeeded'",
+      "result['status'] == 'succeeded'",
       "row.get('status') != 'succeeded'",
+      "saved['status'] == 'succeeded'",
       "state['status'] in {'failed', 'cancelled'}"
     ],
     "insight/grade_units.py": [
@@ -1917,6 +1920,8 @@
     ],
     "rod/cli.py": [
       "response.status_code != 200",
+      "response.status_code == 429",
+      "response.status_code in {401, 403}",
       "state: draft.state"
     ],
     "rod/drafts.py": [
@@ -1934,8 +1939,8 @@
       "status: str = field(default='running', init=False)"
     ],
     "rod/runtime.py": [
-      "cell.get('status') != 'ok'",
-      "cell.get('status') in {'ok', 'empty', 'refused'}",
+      "cell.get('status') in {'ok', 'partial', 'empty', 'refused'}",
+      "cell.get('status') not in {'ok', 'partial'}",
       "response.status_code != 200"
     ],
     "rod/transport.py": [

@@ -11,7 +11,7 @@ from .budget import BudgetContext
 from .deployment import RETENTION_MODES, Deployment, ModelRoute, Setup
 from .estimate import estimate, judge_pair, private_collection_upper, setup_range, steps
 from .kits import DILIGENCE_LIMITS, ROUTES, Kit
-from .request import Keys, Request, Retention, Sharing, finite_amount
+from .request import Keys, Request, Retention, RodError, Sharing, finite_amount
 from .zdr import allowed_tools, find_rule, route_name
 
 
@@ -384,12 +384,30 @@ def evaluate(
         if not option["available"]
     )
     prices = estimate(request, deployment, count, pipeline) if count else None
+    calls = sum(step.count for step in pipeline if step.model is not None)
+    calls += count * sum(
+        deployment.setups[key].route == "agent"
+        for key in request.setups
+        if key in deployment.setups
+    )
+    call_cap = request.budget.max_model_calls
     estimated_high = prices["known_high_usd"] if prices else None
     budget = _budget(
         request.budget.max_usd,
         estimated_high,
         budget_context,
     )
+    if budget["available"] and call_cap is not None and call_cap < calls:
+        budget = _option(
+            f"The plan requires budget.max_model_calls of at least {calls}."
+        )
+    if (
+        budget["available"]
+        and prices
+        and request.budget.max_usd == 0
+        and (prices["unpriced_setups"] or prices["unpriced_steps"])
+    ):
+        budget = _option("A zero budget.max_usd cannot cover unpriced work.")
     if budget["available"] and prices and request.retention != "standard":
         extra = 0.0
         for key in request.setups:
@@ -398,13 +416,30 @@ def evaluate(
             upper = private_collection_upper(deployment.setups[key], deployment.prices)
             priced = prices["collection_by_setup"][key]["high_usd"] or 0
             extra = max(extra, upper - priced / count)
-        minimum = (estimated_high or 0) + extra
-        if request.budget.max_usd < minimum:
-            displayed_minimum = ceil(minimum * 10_000) / 10_000
-            budget = _option(
-                f"The estimated cost with the collection reservation requires "
-                f"budget.max_usd of at least ${displayed_minimum:.4f}."
-            )
+        probe_reservation = 0
+        if request.retention == "zdr" and all(row["available"] for row in selected):
+            from .transport import model_target, profile_targets, zdr_probe_reservation
+
+            targets = [
+                target
+                for key in request.setups
+                for target in profile_targets(deployment.setups[key])
+            ]
+            targets += [model_target(step.model) for step in pipeline if step.model]
+            try:
+                probe_reservation = zdr_probe_reservation(deployment, targets)
+            except RodError as exc:
+                budget = _option(str(exc))
+        minimum = (estimated_high or 0) + extra + probe_reservation
+        if budget["available"] and (extra or probe_reservation):
+            if request.budget.max_usd < minimum:
+                displayed_minimum = ceil(minimum * 10_000) / 10_000
+                budget = _option(
+                    f"The estimated cost with the collection reservation"
+                    f"{' and ZDR probes' if probe_reservation else ''} requires "
+                    f"budget.max_usd of at least ${displayed_minimum:.4f}."
+                )
+            budget["minimum_usd"] = minimum
     selected.append(budget)
     return _result(
         {
@@ -417,6 +452,7 @@ def evaluate(
             "models": models,
             "budget": budget,
             "estimate": prices,
+            "planned_model_calls": calls,
         },
         selected,
     )

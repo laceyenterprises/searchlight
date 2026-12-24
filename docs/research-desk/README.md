@@ -45,9 +45,9 @@ hq-sew rod plan --request request.json --json
 | `zdr_self_attested` | Optional list of provider IDs with `keys: byok`. It applies to the key and request at hand. Admin attestations cover the specific host account that pays. |
 | `sharing` | `private` by default. `team` is available with standard retention. |
 | `never_send` | Optional list of terms that TRP's outbound guard must block. |
-| `budget` | `max_usd` is required. `max_model_calls` and `deadline_minutes` are optional. An estimate above the spend cap is refused. If the caller supplies a user budget, the requested cap must also fit the per-run limit and remaining monthly budget after open reservations. |
+| `budget` | `max_usd` is required. `max_model_calls` and `deadline_minutes` are optional. The planner refuses a spend cap below the estimate or required reservations and a call cap below the planned model-call count. If the caller supplies a user budget, the requested cap must also fit the per-run limit and remaining monthly budget after open reservations. |
 
-The estimate combines the sourced price table with conservative request, tool and token counts. It reports unknown prices by setup and step and exposes the known subtotal for a partial estimate. When long-context rates can apply, the high figure describes an upper bound for the modeled workload. A plan contains no launch acknowledgement. The spend and call caps are carried to execution.
+The estimate combines list prices with conservative request, tool and token counts. The profile estimate sets the minimum high figure for model-backed collection. Private admission includes collection reservations and the cost of any required ZDR probes, including one possible retry per probe. It reports unknown prices by setup and step and exposes the known subtotal for a partial estimate. When long-context rates can apply, the high figure describes an upper bound for the modeled workload. A plan contains no launch acknowledgement. The spend and call caps are carried to execution.
 
 ## Choose a kit
 

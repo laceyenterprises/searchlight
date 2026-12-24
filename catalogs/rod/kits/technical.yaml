@@ -24,7 +24,7 @@ routes:
       papers:
         label: Research-paper index
         profile: exa.search.papers
-        sha256: 0cecedf316ef66a9029eda20a60d41d4216dcc4057afe0b4d0e653726a649fc3
+        sha256: 69120ded66d04c477059fd4b0154602f7e7baa019cf3d629ed33bc7cc2112e55
   agent:
     setups: [claude-native.research.cli, codex-native.research, grok-native.research]
     data_sources: {}

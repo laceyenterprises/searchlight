@@ -212,6 +212,15 @@ def test_domain_profiles_are_opt_in_pinned_and_use_sourced_prices(deployment):
     assert "not offered" in evaluate(general, deployment)["reason"]
 
 
+@pytest.mark.parametrize("kit", ["technical", "practitioner"])
+def test_papers_index_uses_publication_category(deployment, kit):
+    request = request_for(
+        deployment, kit, "quick", setups=("exa.search.papers",), routes=("search_writer",)
+    )
+    assert evaluate(request, deployment)["available"]
+    assert deployment.setups["exa.search.papers"].profile.params["category"] == "publication"
+
+
 def write_overlay(tmp_path):
     path = tmp_path / "overlay.json"
     path.write_text(
@@ -290,6 +299,8 @@ def test_overlay_merges_at_start_and_digest_reaches_the_run_manifest(
     plan_topic_run(
         topic_path, **run_args, run_id=manifest["run_id"], **document["manifest_fields"]
     )
+    with pytest.raises(TopicError, match=f"--run {manifest['run_id']}.*original --overlay-digest"):
+        plan_topic_run(topic_path, **run_args)
     resume_args = [*cli_args, "--run", manifest["run_id"]]
     assert main([*resume_args, "--dry-run"]) == 0
     assert json.loads(capsys.readouterr().out)["overlay_digest"] == sha256(data)

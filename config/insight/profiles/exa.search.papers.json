@@ -11,7 +11,7 @@
     "query": "{{QUERY}}",
     "type": "auto",
     "numResults": 10,
-    "category": "research paper",
+    "category": "publication",
     "contents": {
       "text": {
         "maxCharacters": 6000
@@ -20,7 +20,7 @@
   },
   "post_steps": [],
   "rationale": {
-    "freshness_overlay": "The current Search reference does not list the legacy research paper category or confirm its publication-date filter support."
+    "freshness_overlay": "Exa lists publication as the replacement for research paper. Publication-date filter support for this category is unverified."
   },
   "text_fields": [
     "text"
