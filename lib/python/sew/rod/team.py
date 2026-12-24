@@ -287,6 +287,7 @@ class TeamUnits:
             [{**payload, ROD_MAX_OUTPUT_TOKENS: max_output_tokens}],
             ensure_ascii=False,
             allow_nan=False,
+            sort_keys=True,
         ).encode()
         estimate = {
             "input": len(json.dumps(payload, ensure_ascii=False).encode()) + 256,
@@ -390,7 +391,10 @@ class TeamUnits:
             "auth_mode": AUTH_MODES[profile.harness],
             "legacy_content": False,
         }
-        data = json.dumps(inputs, ensure_ascii=False, allow_nan=False).encode()
+        # Unit identity must survive the store sorting the saved plan keys.
+        data = json.dumps(
+            inputs, ensure_ascii=False, allow_nan=False, sort_keys=True
+        ).encode()
         budget = {
             "max_calls": 1,
             "max_tokens": 100_000_000,
