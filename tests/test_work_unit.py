@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 from contextlib import contextmanager
+from functools import partial
 from http.client import IncompleteRead
 from pathlib import Path
 from threading import Event, Thread
@@ -34,7 +35,7 @@ from sew.kernel.contract import (
     validator,
     write_bundle,
 )
-from sew.kernel.fixture import run_fixture
+from sew.kernel.fixture import control_path, run_fixture
 from sew.kernel import model as kernel_model
 from sew.kernel.runner import Reply, call_digest, code_ref
 
@@ -113,7 +114,8 @@ def test_local_conformance_command(monkeypatch, capsys):
     monkeypatch.delenv("WORK_UNIT_FIXTURE_CONTROL_DIR", raising=False)
     assert main(["insight", "unit", "conformance"]) == 0
     assert capsys.readouterr().out.splitlines() == [
-        f"PASS {vector['name']}" for vector in VECTORS
+        "Conformance wait budget: 20 s",
+        *(f"PASS {vector['name']}" for vector in VECTORS),
     ]
 
 
@@ -123,9 +125,10 @@ def test_conformance_fixture_controls(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("WORK_UNIT_FIXTURE_CONTROL_DIR", str(tmp_path / "fallback"))
 
-    def check(kernel, controls):
+    def check(kernel, controls, *, wait_seconds):
         assert isinstance(kernel, CommandKernel)
         assert controls == (tmp_path / "controls").resolve()
+        assert wait_seconds is None
         return 0
 
     monkeypatch.setattr(conformance, "conformance", check)
@@ -156,8 +159,16 @@ def test_host_conformance_requires_fixture_controls(monkeypatch, capsys):
     ]
 
 
+@pytest.mark.parametrize("seconds", ["0", "901", "2.5"])
+def test_conformance_rejects_invalid_wait_seconds(seconds, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["insight", "unit", "conformance", "--wait-seconds", seconds])
+    assert exc.value.code == 2
+    assert "argument --wait-seconds" in capsys.readouterr().err
+
+
 def test_failing_vector_releases_inflight_unit(tmp_path):
-    from sew.kernel.conformance import VectorFailure, _lifecycle
+    from sew.kernel.conformance import VectorFailure, _lifecycle, _Wait
 
     unit = VECTORS[0]["unit"]
     vector = {
@@ -168,17 +179,31 @@ def test_failing_vector_releases_inflight_unit(tmp_path):
         ],
     }
     cancelled = []
+
+    def cancel(app, uid):
+        cancelled.append((app, uid))
+        return {"unit_id": uid, "status": "cancelled", "attempt": 1}
+
     kernel = SimpleNamespace(
         submit=lambda unit, bundle: {
             "unit_id": unit["unit_id"],
             "status": "running",
             "attempt": 1,
         },
-        cancel=lambda app, uid: cancelled.append((app, uid)),
+        cancel=cancel,
+        observe=lambda app, uid: {"unit_id": uid, "status": "cancelled", "attempt": 1},
     )
     controls = tmp_path / "controls"
+    clock = FakeClock()
     with pytest.raises(VectorFailure, match="unexpected state"):
-        _lifecycle(kernel, vector, tmp_path, controls, "test")
+        _lifecycle(
+            kernel,
+            vector,
+            tmp_path,
+            controls,
+            "test",
+            _Wait(20, 1, clock.clock, clock.sleep),
+        )
     [(app, uid)] = cancelled
     assert app == unit["app"]
     assert (controls / uid / "1" / "finish").exists()
@@ -388,7 +413,10 @@ def test_command_conformance_twice(stateful_command, capsys):
         rc = main(args)
         lines = capsys.readouterr().out.splitlines()
         assert rc == 0, lines
-        assert lines == [f"PASS {vector['name']}" for vector in VECTORS]
+        assert lines == [
+            "Conformance wait budget: 180 s",
+            *(f"PASS {vector['name']}" for vector in VECTORS),
+        ]
         ids = {
             request["unit"]["unit_id"]
             for op, request in requests[offset:]
@@ -566,6 +594,175 @@ class FakeClock:
     def sleep(self, seconds):
         self.sleeps.append(seconds)
         self.time += seconds
+
+
+class TimedConformanceKernel:
+    def __init__(self, clock, *, finish_after, cancel_after=0):
+        self.clock = clock
+        self.finish_after = finish_after
+        self.cancel_after = cancel_after
+        self.ready = {}
+        self.submits = []
+
+    def submit(self, unit, bundle_dir):
+        now = self.clock.clock()
+        self.submits.append((now, unit))
+        if any(now < ready_at for ready_at, _ in self.ready.values()):
+            raise KernelError("at_capacity", "another unit has not settled")
+        uid = unit["unit_id"]
+        self.ready[uid] = now + self.finish_after, "succeeded"
+        return self.observe(unit["app"], uid)
+
+    def cancel(self, app, unit_id):
+        self.ready[unit_id] = self.clock.clock() + self.cancel_after, "cancelled"
+        return self.observe(app, unit_id)
+
+    def observe(self, app, unit_id):
+        ready_at, outcome = self.ready[unit_id]
+        return {
+            "unit_id": unit_id,
+            "status": outcome if self.clock.clock() >= ready_at else "running",
+            "attempt": 1,
+        }
+
+
+def conformance_vector(name, *steps, attempt=1):
+    unit = VECTORS[0]["unit"]
+    return {
+        "kind": "lifecycle",
+        "name": name,
+        "app": unit["app"],
+        "units": {"fixture": {"unit": {**unit, "job": name}, "files": {}}},
+        "steps": [
+            {"op": "submit", "unit": "fixture", "expect": {"attempt": attempt}},
+            *(dict(step, unit="fixture") for step in steps),
+        ],
+    }
+
+
+def timed_conformance_cli(monkeypatch, controls, kernel, vectors, *, sleep=None):
+    import sew.kernel
+    from sew.kernel import conformance
+
+    host = HostKernel(SimpleNamespace(kernel=lambda: kernel))
+    monkeypatch.setattr(sew.kernel, "HostKernel", lambda: host)
+    monkeypatch.setattr(conformance, "read_json", lambda path: vectors)
+    monkeypatch.setattr(
+        conformance,
+        "conformance",
+        partial(
+            conformance.conformance,
+            clock=kernel.clock.clock,
+            sleep=sleep or kernel.clock.sleep,
+        ),
+    )
+    return [
+        "insight",
+        "unit",
+        "conformance",
+        "--kernel",
+        "host",
+        "--fixture-controls",
+        str(controls),
+    ]
+
+
+@pytest.mark.parametrize("seconds", [None, 20])
+@pytest.mark.parametrize("op", ["observe", "wait_signal"])
+def test_slow_host_conformance(tmp_path, monkeypatch, capsys, seconds, op):
+    clock = FakeClock()
+    kernel = TimedConformanceKernel(clock, finish_after=25 if op == "observe" else 0)
+
+    def sleep(delay):
+        clock.sleep(delay)
+        if op == "wait_signal" and clock.clock() >= 25:
+            marker = control_path(tmp_path, kernel.submits[0][1], 1, "returned")
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.touch()
+
+    step = (
+        {"op": "observe", "expect": {"status": "succeeded"}, "wait": True}
+        if op == "observe"
+        else {"op": "wait_signal", "attempt": 1, "signal": "returned"}
+    )
+    args = timed_conformance_cli(
+        monkeypatch, tmp_path, kernel, [conformance_vector("slow", step)], sleep=sleep
+    )
+    if seconds is not None:
+        args += ["--wait-seconds", str(seconds)]
+    assert main(args) == int(seconds is not None)
+    header, result = capsys.readouterr().out.splitlines()
+    assert header == f"Conformance wait budget: {seconds or 180} s"
+    if seconds is None:
+        assert result == "PASS slow"
+        assert clock.clock() == pytest.approx(25, abs=0.02)
+    else:
+        assert result.startswith("FAIL slow (timed out waiting for")
+        assert clock.clock() == seconds
+    if op == "observe":
+        assert set(clock.sleeps) == {1}
+
+
+@pytest.mark.parametrize("passes", [True, False])
+@pytest.mark.parametrize("seconds", [20, 30])
+def test_host_settles_before_next_vector(
+    tmp_path, monkeypatch, capsys, passes, seconds
+):
+    clock = FakeClock()
+    kernel = TimedConformanceKernel(clock, finish_after=60, cancel_after=25)
+    cancel = {"op": "cancel", "expect": {"status": "running"}}
+    first = (
+        conformance_vector("first", cancel)
+        if passes
+        else conformance_vector("first", attempt=99)
+    )
+    second = conformance_vector("second", cancel)
+    args = timed_conformance_cli(monkeypatch, tmp_path, kernel, [first, second])
+    assert main([*args, "--wait-seconds", str(seconds)]) == int(
+        not passes or seconds < 25
+    )
+    _, first_line, second_line = capsys.readouterr().out.splitlines()
+    assert [at for at, _ in kernel.submits] == [0, min(seconds, 25)]
+    if seconds < 25:
+        assert first_line.startswith("FAIL first")
+        assert "timed out waiting for submitted units to settle" in first_line
+        assert second_line == "FAIL second (step 1 submit returned at_capacity)"
+    else:
+        assert first_line.startswith("PASS first" if passes else "FAIL first")
+        assert second_line == "PASS second"
+
+
+@pytest.mark.parametrize("cancelled", [True, False])
+def test_host_settlement_accepts_only_a_cancelled_hold(
+    tmp_path, monkeypatch, capsys, cancelled
+):
+    clock = FakeClock()
+    kernel = TimedConformanceKernel(clock, finish_after=60)
+    kernel.observe = lambda app, unit_id: {
+        "unit_id": unit_id,
+        "attempt": 1,
+        "status": "held",
+        "reason": "window_pacing",
+        "retry_at": None,
+    }
+    kernel.cancel = lambda app, unit_id: {
+        "unit_id": unit_id,
+        "attempt": 1,
+        "status": "cancelled",
+    }
+    steps = [{"op": "observe", "expect": {"status": "held"}}]
+    if cancelled:
+        steps.append({"op": "cancel", "expect": {"status": "cancelled"}})
+    args = timed_conformance_cli(
+        monkeypatch, tmp_path, kernel, [conformance_vector("hold", *steps)]
+    )
+    assert main([*args, "--wait-seconds", "1"]) == int(not cancelled)
+    _, result = capsys.readouterr().out.splitlines()
+    assert result == (
+        "PASS hold"
+        if cancelled
+        else "FAIL hold (timed out waiting for submitted units to settle)"
+    )
 
 
 class SubmissionKernel:

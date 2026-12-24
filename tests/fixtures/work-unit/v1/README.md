@@ -22,6 +22,12 @@ The runner and client fall back to `WORK_UNIT_FIXTURE_CONTROL_DIR` when
 their respective flags are omitted. The Local kernel supplies its own fixture
 registration and can allocate a temporary control directory automatically.
 
+`sew insight unit conformance` prints its wait budget in the output header.
+Each `wait: true` observe, each `wait_signal` step, and settlement after each
+vector get that budget. It defaults to 20 seconds for `--kernel local` and
+180 seconds for `--kernel host` and `--kernel command`. Pass `--wait-seconds N`
+with an integer from 1 to 900 to set a different budget.
+
 The fixture takes two kinds of input. A unit's scenario travels in its submitted
 bundle. Control markers are empty files in the control directory.
 
@@ -64,6 +70,9 @@ before it starts or requeues an attempt, so a host kernel that runs these vector
 has to honor `admit` and `resume` the same way. When the conformance client
 abandons a failing vector, it writes `finish` for every attempt it submitted. The
 Local kernel also writes `finish` for a running fixture attempt when it closes.
+Before starting the next vector, the client observes every submitted unit until
+it reads terminal or still held on the attempt whose hold the client cancelled.
+A settlement timeout fails the vector and the client continues.
 
 For the late-publication vector, exercise cancellation in the real kernel state
 machine. Let the synthetic runner return after cancellation, or replay its

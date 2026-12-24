@@ -5,14 +5,16 @@ from __future__ import annotations
 import sys
 import tempfile
 import time
+from collections.abc import Callable
 from contextlib import suppress
+from dataclasses import dataclass, field
 from pathlib import Path
 from uuid import uuid4
 
 from ..catalog import module_root
-from .contract import KernelError, read_json, unit_id, validate, write_bundle
+from .contract import TERMINAL, KernelError, read_json, unit_id, validate, write_bundle
 from .fixture import FIXTURES, control_path
-from .protocol import CommandKernel, check_description
+from .protocol import CommandKernel, HostKernel, check_description
 
 
 class VectorFailure(Exception):
@@ -23,18 +25,101 @@ def _matches(value, expected):
     return all(key in value and value[key] == item for key, item in expected.items())
 
 
-def _wait(read, matches, description, *, interval=0.02):
-    deadline = time.monotonic() + 20
-    while True:
-        value = read()
-        if matches(value):
-            return value
-        if time.monotonic() >= deadline:
-            raise VectorFailure(description)
-        time.sleep(interval)
+@dataclass(frozen=True)
+class _Wait:
+    seconds: int
+    observe_interval: float
+    clock: Callable[[], float]
+    sleep: Callable[[float], None]
+
+    def until(self, read, matches, description, *, interval=0.02):
+        deadline = self.clock() + self.seconds
+        while self.clock() <= deadline:
+            value = read()
+            remaining = deadline - self.clock()
+            if remaining >= 0 and matches(value):
+                return value
+            if remaining <= 0:
+                break
+            self.sleep(min(interval, remaining))
+        raise VectorFailure(description)
 
 
-def _lifecycle(kernel, vector, root, controls, job):
+@dataclass
+class _Submitted:
+    unit: dict
+    attempts: set[int] = field(default_factory=set)
+    held_attempt: int | None = None
+    cancelled_hold: int | None = None
+
+    def record_state(self, state):
+        self.held_attempt = state["attempt"] if state["status"] == "held" else None
+
+
+def _observe(kernel, app, uid):
+    state = kernel.observe(app, uid)
+    validate("state", state)
+    if state["unit_id"] != uid:
+        raise VectorFailure("wrong unit ID")
+    return state
+
+
+def _cancel(kernel, app, uid, entry):
+    response = kernel.cancel(app, uid)
+    if (
+        entry is not None
+        and entry.held_attempt is not None
+        and isinstance(response, dict)
+        and response.get("unit_id") == uid
+        and response.get("attempt") == entry.held_attempt
+    ):
+        entry.cancelled_hold = entry.held_attempt
+    return response
+
+
+def _settle(kernel, app, submitted, wait):
+    if not submitted:
+        return
+    pending = submitted.copy()
+    errors = []
+
+    def settled():
+        for uid, entry in list(pending.items()):
+            try:
+                state = _observe(kernel, app, uid)
+            except KernelError as exc:
+                errors.append(exc.code)
+            except (VectorFailure, OSError, TypeError, ValueError):
+                errors.append("invalid state")
+            else:
+                cancelled_hold = (
+                    state["status"] == "held"
+                    and state["attempt"] == entry.cancelled_hold
+                )
+                if state["status"] not in TERMINAL and not cancelled_hold:
+                    continue
+            del pending[uid]
+        return not pending
+
+    wait.until(
+        settled,
+        bool,
+        "timed out waiting for submitted units to settle",
+        interval=wait.observe_interval,
+    )
+    if errors:
+        raise VectorFailure(f"could not verify settlement ({', '.join(errors)})")
+
+
+def _failure_reason(exc):
+    return (
+        str(exc)
+        if isinstance(exc, VectorFailure)
+        else "invalid response or fixture files"
+    )
+
+
+def _lifecycle(kernel, vector, root, controls, job, wait):
     app = vector["app"]
     units = {}
     for name, definition in vector["units"].items():
@@ -48,20 +133,25 @@ def _lifecycle(kernel, vector, root, controls, job):
         units[name] = unit, files
     submitted = {}
     try:
-        _steps(kernel, vector, root, controls, units, submitted)
-    except Exception:
-        for uid, (unit, attempts) in submitted.items():
+        _steps(kernel, vector, root, controls, units, submitted, wait)
+    except Exception as exc:
+        for uid, entry in submitted.items():
             with suppress(Exception):
-                kernel.cancel(app, uid)
-            for attempt in attempts:
-                marker = control_path(controls, unit, attempt, "finish")
+                _cancel(kernel, app, uid, entry)
+            for attempt in entry.attempts:
+                marker = control_path(controls, entry.unit, attempt, "finish")
                 with suppress(OSError):
                     marker.parent.mkdir(parents=True, exist_ok=True)
                     marker.touch()
+        try:
+            _settle(kernel, app, submitted, wait)
+        except VectorFailure as settlement:
+            raise VectorFailure(f"{_failure_reason(exc)}. {settlement}") from exc
         raise
+    _settle(kernel, app, submitted, wait)
 
 
-def _steps(kernel, vector, root, controls, units, submitted):
+def _steps(kernel, vector, root, controls, units, submitted, wait):
     app = vector["app"]
     metadata = None
     for index, step in enumerate(vector["steps"]):
@@ -81,7 +171,9 @@ def _steps(kernel, vector, root, controls, units, submitted):
                 marker.parent.mkdir(parents=True, exist_ok=True)
                 marker.touch()
             else:
-                _wait(marker.exists, bool, f"timed out waiting for {step['signal']}")
+                wait.until(
+                    marker.exists, bool, f"timed out waiting for {step['signal']}"
+                )
             continue
         try:
             if op == "submit":
@@ -94,31 +186,30 @@ def _steps(kernel, vector, root, controls, units, submitted):
                     else {}
                 )
                 response = kernel.submit(latest, bundle, **retry)
-                _, attempts = submitted.setdefault(uid, (unit, set()))
+                entry = submitted.setdefault(uid, _Submitted(unit))
                 attempt = response.get("attempt")
                 if type(attempt) is int and attempt >= 1:
-                    attempts.add(attempt)
+                    entry.attempts.add(attempt)
             elif op == "observe":
 
                 def observe():
-                    state = kernel.observe(app, uid)
-                    validate("state", state)
-                    if state["unit_id"] != uid:
-                        raise VectorFailure("wrong unit ID")
+                    state = _observe(kernel, app, uid)
+                    if uid in submitted:
+                        submitted[uid].record_state(state)
                     return state
 
                 response = (
-                    _wait(
+                    wait.until(
                         observe,
                         lambda state: _matches(state, expected),
                         f"timed out waiting for {expected}",
-                        interval=0.5 if isinstance(kernel, CommandKernel) else 0.02,
+                        interval=wait.observe_interval,
                     )
                     if step.get("wait")
                     else observe()
                 )
             elif op == "cancel":
-                response = kernel.cancel(app, uid)
+                response = _cancel(kernel, app, uid, submitted.get(uid))
             elif op == "collect":
                 response = kernel.collect(app, uid, root / f"out-{index}")
                 validate("result", response)
@@ -142,14 +233,29 @@ def _steps(kernel, vector, root, controls, units, submitted):
         if op in {"submit", "observe", "cancel"}:
             validate("state", response)
             expected = {**expected, "unit_id": uid}
+            if op != "observe" and uid in submitted and response["unit_id"] == uid:
+                submitted[uid].record_state(response)
         if not _matches(response, expected):
             raise VectorFailure(
                 f"step {index + 1} {op} returned unexpected state or Result fields"
             )
 
 
-def conformance(kernel, controls: Path, *, stream=None) -> int:
+def conformance(
+    kernel,
+    controls: Path,
+    *,
+    wait_seconds=None,
+    stream=None,
+    clock=time.monotonic,
+    sleep=time.sleep,
+) -> int:
     stream = sys.stdout if stream is None else stream
+    remote = isinstance(kernel, (HostKernel, CommandKernel))
+    if wait_seconds is None:
+        wait_seconds = 180 if remote else 20
+    wait = _Wait(wait_seconds, 1 if remote else 0.02, clock, sleep)
+    print(f"Conformance wait budget: {wait_seconds} s", file=stream)
     job = uuid4().hex
     failed = False
     fixtures = module_root() / FIXTURES
@@ -161,15 +267,9 @@ def conformance(kernel, controls: Path, *, stream=None) -> int:
                     raise VectorFailure("unit ID derivation differs")
             else:
                 with tempfile.TemporaryDirectory(prefix="sew-conformance-") as tmp:
-                    _lifecycle(kernel, vector, Path(tmp).resolve(), controls, job)
-        except VectorFailure as exc:
-            print(f"FAIL {vector['name']} ({exc})", file=stream)
-            failed = True
-        except (KernelError, OSError, TypeError, ValueError):
-            print(
-                f"FAIL {vector['name']} (invalid response or fixture files)",
-                file=stream,
-            )
+                    _lifecycle(kernel, vector, Path(tmp).resolve(), controls, job, wait)
+        except (VectorFailure, KernelError, OSError, TypeError, ValueError) as exc:
+            print(f"FAIL {vector['name']} ({_failure_reason(exc)})", file=stream)
             failed = True
         else:
             print(f"PASS {vector['name']}", file=stream)
