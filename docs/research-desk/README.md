@@ -151,6 +151,18 @@ hq-sew rod run --plan confirmed-plan.json --confirm "$CONFIRM_TOKEN"
 
 For no capture or ZDR, pass both `--ack-no-retention` and `--ack-non-reproducible` when launching. The plan step accepts the request without these acknowledgements. The two flags acknowledge that the desk keeps no evidence or report and that the job cannot be reproduced or re-graded. The owner has up to one hour after completion to download the report.
 
+### Use the browser page
+
+Open the desk's root URL in a browser: `http://127.0.0.1:8765/` in single-user mode, or the proxy's address in a shared deployment. `GET /` serves the page and `GET /static/{file}` serves its stylesheet and module scripts from the installed package. These files contain no desk data, so they load before sign-in. Every data call still requires the proxy identity. The page files use a stricter Content-Security-Policy than the API: scripts, styles, images and connections must come from the desk's own origin, and inline code, form submission and framing are blocked. They also send `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and same-origin opener and resource policies.
+
+The page has these screens: New research, Review questions (for a topic), Confirm, Run, Report, Runs, Keys and, for admins, Admin. Every option, greyed-out choice and reason comes from `GET /v1/catalog` and `POST /v1/options/evaluate`. The page calls evaluate again after each change. Each provider row shows the ZDR basis label from the evaluation. A topic draft must be expanded, reviewed and frozen before the page asks for an estimate. Before expansion, the page shows the expansion cap. Under no capture or ZDR it also shows the two acknowledgements.
+
+The Confirm screen shows the plan, estimate and retention warnings. Under no capture or ZDR it also shows two acknowledgement checkboxes, which become `acknowledged_no_retention` and `acknowledged_non_reproducible`. Launch stays disabled until the evaluation and the plan accept the spend cap and estimate and both boxes are ticked.
+
+Enter BYOK keys on the Keys screen. The page keeps them in page memory only, never in browser storage or cookies. It sends them, same-origin, only with requests that need them: topic expansion, key check, launch and resume. Reloading or leaving the page forgets them.
+
+The Report screen fetches the report once with `format=bundle`. Its Markdown, HTML and JSON downloads are those bundle members, byte for byte. Report fields are rendered as plain text. Only `http` and `https` source URLs become links.
+
 ### Enroll accounts
 
 ```sh
@@ -172,13 +184,15 @@ Send JSON for every `POST`, `PATCH` and `DELETE`, with `{}` if the route takes n
 | Method and route | Request and response |
 | --- | --- |
 | `GET /healthz` | Returns `{ "ok": true }`. |
-| `GET /v1/catalog` | Returns deployment kits, routes, setups, prices and available choices. In proxy modes, `user` shows the role, budget, `spent_usd`, `reserved_usd` and `remaining_monthly_usd`. |
+| `GET /` | Returns the [browser page](#use-the-browser-page). It is served before sign-in. |
+| `GET /static/{file}` | Returns the page's stylesheet and module scripts. They are served before sign-in. Other names under `/static/` are not served. |
+| `GET /v1/catalog` | Returns deployment kits, routes, setups, prices and available choices. `key_providers` lists the provider IDs accepted in `byok` and by the key check. `expansion` gives the topic expansion's `provider`, `model` and default `max_usd`. In proxy modes, `user` shows the role, budget, `spent_usd`, `reserved_usd` and `remaining_monthly_usd`. |
 | `POST /v1/options/evaluate` | Pass `{ "request": … }` to evaluate a tentative research request. Returns option availability and reasons without making provider calls or writing state. |
 | `POST /v1/topics` | Pass a TRP `topic` object or YAML string and optional `request` settings (`retention`, `keys`, `sharing`, `max_usd`). Also accepts these settings beside `topic`. The expansion cap defaults to `$0.25`. Send `byok`, `zdr_self_attested` and the two acknowledgements beside the request when applicable. Returns a topic ID in `expanding`. |
 | `GET /v1/topics/{id}` | Returns the owner's draft, proposals, expansion receipt and state. Poll for `awaiting_review` or an expansion failure reason. |
 | `POST /v1/topics/{id}/questions` | Send `{}` to accept proposed questions, or `{ "questions": […] }` to replace them. Returns the frozen set in `frozen`. Submitting replacement questions invalidates earlier confirmations for this topic. |
 | `POST /v1/keys/check` | Pass `provider` and `key`. Returns `ok` and a sanitized `reason` for key acceptance. Provider ZDR is evaluated separately. |
-| `POST /v1/plans` | Pass `{ "request": … }`. Returns `state`, `plan`, `estimate`, `plan_digest` and `confirm_token`. A topic-based request requires a frozen draft. The token is owner-bound, expires after an hour or a restart, and can admit one run. |
+| `POST /v1/plans` | Pass `{ "request": … }`. Returns `state`, `plan`, `estimate`, `plan_digest`, `confirm_token` and `key_providers`. For a BYOK plan, `key_providers` lists the provider IDs whose keys launch needs; otherwise it is empty. A topic-based request requires a frozen draft. The token is owner-bound, expires after an hour or a restart, and can admit one run. |
 | `POST /v1/runs` | Pass `confirm_token` and, for BYOK, a `byok` object mapping provider IDs to keys. An optional `plan` is compared with the confirmed digest. Under no capture or ZDR, set `acknowledged_no_retention` and `acknowledged_non_reproducible` to JSON `true`. Returns a queued job after compatibility and admission checks. |
 | `GET /v1/runs` | Returns `runs` visible to the requester. Each receipt omits its per-call `calls` rows, which the single-run and report routes keep. Use `limit` from 1 to 100 (default 100) and pass the returned `next_cursor` as `before` to fetch the next page. |
 | `GET /v1/runs/{id}` | Returns the job state, progress, spend, receipt and `pool_cost`. |

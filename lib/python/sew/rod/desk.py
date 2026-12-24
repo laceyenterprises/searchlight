@@ -22,6 +22,7 @@ from .jobs import TERMINAL, JobStore, encode, now, owner_id
 from .options import ExpansionOptions, evaluate
 from .pipeline import (
     RunControl,
+    key_providers,
     run_pipeline,
     seconds_until_deadline,
     validate_execution,
@@ -373,6 +374,7 @@ class Desk:
             "estimate": document["estimate"],
             "plan_digest": digest,
             "confirm_token": token,
+            "key_providers": key_providers(document, self.deployment),
         }
 
     def create_topic(self, owner, body):
