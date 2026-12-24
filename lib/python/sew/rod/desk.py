@@ -325,6 +325,9 @@ class Desk:
                         ready.append((owner, record, document, {}, hooks))
                     self.store.put_job(owner, record, document)
             for identifier, owner, record, document in self.store.rows("topics"):
+                if record.get("cancel_units"):
+                    self._cancel_units(record, record["cancel_units"])
+                    self.store.put_topic(owner, record, document)
                 if record["state"] == "expanding" and record["reason"] is None:
                     record["reason"] = "not_resumable"
                     self.store.put_topic(owner, record, document)
@@ -351,7 +354,10 @@ class Desk:
         with self.store.lock:
             record, draft = self._draft(owner, identifier)
             self._private_read(record, fetch_site)
-            return {**record, **(_draft_document(draft) if draft else {})}
+            public = {
+                key: value for key, value in record.items() if key != "cancel_units"
+            }
+            return {**public, **(_draft_document(draft) if draft else {})}
 
     def _draft_for(self, owner, request):
         if request.topic_draft is None:
@@ -470,7 +476,14 @@ class Desk:
         if retention != "standard":
             self.store.artifacts.put(owner, f"topic:{identifier}", draft)
         self._expansions.submit(
-            self._expand, owner, draft, options, dict(byok), hooks, record, context
+            self._expand,
+            owner,
+            draft,
+            options,
+            dict(byok),
+            hooks,
+            record.copy(),
+            context,
         )
         return record
 
@@ -484,6 +497,10 @@ class Desk:
             current_deployment=lambda: self.deployment,
             admission_lock=self.store.lock,
         )
+
+        def track_unit(uid):
+            record["cancel_units"] = [uid] if uid is not None else []
+            save(receipt)
 
         def save(value):
             nonlocal receipt
@@ -511,6 +528,7 @@ class Desk:
                     route,
                     f"rod-topic:{draft.id}",
                     stopping=self._closing,
+                    track_unit=track_unit,
                 )
             result = expand(
                 draft.topic,
@@ -540,6 +558,7 @@ class Desk:
                 if options.retention == "standard"
                 else None
             )
+            self._cancel_units(final, final.get("cancel_units", ()))
             self.store.put_topic(owner, final, content)
             hooks.settle()
             if result and options.retention != "standard":
@@ -563,7 +582,10 @@ class Desk:
             if frozen.retention != "standard":
                 ttl = max(0, (frozen.expires_at - datetime.now(UTC)).total_seconds())
                 self.store.artifacts.put(owner, f"topic:{identifier}", frozen, ttl=ttl)
-        return {**record, **_draft_document(frozen)}
+        return {
+            **{key: value for key, value in record.items() if key != "cancel_units"},
+            **_draft_document(frozen),
+        }
 
     @staticmethod
     def check_key(body, *, transport=None):
@@ -816,7 +838,8 @@ class Desk:
         remaining = []
         for uid in units:
             try:
-                kernel.cancel(APP, uid)
+                if kernel.cancel(APP, uid)["status"] not in TERMINAL:
+                    remaining.append(uid)
             except KernelError as exc:
                 if exc.code != "unknown_unit":
                     remaining.append(uid)

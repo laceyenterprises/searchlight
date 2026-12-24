@@ -16,6 +16,7 @@ from ..insight.queries import write_queries
 from ..judge_transport import JudgeTransportError
 from ..kernel import KernelError, run_units
 from ..kernel.contract import parse_timestamp
+from ..kernel.submission import retry_internal_error
 from ..topic.artifacts import json_bytes, sha256, write_artifact
 from ..topic.catalog import TopicError, parse_topic
 from ..topic.brief import _question_brief
@@ -30,7 +31,12 @@ from .report import render_bundle
 from .report_cost import call_charge, cost_receipt
 from .request import RodError, decode_json
 from .retention import Receipt
-from .runtime import MAX_MODEL_OUTPUT_TOKENS, LocalRun, ModelCallFailed
+from .runtime import (
+    MAX_MODEL_OUTPUT_TOKENS,
+    LocalRun,
+    ModelCallFailed,
+    UnitAttachmentUnavailable,
+)
 from .team import TeamUnits, UnitOutputLimit
 from .transport import RunTransport, TransportError, model_target, profile_targets
 
@@ -168,8 +174,17 @@ class RunControl:
                     uid = item.unit["unit_id"]
                     active.add(uid)
                     try:
-                        observed = kernel.observe(app, uid)
+                        observed = retry_internal_error(
+                            kernel.observe, app, uid, sleep=pause
+                        )
                     except KernelError as exc:
+                        if exc.code == "internal_error":
+                            reason = (
+                                "collection_temporarily_unavailable"
+                                if item.unit["stage"] == "native-cell"
+                                else "model_temporarily_unavailable"
+                            )
+                            raise UnitAttachmentUnavailable(reason) from exc
                         if exc.code != "unknown_unit" or not allow_submit:
                             raise
                         active.discard(uid)

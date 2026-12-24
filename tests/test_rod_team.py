@@ -22,7 +22,8 @@ from sew.insight.collection_units import NATIVE_HARNESSES, native_unit
 from sew.kernel import KernelError
 from sew.kernel.contract import CONTRACT, validate
 from sew.kernel.model import ROD_MAX_OUTPUT_TOKENS, environment_model, judge_model
-from sew.kernel.runner import RunnerStop
+from sew.kernel.runner import RunnerStop, execute_calls
+from sew.rod.team import list_price
 from sew.providers import HttpResponse
 from sew.rod import desk as desk_module, pipeline
 from sew.rod.deployment import UNIT_HARNESSES
@@ -77,6 +78,7 @@ class FakeKernel:
         self.holds = holds
         self.units, self.refused, self.watched = [], [], []
         self.watch = None
+        self.submissions = []
         self._units, self._states, self._outputs, self._bundles = {}, {}, {}, {}
 
     def describe(self, app=None):
@@ -87,6 +89,7 @@ class FakeKernel:
         }
 
     def submit(self, *, unit, bundle_dir, retry_after_attempt=None):
+        self.submissions.append(unit["unit_id"])
         validate("unit", unit)
         if unit["model"] in self.refuse:
             # The host checks the model against the worker classes first.
@@ -624,6 +627,16 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
     changed_ref = "e" * 40
     assert kernel.units[0]["code_ref"] != changed_ref
     monkeypatch.setattr("sew.rod.team.code_ref", lambda: changed_ref)
+    observe = kernel.observe
+    observations = []
+
+    def observe_with_transient_failure(**kwargs):
+        observations.append(kwargs["unit_id"])
+        if len(observations) == 1:
+            raise KernelError("internal_error", "Host read unavailable")
+        return observe(**kwargs)
+
+    monkeypatch.setattr(kernel, "observe", observe_with_transient_failure)
     with api(cfg, transport=NoModelTransport()) as (_, desk):
         desk._executor.drain()
         _, _, recorded, _ = desk.store.rows("jobs", identifier)[0]
@@ -634,6 +647,8 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
         (unit,) = kernel.units
         (row,) = recorded["receipt"]["calls"]
         assert row["unit"] == unit["unit_id"]
+        assert kernel.submissions == [unit["unit_id"]]
+        assert observations[:2] == [unit["unit_id"]] * 2
 
         (charged,) = desk.store.db.execute(
             "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
@@ -716,7 +731,7 @@ def test_owner_resume_retries_failed_units(
     def respond_with_timeout(unit, bundle):
         name, reply = respond(unit, bundle)
         if outage:
-            reply["record"]["status"] = "timeout"
+            reply["record"].update(status="timeout", usage={})
         return name, reply
 
     kernel = FakeKernel(respond_with_timeout) if nested_timeout else OutageKernel(stage)
@@ -738,6 +753,12 @@ def test_owner_resume_retries_failed_units(
         assert (record["state"], record["reason"]) == ("held", hold), record
         failed = {unit["unit_id"] for unit in kernel.units if unit["stage"] == stage}
         assert len(failed) == attempts
+        if nested_timeout:
+            (cost,) = record["pool_cost"]
+            assert cost["usd"] is None and cost["tokens"] == {}
+            assert record["receipt"]["cost_unknown"]
+            _, _, stored, _ = desk.store.rows("jobs", identifier)[0]
+            assert stored["accounting"]["allowance_usd"] > 0
 
     outage = False
     if isinstance(kernel, OutageKernel):
@@ -754,6 +775,11 @@ def test_owner_resume_retries_failed_units(
         metered = [row["unit"] for row in record["receipt"]["calls"] if "unit" in row]
         assert len(set(metered)) == len(metered)
         assert failed <= set(metered)
+        if nested_timeout:
+            (charged,) = desk.store.db.execute(
+                "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
+            ).fetchone()
+            assert float(charged) == work["budget"]["max_usd"]
 
 
 def test_admin_writer_default_reaches_next_unit_and_refusal_fails_first(
@@ -957,6 +983,47 @@ def test_team_topic_expansion_runs_on_the_query_writer_class(team):
         desk.close()
 
 
+def test_team_topic_retries_failed_cancellation_on_restart(team, monkeypatch):
+    kernel = FakeKernel(respond, holds=1)
+    cfg = team(kernel)
+    desk = _desk(cfg)
+    submit = kernel.submit
+
+    def stop_after_admission(**kwargs):
+        ((_, _, record, _),) = desk.store.rows("topics")
+        assert record["cancel_units"] == [kwargs["unit"]["unit_id"]]
+        state = submit(**kwargs)
+        desk._closing.set()
+        return state
+
+    def fail_cancel(**kwargs):
+        raise KernelError("internal_error", "Host cancellation unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(kernel, "submit", stop_after_admission)
+        patch.setattr(kernel, "cancel", fail_cancel)
+        try:
+            record = desk.create_topic(
+                ADMIN, {"topic": TOPIC, "retention": "standard", "keys": "host"}
+            )
+            desk._expansions.drain()
+            (uid,) = kernel.submissions
+            ((_, _, stored, _),) = desk.store.rows("topics", record["id"])
+            assert stored["cancel_units"] == [uid]
+            assert stored["reason"]
+        finally:
+            desk.close()
+
+    desk = _desk(cfg)
+    try:
+        assert kernel._states[uid]["status"] == "cancelled"
+        assert not kernel._outputs
+        ((_, _, stored, _),) = desk.store.rows("topics", record["id"])
+        assert not stored["cancel_units"]
+    finally:
+        desk.close()
+
+
 @pytest.mark.parametrize("before_queue", [True, False])
 def test_team_topic_expansion_requires_kernel(team, monkeypatch, before_queue):
     transport = LocalModels()
@@ -1011,6 +1078,46 @@ def test_team_model_route_uses_requested_output_limit(monkeypatch):
         json.loads(row["messages"][1]["content"]) == {"instructions": "Return JSON"}
         for row in requests
     )
+
+
+def test_capped_model_failure_keeps_provider_usage(team, tmp_path, monkeypatch):
+    class Opener:
+        def open(self, request, **_):
+            return BytesIO(
+                b'{"choices":[{"finish_reason":"length"}],'
+                b'"usage":{"prompt_tokens":120,"completion_tokens":30}}'
+            )
+
+    cfg = team(None)
+    monkeypatch.setattr("sew.kernel.model.build_opener", lambda *_: Opener())
+    monkeypatch.setenv("WORK_UNIT_MODEL_BASE_URL", "https://model.example")
+    monkeypatch.setenv("WORK_UNIT_MODEL_TOKEN", "fixture-token")
+    unit = {
+        "model": cfg.deployment.writer.model,
+        "stage": "rod-writer",
+        "allow_model_change": False,
+        "budget": {"max_calls": 1, "max_tokens": 4096, "deadline_seconds": 30},
+    }
+    out = tmp_path / "out"
+    out.mkdir()
+    assert (
+        execute_calls(
+            unit,
+            1,
+            [{ROD_MAX_OUTPUT_TOKENS: 30}],
+            out,
+            {},
+            [],
+            environment_model(unit, None),
+            started=time.monotonic(),
+        )
+        == 1
+    )
+    result = json.loads((out / "result.json").read_text())
+    assert result["reason"] == "max_output_tokens_exhausted"
+    (usage,) = result["usage"]
+    assert (usage["tokens_in"], usage["tokens_out"]) == (120, 30)
+    assert list_price(result, cfg.deployment.prices) > 0
 
 
 def test_team_model_harness_refuses_unenforceable_output_limit(monkeypatch):

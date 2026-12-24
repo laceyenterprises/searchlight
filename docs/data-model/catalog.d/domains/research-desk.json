@@ -15,7 +15,7 @@
     },
     {
       "name": "topics",
-      "purpose": "Track expansions and store editable and frozen standard topic drafts.",
+      "purpose": "Track expansions, retain host unit IDs for cancellation recovery, and store editable and frozen standard topic drafts.",
       "primaryKey": "id",
       "keyFields": ["id:TEXT", "owner:TEXT", "record:TEXT", "draft:TEXT"],
       "references": []

@@ -219,22 +219,26 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=Non
                 # The route can see its own credential. Refuse to commit any
                 # reply that includes it, including JSON-escaped occurrences.
                 data = json.load(response)
-            if data["choices"][0].get("finish_reason") == "length":
+            truncated = data["choices"][0].get("finish_reason") == "length"
+            if truncated and requested_limit is None:
                 raise RunnerStop("failed", "max_output_tokens_exhausted")
-            raw = data["choices"][0]["message"]["content"]
+            raw = "" if truncated else data["choices"][0]["message"]["content"]
             error = None
-            try:
-                reply = _parse_judge_json(raw)
-            except json.JSONDecodeError:
-                if unit["stage"] not in {
-                    "extract",
-                    "cluster",
-                    "verify",
-                    "value",
-                    "query-writer",
-                } and not unit["stage"].startswith(("rubric-", "rod-")):
-                    raise
-                reply, error = None, "response_not_json"
+            if truncated:
+                reply, error = None, "max_output_tokens_exhausted"
+            else:
+                try:
+                    reply = _parse_judge_json(raw)
+                except json.JSONDecodeError:
+                    if unit["stage"] not in {
+                        "extract",
+                        "cluster",
+                        "verify",
+                        "value",
+                        "query-writer",
+                    } and not unit["stage"].startswith(("rubric-", "rod-")):
+                        raise
+                    reply, error = None, "response_not_json"
             if (
                 (unit["stage"] == "query-writer" or unit["stage"].startswith("rubric-"))
                 and error is None

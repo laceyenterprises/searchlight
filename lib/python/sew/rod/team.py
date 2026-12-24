@@ -22,7 +22,14 @@ from ..judge_transport import (
     JudgeTransportError,
 )
 from ..kernel import KernelError, PlannedUnit, run_units, unit_id
-from ..kernel.contract import CONTRACT, decode_json, read_file, validate, write_bundle
+from ..kernel.contract import (
+    CONTRACT,
+    TERMINAL,
+    decode_json,
+    read_file,
+    validate,
+    write_bundle,
+)
 from ..kernel.model import ROD_MAX_OUTPUT_TOKENS
 from ..kernel.runner import code_ref
 from ..live_harness import scrub_text
@@ -100,7 +107,9 @@ def list_price(result, prices, on_date=None):
     cost = result.get("cost") or {}
     if finite_amount(cost.get("list_price_equivalent_usd")):
         return cost["list_price_equivalent_usd"]
-    if result["status"] != "succeeded":
+    if result["status"] != "succeeded" and (
+        result.get("reason") != "max_output_tokens_exhausted" or not result["usage"]
+    ):
         return None
     amounts = []
     for row in result["usage"]:
@@ -287,15 +296,19 @@ class TeamUnits:
                     continue
             return got
 
-    def _record(self, unit, result):
+    def _record(self, unit, result, *, usage_unknown=False):
         """Write the unit's Result.cost into the job's pool_cost once."""
-        cost = list_price(result, self.deployment.prices, self._on_date())
+        cost = (
+            None
+            if usage_unknown
+            else list_price(result, self.deployment.prices, self._on_date())
+        )
         entry = {
             "unit": unit["unit_id"],
             "role": unit["role"] if unit["stage"] != "native-cell" else "agent",
             "worker_class": result.get("worker_class") or unit["worker_classes"][0],
             "usd": cost,
-            "tokens": unit_tokens(result["usage"]),
+            "tokens": {} if usage_unknown else unit_tokens(result["usage"]),
         }
 
         def apply(record):
@@ -375,8 +388,9 @@ class TeamUnits:
                 return 0.0, {}, {**charge, "model_list_usd": 0.0}
             unit, result, value = got
             entry = charge.copy()
+            usage_unknown = False
             if native and isinstance(value, dict):
-                _, entry = harness_charge(
+                usage, entry = harness_charge(
                     entry,
                     value["record"],
                     self.deployment.prices,
@@ -384,7 +398,17 @@ class TeamUnits:
                 )
                 entry.pop("model_list_estimate_usd", None)
                 entry.pop("model_price_note", None)
-            recorded = self._record(unit, result)
+                usage_unknown = value.get("attempted") is not False and (
+                    any(
+                        type(usage.get(key)) is not int or usage[key] < 0
+                        for key in ("input", "output")
+                    )
+                    or (
+                        value["record"].get("status") not in {"ok", "partial"}
+                        and not any(usage.values())
+                    )
+                )
+            recorded = self._record(unit, result, usage_unknown=usage_unknown)
             tokens, cost = recorded["tokens"], recorded["usd"]
             models = {row["model"] for row in result["usage"]}
             return (
@@ -457,7 +481,7 @@ class TeamUnits:
         return {"status": status, "error_class": f"unit_{reason or 'failed'}"}
 
 
-def unit_expansion(kernel, root, route, job, *, stopping):
+def unit_expansion(kernel, root, route, job, *, stopping, track_unit):
     """An expansion adapter that runs the one capped call as a query_writer unit."""
 
     def call(expansion):
@@ -497,6 +521,7 @@ def unit_expansion(kernel, root, route, job, *, stopping):
                 budget,
                 code_ref(),
             )
+            track_unit(unit["unit_id"])
             _, result, replies = submit_unit(
                 root,
                 unit,
@@ -509,16 +534,23 @@ def unit_expansion(kernel, root, route, job, *, stopping):
                 ),
             )
         except UnitRefused as exc:
+            track_unit(None)
             raise ExpansionNotSent(exc.detail) from None
         except TransportError as exc:
             if unit is None:
                 raise ExpansionNotSent(str(exc)) from None
-            try:
-                kernel.cancel(APP, unit["unit_id"])
-            except KernelError as cancel_error:
-                if cancel_error.code == "unknown_unit":
-                    raise ExpansionNotSent(str(exc)) from None
+            if exc.reason in {"deadline_exceeded", "run_interrupted"}:
+                try:
+                    cancelled = kernel.cancel(APP, unit["unit_id"])
+                except KernelError as cancel_error:
+                    if cancel_error.code == "unknown_unit":
+                        track_unit(None)
+                        raise ExpansionNotSent(str(exc)) from None
+                else:
+                    if cancelled["status"] in TERMINAL:
+                        track_unit(None)
             raise ExpansionFailure(str(exc)) from None
+        track_unit(None)
         tokens = unit_tokens(result["usage"])
         usage = {key: tokens[key] for key in ("output",) if key in tokens}
         if tokens:

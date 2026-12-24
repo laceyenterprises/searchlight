@@ -56,6 +56,10 @@ class ModelTemporarilyUnavailable(ModelCallFailed):
         super().__init__("model_temporarily_unavailable")
 
 
+class UnitAttachmentUnavailable(TransportError):
+    """The host could not confirm the state of a previously submitted unit."""
+
+
 PROVIDER_HOLD_REASONS = {
     "model_temporarily_unavailable",
     "collection_temporarily_unavailable",
@@ -244,7 +248,10 @@ class LocalRun:
             if meter is not None:
                 cost, tokens, charge = meter(got)
         except TransportError as exc:
-            interrupted = uid is not None and exc.reason == "run_interrupted"
+            interrupted = uid is not None and (
+                exc.reason == "run_interrupted"
+                or isinstance(exc, UnitAttachmentUnavailable)
+            )
             raise
         finally:
             if meter_token is not None:

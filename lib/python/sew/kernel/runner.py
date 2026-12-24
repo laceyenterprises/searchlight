@@ -268,6 +268,8 @@ def execute_program(
         checkpoint, usage = committed, cumulative
         paid_calls += 1
         tokens += reply.tokens_in + reply.tokens_out
+        if reply.error == "max_output_tokens_exhausted":
+            raise RunnerStop("failed", reply.error)
         if clock() - started > budget["deadline_seconds"]:
             raise RunnerStop("failed", "deadline_exceeded")
         if tokens > budget["max_tokens"]:
