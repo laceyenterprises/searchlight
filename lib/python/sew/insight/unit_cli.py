@@ -1,5 +1,6 @@
 """The Insight work-unit CLI entry points."""
 
+import argparse
 import os
 import signal
 import sys
@@ -79,10 +80,20 @@ def _conformance(args):
                 kernel = CommandKernel(args.kernel_command or "")
             else:
                 kernel = HostKernel()
-            return conformance(kernel, controls)
+            return conformance(kernel, controls, wait_seconds=args.wait_seconds)
     except (KernelError, HostUnavailable) as exc:
         print(str(exc), file=sys.stderr)
         return 1
+
+
+def _wait_seconds(value):
+    try:
+        seconds = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("must be an integer from 1 to 900") from exc
+    if not 1 <= seconds <= 900:
+        raise argparse.ArgumentTypeError("must be an integer from 1 to 900")
+    return seconds
 
 
 def _replay_grade(args):
@@ -138,6 +149,15 @@ def add_unit_parser(insight_sub):
         "--fixture-controls",
         type=Path,
         help="shared control directory (fallback: WORK_UNIT_FIXTURE_CONTROL_DIR)",
+    )
+    check.add_argument(
+        "--wait-seconds",
+        type=_wait_seconds,
+        metavar="N",
+        help=(
+            "seconds per state or signal wait and per vector settlement (1 to 900, "
+            "default 20 for local and 180 for host or command)"
+        ),
     )
     check.set_defaults(func=_conformance)
     replay = commands.add_parser(
