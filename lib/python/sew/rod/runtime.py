@@ -210,7 +210,9 @@ class LocalRun:
                 self._save(self._receipt)
             return cost if finite_amount(cost) else "unknown"
 
-        uid, reserved = unit if unit is not None else (None, None)
+        uid, reserved, key, spec = (
+            unit if unit is not None else (None, None, None, None)
+        )
         call_id = (uid or uuid4().hex) if http_meter is None else None
         with self._budget_lock:
             self._check()
@@ -223,7 +225,7 @@ class LocalRun:
                     if uid is None:
                         self._reserve(upper, model_call)
                     else:
-                        self._reserve(upper, model_call, unit=uid)
+                        self._reserve(upper, model_call, unit=uid, key=key, spec=spec)
                 self._remaining -= upper
                 if model_call:
                     self._model_calls -= 1

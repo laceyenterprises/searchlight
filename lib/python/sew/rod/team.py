@@ -201,50 +201,79 @@ class TeamUnits:
             defaults=self.control.desk.model_defaults(),
         )
 
-    def _job(self, stage, route, files):
-        # A retry of the same call is a new unit. After a restart the same
-        # sequence reattaches to the units the host already holds.
-        digest = hashlib.sha256(b"".join(files.values())).hexdigest()
-        key = (stage, route.worker_class.name, route.model, digest)
-        self._sent[key] += 1
-        return f"{self.job}:{self._sent[key]}"
-
     def _submit(
-        self, route, stage, role, files, budget, output, upper, charge, *, native=False
+        self,
+        route,
+        stage,
+        role,
+        files,
+        budget,
+        output,
+        upper,
+        charge,
+        *,
+        native=False,
+        native_files=None,
     ):
-        pending = self.control.record().get("accounting", {}).get("pending_units", {})
+        accounting = self.control.record().get("accounting", {})
+        pending = accounting.get("pending_units", {})
+        specs = accounting.get("unit_specs", {})
+        digest = hashlib.sha256(b"".join(files.values())).hexdigest()
+        logical_call = json.dumps([self.control.checkpoint, stage, role, digest])
+        call_digest = hashlib.sha256(logical_call.encode()).hexdigest()
         while True:
             now = self.control.unit_clock()
-            if self.control.deadline is not None:
-                budget = {
-                    **budget,
-                    "deadline_seconds": min(
-                        budget["deadline_seconds"],
+            self._sent[call_digest] += 1
+            key = f"{call_digest}:{self._sent[call_digest]}"
+            unit = specs.get(key)
+            if unit is None:
+                original_files = native_files(route.model) if native_files else files
+                limits = budget.copy()
+                if self.control.deadline is not None:
+                    limits["deadline_seconds"] = min(
+                        limits["deadline_seconds"],
                         math.ceil(self.control.deadline - now),
-                    ),
-                }
-            job = self._job(stage, route, files)
-            unit = build_unit(route, stage, role, job, files, budget, self._ref)
+                    )
+                unit = build_unit(
+                    route,
+                    stage,
+                    role,
+                    f"{self.job}:{key}",
+                    original_files,
+                    limits,
+                    self._ref,
+                )
+            else:
+                original_files = native_files(unit["model"]) if native_files else files
             uid = unit["unit_id"]
+            recorded = uid in self._previous_units
 
             def send():
                 return submit_unit(
                     self.root,
                     unit,
-                    files,
+                    original_files,
                     output,
                     lambda item, on_state: self.control.run_units(
                         APP,
                         [item],
                         stage=self.control.phase,
                         on_state=on_state,
-                        reattach=uid in self._previous_units,
+                        reattach=recorded or uid in pending,
+                        allow_submit=not recorded,
                     ),
                 )
 
-            if uid not in self._previous_units:
+            if not recorded:
                 return self._metered(
-                    upper, charge, route, send, uid, pending.get(uid), native=native
+                    upper,
+                    {**charge, "model": unit["model"]},
+                    send,
+                    uid,
+                    pending.get(uid),
+                    key,
+                    unit,
+                    native=native,
                 )
 
             got = send()
@@ -258,13 +287,13 @@ class TeamUnits:
                     continue
             return got
 
-    def _record(self, unit, route, result):
+    def _record(self, unit, result):
         """Write the unit's Result.cost into the job's pool_cost once."""
         cost = list_price(result, self.deployment.prices, self._on_date())
         entry = {
             "unit": unit["unit_id"],
             "role": unit["role"] if unit["stage"] != "native-cell" else "agent",
-            "worker_class": result.get("worker_class") or route.worker_class.name,
+            "worker_class": result.get("worker_class") or unit["worker_classes"][0],
             "usd": cost,
             "tokens": unit_tokens(result["usage"]),
         }
@@ -331,7 +360,7 @@ class TeamUnits:
     def _on_date(self):
         return self.local.plan.get("run_date") if self.local.plan else None
 
-    def _metered(self, upper, charge, route, send, uid, reserved, *, native):
+    def _metered(self, upper, charge, send, uid, reserved, key, spec, *, native):
         """Reserve, meter and record one unit through the run's call budget."""
 
         def sent():
@@ -355,7 +384,7 @@ class TeamUnits:
                 )
                 entry.pop("model_list_estimate_usd", None)
                 entry.pop("model_price_note", None)
-            recorded = self._record(unit, route, result)
+            recorded = self._record(unit, result)
             tokens, cost = recorded["tokens"], recorded["usd"]
             models = {row["model"] for row in result["usage"]}
             return (
@@ -372,7 +401,12 @@ class TeamUnits:
             )
 
         got = self.local._perform(
-            upper, sent, meter, model_call=True, charge=charge, unit=(uid, reserved)
+            upper,
+            sent,
+            meter,
+            model_call=True,
+            charge=charge,
+            unit=(uid, reserved, key, spec),
         )
         if isinstance(got, UnitRefused):
             raise got
@@ -380,21 +414,23 @@ class TeamUnits:
 
     def agent_cell(self, route, profile, question, values, upper, charge):
         """Run one native agent cell on the agent worker class of its vendor."""
-        raw = dict(profile.raw)
-        if route.model != profile.params.get("model"):
-            # An admin default for the agent class replaces the profile's pin.
-            raw["params"] = {**raw.get("params", {}), "model": route.model}
-        inputs = {
-            "profile": raw,
-            "question": question,
-            "values": values,
-            "auth_mode": AUTH_MODES[profile.harness],
-            "legacy_content": False,
-        }
-        # Unit identity must survive the store sorting the saved plan keys.
-        data = json.dumps(
-            inputs, ensure_ascii=False, allow_nan=False, sort_keys=True
-        ).encode()
+
+        def bundle(model):
+            raw = dict(profile.raw)
+            if model != profile.params.get("model"):
+                raw["params"] = {**raw.get("params", {}), "model": model}
+            inputs = {
+                "profile": raw,
+                "question": question,
+                "values": values,
+                "auth_mode": AUTH_MODES[profile.harness],
+                "legacy_content": False,
+            }
+            data = json.dumps(
+                inputs, ensure_ascii=False, allow_nan=False, sort_keys=True
+            ).encode()
+            return {CELL: data}
+
         budget = {
             "max_calls": 1,
             "max_tokens": 100_000_000,
@@ -404,12 +440,13 @@ class TeamUnits:
             route,
             "native-cell",
             profile.harness,
-            {CELL: data},
+            bundle(profile.params.get("model")),
             budget,
             CELL_REPLY,
             upper,
             charge,
             native=True,
+            native_files=bundle,
         )
         if result["status"] == "succeeded" and isinstance(value, dict):
             return value["record"]
@@ -420,7 +457,7 @@ class TeamUnits:
         return {"status": status, "error_class": f"unit_{reason or 'failed'}"}
 
 
-def unit_expansion(kernel, root, route, job, *, sleep=time.sleep):
+def unit_expansion(kernel, root, route, job, *, stopping):
     """An expansion adapter that runs the one capped call as a query_writer unit."""
 
     def call(expansion):
@@ -434,7 +471,22 @@ def unit_expansion(kernel, root, route, job, *, sleep=time.sleep):
             "max_tokens": DEFAULT_JUDGE_MAX_TOTAL_TOKENS,
             "deadline_seconds": math.ceil(DEFAULT_JUDGE_TIMEOUT_SECONDS + 30),
         }
+        cutoff = time.monotonic() + budget["deadline_seconds"]
+
+        def clock():
+            now = time.monotonic()
+            if stopping.is_set():
+                raise TransportError("run_interrupted")
+            if now >= cutoff:
+                raise TransportError("deadline_exceeded")
+            return now
+
+        def pause(seconds):
+            stopping.wait(min(seconds, max(0, cutoff - clock())))
+
+        unit = None
         try:
+            clock()
             payload = {CALLS: data}
             unit = build_unit(
                 route,
@@ -451,12 +503,21 @@ def unit_expansion(kernel, root, route, job, *, sleep=time.sleep):
                 payload,
                 REPLIES,
                 lambda item, on_state: list(
-                    run_units(kernel, APP, [item], sleep=sleep, on_state=on_state)
+                    run_units(
+                        kernel, APP, [item], clock=clock, sleep=pause, on_state=on_state
+                    )
                 ),
             )
         except UnitRefused as exc:
             raise ExpansionNotSent(exc.detail) from None
         except TransportError as exc:
+            if unit is None:
+                raise ExpansionNotSent(str(exc)) from None
+            try:
+                kernel.cancel(APP, unit["unit_id"])
+            except KernelError as cancel_error:
+                if cancel_error.code == "unknown_unit":
+                    raise ExpansionNotSent(str(exc)) from None
             raise ExpansionFailure(str(exc)) from None
         tokens = unit_tokens(result["usage"])
         usage = {key: tokens[key] for key in ("output",) if key in tokens}

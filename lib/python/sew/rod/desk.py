@@ -7,6 +7,7 @@ from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from functools import partial
 from hashlib import sha256
+from threading import Event
 from uuid import uuid4
 
 import yaml
@@ -34,7 +35,7 @@ from .planner import plan
 from .request import RodError, finite_amount, validate_request
 from .retention import Receipt
 from .runtime import PROVIDER_HOLD_REASONS
-from .team import unit_expansion
+from .team import APP, unit_expansion
 from .transport import TransportError
 
 
@@ -126,6 +127,7 @@ class Desk:
             max_workers=2, thread_name_prefix="desk-topic"
         )
         self._active = {}
+        self._closing = Event()
         try:
             if config.auth_mode != "single-user":
                 self.accounts = Accounts(self.store.root, config.budgets)
@@ -269,6 +271,7 @@ class Desk:
             return result
 
     def close(self):
+        self._closing.set()
         with self.store.lock:
             for control in self._active.values():
                 control.stopping.set()
@@ -279,8 +282,19 @@ class Desk:
     def _recover(self):
         ready = []
         with self.store.transaction():
-            self.store.interrupt_calls()
-            for identifier, owner, record, document in self.store.rows("jobs"):
+            jobs = self.store.rows("jobs")
+            self.store.interrupt_calls(
+                {
+                    identifier: record.get("accounting", {}).get("pending_units", {})
+                    for identifier, _, record, _ in jobs
+                    if record["retention"] == "standard"
+                    and record["state"] not in TERMINAL
+                }
+            )
+            for identifier, owner, record, document in jobs:
+                if record["state"] in TERMINAL and record.get("cancel_units"):
+                    self._cancel_units(record, record["cancel_units"])
+                    self.store.put_job(owner, record, document)
                 if (
                     record["retention"] != "standard"
                     and record["state"] not in TERMINAL
@@ -496,6 +510,7 @@ class Desk:
                     self.store.root / "units",
                     route,
                     f"rod-topic:{draft.id}",
+                    stopping=self._closing,
                 )
             result = expand(
                 draft.topic,
@@ -709,6 +724,11 @@ class Desk:
         with self.store.transaction():
             _, owner, record, document = self.store.rows("jobs", control.id)[0]
             if record["state"] not in TERMINAL:
+                if state in TERMINAL:
+                    pending = record.get("accounting", {}).get("pending_units", {})
+                    self._cancel_units(
+                        record, set(pending) | set(record.get("cancel_units", ()))
+                    )
                 self._set_state(record, state, reason)
                 if detail:
                     # The host's own refusal, which names no request content.
@@ -785,12 +805,33 @@ class Desk:
                 )
             return self.run(owner, identifier, None)
 
+    def _cancel_units(self, record, units):
+        if not units:
+            return
+        try:
+            kernel = self.unit_kernel()
+        except TransportError:
+            record["cancel_units"] = sorted(units)
+            return
+        remaining = []
+        for uid in units:
+            try:
+                kernel.cancel(APP, uid)
+            except KernelError as exc:
+                if exc.code != "unknown_unit":
+                    remaining.append(uid)
+        record["cancel_units"] = sorted(remaining)
+
     def _expire_hold(self, owner, record, document):
         remaining = seconds_until_deadline(document, record)
         if remaining is None or remaining > 0:
             return False
         identifier = record["id"]
+        pending = record.get("accounting", {}).get("pending_units", {})
+        self._cancel_units(record, pending)
         self._set_state(record, "failed", "deadline_exceeded")
+        if pending:
+            record["receipt"]["cost_unknown"] = True
         self.store.put_job(owner, record, document)
         self.store.save_receipt(identifier, record["receipt"])
         self.store.hooks("run", owner, identifier).settle()

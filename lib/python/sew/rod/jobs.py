@@ -210,12 +210,13 @@ class Reservation:
                         unknown or not known,
                     )
 
-    def interrupt(self):
+    def interrupt(self, recoverable=()):
         row = self._open()
         if row and (receipt := self.read_receipt(row[1])) is not None:
             cost, calls, _ = receipt
-            if calls:
-                self._record(cost, set(), True)
+            pending = calls.intersection(recoverable)
+            if pending != calls:
+                self._record(cost, pending, True)
 
     def settle(self):
         with self.store.transaction():
@@ -365,12 +366,15 @@ class JobStore:
     def hooks(self, operation, owner, operation_id, keys="host"):
         return OperationHooks(self.budget_hooks(operation, owner, operation_id, keys))
 
-    def interrupt_calls(self):
+    def interrupt_calls(self, recoverable=None):
         rows = self.db.execute(
             "SELECT operation,id,owner,keys FROM budget_operations WHERE settled_month IS NULL"
         ).fetchall()
         for operation, identifier, owner, keys in rows:
-            Reservation(self, operation, owner, identifier, keys).interrupt()
+            pending = (
+                (recoverable or {}).get(identifier, ()) if operation == "run" else ()
+            )
+            Reservation(self, operation, owner, identifier, keys).interrupt(pending)
 
     def audit(self, owner, action, plan_digest=None, cost=None, target=None):
         try:

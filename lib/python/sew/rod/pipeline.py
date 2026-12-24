@@ -63,6 +63,7 @@ class RunControl:
         self.stage = "queued"
         # The last working stage, which a resumed unit returns the job to.
         self.phase = "collecting"
+        self.checkpoint = None
         self._kernel = None
         self.deadline = None
         self.cancelled = Event()
@@ -131,7 +132,9 @@ class RunControl:
             raise TransportError("deadline_exceeded")
         return now
 
-    def run_units(self, app, planned, *, stage, on_state=None, reattach=False):
+    def run_units(
+        self, app, planned, *, stage, on_state=None, reattach=False, allow_submit=True
+    ):
         """Drive an SDK unit batch and publish its live holds on the run."""
         self.unit_clock()
         if self.record()["retention"] != "standard":
@@ -160,10 +163,19 @@ class RunControl:
 
         try:
             if reattach:
-                planned = [
-                    replace(item, observed=kernel.observe(app, item.unit["unit_id"]))
-                    for item in planned
-                ]
+                attached = []
+                for item in planned:
+                    uid = item.unit["unit_id"]
+                    active.add(uid)
+                    try:
+                        observed = kernel.observe(app, uid)
+                    except KernelError as exc:
+                        if exc.code != "unknown_unit" or not allow_submit:
+                            raise
+                        active.discard(uid)
+                        observed = None
+                    attached.append(replace(item, observed=observed))
+                planned = attached
             results = list(
                 run_units(
                     kernel,
@@ -179,13 +191,15 @@ class RunControl:
         except TransportError as exc:
             expired = exc.reason == "deadline_exceeded"
             raise
+        except KernelError:
+            # A failed admission reply can leave an admitted unit without a State.
+            active.update(item.unit["unit_id"] for item in planned)
+            if active:
+                self._update(lambda record: self.desk._cancel_units(record, active))
+            raise
         finally:
-            if self.cancelled.is_set() or expired:
-                for unit in active:
-                    try:
-                        kernel.cancel(app, unit)
-                    except KernelError:
-                        continue
+            if active and (self.cancelled.is_set() or expired):
+                self._update(lambda record: self.desk._cancel_units(record, active))
 
     def save_receipt(self, receipt):
         document = self.desk.store.receipt(receipt)
@@ -193,7 +207,7 @@ class RunControl:
             lambda record: record.update(receipt=document, spend_usd=receipt.cost_usd)
         )
 
-    def reserve(self, upper, model, *, unit=None):
+    def reserve(self, upper, model, *, unit=None, key=None, spec=None):
         def apply(record):
             accounting = record.setdefault(
                 "accounting", {"allowance_usd": 0.0, "model_calls": 0}
@@ -202,6 +216,7 @@ class RunControl:
             accounting["model_calls"] += int(model)
             if unit is not None:
                 accounting.setdefault("pending_units", {})[unit] = upper
+                accounting.setdefault("unit_specs", {})[key] = spec
 
         self._update(apply)
 
@@ -313,7 +328,12 @@ class _Checkpoints:
         if path and path.is_file():
             result = json.loads(path.read_bytes())
         else:
-            result = run()
+            previous = self.control.checkpoint
+            self.control.checkpoint = key
+            try:
+                result = run()
+            finally:
+                self.control.checkpoint = previous
             if self.keys.contains(result):
                 raise TransportError("credential_in_response")
             if path:
@@ -1078,7 +1098,8 @@ def _publication(
                         send, task.payload, rubric._check(task.stage, task.payload)
                     )
 
-                result = checkpoints.get(f"rubric:{task.key(target.model)}", invoke)
+                checkpoint_model = "team" if units is not None else target.model
+                result = checkpoints.get(f"rubric:{task.key(checkpoint_model)}", invoke)
                 judges_used[task.role] = target.provider
                 yield result
 

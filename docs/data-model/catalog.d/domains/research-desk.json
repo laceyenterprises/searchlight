@@ -8,7 +8,7 @@
   "tables": [
     {
       "name": "jobs",
-      "purpose": "Track desk runs, persist content-free per-call metering with stable row identifiers for checkpointed polled tasks and keep standard plans for checkpoint recovery. The record can include sanitized host refusal detail alongside the fixed reason and pending unit IDs and allowances for recovery.",
+      "purpose": "Track desk runs, persist content-free per-call metering with stable row identifiers for checkpointed polled tasks and keep standard plans for checkpoint recovery. The record can include sanitized host refusal detail alongside the fixed reason and original unit specifications and pending allowances for replay, and unconfirmed host cancellation IDs.",
       "primaryKey": "id",
       "keyFields": ["id:TEXT", "owner:TEXT", "record:TEXT", "plan:TEXT"],
       "references": []
@@ -36,7 +36,7 @@
     },
     {
       "name": "budget_operations",
-      "purpose": "Reserve and settle user caps from content-free per-operation metering.",
+      "purpose": "Reserve and settle user caps from content-free per-operation metering, preserving in-flight IDs for recoverable team units.",
       "primaryKey": "operation, id",
       "keyFields": ["operation:TEXT", "id:TEXT", "owner:TEXT", "keys:TEXT", "cap:TEXT", "receipt:TEXT", "settled_month:TEXT", "charged_usd:TEXT"],
       "references": []

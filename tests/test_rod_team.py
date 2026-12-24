@@ -10,6 +10,7 @@ from datetime import UTC, datetime, timedelta
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
+from threading import Event
 from types import SimpleNamespace
 
 import pytest
@@ -20,7 +21,8 @@ from sew.insight.catalog import parse_profile, request_body
 from sew.insight.collection_units import NATIVE_HARNESSES, native_unit
 from sew.kernel import KernelError
 from sew.kernel.contract import CONTRACT, validate
-from sew.kernel.model import ROD_MAX_OUTPUT_TOKENS, environment_model
+from sew.kernel.model import ROD_MAX_OUTPUT_TOKENS, environment_model, judge_model
+from sew.kernel.runner import RunnerStop
 from sew.providers import HttpResponse
 from sew.rod import desk as desk_module, pipeline
 from sew.rod.deployment import UNIT_HARNESSES
@@ -75,7 +77,7 @@ class FakeKernel:
         self.holds = holds
         self.units, self.refused, self.watched = [], [], []
         self.watch = None
-        self._units, self._states, self._outputs = {}, {}, {}
+        self._units, self._states, self._outputs, self._bundles = {}, {}, {}, {}
 
     def describe(self, app=None):
         return {
@@ -94,6 +96,8 @@ class FakeKernel:
         if self.watch is not None:
             self.watched.append(("submit", self.watch()))
         if uid in self._states:
+            if unit["budget"] != self._units[uid]["budget"]:
+                raise KernelError("invalid_request", "Unit budget changed")
             return self._states[uid]
         bundle = {}
         for row in unit["bundle"]["files"]:
@@ -102,10 +106,10 @@ class FakeKernel:
             bundle[row["path"]] = data
         self.units.append(unit)
         self._units[uid] = unit
-        self._outputs[uid] = self.respond(unit, bundle)
         state = {"status": "succeeded", "attempt": 1, "unit_id": uid}
         if self.holds:
             self.holds -= 1
+            self._bundles[uid] = bundle
             retry = datetime.now(UTC).replace(microsecond=0) + timedelta(seconds=1)
             state = {
                 "status": "held",
@@ -114,15 +118,22 @@ class FakeKernel:
                 "reason": "window_pacing",
                 "retry_at": retry.isoformat().replace("+00:00", "Z"),
             }
+        else:
+            self._outputs[uid] = self.respond(unit, bundle)
         self._states[uid] = state
         return state
 
     def observe(self, *, app, unit_id):
+        if unit_id not in self._states:
+            raise KernelError("unknown_unit", "Unit is absent")
         state = self._states[unit_id]
         if self.watch is not None:
             self.watched.append(("observe", self.watch()))
         if state["status"] == "held":
             # The window reopens and a new attempt runs the same bundle.
+            self._outputs[unit_id] = self.respond(
+                self._units[unit_id], self._bundles.pop(unit_id)
+            )
             state = {"status": "succeeded", "attempt": 2, "unit_id": unit_id}
             self._states[unit_id] = state
         return state
@@ -156,6 +167,9 @@ class FakeKernel:
         }
 
     def cancel(self, *, app, unit_id):
+        if unit_id not in self._states:
+            raise KernelError("unknown_unit", "Unit is absent")
+        self._bundles.pop(unit_id, None)
         self._states[unit_id] = {
             "status": "cancelled",
             "attempt": 1,
@@ -576,7 +590,7 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
         **request(keys="host"),
         "routes": ["agent"],
         "setups": ["grok-native.research"],
-        "budget": {"max_usd": 40, "max_model_calls": 1},
+        "budget": {"max_usd": 40, "max_model_calls": 1, "deadline_minutes": 1},
     }
     with api(cfg, transport=NoModelTransport()) as (_, desk):
         desk.accounts.add("admin", "admin", CAPS)
@@ -607,6 +621,9 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
         assert bool(recorded["receipt"]["calls"]) == settled
         assert bool(recorded["accounting"]["pending_units"]) != settled
 
+    changed_ref = "e" * 40
+    assert kernel.units[0]["code_ref"] != changed_ref
+    monkeypatch.setattr("sew.rod.team.code_ref", lambda: changed_ref)
     with api(cfg, transport=NoModelTransport()) as (_, desk):
         desk._executor.drain()
         _, _, recorded, _ = desk.store.rows("jobs", identifier)[0]
@@ -618,22 +635,33 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
         (row,) = recorded["receipt"]["calls"]
         assert row["unit"] == unit["unit_id"]
 
+        (charged,) = desk.store.db.execute(
+            "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
+        ).fetchone()
+        assert float(charged) == UNIT_USD
 
-def test_deadline_cancels_a_held_unit(team, monkeypatch):
+
+@pytest.mark.parametrize("restart", [False, True])
+def test_deadline_cancels_a_held_unit(team, monkeypatch, restart):
     kernel = FakeKernel(respond, holds=1)
     now = time.monotonic()
     tick = SimpleNamespace(monotonic=lambda: now)
     monkeypatch.setattr(pipeline, "time", tick)
-    submit = kernel.submit
+    original_state = pipeline.RunControl._unit_state
 
-    def submit_near_deadline(**kwargs):
+    def advance_when_held(control, state, stage):
         nonlocal now
-        state = submit(**kwargs)
-        now += 61
-        return state
+        original_state(control, state, stage)
+        if state["status"] == "held":
+            assert control.record()["state"] == "held"
+            if restart:
+                control.stopping.set()
+            else:
+                now += 61
 
-    monkeypatch.setattr(kernel, "submit", submit_near_deadline)
-    desk = _desk(_bounded_agents(team(kernel)), transport=NoModelTransport())
+    monkeypatch.setattr(pipeline.RunControl, "_unit_state", advance_when_held)
+    cfg = _bounded_agents(team(kernel))
+    desk = _desk(cfg, transport=NoModelTransport())
     try:
         identifier = _launch(
             desk,
@@ -645,6 +673,16 @@ def test_deadline_cancels_a_held_unit(team, monkeypatch):
             },
         )
         desk._executor.drain()
+        if restart:
+            _, owner, recorded, document = desk.store.rows("jobs", identifier)[0]
+            assert recorded["state"] == "held"
+            recorded["created_at"] = (
+                datetime.now(UTC) - timedelta(minutes=2)
+            ).isoformat()
+            with desk.store.transaction():
+                desk.store.put_job(owner, recorded, document)
+            desk.close()
+            desk = _desk(cfg, transport=NoModelTransport())
         recorded = desk.run(ADMIN, identifier, None)
         assert (recorded["state"], recorded["reason"]) == (
             "failed",
@@ -653,7 +691,11 @@ def test_deadline_cancels_a_held_unit(team, monkeypatch):
         assert recorded["receipt"]["cost_unknown"]
         (unit,) = kernel.units
         assert unit["budget"]["deadline_seconds"] <= 60
-        assert kernel._states[unit["unit_id"]]["status"] == "cancelled"
+        assert (
+            kernel.observe(app="searchlight", unit_id=unit["unit_id"])["status"]
+            == "cancelled"
+        )
+        assert not kernel._outputs
     finally:
         desk.close()
 
@@ -969,6 +1011,18 @@ def test_team_model_route_uses_requested_output_limit(monkeypatch):
         json.loads(row["messages"][1]["content"]) == {"instructions": "Return JSON"}
         for row in requests
     )
+
+
+def test_team_model_harness_refuses_unenforceable_output_limit(monkeypatch):
+    def unexpected_transport(*args, **kwargs):
+        pytest.fail("The capped call reached the harness")
+
+    monkeypatch.setattr("sew.kernel.model.HarnessJudgeTransport", unexpected_transport)
+    unit = {"stage": "rod-query-writer", "model": "fixture"}
+    call = judge_model(unit, "codex", Event())
+    with pytest.raises(RunnerStop) as exc:
+        call({ROD_MAX_OUTPUT_TOKENS: 2048}, 4096, 30)
+    assert (exc.value.status, exc.value.reason) == ("failed", "runner_failure")
 
 
 def test_unit_harnesses_match_collection_units():

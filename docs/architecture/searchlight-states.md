@@ -2,7 +2,7 @@
 
 Team-mode topic admission requires a kernel. If the desk loses access to the kernel before building the queued expansion unit, it settles the expansion with reason `kernel_unavailable`. When the desk restarts, unfinished topic expansions receive `not_resumable`. The desk preserves standard drafts and existing failure reasons and settles only the interrupted operations.
 
-Standard Desk jobs enter `held` with `model_temporarily_unavailable` when transient model retries run out, or `collection_temporarily_unavailable` when a transient collection failure leaves a cell without usable evidence. The owner can resume from completed checkpoints using the remaining caps and original wall-clock deadline. The admission stays open during the hold. Resume and restart settle expired holds as `failed` with `deadline_exceeded`. Restart preserves unexpired provider holds, and private jobs can only recover unfinished operations as `failed` with reason `not_resumable`. Finished private jobs keep their terminal state and receipt.
+Standard Desk jobs enter `held` with `model_temporarily_unavailable` when transient model retries run out, or `collection_temporarily_unavailable` when a transient collection failure leaves a cell without usable evidence. The owner can resume from completed checkpoints using the remaining caps and original wall-clock deadline. The admission stays open during the hold. Live waits, resume and restart settle expired holds as `failed` with `deadline_exceeded`. The desk requests cancellation of pending host work and retries unconfirmed cancellations when it restarts. Restart preserves unexpired provider holds, and private jobs can only recover unfinished operations as `failed` with reason `not_resumable`. Finished private jobs keep their terminal state and receipt.
 
 Private runs skip transient collection outages and can finish when another cell yields usable evidence.
 
@@ -257,6 +257,7 @@ stateDiagram-v2
     s_717565756564 --> s_68656c64: searchlight.rod-job.recover-keys-queued
     s_68656c64 --> s_68656c64: searchlight.rod-job.recover-keys-held
     s_636f6c6c656374696e67 --> s_68656c64: searchlight.rod-job.hold-collection-unavailable
+    s_68656c64 --> s_6661696c6564: searchlight.rod-job.expire-held-live
     s_68656c64 --> s_6661696c6564: searchlight.rod-job.expire-held
     s_636f6c6c656374696e67 --> s_68656c64: searchlight.rod-job.hold-model-unavailable-collecting
     s_67726164696e67 --> s_68656c64: searchlight.rod-job.hold-model-unavailable-grading

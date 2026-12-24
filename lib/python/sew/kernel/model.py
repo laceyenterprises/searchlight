@@ -31,7 +31,9 @@ ROD_MAX_OUTPUT_TOKENS = "_rod_max_output_tokens"
 
 
 def _rod_call(unit, payload):
-    if ROD_MAX_OUTPUT_TOKENS not in payload or not unit.get("stage", "").startswith("rod-"):
+    if ROD_MAX_OUTPUT_TOKENS not in payload or not unit.get("stage", "").startswith(
+        "rod-"
+    ):
         return payload, None
     payload = payload.copy()
     limit = payload.pop(ROD_MAX_OUTPUT_TOKENS)
@@ -50,7 +52,11 @@ def retry_timestamp(value):
 
 def judge_model(unit, harness, cancelled, **options):
     def call(payload, tokens, seconds):
-        payload, _ = _rod_call(unit, payload)
+        payload, output_limit = _rod_call(unit, payload)
+        if output_limit is not None:
+            # Harness token accounting can detect overruns after dispatch but
+            # cannot enforce a provider completion ceiling before spend.
+            raise RunnerStop("failed", "runner_failure")
         # Research desk stages (`rod-*`) take the grading reply handling.
         grading = unit["stage"] in {
             "extract",
