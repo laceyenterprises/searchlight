@@ -3,7 +3,7 @@
 import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from functools import partial
 from hashlib import sha256
@@ -11,12 +11,15 @@ from uuid import uuid4
 
 import yaml
 
+from ..host import HostUnavailable
+from ..kernel import HostKernel, KernelError
 from ..topic.artifacts import json_bytes, write_artifact
 from ..topic.catalog import TopicError, parse_topic
 from ..topic.expansion import topic_document
 from .accounts import Accounts
 from .admin import AdminSettings
 from .credentials import HOSTS, RunKeys, check_key, redact
+from .deployment import pool_route, pooled
 from .drafts import Draft, expand, freeze, require_acknowledgements
 from .jobs import TERMINAL, JobStore, encode, now, owner_id
 from .options import ExpansionOptions, evaluate
@@ -31,6 +34,7 @@ from .planner import plan
 from .request import RodError, finite_amount, validate_request
 from .retention import Receipt
 from .runtime import PROVIDER_HOLD_REASONS
+from .team import unit_expansion
 from .transport import TransportError
 
 
@@ -138,6 +142,18 @@ class Desk:
 
     def model_defaults(self):
         return self.admin.model_defaults() if self.admin else {}
+
+    def unit_kernel(self):
+        """The injected kernel, else the host's kernel() through HostKernel."""
+        if self.kernel is not None:
+            return self.kernel
+        if self.config.deployment.kernel != "host":
+            # A command kernel client must be supplied by the embedding caller.
+            raise TransportError("kernel_unavailable")
+        try:
+            return HostKernel(self.config.host)
+        except (KernelError, HostUnavailable):
+            raise TransportError("kernel_unavailable") from None
 
     def authenticate(self, login):
         if self.accounts is None:
@@ -446,6 +462,28 @@ class Desk:
         from .cli import _direct_expansion
 
         receipt = record["receipt"]
+        deployment = self.deployment
+        model = self.expander or partial(
+            _direct_expansion,
+            current_deployment=lambda: self.deployment,
+            admission_lock=self.store.lock,
+        )
+        if self.expander is None and pooled(
+            deployment, options.retention, options.keys
+        ):
+            # Team mode runs the expansion call on the query_writer class.
+            try:
+                route = pool_route(
+                    deployment, "query_writer", defaults=self.model_defaults()
+                )
+                kernel = self.unit_kernel()
+            except (RodError, TransportError):
+                route = kernel = None
+            if route is not None:
+                deployment = replace(deployment, expansion=route.model_route)
+                model = unit_expansion(
+                    kernel, self.store.root / "units", route, f"rod-topic:{draft.id}"
+                )
 
         def save(value):
             nonlocal receipt
@@ -462,12 +500,8 @@ class Desk:
         try:
             result = expand(
                 draft.topic,
-                self.deployment,
-                model=self.expander or partial(
-                    _direct_expansion,
-                    current_deployment=lambda: self.deployment,
-                    admission_lock=self.store.lock,
-                ),
+                deployment,
+                model=model,
                 options=options,
                 hooks=hooks,
                 budget_context=context,
@@ -606,6 +640,7 @@ class Desk:
 
     def _work(self, control, document, byok):
         state, reason = "failed", "run_failed"
+        detail = None
         try:
             with redact(byok.values(), private=document["retention"] != "standard"):
                 control.update("collecting")
@@ -641,8 +676,10 @@ class Desk:
                 "model_call_failed",
                 "credential_in_response",
                 "kernel_unavailable",
+                "unit_refused",
             }:
                 reason = exc.reason
+                detail = getattr(exc, "detail", None)
         except Exception as exc:
             LOGGER.warning(
                 "Desk run %s failed during %s (%s)",
@@ -658,7 +695,7 @@ class Desk:
             elif control.stopping.is_set():
                 self._active.pop(control.id, None)
                 return
-            self._finish(control, state, reason)
+            self._finish(control, state, reason, detail)
 
     @staticmethod
     def _set_state(record, state, reason=None, retry_at=None):
@@ -666,11 +703,14 @@ class Desk:
         if state in TERMINAL:
             record["receipt"].update(status=state, reason=reason, finished_at=now())
 
-    def _finish(self, control, state, reason):
+    def _finish(self, control, state, reason, detail=None):
         with self.store.transaction():
             _, owner, record, document = self.store.rows("jobs", control.id)[0]
             if record["state"] not in TERMINAL:
                 self._set_state(record, state, reason)
+                if detail:
+                    # The host's own refusal, which names no request content.
+                    record["detail"] = detail
                 self.store.put_job(owner, record, document)
                 self.store.save_receipt(control.id, record["receipt"])
                 if state in TERMINAL:

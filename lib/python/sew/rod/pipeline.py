@@ -14,7 +14,7 @@ from ..insight import grade, receipts, rubric, rubric_reports
 from ..insight.catalog import load_shared
 from ..insight.queries import write_queries
 from ..judge_transport import JudgeTransportError
-from ..kernel import HostKernel, KernelError, run_units
+from ..kernel import KernelError, run_units
 from ..kernel.contract import parse_timestamp
 from ..topic.artifacts import json_bytes, sha256, write_artifact
 from ..topic.catalog import TopicError, parse_topic
@@ -23,14 +23,15 @@ from ..topic.citations import check_answer
 from ..topic.grade import _redact_stance_text, stance_pairs, source_tier
 from ..topic.guards import OutboundGuard
 from .credentials import DirectKeyUnavailable, RunKeys
-from .deployment import ModelRoute
-from .estimate import GRADE_TOKENS, QUERY_TOKENS, REPORT_TOKENS
+from .deployment import ModelRoute, pool_route, pooled, unit_agent
+from .estimate import GRADE_TOKENS, QUERY_TOKENS, REPORT_TOKENS, STEP_ROLES
 from .jobs import TERMINAL, encode
 from .report import render_bundle
 from .report_cost import call_charge, cost_receipt
 from .request import RodError, decode_json
 from .retention import Receipt
 from .runtime import MAX_MODEL_OUTPUT_TOKENS, LocalRun, ModelCallFailed
+from .team import TeamUnits, UnitOutputLimit
 from .transport import RunTransport, TransportError, model_target, profile_targets
 
 
@@ -60,6 +61,9 @@ class RunControl:
         self.hooks = hooks
         self.request = request
         self.stage = "queued"
+        # The last working stage, which a resumed unit returns the job to.
+        self.phase = "collecting"
+        self._kernel = None
         self.cancelled = Event()
         self.stopping = Event()
         self.run_dir = desk.store.run_dir(identifier)
@@ -86,6 +90,8 @@ class RunControl:
             lambda record: self.desk._set_state(record, state, reason, retry_at)
         )
         self.stage = state
+        if state != "held":
+            self.phase = state
 
     def progress(self, stage, done, total):
         self._update(
@@ -112,12 +118,17 @@ class RunControl:
         elif self.record()["state"] == "held":
             self.update(stage)
 
+    def kernel(self):
+        if self._kernel is None:
+            self._kernel = self.desk.unit_kernel()
+        return self._kernel
+
     def run_units(self, app, planned, *, stage):
         """Drive an SDK unit batch and publish its live holds on the run."""
         self.check()
         if self.record()["retention"] != "standard":
             raise TransportError("local_api_route_required")
-        kernel = self.desk.kernel or HostKernel(self.desk.config.host)
+        kernel = self.kernel()
         active = set()
 
         def state_changed(item, state):
@@ -181,6 +192,8 @@ def _setups(document, deployment):
 
 
 def _targets(document, deployment):
+    # Team-mode model roles run as units; only HTTP collection stays Local.
+    team = pooled(deployment, document["retention"], document["keys"])
     return [
         *(
             target
@@ -191,21 +204,37 @@ def _targets(document, deployment):
         *(
             model_target(ModelRoute(step["provider"], step["model"]))
             for step in document["steps"]
-            if "model" in step
+            if "model" in step and not team
         ),
     ]
 
 
 def validate_execution(document, deployment):
-    if (
-        document["retention"] == "standard"
-        and deployment.kernel != "local"
-        and (
-            any("model" in step for step in document["steps"])
-            or any(setup.route == "agent" for setup in _setups(document, deployment))
-        )
-    ):
-        raise TransportError("kernel_unavailable")
+    """Refuse a team-mode run whose roles have no configured worker class."""
+    if not pooled(deployment, document["retention"], document["keys"]):
+        return
+    try:
+        for step in document["steps"]:
+            if "model" in step and step["id"] in STEP_ROLES:
+                pool_route(
+                    deployment,
+                    STEP_ROLES[step["id"]],
+                    judge="agreement"
+                    if step["id"] == "rubric_agreement"
+                    else "primary",
+                )
+        for setup in _setups(document, deployment):
+            if setup.route == "agent":
+                if not unit_agent(setup):
+                    raise RodError("This agent setup is not a pool unit.")
+                pool_route(
+                    deployment,
+                    "agent",
+                    vendor=setup.provider,
+                    pinned=setup.profile.params.get("model"),
+                )
+    except RodError:
+        raise TransportError("kernel_unavailable") from None
 
 
 def validate_keys(mode, byok, document, deployment, *, check_host=False):
@@ -367,8 +396,11 @@ def run_pipeline(control, document, byok):
                 spent=accounting.get("allowance_usd", 0),
                 model_calls=accounting.get("model_calls", 0),
             )
+            units = None
+            if pooled(deployment, document["retention"], document["keys"]):
+                units = local.units = TeamUnits(control, local, deployment)
             report, evidence = _run_steps(
-                control, local, checkpoints, document, deployment, topic
+                control, local, checkpoints, document, deployment, topic, units
             )
             if http.failure:
                 raise TransportError(http.failure)
@@ -402,18 +434,35 @@ def run_pipeline(control, document, byok):
             http.close()
 
 
-def _run_steps(control, local, checkpoints, document, deployment, topic):
+def _run_steps(control, local, checkpoints, document, deployment, topic, units=None):
     frozen = document["frozen_set"]
     questions = {q["id"]: q for q in frozen["questions"]}
     arms = [setup.profile.arm_id for setup in _setups(document, deployment)]
     shared = load_shared()
     guard = OutboundGuard(topic.never_send)
 
-    def model(target, initial_limit, role, *, grow_on_length=False):
+    def model(target, initial_limit, role, *, grow_on_length=False, route=None):
         limit = initial_limit
 
         def send(payload):
             nonlocal limit
+            if units is not None:
+                # The payload is unchanged; only the transport is a unit.
+                try:
+                    guard.check(payload)
+                except TopicError:
+                    raise TransportError("never_send_blocked") from None
+                try:
+                    return units.model(
+                        role, payload, max_output_tokens=limit, route=route
+                    )
+                except UnitOutputLimit:
+                    if not grow_on_length:
+                        raise JudgeTransportError(
+                            "response_not_json", retryable_reply=True
+                        ) from None
+                    limit = min(MAX_MODEL_OUTPUT_TOKENS, 2 * limit)
+                    raise
             try:
                 body = local.model(target, payload, max_output_tokens=limit, role=role)
             except TopicError:
@@ -741,7 +790,16 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
     if document["publication_grade"]:
         control.update("grading")
         rubric_result = _publication(
-            checkpoints, document, cells, reports, questions, pages, pool, seed, model
+            checkpoints,
+            document,
+            cells,
+            reports,
+            questions,
+            pages,
+            pool,
+            seed,
+            model,
+            units,
         )
         control.update("writing")
     captured = [
@@ -894,7 +952,7 @@ def _source(url, preferred, questions):
 
 
 def _publication(
-    checkpoints, document, cells, reports, questions, pages, pool, seed, model
+    checkpoints, document, cells, reports, questions, pages, pool, seed, model, units
 ):
     pins = {
         role: ModelRoute(step["provider"], step["model"])
@@ -948,14 +1006,19 @@ def _publication(
     class Calls:
         def batch(self, tasks):
             for task in tasks:
+                route = None
                 target = pins[task.role]
+                if units is not None:
+                    # Each judge unit reads its worker class model when built.
+                    route = units.route("judge", judge=task.role)
+                    target = route.model_route
                 limit = REPORT_TOKENS[1][1]
                 if task.stage == "claim_inventory":
                     # Allow for the verbatim quote, restated claim and JSON fields.
                     report_bytes = len(task.payload["report"]["brief"].encode("utf-8"))
                     limit = min(MAX_MODEL_OUTPUT_TOKENS, max(limit, report_bytes))
 
-                send = model(target, limit, "judge", grow_on_length=True)
+                send = model(target, limit, "judge", grow_on_length=True, route=route)
 
                 def invoke():
                     if task.stage == "claim_inventory":

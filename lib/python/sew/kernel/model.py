@@ -38,7 +38,13 @@ def retry_timestamp(value):
 
 def judge_model(unit, harness, cancelled, **options):
     def call(payload, tokens, seconds):
-        grading = unit["stage"] in {"extract", "cluster", "verify", "value"}
+        # Research desk stages (`rod-*`) take the grading reply handling.
+        grading = unit["stage"] in {
+            "extract",
+            "cluster",
+            "verify",
+            "value",
+        } or unit["stage"].startswith("rod-")
         writer = unit["stage"] == "query-writer"
         rubric = unit["stage"].startswith("rubric-")
         if rubric and harness != unit.get("rubric_harness"):
@@ -201,7 +207,7 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
                     "verify",
                     "value",
                     "query-writer",
-                } and not unit["stage"].startswith("rubric-"):
+                } and not unit["stage"].startswith(("rubric-", "rod-")):
                     raise
                 reply, error = None, "response_not_json"
             if (

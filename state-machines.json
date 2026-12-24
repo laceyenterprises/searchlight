@@ -2403,6 +2403,16 @@
       "status in (408, 429)",
       "status: 'temporarily_unavailable'"
     ],
+    "rod/team.py": [
+      "result['status'] != 'succeeded'",
+      "result['status'] == 'cancelled'",
+      "result['status'] == 'succeeded'",
+      "status = 'transport_error' if reason in _TRANSIENT else 'error'",
+      "status == 'cancelled'",
+      "status == 'succeeded'",
+      "status, reason = (result['status'], result.get('reason'))",
+      "status: status"
+    ],
     "rod/transport.py": [
       "UNBILLED_HTTP_STATUSES = {401, 403, 429}",
       "got.status_code in UNBILLED_HTTP_STATUSES",

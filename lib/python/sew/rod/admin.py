@@ -43,6 +43,7 @@ class AdminSettings:
                 host_account_keys=base.host_account_keys
                 | {credential: digest for credential, _, digest in bindings},
                 attestations=base.attestations + self.attestations.list(),
+                model_defaults=policy.get("models", {}),
             )
 
     def settings(self, resource, patch=None):

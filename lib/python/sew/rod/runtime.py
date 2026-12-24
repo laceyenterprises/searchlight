@@ -92,6 +92,8 @@ class LocalRun:
     """
 
     kernel = "local"
+    # Team mode sets this to run agent cells as host work units.
+    units = None
 
     def __init__(
         self,
@@ -129,6 +131,10 @@ class LocalRun:
         self._guard = OutboundGuard(parse_topic(document["topic_yaml"]).never_send)
         self._closed = False
         self._budget_lock = Lock()
+
+    @property
+    def receipt(self):
+        return self._receipt
 
     def _check(self):
         if self._before_call is not None:
@@ -294,11 +300,22 @@ class LocalRun:
             extractor_model=self._deployment.writer.model,
         )
 
+        unit = {}
+
         def save_handle(handle):
             on_async_handle(handle)
             charge["collection_id"] = collection_id
 
         def collect():
+            if profile.harness and self.units is not None:
+                try:
+                    cell, meta = self.units.agent_cell(setup, profile, question, values)
+                except TransportError as exc:
+                    if exc.reason != "unit_refused":
+                        raise
+                    return exc
+                unit.update(meta)
+                return cell
             return execute_cell(
                 profile,
                 question,
@@ -319,6 +336,12 @@ class LocalRun:
             )
 
         def settle(cell):
+            if isinstance(cell, TransportError):
+                # The host refused the unit before any provider call.
+                return 0.0, {}, {**charge, "model_list_usd": 0.0}
+            if unit.get("seen"):
+                # A restart reattached to a unit this run already metered.
+                return 0.0, {}, None
             metering = cell.get("cost", {})
             entry = charge.copy()
             if profile.harness:
@@ -350,6 +373,10 @@ class LocalRun:
                 and not cell.get("uncertain_submission")
                 else None
             )
+            if unit:
+                # Pool units spend at their list-price equivalent.
+                cost = unit["usd"] if finite_amount(unit["usd"]) else None
+                entry.update(unit=unit["unit"], worker_class=unit["worker_class"])
             return cost, tokens, entry
 
         def meter_http(response, url, body):
@@ -411,6 +438,8 @@ class LocalRun:
                 http_meter=None if profile.harness or profile.poll else meter_http,
                 charge=charge,
             )
+        if isinstance(cell, TransportError):
+            raise cell
         if self._http.failure:
             raise TransportError(self._http.failure)
         status = cell.get("status")

@@ -1,0 +1,700 @@
+"""Offline coverage of team mode: desk model roles as host work units."""
+
+import ast
+import hashlib
+import json
+from contextlib import suppress
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from importlib.resources import files
+from pathlib import Path
+
+import pytest
+from jsonschema import Draft202012Validator
+
+from sew.host import StandaloneHost
+from sew.insight.catalog import parse_profile, request_body
+from sew.insight.collection_units import NATIVE_HARNESSES, native_unit
+from sew.kernel import KernelError
+from sew.kernel.contract import CONTRACT, validate
+from sew.providers import HttpResponse
+from sew.rod import desk as desk_module
+from sew.rod.deployment import UNIT_HARNESSES
+from sew.rod.jobs import owner_id
+from sew.rod.overlay import Overlay
+from sew.rod.request import RodError
+from sew.rod.runtime import LocalRun
+from test_rod_accounts import AUTH, client
+from test_rod_service import ACKS, QUESTION, TOPIC, Queue, _two_setups, api, request
+from test_rod_service import config as config
+from test_rod_service import no_host_keys as no_host_keys
+
+ADMIN = owner_id("admin")
+KERNEL = {"name": "fixture-host", "version": "1"}
+REFUSAL = "App unit endpoint returned invalid_request. (HTTP 403, model_denied)"
+FACT = "A new buffer holds 32 entries."
+PAGE_URL = "https://example.org/capacity"
+CLASSES = {
+    "query_writer": [{"class": "openai-writer-class", "vendor": "openai"}],
+    "writer": [{"class": "anthropic-writer-class", "vendor": "anthropic"}],
+    "extraction": [{"class": "anthropic-writer-class", "vendor": "anthropic"}],
+    "verification": [{"class": "anthropic-writer-class", "vendor": "anthropic"}],
+    "brief": [{"class": "anthropic-writer-class", "vendor": "anthropic"}],
+    "judge": [
+        {"class": "anthropic-judge-class", "vendor": "anthropic"},
+        {"class": "anthropic-spare-judge-class", "vendor": "anthropic"},
+        {"class": "openai-judge-class", "vendor": "openai"},
+    ],
+    "agent": [
+        {"class": "openai-agent-class", "vendor": "openai"},
+        {"class": "xai-agent-class", "vendor": "xai"},
+    ],
+}
+# Unit usage: 60 fresh input, 40 cache reads, 20 cache writes and 30 output.
+USAGE = {
+    "tokens_in": 120,
+    "tokens_out": 30,
+    "tokens_cached": 40,
+    "tokens_cache_write": 20,
+}
+TOKENS = {"input": 60, "output": 30, "cache_read": 40, "cache_write": 20}
+UNIT_USD = 0.01
+CAPS = {"monthly_usd": 200, "per_run_usd": 50}
+
+
+class FakeKernel:
+    """The host's unit kernel: each submitted bundle runs the test's responder."""
+
+    def __init__(self, respond, *, refuse=(), holds=0):
+        self.respond = respond
+        self.refuse = set(refuse)
+        self.holds = holds
+        self.units, self.refused, self.watched = [], [], []
+        self.watch = None
+        self._units, self._states, self._outputs = {}, {}, {}
+
+    def describe(self, app=None):
+        return {
+            "contract": CONTRACT,
+            "kernel": KERNEL,
+            "limits": {"max_inflight": None},
+        }
+
+    def submit(self, *, unit, bundle_dir, retry_after_attempt=None):
+        validate("unit", unit)
+        if unit["model"] in self.refuse:
+            # The host checks the model against the worker classes first.
+            self.refused.append(unit)
+            raise KernelError("invalid_request", REFUSAL)
+        uid = unit["unit_id"]
+        if self.watch is not None:
+            self.watched.append(("submit", self.watch()))
+        if uid in self._states:
+            return self._states[uid]
+        bundle = {}
+        for row in unit["bundle"]["files"]:
+            data = (Path(bundle_dir) / "files" / row["path"]).read_bytes()
+            assert hashlib.sha256(data).hexdigest() == row["sha256"]
+            bundle[row["path"]] = data
+        self.units.append(unit)
+        self._units[uid] = unit
+        self._outputs[uid] = self.respond(unit, bundle)
+        state = {"status": "succeeded", "attempt": 1, "unit_id": uid}
+        if self.holds:
+            self.holds -= 1
+            retry = datetime.now(UTC).replace(microsecond=0) + timedelta(seconds=1)
+            state = {
+                "status": "held",
+                "attempt": 1,
+                "unit_id": uid,
+                "reason": "window_pacing",
+                "retry_at": retry.isoformat().replace("+00:00", "Z"),
+            }
+        self._states[uid] = state
+        return state
+
+    def observe(self, *, app, unit_id):
+        state = self._states[unit_id]
+        if self.watch is not None:
+            self.watched.append(("observe", self.watch()))
+        if state["status"] == "held":
+            # The window reopens and a new attempt runs the same bundle.
+            state = {"status": "succeeded", "attempt": 2, "unit_id": unit_id}
+            self._states[unit_id] = state
+        return state
+
+    def collect(self, *, app, unit_id, out_dir):
+        state, unit = self._states[unit_id], self._units[unit_id]
+        name, value = self._outputs[unit_id]
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+        (Path(out_dir) / name).write_text(json.dumps(value))
+        digest = hashlib.sha256(unit_id.encode()).hexdigest()
+        return {
+            "status": "succeeded",
+            "attempt": state["attempt"],
+            "outputs": [name],
+            "checkpoint": {digest: {"output": name}},
+            "usage": [
+                {
+                    "call_digest": digest,
+                    "model": unit["model"],
+                    **USAGE,
+                    "billing_basis": "subscription",
+                }
+            ],
+            "kernel": KERNEL,
+            "worker_class": unit["worker_classes"][0],
+            "cost": {
+                "billing_basis": ["subscription"],
+                "list_price_equivalent_usd": UNIT_USD,
+                "amortized_subscription_usd": None,
+            },
+        }
+
+    def cancel(self, *, app, unit_id):
+        self._states[unit_id] = {
+            "status": "cancelled",
+            "attempt": 1,
+            "unit_id": unit_id,
+        }
+        return self._states[unit_id]
+
+    def by_role(self, role):
+        return [unit for unit in self.units if unit["role"] == role]
+
+
+class FakeHost(StandaloneHost):
+    """A host whose kernel() returns the fake unit kernel."""
+
+    def __init__(self, env, plugin):
+        super().__init__(env)
+        self.plugin = plugin
+
+    def kernel(self):
+        return self.plugin
+
+
+def reply(payload):
+    """A desk model reply keyed by the payload's response contract."""
+    contract = payload["response_contract"]
+    key = next(iter(contract))
+    if key == "claims" and "report" in payload:
+        brief = payload["report"]["brief"]
+        return {
+            "claims": [
+                {"text": brief.rsplit(" [1]", 1)[0], "quote": brief, "sources": [1]}
+            ]
+        }
+    if key == "claims":
+        urls = [row["url"] for row in payload["sources"]]
+        return {"claims": [{"text": FACT, "source": urls.index(PAGE_URL) + 1}]}
+    if key in {"supported", "present"}:
+        return {key: dict.fromkeys(contract[key], 1)}
+    if key == "value":
+        return {
+            key: {
+                label: {"score": 3, "reason": "Useful detail"}
+                for label in contract[key]
+            }
+        }
+    if key == "answer":
+        marker = next(iter(payload["claims"]))
+        return {
+            "answer": [
+                f"{FACT} [c:{marker}]",
+                f"The capacity is 32 entries. [c:{marker}]",
+            ],
+            "gaps": [],
+            "for_an_expert": [],
+        }
+    if key == "label":
+        return {"label": "supported", "reason": "Matches the evidence."}
+    if key == "dimensions":
+        return {
+            key: {
+                label: {"preference": "tie", "reason": "Comparable reports."}
+                for label in contract[key]
+            }
+        }
+    if key == "brief":
+        return {"brief": "Published guidance answers the question [1]."}
+    if key == "questions":
+        return {"questions": [QUESTION]}
+    pytest.fail(f"Unexpected contract {key}")
+
+
+def respond(unit, bundle):
+    if unit["stage"] == "native-cell":
+        inputs = json.loads(bundle["collection.json"])
+        # The unit runner's own checks on a native cell bundle.
+        profile = parse_profile(inputs["profile"], "collection.json")
+        question = inputs["question"]
+        body = request_body(profile, question, inputs["values"])
+        assert profile.harness == unit["role"] and body["model"] == unit["model"]
+        assert native_unit(profile, inputs["auth_mode"])
+        record = {
+            "arm_id": profile.arm_id,
+            "question_id": question["id"],
+            "auth": "subscription",
+            "request": {
+                "method": profile.method,
+                "url": profile.endpoint,
+                "body": body,
+            },
+            "status": "ok",
+            "kind": "answer",
+            "model": unit["model"],
+            "response": f"{FACT} {PAGE_URL}",
+            "items": [],
+            "usage": {"input_tokens": 100, "output_tokens": 20},
+            "tool_counts": {},
+            "cost": {"usd": 0.0, "basis": "subscription", "credits": 0.0},
+        }
+        return "collection-result.json", {"record": record, "attempted": True}
+    (payload,) = json.loads(bundle["calls.json"])
+    return "replies.json", [reply(payload)]
+
+
+class NoModelTransport:
+    """HTTP collection stays Local; a model call over HTTP fails the test."""
+
+    def __init__(self):
+        fixture = json.loads(
+            (
+                Path(__file__).parent / "fixtures/insight-answers/xai-responses.json"
+            ).read_bytes()
+        )
+        passage = " ".join(
+            f"Buffer {index} has a dedicated maintenance schedule."
+            for index in range(40)
+        )
+        fixture["output"][1]["content"][0]["text"] = f"{passage} {PAGE_URL}"
+        self.fixture = fixture
+        self.calls = []
+
+    def request(self, method, url, **_):
+        assert "api.x.ai" in url, url
+        self.calls.append(url)
+        return HttpResponse(200, {**self.fixture, "usage": {"cost_in_usd_ticks": 1000}})
+
+
+class LocalModels(NoModelTransport):
+    """Local API-key model routes answer with the same replies as units."""
+
+    def __init__(self):
+        super().__init__()
+        self.models = []
+
+    def request(self, method, url, *, json_body=None, **kwargs):
+        if "api.x.ai" in url:
+            return super().request(method, url, **kwargs)
+        self.models.append(json_body["model"])
+        text = json.dumps(reply(json.loads(json_body["messages"][0]["content"])))
+        return HttpResponse(
+            200,
+            {
+                "content": [{"type": "text", "text": text}],
+                "stop_reason": "end_turn",
+                "choices": [{"message": {"content": text}, "finish_reason": "stop"}],
+                "usage": {
+                    "input_tokens": 12,
+                    "output_tokens": 9,
+                    "prompt_tokens": 12,
+                    "completion_tokens": 9,
+                },
+            },
+        )
+
+
+@pytest.fixture
+def team(config, monkeypatch):
+    """A team-mode desk config whose host supplies the fake unit kernel."""
+    make, _ = config
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
+    monkeypatch.setattr(
+        "sew.rod.credentials.CredentialResolver.resolve",
+        lambda *_: ("fixture-host-key", "fixture"),
+    )
+    monkeypatch.setattr(
+        "sew.rod.runtime.capture_page",
+        lambda url, **_: {"status": "captured", "text": FACT, "resolved_url": url},
+    )
+
+    def build(kernel, classes=CLASSES):
+        cfg = make(auth=AUTH, kernel="host", worker_classes=classes)
+        return replace(cfg, host=FakeHost(cfg.host.env, kernel))
+
+    return build
+
+
+def _desk(cfg, **kwargs):
+    desk = desk_module.Desk(cfg, **kwargs)
+    with suppress(RodError):  # Already enrolled in this state root.
+        desk.accounts.add("admin", "admin", CAPS)
+    return desk
+
+
+def _launch(desk, work, **body):
+    planned = desk.make_plan(ADMIN, {"request": work})
+    return desk.launch(ADMIN, {"confirm_token": planned["confirm_token"], **body})["id"]
+
+
+def test_team_publication_run_through_host_kernel(team):
+    kernel = FakeKernel(respond, holds=1)
+    cfg, setups = _two_setups(team(kernel))
+    transport = NoModelTransport()
+    desk = _desk(cfg, transport=transport)
+    try:
+        # Admin defaults for both judge classes; other roles keep class defaults.
+        desk.admin.settings(
+            "models",
+            {
+                "judge": {
+                    "anthropic-judge-class": "claude-opus-5",
+                    "openai-judge-class": "gpt-6.1-sol",
+                }
+            },
+        )
+        work = {
+            **request(keys="host"),
+            "diligence": "verified",
+            "setups": setups,
+            "publication_grade": True,
+            "budget": {"max_usd": 40},
+        }
+        options = desk.evaluate(ADMIN, {"request": work})
+        assert options["available"], options
+        assert options["kernel"] == "host"
+        identifier = _launch(desk, work)
+        kernel.watch = lambda: desk.run(ADMIN, identifier, None)
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert record["state"] == "succeeded", record
+
+        # The first unit was held with its retry time, then resumed: the job
+        # went back to its working stage before the next unit was submitted.
+        (_, before), (event, held), (_, after) = kernel.watched[:3]
+        assert event == "observe"
+        assert (held["state"], held["reason"]) == ("held", "window_pacing")
+        assert held["retry_at"]
+        assert before["state"] == after["state"] == "grading"
+
+        # Model roles ran only as units; HTTP collection stayed Local.
+        assert len(transport.calls) == 2
+        judges = kernel.by_role("judge")
+        assert {(*unit["worker_classes"], unit["model"]) for unit in judges} == {
+            ("anthropic-judge-class", "claude-opus-5"),
+            ("openai-judge-class", "gpt-6.1-sol"),
+        }
+        assert {unit["stage"] for unit in judges} == {"rod-judge"}
+        roles = {unit["role"] for unit in kernel.units}
+        assert {"extraction", "verification", "brief", "judge"} <= roles
+        for unit in kernel.units:
+            if unit["role"] != "judge":
+                # No admin default: the class default, the desk's model of its vendor.
+                assert unit["worker_classes"] == ["anthropic-writer-class"]
+                assert unit["model"] == cfg.deployment.writer.model
+            assert not unit["allow_model_change"]
+
+        # Each unit's Result.cost lands once in pool_cost, read by the receipt.
+        pool = record["pool_cost"]
+        assert sorted(row["unit"] for row in pool) == sorted(
+            unit["unit_id"] for unit in kernel.units
+        )
+        by_id = {unit["unit_id"]: unit for unit in kernel.units}
+        for row in pool:
+            unit = by_id[row["unit"]]
+            assert row["role"] == unit["role"]
+            assert row["worker_class"] == unit["worker_classes"][0]
+            assert row["usd"] == UNIT_USD
+            assert row["tokens"] == TOKENS
+        report = desk.report(ADMIN, identifier, None)["json"]
+        schema = json.loads(
+            files("sew.rod").joinpath("rod-report-v1.schema.json").read_bytes()
+        )
+        Draft202012Validator(schema).validate(report)
+        receipt = report["cost_receipt"]
+        assert receipt["pool_cost"] == pool
+        assert receipt["pool_spend"]["usd"] == pytest.approx(UNIT_USD * len(pool))
+        unit_calls = [call for call in receipt["calls"] if "unit" in call]
+        assert len(unit_calls) == len(pool)
+        assert all(call["model_list_usd"] == UNIT_USD for call in unit_calls)
+        assert receipt["tokens"]["cache_read"] >= 40 * len(pool)
+        assert receipt["tokens"]["cache_write"] >= 20 * len(pool)
+        assert set(report["grade_card"]["rubric"]["judges"].values()) == {
+            "anthropic",
+            "openai",
+        }
+        assert "Host pool spend" in desk.report(ADMIN, identifier, None)["md"]
+    finally:
+        desk.close()
+
+
+def test_one_judge_vendor_greys_publication_grade(team):
+    one_vendor = {
+        **CLASSES,
+        "judge": [
+            {"class": "anthropic-judge-class", "vendor": "anthropic"},
+            {"class": "anthropic-spare-judge-class", "vendor": "anthropic"},
+        ],
+    }
+    cfg, setups = _two_setups(team(FakeKernel(respond), one_vendor))
+    desk = _desk(cfg)
+    try:
+        work = {
+            **request(keys="host"),
+            "diligence": "verified",
+            "setups": setups,
+            "publication_grade": True,
+        }
+        result = desk.evaluate(ADMIN, {"request": work})
+        reason = "Publication grade in team mode needs judge worker classes from two vendors."
+        assert result["publication_grade"] == {"available": False, "reason": reason}
+        assert not result["available"] and reason in result["reasons"]
+        # Without publication grade the same request runs on team classes.
+        plain = {**work, "publication_grade": False}
+        options = desk.evaluate(ADMIN, {"request": plain})
+        assert options["available"], options["reasons"]
+    finally:
+        desk.close()
+
+
+def _bounded_agents(cfg):
+    # The default agent prior crosses Grok's long-context price band, which
+    # leaves no budget upper bound; a deployment overlay keeps it inside.
+    overlay = Overlay(cost_priors={"agent": ((48000, 4000), (150000, 16000))})
+    return replace(cfg, deployment=replace(cfg.deployment, overlay=overlay))
+
+
+def test_grok_agent_setup_uses_only_the_xai_agent_class(team):
+    kernel = FakeKernel(respond)
+    desk = _desk(_bounded_agents(team(kernel)), transport=NoModelTransport())
+    try:
+        work = {
+            **request(keys="host"),
+            "routes": ["agent"],
+            "setups": ["grok-native.research"],
+            "budget": {"max_usd": 40},
+        }
+        assert desk.evaluate(ADMIN, {"request": work})["available"]
+        identifier = _launch(desk, work)
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert record["state"] == "succeeded", record
+        (unit,) = kernel.units
+        assert unit["stage"] == "native-cell" and unit["role"] == "grok"
+        assert unit["worker_classes"] == ["xai-agent-class"]
+        assert unit["model"] == "grok-4.6"
+        (row,) = record["pool_cost"]
+        assert (row["role"], row["worker_class"]) == ("agent", "xai-agent-class")
+    finally:
+        desk.close()
+    without_xai = {**CLASSES, "agent": CLASSES["agent"][:1]}
+    desk = _desk(team(FakeKernel(respond), without_xai))
+    try:
+        result = desk.evaluate(ADMIN, {"request": work})
+        setup = result["setups"]["grok-native.research"]
+        reason = "Team mode needs an agent worker class for xai."
+        assert (setup["available"], setup["reason"]) == (False, reason)
+        assert not result["available"]
+    finally:
+        desk.close()
+
+
+def _writer_run(monkeypatch):
+    monkeypatch.setattr("sew.rod.pipeline.write_queries", lambda *_, **__: {})
+    monkeypatch.setattr(
+        LocalRun,
+        "collect",
+        lambda *_, **__: {
+            "status": "ok",
+            "items": [{"url": PAGE_URL, "text": "Public standards"}],
+        },
+    )
+    return {
+        **request(keys="host"),
+        "input": {"questions": [QUESTION, "Which standards describe gallery heat?"]},
+        "routes": ["search_writer"],
+        "setups": ["brave.search"],
+    }
+
+
+def test_admin_writer_default_reaches_next_unit_and_refusal_fails_first(
+    team, monkeypatch
+):
+    work = _writer_run(monkeypatch)
+    patched = "claude-opus-5-5"
+    refused = "claude-haiku-5-5"
+    state = {}
+
+    def patch_after_first_writer(unit, bundle):
+        if unit["role"] == "writer" and "admin" not in state:
+            status, _, body = state["send"](
+                "PATCH",
+                "/v1/admin/models",
+                {"writer": {"anthropic-writer-class": patched}},
+            )
+            state["admin"] = (status, body)
+        return respond(unit, bundle)
+
+    kernel = FakeKernel(patch_after_first_writer, refuse={refused})
+    cfg = team(kernel)
+    with api(cfg) as (call, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        state["send"] = admin = client(call, cfg, "admin")
+        identifier = _launch(desk, work)
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert record["state"] == "succeeded", record
+        assert state["admin"] == (200, {"writer": {"anthropic-writer-class": patched}})
+        first, second = kernel.by_role("writer")
+        assert first["model"] == cfg.deployment.writer.model
+        assert second["model"] == patched
+        assert first["stage"] == second["stage"] == "rod-writer"
+
+        assert (
+            admin(
+                "PATCH",
+                "/v1/admin/models",
+                {"writer": {"anthropic-writer-class": refused}},
+            )[0]
+            == 200
+        )
+        sent = len(kernel.units)
+        identifier = _launch(desk, work)
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert (record["state"], record["reason"]) == ("failed", "unit_refused")
+        assert record["detail"] == (
+            "The host refused the writer unit for worker class anthropic-writer-class "
+            f"and model {refused}: {REFUSAL}"
+        )
+        # The refusal came before any provider call.
+        assert len(kernel.units) == sent
+        assert [unit["model"] for unit in kernel.refused] == [refused]
+        assert record["spend_usd"] == 0
+        assert record["pool_cost"] == []
+
+
+@pytest.mark.parametrize("retention", ["no_capture", "zdr"])
+def test_private_team_request_uses_local_models_or_is_refused(team, retention):
+    kernel = FakeKernel(respond)
+    cfg, setups = _two_setups(team(kernel))
+    transport = LocalModels()
+    desk = _desk(cfg, transport=transport)
+    try:
+        # Host model defaults for every class, which private runs must ignore.
+        desk.admin.settings(
+            "models",
+            {
+                role: {entry["class"]: "claude-opus-5" for entry in entries}
+                for role, entries in CLASSES.items()
+            },
+        )
+        work = {
+            **request(retention, keys="host"),
+            "diligence": "verified",
+            "setups": setups,
+            "budget": {"max_usd": 40},
+        }
+        result = desk.evaluate(ADMIN, {"request": work})
+        assert result["kernel"] == "local"
+        agent = {**work, "routes": ["agent"], "setups": ["grok-native.research"]}
+        setup = desk.evaluate(ADMIN, {"request": agent})["setups"][
+            "grok-native.research"
+        ]
+        assert (setup["available"], setup["reason"]) == (
+            False,
+            "This route stores content. No capture and ZDR require Local API-key access.",
+        )
+        if retention == "zdr":
+            # Host keys need an admin ZDR attestation, so the request is refused.
+            assert not result["available"]
+            assert result["reason"].endswith(
+                "The paying host account has no active admin ZDR attestation."
+            )
+            return
+        assert result["available"], result["reasons"]
+        local = cfg.deployment
+        planned = desk.make_plan(ADMIN, {"request": work})
+        steps = {
+            step["id"]: (step["provider"], step["model"])
+            for step in planned["plan"]["steps"]
+            if "model" in step
+        }
+        assert steps["extract"] == (local.writer.provider, local.writer.model)
+        assert steps["citation_support"] == (
+            local.query_writer.provider,
+            local.query_writer.model,
+        )
+        identifier = desk.launch(
+            ADMIN, {"confirm_token": planned["confirm_token"], **ACKS}
+        )["id"]
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert record["state"] == "succeeded", record
+        # Every model call used a Local route and Local default; no unit ran.
+        assert set(transport.models) == {local.writer.model, local.query_writer.model}
+        assert kernel.units == []
+        assert record["pool_cost"] == []
+    finally:
+        desk.close()
+
+
+def test_team_mode_needs_standard_retention_and_host_keys(team):
+    kernel = FakeKernel(respond)
+    desk = _desk(team(kernel))
+    try:
+        byok = {**request(keys="byok"), "diligence": "cited"}
+        assert desk.evaluate(ADMIN, {"request": byok})["kernel"] == "local"
+        host = {**byok, "keys": "host"}
+        assert desk.evaluate(ADMIN, {"request": host})["kernel"] == "host"
+    finally:
+        desk.close()
+
+
+def test_team_topic_expansion_runs_on_the_query_writer_class(team):
+    kernel = FakeKernel(respond)
+    cfg = team(kernel)
+    desk = _desk(cfg)
+    try:
+        record = desk.create_topic(
+            ADMIN, {"topic": TOPIC, "retention": "standard", "keys": "host"}
+        )
+        desk._expansions.drain()
+        final = desk.topic(ADMIN, record["id"], None)
+        assert final["reason"] is None, final
+        (unit,) = kernel.units
+        assert (unit["role"], unit["stage"]) == ("query_writer", "rod-query-writer")
+        assert unit["worker_classes"] == ["openai-writer-class"]
+        assert unit["model"] == cfg.deployment.expansion.model
+    finally:
+        desk.close()
+
+
+def test_unit_harnesses_match_collection_units():
+    assert UNIT_HARNESSES == set(NATIVE_HARNESSES)
+
+
+def test_no_host_sdk_import_outside_host_seam():
+    root = Path(__file__).parents[1] / "lib/python/sew"
+    seam = root / "host.py"
+    offenders = []
+    for path in sorted(root.rglob("*.py")):
+        if path == seam:
+            continue
+        for node in ast.walk(ast.parse(path.read_bytes(), str(path))):
+            names = (
+                [alias.name for alias in node.names]
+                if isinstance(node, ast.Import)
+                else [node.module or ""]
+                if isinstance(node, ast.ImportFrom) and not node.level
+                else []
+            )
+            offenders.extend(
+                f"{path.relative_to(root)}:{node.lineno}"
+                for name in names
+                if name.split(".")[0].startswith("agent_os")
+            )
+    assert offenders == []

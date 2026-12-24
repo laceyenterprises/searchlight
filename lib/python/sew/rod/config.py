@@ -10,15 +10,6 @@ from ..host import HostServices, StandaloneHost, read_config, resolve_host
 from .deployment import Deployment, load_deployment
 from .request import RodError, finite_amount
 
-ROLES = (
-    "query_writer",
-    "writer",
-    "extraction",
-    "verification",
-    "brief",
-    "judge",
-    "agent",
-)
 _HEADER = re.compile(r"[A-Za-z0-9-]+\Z")
 
 
@@ -158,25 +149,8 @@ def load_config(env=None):
             pass
         if len(secret) < 32:
             raise RodError("Proxy secret must contain at least 32 UTF-8 bytes.")
-    classes = _section(
-        section.get("worker_classes", {}), " ".join(ROLES), "rod.worker_classes"
-    )
-    vendors = {setup.provider for setup in deployment.setups.values()}
-    for entries in classes.values():
-        if not isinstance(entries, list):
-            raise RodError("Worker classes for each role must be a list.")
-        for entry in entries:
-            _section(entry, "class vendor", "rod.worker_classes entry")
-            name, vendor = entry.get("class"), entry.get("vendor")
-            if (
-                not isinstance(name, str)
-                or not name.strip()
-                or not isinstance(vendor, str)
-                or vendor not in vendors
-            ):
-                raise RodError(
-                    "Worker classes require a class and a canonical provider vendor."
-                )
+    # load_deployment validated the entries against the setup catalog's vendors.
+    classes = section.get("worker_classes", {})
     return DeskConfig(
         deployment,
         _desk_host(deployment.profile, env),
