@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import re
 import time
-from collections.abc import Mapping
 from dataclasses import replace
 from datetime import UTC, datetime
 from threading import Lock
@@ -14,7 +13,8 @@ from uuid import uuid4
 from ..cost_model import model_cost
 from ..insight.capture import capture_page
 from ..insight.catalog import load_shared, placeholders
-from ..insight.cost import _native_tokens, billing_request, price_usage, usage_evidence
+from ..insight.cost import billing_request, price_usage, usage_evidence
+from ..insight.native import _claude_messages_response
 from ..insight.run import execute_cell
 from ..topic.catalog import parse_topic
 from ..topic.guards import OutboundGuard
@@ -23,6 +23,13 @@ from .credentials import RunKeys
 from .drafts import require_acknowledgements
 from .estimate import private_collection_upper, setup_range, steps
 from .planner import plan
+from .report_cost import (
+    NATIVE_PROVIDERS,
+    call_charge,
+    collection_charge,
+    harness_charge,
+    model_charge,
+)
 from .request import RodError, finite_amount
 from .retention import Receipt
 from .transport import (
@@ -57,7 +64,11 @@ PROVIDER_HOLD_REASONS = {
 def _transient_collection(outcome):
     error_class = outcome.get("error_class") or ""
     transient = {
-        "timeout", "rate_limited", "transport_error", "pre_send_error", "poll_timeout"
+        "timeout",
+        "rate_limited",
+        "transport_error",
+        "pre_send_error",
+        "poll_timeout",
     }
     if outcome.get("status") in transient or error_class in transient:
         return True
@@ -129,14 +140,24 @@ class LocalRun:
             self._check()
             time.sleep(min(remaining, 0.25))
 
-    def _perform(self, upper, send, meter, *, model_call=False, http_meter=None):
+    def _perform(
+        self,
+        upper,
+        send,
+        meter,
+        *,
+        model_call=False,
+        http_meter=None,
+        charge=None,
+    ):
         spent, unknown = 0.0, False
 
         def finish(got, url, body):
             nonlocal spent, unknown
-            cost, tokens = http_meter(got, url, body)
+            cost, tokens, entry = http_meter(got, url, body)
             with self._budget_lock:
                 self._receipt.meter(cost, tokens)
+                self._receipt.calls.append(entry)
                 if finite_amount(cost):
                     spent += cost
                 else:
@@ -165,7 +186,7 @@ class LocalRun:
         try:
             got = send()
             if meter is not None:
-                cost, tokens = meter(got)
+                cost, tokens, charge = meter(got)
         finally:
             if meter_token is not None:
                 self._http.meter_http.reset(meter_token)
@@ -176,6 +197,8 @@ class LocalRun:
                 self._remaining += upper - charged
                 if call_id is not None:
                     self._receipt.meter(cost, tokens)
+                    if charge is not None:
+                        self._receipt.calls.append(charge)
                     try:
                         self._save(self._receipt)
                     finally:
@@ -211,6 +234,19 @@ class LocalRun:
             if "background" in rule.disabled_features:
                 profile = replace(profile, poll=None)
         run_date = self.plan.get("run_date") or datetime.now(UTC).date()
+        table = self._deployment.prices
+        provider = {"codex": "openai", "claude-code": "anthropic"}.get(
+            profile.harness, setup.provider
+        )
+        native = provider in NATIVE_PROVIDERS or bool(profile.harness)
+        charge = call_charge(
+            "agent" if setup.route == "agent" else "collection",
+            provider,
+            setup=setup_id,
+            model=profile.params.get("model"),
+            model_call=native,
+            collection=True,
+        )
         values = placeholders(
             question,
             profile,
@@ -235,11 +271,18 @@ class LocalRun:
             )
 
         def settle(cell):
-            evidence = usage_evidence(cell.get("response"))
-            tokens = {}
-            if setup.provider in {"anthropic", "xai", "openai", "gemini"}:
-                tokens, _, _ = _native_tokens(setup.provider, evidence)
             metering = cell.get("cost", {})
+            entry = charge.copy()
+            if profile.harness:
+                if isinstance(cell.get("model"), str) and (
+                    cell["model"] in table.models or not entry.get("model")
+                ):
+                    entry["model"] = cell["model"]
+                tokens, entry = harness_charge(entry, cell, table, on_date=run_date)
+            else:
+                tokens, entry = collection_charge(
+                    entry, profile, metering.get("usage", []), table, on_date=run_date
+                )
             accepted = (
                 metering.get("basis") == "measured"
                 if profile.poll and not profile.harness
@@ -252,24 +295,38 @@ class LocalRun:
                 and not cell.get("uncertain_submission")
                 else None
             )
-            return cost, tokens
+            return cost, tokens, entry
 
         def meter_http(response, url, body):
             if response is not None and response.status_code in _UNBILLED_HTTP_STATUSES:
-                return 0.0, {}
+                entry = {
+                    key: 0.0 if key.endswith("_usd") else value
+                    for key, value in charge.items()
+                }
+                return 0.0, {}, entry
             if response is None or not 200 <= response.status_code < 300:
-                return None, {}
-            evidence = usage_evidence(response.body)
-            tokens = {}
-            if setup.provider in {"anthropic", "xai", "openai", "gemini"}:
-                tokens, _, _ = _native_tokens(setup.provider, evidence)
-            priced = price_usage(
-                profile,
-                [{"request": billing_request(url, body or {}), "response": evidence}],
-                1,
-                self._deployment.prices,
+                return None, {}, charge.copy()
+            body_received = response.body
+            if provider == "anthropic" and isinstance(body_received, str):
+                try:
+                    body_received = _claude_messages_response(body_received)
+                except (AttributeError, KeyError, TypeError, ValueError):
+                    body_received = {}
+            evidence = usage_evidence(body_received)
+            request = billing_request(url, body or {})
+            calls = [{"request": request, "response": evidence}]
+            entry = charge.copy()
+            if native:
+                entry["model"] = request.get("model") or entry.get("model")
+            tokens, entry = collection_charge(
+                entry, profile, calls, table, on_date=run_date
             )
-            return priced["usd"] if priced["basis"] == "measured" else None, tokens
+            priced = price_usage(profile, calls, 1, table)
+            return (
+                priced["usd"] if priced["basis"] == "measured" else None,
+                tokens,
+                entry,
+            )
 
         cell = self._perform(
             upper,
@@ -277,6 +334,7 @@ class LocalRun:
             settle if profile.harness or profile.poll else None,
             model_call=bool(profile.harness),
             http_meter=None if profile.harness or profile.poll else meter_http,
+            charge=charge,
         )
         if self._http.failure:
             raise TransportError(self._http.failure)
@@ -294,7 +352,7 @@ class LocalRun:
             return {"status": "temporarily_unavailable"}
         return cell
 
-    def model(self, target, payload, *, max_output_tokens):
+    def model(self, target, payload, *, max_output_tokens, role="writer"):
         """Send one bounded Local model call, using the caller's existing payload."""
         if (
             type(max_output_tokens) is not int
@@ -347,25 +405,20 @@ class LocalRun:
                 return None
 
         def settle(response, _url, _body):
-            if response is not None and response.status_code in _UNBILLED_HTTP_STATUSES:
-                return 0.0, {}
-            if response is None or response.status_code != 200:
-                return None, {}
-            evidence = usage_evidence(response.body)
-            if target.provider == "openai" and isinstance(response.body, Mapping):
-                usage = response.body.get("usage") or {}
-                evidence["usage"] = {
-                    "input_tokens": usage.get("prompt_tokens"),
-                    "output_tokens": usage.get("completion_tokens"),
-                    "input_tokens_details": usage.get("prompt_tokens_details"),
-                }
-            tokens, _, complete = _native_tokens(target.provider, evidence)
-            cost = (
-                model_cost(target.model, tokens, self._deployment.prices)["amount_usd"]
-                if complete
-                else None
+            entry = call_charge(
+                role, target.provider, model=target.model, model_call=True
             )
-            return cost, tokens
+            if response is not None and response.status_code in _UNBILLED_HTTP_STATUSES:
+                return 0.0, {}, {**entry, "model_list_usd": 0.0, "billed_usd": 0.0}
+            if response is None or response.status_code != 200:
+                return None, {}, entry
+            return model_charge(
+                role,
+                target,
+                usage_evidence(response.body),
+                self._deployment.prices,
+                on_date=self.plan.get("run_date"),
+            )
 
         for delay in (0, 0.5, 1):
             if delay:

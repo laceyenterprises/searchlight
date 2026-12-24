@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 from .desk import Desk, Refusal, missing
 from .jobs import encode, owner_id
 from .options import catalog
-from .pipeline import HTML_POLICY
+from .report import HTML_POLICY
 from .request import RodError, decode_json
 
 _LIMIT = 1024 * 1024
@@ -298,7 +298,9 @@ def listener(config, stack):
             ) from None
     server = stack.enter_context(_Server(("127.0.0.1", config.port), DeskHandler))
     host, port = server.server_address
-    server.allowed_hosts = {urlsplit(origin).netloc.lower() for origin in config.origins}
+    server.allowed_hosts = {
+        urlsplit(origin).netloc.lower() for origin in config.origins
+    }
     server.allowed_hosts.add(f"{host}:{port}")
     if port == 80:
         server.allowed_hosts.add(host)

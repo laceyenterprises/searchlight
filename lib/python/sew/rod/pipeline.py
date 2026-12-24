@@ -1,10 +1,9 @@
 """Run the desk's frozen plan using the bench's collection and grading stages."""
 
-import html
 import json
 import random
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import fields
 from datetime import UTC, datetime
 from threading import Event
@@ -26,17 +25,21 @@ from ..topic.guards import OutboundGuard
 from .credentials import RunKeys
 from .deployment import ModelRoute
 from .estimate import GRADE_TOKENS, QUERY_TOKENS, REPORT_TOKENS
-from .jobs import TERMINAL
+from .jobs import TERMINAL, encode
+from .report import render_bundle
+from .report_cost import call_charge, cost_receipt
 from .request import RodError, decode_json
 from .retention import Receipt
 from .runtime import MAX_MODEL_OUTPUT_TOKENS, LocalRun, ModelCallFailed
 from .transport import RunTransport, TransportError, model_target, profile_targets
 
-HTML_POLICY = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
-
 
 class _QueryStop(Exception):
     """Pass run stops through the shared writer's ValueError handler."""
+
+
+def _evidence_digest(document):
+    return sha256(encode(document).encode("utf-8"))
 
 
 def seconds_until_deadline(document, record):
@@ -296,9 +299,17 @@ def run_pipeline(control, document, byok):
     remaining = seconds_until_deadline(document, record)
     deadline = time.monotonic() + remaining if remaining is not None else None
     topic = parse_topic(document["topic_yaml"])
-    receipt = Receipt(tuple(record["receipt"]["setups"]))
+    saved = record["receipt"]
+    receipt = Receipt(tuple(saved["setups"]))
     for attr in fields(Receipt):
-        setattr(receipt, attr.name, record["receipt"][attr.name])
+        if attr.name in saved:
+            setattr(receipt, attr.name, saved[attr.name])
+    if "calls" not in saved and (
+        saved["cost_usd"] or saved["cost_unknown"] or saved["tokens"]
+    ):
+        receipt.calls.append(
+            call_charge("earlier_calls", None, collection=True, model_call=True)
+        )
     with RunKeys(document["keys"], byok).scope(private=not standard) as keys:
         checkpoints = _Checkpoints(control, keys, standard)
         if standard:
@@ -352,12 +363,26 @@ def run_pipeline(control, document, byok):
             )
             if http.failure:
                 raise TransportError(http.failure)
-            if keys.contains([report, evidence]):
-                raise TransportError("credential_in_response")
-            if standard and document["publication_grade"]:
-                write_artifact(control.run_dir / "evidence.json", json_bytes(evidence))
             report["receipt"] = control.desk.store.receipt(receipt)
-            return _bundle(report)
+            report["grade_card"]["zdr_basis"] = receipt.zdr_basis
+            report["cost_receipt"] = cost_receipt(
+                report["receipt"],
+                control.record().get("pool_cost", []),
+                keys=document["keys"],
+            )
+            bundle = render_bundle(report)
+            if keys.contains([bundle, evidence]):
+                raise TransportError("credential_in_response")
+            if standard:
+                write_artifact(
+                    control.run_dir / "manifest.json",
+                    encode(evidence["manifest"]).encode("utf-8"),
+                )
+                if report["grade_card"]["evidence"]["pack_available"]:
+                    write_artifact(
+                        control.run_dir / "evidence.json", json_bytes(evidence)
+                    )
+            return bundle
         finally:
             if local is not None:
                 local.close()
@@ -371,11 +396,11 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
     shared = load_shared()
     guard = OutboundGuard(topic.never_send)
 
-    def model(target, limit, *, grow_on_length=False):
+    def model(target, limit, role, *, grow_on_length=False):
         def send(payload):
             nonlocal limit
             try:
-                body = local.model(target, payload, max_output_tokens=limit)
+                body = local.model(target, payload, max_output_tokens=limit, role=role)
             except TopicError:
                 raise TransportError("never_send_blocked") from None
             if grow_on_length and _output_limit_reached(target, body):
@@ -385,9 +410,12 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
 
         return send
 
-    query = model(deployment.query_writer, QUERY_TOKENS[1][1])
-    writer = verify = model(deployment.writer, GRADE_TOKENS[1][1])
-    report_writer = model(deployment.writer, REPORT_TOKENS[1][1])
+    query = model(deployment.query_writer, QUERY_TOKENS[1][1], "query_writer")
+    extract = model(deployment.writer, GRADE_TOKENS[1][1], "extraction")
+    verify = model(deployment.writer, GRADE_TOKENS[1][1], "verification")
+    writer = model(deployment.writer, REPORT_TOKENS[1][1], "writer")
+    brief_writer = model(deployment.writer, GRADE_TOKENS[1][1], "brief")
+    citation_check = model(deployment.query_writer, QUERY_TOKENS[1][1], "verification")
 
     def query_for_writer(payload):
         try:
@@ -465,6 +493,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
 
     claims = defaultdict(list)
     clusters, pages, pairs, sources, pool = {}, {}, {}, {}, {}
+    verified = {}
     seed = None
     if document["diligence"] == "verified":
         control.update("grading")
@@ -478,7 +507,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             extracted = checkpoints.get(
                 f"extract:{qid}:{arm}",
                 lambda: grade.extract_cell(
-                    writer,
+                    extract,
                     questions[qid]["text"],
                     cell,
                     extraction_version=grade.EXTRACT_V1,
@@ -493,7 +522,6 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
         for claim in (claim for rows in claims.values() for claim in rows):
             if claim.get("url"):
                 texts[claim["url"]].add(claim["text"])
-        verified = {}
         for index, (url, values) in enumerate(sorted(texts.items()), 1):
             page = pages[url] = checkpoints.get(f"page:{url}", lambda: capture(url))
             sources[url] = _source(
@@ -588,7 +616,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             material = checkpoints.get(
                 f"report:{qid}:{arm}",
                 lambda: grade._ask(
-                    report_writer,
+                    writer,
                     rubric_reports.writer_payload(questions[qid]["text"], cell),
                     rubric_reports.writer_brief,
                 ),
@@ -596,6 +624,21 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             reports[qid, arm] = material, [item["url"] for item in cell["items"]]
         else:
             reports[qid, arm] = rubric_reports.native_material(cell) or ("", [])
+        if (qid, arm) in available:
+            source_rows = cell.get("items") or grade._rendered(cell).sources
+            for row in source_rows:
+                if row["url"] not in reports[qid, arm][1]:
+                    continue
+                source = sources.setdefault(
+                    row["url"],
+                    _source(row["url"], topic.sources.prefer, [questions[qid]["text"]]),
+                )
+                for key, text in (
+                    ("title", row.get("title")),
+                    ("snippet", row.get("snippet") or row.get("text")),
+                ):
+                    if isinstance(text, str) and text:
+                        source.setdefault(key, text)
     briefs = []
     for qid, question in questions.items():
         if document["diligence"] == "verified":
@@ -609,9 +652,9 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
                     clusters.get(qid, {}),
                     conflicts,
                     sources,
-                    writer=writer,
+                    writer=brief_writer,
                     checker=lambda answer, evidence: check_answer(
-                        answer, evidence, judge=query, arms=arms
+                        answer, evidence, judge=citation_check, arms=arms
                     ),
                 )
 
@@ -636,9 +679,9 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
                         for claim in group
                         if (url := claim["url"])
                     },
-                    writer=writer,
+                    writer=brief_writer,
                     checker=lambda answer, claims: check_answer(
-                        answer, claims, judge=query, arms=arms
+                        answer, claims, judge=citation_check, arms=arms
                     ),
                 )
 
@@ -651,11 +694,25 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             checkpoints, document, cells, reports, questions, pages, pool, seed, model
         )
         control.update("writing")
+    captured = [
+        {"url": url, "sha256": _evidence_digest(page), "page": page}
+        for url, page in sorted(pages.items())
+        if page["status"] == "captured"
+    ]
     manifest = {
         "topic_digest": frozen["topic_digest"],
         "set_digest": sha256(json_bytes(frozen)),
         "cells": document["cells"],
         "steps": document["steps"],
+        "pages": [{"url": row["url"], "sha256": row["sha256"]} for row in captured],
+        **(
+            {
+                "rubric_id": rubric_result["version"],
+                "rubric_sha256": rubric_result["sha256"],
+            }
+            if rubric_result is not None
+            else {}
+        ),
         **(
             {
                 "seed": seed,
@@ -669,19 +726,41 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
         ),
         **document["manifest_fields"],
     }
-    evidence = {
-        "manifest": manifest,
-        "pages": [
-            {"url": url, "sha256": sha256(json_bytes(page)), "page": page}
-            for url, page in sorted(pages.items())
-        ],
-    }
+    standard = document["retention"] == "standard"
+    evidence = {"manifest": manifest, "pages": captured}
+    outcomes = Counter(
+        {key: 0 for key in ("page_verified", "unsupported", "uncaptured", "uncited")}
+    )
+    for rows in claims.values():
+        for claim in rows:
+            url = claim["url"]
+            verdict = verified.get(url, {}).get(claim["text"])
+            outcome = {
+                1: "page_verified",
+                0: "unsupported",
+                None: "uncaptured" if url else "uncited",
+            }[verdict]
+            outcomes[outcome] += 1
+    diligence = (
+        "verified"
+        if any(verified.values())
+        else "cited"
+        if any(attempt["judgments"] for row in briefs for attempt in row["attempts"])
+        else "quick"
+    )
+    template = document["report_template"]
+    kit = deployment.kits[document["kit"]]
+    # Keep source rows for citations even when the provider returned only URLs.
+    for url in dict.fromkeys(url for _, urls in reports.values() for url in urls):
+        sources.setdefault(url, _source(url, topic.sources.prefer, []))
     report = {
+        "schema": "rod-report/v1",
         "title": frozen["title"],
         "retention": document["retention"],
-        "diligence": document["diligence"],
+        "estimate": document["estimate"],
         "questions": [
             {
+                "id": qid,
                 "question": questions[qid]["text"],
                 "setup": arm,
                 "answer": text,
@@ -695,25 +774,43 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             for (qid, arm), (text, urls) in reports.items()
         ],
         "briefs": briefs,
-        "rubric": rubric_result,
         "kit": document["kit"],
+        "kit_label": kit.document.get("label", document["kit"]),
         "kit_fields": document["kit_fields"],
-        "verification": {
-            "claims": sum(map(len, claims.values())),
-            "supported": sum(
-                len(group)
-                for by_question in clusters.values()
-                for group in by_question.values()
-            ),
+        "field_labels": {key: spec["label"] for key, spec in kit.intake.items()},
+        "template": template,
+        "sources": sources,
+        "grade_card": {
+            "diligence_requested": document["diligence"],
+            "diligence_reached": diligence,
+            "setups": [
+                {
+                    "id": arm,
+                    "status": (
+                        "completed"
+                        if all((qid, arm) in available for qid in questions)
+                        else "partial"
+                        if any((qid, arm) in available for qid in questions)
+                        else "unavailable"
+                    ),
+                }
+                for arm in arms
+            ],
+            "claims": {"extracted": sum(outcomes.values()), **outcomes},
             "contested_pairs": sum(
                 pair["label"] == "conflict"
                 for findings in pairs.values()
                 for pair in findings
             ),
+            "rubric": rubric_result,
+            "evidence": {
+                "reproducible": standard,
+                "reason": None if standard else document["retention"],
+                "manifest_digest": _evidence_digest(manifest) if standard else None,
+                "captured_pages": len(captured) if standard else None,
+                "pack_available": standard and rubric_result is not None,
+            },
         },
-        "manifest_digest": sha256(json_bytes(manifest))
-        if document["retention"] == "standard"
-        else None,
     }
     return report, evidence
 
@@ -735,10 +832,13 @@ def _skipped_status(cell):
 
 
 def _source(url, preferred, questions):
-    parts = urlsplit(url)
-    domain = parts.hostname or ""
+    try:
+        parts = urlsplit(url)
+        domain, path = parts.hostname or "", parts.path
+    except ValueError:
+        domain, path = "", ""
     return {
-        "tier": source_tier(domain, parts.path, questions, preferred),
+        "tier": source_tier(domain, path, questions, preferred),
         "domain": domain,
     }
 
@@ -793,6 +893,8 @@ def _publication(
         sorted(questions), sorted(profiles), materials, missing, fact_batches, 6, seed
     )
 
+    judges_used = {}
+
     class Calls:
         def batch(self, tasks):
             for task in tasks:
@@ -803,7 +905,7 @@ def _publication(
                     report_bytes = len(task.payload["report"]["brief"].encode("utf-8"))
                     limit = min(MAX_MODEL_OUTPUT_TOKENS, max(limit, report_bytes))
 
-                send = model(target, limit, grow_on_length=True)
+                send = model(target, limit, "judge", grow_on_length=True)
 
                 def invoke():
                     if task.stage == "claim_inventory":
@@ -814,10 +916,13 @@ def _publication(
                         send, task.payload, rubric._check(task.stage, task.payload)
                     )
 
-                yield checkpoints.get(f"rubric:{task.key(target.model)}", invoke)
+                result = checkpoints.get(f"rubric:{task.key(target.model)}", invoke)
+                judges_used[task.role] = target.provider
+                yield result
 
     calls = Calls()
     coverage = rubric._coverage(schedule, fact_batches, normalized, pool, calls)
+    rubric_definition = rubric._rubric()
     pairwise, _ = rubric._pairs(
         schedule,
         normalized,
@@ -826,7 +931,7 @@ def _publication(
             for qid, question in questions.items()
         },
         {qid: blinding[qid].text(context) for qid in questions},
-        rubric._rubric(),
+        rubric_definition,
         calls,
     )
     faithfulness, _ = rubric._faithfulness(
@@ -848,7 +953,8 @@ def _publication(
     ]
     return {
         "version": rubric.VERSION,
-        "judges": {role: target.provider for role, target in pins.items()},
+        "sha256": rubric.sha(rubric_definition),
+        "judges": judges_used,
         "rows": rows,
         "skipped_cells": missing,
         "binary_agreement": rubric.stats.metric_agreement(rows, rubric.ROLES),
@@ -856,29 +962,3 @@ def _publication(
             sorted(questions), sorted(profiles), pairwise, rubric.ROLES, seed
         ),
     }
-
-
-def _bundle(report):
-    lines = [f"# {report['title']}"]
-    if report["retention"] != "standard":
-        lines += [
-            "",
-            "This run cannot be reproduced or re-graded. The report expires after one hour.",
-        ]
-    for row in report["briefs"]:
-        lines += ["", f"## {row['question']}", "", *(row["answer"] or row["gaps"])]
-    for row in report["questions"]:
-        lines += [
-            "",
-            f"## {row['question']} ({row['setup']})",
-            "",
-            row["answer"],
-            "",
-            *row["sources"],
-        ]
-        if "collection_status" in row:
-            status = row["collection_status"].replace("_", " ")
-            lines.append(f"Collection skipped: {status}.")
-    text = "\n".join(lines) + "\n"
-    markup = f'<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{html.escape(HTML_POLICY, quote=True)}"><title>Research report</title><pre>{html.escape(text)}</pre></html>'
-    return {"md": text, "html": markup, "json": report}

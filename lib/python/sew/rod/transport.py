@@ -12,7 +12,8 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from ..cost_model import model_cost
-from ..insight.cost import _native_tokens, usage_evidence
+from ..insight.cost import reported_usd, usage_evidence
+from .report_cost import response_tokens
 from ..providers import HttpResponse
 from .budget import NO_BUDGET
 from .credentials import HOSTS, auth_headers, direct_transport
@@ -269,7 +270,7 @@ def _probe_price(target, body, table, response=None):
     if response is None:
         counts = {"input": 256, "output": body["max_output_tokens"]}
     else:
-        counts, _, complete = _native_tokens("xai", usage_evidence(response.body))
+        counts, _, complete = response_tokens("xai", usage_evidence(response.body))
         if not complete:
             return None, {}
     amount = model_cost(
@@ -472,6 +473,7 @@ class RunTransport:
                 self._stop("zdr_preflight_budget")
             call_id = uuid4().hex
             cost = None
+            billed = None
             counts = {}
             self._hooks.call_started(call_id)
             try:
@@ -485,12 +487,14 @@ class RunTransport:
                     cost, counts = _probe_price(
                         target, body, self._deployment.prices, got
                     )
+                    billed = reported_usd(usage_evidence(got.body), target.provider)
             finally:
                 self._spent += upper if cost is None else cost
                 fee = {
                     "provider": target.provider,
                     "route": target.route,
                     "usd": cost,
+                    "billed_usd": billed,
                     "reserved_usd": upper,
                     "tokens": counts,
                 }

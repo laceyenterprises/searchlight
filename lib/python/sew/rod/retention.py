@@ -91,6 +91,7 @@ class Receipt:
     tokens: dict = field(default_factory=dict, init=False)
     zdr_basis: dict = field(default_factory=dict, init=False)
     collection_fees: list = field(default_factory=list, init=False)
+    calls: list = field(default_factory=list, init=False)
     cost_usd: float = field(default=0.0, init=False)
     cost_unknown: bool = field(default=False, init=False)
 

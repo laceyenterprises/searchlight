@@ -920,11 +920,11 @@ def test_startup_skips_current_mirrors_and_repairs_missing_ones(store, monkeypat
 
 
 def test_zdr_admission_includes_xai_probe(deployment):
-    setup = 'xai-grok.research'
+    setup = "xai-grok.research"
     upper = private_collection_upper(deployment.setups[setup], deployment.prices)
     decision = evaluate(request(setup, cap=upper), deployment)
-    assert not decision['available']
-    assert 'ZDR probes' in decision['budget']['reason']
+    assert not decision["available"]
+    assert "ZDR probes" in decision["budget"]["reason"]
 
 
 @pytest.mark.parametrize("failed_status, known", [(429, True), (503, False)])
@@ -956,7 +956,9 @@ def test_partial_private_collection_keeps_evidence_and_meters_cost(
         before = local._remaining
         assert local.collect(setup, local.plan["frozen_set"]["questions"][0]) == cell
         upper = private_collection_upper(deployment.setups[setup], deployment.prices)
-        assert local._remaining == pytest.approx(before - (measured_cost if known else upper))
+        assert local._remaining == pytest.approx(
+            before - (measured_cost if known else upper)
+        )
         return {"ok": True}
 
     receipt = run(research, deployment, store, transport, keys, collect)
@@ -978,8 +980,17 @@ def test_inflight_spend_and_model_slots_are_reserved(deployment):
 
     document = plan(request("brave.search", retention="no_capture"), deployment)
     document["caps"].update(max_usd=1, max_model_calls=1)
-    local = LocalRun(document, deployment, None, SimpleNamespace(spent=0), Receipt(()),
-                     lambda _: None, NO_BUDGET, fetch_page=None, deadline=None)
+    local = LocalRun(
+        document,
+        deployment,
+        None,
+        SimpleNamespace(spent=0),
+        Receipt(()),
+        lambda _: None,
+        NO_BUDGET,
+        fetch_page=None,
+        deadline=None,
+    )
     started, release = Event(), Event()
 
     def send():
@@ -987,15 +998,15 @@ def test_inflight_spend_and_model_slots_are_reserved(deployment):
         assert release.wait(5)
 
     def meter(_):
-        return 0.1, {}
+        return 0.1, {}, None
 
     with ThreadPoolExecutor(max_workers=1) as executor:
         future = executor.submit(local._perform, 0.8, send, meter, model_call=True)
         try:
             assert started.wait(5)
-            with pytest.raises(TransportError, match='run_budget_exhausted'):
+            with pytest.raises(TransportError, match="run_budget_exhausted"):
                 local._perform(0.8, send, meter)
-            with pytest.raises(TransportError, match='run_model_call_limit'):
+            with pytest.raises(TransportError, match="run_model_call_limit"):
                 local._perform(0.1, send, meter, model_call=True)
         finally:
             release.set()

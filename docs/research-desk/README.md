@@ -173,9 +173,19 @@ Send JSON for every `POST` and `PATCH`, with `{}` if the route takes no fields. 
 | `POST /v1/runs/{id}/cancel` | The owner sends `{}`. Queued jobs cancel immediately. Active jobs stop between calls. |
 | `POST /v1/runs/{id}/resume` | The owner resumes a job held with `keys_required`, `model_temporarily_unavailable` or `collection_temporarily_unavailable`. BYOK runs require a fresh `byok` object. An expired hold is settled as failed with `deadline_exceeded`, and resume returns 409. |
 | `PATCH /v1/runs/{id}/sharing` | The owner sends `sharing` as `private` or `team` for a standard run. |
-| `GET /v1/runs/{id}/report?format=md\|html\|json\|bundle` | Returns the finished report. `bundle` contains `md` and `html` strings plus the `json` report object. Repeated reads are allowed. |
+| `GET /v1/runs/{id}/report?format=md\|html\|json\|bundle` | Returns the finished report in kit order. The default is `md`. HTML is standalone and print-ready. JSON uses `rod-report/v1`. `bundle` contains the same `md` and `html` strings plus the `json` report object. Repeated reads are allowed. |
 | `POST /v1/runs/{id}/discard` | The owner sends `{}` to wipe a finished no-capture or ZDR report immediately. |
-| `GET /v1/runs/{id}/evidence` | Returns the manifest and captured pages with digests for a finished standard publication-grade run. |
+| `GET /v1/runs/{id}/evidence` | Returns the pinned run manifest and captured pages with digests for a finished standard publication-grade run. The manifest indexes those page digests. |
+
+### Read the report and receipt
+
+The [report schema](../../lib/python/sew/rod/rod-report-v1.schema.json) defines the JSON contract. `template.sections` gives the kit order. `briefs` holds the checked synthesis and citation markers, `questions` holds each setup's answer, and `sources` maps citation URLs to source details. The grade card reports which diligence checks reached a result, setup completion, publication rubric results and judge vendors, and the evidence status. A page check's negative verdict means the page did not support the claim. The verifier uses the same outcome for a contradiction and a page that does not address the claim. Conflicting pairs of verified findings are shown separately. Legal reports print the jurisdiction, as-of date and research notice in a repeating page header.
+
+`cost_receipt` shows collection and model list prices, direct provider bills where reported, and host pool spend from the job's `pool_cost`. These amounts cover the finished run. A topic expansion has its own earlier receipt. Provider bills can combine tool charges and token charges. Host pool spend is shown separately. A pool unit supplied with spend and token counts alone appears as unpriced at list rates until its list pricing is available. Reasoning is priced at output rates and token breakdowns are shown where the provider reports them.
+
+A null `usd` total signals incomplete data. `known_usd` shows the subtotal with a usable price. `unpriced_calls` points to the affected call rows, including attempts with missing meters. Where a model has enough usage for an estimate only, the row shows the estimate and the reason. Preflight probes appear as collection fees. The estimate from planning remains available for comparison.
+
+For standard runs the grade card includes a SHA-256 manifest digest. In the publication evidence response, hash each `page` object and the `manifest` object as sorted-key compact JSON encoded in UTF-8 with non-ASCII characters escaped, using no trailing newline. Under no capture or ZDR the report warns that the run cannot be reproduced or re-graded. The authenticated owner can download each format repeatedly for one hour after completion or until discard. The ZDR card and receipt record the basis by provider and route.
 
 Private runs skip cells with transient collection outages and can finish if another cell supplies usable evidence. Reports include a `collection_status` for skipped cells. HTTP 401, 403 and 429 responses on model and directly metered collection calls count as attempts with zero spend. Ambiguous responses retain their reserved charge.
 

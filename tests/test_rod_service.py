@@ -5,6 +5,7 @@ import stat
 from contextlib import ExitStack, closing, contextmanager
 from dataclasses import replace
 from http.client import HTTPConnection
+from importlib.resources import files
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -13,6 +14,7 @@ from uuid import uuid4
 
 import pytest
 import yaml
+from jsonschema import Draft202012Validator
 
 from sew.providers import CredentialResolver, HttpResponse
 from sew.kernel import PlannedUnit
@@ -25,11 +27,13 @@ from sew.rod.config import load_config
 from sew.rod.credentials import ALIASES
 from sew.rod.desk import Desk
 from sew.rod.drafts import ExpansionReply
-from sew.rod.jobs import JobStore, owner_id
+from sew.rod.jobs import JobStore, encode, owner_id
 from sew.rod.pipeline import _targets
+from sew.rod.report import HTML_POLICY
 from sew.rod.request import RodError
 from sew.rod.runtime import LocalRun
 from sew.rod.service import UnixConnection, listener
+from sew.topic.artifacts import sha256
 
 ORIGIN = "https://desk.example"
 ACKS = {"acknowledged_no_retention": True, "acknowledged_non_reproducible": True}
@@ -481,7 +485,11 @@ def test_expansion_hooks(config, monkeypatch, retention, error):
         desk.close()
 
 
-def test_api_plan_confirmation_and_private_reports(config, tmp_path):
+@pytest.mark.parametrize("retention", ["no_capture", "zdr"])
+@pytest.mark.parametrize("removal", ["discard", "expiry"])
+def test_api_plan_confirmation_and_private_reports(
+    config, tmp_path, retention, removal
+):
     make, env = config
     cfg = make(
         auth={
@@ -499,6 +507,8 @@ def test_api_plan_confirmation_and_private_reports(config, tmp_path):
         "X-Rod-Proxy-Secret": env["DESK_TEST_SECRET"],
     }
     with api(cfg, transport=transport) as (call, desk):
+        clock = [0]
+        desk.store.artifacts._clock = lambda: clock[0]
 
         def client(method, path, body=None, **extra):
             return call(method, path, body, {**headers, **extra})
@@ -514,9 +524,9 @@ def test_api_plan_confirmation_and_private_reports(config, tmp_path):
             for path in desk.store.root.rglob("*")
             if path.is_file()
         }
-        assert client(
-            "POST", "/v1/options/evaluate", {"request": request("no_capture")}
-        )[2]["available"]
+        assert client("POST", "/v1/options/evaluate", {"request": request(retention)})[
+            2
+        ]["available"]
         draft = {**request(), "setups": [], "input": {"questions": [""]}}
         evaluated = client("POST", "/v1/options/evaluate", {"request": draft})[2]
         assert not evaluated["input"]["available"] and evaluated["setups"]
@@ -526,7 +536,7 @@ def test_api_plan_confirmation_and_private_reports(config, tmp_path):
             if path.is_file()
         }
         status, _, planned = client(
-            "POST", "/v1/plans", {"request": request("no_capture")}
+            "POST", "/v1/plans", {"request": request(retention)}
         )
         assert status == 201 and planned["estimate"] == planned["plan"]["estimate"]
         launch = {"confirm_token": planned["confirm_token"], "byok": {"xai": secret}}
@@ -585,11 +595,35 @@ def test_api_plan_confirmation_and_private_reports(config, tmp_path):
         assert client("PATCH", path + "/sharing", {"sharing": "team"})[0] == 400
         bundle = client("GET", path + "/report?format=bundle")[2]
         assert bundle["json"]["receipt"] == result[2]["receipt"]
-        for kind in ("md", "json", "html"):
-            assert client("GET", path + f"/report?format={kind}")[2] == bundle[kind]
+        card = bundle["json"]["grade_card"]
+        assert card["evidence"] == {
+            "reproducible": False,
+            "reason": retention,
+            "manifest_digest": None,
+            "captured_pages": None,
+            "pack_available": False,
+        }
+        assert bool(card["zdr_basis"]) == (retention == "zdr")
+        assert card["zdr_basis"] == bundle["json"]["cost_receipt"]["zdr_basis"]
         assert "cannot be reproduced" in bundle["md"]
-        assert client("POST", path + "/discard", {})[0] == 200
-        assert client("GET", path + "/report")[0] == 404
+        assert "cannot be reproduced" in bundle["html"]
+        clock[0] = 3599.99
+        for kind in ("md", "json", "html", "bundle"):
+            url = path + f"/report?format={kind}"
+            status, response_headers, value = client("GET", url)
+            assert status == 200
+            assert response_headers["Cache-Control"] == "no-store"
+            assert value == (bundle if kind == "bundle" else bundle[kind])
+            if kind == "html":
+                assert response_headers["Content-Security-Policy"] == HTML_POLICY
+            assert client("GET", url, **{"Sec-Fetch-Site": "cross-site"})[0] == 403
+        assert client("GET", path + "/report?format=bundle")[2] == bundle
+        if removal == "discard":
+            assert client("POST", path + "/discard", {})[0] == 200
+        else:
+            clock[0] = 3600
+        for kind in ("md", "json", "html", "bundle"):
+            assert client("GET", path + f"/report?format={kind}")[0] == 404
     for artifact in (tmp_path / "state").rglob("*"):
         if artifact.is_file():
             for canary in (QUESTION, secret, "fixture confidentiality canary"):
@@ -1195,19 +1229,46 @@ def test_publication_pipeline_uses_existing_grading_and_evidence(
         report = desk.report(OWNER, record["id"], None)["json"]
         assert models.malformed == {"claims", "answer"}
         assert report["briefs"][0]["answer"]
-        assert report["verification"]["supported"] == 2
-        assert report["rubric"]["version"] == "report-quality-v1"
+        schema = json.loads(
+            files("sew.rod").joinpath("rod-report-v1.schema.json").read_bytes()
+        )
+        Draft202012Validator(schema).validate(report)
+        card = report["grade_card"]
+        assert card["diligence_reached"] == "verified"
+        assert card["claims"]["page_verified"] == 2
+        rubric = card["rubric"]
+        assert rubric["version"] == "report-quality-v1"
         assert all(
             judge["faithfulness"]["cited"] == 1
-            for row in report["rubric"]["rows"]
+            for row in rubric["rows"]
             for judge in row["judges"].values()
         )
-        assert set(report["rubric"]["judges"].values()) == {"anthropic", "openai"}
-        assert report["rubric"]["binary_agreement"]["coverage"]["exact_agreement"] == 1
+        assert set(rubric["judges"].values()) == {"anthropic", "openai"}
+        assert rubric["binary_agreement"]["coverage"]["exact_agreement"] == 1
+        calls = report["cost_receipt"]["calls"]
+        assert {"collection", "extraction", "verification", "brief", "judge"} <= {
+            call["role"] for call in calls
+        }
+        assert (
+            len(calls) == current["accounting"]["model_calls"] + models.collection_calls
+        )
+        assert report["cost_receipt"]["model_list"]["known_usd"] > 0
         if retention == "standard":
             evidence = desk.evidence(OWNER, record["id"], None)
-            assert evidence["pages"][0]["url"] == page_url
+            page = evidence["pages"][0]
+            assert page["url"] == page_url
+            assert page["sha256"] == sha256(encode(page["page"]).encode("utf-8"))
+            assert evidence["manifest"]["pages"] == [
+                {"url": page_url, "sha256": page["sha256"]}
+            ]
+            assert card["evidence"]["manifest_digest"] == sha256(
+                encode(evidence["manifest"]).encode("utf-8")
+            )
+            assert card["evidence"]["pack_available"]
         else:
+            assert not card["evidence"]["pack_available"]
+            with pytest.raises(desk_module.Refusal, match="Not found"):
+                desk.evidence(OWNER, record["id"], None)
             assert {p.name for p in desk.store.run_dir(record["id"]).iterdir()} == {
                 "receipt.json"
             }
@@ -1398,7 +1459,8 @@ def test_report_writer_retries_bad_reply(config, monkeypatch):
     )
     limits = []
 
-    def model(_self, _target, payload, *, max_output_tokens):
+    def model(_self, _target, payload, *, max_output_tokens, role):
+        assert role == "writer"
         assert "brief" in payload["response_contract"]
         limits.append(max_output_tokens)
         text = (
@@ -1665,7 +1727,8 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
     desk = Desk(cfg, transport=provider)
     try:
         planned = desk.make_plan(
-            OWNER, {"request": {**request(), "setups": [setup], "budget": {"max_usd": 50}}}
+            OWNER,
+            {"request": {**request(), "setups": [setup], "budget": {"max_usd": 50}}},
         )
         byok = {"parallel": uuid4().hex}
         identifier = desk.launch(
@@ -1674,7 +1737,8 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
         desk._executor.drain()
         run = desk.run(OWNER, identifier, None)
         assert (run["state"], run["reason"]) == (
-            "held", "collection_temporarily_unavailable"
+            "held",
+            "collection_temporarily_unavailable",
         )
         assert provider.result_calls == 4
         provider.available = True
