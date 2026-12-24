@@ -340,27 +340,32 @@ def _regrade(kernel, out, app_job, ref, stage, tasks, routes):
                     state = None
                 retry = None
                 if state and state["status"] in {"failed", "cancelled"}:
-                    # Collect usage before retrying or retiring this ID.
-                    result = retry_internal_error(
-                        kernel.collect, APP, uid, root / "prior"
-                    )
-                    if (result["attempt"], result["status"]) != (
-                        state["attempt"],
-                        state["status"],
-                    ):
-                        raise InsightError(
-                            f"Spot-check unit {uid} changed during resume"
+                    try:
+                        result = retry_internal_error(
+                            kernel.collect, APP, uid, root / "prior"
                         )
-                    save(unit, result)
-                    if result.get("reason") == "grading_reply_unusable" or (
-                        result.get("reason") == "deadline_exceeded"
-                        and any(
-                            row.get("error") == "timed_out"
-                            for row in result["checkpoint"].values()
-                        )
-                    ):
-                        generation += 1
-                        continue
+                    except KernelError as exc:
+                        if exc.code != "result_unavailable":
+                            raise
+                        # Keep any saved receipt until the retry returns usage.
+                    else:
+                        if (result["attempt"], result["status"]) != (
+                            state["attempt"],
+                            state["status"],
+                        ):
+                            raise InsightError(
+                                f"Spot-check unit {uid} changed during resume"
+                            )
+                        save(unit, result)
+                        if result.get("reason") == "grading_reply_unusable" or (
+                            result.get("reason") == "deadline_exceeded"
+                            and any(
+                                row.get("error") == "timed_out"
+                                for row in result["checkpoint"].values()
+                            )
+                        ):
+                            generation += 1
+                            continue
                     retry = state["attempt"]
                 bundle = root / "bundle"
                 write_bundle(bundle, unit, {"grade.json": _encoded(payload)})

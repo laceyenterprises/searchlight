@@ -278,6 +278,10 @@ right for you.
   now lower takes precedence. `--dry-run` previews the selection, and a live refresh needs `SEW_HARNESS_LIVE=1`. A
   refresh of a private run stays private. Grade and brief the new run as before.
 
+  Refresh inherits the previous run's overlay digest when the topic digest matches. If the topic digest
+  changed, pass `--overlay-digest DIGEST` to record the applicable overlay. Otherwise the refreshed run
+  has no overlay digest.
+
   A damaged grading completion record makes refresh select the affected run's questions that still need
   evidence from that run. When grading is incomplete, refresh identifies the run and questions on stderr,
   including in dry runs. Rerun `sew topic grade` on that run first to reuse its search results. Proceeding with

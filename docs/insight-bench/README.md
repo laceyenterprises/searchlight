@@ -1111,8 +1111,10 @@ The Markdown and JSON reports live in `<run>/report/spot-check/` under a
 directory for the experiment. They show agreement and rerun disagreement
 with descriptive 95% Wilson intervals, score differences, the portion of
 reference disagreements within observed cell-level rerun noise, and separate
-reference, noise, and total spend. Repeat the same command after a partial failure to reuse completed unit
-outputs from the experiment directory and include recorded spend from previous attempts. The grade and its
+reference, noise, and total spend. Repeat the same command from the same checkout commit after a partial
+failure to reuse completed unit outputs and include recorded spend from previous attempts. A changed
+checkout commit starts new units and excludes receipts from earlier commits. A failed or cancelled unit can
+retry when its result is unavailable. Spend depends on the usage the kernel can recover. The grade and its
 pins are read-only.
 
 ## Native and Gemini arms

@@ -275,22 +275,31 @@ def _expand(args) -> int:
             ) from None
 
     failed_writes = []
+    unsaved_cost = None
 
     def save_receipt(receipt):
+        nonlocal unsaved_cost
         try:
             _record_receipt(receipt)
         except (OSError, TopicError):
             failed_writes.append("receipt")
+            unsaved_cost = receipt["cost_usd"]
 
-    draft = expand(
-        topic,
-        deployment,
-        model=_direct_expansion,
-        options=options,
-        acknowledged_no_retention=args.ack_no_retention,
-        acknowledged_non_reproducible=args.ack_non_reproducible,
-        record_receipt=save_receipt,
-    )
+    try:
+        draft = expand(
+            topic,
+            deployment,
+            model=_direct_expansion,
+            options=options,
+            acknowledged_no_retention=args.ack_no_retention,
+            acknowledged_non_reproducible=args.ack_non_reproducible,
+            record_receipt=save_receipt,
+        )
+    except RodError as exc:
+        if unsaved_cost is None:
+            raise
+        cost = "unknown" if unsaved_cost == "unknown" else f"${unsaved_cost:.6g}"
+        raise RodError(f"{exc} Could not save expansion receipt (cost {cost}).") from exc
     if draft.retention == "standard":
         try:
             _persist(draft)

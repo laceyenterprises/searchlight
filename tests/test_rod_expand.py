@@ -479,7 +479,7 @@ def test_failed_direct_expansion_settles_reported_usage(
     assert receipts[0]["cost_usd"] == hooks.events[-1][2] == expected
 
 
-@pytest.mark.parametrize("failure", ["preflight", "receipt", "draft"])
+@pytest.mark.parametrize("failure", ["preflight", "receipt", "draft", "both"])
 def test_expansion_storage_failure_keeps_paid_questions(
     tmp_path, monkeypatch, capsys, failure
 ):
@@ -494,21 +494,29 @@ def test_expansion_storage_failure_keeps_paid_questions(
     def broken(*args):
         raise OSError("fixture storage failure")
 
+    def incomplete(call):
+        return replace(fake_model(call), error="Incomplete expansion response.")
+
+    model = {"preflight": no_call, "both": incomplete}.get(failure, fake_model)
     monkeypatch.setattr(
-        cli, "_direct_expansion", no_call if failure == "preflight" else fake_model
+        cli, "_direct_expansion", model
     )
     if failure == "preflight":
         (state / "rod").mkdir(parents=True)
         (state / "rod" / "receipts").touch()
     else:
         monkeypatch.setattr(
-            cli, "_record_receipt" if failure == "receipt" else "_persist", broken
+            cli, "_persist" if failure == "draft" else "_record_receipt", broken
         )
     assert main(["rod", "expand", "--topic", str(path)]) == 2
     captured = capsys.readouterr()
     if failure == "preflight":
         assert not captured.out
         assert "Cannot write expansion receipts" in captured.err
+    elif failure == "both":
+        assert not captured.out
+        assert "Incomplete expansion response." in captured.err
+        assert "Could not save expansion receipt (cost $0.002)." in captured.err
     else:
         assert json.loads(captured.out)["questions"][0]["text"] == QUESTION
         assert f"Could not save expansion {failure}" in captured.err

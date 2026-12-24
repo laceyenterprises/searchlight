@@ -12,7 +12,7 @@ from sew import cli
 from sew.insight import grade, grade_units, spot_check as spot
 from sew.insight.catalog import InsightError
 from sew.insight.run import read_json, write_json
-from sew.kernel import LocalKernel, run_units
+from sew.kernel import KernelError, LocalKernel, run_units
 from sew.kernel.runner import Reply
 from sew.live_harness import LIVE_ENV
 from sew.worker_classes import WorkerClassRole
@@ -414,6 +414,57 @@ def test_spot_check_reuses_paid_units_and_replaces_unusable_reply(
         assert len(set(second.submitted) - before) == 1
         (report,) = _reports(run)
         assert len(report["unit_costs"]) == 3
+
+
+def test_spot_check_retries_terminal_unit_with_unavailable_result(study, monkeypatch):
+    run, root, _ = study
+
+    class MissingResultKernel(FakeKernel):
+        fail = True
+        retry = None
+
+        def fake(self, unit, cancelled):
+            if self.fail:
+                raise RuntimeError("fixture worker failure")
+            return super().fake(unit, cancelled)
+
+        def collect(self, app, unit_id, out_dir):
+            if out_dir.name == "prior":
+                raise KernelError("result_unavailable", "fixture result was lost")
+            return super().collect(app, unit_id, out_dir)
+
+        def submit(self, unit, bundle_dir, retry_after_attempt=None):
+            if retry_after_attempt is not None:
+                self.retry = unit["unit_id"], retry_after_attempt
+            return super().submit(unit, bundle_dir, retry_after_attempt)
+
+    monkeypatch.setattr(
+        spot,
+        "worker_class_sdk",
+        lambda: SimpleNamespace(resolve_worker_class=_resolver),
+    )
+    check = partial(
+        spot.spot_check,
+        run,
+        reference_model=REFERENCE,
+        reference_worker_class="ref",
+        kernel_kind="host",
+        sample=1,
+        noise_reruns=0,
+        set_root=root,
+    )
+    with MissingResultKernel() as kernel:
+        monkeypatch.setattr(spot, "HostKernel", lambda: kernel)
+        with pytest.raises(InsightError, match="did not complete the sample"):
+            check()
+        [uid] = kernel.submitted
+        [receipt] = (run / "report" / "spot-check").glob(f"*/{uid}.json")
+        assert read_json(receipt)["status"] == "failed"
+        kernel.fail = False
+        check()
+        assert kernel.retry == (uid, 1)
+        assert read_json(receipt)["attempt"] == 2
+    assert len(_reports(run)) == 1
 
 
 def test_spot_check_retries_class_resolution(monkeypatch):
