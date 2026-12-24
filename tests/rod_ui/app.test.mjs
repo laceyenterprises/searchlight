@@ -203,7 +203,7 @@ function beginTopic(app, retention = "standard") {
 }
 
 const proposal = { id: "draft", state: "awaiting_review", reviewed: { questions: ["Which standard applies?"] } };
-const frozen = (questions) => ({ ...proposal, state: "frozen", frozen_set: { questions } });
+const frozen = (questions = proposal.reviewed.questions) => ({ ...proposal, state: "frozen", frozen_set: { questions } });
 
 for (const edit of ["topic", "row"]) {
   test(`a delayed freeze cannot confirm a superseded ${edit}`, async (t) => {
@@ -221,6 +221,7 @@ for (const edit of ["topic", "row"]) {
     beginTopic(app);
     await setImmediate();
     app.action("freeze");
+    assert.deepEqual(app.requests.findLast(([, path]) => path.endsWith("/questions"))[2], {});
     if (edit === "topic") {
       app.action("back-new");
       app.input("question", "A different topic");
@@ -522,3 +523,110 @@ test("viewer startup opens Runs without evaluating the research form", async (t)
     ["GET", "/v1/runs"],
   ]);
 });
+
+function enterKey(app, provider) {
+  const key = app.get(`key-${provider}`);
+  key.dataset = { key: provider };
+  key.value = `${provider}-test-key`;
+  app.emit("key-rows", "input", key);
+}
+
+for (const timing of ["before starting the next request", "while planning the next request"]) {
+  test(`a ZDR launch clears its attestation ${timing}`, async (t) => {
+    const firstLaunch = deferred();
+    const app = await browser(t, (method, path, body) => {
+      if (path === "/v1/plans") {
+        const token = body.request.input.questions[0];
+        return reply(planned({ confirm_token: token, key_providers: ["openai"] }, { retention: "zdr", keys: "byok" }));
+      }
+      if (method === "POST" && path === "/v1/runs") return firstLaunch.promise;
+      if (path === "/v1/runs/first") return reply({ id: "first", state: "succeeded" });
+    });
+    app.emit("new-form", "change", { type: "radio", name: "keys", value: "byok", checked: true });
+    app.emit("new-form", "change", { type: "radio", name: "retention", value: "zdr", checked: true });
+    app.input("question", "First?");
+    app.click(app.get("nav-keys"));
+    enterKey(app, "openai");
+    app.emit("key-rows", "change", { name: "self_attested", value: "openai", checked: true });
+    app.click(app.get("nav-new"));
+    await app.evaluate();
+    app.action("review");
+    await setImmediate();
+    for (const box of elements(app.get("confirm-acks"))) {
+      const ack = box.getAttribute("data-ack");
+      if (ack !== null) app.emit("confirm-acks", "change", { dataset: { ack }, checked: true });
+    }
+    app.action("launch");
+    assert.deepEqual(app.requests.find(([method, path]) => method === "POST" && path === "/v1/runs")[2].byok, { openai: "openai-test-key" });
+    if (timing === "before starting the next request") {
+      firstLaunch.resolve(reply({ id: "first", state: "succeeded" }));
+      await setImmediate();
+      assert.equal(app.get("screen-run").hidden, false);
+      app.click(app.get("nav-keys"));
+      assert.equal(app.get("attest-openai").checked, false);
+      app.click(app.get("nav-new"));
+    } else {
+      app.action("back-new");
+    }
+    app.input("question", "Second?");
+    await app.evaluate();
+    app.action("review");
+    await setImmediate();
+    const plans = app.requests.filter(([, path]) => path === "/v1/plans");
+    assert.deepEqual(plans.map(([, , body]) => body.request.zdr_self_attested), [["openai"], []]);
+    firstLaunch.resolve(reply({ id: "first", state: "succeeded" }));
+    await setImmediate();
+    assert.equal(app.get("screen-confirm").hidden, false);
+    assert.equal(app.get("screen-run").hidden, true);
+    app.click(app.get("nav-keys"));
+    assert.equal(app.get("key-openai").value, "openai-test-key");
+    assert.equal(app.get("attest-openai").checked, false);
+  });
+}
+
+test("a held BYOK run opened in a fresh page sends only its required keys", async (t) => {
+  const run = { id: "held", state: "held", keys: "byok", retention: "standard", key_providers: ["anthropic"] };
+  const app = await browser(t, (_, path) => {
+    if (path === "/v1/runs") return reply({ runs: [{ id: run.id }] });
+    if (path === "/v1/runs/held") return reply(run);
+    if (path === "/v1/runs/held/resume") return reply({ ...run, state: "queued" });
+  });
+  app.click(app.get("nav-keys"));
+  enterKey(app, "openai");
+  enterKey(app, "anthropic");
+  app.click(app.get("nav-runs"));
+  await setImmediate();
+  openRun(app);
+  await setImmediate();
+  const button = elements(app.get("run-body")).find((node) => node.getAttribute("data-action") === "resume-run");
+  app.click(button, true);
+  assert.deepEqual(app.requests.find(([, path]) => path.endsWith("/resume"))[2], { byok: { anthropic: "anthropic-test-key" } });
+  await setImmediate();
+});
+
+for (const end of ["expiry", "discard", "navigation"]) {
+  test(`private report clears its display and downloads after ${end}`, async (t) => {
+    const run = { id: "private", state: "succeeded", retention: "zdr" };
+    const app = await browser(t, (_, path) => {
+      if (path === "/v1/runs") return reply({ runs: [run] });
+      if (path === "/v1/runs/private") return reply(run);
+      if (path.endsWith("format=bundle")) return reply({ json: { title: "Private content" }, md: "Private markdown", html: "Private HTML", expires_in_ms: 60000 });
+      if (path.endsWith("format=md") && end === "discard") return reply({ error: "Missing." }, 404);
+    });
+    app.click(app.get("nav-runs"));
+    await setImmediate();
+    openRun(app);
+    await setImmediate();
+    app.click(elements(app.get("run-body")).find((node) => node.getAttribute("data-action") === "open-report"), true);
+    await setImmediate();
+    assert.match(app.get("report-body").textContent, /Private content/);
+    const download = elements(app.get("downloads")).find((node) => node.tagName === "BUTTON");
+    if (end === "expiry") app.nextPoll();
+    if (end === "navigation") app.click(app.get("nav-runs"));
+    app.click(download);
+    await setImmediate();
+    assert.doesNotMatch(app.get("report-body").textContent, /Private content/);
+    assert.equal(elements(app.get("downloads")).filter((node) => node.tagName === "BUTTON").length, 0);
+    assert.equal(app.requests.filter(([, path]) => path.endsWith("format=md")).length, end === "discard" ? 1 : 0);
+  });
+}

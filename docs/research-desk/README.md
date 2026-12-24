@@ -159,9 +159,9 @@ The page has these screens: New research, Review questions (for a topic), Confir
 
 The Confirm screen shows the plan, estimate and retention warnings. Under no capture or ZDR it also shows two acknowledgement checkboxes, which become `acknowledged_no_retention` and `acknowledged_non_reproducible`. Launch stays disabled until the evaluation and the plan accept the spend cap and estimate and both boxes are ticked.
 
-Enter BYOK keys on the Keys screen. The page keeps them in page memory only, never in browser storage or cookies. It sends them, same-origin, only with requests that need them: topic expansion, key check, launch and resume. Reloading or leaving the page forgets them.
+Enter BYOK keys on the Keys screen. The page keeps them in page memory only, never in browser storage or cookies. It sends them, same-origin, only with requests that need them: topic expansion, key check, launch and resume. Reloading or leaving the page forgets them. ZDR self-attestations clear when you edit the research request, change the attested key or successfully launch the request.
 
-The Report screen fetches the report once with `format=bundle`. Its Markdown, HTML and JSON downloads are those bundle members, byte for byte. Report fields are rendered as plain text. Only `http` and `https` source URLs become links.
+The Report screen fetches the report with `format=bundle`. Standard Markdown, HTML and JSON downloads use those bundle members byte for byte. For no-capture and ZDR reports, the page clears the display at the desk’s expiry deadline or when you leave the report screen. Each private download fetches the requested format from the desk again, so a discarded report cannot be downloaded. Report fields are rendered as plain text. Only `http` and `https` source URLs become links.
 
 ### Enroll accounts
 
@@ -195,11 +195,11 @@ Send JSON for every `POST`, `PATCH` and `DELETE`, with `{}` if the route takes n
 | `POST /v1/plans` | Pass `{ "request": … }`. Returns `state`, `plan`, `estimate`, `plan_digest`, `confirm_token` and `key_providers`. For a BYOK plan, `key_providers` lists the provider IDs whose keys launch needs; otherwise it is empty. A topic-based request requires a frozen draft. The token is owner-bound, expires after an hour or a restart, and can admit one run. |
 | `POST /v1/runs` | Pass `confirm_token` and, for BYOK, a `byok` object mapping provider IDs to keys. An optional `plan` is compared with the confirmed digest. Under no capture or ZDR, set `acknowledged_no_retention` and `acknowledged_non_reproducible` to JSON `true`. Returns a queued job after compatibility and admission checks. |
 | `GET /v1/runs` | Returns `runs` visible to the requester. Each receipt omits its per-call `calls` rows, which the single-run and report routes keep. Use `limit` from 1 to 100 (default 100) and pass the returned `next_cursor` as `before` to fetch the next page. |
-| `GET /v1/runs/{id}` | Returns the job state, progress, spend, receipt and `pool_cost`. |
+| `GET /v1/runs/{id}` | Returns the job state, progress, spend, receipt and `pool_cost`. For the owner of a held BYOK run with a saved plan, `key_providers` lists the providers whose credentials resume needs. |
 | `POST /v1/runs/{id}/cancel` | The owner sends `{}`. Queued jobs cancel immediately. Active jobs stop between calls. |
 | `POST /v1/runs/{id}/resume` | The owner resumes a job held for keys, provider availability, collection, model replies or SDK pacing. BYOK runs require a fresh `byok` object. An expired hold is settled as failed with `deadline_exceeded`, and resume returns 409. |
 | `PATCH /v1/runs/{id}/sharing` | The owner sends `sharing` as `private` or `team` for a standard run. |
-| `GET /v1/runs/{id}/report?format=md\|html\|json\|bundle` | Returns the finished report in kit order. The default is `md`. HTML is standalone and print-ready. JSON uses `rod-report/v1`. `bundle` contains the same `md` and `html` strings plus the `json` report object. Repeated reads are allowed. |
+| `GET /v1/runs/{id}/report?format=md\|html\|json\|bundle` | Returns the finished report in kit order. The default is `md`. HTML is standalone and print-ready. JSON uses `rod-report/v1`. `bundle` contains the same `md` and `html` strings plus the `json` report object. No-capture and ZDR bundles include `expires_in_ms`, the time remaining on the desk’s in-memory report at read time. Repeated reads are allowed while the report is available. |
 | `POST /v1/runs/{id}/discard` | The owner sends `{}` to wipe a finished no-capture or ZDR report immediately. |
 | `GET /v1/runs/{id}/evidence` | Returns the pinned run manifest and captured pages with digests for a finished standard publication-grade run. The manifest indexes those page digests. |
 

@@ -696,7 +696,14 @@ class Desk:
             raise Refusal(403, "Private retention requires a same-origin read.")
 
     def _job(
-        self, owner, identifier, *, write=False, fetch_site=None, shared_only=False
+        self,
+        owner,
+        identifier,
+        *,
+        write=False,
+        fetch_site=None,
+        shared_only=False,
+        include_resume_keys=False,
     ):
         rows = self.store.rows("jobs", identifier)
         if not rows:
@@ -708,6 +715,15 @@ class Desk:
             raise missing()
         if not write:
             self._private_read(record, fetch_site)
+        if (
+            include_resume_keys
+            and actual == owner
+            and not shared_only
+            and document is not None
+            and record["state"] == "held"
+            and record["keys"] == "byok"
+        ):
+            record = {**record, "key_providers": key_providers(document, self.deployment)}
         return record, document
 
     def runs(self, owner, fetch_site, *, limit, before):
@@ -720,7 +736,11 @@ class Desk:
 
     def run(self, owner, identifier, fetch_site, *, shared_only=False):
         return self._job(
-            owner, identifier, fetch_site=fetch_site, shared_only=shared_only
+            owner,
+            identifier,
+            fetch_site=fetch_site,
+            shared_only=shared_only,
+            include_resume_keys=True,
         )[0]
 
     def cancel(self, owner, identifier):
@@ -815,9 +835,12 @@ class Desk:
             if record["state"] != "succeeded":
                 raise missing()
             if record["retention"] != "standard":
-                bundle = self.store.artifacts.get(owner, f"report:{identifier}")
+                bundle, remaining = self.store.artifacts.get_with_ttl(
+                    owner, f"report:{identifier}"
+                )
                 if bundle is None:
                     raise missing()
+                bundle["expires_in_ms"] = int(remaining * 1000)
             else:
                 bundle = self._artifact(identifier, "report.json")
             if isinstance(bundle.get("json"), dict) and "receipt" in bundle["json"]:

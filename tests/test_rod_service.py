@@ -605,6 +605,7 @@ def test_api_plan_confirmation_and_private_reports(
         assert client("GET", path + "/evidence")[0] == 404
         assert client("PATCH", path + "/sharing", {"sharing": "team"})[0] == 400
         bundle = client("GET", path + "/report?format=bundle")[2]
+        assert bundle.pop("expires_in_ms") == 3_600_000
         assert bundle["json"]["receipt"] == result[2]["receipt"]
         card = bundle["json"]["grade_card"]
         assert card["evidence"] == {
@@ -618,17 +619,18 @@ def test_api_plan_confirmation_and_private_reports(
         assert card["zdr_basis"] == bundle["json"]["cost_receipt"]["zdr_basis"]
         assert "cannot be reproduced" in bundle["md"]
         assert "cannot be reproduced" in bundle["html"]
-        clock[0] = 3599.99
+        clock[0] = 3599.5
+        live_bundle = {**bundle, "expires_in_ms": 500}
         for kind in ("md", "json", "html", "bundle"):
             url = path + f"/report?format={kind}"
             status, response_headers, value = client("GET", url)
             assert status == 200
             assert response_headers["Cache-Control"] == "no-store"
-            assert value == (bundle if kind == "bundle" else bundle[kind])
+            assert value == (live_bundle if kind == "bundle" else bundle[kind])
             if kind == "html":
                 assert response_headers["Content-Security-Policy"] == HTML_POLICY
             assert client("GET", url, **{"Sec-Fetch-Site": "cross-site"})[0] == 403
-        assert client("GET", path + "/report?format=bundle")[2] == bundle
+        assert client("GET", path + "/report?format=bundle")[2] == live_bundle
         if removal == "discard":
             assert client("POST", path + "/discard", {})[0] == 200
         else:
@@ -835,7 +837,9 @@ def test_restart_host_byok_and_private(config, monkeypatch):
         host, byok, *private = with_restart
         second._executor.drain()
         assert second.run(OWNER, host, None)["state"] == "succeeded"
-        assert second.run(OWNER, byok, None)["reason"] == "keys_required"
+        held = second.run(OWNER, byok, None)
+        assert held["reason"] == "keys_required"
+        assert held["key_providers"] == ["xai"]
         assert all(
             second.run(OWNER, identifier, None)["reason"] == "not_resumable"
             for identifier in private
