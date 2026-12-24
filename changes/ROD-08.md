@@ -6,6 +6,8 @@ Each unit runs on one worker class from `rod.worker_classes`. The primary judge 
 
 `evaluate` now covers team mode. Publication grade needs judge entries from two vendors. An agent setup needs an `agent` entry for its vendor. Each model step needs an entry for its role. Otherwise the option is greyed out with its reason. No capture, ZDR and BYOK runs stay on the Local kernel with direct API keys, and they use the setup and the existing Local model defaults. Launch repeats these checks. It also refuses with `kernel_unavailable` when the host provides no kernel, so nothing is queued and no provider call is made. `rod.worker_classes` is validated once, in `load_deployment`, against the setup catalog's provider IDs. The `Deployment.pool_agents` field is gone, because `agent` entries replace it.
 
+Topic admission also checks the kernel before queueing. A queued expansion that loses access to the kernel records `kernel_unavailable`. Resuming a transient hold advances past cached, already-metered failed units and uses the remaining budget for fresh work. The desk uses the worker class model to price native agent estimates and reservations, and records the unit’s pricing and token counts in both receipts. Routed model calls carry the desk’s requested output limit, subject to the host cap.
+
 `tests/test_rod_team.py` runs offline against a fake host kernel and checks the following:
 
 - a verified publication-grade run completes end to end, with a unit that is held and then resumed;

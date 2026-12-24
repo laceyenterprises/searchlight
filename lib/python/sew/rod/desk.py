@@ -444,6 +444,8 @@ class Desk:
             decision = evaluate(options, self.deployment, context)
             if not decision["available"]:
                 raise RodError(decision["reason"])
+            if self.expander is None and pooled(self.deployment, retention, keys):
+                self.unit_kernel()
             if not hooks.admit(cap):
                 raise Refusal(409, "The budget did not admit the expansion cap.")
             self.store.put_topic(
@@ -468,22 +470,6 @@ class Desk:
             current_deployment=lambda: self.deployment,
             admission_lock=self.store.lock,
         )
-        if self.expander is None and pooled(
-            deployment, options.retention, options.keys
-        ):
-            # Team mode runs the expansion call on the query_writer class.
-            try:
-                route = pool_route(
-                    deployment, "query_writer", defaults=self.model_defaults()
-                )
-                kernel = self.unit_kernel()
-            except (RodError, TransportError):
-                route = kernel = None
-            if route is not None:
-                deployment = replace(deployment, expansion=route.model_route)
-                model = unit_expansion(
-                    kernel, self.store.root / "units", route, f"rod-topic:{draft.id}"
-                )
 
         def save(value):
             nonlocal receipt
@@ -498,6 +484,19 @@ class Desk:
                 )
 
         try:
+            if self.expander is None and pooled(
+                deployment, options.retention, options.keys
+            ):
+                route = pool_route(
+                    deployment, "query_writer", defaults=self.model_defaults()
+                )
+                deployment = replace(deployment, expansion=route.model_route)
+                model = unit_expansion(
+                    self.unit_kernel(),
+                    self.store.root / "units",
+                    route,
+                    f"rod-topic:{draft.id}",
+                )
             result = expand(
                 draft.topic,
                 deployment,
@@ -512,6 +511,9 @@ class Desk:
                 record_receipt=save,
             )
             final = {**record, "state": result.state, "receipt": receipt}
+        except TransportError as exc:
+            result = None
+            final = {**record, "reason": exc.reason, "receipt": receipt}
         except Exception:
             result = None
             final = {**record, "reason": "expansion_failed", "receipt": receipt}

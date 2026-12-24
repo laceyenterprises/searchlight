@@ -7,6 +7,7 @@ from contextlib import suppress
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from importlib.resources import files
+from io import BytesIO
 from pathlib import Path
 
 import pytest
@@ -17,6 +18,7 @@ from sew.insight.catalog import parse_profile, request_body
 from sew.insight.collection_units import NATIVE_HARNESSES, native_unit
 from sew.kernel import KernelError
 from sew.kernel.contract import CONTRACT, validate
+from sew.kernel.model import ROD_MAX_OUTPUT_TOKENS, environment_model
 from sew.providers import HttpResponse
 from sew.rod import desk as desk_module
 from sew.rod.deployment import UNIT_HARNESSES
@@ -278,6 +280,35 @@ class NoModelTransport:
         return HttpResponse(200, {**self.fixture, "usage": {"cost_in_usd_ticks": 1000}})
 
 
+class OutageKernel(FakeKernel):
+    def __init__(self, stage):
+        super().__init__(respond)
+        self.outage = True
+        self.stage = stage
+
+    def submit(self, *, unit, bundle_dir, retry_after_attempt=None):
+        uid = unit["unit_id"]
+        cached = uid in self._states
+        state = super().submit(unit=unit, bundle_dir=bundle_dir)
+        if not cached and self.outage and unit["stage"] == self.stage:
+            state.update(status="failed", reason="provider_unavailable")
+        return state
+
+    def collect(self, *, app, unit_id, out_dir):
+        if self._states[unit_id]["status"] == "failed":
+            return {
+                "status": "failed",
+                "reason": "provider_unavailable",
+                "attempt": 1,
+                "outputs": [],
+                "checkpoint": {},
+                "usage": [],
+                "kernel": KERNEL,
+                "worker_class": self._units[unit_id]["worker_classes"][0],
+            }
+        return super().collect(app=app, unit_id=unit_id, out_dir=out_dir)
+
+
 class LocalModels(NoModelTransport):
     """Local API-key model routes answer with the same replies as units."""
 
@@ -431,15 +462,25 @@ def test_team_publication_run_through_host_kernel(team):
         desk.close()
 
 
-def test_one_judge_vendor_greys_publication_grade(team):
-    one_vendor = {
-        **CLASSES,
-        "judge": [
-            {"class": "anthropic-judge-class", "vendor": "anthropic"},
+@pytest.mark.parametrize(
+    "agreement,reason",
+    [
+        (
             {"class": "anthropic-spare-judge-class", "vendor": "anthropic"},
-        ],
+            "Publication grade in team mode needs judge worker classes from two vendors.",
+        ),
+        (
+            {"class": "xai-judge-class", "vendor": "xai"},
+            "Set an admin model default for the judge worker class xai-judge-class.",
+        ),
+    ],
+)
+def test_unavailable_judge_route_greys_publication_grade(team, agreement, reason):
+    classes = {
+        **CLASSES,
+        "judge": [CLASSES["judge"][0], agreement],
     }
-    cfg, setups = _two_setups(team(FakeKernel(respond), one_vendor))
+    cfg, setups = _two_setups(team(FakeKernel(respond), classes))
     desk = _desk(cfg)
     try:
         work = {
@@ -449,7 +490,6 @@ def test_one_judge_vendor_greys_publication_grade(team):
             "publication_grade": True,
         }
         result = desk.evaluate(ADMIN, {"request": work})
-        reason = "Publication grade in team mode needs judge worker classes from two vendors."
         assert result["publication_grade"] == {"available": False, "reason": reason}
         assert not result["available"] and reason in result["reasons"]
         # Without publication grade the same request runs on team classes.
@@ -488,6 +528,12 @@ def test_grok_agent_setup_uses_only_the_xai_agent_class(team):
         assert unit["model"] == "grok-4.6"
         (row,) = record["pool_cost"]
         assert (row["role"], row["worker_class"]) == ("agent", "xai-agent-class")
+        (call,) = record["receipt"]["calls"]
+        assert call["tokens"] == row["tokens"] == TOKENS
+        assert call["model_list_usd"] == row["usd"] == record["spend_usd"] == UNIT_USD
+        receipt = desk.report(ADMIN, identifier, None)["json"]["cost_receipt"]
+        assert receipt["model_list"]["usd"] == receipt["pool_spend"]["usd"] == UNIT_USD
+        assert receipt["tokens"] == TOKENS
     finally:
         desk.close()
     without_xai = {**CLASSES, "agent": CLASSES["agent"][:1]}
@@ -518,6 +564,49 @@ def _writer_run(monkeypatch):
         "routes": ["search_writer"],
         "setups": ["brave.search"],
     }
+
+
+@pytest.mark.parametrize(
+    "stage,hold,attempts",
+    [
+        ("rod-writer", "model_temporarily_unavailable", 3),
+        ("native-cell", "collection_temporarily_unavailable", 1),
+    ],
+)
+def test_owner_resume_retries_failed_units(team, monkeypatch, stage, hold, attempts):
+    kernel = OutageKernel(stage)
+    cfg = _bounded_agents(team(kernel))
+    if stage == "native-cell":
+        work = {
+            **request(keys="host"),
+            "routes": ["agent"],
+            "setups": ["grok-native.research"],
+            "budget": {"max_usd": 40, "max_model_calls": 2},
+        }
+    else:
+        work = {**_writer_run(monkeypatch), "budget": {"max_usd": 40}}
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, work)
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert (record["state"], record["reason"]) == ("held", hold), record
+        failed = {unit["unit_id"] for unit in kernel.units if unit["stage"] == stage}
+        assert len(failed) == attempts
+
+    kernel.outage = False
+    with api(cfg, transport=NoModelTransport()) as (call, desk):
+        admin = client(call, cfg, "admin")
+        status, _, body = admin("POST", f"/v1/runs/{identifier}/resume", {})
+        assert status == 202, body
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert record["state"] == "succeeded", record["reason"]
+        succeeded = {unit["unit_id"] for unit in kernel.units if unit["stage"] == stage}
+        assert succeeded - failed
+        metered = [row["unit"] for row in record["receipt"]["calls"] if "unit" in row]
+        assert len(set(metered)) == len(metered)
+        assert failed <= set(metered)
 
 
 def test_admin_writer_default_reaches_next_unit_and_refusal_fails_first(
@@ -714,6 +803,58 @@ def test_team_topic_expansion_runs_on_the_query_writer_class(team):
         assert unit["model"] == cfg.deployment.expansion.model
     finally:
         desk.close()
+
+
+@pytest.mark.parametrize("before_queue", [True, False])
+def test_team_topic_expansion_requires_kernel(team, monkeypatch, before_queue):
+    transport = LocalModels()
+    monkeypatch.setattr(
+        "sew.rod.cli._direct_expansion",
+        lambda *_: pytest.fail("Team expansion called the direct adapter"),
+    )
+    desk = _desk(
+        team(None if before_queue else FakeKernel(respond)), transport=transport
+    )
+    body = {"topic": TOPIC, "retention": "standard", "keys": "host"}
+    try:
+        if before_queue:
+            with pytest.raises(RodError, match="kernel_unavailable"):
+                desk.create_topic(ADMIN, body)
+            assert desk.store.rows("topics") == []
+        else:
+            record = desk.create_topic(ADMIN, body)
+            desk.config = replace(desk.config, host=FakeHost(desk.config.host.env, None))
+            desk._expansions.drain()
+            assert desk.topic(ADMIN, record["id"], None)["reason"] == "kernel_unavailable"
+        assert transport.calls == transport.models == []
+    finally:
+        desk.close()
+
+
+def test_team_model_route_uses_requested_output_limit(monkeypatch):
+    requests = []
+
+    class Opener:
+        def open(self, request, **_):
+            requests.append(json.loads(request.data))
+            return BytesIO(
+                b'{"choices":[{"message":{"content":"{}"}}],'
+                b'"usage":{"prompt_tokens":5,"completion_tokens":2}}'
+            )
+
+    monkeypatch.setattr("sew.kernel.model.build_opener", lambda *_: Opener())
+    monkeypatch.setenv("WORK_UNIT_MODEL_BASE_URL", "https://model.example")
+    monkeypatch.setenv("WORK_UNIT_MODEL_TOKEN", "fixture-token")
+    monkeypatch.setenv("WORK_UNIT_MODEL_MAX_OUTPUT_TOKENS", "6000")
+    unit = {"model": "fixture-model", "stage": "rod-judge"}
+    model = environment_model(unit, None)
+    for limit in (3000, 5000, 10000):
+        model({"instructions": "Return JSON", ROD_MAX_OUTPUT_TOKENS: limit}, 20000, 5)
+    assert [row["max_completion_tokens"] for row in requests] == [3000, 5000, 6000]
+    assert all(
+        json.loads(row["messages"][1]["content"]) == {"instructions": "Return JSON"}
+        for row in requests
+    )
 
 
 def test_unit_harnesses_match_collection_units():

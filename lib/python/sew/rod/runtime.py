@@ -264,11 +264,23 @@ class LocalRun:
             raise TransportError("unplanned_provider_route")
         setup = self._deployment.setups[setup_id]
         profile = setup.profile
-        upper = private_collection_upper(setup, self._deployment.prices)
-        if upper is None and self.plan["retention"] == "standard":
-            _, upper = setup_range(
-                setup, self._deployment.prices, self._deployment.overlay.cost_priors
+        route = None
+        if profile.harness and self.units is not None:
+            route = self.units.route(
+                "agent", vendor=setup.provider, pinned=profile.params.get("model")
             )
+            _, upper = setup_range(
+                setup,
+                self._deployment.prices,
+                self._deployment.overlay.cost_priors,
+                model=route.model,
+            )
+        else:
+            upper = private_collection_upper(setup, self._deployment.prices)
+            if upper is None and self.plan["retention"] == "standard":
+                _, upper = setup_range(
+                    setup, self._deployment.prices, self._deployment.overlay.cost_priors
+                )
         if (
             self.plan["retention"] == "zdr"
             and profile.poll
@@ -287,7 +299,7 @@ class LocalRun:
             "agent" if setup.route == "agent" else "collection",
             provider,
             setup=setup_id,
-            model=profile.params.get("model"),
+            model=route.model if route else profile.params.get("model"),
             model_call=native,
             collection=True,
         )
@@ -307,9 +319,9 @@ class LocalRun:
             charge["collection_id"] = collection_id
 
         def collect():
-            if profile.harness and self.units is not None:
+            if route is not None:
                 try:
-                    cell, meta = self.units.agent_cell(setup, profile, question, values)
+                    cell, meta = self.units.agent_cell(route, profile, question, values)
                 except TransportError as exc:
                     if exc.reason != "unit_refused":
                         raise
@@ -376,7 +388,15 @@ class LocalRun:
             if unit:
                 # Pool units spend at their list-price equivalent.
                 cost = unit["usd"] if finite_amount(unit["usd"]) else None
-                entry.update(unit=unit["unit"], worker_class=unit["worker_class"])
+                tokens = unit["metered_tokens"]
+                entry.pop("model_list_estimate_usd", None)
+                entry.pop("model_price_note", None)
+                entry.update(
+                    unit=unit["unit"],
+                    worker_class=unit["worker_class"],
+                    model_list_usd=cost,
+                    tokens=unit["tokens"],
+                )
             return cost, tokens, entry
 
         def meter_http(response, url, body):

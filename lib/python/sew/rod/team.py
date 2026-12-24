@@ -23,6 +23,7 @@ from ..judge_transport import (
 )
 from ..kernel import KernelError, PlannedUnit, run_units, unit_id
 from ..kernel.contract import CONTRACT, decode_json, read_file, validate, write_bundle
+from ..kernel.model import ROD_MAX_OUTPUT_TOKENS
 from ..kernel.runner import code_ref
 from ..live_harness import scrub_text
 from .deployment import PoolRoute, pool_route
@@ -188,6 +189,7 @@ class TeamUnits:
         self.root = control.run_dir / "units"
         self.job = f"rod:{control.id}"
         self._sent = Counter()
+        self._previous_units = {call.get("unit") for call in local.receipt.calls}
 
     def route(self, role, *, judge="primary", vendor=None, pinned=None):
         # Read the admin default each time a unit is built.
@@ -209,28 +211,38 @@ class TeamUnits:
         return f"{self.job}:{self._sent[key]}"
 
     def _submit(self, route, stage, role, files, budget, output):
-        job = self._job(stage, route, files)
-        return submit_unit(
-            self.root,
-            route,
-            stage,
-            role,
-            job,
-            files,
-            budget,
-            output,
-            lambda item, on_state: self.control.run_units(
-                APP, [item], stage=self.control.phase, on_state=on_state
-            ),
-        )
+        while True:
+            job = self._job(stage, route, files)
+            unit, result, value = submit_unit(
+                self.root,
+                route,
+                stage,
+                role,
+                job,
+                files,
+                budget,
+                output,
+                lambda item, on_state: self.control.run_units(
+                    APP, [item], stage=self.control.phase, on_state=on_state
+                ),
+            )
+            # A previously metered transient failure takes no fresh attempt.
+            # Keep the sequence stable for live and successful units.
+            if not (
+                unit["unit_id"] in self._previous_units
+                and result["status"] == "failed"
+                and result.get("reason") in _TRANSIENT
+            ):
+                return unit, result, value
 
     def _record(self, unit, route, result):
         """Write the unit's Result.cost into the job's pool_cost once."""
+        cost = list_price(result, self.deployment.prices, self._on_date())
         entry = {
             "unit": unit["unit_id"],
             "role": unit["role"] if unit["stage"] != "native-cell" else "agent",
             "worker_class": result.get("worker_class") or route.worker_class.name,
-            "usd": (result.get("cost") or {}).get("list_price_equivalent_usd"),
+            "usd": cost,
             "tokens": unit_tokens(result["usage"]),
         }
 
@@ -243,6 +255,7 @@ class TeamUnits:
             record["pool_cost"] = [*rows, entry]
 
         self.control._update(apply)
+        return entry
 
     def _seen(self, unit):
         return any(
@@ -252,7 +265,11 @@ class TeamUnits:
     def model(self, role, payload, *, max_output_tokens, judge="primary", route=None):
         """Send one desk model call as a unit and return its JSON reply."""
         route = route or self.route(role, judge=judge)
-        data = json.dumps([payload], ensure_ascii=False, allow_nan=False).encode()
+        data = json.dumps(
+            [{**payload, ROD_MAX_OUTPUT_TOKENS: max_output_tokens}],
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode()
         estimate = {
             "input": len(json.dumps(payload, ensure_ascii=False).encode()) + 256,
             "output": max_output_tokens,
@@ -302,8 +319,6 @@ class TeamUnits:
 
     def _metered(self, upper, charge, route, send):
         """Reserve, meter and record one unit through the run's call budget."""
-        on_date = self._on_date()
-
         def sent():
             try:
                 return send()
@@ -315,12 +330,11 @@ class TeamUnits:
                 # The host refused the unit before any provider call.
                 return 0.0, {}, {**charge, "model_list_usd": 0.0}
             unit, result, _ = got
-            self._record(unit, route, result)
+            recorded = self._record(unit, route, result)
             if self._seen(unit):
                 # A restart reattached to a unit this run already metered.
                 return 0.0, {}, None
-            tokens = unit_tokens(result["usage"])
-            cost = list_price(result, self.deployment.prices, on_date)
+            tokens, cost = recorded["tokens"], recorded["usd"]
             models = {row["model"] for row in result["usage"]}
             return (
                 cost,
@@ -331,8 +345,7 @@ class TeamUnits:
                     "tokens": tokens,
                     "model_list_usd": cost,
                     "unit": unit["unit_id"],
-                    "worker_class": result.get("worker_class")
-                    or route.worker_class.name,
+                    "worker_class": recorded["worker_class"],
                 },
             )
 
@@ -341,12 +354,10 @@ class TeamUnits:
             raise got
         return got
 
-    def agent_cell(self, setup, profile, question, values):
+    def agent_cell(self, route, profile, question, values):
         """Run one native agent cell on the agent worker class of its vendor."""
-        pinned = profile.params.get("model")
-        route = self.route("agent", vendor=setup.provider, pinned=pinned)
         raw = dict(profile.raw)
-        if route.model != pinned:
+        if route.model != profile.params.get("model"):
             # An admin default for the agent class replaces the profile's pin.
             raw["params"] = {**raw.get("params", {}), "model": route.model}
         inputs = {
@@ -365,11 +376,13 @@ class TeamUnits:
         unit, result, value = self._submit(
             route, "native-cell", profile.harness, {CELL: data}, budget, CELL_REPLY
         )
-        self._record(unit, route, result)
+        recorded = self._record(unit, route, result)
         meta = {
             "unit": unit["unit_id"],
-            "worker_class": result.get("worker_class") or route.worker_class.name,
-            "usd": list_price(result, self.deployment.prices, self._on_date()),
+            "worker_class": recorded["worker_class"],
+            "usd": recorded["usd"],
+            "tokens": recorded["tokens"],
+            "metered_tokens": _metered(recorded["tokens"]),
             "seen": self._seen(unit),
         }
         if result["status"] == "succeeded" and isinstance(value, dict):

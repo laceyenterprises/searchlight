@@ -13,16 +13,16 @@ from .deployment import (
     Deployment,
     ModelRoute,
     Setup,
-    judge_routes,
+    local_judges,
     pool_route,
     pooled,
     unit_agent,
 )
 from .estimate import (
     STEP_ROLES,
+    collection_range,
     estimate,
     private_collection_upper,
-    setup_range,
     steps,
 )
 from .kits import DILIGENCE_LIMITS, ROUTES, Kit
@@ -293,12 +293,16 @@ def _publication(request: Request, deployment: Deployment) -> dict:
         return _option(
             "Publication grade requires verified diligence and at least two setups."
         )
-    judges = judge_routes(deployment, request.retention, request.keys)
+    if pooled(deployment, request.retention, request.keys):
+        try:
+            agreement = pool_route(deployment, "judge", judge="agreement")
+            primary = pool_route(deployment, "judge")
+        except RodError as exc:
+            return _option(str(exc))
+        judges = (primary.model_route, agreement.model_route)
+    else:
+        judges = local_judges(deployment)
     if len(judges) < 2:
-        if pooled(deployment, request.retention, request.keys):
-            return _option(
-                "Publication grade in team mode needs judge worker classes from two vendors."
-            )
         return _option(
             "Publication grade requires two judge models from different vendors."
         )
@@ -544,8 +548,8 @@ def catalog(deployment: Deployment) -> dict:
         keys="byok" if deployment.profile == "public" else "host"
     )
     for key, setup in deployment.setups.items():
-        low, high = setup_range(
-            setup, deployment.prices, deployment.overlay.cost_priors
+        low, high = collection_range(
+            setup, deployment, baseline.retention, baseline.keys
         )
         setups[key] = {
             **_setup(baseline, deployment, setup),

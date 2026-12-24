@@ -174,7 +174,7 @@ Send JSON for every `POST`, `PATCH` and `DELETE`, with `{}` if the route takes n
 | `GET /healthz` | Returns `{ "ok": true }`. |
 | `GET /v1/catalog` | Returns deployment kits, routes, setups, prices and available choices. In proxy modes, `user` shows the role, budget, `spent_usd`, `reserved_usd` and `remaining_monthly_usd`. |
 | `POST /v1/options/evaluate` | Pass `{ "request": … }` to evaluate a tentative research request. Returns option availability and reasons without making provider calls or writing state. |
-| `POST /v1/topics` | Pass a TRP `topic` object or YAML string and optional `request` settings (`retention`, `keys`, `sharing`, `max_usd`). Also accepts these settings beside `topic`. The expansion cap defaults to `$0.25`. Send `byok`, `zdr_self_attested` and the two acknowledgements beside the request when applicable. Returns a topic ID in `expanding`. |
+| `POST /v1/topics` | Pass a TRP `topic` object or YAML string and optional `request` settings (`retention`, `keys`, `sharing`, `max_usd`). Also accepts these settings beside `topic`. The expansion cap defaults to `$0.25`. Send `byok`, `zdr_self_attested` and the two acknowledgements beside the request when applicable. Returns a topic ID in `expanding`. Team-mode host-key expansion requires a work-unit kernel. |
 | `GET /v1/topics/{id}` | Returns the owner's draft, proposals, expansion receipt and state. Poll for `awaiting_review` or an expansion failure reason. |
 | `POST /v1/topics/{id}/questions` | Send `{}` to accept proposed questions, or `{ "questions": […] }` to replace them. Returns the frozen set in `frozen`. Submitting replacement questions invalidates earlier confirmations for this topic. |
 | `POST /v1/keys/check` | Pass `provider` and `key`. Returns `ok` and a sanitized `reason` for key acceptance. Provider ZDR is evaluated separately. |
@@ -279,9 +279,9 @@ A unit's model is the admin default for its role and worker class (`PATCH /v1/ad
 - if no `agent` entry matches an agent setup's vendor, the setup shows "Team mode needs an agent worker class for <vendor>.";
 - if a role has no entry, its steps show "Team mode needs a <role> worker class.".
 
-Launch repeats these checks. It also checks that the host provides a kernel, and refuses with `kernel_unavailable` if it does not. Nothing is queued and no provider call is made.
+Run launch and team-mode topic admission require a kernel before queueing. If the kernel cannot be acquired when a queued expansion starts, the draft records `kernel_unavailable`.
 
-A held unit puts the job in `held`, with the unit's reason (`provider_quota_exhausted`, `sign_in_required`, `window_pacing`, `worker_unavailable` or `unit_held`) and its `retry_at`. When the host resumes the unit, the job returns to its working stage. After a desk restart, the run submits its units again in the same order. The host matches them to the units it already holds, and the desk counts each unit's cost once. Each unit's `Result.cost` goes into `pool_cost` and the run receipt at its list-price equivalent.
+A held unit puts the job in `held`, with the unit's reason (`provider_quota_exhausted`, `sign_in_required`, `window_pacing`, `worker_unavailable` or `unit_held`) and its `retry_at`. When the host resumes the unit, the job returns to its working stage. On replay, the desk reuses unit IDs to reattach to live units and recover successful results. It advances past previously metered terminal `provider_unavailable` and `deadline_exceeded` results without using a fresh retry for each cached failure. Owner resume uses fresh units for those failed calls within the remaining call and spend caps and the original deadline. The desk records each unit's list-price equivalent and token counts in `pool_cost` and the run receipt. Planning and dispatch price native agent cells using the selected worker class model. Routed pipeline model units pass the desk's requested output limit to the provider, bounded by the unit token budget and any explicit host cap.
 
 ## Grok agent work units
 

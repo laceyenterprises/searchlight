@@ -17,6 +17,7 @@ from .deployment import (
     judge_routes,
     pool_route,
     pooled,
+    unit_agent,
 )
 from .overlay import TokenRange
 from .request import Request, RodError
@@ -306,10 +307,14 @@ def _collection_fee(
 
 
 def setup_range(
-    setup: Setup, table: PriceTable, priors: Mapping[str, TokenRange] | None = None
+    setup: Setup,
+    table: PriceTable,
+    priors: Mapping[str, TokenRange] | None = None,
+    *,
+    model: str | None = None,
 ) -> tuple[float | None, float | None]:
     profile = setup.profile
-    model = profile.params.get("model")
+    model = model or profile.params.get("model")
     if setup.route == "agent" or setup.provider in {
         "anthropic",
         "openai",
@@ -357,6 +362,23 @@ def setup_range(
     return _collection_fee(setup, table)
 
 
+def collection_range(setup, deployment, retention, keys):
+    model = None
+    if pooled(deployment, retention, keys) and unit_agent(setup):
+        try:
+            model = pool_route(
+                deployment,
+                "agent",
+                vendor=setup.provider,
+                pinned=setup.profile.params.get("model"),
+            ).model
+        except RodError:
+            return None, None
+    return setup_range(
+        setup, deployment.prices, deployment.overlay.cost_priors, model=model
+    )
+
+
 def private_collection_upper(setup: Setup, table: PriceTable) -> float | None:
     profile = setup.profile
     if setup.provider == "firecrawl" and profile.operation == "search":
@@ -402,8 +424,8 @@ def estimate(
         if key not in deployment.setups:
             continue
         setup = deployment.setups[key]
-        low, high = setup_range(
-            setup, deployment.prices, deployment.overlay.cost_priors
+        low, high = collection_range(
+            setup, deployment, request.retention, request.keys
         )
         if low is None or high is None:
             unpriced_setups.append(key)
