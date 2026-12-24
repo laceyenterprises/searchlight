@@ -19,18 +19,51 @@ classes serve `fixture-model`. Allow the exact refs `fixture-v1` and
 Use the same private control directory for `--controls`, the conformance
 client's `--fixture-controls`, and any fixture admission the host runs.
 The runner and client fall back to `WORK_UNIT_FIXTURE_CONTROL_DIR` when
-their respective flags are omitted. Each control filename below is relative
-to `<control-dir>/<unit_id>/<attempt>/`. The Local kernel supplies its own
-fixture registration and can allocate a temporary control directory automatically.
+their respective flags are omitted. The Local kernel supplies its own fixture
+registration and can allocate a temporary control directory automatically.
 
-| Fixture control | Behavior |
+The fixture takes two kinds of input. A unit's scenario travels in its submitted
+bundle. Control markers are empty files in the control directory.
+
+### Bundle inputs
+
+These are part of the submitted unit's bundle, under `files/`. [vectors.json](vectors.json)
+gives them in each lifecycle unit's `files` and `padding_bytes`. The runner reads
+`scenario.json` from the bundle it is given, and the Local kernel reads it from
+the submitted files. Do not put `scenario.json` in the control directory: neither
+side reads it there, and the unit runs as if it had no scenario. A unit without
+`scenario.json` runs both calls and succeeds unless its budget or code ref stops it.
+The Local kernel rejects a submit whose `scenario.json` is not a JSON object.
+
+| Bundle input | Behavior |
 | --- | --- |
-| `scenario.json` with `pause` set to `queued` or `admission` | Keep attempt 1 queued or held for `window_pacing` until `admit` exists. Admission release starts attempt 1. |
-| `scenario.json` with `pause` set to `running` | Let attempt 1 start and write `started`. The runner waits for `finish` before producing its Result. |
-| `scenario.json` with `first_attempt` set to `provider_quota_exhausted` or `sign_in_required` | The runner commits its first call and returns held while attempting the second call. Keep the hold until `resume` exists, then run attempt 2 with the committed checkpoint and usage. |
-| `scenario.json` with an optional `retry_at` on a held first attempt | Return that RFC 3339 timestamp in State and Result. The same `resume` control releases the fixture hold. |
+| `scenario.json` with `pause` set to `queued` or `admission` | Keep attempt 1 queued (`queued`) or held for `window_pacing` (`admission`) until the `admit` marker exists. Admission release starts attempt 1. |
+| `scenario.json` with `pause` set to `running` | Let attempt 1 start and write `started`. The runner waits for the `finish` marker before producing its Result. If `finish` does not appear within 45 seconds, the runner writes a failed Result with reason `runner_failure` instead. |
+| `scenario.json` with `first_attempt` set to `provider_quota_exhausted` or `sign_in_required` | The runner commits its first call and returns held while attempting the second call. Keep the hold until attempt 1's `resume` marker exists, then run attempt 2 with the committed checkpoint and usage. |
+| `scenario.json` with an optional `retry_at` on a held first attempt | Return that RFC 3339 timestamp in State and Result. The same `resume` marker releases the fixture hold. |
 | `scenario.json` with `first_attempt` set to `failed`, `cancelled` or `deadline` | The runner returns the corresponding stop after one committed call. The deadline scenario uses a synthetic clock. |
-| `padding_bytes` | Materialize that many ASCII `x` bytes as `files/padding.bin`. |
+| `padding_bytes` in a vector unit | The conformance client materializes that many ASCII `x` bytes as `files/padding.bin` in the submitted bundle. |
+
+### Control markers
+
+Each marker is an empty file at `<control-dir>/<unit_id>/<attempt>/<marker>`,
+where `<attempt>` is the attempt it applies to. The conformance client creates
+markers with `signal` steps and waits for them with `wait_signal` steps.
+
+| Marker | Written by | Read by | Meaning |
+| --- | --- | --- | --- |
+| `admit` | Conformance client | Kernel | Releases attempt 1 of a `queued` or `admission` pause. |
+| `started` | Runner | Conformance client | The runner has begun the attempt. The runner writes it at the start of every attempt. |
+| `finish` | Conformance client | Runner | Releases attempt 1 of a `running` pause. |
+| `resume` | Conformance client | Kernel | Releases the held attempt so the kernel queues the next attempt. |
+| `returned` | Runner | Conformance client | The runner has written its runner files and returned. The runner writes it whenever it exits. |
+| `publication_checked` | Fixture adapter | Conformance client | The kernel has processed the attempt's publication. |
+
+The runner never reads `admit` or `resume`. The Local kernel checks them itself
+before it starts or requeues an attempt, so a host kernel that runs these vectors
+has to honor `admit` and `resume` the same way. When the conformance client
+abandons a failing vector, it writes `finish` for every attempt it submitted. The
+Local kernel also writes `finish` for a running fixture attempt when it closes.
 
 For the late-publication vector, exercise cancellation in the real kernel state
 machine. Let the synthetic runner return after cancellation, or replay its
