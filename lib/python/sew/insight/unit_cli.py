@@ -55,26 +55,31 @@ def _conformance(args):
 
     try:
         with ExitStack() as stack:
-            controls = os.environ.get("WORK_UNIT_FIXTURE_CONTROL_DIR")
             if args.kernel != "command" and args.kernel_command is not None:
                 raise KernelError(
                     "invalid_request", "--kernel-command requires --kernel command."
                 )
-            if args.kernel == "local":
-                controls = controls or stack.enter_context(
+            control_dir = args.fixture_controls or os.environ.get(
+                "WORK_UNIT_FIXTURE_CONTROL_DIR"
+            )
+            if not control_dir:
+                if args.kernel != "local":
+                    raise KernelError(
+                        "invalid_request",
+                        "Pass --fixture-controls or set WORK_UNIT_FIXTURE_CONTROL_DIR "
+                        "to the fixture's shared control directory.",
+                    )
+                control_dir = stack.enter_context(
                     tempfile.TemporaryDirectory(prefix="sew-unit-controls-")
                 )
+            controls = Path(control_dir).resolve()
+            if args.kernel == "local":
                 kernel = stack.enter_context(LocalKernel(fixture_controls=controls))
             elif args.kernel == "command":
                 kernel = CommandKernel(args.kernel_command or "")
             else:
                 kernel = HostKernel()
-            if not controls:
-                raise KernelError(
-                    "invalid_request",
-                    "Set WORK_UNIT_FIXTURE_CONTROL_DIR to the fixture's shared control directory.",
-                )
-            return conformance(kernel, Path(controls).resolve())
+            return conformance(kernel, controls)
     except (KernelError, HostUnavailable) as exc:
         print(str(exc), file=sys.stderr)
         return 1
@@ -128,6 +133,11 @@ def add_unit_parser(insight_sub):
     )
     check.add_argument(
         "--kernel-command", help="external command prefix for the Command kernel"
+    )
+    check.add_argument(
+        "--fixture-controls",
+        type=Path,
+        help="shared control directory (fallback: WORK_UNIT_FIXTURE_CONTROL_DIR)",
     )
     check.set_defaults(func=_conformance)
     replay = commands.add_parser(

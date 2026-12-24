@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -103,10 +104,17 @@ def run_fixture(bundle: Path, out: Path, attempt: int, controls: Path) -> int:
         control_path(controls, unit, attempt, "returned").touch()
 
 
-def fixture_main(bundle: Path, out: Path) -> int:
+def fixture_main(bundle: Path, out: Path, controls: Path | None = None) -> int:
+    control_dir = controls or os.environ.get("WORK_UNIT_FIXTURE_CONTROL_DIR")
+    if not control_dir:
+        print(
+            "Pass --controls or set WORK_UNIT_FIXTURE_CONTROL_DIR to the shared control directory.",
+            file=sys.stderr,
+        )
+        return 1
     return run_fixture(
         bundle.absolute(),
         out.absolute(),
         int(os.environ["WORK_UNIT_ATTEMPT"]),
-        Path(os.environ["WORK_UNIT_FIXTURE_CONTROL_DIR"]),
+        Path(control_dir),
     )

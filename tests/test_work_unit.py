@@ -1,6 +1,8 @@
 import hashlib
 import json
+import os
 import signal
+import subprocess
 import sys
 import time
 from contextlib import contextmanager
@@ -107,10 +109,50 @@ def test_wire_paths_reject_invalid_segments(path):
         assert not validator(name).is_valid(value)
 
 
-def test_local_conformance_command(capsys):
+def test_local_conformance_command(monkeypatch, capsys):
+    monkeypatch.delenv("WORK_UNIT_FIXTURE_CONTROL_DIR", raising=False)
     assert main(["insight", "unit", "conformance"]) == 0
     assert capsys.readouterr().out.splitlines() == [
         f"PASS {vector['name']}" for vector in VECTORS
+    ]
+
+
+def test_conformance_fixture_controls(tmp_path, monkeypatch):
+    from sew.kernel import conformance
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("WORK_UNIT_FIXTURE_CONTROL_DIR", str(tmp_path / "fallback"))
+
+    def check(kernel, controls):
+        assert isinstance(kernel, CommandKernel)
+        assert controls == (tmp_path / "controls").resolve()
+        return 0
+
+    monkeypatch.setattr(conformance, "conformance", check)
+    assert (
+        main(
+            [
+                "insight",
+                "unit",
+                "conformance",
+                "--kernel",
+                "command",
+                "--kernel-command",
+                "kernel-cli unit",
+                "--fixture-controls",
+                "controls",
+            ]
+        )
+        == 0
+    )
+
+
+def test_host_conformance_requires_fixture_controls(monkeypatch, capsys):
+    monkeypatch.delenv("WORK_UNIT_FIXTURE_CONTROL_DIR", raising=False)
+    assert main(["insight", "unit", "conformance", "--kernel", "host"]) != 0
+    assert capsys.readouterr().err.splitlines() == [
+        "Pass --fixture-controls or set WORK_UNIT_FIXTURE_CONTROL_DIR "
+        "to the fixture's shared control directory."
     ]
 
 
@@ -140,6 +182,65 @@ def test_failing_vector_releases_inflight_unit(tmp_path):
     [(app, uid)] = cancelled
     assert app == unit["app"]
     assert (controls / uid / "1" / "finish").exists()
+
+
+def fixture_process(args, **extra_env):
+    return subprocess.run(
+        [sys.executable, str(FIXTURES / "fixture-run.py"), *args],
+        env={
+            "PATH": os.defpath,
+            "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "lib" / "python"),
+            "WORK_UNIT_ATTEMPT": "2",
+            **extra_env,
+        },
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+
+
+@pytest.mark.parametrize(
+    ("position", "with_environment"),
+    [(0, False), (4, True), (None, True)],
+    ids=["cleared-environment", "argument-precedence", "environment-fallback"],
+)
+def test_fixture_runner_controls(tmp_path, position, with_environment):
+    bundle = tmp_path / "bundle"
+    out = tmp_path / "out"
+    controls = tmp_path / "controls"
+    fallback = tmp_path / "fallback"
+    unit = fixture_unit(bundle)
+    args = ["--bundle", str(bundle), "--out", str(out)]
+    environment = {}
+    if with_environment:
+        environment["WORK_UNIT_FIXTURE_CONTROL_DIR"] = str(fallback)
+    if position is not None:
+        args[position:position] = ["--controls", str(controls)]
+
+    process = fixture_process(args, **environment)
+    assert process.returncode == 0, process.stderr
+    if position is not None:
+        assert not fallback.exists()
+    root = fallback if position is None else controls
+    attempt_dir = root / unit["unit_id"] / "2"
+    assert (attempt_dir / "started").is_file()
+    assert (attempt_dir / "returned").is_file()
+    result = read_json(out / "result.json")
+    assert result["status"] == "succeeded"
+    assert result["attempt"] == 2
+    assert result["checkpoint"] == read_json(out / "checkpoint.json")
+    assert result["usage"] == read_json(out / "usage.json")
+
+
+def test_fixture_runner_requires_controls(tmp_path):
+    bundle = tmp_path / "bundle"
+    out = tmp_path / "out"
+    fixture_unit(bundle)
+    process = fixture_process(["--bundle", str(bundle), "--out", str(out)])
+    assert process.returncode != 0
+    assert process.stderr.splitlines() == [
+        "Pass --controls or set WORK_UNIT_FIXTURE_CONTROL_DIR to the shared control directory."
+    ]
 
 
 def test_fixture_result_and_local_publication(tmp_path):

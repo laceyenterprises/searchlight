@@ -2,18 +2,26 @@
 
 Install Searchlight in the fixture runner's Python environment, or put the
 checkout's `lib/python` on `PYTHONPATH`. Register the app and worker classes in
-[app.json](app.json). Bind command `fixture-run` to `python3 /absolute/path/to/fixture-run.py`
-and append `--bundle <dir> --out <dir>` at execution. The runner uses synthetic
-replies and requires no model credentials.
+[app.json](app.json). Bind command `fixture-run` to this prefix so the runner
+gets the control directory even when the host clears the environment.
+
+```sh
+python3 /absolute/path/to/fixture-run.py --controls /absolute/path/to/control-dir
+```
+
+The host appends `--bundle <dir> --out <dir>` at execution and supplies
+`WORK_UNIT_ATTEMPT`. The runner uses synthetic replies and requires no model
+credentials.
 
 The app caps `files/` at 16,384 bytes and has an in-flight cap of one. Both fixture
 classes serve `fixture-model`. Allow the exact refs `fixture-v1` and
 `fixture-mismatch`. The latter reaches the runner and fails its code-ref check.
-Set `WORK_UNIT_ATTEMPT` and share a private `WORK_UNIT_FIXTURE_CONTROL_DIR`
-between the conformance client, fixture admission and fixture runner. Each
-control filename below is relative to `<control-dir>/<unit_id>/<attempt>/`.
-The Local kernel supplies its own fixture registration and can allocate a
-temporary control directory automatically.
+Use the same private control directory for `--controls`, the conformance
+client's `--fixture-controls`, and any fixture admission the host runs.
+The runner and client fall back to `WORK_UNIT_FIXTURE_CONTROL_DIR` when
+their respective flags are omitted. Each control filename below is relative
+to `<control-dir>/<unit_id>/<attempt>/`. The Local kernel supplies its own
+fixture registration and can allocate a temporary control directory automatically.
 
 | Fixture control | Behavior |
 | --- | --- |
