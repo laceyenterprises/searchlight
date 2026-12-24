@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from math import comb
 
 from ..cost_model import PriceTable, model_cost, vendor_call, vendor_call_cost
+from ..insight.grade import MAX_CLAIMS
 from ..insight.queries import GAP_CALL_ESTIMATE_USD
 from .deployment import Deployment, ModelRoute, Setup
 from .overlay import TokenRange
@@ -88,7 +89,10 @@ def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, .
             (
                 Step("extract", cells, deployment.writer),
                 Step("cluster", count, deployment.writer),
-                Step("page_verify", 12 * cells, deployment.writer),
+                Step(
+                    "page_verify", 12 * cells, deployment.writer,
+                    call_limit=6 * MAX_CLAIMS * cells,
+                ),
                 Step(
                     "agreement_conflict_source_grade",
                     count,

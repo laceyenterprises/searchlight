@@ -1090,7 +1090,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "The SDK kernel releases its own holds. The owner can resume a standard run held for keys or after transient model retries are exhausted, with fresh BYOK keys where required and before the original deadline."
+          "deadEndEvidence": "The SDK kernel releases its own holds. The owner can resume a standard run held for keys, exhausted transient model retries, or a transient collection outage, with fresh BYOK keys where required. Resume or restart settles a hold past the original deadline as failed."
         },
         {
           "name": "succeeded",

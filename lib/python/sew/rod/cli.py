@@ -411,6 +411,8 @@ def _run(args) -> int:
     headers = {"Content-Type": "application/json"}
     if config.origins:
         headers["Origin"] = config.origins[0]
+    elif config.socket is not None:
+        headers["Sec-Fetch-Site"] = "same-origin"
     else:
         raise RodError("Configure an allowed origin for the CLI client.")
     connection = (

@@ -1555,3 +1555,99 @@ def test_restart_preserves_finished_private_failure_and_settlement(config, monke
         assert events.count(("settle",)) == 1
     finally:
         second.close()
+
+
+def test_oversized_native_cell_survives_checkpoint_reload(config, monkeypatch):
+    from sew.insight.run import RAW_CHARS
+
+    make, _ = config
+    cfg, setups = _two_setups(make())
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    large = "Large native answer. " + "x" * RAW_CHARS
+
+    class Provider(FakeTransport):
+        def request(self, method, url, **kwargs):
+            result = super().request(method, url, **kwargs)
+            if len(self.calls) == 1:
+                return HttpResponse(200, {**result.body, "output_text": large})
+            if len(self.calls) == 2:
+                return HttpResponse(503, {})
+            return result
+
+    provider = Provider()
+    desk = Desk(cfg, transport=provider)
+    try:
+        planned = desk.make_plan(
+            OWNER, {"request": {**request(), "setups": setups, "budget": {"max_usd": 12}}}
+        )
+        byok = {"xai": uuid4().hex}
+        identifier = desk.launch(
+            OWNER, {"confirm_token": planned["confirm_token"], "byok": byok}
+        )["id"]
+        desk._executor.drain()
+        assert desk.run(OWNER, identifier, None)["state"] == "held"
+        desk.resume(OWNER, identifier, {"byok": byok})
+        desk._executor.drain()
+        record = desk.run(OWNER, identifier, None)
+        assert record["state"] == "succeeded", record
+        report = desk.report(OWNER, identifier, None)["md"]
+        assert "Large native answer." in report
+        assert "A published standard answers the question." in report
+        assert len(provider.calls) == 3
+    finally:
+        desk.close()
+
+
+def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
+    make, _ = config
+    cfg = make()
+    setup = "parallel.research.pro"
+    profile = cfg.deployment.setups[setup].profile
+    result_url = profile.poll["result_url"].replace(
+        "{" + profile.poll["id_name"] + "}", "run_123"
+    )
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
+
+    class Provider:
+        result_calls = 0
+        available = False
+
+        def request(self, method, url, **_):
+            complete = {"status": "completed", "processor": "pro"}
+            if method == "POST":
+                return HttpResponse(200, {"run_id": "run_123", "status": "queued"})
+            if url == result_url:
+                self.result_calls += 1
+                if not self.available:
+                    raise TimeoutError
+                return HttpResponse(
+                    200,
+                    {"run": complete, "output": {"content": "Public evidence."}},
+                )
+            return HttpResponse(200, complete)
+
+    provider = Provider()
+    desk = Desk(cfg, transport=provider)
+    try:
+        planned = desk.make_plan(
+            OWNER, {"request": {**request(), "setups": [setup], "budget": {"max_usd": 50}}}
+        )
+        byok = {"parallel": uuid4().hex}
+        identifier = desk.launch(
+            OWNER, {"confirm_token": planned["confirm_token"], "byok": byok}
+        )["id"]
+        desk._executor.drain()
+        run = desk.run(OWNER, identifier, None)
+        assert (run["state"], run["reason"]) == (
+            "held", "collection_temporarily_unavailable"
+        )
+        assert provider.result_calls == 4
+        provider.available = True
+        desk.resume(OWNER, identifier, {"byok": byok})
+        desk._executor.drain()
+        assert desk.run(OWNER, identifier, None)["state"] == "succeeded"
+        assert "Public evidence." in desk.report(OWNER, identifier, None)["md"]
+        assert provider.result_calls == 5
+    finally:
+        desk.close()

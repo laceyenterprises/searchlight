@@ -36,6 +36,7 @@ from .zdr import find_rule
 
 
 MAX_MODEL_OUTPUT_TOKENS = 65_536
+_UNBILLED_HTTP_STATUSES = {401, 403, 429}
 
 
 class ModelCallFailed(TransportError):
@@ -54,17 +55,16 @@ PROVIDER_HOLD_REASONS = {
 
 
 def _transient_collection(outcome):
-    if outcome.get("status") in {
-        "timeout",
-        "rate_limited",
-        "transport_error",
-        "pre_send_error",
-    }:
+    error_class = outcome.get("error_class") or ""
+    transient = {
+        "timeout", "rate_limited", "transport_error", "pre_send_error", "poll_timeout"
+    }
+    if outcome.get("status") in transient or error_class in transient:
         return True
     return bool(
         re.fullmatch(
             r"(?:(?:poll|result)_)?http_(?:408|429|5[0-9]{2}|none)",
-            outcome.get("error_class") or "",
+            error_class,
         )
     )
 
@@ -255,6 +255,8 @@ class LocalRun:
             return cost, tokens
 
         def meter_http(response, url, body):
+            if response is not None and response.status_code in _UNBILLED_HTTP_STATUSES:
+                return 0.0, {}
             if response is None or not 200 <= response.status_code < 300:
                 return None, {}
             evidence = usage_evidence(response.body)
@@ -289,7 +291,7 @@ class LocalRun:
         if transient and self.plan["retention"] == "standard":
             raise TransportError("collection_temporarily_unavailable")
         if transient:
-            raise TransportError("collection_failed")
+            return {"status": "temporarily_unavailable"}
         return cell
 
     def model(self, target, payload, *, max_output_tokens):
@@ -345,6 +347,8 @@ class LocalRun:
                 return None
 
         def settle(response, _url, _body):
+            if response is not None and response.status_code in _UNBILLED_HTTP_STATUSES:
+                return 0.0, {}
             if response is None or response.status_code != 200:
                 return None, {}
             evidence = usage_evidence(response.body)

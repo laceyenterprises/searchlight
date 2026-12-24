@@ -151,6 +151,8 @@ hq-sew rod run --plan confirmed-plan.json --confirm "$CONFIRM_TOKEN"
 
 For no capture or ZDR, pass both `--ack-no-retention` and `--ack-non-reproducible` when launching. The plan step accepts the request without these acknowledgements. The two flags acknowledge that the desk keeps no evidence or report and that the job cannot be reproduced or re-graded. The owner has up to one hour after completion to download the report.
 
+The CLI can launch against a private Unix socket without a configured Origin.
+
 ### HTTP API
 
 Send JSON for every `POST` and `PATCH`, with `{}` if the route takes no fields. Send a configured `Origin`, or let the browser send `Sec-Fetch-Site: same-origin` without an Origin. The desk rejects `cross-site` writes in every authentication mode. Reads are side-effect free. For no-capture and ZDR reads, including reports and topics, the owner must use same-origin or omit fetch metadata in a trusted API client. Responses carry `Cache-Control: no-store`.
@@ -174,6 +176,8 @@ Send JSON for every `POST` and `PATCH`, with `{}` if the route takes no fields. 
 | `GET /v1/runs/{id}/report?format=md\|html\|json\|bundle` | Returns the finished report. `bundle` contains `md` and `html` strings plus the `json` report object. Repeated reads are allowed. |
 | `POST /v1/runs/{id}/discard` | The owner sends `{}` to wipe a finished no-capture or ZDR report immediately. |
 | `GET /v1/runs/{id}/evidence` | Returns the manifest and captured pages with digests for a finished standard publication-grade run. |
+
+Private runs skip cells with transient collection outages and can finish if another cell supplies usable evidence. Reports include a `collection_status` for skipped cells. HTTP 401, 403 and 429 responses on model and directly metered collection calls count as attempts with zero spend. Ambiguous responses retain their reserved charge.
 
 Job states include `planned`, `queued`, `collecting`, `grading`, `writing`, `held`, `succeeded`, `failed` and `cancelled`. A held job carries `reason` and `retry_at`, which may be null. The desk reopens interrupted standard host-key jobs from their checkpoints after restart and holds interrupted standard BYOK jobs for fresh keys. For model requests, the Local runner retries HTTP 408, 429, 5xx and failures that return no HTTP response up to twice. Each attempt counts against the model-call and spend caps. If retries run out, a standard run holds for owner resume and a private run fails. Both record `model_temporarily_unavailable`. A transient collection outage with no usable material holds a standard run for owner resume. Completed cells are reused, and ambiguous submissions retain their reserved charge. Empty and refused cells are skipped, and partial cells can contribute usable results. The original deadline includes queue and held time. Restart settles expired holds. Topic expansions use a separate worker pool. No-capture and ZDR runs retain a content-free receipt and become `failed` with reason `not_resumable` if interrupted. Private draft content expires after an hour. Generated reports for standard runs are saved under the host's private desk state directory.
 

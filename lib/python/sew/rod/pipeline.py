@@ -11,7 +11,7 @@ from threading import Event
 from types import SimpleNamespace
 from urllib.parse import urlsplit
 
-from ..insight import grade, rubric, rubric_reports
+from ..insight import grade, receipts, rubric, rubric_reports
 from ..insight.catalog import load_shared
 from ..insight.queries import write_queries
 from ..judge_transport import JudgeTransportError
@@ -431,7 +431,9 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
 
     def capture(url):
         try:
-            return local.capture(url)
+            page = local.capture(url)
+            guard.check(page.get("text", ""))
+            return page
         except TopicError:
             return {"status": "capture_failed"}
 
@@ -440,7 +442,10 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
         qid, arm = cell["question_id"], cell["arm_id"]
         if deployment.setups[arm].profile.sha256 != cell["profile_digest"]:
             raise TransportError("profile_changed")
-        cell = checkpoints.get(f"cell:{qid}:{arm}", lambda: collect(qid, arm))
+        cell = checkpoints.get(
+            f"cell:{qid}:{arm}", lambda: _inline_cell_response(collect(qid, arm))
+        )
+        cell = _inline_cell_response(cell)
         if cell.get("status") in {"ok", "partial"}:
             if deployment.setups[arm].profile.kind == "results":
                 items = [
@@ -681,6 +686,11 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
                 "setup": arm,
                 "answer": text,
                 "sources": urls,
+                **(
+                    {"collection_status": _skipped_status(cells[qid, arm])}
+                    if (qid, arm) not in available
+                    else {}
+                ),
             }
             for (qid, arm), (text, urls) in reports.items()
         ],
@@ -706,6 +716,22 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
         else None,
     }
     return report, evidence
+
+
+def _inline_cell_response(cell):
+    if receipts.PENDING_KEY in cell:
+        cell = {**cell, "response": receipts.full_response(cell)}
+        del cell[receipts.PENDING_KEY]
+    return cell
+
+
+def _skipped_status(cell):
+    status = cell.get("status")
+    if status in {"empty", "refused", "temporarily_unavailable"}:
+        return status
+    if status in {"ok", "partial"}:
+        return "no_usable_material"
+    return "failed"
 
 
 def _source(url, preferred, questions):
@@ -850,6 +876,9 @@ def _bundle(report):
             "",
             *row["sources"],
         ]
+        if "collection_status" in row:
+            status = row["collection_status"].replace("_", " ")
+            lines.append(f"Collection skipped: {status}.")
     text = "\n".join(lines) + "\n"
     markup = f'<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{html.escape(HTML_POLICY, quote=True)}"><title>Research report</title><pre>{html.escape(text)}</pre></html>'
     return {"md": text, "html": markup, "json": report}
