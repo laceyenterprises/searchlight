@@ -61,8 +61,12 @@ jobs:
       - name: Provision Linux sandbox
         if: runner.os == 'Linux' && steps.scope.outputs.run_suite == 'true'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y bubblewrap
+          if ! command -v bwrap >/dev/null; then
+            sudo apt-get install -y bubblewrap || {
+              sudo apt-get update
+              sudo apt-get install -y bubblewrap
+            }
+          fi
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Install public dependencies and local package
         run: python3 -m pip install '.[test]'

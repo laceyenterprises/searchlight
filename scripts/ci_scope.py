@@ -25,6 +25,10 @@ DATA_NAMES = {
     "reproduce.md",
     "suite.yaml",
 }
+DATA_TESTS = {
+    # The declared documentation path is indirect through state-machines.json.
+    "docs/architecture/searchlight-states.md": {"tests/test_smv_contracts.py"},
+}
 
 
 def data_path(path):
@@ -44,6 +48,8 @@ def content_path(path):
     return (
         p.parts[0] in {"site", "docs", "changes"}
         or (len(p.parts) == 1 and p.suffix == ".md")
+        or (p.match("changes/*.md") and path.startswith("lib/python/sew/"))
+        or path == "tests/fixtures/work-unit/v1/README.md"
         or (p.parts[0] == "reports" and p.suffix not in {".py", ".sh", ".js", ".ts"})
         or (p.parts[0] == "design" and p.suffix not in {".py", ".sh", ".js", ".ts"})
     )
@@ -51,6 +57,11 @@ def content_path(path):
 
 def documentation_only(paths):
     return bool(paths) and all(content_path(path) for path in paths)
+
+
+def test_fixture_path(path):
+    parts = PurePosixPath(path).parts
+    return parts[0] == "tests" and "fixtures" in parts[1:-1]
 
 
 def path_literal(node):
@@ -64,16 +75,30 @@ def path_literal(node):
     return ""
 
 
+def dynamic_directory_prefix(node):
+    """Return complete directory components before a computed path segment."""
+    if isinstance(node, ast.JoinedStr) and node.values:
+        first = node.values[0]
+        return path_literal(first).rpartition("/")[0]
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        left_prefix = dynamic_directory_prefix(node.left)
+        if left_prefix is not None:
+            return left_prefix
+        if not path_literal(node.right):
+            left = path_literal(node.left)
+            right_prefix = dynamic_directory_prefix(node.right)
+            return "/".join(part for part in (left, right_prefix) if part)
+    return None
+
+
 def dependency_map(root, ambiguous=None):
-    files = sorted(
-        {
-            p.relative_to(root).as_posix()
-            for directory in ("lib/python/sew", "scripts", "tests", "design")
-            for p in (root / directory).rglob("*.py")
-        }
-    )
+    files = {
+        p.relative_to(root).as_posix()
+        for directory in ("lib/python/sew", "scripts", "tests", "design")
+        for p in (root / directory).rglob("*.py")
+    }
     modules, path_names, claims = {}, {}, {}
-    for path in files:
+    for path in sorted(files):
         name = (
             path.removeprefix("lib/python/")
             .removeprefix("scripts/")
@@ -101,10 +126,37 @@ def dependency_map(root, ambiguous=None):
         names, refs = set(), set()
         module = path_names[path]
         package = module if path.endswith("/__init__.py") else module.rpartition(".")[0]
-        for node in ast.walk(tree):
-            literal = path_literal(node)
+        path_fragments = set()
+        nodes = list(ast.walk(tree))
+        # Operands and f-string fragments are parts of a path expression,
+        # even when the complete expression cannot be resolved statically.
+        for node in nodes:
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+                path_fragments.update((node.left, node.right))
+            elif isinstance(node, ast.JoinedStr):
+                path_fragments.update(node.values)
+        for node in nodes:
+            literal = ""
+            if node not in path_fragments:
+                literal = path_literal(node)
+                prefix = dynamic_directory_prefix(node)
+                if prefix and prefix.startswith("tests/") and test_fixture_path(prefix):
+                    refs.add(prefix)
+                    literal = ""
+                elif (
+                    prefix and path.startswith("tests/") and prefix.startswith("fixtures/")
+                ):
+                    refs.add(f"{PurePosixPath(path).parent}/{prefix}")
+                    literal = ""
             if literal:
                 refs.add(literal)
+                if (
+                    path.startswith("tests/")
+                    and literal.startswith("fixtures/")
+                    and literal.removeprefix("fixtures/").strip("/")
+                ):
+                    # Test fixtures can be built relative to the test file.
+                    refs.add(f"{PurePosixPath(path).parent}/{literal}")
                 if literal.startswith("sew."):
                     names.add(literal)  # subprocess python -m module names.
             if isinstance(node, ast.Import):
@@ -190,7 +242,9 @@ def select(paths, root=ROOT):
         for p in closures
         if PurePosixPath(p).name.startswith("test_") and p.startswith("tests/")
     )
-    data_owners = {}
+    data_owners = {
+        path: owners & closures.keys() for path, owners in DATA_TESTS.items()
+    }
     for test in tests:
         refs = {
             ref.rstrip("/")
@@ -201,6 +255,8 @@ def select(paths, root=ROOT):
             and ("/" in ref or ref in DATA_ROOTS or ref in DATA_NAMES)
         }
         for ref in refs:
+            if ref.startswith("tests/") and PurePosixPath(ref).name == "fixtures":
+                continue
             data_owners.setdefault(ref, set()).add(test)
     selected, unreached = {}, []
     for path in paths:
@@ -212,24 +268,27 @@ def select(paths, root=ROOT):
             and path in closures.get("tests/conftest.py", set())
         ):
             return full(f"shared fixture helper: {path}")
-        affected = [test for test in tests if path in closures[test]]
-        if data_path(path) or (
-            path.startswith(("lib/python/sew/", "scripts/", "tests/"))
-            and not path.endswith(".py")
+        affected = {test for test in tests if path in closures[test]}
+        is_test_fixture = test_fixture_path(path)
+        if (
+            data_path(path)
+            or is_test_fixture
+            or (
+                path.startswith(("lib/python/sew/", "scripts/", "tests/"))
+                and not path.endswith(".py")
+            )
         ):
             # Literal directory references cover computed descendants too. If no
             # source gives evidence of ownership, retain the full-suite backstop.
             parts = PurePosixPath(path).parts
-            affected = sorted(
-                set().union(
-                    *(
-                        data_owners.get("/".join(parts[:size]), set())
-                        for size in range(1, len(parts) + 1)
-                    )
-                )
-            )
+            for size in range(1, len(parts) + 1):
+                affected.update(data_owners.get("/".join(parts[:size]), ()))
         if not affected:
-            if path in closures and path.endswith(".py"):
+            if (
+                path in closures
+                and path.endswith(".py")
+                and not is_test_fixture
+            ):
                 unreached.append(f"no test reaches {path}")
                 continue
             return full(f"unmapped path: {path}")
@@ -260,7 +319,13 @@ def effective_base(base, head, root, pr_head=None):
         return base_commit
     if pr_head and len(parents) == 2:
         try:
-            [pr_commit] = git("rev-parse", "--verify", "--quiet", "--end-of-options", f"{pr_head}^{{commit}}")
+            [pr_commit] = git(
+                "rev-parse",
+                "--verify",
+                "--quiet",
+                "--end-of-options",
+                f"{pr_head}^{{commit}}",
+            )
         except subprocess.CalledProcessError:
             pass
         else:
