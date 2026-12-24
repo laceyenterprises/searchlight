@@ -84,7 +84,7 @@ esac
 if [[ "$*" == *pytest* ]]; then
   [[ "$SEW_OFFLINE_TESTS" == 1 && "$SEW_REQUIRE_SEATBELT" == 1 ]]
   [[ "$PYTEST_DISABLE_PLUGIN_AUTOLOAD" == 1 ]]
-  [[ "$*" == *"-p xdist.plugin -n auto --durations=30"* ]]
+  [[ "$*" == *"-p xdist.plugin -n auto --dist worksteal --durations=30"* ]]
   if [[ "$*" == *tests/test_example.py* ]]; then echo 'selected file reached'; fi
   echo 'offline pytest reached'
 fi
