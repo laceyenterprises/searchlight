@@ -2373,20 +2373,30 @@
       "status=state"
     ],
     "rod/pipeline.py": [
-      "'collection_status' in row",
       "cell.get('status') in {'ok', 'partial'}",
+      "outcome = {1: 'page_verified', 0: 'unsupported', None: 'uncaptured' if url else 'uncited'}[verdict]",
+      "outcomes = Counter({key: 0 for key in ('page_verified', 'unsupported', 'uncaptured', 'uncited')})",
       "page['status'] == 'captured'",
       "sources[url]['capture_status'] = page['status']",
       "state['status'] == 'held'",
       "state['status'] in TERMINAL",
       "status = cell.get('status')",
-      "status = row['collection_status'].replace('_', ' ')",
       "status in {'empty', 'refused', 'temporarily_unavailable'}",
       "status in {'ok', 'partial'}",
       "status: 'blocked_term'",
       "status: 'capture_failed'",
+      "status: 'completed' if all(((qid, arm) in available for qid in questions)) else 'partial' if any(((qid, arm) in available for qid in questions)) else 'unavailable'",
       "status: 'model_error'",
       "status: 'ok'"
+    ],
+    "rod/report.py": [
+      "'collection_status' in row",
+      "row.get('capture_status') == 'captured'",
+      "status = row['collection_status'].replace('_', ' ')"
+    ],
+    "rod/report_cost.py": [
+      "evidence.get('status') in {'completed', 'succeeded'}",
+      "status='ok'"
     ]
   },
   "inventoryNotes": [
