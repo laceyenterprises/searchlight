@@ -75,6 +75,22 @@ def path_literal(node):
     return ""
 
 
+def dynamic_directory_prefix(node):
+    """Return complete directory components before a computed path segment."""
+    if isinstance(node, ast.JoinedStr) and node.values:
+        first = node.values[0]
+        return path_literal(first).rpartition("/")[0]
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        left_prefix = dynamic_directory_prefix(node.left)
+        if left_prefix is not None:
+            return left_prefix
+        if not path_literal(node.right):
+            left = path_literal(node.left)
+            right_prefix = dynamic_directory_prefix(node.right)
+            return "/".join(part for part in (left, right_prefix) if part)
+    return None
+
+
 def dependency_map(root, ambiguous=None):
     files = {
         p.relative_to(root).as_posix()
@@ -120,7 +136,18 @@ def dependency_map(root, ambiguous=None):
             elif isinstance(node, ast.JoinedStr):
                 path_fragments.update(node.values)
         for node in nodes:
-            literal = path_literal(node) if node not in path_fragments else ""
+            literal = ""
+            if node not in path_fragments:
+                literal = path_literal(node)
+                prefix = dynamic_directory_prefix(node)
+                if prefix and prefix.startswith("tests/") and test_fixture_path(prefix):
+                    refs.add(prefix)
+                    literal = ""
+                elif (
+                    prefix and path.startswith("tests/") and prefix.startswith("fixtures/")
+                ):
+                    refs.add(f"{PurePosixPath(path).parent}/{prefix}")
+                    literal = ""
             if literal:
                 refs.add(literal)
                 if (

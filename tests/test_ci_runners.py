@@ -489,7 +489,6 @@ def test_test_relative_fixture_selects_reader(tmp_path, fixture, test_dir):
     [
         "'fixtures/'",
         "f'fixtures/{name}'",
-        "f'fixtures/group/{name}'",
         "'tests/fixtures/'",
     ],
 )
@@ -500,6 +499,33 @@ def test_fixture_prefix_does_not_claim_unmapped_file(tmp_path, reference):
     (tmp_path / "tests/test_reader.py").write_text(f"INPUT = {reference}\n")
     result = ci_scope.select(["tests/fixtures/group/unmapped.py"], tmp_path)
     assert result["mode"] == "full", result
+
+
+@pytest.mark.parametrize(
+    "reference",
+    [
+        "f'fixtures/group/{name}-pip.txt'",
+        "Path(__file__).parent / 'fixtures' / 'group' / name / 'sample.py'",
+        "Path(__file__).parent / f'fixtures/group/{name}'",
+    ],
+)
+def test_dynamic_fixture_path_selects_reader(tmp_path, reference):
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_reader.py").write_text(f"INPUT = {reference}\n")
+    owned = "tests/fixtures/group/sample.py"
+    result = ci_scope.select([owned], tmp_path)
+    assert result["mode"] == "selected", result
+    assert result["tests"] == {"tests/test_reader.py": [owned]}
+    assert ci_scope.select(["tests/fixtures/sibling/sample.py"], tmp_path)["mode"] == "full"
+
+
+@pytest.mark.parametrize("backend", ["seatbelt", "bubblewrap"])
+def test_sandbox_fixture_selects_reader(backend):
+    path = f"tests/fixtures/sandbox/{backend}-pip.txt"
+    result = ci_scope.select([path])
+    assert result["mode"] == "selected", result
+    assert result["tests"]["tests/test_gap_sandbox.py"] == [path]
 
 
 def test_chained_fixture_path_does_not_claim_sibling_directory(tmp_path):
