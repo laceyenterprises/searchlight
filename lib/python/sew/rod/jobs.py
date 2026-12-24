@@ -22,23 +22,48 @@ from .retention import MemoryArtifacts
 TERMINAL = frozenset({"succeeded", "failed", "cancelled"})
 
 
+_AUDIT_FIELDS = ("user", "action", "plan_digest", "cost_usd", "recorded_at", "target")
 _AUDIT_SCHEMA = """CREATE TABLE IF NOT EXISTS audit (
     user TEXT NOT NULL, action TEXT NOT NULL, plan_digest TEXT,
-    cost_usd REAL, recorded_at TEXT NOT NULL
+    cost_usd REAL, recorded_at TEXT NOT NULL, target TEXT
 )"""
 
 
-def audit_insert(db, user, action, plan_digest=None, cost=None):
+def audit_insert(db, user, action, plan_digest=None, cost=None, target=None):
     db.execute(
-        "INSERT INTO audit VALUES (?,?,?,?,?)", (user, action, plan_digest, cost, now())
+        f"INSERT INTO audit ({','.join(_AUDIT_FIELDS)}) VALUES (?,?,?,?,?,?)",
+        (user, action, plan_digest, cost, now(), target),
     )
 
 
-def audit_cli_enrollment(root):
-    # The CLI can enroll users while the service holds the desk-state lock.
-    with closing(sqlite3.connect(root / "desk.sqlite3")) as db, db:
-        db.execute(_AUDIT_SCHEMA)
-        audit_insert(db, "local-operator", "admin.users.add")
+@contextmanager
+def cli_audit(root, action, target):
+    """Audit an offline users-file change made inside this block.
+
+    The CLI can run while the service holds the desk database. Taking its write
+    lock before the change means a busy desk refuses the change rather than
+    saving it without an audit row.
+    """
+    with closing(sqlite3.connect(root / "desk.sqlite3", isolation_level=None)) as db:
+        try:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute(_AUDIT_SCHEMA)
+        except sqlite3.Error:
+            raise RodError(
+                "The desk database is busy or unavailable. Nothing was changed."
+            ) from None
+        try:
+            yield
+        except BaseException:
+            db.execute("ROLLBACK")
+            raise
+        try:
+            audit_insert(db, "local-operator", action, target=target)
+            db.execute("COMMIT")
+        except sqlite3.Error:
+            raise RodError(
+                "The user change was saved, but its audit entry could not be written."
+            ) from None
 
 
 def now():
@@ -276,9 +301,14 @@ class JobStore:
 
     def budget_hooks(self, operation, owner, operation_id, keys="host"):
         """Build the budget implementation bound to a single admission."""
+        reservation = Reservation(self, operation, owner, operation_id, keys)
         if self.accounts is None:
-            return NO_BUDGET
-        return Reservation(self, operation, owner, operation_id, keys)
+            # Single-user mode admits nothing, but a reservation opened before a
+            # switch from proxy mode must still meter and settle.
+            with self.lock:
+                if reservation._open() is None:
+                    return NO_BUDGET
+        return reservation
 
     def _user(self, owner):
         if self.accounts is not None:
@@ -337,7 +367,7 @@ class JobStore:
         for operation, identifier, owner, keys in rows:
             Reservation(self, operation, owner, identifier, keys).interrupt()
 
-    def audit(self, owner, action, plan_digest=None, cost=None):
+    def audit(self, owner, action, plan_digest=None, cost=None, target=None):
         try:
             user = self._user(owner)
         except RodError:
@@ -345,15 +375,14 @@ class JobStore:
         actor = (
             user.login if user else ("single-user" if self.accounts is None else owner)
         )
-        audit_insert(self.db, actor, action, plan_digest, cost)
+        audit_insert(self.db, actor, action, plan_digest, cost, target)
 
     def audit_entries(self):
         with self.lock:
             rows = self.db.execute(
-                "SELECT * FROM audit ORDER BY rowid DESC LIMIT 50"
+                f"SELECT {','.join(_AUDIT_FIELDS)} FROM audit ORDER BY rowid DESC LIMIT 50"
             ).fetchall()
-        fields = ("user", "action", "plan_digest", "cost_usd", "recorded_at")
-        return [dict(zip(fields, row)) for row in rows]
+        return [dict(zip(_AUDIT_FIELDS, row)) for row in rows]
 
     @contextmanager
     def transaction(self):

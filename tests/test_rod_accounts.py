@@ -1,8 +1,12 @@
 """Offline coverage of the authenticated research desk boundary."""
 
 import os
+import sqlite3
+from contextlib import closing
 from dataclasses import replace
+from functools import partial
 from hashlib import sha256
+from threading import Thread
 from uuid import uuid4
 
 import pytest
@@ -12,6 +16,7 @@ from sew.cli import main
 from sew.rod import credentials, desk as desk_module, service
 from sew.rod.credentials import RunKeys
 from sew.rod.drafts import ExpansionReply
+from sew.rod.jobs import owner_id
 from sew.rod.options import ExpansionOptions, provider_option
 from sew.rod.transport import RunTransport, TransportError, model_target
 from sew.topic.guards import OutboundGuard
@@ -396,3 +401,173 @@ def test_admin_provider_models_and_host_attestations(config, monkeypatch):
             "DELETE", attestations, {"provider": "openai", "account": body["account"]}
         )[2]["attestations"][0]["revoked"]
         assert "openai" not in desk.deployment.host_accounts
+
+
+def use_cli(cfg, tmp_path, monkeypatch):
+    monkeypatch.setenv("SEW_STATE_ROOT", str(cfg.host.state_root()))
+    monkeypatch.setenv("SEW_CONFIG", str(tmp_path / "sew.yaml"))
+    monkeypatch.setenv("SEW_MODE", "standalone")
+    (tmp_path / "sew.yaml").write_text(
+        yaml.safe_dump({"rod": {"auth": AUTH, "allowed_origins": [ORIGIN]}})
+    )
+
+
+def users(*args):
+    return main(["rod", "users", *args])
+
+
+def test_cli_promotes_an_auto_enrolled_login_and_one_admin_remains(
+    config, tmp_path, monkeypatch, capsys
+):
+    make, _ = config
+    cfg = make(auth=AUTH | {"unknown_identity": "researcher"})
+    with api(cfg, transport=FakeTransport()) as (call, desk):
+        operator = client(call, cfg, "operator")
+        assert operator("POST", "/v1/plans", {"request": request()})[0] == 201
+        assert desk.accounts.users()["operator"].role == "researcher"
+        use_cli(cfg, tmp_path, monkeypatch)
+        assert users("add", "--login", "operator", "--role", "admin") == 2
+        assert "already enrolled" in capsys.readouterr().err
+        assert users("set", "--login", "absent", "--role", "admin") == 2
+        assert users("set", "--login", "operator") == 2
+        assert users("set", "--login", "operator", "--role", "admin") == 0
+        (row,) = operator("GET", "/v1/admin/users")[2]["users"]
+        assert (row["role"], row["monthly_usd"]) == ("admin", 50)
+        demote = "/v1/admin/users/operator", {"role": "researcher"}
+        status, _, refusal = operator("PATCH", *demote)
+        assert status == 400 and "one admin" in refusal["error"]
+        assert users("set", "--login", "operator", "--role", "viewer") == 2
+        assert desk.accounts.users()["operator"].role == "admin"
+        assert operator("POST", "/v1/admin/users", {"login": "b", "role": "admin"})[0]
+        assert operator("PATCH", *demote)[0] == 200
+        audit = client(call, cfg, "b")("GET", "/v1/admin/audit")[2]["audit"]
+        assert [(row["user"], row["action"], row["target"]) for row in audit] == [
+            ("operator", "admin.users.patch", "operator"),
+            ("operator", "admin.users.post", "b"),
+            ("local-operator", "admin.users.set", "operator"),
+            ("operator", "enroll", "operator"),
+        ]
+
+
+def test_cli_enrollment_refuses_while_the_desk_database_is_busy(
+    config, tmp_path, monkeypatch, capsys
+):
+    make, _ = config
+    cfg = make(auth=AUTH)
+    with api(cfg, transport=FakeTransport()) as (call, desk):
+        use_cli(cfg, tmp_path, monkeypatch)
+        connect = sqlite3.connect
+        monkeypatch.setattr(sqlite3, "connect", partial(connect, timeout=0.05))
+        with closing(connect(desk.store.root / "desk.sqlite3")) as blocker:
+            blocker.execute("BEGIN IMMEDIATE")
+            assert users("add", "--login", "operator", "--role", "admin") == 2
+            assert "Nothing was changed" in capsys.readouterr().err
+            assert "operator" not in desk.accounts.users()
+            blocker.rollback()
+        assert users("add", "--login", "operator", "--role", "admin") == 0
+        [entry] = client(call, cfg, "operator")("GET", "/v1/admin/audit")[2]["audit"]
+        assert (entry["user"], entry["action"], entry["target"]) == (
+            "local-operator",
+            "admin.users.add",
+            "operator",
+        )
+
+
+def test_admin_audit_names_the_changed_target(config, monkeypatch):
+    make, _ = config
+    cfg = make(
+        auth=AUTH, worker_classes={"writer": [{"class": "fixture", "vendor": "openai"}]}
+    )
+    key = uuid4().hex
+
+    class Resolver:
+        def resolve(self, name):
+            return key, "fixture"
+
+    monkeypatch.setattr(credentials, "CredentialResolver", Resolver)
+    with api(cfg, transport=FakeTransport()) as (call, desk):
+        desk.accounts.add("admin", "admin", {})
+        admin = client(call, cfg, "admin")
+        attestation = {"provider": "openai", "account": "fixture-account"}
+        for method, route, body in (
+            ("POST", "users", {"login": "peer", "role": "researcher"}),
+            ("PATCH", "users/peer", {"per_run_usd": 2}),
+            ("PATCH", "providers", {"xai": False, "exa": True}),
+            ("PATCH", "models", {"writer": {"fixture": "test-model"}}),
+            ("POST", "zdr-attestations", attestation | {"note": "Fixture"}),
+            ("DELETE", "zdr-attestations", attestation),
+        ):
+            assert admin(method, f"/v1/admin/{route}", body)[0] in {200, 201}
+        audit = admin("GET", "/v1/admin/audit")[2]["audit"]
+        assert [row["target"] for row in reversed(audit)] == [
+            "peer",
+            "peer",
+            "exa,xai",
+            "writer",
+            "openai/fixture-account",
+            "openai/fixture-account",
+        ]
+
+
+def test_attestation_resolves_the_host_key_outside_the_desk_lock(config, monkeypatch):
+    make, _ = config
+    cfg = make(auth=AUTH)
+    held = []
+
+    def lock_free(lock):
+        acquired = []
+
+        def probe():
+            acquired.append(lock.acquire(blocking=False))
+            if acquired[0]:
+                lock.release()
+
+        thread = Thread(target=probe)
+        thread.start()
+        thread.join()
+        return acquired[0]
+
+    class Resolver:
+        def resolve(self, name):
+            held.append(desk.store.db.in_transaction or not lock_free(desk.store.lock))
+            return uuid4().hex, "fixture"
+
+    monkeypatch.setattr(credentials, "CredentialResolver", Resolver)
+    with api(cfg, transport=FakeTransport()) as (call, desk):
+        desk.accounts.add("admin", "admin", {})
+        desk.accounts.add("researcher", "researcher", {})
+        body = {"provider": "openai", "account": "fixture-account", "note": "Fixture"}
+        path = "/v1/admin/zdr-attestations"
+        assert client(call, cfg, "researcher")("POST", path, body)[0] == 403
+        assert client(call, cfg, "admin")("POST", path, body | {"extra": 1})[0] == 400
+        assert held == []
+        assert client(call, cfg, "admin")("POST", path, body)[0] == 201
+        assert held == [False]
+        assert desk.deployment.host_accounts["openai"] == "fixture-account"
+
+
+def test_zdr_run_stops_sending_when_an_admin_disables_its_provider(config, monkeypatch):
+    make, _ = config
+    cfg = make(auth=AUTH)
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+
+    def disable():
+        desk.admin.settings("providers", {"xai": False})
+
+    transport = FakeTransport(disable)
+    desk = desk_module.Desk(cfg, transport=transport)
+    try:
+        desk.accounts.add("researcher", "researcher", {})
+        owner = owner_id("researcher")
+        plan = desk.make_plan(owner, {"request": request("zdr")})
+        launch = {"confirm_token": plan["confirm_token"], "byok": {"xai": uuid4().hex}}
+        record = desk.launch(owner, launch | ACKS)
+        desk._executor.drain()
+        current = desk.run(owner, record["id"], None)
+        assert (current["state"], current["reason"]) == (
+            "failed",
+            "zdr_route_unavailable",
+        )
+        assert len(transport.calls) == 1
+    finally:
+        desk.close()

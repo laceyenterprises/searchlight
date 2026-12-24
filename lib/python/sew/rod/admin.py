@@ -105,7 +105,7 @@ class AdminSettings:
             "remaining_monthly_usd": context.remaining_monthly_usd,
         }
 
-    def change_attestation(self, body, *, actor, revoke=False):
+    def _attestation_target(self, body, revoke):
         provider, account = body.get("provider"), body.get("account")
         if (
             provider not in HOSTS
@@ -120,26 +120,34 @@ class AdminSettings:
             )
         ):
             raise RodError("Name a host provider and account.")
+        return provider, account
+
+    def attestation_binding(self, body):
+        """Fingerprint the host key for a new statement without the desk lock."""
+        provider, _ = self._attestation_target(body, False)
+        default_credential = "parallel-web" if provider == "parallel" else provider
+        credential = body.get("credential", default_credential)
+        if (
+            not isinstance(credential, str)
+            or ALIASES.get(credential, credential) != provider
+        ):
+            raise RodError("Name a host credential for the selected provider.")
+        with RunKeys("host").scope() as keys:
+            key, _ = keys.resolve(credential)
+            return credential, sha256(key.encode()).hexdigest()
+
+    def change_attestation(self, body, *, actor, revoke=False, binding=None):
+        provider, account = self._attestation_target(body, revoke)
         if revoke:
             self.attestations.revoke(provider, account)
         else:
-            default_credential = "parallel-web" if provider == "parallel" else provider
-            credential = body.get("credential", default_credential)
-            if (
-                not isinstance(credential, str)
-                or ALIASES.get(credential, credential) != provider
-            ):
-                raise RodError("Name a host credential for the selected provider.")
-            with RunKeys("host").scope() as keys:
-                key, _ = keys.resolve(credential)
-                digest = sha256(key.encode()).hexdigest()
-                self.attestations.attest(
-                    provider,
-                    account,
-                    admin=actor.login,
-                    note=body.get("note"),
-                    binding=(credential, digest),
-                )
+            self.attestations.attest(
+                provider,
+                account,
+                admin=actor.login,
+                note=body.get("note"),
+                binding=binding or self.attestation_binding(body),
+            )
         return self.attestation_status()
 
     def attestation_status(self):

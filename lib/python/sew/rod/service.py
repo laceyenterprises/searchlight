@@ -163,7 +163,7 @@ class DeskHandler(BaseHTTPRequestHandler):
             and user is not None
             and path in {"/v1/topics", "/v1/plans"}
         ):
-            if desk.accounts.enroll(user).role == "viewer":
+            if desk.enroll(user).role == "viewer":
                 raise Refusal(403, "This route requires a researcher or admin.")
         if method == "GET":
             if path == "/v1/catalog":

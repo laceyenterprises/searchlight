@@ -43,9 +43,9 @@
     },
     {
       "name": "audit",
-      "purpose": "Record desk actions with identity, digest, cost and timestamp.",
+      "purpose": "Record desk actions with identity, target, digest, cost and timestamp.",
       "primaryKey": "rowid",
-      "keyFields": ["user:TEXT", "action:TEXT", "plan_digest:TEXT", "cost_usd:REAL", "recorded_at:TEXT"],
+      "keyFields": ["user:TEXT", "action:TEXT", "plan_digest:TEXT", "cost_usd:REAL", "recorded_at:TEXT", "target:TEXT"],
       "references": []
     },
     {

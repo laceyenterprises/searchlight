@@ -324,11 +324,14 @@ class RunTransport:
         record_probe=None,
         deadline=None,
         before_send=None,
+        current_deployment=None,
     ):
         if request.keys != keys.mode:
             raise TransportError("key_mode_mismatch")
         self._request = request
         self._deployment = deployment
+        # Admin revocations and provider changes apply to the next ZDR send.
+        self._current = current_deployment or (lambda: deployment)
         self._keys = keys
         self._transport = transport or direct_transport()
         self._guard = guard
@@ -533,7 +536,7 @@ class RunTransport:
         if self._request.retention == "zdr":
             option = provider_option(
                 self._request,
-                self._deployment,
+                self._current(),
                 target.provider,
                 target.route,
                 "api",

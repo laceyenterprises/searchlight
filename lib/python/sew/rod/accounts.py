@@ -90,8 +90,10 @@ class Accounts:
             os.close(fd)
 
     def enroll(self, candidate):
+        """Return the enrolled user and whether this call added it."""
         with self._edit() as users:
-            return users.setdefault(candidate.login, candidate)
+            added = candidate.login not in users
+            return users.setdefault(candidate.login, candidate), added
 
     def add(self, login, role, caps, *, actor=None):
         user = User(login, role, **(self.defaults | caps))
@@ -110,6 +112,16 @@ class Accounts:
             current = users[login]
             changes = asdict(current) | changes
             user = User(**changes)
+            if (
+                current.role == "admin"
+                and user.role != "admin"
+                and not any(
+                    other.role == "admin"
+                    for name, other in users.items()
+                    if name != login
+                )
+            ):
+                raise RodError("At least one admin must remain.")
             users[login] = user
         return user
 

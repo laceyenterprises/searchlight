@@ -349,3 +349,26 @@ def test_timed_out_provider_then_successful_resume_charges_reservation(
         assert totals(desk) == (0, 5, 0)
     finally:
         desk.close()
+
+
+def test_single_user_restart_settles_a_proxy_reservation(budgeted, config):
+    make, _ = config
+    desk = Desk(budgeted, pipeline=ok_report)
+    try:
+        desk.accounts.add(LOGIN, "researcher", {})
+        identifier = enqueue(desk, retention="no_capture")
+        replay_calls(
+            desk.store.hooks("run", OWNER, identifier), [("a", "start"), ("a", 0.5)]
+        )
+    finally:
+        desk.close()
+    desk = Desk(make(), pipeline=ok_report)
+    try:
+        assert desk.run(OWNER, identifier, None)["reason"] == "not_resumable"
+    finally:
+        desk.close()
+    desk = Desk(budgeted, pipeline=ok_report)
+    try:
+        assert totals(desk) == (0, Decimal("0.5"), 0)
+    finally:
+        desk.close()

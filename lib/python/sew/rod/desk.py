@@ -148,15 +148,31 @@ class Desk:
             user = self.accounts.candidate(login)
         return user
 
-    def administer(self, user, method, resource, login, body):
+    def enroll(self, user):
         with self.store.transaction():
-            if (
-                user is None
-                or self.accounts is None
-                or (current := self.accounts.users().get(user.login)) is None
-                or current.role != "admin"
-            ):
-                raise Refusal(403, "An enrolled admin is required.")
+            enrolled, added = self.accounts.enroll(user)
+            if added:
+                self.store.audit(owner_id(user.login), "enroll", target=user.login)
+        return enrolled
+
+    def _require_admin(self, user):
+        if (
+            user is None
+            or self.accounts is None
+            or (current := self.accounts.users().get(user.login)) is None
+            or current.role != "admin"
+        ):
+            raise Refusal(403, "An enrolled admin is required.")
+
+    def administer(self, user, method, resource, login, body):
+        binding = None
+        if resource == "zdr-attestations" and login is None and method == "POST":
+            # Resolving a host key can call a secret plugin, so do it before
+            # taking the desk lock. The role is checked again inside it.
+            self._require_admin(user)
+            binding = self.admin.attestation_binding(body)
+        with self.store.transaction():
+            self._require_admin(user)
             if resource == "users":
                 if method == "GET" and login is None:
                     return 200, {
@@ -214,7 +230,7 @@ class Desk:
                 result = (
                     (201 if method == "POST" else 200),
                     self.admin.change_attestation(
-                        body, actor=user, revoke=method == "DELETE"
+                        body, actor=user, revoke=method == "DELETE", binding=binding
                     ),
                 )
             elif resource == "audit" and login is None and method == "GET":
@@ -222,8 +238,16 @@ class Desk:
             else:
                 raise missing()
             if method != "GET":
+                if resource == "users":
+                    target = login or body["login"]
+                elif resource == "zdr-attestations":
+                    target = f"{body['provider']}/{body['account']}"
+                else:
+                    target = ",".join(sorted(body))
                 self.store.audit(
-                    owner_id(user.login), f"admin.{resource}.{method.lower()}"
+                    owner_id(user.login),
+                    f"admin.{resource}.{method.lower()}",
+                    target=target,
                 )
             return result
 
@@ -591,6 +615,7 @@ class Desk:
                 "run_budget_exhausted",
                 "zdr_preflight_unavailable",
                 "zdr_attestation_required",
+                "zdr_route_unavailable",
                 "collection_failed",
                 "never_send_blocked",
                 "model_call_failed",

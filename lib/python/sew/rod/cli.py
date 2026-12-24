@@ -30,11 +30,12 @@ from .drafts import (
     ExpansionCall,
     ExpansionFailure,
     ExpansionNotSent,
+    ExpansionRefused,
     ExpansionReply,
     expand,
     freeze,
 )
-from .jobs import audit_cli_enrollment, prepare_state_root
+from .jobs import cli_audit, prepare_state_root
 from .options import ExpansionOptions, catalog, kit_catalog
 from .planner import plan
 from .request import RodError, decode_json, load_request, read_json
@@ -143,7 +144,9 @@ def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
                 [target],
                 guard=call.guard,
                 cap=call.options.max_usd,
-                transport=UrllibTransport(follow_redirects=False),
+                transport=UrllibTransport(
+                    follow_redirects=False, return_http_errors=True
+                ),
             )
         except RodError as exc:
             raise ExpansionNotSent(str(exc)) from None
@@ -159,11 +162,11 @@ def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
             except TransportError as exc:
                 raise ExpansionFailure(str(exc)) from None
             if response.status_code == 429:
-                raise ExpansionFailure(
+                raise ExpansionRefused(
                     "The expansion provider rate limited the request."
                 )
             if response.status_code in {401, 403}:
-                raise ExpansionFailure(
+                raise ExpansionRefused(
                     "The expansion provider rejected the API credential."
                 )
             if response.status_code != 200:
@@ -370,7 +373,7 @@ def _serve(_args) -> int:
     return 0
 
 
-def _add_user(args) -> int:
+def _change_user(args) -> int:
     from .accounts import Accounts
     from .config import load_enrollment_config
 
@@ -381,9 +384,17 @@ def _add_user(args) -> int:
         for field in ("monthly_usd", "per_run_usd")
         if getattr(args, field) is not None
     }
-    Accounts(root, defaults).add(args.login, args.role, caps)
-    audit_cli_enrollment(root)
-    print("User enrolled.")
+    accounts = Accounts(root, defaults)
+    command = args.rod_users_command
+    changes = caps | ({"role": args.role} if args.role else {})
+    if command == "set" and not changes:
+        raise RodError("Supply a role or budget cap to change.")
+    with cli_audit(root, f"admin.users.{command}", args.login):
+        if command == "add":
+            accounts.add(args.login, args.role, caps)
+        else:
+            accounts.update(args.login, changes, actor=None)
+    print("User enrolled." if command == "add" else "User updated.")
     return 0
 
 
@@ -523,4 +534,12 @@ def register(sub) -> None:
     adding.add_argument("--role", choices=USER_ROLES, required=True)
     adding.add_argument("--monthly-usd", type=float)
     adding.add_argument("--per-run-usd", type=float)
-    adding.set_defaults(func=_add_user)
+    adding.set_defaults(func=_change_user)
+    setting = user_commands.add_parser(
+        "set", help="change an enrolled login's role or budget caps"
+    )
+    setting.add_argument("--login", required=True)
+    setting.add_argument("--role", choices=USER_ROLES)
+    setting.add_argument("--monthly-usd", type=float)
+    setting.add_argument("--per-run-usd", type=float)
+    setting.set_defaults(func=_change_user)

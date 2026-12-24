@@ -321,6 +321,7 @@ def run_pipeline(control, document, byok):
             deadline=deadline,
             record_probe=save_probe,
             before_send=control.check,
+            current_deployment=lambda: control.desk.deployment,
         )
         local = None
         try:
