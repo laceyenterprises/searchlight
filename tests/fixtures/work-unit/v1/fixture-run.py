@@ -8,7 +8,8 @@ from sew.kernel.fixture import fixture_main
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--controls", type=Path, help="shared control directory")
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    raise SystemExit(fixture_main(args.bundle, args.out))
+    raise SystemExit(fixture_main(args.bundle, args.out, args.controls))

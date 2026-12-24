@@ -1270,14 +1270,26 @@ stdout. A prefix with arguments can be quoted as one `--kernel-command` value.
 
 ```sh
 sew insight unit conformance --kernel local
-sew insight unit conformance --kernel host
-sew insight unit conformance --kernel command --kernel-command 'kernel-cli unit'
+sew insight unit conformance --kernel host --fixture-controls /absolute/path/to/control-dir
+sew insight unit conformance --kernel command --kernel-command 'kernel-cli unit' \
+  --fixture-controls /absolute/path/to/control-dir
 sew insight unit run --bundle /path/to/bundle --out /path/to/attempt-output
 ```
 
 `unit conformance` defaults to `--kernel local` and prints one pass or fail per
 vector. Host and Command runs require the synthetic app registration and a
-shared private `WORK_UNIT_FIXTURE_CONTROL_DIR`.
+shared private control directory. Bind `fixture-run` to this prefix so the
+runner gets the directory even when the host clears the environment.
+
+```sh
+python3 /absolute/path/to/fixture-run.py --controls /absolute/path/to/control-dir
+```
+
+Pass the same directory to the conformance client with `--fixture-controls`
+and configure any fixture admission the host runs to use it. The runner and
+client fall back to `WORK_UNIT_FIXTURE_CONTROL_DIR` when their respective flags
+are omitted. Local conformance allocates a temporary directory if neither
+`--fixture-controls` nor the variable is set.
 [Fixture setup](../../tests/fixtures/work-unit/v1/README.md)
 
 The registered `searchlight` command `insight-unit` runs `unit run`. Its `--bundle`
