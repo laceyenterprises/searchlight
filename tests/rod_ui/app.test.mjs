@@ -373,7 +373,10 @@ function openRun(app) {
 for (const [action, endpoint] of [["cancel-run", "cancel"], ["resume-run", "resume"], ["toggle-sharing", "sharing"]]) {
   test(`a late ${action} response leaves the next run selected`, async (t) => {
     const pending = deferred();
-    const runs = [{ id: "first", state: "held", retention: "standard" }, { id: "second", state: "succeeded" }];
+    const runs = [
+      { id: "first", state: "held", retention: "standard", can_write: true },
+      { id: "second", state: "succeeded" },
+    ];
     const app = await browser(t, (_, path) => {
       if (path === "/v1/runs") return reply({ runs });
       if (path === "/v1/runs/first") return reply(runs[0]);
@@ -498,7 +501,7 @@ test("admin saves refresh the catalog, budget and form evaluation", async (t) =>
 
 test("changing the effective topic ID clears the ZDR attestation but keeps the expansion key", async (t) => {
   const app = await browser(t, (_, path, body) => {
-    if (path === "/v1/topics" && body.request.zdr_self_attested.includes("openai")) {
+    if (path === "/v1/topics" && body.zdr_self_attested.includes("openai")) {
       return reply({ id: "draft", state: "expanding" });
     }
     if (path === "/v1/topics") return reply({ error: "The key needs a ZDR self-attestation." }, 400);
@@ -529,7 +532,7 @@ test("changing the effective topic ID clears the ZDR attestation but keeps the e
   await setImmediate();
   const bodies = app.requests.filter(([, path]) => path === "/v1/topics").map(([, , body]) => body);
   assert.deepEqual(bodies.map((body) => body.topic.topic), ["museum-lighting", "revised-topic"]);
-  assert.deepEqual(bodies.map((body) => body.request.zdr_self_attested), [["openai"], []]);
+  assert.deepEqual(bodies.map((body) => body.zdr_self_attested), [["openai"], []]);
   assert.deepEqual(bodies[1].byok, bodies[0].byok);
   assert.match(app.get("error").textContent, /needs a ZDR self-attestation/);
 });
