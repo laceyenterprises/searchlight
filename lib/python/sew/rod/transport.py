@@ -369,12 +369,8 @@ class RunTransport:
                 raise RodError(option["reason"])
             if request.retention == "zdr":
                 rule = self._rule(target)
-                if request.keys == "host" and rule.basis == "account_attested":
-                    digest = deployment.host_account_keys.get(target.credential)
-                    if digest is not None:
-                        key, _ = keys.resolve(target.credential)
-                        if sha256(key.encode()).hexdigest() != digest:
-                            raise TransportError("zdr_attestation_required")
+                if not self._host_key_attested(target, rule, deployment):
+                    raise TransportError("zdr_attestation_required")
                 if target.provider == "firecrawl" and (
                     endpoint.path,
                     target.route,
@@ -406,6 +402,16 @@ class RunTransport:
 
     def _rule(self, target):
         return find_rule(self._deployment, target.provider, target.route)
+
+    def _host_key_attested(self, target, rule, deployment):
+        """Whether this run's host key is the one bound to the account attestation."""
+        if self._keys.mode != "host" or rule.basis != "account_attested":
+            return True
+        digest = deployment.host_account_keys.get(target.credential)
+        if digest is None:
+            return True
+        key, _ = self._keys.resolve(target.credential)
+        return sha256(key.encode()).hexdigest() == digest
 
     def _stop(self, reason):
         self._failed = reason
@@ -539,9 +545,10 @@ class RunTransport:
             self._stop("unplanned_provider_route")
         rule = None
         if self._request.retention == "zdr":
+            current = self._current()
             option = provider_option(
                 self._request,
-                self._current(),
+                current,
                 target.provider,
                 target.route,
                 "api",
@@ -550,6 +557,9 @@ class RunTransport:
             if not option["available"]:
                 self._stop("zdr_route_unavailable")
             rule = self._rule(target)
+            # A host key rotated and re-attested mid-run supersedes this run's key.
+            if not self._host_key_attested(target, rule, current):
+                self._stop("zdr_attestation_required")
             json_body = apply_controls(target, rule, json_body)
         self._guard.check([url, dict(headers), json_body])
         response = self._send(

@@ -26,6 +26,7 @@ from test_rod_service import (
     QUESTION,
     TOPIC,
     FakeTransport,
+    Hooks,
     Queue,
     api,
     request,
@@ -401,6 +402,87 @@ def test_admin_provider_models_and_host_attestations(config, monkeypatch):
             "DELETE", attestations, {"provider": "openai", "account": body["account"]}
         )[2]["attestations"][0]["revoked"]
         assert "openai" not in desk.deployment.host_accounts
+
+
+def test_malformed_admin_target_and_provider_are_refused_with_400(config):
+    make, _ = config
+    cfg = make(auth=AUTH, byok_self_attestation=False)
+    with api(cfg, transport=FakeTransport()) as (call, desk):
+        desk.accounts.add("admin", "admin", {})
+        admin = client(call, cfg, "admin")
+        attestations = "/v1/admin/zdr-attestations"
+        for method, path, body in (
+            ("PATCH", "/v1/admin/users/%ff", {"role": "viewer"}),
+            ("POST", "/v1/keys/check", {"provider": [], "key": uuid4().hex}),
+            ("POST", "/v1/keys/check", {"provider": {}}),
+            ("POST", attestations, {"provider": [], "account": "fixture-account"}),
+            ("DELETE", attestations, {"provider": [], "account": "fixture-account"}),
+            ("POST", attestations, {"provider": {}, "account": "fixture-account"}),
+        ):
+            status, _, refusal = admin(method, path, body)
+            assert (status, sorted(refusal)) == (400, ["error"]), (method, path)
+        assert desk.accounts.users().keys() == {"admin"}
+        assert admin("GET", attestations)[2]["attestations"] == []
+
+
+def test_zdr_run_refuses_a_send_after_its_host_key_is_rotated(config, monkeypatch):
+    make, _ = config
+    cfg = make(auth=AUTH)
+    keys = {"current": uuid4().hex}
+
+    class Resolver:
+        def resolve(self, name):
+            return keys["current"], "fixture"
+
+    monkeypatch.setattr(credentials, "CredentialResolver", Resolver)
+    with api(cfg, transport=FakeTransport()) as (call, desk):
+        desk.accounts.add("admin", "admin", {})
+        admin = client(call, cfg, "admin")
+        path = "/v1/admin/zdr-attestations"
+        body = {"provider": "openai", "account": "fixture-account", "note": "Fixture"}
+        assert admin("POST", path, body)[0] == 201
+        options = ExpansionOptions(retention="zdr", keys="host")
+        target = model_target(desk.deployment.expansion)
+        provider, events = FakeTransport(), []
+
+        def send():
+            return transport.request(
+                "POST",
+                target.url,
+                headers={},
+                json_body={"model": target.model, "input": "fixture"},
+                timeout_seconds=5,
+            )
+
+        with RunKeys("host").scope() as run_keys:
+            transport = RunTransport(
+                options,
+                desk.deployment,
+                run_keys,
+                [target],
+                guard=OutboundGuard(()),
+                cap=5,
+                transport=provider,
+                hooks=Hooks(events),
+                current_deployment=lambda: desk.deployment,
+            )
+            transport.preflight()
+            transport.meter_http.set(lambda *_: 0.01)
+            assert send().status_code == 200
+            # Re-attesting with the same key keeps the run sending.
+            assert admin("POST", path, body)[0] == 201
+            assert send().status_code == 200
+            keys["current"] = uuid4().hex
+            assert admin("POST", path, body)[0] == 201
+            with pytest.raises(TransportError) as refusal:
+                send()
+            assert refusal.value.reason == "zdr_attestation_required"
+            assert transport.failure == "zdr_attestation_required"
+            with pytest.raises(TransportError):
+                send()
+            transport.close()
+        assert len(provider.calls) == 2
+        assert [event[0] for event in events] == ["start", "finish"] * 2
 
 
 def use_cli(cfg, tmp_path, monkeypatch):
