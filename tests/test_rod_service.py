@@ -8,7 +8,7 @@ from http.client import HTTPConnection
 from importlib.resources import files
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from threading import Thread
+from threading import Event, Thread
 from time import monotonic, sleep
 from uuid import uuid4
 
@@ -605,6 +605,7 @@ def test_api_plan_confirmation_and_private_reports(
         assert client("GET", path + "/evidence")[0] == 404
         assert client("PATCH", path + "/sharing", {"sharing": "team"})[0] == 400
         bundle = client("GET", path + "/report?format=bundle")[2]
+        assert bundle.pop("expires_in_ms") == 3_600_000
         assert bundle["json"]["receipt"] == result[2]["receipt"]
         card = bundle["json"]["grade_card"]
         assert card["evidence"] == {
@@ -618,17 +619,18 @@ def test_api_plan_confirmation_and_private_reports(
         assert card["zdr_basis"] == bundle["json"]["cost_receipt"]["zdr_basis"]
         assert "cannot be reproduced" in bundle["md"]
         assert "cannot be reproduced" in bundle["html"]
-        clock[0] = 3599.99
+        clock[0] = 3599.5
+        live_bundle = {**bundle, "expires_in_ms": 500}
         for kind in ("md", "json", "html", "bundle"):
             url = path + f"/report?format={kind}"
             status, response_headers, value = client("GET", url)
             assert status == 200
             assert response_headers["Cache-Control"] == "no-store"
-            assert value == (bundle if kind == "bundle" else bundle[kind])
+            assert value == (live_bundle if kind == "bundle" else bundle[kind])
             if kind == "html":
                 assert response_headers["Content-Security-Policy"] == HTML_POLICY
             assert client("GET", url, **{"Sec-Fetch-Site": "cross-site"})[0] == 403
-        assert client("GET", path + "/report?format=bundle")[2] == bundle
+        assert client("GET", path + "/report?format=bundle")[2] == live_bundle
         if removal == "discard":
             assert client("POST", path + "/discard", {})[0] == 200
         else:
@@ -639,6 +641,118 @@ def test_api_plan_confirmation_and_private_reports(
         if artifact.is_file():
             for canary in (QUESTION, secret, "fixture confidentiality canary"):
                 assert canary.encode() not in artifact.read_bytes()
+
+
+def test_run_admission_replays_after_response_loss(config):
+    make, env = config
+    cfg = make(
+        auth={
+            "mode": "proxy-header+secret",
+            "secret_env": "DESK_TEST_SECRET",
+            "unknown_identity": "researcher",
+        }
+    )
+    headers = {
+        "Origin": ORIGIN,
+        "Content-Type": "application/json",
+        "Tailscale-User-Login": "owner",
+        "X-Rod-Proxy-Secret": env["DESK_TEST_SECRET"],
+    }
+    with api(cfg, transport=FakeTransport()) as (call, desk):
+        status, _, planned = call("POST", "/v1/plans", {"request": request()}, headers)
+        assert status == 201
+        admission = {
+            "confirm_token": planned["confirm_token"],
+            "idempotency_key": uuid4().hex,
+        }
+        # The client retries without the original key material after admission.
+        status, _, first = call(
+            "POST", "/v1/runs", {**admission, "byok": {"xai": uuid4().hex}}, headers
+        )
+        assert status == 202
+        status, _, replay = call("POST", "/v1/runs", admission, headers)
+        assert status == 202 and replay["id"] == first["id"]
+        recovery = "/v1/runs/recover"
+        other = {**headers, "Tailscale-User-Login": "other"}
+        assert call("POST", "/v1/runs", admission, other)[0] == 409
+        assert call("POST", recovery, admission, other)[2] == {"run": None}
+        status, _, recovered = call("POST", recovery, admission, headers)
+        assert status == 200 and recovered["run"]["id"] == first["id"]
+
+        status, _, pending = call("POST", "/v1/plans", {"request": request()}, headers)
+        assert status == 201
+        unadmitted = {**admission, "confirm_token": pending["confirm_token"]}
+        for _ in range(2):
+            status, _, result = call("POST", recovery, unadmitted, headers)
+            assert status == 200 and result == {"run": None}
+        # Recovery won the race against a delayed launch request.
+        assert call("POST", "/v1/runs", unadmitted, headers)[0] == 409
+        assert len(desk.store.rows("jobs")) == 1
+        with desk.store.lock:
+            assert desk.store.db.execute(
+                "SELECT id FROM budget_operations WHERE operation = 'run'"
+            ).fetchall() == [(first["id"],)]
+
+
+def test_topic_admission_replays_only_for_the_same_owner(config, monkeypatch):
+    make, env = config
+    cfg = make(
+        auth={
+            "mode": "proxy-header+secret",
+            "secret_env": "DESK_TEST_SECRET",
+            "unknown_identity": "researcher",
+        }
+    )
+    headers = {
+        "Origin": ORIGIN,
+        "Content-Type": "application/json",
+        "Tailscale-User-Login": "owner",
+        "X-Rod-Proxy-Secret": env["DESK_TEST_SECRET"],
+    }
+    calls = []
+
+    def expand(topic):
+        calls.append(topic)
+        return ExpansionReply({"questions": [QUESTION]})
+
+    with api(cfg, expander=expand, transport=FakeTransport()) as (call, desk):
+        body = {"topic": TOPIC, "idempotency_key": uuid4().hex}
+        parsing, release = Event(), Event()
+        parse = desk_module._topic
+
+        def paused_topic(value):
+            if not parsing.is_set():
+                parsing.set()
+                assert release.wait(5)
+            return parse(value)
+
+        monkeypatch.setattr(desk_module, "_topic", paused_topic)
+        first = []
+        in_flight = Thread(
+            target=lambda: first.append(call("POST", "/v1/topics", body, headers))
+        )
+        in_flight.start()
+        try:
+            assert parsing.wait(5)
+            assert call("GET", "/v1/runs", headers=headers)[0] == 200
+            status, _, admitted = call("POST", "/v1/topics", body, headers)
+        finally:
+            release.set()
+            in_flight.join(5)
+        assert not in_flight.is_alive()
+        assert status == 202
+        assert first[0][0] == 202 and first[0][2]["id"] == admitted["id"]
+        status, _, replay = call("POST", "/v1/topics", body, headers)
+        assert status == 202 and replay["id"] == admitted["id"]
+        other = {**headers, "Tailscale-User-Login": "other"}
+        status, _, distinct = call("POST", "/v1/topics", body, other)
+        assert status == 202 and distinct["id"] != admitted["id"]
+        for record, who in ((admitted, headers), (distinct, other)):
+            eventually(
+                lambda: call("GET", f"/v1/topics/{record['id']}", headers=who),
+                lambda reply: reply[2]["state"] == "awaiting_review",
+            )
+        assert len(calls) == len(desk.store.rows("topics")) == 2
 
 
 def test_frozen_topic_revision_and_private_visibility(config):
@@ -687,21 +801,31 @@ def test_frozen_topic_revision_and_private_visibility(config):
                 call("GET", path, headers={**headers, "Sec-Fetch-Site": fetch})[0]
                 == 403
             )
-        assert call("POST", path + "/questions", {}, headers)[2]["state"] == "frozen"
+        frozen = call("POST", path + "/questions", {}, headers)[2]
+        assert frozen["state"] == "frozen"
         status, _, plan = call("POST", "/v1/plans", {"request": work}, headers)
         assert (
             status == 201
             and plan["plan"]["frozen_set"]["questions"][0]["text"] == QUESTION
         )
-        assert (
-            call(
-                "POST",
-                path + "/questions",
-                {"questions": ["What changed in the revised standard?"]},
-                headers,
-            )[0]
-            == 200
+        revised_questions = ["What changed in the revised standard?"]
+        status, _, revised = call(
+            "POST",
+            path + "/questions",
+            {"questions": revised_questions, "expected_revision": frozen["revision"]},
+            headers,
         )
+        assert status == 200
+        status, _, _ = call(
+            "POST",
+            path + "/questions",
+            {"questions": [QUESTION], "expected_revision": frozen["revision"]},
+            headers,
+        )
+        assert status == 409
+        _, _, current = call("GET", path, headers=headers)
+        assert current["revision"] == revised["revision"]
+        assert [item["text"] for item in current["frozen_set"]["questions"]] == revised_questions
         assert (
             call(
                 "POST",
@@ -835,7 +959,24 @@ def test_restart_host_byok_and_private(config, monkeypatch):
         host, byok, *private = with_restart
         second._executor.drain()
         assert second.run(OWNER, host, None)["state"] == "succeeded"
-        assert second.run(OWNER, byok, None)["reason"] == "keys_required"
+        with monkeypatch.context() as patch:
+            def load_policy(_desk):
+                pytest.fail("Held-run status must use the base setup catalog")
+
+            patch.setattr(Desk, "deployment", property(load_policy))
+            held = second.run(OWNER, byok, None)
+            assert held["reason"] == "keys_required"
+            assert held["can_write"] is True
+            assert held["key_providers"] == ["xai"]
+            patch.setattr(
+                second, "config", replace(cfg, deployment=replace(cfg.deployment, setups={}))
+            )
+            unavailable = second.run(OWNER, byok, None)
+            assert unavailable["reason"] == held["reason"]
+            assert unavailable["receipt"] == held["receipt"]
+            assert unavailable["can_write"] is True
+            assert "no longer available" in unavailable["resume_unavailable"]
+            assert "key_providers" not in unavailable
         assert all(
             second.run(OWNER, identifier, None)["reason"] == "not_resumable"
             for identifier in private

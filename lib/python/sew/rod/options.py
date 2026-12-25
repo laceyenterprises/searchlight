@@ -8,6 +8,7 @@ from datetime import date
 from math import ceil
 
 from .budget import BudgetContext
+from .credentials import HOSTS
 from .deployment import RETENTION_MODES, Deployment, ModelRoute, Setup
 from .estimate import estimate, judge_pair, private_collection_upper, setup_range, steps
 from .kits import DILIGENCE_LIMITS, ROUTES, Kit
@@ -521,4 +522,10 @@ def catalog(deployment: Deployment) -> dict:
             key for key in ("host", "byok") if _keys(deployment, key)["available"]
         ],
         "byok_self_attestation": deployment.byok_self_attestation,
+        "key_providers": sorted(HOSTS),
+        "expansion": {
+            "provider": deployment.expansion.provider,
+            "model": deployment.expansion.model,
+            "max_usd": ExpansionOptions().max_usd,
+        },
     }

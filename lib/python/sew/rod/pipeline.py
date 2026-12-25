@@ -22,7 +22,7 @@ from ..topic.brief import _question_brief
 from ..topic.citations import check_answer
 from ..topic.grade import _redact_stance_text, stance_pairs, source_tier
 from ..topic.guards import OutboundGuard
-from .credentials import DirectKeyUnavailable, RunKeys
+from .credentials import ALIASES, DirectKeyUnavailable, RunKeys
 from .deployment import ModelRoute
 from .estimate import GRADE_TOKENS, QUERY_TOKENS, REPORT_TOKENS
 from .jobs import TERMINAL, encode
@@ -194,6 +194,24 @@ def _targets(document, deployment):
             if "model" in step
         ),
     ]
+
+
+def key_providers(document, deployment):
+    """List the provider keys a BYOK plan needs, without reading any key."""
+    if document["keys"] != "byok":
+        return []
+    try:
+        targets = _targets(document, deployment)
+    except TransportError:
+        # Launch reports the unusable route with its own reason.
+        return []
+    return sorted(
+        {
+            ALIASES.get(target.credential, target.credential)
+            for target in targets
+            if target.credential
+        }
+    )
 
 
 def validate_execution(document, deployment):
