@@ -111,8 +111,18 @@ def _redact_tokens(value: Any, tokens: tuple[str, ...]) -> Any:
     return value
 
 
+def normalize_diagnostic_detail(detail: object) -> str | None:
+    if not isinstance(detail, str):
+        return None
+    printable = "".join(char for char in detail if char.isprintable() or char.isspace())
+    return " ".join(printable.split())[-300:].lstrip() or None
+
+
 class JudgeTransportError(ValueError):
-    """The harness did not provide one strict judge response."""
+    """The harness did not provide one strict judge response.
+
+    Detail, when present, is a scrubbed single-line diagnostic.
+    """
 
     def __init__(
         self,
@@ -120,10 +130,12 @@ class JudgeTransportError(ValueError):
         *,
         retryable_reply: bool = False,
         exit_code: int | None = None,
+        detail: str | None = None,
     ) -> None:
         super().__init__(reason)
         self.retryable_reply = retryable_reply
         self.exit_code = exit_code
+        self.detail = detail
 
 
 class HarnessUsageLimit(JudgeTransportError):
@@ -575,7 +587,7 @@ class HarnessJudgeTransport:
                     "ANTHROPIC_API_KEY",
                     "OPENAI_API_KEY",
                 )
-                if self.environment is not None and source_env.get(key)
+                if source_env.get(key)
             ]
             if self.environment is not None:
                 source_env = {**source_env, "HOME": str(cwd)}
@@ -634,13 +646,16 @@ class HarnessJudgeTransport:
                         self._codex_broker_auth(
                             codex_home, cwd / "broker-log", deadline
                         )
-                        tokens = json.loads(
+                        auth = json.loads(
                             (codex_home / "auth.json").read_text(encoding="utf-8")
-                        )["tokens"]
+                        )
                         broker_tokens.extend(
                             value
-                            for key in ("access_token", "id_token")
-                            if isinstance(value := tokens.get(key), str) and value
+                            for value in (
+                                *auth["tokens"].values(),
+                                auth.get("OPENAI_API_KEY"),
+                            )
+                            if isinstance(value, str) and value
                         )
                 except broker_auth.BrokerAuthError:
                     self._fail_broker_auth(cwd / "broker-log", tuple(broker_tokens))
@@ -841,6 +856,7 @@ class HarnessJudgeTransport:
         if outcome.timed_out:
             self._fail("timed_out", secrets)
         if outcome.exit_code != 0 or summary.reported_error:
+            detail = None
             if self.work_unit:
                 diagnostics = "\n".join((*summary.error_messages, outcome.stderr_tail))
                 if AUTH_ERROR_RE.search(diagnostics):
@@ -849,10 +865,13 @@ class HarnessJudgeTransport:
                     raise HarnessUsageLimit()
                 if PROVIDER_ERROR_RE.search(diagnostics):
                     self._fail("provider_unavailable", secrets)
+                scrubbed = scrub_text(_redact_tokens(diagnostics, secrets))
+                detail = normalize_diagnostic_detail(scrubbed)
             self._fail(
                 "process_failed",
                 secrets,
                 exit_code=outcome.exit_code if self.work_unit else None,
+                detail=detail,
             )
         try:
             response = _redact_tokens(_parse_judge_json(raw_reply or ""), secrets)
@@ -953,6 +972,7 @@ class HarnessJudgeTransport:
         tokens: tuple[str, ...] = (),
         *,
         exit_code: int | None = None,
+        detail: str | None = None,
     ) -> None:
         safe_reason = _redact_tokens(reason, tokens)
         self.last_error = safe_reason
@@ -960,6 +980,7 @@ class HarnessJudgeTransport:
             safe_reason,
             retryable_reply=reason == "response_not_json" and not self.retry_non_json,
             exit_code=exit_code,
+            detail=detail,
         )
 
 
