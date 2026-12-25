@@ -13,7 +13,7 @@ import pytest
 import yaml
 
 from sew.cli import main
-from sew.rod import credentials, desk as desk_module, service
+from sew.rod import cli, credentials, desk as desk_module, service
 from sew.rod.credentials import RunKeys
 from sew.rod.drafts import ExpansionReply
 from sew.rod.jobs import owner_id
@@ -425,7 +425,7 @@ def test_malformed_admin_target_and_provider_are_refused_with_400(config):
         assert admin("GET", attestations)[2]["attestations"] == []
 
 
-def test_zdr_run_refuses_a_send_after_its_host_key_is_rotated(config, monkeypatch):
+def test_zdr_run_refuses_reattestation_before_call_admission(config, monkeypatch):
     make, _ = config
     cfg = make(auth=AUTH)
     keys = {"current": uuid4().hex}
@@ -443,7 +443,20 @@ def test_zdr_run_refuses_a_send_after_its_host_key_is_rotated(config, monkeypatc
         assert admin("POST", path, body)[0] == 201
         options = ExpansionOptions(retention="zdr", keys="host")
         target = model_target(desk.deployment.expansion)
-        provider, events = FakeTransport(), []
+        def read_attestation():
+            # The admin HTTP handler takes the desk lock on its own thread.
+            assert admin("GET", path)[0] == 200
+
+        provider, events = FakeTransport(event=read_attestation), []
+        rotate_before_admission = False
+
+        class Guard(OutboundGuard):
+            def check(self, payload):
+                super().check(payload)
+                if rotate_before_admission:
+                    # Wait for the admin thread to commit before admission resumes.
+                    keys["current"] = uuid4().hex
+                    assert admin("POST", path, body)[0] == 201
 
         def send():
             return transport.request(
@@ -460,11 +473,12 @@ def test_zdr_run_refuses_a_send_after_its_host_key_is_rotated(config, monkeypatc
                 desk.deployment,
                 run_keys,
                 [target],
-                guard=OutboundGuard(()),
+                guard=Guard(()),
                 cap=5,
                 transport=provider,
                 hooks=Hooks(events),
                 current_deployment=lambda: desk.deployment,
+                admission_lock=desk.store.lock,
             )
             transport.preflight()
             transport.meter_http.set(lambda *_: 0.01)
@@ -472,8 +486,11 @@ def test_zdr_run_refuses_a_send_after_its_host_key_is_rotated(config, monkeypatc
             # Re-attesting with the same key keeps the run sending.
             assert admin("POST", path, body)[0] == 201
             assert send().status_code == 200
-            keys["current"] = uuid4().hex
-            assert admin("POST", path, body)[0] == 201
+            assert len(provider.calls) == 2
+            assert [event[0] for event in events] == ["start", "finish"] * 2
+            rotate_before_admission = True
+            provider.calls.clear()
+            events.clear()
             with pytest.raises(TransportError) as refusal:
                 send()
             assert refusal.value.reason == "zdr_attestation_required"
@@ -481,8 +498,54 @@ def test_zdr_run_refuses_a_send_after_its_host_key_is_rotated(config, monkeypatc
             with pytest.raises(TransportError):
                 send()
             transport.close()
-        assert len(provider.calls) == 2
-        assert [event[0] for event in events] == ["start", "finish"] * 2
+        assert provider.calls == []
+        assert events == []
+
+
+def test_desk_zdr_expansion_refuses_reattestation_after_setup(config, monkeypatch):
+    make, _ = config
+    cfg = make(auth=AUTH)
+    key = uuid4().hex
+
+    class Resolver:
+        def resolve(self, name):
+            return key, "fixture"
+
+    provider = FakeTransport()
+    monkeypatch.setattr(credentials, "CredentialResolver", Resolver)
+    monkeypatch.setattr(cli, "UrllibTransport", lambda **_: provider)
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    original_preflight = RunTransport.preflight
+    updates = []
+
+    def rotate_after_preflight(transport):
+        nonlocal key
+        original_preflight(transport)
+        key = uuid4().hex
+        updates.append(admin("POST", path, body)[0])
+
+    monkeypatch.setattr(RunTransport, "preflight", rotate_after_preflight)
+    with api(cfg) as (call, desk):
+        desk.accounts.add("admin", "admin", {})
+        admin = client(call, cfg, "admin")
+        path = "/v1/admin/zdr-attestations"
+        body = {"provider": "openai", "account": "fixture-account", "note": "Fixture"}
+        assert admin("POST", path, body)[0] == 201
+
+        status, _, draft = admin(
+            "POST", "/v1/topics", {"topic": TOPIC, "retention": "zdr", **ACKS}
+        )
+        assert status == 202
+        desk._expansions.drain()
+        status, _, result = admin("GET", f"/v1/topics/{draft['id']}")
+        assert status == 200
+        assert updates == [201]
+        assert provider.calls == []
+        assert result["reason"] == "expansion_failed"
+        assert result["receipt"]["cost_usd"] == 0.0
+        spent, reserved = desk.store.budget_totals(owner_id("admin"))
+        assert spent == {"host": 0, "byok": 0}
+        assert reserved == 0
 
 
 def use_cli(cfg, tmp_path, monkeypatch):

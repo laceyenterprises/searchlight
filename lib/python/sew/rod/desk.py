@@ -5,6 +5,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from datetime import UTC, datetime
+from functools import partial
 from hashlib import sha256
 from uuid import uuid4
 
@@ -462,7 +463,11 @@ class Desk:
             result = expand(
                 draft.topic,
                 self.deployment,
-                model=self.expander or _direct_expansion,
+                model=self.expander or partial(
+                    _direct_expansion,
+                    current_deployment=lambda: self.deployment,
+                    admission_lock=self.store.lock,
+                ),
                 options=options,
                 hooks=hooks,
                 budget_context=context,

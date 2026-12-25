@@ -6,4 +6,4 @@ Launches and topic expansions share the same monthly limit. Admission reserves t
 
 Offline API and ledger tests cover proxy secrets, enrollment, roles, sharing, cap refusal, concurrent admission, cancellation and recovery. Initial public enrollment is deferred to a plan or expansion submission so catalog reads and option evaluation stay read-only. A rotated host key needs a renewed ZDR attestation. Existing jobs predate reservations and are not billed retroactively.
 
-A running ZDR job also rechecks its host-key binding before each send. If an admin rotates the host key and re-attests the account mid-run, the next send is refused with `zdr_attestation_required` and costs nothing.
+The desk checks the current host-key binding when admitting each ZDR run or topic expansion content call. Admission and admin re-attestation share the desk lock, which is released before provider I/O. A superseded key is refused with `zdr_attestation_required`. Run metering never starts for that call, and a refused expansion settles at zero cost.
