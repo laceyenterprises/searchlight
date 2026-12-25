@@ -135,7 +135,7 @@ def run_collection_task(
                 metered.get("output", 0) + metered.get("reasoning", 0),
                 cached,
                 metered.get("cache_write"),
-                "subscription" if auth_mode == "broker" else "metered-api",
+                "subscription" if record["auth"] == "subscription" else "metered-api",
             )
 
     else:

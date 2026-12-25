@@ -55,6 +55,7 @@ from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost, pricing_date
 from ..harnesses import grok as grok_harness
 from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
+from ..harnesses.codex import SPEC as CODEX_SPEC
 from ..providers import (
     CredentialResolver,
     CredentialUnavailable,
@@ -3605,11 +3606,19 @@ def _run_plan(
                 record["arm_id"] != arm_id
                 or record["question_id"] != qid
                 or record["profile_sha256"] != profile.sha256
-                or record["auth"] != identity["auth"]
+                or (
+                    record["auth"] != identity["auth"]
+                    and not (
+                        profile.harness == CODEX_SPEC.id
+                        and record["auth"] in {"api-key", "subscription"}
+                    )
+                )
             ):
                 raise InsightError(
                     "Collection unit output does not match its reserved cell"
                 )
+            if record["auth"] != identity["auth"]:
+                auth_mode = "api-key" if record["auth"] == "api-key" else "broker"
         else:
             record = local_cell()
         record["reservation_id"] = reservation["reservation_id"]
