@@ -15,6 +15,8 @@ from ..insight.cost import (
 )
 from ..insight.native import _list_model_cost
 
+from .retention import TOKEN_KINDS
+
 NATIVE_PROVIDERS = {"anthropic", "openai", "xai", "gemini"}
 
 
@@ -321,7 +323,8 @@ def cost_receipt(receipt, pool_cost, *, keys):
     tokens = {}
     for call in calls:
         for kind, count in call["tokens"].items():
-            tokens[kind] = tokens.get(kind, 0) + count
+            if kind in TOKEN_KINDS:
+                tokens[kind] = tokens.get(kind, 0) + count
     return {
         "currency": "USD",
         "keys": keys,

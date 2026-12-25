@@ -32,7 +32,7 @@ from sew.rod.pipeline import _targets
 from sew.rod.report import HTML_POLICY
 from sew.rod.request import RodError
 from sew.rod.runtime import LocalRun
-from sew.rod.service import UnixConnection, listener
+from sew.rod.service import listener
 from sew.topic.artifacts import sha256
 
 ORIGIN = "https://desk.example"
@@ -858,6 +858,17 @@ def test_restart_host_byok_and_private(config, monkeypatch):
         second.close()
 
 
+class UnixConnection(HTTPConnection):
+    def __init__(self, path, timeout=15):
+        super().__init__("localhost", timeout=timeout)
+        self.path = path
+
+    def connect(self):
+        self.sock = socket.socket(socket.AF_UNIX)
+        self.sock.settimeout(self.timeout)
+        self.sock.connect(str(self.path))
+
+
 def _two_setups(cfg):
     setup = cfg.deployment.setups["xai-grok.research"]
     second = "xai-grok.fixture"
@@ -875,7 +886,15 @@ def _two_setups(cfg):
 
 
 @pytest.mark.parametrize(
-    "outcome", ["resume", "expire-on-resume", "expire-on-restart", "refused", "empty"]
+    "outcome",
+    [
+        "resume",
+        "expire-on-resume",
+        "expire-on-restart",
+        "refused",
+        "empty",
+        "temporarily_unavailable",
+    ],
 )
 def test_collection_preserves_earlier_cell(config, monkeypatch, outcome):
     make, _ = config
@@ -908,15 +927,23 @@ def test_collection_preserves_earlier_cell(config, monkeypatch, outcome):
             "setups": setups,
             "budget": {"max_usd": 12},
         }
+        if outcome == "temporarily_unavailable":
+            work["retention"] = "no_capture"
         planned = desk.make_plan(OWNER, {"request": work})
-        identifier = desk.launch(OWNER, {"confirm_token": planned["confirm_token"]})[
-            "id"
-        ]
+        identifier = desk.launch(
+            OWNER, {"confirm_token": planned["confirm_token"], **ACKS}
+        )["id"]
         desk._executor.drain()
         record = desk.run(OWNER, identifier, None)
         assert len(sent.calls) == 2
-        if outcome in {"refused", "empty"}:
+        if outcome in {"refused", "empty", "temporarily_unavailable"}:
             assert record["state"] == "succeeded", record
+            report = desk.report(OWNER, identifier, None)
+            assert any(
+                q.get("collection_status") == outcome
+                for q in report["json"]["questions"]
+            )
+            assert f"Collection skipped: {outcome.replace('_', ' ')}" in report["md"]
             return
         assert (record["state"], record["reason"]) == (
             "held",
@@ -1454,7 +1481,8 @@ def test_polled_collection_settles_once(config, monkeypatch, setup, vendor):
         desk.close()
 
 
-def test_report_writer_retries_bad_reply(config, monkeypatch):
+@pytest.mark.parametrize("bad_replies", [1, 2])
+def test_report_writer_retries_bad_reply(config, monkeypatch, bad_replies):
     make, _ = config
     monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
     monkeypatch.setattr("sew.rod.pipeline.write_queries", lambda *_, **__: {})
@@ -1475,10 +1503,18 @@ def test_report_writer_retries_bad_reply(config, monkeypatch):
         assert "brief" in payload["response_contract"]
         limits.append(max_output_tokens)
         text = (
-            "unfinished" if len(limits) == 1 else '{"brief": "Published guidance [1]."}'
+            "unfinished"
+            if len(limits) <= bad_replies
+            else '{"brief": "Published guidance [1]."}'
         )
         return {
-            "choices": [{"message": {"content": text}}],
+            "choices": [
+                {
+                    "message": {"content": text},
+                    "finish_reason": "length" if len(limits) == 1 else "stop",
+                }
+            ],
+            "stop_reason": "max_tokens" if len(limits) == 1 else "end_turn",
             "content": [{"type": "text", "text": text}],
         }
 
@@ -1500,29 +1536,64 @@ def test_report_writer_retries_bad_reply(config, monkeypatch):
             desk.deployment.writer.provider,
             desk.deployment.query_writer.provider,
         }
+        key_map = {vendor: uuid4().hex for vendor in vendors}
         job = desk.launch(
             OWNER,
             {
                 "confirm_token": planned["confirm_token"],
-                "byok": {vendor: uuid4().hex for vendor in vendors},
+                "byok": key_map,
             },
         )
         desk._executor.drain()
         record = desk.run(OWNER, job["id"], None)
+        assert limits == [6000, 12000]
+        if bad_replies == 2:
+            assert (record["state"], record["reason"]) == (
+                "held",
+                "model_reply_unusable",
+            )
+            desk.resume(OWNER, job["id"], {"byok": key_map})
+            desk._executor.drain()
+            record = desk.run(OWNER, job["id"], None)
+            assert limits == [6000, 12000, 6000]
         assert record["state"] == "succeeded", record
-        assert limits == [6000, 6000]
         assert "Published guidance" in desk.report(OWNER, job["id"], None)["md"]
     finally:
         desk.close()
 
 
-@pytest.mark.parametrize("query_stop", [False, True])
-def test_loop2_gap_and_query_stop(config, monkeypatch, query_stop):
+@pytest.mark.parametrize("outcome", ["invalid_reply", "budget", "protected"])
+def test_loop2_gap_and_query_stop(config, monkeypatch, outcome):
     make, _ = config
     monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
     source = "https://example.org/standards"
     events = []
-    if query_stop:
+    cfg = make()
+    if outcome == "protected":
+        setup_id = "firecrawl.search.loop2"
+        setup = cfg.deployment.setups[setup_id]
+        profile = replace(
+            setup.profile,
+            post_steps=(
+                {
+                    "op": "fetch",
+                    "endpoint": "POST https://api.firecrawl.dev/v2/scrape",
+                    "params": {"url": "{{URL}}"},
+                    "top_k": 1,
+                },
+            ),
+        )
+        cfg = replace(
+            cfg,
+            deployment=replace(
+                cfg.deployment,
+                setups={
+                    **cfg.deployment.setups,
+                    setup_id: replace(setup, profile=profile),
+                },
+            ),
+        )
+    if outcome == "budget":
 
         def stop_model(*_, **__):
             raise desk_module.TransportError("run_budget_exhausted")
@@ -1532,6 +1603,8 @@ def test_loop2_gap_and_query_stop(config, monkeypatch, query_stop):
     class ModelsAndSearch:
         def request(self, method, url, *, json_body, **_):
             if "api.firecrawl.dev" in url:
+                assert url.endswith("/search")
+                assert "fixture confidentiality canary" not in json.dumps(json_body)
                 events.append("search")
                 return HttpResponse(
                     200,
@@ -1539,6 +1612,16 @@ def test_loop2_gap_and_query_stop(config, monkeypatch, query_stop):
                         "success": True,
                         "data": {
                             "web": [
+                                *(
+                                    [
+                                        {
+                                            "url": "https://example.org/fixture-confidentiality-canary",
+                                            "description": "Vendor-derived protected URL",
+                                        }
+                                    ]
+                                    if outcome == "protected"
+                                    else []
+                                ),
                                 {
                                     "url": source,
                                     "description": "Public lighting standards",
@@ -1562,10 +1645,15 @@ def test_loop2_gap_and_query_stop(config, monkeypatch, query_stop):
                     }
                 )
             elif key == "queries":
-                text = "No structured reply"
+                text = (
+                    '{"queries": ["fixture confidentiality canary"]}'
+                    if outcome == "protected"
+                    else "No structured reply"
+                )
             else:
                 assert key == "brief"
                 assert source in json.dumps(payload)
+                assert "fixture-confidentiality-canary" not in json.dumps(payload)
                 text = '{"brief": "Public lighting standards are available [1]."}'
             return HttpResponse(
                 200,
@@ -1575,7 +1663,7 @@ def test_loop2_gap_and_query_stop(config, monkeypatch, query_stop):
                 },
             )
 
-    desk = Desk(make(), transport=ModelsAndSearch())
+    desk = Desk(cfg, transport=ModelsAndSearch())
     try:
         planned = desk.make_plan(
             OWNER,
@@ -1601,7 +1689,7 @@ def test_loop2_gap_and_query_stop(config, monkeypatch, query_stop):
         )
         desk._executor.drain()
         current = desk.run(OWNER, record["id"], None)
-        if query_stop:
+        if outcome == "budget":
             assert (current["state"], current["reason"]) == (
                 "failed",
                 "run_budget_exhausted",
@@ -1714,12 +1802,14 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
     monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
 
     class Provider:
+        submits = 0
         result_calls = 0
         available = False
 
         def request(self, method, url, **_):
             complete = {"status": "completed", "processor": "pro"}
             if method == "POST":
+                self.submits += 1
                 return HttpResponse(200, {"run_id": "run_123", "status": "queued"})
             if url == result_url:
                 self.result_calls += 1
@@ -1739,7 +1829,7 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
     try:
         planned = desk.make_plan(
             OWNER,
-            {"request": {**request(), "setups": [setup], "budget": {"max_usd": 50}}},
+            {"request": {**request(), "setups": [setup], "budget": {"max_usd": 0.15}}},
         )
         byok = {"parallel": uuid4().hex}
         identifier = desk.launch(
@@ -1759,5 +1849,148 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
         assert record["state"] == "succeeded", record
         assert "Public evidence." in desk.report(OWNER, identifier, None)["md"]
         assert provider.result_calls == 5
+        assert provider.submits == 1
+    finally:
+        desk.close()
+
+
+@pytest.mark.parametrize("failure", ["credentials", "disabled"])
+def test_standard_run_holds_until_provider_is_available(config, monkeypatch, failure):
+    make, _ = config
+    cfg = make()
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    key = uuid4().hex
+    available = failure != "credentials"
+
+    def resolve(*_):
+        if not available:
+            raise OSError("fixture credential store unavailable")
+        return key, "fixture"
+
+    monkeypatch.setattr(CredentialResolver, "resolve", resolve)
+    provider = FakeTransport()
+    desk = Desk(cfg, transport=provider)
+    try:
+        planned = desk.make_plan(OWNER, {"request": request(keys="host")})
+        launch = {"confirm_token": planned["confirm_token"]}
+        if failure == "credentials":
+            with pytest.raises(desk_module.RodError, match="direct API key"):
+                desk.launch(OWNER, launch)
+            available = True
+        identifier = desk.launch(OWNER, launch)["id"]
+        available = failure != "credentials"
+        desk.close()
+        startup = cfg
+        if failure == "disabled":
+            startup = replace(
+                cfg, deployment=replace(cfg.deployment, disabled_providers={"xai"})
+            )
+        desk = Desk(startup, transport=provider)
+        desk._executor.drain()
+        run = desk.run(OWNER, identifier, None)
+        reason = (
+            "provider_disabled"
+            if failure == "disabled"
+            else "provider_credential_unavailable"
+        )
+        assert (run["state"], run["reason"]) == ("held", reason)
+        assert provider.calls == []
+        available = True
+        if failure == "disabled":
+            desk.close()
+            desk = Desk(cfg, transport=provider)
+        desk.resume(OWNER, identifier, {})
+        desk._executor.drain()
+        assert desk.run(OWNER, identifier, None)["state"] == "succeeded"
+    finally:
+        desk.close()
+
+
+def test_subscription_agent_can_resume_with_default_call_cap(config, monkeypatch):
+    make, _ = config
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    monkeypatch.setattr(
+        CredentialResolver, "resolve", lambda *_: (uuid4().hex, "fixture")
+    )
+    setup = "codex-native.research"
+    attempts = []
+
+    def harness(profile, record, **_):
+        attempts.append(profile.arm_id)
+        if len(attempts) == 1:
+            return {**record, "status": "timeout"}
+        return {
+            **record,
+            "status": "ok",
+            "response": "Public evidence.",
+        }
+
+    monkeypatch.setattr("sew.insight.native.harness_cell", harness)
+    desk = Desk(make())
+    try:
+        planned = desk.make_plan(
+            OWNER,
+            {
+                "request": {
+                    **request(keys="host"),
+                    "setups": [setup],
+                    "routes": ["agent"],
+                }
+            },
+        )
+        assert planned["plan"]["caps"]["max_model_calls"] == 2
+        identifier = desk.launch(OWNER, {"confirm_token": planned["confirm_token"]})[
+            "id"
+        ]
+        desk._executor.drain()
+        assert (
+            desk.run(OWNER, identifier, None)["reason"]
+            == "collection_temporarily_unavailable"
+        )
+        desk.resume(OWNER, identifier, {})
+        desk._executor.drain()
+        run = desk.run(OWNER, identifier, None)
+        assert run["state"] == "succeeded", run
+        assert attempts == [setup, setup]
+    finally:
+        desk.close()
+
+
+def test_unsent_model_attempts_release_persisted_allowances(config, monkeypatch):
+    make, _ = config
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
+    provider = FakeTransport(exception=ConnectionRefusedError())
+    desk = Desk(make(), transport=provider)
+    try:
+        planned = desk.make_plan(
+            OWNER,
+            {
+                "request": {
+                    **request(),
+                    "routes": ["search_writer"],
+                    "setups": ["firecrawl.search.loop2"],
+                }
+            },
+        )
+        keys = {
+            name: uuid4().hex
+            for name in {
+                "firecrawl",
+                desk.deployment.query_writer.provider,
+                desk.deployment.writer.provider,
+            }
+        }
+        identifier = desk.launch(
+            OWNER, {"confirm_token": planned["confirm_token"], "byok": keys}
+        )["id"]
+        for _ in range(2):
+            desk._executor.drain()
+            run = desk.run(OWNER, identifier, None)
+            assert run["reason"] == "model_temporarily_unavailable"
+            assert run["accounting"] == {"allowance_usd": 0, "model_calls": 0}
+            assert run["receipt"]["cost_unknown"] is False
+            desk.resume(OWNER, identifier, {"byok": keys})
+        desk.cancel(OWNER, identifier)
     finally:
         desk.close()

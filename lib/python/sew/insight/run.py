@@ -616,6 +616,16 @@ def request_target(method, url, body):
     return url, body
 
 
+def is_pre_send_error(exc):
+    cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+    return isinstance(
+        cause, (socket.gaierror, ConnectionRefusedError, ssl.SSLCertVerificationError)
+    ) or (
+        isinstance(cause, OSError)
+        and cause.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
+    )
+
+
 def send_http_request(
     transport: HttpTransport,
     method: str,
@@ -663,23 +673,12 @@ def send_http_request(
             return None, "blocked_term"
         except (OSError, IncompleteRead) as exc:
             response = None
-            cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc
-            if isinstance(cause, (socket.gaierror, ConnectionRefusedError)):
+            if is_pre_send_error(exc):
                 error = "pre_send_error"
                 if on_submission is not None:
                     on_submission(False)
             else:
                 error = "timeout" if is_timeout_error(exc) else "transport_error"
-                # Certificate validation happens during connection setup. Other
-                # TLS failures can also occur after a POST has been transmitted.
-                if isinstance(cause, ssl.SSLCertVerificationError) or (
-                    isinstance(cause, OSError)
-                    and cause.errno
-                    in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
-                ):
-                    error = "pre_send_error"
-                    if on_submission is not None:
-                        on_submission(False)
         if response is not None:
             if on_response is not None:
                 on_response(response.body)
@@ -1713,6 +1712,7 @@ def execute_cell(
     study_date: date | None = None,
     on_submission: Callable[[bool], None] | None = None,
     on_async_handle: Callable[[str], None] | None = None,
+    resume_async_handle: str | None = None,
     harness_auth: str | None = None,
     claude_broker_provider: str | None = None,
     unit_budget: tuple[int, float] | None = None,
@@ -1868,20 +1868,28 @@ def execute_cell(
             vendor_stop = {**(vendor_stop or {}), **stop}
 
     t0 = clock()
-    response, error = send_http_request(
-        transport,
-        profile.method,
-        profile.endpoint,
-        headers,
-        body,
-        timeout=180.0 if profile.poll else profile.timeout_seconds,
-        sleep=sleep,
-        on_retry=partial(trace, "submit"),
-        retry_post_429=not profile.poll and not body.get("stream"),
-        retries=0 if profile.method == "GET" else 3,
-        on_submission=on_submission,
-        on_response=on_response,
-    )
+    if resume_async_handle is not None:
+        if not profile.poll or not is_valid_async_run_handle(resume_async_handle):
+            raise ValueError("Invalid saved provider run handle")
+        response, error = (
+            HttpResponse(200, {profile.poll["id_name"]: resume_async_handle}),
+            None,
+        )
+    else:
+        response, error = send_http_request(
+            transport,
+            profile.method,
+            profile.endpoint,
+            headers,
+            body,
+            timeout=180.0 if profile.poll else profile.timeout_seconds,
+            sleep=sleep,
+            on_retry=partial(trace, "submit"),
+            retry_post_429=not profile.poll and not body.get("stream"),
+            retries=0 if profile.method == "GET" else 3,
+            on_submission=on_submission,
+            on_response=on_response,
+        )
     status = (
         classify_http_status(response.status_code) if response is not None else error
     )

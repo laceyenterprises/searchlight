@@ -53,6 +53,7 @@ def _run(args):
 def _conformance(args):
     from ..kernel import CommandKernel, HostKernel, KernelError, LocalKernel
     from ..kernel.conformance import conformance
+    from ..kernel.fixture import absolute_control_dir
 
     try:
         with ExitStack() as stack:
@@ -73,7 +74,10 @@ def _conformance(args):
                 control_dir = stack.enter_context(
                     tempfile.TemporaryDirectory(prefix="sew-unit-controls-")
                 )
-            controls = Path(control_dir).resolve()
+            try:
+                controls = absolute_control_dir(control_dir).resolve()
+            except argparse.ArgumentTypeError as exc:
+                raise KernelError("invalid_request", str(exc)) from None
             if args.kernel == "local":
                 kernel = stack.enter_context(LocalKernel(fixture_controls=controls))
             elif args.kernel == "command":
@@ -83,6 +87,8 @@ def _conformance(args):
             return conformance(kernel, controls, wait_seconds=args.wait_seconds)
     except (KernelError, HostUnavailable) as exc:
         print(str(exc), file=sys.stderr)
+        for note in getattr(exc, "__notes__", ()):
+            print(note, file=sys.stderr)
         return 1
 
 
@@ -145,9 +151,11 @@ def add_unit_parser(insight_sub):
     check.add_argument(
         "--kernel-command", help="external command prefix for the Command kernel"
     )
+    from ..kernel.fixture import absolute_control_dir
+
     check.add_argument(
         "--fixture-controls",
-        type=Path,
+        type=absolute_control_dir,
         help="shared control directory (fallback: WORK_UNIT_FIXTURE_CONTROL_DIR)",
     )
     check.add_argument(

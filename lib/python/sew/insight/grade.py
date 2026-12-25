@@ -202,6 +202,10 @@ ASK_REPLY_ATTEMPTS = 2
 ASK_HARNESS_RETRIES = 1
 
 
+class ModelReplyUnusable(InsightError):
+    """The reply attempts ended without a usable answer."""
+
+
 def _ask(
     model: Model,
     payload: Mapping[str, Any],
@@ -245,7 +249,7 @@ def _ask(
         except _REPLY_ERRORS as exc:
             error = exc
             replies -= 1
-    raise InsightError(f"model reply unusable: {type(error).__name__}: {error}")
+    raise ModelReplyUnusable(f"model reply unusable: {type(error).__name__}: {error}")
 
 
 def capture_summary(pages: Iterable[Mapping[str, Any]]) -> dict[str, Any]:

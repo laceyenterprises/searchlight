@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import os
 import sys
 import time
@@ -12,6 +13,15 @@ from .contract import bundle_snapshot, decode_json, read_file, read_json
 from .runner import Reply, RunnerStop, execute_calls, result_for, write_result
 
 FIXTURES = "tests/fixtures/work-unit/v1"
+
+
+def absolute_control_dir(value):
+    path = Path(value)
+    if not path.is_absolute():
+        raise argparse.ArgumentTypeError(
+            "expected a nonempty absolute control directory"
+        )
+    return path
 
 
 def registration():
@@ -112,9 +122,14 @@ def fixture_main(bundle: Path, out: Path, controls: Path | None = None) -> int:
             file=sys.stderr,
         )
         return 1
+    try:
+        control_dir = absolute_control_dir(control_dir)
+    except argparse.ArgumentTypeError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
     return run_fixture(
         bundle.absolute(),
         out.absolute(),
         int(os.environ["WORK_UNIT_ATTEMPT"]),
-        Path(control_dir),
+        control_dir,
     )

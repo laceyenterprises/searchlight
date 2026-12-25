@@ -213,8 +213,9 @@ def test_firecrawl_general_failure_retries_and_scrape_cannot_admit_search(
         "enterprise": ["zdr"],
     }
     assert receipt.collection_fees[0]["usd"] == pytest.approx(0.00166)
-    assert [fee["usd"] for fee in receipt.collection_fees[1:]] == [None, None]
-    assert receipt.cost_unknown
+    fee = 0.0 if isinstance(error, HttpResponse) else None
+    assert [row["usd"] for row in receipt.collection_fees[1:]] == [fee, fee]
+    assert receipt.cost_unknown is (fee is None)
     assert receipt.cost_usd == pytest.approx(0.00166)
     assert_no_content(fake)
 

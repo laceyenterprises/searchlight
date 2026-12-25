@@ -1,12 +1,12 @@
 # Work-unit conformance fixture
 
-Install Searchlight in the fixture runner's Python environment, or put the
-checkout's `lib/python` on `PYTHONPATH`. Register the app and worker classes in
-[app.json](app.json). Bind command `fixture-run` to this prefix so the runner
-gets the control directory even when the host clears the environment.
+Register the app and worker classes in [app.json](app.json). With a host that
+clears the environment, install Searchlight in a virtual environment and bind
+`fixture-run` using its absolute Python interpreter. If your host passes
+`PYTHONPATH` through, you can also put the checkout's `lib/python` on that path.
 
 ```sh
-python3 /absolute/path/to/fixture-run.py --controls /absolute/path/to/control-dir
+/absolute/path/to/venv/bin/python /absolute/path/to/fixture-run.py --controls /absolute/path/to/control-dir
 ```
 
 The host appends `--bundle <dir> --out <dir>` at execution and supplies
@@ -18,7 +18,7 @@ classes serve `fixture-model`. Allow the exact refs `fixture-v1` and
 `fixture-mismatch`. The latter reaches the runner and fails its code-ref check.
 Use the same private control directory for `--controls`, the conformance
 client's `--fixture-controls`, and any fixture admission the host runs.
-The runner and client fall back to `WORK_UNIT_FIXTURE_CONTROL_DIR` when
+Both paths must be absolute. The runner and client fall back to `WORK_UNIT_FIXTURE_CONTROL_DIR` when
 their respective flags are omitted. The Local kernel supplies its own fixture
 registration and can allocate a temporary control directory automatically.
 
@@ -35,19 +35,19 @@ bundle. Control markers are empty files in the control directory.
 
 These are part of the submitted unit's bundle, under `files/`. [vectors.json](vectors.json)
 gives them in each lifecycle unit's `files` and `padding_bytes`. The runner reads
-`scenario.json` from the bundle it is given, and the Local kernel reads it from
+`files/scenario.json` from the bundle it is given, and the Local kernel reads it from
 the submitted files. Do not put `scenario.json` in the control directory: neither
 side reads it there, and the unit runs as if it had no scenario. A unit without
-`scenario.json` runs both calls and succeeds unless its budget or code ref stops it.
-The Local kernel rejects a submit whose `scenario.json` is not a JSON object.
+`files/scenario.json` runs both calls and succeeds unless its budget or code ref stops it.
+The Local kernel rejects a submit whose `files/scenario.json` is not a JSON object.
 
 | Bundle input | Behavior |
 | --- | --- |
-| `scenario.json` with `pause` set to `queued` or `admission` | Keep attempt 1 queued (`queued`) or held for `window_pacing` (`admission`) until the `admit` marker exists. Admission release starts attempt 1. |
-| `scenario.json` with `pause` set to `running` | Let attempt 1 start and write `started`. The runner waits for the `finish` marker before producing its Result. If `finish` does not appear within 45 seconds, the runner writes a failed Result with reason `runner_failure` instead. |
-| `scenario.json` with `first_attempt` set to `provider_quota_exhausted` or `sign_in_required` | The runner commits its first call and returns held while attempting the second call. Keep the hold until attempt 1's `resume` marker exists, then run attempt 2 with the committed checkpoint and usage. |
-| `scenario.json` with an optional `retry_at` on a held first attempt | Return that RFC 3339 timestamp in State and Result. The same `resume` marker releases the fixture hold. |
-| `scenario.json` with `first_attempt` set to `failed`, `cancelled` or `deadline` | The runner returns the corresponding stop after one committed call. The deadline scenario uses a synthetic clock. |
+| `files/scenario.json` with `pause` set to `queued` or `admission` | Keep attempt 1 queued (`queued`) or held for `window_pacing` (`admission`) until the `admit` marker exists. Admission release starts attempt 1. |
+| `files/scenario.json` with `pause` set to `running` | Let attempt 1 start and write `started`. The runner waits for the `finish` marker before producing its Result. If `finish` does not appear within 45 seconds, the runner writes a failed Result with reason `runner_failure` instead. |
+| `files/scenario.json` with `first_attempt` set to `provider_quota_exhausted` or `sign_in_required` | The runner commits its first call and returns held while attempting the second call. Keep the hold until attempt 1's `resume` marker exists, then run attempt 2 with the committed checkpoint and usage. |
+| `files/scenario.json` with an optional `retry_at` on a held first attempt | Return that RFC 3339 timestamp in State and Result. The same `resume` marker releases the fixture hold. |
+| `files/scenario.json` with `first_attempt` set to `failed`, `cancelled` or `deadline` | The runner returns the corresponding stop after one committed call. The deadline scenario uses a synthetic clock. |
 | `padding_bytes` in a vector unit | The conformance client materializes that many ASCII `x` bytes as `files/padding.bin` in the submitted bundle. |
 
 ### Control markers
@@ -60,7 +60,7 @@ markers with `signal` steps and waits for them with `wait_signal` steps.
 | --- | --- | --- | --- |
 | `admit` | Conformance client | Kernel | Releases attempt 1 of a `queued` or `admission` pause. |
 | `started` | Runner | Conformance client | The runner has begun the attempt. The runner writes it at the start of every attempt. |
-| `finish` | Conformance client | Runner | Releases attempt 1 of a `running` pause. |
+| `finish` | Conformance client, Local kernel (on close) | Runner | Releases attempt 1 of a `running` pause. |
 | `resume` | Conformance client | Kernel | Releases the held attempt so the kernel queues the next attempt. |
 | `returned` | Runner | Conformance client | The runner has written its runner files and returned. The runner writes it whenever it exits. |
 | `publication_checked` | Fixture adapter | Conformance client | The kernel has processed the attempt's publication. |

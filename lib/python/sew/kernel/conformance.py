@@ -12,6 +12,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from ..catalog import module_root
+from ..host import HostUnavailable
 from .contract import TERMINAL, KernelError, read_json, unit_id, validate, write_bundle
 from .fixture import FIXTURES, control_path
 from .protocol import CommandKernel, HostKernel, check_description
@@ -37,7 +38,7 @@ class _Wait:
 
     def until(self, read, matches, description, *, interval=0.02):
         deadline = self.clock() + self.seconds
-        while self.clock() <= deadline:
+        while True:
             value = read()
             if matches(value):
                 return value
@@ -54,6 +55,7 @@ class _Submitted:
     attempts: set[int] = field(default_factory=set)
     held_attempt: int | None = None
     cancelled_hold: int | None = None
+    ambiguous: bool = False
 
     def record_state(self, state):
         self.held_attempt = state["attempt"] if state["status"] == "held" else None
@@ -87,31 +89,48 @@ def _settle(kernel, app, submitted, wait):
         return
     pending = submitted.copy()
     errors = []
+    transient = {}
 
     def settled():
         for uid, entry in list(pending.items()):
             try:
                 state = _observe(kernel, app, uid)
             except KernelError as exc:
-                errors.append(exc.code)
-            except (VectorFailure, OSError, TypeError, ValueError):
+                if exc.code == "internal_error":
+                    transient[uid] = exc.code
+                    continue
+                if exc.code != "unknown_unit" or not entry.ambiguous:
+                    errors.append(exc.code)
+            except (HostUnavailable, OSError) as exc:
+                transient[uid] = type(exc).__name__
+                continue
+            except (VectorFailure, TypeError, ValueError):
                 errors.append("invalid state")
             else:
+                transient.pop(uid, None)
+                entry.ambiguous = False
                 cancelled_hold = (
                     state["status"] == "held"
                     and state["attempt"] == entry.cancelled_hold
                 )
                 if state["status"] not in TERMINAL and not cancelled_hold:
                     continue
+            transient.pop(uid, None)
             del pending[uid]
         return not pending
 
-    wait.until(
-        settled,
-        bool,
-        "timed out waiting for submitted units to settle",
-        interval=wait.observe_interval,
-    )
+    try:
+        wait.until(
+            settled,
+            bool,
+            "timed out waiting for submitted units to settle",
+            interval=wait.observe_interval,
+        )
+    except VectorFailure as exc:
+        details = [*errors, *transient.values()]
+        if details:
+            raise VectorFailure(f"{exc} ({', '.join(details)})") from None
+        raise
     if errors:
         raise VectorFailure(f"could not verify settlement ({', '.join(errors)})")
 
@@ -142,7 +161,10 @@ def _lifecycle(kernel, vector, root, controls, job, wait):
     except Exception as exc:
         for uid, entry in submitted.items():
             with suppress(Exception):
-                entry.record_state(_observe(kernel, app, uid))
+                state = _observe(kernel, app, uid)
+                entry.ambiguous = False
+                entry.attempts.add(state["attempt"])
+                entry.record_state(state)
             with suppress(Exception):
                 _cancel(kernel, app, uid, entry)
             for attempt in entry.attempts:
@@ -154,7 +176,7 @@ def _lifecycle(kernel, vector, root, controls, job, wait):
             _settle(kernel, app, submitted, wait)
         except VectorFailure as settlement:
             if isinstance(exc, _VECTOR_ERRORS):
-                raise VectorFailure(f"{exc}. {settlement}") from exc
+                raise VectorFailure(f"{_failure_reason(exc)}. {settlement}") from exc
             exc.add_note(str(settlement))
         raise
     _settle(kernel, app, submitted, wait)
@@ -194,8 +216,17 @@ def _steps(kernel, vector, root, controls, units, submitted, wait):
                     if "retry_after_attempt" in step
                     else {}
                 )
-                response = kernel.submit(latest, bundle, **retry)
+                try:
+                    response = kernel.submit(latest, bundle, **retry)
+                except KernelError as exc:
+                    if exc.code == "internal_error":
+                        entry = submitted.setdefault(
+                            uid, _Submitted(unit, ambiguous=True)
+                        )
+                        entry.attempts.add(retry.get("retry_after_attempt", 0) + 1)
+                    raise
                 entry = submitted.setdefault(uid, _Submitted(unit))
+                entry.ambiguous = False
                 attempt = response.get("attempt")
                 if type(attempt) is int and attempt >= 1:
                     entry.attempts.add(attempt)

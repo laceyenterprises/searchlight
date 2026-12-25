@@ -22,7 +22,7 @@ from ..topic.brief import _question_brief
 from ..topic.citations import check_answer
 from ..topic.grade import _redact_stance_text, stance_pairs, source_tier
 from ..topic.guards import OutboundGuard
-from .credentials import RunKeys
+from .credentials import DirectKeyUnavailable, RunKeys
 from .deployment import ModelRoute
 from .estimate import GRADE_TOKENS, QUERY_TOKENS, REPORT_TOKENS
 from .jobs import TERMINAL, encode
@@ -162,9 +162,10 @@ class RunControl:
 
         self._update(apply)
 
-    def release(self, upper, charged):
+    def release(self, upper, charged, *, refund_model=False):
         def apply(record):
             accounting = record["accounting"]
+            accounting["model_calls"] -= int(refund_model)
             accounting["allowance_usd"] = max(
                 0.0, accounting["allowance_usd"] - upper + charged
             )
@@ -207,7 +208,7 @@ def validate_execution(document, deployment):
         raise TransportError("kernel_unavailable")
 
 
-def validate_keys(mode, byok, document, deployment):
+def validate_keys(mode, byok, document, deployment, *, check_host=False):
     if not isinstance(byok, dict):
         raise RodError("Provide BYOK keys as a provider-to-key object.")
     with RunKeys(mode, byok).scope() as keys:
@@ -216,6 +217,7 @@ def validate_keys(mode, byok, document, deployment):
         if mode == "byok":
             if any(setup.profile.harness for setup in _setups(document, deployment)):
                 raise RodError("Subscription agent setups require host keys.")
+        if mode == "byok" or check_host:
             for target in _targets(document, deployment):
                 keys.resolve(target.credential)
 
@@ -296,6 +298,11 @@ def run_pipeline(control, document, byok):
         retention="standard", keys=document["keys"]
     )
     validate_execution(document, deployment)
+    if any(
+        setup.profile.harness and setup.provider in deployment.disabled_providers
+        for setup in _setups(document, deployment)
+    ):
+        raise TransportError("provider_disabled")
     remaining = seconds_until_deadline(document, record)
     deadline = time.monotonic() + remaining if remaining is not None else None
     topic = parse_topic(document["topic_yaml"])
@@ -385,6 +392,10 @@ def run_pipeline(control, document, byok):
                         control.run_dir / "evidence.json", json_bytes(evidence)
                     )
             return bundle
+        except DirectKeyUnavailable:
+            raise TransportError("provider_credential_unavailable") from None
+        except grade.ModelReplyUnusable:
+            raise TransportError("model_reply_unusable") from None
         finally:
             if local is not None:
                 local.close()
@@ -398,7 +409,9 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
     shared = load_shared()
     guard = OutboundGuard(topic.never_send)
 
-    def model(target, limit, role, *, grow_on_length=False):
+    def model(target, initial_limit, role, *, grow_on_length=False):
+        limit = initial_limit
+
         def send(payload):
             nonlocal limit
             try:
@@ -408,14 +421,21 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             if grow_on_length and _output_limit_reached(target, body):
                 limit = min(MAX_MODEL_OUTPUT_TOKENS, 2 * limit)
                 raise JudgeTransportError("model_output_limit", retryable_reply=True)
+            limit = initial_limit
             return _json_reply(target, body)
 
         return send
 
     query = model(deployment.query_writer, QUERY_TOKENS[1][1], "query_writer")
-    extract = model(deployment.writer, GRADE_TOKENS[1][1], "extraction")
-    verify = model(deployment.writer, GRADE_TOKENS[1][1], "verification")
-    writer = model(deployment.writer, REPORT_TOKENS[1][1], "writer")
+    extract = model(
+        deployment.writer, GRADE_TOKENS[1][1], "extraction", grow_on_length=True
+    )
+    verify = model(
+        deployment.writer, GRADE_TOKENS[1][1], "verification", grow_on_length=True
+    )
+    writer = model(
+        deployment.writer, REPORT_TOKENS[1][1], "writer", grow_on_length=True
+    )
     brief_writer = model(deployment.writer, GRADE_TOKENS[1][1], "brief")
     citation_check = model(deployment.query_writer, QUERY_TOKENS[1][1], "verification")
 
@@ -447,16 +467,43 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             if guard.match(payload) is not None:
                 return None, {"model_calls": 0, "status": "blocked_term"}
             try:
-                return query(payload), {"model_calls": 1, "status": "ok"}
+                reply = query(payload)
+                candidates = reply.get("queries")
+                if isinstance(candidates, list):
+                    reply = {
+                        "queries": [
+                            item for item in candidates if guard.match(item) is None
+                        ]
+                    }
+                    if candidates and not reply["queries"]:
+                        return None, {"model_calls": 1, "status": "blocked_term"}
+                return reply, {"model_calls": 1, "status": "ok"}
             except (JudgeTransportError, ModelCallFailed):
                 return None, {"model_calls": 1, "status": "model_error"}
 
+        def save_handle(handle):
+            if checkpoints.keys.contains(handle):
+                raise TransportError("credential_in_response")
+            write_artifact(handle_path, json_bytes(handle))
+
+        handle_path = (
+            checkpoints.root / (sha256(f"handle:{qid}:{arm}".encode()) + ".json")
+            if checkpoints.root is not None and setup.profile.poll
+            else None
+        )
+        saved_handle = (
+            json.loads(handle_path.read_bytes())
+            if handle_path is not None and handle_path.is_file()
+            else None
+        )
         return local.collect(
             arm,
             question,
             writer=written,
             followup_model=gap,
             avoid_domains=topic.sources.avoid,
+            resume_async_handle=saved_handle,
+            on_async_handle=save_handle if handle_path is not None else None,
         )
 
     def capture(url):

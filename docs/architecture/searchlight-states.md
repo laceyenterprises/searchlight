@@ -271,6 +271,17 @@ stateDiagram-v2
     s_77726974696e67 --> s_6661696c6564: searchlight.rod-job.recover-lost-writing
 ```
 
+#### searchlight.rod-budget-reservation
+
+```mermaid
+stateDiagram-v2
+    state "open" as s_6f70656e
+    state "settled" as s_736574746c6564
+    [*] --> s_6f70656e: searchlight.rod-budget-reservation.admit
+    s_6f70656e --> s_6f70656e: searchlight.rod-budget-reservation.interrupt
+    s_6f70656e --> s_736574746c6564: searchlight.rod-budget-reservation.settle
+```
+
 ### Exit owners and known dead ends
 
 | Object | Non-terminal states | Proposed exit owner | Proposed maximum | Recipient | Enforcement |
@@ -291,6 +302,7 @@ stateDiagram-v2
 | searchlight.rod-job | `grading` | Desk pipeline | unbounded | none | missing |
 | searchlight.rod-job | `writing` | Desk pipeline | unbounded | none | missing |
 | searchlight.rod-job | `held` | Run owner or SDK kernel | unbounded | none | missing |
+| searchlight.rod-budget-reservation | `open` | Desk completion and recovery, or run owner on hold | unbounded | none | missing |
 
 Each missing row has source evidence in its definition. No general overdue enforcer is added here.
 Proposed lifetime/expiry bounds above are not repairs. See each state deadEndEvidence selector.

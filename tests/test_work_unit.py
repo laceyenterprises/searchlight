@@ -143,11 +143,33 @@ def test_conformance_fixture_controls(tmp_path, monkeypatch):
                 "--kernel-command",
                 "kernel-cli unit",
                 "--fixture-controls",
-                "controls",
+                str(tmp_path / "controls"),
             ]
         )
         == 0
     )
+
+
+@pytest.mark.parametrize("value", ["", "relative"])
+def test_invalid_explicit_control_paths(tmp_path, monkeypatch, capsys, value):
+    monkeypatch.setenv("WORK_UNIT_FIXTURE_CONTROL_DIR", str(tmp_path / "fallback"))
+    with pytest.raises(SystemExit) as exc:
+        main(["insight", "unit", "conformance", "--fixture-controls", value])
+    assert exc.value.code == 2
+    assert "nonempty absolute control directory" in capsys.readouterr().err
+    process = fixture_process(
+        [
+            "--bundle",
+            str(tmp_path / "bundle"),
+            "--out",
+            str(tmp_path / "out"),
+            "--controls",
+            value,
+        ],
+        WORK_UNIT_FIXTURE_CONTROL_DIR=str(tmp_path / "fallback"),
+    )
+    assert process.returncode == 2
+    assert "nonempty absolute control directory" in process.stderr
 
 
 def test_host_conformance_requires_fixture_controls(monkeypatch, capsys):
@@ -832,11 +854,14 @@ def test_host_settlement_failure_preserves_original_reason(
     assert main([*args, "--wait-seconds", "1"]) == 1
     output = capsys.readouterr()
     if host_unavailable:
-        assert output.err.strip() == "collection service interrupted"
+        assert output.err.splitlines() == [
+            "collection service interrupted",
+            "timed out waiting for submitted units to settle",
+        ]
         assert len(kernel.submits) == 1
     else:
         assert (
-            "FAIL first (collection service interrupted. "
+            "FAIL first (invalid response or fixture files. "
             "timed out waiting for submitted units to settle)" in output.out
         )
         assert len(kernel.submits) == 2
@@ -1823,3 +1848,81 @@ def test_command_kernel_uses_slower_default_poll(tmp_path):
         == 1
     )
     assert observations == [0, 5, 10]
+
+
+def test_conformance_polls_after_final_sleep_overshoots():
+    from sew.kernel.conformance import _Wait
+
+    clock = FakeClock()
+    wait = _Wait(1, 1, clock.clock, lambda delay: clock.sleep(delay + 0.01))
+    assert wait.until(clock.clock, lambda now: now >= 1, "timed out", interval=1)
+
+
+@pytest.mark.parametrize("reason", ["internal_error", "host", "os"])
+def test_settlement_retries_transient_observe(tmp_path, monkeypatch, capsys, reason):
+    from sew.host import HostUnavailable
+
+    clock = FakeClock()
+    kernel = TimedConformanceKernel(clock, finish_after=1)
+    observe = kernel.observe
+    polls = 0
+
+    def intermittent(app, unit_id):
+        nonlocal polls
+        polls += 1
+        if polls == 2:
+            raise {
+                "internal_error": KernelError("internal_error", "temporary failure"),
+                "host": HostUnavailable("private host detail"),
+                "os": OSError("temporary failure"),
+            }[reason]
+        return observe(app, unit_id)
+
+    kernel.observe = intermittent
+    args = timed_conformance_cli(
+        monkeypatch, tmp_path, kernel, [conformance_vector("first")]
+    )
+    assert main([*args, "--wait-seconds", "1"]) == 0
+    assert capsys.readouterr().out.splitlines()[-1] == "PASS first"
+
+
+@pytest.mark.parametrize("admitted", [False, True])
+def test_conformance_cleans_up_ambiguous_submit(
+    tmp_path, monkeypatch, capsys, admitted
+):
+    clock = FakeClock()
+    kernel = TimedConformanceKernel(clock, finish_after=60)
+    submit, observe = kernel.submit, kernel.observe
+    attempted = []
+
+    def ambiguous(unit, bundle_dir):
+        attempted.append(unit["unit_id"])
+        if len(attempted) == 1:
+            if admitted:
+                submit(unit, bundle_dir)
+            raise KernelError("internal_error", "reply lost")
+        kernel.finish_after = 0
+        return submit(unit, bundle_dir)
+
+    def state(app, unit_id):
+        if unit_id not in kernel.ready:
+            raise KernelError("unknown_unit", "missing")
+        return observe(app, unit_id)
+
+    kernel.submit, kernel.observe = ambiguous, state
+    cancel = kernel.cancel
+    kernel.cancel = lambda app, unit_id: (
+        cancel(app, unit_id) if unit_id in kernel.ready else state(app, unit_id)
+    )
+    args = timed_conformance_cli(
+        monkeypatch,
+        tmp_path,
+        kernel,
+        [conformance_vector("first"), conformance_vector("next")],
+    )
+    assert main([*args, "--wait-seconds", "1"]) == 1
+    assert capsys.readouterr().out.splitlines()[1:] == [
+        "FAIL first (step 1 submit returned internal_error)",
+        "PASS next",
+    ]
+    assert (tmp_path / attempted[0] / "1" / "finish").exists()

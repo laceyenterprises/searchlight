@@ -130,6 +130,9 @@ def plan(
     pipeline = steps(request, deployment, count)
     calls = compatibility["planned_model_calls"]
     requested_cap = request.budget.max_model_calls
+    agent_retry_calls = sum(
+        deployment.setups[key].route == "agent" for key in request.setups
+    ) * len(frozen["questions"])
     return {
         "schema": "rod-plan/v1",
         "topic_yaml": yaml_text,
@@ -147,7 +150,9 @@ def plan(
         "estimate": compatibility["estimate"],
         "caps": {
             "max_usd": request.budget.max_usd,
-            "max_model_calls": requested_cap if requested_cap is not None else calls,
+            "max_model_calls": requested_cap
+            if requested_cap is not None
+            else calls + agent_retry_calls,
             "deadline_minutes": request.budget.deadline_minutes,
         },
         "planned_model_calls": calls,
