@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -90,17 +91,33 @@ class WorkerClassRouter:
         self.other_switches = other_switches
         self.candidate_refusal = candidate_refusal
         self.sdk = worker_class_sdk()
+        # Host discovery loads the optional SDK when it is available.
+        self._sdk_host_unavailable = getattr(
+            sys.modules.get("agent_os_app_sdk.host"), "HostUnavailable", HostUnavailable
+        )
         self.bindings = {}
         self.refused = {role: {} for role in roles}
         self.terminal = {}
         self.auth_failures = dict.fromkeys(roles, 0)
         self.switches = 0
 
+    def _sdk_call(self, operation, *args, **kwargs):
+        try:
+            return operation(*args, **kwargs)
+        except self._sdk_host_unavailable as exc:
+            # Keep credential refusals with their per-class reasons and reset time.
+            if (
+                isinstance(exc, HostUnavailable)
+                or type(exc).__name__ == "WorkerClassUnavailable"
+            ):
+                raise
+            raise HostUnavailable("worker class host request unavailable") from None
+
     def _order(self, config):
         candidates = list(config.candidates)
         for name in config.candidates:
             try:
-                candidates.extend(self.sdk.worker_class_chain(name))
+                candidates.extend(self._sdk_call(self.sdk.worker_class_chain, name))
             except (LookupError, ValueError, HostUnavailable):
                 # Keep unknown candidates in the list so selection records the refusal.
                 pass
@@ -117,10 +134,12 @@ class WorkerClassRouter:
     def _host_call(self, operation, candidates, **options):
         for delay in (0.1, 0.2):
             try:
-                return operation(candidates, consumer=self.consumer, **options)
+                return self._sdk_call(
+                    operation, candidates, consumer=self.consumer, **options
+                )
             except (TimeoutError, ConnectionError):
                 sleep(delay)
-        return operation(candidates, consumer=self.consumer, **options)
+        return self._sdk_call(operation, candidates, consumer=self.consumer, **options)
 
     def _harness_refusal(self, role, harness):
         if harness not in HarnessJudgeTransport.SUPPORTED_HARNESSES:
@@ -138,8 +157,13 @@ class WorkerClassRouter:
         reasons = {}
         for name in self._order(config):
             try:
-                facts = self.sdk.resolve_worker_class(name, model=config.model)
-            except (LookupError, ValueError, HostUnavailable):
+                facts = self._sdk_call(
+                    self.sdk.resolve_worker_class, name, model=config.model
+                )
+            except HostUnavailable:
+                reasons[name] = "host cannot serve this class or model"
+                continue
+            except (LookupError, ValueError):
                 reasons[name] = "class or model unavailable"
                 continue
             harness = _field(facts, "harness")
@@ -174,7 +198,7 @@ class WorkerClassRouter:
                 resets.append(reset)
                 continue
             try:
-                facts = self.sdk.resolve_worker_class(name)
+                facts = self._sdk_call(self.sdk.resolve_worker_class, name)
             except (LookupError, ValueError, HostUnavailable):
                 reasons[name] = "class unavailable or unknown"
                 continue
@@ -184,7 +208,7 @@ class WorkerClassRouter:
             model = pin
             if pin:
                 try:
-                    self.sdk.resolve_worker_class(name, model=pin)
+                    self._sdk_call(self.sdk.resolve_worker_class, name, model=pin)
                 except (LookupError, ValueError, HostUnavailable):
                     if (
                         not config.model_change_reason

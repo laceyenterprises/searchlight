@@ -1879,13 +1879,15 @@ def _insight_rubric(args):
         "agreement": (agreement, args.agreement_model or DEFAULT_MODELS[agreement]),
     }
     classes = {
-        role: config
-        for role in ("writer", "judge", "agreement")
+        public_role: config
+        for role, public_role in ROLES.items()
         if (
             config := _worker_role(
                 args,
-                role,
-                getattr(args, f"{role}_model"),
+                public_role,
+                settings[role][1]
+                if args.kernel != "local" and not args.calibration_import
+                else getattr(args, f"{public_role}_model"),
                 contract="json",
                 timeout_seconds=args.judge_timeout_seconds,
             )
@@ -1931,8 +1933,6 @@ def _insight_rubric(args):
                     args, public_role, model, preview=True
                 )
                 model, harness = preview["model"], preview["harness"]
-            if not model and (live or args.kernel == "command"):
-                raise SchemaError(f"--kernel {args.kernel} requires --{public_role}-model")
             if live:
                 classes[public_role] = _worker_role(args, public_role, model)
             harnesses[public_role] = harness
