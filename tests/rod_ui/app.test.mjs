@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { setImmediate } from "node:timers/promises";
+import { setImmediate, setTimeout as delay } from "node:timers/promises";
 import test from "node:test";
 
 import { byId, createDocument, elements } from "./fake_dom.mjs";
@@ -262,10 +262,10 @@ test("a stale frozen response cannot approve questions that differ from the edit
 
 test("a different frozen question in the plan sends the user back to review", async (t) => {
   let saved = proposal;
-  const app = await browser(t, (_, path) => {
+  const app = await browser(t, (_, path, body) => {
     if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
     if (path === "/v1/topics/draft") return reply(saved);
-    if (path === "/v1/topics/draft/questions") return reply(saved = frozen());
+    if (path === "/v1/topics/draft/questions") return reply(saved = frozen(body.questions));
     if (path === "/v1/plans") return reply(planned({}, { frozen_set: saved.frozen_set }));
   });
   beginTopic(app);
@@ -282,6 +282,10 @@ test("a different frozen question in the plan sends the user back to review", as
   assert.match(app.get("error").textContent, /planned different questions/);
   app.action("launch");
   assert.equal(app.requests.some(([method, path]) => method === "POST" && path === "/v1/runs"), false);
+  app.action("freeze");
+  await setImmediate();
+  assert.deepEqual(saved.frozen_set.questions, [{ text: proposal.reviewed.questions[0] }]);
+  assert.equal(app.get("review-next").disabled, false);
 });
 
 test("a lost expansion response retries with the same idempotency key", async (t) => {
@@ -915,7 +919,7 @@ test("reload recovers a committed launch before allowing another plan", async (t
   let admission;
   const app = await browser(t, (_, path, body) => {
     if (path === "/v1/plans") {
-      return reply(planned({ confirm_token: "original", key_providers: [] }, { retention: "standard", keys: "host" }));
+      return reply(planned({ confirm_token: "0123456789abcdef0123456789abcdef", key_providers: [] }, { retention: "standard", keys: "host" }));
     }
     if (path === "/v1/runs") {
       admission = body;
@@ -929,7 +933,7 @@ test("reload recovers a committed launch before allowing another plan", async (t
   assert.equal(app.get("launch").disabled, false, app.get("launch-reasons").textContent);
   app.action("launch");
   await setImmediate();
-  assert.ok(admission, "the run was admitted before its response was lost");
+  assert.ok(admission, "the browser sent the launch before its response was lost");
   assert.equal(storage.size, 1);
   const persisted = JSON.parse([...storage.values()][0]);
   assert.deepEqual(persisted, {
@@ -952,4 +956,118 @@ test("reload recovers a committed launch before allowing another plan", async (t
   assert.equal(storage.size, 0);
   assert.equal(reloaded.get("screen-run").hidden, false);
   assert.equal(reloaded.requests.some(([, path]) => path === "/v1/plans" || path === "/v1/runs"), false);
+});
+
+const liveDesk = process.env.ROD_UI_LIVE_DESK;
+
+test("browser recovers a real committed launch using only session storage", { skip: !liveDesk }, async (t) => {
+  const { base, headers, request } = JSON.parse(liveDesk);
+  const send = (method, path, body) => fetch(`${base}${path}`, {
+    method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const confirmation = await send("POST", "/v1/plans", { request });
+  assert.equal(confirmation.status, 201, await confirmation.clone().text());
+  const storage = new Map();
+  const listing = catalog({ key_providers: ["xai"] });
+  let admitted;
+  let launchError;
+  const app = await browser(t, async (method, path, body) => {
+    if (path === "/v1/plans") return confirmation;
+    if (path === "/v1/runs") {
+      try {
+        const response = await send(method, path, body);
+        assert.equal(response.status, 202, await response.clone().text());
+        admitted = await response.json();
+      } catch (error) {
+        launchError = error;
+      }
+      throw new TypeError("Launch response lost.");
+    }
+    return reply(path === "/v1/catalog" ? listing : accepted());
+  }, listing, storage);
+  app.input("question", request.input.questions[0]);
+  app.click(app.get("nav-keys"));
+  enterKey(app, "xai");
+  app.click(app.get("nav-new"));
+  await app.evaluate();
+  app.action("review");
+  await waitFor(() => !app.get("launch").disabled, () => app.get("launch-reasons").textContent);
+  app.action("launch");
+  await waitFor(() => admitted || launchError);
+  if (launchError) throw launchError;
+  assert.equal(storage.size, 1);
+
+  let recovered;
+  const reloaded = await browser(t, (method, path, body) => {
+    if (path === "/v1/runs/recover") {
+      return send(method, path, body).then(async (response) => {
+        recovered = await response.clone().json();
+        return response;
+      });
+    }
+    if (path.startsWith("/v1/runs/")) return send(method, path, body);
+  }, listing, storage);
+  await waitFor(() => !reloaded.get("screen-run").hidden);
+  assert.equal(recovered.run.id, admitted.id);
+  assert.equal(storage.size, 0);
+  assert.equal(reloaded.requests.some(([, path]) => path === "/v1/plans" || path === "/v1/runs"), false);
+});
+
+async function waitFor(predicate, message = () => "Timed out waiting for the browser") {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    if (predicate()) return;
+    await delay(20);
+  }
+  assert.fail(message());
+}
+
+test("topic edit and undo restores the delivered question review", async (t) => {
+  const app = await browser(t, (_, path) => {
+    if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+    if (path === "/v1/topics/draft") return reply(proposal);
+  });
+  beginTopic(app);
+  await setImmediate();
+  app.action("back-new");
+  app.input("question", "Museum lighting specifications");
+  app.input("question", "Museum lighting");
+  app.action("review");
+  await setImmediate();
+  assert.equal(app.get("proposals").hidden, false);
+  assert.equal(app.get("expand").disabled, true);
+  assert.equal(app.get("question-0").value, proposal.reviewed.questions[0]);
+  assert.equal(app.requests.filter(([, path]) => path === "/v1/topics").length, 1);
+});
+
+test("browser reopens a real expansion after editing and undoing the topic", { skip: !liveDesk }, async (t) => {
+  const { base, headers, question } = JSON.parse(liveDesk);
+  const catalogResponse = await fetch(`${base}/v1/catalog`, { headers });
+  assert.equal(catalogResponse.status, 200);
+  const { expansion } = await catalogResponse.json();
+  const listing = catalog({ expansion, key_providers: [expansion.provider] });
+  const app = await browser(t, (method, path, body) => {
+    if (path.startsWith("/v1/topics")) {
+      return fetch(`${base}${path}`, {
+        method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+      });
+    }
+  }, listing);
+  app.emit("new-form", "change", { type: "radio", name: "keys", value: "byok", checked: true });
+  app.click(app.get("nav-keys"));
+  enterKey(app, expansion.provider);
+  app.click(app.get("nav-new"));
+  beginTopic(app);
+  await waitFor(() => !app.get("proposals").hidden || app.hasPoll());
+  for (let poll = 0; app.get("proposals").hidden && poll < 10; poll += 1) {
+    app.nextPoll();
+    await waitFor(() => !app.get("proposals").hidden || app.hasPoll());
+  }
+  assert.equal(app.get("question-0").value, question);
+  app.action("back-new");
+  app.input("question", "Museum lighting specifications");
+  app.input("question", "Museum lighting");
+  app.action("review");
+  await waitFor(() => !app.get("proposals").hidden);
+  assert.equal(app.get("question-0").value, question);
+  assert.equal(app.requests.filter(([, path]) => path === "/v1/topics").length, 1);
 });

@@ -644,3 +644,66 @@ def test_byok_only_topic_expansion_carries_the_page_keys(tmp_path):
     for path in (tmp_path / "state").rglob("*"):
         if path.is_file():
             assert canary.encode() not in path.read_bytes(), path
+
+
+@needs_node
+def test_browser_reuses_real_admissions(tmp_path, monkeypatch):
+    secret = uuid4().hex
+    cfg = desk_config(
+        tmp_path,
+        {"DESK_UI_SECRET": secret},
+        auth={
+            "mode": "proxy-header+secret",
+            "secret_env": "DESK_UI_SECRET",
+            "unknown_identity": "researcher",
+        },
+    )
+
+    def offline_pipeline(*args, **kwargs):
+        raise RuntimeError("Provider execution is disabled in this admission test")
+
+    expansion_calls = []
+
+    def expander(call):
+        expansion_calls.append(call)
+        return ExpansionReply({"questions": [QUESTION]}, {"input": 60, "output": 10})
+
+    with desk_server(cfg, pipeline=offline_pipeline, expander=expander) as (_, base, desk):
+        monkeypatch.setenv(
+            "ROD_UI_LIVE_DESK",
+            json.dumps({
+                "base": base,
+                "question": QUESTION,
+                "headers": {
+                    "Origin": ORIGIN,
+                    "Content-Type": "application/json",
+                    "Tailscale-User-Login": "researcher-fixture",
+                    "X-Rod-Proxy-Secret": secret,
+                },
+                "request": request(
+                    kit="general",
+                    routes=["endpoint"],
+                    setups=["xai-grok.research"],
+                    diligence="quick",
+                    keys="byok",
+                    budget={"max_usd": 5},
+                ),
+            }),
+        )
+        run_node(
+            "--test",
+            "--test-name-pattern=browser .+ real",
+            UI_TESTS / "app.test.mjs",
+        )
+        assert len(expansion_calls) == 1
+        with desk.store.lock:
+            jobs = desk.store.rows("jobs")
+            assert len(jobs) == 1
+            assert desk.store.db.execute(
+                "SELECT id FROM budget_operations WHERE operation = 'run'"
+            ).fetchall() == [(jobs[0][0],)]
+            topics = desk.store.rows("topics")
+            assert len(topics) == 1
+            assert desk.store.db.execute(
+                "SELECT id FROM budget_operations WHERE operation = 'expansion'"
+            ).fetchall() == [(topics[0][0],)]
