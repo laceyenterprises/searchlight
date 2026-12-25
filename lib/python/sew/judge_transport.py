@@ -114,9 +114,16 @@ def _redact_tokens(value: Any, tokens: tuple[str, ...]) -> Any:
 class JudgeTransportError(ValueError):
     """The harness did not provide one strict judge response."""
 
-    def __init__(self, reason: str, *, retryable_reply: bool = False) -> None:
+    def __init__(
+        self,
+        reason: str,
+        *,
+        retryable_reply: bool = False,
+        exit_code: int | None = None,
+    ) -> None:
         super().__init__(reason)
         self.retryable_reply = retryable_reply
+        self.exit_code = exit_code
 
 
 class HarnessUsageLimit(JudgeTransportError):
@@ -842,7 +849,11 @@ class HarnessJudgeTransport:
                     raise HarnessUsageLimit()
                 if PROVIDER_ERROR_RE.search(diagnostics):
                     self._fail("provider_unavailable", secrets)
-            self._fail("process_failed", secrets)
+            self._fail(
+                "process_failed",
+                secrets,
+                exit_code=outcome.exit_code if self.work_unit else None,
+            )
         try:
             response = _redact_tokens(_parse_judge_json(raw_reply or ""), secrets)
         except json.JSONDecodeError:
@@ -936,12 +947,19 @@ class HarnessJudgeTransport:
         if login.returncode != 0:
             self._fail("subscription_login_check_failed")
 
-    def _fail(self, reason: str, tokens: tuple[str, ...] = ()) -> None:
+    def _fail(
+        self,
+        reason: str,
+        tokens: tuple[str, ...] = (),
+        *,
+        exit_code: int | None = None,
+    ) -> None:
         safe_reason = _redact_tokens(reason, tokens)
         self.last_error = safe_reason
         raise JudgeTransportError(
             safe_reason,
             retryable_reply=reason == "response_not_json" and not self.retry_non_json,
+            exit_code=exit_code,
         )
 
 
