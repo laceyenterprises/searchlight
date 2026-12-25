@@ -137,6 +137,24 @@ test("every report field renders as text, and only http links become anchors", (
   assert.equal(view.evidencePack, false);
 });
 
+test("the grade card lists distinct verdict routes and supports older reports", () => {
+  const fixture = report();
+  const rubric = fixture.grade_card.rubric;
+  const rubricRow = () => reportView(fixture).card.find(([name]) => name === "Rubric")[1];
+  assert.match(rubricRow(), /primary judge anthropic, agreement judge openai/);
+  rubric.verdict_routes = [
+    { role: "primary", vendor: "vendor-a", model: "model-a" },
+    { role: "primary", vendor: "vendor-a", model: "model-a" },
+    { role: "primary", vendor: "vendor-a", model: "model-b" },
+    { role: "primary", vendor: "vendor-b", model: "model-a" },
+    { role: "agreement", vendor: "vendor-a", model: "model-a" },
+  ];
+  assert.equal(
+    rubricRow().split(" · ")[1],
+    "primary judge vendor-a (model-a), primary judge vendor-a (model-b), primary judge vendor-b (model-a), agreement judge vendor-a (model-a)",
+  );
+});
+
 test("the markup helper refuses event, style and URL attributes", () => {
   const doc = createDocument();
   for (const name of ["onclick", "onerror", "style", "href", "src", "srcdoc", "formaction"]) {

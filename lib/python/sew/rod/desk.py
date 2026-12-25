@@ -146,17 +146,28 @@ class Desk:
     def model_defaults(self):
         return self.admin.model_defaults() if self.admin else {}
 
-    def unit_kernel(self):
+    def unit_kernel(self, name=None):
         """The injected kernel, else the host's kernel() through HostKernel."""
-        if self.kernel is not None:
+        configured = self.config.deployment.kernel
+        if name is None:
+            name = configured
+        if self.kernel is not None and name == configured:
             return self.kernel
-        if self.config.deployment.kernel != "host":
+        if name != "host":
             # A command kernel client must be supplied by the embedding caller.
             raise TransportError("kernel_unavailable")
         try:
             return HostKernel(self.config.host)
         except (KernelError, HostUnavailable):
             raise TransportError("kernel_unavailable") from None
+
+    @staticmethod
+    def _run_kernel(record, document):
+        # Standard runs admitted before the record carried a kernel have it
+        # in the frozen plan. Plans predating team mode ran on Local.
+        return record.get("kernel") or (document or {}).get("compatibility", {}).get(
+            "kernel", "local"
+        )
 
     def authenticate(self, login):
         if self.accounts is None:
@@ -282,6 +293,8 @@ class Desk:
 
     def _recover(self):
         ready = []
+        job_cancellations = []
+        topic_cancellations = []
         with self.store.transaction():
             jobs = self.store.rows("jobs")
             self.store.interrupt_calls(
@@ -294,8 +307,7 @@ class Desk:
             )
             for identifier, owner, record, document in jobs:
                 if record["state"] in TERMINAL and record.get("cancel_units"):
-                    self._cancel_units(record, record["cancel_units"])
-                    self.store.put_job(owner, record, document)
+                    job_cancellations.append(identifier)
                 if (
                     record["retention"] != "standard"
                     and record["state"] not in TERMINAL
@@ -312,6 +324,8 @@ class Desk:
                     if record["state"] == "held" and self._expire_hold(
                         owner, record, document
                     ):
+                        if record.get("cancel_units"):
+                            job_cancellations.append(identifier)
                         continue
                     if (
                         record["keys"] == "host"
@@ -327,14 +341,17 @@ class Desk:
                     self.store.put_job(owner, record, document)
             for identifier, owner, record, document in self.store.rows("topics"):
                 if record.get("cancel_units"):
-                    self._cancel_units(record, record["cancel_units"])
-                    self.store.put_topic(owner, record, document)
+                    topic_cancellations.append(identifier)
                 if record["state"] == "expanding" and record["reason"] is None:
                     record["reason"] = "not_resumable"
                     self.store.put_topic(owner, record, document)
                     self.store.hooks("expansion", owner, identifier).settle()
         for args in ready:
             self._queue(*args)
+        for identifier in job_cancellations:
+            self._executor.submit(self._cancel_units, "jobs", identifier)
+        for identifier in topic_cancellations:
+            self._expansions.submit(self._cancel_units, "topics", identifier)
 
     def _draft(self, owner, identifier):
         rows = self.store.rows("topics", identifier)
@@ -590,11 +607,12 @@ class Desk:
                 if options.retention == "standard"
                 else None
             )
-            self._cancel_units(final, final.get("cancel_units", ()))
             self.store.put_topic(owner, final, content)
             hooks.settle()
             if result and options.retention != "standard":
                 self.store.artifacts.put(owner, f"topic:{draft.id}", result)
+        if final.get("cancel_units"):
+            self._cancel_units("topics", draft.id)
 
     def freeze_topic(self, owner, identifier, body):
         with self.store.transaction():
@@ -729,6 +747,7 @@ class Desk:
                 "retry_at": None,
                 "retention": request.retention,
                 "keys": request.keys,
+                "kernel": document["compatibility"]["kernel"],
                 "sharing": request.sharing,
                 "plan_digest": digest,
                 "publication_grade": request.publication_grade,
@@ -752,7 +771,14 @@ class Desk:
 
     def _queue(self, owner, record, document, byok, hooks, *, request=None):
         identifier = record["id"]
-        control = RunControl(self, owner, identifier, hooks, request=request)
+        control = RunControl(
+            self,
+            owner,
+            identifier,
+            hooks,
+            kernel_name=self._run_kernel(record, document),
+            request=request,
+        )
         with self.store.lock:
             self._active[identifier] = control
             self._executor.submit(self._work, control, document, byok)
@@ -776,8 +802,10 @@ class Desk:
                         self.store.artifacts.put(
                             control.owner, f"report:{control.id}", bundle
                         )
-                    self._finish(control, "succeeded", None)
-                    return
+                    cancel_units = self._finish(control, "succeeded", None)
+                if cancel_units:
+                    self._cancel_units("jobs", control.id)
+                return
         except TransportError as exc:
             if exc.reason in PROVIDER_HOLD_REASONS:
                 reason = exc.reason
@@ -814,7 +842,9 @@ class Desk:
             elif control.stopping.is_set():
                 self._active.pop(control.id, None)
                 return
-            self._finish(control, state, reason, detail)
+            cancel_units = self._finish(control, state, reason, detail)
+        if cancel_units:
+            self._cancel_units("jobs", control.id)
 
     @staticmethod
     def _set_state(record, state, reason=None, retry_at=None):
@@ -823,14 +853,14 @@ class Desk:
             record["receipt"].update(status=state, reason=reason, finished_at=now())
 
     def _finish(self, control, state, reason, detail=None):
+        cancel_units = False
         with self.store.transaction():
             _, owner, record, document = self.store.rows("jobs", control.id)[0]
             if record["state"] not in TERMINAL:
                 if state in TERMINAL:
                     pending = record.get("accounting", {}).get("pending_units", {})
-                    self._cancel_units(
-                        record, set(pending) | set(record.get("cancel_units", ()))
-                    )
+                    self._record_cancellations(record, pending)
+                    cancel_units = bool(record.get("cancel_units"))
                 self._set_state(record, state, reason)
                 if detail:
                     # The host's own refusal, which names no request content.
@@ -848,6 +878,7 @@ class Desk:
                             record["spend_usd"] if charge is None else charge,
                         )
             self._active.pop(control.id, None)
+        return cancel_units
 
     @staticmethod
     def _private_read(record, fetch_site):
@@ -914,44 +945,72 @@ class Desk:
         )[0]
 
     def cancel(self, owner, identifier):
+        cancel_units = False
         with self.store.lock:
-            record, _ = self._job(owner, identifier, write=True)
+            record, document = self._job(owner, identifier, write=True)
             if record["state"] in TERMINAL:
                 return record
             control = self._active.get(identifier)
             if control:
                 control.cancelled.set()
             if not control or record["state"] == "queued":
-                self._finish(
+                cancel_units = self._finish(
                     control
                     or RunControl(
                         self,
                         owner,
                         identifier,
                         self.store.hooks("run", owner, identifier),
+                        kernel_name=self._run_kernel(record, document),
                     ),
                     "cancelled",
                     None,
                 )
-            return self.run(owner, identifier, None)
+        if cancel_units:
+            self._cancel_units("jobs", identifier)
+        return self.run(owner, identifier, None)
 
-    def _cancel_units(self, record, units):
+    @staticmethod
+    def _record_cancellations(record, units):
+        if units:
+            record["cancel_units"] = sorted(
+                set(record.get("cancel_units", ())) | set(units)
+            )
+
+    def _cancel_units(self, table, identifier):
+        rows = self.store.rows(table, identifier)
+        if not rows:
+            return
+        _, _, record, document = rows[0]
+        units = record.get("cancel_units", ())
         if not units:
             return
         try:
-            kernel = self.unit_kernel()
+            kernel = self.unit_kernel(
+                self._run_kernel(record, document) if table == "jobs" else None
+            )
         except TransportError:
-            record["cancel_units"] = sorted(units)
             return
-        remaining = []
+        confirmed = set()
         for uid in units:
             try:
-                if kernel.cancel(APP, uid)["status"] not in TERMINAL:
-                    remaining.append(uid)
+                if kernel.cancel(APP, uid)["status"] in TERMINAL:
+                    confirmed.add(uid)
             except KernelError as exc:
-                if exc.code != "unknown_unit":
-                    remaining.append(uid)
-        record["cancel_units"] = sorted(remaining)
+                if exc.code == "unknown_unit":
+                    confirmed.add(uid)
+        if confirmed:
+            with self.store.transaction():
+                rows = self.store.rows(table, identifier)
+                if rows:
+                    _, owner, record, document = rows[0]
+                    record["cancel_units"] = sorted(
+                        set(record.get("cancel_units", ())) - confirmed
+                    )
+                    put = (
+                        self.store.put_job if table == "jobs" else self.store.put_topic
+                    )
+                    put(owner, record, document)
 
     def _expire_hold(self, owner, record, document):
         remaining = seconds_until_deadline(document, record)
@@ -959,7 +1018,7 @@ class Desk:
             return False
         identifier = record["id"]
         pending = record.get("accounting", {}).get("pending_units", {})
-        self._cancel_units(record, pending)
+        self._record_cancellations(record, pending)
         self._set_state(record, "failed", "deadline_exceeded")
         if pending:
             record["receipt"]["cost_unknown"] = True
@@ -982,15 +1041,17 @@ class Desk:
                     validate_keys(record["keys"], byok, document, self.deployment)
                     self._set_state(record, "queued")
                     self.store.put_job(owner, record, document)
-            if expired:
-                raise Refusal(409, "The run deadline has expired (deadline_exceeded).")
-            self._queue(
-                owner,
-                record,
-                document,
-                dict(byok),
-                self.store.hooks("run", owner, identifier),
-            )
+            if not expired:
+                self._queue(
+                    owner,
+                    record,
+                    document,
+                    dict(byok),
+                    self.store.hooks("run", owner, identifier),
+                )
+        if expired:
+            self._cancel_units("jobs", identifier)
+            raise Refusal(409, "The run deadline has expired (deadline_exceeded).")
         return record
 
     def share(self, owner, identifier, body):

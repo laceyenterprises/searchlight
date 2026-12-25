@@ -64,12 +64,13 @@ def seconds_until_deadline(document, record):
 
 
 class RunControl:
-    def __init__(self, desk, owner, identifier, hooks, *, request=None):
+    def __init__(self, desk, owner, identifier, hooks, *, kernel_name, request=None):
         self.desk = desk
         self.owner = owner
         self.id = identifier
         self.hooks = hooks
         self.request = request
+        self.kernel_name = kernel_name
         self.stage = "queued"
         # The last working stage, which a resumed unit returns the job to.
         self.phase = "collecting"
@@ -133,7 +134,7 @@ class RunControl:
 
     def kernel(self):
         if self._kernel is None:
-            self._kernel = self.desk.unit_kernel()
+            self._kernel = self.desk.unit_kernel(self.kernel_name)
         return self._kernel
 
     def unit_clock(self):
@@ -151,7 +152,7 @@ class RunControl:
         stage,
         reattach=False,
         allow_submit=True,
-        before_resubmit=None,
+        before_submit=None,
     ):
         """Drive an SDK unit batch and publish its live holds on the run."""
         active = {item.unit["unit_id"] for item in planned} if reattach else set()
@@ -184,7 +185,6 @@ class RunControl:
             return UnitAttachmentUnavailable(reason)
 
         try:
-            # Bundle preparation can use up the remaining time on reattachment.
             self.unit_clock()
             if self.record()["retention"] != "standard":
                 raise TransportError("local_api_route_required")
@@ -201,16 +201,17 @@ class RunControl:
                     active.add(uid)
                     try:
                         observed = retry_internal_error(
-                            kernel.observe, app, uid, sleep=pause
+                            kernel.observe,
+                            app,
+                            uid,
+                            sleep=pause,
+                            codes=_TRANSIENT_UNIT_READ,
                         )
                     except KernelError as exc:
                         if exc.code in _TRANSIENT_UNIT_READ:
                             raise attachment_unavailable(item) from exc
                         if exc.code != "unknown_unit" or not allow_submit:
                             raise
-                        active.discard(uid)
-                        if before_resubmit is not None:
-                            before_resubmit()
                         observed = None
                     attached.append(replace(item, observed=observed))
                 planned = attached
@@ -228,6 +229,7 @@ class RunControl:
                     clock=self.unit_clock,
                     sleep=pause,
                     on_state=state_changed,
+                    before_submit=before_submit,
                 )
             )
             # The caller settles a collected Result before checking the deadline.
@@ -238,13 +240,17 @@ class RunControl:
             raise
         except KernelError as exc:
             if exc.code in _TRANSIENT_UNIT_READ and (
-                admitted or all(item.observed is not None for item in planned)
+                reattach
+                or admitted
+                or all(item.observed is not None for item in planned)
             ):
                 raise attachment_unavailable(planned[0]) from exc
             # A failed admission reply can leave an admitted unit without a State.
-            active.update(item.unit["unit_id"] for item in planned)
-            if active:
-                self._update(lambda record: self.desk._cancel_units(record, active))
+            if reattach or not isinstance(exc, UnitSubmissionRejected):
+                units = {item.unit["unit_id"] for item in planned}
+                self._update(
+                    lambda record: self.desk._record_cancellations(record, units)
+                )
             if reattach and isinstance(exc, UnitSubmissionRejected):
                 # A refusal of the resubmission does not establish what the
                 # earlier submission spent.
@@ -252,7 +258,9 @@ class RunControl:
             raise
         finally:
             if active and (self.cancelled.is_set() or expired):
-                self._update(lambda record: self.desk._cancel_units(record, active))
+                self._update(
+                    lambda record: self.desk._record_cancellations(record, active)
+                )
 
     def save_receipt(self, receipt):
         document = self.desk.store.receipt(receipt)
@@ -490,7 +498,7 @@ def _json_reply(target, body):
 
 
 def run_pipeline(control, document, byok):
-    deployment = control.desk.deployment
+    deployment = replace(control.desk.deployment, kernel=control.kernel_name)
     standard = document["retention"] == "standard"
     record = control.record()
     request = control.request or SimpleNamespace(

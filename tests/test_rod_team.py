@@ -1,9 +1,11 @@
 """Offline coverage of team mode: desk model roles as host work units."""
 
 import ast
+import errno
 import hashlib
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
@@ -35,7 +37,7 @@ from sew.rod.team import list_price
 from sew.providers import HttpResponse
 from sew.rod import desk as desk_module, pipeline, team as team_module
 from sew.rod.deployment import UNIT_HARNESSES
-from sew.rod.jobs import owner_id
+from sew.rod.jobs import Reservation, owner_id
 from sew.rod.overlay import Overlay
 from sew.rod.request import RodError
 from sew.rod.runtime import LocalRun
@@ -1058,12 +1060,116 @@ def _writer_run(monkeypatch):
     }
 
 
+def _one_native_call():
+    return {
+        **request(keys="host"),
+        "routes": ["agent"],
+        "setups": ["grok-native.research"],
+        "budget": {"max_usd": 40, "max_model_calls": 1},
+    }
+
+
+def _hold_paid_unit(desk, kernel, monkeypatch):
+    def unavailable(**_):
+        raise KernelError("result_unavailable", "Result temporarily unavailable")
+
+    identifier = _launch(desk, _one_native_call())
+    with monkeypatch.context() as patch:
+        patch.setattr(kernel, "collect", unavailable)
+        desk._executor.drain()
+    (uid,) = kernel.submissions
+    record = desk.run(ADMIN, identifier, None)
+    assert record["state"] == "held"
+    assert kernel._states[uid]["status"] == "succeeded"
+    assert set(record["accounting"]["pending_units"]) == {uid}
+    assert record["accounting"]["model_calls"] == 1
+    return identifier, uid, record["accounting"]["pending_units"]
+
+
+def _track_settlements(monkeypatch):
+    settled = []
+    settle = Reservation.settle
+
+    def track(reservation):
+        charge = settle(reservation)
+        settled.append(charge)
+        return charge
+
+    monkeypatch.setattr(Reservation, "settle", track)
+    return settled
+
+
+def _assert_paid_unit(desk, kernel, identifier, uid):
+    record = desk.run(ADMIN, identifier, None)
+    assert record["state"] == "succeeded", record
+    assert record["accounting"]["model_calls"] == 1
+    assert not record["accounting"]["pending_units"]
+    assert not record["receipt"]["cost_unknown"]
+    assert record["spend_usd"] == UNIT_USD
+    (call,) = record["receipt"]["calls"]
+    assert call["unit"] == uid
+    assert [unit["unit_id"] for unit in kernel.units] == [uid]
+    spent, reserved = desk.store.budget_totals(ADMIN)
+    assert float(spent["host"]) == UNIT_USD
+    assert not reserved
+
+
+@pytest.mark.parametrize("stored_kernel", ["record", "plan"])
+@pytest.mark.parametrize(
+    "outcome", ["collect", "hold_then_collect", "hold_then_cancel"]
+)
+def test_restart_with_local_keeps_admitted_host_kernel(
+    team, monkeypatch, stored_kernel, outcome
+):
+    kernel = FakeKernel(respond)
+    cfg = _bounded_agents(team(kernel))
+    settlements = _track_settlements(monkeypatch)
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier, uid, pending = _hold_paid_unit(desk, kernel, monkeypatch)
+        _, owner, record, document = desk.store.rows("jobs", identifier)[0]
+        assert record["kernel"] == "host"
+        if stored_kernel == "plan":
+            del record["kernel"]
+            with desk.store.transaction():
+                desk.store.put_job(owner, record, document)
+
+    cfg = replace(cfg, deployment=replace(cfg.deployment, kernel="local"))
+    transport = NoModelTransport()
+    with api(cfg, transport=transport) as (_, desk):
+        if outcome != "collect":
+            with monkeypatch.context() as patch:
+                patch.setattr(cfg.host, "plugin", None)
+                desk.resume(ADMIN, identifier, {})
+                desk._executor.drain()
+            held = desk.run(ADMIN, identifier, None)
+            assert (held["state"], held["reason"]) == (
+                "held",
+                "collection_temporarily_unavailable",
+            )
+            assert held["accounting"]["pending_units"] == pending
+            assert settlements == []
+        if outcome == "hold_then_cancel":
+            assert desk.cancel(ADMIN, identifier)["state"] == "cancelled"
+            assert kernel._states[uid]["status"] == "cancelled"
+            assert len(settlements) == 1
+        else:
+            desk.resume(ADMIN, identifier, {})
+            desk._executor.drain()
+            _assert_paid_unit(desk, kernel, identifier, uid)
+            assert settlements == [UNIT_USD]
+        assert transport.calls == []
+        assert kernel.submissions == [uid]
+
+
+@pytest.mark.parametrize("code", ["internal_error", "result_unavailable"])
 @pytest.mark.parametrize(
     "unavailable_read", [None, "observe", "collect", "acquire", "rejected"]
 )
-def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read):
+def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read, code):
     settled = unavailable_read is None
     failed_reads = []
+    settlements = _track_settlements(monkeypatch)
 
     def result_unavailable(**kwargs):
         failed_reads.append(kwargs["unit_id"])
@@ -1170,8 +1276,11 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read)
 
     def observe_with_transient_failure(**kwargs):
         observations.append(kwargs["unit_id"])
+        if not settled:
+            current = desk.run(ADMIN, identifier, None)
+            assert current["accounting"]["pending_units"] == reservation
         if len(observations) == 1:
-            raise KernelError("internal_error", "Host read unavailable")
+            raise KernelError(code, "Host read unavailable")
         return observe(**kwargs)
 
     monkeypatch.setattr(kernel, "observe", observe_with_transient_failure)
@@ -1189,11 +1298,234 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read)
         assert row["unit"] == unit["unit_id"]
         assert kernel.submissions == [unit["unit_id"]]
         assert observations[:2] == [unit["unit_id"]] * 2
+        assert settlements == [UNIT_USD]
 
         (charged,) = desk.store.db.execute(
             "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
         ).fetchone()
         assert float(charged) == UNIT_USD
+
+
+def test_disabled_provider_cannot_resubmit_a_missing_saved_unit(team, monkeypatch):
+    kernel = FakeKernel(respond)
+    cfg = _bounded_agents(team(kernel))
+    with api(cfg, transport=NoModelTransport()) as (call, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier, uid, pending = _hold_paid_unit(desk, kernel, monkeypatch)
+        state = kernel._states.pop(uid)
+        settlements = _track_settlements(monkeypatch)
+        admin = client(call, cfg, "admin")
+        provider = cfg.deployment.setups[_one_native_call()["setups"][0]].provider
+        assert admin("PATCH", "/v1/admin/providers", {provider: False})[0] == 200
+        desk.resume(ADMIN, identifier, {})
+        desk._executor.drain()
+        held = desk.run(ADMIN, identifier, None)
+        assert (held["state"], held["reason"]) == ("held", "provider_disabled")
+        assert held["accounting"]["pending_units"] == pending
+        assert kernel.submissions == [uid]
+        assert settlements == []
+
+        # Existing results can be collected while fresh work is disabled.
+        kernel._states[uid] = state
+        desk.resume(ADMIN, identifier, {})
+        desk._executor.drain()
+        _assert_paid_unit(desk, kernel, identifier, uid)
+        assert kernel.submissions == [uid]
+        assert settlements == [UNIT_USD]
+
+
+def test_cache_writes_are_included_in_both_receipts(team, monkeypatch):
+    kernel = FakeKernel(respond)
+    collect = kernel.collect
+
+    def with_cache_usage(**kwargs):
+        result = collect(**kwargs)
+        result["usage"][0].update(
+            tokens_in=100, tokens_cached=10, tokens_cache_write=20
+        )
+        return result
+
+    monkeypatch.setattr(kernel, "collect", with_cache_usage)
+    with api(_bounded_agents(team(kernel)), transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, _one_native_call())
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        (pool,) = record["pool_cost"]
+        report = desk.report(ADMIN, identifier, None)["json"]["cost_receipt"]
+        assert pool["tokens"] == {
+            "input": 70,
+            "output": 30,
+            "cache_read": 10,
+            "cache_write": 20,
+        }
+        assert (
+            record["receipt"]["tokens"]
+            == report["tokens"]
+            == {
+                "input": 90,
+                "output": 30,
+                "cached_input": 10,
+                "cache_write": 20,
+            }
+        )
+        assert record["spend_usd"] == report["pool_spend"]["usd"] == UNIT_USD
+
+
+@pytest.mark.parametrize("host_price", [False, True])
+def test_native_search_fees_reach_monthly_settlement(team, monkeypatch, host_price):
+    def native_reply(unit, bundle):
+        name, value = respond(unit, bundle)
+        value["record"]["tool_counts"] = {"searches": 2}
+        return name, value
+
+    kernel = FakeKernel(native_reply)
+    collect = kernel.collect
+    cfg = _bounded_agents(team(kernel))
+    provider = cfg.deployment.setups[_one_native_call()["setups"][0]].provider
+    fee = 2 * cfg.deployment.prices.vendors[provider]["usd_per_request"]["web_search"]
+    model_usd = []
+
+    def price_result(**kwargs):
+        result = collect(**kwargs)
+        result["usage"][0].update(
+            tokens_in=100, tokens_out=20, tokens_cached=0, tokens_cache_write=None
+        )
+        result["cost"]["list_price_equivalent_usd"] = None
+        model_usd.append(
+            model_cost(
+                result["usage"][0]["model"],
+                {"input": 100, "output": 20, "accounting_source": "measured"},
+                cfg.deployment.prices,
+            )["amount_usd"]
+        )
+        if host_price:
+            result["cost"]["list_price_equivalent_usd"] = model_usd[-1] + fee
+        return result
+
+    monkeypatch.setattr(kernel, "collect", price_result)
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, _one_native_call())
+        desk._executor.drain()
+        (model_amount,) = model_usd
+        assert model_amount > 0
+        assert fee > 0
+        total = pytest.approx(model_amount + fee)
+        record = desk.run(ADMIN, identifier, None)
+        spent, reserved = desk.store.budget_totals(ADMIN)
+        assert float(spent["host"]) == total
+        assert not reserved
+        assert record["spend_usd"] == total
+        (pool,) = record["pool_cost"]
+        assert pool["usd"] == total
+        report = desk.report(ADMIN, identifier, None)["json"]["cost_receipt"]
+        assert report["collection_list"]["usd"] == fee
+        assert report["model_list"]["usd"] == pytest.approx(model_amount)
+        assert report["total_list"]["usd"] == report["pool_spend"]["usd"] == total
+
+
+@pytest.mark.parametrize("visible", [True, False])
+def test_lost_admission_reply_followed_by_rejection(team, monkeypatch, visible):
+    kernel = FakeKernel(respond)
+    submit = kernel.submit
+    attempts = []
+
+    def lose_then_reject(**kwargs):
+        uid = kwargs["unit"]["unit_id"]
+        attempts.append(uid)
+        if len(attempts) == 1:
+            state = submit(**kwargs)
+            if not visible:
+                kernel._states.pop(uid)
+            assert state["status"] == "succeeded"
+            raise KernelError("internal_error", "Admission reply lost")
+        raise KernelError("invalid_request", "Submission retry refused")
+
+    monkeypatch.setattr(kernel, "submit", lose_then_reject)
+    settlements = _track_settlements(monkeypatch)
+    with api(_bounded_agents(team(kernel)), transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, _one_native_call())
+        desk._executor.drain()
+        (uid,) = kernel.submissions
+        assert attempts == [uid, uid]
+        if visible:
+            _assert_paid_unit(desk, kernel, identifier, uid)
+            assert settlements == [UNIT_USD]
+        else:
+            record = desk.run(ADMIN, identifier, None)
+            assert (record["state"], record["reason"]) == (
+                "failed",
+                "kernel_unavailable",
+            )
+            assert record["receipt"]["cost_unknown"]
+            assert settlements == [_one_native_call()["budget"]["max_usd"]]
+        assert len(kernel.units) == 1
+
+
+def test_unrelated_status_read_completes_during_cancellation(team, monkeypatch):
+    kernel = FakeKernel(respond)
+    with api(_bounded_agents(team(kernel)), transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier, uid, _ = _hold_paid_unit(desk, kernel, monkeypatch)
+        other = _launch(desk, _one_native_call())
+        cancel = kernel.cancel
+        entered, release = Event(), Event()
+
+        def stalled_cancel(**kwargs):
+            entered.set()
+            assert release.wait(5)
+            return cancel(**kwargs)
+
+        monkeypatch.setattr(kernel, "cancel", stalled_cancel)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            cancelled = workers.submit(desk.cancel, ADMIN, identifier)
+            try:
+                assert entered.wait(2)
+                status = workers.submit(desk.run, ADMIN, other, None)
+                assert status.result(timeout=2)["state"] == "queued"
+                pending = desk.run(ADMIN, identifier, None)
+                assert pending["state"] == "cancelled"
+                assert pending["cancel_units"] == [uid]
+            finally:
+                release.set()
+            assert not cancelled.result(timeout=2)["cancel_units"]
+
+
+@pytest.mark.parametrize("fault", ["bundle", "collect"])
+def test_paid_unit_recovers_from_scratch_failure(team, monkeypatch, fault):
+    kernel = FakeKernel(respond)
+    cfg = _bounded_agents(team(kernel))
+    settlements = _track_settlements(monkeypatch)
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier, uid, pending = _hold_paid_unit(desk, kernel, monkeypatch)
+
+    def no_space(*_, **__):
+        raise OSError(errno.ENOSPC, "Scratch full")
+
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        with monkeypatch.context() as patch:
+            if fault == "bundle":
+                patch.setattr(team_module, "write_bundle", no_space)
+            else:
+                patch.setattr(kernel, "collect", no_space)
+            desk.resume(ADMIN, identifier, {})
+            desk._executor.drain()
+        if fault == "collect":
+            held = desk.run(ADMIN, identifier, None)
+            assert (held["state"], held["reason"]) == (
+                "held",
+                "collection_temporarily_unavailable",
+            )
+            assert held["accounting"]["pending_units"] == pending
+            assert settlements == []
+            desk.resume(ADMIN, identifier, {})
+            desk._executor.drain()
+        _assert_paid_unit(desk, kernel, identifier, uid)
+        assert kernel.submissions == [uid]
+        assert settlements == [UNIT_USD]
 
 
 @pytest.mark.parametrize("operation", ["observe", "collect"])
@@ -1277,6 +1609,10 @@ def test_deadline_during_saved_unit_bundle_preparation(team, monkeypatch):
             write_bundle(*args)
             now += 61
 
+        def missing(**kwargs):
+            raise KernelError("unknown_unit", "Saved unit is temporarily absent")
+
+        monkeypatch.setattr(kernel, "observe", missing)
         monkeypatch.setattr(team_module, "write_bundle", expire_during_bundle)
         desk.resume(ADMIN, identifier, {})
         desk._executor.drain()
@@ -1329,6 +1665,7 @@ def test_deadline_cancels_a_held_unit(team, monkeypatch, restart):
                 desk.store.put_job(owner, recorded, document)
             desk.close()
             desk = _desk(cfg, transport=NoModelTransport())
+            desk._executor.drain()
         recorded = desk.run(ADMIN, identifier, None)
         assert (recorded["state"], recorded["reason"]) == (
             "failed",
@@ -1817,6 +2154,7 @@ def test_team_topic_retries_failed_cancellation_on_restart(team, monkeypatch):
         patch.setattr(kernel, "cancel", lambda **_: kernel._states[uid])
         desk = _desk(cfg)
         try:
+            desk._expansions.drain()
             ((_, _, stored, _),) = desk.store.rows("topics", record["id"])
             assert kernel._states[uid]["status"] == "held"
             assert stored["cancel_units"] == [uid]
@@ -1825,6 +2163,7 @@ def test_team_topic_retries_failed_cancellation_on_restart(team, monkeypatch):
 
     desk = _desk(cfg)
     try:
+        desk._expansions.drain()
         assert kernel._states[uid]["status"] == "cancelled"
         assert not kernel._outputs
         ((_, _, stored, _),) = desk.store.rows("topics", record["id"])
@@ -2233,6 +2572,7 @@ def test_lost_admission_cancellation_is_retried_on_restart(team, monkeypatch):
             assert kernel._states[uid]["status"] == "held"
 
     with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk._executor.drain()
         _, _, stored, _ = desk.store.rows("jobs", identifier)[0]
         assert not stored["cancel_units"]
         assert kernel._states[uid]["status"] == "cancelled"

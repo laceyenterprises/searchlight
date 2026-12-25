@@ -39,9 +39,14 @@ from ..topic.catalog import TopicError
 from .deployment import PoolRoute, pool_route, unit_agent
 from .drafts import ExpansionFailure, ExpansionNotSent, ExpansionReply
 from .estimate import setup_range
-from .report_cost import call_charge, harness_charge
+from .report_cost import call_charge, harness_charge, unit_receipt_tokens
 from .request import RodError, finite_amount
-from .runtime import ModelCallFailed, ModelTemporarilyUnavailable, collection_transient
+from .runtime import (
+    ModelCallFailed,
+    ModelTemporarilyUnavailable,
+    UnitAttachmentUnavailable,
+    collection_transient,
+)
 from .transport import TransportError
 
 APP = "searchlight"
@@ -98,18 +103,6 @@ def unit_tokens(usage):
     if any(count is not None for count in writes):
         tokens["cache_write"] = sum(count or 0 for count in writes)
     return tokens
-
-
-def _metered(tokens):
-    """Receipt token kinds for the run total."""
-    counts = {
-        key: tokens[key] for key in ("input", "output", "reasoning") if key in tokens
-    }
-    if "cache_read" in tokens:
-        counts["cached_input"] = tokens["cache_read"]
-    if "cache_write" in tokens:
-        counts["cache_write"] = tokens["cache_write"]
-    return counts
 
 
 def list_price(result, prices, on_date=None, *, single_model_call=False):
@@ -175,9 +168,13 @@ def submit_unit(root, unit, files, output, drive):
     Path(root).mkdir(mode=0o700, parents=True, exist_ok=True)
     with TemporaryDirectory(dir=root) as scratch:
         bundle, out = Path(scratch) / "bundle", Path(scratch) / "out"
-        write_bundle(bundle, unit, files)
+
+        def prepare_bundle(_):
+            if not bundle.exists():
+                write_bundle(bundle, unit, files)
+
         try:
-            ((_, result),) = drive(PlannedUnit(unit, bundle, out))
+            ((_, result),) = drive(PlannedUnit(unit, bundle, out), prepare_bundle)
         except UnitSubmissionRejected as exc:
             message = " ".join(scrub_text(str(exc)).split())[:300]
             raise UnitRefused(
@@ -325,9 +322,12 @@ class TeamUnits:
                 )
             else:
                 unit = unit.copy()
-                vendor = unit.pop("judge_vendor", None) or legacy_vendor
+                saved_vendor = unit.pop("vendor", None)
+                vendor = unit.pop("judge_vendor", None) or saved_vendor or legacy_vendor
                 if vendor is None:
                     vendor = self._previous_vendors.get(unit["unit_id"])
+                if vendor is None and native_charge is not None:
+                    vendor = native_charge["provider"]
                 if vendor is None and role != "judge":
                     vendor = self._vendors.get(unit["worker_classes"][0])
                 original_files = (
@@ -338,25 +338,45 @@ class TeamUnits:
                     _, upper = prepare()
             uid = unit["unit_id"]
             recorded = uid in self._previous_vendors
+            reattach = recorded or uid in pending
 
-            def check_resubmission():
-                native_files(unit["model"])
+            def attachment_unavailable():
+                return UnitAttachmentUnavailable(
+                    "collection_temporarily_unavailable"
+                    if native_files
+                    else "model_temporarily_unavailable"
+                )
 
             def send():
-                return submit_unit(
-                    self.root,
-                    unit,
-                    original_files,
-                    output,
-                    lambda item: self.control.run_units(
+                def drive(item, prepare_bundle):
+                    def prepare_submit(item):
+                        if uid in pending:
+                            if vendor is None:
+                                raise attachment_unavailable()
+                            if (
+                                vendor
+                                in self.control.desk.deployment.disabled_providers
+                            ):
+                                raise UnitAttachmentUnavailable("provider_disabled")
+                            if native_files:
+                                native_files(unit["model"])
+                        prepare_bundle(item)
+
+                    return self.control.run_units(
                         APP,
                         [item],
                         stage=self.control.phase,
-                        reattach=recorded or uid in pending,
+                        reattach=reattach,
                         allow_submit=not recorded,
-                        before_resubmit=check_resubmission if native_files else None,
-                    ),
-                )
+                        before_submit=prepare_submit,
+                    )
+
+                try:
+                    return submit_unit(self.root, unit, original_files, output, drive)
+                except OSError as exc:
+                    if reattach:
+                        raise attachment_unavailable() from exc
+                    raise
 
             if not recorded:
                 charge = native_charge or call_charge(role, vendor, model_call=True)
@@ -367,7 +387,7 @@ class TeamUnits:
                     uid,
                     pending.get(uid),
                     key,
-                    {**unit, "judge_vendor": vendor} if role == "judge" else unit,
+                    {**unit, ("judge_vendor" if role == "judge" else "vendor"): vendor},
                     native=native_files is not None,
                 )
             else:
@@ -386,20 +406,8 @@ class TeamUnits:
                     continue
             return (*got, vendor)
 
-    def _record(self, unit, result, *, usage_unknown=False, native_tokens=None):
+    def _record(self, unit, result, cost, *, usage_unknown=False, native_tokens=None):
         """Write the unit's Result.cost into the job's pool_cost once."""
-        cost = (
-            None
-            if usage_unknown
-            else list_price(
-                result,
-                self.deployment.prices,
-                self._on_date(),
-                single_model_call=(
-                    unit["stage"] != "native-cell" and unit["budget"]["max_calls"] == 1
-                ),
-            )
-        )
         tokens = {} if usage_unknown else unit_tokens(result["usage"])
         if not usage_unknown and native_tokens is not None:
             # Kernel output includes reasoning for native harnesses. Its usage
@@ -529,22 +537,41 @@ class TeamUnits:
                         and not any(usage.values())
                     )
                 )
+            model_usd = cost = (
+                None
+                if usage_unknown
+                else list_price(
+                    result,
+                    self.deployment.prices,
+                    self._on_date(),
+                    single_model_call=not native and unit["budget"]["max_calls"] == 1,
+                )
+            )
+            fee = entry.get("collection_list_usd")
+            if finite_amount(cost) and finite_amount(fee):
+                host_price = (result.get("cost") or {}).get("list_price_equivalent_usd")
+                if finite_amount(host_price):
+                    # The host amount is the total for the unit.
+                    model_usd = max(0.0, cost - fee)
+                else:
+                    cost = math.fsum((cost, fee))
             recorded = self._record(
                 unit,
                 result,
+                cost,
                 usage_unknown=usage_unknown,
                 native_tokens=entry.get("tokens"),
             )
-            tokens, cost = recorded["tokens"], recorded["usd"]
+            tokens = recorded["tokens"]
             models = {row["model"] for row in result["usage"]}
             return (
                 cost,
-                _metered(tokens),
+                unit_receipt_tokens(tokens),
                 {
                     **entry,
                     **({"model": models.pop()} if len(models) == 1 else {}),
                     "tokens": tokens,
-                    "model_list_usd": cost,
+                    "model_list_usd": model_usd,
                     "unit": unit["unit_id"],
                     "worker_class": recorded["worker_class"],
                 },
@@ -674,8 +701,15 @@ def unit_expansion(kernel, root, route, job, *, stopping, track_unit):
                 unit,
                 payload,
                 REPLIES,
-                lambda item: list(
-                    run_units(kernel, APP, [item], clock=clock, sleep=pause)
+                lambda item, prepare_bundle: list(
+                    run_units(
+                        kernel,
+                        APP,
+                        [item],
+                        clock=clock,
+                        sleep=pause,
+                        before_submit=prepare_bundle,
+                    )
                 ),
             )
         except UnitRefused as exc:
@@ -696,13 +730,7 @@ def unit_expansion(kernel, root, route, job, *, stopping, track_unit):
                         track_unit(None)
             raise ExpansionFailure(str(exc)) from None
         track_unit(None)
-        tokens = unit_tokens(result["usage"])
-        usage = {key: tokens[key] for key in ("output",) if key in tokens}
-        if tokens:
-            usage["input"] = tokens["input"] + tokens.get("cache_write", 0)
-            usage["cached_input"] = tokens["cache_read"]
-            if "cache_write" in tokens:
-                usage["cache_write"] = tokens["cache_write"]
+        usage = unit_receipt_tokens(unit_tokens(result["usage"]))
         try:
             clock()
         except TransportError as exc:

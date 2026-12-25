@@ -258,13 +258,16 @@ def audit(src):
         "if document['retention'] == 'standard':\n                    state = 'held'"
         in desk
     )
-    # The live unit wait raises at the deadline and cancels active host work.
+    # The live wait records cancellation intent before desk finalization.
     assert "raise TransportError('deadline_exceeded')" in pipeline
     assert "clock=self.unit_clock, sleep=pause, on_state=state_changed" in pipeline
     assert (
         "if active and (self.cancelled.is_set() or expired):\n"
-        "                self._update(lambda record: self.desk._cancel_units(record, active))"
+        "                self._update(lambda record: self.desk._record_cancellations(record, active))"
         in pipeline
+    )
+    assert (
+        "if cancel_units:\n            self._cancel_units('jobs', control.id)" in desk
     )
     assert "elif exc.reason in {'deadline_exceeded'," in desk
     stages = ("collecting", "grading", "writing")

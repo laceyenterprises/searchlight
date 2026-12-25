@@ -57,13 +57,15 @@ def _error_delay(interval, errors):
     return min(max(1, interval) * 2**errors, 30)
 
 
-def retry_internal_error(operation, *args, sleep=time.sleep, poll_seconds=1):
+def retry_internal_error(
+    operation, *args, sleep=time.sleep, poll_seconds=1, codes=("internal_error",)
+):
     """Retry a synchronous kernel read with the submission backoff."""
     for errors in range(4):
         try:
             return operation(*args)
         except KernelError as exc:
-            if exc.code != "internal_error" or errors == 3:
+            if exc.code not in codes or errors == 3:
                 raise
             sleep(_error_delay(poll_seconds, errors))
 
@@ -79,6 +81,7 @@ def run_units(
     poll_seconds: float | None = None,
     on_state=None,
     on_checkpoint=None,
+    before_submit=None,
 ) -> Iterator[tuple[PlannedUnit, dict]]:
     """Yield each unit's terminal Result; holds continue occupying a slot."""
     if poll_seconds is None:
@@ -100,6 +103,7 @@ def run_units(
     retry_at = None
     backoff = 30
     submit_errors, submit_due = 0, 0
+    submit_uncertain = False
     while pending or inflight:
         for uid, poll in list(inflight.items()):
             if clock() < poll.due:
@@ -180,28 +184,60 @@ def run_units(
                 if item.retry_after_attempt is None
                 else {"retry_after_attempt": item.retry_after_attempt}
             )
-            try:
-                state = (
-                    item.observed
-                    if item.observed is not None
-                    else kernel.submit(item.unit, item.bundle_dir, **retry)
-                )
-            except KernelError as exc:
-                if exc.code == "invalid_request":
-                    raise UnitSubmissionRejected(exc.code, str(exc)) from exc
-                if exc.code == "internal_error" and submit_errors < 3:
-                    submit_due = clock() + _error_delay(poll_seconds, submit_errors)
-                    submit_errors += 1
-                    break
-                if exc.code != "at_capacity":
-                    raise
-                submit_errors, submit_due = 0, 0
-                delay = exc.retry_after_seconds
-                if not delay:
-                    delay, backoff = backoff, min(backoff * 2, 300)
-                retry_at = clock() + delay
-                break
+            state = item.observed
+            if state is None:
+                if before_submit is not None:
+                    before_submit(item)
+                    clock()
+                try:
+                    state = kernel.submit(item.unit, item.bundle_dir, **retry)
+                except KernelError as exc:
+                    if exc.code == "internal_error":
+                        submit_uncertain = True
+                        if submit_errors < 3:
+                            submit_due = clock() + _error_delay(
+                                poll_seconds, submit_errors
+                            )
+                            submit_errors += 1
+                            break
+                    if exc.code == "at_capacity":
+                        submit_errors, submit_due = 0, 0
+                        delay = exc.retry_after_seconds
+                        if not delay:
+                            delay, backoff = backoff, min(backoff * 2, 300)
+                        retry_at = clock() + delay
+                        break
+                    if submit_uncertain:
+                        # A later refusal cannot establish whether the first
+                        # submission ran. Recover by ID before reporting failure.
+                        try:
+                            state = retry_internal_error(
+                                kernel.observe,
+                                app,
+                                item.unit["unit_id"],
+                                sleep=sleep,
+                                poll_seconds=poll_seconds,
+                                codes=("internal_error", "result_unavailable"),
+                            )
+                            if (
+                                item.retry_after_attempt is not None
+                                and state["attempt"] <= item.retry_after_attempt
+                            ):
+                                raise KernelError(
+                                    "result_unavailable",
+                                    "Only an earlier attempt is visible.",
+                                )
+                        except KernelError as read_error:
+                            raise KernelError(
+                                "submission_unconfirmed",
+                                "The kernel could not confirm an earlier submission.",
+                            ) from read_error
+                    elif exc.code == "invalid_request":
+                        raise UnitSubmissionRejected(exc.code, str(exc)) from exc
+                    else:
+                        raise
             submit_errors, submit_due = 0, 0
+            submit_uncertain = False
             pending.popleft()
             poll = inflight[item.unit["unit_id"]] = _Poll(item, state)
             if on_state is not None:
