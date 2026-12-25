@@ -9,7 +9,9 @@ from pathlib import Path
 
 import pytest
 
+from sew.judge_transport import JudgeTransportError
 from sew.kernel.contract import read_json, unit_id, validate, write_bundle
+from sew.kernel.runner import _report_adapter_error
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTH = {
@@ -164,15 +166,16 @@ def test_codex_rubric_unit_with_vended_login(tmp_path, ascii_locale):
 
 
 @pytest.mark.parametrize(
-    ("failure", "error", "location"),
+    ("failure", "diagnostic"),
     [
-        ("encoding", "UnicodeDecodeError", "_call_once"),
-        ("process", "JudgeTransportError", "_fail"),
+        ("encoding", "UnicodeDecodeError at judge_transport:_call_once"),
+        (
+            "process",
+            "JudgeTransportError at judge_transport:_fail reason=process_failed exit=1",
+        ),
     ],
 )
-def test_codex_rubric_unit_failure_stderr_is_private(
-    tmp_path, failure, error, location
-):
+def test_codex_rubric_unit_failure_stderr_is_private(tmp_path, failure, diagnostic):
     completed, result, _ = _run_codex_rubric(tmp_path, failure=failure)
 
     assert completed.returncode == 1
@@ -184,9 +187,30 @@ def test_codex_rubric_unit_failure_stderr_is_private(
         "checkpoint": {},
         "usage": [],
     }
-    assert (
-        completed.stderr
-        == f"sew-unit: adapter error {error} at judge_transport:{location}\n"
-    )
+    assert completed.stderr == f"sew-unit: adapter error {diagnostic}\n"
     for secret in AUTH["tokens"].values():
         assert secret not in completed.stderr
+
+
+@pytest.mark.parametrize(
+    ("reason", "exit_code", "expected"),
+    [
+        ("process_failed", None, "reason=process_failed"),
+        ("process_failed", "1", "reason=process_failed"),
+        ("process_failed", True, "reason=process_failed"),
+        ("provider_unavailable", 1, "reason=provider_unavailable"),
+        (
+            "harness_auth_failed: Authorization: Bearer fixture-secret",
+            None,
+            "reason=harness_auth_failed",
+        ),
+        ("response_not_json\n", None, "reason=unrecognised"),
+        ("a" * 65, None, "reason=unrecognised"),
+    ],
+)
+def test_judge_transport_diagnostic(capsys, reason, exit_code, expected):
+    _report_adapter_error(JudgeTransportError(reason, exit_code=exit_code))
+
+    assert capsys.readouterr().err == (
+        f"sew-unit: adapter error JudgeTransportError at runner:call {expected}\n"
+    )
