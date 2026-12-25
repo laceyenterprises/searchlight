@@ -1,0 +1,28 @@
+services:
+  proxy:
+    # Supply the identity-aware image and its private TLS/identity configuration.
+    image: ${ROD_PROXY_IMAGE:?Set the identity-aware proxy image}
+    environment:
+      - ROD_PROXY_SECRET
+  desk:
+    build:
+      context: ../..
+      dockerfile: deploy/rod/Dockerfile
+    network_mode: service:proxy
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    environment:
+      - SEW_CONFIG=/etc/research-desk/desk.yaml
+      - ROD_PROXY_SECRET
+    volumes:
+      - ${ROD_DESK_CONFIG:?Set the desk config file}:/etc/research-desk/desk.yaml:ro
+      - desk-state:/var/lib/research-desk
+
+volumes:
+  desk-state:
