@@ -18,6 +18,7 @@ from ..catalog import module_root
 from ..insight.run import write_json
 
 CONTRACT = "work-unit/v1"
+MATERIALIZATION_FAILED = "Unable to materialize outputs under out_dir."
 TERMINAL = frozenset({"succeeded", "failed", "cancelled"})
 EXIT_CODES = {"succeeded": 0, "failed": 1, "held": 2, "cancelled": 3}
 ERROR_CODES = frozenset(

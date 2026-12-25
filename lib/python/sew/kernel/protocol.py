@@ -13,7 +13,14 @@ from typing import Protocol
 
 from ..host import get_host
 from ..live_harness import scrub_text
-from .contract import CONTRACT, ERROR_CODES, KernelError, decode_json, validate
+from .contract import (
+    CONTRACT,
+    ERROR_CODES,
+    MATERIALIZATION_FAILED,
+    KernelError,
+    decode_json,
+    validate,
+)
 
 
 class Kernel(Protocol):
@@ -49,7 +56,15 @@ class HostKernel:
         return self._kernel.observe(app=app, unit_id=unit_id)
 
     def collect(self, app, unit_id, out_dir):
-        return self._kernel.collect(app=app, unit_id=unit_id, out_dir=out_dir)
+        try:
+            return self._kernel.collect(app=app, unit_id=unit_id, out_dir=out_dir)
+        except KernelError as exc:
+            # Older kernels used invalid_request for output write failures.
+            if exc.code == "invalid_request" and str(exc) == MATERIALIZATION_FAILED:
+                raise KernelError(
+                    "result_unavailable", MATERIALIZATION_FAILED
+                ) from None
+            raise
 
     def cancel(self, app, unit_id):
         return self._kernel.cancel(app=app, unit_id=unit_id)

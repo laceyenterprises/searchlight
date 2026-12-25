@@ -12,6 +12,9 @@ from .contract import TERMINAL, KernelError, parse_timestamp
 from .protocol import CommandKernel, Kernel, check_description
 
 
+TRANSIENT_READ_ERRORS = frozenset({"internal_error", "result_unavailable"})
+
+
 class UnitSubmissionRejected(KernelError):
     """An invalid request returned by the submit operation itself."""
 
@@ -143,10 +146,7 @@ def run_units(
                         continue
                 result = kernel.collect(app, uid, poll.item.out_dir)
             except KernelError as exc:
-                if poll.errors >= 3 or exc.code not in {
-                    "internal_error",
-                    "result_unavailable",
-                }:
+                if poll.errors >= 3 or exc.code not in TRANSIENT_READ_ERRORS:
                     raise
                 poll.due = clock() + _error_delay(poll_seconds, poll.errors)
                 poll.errors += 1
@@ -217,21 +217,23 @@ def run_units(
                                 item.unit["unit_id"],
                                 sleep=sleep,
                                 poll_seconds=poll_seconds,
-                                codes=("internal_error", "result_unavailable"),
+                                codes=TRANSIENT_READ_ERRORS,
                             )
-                            if (
-                                item.retry_after_attempt is not None
-                                and state["attempt"] <= item.retry_after_attempt
-                            ):
-                                raise KernelError(
-                                    "result_unavailable",
-                                    "Only an earlier attempt is visible.",
-                                )
                         except KernelError as read_error:
+                            if read_error.code in TRANSIENT_READ_ERRORS:
+                                raise
                             raise KernelError(
                                 "submission_unconfirmed",
                                 "The kernel could not confirm an earlier submission.",
                             ) from read_error
+                        if (
+                            item.retry_after_attempt is not None
+                            and state["attempt"] <= item.retry_after_attempt
+                        ):
+                            raise KernelError(
+                                "submission_unconfirmed",
+                                "Only an earlier attempt is visible.",
+                            )
                     elif exc.code == "invalid_request":
                         raise UnitSubmissionRejected(exc.code, str(exc)) from exc
                     else:

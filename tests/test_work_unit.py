@@ -316,6 +316,31 @@ def test_fixture_result_and_local_publication(tmp_path):
         validate("runner-result", result)
 
 
+def test_local_collect_can_retry_a_materialization_failure(tmp_path, monkeypatch):
+    from sew.kernel import local
+
+    bundle = tmp_path / "bundle"
+    unit = fixture_unit(bundle)
+    app, uid = unit["app"], unit["unit_id"]
+    out = tmp_path / "out"
+
+    def no_space(*_, **__):
+        raise OSError("Scratch full")
+
+    with LocalKernel() as kernel:
+        kernel.submit(unit, bundle)
+        awaited(kernel, unit, "succeeded")
+        with monkeypatch.context() as patch:
+            patch.setattr(local, "_write_atomic", no_space)
+            with pytest.raises(KernelError, match="Unable to materialize") as caught:
+                kernel.collect(app, uid, out)
+            assert caught.value.code == "result_unavailable"
+        result = kernel.collect(app, uid, out)
+        assert result["status"] == "succeeded"
+        assert result["outputs"]
+        assert all((out / name).is_file() for name in result["outputs"])
+
+
 @contextmanager
 def command_fixture(tmp_path, kernel):
     requests = []
@@ -935,6 +960,68 @@ def test_submission_window(tmp_path, cap, refusals, delay, times, peak):
     assert kernel.submissions == times
     assert kernel.peak == peak
     assert max(clock.sleeps, default=0) <= 300
+
+
+@pytest.mark.parametrize(
+    "errors, retry_after, visible_attempt, submit_times",
+    [
+        (["internal_error", "invalid_request"], 1, 1, [0, 1]),
+        (["internal_error", "invalid_request"], 1, 2, [0, 1]),
+        (["internal_error", "at_capacity", "invalid_request"], None, 1, [0, 1, 5]),
+        (["internal_error"] * 4, None, 1, [0, 1, 3, 7]),
+    ],
+    ids=["stale-attempt", "new-attempt", "capacity-before-refusal", "exhausted-errors"],
+)
+def test_submission_recovers_uncertain_admission(
+    tmp_path, errors, retry_after, visible_attempt, submit_times
+):
+    clock = FakeClock()
+    submissions, observations, collections, prepared = [], [], [], []
+    item = PlannedUnit(
+        {"app": "fixture", "unit_id": "a"},
+        tmp_path,
+        tmp_path / "out",
+        retry_after_attempt=retry_after,
+    )
+    failures = iter(errors)
+    state = {"status": "succeeded", "attempt": visible_attempt}
+
+    class RecoveryKernel(SubmissionKernel):
+        def submit(self, unit, bundle_dir, retry_after_attempt=None):
+            assert (unit, bundle_dir) == (item.unit, item.bundle_dir)
+            assert retry_after_attempt == retry_after
+            submissions.append(clock.time)
+            code = next(failures)
+            raise KernelError(code, "Submission failed", retry_after_seconds=4)
+
+        def observe(self, app, unit_id):
+            observations.append((app, unit_id))
+            return state
+
+        def collect(self, app, unit_id, out_dir):
+            collections.append((app, unit_id, out_dir))
+            return state
+
+    kernel = RecoveryKernel(clock, cap=1, refuses={}, delay=None)
+    results = run_units(
+        kernel,
+        "fixture",
+        [item],
+        clock=clock.clock,
+        sleep=clock.sleep,
+        before_submit=prepared.append,
+    )
+    if visible_attempt == retry_after:
+        with pytest.raises(KernelError, match="Only an earlier attempt") as caught:
+            list(results)
+        assert caught.value.code == "submission_unconfirmed"
+        assert not collections
+    else:
+        assert list(results) == [(item, state)]
+        assert collections == [("fixture", "a", item.out_dir)]
+    assert observations == [("fixture", "a")]
+    assert submissions == submit_times
+    assert prepared == [item] * len(errors)
 
 
 @pytest.mark.parametrize("harness", [claude_code.SPEC.id, codex.SPEC.id])
