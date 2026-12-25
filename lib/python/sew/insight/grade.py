@@ -206,6 +206,14 @@ class ModelReplyUnusable(InsightError):
     """The reply attempts ended without a usable answer."""
 
 
+class RetryModelReply(JudgeTransportError):
+    """Use a different sender for the remaining attempts of this reply."""
+
+    def __init__(self, reason: str, model: Model):
+        super().__init__(reason, retryable_reply=True)
+        self.model = model
+
+
 def _ask(
     model: Model,
     payload: Mapping[str, Any],
@@ -242,6 +250,8 @@ def _ask(
                 continue
             if not (exc.retryable_reply or (repairing and harness_failure)):
                 raise InsightError(f"model reply unusable: {exc}") from exc
+            if isinstance(exc, RetryModelReply):
+                model = exc.model
             replies -= 1
             continue
         try:

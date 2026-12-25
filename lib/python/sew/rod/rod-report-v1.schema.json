@@ -103,6 +103,7 @@
             "version": {"type": "string"},
             "sha256": {"type": "string"},
             "judges": {"type": "object", "additionalProperties": {"type": "string"}},
+            "judge_models": {"type": "object", "additionalProperties": {"type": "string"}},
             "rows": {"type": "array", "items": {"type": "object"}},
             "skipped_cells": {"type": "array", "items": {"type": "object"}},
             "binary_agreement": {"type": "object"},

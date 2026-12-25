@@ -238,6 +238,10 @@ def _grade_card(report):
                     else f"{dimension.title()} unavailable"
                     for dimension in ("coverage", "faithfulness")
                 )
+                independent = result.get("independent_of_evidence_provider")
+                if independent is not None:
+                    relation = "different from" if independent else "same as"
+                    scores += f" · Judge vendor {relation} evidence provider"
                 yield f"{row['question']} · {row['arm']} · {role} · {scores}"
     for provider, routes in card["zdr_basis"].items():
         for route, basis in routes.items():

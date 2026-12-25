@@ -199,6 +199,8 @@ A null `usd` total signals incomplete data. `known_usd` shows the subtotal with 
 
 For standard runs the grade card includes a SHA-256 manifest digest. It prints the run as reproducible only when pages were captured; otherwise it notes that the desk retains the manifest. In the publication evidence response, hash each `page` object and the `manifest` object as sorted-key compact JSON encoded in UTF-8 with non-ASCII characters escaped, using no trailing newline. Under no capture or ZDR the report warns that the run cannot be reproduced or re-graded. The authenticated owner can download each format repeatedly for one hour after completion or until discard. The ZDR card and receipt record the basis by provider and route.
 
+The publication grade lists the vendors and models that produced its verdicts. Each setup row identifies the provider that collected its evidence and whether each judge came from a different vendor.
+
 ### Job progress and costs
 
 Private runs skip cells with transient collection outages and can finish if another cell supplies usable evidence. Reports include a `collection_status` for skipped cells. HTTP 401, 403 and 429 responses on model and directly metered collection calls, including topic expansion, count as attempts with zero spend. Ambiguous responses retain their reserved charge.

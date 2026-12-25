@@ -146,12 +146,13 @@ class RunControl:
         self.unit_clock()
         if self.record()["retention"] != "standard":
             raise TransportError("local_api_route_required")
-        kernel = self.kernel()
         active = set()
+        admitted = set()
         expired = False
 
         def state_changed(item, state):
             unit = item.unit["unit_id"]
+            admitted.add(unit)
             if state["status"] in TERMINAL:
                 active.discard(unit)
             else:
@@ -175,6 +176,13 @@ class RunControl:
                 else "model_temporarily_unavailable"
             )
             return UnitAttachmentUnavailable(reason)
+
+        try:
+            kernel = self.kernel()
+        except TransportError as exc:
+            if exc.reason == "kernel_unavailable":
+                raise attachment_unavailable(planned[0]) from exc
+            raise
 
         try:
             if reattach:
@@ -218,7 +226,7 @@ class RunControl:
             expired = exc.reason == "deadline_exceeded"
             raise
         except KernelError as exc:
-            if (
+            if (exc.code == "result_unavailable" and admitted) or (
                 exc.code in {"internal_error", "result_unavailable"}
                 and reattach
                 and all(item.observed is not None for item in planned)
@@ -434,7 +442,8 @@ def run_pipeline(control, document, byok):
     request = control.request or SimpleNamespace(
         retention="standard", keys=document["keys"]
     )
-    validate_execution(document, deployment, control.kernel)
+    saved_units = record.get("accounting", {}).get("unit_specs")
+    validate_execution(document, deployment, None if saved_units else control.kernel)
     if any(
         setup.profile.harness and setup.provider in deployment.disabled_providers
         for setup in _setups(document, deployment)
@@ -551,11 +560,18 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
     shared = load_shared()
     guard = OutboundGuard(topic.never_send)
 
-    def model(target, initial_limit, role, *, grow_on_length=False, judge="primary"):
-        limit = initial_limit
+    def model(target, limit, role, *, grow_on_length=False, route=None):
+        def output_limit():
+            retry = model(
+                target,
+                min(MAX_MODEL_OUTPUT_TOKENS, 2 * limit),
+                role,
+                grow_on_length=True,
+                route=route,
+            )
+            return grade.RetryModelReply("model_output_limit", retry)
 
         def send(payload):
-            nonlocal limit
             if units is not None:
                 # The payload is unchanged; only the transport is a unit.
                 try:
@@ -564,23 +580,20 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
                     raise TransportError("never_send_blocked") from None
                 try:
                     return units.model(
-                        role, payload, max_output_tokens=limit, judge=judge
+                        role, payload, max_output_tokens=limit, route=route
                     )
                 except UnitOutputLimit:
                     if not grow_on_length:
                         raise JudgeTransportError(
                             "response_not_json", retryable_reply=True
                         ) from None
-                    limit = min(MAX_MODEL_OUTPUT_TOKENS, 2 * limit)
-                    raise
+                    raise output_limit() from None
             try:
                 body = local.model(target, payload, max_output_tokens=limit, role=role)
             except TopicError:
                 raise TransportError("never_send_blocked") from None
             if grow_on_length and _output_limit_reached(target, body):
-                limit = min(MAX_MODEL_OUTPUT_TOKENS, 2 * limit)
-                raise JudgeTransportError("model_output_limit", retryable_reply=True)
-            limit = initial_limit
+                raise output_limit()
             return _json_reply(target, body)
 
         return send
@@ -910,6 +923,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
             seed,
             model,
             units,
+            deployment,
         )
         control.update("writing")
     captured = [
@@ -1062,7 +1076,17 @@ def _source(url, preferred, questions):
 
 
 def _publication(
-    checkpoints, document, cells, reports, questions, pages, pool, seed, model, units
+    checkpoints,
+    document,
+    cells,
+    reports,
+    questions,
+    pages,
+    pool,
+    seed,
+    model,
+    units,
+    deployment,
 ):
     pins = {
         role: ModelRoute(step["provider"], step["model"])
@@ -1111,37 +1135,51 @@ def _publication(
         sorted(questions), sorted(profiles), materials, missing, fact_batches, 6, seed
     )
 
-    judges_used = {}
+    routes = (
+        {role: units.route("judge", judge=role) for role in rubric.ROLES}
+        if units is not None
+        else {}
+    )
+    judges_used, judge_models = {}, {}
 
     class Calls:
         def batch(self, tasks):
             for task in tasks:
-                target = pins[task.role]
-                if units is not None:
-                    target = units.route("judge", judge=task.role).model_route
+                route = routes.get(task.role)
+                target = route.model_route if route else pins[task.role]
                 limit = REPORT_TOKENS[1][1]
                 if task.stage == "claim_inventory":
                     # Allow for the verbatim quote, restated claim and JSON fields.
                     report_bytes = len(task.payload["report"]["brief"].encode("utf-8"))
                     limit = min(MAX_MODEL_OUTPUT_TOKENS, max(limit, report_bytes))
 
-                send = model(
-                    target, limit, "judge", grow_on_length=True, judge=task.role
-                )
+                send = model(target, limit, "judge", grow_on_length=True, route=route)
 
                 def invoke():
                     if task.stage == "claim_inventory":
-                        return rubric._inventory(
+                        verdict = rubric._inventory(
                             lambda *_: send, task.payload, task.blind
                         )
-                    return grade._ask(
-                        send, task.payload, rubric._check(task.stage, task.payload)
-                    )
+                    else:
+                        verdict = grade._ask(
+                            send, task.payload, rubric._check(task.stage, task.payload)
+                        )
+                    return {
+                        "vendor": target.provider,
+                        "model": target.model,
+                        "verdict": verdict,
+                    }
 
-                checkpoint_model = "team" if units is not None else target.model
-                result = checkpoints.get(f"rubric:{task.key(checkpoint_model)}", invoke)
-                judges_used[task.role] = target.provider
-                yield result
+                pin = [
+                    target.provider,
+                    target.model,
+                    route.worker_class.name if route else None,
+                ]
+                # The route keys both the verdict and its underlying unit attempts.
+                result = checkpoints.get(f"rubric:{task.key(pin)}", invoke)
+                judges_used[task.role] = result["vendor"]
+                judge_models[task.role] = result["model"]
+                yield result["verdict"]
 
     calls = Calls()
     coverage = rubric._coverage(schedule, fact_batches, normalized, pool, calls)
@@ -1164,10 +1202,16 @@ def _publication(
         {
             "question": qid,
             "arm": arm,
+            "evidence_provider": deployment.setups[arm].provider,
             "judges": {
                 role: {
                     "coverage": coverage[qid, arm, role],
                     "faithfulness": faithfulness[qid, arm, role],
+                    "independent_of_evidence_provider": (
+                        judges_used[role] != deployment.setups[arm].provider
+                        if role in judges_used
+                        else None
+                    ),
                 }
                 for role in rubric.ROLES
             },
@@ -1178,6 +1222,7 @@ def _publication(
         "version": rubric.VERSION,
         "sha256": rubric.sha(rubric_definition),
         "judges": judges_used,
+        "judge_models": judge_models,
         "rows": rows,
         "skipped_cells": missing,
         "binary_agreement": rubric.stats.metric_agreement(rows, rubric.ROLES),

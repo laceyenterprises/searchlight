@@ -4,7 +4,7 @@
   "title": "Research desk private state",
   "lane": "Searchlight research desk",
   "db": "Desk jobs, topic drafts, budget operations, audit, private run receipts and host attestations (SQLite)",
-  "summary": "Desk job and topic state, private users and settings files, reservation accounting, audit and host account attestations.",
+  "summary": "Desk job and topic state, pipeline checkpoints with judge provenance, private users and settings files, reservation accounting, audit and host account attestations.",
   "tables": [
     {
       "name": "jobs",

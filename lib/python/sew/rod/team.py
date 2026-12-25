@@ -349,7 +349,7 @@ class TeamUnits:
         self.control._update(apply)
         return entry
 
-    def model(self, role, payload, *, max_output_tokens, judge="primary"):
+    def model(self, role, payload, *, max_output_tokens, route=None):
         """Send one desk model call as a unit and return its JSON reply."""
         data = json.dumps(
             [{**payload, ROD_MAX_OUTPUT_TOKENS: max_output_tokens}],
@@ -374,15 +374,18 @@ class TeamUnits:
         for delay in (0, 0.5, 1):
             if delay:
                 self.local._sleep(delay)
-            route = self.route(role, judge=judge)
-            upper = model_cost(route.model, estimate, self.deployment.prices)[
+            selected = route or self.route(role)
+            upper = model_cost(selected.model, estimate, self.deployment.prices)[
                 "amount_usd"
             ]
             charge = call_charge(
-                role, route.worker_class.vendor, model=route.model, model_call=True
+                role,
+                selected.worker_class.vendor,
+                model=selected.model,
+                model_call=True,
             )
             _, result, replies = self._submit(
-                route, stage, role, {CALLS: data}, budget, REPLIES, upper, charge
+                selected, stage, role, {CALLS: data}, budget, REPLIES, upper, charge
             )
             status, reason = result["status"], result.get("reason")
             if status == "succeeded":

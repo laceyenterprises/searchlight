@@ -1092,7 +1092,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "The SDK kernel releases its own holds. The owner can resume a standard run held for keys, exhausted transient model retries, or a transient collection outage, with fresh BYOK keys where required. If reads fail while reattaching to a saved unit, the hold preserves its unit ID and any pending reservation. Live waits, resume and restart settle holds past the original deadline as failed. The desk requests cancellation of pending host work and retries unconfirmed cancellation on restart."
+          "deadEndEvidence": "The SDK kernel releases its own holds. The owner can resume a standard run held for keys, exhausted transient model retries, or a transient collection outage, with fresh BYOK keys where required. If kernel acquisition on resume, saved unit reads, or result collection after admission is unavailable, the hold preserves the unit ID and any pending reservation. Live waits, resume and restart settle holds past the original deadline as failed. The desk requests cancellation of pending host work and retries unconfirmed cancellation on restart."
         },
         {
           "name": "succeeded",
