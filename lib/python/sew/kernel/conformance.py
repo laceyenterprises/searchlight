@@ -22,9 +22,7 @@ class VectorFailure(Exception):
     pass
 
 
-_VECTOR_ERRORS = (
-    VectorFailure, KernelError, HostUnavailable, OSError, TypeError, ValueError
-)
+_VECTOR_ERRORS = (VectorFailure, KernelError, OSError, TypeError, ValueError)
 
 
 def _matches(value, expected):

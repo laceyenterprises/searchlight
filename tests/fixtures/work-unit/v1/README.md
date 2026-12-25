@@ -72,7 +72,9 @@ abandons a failing vector, it writes `finish` for every attempt it submitted. Th
 Local kernel also writes `finish` for a running fixture attempt when it closes.
 Before starting the next vector, the client observes every submitted unit until
 it reads terminal or still held on the attempt whose hold the client cancelled.
-A settlement timeout fails the vector and the client continues.
+A settlement timeout fails the vector and the client continues. If the host
+becomes unavailable during a vector, the client attempts cleanup and reports
+the host error and any settlement failure before exiting.
 
 For the late-publication vector, exercise cancellation in the real kernel state
 machine. Let the synthetic runner return after cancellation, or replay its

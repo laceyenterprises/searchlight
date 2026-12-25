@@ -1928,14 +1928,15 @@ def test_conformance_cleans_up_ambiguous_submit(
         [conformance_vector("first"), conformance_vector("next")],
     )
     assert main([*args, "--wait-seconds", "1"]) == 1
-    assert capsys.readouterr().out.splitlines()[1:] == [
-        "FAIL first ("
-        + (
+    output = capsys.readouterr()
+    if reason == "host":
+        assert output.err.splitlines() == ["reply lost"]
+        assert len(attempted) == 1
+    else:
+        failure = (
             "step 1 submit returned internal_error"
             if reason == "internal_error"
             else "invalid response or fixture files"
         )
-        + ")",
-        "PASS next",
-    ]
+        assert output.out.splitlines()[1:] == [f"FAIL first ({failure})", "PASS next"]
     assert (tmp_path / attempted[0] / "1" / "finish").exists()
