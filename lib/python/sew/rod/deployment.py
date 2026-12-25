@@ -120,6 +120,8 @@ def load_deployment(
     self_attestation = config.get("byok_self_attestation", True)
     if profile not in ("team", "public") or kernel not in ("local", "host", "command"):
         raise RodError("Invalid rod profile or kernel.")
+    if profile == "public" and kernel != "local":
+        raise RodError("The public profile requires the Local kernel.")
     if not isinstance(retention_modes, list) or not all(
         mode in RETENTION_MODES for mode in retention_modes
     ):

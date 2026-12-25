@@ -215,6 +215,11 @@ def key_providers(document, deployment):
 
 
 def validate_execution(document, deployment):
+    if deployment.profile == "public":
+        if document["keys"] != "byok":
+            raise RodError("The public profile requires your own API keys.")
+        if any(setup.route == "agent" for setup in _setups(document, deployment)):
+            raise RodError("The agent route is disabled in the public profile.")
     if (
         document["retention"] == "standard"
         and deployment.kernel != "local"
@@ -227,6 +232,8 @@ def validate_execution(document, deployment):
 
 
 def validate_keys(mode, byok, document, deployment, *, check_host=False):
+    if deployment.profile == "public":
+        validate_execution(document, deployment)
     if not isinstance(byok, dict):
         raise RodError("Provide BYOK keys as a provider-to-key object.")
     with RunKeys(mode, byok).scope() as keys:

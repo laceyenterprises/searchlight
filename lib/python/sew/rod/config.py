@@ -90,9 +90,11 @@ def load_enrollment_config(env=None):
     return _desk_host(profile, env), _budget_defaults(section)
 
 
-def load_config(env=None):
+def load_config(env=None, *, profile=None):
     env = os.environ if env is None else env
     section = _desk_section(env)
+    if profile is not None:
+        section = {**section, "profile": profile}
     deployment = load_deployment(env, section=section)
     listen = _section(section.get("listen", {}), "socket loopback_port", "rod.listen")
     if len(listen) > 1:
