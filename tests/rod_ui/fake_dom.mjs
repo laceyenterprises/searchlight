@@ -89,6 +89,10 @@ export class FakeElement extends FakeNode {
     (this.listeners[type] ??= []).push(listener);
   }
 
+  focus() {
+    this.ownerDocument.activeElement = this;
+  }
+
   get children() {
     return this.childNodes.filter((node) => node.nodeType === 1);
   }
@@ -101,6 +105,7 @@ FakeElement.prototype.insertAdjacentHTML = refuse("insertAdjacentHTML");
 
 export function createDocument() {
   const doc = {
+    activeElement: null,
     createElement: (tag) => new FakeElement(doc, tag),
     createTextNode: (text) => new FakeText(doc, text),
     write: refuse("document.write"),

@@ -1046,19 +1046,29 @@ async function waitFor(predicate, message = () => "Timed out waiting for the bro
 }
 
 test("topic edit and undo restores the delivered question review", async (t) => {
+  const reopened = deferred();
+  let reads = 0;
   const app = await browser(t, (_, path) => {
     if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
-    if (path === "/v1/topics/draft") return reply(proposal);
+    if (path === "/v1/topics/draft") return ++reads === 1 ? reply(proposal) : reopened.promise;
   });
   beginTopic(app);
   await setImmediate();
+  assert.equal(app.get("question-0").value, proposal.reviewed.questions[0]);
+  assert.equal(app.get("question-1"), null);
   app.emit("proposal-table", "input", { dataset: { question: "0" }, value: "Which new standard applies?" });
   app.action("add-question");
+  const added = app.get("question-1");
+  assert.equal(added.value, "");
+  assert.equal(added.ownerDocument.activeElement, added);
   app.emit("proposal-table", "input", { dataset: { question: "1" }, value: "Which areas need lighting?" });
   app.action("back-new");
   app.input("question", "Museum lighting specifications");
   app.input("question", "Museum lighting");
   app.action("review");
+  assert.equal(reads, 2);
+  assert.equal(app.get("proposals").hidden, true);
+  reopened.resolve(reply(proposal));
   await setImmediate();
   assert.equal(app.get("proposals").hidden, false);
   assert.equal(app.get("expand").disabled, true);
