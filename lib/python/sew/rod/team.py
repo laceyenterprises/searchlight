@@ -16,6 +16,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..cost_model import model_cost
+from ..insight.catalog import parse_profile, render, request_body
 from ..judge_transport import (
     DEFAULT_JUDGE_MAX_TOTAL_TOKENS,
     DEFAULT_JUDGE_TIMEOUT_SECONDS,
@@ -32,11 +33,14 @@ from ..kernel.contract import (
 )
 from ..kernel.model import ROD_MAX_OUTPUT_TOKENS
 from ..kernel.runner import code_ref
+from ..kernel.submission import UnitSubmissionRejected
 from ..live_harness import scrub_text
-from .deployment import PoolRoute, pool_route
+from ..topic.catalog import TopicError
+from .deployment import PoolRoute, pool_route, unit_agent
 from .drafts import ExpansionFailure, ExpansionNotSent, ExpansionReply
+from .estimate import setup_range
 from .report_cost import call_charge, harness_charge
-from .request import finite_amount
+from .request import RodError, finite_amount
 from .runtime import ModelCallFailed, ModelTemporarilyUnavailable, collection_transient
 from .transport import TransportError
 
@@ -72,6 +76,10 @@ class UnitRefused(TransportError):
 class UnitOutputLimit(JudgeTransportError):
     def __init__(self):
         super().__init__("model_output_limit", retryable_reply=True)
+
+
+class AgreementJudgeUnavailable(TransportError):
+    """Fresh agreement needs a different judge vendor that can serve the call."""
 
 
 def unit_tokens(usage):
@@ -168,19 +176,15 @@ def submit_unit(root, unit, files, output, drive):
     with TemporaryDirectory(dir=root) as scratch:
         bundle, out = Path(scratch) / "bundle", Path(scratch) / "out"
         write_bundle(bundle, unit, files)
-        admitted = []
         try:
-            ((_, result),) = drive(
-                PlannedUnit(unit, bundle, out),
-                lambda item, state: admitted.append(state["status"]),
-            )
-        except KernelError as exc:
-            if exc.code == "invalid_request" and not admitted:
-                message = " ".join(scrub_text(str(exc)).split())[:300]
-                raise UnitRefused(
-                    f"The host refused the {unit['role']} unit for worker class "
-                    f"{unit['worker_classes'][0]} and model {unit['model']}: {message}"
-                ) from None
+            ((_, result),) = drive(PlannedUnit(unit, bundle, out))
+        except UnitSubmissionRejected as exc:
+            message = " ".join(scrub_text(str(exc)).split())[:300]
+            raise UnitRefused(
+                f"The host refused the {unit['role']} unit for worker class "
+                f"{unit['worker_classes'][0]} and model {unit['model']}: {message}"
+            ) from None
+        except KernelError:
             raise TransportError("kernel_unavailable") from None
         try:
             validate("result", result)
@@ -205,12 +209,25 @@ class TeamUnits:
         self.job = f"rod:{control.id}"
         self._sent = Counter()
         self._ref = code_ref()
-        self._previous_units = {call.get("unit") for call in local.receipt.calls}
+        self._previous_vendors = {
+            call["unit"]: call.get("provider")
+            for call in local.receipt.calls
+            if "unit" in call
+        }
         self._vendors = {
             worker.name: worker.vendor
             for workers in deployment.worker_classes.values()
             for worker in workers
         }
+
+    def judge_assignment(self, pins):
+        assignment = self.control.record().get("judge_vendors")
+        if assignment is None:
+            # The frozen plan records the original vendor for each role, even
+            # for runs admitted before vendor assignments were saved.
+            assignment = {role: pin.provider for role, pin in pins.items()}
+            self.control._update(lambda record: record.update(judge_vendors=assignment))
+        return assignment
 
     def previous_judge_pins(self):
         """Find route-keyed checkpoints written before task-keyed replay."""
@@ -227,15 +244,26 @@ class TeamUnits:
         )
 
     def route(self, role, *, judge="primary", vendor=None, pinned=None):
-        # Read the admin default each time a unit is built.
-        return pool_route(
-            self.deployment,
-            role,
-            judge=judge,
-            vendor=vendor,
-            pinned=pinned,
-            defaults=self.control.desk.model_defaults(),
-        )
+        # Read current provider availability and model defaults for fresh units.
+        deployment = self.control.desk.deployment
+        agreement = role == "judge" and judge == "agreement"
+        try:
+            route = pool_route(
+                deployment,
+                role,
+                judge=judge,
+                vendor=vendor,
+                pinned=pinned,
+            )
+        except RodError:
+            if agreement:
+                raise AgreementJudgeUnavailable("kernel_unavailable") from None
+            raise TransportError("kernel_unavailable") from None
+        if route.worker_class.vendor in deployment.disabled_providers:
+            if agreement:
+                raise AgreementJudgeUnavailable("provider_disabled")
+            raise TransportError("provider_disabled")
+        return route
 
     def _submit(
         self,
@@ -246,7 +274,7 @@ class TeamUnits:
         budget,
         output,
         *,
-        native=False,
+        native_charge=None,
         native_files=None,
     ):
         accounting = self.control.record().get("accounting", {})
@@ -277,7 +305,7 @@ class TeamUnits:
                         key, unit, legacy_vendor = old_key, specs[old_key], vendor
                         break
             if unit is None:
-                route, upper, charge = prepare()
+                route, upper = prepare()
                 vendor = route.worker_class.vendor
                 original_files = native_files(route.model) if native_files else files
                 limits = budget.copy()
@@ -299,19 +327,20 @@ class TeamUnits:
                 unit = unit.copy()
                 vendor = unit.pop("judge_vendor", None) or legacy_vendor
                 if vendor is None:
+                    vendor = self._previous_vendors.get(unit["unit_id"])
+                if vendor is None and role != "judge":
                     vendor = self._vendors.get(unit["worker_classes"][0])
-                original_files = native_files(unit["model"]) if native_files else files
+                original_files = (
+                    native_files(unit["model"], check=False) if native_files else files
+                )
                 upper = pending.get(unit["unit_id"])
-                if native or (
-                    upper is None and unit["unit_id"] not in self._previous_units
-                ):
-                    _, estimate, charge = prepare()
-                    if upper is None:
-                        upper = estimate
-                else:
-                    charge = call_charge(role, vendor, model_call=True)
+                if upper is None and unit["unit_id"] not in self._previous_vendors:
+                    _, upper = prepare()
             uid = unit["unit_id"]
-            recorded = uid in self._previous_units
+            recorded = uid in self._previous_vendors
+
+            def check_resubmission():
+                native_files(unit["model"])
 
             def send():
                 return submit_unit(
@@ -319,17 +348,18 @@ class TeamUnits:
                     unit,
                     original_files,
                     output,
-                    lambda item, on_state: self.control.run_units(
+                    lambda item: self.control.run_units(
                         APP,
                         [item],
                         stage=self.control.phase,
-                        on_state=on_state,
                         reattach=recorded or uid in pending,
                         allow_submit=not recorded,
+                        before_resubmit=check_resubmission if native_files else None,
                     ),
                 )
 
             if not recorded:
+                charge = native_charge or call_charge(role, vendor, model_call=True)
                 got = self._metered(
                     upper,
                     {**charge, "model": unit["model"]},
@@ -338,7 +368,7 @@ class TeamUnits:
                     pending.get(uid),
                     key,
                     {**unit, "judge_vendor": vendor} if role == "judge" else unit,
-                    native=native,
+                    native=native_files is not None,
                 )
             else:
                 got = send()
@@ -398,7 +428,14 @@ class TeamUnits:
         return entry
 
     def model(
-        self, role, payload, *, max_output_tokens, judge="primary", on_reply=None
+        self,
+        role,
+        payload,
+        *,
+        max_output_tokens,
+        judge="primary",
+        vendor=None,
+        on_reply=None,
     ):
         """Send one desk model call as a unit and return its JSON reply."""
         data = json.dumps(
@@ -422,17 +459,11 @@ class TeamUnits:
         }
 
         def prepare():
-            selected = self.route(role, judge=judge)
+            selected = self.route(role, judge=judge, vendor=vendor)
             upper = model_cost(selected.model, estimate, self.deployment.prices)[
                 "amount_usd"
             ]
-            charge = call_charge(
-                role,
-                selected.worker_class.vendor,
-                model=selected.model,
-                model_call=True,
-            )
-            return selected, upper, charge
+            return selected, upper
 
         for delay in (0, 0.5, 1):
             if delay:
@@ -531,10 +562,11 @@ class TeamUnits:
             raise got
         return got
 
-    def agent_cell(self, route, profile, question, values, upper, charge):
+    def agent_cell(self, setup, question, values, charge, guard):
         """Run one native agent cell on the agent worker class of its vendor."""
+        profile = setup.profile
 
-        def bundle(model):
+        def bundle(model, *, check=True):
             raw = dict(profile.raw)
             if model != profile.params.get("model"):
                 raw["params"] = {**raw.get("params", {}), "model": model}
@@ -545,10 +577,32 @@ class TeamUnits:
                 "auth_mode": AUTH_MODES[profile.harness],
                 "legacy_content": False,
             }
+            if check:
+                try:
+                    guard.check(inputs)
+                    rendered = parse_profile(raw, CELL)
+                    guard.check(request_body(rendered, question, values))
+                    guard.check(render(rendered.headers, values))
+                except TopicError:
+                    raise TransportError("never_send_blocked") from None
             data = json.dumps(
                 inputs, ensure_ascii=False, allow_nan=False, sort_keys=True
             ).encode()
             return {CELL: data}
+
+        def prepare():
+            if not unit_agent(setup):
+                raise TransportError("kernel_unavailable")
+            route = self.route(
+                "agent", vendor=setup.provider, pinned=profile.params.get("model")
+            )
+            _, upper = setup_range(
+                setup,
+                self.deployment.prices,
+                self.deployment.overlay.cost_priors,
+                model=route.model,
+            )
+            return route, upper
 
         budget = {
             "max_calls": 1,
@@ -556,13 +610,13 @@ class TeamUnits:
             "deadline_seconds": math.ceil(profile.timeout_seconds + 30),
         }
         _, result, value, _ = self._submit(
-            lambda: (route, upper, charge),
+            prepare,
             "native-cell",
             profile.harness,
-            bundle(profile.params.get("model")),
+            bundle(profile.params.get("model"), check=False),
             budget,
             CELL_REPLY,
-            native=True,
+            native_charge=charge,
             native_files=bundle,
         )
         if result["status"] == "succeeded" and isinstance(value, dict):
@@ -620,10 +674,8 @@ def unit_expansion(kernel, root, route, job, *, stopping, track_unit):
                 unit,
                 payload,
                 REPLIES,
-                lambda item, on_state: list(
-                    run_units(
-                        kernel, APP, [item], clock=clock, sleep=pause, on_state=on_state
-                    )
+                lambda item: list(
+                    run_units(kernel, APP, [item], clock=clock, sleep=pause)
                 ),
             )
         except UnitRefused as exc:
@@ -651,6 +703,10 @@ def unit_expansion(kernel, root, route, job, *, stopping, track_unit):
             usage["cached_input"] = tokens["cache_read"]
             if "cache_write" in tokens:
                 usage["cache_write"] = tokens["cache_write"]
+        try:
+            clock()
+        except TransportError as exc:
+            return ExpansionReply(None, usage or None, exc.reason)
         if result["status"] != "succeeded":
             return ExpansionReply(
                 None,

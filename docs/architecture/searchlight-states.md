@@ -1,6 +1,6 @@
 # Searchlight state machines
 
-Team-mode topic admission requires a kernel. If the desk loses access to the kernel before building the queued expansion unit, it settles the expansion with reason `kernel_unavailable`. When the desk restarts, unfinished topic expansions receive `not_resumable`. The desk preserves standard drafts and existing failure reasons and settles only the interrupted operations.
+Team-mode topic admission requires a kernel. If the desk loses access to the kernel before building the queued expansion unit, it settles the expansion with reason `kernel_unavailable`. A settings read failure during setup records `expansion_failed` and releases the unused reservation. A team expansion that completes collection after its deadline fails with any known usage recorded and no proposal published. When the desk restarts, unfinished topic expansions receive `not_resumable`. The desk preserves standard drafts and existing failure reasons and settles only the interrupted operations.
 
 Launch recovery returns the run already admitted for the owner and original attempt. When no run was admitted, recovery retires the unused confirmation under the launch lock so a delayed request cannot admit it.
 
@@ -331,7 +331,7 @@ Snapshots/observations do not transfer ownership from the referenced runtime. Sy
 
 ## Research desk recovery
 
-A standard run holds if pipeline entry finds a required provider disabled. After unit admission, an exhausted transient host read also holds the run with the unit ID and reservation intact. When the deadline expires during preparation of a saved unit's bundle, the desk tracks that unit for cancellation.
+A standard run holds if a fresh required call finds its provider disabled. After unit admission, an exhausted transient host read also holds the run with the unit ID and reservation intact during the initial wait or reattachment. When the deadline expires during preparation of a saved unit's bundle, the desk tracks that unit for cancellation.
 
 ## Work unit fallback
 

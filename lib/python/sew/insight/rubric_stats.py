@@ -86,6 +86,7 @@ def _games(rows, judge, dimension):
                 ],
             )
             for row in rows
+            if row["judges"][judge]["preference"] is not None
         )
     )
 
@@ -212,6 +213,11 @@ def pairwise_summary(qids, arms, rows, judges, seed):
                             for judge in judges
                         )
                         for row in pairs
+                        if not row.get("same_vendor")
+                        and all(
+                            row["judges"][judge]["preference"] is not None
+                            for judge in judges
+                        )
                     ]
                 ),
             }
@@ -256,7 +262,7 @@ def metric_summary(rows, arms, judges, seed):
     return summary
 
 
-def metric_agreement(rows, judges):
+def metric_agreement(rows, judges, *, include=None):
     primary, secondary = judges
     fact_labels, claim_labels = [], []
     for row in rows:
@@ -265,12 +271,16 @@ def metric_agreement(rows, judges):
         fact_labels.extend(
             (label, b["coverage"]["labels"][key])
             for key, label in a["coverage"]["labels"].items()
+            if key in b["coverage"]["labels"]
+            and (include is None or include(row, "coverage", key))
         )
         claim_labels.extend(
             (left["supported"], right["supported"])
             for left, right in zip(
                 a["faithfulness"]["claims"], b["faithfulness"]["claims"], strict=True
             )
-            if left["supported"] is not None and right["supported"] is not None
+            if left["supported"] is not None
+            and right["supported"] is not None
+            and (include is None or include(row, "faithfulness", left))
         )
     return {"coverage": agreement(fact_labels), "faithfulness": agreement(claim_labels)}

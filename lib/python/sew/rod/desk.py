@@ -355,10 +355,14 @@ class Desk:
         with self.store.lock:
             record, draft = self._draft(owner, identifier)
             self._private_read(record, fetch_site)
-            public = {
-                key: value for key, value in record.items() if key != "cancel_units"
+            return {
+                **self._public_topic(record),
+                **(_draft_document(draft) if draft else {}),
             }
-            return {**public, **(_draft_document(draft) if draft else {})}
+
+    @staticmethod
+    def _public_topic(record):
+        return {key: value for key, value in record.items() if key != "cancel_units"}
 
     def _draft_for(self, owner, request):
         if request.topic_draft is None:
@@ -436,7 +440,7 @@ class Desk:
         _, actual, record, _ = rows[0]
         if actual != owner:
             raise Refusal(409, "The expansion identifier is unavailable.")
-        return record
+        return self._public_topic(record)
 
     def _create_topic(self, owner, body, identifier, *, replayable=False):
         # An expansion accepts a TRP topic in `topic` and the launch settings
@@ -516,15 +520,7 @@ class Desk:
         return record
 
     def _expand(self, owner, draft, options, byok, hooks, record, context):
-        from .cli import _direct_expansion
-
         receipt = record["receipt"]
-        deployment = self.deployment
-        model = self.expander or partial(
-            _direct_expansion,
-            current_deployment=lambda: self.deployment,
-            admission_lock=self.store.lock,
-        )
 
         def track_unit(uid):
             record["cancel_units"] = [uid] if uid is not None else []
@@ -543,6 +539,14 @@ class Desk:
                 )
 
         try:
+            from .cli import _direct_expansion
+
+            deployment = self.deployment
+            model = self.expander or partial(
+                _direct_expansion,
+                current_deployment=lambda: self.deployment,
+                admission_lock=self.store.lock,
+            )
             if self.expander is None and pooled(
                 deployment, options.retention, options.keys
             ):

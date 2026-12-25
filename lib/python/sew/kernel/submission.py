@@ -12,6 +12,10 @@ from .contract import TERMINAL, KernelError, parse_timestamp
 from .protocol import CommandKernel, Kernel, check_description
 
 
+class UnitSubmissionRejected(KernelError):
+    """An invalid request returned by the submit operation itself."""
+
+
 @dataclass(frozen=True)
 class PlannedUnit:
     unit: dict
@@ -183,6 +187,8 @@ def run_units(
                     else kernel.submit(item.unit, item.bundle_dir, **retry)
                 )
             except KernelError as exc:
+                if exc.code == "invalid_request":
+                    raise UnitSubmissionRejected(exc.code, str(exc)) from exc
                 if exc.code == "internal_error" and submit_errors < 3:
                     submit_due = clock() + _error_delay(poll_seconds, submit_errors)
                     submit_errors += 1

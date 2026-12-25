@@ -16,7 +16,7 @@ from ..insight.queries import write_queries
 from ..judge_transport import JudgeTransportError
 from ..kernel import KernelError, run_units
 from ..kernel.contract import parse_timestamp
-from ..kernel.submission import retry_internal_error
+from ..kernel.submission import UnitSubmissionRejected, retry_internal_error
 from ..topic.artifacts import json_bytes, sha256, write_artifact
 from ..topic.catalog import TopicError, parse_topic
 from ..topic.brief import _question_brief
@@ -38,7 +38,7 @@ from .runtime import (
     ModelCallFailed,
     UnitAttachmentUnavailable,
 )
-from .team import TeamUnits, UnitOutputLimit
+from .team import AgreementJudgeUnavailable, TeamUnits, UnitOutputLimit
 from .transport import RunTransport, TransportError, model_target, profile_targets
 
 
@@ -144,7 +144,14 @@ class RunControl:
         return now
 
     def run_units(
-        self, app, planned, *, stage, on_state=None, reattach=False, allow_submit=True
+        self,
+        app,
+        planned,
+        *,
+        stage,
+        reattach=False,
+        allow_submit=True,
+        before_resubmit=None,
     ):
         """Drive an SDK unit batch and publish its live holds on the run."""
         active = {item.unit["unit_id"] for item in planned} if reattach else set()
@@ -159,8 +166,6 @@ class RunControl:
             else:
                 active.add(unit)
             self.unit_clock()
-            if on_state is not None:
-                on_state(item, state)
             self._unit_state(state, stage)
 
         def pause(seconds):
@@ -204,6 +209,8 @@ class RunControl:
                         if exc.code != "unknown_unit" or not allow_submit:
                             raise
                         active.discard(uid)
+                        if before_resubmit is not None:
+                            before_resubmit()
                         observed = None
                     attached.append(replace(item, observed=observed))
                 planned = attached
@@ -238,6 +245,10 @@ class RunControl:
             active.update(item.unit["unit_id"] for item in planned)
             if active:
                 self._update(lambda record: self.desk._cancel_units(record, active))
+            if reattach and isinstance(exc, UnitSubmissionRejected):
+                # A refusal of the resubmission does not establish what the
+                # earlier submission spent.
+                raise TransportError("kernel_unavailable") from None
             raise
         finally:
             if active and (self.cancelled.is_set() or expired):
@@ -324,7 +335,7 @@ def key_providers(document, deployment):
     )
 
 
-def validate_execution(document, deployment, kernel=None, *, running=False):
+def validate_execution(document, deployment, kernel=None):
     """Enforce public profile restrictions and check team routes before dispatch.
 
     `kernel` returns the run's unit kernel. It is checked only when the run
@@ -367,8 +378,6 @@ def validate_execution(document, deployment, kernel=None, *, running=False):
         raise TransportError("kernel_unavailable") from None
     request = SimpleNamespace(retention=document["retention"], keys=document["keys"])
     for route in routes:
-        if running and route.provider in deployment.disabled_providers:
-            raise TransportError("provider_disabled")
         option = provider_option(
             request, deployment, route.provider, route.route, route.execution
         )
@@ -401,7 +410,7 @@ class _Checkpoints:
         self.root = control.run_dir / "checkpoints" if standard else None
         self.memory = {}
 
-    def get(self, key, run, *, previous=None):
+    def get(self, key, run, *, previous=None, restore_previous=None):
         self.control.check()
         if key in self.memory:
             return self.memory[key]
@@ -416,6 +425,8 @@ class _Checkpoints:
                         break
         if saved:
             result = json.loads(saved.read_bytes())
+            if saved != path and restore_previous is not None:
+                result = restore_previous(result)
         else:
             old_key = self.control.checkpoint
             old_aliases = self.control.previous_checkpoints
@@ -485,11 +496,10 @@ def run_pipeline(control, document, byok):
     request = control.request or SimpleNamespace(
         retention="standard", keys=document["keys"]
     )
-    saved_units = record.get("accounting", {}).get("unit_specs")
-    validate_execution(
-        document, deployment, None if saved_units else control.kernel, running=True
-    )
-    if any(
+    team = pooled(deployment, document["retention"], document["keys"])
+    if deployment.profile == "public":
+        validate_execution(document, deployment)
+    if not team and any(
         setup.profile.harness and setup.provider in deployment.disabled_providers
         for setup in _setups(document, deployment)
     ):
@@ -561,7 +571,7 @@ def run_pipeline(control, document, byok):
                 model_calls=accounting.get("model_calls", 0),
             )
             units = None
-            if pooled(deployment, document["retention"], document["keys"]):
+            if team:
                 units = local.units = TeamUnits(control, local, deployment)
             report, evidence = _run_steps(
                 control, local, checkpoints, document, deployment, topic, units
@@ -606,7 +616,14 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
     guard = OutboundGuard(topic.never_send)
 
     def model(
-        target, limit, role, *, grow_on_length=False, judge="primary", on_reply=None
+        target,
+        limit,
+        role,
+        *,
+        grow_on_length=False,
+        judge="primary",
+        vendor=None,
+        on_reply=None,
     ):
         def output_limit():
             retry = model(
@@ -615,6 +632,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
                 role,
                 grow_on_length=True,
                 judge=judge,
+                vendor=vendor,
                 on_reply=on_reply,
             )
             return grade.RetryModelReply("model_output_limit", retry)
@@ -632,6 +650,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
                         payload,
                         max_output_tokens=limit,
                         judge=judge,
+                        vendor=vendor,
                         on_reply=on_reply,
                     )
                 except UnitOutputLimit:
@@ -1188,14 +1207,25 @@ def _publication(
     )
 
     previous_pins = units.previous_judge_pins() if units is not None else ()
+    assignment = units.judge_assignment(pins) if units is not None else {}
     judges_used, judge_models = {}, {}
     judge_vendors = defaultdict(set)
     verdict_routes = []
+    primary_vendors = {}
+    pairwise_vendors = defaultdict(lambda: defaultdict(set))
+    excluded = set()
+    excluded_facts = defaultdict(set)
+    excluded_claims = defaultdict(set)
 
     class Calls:
         def batch(self, tasks):
             for task in tasks:
                 target = pins[task.role]
+                primary_key = replace(task, role="primary").key(None)
+                primary = primary_vendors.get(primary_key)
+                assigned = assignment.get(task.role)
+                if task.role == "agreement" and assigned == primary and assignment:
+                    assigned = assignment["primary"]
                 limit = REPORT_TOKENS[1][1]
                 if task.stage == "claim_inventory":
                     # Allow for the verbatim quote, restated claim and JSON fields.
@@ -1215,6 +1245,7 @@ def _publication(
                         "judge",
                         grow_on_length=True,
                         judge=task.role,
+                        vendor=assigned,
                         on_reply=on_reply,
                     )
                     if task.stage == "claim_inventory":
@@ -1231,9 +1262,16 @@ def _publication(
                         "verdict": verdict,
                     }
 
+                def restore_local(verdict):
+                    return {
+                        "vendor": target.provider,
+                        "model": target.model,
+                        "verdict": verdict,
+                    }
+
                 if units is None:
                     pin = [target.provider, target.model, None]
-                    previous = None
+                    previous = {f"rubric:{task.key(target.model)}": target.provider}
                 else:
                     pin = None
                     previous = {
@@ -1241,12 +1279,39 @@ def _publication(
                         for old_pin in previous_pins
                     }
                     previous[f"rubric:{task.key('team')}"] = None
-                result = checkpoints.get(
-                    f"rubric:{task.key(pin)}", invoke, previous=previous
-                )
-                judges_used[task.role] = result["vendor"]
+                try:
+                    result = checkpoints.get(
+                        f"rubric:{task.key(pin)}",
+                        invoke,
+                        previous=previous,
+                        restore_previous=restore_local if units is None else None,
+                    )
+                except AgreementJudgeUnavailable:
+                    result = None
+                vendor = result["vendor"] if result is not None else None
+                if task.role == "primary":
+                    primary_vendors[primary_key] = vendor
+                if task.stage == "pairwise":
+                    pairwise_vendors[task.job[:3]][task.role].add(vendor)
+                elif task.role == "agreement" and (
+                    vendor is None or primary is None or vendor == primary
+                ):
+                    excluded.add((task.stage, task.job))
+                    if task.stage == "coverage":
+                        excluded_facts[task.job[:2]].update(
+                            task.payload["response_contract"]["present"]
+                        )
+                    elif task.stage == "verify":
+                        excluded_claims[task.job].update(
+                            claim["text"] for claim in task.payload["claims"]
+                        )
+                if result is None:
+                    yield None
+                    continue
+                if vendor is not None:
+                    judges_used[task.role] = vendor
+                judge_vendors[task.role].add(vendor)
                 judge_models[task.role] = result["model"]
-                judge_vendors[task.role].add(result["vendor"])
                 verdict_routes.append(
                     {
                         "role": task.role,
@@ -1275,6 +1340,24 @@ def _publication(
     faithfulness, _ = rubric._faithfulness(
         normalized, evidence, pages, blinding, calls, seed
     )
+    for job, roles in pairwise_vendors.items():
+        left, right = (roles[role] for role in rubric.ROLES)
+        if None in left | right or left & right:
+            excluded.add(("pairwise", job))
+    for row in pairwise:
+        if ("pairwise", (row["question"], *row["arms"])) in excluded:
+            row["same_vendor"] = True
+
+    def cross_vendor(row, metric, label):
+        qid, arm = row["question"], row["arm"]
+        if metric == "coverage":
+            return label not in excluded_facts.get((qid, arm), ())
+        return all(
+            label["text"]
+            not in excluded_claims.get((qid, evidence[qid, arm][n - 1]), ())
+            for n in label["sources"]
+        )
+
     rows = [
         {
             "question": qid,
@@ -1286,7 +1369,7 @@ def _publication(
                     "faithfulness": faithfulness[qid, arm, role],
                     "independent_of_evidence_provider": (
                         deployment.setups[arm].provider not in judge_vendors[role]
-                        if judge_vendors[role]
+                        if judge_vendors[role] and None not in judge_vendors[role]
                         else None
                     ),
                 }
@@ -1301,9 +1384,14 @@ def _publication(
         "judges": judges_used,
         "judge_models": judge_models,
         "verdict_routes": verdict_routes,
+        "same_vendor": [
+            {"stage": stage, "job": list(job)} for stage, job in sorted(excluded)
+        ],
         "rows": rows,
         "skipped_cells": missing,
-        "binary_agreement": rubric.stats.metric_agreement(rows, rubric.ROLES),
+        "binary_agreement": rubric.stats.metric_agreement(
+            rows, rubric.ROLES, include=cross_vendor
+        ),
         "pairwise": rubric.stats.pairwise_summary(
             sorted(questions), sorted(profiles), pairwise, rubric.ROLES, seed
         ),

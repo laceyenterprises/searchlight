@@ -309,18 +309,8 @@ class LocalRun:
             raise TransportError("unplanned_provider_route")
         setup = self._deployment.setups[setup_id]
         profile = setup.profile
-        route = None
-        if profile.harness and self.units is not None:
-            route = self.units.route(
-                "agent", vendor=setup.provider, pinned=profile.params.get("model")
-            )
-            _, upper = setup_range(
-                setup,
-                self._deployment.prices,
-                self._deployment.overlay.cost_priors,
-                model=route.model,
-            )
-        else:
+        team_agent = profile.harness and self.units is not None
+        if not team_agent:
             upper = private_collection_upper(setup, self._deployment.prices)
             if upper is None and self.plan["retention"] == "standard":
                 _, upper = setup_range(
@@ -344,7 +334,7 @@ class LocalRun:
             "agent" if setup.route == "agent" else "collection",
             provider,
             setup=setup_id,
-            model=route.model if route else profile.params.get("model"),
+            model=profile.params.get("model"),
             model_call=native,
             collection=True,
         )
@@ -357,10 +347,8 @@ class LocalRun:
             extractor_model=self._deployment.writer.model,
         )
 
-        if route is not None:
-            cell = self.units.agent_cell(
-                route, profile, question, values, upper, charge
-            )
+        if team_agent:
+            cell = self.units.agent_cell(setup, question, values, charge, self._guard)
             return self._finish_collection(cell)
 
         def save_handle(handle):

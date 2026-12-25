@@ -219,13 +219,15 @@ def _grade_card(report):
     yield f"Conflicting pairs of findings · {card['contested_pairs']}"
     if rubric := card["rubric"]:
         routes = dict.fromkeys(
-            f"{row['role']} judge {row['vendor']} ({row['model']})"
+            f"{row['role']} judge {row['vendor'] or 'unknown vendor'} ({row['model']})"
             for row in rubric.get("verdict_routes", ())
         )
         yield f"Publication grade · {rubric['version']} · " + ", ".join(
             routes
             or (f"{role} judge {vendor}" for role, vendor in rubric["judges"].items())
         )
+        if same_vendor := rubric.get("same_vendor"):
+            yield f"Same-vendor comparisons excluded from cross-vendor agreement · {len(same_vendor)}"
         for name, stats in rubric["binary_agreement"].items():
             agreement = stats["exact_agreement"]
             yield f"{name.title()} judge agreement · " + (
@@ -233,8 +235,14 @@ def _grade_card(report):
             )
         for dimension, stats in rubric["pairwise"]["all"].items():
             if stats["pairs"]:
-                agreement = stats["agreement"]["exact_agreement"]
-                yield f"{dimension.replace('_', ' ').title()} · {stats['pairs']} pairwise comparisons · {agreement:.1%} judge agreement"
+                agreement = stats["agreement"]
+                exact = agreement["exact_agreement"]
+                label = (
+                    "judge agreement unavailable"
+                    if exact is None
+                    else f"{exact:.1%} judge agreement across {agreement['label_pairs']} comparisons"
+                )
+                yield f"{dimension.replace('_', ' ').title()} · {stats['pairs']} pairwise comparisons · {label}"
         for row in rubric["rows"]:
             for role, result in row["judges"].items():
                 scores = " · ".join(

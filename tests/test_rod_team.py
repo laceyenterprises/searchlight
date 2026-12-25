@@ -13,6 +13,7 @@ from pathlib import Path
 from shutil import copyfile
 from threading import Event
 from types import SimpleNamespace
+from uuid import uuid4
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -38,6 +39,8 @@ from sew.rod.jobs import owner_id
 from sew.rod.overlay import Overlay
 from sew.rod.request import RodError
 from sew.rod.runtime import LocalRun
+from sew.rod.transport import TransportError
+from sew.topic.artifacts import sha256
 from test_rod_accounts import AUTH, client
 from test_rod_service import ACKS, QUESTION, TOPIC, Queue, _two_setups, api, request
 from test_rod_service import config as config
@@ -560,7 +563,10 @@ def test_team_publication_run_through_host_kernel(team):
 
 
 @pytest.mark.parametrize("legacy", [False, True])
-def test_publication_resume_after_judge_reorder(team, monkeypatch, legacy):
+@pytest.mark.parametrize("remove_agreement", [False, True])
+def test_publication_reconciles_saved_agreement_unit(
+    team, monkeypatch, legacy, remove_agreement
+):
     kernel = FakeKernel(respond)
     cfg, setups = _two_setups(team(kernel))
     work = {
@@ -634,7 +640,10 @@ def test_publication_resume_after_judge_reorder(team, monkeypatch, legacy):
         assert held["accounting"]["model_calls"] == call_cap
 
     primary, spare, agreement = CLASSES["judge"]
-    classes = {**CLASSES, "judge": [agreement, primary, spare]}
+    classes = {
+        **CLASSES,
+        "judge": [primary, spare] if remove_agreement else [agreement, primary, spare],
+    }
     new_cfg, _ = _two_setups(team(kernel, classes))
     collected = []
 
@@ -662,6 +671,7 @@ def test_publication_resume_after_judge_reorder(team, monkeypatch, legacy):
         ).fetchone()
         assert float(charged) == pytest.approx(baseline["spend_usd"])
         result = desk.report(ADMIN, identifier, None)["json"]["grade_card"]["rubric"]
+        assert not result["same_vendor"]
         for role, worker in (("primary", primary), ("agreement", agreement)):
             models = {
                 unit["model"]
@@ -679,6 +689,217 @@ def test_publication_resume_after_judge_reorder(team, monkeypatch, legacy):
                 assert verdict["independent_of_evidence_provider"] == (
                     result["judges"][role] != row["evidence_provider"]
                 )
+
+
+@pytest.mark.parametrize(
+    "stage, outcome",
+    [
+        ("coverage", "reordered"),
+        ("pairwise", "reordered"),
+        ("coverage", "unavailable"),
+        ("pairwise", "unavailable"),
+        ("coverage", "saved_same_vendor"),
+        ("pairwise", "saved_same_vendor"),
+        ("verify", "saved_same_vendor"),
+    ],
+)
+def test_publication_resumes_between_judges(team, monkeypatch, stage, outcome):
+    kernel = FakeKernel(respond)
+    cfg, setups = _two_setups(team(kernel))
+    primary, spare, agreement = CLASSES["judge"]
+    work = {
+        **request(keys="host"),
+        "diligence": "verified",
+        "setups": setups,
+        "publication_grade": True,
+        "budget": {"max_usd": 40},
+    }
+    task_key = pipeline.rubric.RubricTask.key
+    invoke = team_module.TeamUnits.model
+    get = pipeline._Checkpoints.get
+    current = None
+    interrupted = None
+
+    def remember_task(task, pin):
+        nonlocal current
+        current = task
+        return task_key(task, pin)
+
+    def interrupt_or_replay_old_route(units, role, payload, **kwargs):
+        nonlocal interrupted
+        if (
+            role == "judge"
+            and kwargs["judge"] == "agreement"
+            and current.stage == stage
+            and interrupted is None
+        ):
+            interrupted = current.job
+            if outcome == "saved_same_vendor":
+                return invoke(
+                    units, role, payload, **{**kwargs, "vendor": primary["vendor"]}
+                )
+            units.control.stopping.set()
+            raise TransportError("run_interrupted")
+        return invoke(units, role, payload, **kwargs)
+
+    def stop_after_saved(checkpoints, *args, **kwargs):
+        result = get(checkpoints, *args, **kwargs)
+        if interrupted is not None and outcome == "saved_same_vendor":
+            checkpoints.control.stopping.set()
+            checkpoints.control.check()
+        return result
+
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, work)
+        with monkeypatch.context() as patch:
+            patch.setattr(pipeline.rubric.RubricTask, "key", remember_task)
+            patch.setattr(team_module.TeamUnits, "model", interrupt_or_replay_old_route)
+            patch.setattr(pipeline._Checkpoints, "get", stop_after_saved)
+            desk._executor.drain()
+        interrupted_record = desk.store.rows("jobs", identifier)[0][2]
+        assert interrupted is not None
+        assert interrupted_record["state"] == "grading"
+        assert not interrupted_record["accounting"]["pending_units"]
+        assert interrupted_record["judge_vendors"] == {
+            "primary": primary["vendor"],
+            "agreement": agreement["vendor"],
+        }
+        paid = len(kernel.submissions)
+
+    classes = (
+        [primary, spare] if outcome == "unavailable" else [agreement, primary, spare]
+    )
+    new_cfg, _ = _two_setups(team(kernel, {**CLASSES, "judge": classes}))
+    with api(new_cfg, transport=NoModelTransport()) as (_, desk):
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert record["state"] == "succeeded", record
+        report = desk.report(ADMIN, identifier, None)
+        result = report["json"]["grade_card"]["rubric"]
+        by_role = {
+            row["role"]: row["vendor"]
+            for row in result["verdict_routes"]
+            if row["stage"] == stage and row["job"] == list(interrupted)
+        }
+        assert by_role["primary"] == primary["vendor"]
+        if outcome == "reordered":
+            assert by_role["agreement"] == agreement["vendor"]
+            assert not result["same_vendor"]
+            assert any(
+                unit["worker_classes"] == [agreement["class"]]
+                for unit in kernel.units[paid:]
+            )
+        else:
+            comparison = list(interrupted[:3] if stage == "pairwise" else interrupted)
+            assert {"stage": stage, "job": comparison} in result["same_vendor"]
+            assert "Same-vendor comparisons excluded" in report["md"]
+            if outcome == "unavailable":
+                assert "agreement" not in by_role
+            else:
+                assert by_role["agreement"] == primary["vendor"]
+            if stage == "pairwise":
+                assert {
+                    stats["agreement"]["label_pairs"]
+                    for stats in result["pairwise"]["all"].values()
+                } == {0}
+            else:
+                metric = "coverage" if stage == "coverage" else "faithfulness"
+                if outcome == "unavailable" or stage == "verify":
+                    assert result["binary_agreement"][metric]["label_pairs"] == 0
+                else:
+                    assert result["binary_agreement"][metric]["label_pairs"] == 1
+        assert len(kernel.submissions) == len(set(kernel.submissions))
+        assert record["spend_usd"] == pytest.approx(
+            interrupted_record["spend_usd"]
+            + UNIT_USD * (len(kernel.submissions) - paid)
+        )
+
+
+def test_local_publication_replays_legacy_verdicts_at_call_cap(config, monkeypatch):
+    make, _ = config
+    cfg, setups = _two_setups(make(auth=AUTH))
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    monkeypatch.setattr(
+        LocalRun,
+        "capture",
+        lambda *_, **__: {
+            "status": "captured",
+            "text": FACT,
+            "resolved_url": PAGE_URL,
+        },
+    )
+    models = LocalModels()
+    get = pipeline._Checkpoints.get
+    task_key = pipeline.rubric.RubricTask.key
+    legacy_keys = {}
+
+    def track_key(task, pin):
+        key = task_key(task, pin)
+        if isinstance(pin, list):
+            legacy_keys[f"rubric:{key}"] = f"rubric:{task_key(task, pin[1])}"
+        return key
+
+    def write_legacy(checkpoints, key, run, **kwargs):
+        result = get(checkpoints, key, run, **kwargs)
+        if key in legacy_keys:
+            root = checkpoints.root
+            old_path = root / (sha256(legacy_keys[key].encode()) + ".json")
+            old_path.write_text(json.dumps(result["verdict"]))
+            (root / (sha256(key.encode()) + ".json")).unlink()
+        return result
+
+    work = {
+        **request(),
+        "diligence": "verified",
+        "setups": setups,
+        "publication_grade": True,
+        "budget": {"max_usd": 40},
+    }
+    keys = {
+        vendor: uuid4().hex
+        for vendor in {setup.provider for setup in cfg.deployment.setups.values()}
+    }
+    with api(cfg, transport=models) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, work, byok=keys)
+        write_artifact = pipeline.write_artifact
+
+        def stop_before_manifest(path, data):
+            if path.name == "manifest.json":
+                control = desk._active[identifier]
+                control.stopping.set()
+                control.check()
+            return write_artifact(path, data)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(pipeline.rubric.RubricTask, "key", track_key)
+            patch.setattr(pipeline._Checkpoints, "get", write_legacy)
+            patch.setattr(pipeline, "write_artifact", stop_before_manifest)
+            desk._executor.drain()
+        assert legacy_keys
+        with desk.store.transaction():
+            _, owner, saved, document = desk.store.rows("jobs", identifier)[0]
+            assert saved["spend_usd"] > 0
+            document["caps"]["max_model_calls"] = saved["accounting"]["model_calls"]
+            desk.store.put_job(owner, saved, document)
+
+    count = len(models.models)
+    with api(cfg, transport=models) as (_, desk):
+        desk.resume(ADMIN, identifier, {"byok": keys})
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert record["state"] == "succeeded", record
+        assert len(models.models) == count
+        assert record["spend_usd"] == saved["spend_usd"]
+        rubric = desk.report(ADMIN, identifier, None)["json"]["grade_card"]["rubric"]
+        assert rubric["binary_agreement"]["coverage"]["exact_agreement"] == 1
+        assert rubric["judges"] == {
+            role: next(
+                s["provider"] for s in document["steps"] if s["id"] == f"rubric_{role}"
+            )
+            for role in ("primary", "agreement")
+        }
 
 
 @pytest.mark.parametrize(
@@ -837,7 +1058,9 @@ def _writer_run(monkeypatch):
     }
 
 
-@pytest.mark.parametrize("unavailable_read", [None, "observe", "collect", "acquire"])
+@pytest.mark.parametrize(
+    "unavailable_read", [None, "observe", "collect", "acquire", "rejected"]
+)
 def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read):
     settled = unavailable_read is None
     failed_reads = []
@@ -902,6 +1125,13 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read)
         with monkeypatch.context() as patch:
             if unavailable_read == "observe":
                 patch.setattr(kernel, "observe", unavailable)
+            elif unavailable_read == "rejected":
+
+                def reject_saved_read(**kwargs):
+                    failed_reads.append(kwargs["unit_id"])
+                    raise KernelError("invalid_request", "Saved unit read refused")
+
+                patch.setattr(kernel, "observe", reject_saved_read)
             elif unavailable_read == "acquire":
                 patch.setattr(cfg.host, "plugin", None)
             else:
@@ -909,6 +1139,20 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read)
             with api(cfg, transport=NoModelTransport()) as (_, desk):
                 desk._executor.drain()
                 _, _, held, _ = desk.store.rows("jobs", identifier)[0]
+                if unavailable_read == "rejected":
+                    assert (held["state"], held["reason"]) == (
+                        "failed",
+                        "kernel_unavailable",
+                    )
+                    assert held["receipt"]["cost_unknown"]
+                    assert not held["accounting"]["pending_units"]
+                    assert failed_reads == kernel.submissions == [uid]
+                    (charged,) = desk.store.db.execute(
+                        "SELECT charged_usd FROM budget_operations WHERE id=?",
+                        (identifier,),
+                    ).fetchone()
+                    assert float(charged) == work["budget"]["max_usd"]
+                    return
                 assert (held["state"], held["reason"]) == (
                     "held",
                     "collection_temporarily_unavailable",
@@ -1419,6 +1663,121 @@ def test_team_topic_expansion_runs_on_the_query_writer_class(team):
         assert (unit["role"], unit["stage"]) == ("query_writer", "rod-query-writer")
         assert unit["worker_classes"] == ["openai-writer-class"]
         assert unit["model"] == cfg.deployment.expansion.model
+    finally:
+        desk.close()
+
+
+def test_expansion_settings_error_settles_admitted_reservation(team, monkeypatch):
+    kernel = FakeKernel(respond)
+    desk = _desk(team(kernel))
+    try:
+        record = desk.create_topic(ADMIN, {"topic": TOPIC})
+
+        def unreadable():
+            raise RodError("Settings unavailable")
+
+        monkeypatch.setattr(desk.admin, "deployment", unreadable)
+        desk._expansions.drain()
+        topic = desk.topic(ADMIN, record["id"], None)
+        assert (topic["state"], topic["reason"]) == ("expanding", "expansion_failed")
+        assert not kernel.submissions
+        settled, charged = desk.store.db.execute(
+            "SELECT settled_month, charged_usd FROM budget_operations WHERE id=?",
+            (record["id"],),
+        ).fetchone()
+        assert settled is not None and float(charged) == 0
+    finally:
+        desk.close()
+
+
+def test_topic_replay_hides_active_unit_tracking(team):
+    kernel = FakeKernel(respond)
+    with api(team(kernel)) as (call, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        admin = client(call, desk.config, "admin")
+        body = {"topic": TOPIC, "idempotency_key": uuid4().hex}
+        status, _, admitted = admin("POST", "/v1/topics", body)
+        assert status == 202
+
+        def during_submission():
+            identifier = admitted["id"]
+            stored = desk.store.rows("topics", identifier)[0][2]
+            assert stored["cancel_units"]
+            status, _, replay = admin("POST", "/v1/topics", body)
+            assert status == 202 and replay["id"] == identifier
+            status, _, polled = admin("GET", f"/v1/topics/{identifier}")
+            assert status == 200
+            assert "cancel_units" not in replay and "cancel_units" not in polled
+            assert all(polled[key] == value for key, value in replay.items())
+
+        kernel.watch = during_submission
+        desk._expansions.drain()
+        assert desk.topic(ADMIN, admitted["id"], None)["state"] == "awaiting_review"
+
+
+def test_late_topic_expansion_keeps_usage_without_publishing(team, monkeypatch):
+    kernel = FakeKernel(respond)
+    collect = kernel.collect
+    now = 0
+
+    def late_collect(**kwargs):
+        nonlocal now
+        result = collect(**kwargs)
+        now += kernel.units[0]["budget"]["deadline_seconds"]
+        return result
+
+    monkeypatch.setattr(kernel, "collect", late_collect)
+    monkeypatch.setattr(team_module, "time", SimpleNamespace(monotonic=lambda: now))
+    desk = _desk(team(kernel))
+    try:
+        record = desk.create_topic(ADMIN, {"topic": TOPIC})
+        desk._expansions.drain()
+        topic = desk.topic(ADMIN, record["id"], None)
+        assert (topic["state"], topic["reason"]) == ("expanding", "expansion_failed")
+        assert topic["receipt"]["tokens"] == {
+            "input": 80,
+            "output": 30,
+            "cached_input": 40,
+            "cache_write": 20,
+        }
+        settled, charged = desk.store.db.execute(
+            "SELECT settled_month, charged_usd FROM budget_operations WHERE id=?",
+            (record["id"],),
+        ).fetchone()
+        assert settled is not None
+        assert (
+            0
+            < float(charged)
+            == topic["receipt"]["cost_usd"]
+            < topic["receipt"]["max_usd"]
+        )
+    finally:
+        desk.close()
+
+
+def test_native_team_bundle_blocks_term_from_shared_brief(team):
+    kernel = FakeKernel(respond)
+    desk = _desk(_bounded_agents(team(kernel)), transport=NoModelTransport())
+    try:
+        native = next(
+            setup
+            for setup in desk.deployment.setups.values()
+            if setup.profile.harness == "grok"
+        )
+        work = {
+            **request(keys="host"),
+            "routes": ["agent"],
+            "setups": [native.profile.arm_id],
+            "never_send": ["independent reporting"],
+            "budget": {"max_usd": 40},
+        }
+        identifier = _launch(desk, work)
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert (record["state"], record["reason"]) == ("failed", "never_send_blocked")
+        assert not kernel.submissions
+        assert record["spend_usd"] == 0
+        assert not desk.store.rows("jobs", identifier)[0][2].get("accounting")
     finally:
         desk.close()
 

@@ -922,7 +922,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "The expansion adapter supplies a request timeout. The desk records a sanitized failure reason after an expansion fails, including kernel_unavailable if the queued team expansion cannot acquire its kernel. On restart it marks unfinished expansion not_resumable and preserves stored standard drafts and existing failure reasons."
+          "deadEndEvidence": "The expansion adapter supplies a request timeout. Setup failures record a sanitized reason and release the unused reservation. Collection after the deadline settles known usage without publishing a proposal. On restart the desk marks unfinished expansion not_resumable and preserves stored standard drafts and existing failure reasons."
         },
         {
           "name": "awaiting_review",

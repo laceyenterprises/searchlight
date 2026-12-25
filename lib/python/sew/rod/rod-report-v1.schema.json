@@ -110,8 +110,15 @@
                 "role": {"type": "string"},
                 "stage": {"type": "string"},
                 "job": {"type": "array"},
-                "vendor": {"type": "string"},
+                "vendor": {"type": ["string", "null"]},
                 "model": {"type": "string"}
+              }
+            }},
+            "same_vendor": {"type": "array", "items": {
+              "type": "object", "required": ["stage", "job"],
+              "properties": {
+                "stage": {"type": "string"},
+                "job": {"type": "array"}
               }
             }},
             "rows": {"type": "array", "items": {"type": "object"}},

@@ -206,7 +206,7 @@ def pool_route(
     default for that role and class, else the class default: the setup's pin
     for an agent, otherwise the desk's built-in model of that vendor.
     """
-    if role == "judge" and judge == "agreement":
+    if role == "judge" and judge == "agreement" and vendor is None:
         primary = worker_class(deployment, "judge")
         entry = primary and worker_class(
             deployment, "judge", other_than=primary.vendor, exclude_class=primary.name
