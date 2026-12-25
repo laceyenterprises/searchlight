@@ -1936,8 +1936,122 @@ def test_kernel_rubric_dry_run_validates_flags_without_host_lookup(
     assert main([*host, "--harness-auth", "account"]) == 2
     assert "uses worker-class lists for model access" in capsys.readouterr().err
     assert main(host) == 0
-    assert main([*args, "--kernel", "command", *worker_args]) == 2
-    assert "--kernel command requires --writer-model" in capsys.readouterr().err
+    host_models = json.loads(capsys.readouterr().out)["models"]
+    assert (
+        main(
+            [*args, "--kernel", "command", "--kernel-command", "fixture", *worker_args]
+        )
+        == 0
+    )
+    assert json.loads(capsys.readouterr().out)["models"] == host_models
+    assert {role: options["model"] for role, options in host_models.items()} == {
+        "writer": rubric.DEFAULT_WRITER_MODEL,
+        "primary": rubric.DEFAULT_MODELS["claude-code"],
+        "agreement": rubric.DEFAULT_MODELS["codex"],
+    }
+
+
+@pytest.fixture
+def host_rubric_args(bench, monkeypatch):
+    from sew.cli import LIVE_ENV
+
+    run, set_file = bench
+    monkeypatch.setenv(LIVE_ENV, "1")
+    return [
+        "insight",
+        "rubric",
+        "--run",
+        str(run),
+        "--set-file",
+        str(set_file),
+        "--kernel",
+        "host",
+        "--writer-worker-class",
+        "class-a",
+        "--judge-worker-class",
+        "class-a",
+        "--agreement-worker-class",
+        "class-b",
+    ]
+
+
+@pytest.mark.parametrize("model_flags", [[], ["--writer-model", "fixture-override"]])
+def test_host_rubric_previews_and_pins_role_models(
+    host_rubric_args, class_host, monkeypatch, model_flags
+):
+    expected = {
+        "writer": model_flags[-1] if model_flags else rubric.DEFAULT_WRITER_MODEL,
+        "judge": rubric.DEFAULT_MODELS["claude-code"],
+        "agreement": rubric.DEFAULT_MODELS["codex"],
+    }
+    resolutions = []
+
+    def resolve(name, *, model=None):
+        resolutions.append((name, model))
+        return {"harness": class_host.harnesses[name], "default_model": None}
+
+    planned = {}
+
+    def grade_reports(run_dir, **options):
+        planned.update(options)
+        return {}
+
+    monkeypatch.setattr(class_host, "resolve_worker_class", resolve)
+    monkeypatch.setattr("sew.kernel.HostKernel", object)
+    monkeypatch.setattr(rubric, "grade_reports", grade_reports)
+    assert main([*host_rubric_args, *model_flags]) == 0
+    assert resolutions == [
+        ("class-a", expected["writer"]),
+        ("class-a", expected["judge"]),
+        ("class-b", expected["agreement"]),
+    ]
+    assert {
+        role: config.model for role, config in planned["worker_classes"].items()
+    } == expected
+    assert not class_host.capacity
+    assert not class_host.auth
+
+
+def test_host_rubric_reports_all_refusals_when_sdk_cannot_resolve_fallback(
+    host_rubric_args, class_host, monkeypatch, capsys
+):
+    import sys
+    from types import ModuleType
+
+    from sew import cli
+    from sew.worker_classes import WorkerClassStop
+
+    sdk_host = ModuleType("agent_os_app_sdk.host")
+    sdk_host.HostUnavailable = type("HostUnavailable", (RuntimeError,), {})
+    monkeypatch.setitem(sys.modules, sdk_host.__name__, sdk_host)
+    class_host.chains["class-a"] = ("class-b", "class-c")
+    resolve = class_host.resolve_worker_class
+
+    def resolve_with_unsupported_fallback(name, *, model=None):
+        if name == "class-c":
+            raise sdk_host.HostUnavailable("unsupported harness")
+        return resolve(name, model=model)
+
+    monkeypatch.setattr(
+        class_host, "resolve_worker_class", resolve_with_unsupported_fallback
+    )
+    monkeypatch.setattr(
+        "sew.kernel.HostKernel", lambda: pytest.fail("unexpected kernel initialization")
+    )
+    args = cli.build_parser().parse_args(host_rubric_args)
+    args.worker_classes = cli._worker_class_options(args)
+    with pytest.raises(WorkerClassStop) as stop:
+        args.func(args)
+    expected = (
+        "No eligible worker class for the writer role: "
+        "class-a: class or model unavailable, class-b: class or model unavailable, "
+        "class-c: host cannot serve this class or model"
+    )
+    assert stop.value.reason == expected
+    assert main(host_rubric_args) == 2
+    assert capsys.readouterr().err == f"sew: error: {expected} (reset unknown)\n"
+    assert not class_host.capacity
+    assert not class_host.auth
 
 
 def test_inventory_repair_resumes_inside_one_unit(bench, rubric_unit_options):

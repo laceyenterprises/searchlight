@@ -590,11 +590,11 @@ studies by their summary's `schema`, so rebuilding the site adds the study with 
 writer and judges. `--kernel host` submits the rubric's model work to the
 resolved host. `--kernel command --kernel-command 'kernel-cli unit'` uses a
 compatible executable. Both take ordered `--writer-worker-class`,
-`--judge-worker-class`, and `--agreement-worker-class` lists. Command also
-requires `--writer-model`, `--judge-model`, and `--agreement-model`. Its
-expected harnesses come from `--writer-harness`, `--judge-harness` and
-`--agreement-judge`. Host resolves each harness from its class metadata and
-can supply a default model. The two judges still require distinct harnesses.
+`--judge-worker-class`, and `--agreement-worker-class` lists and use the
+same model defaults as Local. The role's model flag overrides its default.
+Command takes its expected harnesses from `--writer-harness`,
+`--judge-harness` and `--agreement-judge`. Host resolves each harness from
+its class metadata. The two judges still require distinct harnesses.
 `--dry-run` checks the kernel flags without resolving Host class metadata
 or launching the Command executable.
 
