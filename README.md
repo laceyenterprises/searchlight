@@ -23,6 +23,36 @@ given. The published results cover Claude Code and Codex; Hermes Agent, Opencode
 [Internals](#internals)
 
 
+## Governed credential leases
+
+Agent OS workers can opt into governed leases for these HTTPS `POST` endpoints.
+The broker launches `sew.credential_child` with the API key on a private file
+descriptor. The child inserts the key into the designated header, refuses redirects,
+and redacts echoed keys from replies.
+
+| Provider | Origin | Allowed paths | Lease variable |
+| --- | --- | --- | --- |
+| Brave | `https://api.search.brave.com` | `/res/v1/llm/context`, `/res/v1/web/search` | `SEW_BRAVE_CREDENTIAL_LEASE` |
+| Exa | `https://api.exa.ai` | `/search` | `SEW_EXA_CREDENTIAL_LEASE` |
+| Firecrawl | `https://api.firecrawl.dev` | `/v2/search` | `SEW_FIRECRAWL_CREDENTIAL_LEASE` |
+| Parallel | `https://api.parallel.ai` | `/v1/search`, `/v1/extract` | `SEW_PARALLEL_CREDENTIAL_LEASE` |
+| Perplexity | `https://api.perplexity.ai` | `/search`, `/v1/context` | `SEW_PERPLEXITY_CREDENTIAL_LEASE` |
+| Tavily | `https://api.tavily.com` | `/search`, `/extract` | `SEW_TAVILY_CREDENTIAL_LEASE` |
+
+1. Activate `api-key` child delivery on the Agent OS host (KEY-25).
+2. For each provider, create the credential with
+   `hq credential add --template api-key <credential-name>` and enroll it with
+   `hq credential enroll --kind api-key <credential-name>`.
+3. Grant the enrolled credential with
+   `hq credential grant --principal <worker-principal> <credential-name>`.
+4. Set the provider's lease variable to `<credential-name>` in the worker's
+   environment, or use `credential_leases.<provider>.name` in the `sew.yaml`
+   read by that worker. Lease settings take credential names only.
+
+Without a lease, Searchlight uses the existing key readers, subject to any
+migration fence. With a configured lease, requests outside the table and refused
+leases fail without using those readers.
+
 ## Governed provider migration
 
 For the selected Brave cohort, `sew.credential_migration.switch_provider` prepares
@@ -31,8 +61,7 @@ fence without I/O. Agent OS operator migration checkpoints own enrollment,
 verified broker readiness, canary, expected revision and rollback expiry. The
 `pause_provider` rollback removes the lease but retains the fence: no direct key
 or op reference reader can run when that migrated provider is paused. Existing
-lease refusal already has no fallback. Other providers remain pending, with
-fleet owners recorded by Agent OS inventory. KEY-25 owns actual config publication,
+lease refusal already has no fallback. KEY-25 owns actual config publication,
 owner/domain-correct restart, health and live acceptance after prerequisites;
 source merge activates nothing. Old copies require separate operator deletion
 authority. Never remove a migration fence to repair a delivery outage.
@@ -410,11 +439,6 @@ and `SEW_PERPLEXITY_API_KEY`. The insight bench also reads `SEW_ANTHROPIC_API_KE
 fixed extractor model.
 - An untracked `.env` also works (`SEW_ENV_FILE` selects it).
 - `SEW_*_API_KEY_REF=env:NAME` references another variable.
-- On Agent OS, `SEW_BRAVE_CREDENTIAL_LEASE=<credential-name>` (off by default; a
-  name, never a key) routes Brave calls through `host.credential`. The broker runs
-  `sew.credential_child` with the key on a private FD; Searchlight never reads
-  `SEW_BRAVE_API_KEY` or its ref, gets no fallback, and sees only key-free results.
-  The child strips trailing CR/LF from delivered keys and refuses empty keys.
 - Never commit keys.
 - Live runs require `SEW_HARNESS_LIVE=1` and spend model and provider quota.
 

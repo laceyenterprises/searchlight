@@ -30,7 +30,6 @@ from ..insight.run import (
     write_json,
     write_queries,
 )
-from ..providers import UrllibTransport
 from ..state import default_state_root
 from .catalog import PRACTICE_TIERS, TopicError
 from .freeze import frozen_set_path, read_frozen_topic
@@ -624,7 +623,8 @@ def execute_topic_run(plan, *, writer=None, transport=None, **runner_options):
             followup_model=queries.gap,
             avoid_domains=topic.sources.avoid,
             private=private,
-            transport=GuardedTransport(transport or UrllibTransport(), queries.guard),
+            transport=transport,
+            wrap_transport=lambda inner: GuardedTransport(inner, queries.guard),
             **runner_options,
         )
         held = sum(_ledger(plan).reserved.values())

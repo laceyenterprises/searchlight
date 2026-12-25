@@ -32,7 +32,6 @@ from .governed_credentials import (
 )
 
 REDACTED = "[redacted]"
-METHODS = frozenset({"GET", "POST"})
 MAX_REQUEST_BYTES = 1024 * 1024
 
 
@@ -58,11 +57,20 @@ def _validated(document: Any, provider_id: str) -> dict[str, Any]:
     governed = GOVERNED_PROVIDERS.get(provider_id)
     if governed is None or not isinstance(document, dict):
         raise Refused("provider")
-    if set(document) != {"provider", "method", "url", "headers", "json_body", "timeout_seconds"}:
+    if set(document) != {
+        "provider",
+        "method",
+        "url",
+        "headers",
+        "json_body",
+        "timeout_seconds",
+    }:
         raise Refused("shape")
-    if document["provider"] != provider_id or document["method"] not in METHODS:
+    if document["provider"] != provider_id or document["method"] != "POST":
         raise Refused("provider")
-    parts = urlsplit(str(document["url"]))
+    if not isinstance(document["url"], str):
+        raise Refused("destination")
+    parts = urlsplit(document["url"])
     origin = f"{parts.scheme}://{parts.netloc}"
     if (
         origin != governed.origin
@@ -78,13 +86,24 @@ def _validated(document: Any, provider_id: str) -> dict[str, Any]:
     ):
         raise Refused("headers")
     carriers = [k for k, v in headers.items() if PLACEHOLDER in v]
-    # The key goes to exactly one header, whole-value, and nowhere else.
-    if carriers != [governed.header] or headers[governed.header] != PLACEHOLDER:
+    if (
+        carriers != [governed.header]
+        or headers[governed.header] != governed.prefix + PLACEHOLDER
+        or sum(name.lower() == governed.header.lower() for name in headers) != 1
+        or any(name.lower() == "host" or PLACEHOLDER in name for name in headers)
+    ):
         raise Refused("headers")
-    if PLACEHOLDER in json.dumps(document["json_body"]) or PLACEHOLDER in document["url"]:
+    if (
+        PLACEHOLDER in json.dumps(document["json_body"])
+        or PLACEHOLDER in document["url"]
+    ):
         raise Refused("placement")
     timeout = document["timeout_seconds"]
-    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not 0 < timeout <= 300:
+    if (
+        isinstance(timeout, bool)
+        or not isinstance(timeout, (int, float))
+        or not 0 < timeout <= 300
+    ):
         raise Refused("timeout")
     return document
 
@@ -113,14 +132,17 @@ def run(
     try:
         if request_path.stat().st_size > MAX_REQUEST_BYTES:
             raise Refused("size")
-        document = _validated(json.loads(request_path.read_text(encoding="utf-8")), provider_id)
+        document = _validated(
+            json.loads(request_path.read_text(encoding="utf-8")), provider_id
+        )
         secret = read_delivered(environ)
     except (Refused, OSError, ValueError):
         write_private_json(response_path, {"error": "refused"})
         return 2
     headers = dict(document["headers"])
-    headers[GOVERNED_PROVIDERS[provider_id].header] = secret
-    transport = transport or UrllibTransport()
+    governed = GOVERNED_PROVIDERS[provider_id]
+    headers[governed.header] = governed.prefix + secret
+    transport = transport or UrllibTransport(follow_redirects=False)
     try:
         response = transport.request(
             document["method"],
@@ -136,18 +158,24 @@ def run(
         }
     except urllib.error.HTTPError as exc:
         reply = {"status_code": exc.code, "body": http_error_body(exc), "headers": {}}
+    except ValueError:
+        reply = {"error": "transport"}
     except (TimeoutError, socket.timeout):
         reply = {"error": "timeout"}
     except OSError as exc:
-        reply = {"error": "timeout"} if is_timeout_error(exc) else {"error": "transport"}
+        reply = (
+            {"error": "timeout"} if is_timeout_error(exc) else {"error": "transport"}
+        )
     finally:
         headers = None
+    if 300 <= reply.get("status_code", 0) < 400:
+        reply = {"error": "refused"}
     # Defense in depth: a provider that echoes the key never leaks it onward.
     encoded = json.dumps(_scrub(reply, secret))
     if len(encoded) > MAX_RESPONSE_BYTES:
         encoded = json.dumps({"error": "transport"})
     write_private_text(response_path, encoded)
-    return 0
+    return 2 if reply.get("error") == "refused" else 0
 
 
 def main(argv: list[str] | None = None, *, environ=None, transport=None) -> int:
