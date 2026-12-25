@@ -323,6 +323,8 @@ def cost_receipt(receipt, pool_cost, *, keys):
     tokens = {}
     for call in calls:
         for kind, count in call["tokens"].items():
+            if kind == "cache_read":
+                kind = "cached_input"
             if kind in TOKEN_KINDS:
                 tokens[kind] = tokens.get(kind, 0) + count
     return {

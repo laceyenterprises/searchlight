@@ -104,15 +104,21 @@ def _metered(tokens):
     return counts
 
 
-def list_price(result, prices, on_date=None):
+def list_price(result, prices, on_date=None, *, single_model_call=False):
     """The unit's list-price equivalent: the kernel's, else its committed usage."""
     cost = result.get("cost") or {}
     if finite_amount(cost.get("list_price_equivalent_usd")):
         return cost["list_price_equivalent_usd"]
-    if result["status"] != "succeeded" and (
-        result.get("reason") != "max_output_tokens_exhausted" or not result["usage"]
-    ):
-        return None
+    if result["status"] != "succeeded":
+        reason = result.get("reason")
+        capped = reason == "max_output_tokens_exhausted" and result["usage"]
+        committed = (
+            single_model_call
+            and reason == "deadline_exceeded"
+            and len(result["usage"]) == 1
+        )
+        if not (capped or committed):
+            return None
     amounts = []
     for row in result["usage"]:
         usage = {
@@ -307,7 +313,14 @@ class TeamUnits:
         cost = (
             None
             if usage_unknown
-            else list_price(result, self.deployment.prices, self._on_date())
+            else list_price(
+                result,
+                self.deployment.prices,
+                self._on_date(),
+                single_model_call=(
+                    unit["stage"] != "native-cell" and unit["budget"]["max_calls"] == 1
+                ),
+            )
         )
         tokens = {} if usage_unknown else unit_tokens(result["usage"])
         if not usage_unknown and native_tokens is not None:

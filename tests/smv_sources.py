@@ -225,7 +225,8 @@ def audit(src):
     assert "INSERT INTO budget_operations" in jobs
     assert "settled_month IS NULL" in jobs
     assert "UPDATE budget_operations SET charged_usd=?, settled_month=?" in jobs
-    assert "self._record(cost, set(), True)" in jobs
+    assert "pending = calls.intersection(recoverable)" in jobs
+    assert "if pending != calls:\n                self._record(cost, pending, True)" in jobs
     result["searchlight.rod-budget-reservation"] = [
         ("admit", "[*]", "open"),
         ("interrupt", "open", "open"),

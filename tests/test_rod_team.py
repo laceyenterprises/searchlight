@@ -470,7 +470,7 @@ def test_team_publication_run_through_host_kernel(team):
         unit_calls = [call for call in receipt["calls"] if "unit" in call]
         assert len(unit_calls) == len(pool)
         assert all(call["model_list_usd"] == UNIT_USD for call in unit_calls)
-        assert receipt["tokens"]["cache_read"] >= 40 * len(pool)
+        assert receipt["tokens"]["cached_input"] >= 40 * len(pool)
         assert receipt["tokens"]["cache_write"] >= 20 * len(pool)
         assert set(report["grade_card"]["rubric"]["judges"].values()) == {
             "anthropic",
@@ -519,6 +519,13 @@ def test_unavailable_judge_route_greys_publication_grade(team, agreement, reason
         desk.close()
 
 
+def test_worker_class_cannot_claim_conflicting_judge_vendors(team):
+    first = CLASSES["judge"][0]
+    classes = {**CLASSES, "judge": [first, {**first, "vendor": "openai"}]}
+    with pytest.raises(RodError, match="conflicting vendor assignments"):
+        team(FakeKernel(respond), classes)
+
+
 def _bounded_agents(cfg):
     # The default agent prior crosses Grok's long-context price band, which
     # leaves no budget upper bound; a deployment overlay keeps it inside.
@@ -552,7 +559,12 @@ def test_grok_agent_setup_uses_only_the_xai_agent_class(team):
         assert call["model_list_usd"] == row["usd"] == record["spend_usd"] == UNIT_USD
         receipt = desk.report(ADMIN, identifier, None)["json"]["cost_receipt"]
         assert receipt["model_list"]["usd"] == receipt["pool_spend"]["usd"] == UNIT_USD
-        assert receipt["tokens"] == TOKENS
+        assert receipt["tokens"] == {
+            "input": 60,
+            "output": 30,
+            "cached_input": 40,
+            "cache_write": 20,
+        }
     finally:
         desk.close()
     without_xai = {**CLASSES, "agent": CLASSES["agent"][:1]}
@@ -585,8 +597,9 @@ def _writer_run(monkeypatch):
     }
 
 
-@pytest.mark.parametrize("settled", [True, False])
-def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
+@pytest.mark.parametrize("unavailable_read", [None, "observe", "collect"])
+def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read):
+    settled = unavailable_read is None
     kernel = FakeKernel(respond)
     cfg = _bounded_agents(team(kernel))
     work = {
@@ -641,8 +654,15 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
                 return {"status": "running", "attempt": 1, "unit_id": uid}
             raise KernelError("internal_error", "Host read unavailable")
 
+        def result_unavailable(**kwargs):
+            failed_reads.append(kwargs["unit_id"])
+            raise KernelError("result_unavailable", "Host result is not ready")
+
         with monkeypatch.context() as patch:
-            patch.setattr(kernel, "observe", unavailable)
+            if unavailable_read == "observe":
+                patch.setattr(kernel, "observe", unavailable)
+            else:
+                patch.setattr(kernel, "collect", result_unavailable)
             with api(cfg, transport=NoModelTransport()) as (_, desk):
                 desk._executor.drain()
                 _, _, held, _ = desk.store.rows("jobs", identifier)[0]
@@ -652,7 +672,7 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
                 )
                 assert held["accounting"]["pending_units"] == reservation
                 assert held["accounting"]["model_calls"] == 1
-                assert failed_reads == [uid] * 5
+                assert failed_reads == [uid] * (5 if unavailable_read == "observe" else 4)
                 assert kernel.submissions == [uid]
                 assert kernel._states[uid]["status"] == "succeeded"
                 assert not held.get("cancel_units")
@@ -1203,7 +1223,14 @@ def test_capped_model_failure_keeps_provider_usage(team, tmp_path, monkeypatch):
     assert result["reason"] == "max_output_tokens_exhausted"
     (usage,) = result["usage"]
     assert (usage["tokens_in"], usage["tokens_out"]) == (120, 30)
-    assert list_price(result, cfg.deployment.prices) > 0
+    price = list_price(result, cfg.deployment.prices)
+    assert price > 0
+    deadline = {**result, "reason": "deadline_exceeded", "cost": None}
+    assert list_price(deadline, cfg.deployment.prices, single_model_call=True) == price
+    assert list_price(deadline, cfg.deployment.prices) is None
+    assert list_price(
+        {**deadline, "usage": []}, cfg.deployment.prices, single_model_call=True
+    ) is None
 
 
 @pytest.mark.parametrize("expansion", [False, True])
@@ -1420,6 +1447,14 @@ def test_late_native_result_settles_known_usage(team, monkeypatch):
     def collect_late(**kwargs):
         nonlocal now
         result = collect(**kwargs)
+        cell_path = Path(kwargs["out_dir"]) / "collection-result.json"
+        usage = json.loads(cell_path.read_text())["record"]["usage"]
+        result["usage"][0].update(
+            tokens_in=usage["input"],
+            tokens_out=usage["output"] + usage["reasoning"],
+            tokens_cached=0,
+            tokens_cache_write=None,
+        )
         now += 61
         return result
 
@@ -1432,7 +1467,7 @@ def test_late_native_result_settles_known_usage(team, monkeypatch):
             {
                 **request(keys="host"),
                 "routes": ["agent"],
-                "setups": ["grok-native.research"],
+                "setups": ["codex-native.research"],
                 "budget": {"max_usd": 40, "deadline_minutes": 1},
             },
         )

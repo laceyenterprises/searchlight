@@ -159,6 +159,7 @@ def worker_class(
     *,
     vendor: str | None = None,
     other_than: str | None = None,
+    exclude_class: str | None = None,
 ) -> WorkerClass | None:
     return next(
         (
@@ -166,6 +167,7 @@ def worker_class(
             for entry in deployment.worker_classes.get(role, ())
             if (vendor is None or entry.vendor == vendor)
             and (other_than is None or entry.vendor != other_than)
+            and entry.name != exclude_class
         ),
         None,
     )
@@ -199,14 +201,16 @@ def pool_route(
     """Choose one worker class for a unit and the model it carries.
 
     The primary judge uses the first `judge` entry and the agreement judge the
-    first entry of another vendor. An agent unit uses the `agent` entry of its
+    first distinct class from another vendor. An agent unit uses the `agent` entry of its
     setup's vendor. Other roles use their first entry. The model is the admin
     default for that role and class, else the class default: the setup's pin
     for an agent, otherwise the desk's built-in model of that vendor.
     """
     if role == "judge" and judge == "agreement":
         primary = worker_class(deployment, "judge")
-        entry = primary and worker_class(deployment, "judge", other_than=primary.vendor)
+        entry = primary and worker_class(
+            deployment, "judge", other_than=primary.vendor, exclude_class=primary.name
+        )
         if entry is None:
             raise RodError(
                 "Publication grade in team mode needs judge worker classes from two vendors."
@@ -261,6 +265,7 @@ def _worker_classes(config: dict, setups: Mapping[str, Setup]) -> dict:
         raise RodError("Invalid or unknown keys in rod.worker_classes.")
     vendors = {setup.provider for setup in setups.values()}
     result = {}
+    class_vendors: dict[str, str] = {}
     for role, entries in classes.items():
         if not isinstance(entries, list):
             raise RodError("Worker classes for each role must be a list.")
@@ -277,6 +282,8 @@ def _worker_classes(config: dict, setups: Mapping[str, Setup]) -> dict:
                 raise RodError(
                     "Worker classes require a class and a canonical provider vendor."
                 )
+            if class_vendors.setdefault(name, vendor) != vendor:
+                raise RodError(f"Worker class {name} has conflicting vendor assignments.")
         result[role] = tuple(
             WorkerClass(entry["class"], entry["vendor"]) for entry in entries
         )

@@ -219,7 +219,7 @@ class RunControl:
             raise
         except KernelError as exc:
             if (
-                exc.code == "internal_error"
+                exc.code in {"internal_error", "result_unavailable"}
                 and reattach
                 and all(item.observed is not None for item in planned)
             ):

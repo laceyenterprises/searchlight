@@ -240,7 +240,10 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=Non
                         raise
                     reply, error = None, "response_not_json"
             if (
-                (unit["stage"] == "query-writer" or unit["stage"].startswith("rubric-"))
+                (
+                    unit["stage"] == "query-writer"
+                    or unit["stage"].startswith(("rubric-", "rod-"))
+                )
                 and error is None
                 and not isinstance(reply, dict)
             ):
