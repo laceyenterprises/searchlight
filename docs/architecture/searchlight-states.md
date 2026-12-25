@@ -4,7 +4,7 @@ Team-mode topic admission requires a kernel. If the desk loses access to the ker
 
 Launch recovery returns the run already admitted for the owner and original attempt. When no run was admitted, recovery retires the unused confirmation under the launch lock so a delayed request cannot admit it.
 
-Standard Desk jobs enter `held` with `model_temporarily_unavailable` when transient model retries run out, or `collection_temporarily_unavailable` when a transient collection failure leaves a cell without usable evidence. The owner can resume from completed checkpoints using the remaining caps and original wall-clock deadline. The admission stays open during the hold. The desk holds a run with its unit ID and any pending reservation when it cannot acquire the kernel on resume, read a saved unit, or collect an admitted unit result after retries. Live waits, resume and restart settle expired holds as `failed` with `deadline_exceeded`. The desk requests cancellation of pending host work and retries unconfirmed cancellations when it restarts. Restart preserves unexpired provider holds, and private jobs can only recover unfinished operations as `failed` with reason `not_resumable`. Finished private jobs keep their terminal state and receipt.
+Standard Desk jobs enter `held` with `model_temporarily_unavailable` when transient model retries run out, or `collection_temporarily_unavailable` when a transient collection failure leaves a cell without usable evidence. The owner can resume from completed checkpoints using the remaining caps and original wall-clock deadline. The admission stays open during the hold. The desk uses the kernel selected at admission. A run retains its unit ID and pending reservation when that kernel is unavailable, local scratch space prevents recovery, or retries fail to read or collect the unit. Live waits, resume and restart settle expired holds as `failed` with `deadline_exceeded`. The desk commits cancellation intent before contacting the kernel and retries unconfirmed cancellations in the background on restart. Restart preserves unexpired provider holds, and private jobs can only recover unfinished operations as `failed` with reason `not_resumable`. Finished private jobs keep their terminal state and receipt.
 
 Private runs skip transient collection outages and can finish when another cell yields usable evidence.
 
@@ -331,7 +331,7 @@ Snapshots/observations do not transfer ownership from the referenced runtime. Sy
 
 ## Research desk recovery
 
-A standard run holds if a fresh required call finds its provider disabled. After unit admission, an exhausted transient host read also holds the run with the unit ID and reservation intact during the initial wait or reattachment. When the deadline expires during preparation of a saved unit's bundle, the desk tracks that unit for cancellation.
+A standard run holds if a fresh required call finds its provider disabled. Replay can still collect an existing unit for that provider. If the kernel reports a saved unit missing, the desk checks the saved vendor before submission and preserves the reservation when the provider is disabled. The desk observes the original unit before preparing a submission bundle. When the deadline expires during bundle preparation, the desk tracks that unit for cancellation.
 
 ## Work unit fallback
 

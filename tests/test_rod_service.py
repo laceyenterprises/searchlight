@@ -862,6 +862,7 @@ def test_budget_refusal_cancel_and_kernel_hold(config, monkeypatch):
 
         def cancel(self, app, unit):
             events.append(("unit_cancel", unit))
+            return {"status": "cancelled"}
 
     def pipeline(control, _plan, _byok):
         observe = control._unit_state
@@ -916,7 +917,7 @@ def test_budget_refusal_cancel_and_kernel_hold(config, monkeypatch):
         )
         desk._executor.drain()
         assert desk.run(OWNER, record["id"], None)["state"] == "cancelled"
-        assert events[-2:] == [("unit_cancel", "fixture"), ("settle",)]
+        assert events[-2:] == [("settle",), ("unit_cancel", "fixture")]
     finally:
         desk.close()
 

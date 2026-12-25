@@ -42,6 +42,16 @@ def token_counts(usage):
     }
 
 
+def unit_receipt_tokens(tokens):
+    """Convert disjoint pool counts to the receipt's token breakdown."""
+    counts = {kind: tokens[kind] for kind in TOKEN_KINDS if kind in tokens}
+    if "cache_read" in tokens:
+        counts["cached_input"] = tokens["cache_read"]
+    if "input" in counts:
+        counts["input"] += tokens.get("cache_write", 0)
+    return counts
+
+
 def response_tokens(provider, evidence, *, chat=False, url_context_enabled=None):
     usage = _mapping(evidence.get("usage"))
     if chat and provider == "openai":
@@ -322,7 +332,10 @@ def cost_receipt(receipt, pool_cost, *, keys):
     models = [call["model_list_usd"] for call in calls if "model_list_usd" in call]
     tokens = {}
     for call in calls:
-        for kind, count in call["tokens"].items():
+        counts = call["tokens"]
+        if "unit" in call:
+            counts = unit_receipt_tokens(counts)
+        for kind, count in counts.items():
             if kind == "cache_read":
                 kind = "cached_input"
             if kind in TOKEN_KINDS:

@@ -922,7 +922,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "The expansion adapter supplies a request timeout. Setup failures record a sanitized reason and release the unused reservation. Collection after the deadline settles known usage without publishing a proposal. On restart the desk marks unfinished expansion not_resumable and preserves stored standard drafts and existing failure reasons."
+          "deadEndEvidence": "The expansion adapter supplies a request timeout. Setup failures record a sanitized reason and release the unused reservation. Collection after the deadline settles known usage without publishing a proposal. On restart the desk marks unfinished expansion not_resumable, preserves stored standard drafts and existing failure reasons, and retries unconfirmed host cancellations in the background."
         },
         {
           "name": "awaiting_review",
@@ -1092,7 +1092,7 @@
           "maxDurationSeconds": null,
           "overdueRecipient": null,
           "enforcement": "missing",
-          "deadEndEvidence": "The SDK kernel releases its own holds. The owner can resume a standard run held for keys, a disabled provider, exhausted transient model retries, or a transient collection outage, with fresh BYOK keys where required. If kernel acquisition on resume or a transient unit read after admission remains unavailable, the hold preserves the unit ID and any pending reservation. Live waits, resume and restart settle holds past the original deadline as failed. The desk requests cancellation of pending host work, including during resumed bundle preparation, and retries unconfirmed cancellation on restart."
+          "deadEndEvidence": "The SDK kernel releases its own holds. The owner can resume a standard run held for keys, a disabled provider, exhausted transient model retries, or a transient collection outage, with fresh BYOK keys where required. The hold preserves the unit ID and pending reservation if the kernel selected at admission is unavailable, local scratch prevents recovery, or a transient unit read stays unavailable after retries. Replay can collect existing work for a disabled provider and holds before any new submission to that provider. Live waits, resume and restart settle holds past the original deadline as failed. The desk records cancellation intent before contacting the kernel, including after an expiry during resumed bundle preparation. Unconfirmed cancellations are retried in the background on restart."
         },
         {
           "name": "succeeded",
@@ -2430,7 +2430,7 @@
       "response.status_code == 403"
     ],
     "rod/desk.py": [
-      "kernel.cancel(APP, uid)['status'] not in TERMINAL",
+      "kernel.cancel(APP, uid)['status'] in TERMINAL",
       "self.status = status",
       "state: 'planned'",
       "state: 'queued'",
