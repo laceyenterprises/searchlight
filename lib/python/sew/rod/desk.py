@@ -3,20 +3,24 @@
 import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from functools import partial
 from hashlib import sha256
+from threading import Event
 from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
 import yaml
 
+from ..host import HostUnavailable
+from ..kernel import HostKernel, KernelError
 from ..topic.artifacts import json_bytes, write_artifact
 from ..topic.catalog import TopicError, parse_topic
 from ..topic.expansion import topic_document
 from .accounts import Accounts
 from .admin import AdminSettings
 from .credentials import HOSTS, RunKeys, check_key, redact
+from .deployment import pool_route, pooled
 from .drafts import Draft, expand, freeze, require_acknowledgements
 from .jobs import TERMINAL, JobStore, encode, now, owner_id
 from .options import ExpansionOptions, evaluate
@@ -32,6 +36,7 @@ from .planner import plan
 from .request import RodError, finite_amount, validate_request
 from .retention import Receipt
 from .runtime import PROVIDER_HOLD_REASONS
+from .team import APP, unit_expansion
 from .transport import TransportError
 
 
@@ -123,6 +128,7 @@ class Desk:
             max_workers=2, thread_name_prefix="desk-topic"
         )
         self._active = {}
+        self._closing = Event()
         try:
             if config.auth_mode != "single-user":
                 self.accounts = Accounts(self.store.root, config.budgets)
@@ -139,6 +145,18 @@ class Desk:
 
     def model_defaults(self):
         return self.admin.model_defaults() if self.admin else {}
+
+    def unit_kernel(self):
+        """The injected kernel, else the host's kernel() through HostKernel."""
+        if self.kernel is not None:
+            return self.kernel
+        if self.config.deployment.kernel != "host":
+            # A command kernel client must be supplied by the embedding caller.
+            raise TransportError("kernel_unavailable")
+        try:
+            return HostKernel(self.config.host)
+        except (KernelError, HostUnavailable):
+            raise TransportError("kernel_unavailable") from None
 
     def authenticate(self, login):
         if self.accounts is None:
@@ -254,6 +272,7 @@ class Desk:
             return result
 
     def close(self):
+        self._closing.set()
         with self.store.lock:
             for control in self._active.values():
                 control.stopping.set()
@@ -264,8 +283,19 @@ class Desk:
     def _recover(self):
         ready = []
         with self.store.transaction():
-            self.store.interrupt_calls()
-            for identifier, owner, record, document in self.store.rows("jobs"):
+            jobs = self.store.rows("jobs")
+            self.store.interrupt_calls(
+                {
+                    identifier: record.get("accounting", {}).get("pending_units", {})
+                    for identifier, _, record, _ in jobs
+                    if record["retention"] == "standard"
+                    and record["state"] not in TERMINAL
+                }
+            )
+            for identifier, owner, record, document in jobs:
+                if record["state"] in TERMINAL and record.get("cancel_units"):
+                    self._cancel_units(record, record["cancel_units"])
+                    self.store.put_job(owner, record, document)
                 if (
                     record["retention"] != "standard"
                     and record["state"] not in TERMINAL
@@ -296,6 +326,9 @@ class Desk:
                         ready.append((owner, record, document, {}, hooks))
                     self.store.put_job(owner, record, document)
             for identifier, owner, record, document in self.store.rows("topics"):
+                if record.get("cancel_units"):
+                    self._cancel_units(record, record["cancel_units"])
+                    self.store.put_topic(owner, record, document)
                 if record["state"] == "expanding" and record["reason"] is None:
                     record["reason"] = "not_resumable"
                     self.store.put_topic(owner, record, document)
@@ -322,7 +355,14 @@ class Desk:
         with self.store.lock:
             record, draft = self._draft(owner, identifier)
             self._private_read(record, fetch_site)
-            return {**record, **(_draft_document(draft) if draft else {})}
+            return {
+                **self._public_topic(record),
+                **(_draft_document(draft) if draft else {}),
+            }
+
+    @staticmethod
+    def _public_topic(record):
+        return {key: value for key, value in record.items() if key != "cancel_units"}
 
     def _draft_for(self, owner, request):
         if request.topic_draft is None:
@@ -400,7 +440,7 @@ class Desk:
         _, actual, record, _ = rows[0]
         if actual != owner:
             raise Refusal(409, "The expansion identifier is unavailable.")
-        return record
+        return self._public_topic(record)
 
     def _create_topic(self, owner, body, identifier, *, replayable=False):
         # An expansion accepts a TRP topic in `topic` and the launch settings
@@ -460,20 +500,31 @@ class Desk:
                 decision = evaluate(options, self.deployment, context)
                 if not decision["available"]:
                     raise RodError(decision["reason"])
+                if self.expander is None and pooled(self.deployment, retention, keys):
+                    self.unit_kernel()
                 if not hooks.admit(cap):
                     raise Refusal(409, "The budget did not admit the expansion cap.")
                 self.store.put_topic(owner, record, document)
             if retention != "standard":
                 self.store.artifacts.put(owner, f"topic:{identifier}", draft)
             self._expansions.submit(
-                self._expand, owner, draft, options, dict(byok), hooks, record, context
+                self._expand,
+                owner,
+                draft,
+                options,
+                dict(byok),
+                hooks,
+                record.copy(),
+                context,
             )
         return record
 
     def _expand(self, owner, draft, options, byok, hooks, record, context):
-        from .cli import _direct_expansion
-
         receipt = record["receipt"]
+
+        def track_unit(uid):
+            record["cancel_units"] = [uid] if uid is not None else []
+            save(receipt)
 
         def save(value):
             nonlocal receipt
@@ -488,14 +539,33 @@ class Desk:
                 )
 
         try:
+            from .cli import _direct_expansion
+
+            deployment = self.deployment
+            model = self.expander or partial(
+                _direct_expansion,
+                current_deployment=lambda: self.deployment,
+                admission_lock=self.store.lock,
+            )
+            if self.expander is None and pooled(
+                deployment, options.retention, options.keys
+            ):
+                route = pool_route(
+                    deployment, "query_writer", defaults=self.model_defaults()
+                )
+                deployment = replace(deployment, expansion=route.model_route)
+                model = unit_expansion(
+                    self.unit_kernel(),
+                    self.store.root / "units",
+                    route,
+                    f"rod-topic:{draft.id}",
+                    stopping=self._closing,
+                    track_unit=track_unit,
+                )
             result = expand(
                 draft.topic,
-                self.deployment,
-                model=self.expander or partial(
-                    _direct_expansion,
-                    current_deployment=lambda: self.deployment,
-                    admission_lock=self.store.lock,
-                ),
+                deployment,
+                model=model,
                 options=options,
                 hooks=hooks,
                 budget_context=context,
@@ -506,6 +576,9 @@ class Desk:
                 record_receipt=save,
             )
             final = {**record, "state": result.state, "receipt": receipt}
+        except TransportError as exc:
+            result = None
+            final = {**record, "reason": exc.reason, "receipt": receipt}
         except Exception:
             result = None
             final = {**record, "reason": "expansion_failed", "receipt": receipt}
@@ -517,6 +590,7 @@ class Desk:
                 if options.retention == "standard"
                 else None
             )
+            self._cancel_units(final, final.get("cancel_units", ()))
             self.store.put_topic(owner, final, content)
             hooks.settle()
             if result and options.retention != "standard":
@@ -546,7 +620,10 @@ class Desk:
             if frozen.retention != "standard":
                 ttl = max(0, (frozen.expires_at - datetime.now(UTC)).total_seconds())
                 self.store.artifacts.put(owner, f"topic:{identifier}", frozen, ttl=ttl)
-        return {**record, **_draft_document(frozen)}
+        return {
+            **{key: value for key, value in record.items() if key != "cancel_units"},
+            **_draft_document(frozen),
+        }
 
     @staticmethod
     def check_key(body, *, transport=None):
@@ -640,7 +717,7 @@ class Desk:
             ):
                 raise Refusal(409, "The plan has changed. Create a new plan.")
             if self.pipeline is run_pipeline:
-                validate_execution(document, self.deployment)
+                validate_execution(document, self.deployment, self.unit_kernel)
             byok = body.get("byok", {})
             validate_keys(request.keys, byok, document, self.deployment)
             receipt = Receipt(request.setups)
@@ -682,6 +759,7 @@ class Desk:
 
     def _work(self, control, document, byok):
         state, reason = "failed", "run_failed"
+        detail = None
         try:
             with redact(byok.values(), private=document["retention"] != "standard"):
                 control.update("collecting")
@@ -717,8 +795,10 @@ class Desk:
                 "model_call_failed",
                 "credential_in_response",
                 "kernel_unavailable",
+                "unit_refused",
             }:
                 reason = exc.reason
+                detail = getattr(exc, "detail", None)
         except Exception as exc:
             LOGGER.warning(
                 "Desk run %s failed during %s (%s)",
@@ -734,7 +814,7 @@ class Desk:
             elif control.stopping.is_set():
                 self._active.pop(control.id, None)
                 return
-            self._finish(control, state, reason)
+            self._finish(control, state, reason, detail)
 
     @staticmethod
     def _set_state(record, state, reason=None, retry_at=None):
@@ -742,11 +822,19 @@ class Desk:
         if state in TERMINAL:
             record["receipt"].update(status=state, reason=reason, finished_at=now())
 
-    def _finish(self, control, state, reason):
+    def _finish(self, control, state, reason, detail=None):
         with self.store.transaction():
             _, owner, record, document = self.store.rows("jobs", control.id)[0]
             if record["state"] not in TERMINAL:
+                if state in TERMINAL:
+                    pending = record.get("accounting", {}).get("pending_units", {})
+                    self._cancel_units(
+                        record, set(pending) | set(record.get("cancel_units", ()))
+                    )
                 self._set_state(record, state, reason)
+                if detail:
+                    # The host's own refusal, which names no request content.
+                    record["detail"] = detail
                 self.store.put_job(owner, record, document)
                 self.store.save_receipt(control.id, record["receipt"])
                 if state in TERMINAL:
@@ -847,12 +935,34 @@ class Desk:
                 )
             return self.run(owner, identifier, None)
 
+    def _cancel_units(self, record, units):
+        if not units:
+            return
+        try:
+            kernel = self.unit_kernel()
+        except TransportError:
+            record["cancel_units"] = sorted(units)
+            return
+        remaining = []
+        for uid in units:
+            try:
+                if kernel.cancel(APP, uid)["status"] not in TERMINAL:
+                    remaining.append(uid)
+            except KernelError as exc:
+                if exc.code != "unknown_unit":
+                    remaining.append(uid)
+        record["cancel_units"] = sorted(remaining)
+
     def _expire_hold(self, owner, record, document):
         remaining = seconds_until_deadline(document, record)
         if remaining is None or remaining > 0:
             return False
         identifier = record["id"]
+        pending = record.get("accounting", {}).get("pending_units", {})
+        self._cancel_units(record, pending)
         self._set_state(record, "failed", "deadline_exceeded")
+        if pending:
+            record["receipt"]["cost_unknown"] = True
         self.store.put_job(owner, record, document)
         self.store.save_receipt(identifier, record["receipt"])
         self.store.hooks("run", owner, identifier).settle()

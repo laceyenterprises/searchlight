@@ -28,6 +28,20 @@ from .codex_auth import resolve_codex_unit_auth
 from .contract import validator
 from .runner import Reply, RunnerStop, model_matches_pin
 
+ROD_MAX_OUTPUT_TOKENS = "_rod_max_output_tokens"
+
+
+def _rod_call(unit, payload):
+    if ROD_MAX_OUTPUT_TOKENS not in payload or not unit.get("stage", "").startswith(
+        "rod-"
+    ):
+        return payload, None
+    payload = payload.copy()
+    limit = payload.pop(ROD_MAX_OUTPUT_TOKENS)
+    if type(limit) is not int or limit < 1:
+        raise RunnerStop("failed", "runner_failure")
+    return payload, limit
+
 
 def retry_timestamp(value):
     if isinstance(value, str) and validator("state").format_checker.conforms(
@@ -39,7 +53,18 @@ def retry_timestamp(value):
 
 def judge_model(unit, harness, cancelled, **options):
     def call(payload, tokens, seconds):
-        grading = unit["stage"] in {"extract", "cluster", "verify", "value"}
+        payload, output_limit = _rod_call(unit, payload)
+        if output_limit is not None:
+            # Harness token accounting can detect overruns after dispatch but
+            # cannot enforce a provider completion ceiling before spend.
+            raise RunnerStop("failed", "runner_failure")
+        # Research desk stages (`rod-*`) take the grading reply handling.
+        grading = unit["stage"] in {
+            "extract",
+            "cluster",
+            "verify",
+            "value",
+        } or unit["stage"].startswith("rod-")
         writer = unit["stage"] == "query-writer"
         rubric = unit["stage"].startswith("rubric-")
         if rubric and harness != unit.get("rubric_harness"):
@@ -149,7 +174,7 @@ def _contains_token(value, token):
     return False
 
 
-def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=4096):
+def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=None):
     parsed = urlsplit(base_url)
     if (
         parsed.scheme not in {"http", "https"}
@@ -165,9 +190,15 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
 
     def request_reply(payload, tokens, seconds):
         deadline = time.monotonic() + seconds
+        payload, requested_limit = _rod_call(unit, payload)
+        limit = requested_limit or 4096
+        if max_output_tokens is not None:
+            limit = (
+                min(limit, max_output_tokens) if requested_limit else max_output_tokens
+            )
         body = {
             "model": unit["model"],
-            "max_completion_tokens": min(tokens, max_output_tokens),
+            "max_completion_tokens": min(tokens, limit),
             "messages": [
                 {
                     "role": "system",
@@ -189,24 +220,31 @@ def _route_model(unit, base_url, token, cancelled=None, *, max_output_tokens=409
                 # The route can see its own credential. Refuse to commit any
                 # reply that includes it, including JSON-escaped occurrences.
                 data = json.load(response)
-            if data["choices"][0].get("finish_reason") == "length":
+            truncated = data["choices"][0].get("finish_reason") == "length"
+            if truncated and requested_limit is None:
                 raise RunnerStop("failed", "max_output_tokens_exhausted")
-            raw = data["choices"][0]["message"]["content"]
+            raw = "" if truncated else data["choices"][0]["message"]["content"]
             error = None
-            try:
-                reply = _parse_judge_json(raw)
-            except json.JSONDecodeError:
-                if unit["stage"] not in {
-                    "extract",
-                    "cluster",
-                    "verify",
-                    "value",
-                    "query-writer",
-                } and not unit["stage"].startswith("rubric-"):
-                    raise
-                reply, error = None, "response_not_json"
+            if truncated:
+                reply, error = None, "max_output_tokens_exhausted"
+            else:
+                try:
+                    reply = _parse_judge_json(raw)
+                except json.JSONDecodeError:
+                    if unit["stage"] not in {
+                        "extract",
+                        "cluster",
+                        "verify",
+                        "value",
+                        "query-writer",
+                    } and not unit["stage"].startswith(("rubric-", "rod-")):
+                        raise
+                    reply, error = None, "response_not_json"
             if (
-                (unit["stage"] == "query-writer" or unit["stage"].startswith("rubric-"))
+                (
+                    unit["stage"] == "query-writer"
+                    or unit["stage"].startswith(("rubric-", "rod-"))
+                )
                 and error is None
                 and not isinstance(reply, dict)
             ):
@@ -315,11 +353,12 @@ def environment_model(unit, cancelled):
     if route or token:
         if not route or not token:
             raise RunnerStop("held", "sign_in_required")
+        configured_limit = env.get("WORK_UNIT_MODEL_MAX_OUTPUT_TOKENS")
         try:
-            max_output_tokens = int(
-                env.get("WORK_UNIT_MODEL_MAX_OUTPUT_TOKENS", "4096")
+            max_output_tokens = (
+                int(configured_limit) if configured_limit is not None else None
             )
-            if max_output_tokens < 1:
+            if max_output_tokens is not None and max_output_tokens < 1:
                 raise ValueError
         except ValueError:
             raise RunnerStop("failed", "runner_failure") from None

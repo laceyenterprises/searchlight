@@ -10,9 +10,17 @@ from math import comb
 from ..cost_model import PriceTable, model_cost, vendor_call, vendor_call_cost
 from ..insight.grade import MAX_CLAIMS
 from ..insight.queries import GAP_CALL_ESTIMATE_USD
-from .deployment import Deployment, ModelRoute, Setup
+from .deployment import (
+    Deployment,
+    ModelRoute,
+    Setup,
+    judge_routes,
+    pool_route,
+    pooled,
+    unit_agent,
+)
 from .overlay import TokenRange
-from .request import Request
+from .request import Request, RodError
 
 # Input/output tokens per call at the low and high ends. No cache discount.
 QUERY_TOKENS = ((2_000, 500), (8_000, 1_500))
@@ -42,16 +50,35 @@ class Step:
         return row
 
 
-def judge_pair(deployment: Deployment) -> tuple[ModelRoute, ...]:
-    if not deployment.judges:
-        return ()
-    first, *others = deployment.judges
-    second = next((judge for judge in others if judge.provider != first.provider), None)
-    return (first, second) if second is not None else (first,)
+# The worker-class role each model step runs under in team mode.
+STEP_ROLES = {
+    "query_writer": "query_writer",
+    "report_writer": "writer",
+    "extract": "extraction",
+    "cluster": "verification",
+    "page_verify": "verification",
+    "agreement_conflict_source_grade": "verification",
+    "brief": "brief",
+    "citation_support": "verification",
+    "rubric_primary": "judge",
+    "rubric_agreement": "judge",
+}
 
 
 def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, ...]:
     priors = deployment.overlay.cost_priors
+    team = pooled(deployment, request.retention, request.keys)
+
+    def route(role, local):
+        # Team mode plans with the worker class models; evaluate reports a
+        # missing class, so the Local route only keeps the estimate defined.
+        if not team:
+            return local
+        try:
+            return pool_route(deployment, role).model_route
+        except RodError:
+            return local
+
     setups = [
         deployment.setups[key] for key in request.setups if key in deployment.setups
     ]
@@ -67,7 +94,7 @@ def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, .
             Step(
                 "query_writer",
                 calls,
-                deployment.query_writer,
+                route("query_writer", deployment.query_writer),
                 priors.get("query_writer", QUERY_TOKENS),
                 "sew.insight.queries.write_queries",
             )
@@ -78,44 +105,52 @@ def steps(request: Request, deployment: Deployment, count: int) -> tuple[Step, .
             Step(
                 "report_writer",
                 count * len(search),
-                deployment.writer,
+                route("writer", deployment.writer),
                 priors.get("report_writer", REPORT_TOKENS),
                 "sew.insight.rubric_reports.writer_payload",
                 call_limit=2 * count * len(search),
             )
         )
     if request.diligence == "verified":
+        verification = route("verification", deployment.writer)
         result.extend(
             (
-                Step("extract", cells, deployment.writer),
-                Step("cluster", count, deployment.writer),
+                Step("extract", cells, route("extraction", deployment.writer)),
+                Step("cluster", count, verification),
                 Step(
-                    "page_verify", 12 * cells, deployment.writer,
+                    "page_verify", 12 * cells, verification,
                     call_limit=6 * MAX_CLAIMS * cells,
                 ),
                 Step(
                     "agreement_conflict_source_grade",
                     count,
-                    deployment.writer,
+                    verification,
                     call_limit=2 * count,
                 ),
             )
         )
     if request.diligence != "quick":
         result.append(
-            Step("brief", count, deployment.writer, REPORT_TOKENS, call_limit=2 * count)
+            Step(
+                "brief",
+                count,
+                route("brief", deployment.writer),
+                REPORT_TOKENS,
+                call_limit=2 * count,
+            )
         )
         result.append(
             Step(
                 "citation_support",
                 count,
-                deployment.query_writer,
+                route("verification", deployment.query_writer),
                 call_limit=12 * count,
             )
         )
     if request.publication_grade:
         for role, judge in zip(
-            ("rubric_primary", "rubric_agreement"), judge_pair(deployment)
+            ("rubric_primary", "rubric_agreement"),
+            judge_routes(deployment, request.retention, request.keys),
         ):
             result.append(
                 Step(
@@ -272,10 +307,14 @@ def _collection_fee(
 
 
 def setup_range(
-    setup: Setup, table: PriceTable, priors: Mapping[str, TokenRange] | None = None
+    setup: Setup,
+    table: PriceTable,
+    priors: Mapping[str, TokenRange] | None = None,
+    *,
+    model: str | None = None,
 ) -> tuple[float | None, float | None]:
     profile = setup.profile
-    model = profile.params.get("model")
+    model = model or profile.params.get("model")
     if setup.route == "agent" or setup.provider in {
         "anthropic",
         "openai",
@@ -323,6 +362,23 @@ def setup_range(
     return _collection_fee(setup, table)
 
 
+def collection_range(setup, deployment, retention, keys):
+    model = None
+    if pooled(deployment, retention, keys) and unit_agent(setup):
+        try:
+            model = pool_route(
+                deployment,
+                "agent",
+                vendor=setup.provider,
+                pinned=setup.profile.params.get("model"),
+            ).model
+        except RodError:
+            return None, None
+    return setup_range(
+        setup, deployment.prices, deployment.overlay.cost_priors, model=model
+    )
+
+
 def private_collection_upper(setup: Setup, table: PriceTable) -> float | None:
     profile = setup.profile
     if setup.provider == "firecrawl" and profile.operation == "search":
@@ -368,8 +424,8 @@ def estimate(
         if key not in deployment.setups:
             continue
         setup = deployment.setups[key]
-        low, high = setup_range(
-            setup, deployment.prices, deployment.overlay.cost_priors
+        low, high = collection_range(
+            setup, deployment, request.retention, request.keys
         )
         if low is None or high is None:
             unpriced_setups.append(key)

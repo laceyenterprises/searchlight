@@ -650,16 +650,19 @@ def _coverage(schedule, fact_batches, reports, pool, calls):
             tasks.append(RubricTask(role, "coverage", (qid, arm, batch_index), payload))
     for task, verdict in zip(tasks, calls.batch(tasks), strict=True):
         qid, arm, _ = task.job
-        labels[qid, arm, task.role].update(verdict)
+        if verdict is not None:
+            labels[qid, arm, task.role].update(verdict)
     out = {}
     for qid, arm in reports:
         facts = pool[qid]["facts"]
         available = sum(f["weight"] for f in facts)
         for role in ROLES:
             observed = labels[qid, arm, role]
-            covered = sum(f["weight"] * observed[f["id"]] for f in facts)
+            covered = sum(f["weight"] * observed.get(f["id"], 0) for f in facts)
             out[qid, arm, role] = {
-                "score": covered / available if available else None,
+                "score": covered / available
+                if available and len(observed) == len(facts)
+                else None,
                 "covered_weight": covered,
                 "available_weight": available,
                 "labels": observed,
@@ -689,7 +692,7 @@ def _faithfulness(reports, evidence, pages, blinding, calls, seed):
             for n in claim["sources"]:
                 if url := evidence[key][n - 1]:
                     by_url[qid, url].add(claim["text"])
-    verified, jobs = defaultdict(dict), []
+    verified, skipped, jobs = defaultdict(dict), defaultdict(set), []
     tasks, batches = [], []
     for (qid, url), texts in sorted(by_url.items()):
         page = pages.get(url)
@@ -718,15 +721,20 @@ def _faithfulness(reports, evidence, pages, blinding, calls, seed):
     for task, (batch, labels), verdict in zip(
         tasks, batches, calls.batch(tasks), strict=True
     ):
-        verified[*task.job, task.role].update(
-            (text, verdict[label]) for text, label in zip(batch, labels, strict=True)
-        )
+        if verdict is None:
+            skipped[*task.job, task.role].update(batch)
+        else:
+            verified[*task.job, task.role].update(
+                (text, verdict[label])
+                for text, label in zip(batch, labels, strict=True)
+            )
     out = {}
     for key, rows in claims.items():
         qid, _ = key
         for role in ROLES:
             verdicts = []
             unavailable = set()
+            incomplete = False
             for claim in rows:
                 labels = {}
                 for n in claim["sources"]:
@@ -735,6 +743,7 @@ def _faithfulness(reports, evidence, pages, blinding, calls, seed):
                     labels[str(n)] = label
                     if url and label is None:
                         unavailable.add(url)
+                        incomplete |= claim["text"] in skipped.get((qid, url, role), ())
                 supported = 1 in labels.values()
                 if not supported and None in labels.values():
                     supported = None
@@ -743,7 +752,7 @@ def _faithfulness(reports, evidence, pages, blinding, calls, seed):
                 )
             supported = sum(v["supported"] is True for v in verdicts)
             out[*key, role] = {
-                "score": supported / len(rows) if rows else None,
+                "score": supported / len(rows) if rows and not incomplete else None,
                 "cited": len(rows),
                 "supported": supported,
                 "unavailable_cited_pages": len(unavailable),
@@ -799,7 +808,9 @@ def _pairs(schedule, reports, questions, contexts, rubric, calls):
             row["judges"][role] = {
                 "forward": forward,
                 "reverse": reverse,
-                "preference": stats.reconcile(forward, reverse),
+                "preference": stats.reconcile(forward, reverse)
+                if forward is not None and reverse is not None
+                else None,
             }
     return rows, payloads
 

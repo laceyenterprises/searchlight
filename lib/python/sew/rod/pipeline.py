@@ -4,7 +4,7 @@ import json
 import random
 import time
 from collections import Counter, defaultdict
-from dataclasses import fields
+from dataclasses import fields, replace
 from datetime import UTC, datetime
 from threading import Event
 from types import SimpleNamespace
@@ -14,8 +14,9 @@ from ..insight import grade, receipts, rubric, rubric_reports
 from ..insight.catalog import load_shared
 from ..insight.queries import write_queries
 from ..judge_transport import JudgeTransportError
-from ..kernel import HostKernel, KernelError, run_units
+from ..kernel import KernelError, run_units
 from ..kernel.contract import parse_timestamp
+from ..kernel.submission import UnitSubmissionRejected, retry_internal_error
 from ..topic.artifacts import json_bytes, sha256, write_artifact
 from ..topic.catalog import TopicError, parse_topic
 from ..topic.brief import _question_brief
@@ -23,15 +24,25 @@ from ..topic.citations import check_answer
 from ..topic.grade import _redact_stance_text, stance_pairs, source_tier
 from ..topic.guards import OutboundGuard
 from .credentials import ALIASES, DirectKeyUnavailable, RunKeys
-from .deployment import ModelRoute
-from .estimate import GRADE_TOKENS, QUERY_TOKENS, REPORT_TOKENS
+from .deployment import ModelRoute, pool_route, pooled, unit_agent
+from .estimate import GRADE_TOKENS, QUERY_TOKENS, REPORT_TOKENS, STEP_ROLES
 from .jobs import TERMINAL, encode
+from .options import provider_option
 from .report import render_bundle
 from .report_cost import call_charge, cost_receipt
 from .request import RodError, decode_json
 from .retention import Receipt
-from .runtime import MAX_MODEL_OUTPUT_TOKENS, LocalRun, ModelCallFailed
+from .runtime import (
+    MAX_MODEL_OUTPUT_TOKENS,
+    LocalRun,
+    ModelCallFailed,
+    UnitAttachmentUnavailable,
+)
+from .team import AgreementJudgeUnavailable, TeamUnits, UnitOutputLimit
 from .transport import RunTransport, TransportError, model_target, profile_targets
+
+
+_TRANSIENT_UNIT_READ = {"internal_error", "result_unavailable"}
 
 
 class _QueryStop(Exception):
@@ -60,6 +71,12 @@ class RunControl:
         self.hooks = hooks
         self.request = request
         self.stage = "queued"
+        # The last working stage, which a resumed unit returns the job to.
+        self.phase = "collecting"
+        self.checkpoint = None
+        self.previous_checkpoints = {}
+        self._kernel = None
+        self.deadline = None
         self.cancelled = Event()
         self.stopping = Event()
         self.run_dir = desk.store.run_dir(identifier)
@@ -86,6 +103,8 @@ class RunControl:
             lambda record: self.desk._set_state(record, state, reason, retry_at)
         )
         self.stage = state
+        if state != "held":
+            self.phase = state
 
     def progress(self, stage, done, total):
         self._update(
@@ -112,39 +131,128 @@ class RunControl:
         elif self.record()["state"] == "held":
             self.update(stage)
 
-    def run_units(self, app, planned, *, stage):
-        """Drive an SDK unit batch and publish its live holds on the run."""
+    def kernel(self):
+        if self._kernel is None:
+            self._kernel = self.desk.unit_kernel()
+        return self._kernel
+
+    def unit_clock(self):
         self.check()
-        if self.record()["retention"] != "standard":
-            raise TransportError("local_api_route_required")
-        kernel = self.desk.kernel or HostKernel(self.desk.config.host)
-        active = set()
+        now = time.monotonic()
+        if self.deadline is not None and now >= self.deadline:
+            raise TransportError("deadline_exceeded")
+        return now
+
+    def run_units(
+        self,
+        app,
+        planned,
+        *,
+        stage,
+        reattach=False,
+        allow_submit=True,
+        before_resubmit=None,
+    ):
+        """Drive an SDK unit batch and publish its live holds on the run."""
+        active = {item.unit["unit_id"] for item in planned} if reattach else set()
+        admitted = set()
+        expired = False
 
         def state_changed(item, state):
             unit = item.unit["unit_id"]
+            admitted.add(unit)
             if state["status"] in TERMINAL:
                 active.discard(unit)
             else:
                 active.add(unit)
+            self.unit_clock()
             self._unit_state(state, stage)
 
         def pause(seconds):
-            stop = time.monotonic() + seconds
-            while (remaining := stop - time.monotonic()) > 0:
-                self.check()
+            stop = self.unit_clock() + seconds
+            if self.deadline is not None:
+                stop = min(stop, self.deadline)
+            while (remaining := stop - self.unit_clock()) > 0:
                 self.cancelled.wait(min(0.25, remaining))
 
-        try:
-            return list(
-                run_units(kernel, app, planned, sleep=pause, on_state=state_changed)
+        def attachment_unavailable(item):
+            reason = (
+                "collection_temporarily_unavailable"
+                if item.unit["stage"] == "native-cell"
+                else "model_temporarily_unavailable"
             )
-        finally:
-            if self.cancelled.is_set():
-                for unit in active:
+            return UnitAttachmentUnavailable(reason)
+
+        try:
+            # Bundle preparation can use up the remaining time on reattachment.
+            self.unit_clock()
+            if self.record()["retention"] != "standard":
+                raise TransportError("local_api_route_required")
+            try:
+                kernel = self.kernel()
+            except TransportError as exc:
+                if exc.reason == "kernel_unavailable":
+                    raise attachment_unavailable(planned[0]) from exc
+                raise
+            if reattach:
+                attached = []
+                for item in planned:
+                    uid = item.unit["unit_id"]
+                    active.add(uid)
                     try:
-                        kernel.cancel(app, unit)
-                    except KernelError:
-                        continue
+                        observed = retry_internal_error(
+                            kernel.observe, app, uid, sleep=pause
+                        )
+                    except KernelError as exc:
+                        if exc.code in _TRANSIENT_UNIT_READ:
+                            raise attachment_unavailable(item) from exc
+                        if exc.code != "unknown_unit" or not allow_submit:
+                            raise
+                        active.discard(uid)
+                        if before_resubmit is not None:
+                            before_resubmit()
+                        observed = None
+                    attached.append(replace(item, observed=observed))
+                planned = attached
+            # A submit can be admitted before the host returns its first State.
+            active.update(
+                item.unit["unit_id"]
+                for item in planned
+                if item.observed is None or item.observed["status"] not in TERMINAL
+            )
+            results = list(
+                run_units(
+                    kernel,
+                    app,
+                    planned,
+                    clock=self.unit_clock,
+                    sleep=pause,
+                    on_state=state_changed,
+                )
+            )
+            # The caller settles a collected Result before checking the deadline.
+            self.check()
+            return results
+        except TransportError as exc:
+            expired = exc.reason == "deadline_exceeded"
+            raise
+        except KernelError as exc:
+            if exc.code in _TRANSIENT_UNIT_READ and (
+                admitted or all(item.observed is not None for item in planned)
+            ):
+                raise attachment_unavailable(planned[0]) from exc
+            # A failed admission reply can leave an admitted unit without a State.
+            active.update(item.unit["unit_id"] for item in planned)
+            if active:
+                self._update(lambda record: self.desk._cancel_units(record, active))
+            if reattach and isinstance(exc, UnitSubmissionRejected):
+                # A refusal of the resubmission does not establish what the
+                # earlier submission spent.
+                raise TransportError("kernel_unavailable") from None
+            raise
+        finally:
+            if active and (self.cancelled.is_set() or expired):
+                self._update(lambda record: self.desk._cancel_units(record, active))
 
     def save_receipt(self, receipt):
         document = self.desk.store.receipt(receipt)
@@ -152,23 +260,34 @@ class RunControl:
             lambda record: record.update(receipt=document, spend_usd=receipt.cost_usd)
         )
 
-    def reserve(self, upper, model):
+    def reserve(self, upper, model, *, unit=None, key=None, spec=None):
         def apply(record):
             accounting = record.setdefault(
                 "accounting", {"allowance_usd": 0.0, "model_calls": 0}
             )
             accounting["allowance_usd"] += upper
             accounting["model_calls"] += int(model)
+            if unit is not None:
+                accounting.setdefault("pending_units", {})[unit] = upper
+                accounting.setdefault("unit_specs", {})[key] = spec
 
         self._update(apply)
 
-    def release(self, upper, charged, *, refund_model=False):
+    def release(
+        self, upper, charged, *, unit=None, receipt=None, cost=None, refund_model=False
+    ):
         def apply(record):
             accounting = record["accounting"]
             accounting["model_calls"] -= int(refund_model)
             accounting["allowance_usd"] = max(
                 0.0, accounting["allowance_usd"] - upper + charged
             )
+            if unit is not None:
+                accounting["pending_units"].pop(unit)
+                record.update(
+                    receipt=self.desk.store.receipt(receipt), spend_usd=receipt.cost_usd
+                )
+                self.hooks.call_finished(unit, cost)
 
         self._update(apply)
 
@@ -181,6 +300,8 @@ def _setups(document, deployment):
 
 
 def _targets(document, deployment):
+    # Team-mode model roles run as units; only HTTP collection stays Local.
+    team = pooled(deployment, document["retention"], document["keys"])
     return [
         *(
             target
@@ -191,7 +312,7 @@ def _targets(document, deployment):
         *(
             model_target(ModelRoute(step["provider"], step["model"]))
             for step in document["steps"]
-            if "model" in step
+            if "model" in step and not team
         ),
     ]
 
@@ -214,21 +335,56 @@ def key_providers(document, deployment):
     )
 
 
-def validate_execution(document, deployment):
+def validate_execution(document, deployment, kernel=None):
+    """Enforce public profile restrictions and check team routes before dispatch.
+
+    `kernel` returns the run's unit kernel. It is checked only when the run
+    sends units, so a refusal comes before any provider call.
+    """
     if deployment.profile == "public":
         if document["keys"] != "byok":
             raise RodError("The public profile requires your own API keys.")
         if any(setup.route == "agent" for setup in _setups(document, deployment)):
             raise RodError("The agent route is disabled in the public profile.")
-    if (
-        document["retention"] == "standard"
-        and deployment.kernel != "local"
-        and (
-            any("model" in step for step in document["steps"])
-            or any(setup.route == "agent" for setup in _setups(document, deployment))
+        return
+    if not pooled(deployment, document["retention"], document["keys"]):
+        return
+    routes = []
+    try:
+        for step in document["steps"]:
+            if "model" in step and step["id"] in STEP_ROLES:
+                routes.append(
+                    pool_route(
+                        deployment,
+                        STEP_ROLES[step["id"]],
+                        judge="agreement"
+                        if step["id"] == "rubric_agreement"
+                        else "primary",
+                    ).model_route
+                )
+        for setup in _setups(document, deployment):
+            if setup.route == "agent":
+                if not unit_agent(setup):
+                    raise RodError("This agent setup is not a pool unit.")
+                routes.append(
+                    pool_route(
+                        deployment,
+                        "agent",
+                        vendor=setup.provider,
+                        pinned=setup.profile.params.get("model"),
+                    ).model_route
+                )
+    except RodError:
+        raise TransportError("kernel_unavailable") from None
+    request = SimpleNamespace(retention=document["retention"], keys=document["keys"])
+    for route in routes:
+        option = provider_option(
+            request, deployment, route.provider, route.route, route.execution
         )
-    ):
-        raise TransportError("kernel_unavailable")
+        if not option["available"]:
+            raise RodError(option["reason"])
+    if routes and kernel is not None:
+        kernel()
 
 
 def validate_keys(mode, byok, document, deployment, *, check_host=False):
@@ -254,15 +410,33 @@ class _Checkpoints:
         self.root = control.run_dir / "checkpoints" if standard else None
         self.memory = {}
 
-    def get(self, key, run):
+    def get(self, key, run, *, previous=None, restore_previous=None):
         self.control.check()
         if key in self.memory:
             return self.memory[key]
         path = self.root / (sha256(key.encode()) + ".json") if self.root else None
-        if path and path.is_file():
-            result = json.loads(path.read_bytes())
+        saved = path if path and path.is_file() else None
+        if saved is None and self.root and previous:
+            for alias, vendor in previous.items():
+                if vendor is not None:
+                    candidate = self.root / (sha256(alias.encode()) + ".json")
+                    if candidate.is_file():
+                        saved = candidate
+                        break
+        if saved:
+            result = json.loads(saved.read_bytes())
+            if saved != path and restore_previous is not None:
+                result = restore_previous(result)
         else:
-            result = run()
+            old_key = self.control.checkpoint
+            old_aliases = self.control.previous_checkpoints
+            self.control.checkpoint = key
+            self.control.previous_checkpoints = previous or {}
+            try:
+                result = run()
+            finally:
+                self.control.checkpoint = old_key
+                self.control.previous_checkpoints = old_aliases
             if self.keys.contains(result):
                 raise TransportError("credential_in_response")
             if path:
@@ -322,14 +496,18 @@ def run_pipeline(control, document, byok):
     request = control.request or SimpleNamespace(
         retention="standard", keys=document["keys"]
     )
-    validate_execution(document, deployment)
-    if any(
+    team = pooled(deployment, document["retention"], document["keys"])
+    if deployment.profile == "public":
+        validate_execution(document, deployment)
+    if not team and any(
         setup.profile.harness and setup.provider in deployment.disabled_providers
         for setup in _setups(document, deployment)
     ):
         raise TransportError("provider_disabled")
     remaining = seconds_until_deadline(document, record)
-    deadline = time.monotonic() + remaining if remaining is not None else None
+    deadline = control.deadline = (
+        time.monotonic() + remaining if remaining is not None else None
+    )
     topic = parse_topic(document["topic_yaml"])
     saved = record["receipt"]
     receipt = Receipt(tuple(saved["setups"]))
@@ -392,8 +570,11 @@ def run_pipeline(control, document, byok):
                 spent=accounting.get("allowance_usd", 0),
                 model_calls=accounting.get("model_calls", 0),
             )
+            units = None
+            if team:
+                units = local.units = TeamUnits(control, local, deployment)
             report, evidence = _run_steps(
-                control, local, checkpoints, document, deployment, topic
+                control, local, checkpoints, document, deployment, topic, units
             )
             if http.failure:
                 raise TransportError(http.failure)
@@ -427,26 +608,63 @@ def run_pipeline(control, document, byok):
             http.close()
 
 
-def _run_steps(control, local, checkpoints, document, deployment, topic):
+def _run_steps(control, local, checkpoints, document, deployment, topic, units=None):
     frozen = document["frozen_set"]
     questions = {q["id"]: q for q in frozen["questions"]}
     arms = [setup.profile.arm_id for setup in _setups(document, deployment)]
     shared = load_shared()
     guard = OutboundGuard(topic.never_send)
 
-    def model(target, initial_limit, role, *, grow_on_length=False):
-        limit = initial_limit
+    def model(
+        target,
+        limit,
+        role,
+        *,
+        grow_on_length=False,
+        judge="primary",
+        vendor=None,
+        on_reply=None,
+    ):
+        def output_limit():
+            retry = model(
+                target,
+                min(MAX_MODEL_OUTPUT_TOKENS, 2 * limit),
+                role,
+                grow_on_length=True,
+                judge=judge,
+                vendor=vendor,
+                on_reply=on_reply,
+            )
+            return grade.RetryModelReply("model_output_limit", retry)
 
         def send(payload):
-            nonlocal limit
+            if units is not None:
+                # The payload is unchanged; only the transport is a unit.
+                try:
+                    guard.check(payload)
+                except TopicError:
+                    raise TransportError("never_send_blocked") from None
+                try:
+                    return units.model(
+                        role,
+                        payload,
+                        max_output_tokens=limit,
+                        judge=judge,
+                        vendor=vendor,
+                        on_reply=on_reply,
+                    )
+                except UnitOutputLimit:
+                    if not grow_on_length:
+                        raise JudgeTransportError(
+                            "response_not_json", retryable_reply=True
+                        ) from None
+                    raise output_limit() from None
             try:
                 body = local.model(target, payload, max_output_tokens=limit, role=role)
             except TopicError:
                 raise TransportError("never_send_blocked") from None
             if grow_on_length and _output_limit_reached(target, body):
-                limit = min(MAX_MODEL_OUTPUT_TOKENS, 2 * limit)
-                raise JudgeTransportError("model_output_limit", retryable_reply=True)
-            limit = initial_limit
+                raise output_limit()
             return _json_reply(target, body)
 
         return send
@@ -766,7 +984,17 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
     if document["publication_grade"]:
         control.update("grading")
         rubric_result = _publication(
-            checkpoints, document, cells, reports, questions, pages, pool, seed, model
+            checkpoints,
+            document,
+            cells,
+            reports,
+            questions,
+            pages,
+            pool,
+            seed,
+            model,
+            units,
+            deployment,
         )
         control.update("writing")
     captured = [
@@ -919,7 +1147,17 @@ def _source(url, preferred, questions):
 
 
 def _publication(
-    checkpoints, document, cells, reports, questions, pages, pool, seed, model
+    checkpoints,
+    document,
+    cells,
+    reports,
+    questions,
+    pages,
+    pool,
+    seed,
+    model,
+    units,
+    deployment,
 ):
     pins = {
         role: ModelRoute(step["provider"], step["model"])
@@ -968,32 +1206,122 @@ def _publication(
         sorted(questions), sorted(profiles), materials, missing, fact_batches, 6, seed
     )
 
-    judges_used = {}
+    previous_pins = units.previous_judge_pins() if units is not None else ()
+    assignment = units.judge_assignment(pins) if units is not None else {}
+    judges_used, judge_models = {}, {}
+    judge_vendors = defaultdict(set)
+    verdict_routes = []
+    primary_vendors = {}
+    pairwise_vendors = defaultdict(lambda: defaultdict(set))
+    excluded = set()
+    excluded_facts = defaultdict(set)
+    excluded_claims = defaultdict(set)
 
     class Calls:
         def batch(self, tasks):
             for task in tasks:
                 target = pins[task.role]
+                primary_key = replace(task, role="primary").key(None)
+                primary = primary_vendors.get(primary_key)
+                assigned = assignment.get(task.role)
+                if task.role == "agreement" and assigned == primary and assignment:
+                    assigned = assignment["primary"]
                 limit = REPORT_TOKENS[1][1]
                 if task.stage == "claim_inventory":
                     # Allow for the verbatim quote, restated claim and JSON fields.
                     report_bytes = len(task.payload["report"]["brief"].encode("utf-8"))
                     limit = min(MAX_MODEL_OUTPUT_TOKENS, max(limit, report_bytes))
 
-                send = model(target, limit, "judge", grow_on_length=True)
-
                 def invoke():
+                    vendor, model_id = target.provider, target.model
+
+                    def on_reply(actual_vendor, actual_model):
+                        nonlocal vendor, model_id
+                        vendor, model_id = actual_vendor, actual_model
+
+                    send = model(
+                        target,
+                        limit,
+                        "judge",
+                        grow_on_length=True,
+                        judge=task.role,
+                        vendor=assigned,
+                        on_reply=on_reply,
+                    )
                     if task.stage == "claim_inventory":
-                        return rubric._inventory(
+                        verdict = rubric._inventory(
                             lambda *_: send, task.payload, task.blind
                         )
-                    return grade._ask(
-                        send, task.payload, rubric._check(task.stage, task.payload)
-                    )
+                    else:
+                        verdict = grade._ask(
+                            send, task.payload, rubric._check(task.stage, task.payload)
+                        )
+                    return {
+                        "vendor": vendor,
+                        "model": model_id,
+                        "verdict": verdict,
+                    }
 
-                result = checkpoints.get(f"rubric:{task.key(target.model)}", invoke)
-                judges_used[task.role] = target.provider
-                yield result
+                def restore_local(verdict):
+                    return {
+                        "vendor": target.provider,
+                        "model": target.model,
+                        "verdict": verdict,
+                    }
+
+                if units is None:
+                    pin = [target.provider, target.model, None]
+                    previous = {f"rubric:{task.key(target.model)}": target.provider}
+                else:
+                    pin = None
+                    previous = {
+                        f"rubric:{task.key(list(old_pin))}": old_pin[0]
+                        for old_pin in previous_pins
+                    }
+                    previous[f"rubric:{task.key('team')}"] = None
+                try:
+                    result = checkpoints.get(
+                        f"rubric:{task.key(pin)}",
+                        invoke,
+                        previous=previous,
+                        restore_previous=restore_local if units is None else None,
+                    )
+                except AgreementJudgeUnavailable:
+                    result = None
+                vendor = result["vendor"] if result is not None else None
+                if task.role == "primary":
+                    primary_vendors[primary_key] = vendor
+                if task.stage == "pairwise":
+                    pairwise_vendors[task.job[:3]][task.role].add(vendor)
+                elif task.role == "agreement" and (
+                    vendor is None or primary is None or vendor == primary
+                ):
+                    excluded.add((task.stage, task.job))
+                    if task.stage == "coverage":
+                        excluded_facts[task.job[:2]].update(
+                            task.payload["response_contract"]["present"]
+                        )
+                    elif task.stage == "verify":
+                        excluded_claims[task.job].update(
+                            claim["text"] for claim in task.payload["claims"]
+                        )
+                if result is None:
+                    yield None
+                    continue
+                if vendor is not None:
+                    judges_used[task.role] = vendor
+                judge_vendors[task.role].add(vendor)
+                judge_models[task.role] = result["model"]
+                verdict_routes.append(
+                    {
+                        "role": task.role,
+                        "stage": task.stage,
+                        "job": list(task.job),
+                        "vendor": result["vendor"],
+                        "model": result["model"],
+                    }
+                )
+                yield result["verdict"]
 
     calls = Calls()
     coverage = rubric._coverage(schedule, fact_batches, normalized, pool, calls)
@@ -1012,14 +1340,38 @@ def _publication(
     faithfulness, _ = rubric._faithfulness(
         normalized, evidence, pages, blinding, calls, seed
     )
+    for job, roles in pairwise_vendors.items():
+        left, right = (roles[role] for role in rubric.ROLES)
+        if None in left | right or left & right:
+            excluded.add(("pairwise", job))
+    for row in pairwise:
+        if ("pairwise", (row["question"], *row["arms"])) in excluded:
+            row["same_vendor"] = True
+
+    def cross_vendor(row, metric, label):
+        qid, arm = row["question"], row["arm"]
+        if metric == "coverage":
+            return label not in excluded_facts.get((qid, arm), ())
+        return all(
+            label["text"]
+            not in excluded_claims.get((qid, evidence[qid, arm][n - 1]), ())
+            for n in label["sources"]
+        )
+
     rows = [
         {
             "question": qid,
             "arm": arm,
+            "evidence_provider": deployment.setups[arm].provider,
             "judges": {
                 role: {
                     "coverage": coverage[qid, arm, role],
                     "faithfulness": faithfulness[qid, arm, role],
+                    "independent_of_evidence_provider": (
+                        deployment.setups[arm].provider not in judge_vendors[role]
+                        if judge_vendors[role] and None not in judge_vendors[role]
+                        else None
+                    ),
                 }
                 for role in rubric.ROLES
             },
@@ -1030,9 +1382,16 @@ def _publication(
         "version": rubric.VERSION,
         "sha256": rubric.sha(rubric_definition),
         "judges": judges_used,
+        "judge_models": judge_models,
+        "verdict_routes": verdict_routes,
+        "same_vendor": [
+            {"stage": stage, "job": list(job)} for stage, job in sorted(excluded)
+        ],
         "rows": rows,
         "skipped_cells": missing,
-        "binary_agreement": rubric.stats.metric_agreement(rows, rubric.ROLES),
+        "binary_agreement": rubric.stats.metric_agreement(
+            rows, rubric.ROLES, include=cross_vendor
+        ),
         "pairwise": rubric.stats.pairwise_summary(
             sorted(questions), sorted(profiles), pairwise, rubric.ROLES, seed
         ),

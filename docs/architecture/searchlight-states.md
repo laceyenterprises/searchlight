@@ -1,12 +1,14 @@
 # Searchlight state machines
 
-When the desk restarts, unfinished topic expansions receive `not_resumable`. The desk preserves standard drafts and existing failure reasons and settles only the interrupted operations.
+Team-mode topic admission requires a kernel. If the desk loses access to the kernel before building the queued expansion unit, it settles the expansion with reason `kernel_unavailable`. A settings read failure during setup records `expansion_failed` and releases the unused reservation. A team expansion that completes collection after its deadline fails with any known usage recorded and no proposal published. When the desk restarts, unfinished topic expansions receive `not_resumable`. The desk preserves standard drafts and existing failure reasons and settles only the interrupted operations.
 
 Launch recovery returns the run already admitted for the owner and original attempt. When no run was admitted, recovery retires the unused confirmation under the launch lock so a delayed request cannot admit it.
 
-Standard Desk jobs enter `held` with `model_temporarily_unavailable` when transient model retries run out, or `collection_temporarily_unavailable` when a transient collection failure leaves a cell without usable evidence. The owner can resume from completed checkpoints using the remaining caps and original wall-clock deadline. The admission stays open during the hold. Resume and restart settle expired holds as `failed` with `deadline_exceeded`. Restart preserves unexpired provider holds, and private jobs can only recover unfinished operations as `failed` with reason `not_resumable`. Finished private jobs keep their terminal state and receipt.
+Standard Desk jobs enter `held` with `model_temporarily_unavailable` when transient model retries run out, or `collection_temporarily_unavailable` when a transient collection failure leaves a cell without usable evidence. The owner can resume from completed checkpoints using the remaining caps and original wall-clock deadline. The admission stays open during the hold. The desk holds a run with its unit ID and any pending reservation when it cannot acquire the kernel on resume, read a saved unit, or collect an admitted unit result after retries. Live waits, resume and restart settle expired holds as `failed` with `deadline_exceeded`. The desk requests cancellation of pending host work and retries unconfirmed cancellations when it restarts. Restart preserves unexpired provider holds, and private jobs can only recover unfinished operations as `failed` with reason `not_resumable`. Finished private jobs keep their terminal state and receipt.
 
 Private runs skip transient collection outages and can finish when another cell yields usable evidence.
+
+The shared submission poller observes work-unit state and collects results. It backs off and retries `internal_error` and `result_unavailable` without requiring the last observed state to be terminal. These retries leave the work unit's lifecycle state to the kernel.
 
 <!-- smv:state-machines:start -->
 
@@ -259,6 +261,7 @@ stateDiagram-v2
     s_717565756564 --> s_68656c64: searchlight.rod-job.recover-keys-queued
     s_68656c64 --> s_68656c64: searchlight.rod-job.recover-keys-held
     s_636f6c6c656374696e67 --> s_68656c64: searchlight.rod-job.hold-collection-unavailable
+    s_68656c64 --> s_6661696c6564: searchlight.rod-job.expire-held-live
     s_68656c64 --> s_6661696c6564: searchlight.rod-job.expire-held
     s_636f6c6c656374696e67 --> s_68656c64: searchlight.rod-job.hold-model-unavailable-collecting
     s_67726164696e67 --> s_68656c64: searchlight.rod-job.hold-model-unavailable-grading
@@ -325,6 +328,10 @@ The normal runner suite rejects changed state names, changed index edges and mis
 Snapshots/observations do not transfer ownership from the referenced runtime. Synthetic smoke evidence does not prove live dispatch or provider behavior.
 
 <!-- smv:state-machines:end -->
+
+## Research desk recovery
+
+A standard run holds if a fresh required call finds its provider disabled. After unit admission, an exhausted transient host read also holds the run with the unit ID and reservation intact during the initial wait or reattachment. When the deadline expires during preparation of a saved unit's bundle, the desk tracks that unit for cancellation.
 
 ## Work unit fallback
 

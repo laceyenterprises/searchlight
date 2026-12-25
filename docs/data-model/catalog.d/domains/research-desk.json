@@ -4,18 +4,18 @@
   "title": "Research desk private state",
   "lane": "Searchlight research desk",
   "db": "Desk jobs, topic drafts, budget operations, audit, private run receipts and host attestations (SQLite)",
-  "summary": "Desk job and topic state, private users and settings files, reservation accounting, audit and host account attestations.",
+  "summary": "Desk job and topic state, pipeline checkpoints with judge provenance, private users and settings files, reservation accounting, audit and host account attestations.",
   "tables": [
     {
       "name": "jobs",
-      "purpose": "Track desk runs, persist content-free per-call metering with stable row identifiers for checkpointed polled tasks and keep standard plans for checkpoint recovery.",
+      "purpose": "Track desk runs, persist content-free per-call metering with stable row identifiers for checkpointed polled tasks and keep standard plans for checkpoint recovery. The record can include sanitized host refusal detail alongside the fixed reason, original unit specifications with judge vendors, publication judge vendor assignments, pending allowances for replay, and unconfirmed host cancellation IDs.",
       "primaryKey": "id",
       "keyFields": ["id:TEXT", "owner:TEXT", "record:TEXT", "plan:TEXT"],
       "references": []
     },
     {
       "name": "topics",
-      "purpose": "Track expansions and store editable and frozen standard topic drafts.",
+      "purpose": "Track expansions, retain host unit IDs for cancellation recovery, and store editable and frozen standard topic drafts.",
       "primaryKey": "id",
       "keyFields": ["id:TEXT", "owner:TEXT", "record:TEXT", "draft:TEXT"],
       "references": []
@@ -36,7 +36,7 @@
     },
     {
       "name": "budget_operations",
-      "purpose": "Reserve and settle user caps from content-free per-operation metering.",
+      "purpose": "Reserve and settle user caps from content-free per-operation metering, preserving in-flight IDs for recoverable team units.",
       "primaryKey": "operation, id",
       "keyFields": ["operation:TEXT", "id:TEXT", "owner:TEXT", "keys:TEXT", "cap:TEXT", "receipt:TEXT", "settled_month:TEXT", "charged_usd:TEXT"],
       "references": []

@@ -218,9 +218,16 @@ def _grade_card(report):
     )
     yield f"Conflicting pairs of findings · {card['contested_pairs']}"
     if rubric := card["rubric"]:
-        yield f"Publication grade · {rubric['version']} · " + ", ".join(
-            f"{role} judge {vendor}" for role, vendor in rubric["judges"].items()
+        routes = dict.fromkeys(
+            f"{row['role']} judge {row['vendor'] or 'unknown vendor'} ({row['model']})"
+            for row in rubric.get("verdict_routes", ())
         )
+        yield f"Publication grade · {rubric['version']} · " + ", ".join(
+            routes
+            or (f"{role} judge {vendor}" for role, vendor in rubric["judges"].items())
+        )
+        if same_vendor := rubric.get("same_vendor"):
+            yield f"Same-vendor comparisons excluded from cross-vendor agreement · {len(same_vendor)}"
         for name, stats in rubric["binary_agreement"].items():
             agreement = stats["exact_agreement"]
             yield f"{name.title()} judge agreement · " + (
@@ -228,8 +235,14 @@ def _grade_card(report):
             )
         for dimension, stats in rubric["pairwise"]["all"].items():
             if stats["pairs"]:
-                agreement = stats["agreement"]["exact_agreement"]
-                yield f"{dimension.replace('_', ' ').title()} · {stats['pairs']} pairwise comparisons · {agreement:.1%} judge agreement"
+                agreement = stats["agreement"]
+                exact = agreement["exact_agreement"]
+                label = (
+                    "judge agreement unavailable"
+                    if exact is None
+                    else f"{exact:.1%} judge agreement across {agreement['label_pairs']} comparisons"
+                )
+                yield f"{dimension.replace('_', ' ').title()} · {stats['pairs']} pairwise comparisons · {label}"
         for row in rubric["rows"]:
             for role, result in row["judges"].items():
                 scores = " · ".join(
@@ -238,6 +251,10 @@ def _grade_card(report):
                     else f"{dimension.title()} unavailable"
                     for dimension in ("coverage", "faithfulness")
                 )
+                independent = result.get("independent_of_evidence_provider")
+                if independent is not None:
+                    relation = "different from" if independent else "same as"
+                    scores += f" · Judge vendor {relation} evidence provider"
                 yield f"{row['question']} · {row['arm']} · {role} · {scores}"
     for provider, routes in card["zdr_basis"].items():
         for route, basis in routes.items():

@@ -10,7 +10,14 @@ from sew.insight.catalog import load_set_file
 from sew.providers import CredentialResolver
 from sew.rod import credentials as rod_credentials
 from sew.rod.budget import BudgetContext
-from sew.rod.deployment import Attestation, Deployment, Kit, ZdrRule, load_deployment
+from sew.rod.deployment import (
+    Attestation,
+    Deployment,
+    Kit,
+    WorkerClass,
+    ZdrRule,
+    load_deployment,
+)
 from sew.rod.options import catalog, evaluate
 from sew.rod.planner import plan
 from sew.rod.request import RodError, load_request, request_validator, validate_request
@@ -307,9 +314,14 @@ def test_agents_public_team_and_retention(deployment):
         request_document(routes=["agent"], setups=["codex-native.search"])
     )
     assert evaluate(request, deployment)["available"]
-    team = replace(deployment, team_mode=True, kernel="host")
-    assert "pool unit" in evaluate(request, team)["reason"]
-    pooled = replace(team, pool_agents=frozenset(request.setups))
+    local_team = replace(deployment, team_mode=True)
+    assert "pool unit" in evaluate(request, local_team)["reason"]
+    team = replace(local_team, kernel="host")
+    reason = evaluate(request, team)["reason"]
+    assert reason == "Team mode needs an agent worker class for openai."
+    pooled = replace(
+        team, worker_classes={"agent": (WorkerClass("fixture-agent", "openai"),)}
+    )
     assert evaluate(request, pooled)["available"]
     for candidate in (deployment, pooled):
         result = evaluate(replace(request, retention="no_capture"), candidate)

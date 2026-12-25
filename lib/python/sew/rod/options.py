@@ -9,8 +9,23 @@ from math import ceil
 
 from .budget import BudgetContext
 from .credentials import HOSTS
-from .deployment import RETENTION_MODES, Deployment, ModelRoute, Setup
-from .estimate import estimate, judge_pair, private_collection_upper, setup_range, steps
+from .deployment import (
+    RETENTION_MODES,
+    Deployment,
+    ModelRoute,
+    Setup,
+    local_judges,
+    pool_route,
+    pooled,
+    unit_agent,
+)
+from .estimate import (
+    STEP_ROLES,
+    collection_range,
+    estimate,
+    private_collection_upper,
+    steps,
+)
 from .kits import DILIGENCE_LIMITS, ROUTES, Kit
 from .request import Keys, Request, Retention, RodError, Sharing, finite_amount
 from .zdr import allowed_tools, find_rule, route_name
@@ -112,6 +127,17 @@ def _model(request, deployment: Deployment, model: ModelRoute) -> dict:
     )
 
 
+def _role(request, deployment: Deployment, role: str, local: ModelRoute) -> dict:
+    """Check the model one role uses: a team worker class, or the Local route."""
+    if not pooled(deployment, request.retention, request.keys):
+        return _model(request, deployment, local)
+    try:
+        route = pool_route(deployment, role)
+    except RodError as exc:
+        return _option(str(exc))
+    return _model(request, deployment, route.model_route)
+
+
 def _agent_route(deployment: Deployment) -> dict:
     if deployment.profile == "public":
         return _option("The agent route is disabled in the public profile.")
@@ -128,9 +154,23 @@ def _setup(request, deployment: Deployment, setup: Setup) -> dict:
             return route
         if request.keys == "byok":
             return _option("Subscription agent setups require host keys.")
-        if deployment.team_mode:
-            if setup.profile.arm_id not in deployment.pool_agents:
-                return _option("This agent setup is not available as a team pool unit.")
+        if deployment.team_mode or deployment.kernel != "local":
+            if request.retention == "standard":
+                if not unit_agent(setup) or not pooled(
+                    deployment, request.retention, request.keys
+                ):
+                    return _option(
+                        "This agent setup is not available as a team pool unit."
+                    )
+                try:
+                    pool_route(
+                        deployment,
+                        "agent",
+                        vendor=setup.provider,
+                        pinned=setup.profile.params.get("model"),
+                    )
+                except RodError as exc:
+                    return _option(str(exc))
             execution = "pool"
     provider = provider_option(
         request,
@@ -183,12 +223,18 @@ def _setup(request, deployment: Deployment, setup: Setup) -> dict:
         if "zdr" in scrape:
             controls["scrape"] = scrape["zdr"]
     if setup.route == "search_writer":
-        for model in (deployment.query_writer, deployment.writer):
-            option = _model(request, deployment, model)
+        for role, model in (
+            ("query_writer", deployment.query_writer),
+            ("writer", deployment.writer),
+        ):
+            option = _role(request, deployment, role, model)
             if not option["available"]:
-                return _option(
-                    f"Search writer requires {model.provider}: {option['reason']}"
+                vendor = (
+                    "a team worker class"
+                    if pooled(deployment, request.retention, request.keys)
+                    else model.provider
                 )
+                return _option(f"Search writer requires {vendor}: {option['reason']}")
     return {**provider, "zdr_routes": controls} if controls else provider
 
 
@@ -248,11 +294,20 @@ def _publication(request: Request, deployment: Deployment) -> dict:
         return _option(
             "Publication grade requires verified diligence and at least two setups."
         )
-    if len(judge_pair(deployment)) < 2:
+    if pooled(deployment, request.retention, request.keys):
+        try:
+            agreement = pool_route(deployment, "judge", judge="agreement")
+            primary = pool_route(deployment, "judge")
+        except RodError as exc:
+            return _option(str(exc))
+        judges = (primary.model_route, agreement.model_route)
+    else:
+        judges = local_judges(deployment)
+    if len(judges) < 2:
         return _option(
             "Publication grade requires two judge models from different vendors."
         )
-    for judge in judge_pair(deployment):
+    for judge in judges:
         option = _model(request, deployment, judge)
         if not option["available"]:
             return _option(
@@ -294,7 +349,9 @@ def evaluate(
         "sharing": sharing,
         "retention": retention,
         "byok_self_attestation": deployment.byok_self_attestation,
-        "kernel": "local" if request.retention != "standard" else deployment.kernel,
+        "kernel": deployment.kernel
+        if pooled(deployment, request.retention, request.keys)
+        else "local",
     }
     selected = [
         keys[request.keys],
@@ -306,16 +363,7 @@ def evaluate(
             selected.append(
                 _option("ZDR self-attestation applies only to your own keys.")
             )
-        expansion = _model(request, deployment, deployment.expansion)
-        if (
-            expansion["available"]
-            and request.retention == "standard"
-            and deployment.kernel != "local"
-            and deployment.expansion.execution != "pool"
-        ):
-            expansion = _option(
-                "Topic expansion is unavailable on the configured kernel."
-            )
+        expansion = _role(request, deployment, "query_writer", deployment.expansion)
         budget = _budget(request.max_usd, expansion_estimate, budget_context)
         return _result(
             {**defaults, "expansion": expansion, "budget": budget},
@@ -387,8 +435,13 @@ def evaluate(
     if request.publication_grade:
         selected.append(publication)
     pipeline = steps(request, deployment, count)
+    team = pooled(deployment, request.retention, request.keys)
     models = {
-        step.id: _model(request, deployment, step.model)
+        step.id: (
+            _role(request, deployment, STEP_ROLES[step.id], step.model)
+            if team and step.id in STEP_ROLES and step.id != "rubric_agreement"
+            else _model(request, deployment, step.model)
+        )
         for step in pipeline
         if step.model is not None
     }
@@ -496,8 +549,8 @@ def catalog(deployment: Deployment) -> dict:
         keys="byok" if deployment.profile == "public" else "host"
     )
     for key, setup in deployment.setups.items():
-        low, high = setup_range(
-            setup, deployment.prices, deployment.overlay.cost_priors
+        low, high = collection_range(
+            setup, deployment, baseline.retention, baseline.keys
         )
         setups[key] = {
             **_setup(baseline, deployment, setup),

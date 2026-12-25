@@ -225,7 +225,8 @@ def audit(src):
     assert "INSERT INTO budget_operations" in jobs
     assert "settled_month IS NULL" in jobs
     assert "UPDATE budget_operations SET charged_usd=?, settled_month=?" in jobs
-    assert "self._record(cost, set(), True)" in jobs
+    assert "pending = calls.intersection(recoverable)" in jobs
+    assert "if pending != calls:\n                self._record(cost, pending, True)" in jobs
     result["searchlight.rod-budget-reservation"] = [
         ("admit", "[*]", "open"),
         ("interrupt", "open", "open"),
@@ -257,6 +258,15 @@ def audit(src):
         "if document['retention'] == 'standard':\n                    state = 'held'"
         in desk
     )
+    # The live unit wait raises at the deadline and cancels active host work.
+    assert "raise TransportError('deadline_exceeded')" in pipeline
+    assert "clock=self.unit_clock, sleep=pause, on_state=state_changed" in pipeline
+    assert (
+        "if active and (self.cancelled.is_set() or expired):\n"
+        "                self._update(lambda record: self.desk._cancel_units(record, active))"
+        in pipeline
+    )
+    assert "elif exc.reason in {'deadline_exceeded'," in desk
     stages = ("collecting", "grading", "writing")
     active = ("queued", "held", *stages)
     result["searchlight.rod-job"] = [
@@ -272,6 +282,7 @@ def audit(src):
         *((f"hold-{stage}", stage, "held") for stage in stages),
         *((f"hold-model-unavailable-{stage}", stage, "held") for stage in stages),
         ("hold-collection-unavailable", "collecting", "held"),
+        ("expire-held-live", "held", "failed"),
         ("expire-held", "held", "failed"),
         *((f"release-{stage}", "held", stage) for stage in stages),
         *((f"cancel-{stage}", stage, "cancelled") for stage in active),
