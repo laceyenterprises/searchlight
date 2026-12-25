@@ -504,6 +504,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic):
             avoid_domains=topic.sources.avoid,
             resume_async_handle=saved_handle,
             on_async_handle=save_handle if handle_path is not None else None,
+            collection_id=handle_path.stem if handle_path is not None else None,
         )
 
     def capture(url):

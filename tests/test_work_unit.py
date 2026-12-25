@@ -1887,9 +1887,12 @@ def test_settlement_retries_transient_observe(tmp_path, monkeypatch, capsys, rea
 
 
 @pytest.mark.parametrize("admitted", [False, True])
+@pytest.mark.parametrize("reason", ["internal_error", "host", "os"])
 def test_conformance_cleans_up_ambiguous_submit(
-    tmp_path, monkeypatch, capsys, admitted
+    tmp_path, monkeypatch, capsys, admitted, reason
 ):
+    from sew.host import HostUnavailable
+
     clock = FakeClock()
     kernel = TimedConformanceKernel(clock, finish_after=60)
     submit, observe = kernel.submit, kernel.observe
@@ -1900,7 +1903,11 @@ def test_conformance_cleans_up_ambiguous_submit(
         if len(attempted) == 1:
             if admitted:
                 submit(unit, bundle_dir)
-            raise KernelError("internal_error", "reply lost")
+            raise {
+                "internal_error": KernelError("internal_error", "reply lost"),
+                "host": HostUnavailable("reply lost"),
+                "os": OSError("reply lost"),
+            }[reason]
         kernel.finish_after = 0
         return submit(unit, bundle_dir)
 
@@ -1922,7 +1929,13 @@ def test_conformance_cleans_up_ambiguous_submit(
     )
     assert main([*args, "--wait-seconds", "1"]) == 1
     assert capsys.readouterr().out.splitlines()[1:] == [
-        "FAIL first (step 1 submit returned internal_error)",
+        "FAIL first ("
+        + (
+            "step 1 submit returned internal_error"
+            if reason == "internal_error"
+            else "invalid response or fixture files"
+        )
+        + ")",
         "PASS next",
     ]
     assert (tmp_path / attempted[0] / "1" / "finish").exists()

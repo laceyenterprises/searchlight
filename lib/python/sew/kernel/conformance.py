@@ -22,7 +22,9 @@ class VectorFailure(Exception):
     pass
 
 
-_VECTOR_ERRORS = (VectorFailure, KernelError, OSError, TypeError, ValueError)
+_VECTOR_ERRORS = (
+    VectorFailure, KernelError, HostUnavailable, OSError, TypeError, ValueError
+)
 
 
 def _matches(value, expected):
@@ -218,11 +220,10 @@ def _steps(kernel, vector, root, controls, units, submitted, wait):
                 )
                 try:
                     response = kernel.submit(latest, bundle, **retry)
-                except KernelError as exc:
-                    if exc.code == "internal_error":
-                        entry = submitted.setdefault(
-                            uid, _Submitted(unit, ambiguous=True)
-                        )
+                except (KernelError, HostUnavailable, OSError) as exc:
+                    if not isinstance(exc, KernelError) or exc.code == "internal_error":
+                        entry = submitted.setdefault(uid, _Submitted(unit))
+                        entry.ambiguous = True
                         entry.attempts.add(retry.get("retry_after_attempt", 0) + 1)
                     raise
                 entry = submitted.setdefault(uid, _Submitted(unit))

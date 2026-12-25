@@ -1481,6 +1481,88 @@ def test_polled_collection_settles_once(config, monkeypatch, setup, vendor):
         desk.close()
 
 
+@pytest.mark.parametrize("has_usage", [False, True])
+def test_polled_collection_receipt_recovers_after_handle_save(
+    config, monkeypatch, has_usage
+):
+    make, _ = config
+    cfg = make(
+        auth={"mode": "proxy-header+secret", "secret_env": "DESK_TEST_SECRET"},
+        budgets={"monthly_usd": 50, "per_run_usd": 50},
+    )
+    setup = "openai-responses.research"
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
+    methods = []
+
+    class SimulatedCrash(BaseException):
+        pass
+
+    class Provider:
+        def request(self, method, url, **_):
+            methods.append(method)
+            if method == "POST":
+                return HttpResponse(200, {"id": "resp_123", "status": "queued"})
+            if len(methods) == 2:
+                raise SimulatedCrash
+            reply = {"status": "completed", "output_text": "Public standards."}
+            if has_usage:
+                reply["usage"] = {"input_tokens": 100, "output_tokens": 50}
+            return HttpResponse(200, reply)
+
+    def crash_during_call(local, upper, send, meter, **_):
+        # Persist the reservation as usual, then model process death by
+        # omitting _perform's finally block after the handle is saved.
+        local._reserve(upper, False)
+        local._hooks.call_started("interrupted-poll")
+        return send()
+
+    byok = {"openai": uuid4().hex}
+    provider = Provider()
+    desk = Desk(cfg, transport=provider)
+    try:
+        desk.accounts.add("single-user", "researcher", {})
+        work = {**request(), "setups": [setup], "budget": {"max_usd": 50}}
+        planned = desk.make_plan(OWNER, {"request": work})
+        job = desk.launch(
+            OWNER, {"confirm_token": planned["confirm_token"], "byok": byok}
+        )["id"]
+        with monkeypatch.context() as patch:
+            patch.setattr(LocalRun, "_perform", crash_during_call)
+            with pytest.raises(SimulatedCrash):
+                desk._executor.drain()
+        before, _ = desk._job(OWNER, job)
+        assert before["receipt"]["calls"] == []
+    finally:
+        desk.close()
+
+    desk = Desk(cfg, transport=provider)
+    try:
+        desk.resume(OWNER, job, {"byok": byok})
+        desk._executor.drain()
+        record, _ = desk._job(OWNER, job)
+        assert record["state"] == "succeeded"
+        assert record["accounting"] == before["accounting"]
+        spend, reserved = desk.store.budget_totals(OWNER)
+        assert spend["byok"] == 50 and reserved == 0
+        assert methods == ["POST", "GET", "GET"]
+        receipt = json.loads((desk.store.run_dir(job) / "receipt.json").read_bytes())
+        assert receipt["cost_unknown"]
+        assert len(receipt["calls"]) == 1
+        report = desk.report(OWNER, job, None)["json"]["cost_receipt"]
+        assert report["calls"] == receipt["calls"]
+        assert report["calls"][0]["setup"] == setup
+        if has_usage:
+            assert report["tokens"] == receipt["tokens"]
+            assert report["tokens"]["input"] == 100
+            assert report["tokens"]["output"] == 50
+        else:
+            assert report["total_list"]["usd"] is None
+            assert report["unpriced_calls"][0]["call"] == 0
+    finally:
+        desk.close()
+
+
 @pytest.mark.parametrize("bad_replies", [1, 2])
 def test_report_writer_retries_bad_reply(config, monkeypatch, bad_replies):
     make, _ = config
@@ -1850,6 +1932,9 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
         assert "Public evidence." in desk.report(OWNER, identifier, None)["md"]
         assert provider.result_calls == 5
         assert provider.submits == 1
+        assert len(record["receipt"]["calls"]) == 1
+        report = desk.report(OWNER, identifier, None)["json"]["cost_receipt"]
+        assert report["calls"][0]["collection_list_usd"] > 0
     finally:
         desk.close()
 
@@ -1956,11 +2041,23 @@ def test_subscription_agent_can_resume_with_default_call_cap(config, monkeypatch
         desk.close()
 
 
-def test_unsent_model_attempts_release_persisted_allowances(config, monkeypatch):
+@pytest.mark.parametrize("blocked", [False, True])
+def test_unsent_model_attempts_release_persisted_allowances(
+    config, monkeypatch, blocked
+):
+    from sew.insight.run import RequestBlocked
+    from sew.rod.transport import RunTransport
+
     make, _ = config
     monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
     monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
     provider = FakeTransport(exception=ConnectionRefusedError())
+    if blocked:
+
+        def reject(*args, **kwargs):
+            raise RequestBlocked("blocked_term")
+
+        monkeypatch.setattr(RunTransport, "request", reject)
     desk = Desk(make(), transport=provider)
     try:
         planned = desk.make_plan(
@@ -1984,13 +2081,17 @@ def test_unsent_model_attempts_release_persisted_allowances(config, monkeypatch)
         identifier = desk.launch(
             OWNER, {"confirm_token": planned["confirm_token"], "byok": keys}
         )["id"]
-        for _ in range(2):
+        for _ in range(1 if blocked else 2):
             desk._executor.drain()
             run = desk.run(OWNER, identifier, None)
-            assert run["reason"] == "model_temporarily_unavailable"
+            assert run["reason"] == (
+                "never_send_blocked" if blocked else "model_temporarily_unavailable"
+            )
             assert run["accounting"] == {"allowance_usd": 0, "model_calls": 0}
             assert run["receipt"]["cost_unknown"] is False
-            desk.resume(OWNER, identifier, {"byok": keys})
-        desk.cancel(OWNER, identifier)
+            if not blocked:
+                desk.resume(OWNER, identifier, {"byok": keys})
+        if not blocked:
+            desk.cancel(OWNER, identifier)
     finally:
         desk.close()
