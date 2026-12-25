@@ -995,12 +995,15 @@ class Desk:
         units = record.get("cancel_units", ())
         if not units:
             return
+        name = (
+            self._run_kernel(record, document)
+            if table == "jobs"
+            else record.get("kernel")
+        )
+        if self._closing.is_set():
+            return
         try:
-            kernel = self.unit_kernel(
-                self._run_kernel(record, document)
-                if table == "jobs"
-                else record.get("kernel")
-            )
+            kernel = self.unit_kernel(name)
         except TransportError:
             return
         confirmed = set()

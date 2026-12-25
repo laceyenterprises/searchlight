@@ -12,6 +12,7 @@ import json
 import math
 import time
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -163,10 +164,27 @@ def build_unit(route, stage, role, job, files, budget, ref):
     return unit
 
 
+@contextmanager
+def _unit_scratch(root):
+    hold = None
+    try:
+        with TemporaryDirectory(dir=root) as scratch:
+            try:
+                yield scratch
+            except UnitAttachmentUnavailable as exc:
+                # Defer the hold until scratch cleanup has finished.
+                hold = exc
+    except OSError:
+        if hold is None:
+            raise
+    if hold is not None:
+        raise hold
+
+
 def submit_unit(root, unit, files, output, drive, *, attachment_unavailable=None):
     """Submit or reattach to one unit and read its terminal output."""
     Path(root).mkdir(mode=0o700, parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=root) as scratch:
+    with _unit_scratch(root) as scratch:
         bundle, out = Path(scratch) / "bundle", Path(scratch) / "out"
 
         def prepare_bundle(_):

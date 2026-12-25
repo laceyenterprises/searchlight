@@ -1544,7 +1544,8 @@ def test_paid_unit_recovers_from_scratch_failure(team, monkeypatch, fault):
 
 
 @pytest.mark.parametrize(
-    "fault", ["bundle", "collect", "legacy_collect", "read", "cleanup"]
+    "fault",
+    ["bundle", "collect", "legacy_collect", "read", "cleanup", "collect_cleanup"],
 )
 def test_first_wait_scratch_failure_preserves_admitted_unit(team, monkeypatch, fault):
     kernel = FakeKernel(respond)
@@ -1552,6 +1553,8 @@ def test_first_wait_scratch_failure_preserves_admitted_unit(team, monkeypatch, f
     settlements = _track_settlements(monkeypatch)
 
     def no_space(*_, **__):
+        if fault == "collect_cleanup":
+            raise OSError(errno.EIO, "Scratch I/O failure")
         raise OSError(errno.ENOSPC, "Scratch full")
 
     def materialization_failed(**_):
@@ -1572,14 +1575,14 @@ def test_first_wait_scratch_failure_preserves_admitted_unit(team, monkeypatch, f
                 patch.setattr(team_module, "write_bundle", no_space)
             elif fault == "read":
                 patch.setattr(team_module, "read_file", no_space)
-            elif fault == "cleanup":
-                patch.setattr(team_module, "TemporaryDirectory", ScratchCleanupFailure)
-            else:
+            elif fault in {"collect", "legacy_collect", "collect_cleanup"}:
                 patch.setattr(
                     kernel,
                     "collect",
                     materialization_failed if fault == "legacy_collect" else no_space,
                 )
+            if fault in {"cleanup", "collect_cleanup"}:
+                patch.setattr(team_module, "TemporaryDirectory", ScratchCleanupFailure)
             desk._executor.drain()
         record = desk.run(ADMIN, identifier, None)
         if fault == "bundle":
@@ -1604,6 +1607,41 @@ def test_first_wait_scratch_failure_preserves_admitted_unit(team, monkeypatch, f
         _assert_paid_unit(desk, kernel, identifier, uid)
         assert kernel.submissions == [uid]
         assert settlements == [UNIT_USD]
+
+
+@pytest.mark.parametrize("read_code", ["internal_error", "result_unavailable"])
+def test_first_wait_uncertain_submission_settles_unknown_spend(
+    team, monkeypatch, read_code
+):
+    kernel = FakeKernel(respond)
+    cfg = _bounded_agents(team(kernel))
+    settlements = _track_settlements(monkeypatch)
+    submit = kernel.submit
+    reads = []
+
+    def lost_reply(**kwargs):
+        submit(**kwargs)
+        raise KernelError("internal_error", "Submission reply lost")
+
+    def unavailable(app, unit_id):
+        reads.append(unit_id)
+        raise KernelError(read_code, "Unit state unavailable")
+
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        with monkeypatch.context() as patch:
+            patch.setattr(kernel, "submit", lost_reply)
+            patch.setattr(kernel, "observe", unavailable)
+            identifier = _launch(desk, _one_native_call())
+            desk._executor.drain()
+
+        (uid,) = kernel._states
+        assert kernel.submissions == [uid] * 4
+        assert reads == [uid] * 4
+        record = desk.run(ADMIN, identifier, None)
+        assert (record["state"], record["reason"]) == ("failed", "kernel_unavailable")
+        assert record["receipt"]["cost_unknown"]
+        assert settlements == [_one_native_call()["budget"]["max_usd"]]
 
 
 @pytest.mark.parametrize(
@@ -2721,6 +2759,29 @@ def test_lost_admission_cancellation_is_retried_on_restart(team, monkeypatch):
         assert not stored["cancel_units"]
         assert kernel._states[uid]["status"] == "cancelled"
         assert not kernel._outputs
+
+
+def test_cancellation_skips_kernel_lookup_after_shutdown_starts(team, monkeypatch):
+    cfg = _bounded_agents(team(FakeKernel(respond)))
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, _one_native_call())
+        desk._executor.drain()
+        _, owner, record, document = desk.store.rows("jobs", identifier)[0]
+        units = [uuid4().hex]
+        with desk.store.transaction():
+            desk.store.put_job(owner, {**record, "cancel_units": units}, document)
+
+        def start_shutdown(*_):
+            desk._closing.set()
+            return record["kernel"]
+
+        monkeypatch.setattr(desk, "_run_kernel", start_shutdown)
+        monkeypatch.setattr(
+            desk, "unit_kernel", lambda _: pytest.fail("Kernel lookup after shutdown")
+        )
+        desk._cancel_units("jobs", identifier)
+        assert desk.store.rows("jobs", identifier)[0][2]["cancel_units"] == units
 
 
 def test_recovery_cancellations_leave_runs_and_shutdown_available(team, monkeypatch):

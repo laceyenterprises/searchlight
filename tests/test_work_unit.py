@@ -30,6 +30,7 @@ from sew.kernel import (
     unit_id,
 )
 from sew.kernel.contract import (
+    MATERIALIZATION_FAILED,
     decode_json,
     read_json,
     validate,
@@ -1623,6 +1624,23 @@ def test_command_kernel_logs_scrubbed_stderr_on_invalid_reply(caplog):
     assert error.value.code == "internal_error"
     assert "backend unavailable" in caplog.text
     assert "fixture-secret" not in caplog.text
+
+
+@pytest.mark.parametrize(
+    "message, code",
+    [
+        (MATERIALIZATION_FAILED, "result_unavailable"),
+        ("Output path is invalid.", "invalid_request"),
+    ],
+)
+def test_command_kernel_normalizes_legacy_collect_failure(tmp_path, message, code):
+    response = json.dumps({"error": {"code": "invalid_request", "message": message}})
+    command = CommandKernel(
+        [sys.executable, "-c", f"import sys; print({response!r}); sys.exit(1)"]
+    )
+    with pytest.raises(KernelError) as caught:
+        command.collect("searchlight", "a" * 64, tmp_path)
+    assert caught.value.code == code
 
 
 @pytest.mark.parametrize(

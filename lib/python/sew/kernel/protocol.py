@@ -33,6 +33,10 @@ class Kernel(Protocol):
     def describe(self, app: str | None = None) -> dict: ...
 
 
+def _legacy_materialization_failure(code, message):
+    return code == "invalid_request" and message == MATERIALIZATION_FAILED
+
+
 class HostKernel:
     def __init__(self, host=None):
         host = get_host() if host is None else host
@@ -60,7 +64,7 @@ class HostKernel:
             return self._kernel.collect(app=app, unit_id=unit_id, out_dir=out_dir)
         except KernelError as exc:
             # Older kernels used invalid_request for output write failures.
-            if exc.code == "invalid_request" and str(exc) == MATERIALIZATION_FAILED:
+            if _legacy_materialization_failure(exc.code, str(exc)):
                 raise KernelError(
                     "result_unavailable", MATERIALIZATION_FAILED
                 ) from None
@@ -141,6 +145,8 @@ class CommandKernel:
                     or (delay is not None and (type(delay) is not int or delay < 0))
                 ):
                     raise ValueError
+                if op == "collect" and _legacy_materialization_failure(code, message):
+                    raise KernelError("result_unavailable", MATERIALIZATION_FAILED)
                 raise KernelError(
                     code,
                     f"Command kernel returned {code} for {op}.",
