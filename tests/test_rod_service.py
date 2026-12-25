@@ -8,7 +8,7 @@ from http.client import HTTPConnection
 from importlib.resources import files
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from threading import Thread
+from threading import Event, Thread
 from time import monotonic, sleep
 from uuid import uuid4
 
@@ -643,7 +643,45 @@ def test_api_plan_confirmation_and_private_reports(
                 assert canary.encode() not in artifact.read_bytes()
 
 
-def test_topic_admission_replays_only_for_the_same_owner(config):
+def test_run_admission_replays_after_response_loss(config):
+    make, env = config
+    cfg = make(
+        auth={
+            "mode": "proxy-header+secret",
+            "secret_env": "DESK_TEST_SECRET",
+            "unknown_identity": "researcher",
+        }
+    )
+    headers = {
+        "Origin": ORIGIN,
+        "Content-Type": "application/json",
+        "Tailscale-User-Login": "owner",
+        "X-Rod-Proxy-Secret": env["DESK_TEST_SECRET"],
+    }
+    with api(cfg, transport=FakeTransport()) as (call, desk):
+        status, _, planned = call("POST", "/v1/plans", {"request": request()}, headers)
+        assert status == 201
+        admission = {
+            "confirm_token": planned["confirm_token"],
+            "idempotency_key": uuid4().hex,
+        }
+        # The client retries without the original key material after admission.
+        status, _, first = call(
+            "POST", "/v1/runs", {**admission, "byok": {"xai": uuid4().hex}}, headers
+        )
+        assert status == 202
+        status, _, replay = call("POST", "/v1/runs", admission, headers)
+        assert status == 202 and replay["id"] == first["id"]
+        other = {**headers, "Tailscale-User-Login": "other"}
+        assert call("POST", "/v1/runs", admission, other)[0] == 409
+        assert len(desk.store.rows("jobs")) == 1
+        with desk.store.lock:
+            assert desk.store.db.execute(
+                "SELECT id FROM budget_operations WHERE operation = 'run'"
+            ).fetchall() == [(first["id"],)]
+
+
+def test_topic_admission_replays_only_for_the_same_owner(config, monkeypatch):
     make, env = config
     cfg = make(
         auth={
@@ -666,8 +704,31 @@ def test_topic_admission_replays_only_for_the_same_owner(config):
 
     with api(cfg, expander=expand, transport=FakeTransport()) as (call, desk):
         body = {"topic": TOPIC, "idempotency_key": uuid4().hex}
-        status, _, admitted = call("POST", "/v1/topics", body, headers)
+        parsing, release = Event(), Event()
+        parse = desk_module._topic
+
+        def paused_topic(value):
+            if not parsing.is_set():
+                parsing.set()
+                assert release.wait(5)
+            return parse(value)
+
+        monkeypatch.setattr(desk_module, "_topic", paused_topic)
+        first = []
+        in_flight = Thread(
+            target=lambda: first.append(call("POST", "/v1/topics", body, headers))
+        )
+        in_flight.start()
+        try:
+            assert parsing.wait(5)
+            assert call("GET", "/v1/runs", headers=headers)[0] == 200
+            status, _, admitted = call("POST", "/v1/topics", body, headers)
+        finally:
+            release.set()
+            in_flight.join(5)
+        assert not in_flight.is_alive()
         assert status == 202
+        assert first[0][0] == 202 and first[0][2]["id"] == admitted["id"]
         status, _, replay = call("POST", "/v1/topics", body, headers)
         assert status == 202 and replay["id"] == admitted["id"]
         other = {**headers, "Tailscale-User-Login": "other"}

@@ -388,16 +388,21 @@ class Desk:
         if key is None:
             raise RodError("The expansion idempotency key must be a UUID.")
         identifier = uuid5(NAMESPACE_URL, encode(["sew.rod.topic", owner, key])).hex
-        with self.store.lock:
-            rows = self.store.rows("topics", identifier)
-            if rows:
-                _, actual, record, _ = rows[0]
-                if actual != owner:
-                    raise Refusal(409, "The expansion identifier is unavailable.")
-                return record
-            return self._create_topic(owner, body, identifier)
+        replay = self._topic_admission(owner, identifier)
+        if replay is not None:
+            return replay
+        return self._create_topic(owner, body, identifier, replayable=True)
 
-    def _create_topic(self, owner, body, identifier):
+    def _topic_admission(self, owner, identifier):
+        rows = self.store.rows("topics", identifier)
+        if not rows:
+            return None
+        _, actual, record, _ = rows[0]
+        if actual != owner:
+            raise Refusal(409, "The expansion identifier is unavailable.")
+        return record
+
+    def _create_topic(self, owner, body, identifier, *, replayable=False):
         # An expansion accepts a TRP topic in `topic` and the launch settings
         # in `request`, or accepts the expansion settings beside `topic`.
         settings = body.get("request", body)
@@ -444,23 +449,25 @@ class Desk:
                 "max_usd": cap,
             },
         }
-        with self.store.transaction():
-            context = self.store.budget_context(owner)
-            decision = evaluate(options, self.deployment, context)
-            if not decision["available"]:
-                raise RodError(decision["reason"])
-            if not hooks.admit(cap):
-                raise Refusal(409, "The budget did not admit the expansion cap.")
-            self.store.put_topic(
-                owner,
-                record,
-                _draft_document(draft) if retention == "standard" else None,
+        document = _draft_document(draft) if retention == "standard" else None
+        with self.store.lock:
+            with self.store.transaction():
+                if replayable:
+                    replay = self._topic_admission(owner, identifier)
+                    if replay is not None:
+                        return replay
+                context = self.store.budget_context(owner)
+                decision = evaluate(options, self.deployment, context)
+                if not decision["available"]:
+                    raise RodError(decision["reason"])
+                if not hooks.admit(cap):
+                    raise Refusal(409, "The budget did not admit the expansion cap.")
+                self.store.put_topic(owner, record, document)
+            if retention != "standard":
+                self.store.artifacts.put(owner, f"topic:{identifier}", draft)
+            self._expansions.submit(
+                self._expand, owner, draft, options, dict(byok), hooks, record, context
             )
-        if retention != "standard":
-            self.store.artifacts.put(owner, f"topic:{identifier}", draft)
-        self._expansions.submit(
-            self._expand, owner, draft, options, dict(byok), hooks, record, context
-        )
         return record
 
     def _expand(self, owner, draft, options, byok, hooks, record, context):
@@ -545,9 +552,24 @@ class Desk:
         token = body.get("confirm_token")
         if not isinstance(token, str) or len(token) != 32:
             raise Refusal(409, "Invalid or expired confirmation.")
-        entry = self.store.artifacts.get(owner, f"plan:{token}")
-        if entry is None:
-            raise Refusal(409, "Invalid or expired confirmation.")
+        replayable = "idempotency_key" in body
+        if replayable:
+            key = body["idempotency_key"]
+            try:
+                key = UUID(key).hex if isinstance(key, str) else None
+            except ValueError:
+                key = None
+            if key is None:
+                raise RodError("The launch idempotency key must be a UUID.")
+            identifier = uuid5(
+                NAMESPACE_URL, encode(["sew.rod.run", owner, token, key])
+            ).hex
+        else:
+            identifier = uuid4().hex
+        with self.store.lock:
+            entry = self.store.artifacts.get(owner, f"plan:{token}")
+            if entry is None:
+                return self._launch(owner, body, token, identifier, replayable)
         request, _, _, document = entry
         if self.pipeline is run_pipeline and request.keys == "host":
             _acknowledge(request.retention, body)
@@ -561,11 +583,17 @@ class Desk:
                 check_host=True,
             )
         with self.store.lock:
-            return self._launch(owner, body, token)
+            return self._launch(owner, body, token, identifier, replayable)
 
-    def _launch(self, owner, body, token):
-        identifier = uuid4().hex
+    def _launch(self, owner, body, token, identifier, replayable):
         with self.store.transaction():
+            if replayable:
+                rows = self.store.rows("jobs", identifier)
+                if rows:
+                    _, actual, record, _ = rows[0]
+                    if actual != owner:
+                        raise Refusal(409, "The launch identifier is unavailable.")
+                    return record
             entry = self.store.artifacts.get(owner, f"plan:{token}")
             if entry is None:
                 raise Refusal(409, "Invalid or expired confirmation.")

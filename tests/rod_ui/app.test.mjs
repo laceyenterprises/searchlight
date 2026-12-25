@@ -146,7 +146,9 @@ test("a superseded confirmation cannot replace the active launch token", async (
   first.resolve(reply(planned({ confirm_token: "first", key_providers: [] }, plan)));
   await setImmediate();
   app.action("launch");
-  assert.deepEqual(launchBodies, [{ confirm_token: "second" }]);
+  assert.equal(launchBodies.length, 1);
+  assert.equal(launchBodies[0].confirm_token, "second");
+  assert.match(launchBodies[0].idempotency_key, /^[0-9a-f]{32}$/);
 });
 
 test("leaving confirmation discards a late planning failure", async (t) => {
@@ -372,39 +374,66 @@ for (const edit of ["topic", "row"]) {
   });
 }
 
-test("a private topic lost during polling can be expanded again with fresh acknowledgements", async (t) => {
-  let reads = 0;
-  const app = await browser(t, (_, path) => {
-    if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
-    if (path === "/v1/topics/draft") {
-      return ++reads === 1 ? reply({ id: "draft", state: "expanding" }) : reply({ error: "Missing." }, 404);
+for (const outcome of ["missing", "expansion_failed"]) {
+  test(`a private topic with ${outcome} can be expanded again with fresh acknowledgements`, async (t) => {
+    let reads = 0;
+    const app = await browser(t, (_, path) => {
+      if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+      if (path === "/v1/topics/draft") {
+        if (++reads === 1) return reply({ id: "draft", state: "expanding" });
+        return outcome === "missing" ? reply({ error: "Missing." }, 404)
+          : reply({ id: "draft", state: "expanding", reason: outcome });
+      }
+    });
+    beginTopic(app, "no_capture");
+    await setImmediate();
+    app.nextPoll();
+    await setImmediate();
+    assert.equal(app.hasPoll(), false);
+    assert.equal(app.get("status").textContent, "");
+    assert.match(app.get("topic-summary").textContent, /Museum lighting/);
+    if (outcome === "missing") assert.match(app.get("expansion-reasons").textContent, /Expand the topic again/);
+    else assert.match(app.get("error").textContent, /expansion failed/);
+    assert.equal(app.get("expand").disabled, true);
+    const boxes = elements(app.get("expansion-acks")).filter((node) => node.getAttribute("data-ack") !== null);
+    assert.deepEqual(boxes.map((box) => box.checked), [false, false]);
+    for (const box of boxes) {
+      app.emit("expansion-acks", "change", { dataset: { ack: box.getAttribute("data-ack") }, checked: true });
     }
+    app.action("expand");
+    const expansions = app.requests.filter(([, path]) => path === "/v1/topics");
+    assert.equal(expansions.length, 2);
+    const [first, second] = expansions.map(([method, path, body]) => {
+      const { idempotency_key: key, ...settings } = body;
+      assert.match(key, /^[0-9a-f]{32}$/);
+      return { method, path, key, settings };
+    });
+    assert.notEqual(second.key, first.key);
+    assert.deepEqual(second, { ...first, key: second.key });
+    await setImmediate();
   });
-  beginTopic(app, "no_capture");
+}
+
+test("editing an expansion after response loss preserves admission for the normalized topic", async (t) => {
+  let calls = 0;
+  const app = await browser(t, (_, path) => {
+    if (path === "/v1/topics") {
+      if (++calls === 1) throw new TypeError("Response lost.");
+      return reply(proposal);
+    }
+    if (path === "/v1/topics/draft") return reply(proposal);
+  });
+  beginTopic(app);
   await setImmediate();
-  app.nextPoll();
-  await setImmediate();
-  assert.equal(app.hasPoll(), false);
-  assert.equal(app.get("status").textContent, "");
-  assert.match(app.get("topic-summary").textContent, /Museum lighting/);
-  assert.match(app.get("expansion-reasons").textContent, /Expand the topic again/);
-  assert.equal(app.get("expand").disabled, true);
-  const boxes = elements(app.get("expansion-acks")).filter((node) => node.getAttribute("data-ack") !== null);
-  assert.deepEqual(boxes.map((box) => box.checked), [false, false]);
-  for (const box of boxes) {
-    app.emit("expansion-acks", "change", { dataset: { ack: box.getAttribute("data-ack") }, checked: true });
-  }
+  app.action("back-new");
+  app.input("question", "Museum lighting ");
+  app.action("review");
   app.action("expand");
-  const expansions = app.requests.filter(([, path]) => path === "/v1/topics");
-  assert.equal(expansions.length, 2);
-  const [first, second] = expansions.map(([method, path, body]) => {
-    const { idempotency_key: key, ...settings } = body;
-    assert.match(key, /^[0-9a-f]{32}$/);
-    return { method, path, key, settings };
-  });
-  assert.notEqual(second.key, first.key);
-  assert.deepEqual(second, { ...first, key: second.key });
   await setImmediate();
+  const requests = app.requests.filter(([, path]) => path === "/v1/topics");
+  assert.equal(requests.length, 2);
+  assert.deepEqual(requests[0][2], requests[1][2]);
+  assert.equal(app.get("proposals").hidden, false);
 });
 
 for (const [name, value] of [["retention", "no_capture"], ["keys", "byok"]]) {
@@ -694,15 +723,47 @@ test("viewer startup opens Runs without evaluating the research form", async (t)
   ]);
 });
 
-function enterKey(app, provider) {
+function enterKey(app, provider, value = `${provider}-test-key`) {
   const key = app.get(`key-${provider}`);
   key.dataset = { key: provider };
-  key.value = `${provider}-test-key`;
+  key.value = value;
   app.emit("key-rows", "input", key);
 }
 
-for (const timing of ["before starting the next request", "after leaving confirmation"]) {
-  test(`a ZDR launch clears its attestation ${timing}`, async (t) => {
+test("a lost launch response can be recovered without planning a second run", async (t) => {
+  let posted = 0;
+  const app = await browser(t, (method, path) => {
+    if (path === "/v1/plans") return reply(planned({ key_providers: [] }, { retention: "standard", keys: "host" }));
+    if (method === "POST" && path === "/v1/runs") {
+      if (++posted === 1) throw new TypeError("Response lost after commit.");
+      return reply({ id: "admitted", state: "succeeded" });
+    }
+    if (path === "/v1/runs/admitted") return reply({ id: "admitted", state: "succeeded" });
+  });
+  app.input("question", "First?");
+  await app.evaluate();
+  app.action("review");
+  await setImmediate();
+  app.action("launch");
+  await setImmediate();
+  assert.equal(app.get("plan-again").disabled, true);
+  assert.equal(app.get("launch").textContent, "Retry launch");
+  app.action("back-new");
+  app.input("question", "Second?");
+  await app.evaluate();
+  app.action("review");
+  app.action("launch");
+  await setImmediate();
+  assert.equal(app.get("screen-run").hidden, false);
+  assert.equal(app.requests.filter(([, path]) => path === "/v1/plans").length, 1);
+  const requests = app.requests.filter(([method, path]) => method === "POST" && path === "/v1/runs");
+  assert.equal(requests.length, 2);
+  assert.deepEqual(requests[0][2], requests[1][2]);
+});
+
+for (const timing of ["before starting the next request", "after leaving confirmation", "after replacing the key"]) {
+  const expectation = timing === "after replacing the key" ? "preserves the new attestation" : "clears its attestation";
+  test(`a ZDR launch ${expectation} ${timing}`, async (t) => {
     const firstLaunch = deferred();
     const app = await browser(t, (method, path, body) => {
       if (path === "/v1/plans") {
@@ -731,6 +792,17 @@ for (const timing of ["before starting the next request", "after leaving confirm
     assert.equal(app.get("plan-again").disabled, true);
     app.click(app.get("plan-again"));
     assert.equal(app.requests.filter(([, path]) => path === "/v1/plans").length, 1);
+    if (timing === "after replacing the key") {
+      app.click(app.get("nav-keys"));
+      enterKey(app, "openai", "replacement-key");
+      app.emit("key-rows", "change", { name: "self_attested", value: "openai", checked: true });
+      firstLaunch.resolve(reply({ id: "first", state: "succeeded" }));
+      await setImmediate();
+      app.click(app.get("nav-keys"));
+      assert.equal(app.get("attest-openai").checked, true);
+      assert.match(app.get("admitted-run").textContent, /Open admitted run first/);
+      return;
+    }
     if (timing === "before starting the next request") {
       firstLaunch.resolve(reply({ id: "first", state: "succeeded" }));
       await setImmediate();
