@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Searchlight research desk</title>
+<link rel="stylesheet" href="/static/desk.css">
+<script type="module" src="/static/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the current screen</a>
+<header class="top">
+  <h1>Searchlight research desk</h1>
+  <p id="who" class="who"></p>
+  <nav aria-label="Desk screens">
+    <ul>
+      <li><button type="button" data-screen="new" id="nav-new">New research</button></li>
+      <li><button type="button" data-screen="runs" id="nav-runs">Runs</button></li>
+      <li><button type="button" data-screen="keys" id="nav-keys" hidden>Keys</button></li>
+      <li><button type="button" data-screen="admin" id="nav-admin" hidden>Admin</button></li>
+    </ul>
+  </nav>
+</header>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="admitted-run" aria-live="polite"></div>
+<p id="error" class="error" role="alert"></p>
+<noscript><p class="error">The research desk needs JavaScript from this desk to run.</p></noscript>
+<main id="main">
+
+<section id="screen-new" aria-labelledby="new-heading">
+  <h2 id="new-heading" tabindex="-1">New research</h2>
+  <p id="budget" class="hint"></p>
+  <div id="new-form">
+    <div id="kit-options"></div>
+    <div class="field">
+      <label for="question">Question</label>
+      <textarea id="question" data-field="question" rows="3" aria-describedby="question-hint question-reason"></textarea>
+      <p id="question-hint" class="hint">One question per line, up to ten. For a topic, describe it here.</p>
+      <p id="question-reason" class="reason"></p>
+    </div>
+    <div class="option">
+      <input type="checkbox" id="topic" name="topic">
+      <label for="topic">This is a topic: expand it into questions for me to review</label>
+    </div>
+    <div id="intake" class="intake"></div>
+    <p id="intake-reason" class="reason"></p>
+    <div class="field">
+      <label for="never-send">Never send</label>
+      <input id="never-send" data-field="never_send" type="text" autocomplete="off" aria-describedby="never-send-hint">
+      <p id="never-send-hint" class="hint">Terms that must never reach a vendor, separated by commas.</p>
+    </div>
+    <div id="route-options"></div>
+    <div id="provider-options"></div>
+    <div id="diligence-options"></div>
+    <div class="columns">
+      <div id="retention-options"></div>
+      <div id="key-options"></div>
+      <div id="sharing-options"></div>
+    </div>
+    <div class="launchbar">
+      <div id="estimate"></div>
+      <div class="field cap">
+        <label for="max-usd">Cap (USD)</label>
+        <input id="max-usd" data-field="max_usd" type="text" inputmode="decimal" autocomplete="off">
+      </div>
+      <button type="button" id="review" class="primary" data-action="review" aria-describedby="new-reasons">Review →</button>
+    </div>
+    <div id="new-reasons" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="screen-review" aria-labelledby="review-heading" hidden>
+  <h2 id="review-heading" tabindex="-1">Review the questions</h2>
+  <div id="expansion">
+    <p id="topic-summary" class="summary"></p>
+    <div class="field">
+      <label for="topic-id">Topic ID</label>
+      <input id="topic-id" data-field="topic_id" type="text" autocomplete="off" aria-describedby="topic-id-hint">
+      <p id="topic-id-hint" class="hint">Lowercase letters, digits and hyphens. Leave empty to use the suggestion.</p>
+    </div>
+    <p id="expansion-cap"></p>
+    <div id="expansion-acks"></div>
+    <div id="expansion-reasons" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" data-action="back-new">← Back</button>
+      <button type="button" id="expand" class="primary" data-action="expand" aria-describedby="expansion-reasons">Expand topic</button>
+    </div>
+  </div>
+  <div id="proposals" hidden>
+    <div id="proposal-table"></div>
+    <div class="actions">
+      <button type="button" data-action="add-question">+ Add a question</button>
+      <button type="button" id="freeze-questions" data-action="freeze">Freeze questions</button>
+    </div>
+    <p id="expansion-cost"></p>
+    <div id="frozen-estimate"></div>
+    <div id="review-reasons" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" id="review-next" class="primary" data-action="confirm" aria-describedby="review-reasons" disabled>Next →</button>
+    </div>
+  </div>
+</section>
+
+<section id="screen-confirm" aria-labelledby="confirm-heading" hidden>
+  <h2 id="confirm-heading" tabindex="-1">Confirm and launch</h2>
+  <div id="confirm-body"></div>
+  <div id="confirm-acks"></div>
+  <div id="launch-reasons" aria-live="polite"></div>
+  <div class="actions">
+    <button type="button" data-action="back-new">← Back</button>
+    <button type="button" id="plan-again" data-action="confirm">Plan again</button>
+    <button type="button" id="launch" class="primary" data-action="launch" aria-describedby="launch-reasons" disabled>Launch</button>
+  </div>
+</section>
+
+<section id="screen-run" aria-labelledby="run-heading" hidden>
+  <h2 id="run-heading" tabindex="-1">Run</h2>
+  <div id="run-body"></div>
+</section>
+
+<section id="screen-report" aria-labelledby="report-heading" hidden>
+  <h2 id="report-heading" tabindex="-1">Report</h2>
+  <div id="downloads" class="actions" role="group" aria-label="Downloads"></div>
+  <div id="report-body"></div>
+</section>
+
+<section id="screen-runs" aria-labelledby="runs-heading" hidden>
+  <h2 id="runs-heading" tabindex="-1">Runs</h2>
+  <div class="actions"><button type="button" data-action="refresh-runs">Refresh</button></div>
+  <div id="runs-body"></div>
+</section>
+
+<section id="screen-keys" aria-labelledby="keys-heading" hidden>
+  <h2 id="keys-heading" tabindex="-1">Your API keys (this browser tab only)</h2>
+  <p>Keys go with each launch, topic expansion, key check or resume that needs them. The desk holds them in server memory for that request only, never writes them to disk or logs, and forgets them when it ends. This page keeps them in memory only and forgets them when the tab closes.</p>
+  <div id="key-rows"></div>
+  <p id="self-attest-note" class="hint">“My account has ZDR” is your own statement about this key, for this run only. Reports label it “self-attested”. Searchlight cannot check it, except where a provider's API shows it.</p>
+  <div class="actions">
+    <button type="button" data-action="check-keys" aria-describedby="check-hint">Check keys</button>
+    <button type="button" data-action="forget-keys">Forget keys</button>
+  </div>
+  <p id="check-hint" class="hint">Checks use a free or minimal call per provider. A check shows that a key works, not that its account has ZDR.</p>
+</section>
+
+<section id="screen-admin" aria-labelledby="admin-heading" hidden>
+  <h2 id="admin-heading" tabindex="-1">Admin</h2>
+  <section aria-labelledby="admin-users-heading">
+    <h3 id="admin-users-heading">Users</h3>
+    <div id="admin-users"></div>
+    <div class="inline-form" role="group" aria-label="Add a user">
+      <div class="field"><label for="new-login">Login</label><input id="new-login" type="text" autocomplete="off"></div>
+      <div class="field"><label for="new-role">Role</label><select id="new-role"><option value="researcher">researcher</option><option value="viewer">viewer</option><option value="admin">admin</option></select></div>
+      <div class="field"><label for="new-monthly">Monthly USD (optional)</label><input id="new-monthly" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="new-per-run">Per-run USD (optional)</label><input id="new-per-run" type="text" inputmode="decimal" autocomplete="off"></div>
+      <button type="button" data-action="add-user">+ Add user</button>
+    </div>
+  </section>
+  <section aria-labelledby="admin-providers-heading">
+    <h3 id="admin-providers-heading">Providers</h3>
+    <div id="admin-providers"></div>
+    <button type="button" data-action="save-providers">Save provider availability</button>
+  </section>
+  <section aria-labelledby="admin-zdr-heading">
+    <h3 id="admin-zdr-heading">ZDR attestations (team accounts only)</h3>
+    <div id="admin-zdr"></div>
+    <div class="inline-form" role="group" aria-label="Add an attestation">
+      <div class="field"><label for="zdr-provider">Provider</label><select id="zdr-provider"></select></div>
+      <div class="field"><label for="zdr-account">Host account label</label><input id="zdr-account" type="text" autocomplete="off"></div>
+      <div class="field"><label for="zdr-note">Note</label><input id="zdr-note" type="text" autocomplete="off"></div>
+      <div class="field"><label for="zdr-credential">Credential (optional)</label><input id="zdr-credential" type="text" autocomplete="off"></div>
+      <button type="button" data-action="add-attestation">+ Attest</button>
+    </div>
+  </section>
+  <section aria-labelledby="admin-models-heading">
+    <h3 id="admin-models-heading">Models</h3>
+    <div id="admin-models"></div>
+    <div class="inline-form" role="group" aria-label="Set a model default">
+      <div class="field"><label for="model-role">Role</label><input id="model-role" type="text" autocomplete="off"></div>
+      <div class="field"><label for="model-class">Worker class</label><input id="model-class" type="text" autocomplete="off"></div>
+      <div class="field"><label for="model-id">Model</label><input id="model-id" type="text" autocomplete="off"></div>
+      <button type="button" data-action="add-model">Set default</button>
+    </div>
+  </section>
+  <section aria-labelledby="admin-audit-heading">
+    <h3 id="admin-audit-heading">Audit</h3>
+    <p class="hint">The last 50 launches, cancels, shares and admin changes.</p>
+    <div id="admin-audit"></div>
+  </section>
+</section>
+
+</main>
+</body>
+</html>

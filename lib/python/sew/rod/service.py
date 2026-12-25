@@ -9,6 +9,7 @@ import stat
 from contextlib import ExitStack
 from fcntl import LOCK_EX, LOCK_NB, flock
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib.resources import files
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from .desk import Desk, Refusal, missing
@@ -19,6 +20,31 @@ from .request import RodError, decode_json
 
 _LIMIT = 1024 * 1024
 _ID = re.compile(r"[a-f0-9]{32}\Z")
+# The checkbox UI: same-origin module scripts and styles only, no inline code.
+UI_POLICY = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
+    "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
+_ASSET_TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".mjs": "text/javascript; charset=utf-8",
+}
+_ASSET = re.compile(r"/static/([a-z][a-z0-9-]*\.(?:css|mjs))\Z")
+
+
+def ui_asset(path):
+    """Return the packaged file name and type for a UI path, or None."""
+    if path == "/":
+        name = "index.html"
+    elif match := _ASSET.fullmatch(path):
+        name = match.group(1)
+    else:
+        return None
+    resource = files(__package__).joinpath("static", name)
+    if not resource.is_file():
+        return None
+    return resource, _ASSET_TYPES[name[name.rindex(".") :]]
 
 
 class DeskHandler(BaseHTTPRequestHandler):
@@ -36,18 +62,41 @@ class DeskHandler(BaseHTTPRequestHandler):
             body = (
                 encode(value) if content_type == "application/json" else value
             ).encode("utf-8")
+        except ValueError:
+            return
+        self._send(status, body, content_type, HTML_POLICY)
+
+    def _send(self, status, body, content_type, policy, headers=()):
+        try:
             self.close_connection = True
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", HTML_POLICY)
+            self.send_header("Content-Security-Policy", policy)
+            for name, value in headers:
+                self.send_header(name, value)
             self.send_header("Connection", "close")
             self.end_headers()
             self.wfile.write(body)
         except (OSError, ValueError):
             pass
+
+    def _asset(self, asset):
+        resource, content_type = asset
+        self._send(
+            200,
+            resource.read_bytes(),
+            content_type,
+            UI_POLICY,
+            (
+                ("Referrer-Policy", "no-referrer"),
+                ("X-Frame-Options", "DENY"),
+                ("Cross-Origin-Opener-Policy", "same-origin"),
+                ("Cross-Origin-Resource-Policy", "same-origin"),
+            ),
+        )
 
     def _header(self, name):
         values = self.headers.get_all(name, failobj=[])
@@ -120,6 +169,11 @@ class DeskHandler(BaseHTTPRequestHandler):
                 raise missing()
             if self.command == "GET" and route.path == "/healthz":
                 self._reply(200, {"ok": True})
+                return
+            # The page shell and its code hold no data, so they load before
+            # sign-in and show the desk's own refusal from /v1/catalog.
+            if self.command == "GET" and (asset := ui_asset(route.path)):
+                self._asset(asset)
                 return
             identity = self._identity()
             user = self.server.desk.authenticate(identity)
@@ -201,6 +255,8 @@ class DeskHandler(BaseHTTPRequestHandler):
                 return self._reply(201, desk.make_plan(owner, body))
             if path == "/v1/runs":
                 return self._reply(202, desk.launch(owner, body))
+            if path == "/v1/runs/recover":
+                return self._reply(200, desk.recover_launch(owner, body))
         parts = path.split("/")
         if (
             len(parts) not in (4, 5)

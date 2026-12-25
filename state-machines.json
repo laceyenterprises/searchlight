@@ -1047,7 +1047,7 @@
           "maxDurationSeconds": 3600,
           "overdueRecipient": "Research desk",
           "enforcement": "present",
-          "deadEndEvidence": "An unused confirmation expires after one hour or a restart."
+          "deadEndEvidence": "An unused confirmation expires after one hour or a restart. Owner-scoped launch recovery retires the unused confirmation when it finds no admitted run."
         },
         {
           "name": "queued",

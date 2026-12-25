@@ -2,6 +2,8 @@
 
 Team-mode topic admission requires a kernel. If the desk loses access to the kernel before building the queued expansion unit, it settles the expansion with reason `kernel_unavailable`. When the desk restarts, unfinished topic expansions receive `not_resumable`. The desk preserves standard drafts and existing failure reasons and settles only the interrupted operations.
 
+Launch recovery returns the run already admitted for the owner and original attempt. When no run was admitted, recovery retires the unused confirmation under the launch lock so a delayed request cannot admit it.
+
 Standard Desk jobs enter `held` with `model_temporarily_unavailable` when transient model retries run out, or `collection_temporarily_unavailable` when a transient collection failure leaves a cell without usable evidence. The owner can resume from completed checkpoints using the remaining caps and original wall-clock deadline. The admission stays open during the hold. The desk holds a run with its unit ID and any pending reservation when it cannot acquire the kernel on resume, read a saved unit, or collect an admitted unit result after retries. Live waits, resume and restart settle expired holds as `failed` with `deadline_exceeded`. The desk requests cancellation of pending host work and retries unconfirmed cancellations when it restarts. Restart preserves unexpired provider holds, and private jobs can only recover unfinished operations as `failed` with reason `not_resumable`. Finished private jobs keep their terminal state and receipt.
 
 Private runs skip transient collection outages and can finish when another cell yields usable evidence.

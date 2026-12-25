@@ -39,11 +39,16 @@ class MemoryArtifacts:
                 self._schedule(ttl)
 
     def get(self, owner, artifact_id):
+        return self.get_with_ttl(owner, artifact_id)[0]
+
+    def get_with_ttl(self, owner, artifact_id):
         with self._lock:
             entry = self._entries.get(artifact_id)
-            if entry is not None and entry[0] == owner and entry[1] > self._clock():
-                return copy.deepcopy(entry[2])
-            return None
+            if entry is not None and entry[0] == owner:
+                remaining = entry[1] - self._clock()
+                if remaining > 0:
+                    return copy.deepcopy(entry[2]), remaining
+            return None, None
 
     def discard(self, owner, artifact_id):
         with self._lock:
