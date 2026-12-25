@@ -27,6 +27,7 @@ from .credentials import DirectKeyUnavailable, RunKeys
 from .deployment import ModelRoute, pool_route, pooled, unit_agent
 from .estimate import GRADE_TOKENS, QUERY_TOKENS, REPORT_TOKENS, STEP_ROLES
 from .jobs import TERMINAL, encode
+from .options import provider_option
 from .report import render_bundle
 from .report_cost import call_charge, cost_receipt
 from .request import RodError, decode_json
@@ -191,6 +192,12 @@ class RunControl:
                         observed = None
                     attached.append(replace(item, observed=observed))
                 planned = attached
+            # A submit can be admitted before the host returns its first State.
+            active.update(
+                item.unit["unit_id"]
+                for item in planned
+                if item.observed is None or item.observed["status"] not in TERMINAL
+            )
             results = list(
                 run_units(
                     kernel,
@@ -278,39 +285,48 @@ def _targets(document, deployment):
 
 
 def validate_execution(document, deployment, kernel=None):
-    """Refuse a team-mode run whose roles have no worker class or kernel.
+    """Check team routes and provider availability before sending units.
 
     `kernel` returns the run's unit kernel. It is checked only when the run
     sends units, so a refusal comes before any provider call.
     """
     if not pooled(deployment, document["retention"], document["keys"]):
         return
-    units = False
+    routes = []
     try:
         for step in document["steps"]:
             if "model" in step and step["id"] in STEP_ROLES:
-                units = True
-                pool_route(
-                    deployment,
-                    STEP_ROLES[step["id"]],
-                    judge="agreement"
-                    if step["id"] == "rubric_agreement"
-                    else "primary",
+                routes.append(
+                    pool_route(
+                        deployment,
+                        STEP_ROLES[step["id"]],
+                        judge="agreement"
+                        if step["id"] == "rubric_agreement"
+                        else "primary",
+                    ).model_route
                 )
         for setup in _setups(document, deployment):
             if setup.route == "agent":
-                units = True
                 if not unit_agent(setup):
                     raise RodError("This agent setup is not a pool unit.")
-                pool_route(
-                    deployment,
-                    "agent",
-                    vendor=setup.provider,
-                    pinned=setup.profile.params.get("model"),
+                routes.append(
+                    pool_route(
+                        deployment,
+                        "agent",
+                        vendor=setup.provider,
+                        pinned=setup.profile.params.get("model"),
+                    ).model_route
                 )
     except RodError:
         raise TransportError("kernel_unavailable") from None
-    if units and kernel is not None:
+    request = SimpleNamespace(retention=document["retention"], keys=document["keys"])
+    for route in routes:
+        option = provider_option(
+            request, deployment, route.provider, route.route, route.execution
+        )
+        if not option["available"]:
+            raise RodError(option["reason"])
+    if routes and kernel is not None:
         kernel()
 
 

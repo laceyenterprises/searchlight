@@ -559,8 +559,10 @@ def unit_expansion(kernel, root, route, job, *, stopping, track_unit):
             if "cache_write" in tokens:
                 usage["cache_write"] = tokens["cache_write"]
         if result["status"] != "succeeded":
-            raise ExpansionFailure(
-                f"The expansion unit {result['status']} ({result.get('reason')})."
+            return ExpansionReply(
+                None,
+                usage or None,
+                f"The expansion unit {result['status']} ({result.get('reason')}).",
             )
         value = replies[0] if isinstance(replies, list) and replies else None
         if not isinstance(value, dict):

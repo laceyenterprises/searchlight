@@ -630,6 +630,31 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
     observe = kernel.observe
     observations = []
 
+    if not settled:
+        uid = kernel.units[0]["unit_id"]
+        reservation = recorded["accounting"]["pending_units"]
+        failed_reads = []
+
+        def unavailable(**kwargs):
+            failed_reads.append(kwargs["unit_id"])
+            raise KernelError("internal_error", "Host read unavailable")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(kernel, "observe", unavailable)
+            with api(cfg, transport=NoModelTransport()) as (_, desk):
+                desk._executor.drain()
+                _, _, held, _ = desk.store.rows("jobs", identifier)[0]
+                assert (held["state"], held["reason"]) == (
+                    "held",
+                    "collection_temporarily_unavailable",
+                )
+                assert held["accounting"]["pending_units"] == reservation
+                assert held["accounting"]["model_calls"] == 1
+                assert failed_reads == [uid] * 4
+                assert kernel.submissions == [uid]
+                assert kernel._states[uid]["status"] == "succeeded"
+                assert not held.get("cancel_units")
+
     def observe_with_transient_failure(**kwargs):
         observations.append(kwargs["unit_id"])
         if len(observations) == 1:
@@ -638,6 +663,8 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
 
     monkeypatch.setattr(kernel, "observe", observe_with_transient_failure)
     with api(cfg, transport=NoModelTransport()) as (_, desk):
+        if not settled:
+            desk.resume(ADMIN, identifier, {})
         desk._executor.drain()
         _, _, recorded, _ = desk.store.rows("jobs", identifier)[0]
         assert recorded["state"] == "succeeded", recorded
@@ -715,6 +742,39 @@ def test_deadline_cancels_a_held_unit(team, monkeypatch, restart):
         desk.close()
 
 
+def test_deadline_cancels_unit_after_lost_admission_reply(team, monkeypatch):
+    kernel = FakeKernel(respond, holds=1)
+    submit = kernel.submit
+    now = time.monotonic()
+    monkeypatch.setattr(pipeline, "time", SimpleNamespace(monotonic=lambda: now))
+
+    def lose_reply(**kwargs):
+        nonlocal now
+        assert submit(**kwargs)["status"] == "held"
+        now += 61
+        raise KernelError("internal_error", "Host admission reply lost")
+
+    monkeypatch.setattr(kernel, "submit", lose_reply)
+    cfg = _bounded_agents(team(kernel))
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(
+            desk,
+            {
+                **request(keys="host"),
+                "routes": ["agent"],
+                "setups": ["grok-native.research"],
+                "budget": {"max_usd": 40, "deadline_minutes": 1},
+            },
+        )
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert (record["state"], record["reason"]) == ("failed", "deadline_exceeded")
+        (uid,) = kernel.submissions
+        assert kernel._states[uid]["status"] == "cancelled"
+        assert not kernel._outputs
+
+
 @pytest.mark.parametrize(
     "stage,hold,attempts,nested_timeout",
     [
@@ -780,6 +840,20 @@ def test_owner_resume_retries_failed_units(
                 "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
             ).fetchone()
             assert float(charged) == work["budget"]["max_usd"]
+
+
+def test_provider_disabled_after_queue_prevents_team_submission(team, monkeypatch):
+    kernel = FakeKernel(respond)
+    cfg = team(kernel)
+    with api(cfg, transport=NoModelTransport()) as (call, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        admin = client(call, cfg, "admin")
+        identifier = _launch(desk, _writer_run(monkeypatch))
+        assert desk.run(ADMIN, identifier, None)["state"] == "queued"
+        assert admin("PATCH", "/v1/admin/providers", {"anthropic": False})[0] == 200
+        desk._executor.drain()
+        assert desk.run(ADMIN, identifier, None)["state"] == "failed"
+        assert kernel.submissions == []
 
 
 def test_admin_writer_default_reaches_next_unit_and_refusal_fails_first(
@@ -1014,6 +1088,16 @@ def test_team_topic_retries_failed_cancellation_on_restart(team, monkeypatch):
         finally:
             desk.close()
 
+    with monkeypatch.context() as patch:
+        patch.setattr(kernel, "cancel", lambda **_: kernel._states[uid])
+        desk = _desk(cfg)
+        try:
+            ((_, _, stored, _),) = desk.store.rows("topics", record["id"])
+            assert kernel._states[uid]["status"] == "held"
+            assert stored["cancel_units"] == [uid]
+        finally:
+            desk.close()
+
     desk = _desk(cfg)
     try:
         assert kernel._states[uid]["status"] == "cancelled"
@@ -1118,6 +1202,68 @@ def test_capped_model_failure_keeps_provider_usage(team, tmp_path, monkeypatch):
     (usage,) = result["usage"]
     assert (usage["tokens_in"], usage["tokens_out"]) == (120, 30)
     assert list_price(result, cfg.deployment.prices) > 0
+
+
+@pytest.mark.parametrize("expansion", [False, True])
+def test_truncated_unit_settles_reported_usage(team, monkeypatch, expansion):
+    stage = "rod-query-writer" if expansion else "rod-writer"
+
+    class TruncatingKernel(FakeKernel):
+        truncated = None
+
+        def submit(self, **kwargs):
+            state = super().submit(**kwargs)
+            if self.truncated is None and kwargs["unit"]["stage"] == stage:
+                self.truncated = state["unit_id"]
+                state.update(status="failed", reason="max_output_tokens_exhausted")
+            return state
+
+        def collect(self, **kwargs):
+            result = super().collect(**kwargs)
+            if kwargs["unit_id"] == self.truncated:
+                result.pop("cost")
+                result.update(
+                    status="failed",
+                    reason="max_output_tokens_exhausted",
+                    outputs=[],
+                    checkpoint={},
+                )
+                self.amount = list_price(result, cfg.deployment.prices)
+            return result
+
+    kernel = TruncatingKernel(respond)
+    cfg = team(kernel)
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        if expansion:
+            identifier = desk.create_topic(
+                ADMIN, {"topic": TOPIC, "retention": "standard", "keys": "host"}
+            )["id"]
+            desk._expansions.drain()
+            record = desk.topic(ADMIN, identifier, None)
+            assert record["reason"] == "expansion_failed"
+            assert record["receipt"]["cost_usd"] == pytest.approx(kernel.amount)
+            total = kernel.amount
+        else:
+            identifier = _launch(desk, _writer_run(monkeypatch))
+            desk._executor.drain()
+            record = desk.run(ADMIN, identifier, None)
+            assert record["state"] == "succeeded", record
+            assert not record["receipt"]["cost_unknown"]
+            writer_ids = [unit["unit_id"] for unit in kernel.by_role("writer")]
+            assert len(writer_ids) == 3 and writer_ids[0] == kernel.truncated
+            for uid in writer_ids:
+                (attempt,) = [
+                    row for row in record["receipt"]["calls"] if row.get("unit") == uid
+                ]
+                assert attempt["model_list_usd"] == pytest.approx(
+                    kernel.amount if uid == kernel.truncated else UNIT_USD
+                )
+            total = sum(row["usd"] for row in record["pool_cost"])
+        (charged,) = desk.store.db.execute(
+            "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
+        ).fetchone()
+        assert float(charged) == pytest.approx(total)
 
 
 def test_team_model_harness_refuses_unenforceable_output_limit(monkeypatch):
