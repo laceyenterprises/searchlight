@@ -321,6 +321,7 @@ class HarnessJudgeTransport:
         subscription_only: bool = False,
         worker_class_auth: Callable[[], Mapping] | None = None,
         environment: Mapping[str, str] | None = None,
+        codex_unit_auth=None,
         cancel_event=None,
         work_unit: bool = False,
     ) -> None:
@@ -341,6 +342,7 @@ class HarnessJudgeTransport:
         self.subscription_only = subscription_only
         self.worker_class_auth = worker_class_auth
         self.environment = environment
+        self.codex_unit_auth = codex_unit_auth
         self.cancel_event = cancel_event
         self.work_unit = work_unit
         self.worker_class_stop = None
@@ -585,9 +587,13 @@ class HarnessJudgeTransport:
             claude_provider = None
             if self.harness_id == "claude-code" and auth_source == "broker":
                 claude_provider = self.claude_broker_provider
-            surface = prepare_arm_spawn(
-                config, cwd, source_env, harness_auth=auth_source
-            )
+            if self.codex_unit_auth is not None:
+                surface = self.codex_unit_auth.prepare_spawn(config, cwd)
+                broker_tokens.extend(self.codex_unit_auth.secrets)
+            else:
+                surface = prepare_arm_spawn(
+                    config, cwd, source_env, harness_auth=auth_source
+                )
             config = replace(
                 config, harness_args=surface.harness_args, env=dict(surface.env)
             )
@@ -658,17 +664,8 @@ class HarnessJudgeTransport:
             if auth_source == "broker":
                 child_env.pop("ANTHROPIC_API_KEY", None)
                 child_env.pop("OPENAI_API_KEY", None)
-            if (
-                self.work_unit
-                and self.environment is not None
-                and self.harness_id == "codex"
-                and auth_source == "account"
-                and not self.subscription_only
-            ):
-                key = child_env.pop("OPENAI_API_KEY", None)
-                login = Path(surface.env["CODEX_HOME"]) / "auth.json"
-                if key and not login.is_file():
-                    child_env["CODEX_API_KEY"] = key
+            if self.codex_unit_auth is not None and self.codex_unit_auth.api_key:
+                child_env["CODEX_API_KEY"] = self.codex_unit_auth.api_key
             if self.subscription_only:
                 for key in (
                     "ANTHROPIC_API_KEY",
