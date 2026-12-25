@@ -197,7 +197,16 @@ def test_static_javascript_never_writes_markup_or_evaluates_strings():
     }
     for name, text in sources.items():
         for label, pattern in forbidden.items():
-            assert not re.search(pattern, text), f"{name} uses {label}"
+            checked = text
+            if name == "app.mjs" and label == "browser storage":
+                # Only the pending launch identifier slot may use tab storage.
+                checked = re.sub(
+                    r"window\.sessionStorage\.(?:getItem|setItem|removeItem)"
+                    r"\(launchStorageKey\(\)(?=[,)])",
+                    "launchStorageAccess(",
+                    checked,
+                )
+            assert not re.search(pattern, checked), f"{name} uses {label}"
         imports = re.findall(
             r"^\s*import\b[^;]*?from\s+[\"']([^\"']+)[\"']", text, re.M
         )

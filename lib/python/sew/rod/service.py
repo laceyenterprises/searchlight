@@ -255,6 +255,8 @@ class DeskHandler(BaseHTTPRequestHandler):
                 return self._reply(201, desk.make_plan(owner, body))
             if path == "/v1/runs":
                 return self._reply(202, desk.launch(owner, body))
+            if path == "/v1/runs/recover":
+                return self._reply(200, desk.recover_launch(owner, body))
         parts = path.split("/")
         if (
             len(parts) not in (4, 5)

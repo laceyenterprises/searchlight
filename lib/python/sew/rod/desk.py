@@ -548,23 +548,47 @@ class Desk:
             raise RodError("Provide a provider and key.")
         return check_key(body["provider"], body.get("key"), transport=transport)
 
-    def launch(self, owner, body):
+    @staticmethod
+    def _launch_admission(owner, body):
         token = body.get("confirm_token")
         if not isinstance(token, str) or len(token) != 32:
             raise Refusal(409, "Invalid or expired confirmation.")
+        key = body.get("idempotency_key")
+        try:
+            key = UUID(key).hex if isinstance(key, str) else None
+        except ValueError:
+            key = None
+        if key is None:
+            raise RodError("The launch idempotency key must be a UUID.")
+        return token, uuid5(NAMESPACE_URL, encode(["sew.rod.run", owner, token, key])).hex
+
+    def _admitted_run(self, owner, identifier):
+        rows = self.store.rows("jobs", identifier)
+        if not rows:
+            return None
+        _, actual, record, _ = rows[0]
+        if actual != owner:
+            raise Refusal(409, "The launch identifier is unavailable.")
+        return record
+
+    def recover_launch(self, owner, body):
+        token, identifier = self._launch_admission(owner, body)
+        # Share the launch lock so a delayed POST cannot admit after recovery
+        # reports that the original attempt did not produce a run.
+        with self.store.lock:
+            record = self._admitted_run(owner, identifier)
+            if record is None:
+                self.store.artifacts.discard(owner, f"plan:{token}")
+            return {"run": record}
+
+    def launch(self, owner, body):
         replayable = "idempotency_key" in body
         if replayable:
-            key = body["idempotency_key"]
-            try:
-                key = UUID(key).hex if isinstance(key, str) else None
-            except ValueError:
-                key = None
-            if key is None:
-                raise RodError("The launch idempotency key must be a UUID.")
-            identifier = uuid5(
-                NAMESPACE_URL, encode(["sew.rod.run", owner, token, key])
-            ).hex
+            token, identifier = self._launch_admission(owner, body)
         else:
+            token = body.get("confirm_token")
+            if not isinstance(token, str) or len(token) != 32:
+                raise Refusal(409, "Invalid or expired confirmation.")
             identifier = uuid4().hex
         with self.store.lock:
             entry = self.store.artifacts.get(owner, f"plan:{token}")
@@ -588,11 +612,8 @@ class Desk:
     def _launch(self, owner, body, token, identifier, replayable):
         with self.store.transaction():
             if replayable:
-                rows = self.store.rows("jobs", identifier)
-                if rows:
-                    _, actual, record, _ = rows[0]
-                    if actual != owner:
-                        raise Refusal(409, "The launch identifier is unavailable.")
+                record = self._admitted_run(owner, identifier)
+                if record is not None:
                     return record
             entry = self.store.artifacts.get(owner, f"plan:{token}")
             if entry is None:

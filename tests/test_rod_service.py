@@ -672,8 +672,21 @@ def test_run_admission_replays_after_response_loss(config):
         assert status == 202
         status, _, replay = call("POST", "/v1/runs", admission, headers)
         assert status == 202 and replay["id"] == first["id"]
+        recovery = "/v1/runs/recover"
         other = {**headers, "Tailscale-User-Login": "other"}
         assert call("POST", "/v1/runs", admission, other)[0] == 409
+        assert call("POST", recovery, admission, other)[2] == {"run": None}
+        status, _, recovered = call("POST", recovery, admission, headers)
+        assert status == 200 and recovered["run"]["id"] == first["id"]
+
+        status, _, pending = call("POST", "/v1/plans", {"request": request()}, headers)
+        assert status == 201
+        unadmitted = {**admission, "confirm_token": pending["confirm_token"]}
+        for _ in range(2):
+            status, _, result = call("POST", recovery, unadmitted, headers)
+            assert status == 200 and result == {"run": None}
+        # Recovery won the race against a delayed launch request.
+        assert call("POST", "/v1/runs", unadmitted, headers)[0] == 409
         assert len(desk.store.rows("jobs")) == 1
         with desk.store.lock:
             assert desk.store.db.execute(

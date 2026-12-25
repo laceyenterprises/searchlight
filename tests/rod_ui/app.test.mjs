@@ -15,7 +15,7 @@ const deferred = () => {
   return { promise, resolve };
 };
 
-async function browser(t, route, listing = catalog()) {
+async function browser(t, route, listing = catalog(), storage = new Map()) {
   const doc = createDocument();
   const createElement = doc.createElement;
   doc.createElement = (tag) => {
@@ -66,6 +66,11 @@ async function browser(t, route, listing = catalog()) {
   t.mock.method(globalThis, "clearTimeout", (id) => timers.delete(id));
   globalThis.document = doc;
   globalThis.window = {
+    sessionStorage: {
+      getItem: (key) => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+      removeItem: (key) => storage.delete(key),
+    },
     addEventListener: (type, handler) => windowEvents.set(type, handler),
     fetch: async (path, { method, body }) => {
       const data = body && JSON.parse(body);
@@ -173,6 +178,7 @@ test("topic polling backs off on temporary errors and clears its error after rec
       reads += 1;
       if (reads === 1) throw new TypeError("Offline");
       if (reads === 2) return reply({ error: "Unavailable." }, 503);
+      if (reads === 3) return new Response("<html>temporary proxy page</html>");
       return reply({ id, state: "awaiting_review", reviewed: { questions: ["Which standard applies?"] } });
     }
   });
@@ -186,6 +192,8 @@ test("topic polling backs off on temporary errors and clears its error after rec
   await setImmediate();
   assert.equal(app.get("error").textContent, "Unavailable.");
   assert.equal(app.nextPoll(), 2000);
+  await setImmediate();
+  assert.equal(app.nextPoll(), 4000);
   await setImmediate();
   assert.equal(app.get("error").textContent, "");
   assert.equal(app.get("proposals").hidden, false);
@@ -436,6 +444,22 @@ test("editing an expansion after response loss preserves admission for the norma
   assert.equal(app.get("proposals").hidden, false);
 });
 
+test("a delivered expansion remains attached after a whitespace-only edit", async (t) => {
+  const app = await browser(t, (_, path) => {
+    if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+    if (path === "/v1/topics/draft") return reply(proposal);
+  });
+  beginTopic(app);
+  await setImmediate();
+  app.action("back-new");
+  app.input("question", "Museum lighting ");
+  app.action("review");
+  assert.equal(app.get("proposals").hidden, false);
+  assert.equal(app.get("expand").disabled, true);
+  app.action("expand");
+  assert.equal(app.requests.filter(([, path]) => path === "/v1/topics").length, 1);
+});
+
 for (const [name, value] of [["retention", "no_capture"], ["keys", "byok"]]) {
   test(`changing ${name} detaches a frozen draft and preserves the topic`, async (t) => {
     const app = await browser(t, (_, path, body) => {
@@ -503,6 +527,7 @@ test("run polling recovers from a server error and stops when the run finishes",
     if (path === "/v1/runs") return reply({ runs: [{ id }] });
     if (path === `/v1/runs/${id}`) {
       if (++reads === 1) return reply({ error: "Unavailable." }, 503);
+      if (reads === 2) return new Response("<html>temporary proxy page</html>");
       return reply({ id, state: "succeeded" });
     }
   });
@@ -512,6 +537,8 @@ test("run polling recovers from a server error and stops when the run finishes",
   await setImmediate();
   assert.equal(app.get("error").textContent, "Unavailable.");
   assert.equal(app.nextPoll(), 2000);
+  await setImmediate();
+  assert.equal(app.nextPoll(), 4000);
   await setImmediate();
   assert.equal(app.get("error").textContent, "");
   assert.match(app.get("run-body").textContent, /succeeded/);
@@ -881,3 +908,43 @@ for (const end of ["expiry", "discard", "navigation"]) {
     assert.equal(app.requests.filter(([, path]) => path.endsWith("format=md")).length, end === "discard" ? 1 : 0);
   });
 }
+
+
+test("reload recovers a committed launch before allowing another plan", async (t) => {
+  const storage = new Map();
+  let admission;
+  const app = await browser(t, (_, path, body) => {
+    if (path === "/v1/plans") return reply(planned({ confirm_token: "original" }));
+    if (path === "/v1/runs") {
+      admission = body;
+      throw new TypeError("Response lost.");
+    }
+  }, catalog(), storage);
+  app.input("question", "Museum lighting");
+  app.action("review");
+  await setImmediate();
+  app.action("launch");
+  await setImmediate();
+  assert.equal(storage.size, 1);
+  const persisted = JSON.parse([...storage.values()][0]);
+  assert.deepEqual(persisted, {
+    confirm_token: admission.confirm_token,
+    idempotency_key: admission.idempotency_key,
+  });
+  const run = { id: "original-run", state: "succeeded" };
+  let recoveries = 0;
+  const reloaded = await browser(t, (_, path, body) => {
+    if (path === "/v1/runs/recover") {
+      assert.deepEqual(body, persisted);
+      if (++recoveries === 1) return reply({ error: "Unavailable." }, 503);
+      return reply({ run });
+    }
+    if (path === "/v1/runs/original-run") return reply(run);
+  }, catalog(), storage);
+  assert.equal(storage.size, 1);
+  reloaded.action("review");
+  await setImmediate();
+  assert.equal(storage.size, 0);
+  assert.equal(reloaded.get("screen-run").hidden, false);
+  assert.equal(reloaded.requests.some(([, path]) => path === "/v1/plans" || path === "/v1/runs"), false);
+});
