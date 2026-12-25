@@ -333,6 +333,7 @@ def run_pipeline(control, document, byok):
             record_probe=save_probe,
             before_send=control.check,
             current_deployment=lambda: control.desk.deployment,
+            admission_lock=control.desk.store.lock,
         )
         local = None
         try:

@@ -39,7 +39,7 @@ from .jobs import cli_audit, prepare_state_root
 from .options import ExpansionOptions, catalog, kit_catalog
 from .planner import plan
 from .request import RodError, decode_json, load_request, read_json
-from .transport import RunTransport, TransportError, model_target
+from .transport import CallAdmissionRefused, RunTransport, TransportError, model_target
 
 
 def _state_dir(kind: str) -> Path:
@@ -109,7 +109,9 @@ def _record_receipt(receipt: dict) -> None:
     )
 
 
-def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
+def _direct_expansion(
+    call: ExpansionCall, *, current_deployment=None, admission_lock=None
+) -> ExpansionReply:
     """Send one direct OpenAI request with no tools, redirects or retries."""
     if call.target.provider != "openai" or call.target.execution != "api":
         raise ExpansionNotSent(
@@ -144,6 +146,8 @@ def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
                 [target],
                 guard=call.guard,
                 cap=call.options.max_usd,
+                current_deployment=current_deployment,
+                admission_lock=admission_lock,
                 transport=UrllibTransport(
                     follow_redirects=False, return_http_errors=True
                 ),
@@ -159,6 +163,8 @@ def _direct_expansion(call: ExpansionCall) -> ExpansionReply:
                 response = transport.request(
                     "POST", target.url, headers={}, json_body=body, timeout_seconds=60
                 )
+            except CallAdmissionRefused as exc:
+                raise ExpansionNotSent(str(exc)) from None
             except TransportError as exc:
                 raise ExpansionFailure(str(exc)) from None
             if response.status_code == 429:

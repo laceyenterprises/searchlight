@@ -6,6 +6,7 @@ import copy
 import re
 import time
 from collections.abc import Mapping
+from contextlib import nullcontext
 from contextvars import ContextVar
 from dataclasses import dataclass
 from hashlib import sha256
@@ -47,6 +48,10 @@ class TransportError(RodError):
 
 class ProviderTransportUnavailable(OSError):
     """The outbound transport returned no HTTP response."""
+
+
+class CallAdmissionRefused(TransportError):
+    """Current deployment policy refused the call before provider dispatch."""
 
 
 @dataclass(frozen=True)
@@ -327,6 +332,7 @@ class RunTransport:
         deadline=None,
         before_send=None,
         current_deployment=None,
+        admission_lock=None,
     ):
         if request.keys != keys.mode:
             raise TransportError("key_mode_mismatch")
@@ -334,6 +340,7 @@ class RunTransport:
         self._deployment = deployment
         # Admin revocations and provider changes apply to the next ZDR send.
         self._current = current_deployment or (lambda: deployment)
+        self._admission_lock = admission_lock
         self._keys = keys
         self._transport = transport or direct_transport()
         self._guard = guard
@@ -369,12 +376,8 @@ class RunTransport:
                 raise RodError(option["reason"])
             if request.retention == "zdr":
                 rule = self._rule(target)
-                if request.keys == "host" and rule.basis == "account_attested":
-                    digest = deployment.host_account_keys.get(target.credential)
-                    if digest is not None:
-                        key, _ = keys.resolve(target.credential)
-                        if sha256(key.encode()).hexdigest() != digest:
-                            raise TransportError("zdr_attestation_required")
+                if not self._host_key_attested(target, rule, deployment):
+                    raise TransportError("zdr_attestation_required")
                 if target.provider == "firecrawl" and (
                     endpoint.path,
                     target.route,
@@ -407,13 +410,23 @@ class RunTransport:
     def _rule(self, target):
         return find_rule(self._deployment, target.provider, target.route)
 
-    def _stop(self, reason):
-        self._failed = reason
-        raise TransportError(reason)
+    def _host_key_attested(self, target, rule, deployment):
+        """Whether this run's host key is the one bound to the account attestation."""
+        if self._keys.mode != "host" or rule.basis != "account_attested":
+            return True
+        digest = deployment.host_account_keys.get(target.credential)
+        if digest is None:
+            return True
+        key, _ = self._keys.resolve(target.credential)
+        return sha256(key.encode()).hexdigest() == digest
 
-    def _send(self, target, method, url, headers, body, timeout, *, meter=None):
-        if self._before_send is not None:
-            self._before_send()
+    def _stop(self, reason, error=TransportError):
+        self._failed = reason
+        raise error(reason)
+
+    def _send(
+        self, target, method, url, headers, body, timeout, *, meter=None, rule=None
+    ):
         key, _ = self._keys.resolve(target.credential)
         headers = {
             name: value
@@ -422,11 +435,6 @@ class RunTransport:
         }
         if self._keys.contains([url, headers, body]):
             self._stop("credential_in_content")
-        if self._deadline is not None:
-            remaining = self._deadline - time.monotonic()
-            if remaining <= 0:
-                self._stop("deadline_exceeded")
-            timeout = min(timeout, remaining)
         supplied_headers = {name.lower() for name in headers}
         defaults = {
             name: value
@@ -435,8 +443,33 @@ class RunTransport:
         }
         response = None
         call_id = uuid4().hex if meter is not None else None
-        if call_id is not None:
-            self._hooks.call_started(call_id)
+        # Desk admin updates share this lock. A call admitted here may finish
+        # under the old policy, but provider I/O must never hold the desk lock.
+        lock = self._admission_lock if rule is not None else None
+        with lock if lock is not None else nullcontext():
+            if rule is not None:
+                current = self._current()
+                option = provider_option(
+                    self._request,
+                    current,
+                    target.provider,
+                    target.route,
+                    "api",
+                    credential=target.credential,
+                )
+                if not option["available"]:
+                    self._stop("zdr_route_unavailable", CallAdmissionRefused)
+                if not self._host_key_attested(target, rule, current):
+                    self._stop("zdr_attestation_required", CallAdmissionRefused)
+            if self._before_send is not None:
+                self._before_send()
+            if self._deadline is not None:
+                remaining = self._deadline - time.monotonic()
+                if remaining <= 0:
+                    self._stop("deadline_exceeded")
+                timeout = min(timeout, remaining)
+            if call_id is not None:
+                self._hooks.call_started(call_id)
         try:
             response = self._transport.request(
                 method,
@@ -539,16 +572,6 @@ class RunTransport:
             self._stop("unplanned_provider_route")
         rule = None
         if self._request.retention == "zdr":
-            option = provider_option(
-                self._request,
-                self._current(),
-                target.provider,
-                target.route,
-                "api",
-                credential=target.credential,
-            )
-            if not option["available"]:
-                self._stop("zdr_route_unavailable")
             rule = self._rule(target)
             json_body = apply_controls(target, rule, json_body)
         self._guard.check([url, dict(headers), json_body])
@@ -560,6 +583,7 @@ class RunTransport:
             json_body,
             timeout_seconds,
             meter=self.meter_http.get(),
+            rule=rule,
         )
         if response is None:
             raise ProviderTransportUnavailable("provider_transport_unavailable")

@@ -2,6 +2,8 @@ import json
 import socket
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from hashlib import sha256
+from uuid import uuid4
 
 import pytest
 
@@ -10,8 +12,8 @@ from sew.providers import CredentialResolver, HttpResponse
 from sew.rod import cli
 from sew.rod import credentials as rod_credentials
 from sew.rod.budget import NO_BUDGET, BudgetContext
-from sew.rod.deployment import Deployment, ZdrRule
-from sew.rod.drafts import ExpansionReply, expand, freeze
+from sew.rod.deployment import Attestation, Deployment, ZdrRule
+from sew.rod.drafts import ExpansionNotSent, ExpansionReply, expand, freeze
 from sew.rod.options import ExpansionOptions
 from sew.rod.planner import plan
 from sew.rod.request import RodError, validate_request
@@ -542,3 +544,41 @@ def test_expansion_storage_failure_keeps_paid_questions(
     else:
         assert json.loads(captured.out)["questions"][0]["text"] == QUESTION
         assert f"Could not save expansion {failure}" in captured.err
+
+
+def test_rotated_host_key_refuses_zdr_expansion_at_zero_cost(deployment, monkeypatch):
+    attested, rotated = uuid4().hex, uuid4().hex
+    deployment = replace(
+        deployment,
+        zdr={("openai", "model"): ZdrRule("account_attested", {"store": False})},
+        host_accounts={"openai": "fixture-account"},
+        host_account_keys={"openai": sha256(attested.encode()).hexdigest()},
+        attestations=(Attestation("openai", "fixture-account", "fixture-admin"),),
+    )
+
+    class Resolver:
+        def resolve(self, _name):
+            return rotated, "fixture"
+
+    class Transport:
+        def __init__(self, **_kwargs):
+            pass
+
+        def request(self, *_args, **_kwargs):
+            pytest.fail("A rotated host key reached the provider")
+
+    monkeypatch.setattr(rod_credentials, "CredentialResolver", Resolver)
+    monkeypatch.setattr(cli, "UrllibTransport", Transport)
+    hooks, receipts = Hooks(), []
+    with pytest.raises(ExpansionNotSent, match="enable provider ZDR"):
+        expand(
+            TOPIC,
+            deployment,
+            model=cli._direct_expansion,
+            options=ExpansionOptions(retention="zdr", keys="host"),
+            hooks=hooks,
+            record_receipt=receipts.append,
+            **ACKS,
+        )
+    assert hooks.events[-1][0] == "finished" and hooks.events[-1][2] == 0.0
+    assert receipts[0]["cost_usd"] == 0.0
