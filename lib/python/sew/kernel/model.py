@@ -101,7 +101,7 @@ def judge_model(unit, harness, cancelled, **options):
             elif code == "budget_killed":
                 raise RunnerStop("failed", "max_tokens_exhausted") from None
             else:
-                raise RunnerStop("failed", "runner_failure") from None
+                raise RunnerStop("failed", "runner_failure") from exc
         usage = transport.usage
         if usage is None:
             raise RunnerStop("failed", "runner_failure")

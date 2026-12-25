@@ -639,7 +639,8 @@ class HarnessJudgeTransport:
                     self._fail_broker_auth(cwd / "broker-log", tuple(broker_tokens))
 
             binary = resolve_binary(config, source_env)
-            argv = protocol.argv(binary, config, cwd / "last.txt")
+            last_message = cwd / "last.txt"
+            argv = protocol.argv(binary, config, last_message)
             if self.harness_id == "claude-code":
                 argv += ["--tools", ""]
             else:
@@ -816,8 +817,8 @@ class HarnessJudgeTransport:
             summary = protocol.summarize(
                 events,
                 _redact_tokens(
-                    (cwd / "last.txt").read_text()
-                    if (cwd / "last.txt").exists()
+                    last_message.read_text(encoding="utf-8")
+                    if last_message.exists()
                     else None,
                     secrets,
                 ),
