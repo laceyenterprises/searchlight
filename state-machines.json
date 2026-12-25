@@ -2334,7 +2334,6 @@
     ],
     "kernel/submission.py": [
       "(held['status'], held['attempt']) == ('held', state['attempt'])",
-      "poll.state['status'] in TERMINAL",
       "poll.state['status'] not in TERMINAL",
       "result['status'] != poll.state['status']",
       "self.state['status'] != 'held'",

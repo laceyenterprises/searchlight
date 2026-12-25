@@ -8,6 +8,8 @@ Standard Desk jobs enter `held` with `model_temporarily_unavailable` when transi
 
 Private runs skip transient collection outages and can finish when another cell yields usable evidence.
 
+The shared submission poller observes work-unit state and collects results. It backs off and retries `internal_error` and `result_unavailable` without requiring the last observed state to be terminal. These retries leave the work unit's lifecycle state to the kernel.
+
 <!-- smv:state-machines:start -->
 
 ### State machine contracts
