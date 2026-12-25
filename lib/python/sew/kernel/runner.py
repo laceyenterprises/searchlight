@@ -8,6 +8,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -66,6 +67,22 @@ class RunnerStop(Exception):
         self.reason = reason
         self.retry_at = retry_at
         super().__init__(reason or status)
+
+
+def _report_adapter_error(exc: Exception) -> None:
+    # Use the innermost Searchlight frame's code metadata. Exception messages,
+    # source lines and frame locals can include payloads or credentials.
+    location = "runner:call"
+    trace = exc.__traceback__
+    while trace is not None:
+        frame = trace.tb_frame
+        module = frame.f_globals.get("__name__", "")
+        if module.startswith("sew."):
+            location = f"{module.rsplit('.', 1)[-1]}:{frame.f_code.co_name}"
+        trace = trace.tb_next
+    print(
+        f"sew-unit: adapter error {type(exc).__name__} at {location}", file=sys.stderr
+    )
 
 
 def code_ref() -> str | None:
@@ -227,10 +244,12 @@ def execute_program(
                 if reply_by_digest is not None
                 else model(payload, remaining_tokens, remaining_seconds)
             )
-        except RunnerStop:
+        except RunnerStop as stop:
+            if stop.reason == "runner_failure":
+                _report_adapter_error(stop.__cause__ or stop)
             raise
-        except Exception:
-            # Adapter errors may contain private diagnostics.
+        except Exception as exc:
+            _report_adapter_error(exc)
             raise RunnerStop("failed", "runner_failure") from None
         if (
             not unit["allow_model_change"]
