@@ -1345,7 +1345,7 @@ def test_pipeline_query_writer_dispatch(team, monkeypatch):
             {
                 **request(keys="host"),
                 "routes": ["search_writer"],
-                "setups": ["brave.search"],
+                "setups": ["brave.search.split"],
             },
         )
         desk._executor.drain()
