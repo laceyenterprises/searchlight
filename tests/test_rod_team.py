@@ -1226,7 +1226,14 @@ def test_truncated_unit_settles_reported_usage(team, monkeypatch, expansion):
                     status="failed",
                     reason="max_output_tokens_exhausted",
                     outputs=[],
-                    checkpoint={},
+                    checkpoint={
+                        row["call_digest"]: {
+                            "value": None,
+                            "raw": [],
+                            "error": "max_output_tokens_exhausted",
+                        }
+                        for row in result["usage"]
+                    },
                 )
                 self.amount = list_price(result, cfg.deployment.prices)
             return result

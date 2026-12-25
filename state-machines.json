@@ -2443,6 +2443,7 @@
     ],
     "rod/pipeline.py": [
       "cell.get('status') in {'ok', 'partial'}",
+      "item.observed['status'] not in TERMINAL",
       "outcome = {1: 'page_verified', 0: 'unsupported', None: 'uncaptured' if url else 'uncited'}[verdict]",
       "outcomes = Counter({key: 0 for key in ('page_verified', 'unsupported', 'uncaptured', 'uncited')})",
       "page['status'] == 'captured'",
