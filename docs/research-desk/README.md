@@ -1,6 +1,34 @@
 # Research desk
 
-The research desk plans requests from explicit questions or reviewed topic drafts. Use `hq-sew` in a managed checkout or `sew` from a standalone installation.
+Use the research desk in your browser to run cited research, review the evidence and download a report. The public profile uses your own provider API keys. Use `hq-sew` in a managed checkout or `sew` from a standalone installation.
+
+[Run research](#run-research) · [Retention](#retention-and-provider-policy) · [Public deployment](#public-deployment) · [Threat model](#threat-model) · [CLI and API](#plan-a-request)
+
+## Run research
+
+1. Sign in through the desk's identity-aware proxy. Choose the kit that fits your question.
+
+   | Kit | When to choose it |
+   | --- | --- |
+   | GTM | Company, market or competitive research. Add the relevant market and region. |
+   | Legal | Research that starts with statutes, regulations, court opinions or official guidance. Supply a jurisdiction and an as-of date. Reports carry a legal research disclaimer. |
+   | Practitioner | How people do the work in practice. The kit prefers practitioner and community sources. |
+   | Technical | Research about software, tools and implementations. The kit prefers primary documentation. |
+   | General | A question without a specialist source preference. |
+
+2. Enter a question or ask the desk to expand a topic. Topic expansion is a separately capped provider call. Review, revise and freeze the proposed questions before planning. Use **Never send** for terms the desk should block from outbound research requests.
+3. Select research types and providers. A **research endpoint** writes an answer directly. **Search + writer** pulls sources from a search provider and uses a model to write from them. Greyed-out choices show their reasons. The **Agent** route is disabled in the public profile.
+
+   | Diligence | What it does |
+   | --- | --- |
+   | Quick answer | One setup and a cited answer. |
+   | Cited report | One or two setups and a separate model check of citation support. |
+   | Verified report | Two to four setups, page verification of claims, and checks for agreement, conflicts and source quality. |
+   | Publication grade | An option on Verified. Uses two judge vendors and adds a grade card and cost receipt. Standard runs can also download the evidence pack. |
+
+4. Choose retention and enter the API keys for the providers you selected, including any writer or judge shown in the plan. **Check keys** makes a free or minimal provider call to check access. The result says whether the key works. For ZDR, review the separate provider basis. Select **My account has ZDR** only when the account behind that exact key has the required arrangement.
+5. Review the estimate and set a spend cap. For No capture and ZDR, read and tick both acknowledgement boxes before the first call, including topic expansion. Launch the run and watch progress in the desk.
+6. Review the grade card and receipt. Download Markdown, JSON or HTML, which you can print to PDF. Save an ephemeral report before it expires or choose **Discard** to clear it immediately. A saved download is your own copy.
 
 ## Plan a request
 
@@ -86,13 +114,15 @@ Estimates apply the relevant private workload bounds at list price, falling back
 
 ## Retention and provider policy
 
-| Mode | Searchlight retention | Provider policy |
+| Mode | What Searchlight keeps | What providers keep |
 | --- | --- | --- |
-| `standard` | Standard evidence and report retention | The provider's normal terms apply. |
-| `no_capture` | Content-free receipt on disk. Report held in memory for its owner for one hour after the run or until discard. | The provider's normal terms apply. |
-| `zdr` | The same in-memory handling as no capture. | Only routes with a ZDR basis for the paying account are offered. |
+| Standard | The request, checkpoints, captured evidence, report and receipt. A standard BYOK run that needs to resume after a restart asks for its keys again. The run can be shared with other enrolled users if you choose team sharing. | Each provider applies the policy for the paying account, endpoint and features. |
+| No capture | A content-free receipt on disk. Research content stays in memory. The report is owner-only for one hour after completion, or until discarded. A restart loses in-memory work. | The same provider policy as Standard. |
+| Zero data retention (ZDR) | The same Searchlight behavior as No capture. The receipt also records the basis used for each provider. | Each selected route must have a ZDR basis for the key paying for that call. See the table below. |
 
-No-capture and ZDR runs use private sharing and direct API-key access through the in-process Local runner. They require both retention acknowledgements at launch or topic expansion. Evidence and reports from these runs cannot be reproduced or re-graded. Reading a report leaves it available to the owner until expiry. An interrupted run becomes `failed` with reason `not_resumable`. On restart, finished runs retain their terminal receipt and their in-memory reports expire. If the process exits before it can save the failure, startup recovers the `running` receipt. See the [private state model](../data-model/research-desk.md).
+No capture and ZDR runs cannot be reproduced or re-graded. They require both retention acknowledgements before launch or topic expansion and use direct API keys through the Local runner. Reading the report leaves it available until discard or expiry. The desk keeps operational account, budget and audit records, including identity, action, timing and charges. It keeps BYOK keys in request or run memory in every mode. The page keeps keys in the open tab's memory.
+
+On restart, interrupted No capture and ZDR runs become `failed` with reason `not_resumable`. Finished runs retain their terminal receipt and their in-memory reports expire. See the [private state model](../data-model/research-desk.md).
 
 ### Provider registry
 
@@ -115,6 +145,25 @@ For Firecrawl the run probes Search with `enterprise: [zdr]` and Scrape with `ze
 The `rod.byok_self_attestation` deployment setting controls whether self-attestation is available. The request's `zdr_self_attested` list applies only to its BYOK keys. The receipt stores the basis label. For host keys, an admin names the paying account and selects its configured host credential. The desk binds the statement to that credential at enrollment and checks the binding before sending run content. Renew the attestation after rotating a key. Separate credentials, such as `brave-answers`, need their own binding. Revoking a provider and account removes all bindings for that pair. A running ZDR job rechecks the current statements and provider availability before each content send, so a revocation or a disabled provider stops it with `zdr_route_unavailable`. Disabling a provider takes effect for standard and no-capture runs when they next enter the pipeline, including after restart. A standard run that needs a disabled provider is held with `provider_disabled` and can resume after an admin enables it.
 
 The provider registry tracks available documentation and account statements. Direct citation fetches contact source sites over HTTPS and hold returned pages in memory. Site operators can see requests to their pages.
+
+### Provider retention
+
+The Standard and No capture column describes the behavior the desk accepts in both modes. Providers can keep query or output content, abuse logs, or state for particular features under their own terms. Check the linked provider documentation and your account agreement for retention periods and exceptions. The desk uses the route rules in the [ZDR registry](../../config/rod/zdr.yaml).
+
+| Provider | Standard and No capture | ZDR |
+| --- | --- | --- |
+| Anthropic | The account's API policy covers prompts and completions. | Requires self-attestation for the paying key. The desk disables non-ZDR features such as batch and files. [Policy](https://platform.claude.com/docs/en/build-with-claude/zero-data-retention) |
+| OpenAI | The account's API policy covers abuse logs and any application state retained by the endpoint. | Requires self-attestation. The desk uses `store: false` where supported and disables stored state and background features. [Policy](https://platform.openai.com/docs/guides/your-data) |
+| xAI | The team's API policy applies to requests and responses. | The account or team must enable ZDR. The desk checks `x-zero-data-retention` on a content-free probe and each response. [Policy](https://docs.x.ai/developers/enterprise/zero-data-retention) |
+| Gemini API | Gemini API data terms govern prompts, responses and service logs. | Unavailable in the desk. `store: false` alone leaves provider retention in effect. [Policy](https://ai.google.dev/gemini-api/docs/zdr) |
+| Parallel | The account and endpoint policies cover queries, extracts and research task state. | EU Search in Basic mode and EU Extract in Fast mode qualify by endpoint. Research requires self-attestation. [Policy](https://docs.parallel.ai/resources/eu-data-residency) |
+| Exa | The account's plan governs search and research data. | Requires self-attestation for an eligible Growth or Enterprise account. The desk disables Websets and research continuation. [Plans](https://exa.ai/pricing) |
+| Tavily | The account and endpoint policies cover queries and research tasks. | Unavailable in the desk. [Research API](https://docs.tavily.com/documentation/api-reference/endpoint/research) |
+| Brave | Search API terms and the account's plan govern query retention. | Requires self-attestation for an enterprise account with ZDR. [Search API](https://brave.com/search/api/) |
+| Perplexity | The account and endpoint policies govern query and response retention. | Requires self-attestation for a covered account and eligible model. The agent API has no eligible route. [Policy](https://docs.perplexity.ai/docs/sonar/data-retention) |
+| Firecrawl | The account and endpoint policies cover search and scrape data and research thread state. | Search and Scrape require a ZDR-enabled team. The desk sends route-specific ZDR controls and probes each used route before sending research content. Research is unavailable. [Search and Scrape controls](https://github.com/firecrawl/firecrawl/blob/main/apps/elixir-sdk/openapi.json) |
+
+A self-attestation states that the user checked the paying account. Only the provider can change its retention policy. A report shows whether the basis came from an attestation, an endpoint default or a provider check.
 
 ## Review a topic draft
 
@@ -153,7 +202,7 @@ For no capture or ZDR, pass both `--ack-no-retention` and `--ack-non-reproducibl
 
 ### Use the browser page
 
-Open the desk's root URL in a browser: `http://127.0.0.1:8765/` in single-user mode, or the proxy's address in a shared deployment. `GET /` serves the page and `GET /static/{file}` serves its stylesheet and module scripts from the installed package. These files contain no desk data, so they load before sign-in. Every data call still requires the proxy identity. The page files use a stricter Content-Security-Policy than the API: scripts, styles, images and connections must come from the desk's own origin, and inline code, form submission and framing are blocked. They also send `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and same-origin opener and resource policies.
+Open the desk's root URL in a browser at `http://127.0.0.1:8765/` in single-user mode or at the proxy's address in a shared deployment. `GET /` serves the page and `GET /static/{file}` serves its stylesheet and module scripts from the installed package. These files contain no desk data, so they load before sign-in. Data calls in shared deployments require the proxy identity. The page's Content-Security-Policy allows scripts, styles, images and connections from the desk's own origin and blocks inline code, form submission and framing. The page and its assets send `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and same-origin opener and resource policies. The public profile also sends these headers on API responses and adds HSTS and a Permissions Policy disabling camera, microphone and geolocation.
 
 The page has these screens: New research, Review questions (for a topic), Confirm, Run, Report, Runs, Keys and, for admins, Admin. Every option, greyed-out choice and reason comes from `GET /v1/catalog` and `POST /v1/options/evaluate`. The page calls evaluate again after each change. Each provider row shows the ZDR basis label from the evaluation. A topic draft must be expanded, reviewed and frozen before the page asks for an estimate. Before expansion, the page shows the expansion cap. Under no capture or ZDR it also shows the two acknowledgements.
 
@@ -244,13 +293,40 @@ These routes require an enrolled admin. Use the same JSON and origin checks for 
 | `PATCH /v1/admin/models` | Pass changes in the same nested format. Each pair must be in `rod.worker_classes`, with a non-empty model ID. Team mode reads the default when it builds each unit, so a change applies from the next unit. Local runs keep the setup and existing model defaults. |
 | `GET /v1/admin/audit` | Returns the 50 most recent `audit` entries, newest first, with the user, action, plan digest, cost, timestamp and `target`. Launch cost starts at zero and cancel records the settled cost. Admin changes have no run digest or cost. Their `target` names the changed login, the sorted provider IDs or model roles, or `provider/account` for an attestation. First-use enrollment records `enroll` with the new login. |
 
+## Public deployment
+
+`hq-sew rod serve --profile public` selects the public profile. In an installed environment, use `sew rod serve --profile public`. The flag takes `team` or `public` and overrides `rod.profile` for that invocation. Set `rod.profile: public` in the desk config as well so offline commands such as `sew rod users add` select the same standalone state. Use `SEW_CONFIG` for the config and `SEW_STATE_ROOT` for a dedicated, private state root. Keep the public desk's state separate from any existing team desk. [Config reference](#deployment-settings-and-python-interfaces)
+
+JSON uploads are capped at 1 MiB. Public response bodies, including reports and evidence packs, are capped at 32 MiB. A body over either cap gets a `413` with a short error. If a report bundle is too large, individual report formats use the same cap and may fit separately. Each proxy-authenticated identity gets 180 API requests per fixed minute window. The desk returns `429` with `Retry-After` when an identity exhausts its quota or the process is tracking 10,000 identities in the window. These counters are in memory and reset on restart. `/healthz` and the static UI shell bypass desk authentication and rate counting. Research APIs require proxy credentials.
+
+### Container recipe
+
+The [Compose recipe](../../deploy/rod/compose.yaml) uses the proxy's network namespace. Copy the [sample desk config](../../deploy/rod/desk.example.yaml) to private storage, replace the example origin with your proxy's HTTPS origin, and set `ROD_DESK_CONFIG` to the config file. Set `ROD_PROXY_IMAGE` to the chosen identity-aware proxy image and supply a private Compose override for its TLS, sign-in and ingress configuration.
+
+- Point the proxy upstream at `http://127.0.0.1:8765` inside that shared namespace. Only the proxy's TLS listener belongs in any ingress or port mapping. Keep the desk's `network_mode: service:proxy` and recreate the desk if the proxy container is replaced.
+- Use the `desk-state` volume for persistent data. The image runs as UID and GID `10001`. Keep the volume writable by that identity and outside the proxy container. With a Unix-socket deployment, share only the private socket directory with the trusted proxy and verify it can connect with the required ownership and modes.
+- Inject the shared secret into both services at runtime. Supply the proxy's upstream header rules through its private configuration. Keep rendered configuration, environment dumps and request capture out of operational logs.
+- Create the first admin from the desk environment with `sew rod users add --login "$ROD_ADMIN_LOGIN" --role admin`. In Compose, run that command via `docker compose exec desk`. Use the exact identity the proxy sends. Admins can then manage roles, budgets and provider availability from the UI.
+- Before enabling ingress, verify `/healthz` through the proxy, verify a write with the secret missing returns `401`, and verify a write with valid proxy auth and a foreign `Origin` returns `403`. Check key entry, a capped quick run and an ineligible ZDR selection using approved accounts. Audit the proxy and state storage for unintended retention before admitting users.
+
+### Threat model
+
+| Threat | Control and operator responsibility |
+| --- | --- |
+| Identity spoofing or bypassing sign-in | Bind only to loopback in the proxy namespace or a private Unix socket. Strip all client-supplied copies of both trust headers at the proxy and inject the identity and shared secret after authenticating the user. Treat any process that can read the shared secret as trusted. |
+| Cross-origin requests | All writes require JSON and an allowlisted `Origin`, or `Sec-Fetch-Site: same-origin` when `Origin` is absent. Cross-site writes are refused. Preserve these headers through the proxy. No-capture and ZDR reads also refuse cross-site and same-site fetch metadata. |
+| Untrusted source or model output | The UI renders text and uses a same-origin CSP without inline script. Report HTML escapes content, accepts HTTP(S) links and has a script-free CSP. Content is served with no-store and framing protections. Source capture resolves public addresses and checks redirect targets. Keep private network and metadata services out of the desk's egress. |
+| Key or research content leaks | Disable proxy body logging, tracing, caching and disk spooling for requests and responses. Keep provider keys out of the desk environment and config. Restrict access to the state volume, its backups and any exported reports. Limit process dumps and swap according to your retention commitments. |
+| Excessive traffic or spend | Desk limits apply per identity and budgets apply per run and month. Set connection, request size, timeout and aggregate traffic limits at the proxy, including for unauthenticated requests. Apply enrollment rules at the proxy when identity creation needs a bound across windows. |
+| Retention or sharing mistakes | Standard reports can be shared with enrolled users. No capture and ZDR are owner-only, expire in memory and require two acknowledgements. Use provider controls and account evidence for ZDR and review any external downloads separately. |
+
 ## Deployment settings and Python interfaces
 
 The commands read the bench's own `SEW_CONFIG` file. Use the following keys in the `rod` section. The desk rejects unknown keys, including nested keys.
 
 | Key | Behavior |
 | --- | --- |
-| `rod.profile` | `team` by default. `public` requires BYOK and disables the agent route. |
+| `rod.profile` | `team` by default. `public` forces standalone mode, requires BYOK, and disables the agent route. |
 | `rod.listen.socket` | Unix socket path for proxy authentication. Its parent must be desk-owned with mode `0700`. The socket is created with mode `0600`. |
 | `rod.listen.loopback_port` | IPv4 loopback port. Defaults to `8765`. Configure either this key or `socket`. |
 | `rod.allowed_origins` | Exact HTTP origins, required for proxy authentication. Single-user TCP defaults to its configured loopback origin. TCP requests must also carry the bound loopback authority or an authority from this list in `Host`. |
@@ -259,8 +335,8 @@ The commands read the bench's own `SEW_CONFIG` file. Use the following keys in t
 | `rod.auth.identity_header` | Trusted identity header, defaults to `Tailscale-User-Login`. The proxy replaces client-supplied copies. |
 | `rod.auth.secret_header` | Trusted secret header, defaults to `X-Rod-Proxy-Secret`. The proxy replaces client-supplied copies. |
 | `rod.auth.secret_env` | Environment variable name, defaults to `ROD_PROXY_SECRET`. In `proxy-header+secret` mode the value must be at least 32 UTF-8 bytes. |
-| `rod.kernel` | `local` by default. `host` runs standard host-key runs in team mode on the host's work-unit kernel; see [Team mode](#team-mode). `command` needs an embedding caller that passes the kernel client to `Desk(kernel=...)`; without one, team-mode launches are refused with `kernel_unavailable`. No capture, ZDR and BYOK runs use direct Local API routes. |
-| `rod.worker_classes` | Maps `query_writer`, `writer`, `extraction`, `verification`, `brief`, `judge` and `agent` to lists of `{ class, vendor }` entries for team mode. The admin sets them; users never choose a worker class. `vendor` must be a provider ID from the setup catalog, including `xai` for Grok, and the desk refuses to start with an unknown vendor or key. Every worker class must use the same vendor across roles. |
+| `rod.kernel` | `local` by default and required by the public profile. `host` runs standard host-key runs in team mode on the host's work-unit kernel. See [Team mode](#team-mode). `command` needs an embedding caller that passes the kernel client to `Desk(kernel=...)`. Without one, team-mode launches are refused with `kernel_unavailable`. No capture, ZDR and BYOK runs use direct Local API routes. |
+| `rod.worker_classes` | Maps `query_writer`, `writer`, `extraction`, `verification`, `brief`, `judge` and `agent` to lists of `{ class, vendor }` entries for team mode. The admin sets them. `vendor` must be a provider ID from the setup catalog, and the desk refuses to start with an unknown vendor or key. Every worker class must use the same vendor across roles. |
 | `rod.budgets.monthly_usd` | Default monthly enrollment cap in USD. Defaults to `50`. |
 | `rod.budgets.per_run_usd` | Default per-run or expansion enrollment cap in USD. Defaults to `5`. |
 | `rod.retention_modes` | List of exposed retention modes, with all three enabled by default. |

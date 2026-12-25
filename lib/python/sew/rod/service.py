@@ -10,6 +10,9 @@ from contextlib import ExitStack
 from fcntl import LOCK_EX, LOCK_NB, flock
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
+from math import ceil
+from threading import Lock
+from time import monotonic
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from .desk import Desk, Refusal, missing
@@ -18,12 +21,28 @@ from .options import catalog
 from .report import HTML_POLICY
 from .request import RodError, decode_json
 
-_LIMIT = 1024 * 1024
+_REQUEST_LIMIT = 1024 * 1024
+_PUBLIC_RESPONSE_LIMIT = 32 * 1024 * 1024
+_PUBLIC_REQUESTS_PER_MINUTE = 180
+_PUBLIC_IDENTITIES_PER_MINUTE = 10_000
 _ID = re.compile(r"[a-f0-9]{32}\Z")
+_DATA_POLICY = (
+    "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
 # The checkbox UI: same-origin module scripts and styles only, no inline code.
 UI_POLICY = (
     "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
     "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
+_BROWSER_HEADERS = (
+    ("Referrer-Policy", "no-referrer"),
+    ("X-Frame-Options", "DENY"),
+    ("Cross-Origin-Opener-Policy", "same-origin"),
+    ("Cross-Origin-Resource-Policy", "same-origin"),
+)
+_PUBLIC_HEADERS = (
+    ("Strict-Transport-Security", "max-age=31536000"),
+    ("Permissions-Policy", "camera=(), microphone=(), geolocation=()"),
 )
 _ASSET_TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -31,6 +50,31 @@ _ASSET_TYPES = {
     ".mjs": "text/javascript; charset=utf-8",
 }
 _ASSET = re.compile(r"/static/([a-z][a-z0-9-]*\.(?:css|mjs))\Z")
+
+
+class _IdentityRateLimit:
+    """Process-local, fixed minute windows for authenticated API requests."""
+
+    def __init__(self):
+        self._lock = Lock()
+        self._window = None
+        self._counts = {}
+
+    def retry_after(self, owner):
+        """Record an admitted request, or return seconds until the next window."""
+        with self._lock:
+            now = monotonic()
+            window = int(now // 60)
+            if window != self._window:
+                self._window = window
+                self._counts.clear()
+            count = self._counts.get(owner, 0)
+            if count >= _PUBLIC_REQUESTS_PER_MINUTE or (
+                count == 0 and len(self._counts) >= _PUBLIC_IDENTITIES_PER_MINUTE
+            ):
+                return ceil((window + 1) * 60 - now)
+            self._counts[owner] = count + 1
+            return None
 
 
 def ui_asset(path):
@@ -57,16 +101,23 @@ class DeskHandler(BaseHTTPRequestHandler):
     def send_error(self, code, *_args):
         self._reply(code, {"error": "Invalid HTTP request."})
 
-    def _reply(self, status, value, *, content_type="application/json"):
+    def _reply(self, status, value, *, content_type="application/json", headers=()):
         try:
             body = (
                 encode(value) if content_type == "application/json" else value
             ).encode("utf-8")
         except ValueError:
             return
-        self._send(status, body, content_type, HTML_POLICY)
+        policy = HTML_POLICY
+        if self.server.rate_limit is not None and content_type != _ASSET_TYPES[".html"]:
+            policy = _DATA_POLICY
+        self._send(status, body, content_type, policy, headers)
 
-    def _send(self, status, body, content_type, policy, headers=()):
+    def _send(self, status, body, content_type, policy, headers):
+        public = self.server.rate_limit is not None
+        if public and len(body) > _PUBLIC_RESPONSE_LIMIT:
+            status, body = 413, b'{"error":"Response exceeds the desk size limit."}'
+            content_type, policy, headers = "application/json", _DATA_POLICY, ()
         try:
             self.close_connection = True
             self.send_response(status)
@@ -75,6 +126,12 @@ class DeskHandler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Security-Policy", policy)
+            if public or policy == UI_POLICY:
+                for name, value in _BROWSER_HEADERS:
+                    self.send_header(name, value)
+            if public:
+                for name, value in _PUBLIC_HEADERS:
+                    self.send_header(name, value)
             for name, value in headers:
                 self.send_header(name, value)
             self.send_header("Connection", "close")
@@ -85,18 +142,7 @@ class DeskHandler(BaseHTTPRequestHandler):
 
     def _asset(self, asset):
         resource, content_type = asset
-        self._send(
-            200,
-            resource.read_bytes(),
-            content_type,
-            UI_POLICY,
-            (
-                ("Referrer-Policy", "no-referrer"),
-                ("X-Frame-Options", "DENY"),
-                ("Cross-Origin-Opener-Policy", "same-origin"),
-                ("Cross-Origin-Resource-Policy", "same-origin"),
-            ),
-        )
+        self._send(200, resource.read_bytes(), content_type, UI_POLICY, ())
 
     def _header(self, name):
         values = self.headers.get_all(name, failobj=[])
@@ -135,7 +181,7 @@ class DeskHandler(BaseHTTPRequestHandler):
         ):
             raise Refusal(400, "A JSON request body is required.")
         size = int(length)
-        if not 0 < size <= _LIMIT:
+        if not 0 < size <= _REQUEST_LIMIT:
             raise Refusal(413, "Invalid JSON body size.")
         data = self.rfile.read(size)
         if len(data) != size:
@@ -176,6 +222,15 @@ class DeskHandler(BaseHTTPRequestHandler):
                 self._asset(asset)
                 return
             identity = self._identity()
+            owner = owner_id(identity)
+            limiter = self.server.rate_limit
+            if limiter is not None and (delay := limiter.retry_after(owner)):
+                self._reply(
+                    429,
+                    {"error": "Desk request rate limit exceeded."},
+                    headers=(("Retry-After", str(delay)),),
+                )
+                return
             user = self.server.desk.authenticate(identity)
             fetch_site = self._header("Sec-Fetch-Site")
             body = (
@@ -183,7 +238,7 @@ class DeskHandler(BaseHTTPRequestHandler):
                 if self.command in {"POST", "PATCH", "DELETE"}
                 else None
             )
-            self._route(route, owner_id(identity), fetch_site, body, user)
+            self._route(route, owner, fetch_site, body, user)
         except Refusal as exc:
             self._reply(exc.status, {"error": str(exc)})
         except RodError as exc:
@@ -404,26 +459,30 @@ def _page_number(query, field, default, maximum):
 def listener(config, stack):
     if config.socket is not None:
         try:
-            return _unix_listener(stack, config.socket)
+            server = _unix_listener(stack, config.socket)
         except OSError:
             raise RodError(
                 "Could not open the configured private desk socket."
             ) from None
-    server = stack.enter_context(_Server(("127.0.0.1", config.port), DeskHandler))
-    host, port = server.server_address
-    server.allowed_hosts = {
-        urlsplit(origin).netloc.lower() for origin in config.origins
-    }
-    server.allowed_hosts.add(f"{host}:{port}")
-    if port == 80:
-        server.allowed_hosts.add(host)
+    else:
+        server = stack.enter_context(_Server(("127.0.0.1", config.port), DeskHandler))
+        host, port = server.server_address
+        server.allowed_hosts = {
+            urlsplit(origin).netloc.lower() for origin in config.origins
+        }
+        server.allowed_hosts.add(f"{host}:{port}")
+        if port == 80:
+            server.allowed_hosts.add(host)
+    server.config = config
+    server.rate_limit = (
+        _IdentityRateLimit() if config.deployment.profile == "public" else None
+    )
     return server
 
 
 def serve(config):
     with ExitStack() as stack:
         server = listener(config, stack)
-        server.config = config
         desk = Desk(config)
         try:
             server.desk = desk

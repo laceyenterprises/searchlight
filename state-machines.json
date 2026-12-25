@@ -2474,7 +2474,8 @@
       "state['status'] not in TERMINAL"
     ],
     "rod/service.py": [
-      "state: record['state']"
+      "state: record['state']",
+      "status, body = (413, b'{\"error\":\"Response exceeds the desk size limit.\"}')"
     ]
   },
   "inventoryNotes": [

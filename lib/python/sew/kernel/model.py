@@ -24,6 +24,7 @@ from ..judge_transport import (
     JudgeTransportError,
     _parse_judge_json,
 )
+from .codex_auth import resolve_codex_unit_auth
 from .contract import validator
 from .runner import Reply, RunnerStop, model_matches_pin
 
@@ -365,6 +366,7 @@ def environment_model(unit, cancelled):
             unit, route, token, cancelled, max_output_tokens=max_output_tokens
         )
     harness = env.get("WORK_UNIT_HARNESS")
+    options = {}
     keys = {
         "PATH",
         "TMPDIR",
@@ -388,12 +390,8 @@ def environment_model(unit, cancelled):
         ):
             raise RunnerStop("held", "sign_in_required")
     elif harness == codex.SPEC.id:
-        keys.update({"CODEX_HOME", "OPENAI_API_KEY", "OPENAI_BASE_URL"})
-        codex_home = env.get("CODEX_HOME")
-        if not env.get("OPENAI_API_KEY") and not (
-            codex_home and os.path.isfile(os.path.join(codex_home, "auth.json"))
-        ):
-            raise RunnerStop("held", "sign_in_required")
+        keys.add("OPENAI_BASE_URL")
+        options["codex_unit_auth"] = resolve_codex_unit_auth(env)
     else:
         raise RunnerStop("held", "sign_in_required")
     return judge_model(
@@ -402,4 +400,5 @@ def environment_model(unit, cancelled):
         cancelled,
         harness_auth="account",
         environment={key: env[key] for key in keys if key in env},
+        **options,
     )

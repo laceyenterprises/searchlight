@@ -325,11 +325,17 @@ def key_providers(document, deployment):
 
 
 def validate_execution(document, deployment, kernel=None, *, running=False):
-    """Check team routes and provider availability before sending units.
+    """Enforce public profile restrictions and check team routes before dispatch.
 
     `kernel` returns the run's unit kernel. It is checked only when the run
     sends units, so a refusal comes before any provider call.
     """
+    if deployment.profile == "public":
+        if document["keys"] != "byok":
+            raise RodError("The public profile requires your own API keys.")
+        if any(setup.route == "agent" for setup in _setups(document, deployment)):
+            raise RodError("The agent route is disabled in the public profile.")
+        return
     if not pooled(deployment, document["retention"], document["keys"]):
         return
     routes = []
@@ -373,6 +379,8 @@ def validate_execution(document, deployment, kernel=None, *, running=False):
 
 
 def validate_keys(mode, byok, document, deployment, *, check_host=False):
+    if deployment.profile == "public":
+        validate_execution(document, deployment)
     if not isinstance(byok, dict):
         raise RodError("Provide BYOK keys as a provider-to-key object.")
     with RunKeys(mode, byok).scope() as keys:

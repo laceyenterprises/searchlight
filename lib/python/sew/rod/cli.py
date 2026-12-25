@@ -371,11 +371,11 @@ def _freeze(args) -> int:
     return 0
 
 
-def _serve(_args) -> int:
+def _serve(args) -> int:
     from .config import load_config
     from .service import serve
 
-    serve(load_config())
+    serve(load_config(profile=args.profile))
     return 0
 
 
@@ -516,6 +516,9 @@ def register(sub) -> None:
     )
     freezing.set_defaults(func=_freeze)
     serving = commands.add_parser("serve", help="start the research desk HTTP service")
+    serving.add_argument(
+        "--profile", choices=("team", "public"), help="override rod.profile"
+    )
     serving.set_defaults(func=_serve)
     running = commands.add_parser(
         "run", help="launch a confirmed plan on the local desk"

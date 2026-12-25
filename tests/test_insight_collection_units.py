@@ -1,6 +1,7 @@
 """Collection through a fake kernel with offline native harness and writer replies."""
 
 import importlib
+import json
 import shlex
 from dataclasses import replace
 from datetime import UTC, date, datetime
@@ -99,7 +100,9 @@ def _spawn(
     monkeypatch.setenv("WORK_UNIT_HARNESS", harness)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "fixture-only")
     monkeypatch.setenv("OPENAI_API_KEY", "fixture-only")
+    monkeypatch.delenv("WORK_UNIT_CODEX_AUTH_JSON", raising=False)
     if subscription:
+        monkeypatch.delenv("OPENAI_API_KEY")
         monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "fixture-oauth")
     monkeypatch.setattr(collection, "now", lambda: "2026-12-22T00:00:00+00:00")
     monkeypatch.setattr(collection, "uuid4", lambda: UUID(int=1))
@@ -124,6 +127,7 @@ def _spawn(
                 }
             else:
                 assert env["CODEX_API_KEY"] == "fixture-only"
+                assert not (Path(env["CODEX_HOME"]) / "auth.json").exists()
             assert (
                 'web_search = "live"'
                 in (Path(env["CODEX_HOME"]) / "config.toml").read_text()
@@ -388,7 +392,11 @@ def test_grok_host_hold_leaves_no_cell_and_resumes(
             {},
         )
     elif diagnostic in {"quota_numeric_code", "quota_message"}:
-        error = {"code": 429} if diagnostic == "quota_numeric_code" else {"message": "Too Many Requests"}
+        error = (
+            {"code": 429}
+            if diagnostic == "quota_numeric_code"
+            else {"message": "Too Many Requests"}
+        )
         first_outcome = live_harness.ProcessOutcome(
             events=[{"event": {"type": "error", "error": error}}], exit_code=1
         )
@@ -398,7 +406,10 @@ def test_grok_host_hold_leaves_no_cell_and_resumes(
             if diagnostic == "quota_error_type"
             else {"code": "authentication_error"}
         )
-        event = {"type": "error", "error": {**label, "message": "Please try again later"}}
+        event = {
+            "type": "error",
+            "error": {**label, "message": "Please try again later"},
+        }
         first_outcome = live_harness.ProcessOutcome(
             events=[{"event": event}], exit_code=1
         )
@@ -817,38 +828,72 @@ def test_kernel_followup_uses_extractor_worker(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    ("arm", "harness"), [(CLAUDE, "claude-code"), (CODEX, "codex")]
+    ("arm", "harness", "requested_auth", "credential"),
+    [
+        (CLAUDE, "claude-code", "broker", "login"),
+        (CODEX, "codex", "broker", "login"),
+        (CODEX, "codex", "broker", "vended"),
+        (CODEX, "codex", "api-key", "vended"),
+        (CODEX, "codex", "broker", "api-key"),
+        (CODEX, "codex", "broker", "stored-api-key"),
+    ],
 )
-def test_subscription_unit_uses_only_provisioned_access(
-    tmp_path, monkeypatch, arm, harness
+def test_native_unit_uses_provisioned_access(
+    tmp_path, monkeypatch, arm, harness, requested_auth, credential
 ):
-    calls = _spawn(monkeypatch, harness, subscription=True)
+    subscription = credential in {"login", "vended"}
+    calls = _spawn(monkeypatch, harness, subscription=subscription)
     if harness == "codex":
         home = tmp_path / "provisioned"
         home.mkdir()
         collection.write_json(
-            home / "auth.json", {"tokens": {"access_token": "fixture-oauth"}}
+            home / "auth.json",
+            {
+                "tokens": {
+                    "access_token": "fixture-oauth"
+                    if credential == "login"
+                    else "other-fixture"
+                }
+            },
         )
         monkeypatch.setenv("CODEX_HOME", str(home))
-    plan = _plan(tmp_path, arm, harness_auth="broker")
+        if credential == "stored-api-key":
+            monkeypatch.delenv("OPENAI_API_KEY")
+            collection.write_json(
+                home / "auth.json", {"OPENAI_API_KEY": "fixture-only"}
+            )
+        if credential in {"vended", "api-key"}:
+            monkeypatch.setenv(
+                "WORK_UNIT_CODEX_AUTH_JSON",
+                json.dumps(
+                    {
+                        "auth_mode": "chatgpt",
+                        "tokens": {"access_token": "fixture-oauth"},
+                        "last_refresh": "2026-01-01T00:00:00Z",
+                    }
+                ),
+            )
+    plan = _plan(tmp_path, arm, harness_auth=requested_auth)
     with FixtureKernel() as kernel:
         result = collection.run(plan, progress=None, collection_kernel=_config(kernel))
     assert result["status_counts"] == {"ok": 1} and len(calls) == 1
-    assert result["spent_usd_total"] == 0
     record = read_json(cell_path(Path(plan["run_dir"]), "Q01", arm))
-    assert record["auth"] == record["cost"]["basis"] == "subscription"
+    if subscription:
+        assert record["auth"] == record["cost"]["basis"] == "subscription"
+        assert result["spent_usd_total"] == 0
+    else:
+        assert record["auth"] == "api-key"
+        assert result["spent_usd_total"] > 0
     assert "fixture-oauth" not in str(record)
 
 
 @pytest.mark.parametrize("document", ["null", "[]"])
-def test_malformed_codex_login_holds_for_sign_in(tmp_path, monkeypatch, document):
-    from sew.insight.native import _unit_credentials
+def test_malformed_codex_login_holds_for_sign_in(tmp_path, document):
+    from sew.kernel.codex_auth import resolve_codex_unit_auth
 
-    monkeypatch.setenv("WORK_UNIT_HARNESS", "codex")
-    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
     (tmp_path / "auth.json").write_text(document)
     with pytest.raises(RunnerStop) as stopped:
-        _unit_credentials("codex", "broker")
+        resolve_codex_unit_auth({"CODEX_HOME": str(tmp_path)})
     assert (stopped.value.status, stopped.value.reason) == ("held", "sign_in_required")
 
 

@@ -1,0 +1,12 @@
+rod:
+  profile: public
+  listen:
+    loopback_port: 8765
+  allowed_origins:
+    - https://desk.example
+  auth:
+    identity_header: X-Rod-Identity
+  budgets:
+    monthly_usd: 50
+    per_run_usd: 5
+  retention_modes: [standard, no_capture, zdr]

@@ -268,45 +268,30 @@ def _claude_cli_events(captured):
     return captured
 
 
-def _unit_credentials(harness, auth_mode):
+def _require_unit_harness(harness):
     from ..kernel.runner import RunnerStop
 
-    source = os.environ
-    provisioned = source.get("WORK_UNIT_HARNESS")
+    provisioned = os.environ.get("WORK_UNIT_HARNESS")
     if not provisioned:
         raise RunnerStop("held", "sign_in_required")
     if provisioned != harness:
         raise RunnerStop("failed", "harness_mismatch")
+
+
+def _unit_credentials(harness, auth_mode):
+    from ..kernel.runner import RunnerStop
+
+    _require_unit_harness(harness)
+    source = os.environ
     if harness == grok_harness.SPEC.id:
         home = source.get("GROK_HOME")
         if home and Path(home).is_absolute():
             return None, {"GROK_HOME": home}, []
         raise RunnerStop("held", "sign_in_required")
-    codex = harness == codex_harness.SPEC.id
     if auth_mode == "api-key":
-        key = source.get("OPENAI_API_KEY" if codex else "ANTHROPIC_API_KEY")
+        key = source.get("ANTHROPIC_API_KEY")
         if key:
             return key, {}, []
-    elif codex:
-        if home := source.get("CODEX_HOME"):
-            try:
-                tokens = json.loads((Path(home) / "auth.json").read_text())["tokens"]
-            except (OSError, UnicodeError, ValueError, KeyError, TypeError):
-                tokens = {}
-            if (
-                isinstance(tokens, dict)
-                and isinstance(tokens.get("access_token"), str)
-                and tokens["access_token"]
-            ):
-                return (
-                    None,
-                    {"CODEX_HOME": home},
-                    [
-                        token
-                        for token in tokens.values()
-                        if isinstance(token, str) and token
-                    ],
-                )
     elif token := source.get("ANTHROPIC_AUTH_TOKEN"):
         return None, {"ANTHROPIC_AUTH_TOKEN": token}, [token]
     raise RunnerStop("held", "sign_in_required")
@@ -448,17 +433,26 @@ def harness_cell(
     protocol = PROTOCOLS[profile.harness]
     started = clock()
     unit_env, unit_secrets = {}, []
+    codex_auth = None
     if unit_budget is not None:
-        secret, unit_env, unit_secrets = _unit_credentials(profile.harness, auth_mode)
+        if codex:
+            from ..kernel.codex_auth import resolve_codex_unit_auth
+
+            _require_unit_harness(profile.harness)
+            codex_auth = resolve_codex_unit_auth(os.environ)
+            secret, unit_secrets = codex_auth.api_key, codex_auth.secrets
+            auth_mode = "api-key" if secret else "broker"
+            record["auth"] = "api-key" if secret else "subscription"
+        else:
+            secret, unit_env, unit_secrets = _unit_credentials(
+                profile.harness, auth_mode
+            )
     secrets = [secret] if secret else []
     secrets.extend(unit_secrets)
     with TemporaryDirectory(prefix="sew-insight-") as directory:
         scratch = Path(directory)
-        if unit_budget is not None and codex and auth_mode == "broker":
-            # Reuse the isolated Codex home setup with the provided login.
-            surface = prepare_arm_spawn(
-                config, scratch, unit_env, harness_auth="account"
-            )
+        if codex_auth is not None:
+            surface = codex_auth.prepare_spawn(config, scratch)
         else:
             surface = prepare_arm_spawn(
                 config, scratch, os.environ, harness_auth=auth_mode

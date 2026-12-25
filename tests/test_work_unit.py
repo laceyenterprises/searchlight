@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 import signal
+import stat
 import subprocess
 import sys
 import time
@@ -938,12 +939,17 @@ def test_submission_window(tmp_path, cap, refusals, delay, times, peak):
 
 @pytest.mark.parametrize("harness", [claude_code.SPEC.id, codex.SPEC.id])
 def test_environment_model_uses_registered_harness(tmp_path, monkeypatch, harness):
-    for name in ("WORK_UNIT_MODEL_BASE_URL", "WORK_UNIT_MODEL_TOKEN", "OPENAI_API_KEY"):
+    for name in (
+        "WORK_UNIT_MODEL_BASE_URL",
+        "WORK_UNIT_MODEL_TOKEN",
+        "OPENAI_API_KEY",
+        "WORK_UNIT_CODEX_AUTH_JSON",
+    ):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("WORK_UNIT_HARNESS", harness)
     monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "fixture")
     monkeypatch.setenv("CODEX_HOME", str(tmp_path))
-    (tmp_path / "auth.json").write_text("{}")
+    (tmp_path / "auth.json").write_text('{"tokens":{"access_token":"fixture-login"}}')
     unit = VECTORS[0]["unit"]
     cancelled = Event()
     calls = []
@@ -961,7 +967,7 @@ def test_environment_model_uses_registered_harness(tmp_path, monkeypatch, harnes
         assert options["environment"]["ANTHROPIC_AUTH_TOKEN"] == "fixture"
         assert "CODEX_HOME" not in options["environment"]
     else:
-        assert options["environment"]["CODEX_HOME"] == str(tmp_path)
+        assert options["codex_unit_auth"].home == str(tmp_path)
         assert "ANTHROPIC_AUTH_TOKEN" not in options["environment"]
 
 
@@ -1558,10 +1564,15 @@ def test_environment_credentials_reach_isolated_child(
 
     monkeypatch.setenv("WORK_UNIT_HARNESS", harness)
     monkeypatch.delenv("CODEX_HOME", raising=False)
+    monkeypatch.delenv("WORK_UNIT_CODEX_AUTH_JSON", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     if login:
-        (tmp_path / "auth.json").write_text('{"tokens": {}}', encoding="utf-8")
+        (tmp_path / "auth.json").write_text(
+            '{"tokens":{"access_token":"fixture-key"}}', encoding="utf-8"
+        )
         monkeypatch.setenv("CODEX_HOME", str(tmp_path))
-    monkeypatch.setenv("OPENAI_API_KEY", "fixture-key")
+    else:
+        monkeypatch.setenv("OPENAI_API_KEY", "fixture-key")
     monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "fixture-token")
     monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://gateway.example")
     monkeypatch.setenv("HTTPS_PROXY", "https://proxy.example")
@@ -1608,6 +1619,112 @@ def test_environment_credentials_reach_isolated_child(
     else:
         assert seen["ANTHROPIC_AUTH_TOKEN"] == "fixture-token"
         assert seen["ANTHROPIC_BASE_URL"] == "https://gateway.example"
+
+
+@pytest.mark.parametrize("outcome", ["success", "failure", "cancelled", "api-key"])
+def test_rubric_unit_uses_private_vended_codex_login(
+    monkeypatch, tmp_path, caplog, capsys, outcome
+):
+    from sew import judge_transport
+    from sew.kernel.runner import RunnerStop
+    from sew.live_harness import ProcessOutcome
+
+    auth = {
+        "auth_mode": "chatgpt",
+        "tokens": {
+            "access_token": "synthetic-access-secret",
+            "refresh_token": "synthetic-refresh-secret",
+            "id_token": "synthetic-id-secret",
+        },
+        "last_refresh": "2026-01-01T00:00:00Z",
+    }
+    login = json.dumps(auth)
+    for name in ("WORK_UNIT_MODEL_BASE_URL", "WORK_UNIT_MODEL_TOKEN", "OPENAI_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("WORK_UNIT_HARNESS", "codex")
+    monkeypatch.setenv("WORK_UNIT_CODEX_AUTH_JSON", login)
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
+    original = tmp_path / "auth.json"
+    original.write_text('{"tokens":{"access_token":"other-fixture"}}')
+    if outcome == "api-key":
+        monkeypatch.setenv("OPENAI_API_KEY", "synthetic-api-key")
+    homes = []
+    cancelled = Event()
+
+    def spawn(*args, cwd, env, cancel_event, **kwargs):
+        home = Path(env["CODEX_HOME"])
+        homes.append(home)
+        assert home.is_relative_to(cwd) and home != tmp_path
+        assert "WORK_UNIT_CODEX_AUTH_JSON" not in env
+        assert "OPENAI_API_KEY" not in env
+        path = home / "auth.json"
+        if outcome == "api-key":
+            assert env["CODEX_API_KEY"] == "synthetic-api-key"
+            assert not path.exists()
+        else:
+            assert "CODEX_API_KEY" not in env
+            assert read_json(path) == auth
+            assert stat.S_IMODE(home.stat().st_mode) == 0o700
+            assert stat.S_IMODE(path.stat().st_mode) == 0o600
+        if outcome == "failure":
+            raise RuntimeError("synthetic spawn failure")
+        if outcome == "cancelled":
+            cancel_event.set()
+            return ProcessOutcome(cancelled=True)
+        echo = "synthetic-api-key" if outcome == "api-key" else login
+        (cwd / "last.txt").write_text(json.dumps({"echo": echo}))
+        event = {
+            "type": "turn.completed",
+            "usage": {"input_tokens": 1, "output_tokens": 1},
+        }
+        return ProcessOutcome(exit_code=0, events=[{"event": event}])
+
+    monkeypatch.setattr(judge_transport, "spawn_and_capture", spawn)
+    unit = {
+        "stage": "rubric-agreement",
+        "rubric_harness": "codex",
+        "model": "fixture",
+        "allow_model_change": False,
+    }
+    call = kernel_model.environment_model(unit, cancelled)
+    if outcome == "failure":
+        with pytest.raises(RuntimeError, match="synthetic spawn failure") as error:
+            call({}, 10, 5)
+        result = str(error.value)
+    elif outcome == "cancelled":
+        with pytest.raises(RunnerStop, match="^cancelled$") as error:
+            call({}, 10, 5)
+        result = str(error.value)
+    else:
+        result = call({}, 10, 5)
+        assert result.value == {"echo": "<redacted:broker-token>"}
+    [home] = homes
+    assert not home.exists()
+    assert read_json(original) == {"tokens": {"access_token": "other-fixture"}}
+    output = f"{result!r} {caplog.text} {capsys.readouterr()}"
+    for secret in (login, *auth["tokens"].values(), "synthetic-api-key"):
+        assert secret not in output
+
+
+def test_invalid_vended_codex_login_holds_even_with_existing_login(
+    monkeypatch, tmp_path, caplog, capsys
+):
+    from sew.kernel.runner import RunnerStop
+
+    for name in ("WORK_UNIT_MODEL_BASE_URL", "WORK_UNIT_MODEL_TOKEN", "OPENAI_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    invalid = '{"tokens":"invalid-fixture-secret"'
+    monkeypatch.setenv("WORK_UNIT_HARNESS", "codex")
+    monkeypatch.setenv("WORK_UNIT_CODEX_AUTH_JSON", invalid)
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
+    (tmp_path / "auth.json").write_text('{"tokens":{"access_token":"fixture-login"}}')
+    with pytest.raises(RunnerStop, match="^sign_in_required$") as stopped:
+        kernel_model.environment_model({}, Event())
+    assert stopped.value.status == "held"
+    assert (
+        "invalid-fixture-secret"
+        not in f"{stopped.value} {caplog.text} {capsys.readouterr()}"
+    )
 
 
 @pytest.mark.parametrize("direct_hold", [False, True])

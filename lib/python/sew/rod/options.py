@@ -149,11 +149,11 @@ def _setup(request, deployment: Deployment, setup: Setup) -> dict:
         return _option("The underlying profile is not runnable in this deployment.")
     execution = setup.execution
     if setup.route == "agent":
-        if request.keys == "byok":
-            return _option("Subscription agent setups require host keys.")
         route = _agent_route(deployment)
         if not route["available"]:
             return route
+        if request.keys == "byok":
+            return _option("Subscription agent setups require host keys.")
         if deployment.team_mode or deployment.kernel != "local":
             if request.retention == "standard":
                 if not unit_agent(setup) or not pooled(
