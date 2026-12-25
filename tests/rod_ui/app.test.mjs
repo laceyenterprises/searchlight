@@ -914,17 +914,22 @@ test("reload recovers a committed launch before allowing another plan", async (t
   const storage = new Map();
   let admission;
   const app = await browser(t, (_, path, body) => {
-    if (path === "/v1/plans") return reply(planned({ confirm_token: "original" }));
+    if (path === "/v1/plans") {
+      return reply(planned({ confirm_token: "original", key_providers: [] }, { retention: "standard", keys: "host" }));
+    }
     if (path === "/v1/runs") {
       admission = body;
       throw new TypeError("Response lost.");
     }
   }, catalog(), storage);
   app.input("question", "Museum lighting");
+  await app.evaluate();
   app.action("review");
   await setImmediate();
+  assert.equal(app.get("launch").disabled, false, app.get("launch-reasons").textContent);
   app.action("launch");
   await setImmediate();
+  assert.ok(admission, "the run was admitted before its response was lost");
   assert.equal(storage.size, 1);
   const persisted = JSON.parse([...storage.values()][0]);
   assert.deepEqual(persisted, {
