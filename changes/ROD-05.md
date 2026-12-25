@@ -7,3 +7,7 @@ Launches and topic expansions share the same monthly limit. Admission reserves t
 Offline API and ledger tests cover proxy secrets, enrollment, roles, sharing, cap refusal, concurrent admission, cancellation and recovery. Initial public enrollment is deferred to a plan or expansion submission so catalog reads and option evaluation stay read-only. A rotated host key needs a renewed ZDR attestation. Existing jobs predate reservations and are not billed retroactively.
 
 The desk checks the current host-key binding when admitting each ZDR run or topic expansion content call. Admission and admin re-attestation share the desk lock, which is released before provider I/O. A superseded key is refused with `zdr_attestation_required`. Run metering never starts for that call, and a refused expansion settles at zero cost.
+
+Upgrading a single-user desk configured with `rod.listen.socket` requires a
+listener change. Set `rod.listen.loopback_port` for single-user authentication,
+or use `proxy-header` authentication with enrolled users for a Unix socket.

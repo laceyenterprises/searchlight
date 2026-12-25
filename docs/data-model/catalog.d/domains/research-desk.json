@@ -8,7 +8,7 @@
   "tables": [
     {
       "name": "jobs",
-      "purpose": "Track desk runs, persist content-free per-call metering and keep standard plans for checkpoint recovery.",
+      "purpose": "Track desk runs, persist content-free per-call metering with stable row identifiers for checkpointed polled tasks and keep standard plans for checkpoint recovery.",
       "primaryKey": "id",
       "keyFields": ["id:TEXT", "owner:TEXT", "record:TEXT", "plan:TEXT"],
       "references": []

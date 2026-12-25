@@ -1280,13 +1280,17 @@ sew insight unit conformance --kernel command --kernel-command 'kernel-cli unit'
 sew insight unit run --bundle /path/to/bundle --out /path/to/attempt-output
 ```
 
-`unit conformance` defaults to `--kernel local` and prints one pass or fail per
-vector. Host and Command runs require the synthetic app registration and a
-shared private control directory. Bind `fixture-run` to this prefix so the
-runner gets the directory even when the host clears the environment.
+`unit conformance` defaults to `--kernel local` and prints its wait budget before
+one pass or fail per vector. Each state or signal wait and each vector settlement
+gets 20 seconds with Local or 180 seconds with Host or Command. Use
+`--wait-seconds N` to set a budget from 1 to 900 seconds. Host and Command runs
+require the synthetic app registration and a shared private control directory.
+Install Searchlight in a virtual environment and bind `fixture-run` with its
+absolute Python interpreter so the command also works when the host clears the
+environment.
 
 ```sh
-python3 /absolute/path/to/fixture-run.py --controls /absolute/path/to/control-dir
+/absolute/path/to/venv/bin/python /absolute/path/to/fixture-run.py --controls /absolute/path/to/control-dir
 ```
 
 Pass the same directory to the conformance client with `--fixture-controls`

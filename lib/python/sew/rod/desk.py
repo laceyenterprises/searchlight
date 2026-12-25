@@ -365,7 +365,7 @@ class Desk:
             token = uuid4().hex
             digest = _digest(document)
             self.store.artifacts.put(
-                owner, f"plan:{token}", (request, digest, revision)
+                owner, f"plan:{token}", (request, digest, revision, document)
             )
         return {
             "state": "planned",
@@ -521,19 +521,34 @@ class Desk:
         return check_key(body["provider"], body.get("key"), transport=transport)
 
     def launch(self, owner, body):
-        with self.store.lock:
-            return self._launch(owner, body)
-
-    def _launch(self, owner, body):
         token = body.get("confirm_token")
         if not isinstance(token, str) or len(token) != 32:
             raise Refusal(409, "Invalid or expired confirmation.")
+        entry = self.store.artifacts.get(owner, f"plan:{token}")
+        if entry is None:
+            raise Refusal(409, "Invalid or expired confirmation.")
+        request, _, _, document = entry
+        if self.pipeline is run_pipeline and request.keys == "host":
+            _acknowledge(request.retention, body)
+            # A host resolver can call a secret plugin. Keep that I/O outside
+            # the store lock and recheck confirmation and admission inside it.
+            validate_keys(
+                request.keys,
+                body.get("byok", {}),
+                document,
+                self.deployment,
+                check_host=True,
+            )
+        with self.store.lock:
+            return self._launch(owner, body, token)
+
+    def _launch(self, owner, body, token):
         identifier = uuid4().hex
         with self.store.transaction():
             entry = self.store.artifacts.get(owner, f"plan:{token}")
             if entry is None:
                 raise Refusal(409, "Invalid or expired confirmation.")
-            request, digest, revision = entry
+            request, digest, revision, _ = entry
             _acknowledge(request.retention, body)
             draft, current = self._draft_for(owner, request)
             if current != revision:
@@ -693,13 +708,13 @@ class Desk:
             self._private_read(record, fetch_site)
         return record, document
 
-    def runs(self, owner, fetch_site):
-        visible = self.store.visible_jobs(owner)
+    def runs(self, owner, fetch_site, *, limit, before):
+        visible, cursor = self.store.visible_jobs(owner, limit=limit, before=before)
         for record in visible:
             self._private_read(record, fetch_site)
             # Per-call rows stay on the single-run and report routes.
             record["receipt"].pop("calls", None)
-        return visible
+        return visible, cursor
 
     def run(self, owner, identifier, fetch_site, *, shared_only=False):
         return self._job(

@@ -140,6 +140,10 @@ def _valid_key(value):
     )
 
 
+class DirectKeyUnavailable(RodError):
+    """A provider route could not obtain a direct credential."""
+
+
 class RunKeys:
     """Resolve once per route credential, with no BYOK fallback to host keys."""
 
@@ -181,7 +185,9 @@ class RunKeys:
             except Exception:
                 pass
             if not _valid_key(key):
-                raise RodError("A direct API key is required for this provider route.")
+                raise DirectKeyUnavailable(
+                    "A direct API key is required for this provider route."
+                )
             with _log_lock:
                 registered = self._host_redactions
                 if registered is not None and key not in registered:

@@ -416,7 +416,10 @@ def test_spot_check_reuses_paid_units_and_replaces_unusable_reply(
         assert len(report["unit_costs"]) == 3
 
 
-def test_spot_check_retries_terminal_unit_with_unavailable_result(study, monkeypatch):
+@pytest.mark.parametrize("unusable", [False, True])
+def test_spot_check_retries_terminal_unit_with_unavailable_result(
+    study, monkeypatch, unusable
+):
     run, root, _ = study
 
     class MissingResultKernel(FakeKernel):
@@ -427,6 +430,12 @@ def test_spot_check_retries_terminal_unit_with_unavailable_result(study, monkeyp
             if self.fail:
                 raise RuntimeError("fixture worker failure")
             return super().fake(unit, cancelled)
+
+        def observe(self, app, unit_id):
+            state = super().observe(app, unit_id)
+            if unusable and state["status"] == "failed":
+                state["reason"] = "grading_reply_unusable"
+            return state
 
         def collect(self, app, unit_id, out_dir):
             if out_dir.name == "prior":
@@ -462,8 +471,13 @@ def test_spot_check_retries_terminal_unit_with_unavailable_result(study, monkeyp
         assert read_json(receipt)["status"] == "failed"
         kernel.fail = False
         check()
-        assert kernel.retry == (uid, 1)
-        assert read_json(receipt)["attempt"] == 2
+        if unusable:
+            assert kernel.retry is None
+            assert len(kernel.submitted) == 2
+            assert read_json(receipt)["attempt"] == 1
+        else:
+            assert kernel.retry == (uid, 1)
+            assert read_json(receipt)["attempt"] == 2
     assert len(_reports(run)) == 1
 
 

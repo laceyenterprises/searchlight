@@ -479,8 +479,10 @@ def test_test_relative_fixture_selects_reader(tmp_path, fixture, test_dir):
     assert result["mode"] == "selected", result
     assert list(result["tests"]) == [f"{test_dir}/test_reader.py"]
     assert not result["battery"]
-    (tests / "fixtures" / "unmapped.py").write_text("pass\n")
-    result = ci_scope.select([f"{test_dir}/fixtures/unmapped.py"], tmp_path)
+    filename = "unmapped.py"
+    unknown = tests / "fixtures" / filename
+    unknown.write_text("pass\n")
+    result = ci_scope.select([unknown.relative_to(tmp_path).as_posix()], tmp_path)
     assert result["mode"] == "full", result
 
 
@@ -833,3 +835,25 @@ def test_site_assets_select_their_readers():
 
 def test_full_scope_does_not_run_unaffected_fixture_battery():
     assert not ci_scope.select([".github/workflows/standalone.yml"])["battery"]
+
+
+@pytest.mark.parametrize("suffix", ["unmapped.py", "x/unmapped.json"])
+def test_real_selector_falls_back_for_unmapped_fixture(suffix):
+    assert ci_scope.select([f"tests/fixtures/{suffix}"])["mode"] == "full"
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "reports/2026-10-03-search-gap-bench/reproduce.md",
+        "reports/2026-09-29-web-search-bakeoff/suite.yaml",
+    ],
+)
+def test_real_selector_reaches_report_readers(path):
+    result = ci_scope.select([path])
+    assert result["mode"] == "selected"
+    assert {
+        "tests/test_published_reports.py",
+        "tests/test_persona_report.py",
+        "tests/test_build_site.py",
+    } <= result["tests"].keys()

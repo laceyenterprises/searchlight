@@ -15,7 +15,7 @@ from ..insight.capture import capture_page
 from ..insight.catalog import load_shared, placeholders
 from ..insight.cost import billing_request, price_usage, usage_evidence
 from ..insight.native import _claude_messages_response
-from ..insight.run import execute_cell
+from ..insight.run import RequestBlocked, execute_cell
 from ..topic.catalog import parse_topic
 from ..topic.guards import OutboundGuard
 from .budget import NO_BUDGET
@@ -31,9 +31,11 @@ from .report_cost import (
     model_charge,
 )
 from .request import RodError, finite_amount
-from .retention import Receipt
+from .retention import TOKEN_KINDS, Receipt
 from .transport import (
     ProviderTransportUnavailable,
+    RequestNotSent,
+    UNBILLED_HTTP_STATUSES,
     RunTransport,
     TransportError,
     model_target,
@@ -43,7 +45,6 @@ from .zdr import find_rule
 
 
 MAX_MODEL_OUTPUT_TOKENS = 65_536
-_UNBILLED_HTTP_STATUSES = {401, 403, 429}
 
 
 class ModelCallFailed(TransportError):
@@ -58,6 +59,9 @@ class ModelTemporarilyUnavailable(ModelCallFailed):
 PROVIDER_HOLD_REASONS = {
     "model_temporarily_unavailable",
     "collection_temporarily_unavailable",
+    "model_reply_unusable",
+    "provider_credential_unavailable",
+    "provider_disabled",
 }
 
 
@@ -140,6 +144,27 @@ class LocalRun:
             self._check()
             time.sleep(min(remaining, 0.25))
 
+    def _record_charge(self, cost, tokens, charge):
+        """Persist a call under the budget lock, reconciling repeat polls."""
+        if charge is not None and (cell_id := charge.get("collection_id")):
+            charge["metered_usd"] = cost
+            for index, previous in enumerate(self._receipt.calls):
+                if previous.get("collection_id") != cell_id:
+                    continue
+                if finite_amount(previous["metered_usd"]):
+                    return
+                for kind in TOKEN_KINDS:
+                    if kind in previous["tokens"]:
+                        self._receipt.tokens[kind] -= previous["tokens"][kind]
+                self._receipt.calls[index] = charge
+                break
+            else:
+                self._receipt.calls.append(charge)
+        elif charge is not None:
+            self._receipt.calls.append(charge)
+        self._receipt.meter(cost, tokens)
+        self._save(self._receipt)
+
     def _perform(
         self,
         upper,
@@ -185,6 +210,7 @@ class LocalRun:
             self._http.meter_http.set(finish) if http_meter is not None else None
         )
         cost, tokens = None, {}
+        got = None
         try:
             got = send()
             if meter is not None:
@@ -198,24 +224,34 @@ class LocalRun:
                     charged = max(spent, upper) if unknown else spent
                 self._remaining += upper - charged
                 if call_id is not None:
-                    self._receipt.meter(cost, tokens)
-                    if charge is not None:
-                        self._receipt.calls.append(charge)
                     try:
-                        self._save(self._receipt)
+                        self._record_charge(cost, tokens, charge)
                     finally:
                         self._hooks.call_finished(
                             call_id, cost if finite_amount(cost) else "unknown"
                         )
+                refund_call = model_call and isinstance(
+                    got, (RequestNotSent, RequestBlocked)
+                )
+                self._model_calls += int(refund_call)
                 if self._release is not None:
-                    self._release(upper, charged)
+                    self._release(upper, charged, refund_model=refund_call)
                 exceeded = self._remaining < 0
         if exceeded:
             raise TransportError("run_budget_exhausted")
         return got
 
     def collect(
-        self, setup_id, question, *, writer=None, followup_model=None, avoid_domains=()
+        self,
+        setup_id,
+        question,
+        *,
+        writer=None,
+        followup_model=None,
+        avoid_domains=(),
+        resume_async_handle=None,
+        on_async_handle=None,
+        collection_id=None,
     ):
         self._check()
         if setup_id not in self._receipt.setups:
@@ -258,6 +294,10 @@ class LocalRun:
             extractor_model=self._deployment.writer.model,
         )
 
+        def save_handle(handle):
+            on_async_handle(handle)
+            charge["collection_id"] = collection_id
+
         def collect():
             return execute_cell(
                 profile,
@@ -270,6 +310,12 @@ class LocalRun:
                 avoid_domains=avoid_domains,
                 study_date=run_date,
                 sleep=self._sleep,
+                resume_async_handle=resume_async_handle,
+                on_async_handle=(
+                    save_handle
+                    if on_async_handle is not None and resume_async_handle is None
+                    else None
+                ),
             )
 
         def settle(cell):
@@ -285,6 +331,13 @@ class LocalRun:
                 tokens, entry = collection_charge(
                     entry, profile, metering.get("usage", []), table, on_date=run_date
                 )
+            if cell.get("error_class") == "pre_send_error" and not cell.get(
+                "submission_accepted"
+            ):
+                for key in charge:
+                    if key.endswith("_usd"):
+                        entry[key] = 0.0
+                return 0.0, tokens, entry
             accepted = (
                 metering.get("basis") == "measured"
                 if profile.poll and not profile.harness
@@ -300,7 +353,9 @@ class LocalRun:
             return cost, tokens, entry
 
         def meter_http(response, url, body):
-            if response is not None and response.status_code in _UNBILLED_HTTP_STATUSES:
+            if isinstance(response, RequestNotSent) or (
+                response is not None and response.status_code in UNBILLED_HTTP_STATUSES
+            ):
                 entry = {
                     key: 0.0 if key.endswith("_usd") else value
                     for key, value in charge.items()
@@ -330,14 +385,32 @@ class LocalRun:
                 entry,
             )
 
-        cell = self._perform(
-            upper,
-            collect,
-            settle if profile.harness or profile.poll else None,
-            model_call=bool(profile.harness),
-            http_meter=None if profile.harness or profile.poll else meter_http,
-            charge=charge,
-        )
+        if resume_async_handle is not None:
+            # Polling the accepted task must not reserve or settle it again.
+            charge["collection_id"] = collection_id
+            cost, tokens = None, {}
+            try:
+                cell = collect()
+                cost, tokens, charge = settle(cell)
+            finally:
+                with self._budget_lock:
+                    if collection_id is None or not any(
+                        row.get("collection_id") == collection_id
+                        for row in self._receipt.calls
+                    ):
+                        # A crash before the original save leaves the ledger
+                        # charging the reservation even if usage is recovered.
+                        self._receipt.cost_unknown = True
+                    self._record_charge(cost, tokens, charge)
+        else:
+            cell = self._perform(
+                upper,
+                collect,
+                settle if profile.harness or profile.poll else None,
+                model_call=bool(profile.harness),
+                http_meter=None if profile.harness or profile.poll else meter_http,
+                charge=charge,
+            )
         if self._http.failure:
             raise TransportError(self._http.failure)
         status = cell.get("status")
@@ -403,14 +476,20 @@ class LocalRun:
                     json_body=body,
                     timeout_seconds=max(0.01, timeout),
                 )
+            except RequestNotSent as exc:
+                return exc
             except ProviderTransportUnavailable:
                 return None
+            except RequestBlocked as exc:
+                return exc
 
         def settle(response, _url, _body):
             entry = call_charge(
                 role, target.provider, model=target.model, model_call=True
             )
-            if response is not None and response.status_code in _UNBILLED_HTTP_STATUSES:
+            if isinstance(response, RequestNotSent) or (
+                response is not None and response.status_code in UNBILLED_HTTP_STATUSES
+            ):
                 return 0.0, {}, {**entry, "model_list_usd": 0.0, "billed_usd": 0.0}
             if response is None or response.status_code != 200:
                 return None, {}, entry
@@ -428,8 +507,10 @@ class LocalRun:
             response = self._perform(
                 upper, send, None, model_call=True, http_meter=settle
             )
+            if isinstance(response, RequestBlocked):
+                raise TransportError("never_send_blocked") from None
             self._check()
-            if response is None:
+            if response is None or isinstance(response, RequestNotSent):
                 continue
             status = response.status_code
             if status == 200:

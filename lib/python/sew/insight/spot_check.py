@@ -347,6 +347,9 @@ def _regrade(kernel, out, app_job, ref, stage, tasks, routes):
                     except KernelError as exc:
                         if exc.code != "result_unavailable":
                             raise
+                        if state.get("reason") == "grading_reply_unusable":
+                            generation += 1
+                            continue
                         # Keep any saved receipt until the retry returns usage.
                     else:
                         if (result["attempt"], result["status"]) != (

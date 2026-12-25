@@ -40,7 +40,9 @@ th p { margin-top: 0; }
 """
 
 
-_HEADING = re.compile(r" {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*")
+_HEADING = re.compile(r" {0,3}#{1,6}[ \t]+")
+_FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
+_MAX_INLINE_CHARS = 4096
 _ITEM = re.compile(r"([ \t]*)([-*+]|[0-9]{1,9}[.)])[ \t]+(.*)")
 _EMPHASIS = re.compile(
     r"\*\*(?=\S)(.+?)(?<=\S)\*\*|(?<![*\w])\*(?=[^\s*])([^*]+?)(?<=[^\s*])\*(?![*\w])"
@@ -134,6 +136,8 @@ class _HTML:
 
 
 def _inline(fmt, text):
+    if len(text) > _MAX_INLINE_CHARS:
+        return fmt.inline(text)
     parts, end = [], 0
     for match in _EMPHASIS.finditer(text):
         strong, em = match.groups()
@@ -149,17 +153,32 @@ def _answer(fmt, text):
     Other syntax, tables included, stays visible as escaped source text.
     """
     lines = []
+    fence = None
     for line in str(text).splitlines():
-        if heading := _HEADING.fullmatch(line):
+        marker = _FENCE.fullmatch(line)
+        if fence is not None:
+            lines.append(fmt.inline(line))
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = None
+            continue
+        if marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = marker[1]
+            lines.append(fmt.inline(line))
+            continue
+        if heading := _HEADING.match(line):
             if lines:
                 yield fmt.block("\n".join(lines))
                 lines = []
-            yield fmt.block(_inline(fmt, heading[1]), 4)
+            title = line[heading.end() :].rstrip()
+            without_hashes = title.rstrip("#")
+            if without_hashes.endswith((" ", "\t")):
+                title = without_hashes.rstrip()
+            yield fmt.block(_inline(fmt, title), 4)
         elif item := _ITEM.fullmatch(line):
             indent, marker, body = item.groups()
             lines.append(fmt.item(indent, marker, _inline(fmt, body)))
         else:
-            lines.append(_inline(fmt, line.strip()))
+            lines.append(_inline(fmt, line))
     if lines:
         yield fmt.block("\n".join(lines))
 
@@ -252,8 +271,10 @@ def _grade_card(report):
     if receipt["pool_cost"]:
         yield _amount("Host pool spend", receipt["pool_spend"])
     if receipt["tokens"]:
+        token_labels = {"cache_write": "cache write (included in input)"}
         yield "Tokens · " + ", ".join(
-            f"{kind.replace('_', ' ')} {n:,}" for kind, n in receipt["tokens"].items()
+            f"{token_labels.get(kind, kind.replace('_', ' '))} {n:,}"
+            for kind, n in receipt["tokens"].items()
         )
     for missing in receipt["unpriced_calls"]:
         index = missing["call"]

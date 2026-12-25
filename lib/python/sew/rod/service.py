@@ -8,7 +8,6 @@ import socket
 import stat
 from contextlib import ExitStack
 from fcntl import LOCK_EX, LOCK_NB, flock
-from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
@@ -149,12 +148,19 @@ class DeskHandler(BaseHTTPRequestHandler):
             login = unquote(target, errors="strict") if target else None
             return self._reply(*desk.administer(user, method, resource, login, body))
         viewer = user is not None and user.role == "viewer"
-        if viewer and (
-            method != "GET"
-            or not (
-                path == "/v1/catalog"
-                or path == "/v1/runs"
-                or path.startswith("/v1/runs/")
+        viewer_cancel = (
+            viewer and method == "POST" and re.fullmatch(r"/v1/runs/[^/]+/cancel", path)
+        )
+        if (
+            viewer
+            and not viewer_cancel
+            and (
+                method != "GET"
+                or not (
+                    path == "/v1/catalog"
+                    or path == "/v1/runs"
+                    or path.startswith("/v1/runs/")
+                )
             )
         ):
             raise Refusal(403, "This route requires a researcher or admin.")
@@ -172,9 +178,16 @@ class DeskHandler(BaseHTTPRequestHandler):
                     result["user"] = desk.admin.user_status(user)
                 return self._reply(200, result)
             if path == "/v1/runs":
-                return self._reply(
-                    200, {"runs": desk.runs(None if viewer else owner, fetch_site)}
+                query = parse_qs(route.query, keep_blank_values=True)
+                limit = _page_number(query, "limit", 100, 100)
+                before = _page_number(query, "before", 2**63 - 1, 2**63 - 1)
+                runs, cursor = desk.runs(
+                    None if viewer else owner, fetch_site, limit=limit, before=before
                 )
+                result = {"runs": runs}
+                if cursor is not None:
+                    result["next_cursor"] = str(cursor)
+                return self._reply(200, result)
         elif method == "POST":
             if path == "/v1/options/evaluate":
                 return self._reply(200, desk.evaluate(owner, body, user=user))
@@ -208,7 +221,10 @@ class DeskHandler(BaseHTTPRequestHandler):
                     200, desk.run(owner, identifier, fetch_site, shared_only=viewer)
                 )
             if (method, action) == ("POST", "cancel"):
-                return self._reply(200, desk.cancel(owner, identifier))
+                record = desk.cancel(owner, identifier)
+                return self._reply(
+                    200, {"state": record["state"]} if viewer else record
+                )
             if (method, action) == ("POST", "resume"):
                 return self._reply(202, desk.resume(owner, identifier, body))
             if (method, action) == ("PATCH", "sharing"):
@@ -318,15 +334,15 @@ def _unix_listener(stack, path):
     return server
 
 
-class UnixConnection(HTTPConnection):
-    def __init__(self, path, timeout=15):
-        super().__init__("localhost", timeout=timeout)
-        self.path = path
-
-    def connect(self):
-        self.sock = socket.socket(socket.AF_UNIX)
-        self.sock.settimeout(self.timeout)
-        self.sock.connect(str(self.path))
+def _page_number(query, field, default, maximum):
+    if field not in query:
+        return default
+    values = query[field]
+    if len(values) == 1 and re.fullmatch(r"[0-9]{1,19}", values[0]):
+        value = int(values[0])
+        if 1 <= value <= maximum:
+            return value
+    raise Refusal(400, f"Invalid run listing {field}.")
 
 
 def listener(config, stack):

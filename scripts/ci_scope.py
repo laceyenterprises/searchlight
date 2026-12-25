@@ -25,6 +25,11 @@ DATA_NAMES = {
     "reproduce.md",
     "suite.yaml",
 }
+REPORT_TESTS = {
+    "tests/test_published_reports.py",
+    "tests/test_build_site.py",
+    "tests/test_persona_report.py",
+}
 DATA_TESTS = {
     # The declared documentation path is indirect through state-machines.json.
     "docs/architecture/searchlight-states.md": {"tests/test_smv_contracts.py"},
@@ -249,13 +254,16 @@ def select(paths, root=ROOT):
         refs = {
             ref.rstrip("/")
             for source in closures[test]
+            if source != "scripts/ci_scope.py"
             for ref in references[source]
             if ref
             and not ref.startswith((".", "/"))
             and ("/" in ref or ref in DATA_ROOTS or ref in DATA_NAMES)
         }
         for ref in refs:
-            if ref.startswith("tests/") and PurePosixPath(ref).name == "fixtures":
+            if ref == "tests" or (
+                ref.startswith("tests/") and PurePosixPath(ref).name == "fixtures"
+            ):
                 continue
             data_owners.setdefault(ref, set()).add(test)
     selected, unreached = {}, []
@@ -281,6 +289,8 @@ def select(paths, root=ROOT):
             # Literal directory references cover computed descendants too. If no
             # source gives evidence of ownership, retain the full-suite backstop.
             parts = PurePosixPath(path).parts
+            if parts[0] == "reports" and data_path(path):
+                affected.update(REPORT_TESTS & closures.keys())
             for size in range(1, len(parts) + 1):
                 affected.update(data_owners.get("/".join(parts[:size]), ()))
         if not affected:

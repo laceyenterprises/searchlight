@@ -372,3 +372,35 @@ def test_single_user_restart_settles_a_proxy_reservation(budgeted, config):
         assert totals(desk) == (0, Decimal("0.5"), 0)
     finally:
         desk.close()
+
+
+@pytest.mark.parametrize("statuses", [[401, 401], [429, 200]])
+def test_zdr_probe_rejections_do_not_consume_reservation(budgeted, statuses):
+    from sew.providers import HttpResponse
+    from test_rod_service import response
+
+    class Provider(FakeTransport):
+        def request(self, *args, **kwargs):
+            super().request(*args, **kwargs)
+            index = len(self.calls) - 1
+            if index < len(statuses) and statuses[index] != 200:
+                return HttpResponse(statuses[index], {})
+            return response()
+
+    provider = Provider()
+    desk = Desk(budgeted, transport=provider)
+    try:
+        desk.accounts.add(LOGIN, "researcher", {})
+        identifier = enqueue(desk, retention="zdr")
+        desk._executor.drain()
+        run = desk.run(OWNER, identifier, None)
+        assert run["receipt"]["cost_unknown"] is False
+        assert run["receipt"]["collection_fees"][0]["usd"] == 0
+        if statuses[0] == 401:
+            assert run["reason"] == "zdr_preflight_unavailable"
+            assert totals(desk) == (0, 0, 0)
+        else:
+            assert run["state"] == "succeeded", run
+            assert 0 < totals(desk)[1] < 5
+    finally:
+        desk.close()

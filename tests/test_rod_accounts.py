@@ -1,5 +1,6 @@
 """Offline coverage of the authenticated research desk boundary."""
 
+import json
 import os
 import sqlite3
 from contextlib import closing
@@ -26,7 +27,6 @@ from test_rod_service import (
     QUESTION,
     TOPIC,
     FakeTransport,
-    Hooks,
     Queue,
     api,
     request,
@@ -229,7 +229,6 @@ def test_role_checks_sharing_and_audit(config, monkeypatch):
             ("POST", "/v1/options/evaluate"),
             ("POST", "/v1/plans"),
             ("POST", "/v1/runs"),
-            ("POST", f"{path}/cancel"),
             ("POST", f"{path}/resume"),
             ("PATCH", f"{path}/sharing"),
             ("POST", f"{path}/discard"),
@@ -255,6 +254,7 @@ def test_role_checks_sharing_and_audit(config, monkeypatch):
         assert viewer("GET", "/v1/runs")[2]["runs"][0]["id"] == run["id"]
         assert viewer("GET", path)[0] == 200
         assert viewer("GET", path + "/report")[2] == QUESTION
+        assert viewer("POST", path + "/cancel", {})[0] == 404
         assert peer("POST", path + "/cancel", {})[0] == 404
         assert viewer("GET", path + "/evidence")[0] == 404
         assert researcher("PATCH", path + "/sharing", {"sharing": "private"})[0] == 200
@@ -283,10 +283,6 @@ def test_role_checks_sharing_and_audit(config, monkeypatch):
             "POST", "/v1/runs", {**launch, "confirm_token": plan["confirm_token"]}
         )[2]
         assert (
-            researcher("POST", f"/v1/runs/{row['id']}/cancel", {})[2]["state"]
-            == "cancelled"
-        )
-        assert (
             admin(
                 "PATCH",
                 "/v1/admin/users/researcher",
@@ -294,9 +290,12 @@ def test_role_checks_sharing_and_audit(config, monkeypatch):
             )[0]
             == 200
         )
+        assert researcher("POST", f"/v1/runs/{row['id']}/cancel", {})[2] == {
+            "state": "cancelled"
+        }
         audit = admin("GET", "/v1/admin/audit")[2]["audit"]
         assert (
-            audit[1]["plan_digest"] == plan["plan_digest"] and audit[1]["cost_usd"] == 0
+            audit[0]["plan_digest"] == plan["plan_digest"] and audit[0]["cost_usd"] == 0
         )
         assert {line["action"] for line in audit} == {
             "launch",
@@ -447,7 +446,19 @@ def test_zdr_run_refuses_reattestation_before_call_admission(config, monkeypatch
             # The admin HTTP handler takes the desk lock on its own thread.
             assert admin("GET", path)[0] == 200
 
-        provider, events = FakeTransport(event=read_attestation), []
+        provider = FakeTransport(event=read_attestation)
+        identifier = uuid4().hex
+        hooks = desk.store.hooks("run", owner_id("admin"), identifier)
+        assert hooks.admit(5)
+
+        def before_send():
+            desk.store.budget_totals(owner_id("admin"))
+
+        def metering():
+            (raw,) = desk.store.db.execute(
+                "SELECT receipt FROM budget_operations WHERE id=?", (identifier,)
+            ).fetchone()
+            return json.loads(raw)
         rotate_before_admission = False
 
         class Guard(OutboundGuard):
@@ -476,7 +487,8 @@ def test_zdr_run_refuses_reattestation_before_call_admission(config, monkeypatch
                 guard=Guard(()),
                 cap=5,
                 transport=provider,
-                hooks=Hooks(events),
+                hooks=hooks,
+                before_send=before_send,
                 current_deployment=lambda: desk.deployment,
                 admission_lock=desk.store.lock,
             )
@@ -487,10 +499,14 @@ def test_zdr_run_refuses_reattestation_before_call_admission(config, monkeypatch
             assert admin("POST", path, body)[0] == 201
             assert send().status_code == 200
             assert len(provider.calls) == 2
-            assert [event[0] for event in events] == ["start", "finish"] * 2
+            assert metering() == {
+                "cost_usd": "0.02",
+                "in_flight": [],
+                "cost_unknown": False,
+            }
             rotate_before_admission = True
             provider.calls.clear()
-            events.clear()
+            before = metering()
             with pytest.raises(TransportError) as refusal:
                 send()
             assert refusal.value.reason == "zdr_attestation_required"
@@ -499,7 +515,7 @@ def test_zdr_run_refuses_reattestation_before_call_admission(config, monkeypatch
                 send()
             transport.close()
         assert provider.calls == []
-        assert events == []
+        assert metering() == before
 
 
 def test_desk_zdr_expansion_refuses_reattestation_after_setup(config, monkeypatch):
@@ -716,3 +732,52 @@ def test_zdr_run_stops_sending_when_an_admin_disables_its_provider(config, monke
         assert len(transport.calls) == 1
     finally:
         desk.close()
+
+
+def test_run_listing_paginates_visible_rows(config, monkeypatch):
+    make, _ = config
+    cfg = make(auth=AUTH)
+    monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
+    with api(
+        cfg, pipeline=lambda *_: {"md": "fixture", "html": "fixture", "json": {}}
+    ) as (call, desk):
+        for login, role in [
+            ("owner", "researcher"),
+            ("peer", "researcher"),
+            ("viewer", "viewer"),
+        ]:
+            desk.accounts.add(login, role, {"monthly_usd": 50})
+        owner, peer, viewer = [
+            client(call, cfg, login) for login in ("owner", "peer", "viewer")
+        ]
+
+        def launch(send, sharing):
+            plan = send(
+                "POST", "/v1/plans", {"request": {**request(), "sharing": sharing}}
+            )[2]
+            result = send(
+                "POST",
+                "/v1/runs",
+                {"confirm_token": plan["confirm_token"], "byok": {"xai": uuid4().hex}},
+            )[2]
+            return result["id"]
+
+        first = launch(owner, "team")
+        launch(peer, "private")
+        second = launch(peer, "team")
+        third = launch(owner, "private")
+        for send, expected in [
+            (owner, [third, second, first]),
+            (viewer, [second, first]),
+        ]:
+            path = "/v1/runs?limit=1"
+            identifiers = []
+            while path:
+                status, _, page = send("GET", path)
+                assert status == 200
+                identifiers.extend(row["id"] for row in page["runs"])
+                cursor = page.get("next_cursor")
+                path = f"/v1/runs?limit=1&before={cursor}" if cursor else None
+            assert identifiers == expected
+        assert owner("GET", "/v1/runs?limit=101")[0] == 400
+        assert owner("GET", "/v1/runs?before=bad")[0] == 400

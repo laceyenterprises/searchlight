@@ -14,3 +14,4 @@ Generated with the Agent OS shared renderer from `state-machines.json`.
 | `searchlight.rod-topic-draft` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 3 | 4 | 3 |
 | `searchlight.rod-private-run-receipt` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 3 | 4 | 1 |
 | `searchlight.rod-job` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 9 | 45 | 5 |
+| `searchlight.rod-budget-reservation` | [tools/searchlight](../../docs/architecture/searchlight-states.md) | 2 | 3 | 1 |

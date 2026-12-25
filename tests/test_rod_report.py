@@ -498,3 +498,51 @@ def test_collection_tariff_and_provider_bill_remain_distinct(deployment):
         == deployment.prices.vendors["brave"]["usd_per_request"]["search:request"]
     )
     assert entry["billed_usd"] == 0.003
+
+
+def test_fenced_answer_preserves_code_and_escapes_markup(deployment):
+    report = sample_report(deployment, "general")
+    report["questions"][0]["answer"] = (
+        '```python\n# Load the config\n    return "<tag>"\n```\n## Next ###'
+    )
+    bundle = render_bundle(report)
+    assert (
+        "<p>```python\n# Load the config\n    return &quot;&lt;tag&gt;&quot;\n```</p>"
+        in bundle["html"]
+    )
+    assert "<h4>Next</h4>" in bundle["html"]
+    assert "    return" in bundle["md"]
+
+
+def test_long_report_answer_lines_use_bounded_formatting(deployment):
+    report = sample_report(deployment, "general")
+    long_text = "**a " * 16000
+    report["questions"][0]["answer"] = f"# Heading{' ' * 32000}\n{long_text}end"
+    html = render_bundle(report)["html"]
+    assert "<h4>Heading</h4>" in html
+    assert f"<p>{long_text}end</p>" in html
+
+
+def test_anthropic_cache_writes_are_a_breakdown_in_report_totals(deployment):
+    receipt = Receipt(())
+    cost, tokens, call = model_charge(
+        "writer",
+        SimpleNamespace(provider="anthropic", model="claude-opus-4-6"),
+        {
+            "usage": {
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "cache_creation_input_tokens": 500,
+                "cache_creation": {"ephemeral_5m_input_tokens": 500},
+            }
+        },
+        deployment.prices,
+        on_date=date(2026, 12, 24),
+    )
+    receipt.meter(cost, tokens)
+    receipt.calls.append(call)
+    report = sample_report(deployment, "general")
+    report["cost_receipt"] = cost_receipt(asdict(receipt), [], keys="byok")
+    assert receipt.tokens == report["cost_receipt"]["tokens"]
+    assert call["tokens"]["cache_write_5m"] == 500
+    assert "cache write (included in input) 500" in render_bundle(report)["md"]

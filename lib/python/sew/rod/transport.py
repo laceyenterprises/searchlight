@@ -15,6 +15,8 @@ from uuid import uuid4
 
 from ..cost_model import model_cost
 from ..insight.cost import reported_usd, usage_evidence
+from ..insight.run import RequestBlocked, is_pre_send_error
+from ..topic.catalog import TopicError
 from .report_cost import _disjoint, response_tokens
 from ..providers import HttpResponse
 from .budget import NO_BUDGET
@@ -25,6 +27,7 @@ from .zdr import allowed_tools, find_rule, route_name
 
 FIRECRAWL_SCRAPE = "https://api.firecrawl.dev/v2/scrape"
 ATTESTATION = "The paying account must enable provider ZDR before this route can run."
+UNBILLED_HTTP_STATUSES = {401, 403, 429}
 BLOCKED_HEADERS = {
     "authorization",
     "x-api-key",
@@ -48,6 +51,10 @@ class TransportError(RodError):
 
 class ProviderTransportUnavailable(OSError):
     """The outbound transport returned no HTTP response."""
+
+
+class RequestNotSent(ConnectionRefusedError):
+    """Connection setup failed before the provider could receive the request."""
 
 
 class CallAdmissionRefused(TransportError):
@@ -373,6 +380,13 @@ class RunTransport:
                 credential=target.credential,
             )
             if not option["available"]:
+                if target.provider in deployment.disabled_providers:
+                    reason = (
+                        "zdr_route_unavailable"
+                        if request.retention == "zdr"
+                        else "provider_disabled"
+                    )
+                    raise TransportError(reason)
                 raise RodError(option["reason"])
             if request.retention == "zdr":
                 rule = self._rule(target)
@@ -442,6 +456,7 @@ class RunTransport:
             if name.lower() not in supplied_headers
         }
         response = None
+        unsent = None
         call_id = uuid4().hex if meter is not None else None
         # Desk admin updates share this lock. A call admitted here may finish
         # under the old policy, but provider I/O must never hold the desk lock.
@@ -478,15 +493,18 @@ class RunTransport:
                 json_body=body,
                 timeout_seconds=timeout,
             )
-        except Exception:
-            pass
+        except Exception as exc:
+            if is_pre_send_error(exc):
+                unsent = RequestNotSent("provider_request_not_sent")
         finally:
             if call_id is not None:
                 cost = "unknown"
                 try:
-                    cost = meter(response, url, body)
+                    cost = meter(unsent if unsent is not None else response, url, body)
                 finally:
                     self._hooks.call_finished(call_id, cost)
+        if unsent is not None:
+            raise unsent from None
         if response is not None and self._keys.contains(
             [response.body, dict(response.headers)]
         ):
@@ -512,43 +530,51 @@ class RunTransport:
         body = apply_controls(target, rule, _probe_body(target))
         self._guard.check(body)
         upper, _ = _probe_price(target, body, self._deployment.prices)
+
+        def meter(got, _url, _body):
+            cost, billed, counts = None, None, {}
+            if isinstance(got, RequestNotSent) or (
+                got is not None and got.status_code in UNBILLED_HTTP_STATUSES
+            ):
+                cost = billed = 0.0
+            elif got is not None and 200 <= got.status_code < 300:
+                cost, counts = _probe_price(target, body, self._deployment.prices, got)
+                billed = reported_usd(usage_evidence(got.body), target.provider)
+            self._spent += upper if cost is None else cost
+            if self._record_probe is not None:
+                self._record_probe(
+                    {
+                        "provider": target.provider,
+                        "route": target.route,
+                        "usd": cost,
+                        "billed_usd": billed,
+                        "reserved_usd": upper,
+                        "tokens": counts,
+                    }
+                )
+            return "unknown" if cost is None else cost
+
         for _ in range(PROBE_ATTEMPTS):
             if upper is None or self._spent + upper > self._cap:
                 self._stop("zdr_preflight_budget")
-            call_id = uuid4().hex
-            cost = None
-            billed = None
-            counts = {}
-            self._hooks.call_started(call_id)
             try:
-                got = self._send(target, target.method, target.url, {}, body, 15)
-                failure = (
-                    _failure(target, rule, got, probe=True)
-                    if got is not None
-                    else "zdr_preflight_unavailable"
+                got = self._send(
+                    target,
+                    target.method,
+                    target.url,
+                    {},
+                    body,
+                    15,
+                    meter=meter,
+                    rule=rule,
                 )
-                if got is not None and 200 <= got.status_code < 300:
-                    cost, counts = _probe_price(
-                        target, body, self._deployment.prices, got
-                    )
-                    billed = reported_usd(usage_evidence(got.body), target.provider)
-            finally:
-                self._spent += upper if cost is None else cost
-                fee = {
-                    "provider": target.provider,
-                    "route": target.route,
-                    "usd": cost,
-                    "billed_usd": billed,
-                    "reserved_usd": upper,
-                    "tokens": counts,
-                }
-                try:
-                    if self._record_probe is not None:
-                        self._record_probe(fee)
-                finally:
-                    self._hooks.call_finished(
-                        call_id, "unknown" if cost is None else cost
-                    )
+            except RequestNotSent:
+                got = None
+            failure = (
+                _failure(target, rule, got, probe=True)
+                if got is not None
+                else "zdr_preflight_unavailable"
+            )
             if self._spent > self._cap:
                 self._stop("zdr_preflight_budget")
             if failure is None:
@@ -574,7 +600,10 @@ class RunTransport:
         if self._request.retention == "zdr":
             rule = self._rule(target)
             json_body = apply_controls(target, rule, json_body)
-        self._guard.check([url, dict(headers), json_body])
+        try:
+            self._guard.check([url, dict(headers), json_body])
+        except TopicError:
+            raise RequestBlocked("blocked_term") from None
         response = self._send(
             target,
             method,

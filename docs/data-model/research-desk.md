@@ -1,5 +1,7 @@
 # Research desk private state
 
+Source of truth: `lib/python/sew/rod/jobs.py`, `lib/python/sew/rod/retention.py`, `lib/python/sew/rod/runtime.py`
+
 `PrivateRunStore` keeps a SQLite database named `private-runs.sqlite3` in the desk's private state root. Its `receipts` table has one row per run. `run_id` is a generated primary key, `status` is `running`, `succeeded` or `failed`, and `receipt` is the JSON payload mirrored in each run directory as `receipt.json`.
 
 A receipt carries selected setup IDs, start and finish times, status and a fixed failure reason, known cost, an unknown-cost indicator, token counts with reasoning kept out of output, ZDR basis labels by provider and route, and collection fees for preflight attempts. An unknown probe fee has a null amount and a numeric allowance used for admission. It contributes to `cost_unknown`. `calls` holds content-free pricing and token meters by role, provider, setup and model. These rows retain the list tariff and reported bill separately, with nulls for missing amounts.
@@ -13,6 +15,8 @@ SQLite is authoritative if the process stops between a commit and the atomic rec
 The HTTP service keeps `desk.sqlite3` under the host's `state_root("sew")` in the private `rod` directory. A process holds an exclusive desk-state lock before recovering or starting operations.
 
 `jobs` stores a generated `id`, an opaque owner digest, an encoded `record`, and an optional `plan`. The record contains lifecycle state, a sanitized reason and nullable retry time, stage progress, metering, sharing, retention, key mode and the receipt. Its `pool_cost` array is available to SDK-kernel adapters. The `plan` column contains the frozen execution document for standard runs. No-capture and ZDR jobs persist receipt and lifecycle metadata. Their plan column is null. Confirmations, BYOK keys and private reports stay in process memory.
+
+A receipt row for a checkpointed polled task carries `collection_id`, the digest used to name its handle checkpoint, and nullable `metered_usd`, the known amount credited to the run receipt. The provider handle stays in the checkpoint. Repeated polls reconcile the same row and its token contribution. The receipt retains any prior spend uncertainty even when a later poll recovers pricing.
 
 Per-run directories have mode `0700`. Standard runs store completed pipeline checkpoints, a pinned `manifest.json` and the report bundle there. Publication-grade runs also store `evidence.json`, containing the manifest and captured pages with digests. The receipt mirror in `receipt.json` contains metering and timestamps. For private modes this receipt is the only file in the run directory. On restart the desk resumes interrupted standard host-key jobs, holds interrupted standard BYOK jobs for keys, and records `not_resumable` for interrupted no-capture or ZDR jobs. Unexpired standard jobs held with `model_temporarily_unavailable` or `collection_temporarily_unavailable` keep their hold and plan for owner resume. A held job whose deadline has passed is failed and settled on resume or restart. Finished private jobs preserve their existing terminal state and receipt.
 

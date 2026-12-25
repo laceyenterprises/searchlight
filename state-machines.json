@@ -1422,6 +1422,51 @@
           "codeSource": "lib/python/sew/rod/desk.py:_recover"
         }
       ]
+    },
+    {
+      "id": "searchlight.rod-budget-reservation",
+      "owner": "tools/searchlight",
+      "codeSources": [
+        "lib/python/sew/rod/jobs.py:Reservation"
+      ],
+      "states": [
+        {
+          "name": "open",
+          "terminal": false,
+          "exitOwner": "Desk completion and recovery, or run owner on hold",
+          "maxDurationSeconds": null,
+          "overdueRecipient": null,
+          "enforcement": "missing",
+          "deadEndEvidence": "A standard run held without a deadline retains its cap until its owner resumes or cancels it. Restart marks interrupted calls uncertain and leaves resumable reservations open. Desk recovery settles unfinished expansions and private jobs."
+        },
+        {
+          "name": "settled",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "id": "searchlight.rod-budget-reservation.admit",
+          "from": "[*]",
+          "to": "open",
+          "trigger": "admit",
+          "codeSource": "lib/python/sew/rod/jobs.py:Reservation.admit"
+        },
+        {
+          "id": "searchlight.rod-budget-reservation.interrupt",
+          "from": "open",
+          "to": "open",
+          "trigger": "interrupt",
+          "codeSource": "lib/python/sew/rod/jobs.py:JobStore.interrupt_calls"
+        },
+        {
+          "id": "searchlight.rod-budget-reservation.settle",
+          "from": "open",
+          "to": "settled",
+          "trigger": "settle",
+          "codeSource": "lib/python/sew/rod/jobs.py:Reservation.settle"
+        }
+      ]
     }
   ],
   "dispositions": [
@@ -2345,11 +2390,10 @@
       "status: str = field(default='running', init=False)"
     ],
     "rod/runtime.py": [
-      "_UNBILLED_HTTP_STATUSES = {401, 403, 429}",
       "cell.get('status') in {'ok', 'partial', 'empty', 'refused'}",
       "outcome.get('status') in transient",
       "response.status_code != 200",
-      "response.status_code in _UNBILLED_HTTP_STATUSES",
+      "response.status_code in UNBILLED_HTTP_STATUSES",
       "status = cell.get('status')",
       "status = response.status_code",
       "status == 'ok'",
@@ -2360,6 +2404,8 @@
       "status: 'temporarily_unavailable'"
     ],
     "rod/transport.py": [
+      "UNBILLED_HTTP_STATUSES = {401, 403, 429}",
+      "got.status_code in UNBILLED_HTTP_STATUSES",
       "response.status_code == 403"
     ],
     "rod/desk.py": [
@@ -2402,6 +2448,9 @@
       "response.get('status') == 'cancelled'",
       "state['status'] == 'held'",
       "state['status'] not in TERMINAL"
+    ],
+    "rod/service.py": [
+      "state: record['state']"
     ]
   },
   "inventoryNotes": [

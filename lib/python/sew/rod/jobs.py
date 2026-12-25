@@ -279,6 +279,11 @@ class JobStore:
                         id TEXT PRIMARY KEY, owner TEXT NOT NULL,
                         record TEXT NOT NULL, plan TEXT
                     );
+                    CREATE INDEX IF NOT EXISTS jobs_by_owner ON jobs(owner);
+                    CREATE INDEX IF NOT EXISTS jobs_team_shared
+                        ON jobs(json_extract(record, '$.sharing'))
+                        WHERE json_extract(record, '$.retention') = 'standard'
+                        AND json_extract(record, '$.sharing') = 'team';
                     CREATE TABLE IF NOT EXISTS topics (
                         id TEXT PRIMARY KEY, owner TEXT NOT NULL,
                         record TEXT NOT NULL, draft TEXT
@@ -409,20 +414,31 @@ class JobStore:
             for key, owner, record, content in rows
         ]
 
-    def visible_jobs(self, owner):
+    def visible_jobs(self, owner, *, limit, before):
+        # Fetch up to one extra row from each visibility class. Reading the
+        # bounded candidates separately lets each query use its own index.
         with self.lock:
-            rows = self.db.execute(
-                """
-                SELECT record FROM jobs
-                WHERE owner = ? OR (
-                    json_extract(record, '$.retention') = 'standard'
-                    AND json_extract(record, '$.sharing') = 'team'
-                )
-                ORDER BY rowid DESC
-                """,
-                (owner,),
+            owned = (
+                self.db.execute(
+                    """SELECT rowid, record FROM jobs
+                   WHERE owner = ? AND rowid < ? ORDER BY rowid DESC LIMIT ?""",
+                    (owner, before, limit + 1),
+                ).fetchall()
+                if owner is not None
+                else []
+            )
+            shared = self.db.execute(
+                """SELECT rowid, record FROM jobs INDEXED BY jobs_team_shared
+                   WHERE rowid < ?
+                   AND json_extract(record, '$.retention') = 'standard'
+                   AND json_extract(record, '$.sharing') = 'team'
+                   AND owner IS NOT ?
+                   ORDER BY rowid DESC LIMIT ?""",
+                (before, owner, limit + 1),
             ).fetchall()
-        return [json.loads(record) for (record,) in rows]
+        rows = sorted(owned + shared, reverse=True)
+        cursor = rows[limit - 1][0] if len(rows) > limit else None
+        return [json.loads(record) for _, record in rows[:limit]], cursor
 
     def put_job(self, owner, record, plan):
         self.db.execute(

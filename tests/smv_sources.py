@@ -221,6 +221,16 @@ def audit(src):
         ("fail", "running", "failed"),
         ("restart", "running", "failed"),
     ]
+    jobs = ast.unparse(ast.parse(src["rod/jobs.py"]))
+    assert "INSERT INTO budget_operations" in jobs
+    assert "settled_month IS NULL" in jobs
+    assert "UPDATE budget_operations SET charged_usd=?, settled_month=?" in jobs
+    assert "self._record(cost, set(), True)" in jobs
+    result["searchlight.rod-budget-reservation"] = [
+        ("admit", "[*]", "open"),
+        ("interrupt", "open", "open"),
+        ("settle", "open", "settled"),
+    ]
     desk = ast.unparse(ast.parse(src["rod/desk.py"]))
     pipeline = ast.unparse(ast.parse(src["rod/pipeline.py"]))
     assert "return {'state': 'planned'" in desk
@@ -334,6 +344,7 @@ def verify(doc, src=None):
                             "frozen",
                         },
                         "searchlight.rod-private-run-receipt": {"running"},
+                        "searchlight.rod-budget-reservation": {"open"},
                         "searchlight.rod-job": {
                             "queued",
                             "collecting",
