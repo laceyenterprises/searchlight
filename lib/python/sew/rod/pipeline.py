@@ -168,6 +168,14 @@ class RunControl:
             while (remaining := stop - self.unit_clock()) > 0:
                 self.cancelled.wait(min(0.25, remaining))
 
+        def attachment_unavailable(item):
+            reason = (
+                "collection_temporarily_unavailable"
+                if item.unit["stage"] == "native-cell"
+                else "model_temporarily_unavailable"
+            )
+            return UnitAttachmentUnavailable(reason)
+
         try:
             if reattach:
                 attached = []
@@ -180,12 +188,7 @@ class RunControl:
                         )
                     except KernelError as exc:
                         if exc.code == "internal_error":
-                            reason = (
-                                "collection_temporarily_unavailable"
-                                if item.unit["stage"] == "native-cell"
-                                else "model_temporarily_unavailable"
-                            )
-                            raise UnitAttachmentUnavailable(reason) from exc
+                            raise attachment_unavailable(item) from exc
                         if exc.code != "unknown_unit" or not allow_submit:
                             raise
                         active.discard(uid)
@@ -208,12 +211,19 @@ class RunControl:
                     on_state=state_changed,
                 )
             )
-            self.unit_clock()
+            # The caller settles a collected Result before checking the deadline.
+            self.check()
             return results
         except TransportError as exc:
             expired = exc.reason == "deadline_exceeded"
             raise
-        except KernelError:
+        except KernelError as exc:
+            if (
+                exc.code == "internal_error"
+                and reattach
+                and all(item.observed is not None for item in planned)
+            ):
+                raise attachment_unavailable(planned[0]) from exc
             # A failed admission reply can leave an admitted unit without a State.
             active.update(item.unit["unit_id"] for item in planned)
             if active:
@@ -541,7 +551,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
     shared = load_shared()
     guard = OutboundGuard(topic.never_send)
 
-    def model(target, initial_limit, role, *, grow_on_length=False, route=None):
+    def model(target, initial_limit, role, *, grow_on_length=False, judge="primary"):
         limit = initial_limit
 
         def send(payload):
@@ -554,7 +564,7 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
                     raise TransportError("never_send_blocked") from None
                 try:
                     return units.model(
-                        role, payload, max_output_tokens=limit, route=route
+                        role, payload, max_output_tokens=limit, judge=judge
                     )
                 except UnitOutputLimit:
                     if not grow_on_length:
@@ -1106,19 +1116,18 @@ def _publication(
     class Calls:
         def batch(self, tasks):
             for task in tasks:
-                route = None
                 target = pins[task.role]
                 if units is not None:
-                    # Each judge unit reads its worker class model when built.
-                    route = units.route("judge", judge=task.role)
-                    target = route.model_route
+                    target = units.route("judge", judge=task.role).model_route
                 limit = REPORT_TOKENS[1][1]
                 if task.stage == "claim_inventory":
                     # Allow for the verbatim quote, restated claim and JSON fields.
                     report_bytes = len(task.payload["report"]["brief"].encode("utf-8"))
                     limit = min(MAX_MODEL_OUTPUT_TOKENS, max(limit, report_bytes))
 
-                send = model(target, limit, "judge", grow_on_length=True, route=route)
+                send = model(
+                    target, limit, "judge", grow_on_length=True, judge=task.role
+                )
 
                 def invoke():
                     if task.stage == "claim_inventory":

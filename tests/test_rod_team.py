@@ -637,6 +637,8 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
 
         def unavailable(**kwargs):
             failed_reads.append(kwargs["unit_id"])
+            if len(failed_reads) == 1:
+                return {"status": "running", "attempt": 1, "unit_id": uid}
             raise KernelError("internal_error", "Host read unavailable")
 
         with monkeypatch.context() as patch:
@@ -650,7 +652,7 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, settled):
                 )
                 assert held["accounting"]["pending_units"] == reservation
                 assert held["accounting"]["model_calls"] == 1
-                assert failed_reads == [uid] * 4
+                assert failed_reads == [uid] * 5
                 assert kernel.submissions == [uid]
                 assert kernel._states[uid]["status"] == "succeeded"
                 assert not held.get("cancel_units")
@@ -1310,3 +1312,172 @@ def test_no_host_sdk_import_outside_host_seam():
                 if name.split(".")[0].startswith("agent_os")
             )
     assert offenders == []
+
+
+def test_pipeline_query_writer_dispatch(team, monkeypatch):
+    queries = [
+        "museum humidity storage standards",
+        "gallery heat preservation standards",
+    ]
+    received = []
+
+    def answer(unit, bundle):
+        if unit["role"] == "query_writer":
+            return "replies.json", [
+                {
+                    "objective": "Find preservation standards for galleries.",
+                    "keyword_queries": queries,
+                    "facets": ["Humidity in storage", "Heat in galleries"],
+                }
+            ]
+        return respond(unit, bundle)
+
+    def collect(self, arm, question, *, writer, **kwargs):
+        received.append(writer["keyword_queries"])
+        return {"status": "ok", "items": [{"url": PAGE_URL, "text": FACT}]}
+
+    kernel = FakeKernel(answer)
+    monkeypatch.setattr(LocalRun, "collect", collect)
+    with api(team(kernel), transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(
+            desk,
+            {
+                **request(keys="host"),
+                "routes": ["search_writer"],
+                "setups": ["brave.search"],
+            },
+        )
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert record["state"] == "succeeded", record
+        assert received and all(query == queries for query in received)
+        assert len(kernel.by_role("query_writer")) == len(received)
+        assert all(
+            unit["worker_classes"] == ["openai-writer-class"]
+            for unit in kernel.by_role("query_writer")
+        )
+
+
+def test_lost_admission_cancellation_is_retried_on_restart(team, monkeypatch):
+    kernel = FakeKernel(respond, holds=1)
+    submit = kernel.submit
+    now = time.monotonic()
+    monkeypatch.setattr(pipeline, "time", SimpleNamespace(monotonic=lambda: now))
+    cfg = _bounded_agents(team(kernel))
+
+    def lose_reply(**kwargs):
+        nonlocal now
+        assert submit(**kwargs)["status"] == "held"
+        now += 61
+        raise KernelError("internal_error", "Host admission reply lost")
+
+    def fail_cancel(**kwargs):
+        raise KernelError("internal_error", "Host cancellation unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(kernel, "submit", lose_reply)
+        patch.setattr(kernel, "cancel", fail_cancel)
+        with api(cfg, transport=NoModelTransport()) as (_, desk):
+            desk.accounts.add("admin", "admin", CAPS)
+            identifier = _launch(
+                desk,
+                {
+                    **request(keys="host"),
+                    "routes": ["agent"],
+                    "setups": ["grok-native.research"],
+                    "budget": {"max_usd": 40, "deadline_minutes": 1},
+                },
+            )
+            desk._executor.drain()
+            (uid,) = kernel.submissions
+            _, _, stored, _ = desk.store.rows("jobs", identifier)[0]
+            assert (stored["state"], stored["reason"]) == (
+                "failed",
+                "deadline_exceeded",
+            )
+            assert stored["cancel_units"] == [uid]
+            assert kernel._states[uid]["status"] == "held"
+
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        _, _, stored, _ = desk.store.rows("jobs", identifier)[0]
+        assert not stored["cancel_units"]
+        assert kernel._states[uid]["status"] == "cancelled"
+        assert not kernel._outputs
+
+
+def test_late_native_result_settles_known_usage(team, monkeypatch):
+    def native_reply(unit, bundle):
+        name, value = respond(unit, bundle)
+        value["record"]["usage"] = {"input": 60, "output": 20, "reasoning": 10}
+        return name, value
+
+    kernel = FakeKernel(native_reply)
+    collect = kernel.collect
+    now = time.monotonic()
+    monkeypatch.setattr(pipeline, "time", SimpleNamespace(monotonic=lambda: now))
+
+    def collect_late(**kwargs):
+        nonlocal now
+        result = collect(**kwargs)
+        now += 61
+        return result
+
+    monkeypatch.setattr(kernel, "collect", collect_late)
+    cfg = _bounded_agents(team(kernel))
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(
+            desk,
+            {
+                **request(keys="host"),
+                "routes": ["agent"],
+                "setups": ["grok-native.research"],
+                "budget": {"max_usd": 40, "deadline_minutes": 1},
+            },
+        )
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert (record["state"], record["reason"]) == ("failed", "deadline_exceeded")
+        assert not record["receipt"]["cost_unknown"]
+        (pool,) = record["pool_cost"]
+        (call,) = record["receipt"]["calls"]
+        for tokens in (pool["tokens"], call["tokens"], record["receipt"]["tokens"]):
+            assert (tokens["output"], tokens["reasoning"]) == (20, 10)
+        (charged,) = desk.store.db.execute(
+            "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
+        ).fetchone()
+        assert float(charged) == pytest.approx(UNIT_USD)
+
+
+def test_writer_retry_uses_updated_admin_default(team, monkeypatch):
+    kernel = OutageKernel("rod-writer")
+    collect = kernel.collect
+    patched = "claude-opus-5-5"
+    cfg = team(kernel)
+    with api(cfg, transport=NoModelTransport()) as (call, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        admin = client(call, cfg, "admin")
+
+        def recover_after_failure(**kwargs):
+            result = collect(**kwargs)
+            if result["status"] == "failed":
+                assert (
+                    admin(
+                        "PATCH",
+                        "/v1/admin/models",
+                        {"writer": {"anthropic-writer-class": patched}},
+                    )[0]
+                    == 200
+                )
+                kernel.outage = False
+            return result
+
+        monkeypatch.setattr(kernel, "collect", recover_after_failure)
+        identifier = _launch(desk, _writer_run(monkeypatch))
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert record["state"] == "succeeded", record
+        first, retry, *_ = kernel.by_role("writer")
+        assert first["model"] == cfg.deployment.writer.model
+        assert retry["model"] == patched

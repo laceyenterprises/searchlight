@@ -94,7 +94,9 @@ def unit_tokens(usage):
 
 def _metered(tokens):
     """Receipt token kinds for the run total."""
-    counts = {key: tokens[key] for key in ("input", "output") if key in tokens}
+    counts = {
+        key: tokens[key] for key in ("input", "output", "reasoning") if key in tokens
+    }
     if "cache_read" in tokens:
         counts["cached_input"] = tokens["cache_read"]
     if "cache_write" in tokens:
@@ -274,7 +276,7 @@ class TeamUnits:
                 )
 
             if not recorded:
-                return self._metered(
+                got = self._metered(
                     upper,
                     {**charge, "model": unit["model"]},
                     send,
@@ -284,8 +286,12 @@ class TeamUnits:
                     unit,
                     native=native,
                 )
+            else:
+                got = send()
+            self.control.unit_clock()
+            if not recorded:
+                return got
 
-            got = send()
             _, result, value = got
             # A cached transient outage is not a fresh attempt. Native cells
             # can report an outage inside a successful outer unit result.
@@ -296,19 +302,27 @@ class TeamUnits:
                     continue
             return got
 
-    def _record(self, unit, result, *, usage_unknown=False):
+    def _record(self, unit, result, *, usage_unknown=False, native_tokens=None):
         """Write the unit's Result.cost into the job's pool_cost once."""
         cost = (
             None
             if usage_unknown
             else list_price(result, self.deployment.prices, self._on_date())
         )
+        tokens = {} if usage_unknown else unit_tokens(result["usage"])
+        if not usage_unknown and native_tokens is not None:
+            # Kernel output includes reasoning for native harnesses. Its usage
+            # still supplies the combined count used for list pricing above.
+            if "output" in native_tokens and "reasoning" in native_tokens:
+                tokens.update(
+                    output=native_tokens["output"], reasoning=native_tokens["reasoning"]
+                )
         entry = {
             "unit": unit["unit_id"],
             "role": unit["role"] if unit["stage"] != "native-cell" else "agent",
             "worker_class": result.get("worker_class") or unit["worker_classes"][0],
             "usd": cost,
-            "tokens": {} if usage_unknown else unit_tokens(result["usage"]),
+            "tokens": tokens,
         }
 
         def apply(record):
@@ -322,9 +336,8 @@ class TeamUnits:
         self.control._update(apply)
         return entry
 
-    def model(self, role, payload, *, max_output_tokens, judge="primary", route=None):
+    def model(self, role, payload, *, max_output_tokens, judge="primary"):
         """Send one desk model call as a unit and return its JSON reply."""
-        route = route or self.route(role, judge=judge)
         data = json.dumps(
             [{**payload, ROD_MAX_OUTPUT_TOKENS: max_output_tokens}],
             ensure_ascii=False,
@@ -336,7 +349,6 @@ class TeamUnits:
             "output": max_output_tokens,
             "accounting_source": "estimate",
         }
-        upper = model_cost(route.model, estimate, self.deployment.prices)["amount_usd"]
         deadline = max(DEFAULT_JUDGE_TIMEOUT_SECONDS, max_output_tokens / 20)
         budget = {
             "max_calls": 1,
@@ -345,13 +357,17 @@ class TeamUnits:
             ),
             "deadline_seconds": math.ceil(deadline + 30),
         }
-        charge = call_charge(
-            role, route.worker_class.vendor, model=route.model, model_call=True
-        )
         stage = STAGES[role]
         for delay in (0, 0.5, 1):
             if delay:
                 self.local._sleep(delay)
+            route = self.route(role, judge=judge)
+            upper = model_cost(route.model, estimate, self.deployment.prices)[
+                "amount_usd"
+            ]
+            charge = call_charge(
+                role, route.worker_class.vendor, model=route.model, model_call=True
+            )
             _, result, replies = self._submit(
                 route, stage, role, {CALLS: data}, budget, REPLIES, upper, charge
             )
@@ -408,7 +424,12 @@ class TeamUnits:
                         and not any(usage.values())
                     )
                 )
-            recorded = self._record(unit, result, usage_unknown=usage_unknown)
+            recorded = self._record(
+                unit,
+                result,
+                usage_unknown=usage_unknown,
+                native_tokens=entry.get("tokens"),
+            )
             tokens, cost = recorded["tokens"], recorded["usd"]
             models = {row["model"] for row in result["usage"]}
             return (
