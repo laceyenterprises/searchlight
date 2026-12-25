@@ -218,8 +218,13 @@ def _grade_card(report):
     )
     yield f"Conflicting pairs of findings · {card['contested_pairs']}"
     if rubric := card["rubric"]:
+        routes = dict.fromkeys(
+            f"{row['role']} judge {row['vendor']} ({row['model']})"
+            for row in rubric.get("verdict_routes", ())
+        )
         yield f"Publication grade · {rubric['version']} · " + ", ".join(
-            f"{role} judge {vendor}" for role, vendor in rubric["judges"].items()
+            routes
+            or (f"{role} judge {vendor}" for role, vendor in rubric["judges"].items())
         )
         for name, stats in rubric["binary_agreement"].items():
             agreement = stats["exact_agreement"]

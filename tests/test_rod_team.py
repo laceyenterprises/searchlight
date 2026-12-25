@@ -32,7 +32,7 @@ from sew.kernel.runner import PROGRESS, Reply, RunnerStop, execute_calls
 from sew.live_harness import ProcessOutcome
 from sew.rod.team import list_price
 from sew.providers import HttpResponse
-from sew.rod import desk as desk_module, pipeline
+from sew.rod import desk as desk_module, pipeline, team as team_module
 from sew.rod.deployment import UNIT_HARNESSES
 from sew.rod.jobs import owner_id
 from sew.rod.overlay import Overlay
@@ -403,6 +403,18 @@ class LocalModels(NoModelTransport):
 def team(config, monkeypatch):
     """A team-mode desk config whose host supplies the fake unit kernel."""
     make, _ = config
+    now = time.monotonic()
+
+    class UnitEvent(Event):
+        def wait(self, timeout):
+            nonlocal now
+            assert pipeline.time is clock
+            now += timeout
+            return self.is_set()
+
+    clock = SimpleNamespace(monotonic=lambda: now)
+    monkeypatch.setattr(pipeline, "time", clock)
+    monkeypatch.setattr(pipeline, "Event", UnitEvent)
     monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
     monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
     monkeypatch.setattr(
@@ -439,6 +451,15 @@ def test_team_publication_run_through_host_kernel(team):
     transport = NoModelTransport()
     desk = _desk(cfg, transport=transport)
     try:
+        primary = CLASSES["judge"][0]["class"]
+        changed = cfg.deployment.writer.model
+
+        def change_after_first_judge(unit, bundle):
+            if unit["role"] == "judge" and len(kernel.by_role("judge")) == 1:
+                desk.admin.settings("models", {"judge": {primary: changed}})
+            return respond(unit, bundle)
+
+        kernel.respond = change_after_first_judge
         # Admin defaults for both judge classes; other roles keep class defaults.
         desk.admin.settings(
             "models",
@@ -479,7 +500,11 @@ def test_team_publication_run_through_host_kernel(team):
         assert {(*unit["worker_classes"], unit["model"]) for unit in judges} == {
             ("anthropic-judge-class", "claude-opus-5"),
             ("openai-judge-class", "gpt-6.1-sol"),
+            (primary, changed),
         }
+        primary_units = [unit for unit in judges if unit["worker_classes"] == [primary]]
+        assert primary_units[0]["model"] != changed
+        assert all(unit["model"] == changed for unit in primary_units[1:])
         assert {unit["stage"] for unit in judges} == {"rod-judge"}
         roles = {unit["role"] for unit in kernel.units}
         assert {"extraction", "verification", "brief", "judge"} <= roles
@@ -519,12 +544,23 @@ def test_team_publication_run_through_host_kernel(team):
             "anthropic",
             "openai",
         }
+        routes = report["grade_card"]["rubric"]["verdict_routes"]
+        assert [row["model"] for row in routes] == [unit["model"] for unit in judges]
+        assert [row["vendor"] for row in routes] == [
+            next(
+                worker["vendor"]
+                for worker in CLASSES["judge"]
+                if [worker["class"]] == unit["worker_classes"]
+            )
+            for unit in judges
+        ]
         assert "Host pool spend" in desk.report(ADMIN, identifier, None)["md"]
     finally:
         desk.close()
 
 
-def test_publication_resume_after_judge_reorder(team, monkeypatch):
+@pytest.mark.parametrize("legacy", [False, True])
+def test_publication_resume_after_judge_reorder(team, monkeypatch, legacy):
     kernel = FakeKernel(respond)
     cfg, setups = _two_setups(team(kernel))
     work = {
@@ -536,37 +572,100 @@ def test_publication_resume_after_judge_reorder(team, monkeypatch):
     }
     with api(cfg, transport=NoModelTransport()) as (_, desk):
         desk.accounts.add("admin", "admin", CAPS)
-        identifier = _launch(desk, work)
-        write = pipeline.write_artifact
+        baseline_id = _launch(desk, work)
+        desk._executor.drain()
+        baseline = desk.run(ADMIN, baseline_id, None)
+        assert baseline["state"] == "succeeded", baseline
+        call_cap = len(kernel.units)
+        judge_count = len(kernel.by_role("judge"))
 
-        def stop_after_verdicts(path, data):
-            if path.name == "manifest.json":
-                control = desk._active[identifier]
-                control.stopping.set()
-                control.check()
-            return write(path, data)
+    kernel.units.clear()
+    kernel.submissions.clear()
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        identifier = _launch(desk, work)
+        # Planning requires a worst-case call allowance. Exercise replay at the
+        # lower cap for the exact number of calls this fixture makes.
+        with desk.store.transaction():
+            _, owner, record, document = desk.store.rows("jobs", identifier)[0]
+            document["caps"]["max_model_calls"] = call_cap
+            desk.store.put_job(owner, record, document)
+        # The queued worker already has a copy of the frozen plan.
+        _, (_, queued, _) = desk._executor.tasks[0]
+        queued["caps"]["max_model_calls"] = call_cap
+        collect = kernel.collect
+
+        def stop_before_last_collection(**kwargs):
+            if len(kernel.by_role("judge")) == judge_count:
+                raise KernelError("result_unavailable", "Host result unavailable")
+            return collect(**kwargs)
 
         with monkeypatch.context() as patch:
-            patch.setattr(pipeline, "write_artifact", stop_after_verdicts)
+            if legacy:
+                key = pipeline.rubric.RubricTask.key
+                reserve = pipeline.RunControl.reserve
+
+                def route_key(task, pin):
+                    if pin is None:
+                        index = 0 if task.role == "primary" else -1
+                        route = cfg.deployment.judges[index]
+                        pin = [
+                            route.provider,
+                            route.model,
+                            CLASSES["judge"][index]["class"],
+                        ]
+                    return key(task, pin)
+
+                def legacy_spec(control, *args, spec=None, **kwargs):
+                    if spec is not None:
+                        spec.pop("judge_vendor", None)
+                    return reserve(control, *args, spec=spec, **kwargs)
+
+                patch.setattr(pipeline.rubric.RubricTask, "key", route_key)
+                patch.setattr(pipeline.RunControl, "reserve", legacy_spec)
+            patch.setattr(kernel, "collect", stop_before_last_collection)
             desk._executor.drain()
-        assert desk.run(ADMIN, identifier, None)["state"] == "writing"
-        old_judges = kernel.by_role("judge")
-        assert old_judges
+        held = desk.store.rows("jobs", identifier)[0][2]
+        assert (held["state"], held["reason"]) == (
+            "held",
+            "model_temporarily_unavailable",
+        )
+        uid = kernel.units[-1]["unit_id"]
+        assert set(held["accounting"]["pending_units"]) == {uid}
+        assert held["accounting"]["model_calls"] == call_cap
 
     primary, spare, agreement = CLASSES["judge"]
     classes = {**CLASSES, "judge": [agreement, primary, spare]}
     new_cfg, _ = _two_setups(team(kernel, classes))
+    collected = []
+
+    def track_collection(**kwargs):
+        collected.append(kwargs["unit_id"])
+        return collect(**kwargs)
+
+    monkeypatch.setattr(kernel, "collect", track_collection)
     with api(new_cfg, transport=NoModelTransport()) as (_, desk):
+        desk.resume(ADMIN, identifier, {})
         desk._executor.drain()
         record = desk.run(ADMIN, identifier, None)
         assert record["state"] == "succeeded", record
+        assert len(kernel.submissions) == call_cap
+        assert collected == [uid]
+        (settled,) = [
+            call for call in record["receipt"]["calls"] if call.get("unit") == uid
+        ]
+        assert settled["model_list_usd"] == UNIT_USD
+        accounting = desk.store.rows("jobs", identifier)[0][2]["accounting"]
+        assert accounting["model_calls"] == call_cap
+        assert not accounting["pending_units"]
+        (charged,) = desk.store.db.execute(
+            "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
+        ).fetchone()
+        assert float(charged) == pytest.approx(baseline["spend_usd"])
         result = desk.report(ADMIN, identifier, None)["json"]["grade_card"]["rubric"]
-        new_judges = kernel.by_role("judge")[len(old_judges) :]
-        assert len(new_judges) == len(old_judges)
-        for role, worker in (("primary", agreement), ("agreement", primary)):
+        for role, worker in (("primary", primary), ("agreement", agreement)):
             models = {
                 unit["model"]
-                for unit in new_judges
+                for unit in kernel.by_role("judge")
                 if unit["worker_classes"] == [worker["class"]]
             }
             assert result["judges"][role] == worker["vendor"]
@@ -738,9 +837,7 @@ def _writer_run(monkeypatch):
     }
 
 
-@pytest.mark.parametrize(
-    "unavailable_read", [None, "observe", "collect", "acquire", "initial"]
-)
+@pytest.mark.parametrize("unavailable_read", [None, "observe", "collect", "acquire"])
 def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read):
     settled = unavailable_read is None
     failed_reads = []
@@ -778,8 +875,6 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read)
         with monkeypatch.context() as patch:
             if settled:
                 patch.setattr(pipeline, "write_artifact", stop_before_checkpoint)
-            elif unavailable_read == "initial":
-                patch.setattr(kernel, "collect", result_unavailable)
             else:
                 patch.setattr(kernel, "collect", stop_during_collection)
             desk._executor.drain()
@@ -794,16 +889,7 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read)
     observe = kernel.observe
     observations = []
 
-    if unavailable_read == "initial":
-        uid = kernel.units[0]["unit_id"]
-        assert (recorded["state"], recorded["reason"]) == (
-            "held",
-            "collection_temporarily_unavailable",
-        )
-        assert set(recorded["accounting"]["pending_units"]) == {uid}
-        assert failed_reads == [uid] * 4
-        assert not recorded.get("cancel_units")
-    elif not settled:
+    if not settled:
         uid = kernel.units[0]["unit_id"]
         reservation = recorded["accounting"]["pending_units"]
 
@@ -864,6 +950,97 @@ def test_restart_reattaches_at_the_call_cap(team, monkeypatch, unavailable_read)
             "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
         ).fetchone()
         assert float(charged) == UNIT_USD
+
+
+@pytest.mark.parametrize("operation", ["observe", "collect"])
+@pytest.mark.parametrize("code", ["internal_error", "result_unavailable"])
+def test_owner_resume_after_first_wait_read_outage(team, monkeypatch, operation, code):
+    kernel = FakeKernel(respond, holds=int(operation == "observe"))
+    cfg = _bounded_agents(team(kernel))
+    reads = []
+
+    def unavailable(**kwargs):
+        reads.append(kwargs["unit_id"])
+        raise KernelError(code, "Host read unavailable")
+
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(
+            desk,
+            {
+                **request(keys="host"),
+                "routes": ["agent"],
+                "setups": ["grok-native.research"],
+                "budget": {"max_usd": 40, "max_model_calls": 1},
+            },
+        )
+        with monkeypatch.context() as patch:
+            patch.setattr(kernel, operation, unavailable)
+            desk._executor.drain()
+        (uid,) = kernel.submissions
+        assert reads == [uid] * 4
+        held = desk.store.rows("jobs", identifier)[0][2]
+        assert (held["state"], held["reason"]) == (
+            "held",
+            "collection_temporarily_unavailable",
+        )
+        assert set(held["accounting"]["pending_units"]) == {uid}
+        assert not held.get("cancel_units")
+
+        desk.resume(ADMIN, identifier, {})
+        desk._executor.drain()
+        record = desk.store.rows("jobs", identifier)[0][2]
+        assert record["state"] == "succeeded", record
+        assert not record["accounting"]["pending_units"]
+        assert kernel.submissions == [uid]
+        (row,) = record["receipt"]["calls"]
+        assert (row["unit"], row["model_list_usd"]) == (uid, UNIT_USD)
+        (charged,) = desk.store.db.execute(
+            "SELECT charged_usd FROM budget_operations WHERE id=?", (identifier,)
+        ).fetchone()
+        assert float(charged) == UNIT_USD
+
+
+def test_deadline_during_saved_unit_bundle_preparation(team, monkeypatch):
+    kernel = FakeKernel(respond, holds=1)
+    cfg = _bounded_agents(team(kernel))
+    with api(cfg, transport=NoModelTransport()) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(
+            desk,
+            {
+                **request(keys="host"),
+                "routes": ["agent"],
+                "setups": ["grok-native.research"],
+                "budget": {"max_usd": 40, "deadline_minutes": 1},
+            },
+        )
+
+        def unavailable(**kwargs):
+            raise KernelError("result_unavailable", "Host state unavailable")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(kernel, "observe", unavailable)
+            desk._executor.drain()
+        assert desk.run(ADMIN, identifier, None)["state"] == "held"
+
+        write_bundle = team_module.write_bundle
+        now = time.monotonic()
+        monkeypatch.setattr(pipeline, "time", SimpleNamespace(monotonic=lambda: now))
+
+        def expire_during_bundle(*args):
+            nonlocal now
+            write_bundle(*args)
+            now += 61
+
+        monkeypatch.setattr(team_module, "write_bundle", expire_during_bundle)
+        desk.resume(ADMIN, identifier, {})
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert (record["state"], record["reason"]) == ("failed", "deadline_exceeded")
+        (uid,) = kernel.submissions
+        assert kernel._states[uid]["status"] == "cancelled"
+        assert not kernel._outputs
 
 
 @pytest.mark.parametrize("restart", [False, True])
@@ -1035,8 +1212,14 @@ def test_provider_disabled_after_queue_prevents_team_submission(team, monkeypatc
         assert desk.run(ADMIN, identifier, None)["state"] == "queued"
         assert admin("PATCH", "/v1/admin/providers", {"anthropic": False})[0] == 200
         desk._executor.drain()
-        assert desk.run(ADMIN, identifier, None)["state"] == "failed"
+        held = desk.run(ADMIN, identifier, None)
+        assert (held["state"], held["reason"]) == ("held", "provider_disabled")
         assert kernel.submissions == []
+        provider = cfg.deployment.writer.provider
+        assert admin("PATCH", "/v1/admin/providers", {provider: True})[0] == 200
+        desk.resume(ADMIN, identifier, {})
+        desk._executor.drain()
+        assert desk.run(ADMIN, identifier, None)["state"] == "succeeded"
 
 
 def test_admin_writer_default_reaches_next_unit_and_refusal_fails_first(

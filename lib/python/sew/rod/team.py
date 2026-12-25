@@ -206,6 +206,25 @@ class TeamUnits:
         self._sent = Counter()
         self._ref = code_ref()
         self._previous_units = {call.get("unit") for call in local.receipt.calls}
+        self._vendors = {
+            worker.name: worker.vendor
+            for workers in deployment.worker_classes.values()
+            for worker in workers
+        }
+
+    def previous_judge_pins(self):
+        """Find route-keyed checkpoints written before task-keyed replay."""
+        specs = self.control.record().get("accounting", {}).get("unit_specs", {})
+        # The old specification saved its class name but not the vendor.
+        vendors = {setup.provider for setup in self.deployment.setups.values()}
+        return sorted(
+            {
+                (vendor, spec["model"], spec["worker_classes"][0])
+                for spec in specs.values()
+                if spec["stage"] == STAGES["judge"] and "judge_vendor" not in spec
+                for vendor in vendors
+            }
+        )
 
     def route(self, role, *, judge="primary", vendor=None, pinned=None):
         # Read the admin default each time a unit is built.
@@ -220,14 +239,12 @@ class TeamUnits:
 
     def _submit(
         self,
-        route,
+        prepare,
         stage,
         role,
         files,
         budget,
         output,
-        upper,
-        charge,
         *,
         native=False,
         native_files=None,
@@ -236,14 +253,32 @@ class TeamUnits:
         pending = accounting.get("pending_units", {})
         specs = accounting.get("unit_specs", {})
         digest = hashlib.sha256(b"".join(files.values())).hexdigest()
-        logical_call = json.dumps([self.control.checkpoint, stage, role, digest])
-        call_digest = hashlib.sha256(logical_call.encode()).hexdigest()
+
+        def call_digest(checkpoint):
+            logical_call = json.dumps([checkpoint, stage, role, digest])
+            return hashlib.sha256(logical_call.encode()).hexdigest()
+
+        identity = call_digest(self.control.checkpoint)
+        aliases = {
+            call_digest(key): vendor
+            for key, vendor in self.control.previous_checkpoints.items()
+        }
         while True:
             now = self.control.unit_clock()
-            self._sent[call_digest] += 1
-            key = f"{call_digest}:{self._sent[call_digest]}"
+            self._sent[identity] += 1
+            attempt = self._sent[identity]
+            key = f"{identity}:{attempt}"
             unit = specs.get(key)
+            legacy_vendor = None
             if unit is None:
+                for alias, vendor in aliases.items():
+                    old_key = f"{alias}:{attempt}"
+                    if old_key in specs:
+                        key, unit, legacy_vendor = old_key, specs[old_key], vendor
+                        break
+            if unit is None:
+                route, upper, charge = prepare()
+                vendor = route.worker_class.vendor
                 original_files = native_files(route.model) if native_files else files
                 limits = budget.copy()
                 if self.control.deadline is not None:
@@ -261,7 +296,20 @@ class TeamUnits:
                     self._ref,
                 )
             else:
+                unit = unit.copy()
+                vendor = unit.pop("judge_vendor", None) or legacy_vendor
+                if vendor is None:
+                    vendor = self._vendors.get(unit["worker_classes"][0])
                 original_files = native_files(unit["model"]) if native_files else files
+                upper = pending.get(unit["unit_id"])
+                if native or (
+                    upper is None and unit["unit_id"] not in self._previous_units
+                ):
+                    _, estimate, charge = prepare()
+                    if upper is None:
+                        upper = estimate
+                else:
+                    charge = call_charge(role, vendor, model_call=True)
             uid = unit["unit_id"]
             recorded = uid in self._previous_units
 
@@ -289,14 +337,14 @@ class TeamUnits:
                     uid,
                     pending.get(uid),
                     key,
-                    unit,
+                    {**unit, "judge_vendor": vendor} if role == "judge" else unit,
                     native=native,
                 )
             else:
                 got = send()
             self.control.unit_clock()
             if not recorded:
-                return got
+                return (*got, vendor)
 
             _, result, value = got
             # A cached transient outage is not a fresh attempt. Native cells
@@ -306,7 +354,7 @@ class TeamUnits:
             if stage == "native-cell" and isinstance(value, dict):
                 if collection_transient(value["record"]):
                     continue
-            return got
+            return (*got, vendor)
 
     def _record(self, unit, result, *, usage_unknown=False, native_tokens=None):
         """Write the unit's Result.cost into the job's pool_cost once."""
@@ -349,7 +397,9 @@ class TeamUnits:
         self.control._update(apply)
         return entry
 
-    def model(self, role, payload, *, max_output_tokens, route=None):
+    def model(
+        self, role, payload, *, max_output_tokens, judge="primary", on_reply=None
+    ):
         """Send one desk model call as a unit and return its JSON reply."""
         data = json.dumps(
             [{**payload, ROD_MAX_OUTPUT_TOKENS: max_output_tokens}],
@@ -370,11 +420,9 @@ class TeamUnits:
             ),
             "deadline_seconds": math.ceil(deadline + 30),
         }
-        stage = STAGES[role]
-        for delay in (0, 0.5, 1):
-            if delay:
-                self.local._sleep(delay)
-            selected = route or self.route(role)
+
+        def prepare():
+            selected = self.route(role, judge=judge)
             upper = model_cost(selected.model, estimate, self.deployment.prices)[
                 "amount_usd"
             ]
@@ -384,14 +432,24 @@ class TeamUnits:
                 model=selected.model,
                 model_call=True,
             )
-            _, result, replies = self._submit(
-                selected, stage, role, {CALLS: data}, budget, REPLIES, upper, charge
+            return selected, upper, charge
+
+        for delay in (0, 0.5, 1):
+            if delay:
+                self.local._sleep(delay)
+            unit, result, replies, vendor = self._submit(
+                prepare, STAGES[role], role, {CALLS: data}, budget, REPLIES
             )
             status, reason = result["status"], result.get("reason")
             if status == "succeeded":
                 value = replies[0] if isinstance(replies, list) and replies else None
                 if not isinstance(value, dict):
                     raise JudgeTransportError("response_not_json", retryable_reply=True)
+                if on_reply is not None:
+                    models = {row["model"] for row in result["usage"]}
+                    on_reply(
+                        vendor, models.pop() if len(models) == 1 else unit["model"]
+                    )
                 return value
             if status == "cancelled":
                 self.control.check()
@@ -497,15 +555,13 @@ class TeamUnits:
             "max_tokens": 100_000_000,
             "deadline_seconds": math.ceil(profile.timeout_seconds + 30),
         }
-        _, result, value = self._submit(
-            route,
+        _, result, value, _ = self._submit(
+            lambda: (route, upper, charge),
             "native-cell",
             profile.harness,
             bundle(profile.params.get("model")),
             budget,
             CELL_REPLY,
-            upper,
-            charge,
             native=True,
             native_files=bundle,
         )

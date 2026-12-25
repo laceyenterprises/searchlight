@@ -135,13 +135,10 @@ def run_units(
                         continue
                 result = kernel.collect(app, uid, poll.item.out_dir)
             except KernelError as exc:
-                missing_result = (
-                    exc.code == "result_unavailable"
-                    and poll.state["status"] in TERMINAL
-                )
-                if poll.errors >= 3 or (
-                    exc.code != "internal_error" and not missing_result
-                ):
+                if poll.errors >= 3 or exc.code not in {
+                    "internal_error",
+                    "result_unavailable",
+                }:
                     raise
                 poll.due = clock() + _error_delay(poll_seconds, poll.errors)
                 poll.errors += 1

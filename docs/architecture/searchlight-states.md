@@ -325,6 +325,10 @@ Snapshots/observations do not transfer ownership from the referenced runtime. Sy
 
 <!-- smv:state-machines:end -->
 
+## Research desk recovery
+
+A standard run holds if pipeline entry finds a required provider disabled. After unit admission, an exhausted transient host read also holds the run with the unit ID and reservation intact. When the deadline expires during preparation of a saved unit's bundle, the desk tracks that unit for cancellation.
+
 ## Work unit fallback
 
 After a provider hold, Local preserves the hold and its retry time if a later

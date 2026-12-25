@@ -199,7 +199,7 @@ A null `usd` total signals incomplete data. `known_usd` shows the subtotal with 
 
 For standard runs the grade card includes a SHA-256 manifest digest. It prints the run as reproducible only when pages were captured; otherwise it notes that the desk retains the manifest. In the publication evidence response, hash each `page` object and the `manifest` object as sorted-key compact JSON encoded in UTF-8 with non-ASCII characters escaped, using no trailing newline. Under no capture or ZDR the report warns that the run cannot be reproduced or re-graded. The authenticated owner can download each format repeatedly for one hour after completion or until discard. The ZDR card and receipt record the basis by provider and route.
 
-The publication grade lists the vendors and models that produced its verdicts. Each setup row identifies the provider that collected its evidence and whether each judge came from a different vendor.
+The publication grade lists the vendors and models that produced its verdicts. The JSON report includes the route of each verdict in `verdict_routes`. Each setup row identifies the provider that collected its evidence and whether all recorded verdicts for each judge role came from other vendors.
 
 ### Job progress and costs
 

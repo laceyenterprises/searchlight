@@ -104,6 +104,16 @@
             "sha256": {"type": "string"},
             "judges": {"type": "object", "additionalProperties": {"type": "string"}},
             "judge_models": {"type": "object", "additionalProperties": {"type": "string"}},
+            "verdict_routes": {"type": "array", "items": {
+              "type": "object", "required": ["role", "stage", "job", "vendor", "model"],
+              "properties": {
+                "role": {"type": "string"},
+                "stage": {"type": "string"},
+                "job": {"type": "array"},
+                "vendor": {"type": "string"},
+                "model": {"type": "string"}
+              }
+            }},
             "rows": {"type": "array", "items": {"type": "object"}},
             "skipped_cells": {"type": "array", "items": {"type": "object"}},
             "binary_agreement": {"type": "object"},
