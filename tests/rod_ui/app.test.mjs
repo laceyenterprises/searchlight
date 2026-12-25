@@ -293,7 +293,8 @@ test("a lost expansion response retries with the same idempotency key", async (t
   const app = await browser(t, (_, path, body) => {
     if (path === "/v1/topics") {
       keys.push(body.idempotency_key);
-      if (keys.length === 1) throw new TypeError("Response lost after admission");
+      if (keys.length === 1) throw new TypeError("Original request delayed upstream");
+      if (keys.length === 2) return reply({ error: "Invalid API key" }, 400);
       return reply({ id: "draft", state: "expanding" });
     }
     if (path === "/v1/topics/draft") return reply(proposal);
@@ -303,8 +304,10 @@ test("a lost expansion response retries with the same idempotency key", async (t
   assert.equal(app.get("expand").disabled, false);
   app.action("expand");
   await setImmediate();
+  app.action("expand");
+  await setImmediate();
   assert.match(keys[0], /^[0-9a-f]{32}$/);
-  assert.deepEqual(keys, [keys[0], keys[0]]);
+  assert.deepEqual(keys, [keys[0], keys[0], keys[0]]);
   assert.equal(app.get("proposals").hidden, false);
 });
 
@@ -965,37 +968,58 @@ test("browser recovers a real committed launch using only session storage", { sk
   const send = (method, path, body) => fetch(`${base}${path}`, {
     method, headers, body: body === undefined ? undefined : JSON.stringify(body),
   });
-  const confirmation = await send("POST", "/v1/plans", { request });
-  assert.equal(confirmation.status, 201, await confirmation.clone().text());
+  const catalogResponse = await send("GET", "/v1/catalog");
+  assert.equal(catalogResponse.status, 200);
+  const listing = await catalogResponse.json();
   const storage = new Map();
-  const listing = catalog({ key_providers: ["xai"] });
-  let admitted;
-  let launchError;
+  let originalLaunch;
   const app = await browser(t, async (method, path, body) => {
-    if (path === "/v1/plans") return confirmation;
     if (path === "/v1/runs") {
-      try {
-        const response = await send(method, path, body);
-        assert.equal(response.status, 202, await response.clone().text());
-        admitted = await response.json();
-      } catch (error) {
-        launchError = error;
+      if (!originalLaunch) {
+        originalLaunch = body;
+        throw new TypeError("Original launch delayed upstream.");
       }
-      throw new TypeError("Launch response lost.");
     }
-    return reply(path === "/v1/catalog" ? listing : accepted());
+    if (path === "/v1/catalog") return reply(listing);
+    return send(method, path, body);
   }, listing, storage);
   app.input("question", request.input.questions[0]);
+  app.input("max-usd", `${request.budget.max_usd}`);
+  const change = (type, name, value, checked = true) =>
+    app.emit("new-form", "change", { type, name, value, checked });
+  change("radio", "kit", request.kit);
+  change("radio", "diligence", request.diligence);
+  change("radio", "keys", request.keys);
+  for (const route of listing.routes) {
+    change("checkbox", "routes", route, request.routes.includes(route));
+  }
+  for (const setup of Object.keys(listing.setups)) {
+    change("checkbox", "setups", setup, request.setups.includes(setup));
+  }
   app.click(app.get("nav-keys"));
   enterKey(app, "xai");
   app.click(app.get("nav-new"));
   await app.evaluate();
   app.action("review");
   await waitFor(() => !app.get("launch").disabled, () => app.get("launch-reasons").textContent);
+  const [, , plannedBody] = app.requests.find(([, path]) => path === "/v1/plans");
+  for (const field of ["kit", "diligence", "routes", "setups", "keys", "budget"]) {
+    assert.deepEqual(plannedBody.request[field], request[field], field);
+  }
   app.action("launch");
-  await waitFor(() => admitted || launchError);
-  if (launchError) throw launchError;
+  await waitFor(() => app.get("launch").textContent === "Retry launch");
+  app.click(app.get("nav-keys"));
+  app.action("forget-keys");
+  app.action("review");
+  app.action("launch");
+  await waitFor(() => app.get("admitted-run").textContent === "Recover launch");
+  assert.equal(app.get("launch").textContent, "Launch");
+  assert.equal(app.get("launch").disabled, true);
   assert.equal(storage.size, 1);
+  assert.equal(app.get("plan-again").disabled, true);
+  const response = await send("POST", "/v1/runs", originalLaunch);
+  assert.equal(response.status, 202, await response.clone().text());
+  const admitted = await response.json();
 
   let recovered;
   const reloaded = await browser(t, (method, path, body) => {
@@ -1028,6 +1052,9 @@ test("topic edit and undo restores the delivered question review", async (t) => 
   });
   beginTopic(app);
   await setImmediate();
+  app.emit("proposal-table", "input", { dataset: { question: "0" }, value: "Which new standard applies?" });
+  app.action("add-question");
+  app.emit("proposal-table", "input", { dataset: { question: "1" }, value: "Which areas need lighting?" });
   app.action("back-new");
   app.input("question", "Museum lighting specifications");
   app.input("question", "Museum lighting");
@@ -1035,7 +1062,8 @@ test("topic edit and undo restores the delivered question review", async (t) => 
   await setImmediate();
   assert.equal(app.get("proposals").hidden, false);
   assert.equal(app.get("expand").disabled, true);
-  assert.equal(app.get("question-0").value, proposal.reviewed.questions[0]);
+  assert.equal(app.get("question-0").value, "Which new standard applies?");
+  assert.equal(app.get("question-1").value, "Which areas need lighting?");
   assert.equal(app.requests.filter(([, path]) => path === "/v1/topics").length, 1);
 });
 

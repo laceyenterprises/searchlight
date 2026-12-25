@@ -801,21 +801,31 @@ def test_frozen_topic_revision_and_private_visibility(config):
                 call("GET", path, headers={**headers, "Sec-Fetch-Site": fetch})[0]
                 == 403
             )
-        assert call("POST", path + "/questions", {}, headers)[2]["state"] == "frozen"
+        frozen = call("POST", path + "/questions", {}, headers)[2]
+        assert frozen["state"] == "frozen"
         status, _, plan = call("POST", "/v1/plans", {"request": work}, headers)
         assert (
             status == 201
             and plan["plan"]["frozen_set"]["questions"][0]["text"] == QUESTION
         )
-        assert (
-            call(
-                "POST",
-                path + "/questions",
-                {"questions": ["What changed in the revised standard?"]},
-                headers,
-            )[0]
-            == 200
+        revised_questions = ["What changed in the revised standard?"]
+        status, _, revised = call(
+            "POST",
+            path + "/questions",
+            {"questions": revised_questions, "expected_revision": frozen["revision"]},
+            headers,
         )
+        assert status == 200
+        status, _, _ = call(
+            "POST",
+            path + "/questions",
+            {"questions": [QUESTION], "expected_revision": frozen["revision"]},
+            headers,
+        )
+        assert status == 409
+        _, _, current = call("GET", path, headers=headers)
+        assert current["revision"] == revised["revision"]
+        assert [item["text"] for item in current["frozen_set"]["questions"]] == revised_questions
         assert (
             call(
                 "POST",

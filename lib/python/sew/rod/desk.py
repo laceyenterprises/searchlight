@@ -527,6 +527,12 @@ class Desk:
             record, draft = self._draft(owner, identifier)
             if draft is None or record["reason"]:
                 raise Refusal(409, "Topic draft is unavailable for review.")
+            if "expected_revision" in body:
+                expected = body["expected_revision"]
+                if type(expected) is not int or expected < 0:
+                    raise RodError("The expected draft revision must be a non-negative integer.")
+                if expected != record["revision"]:
+                    raise Refusal(409, "The topic draft changed. Review its current revision.")
             try:
                 frozen = freeze(draft, questions=body.get("questions"))
             except TopicError:
