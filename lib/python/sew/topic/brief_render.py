@@ -56,6 +56,15 @@ def _md_link(label, url):
     )
 
 
+def _drop_note(question):
+    if question["answer"] and question["attempts"]:
+        count = len(question["attempts"][-1].get("dropped_items", []))
+        if count:
+            noun = "sentence" if count == 1 else "sentences"
+            return f"{count} {noun} dropped by the checks"
+    return None
+
+
 def render_markdown(brief):
     lines = [f"# {_md(brief['title'])}", "", brief["limits"]]
     sources = brief["sources"]
@@ -97,6 +106,8 @@ def render_markdown(brief):
         if q["unanswered_reason"]:
             lines.append(_md(q["unanswered_reason"]))
         lines += [_marked(s, _md, cite) for s in q["answer"]]
+        if note := _drop_note(q):
+            lines += ["", note]
         if q["conflicts"]:
             lines += ["", "### Verified conflicts", ""]
             lines += [
@@ -174,6 +185,8 @@ def render_html(brief):
                 f'<p class="meta">{escape(_evidence_mix(q["evidence_mix"]))}</p>'
             )
         card.append(f"<p>{body or escape(q['unanswered_reason'] or '')}</p>")
+        if note := _drop_note(q):
+            card.append(f'<p class="meta">{escape(note)}</p>')
         if q["conflicts"]:
             card += [
                 "<h3>Verified conflicts</h3>",

@@ -118,6 +118,17 @@ def _check(text, judge):
         "The examples [flowers, leaves, etc.] are illustrative",
         "These appeals (Nos. 1–3) use the same form",
         "The court cited Me. Rev. Stat. in its decision",
+        "Cal. Lab. Code § 2870 et seq. limits assignment",
+        "The index says ET SEQ. includes later sections",
+        "The index says Et SeQ. includes later sections",
+        "The court cited Id. in its decision",
+        *[
+            f"The decision cites {abbr}. in the index"
+            for abbr in (
+                "Bd Rel Emp Admin Ins Hosp Univ Sch Cnty Mun Indus Mfg Prods Servs "
+                "Sys Tech Transp Comm Rep Sess Legis Subd Rptr Ed So Super Misc Haw"
+            ).split()
+        ],
     ],
 )
 def test_split_cited_sentence_accepts_abbreviations(body):
@@ -146,6 +157,9 @@ def test_split_cited_sentence_accepts_abbreviations(body):
         "It was the Code. The rule changed",
         "The court said it applies (as written.) Exceptions are rare",
         "The court cited U.S.C... Exceptions are rare",
+        "The rule applies. It has exceptions",
+        "The entry is ID. It has exceptions",
+        "The entry is id. It has exceptions",
     ],
 )
 def test_split_cited_sentence_rejects_multiple_sentences(body):
@@ -153,6 +167,14 @@ def test_split_cited_sentence_rejects_multiple_sentences(body):
         CitationError, match="^supply one cited sentence per answer item$"
     ):
         split_cited_sentence(f"{body} [c:1].")
+
+
+@pytest.mark.parametrize("abbr", ("Id", "et seq", "Rptr"))
+def test_abbreviation_can_end_a_cited_item(abbr):
+    body = f"The court cited {abbr}."
+    text = f"{body} [c:1]"
+    assert repair_answer([text]) == ([text], [])
+    assert split_cited_sentence(text) == (body, ["1"], "")
 
 
 @pytest.mark.parametrize(
@@ -857,13 +879,166 @@ def test_repaired_answer_still_requires_supported_details(
     assert not judge.seen
 
 
-def test_split_over_six_keeps_original_error(graded_run, stub_models):
-    reply = {**REPLY, "answer": [f"{CLAIM} " * 5 + ANSWER[0], ANSWER[1]]}
+def test_split_over_six_joins_with_citations_in_order(graded_run, stub_models):
+    item = f"{CLAIM[:-1]} [c:{IDS[0]}]!  {ANSWER[1]} [c:{IDS[0]}]"
+    reply = {**REPLY, "answer": [item, *([ANSWER[0]] * 5)]}
+    q = _brief(graded_run, *stub_models(replies=[reply]), attempts=1)["questions"][0]
+    assert q["answer"] == [
+        f"{CLAIM[:-1]};  {NEGATIVE[:-1]} [c:{IDS[0]}] [c:{IDS[1]}].",
+        *([ANSWER[0]] * 5),
+    ]
+    assert q["attempts"][0]["repairs"] == ["join_answer_item"]
+    assert q["unanswered_reason"] is None
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        ("Some garden providers file 99 notices.", "Unsupported numbers: 99"),
+        ("Some garden providers must file notices.", "Unsupported markers: must"),
+    ],
+)
+def test_joined_item_still_requires_supported_details(stub_models, text, reason):
+    valid = "Some garden providers may file 12 notices [c:one]."
+    answer, repairs = repair_answer([f"{text} {valid}", *([valid] * 5)])
+    assert repairs == ["join_answer_item"]
+    _, judge = stub_models()
+    judgments, error = _check(answer[0], judge)
+    assert reason in error
+    assert judgments == judge.seen == []
+
+
+@pytest.mark.parametrize(
+    ("text", "prefix", "detail"),
+    [
+        (
+            "They must file only notices [c:one].",
+            "a modality",
+            "Unsupported markers: must, only",
+        ),
+        (
+            "They file 98 or 99 notices [c:one].",
+            "a number",
+            "Unsupported numbers: 98, 99",
+        ),
+        (
+            "The rule applies. It has exceptions [c:one].",
+            "supply one",
+            "Second sentence starts at 'It has exceptions'",
+        ),
+        (
+            "The rule [c:two] applies [c:one].",
+            "put citation",
+            "Mid-sentence marker: [c:two]",
+        ),
+    ],
+)
+def test_check_failure_points_to_offending_text(stub_models, text, prefix, detail):
+    _, judge = stub_models()
+    _, reason = _check(text, judge)
+    assert reason.startswith(f"Sentence 1: {prefix}")
+    assert detail in reason
+    assert f"Item: {text!r}" in reason
+
+
+def test_final_attempt_drops_invalid_sentences_before_judging(graded_run, stub_models):
+    bad = [
+        "Synthetic rejected item without citations.",
+        f"Some garden providers file 99 notices [c:{IDS[0]}].",
+        f"A source is https://invalid.example/manual [c:{IDS[0]}].",
+        "A cluster is missing [c:missing].",
+    ]
+    reply = {**REPLY, "answer": [bad[0], ANSWER[0], *bad[1:], ANSWER[1]]}
+    writer, judge = stub_models(replies=[reply, reply])
+    q = _brief(graded_run, writer, judge)["questions"][0]
+    assert q["answer"] == ANSWER
+    assert q["unanswered_reason"] is None
+    assert q["attempts"][0]["judgments"] == []
+    assert "Item: 'Synthetic rejected item" in writer.seen[1]["check_failure"]
+    attempt = q["attempts"][1]
+    assert attempt["repairs"] == ["drop_answer_item"]
+    assert attempt["dropped_items"] == [
+        {
+            "sentence": 1,
+            "reason": "Sentence 1: end every sentence with a citation marker",
+        },
+        {
+            "sentence": 3,
+            "reason": "Sentence 3: a number is absent from the cited claims",
+        },
+        {
+            "sentence": 4,
+            "reason": "Sentence 4: a URL or dotted term is absent from the allowed evidence",
+        },
+        {
+            "sentence": 5,
+            "reason": "Sentence 5: a citation names a cluster without a verified claim",
+        },
+    ]
+    assert [row["sentence"] for row in judge.seen] == [CLAIM, NEGATIVE] * 2
+    for name in ("BRIEF.md", "brief.html"):
+        rendered = (graded_run / "brief" / name).read_text()
+        assert "4 sentences dropped by the checks" in rendered
+        assert all(text not in rendered for text in bad)
+
+
+def test_final_attempt_requires_two_remaining_sentences(graded_run, stub_models):
+    reply = {**REPLY, "answer": [None, ANSWER[1], "Missing a citation."]}
     writer, judge = stub_models(replies=[reply])
     q = _brief(graded_run, writer, judge, attempts=1)["questions"][0]
-    assert "supply one cited sentence per answer item" in q["unanswered_reason"]
-    assert not q["attempts"][0].get("repairs")
+    assert q["answer"] == []
+    assert "write one nonempty line" in q["unanswered_reason"]
+    assert "dropped_items" not in q["attempts"][0]
     assert not judge.seen
+
+
+@pytest.mark.parametrize("label", ("overstated", "contradicted", "unsupported"))
+def test_final_judge_refusal_never_drops_judged_sentences(
+    graded_run, stub_models, label
+):
+    reply = {**REPLY, "answer": [*ANSWER, ANSWER[0]]}
+    writer, judge = stub_models(
+        replies=[reply], judgments=[{"label": label, "reason": "Fixture refusal."}]
+    )
+    q = _brief(graded_run, writer, judge, attempts=1)["questions"][0]
+    assert q["answer"] == []
+    assert q["unanswered_reason"] == f"Sentence 1: {label}. Fixture refusal."
+    assert "dropped_items" not in q["attempts"][0]
+    assert len(judge.seen) == 1
+
+
+def test_cli_keeps_rejected_replies_unless_disabled(
+    graded_run, stub_models, monkeypatch
+):
+    reply = {
+        **REPLY,
+        "answer": [CLAIM, ANSWER[1]],
+        "ignored": "Synthetic diagnostic reply field",
+    }
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    sidecar = graded_run / "brief/rejected-replies.jsonl"
+    for flags in ([], ["--no-keep-rejected"]):
+        writer, judge = stub_models(replies=[reply])
+        monkeypatch.setattr(
+            cli, "_topic_model_factories", lambda *_: (lambda: writer, lambda: judge)
+        )
+        assert cli.main(_brief_argv(graded_run, *flags)) == 0
+        if flags:
+            assert not sidecar.exists()
+        else:
+            assert [json.loads(line) for line in sidecar.read_text().splitlines()] == [
+                {
+                    "question_id": "garden-01",
+                    "attempt": 1,
+                    "reason": writer.seen[1]["check_failure"],
+                    "repairs": [],
+                    "reply": reply,
+                }
+            ]
+            assert S_IMODE(sidecar.stat().st_mode) == 0o600
+        for name in ("brief.json", "BRIEF.md", "brief.html"):
+            rendered = sidecar.with_name(name).read_text()
+            assert reply["ignored"] not in rendered and sidecar.name not in rendered
 
 
 def test_cli_attempts_carries_previous_reply(graded_run, stub_models, monkeypatch):

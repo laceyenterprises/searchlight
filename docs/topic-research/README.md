@@ -189,14 +189,22 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
    - the judge, reading the sentence beside the claims it cites and blind to arms and URLs, labels it `supported`
      rather than `overstated`, `contradicted` or `unsupported`.
 
-   Before checking the answer, the brief writer repairs misplaced citations and splits items that contain several
-   sentences. It converts advisory strings to lists and drops malformed advisory questions. Each attempt records
-   the repairs it applied. A retry includes the previous reply and the checker's message. Use `--attempts N` to set
-   the limit from 1 to 4 attempts per answer (default 2). The final failure marks the question `unanswered` with
-   the reason. Up to 3 sentences per cluster summarize its answers, checked the same way. The brief is written to
+   Before checking the answer, the brief repairs misplaced citations and splits items that contain several
+   sentences. When a split would exceed six answer items, it joins the item's sentences with semicolons and moves
+   their citations to the end. It converts advisory strings to lists and drops malformed advisory questions.
+   Each attempt records its repairs. A retry includes the previous reply and points to the text that failed a check.
+   Use `--attempts N` to set the limit from 1 to 4 attempts per answer (default 2). On the final attempt, the brief
+   can drop items that fail deterministic sentence checks if at least two remain. The support judge must approve
+   every remaining item. The brief records each dropped item's one-based index and reason on that attempt and
+   shows the number dropped beside the answer. A question without an accepted answer is marked `unanswered`.
+
+   Up to 3 sentences per cluster summarize its answers, checked the same way. The brief is written to
    `<run>/brief/` or to `--out` as `brief.json` (validated by
    [`config/topic/brief.schema.json`](../../config/topic/brief.schema.json)), `BRIEF.md` and `brief.html`, a
-   phone-first page with one card per question and a closing "For an expert" list.
+   phone-first page with one card per question and a closing "For an expert" list. By default, the output directory
+   also holds `rejected-replies.jsonl` when the current invocation rejects an answer writer reply. Each line includes
+   the original reply, question ID, attempt number, reason and repairs. Use `--no-keep-rejected` to disable the
+   sidecar and remove any previous copy from the output directory on a successful write.
 
    Use `--questions ID,ID` with the answers style to rewrite selected questions in an existing brief from the
    same run. Use the same output directory as the original brief. The command preserves the other question

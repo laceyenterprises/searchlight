@@ -107,7 +107,20 @@
       "properties": {
         "judgments": {"type": "array", "items": {"$ref": "#/$defs/judgment"}},
         "reason": {"type": ["string", "null"]},
-        "repairs": {"$ref": "#/$defs/texts"}
+        "repairs": {"$ref": "#/$defs/texts"},
+        "dropped_items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["sentence", "reason"],
+            "properties": {
+              "sentence": {"type": "integer", "minimum": 1},
+              "reason": {"$ref": "#/$defs/text"}
+            },
+            "additionalProperties": false
+          }
+        }
       },
       "additionalProperties": false
     },
