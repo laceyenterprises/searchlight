@@ -229,7 +229,9 @@ class RubricMeter:
             self._rebuild()
         self.persist()
 
-    def local(self, key, role, stage, model, measured, attempts, *, model_pin):
+    def local(
+        self, key, role, stage, model, measured, attempts, *, model_pin, job=None
+    ):
         if not attempts:
             return
         uid = f"local-{key}"
@@ -256,6 +258,11 @@ class RubricMeter:
             uid,
             {
                 "stage": stage,
+                **(
+                    {"writer_job": list(job)}
+                    if role == "writer" and job is not None
+                    else {}
+                ),
                 "role": ROLES[role],
                 "kernel": {"name": "Local", "version": "1"},
                 "worker_class": worker_class,
@@ -299,9 +306,22 @@ class RubricUnits:
         if not self.ref:
             raise InsightError("Could not resolve this checkout's work-unit code ref")
 
-    def _receipt(self, item, result, unusable=()):
+    def _receipt(self, item, result, unusable=(), *, tasks=None):
         validate("result", result)
         unit = item.unit
+        previous = self.meter.units.get(unit["unit_id"], {})
+        writer_jobs = dict(previous.get("writer_jobs", {}))
+        writer_keys = dict(previous.get("writer_keys", {}))
+        if unit["stage"] == "rubric-write" and tasks:
+            used = {row["call_digest"] for row in result["usage"]}
+            for key, task in tasks.items():
+                for index in range(_calls_per_task("write")):
+                    digest = call_digest(
+                        index, {"call_key": key, "payload": task.payload}
+                    )
+                    if digest in used:
+                        writer_jobs[digest] = list(task.job)
+                        writer_keys[digest] = key
         self.meter.save(
             unit["unit_id"],
             {
@@ -322,6 +342,11 @@ class RubricUnits:
                     if key in result
                 },
                 **({"unusable_calls": sorted(unusable)} if unusable else {}),
+                **(
+                    {"writer_jobs": writer_jobs, "writer_keys": writer_keys}
+                    if writer_jobs
+                    else {}
+                ),
             },
         )
 
@@ -440,7 +465,9 @@ class RubricUnits:
                     raise InsightError(
                         "Rubric unit changed during resume. Repeat the command to collect its latest attempt."
                     )
-                self._receipt(item, previous)
+                self._receipt(
+                    item, previous, tasks={key: requested[key] for key in wanted}
+                )
                 failed.append((item, inputs, wanted, state["attempt"]))
                 continue
             wanted &= pending.keys()
@@ -511,11 +538,13 @@ class RubricUnits:
                 self.kernel,
                 APP,
                 (item for item, _ in plans),
-                on_checkpoint=self._receipt,
+                on_checkpoint=lambda item, result: self._receipt(
+                    item, result, tasks=by_id[item.unit["unit_id"]]
+                ),
             ):
                 uid = item.unit["unit_id"]
                 if result["status"] != "succeeded":
-                    self._receipt(item, result)
+                    self._receipt(item, result, tasks=by_id[uid])
                     errors.append(
                         f"rubric unit {uid}: {result.get('reason', result['status'])}"
                     )
@@ -542,13 +571,13 @@ class RubricUnits:
                             "Rubric unit returned replies for different inputs"
                         )
                 except InsightError as exc:
-                    self._receipt(item, result, tasks)
+                    self._receipt(item, result, tasks, tasks=tasks)
                     rmtree(item.bundle_dir.parent)
                     errors.append(str(exc))
                     continue
                 unusable = set(self.meter.units.get(uid, {}).get("unusable_calls", ()))
                 unusable.update(key for key, row in entries.items() if row is None)
-                self._receipt(item, result, unusable)
+                self._receipt(item, result, unusable, tasks=tasks)
                 for key, task in tasks.items():
                     row = entries[key]
                     if row is None:
@@ -587,7 +616,7 @@ class RubricUnits:
                             **row,
                         },
                     )
-                self._receipt(item, result, unusable)
+                self._receipt(item, result, unusable, tasks=tasks)
                 rmtree(item.bundle_dir.parent)
             if errors:
                 raise InsightError(errors[0])

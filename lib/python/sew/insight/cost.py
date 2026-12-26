@@ -260,6 +260,26 @@ def valid_token_counts(*counts: Any) -> bool:
     return all(type(count) is int and count >= 0 for count in counts)
 
 
+def harness_usage_call(usage, model):
+    """Convert disjoint harness counters to the receipt's inclusive buckets."""
+    if not valid_token_counts(
+        usage.get("input"),
+        usage.get("output"),
+        usage.get("cached_input", 0),
+        usage.get("reasoning", 0),
+        usage.get("cache_write") or 0,
+    ):
+        return None
+    cached = usage.get("cached_input", 0)
+    return {
+        "model": model,
+        "tokens_in": usage["input"] + cached,
+        "tokens_out": usage["output"] + usage.get("reasoning", 0),
+        "tokens_cached": cached,
+        "tokens_cache_write": usage.get("cache_write"),
+    }
+
+
 def gemini_price_as_of(table: PriceTable, model: Any) -> str | None:
     vendor = table.vendors.get("gemini", {})
     model_entry = table.models.get(model, {}) if isinstance(model, str) else {}

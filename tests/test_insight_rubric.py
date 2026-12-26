@@ -1896,6 +1896,11 @@ def test_command_rubric_matches_local_and_records_usage(
             }
             assert meter["unpriced_calls"] == (0 if role == "writer" else count)
             assert (meter["known_usd"] > 0) == (role == "writer")
+    for unit in remote_schedule["units"].values():
+        if unit["role"] == "writer":
+            assert set(unit["writer_jobs"]) == {
+                row["call_digest"] for row in unit["usage"]
+            }
     assert remote_schedule["rubric_cost"] == local_schedule["rubric_cost"]
     assert set(remote_schedule["units"]) == {unit["unit_id"] for unit in submitted}
     assert all(

@@ -1769,6 +1769,51 @@ def test_grok_stream_with_both_forms_reads_whole_messages_only(monkeypatch, tmp_
     assert cell["model"] == "grok-4.6"
     assert cell["tool_counts"] == {"searches": 1, "fetches": 0, "turns": 1}
     assert cell["usage"] == {"input_tokens": 9, "output_tokens": 3}
+    assert len(cell["request_usage"]) == 1
+
+
+def test_grok_request_usage_survives_cell_round_trip(monkeypatch, tmp_path):
+    from sew.insight.receipts import read_cell, save_cell
+    from sew.insight.run import write_json
+
+    events = [
+        {
+            "type": "message_start",
+            "message": {
+                "model": "grok-4.6",
+                "usage": {"input_tokens": 100_000, "cache_read_input_tokens": 100_000},
+            },
+        },
+        {"type": "message_delta", "usage": {"output_tokens": 4}},
+        {
+            "type": "message_delta",
+            "usage": {
+                "output_tokens": 8,
+                "output_tokens_details": {"reasoning_tokens": 3},
+            },
+        },
+        {"type": "message_stop"},
+        _grok_result(result="Synthetic answer."),
+    ]
+    cell = _grok_whole_cell(monkeypatch, tmp_path, events)
+    path = tmp_path / "cell.json"
+    save_cell(path, cell, write_json)
+    saved = read_cell(path)
+    assert saved["usage"] == {
+        "input_tokens": 100_000,
+        "cache_read_input_tokens": 100_000,
+        "output_tokens": 8,
+    }
+    assert saved["request_usage"] == [
+        {
+            "prompt_tokens": 200_000,
+            "tokens_in": 200_000,
+            "tokens_cached": 100_000,
+            "tokens_cache_write": 0,
+            "tokens_out": 8,
+            "reasoning_tokens": 3,
+        }
+    ]
 
 
 def _grok_search_step(call_id):
@@ -2165,22 +2210,32 @@ def test_grok_usage_falls_back_after_zero_usage_and_keeps_turn_tool_totals():
 def test_grok_keeps_foreign_tool_observations_and_ignores_bad_result_ids():
     from sew.insight.grok import _receipt
 
-    answer, _, _, _, counts, _, _, meta = _receipt([
-        _grok_assistant([_grok_search_step("shared")]),
-        _grok_step_result("shared", {"type": "open_page"}),
-        _grok_assistant([
-            {"type": "tool_use", "id": "shared", "name": "bash", "input": {}},
-            {**_grok_search_step("foreign"), "name": "bash"},
-            {"type": "tool_use", "id": "meta", "name": "search_tool"},
-        ]),
-        _grok_assistant([
-            {"type": "tool_use", "id": "meta", "name": "search_tool"},
-            {"type": "tool_use", "id": "wrapped", "name": "use_tool",
-             "input": {"name": "web_search", "tool_name": "bash"}},
-        ]),
-        _grok_step_result(["bad"], {"type": "open_page"}),
-        _grok_answer(),
-    ])
+    answer, _, _, _, counts, _, _, meta, _ = _receipt(
+        [
+            _grok_assistant([_grok_search_step("shared")]),
+            _grok_step_result("shared", {"type": "open_page"}),
+            _grok_assistant(
+                [
+                    {"type": "tool_use", "id": "shared", "name": "bash", "input": {}},
+                    {**_grok_search_step("foreign"), "name": "bash"},
+                    {"type": "tool_use", "id": "meta", "name": "search_tool"},
+                ]
+            ),
+            _grok_assistant(
+                [
+                    {"type": "tool_use", "id": "meta", "name": "search_tool"},
+                    {
+                        "type": "tool_use",
+                        "id": "wrapped",
+                        "name": "use_tool",
+                        "input": {"name": "web_search", "tool_name": "bash"},
+                    },
+                ]
+            ),
+            _grok_step_result(["bad"], {"type": "open_page"}),
+            _grok_answer(),
+        ]
+    )
     assert answer
     assert counts == {"bash": 2, "web_fetch": 1, "use_tool": 1}
     assert meta == {"search_tool": 1}

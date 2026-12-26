@@ -233,6 +233,8 @@ vendors:
       fetch:request: 0.0
 
 models:
+  # Optional long_context_band rates apply to the entire request when the
+  # prompt exceeds max_short_context_input_tokens.
   # First-party API list prices, USD per million tokens. Cache reads vary by
   # model. Reasoning (thinking) tokens bill as output and are
   # already counted inside output_tokens, so they are never priced separately.
@@ -287,6 +289,12 @@ models:
     cache_write_30m_usd_per_mtok: 2.50
     cache_write_12h_usd_per_mtok: 5.00
     output_usd_per_mtok: 10.00
+    long_context_band:
+      input_usd_per_mtok: 4.00
+      cached_input_usd_per_mtok: 0.20
+      cache_write_30m_usd_per_mtok: 5.00
+      cache_write_12h_usd_per_mtok: 10.00
+      output_usd_per_mtok: 15.00
     rate_basis: published_list_price
     source: https://developers.openai.com/api/docs/models/gpt-6.2-sol
     as_of: "2026-12-06"
@@ -401,12 +409,13 @@ models:
     cache_write_1h_usd_per_mtok: 0.20
     cached_input_usd_per_mtok: 0.01
     output_usd_per_mtok: 0.50
-    over_100k_prompt_band:
+    over_100k_prompt_band: &haiku_long
       input_usd_per_mtok: 0.50
       cache_write_5m_usd_per_mtok: 0.625
       cache_write_1h_usd_per_mtok: 1.00
       cached_input_usd_per_mtok: 0.05
       output_usd_per_mtok: 2.50
+    long_context_band: *haiku_long
     rate_basis: published_list_price
     source: https://platform.claude.com/docs/en/about-claude/pricing
     as_of: "2026-12-06"
@@ -459,10 +468,11 @@ models:
     input_usd_per_mtok: 2.00
     cached_input_usd_per_mtok: 0.50
     output_usd_per_mtok: 6.00
-    at_or_over_200k_prompt_band:
+    at_or_over_200k_prompt_band: &grok_long
       input_usd_per_mtok: 4.00
       cached_input_usd_per_mtok: 1.00
       output_usd_per_mtok: 12.00
+    long_context_band: *grok_long
     rate_basis: published_list_price
     source: https://docs.x.ai/developers/pricing
     as_of: "2026-11-17"
@@ -475,6 +485,10 @@ models:
     input_usd_per_mtok: 2.00
     cached_input_usd_per_mtok: 0.50
     output_usd_per_mtok: 6.00
+    long_context_band:
+      input_usd_per_mtok: 4.00
+      cached_input_usd_per_mtok: 1.00
+      output_usd_per_mtok: 12.00
     rate_basis: published_list_price
     source: https://docs.grok.com/developers/pricing
     as_of: "2026-12-06"

@@ -554,11 +554,18 @@ def test_dropped_blocked_phrase_preserves_clean_writer_cache(topic_file, offline
     plan, execute, writer, _, _ = offline
     prepared = plan(path, questions=["hours-01"])
     reply = {**CLEAN, "keyword_queries": [*CLEAN["keyword_queries"], TERM]}
+    writer.usage = {"input": 10, "output": 4, "cached_input": 2}
     result = execute(prepared, reply)
     assert result["status_counts"] == {"ok": 1}
     run_dir = Path(result["run_dir"])
     cache = read_json(run_dir / "query-writer" / "hours-01.json")
     assert cache["keyword_queries"] == CLEAN["keyword_queries"]
+    [usage] = cache["usage"]
+    assert (usage["tokens_in"], usage["tokens_out"], usage["tokens_cached"]) == (
+        12,
+        4,
+        2,
+    )
     assert cache["dropped"][0]["index"] == 2
     assert cache["dropped"][0]["reason"]
     assert "text" not in cache["dropped"][0]

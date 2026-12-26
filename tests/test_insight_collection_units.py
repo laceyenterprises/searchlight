@@ -524,6 +524,7 @@ def test_grok_usage_keeps_prompt_tokens_across_turns(
     }
     assert cell["tool_counts"]["searches"] == 2
     assert cell["tool_counts"]["fetches"] == 1
+    assert "request_usage" not in cell
 
 
 @pytest.mark.parametrize("duration_ms", [401, 429])
@@ -1110,6 +1111,7 @@ def test_query_writer_cap_counts_checkpoints_once_across_questions(
         assert "Correct these violations" in prompts[2]
     assert len(prompts) == result["model_calls_used"] == 3
     assert len(calls) == 2
+    assert len(read_json(run_dir / "query-writer" / "Q02.json")["usage"]) == 2
     assert (
         read_json(run_dir / "query-writer" / "Q02.json")["objective"]
         == WRITTEN["objective"]

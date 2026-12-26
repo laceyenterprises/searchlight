@@ -163,6 +163,21 @@ def parse_price_table(document: Any) -> PriceTable:
             raise PriceTableError(
                 f"{where}.max_short_context_input_tokens must be a positive integer"
             )
+        if "long_context_band" in entry:
+            band = entry["long_context_band"]
+            if short_limit is None or not isinstance(band, Mapping):
+                raise PriceTableError(
+                    f"{where}.long_context_band needs a mapping and short limit"
+                )
+            for field in (
+                "input_usd_per_mtok",
+                "output_usd_per_mtok",
+                "cached_input_usd_per_mtok",
+                *ttl_rates,
+                "cache_write_usd_per_mtok",
+            ):
+                if field in band or entry.get(field) is not None:
+                    _require_rate(band, field, f"{where}.long_context_band")
     profiles = (
         _entries(document, "search_profiles") if "search_profiles" in document else {}
     )

@@ -454,6 +454,7 @@ class _Calls:
                             measured,
                             attempts,
                             model_pin=self.pins[role]["model"],
+                            job=job,
                         )
 
             def dispatch(provider, generation):
@@ -1505,6 +1506,16 @@ def _grade_locked(
         persist()
 
     reports, evidence = _write_reports(materials, calls, blinding)
+    schedule["writer_call_keys"] = [
+        {
+            "question": job[0],
+            "arm": job[1],
+            "key": RubricTask("writer", "write", job, data).key(pins["writer"]),
+        }
+        for job, (origin, data, _) in materials.items()
+        if origin == "writer"
+    ]
+    persist()
     record_skipped_roles({"writer"} - calls.used_roles)
     save(
         out / "reports.json",
