@@ -275,9 +275,11 @@ def _question_brief(
     writer,
     checker,
     attempts=2,
+    drop_failed_items=False,
     kinds=None,
     rejected=None,
 ):
+    """Build an answer, with final-attempt recovery for checkers accepting failures."""
     citations = {
         key: list(dict.fromkeys(c["url"] for c in claims))
         for key, claims in clusters.items()
@@ -370,7 +372,7 @@ def _question_brief(
             )
         else:
             answer = fields["answer"]
-            if number == attempts:
+            if drop_failed_items and number == attempts:
                 judgments, reason = checker(answer, clusters, failures=failures)
             else:
                 judgments, reason = checker(answer, clusters)
@@ -822,6 +824,7 @@ def brief_topic_run(
                 writer=writer,
                 checker=checker,
                 attempts=attempts,
+                drop_failed_items=True,
                 kinds=claim_kinds.get(qid),
                 rejected=rejected,
             )
