@@ -604,7 +604,13 @@ class HarnessJudgeTransport:
                 else broker_auth.auth_source(self.harness_auth)
             )
             self.auth_source = auth_source
-            if self.subscription_only and auth_source not in {"account", "broker"}:
+            if self.subscription_only and (
+                auth_source not in {"account", "broker"}
+                or (
+                    self.codex_unit_auth is not None
+                    and self.codex_unit_auth.api_key
+                )
+            ):
                 self._fail("subscription_login_required")
             if self.claude_broker_provider and auth_source != "broker":
                 raise ValueError("--claude-broker-provider requires broker auth")
@@ -701,7 +707,13 @@ class HarnessJudgeTransport:
             if auth_source == "broker":
                 child_env.pop("ANTHROPIC_API_KEY", None)
                 child_env.pop("OPENAI_API_KEY", None)
-            if self.codex_unit_auth is not None and self.codex_unit_auth.api_key:
+                child_env.pop("CODEX_API_KEY", None)
+            if (
+                auth_source != "broker"
+                and not self.subscription_only
+                and self.codex_unit_auth is not None
+                and self.codex_unit_auth.api_key
+            ):
                 child_env["CODEX_API_KEY"] = self.codex_unit_auth.api_key
             if self.subscription_only:
                 for key in (
@@ -709,6 +721,7 @@ class HarnessJudgeTransport:
                     "ANTHROPIC_AUTH_TOKEN",
                     "ANTHROPIC_BASE_URL",
                     "OPENAI_API_KEY",
+                    "CODEX_API_KEY",
                     "OPENAI_BASE_URL",
                 ):
                     child_env.pop(key, None)
@@ -876,7 +889,7 @@ class HarnessJudgeTransport:
                 and _CODEX_RESUME_HINT.search(diagnostics)
                 and _CODEX_APPROVAL_HINT.search(diagnostics)
             )
-            if self.work_unit and not approval_stopped:
+            if self.work_unit:
                 if AUTH_ERROR_RE.search(diagnostics):
                     self._fail("harness_auth_failed", secrets)
                 if _WORK_UNIT_QUOTA.search(diagnostics):

@@ -7,7 +7,7 @@ worker, refuses anything except the governed provider's fixed origin, paths
 and auth header, substitutes the key for the placeholder in that header only,
 performs the request and writes a key-free response file. stdout/stderr are
 discarded by the launcher; nothing here prints. Exit 0 means a response file
-was written (including provider HTTP errors); exit 2 means refused.
+was written (including provider HTTP errors); exit 2 means locally refused or a redirect.
 """
 
 from __future__ import annotations
@@ -25,7 +25,6 @@ from typing import Any
 from .governed_credentials import (
     GOVERNED_PROVIDERS,
     MAX_RESPONSE_BYTES,
-    PLACEHOLDER,
     Refused,
     validate_request,
     write_private_json,
@@ -68,7 +67,7 @@ def run(
     environ: Mapping[str, str],
     transport: Any = None,
 ) -> int:
-    from .providers import UrllibTransport, http_error_body, is_timeout_error
+    from .providers import UrllibTransport, http_error_body, is_connection_setup_error, is_timeout_error
 
     secret = None
     try:
@@ -79,7 +78,7 @@ def run(
         )
         secret = read_delivered(environ)
     except (Refused, OSError, ValueError):
-        write_private_json(response_path, {"error": "refused"})
+        write_private_json(response_path, {"error": "not_sent"})
         return 2
     headers = dict(document["headers"])
     governed = GOVERNED_PROVIDERS[provider_id]
@@ -105,15 +104,16 @@ def run(
     except (TimeoutError, socket.timeout):
         reply = {"error": "timeout"}
     except OSError as exc:
-        reply = (
-            {"error": "timeout"} if is_timeout_error(exc) else {"error": "transport"}
-        )
+        if is_connection_setup_error(exc):
+            reply = {"error": "not_sent"}
+        else:
+            reply = {"error": "timeout" if is_timeout_error(exc) else "transport"}
     finally:
         headers = None
     if 300 <= reply.get("status_code", 0) < 400:
         reply = {"error": "refused"}
     # Defense in depth: a provider that echoes the key never leaks it onward.
-    encoded = json.dumps(_scrub(reply, secret))
+    encoded = json.dumps(reply if "error" in reply else _scrub(reply, secret))
     if len(encoded) > MAX_RESPONSE_BYTES:
         encoded = json.dumps({"error": "transport"})
     write_private_text(response_path, encoded)

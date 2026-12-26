@@ -355,6 +355,8 @@ def validate_execution(document, deployment, kernel=None):
     sends units, so a refusal comes before any provider call.
     """
     if deployment.profile == "public":
+        if document["retention"] not in deployment.retention_modes:
+            raise RodError("This retention mode is disabled in the public profile.")
         if document["keys"] != "byok":
             raise RodError("The public profile requires your own API keys.")
         if any(setup.route == "agent" for setup in _setups(document, deployment)):

@@ -594,7 +594,10 @@ compatible executable. Both take ordered `--writer-worker-class`,
 same model defaults as Local. The role's model flag overrides its default.
 Command takes its expected harnesses from `--writer-harness`,
 `--judge-harness` and `--agreement-judge`. Host resolves each harness from
-its class metadata. The two judges still require distinct harnesses.
+its class metadata. When a model flag is omitted, the corresponding harness
+flag still selects the default model pin for Host. If a class uses a different
+harness, pass its harness flag or set the role’s model explicitly to a model
+the class allows. The two judges still require distinct harnesses.
 `--dry-run` checks the kernel flags without resolving Host class metadata
 or launching the Command executable.
 
@@ -810,7 +813,9 @@ consecutive `--auth-failure-threshold`, or Agent OS reporting `at_floor` or
 `exhausted` can move the affected role to the next eligible class. The refused
 request is retried there. `--max-account-switches` limits the total swaps per
 invocation. If no candidate can serve the role, grading pauses at its checkpoint
-with the candidate reasons and the earliest known reset.
+with the candidate reasons and the earliest known reset. If the worker-class
+host service is unavailable or returns invalid data during class or model
+resolution, routing reports the host failure and keeps the saved model pin.
 
 The model pin normally applies to every swap. To allow a change for a specific
 role, pass `--allow-model-change ROLE` with `--model-change-reason TEXT`.

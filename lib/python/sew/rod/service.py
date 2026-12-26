@@ -2,6 +2,7 @@
 
 import errno
 import hmac
+import json
 import os
 import re
 import socket
@@ -23,6 +24,7 @@ from .request import RodError, decode_json
 
 _REQUEST_LIMIT = 1024 * 1024
 _PUBLIC_RESPONSE_LIMIT = 32 * 1024 * 1024
+_RESPONSE_TOO_LARGE = b'{"error":"Response exceeds the desk size limit."}'
 _PUBLIC_REQUESTS_PER_MINUTE = 180
 _PUBLIC_IDENTITIES_PER_MINUTE = 10_000
 _ID = re.compile(r"[a-f0-9]{32}\Z")
@@ -91,6 +93,55 @@ def ui_asset(path):
     return resource, _ASSET_TYPES[name[name.rindex(".") :]]
 
 
+class ResponseTooLarge(Exception):
+    pass
+
+
+def _check_json_strings(value, remaining):
+    # JSONEncoder yields a whole quoted string at once. Check its minimum
+    # encoded length before asking the encoder to allocate that chunk.
+    if isinstance(value, str):
+        minimum = len(value) + 2
+        if minimum > remaining:
+            raise ResponseTooLarge
+        # Non-BMP characters can each produce two six-byte escape sequences.
+        if 12 * len(value) + 2 <= remaining:
+            return remaining - minimum
+        remaining -= 2
+        for start in range(0, len(value), 8192):
+            remaining -= len(json.dumps(value[start : start + 8192])) - 2
+            if remaining < 0:
+                raise ResponseTooLarge
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            remaining = _check_json_strings(key, remaining)
+            remaining = _check_json_strings(item, remaining)
+    elif isinstance(value, (tuple, list)):
+        for item in value:
+            remaining = _check_json_strings(item, remaining)
+    return remaining
+
+
+def _bounded_body(value, is_json, limit):
+    if is_json:
+        _check_json_strings(value, limit)
+        chunks = json.JSONEncoder(
+            allow_nan=False, sort_keys=True, separators=(",", ":")
+        ).iterencode(value)
+    else:
+        chunks = (value,)
+    body = bytearray()
+    for chunk in chunks:
+        if len(chunk) > limit - len(body):
+            raise ResponseTooLarge
+        for start in range(0, len(chunk), 8192):
+            part = chunk[start : start + 8192].encode("utf-8")
+            if len(part) > limit - len(body):
+                raise ResponseTooLarge
+            body.extend(part)
+    return body
+
+
 class DeskHandler(BaseHTTPRequestHandler):
     server_version = "ResearchDesk"
     sys_version = ""
@@ -102,10 +153,15 @@ class DeskHandler(BaseHTTPRequestHandler):
         self._reply(code, {"error": "Invalid HTTP request."})
 
     def _reply(self, status, value, *, content_type="application/json", headers=()):
+        is_json = content_type == "application/json"
         try:
-            body = (
-                encode(value) if content_type == "application/json" else value
-            ).encode("utf-8")
+            if self.server.rate_limit is not None:
+                body = _bounded_body(value, is_json, _PUBLIC_RESPONSE_LIMIT)
+            else:
+                body = (encode(value) if is_json else value).encode("utf-8")
+        except ResponseTooLarge:
+            self._send(413, _RESPONSE_TOO_LARGE, "application/json", _DATA_POLICY, ())
+            return
         except ValueError:
             return
         policy = HTML_POLICY
@@ -116,7 +172,7 @@ class DeskHandler(BaseHTTPRequestHandler):
     def _send(self, status, body, content_type, policy, headers):
         public = self.server.rate_limit is not None
         if public and len(body) > _PUBLIC_RESPONSE_LIMIT:
-            status, body = 413, b'{"error":"Response exceeds the desk size limit."}'
+            status, body = 413, _RESPONSE_TOO_LARGE
             content_type, policy, headers = "application/json", _DATA_POLICY, ()
         try:
             self.close_connection = True

@@ -2023,15 +2023,32 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
         "{" + profile.poll["id_name"] + "}", "run_123"
     )
     monkeypatch.setattr(desk_module, "ThreadPoolExecutor", Queue)
-    monkeypatch.setattr(LocalRun, "_sleep", lambda *_: None)
+    from sew.rod import runtime
+
+    clock = [0.0]
+    execute_cell = runtime.execute_cell
+
+    def advance(_local, seconds):
+        clock[0] += seconds
+
+    monkeypatch.setattr(LocalRun, "_sleep", advance)
+    monkeypatch.setattr(
+        runtime, "execute_cell", lambda *args, **kwargs: execute_cell(
+            *args, **kwargs, clock=lambda: clock[0]
+        )
+    )
 
     class Provider:
         submits = 0
         result_calls = 0
         available = False
+        status_available = True
 
         def request(self, method, url, **_):
-            complete = {"status": "completed", "processor": "pro"}
+            complete = {
+                "status": "completed", "processor": "pro",
+                "usage": {"input_tokens": 42},
+            }
             if method == "POST":
                 self.submits += 1
                 return HttpResponse(200, {"run_id": "run_123", "status": "queued"})
@@ -2046,6 +2063,8 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
                         "output": {"content": "Public evidence.", "basis": []},
                     },
                 )
+            if not self.status_available:
+                raise TimeoutError
             return HttpResponse(200, complete)
 
     provider = Provider()
@@ -2066,7 +2085,17 @@ def test_polled_result_transport_outage_holds_standard_run(config, monkeypatch):
             "collection_temporarily_unavailable",
         )
         assert provider.result_calls == 4
-        provider.available = True
+        [first_charge] = run["receipt"]["calls"]
+        assert first_charge["tokens"] == {"input": 42}
+        assert first_charge["collection_list_usd"] > 0
+        provider.status_available = False
+        desk.resume(OWNER, identifier, {"byok": byok})
+        desk._executor.drain()
+        interrupted = desk.run(OWNER, identifier, None)
+        assert interrupted["state"] == "held"
+        assert interrupted["receipt"]["calls"] == [first_charge]
+        assert interrupted["receipt"]["tokens"] == run["receipt"]["tokens"]
+        provider.status_available = provider.available = True
         desk.resume(OWNER, identifier, {"byok": byok})
         desk._executor.drain()
         record = desk.run(OWNER, identifier, None)

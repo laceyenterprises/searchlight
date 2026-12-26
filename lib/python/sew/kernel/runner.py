@@ -266,6 +266,8 @@ def execute_program(
         except RunnerStop as stop:
             if stop.reason in {"runner_failure", APPROVAL_REQUESTED}:
                 _report_adapter_error(stop.__cause__ or stop)
+            stop.__cause__ = stop.__context__ = None
+            stop.__suppress_context__ = True
             raise
         except Exception as exc:
             _report_adapter_error(exc)

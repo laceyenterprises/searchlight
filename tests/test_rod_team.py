@@ -2031,6 +2031,49 @@ def test_admin_writer_default_reaches_next_unit_and_refusal_fails_first(
         assert record["pool_cost"] == []
 
 
+def test_missing_materialized_file_is_a_model_call_failure(team, monkeypatch):
+    work = _writer_run(monkeypatch)
+
+    class MissingFileKernel(FakeKernel):
+        def collect(self, *, app, unit_id, out_dir):
+            result = super().collect(app=app, unit_id=unit_id, out_dir=out_dir)
+            for name in result["outputs"]:
+                (Path(out_dir) / name).unlink()
+            return result
+
+    with api(team(MissingFileKernel(respond))) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, work)
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert (record["state"], record["reason"]) == ("failed", "model_call_failed")
+        assert not record["accounting"]["pending_units"]
+
+
+def test_refusal_survives_scratch_cleanup_failure(team, monkeypatch):
+    work = _writer_run(monkeypatch)
+    kernel = FakeKernel(respond)
+
+    def refuse(**_):
+        raise KernelError("invalid_request", REFUSAL)
+
+    class CleanupFailure(team_module.TemporaryDirectory):
+        def __exit__(self, *exc):
+            super().__exit__(*exc)
+            raise OSError(errno.EIO, "Scratch cleanup failed")
+
+    monkeypatch.setattr(kernel, "submit", refuse)
+    monkeypatch.setattr(team_module, "TemporaryDirectory", CleanupFailure)
+    with api(team(kernel)) as (_, desk):
+        desk.accounts.add("admin", "admin", CAPS)
+        identifier = _launch(desk, work)
+        desk._executor.drain()
+        record = desk.run(ADMIN, identifier, None)
+        assert (record["state"], record["reason"]) == ("failed", "unit_refused")
+        assert REFUSAL in record["detail"]
+        assert record["spend_usd"] == 0
+
+
 class LostResultKernel(FakeKernel):
     """The host admits the unit, then rejects the Result read."""
 

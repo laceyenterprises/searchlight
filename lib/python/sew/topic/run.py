@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import os
 import re
+from decimal import Decimal
 from datetime import UTC, date, datetime
 from errno import ELOOP
 from fcntl import LOCK_EX, flock
@@ -521,6 +522,10 @@ def topic_dry_run(plan):
     return view
 
 
+def _dollars(amount):
+    return format(Decimal(str(amount)).normalize(), "f")
+
+
 def _check_cap(plan):
     ledger = _ledger(plan)
     estimate = plan["est_usd_total"]
@@ -542,13 +547,16 @@ def _check_cap(plan):
         for item in shortfalls:
             held = item["held_usd"]
             across_resumes = (
-                f" plus ${held:g} held for interrupted requests" if held else ""
+                f" plus ${_dollars(held)} held for interrupted requests" if held else ""
             )
             details.append(
-                f"{item['arm_id']}: estimated ${item['est_usd']:g} plus "
-                f"${item['spent_usd']:g} already spent{across_resumes} "
-                f"exceeds arm cap ${item['cap_usd']:g}"
+                f"{item['arm_id']}: estimated ${_dollars(item['est_usd'])} plus "
+                f"${_dollars(item['spent_usd'])} already spent{across_resumes} "
+                f"exceeds arm cap ${_dollars(item['cap_usd'])}"
             )
+        if any(item["held_usd"] for item in shortfalls):
+            details.append("Use --release-confirmed-hold for requests confirmed not to have incurred spend.")
+        details.append("Use --questions to narrow the pass.")
         raise TopicError("\n".join(details))
 
 

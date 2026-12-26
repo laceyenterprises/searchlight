@@ -137,6 +137,15 @@ test("every report field renders as text, and only http links become anchors", (
   assert.equal(view.evidencePack, false);
 });
 
+test("the grade card describes unrecognized evidence reasons without inferring retention", () => {
+  const fixture = report();
+  const evidence = () => reportView(fixture).card.find(([name]) => name === "Evidence")[1];
+  fixture.grade_card.evidence.reason = "missing_manifest";
+  assert.equal(evidence(), "not reproducible: missing manifest");
+  delete fixture.grade_card.evidence.reason;
+  assert.equal(evidence(), "not reproducible");
+});
+
 test("the grade card lists distinct verdict routes and supports older reports", () => {
   const fixture = report();
   const rubric = fixture.grade_card.rubric;

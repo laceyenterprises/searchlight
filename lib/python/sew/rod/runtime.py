@@ -174,6 +174,12 @@ class LocalRun:
                     continue
                 if finite_amount(previous["metered_usd"]):
                     return
+                if not finite_amount(cost):
+                    for field, value in previous.items():
+                        if field not in {"tokens", "metered_usd"} and charge.get(field) is None:
+                            charge[field] = value
+                    tokens = {**previous["tokens"], **tokens}
+                    charge["tokens"] = {**previous["tokens"], **charge["tokens"]}
                 for kind in TOKEN_KINDS:
                     if kind in previous["tokens"]:
                         self._receipt.tokens[kind] -= previous["tokens"][kind]

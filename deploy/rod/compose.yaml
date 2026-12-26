@@ -16,7 +16,7 @@ services:
     security_opt:
       - no-new-privileges:true
     tmpfs:
-      - /tmp
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
     environment:
       - SEW_CONFIG=/etc/research-desk/desk.yaml
       - ROD_PROXY_SECRET

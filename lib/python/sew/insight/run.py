@@ -13,14 +13,11 @@ runs. Opt-in search variants can fan out over its facets or plan a second round.
 
 from __future__ import annotations
 
-import errno
 import json
 import logging
 import math
 import os
 import re
-import socket
-import ssl
 import sys
 import threading
 import time
@@ -53,7 +50,7 @@ from ..backoff import (
 from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost, pricing_date
-from ..governed_credentials import LeaseNotSent, LeasedTransport
+from ..governed_credentials import LeaseNotSent, LeaseRequestRefused, LeasedTransport
 from ..harnesses import grok as grok_harness
 from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from ..harnesses.codex import SPEC as CODEX_SPEC
@@ -65,6 +62,7 @@ from ..providers import (
     UrllibTransport,
     classify_http_status,
     http_error_body,
+    is_connection_setup_error,
     is_timeout_error,
     make_provider,
 )
@@ -619,14 +617,7 @@ def request_target(method, url, body):
 
 
 def is_pre_send_error(exc):
-    cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc
-    return isinstance(
-        cause,
-        (LeaseNotSent, socket.gaierror, ConnectionRefusedError, ssl.SSLCertVerificationError),
-    ) or (
-        isinstance(cause, OSError)
-        and cause.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
-    )
+    return isinstance(exc, LeaseNotSent) or is_connection_setup_error(exc)
 
 
 def send_http_request(
@@ -641,6 +632,8 @@ def send_http_request(
     retries: int = 3,
     on_retry: Callable[[int, str], None] | None = None,
     retry_post_429: bool = False,
+    retry_pre_send: bool = False,
+    retry_get_failures: bool = True,
     on_submission: Callable[[bool], None] | None = None,
     on_response: Callable[[Any], None] | None = None,
 ) -> tuple[HttpResponse | None, str | None]:
@@ -648,7 +641,7 @@ def send_http_request(
     url, body = request_target(method, url, body)
     retryable_codes = (
         RETRY_CODES
-        if method == "GET"
+        if method == "GET" and retry_get_failures
         else {429}
         if method == "POST" and retry_post_429
         else ()
@@ -680,6 +673,8 @@ def send_http_request(
                 error = "pre_send_error"
                 if on_submission is not None:
                     on_submission(False)
+                if isinstance(exc, LeaseRequestRefused):
+                    return None, error
             else:
                 error = "timeout" if is_timeout_error(exc) else "transport_error"
         if response is not None:
@@ -693,7 +688,9 @@ def send_http_request(
                 on_submission(False)
         if response is not None and response.status_code not in retryable_codes:
             return response, None
-        if response is None and method != "GET":
+        if response is None and (method != "GET" or not retry_get_failures) and not (
+            retry_pre_send and error == "pre_send_error"
+        ):
             return None, error
         if attempt < retries:
             if on_retry is not None:
@@ -1484,7 +1481,9 @@ def _post_steps(
                 on_retry=partial(trace, "post_step"),
                 retry_post_429=True,
                 on_response=on_response,
-                retries=0 if method == "GET" else 3,
+                retries=3,
+                retry_pre_send=True,
+                retry_get_failures=False,
             )
             ambiguous = _ambiguous_http(got, error)
             if ambiguous or (got is not None and got.status_code < 300):
@@ -2591,7 +2590,7 @@ def plan_run(
     previous = saved.get("assignments", {})
     if saved.get("topic"):
         # Topic runs assign every saved question to every pinned arm.
-        previous = dict.fromkeys(saved["arms"], saved["questions"])
+        previous = dict.fromkeys(saved["arms"], tuple(saved["questions"]))
     assigned = {
         arm: len(set(questions) | set(previous.get(arm, ())))
         for arm, questions in assignments.items()
@@ -3565,7 +3564,14 @@ def _run_plan(
                 )
             if reply is None:
                 reason = result.get("reason")
-                if subscription and reason in {
+                terminal_subscription = subscription
+                if profile.harness == CODEX_SPEC.id:
+                    bases = {row["billing_basis"] for row in result.get("usage", ())}
+                    if "metered-api" in bases:
+                        terminal_subscription = False
+                    elif "subscription" in bases:
+                        terminal_subscription = True
+                if terminal_subscription and reason in {
                     "model_pin_mismatch",
                     "max_tokens_exhausted",
                     "max_output_tokens_exhausted",
@@ -3578,12 +3584,14 @@ def _run_plan(
                         "attempted": True,
                         "date": datetime.now(UTC).date().isoformat(),
                         "unit_usage": result.get("usage"),
-                        "cost": estimate_cost,
+                        "auth": "subscription",
+                        "auth_source": auth_mode if subscription else "broker",
+                        "cost": {"usd": 0.0, "basis": "subscription", "credits": 0.0},
                     }
                     save(record)
                     settle(record, estimate)
                     return None
-                if subscription:
+                if terminal_subscription:
                     ledger.settle(
                         arm_id,
                         estimate,
@@ -3594,16 +3602,17 @@ def _run_plan(
                 else:
                     # A terminal unit may have reached the model without a
                     # usable receipt. Keep the same paid-submission hold.
+                    estimated_spend = estimate if not subscription else variant_estimate(profile)
                     ledger.settle(
                         arm_id,
                         estimate,
-                        estimate,
+                        estimated_spend,
                         reservation_id=reservation["reservation_id"],
                         unreconciled={
                             "reason": "unreconciled_submission",
                             "question_id": qid,
                             "arm_id": arm_id,
-                            "estimated_usd": estimate,
+                            "estimated_usd": estimated_spend,
                             "unit_id": reservation["unit_id"],
                         },
                     )

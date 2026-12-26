@@ -466,6 +466,7 @@ def harness_cell(
             "CODEX_API_KEY",
             "OPENAI_BASE_URL",
             "CODEX_HOME",
+            "WORK_UNIT_CODEX_AUTH_JSON",
             "CLAUDE_CONFIG_DIR",
         ):
             env.pop(name, None)

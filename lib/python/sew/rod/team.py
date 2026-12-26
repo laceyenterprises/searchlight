@@ -166,19 +166,19 @@ def build_unit(route, stage, role, job, files, budget, ref):
 
 @contextmanager
 def _unit_scratch(root):
-    hold = None
+    failure = None
     try:
         with TemporaryDirectory(dir=root) as scratch:
             try:
                 yield scratch
-            except UnitAttachmentUnavailable as exc:
-                # Defer the hold until scratch cleanup has finished.
-                hold = exc
+            except TransportError as exc:
+                # Preserve the unit outcome if removing scratch also fails.
+                failure = exc
     except OSError:
-        if hold is None:
+        if failure is None:
             raise
-    if hold is not None:
-        raise hold
+    if failure is not None:
+        raise failure
 
 
 def submit_unit(root, unit, files, output, drive, *, attachment_unavailable=None):
@@ -208,6 +208,8 @@ def submit_unit(root, unit, files, output, drive, *, attachment_unavailable=None
                 if output not in result["outputs"]:
                     raise ValueError("missing unit output")
                 value = decode_json(read_file(out, output))
+        except FileNotFoundError:
+            raise ModelCallFailed("model_call_failed") from None
         except OSError as exc:
             if attachment_unavailable is not None:
                 raise attachment_unavailable() from exc

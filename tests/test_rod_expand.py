@@ -458,6 +458,7 @@ def test_cli_preserves_supplementary_characters_in_saved_drafts(
         (401, None, None, "rejected the API credential", 0),
         (403, None, None, "rejected the API credential", 0),
         (503, None, None, "HTTP 503", "unknown"),
+        ("refused", None, None, "request was not sent", 0),
         (None, None, None, "local OpenAI API key", 0),
     ],
 )
@@ -475,6 +476,8 @@ def test_failed_direct_expansion_settles_reported_usage(
 
         def request(self, *args, **kwargs):
             requests.append(kwargs)
+            if status == "refused":
+                raise ConnectionRefusedError
             return HttpResponse(
                 status,
                 {

@@ -12,6 +12,17 @@ from .host import AgentOsHost, HostUnavailable, get_host
 from .judge_transport import HarnessJudgeTransport, HarnessUsageLimit, JudgeTransportError
 
 
+class WorkerClassHostFailure(HostUnavailable):
+    """The SDK could not obtain valid worker-class data from the host."""
+
+
+_SDK_HOST_FAILURES = {
+    "Worker class host service unavailable": "The worker class host service is unavailable.",
+    "Invalid worker class host response": "The worker class host returned an invalid response.",
+    "Invalid worker class route response": "The worker class host returned an invalid route.",
+}
+
+
 def worker_class_sdk():
     host = get_host()
     sdk = host.plugin if isinstance(host, AgentOsHost) else host
@@ -111,6 +122,8 @@ class WorkerClassRouter:
                 or type(exc).__name__ == "WorkerClassUnavailable"
             ):
                 raise
+            if message := _SDK_HOST_FAILURES.get(str(exc)):
+                raise WorkerClassHostFailure(message) from None
             raise HostUnavailable("worker class host request unavailable") from None
 
     def _order(self, config):
@@ -118,6 +131,8 @@ class WorkerClassRouter:
         for name in config.candidates:
             try:
                 candidates.extend(self._sdk_call(self.sdk.worker_class_chain, name))
+            except WorkerClassHostFailure:
+                raise
             except (LookupError, ValueError, HostUnavailable):
                 # Keep unknown candidates in the list so selection records the refusal.
                 pass
@@ -160,6 +175,8 @@ class WorkerClassRouter:
                 facts = self._sdk_call(
                     self.sdk.resolve_worker_class, name, model=config.model
                 )
+            except WorkerClassHostFailure:
+                raise
             except HostUnavailable:
                 reasons[name] = "host cannot serve this class or model"
                 continue
@@ -199,6 +216,8 @@ class WorkerClassRouter:
                 continue
             try:
                 facts = self._sdk_call(self.sdk.resolve_worker_class, name)
+            except WorkerClassHostFailure:
+                raise
             except (LookupError, ValueError, HostUnavailable):
                 reasons[name] = "class unavailable or unknown"
                 continue
@@ -209,6 +228,8 @@ class WorkerClassRouter:
             if pin:
                 try:
                     self._sdk_call(self.sdk.resolve_worker_class, name, model=pin)
+                except WorkerClassHostFailure:
+                    raise
                 except (LookupError, ValueError, HostUnavailable):
                     if (
                         not config.model_change_reason
@@ -230,6 +251,8 @@ class WorkerClassRouter:
                 continue
             try:
                 receipt = self._auth(name, model)
+            except WorkerClassHostFailure:
+                raise
             except Exception as exc:
                 if type(exc).__name__ != "WorkerClassUnavailable":
                     raise HostUnavailable(
@@ -369,6 +392,8 @@ class WorkerClassRouter:
         def credentials():
             try:
                 receipt = self._auth(binding["worker_class"], binding["model"])
+            except WorkerClassHostFailure:
+                raise
             except Exception as exc:
                 if stop_on_limit and type(exc).__name__ == "WorkerClassUnavailable":
                     name = binding["worker_class"]

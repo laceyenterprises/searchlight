@@ -24,6 +24,11 @@ class CodexUnitAuth:
             {"CODEX_HOME": self.home} if self.home else {},
             harness_auth="account" if self.home else "api-key",
         )
+        if self.login is not None or self.home is not None:
+            with surface.mcp_config_path.open("r+", encoding="utf-8") as config_file:
+                original = config_file.read()
+                config_file.seek(0)
+                config_file.write('cli_auth_credentials_store = "file"\n' + original)
         if self.login is not None:
             path = Path(surface.env["CODEX_HOME"]) / "auth.json"
             fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -53,11 +58,12 @@ def resolve_codex_unit_auth(source):
         raise RunnerStop("held", "sign_in_required")
     tokens = document.get("tokens")
     access = tokens.get("access_token") if isinstance(tokens, dict) else None
+    key = document.get("OPENAI_API_KEY")
     if isinstance(access, str) and access:
         secrets = tuple(
-            token for token in tokens.values() if isinstance(token, str) and token
+            token for token in (*tokens.values(), key) if isinstance(token, str) and token
         )
-    elif home and isinstance(key := document.get("OPENAI_API_KEY"), str) and key:
+    elif home and isinstance(key, str) and key:
         return CodexUnitAuth(api_key=key, secrets=(key,))
     else:
         raise RunnerStop("held", "sign_in_required")

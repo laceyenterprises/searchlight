@@ -360,6 +360,12 @@ def test_subset_resume_keeps_whole_run_arm_caps(topic_file, offline):
     assert len(transport.calls) > before
     for arm in arms:
         assert read_json(cell_path(run_dir, questions[-1], arm))["status"] == "ok"
+    before = len(transport.calls)
+    third = plan(path, questions=questions[:1], **resume)
+    assert third["arm_caps_usd"] == expected_caps
+    execute(third)
+    assert len(transport.calls) == before
+    assert read_json(run_dir / "manifest.json")["questions"] == questions
 
 
 def test_arm_cap_shortfall_refuses_before_any_calls(topic_file, offline):
@@ -371,8 +377,8 @@ def test_arm_cap_shortfall_refuses_before_any_calls(topic_file, offline):
     run_dir = Path(first["run_dir"])
     ledger_path = run_dir / "ledger.json"
     ledger = read_json(ledger_path)
-    ledger["spent"][arm] = 0.049
-    ledger["reserved"] = {arm: 0.001}
+    ledger["spent"][arm] = 0.04995
+    ledger["reserved"] = {arm: 0.00005}
     write_json(ledger_path, ledger, private=True)
 
     selected = plan(path, run_id=first["run_id"], questions=["access-01"])
@@ -384,16 +390,18 @@ def test_arm_cap_shortfall_refuses_before_any_calls(topic_file, offline):
         {
             "arm_id": arm,
             "cap_usd": 0.05,
-            "spent_usd": 0.049,
-            "held_usd": 0.001,
+            "spent_usd": 0.04995,
+            "held_usd": 0.00005,
             "est_usd": estimate,
         }
     ]
     with pytest.raises(TopicError) as error:
         execute(selected)
     assert str(error.value) == (
-        f"{arm}: estimated ${estimate:g} plus $0.049 already spent "
-        "plus $0.001 held for interrupted requests exceeds arm cap $0.05"
+        f"{arm}: estimated ${estimate:g} plus $0.04995 already spent "
+        "plus $0.00005 held for interrupted requests exceeds arm cap $0.05\n"
+        "Use --release-confirmed-hold for requests confirmed not to have incurred spend.\n"
+        "Use --questions to narrow the pass."
     )
     assert (len(transport.calls), len(writer.seen)) == before
     assert all(
