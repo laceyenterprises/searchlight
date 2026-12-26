@@ -169,7 +169,8 @@ def _sentence_boundaries(text):
             if markers := _LEADING.match(text, end):
                 end = markers.end()
             first = original_offsets[boundary.start()]
-            last = original_offsets[boundary.end(1) - 1] + 1
+            punctuation_end = boundary.end(1) if boundary.group(1) else boundary.end()
+            last = original_offsets[punctuation_end - 1] + 1
             yield first, last, end
 
 
@@ -206,7 +207,7 @@ def _with_markers(text, ids):
 
 def repair_answer(answer):
     """Repair sentence layout without validating or changing the cited evidence."""
-    split_budget = 6 - len(answer)
+    split_budget = max(0, 6 - len(answer))
     repaired, repairs = [], []
     for item in answer:
         if not _is_answer_item(item):
@@ -355,7 +356,7 @@ def check_answer(answer, clusters, *, judge, arms, guidance="", failures=None):
     inputs = []
     for index, text in enumerate(answer, 1):
         try:
-            inputs.append(_sentence(text, clusters))
+            inputs.append((index, _sentence(text, clusters)))
         except CitationError as exc:
             rule = f"Sentence {index}: {exc}"
             excerpt = _quote(text if isinstance(text, str) else repr(text))
@@ -370,7 +371,7 @@ def check_answer(answer, clusters, *, judge, arms, guidance="", failures=None):
 
     redact = _redact_stance_text(arms)
     judgments = []
-    for index, (body, claims, allowed) in enumerate(inputs, 1):
+    for index, (body, claims, allowed) in inputs:
         payload = {
             "instructions": SUPPORT + guidance,
             **_blind_evidence(body, claims, allowed, redact),
@@ -402,4 +403,7 @@ def check_answer(answer, clusters, *, judge, arms, guidance="", failures=None):
         judgments.append({"sentence": index, "label": label, "reason": reason})
         if label != "supported":
             return judgments, f"Sentence {index}: {label}. {reason}"
+    if failures:
+        for index, judgment in enumerate(judgments, 1):
+            judgment["sentence"] = index
     return judgments, None

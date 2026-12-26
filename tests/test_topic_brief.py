@@ -891,6 +891,18 @@ def test_split_over_six_joins_with_citations_in_order(graded_run, stub_models):
     assert q["unanswered_reason"] is None
 
 
+def test_join_preserves_text_after_unspaced_cjk_punctuation():
+    single = "另一句 [c:one]。"
+    answer, repairs = repair_answer(["第一句。第二句 [c:one]。", *([single] * 5)])
+    assert answer == ["第一句;第二句 [c:one]。", *([single] * 5)]
+    assert repairs == ["join_answer_item"]
+
+
+def test_repair_does_not_join_single_sentences_above_six_items():
+    answer = ["One sentence [c:one]."] * 7
+    assert repair_answer(answer) == (answer, [])
+
+
 @pytest.mark.parametrize(
     ("text", "reason"),
     [
@@ -957,6 +969,7 @@ def test_final_attempt_drops_invalid_sentences_before_judging(graded_run, stub_m
     assert "Item: 'Synthetic rejected item" in writer.seen[1]["check_failure"]
     attempt = q["attempts"][1]
     assert attempt["repairs"] == ["drop_answer_item"]
+    assert [row["sentence"] for row in attempt["judgments"]] == [1, 2]
     assert attempt["dropped_items"] == [
         {
             "sentence": 1,
@@ -1007,6 +1020,23 @@ def test_final_judge_refusal_never_drops_judged_sentences(
     assert len(judge.seen) == 1
 
 
+def test_final_judge_refusal_uses_pre_drop_indices(graded_run, stub_models):
+    reply = {**REPLY, "answer": ["Missing a citation.", *ANSWER]}
+    writer, judge = stub_models(
+        replies=[reply], judgments=[{"label": "overstated", "reason": "Fixture refusal."}]
+    )
+    q = _brief(graded_run, writer, judge, attempts=1)["questions"][0]
+    attempt = q["attempts"][0]
+    assert q["answer"] == []
+    assert attempt["dropped_items"][0]["sentence"] == 1
+    assert attempt["judgments"][0]["sentence"] == 2
+    assert q["unanswered_reason"] == "Sentence 2: overstated. Fixture refusal."
+    sidecar = graded_run / "brief/rejected-replies.jsonl"
+    entry = json.loads(sidecar.read_text())
+    assert entry["reason"] == q["unanswered_reason"]
+    assert entry["reply"] == reply
+
+
 def test_cli_keeps_rejected_replies_unless_disabled(
     graded_run, stub_models, monkeypatch
 ):
@@ -1039,6 +1069,37 @@ def test_cli_keeps_rejected_replies_unless_disabled(
         for name in ("brief.json", "BRIEF.md", "brief.html"):
             rendered = sidecar.with_name(name).read_text()
             assert reply["ignored"] not in rendered and sidecar.name not in rendered
+
+
+@pytest.mark.parametrize("failure", ["transport", "approval", "topic"])
+def test_question_writer_retry_error_does_not_relog_prior_reply(
+    graded_run, stub_models, failure
+):
+    from sew.judge_transport import JudgeTransportError
+
+    reply = {**REPLY, "answer": [CLAIM, ANSWER[1]]}
+    _, judge = stub_models()
+
+    def writer(payload):
+        if "previous_reply" not in payload:
+            return reply
+        assert payload["previous_reply"] == reply
+        if failure == "topic":
+            raise TopicError("fixture writer error")
+        raise JudgeTransportError(
+            "approval_requested" if failure == "approval" else "timed_out"
+        )
+
+    sidecar = graded_run / "brief/rejected-replies.jsonl"
+    if failure == "topic":
+        with pytest.raises(TopicError, match="fixture writer error"):
+            _brief(graded_run, writer, judge)
+        assert not sidecar.exists()
+    else:
+        result = _brief(graded_run, writer, judge)
+        assert len(result["questions"][0]["attempts"]) == 2
+        entries = [json.loads(line) for line in sidecar.read_text().splitlines()]
+        assert [(entry["attempt"], entry["reply"]) for entry in entries] == [(1, reply)]
 
 
 def test_cli_attempts_carries_previous_reply(graded_run, stub_models, monkeypatch):

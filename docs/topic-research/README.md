@@ -195,8 +195,10 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
    Each attempt records its repairs. A retry includes the previous reply and points to the text that failed a check.
    Use `--attempts N` to set the limit from 1 to 4 attempts per answer (default 2). On the final attempt, the brief
    can drop items that fail deterministic sentence checks if at least two remain. The support judge must approve
-   every remaining item. The brief records each dropped item's one-based index and reason on that attempt and
-   shows the number dropped beside the answer. A question without an accepted answer is marked `unanswered`.
+   every remaining item. The brief records each dropped item's one-based index in the repaired answer before
+   drops, along with the reason. If the attempt is refused, judge diagnostics use those same pre-drop positions.
+   On success, judgment indices match the published answer, which shows the number dropped. A question without
+   an accepted answer is marked `unanswered`.
 
    Up to 3 sentences per cluster summarize its answers, checked the same way. The brief is written to
    `<run>/brief/` or to `--out` as `brief.json` (validated by
