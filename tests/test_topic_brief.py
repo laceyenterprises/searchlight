@@ -111,6 +111,12 @@ def _check(text, judge):
         "The guide refers to sect. § 8",
         "The guide refers to fig. (B)",
         "The guide lists est. , a label for estimates",
+        "Works made for hire (under 17 U.S.C.) are excluded",
+        "The employer (Acme Inc.) must provide notice",
+        'The term "U.S." includes territories',
+        "The examples [flowers, leaves, etc.] are illustrative",
+        "These appeals (Nos. 1–3) use the same form",
+        "The court cited Me. Rev. Stat. in its decision",
     ],
 )
 def test_split_cited_sentence_accepts_abbreviations(body):
@@ -125,6 +131,20 @@ def test_split_cited_sentence_accepts_abbreviations(body):
         "See Cal. Lab. Code § 2870. Washington is similar",
         "Does it apply? it does",
         "適用する。契約者も対象です",
+        "The rule took effect in January. 2026 filings must use the new form",
+        "It applies to employees. (Contractors are excluded under a separate rule.)",
+        "The rule took effect in January. § 2 sets the deadline",
+        "The registry updated token rules. npm now requires granular scopes",
+        "It applies. it also covers contractors",
+        f"The rule is at {URL}. 2026 filings must use the new form",
+        "The patch updates the code. Users must rebuild before running",
+        "The setting lives in the app. Administrators can disable it",
+        "The answer is no. Appeals take 30 days",
+        "The rule applies to me. Other employees are exempt",
+        "So did I. Other employees are exempt",
+        "It was the Code. The rule changed",
+        "The court said it applies (as written.) Exceptions are rare",
+        "The court cited U.S.C... Exceptions are rare",
     ],
 )
 def test_split_cited_sentence_rejects_multiple_sentences(body):
