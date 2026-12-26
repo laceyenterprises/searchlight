@@ -20,6 +20,7 @@ from ..catalog import module_root
 from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from ..state import default_state_root
 from ..insight import catalog as profiles
+from ..judge_transport import APPROVAL_REQUESTED
 from ..providers import CredentialResolver, CredentialUnavailable, UrllibTransport
 from ..runner import atomic_write_json
 from .arms.records import account_url
@@ -56,6 +57,7 @@ from .billing import (
     HarnessModel,
     JsonModel,
     Meter,
+    ModelApprovalRequested,
     ObservationEnded,
     SearchTransport,
     SubscriptionLoginError,
@@ -615,6 +617,7 @@ def _status(status):
 # content. Provider HTTP codes are the only parameterized form.
 STEP_REASONS = frozenset(
     {
+        APPROVAL_REQUESTED,
         "arm_error",
         "async_run_failed",
         "async_run_handle_missing",
@@ -851,7 +854,7 @@ def _execute_step(
     written,
     sleep,
     *,
-    writer_blocked,
+    writer_block_reason,
     writer_failure=None,
     current_day=None,
     source_allowed=None,
@@ -867,8 +870,8 @@ def _execute_step(
         if prof.credential not in credentials.credentials:
             return step_result("unavailable", [], [], "missing_credential")
         if prof.needs_writer and written is None:
-            if writer_blocked:
-                raise CallBlocked("query writer blocked")
+            if writer_block_reason:
+                return step_result("blocked", [], [], writer_block_reason)
             if writer_failure is not None:
                 return writer_failure.result("unavailable")
             return step_result("unavailable", [], [], "query_writer_unavailable")
@@ -1010,6 +1013,8 @@ def collect_steps(
             status, reason = "blocked", "billing_shape_unpinned"
         except CallBlocked:
             status, reason = "blocked", "call_blocked"
+        except ModelApprovalRequested:
+            status, reason = "blocked", APPROVAL_REQUESTED
         except CredentialUnavailable:
             status, reason = "unavailable", "credential_unavailable"
         except ArmError as exc:
@@ -1086,7 +1091,7 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep, *, check
         return counts
     query = _task_request(plan, cell, credentials)
     written = None
-    writer_blocked = False
+    writer_block_reason = None
     writer_steps = set(remaining)
     if RECIPE_ARM in writer_steps:
         writer_steps.update(plan.recipe.tasks[cell.task])
@@ -1112,7 +1117,12 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep, *, check
         def write(payload):
             try:
                 return model.ask(payload, writer_meter)
-            except (CallBlocked, ObservationEnded, SubscriptionLoginError) as exc:
+            except (
+                CallBlocked,
+                ModelApprovalRequested,
+                ObservationEnded,
+                SubscriptionLoginError,
+            ) as exc:
                 raise _WriterInterrupted from exc
 
         try:
@@ -1123,7 +1133,11 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep, *, check
             # A signed-out subscription fails every later call: stop the run.
             if isinstance(exc.__cause__, (ObservationEnded, SubscriptionLoginError)):
                 raise exc.__cause__ from None
-            writer_blocked = True
+            writer_block_reason = (
+                APPROVAL_REQUESTED
+                if isinstance(exc.__cause__, ModelApprovalRequested)
+                else "call_blocked"
+            )
     for arm in remaining:
         meter = Meter(
             ledger, arm, plan.arm_cap, plan.day,
@@ -1145,7 +1159,7 @@ def _run_task(plan, cell, ledger, credentials, transport, model, sleep, *, check
                 query,
                 written,
                 sleep,
-                writer_blocked=writer_blocked,
+                writer_block_reason=writer_block_reason,
                 writer_failure=writer_failure,
             )
 

@@ -23,6 +23,7 @@ from .billing import (
     HarnessModel,
     JsonModel,
     Meter,
+    ModelApprovalRequested,
     ObservationEnded,
     SubscriptionLoginError,
     today,
@@ -167,6 +168,7 @@ class Grading:
         self.reference_cost = {}
         self.cost = 0.0
         self.call_directory = directory / "grading" / "calls"
+        self.approval_stops = set()
         self.reservations = {}
         self.load_reservations(
             read_json(path) for path in self.call_directory.glob("*.json")
@@ -241,6 +243,8 @@ class Grading:
         # Older runs saved a null answer when the input could not be fetched.
         if saved.get("answer") is not None:
             return saved["answer"]
+        if path in self.approval_stops:
+            raise ModelApprovalRequested()
         if self.sweeping and isinstance(model, JsonModel) and (
             saved.get("unlinked_usd", prior_usd) > 0
             or any(
@@ -290,6 +294,9 @@ class Grading:
         )
         try:
             saved["answer"] = check(model.ask(payload, meter))
+        except ModelApprovalRequested:
+            self.approval_stops.add(path)
+            raise
         finally:
             charge = meter.cost["usd"]
             self.cost += charge
@@ -1187,7 +1194,7 @@ def _grade_run(
                     row["status"] = "partial" if unavailable else "graded"
                 elif "reason" in row["details"]:
                     row["reason"] = row["details"]["reason"]
-            except CallBlocked as exc:
+            except (CallBlocked, ModelApprovalRequested) as exc:
                 row["reason"] = str(exc)
             except ObservationEnded:
                 row["reason"] = "observation_day_ended"

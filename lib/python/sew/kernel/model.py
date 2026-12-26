@@ -18,6 +18,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from ..harnesses import claude_code, codex
 from ..judge_transport import (
+    APPROVAL_REQUESTED,
     DEFAULT_JUDGE_MAX_TOTAL_TOKENS,
     HarnessJudgeTransport,
     HarnessUsageLimit,
@@ -125,6 +126,8 @@ def judge_model(unit, harness, cancelled, **options):
                 raise RunnerStop("failed", "deadline_exceeded") from None
             elif code == "budget_killed":
                 raise RunnerStop("failed", "max_tokens_exhausted") from None
+            elif reason == APPROVAL_REQUESTED:
+                raise RunnerStop("failed", reason) from exc
             else:
                 raise RunnerStop("failed", "runner_failure") from exc
         usage = transport.usage

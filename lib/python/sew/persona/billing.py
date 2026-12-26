@@ -11,6 +11,7 @@ import json
 from ..governed_credentials import PLACEHOLDER
 from ..insight.run import send_http_request
 from ..judge_transport import (
+    APPROVAL_REQUESTED,
     SUBSCRIPTION_LOGIN_ERRORS,
     TRANSIENT_JUDGE_REASONS,
     HarnessJudgeTransport,
@@ -44,6 +45,13 @@ class ObservationEnded(PersonaError):
 
 class SubscriptionLoginError(PersonaError):
     pass
+
+
+class ModelApprovalRequested(PersonaError):
+    """The harness stopped the turn for approval."""
+
+    def __init__(self):
+        super().__init__(APPROVAL_REQUESTED)
 
 
 class ModelRequestTimeout(PersonaError):
@@ -431,10 +439,14 @@ class HarnessModel:
         if real_transport:
             dispatch_options["on_dispatch_skipped"] = skipped
         try:
-            answer = self.transport({"framing": MODEL_FRAMING, **payload}, **dispatch_options)
+            answer = self.transport(
+                {"framing": MODEL_FRAMING, **payload}, **dispatch_options
+            )
         except (ObservationEnded, SubscriptionLoginError):
             raise
         except JudgeTransportError as exc:
+            if str(exc) == APPROVAL_REQUESTED:
+                raise ModelApprovalRequested() from None
             if str(exc) in SUBSCRIPTION_LOGIN_ERRORS:
                 raise SubscriptionLoginError(str(exc)) from None
             if str(exc) in _REPLY_REASONS:

@@ -23,6 +23,10 @@ AUTH = {
     },
 }
 REPLY = {"present": {"café": 1}}
+APPROVAL_HINT = (
+    "Resume with `codex exec resume`. Disable approval prompts with "
+    """--config 'approval_policy="never"'."""
+)
 STUB = """
 import json
 import os
@@ -33,6 +37,10 @@ from pathlib import Path
 args = sys.argv[1:]
 assert args[:2] == ["exec", "--json"]
 assert args[-1] == "-"
+approval = 'approval_policy="never"'
+assert args.count(approval) == 1
+assert args[args.index(approval) - 1] == "-c"
+assert args[args.index("--sandbox") + 1] == "read-only"
 assert args[args.index("--model") + 1] == "fixture-model"
 assert "WORK_UNIT_CODEX_AUTH_JSON" not in os.environ
 assert "CODEX_API_KEY" not in os.environ
@@ -49,6 +57,13 @@ last_message = Path(args[args.index("--output-last-message") + 1])
 print(json.dumps({{"type": "thread.started"}}))
 if {failure} == "process":
     print("error: model gpt-x not supported", file=sys.stderr)
+    sys.exit(1)
+if {failure} == "approval":
+    print(
+        {approval_hint},
+        json.loads(login)["tokens"]["access_token"],
+        file=sys.stderr,
+    )
     sys.exit(1)
 if {failure} == "credentials":
     print("credential diagnostic", *json.loads(login)["tokens"].values(), file=sys.stderr)
@@ -69,7 +84,12 @@ def _run_codex_rubric(tmp_path, *, ascii_locale=False, failure=None):
     stub = tmp_path / "codex-stub"
     stub.write_text(
         f"#!{sys.executable}\n"
-        + STUB.format(auth=AUTH, reply=REPLY, failure=repr(failure)),
+        + STUB.format(
+            auth=AUTH,
+            reply=REPLY,
+            failure=repr(failure),
+            approval_hint=repr(APPROVAL_HINT),
+        ),
         encoding="utf-8",
     )
     stub.chmod(0o700)
@@ -170,33 +190,46 @@ def test_codex_rubric_unit_with_vended_login(tmp_path, ascii_locale):
 
 
 @pytest.mark.parametrize(
-    ("failure", "diagnostic"),
+    ("failure", "reason", "diagnostic"),
     [
-        ("encoding", "UnicodeDecodeError at judge_transport:_call_once"),
+        (
+            "encoding",
+            "runner_failure",
+            "UnicodeDecodeError at judge_transport:_call_once",
+        ),
         (
             "process",
+            "runner_failure",
             "JudgeTransportError at judge_transport:_fail reason=process_failed exit=1"
             " detail=error: model gpt-x not supported",
         ),
         (
+            "approval",
+            "approval_requested",
+            "JudgeTransportError at judge_transport:_fail reason=approval_requested exit=1"
+            f" detail={APPROVAL_HINT} <redacted:broker-token>",
+        ),
+        (
             "empty",
+            "runner_failure",
             "JudgeTransportError at judge_transport:_fail reason=process_failed exit=1",
         ),
         (
             "credentials",
+            "runner_failure",
             "JudgeTransportError at judge_transport:_fail reason=process_failed exit=1"
             " detail=credential diagnostic" + " <redacted:broker-token>" * 3,
         ),
     ],
 )
-def test_codex_rubric_unit_failure_diagnostic(tmp_path, failure, diagnostic):
+def test_codex_rubric_unit_failure_diagnostic(tmp_path, failure, reason, diagnostic):
     completed, result, _ = _run_codex_rubric(tmp_path, failure=failure)
 
     assert completed.returncode == 1
     assert result == {
         "attempt": 1,
         "status": "failed",
-        "reason": "runner_failure",
+        "reason": reason,
         "outputs": [],
         "checkpoint": {},
         "usage": [],

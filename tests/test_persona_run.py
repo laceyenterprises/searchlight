@@ -470,7 +470,7 @@ def test_firecrawl_distinguishes_missing_contracts_from_unsupported_accounts(inp
             None,
             None,
             None,
-            writer_blocked=False,
+            writer_block_reason=None,
         )
 
     assert execute(cell) == ("not_applicable", [], [])
@@ -529,7 +529,7 @@ def test_structured_step_keeps_earlier_account_records(
             query,
             None,
             None,
-            writer_blocked=False,
+            writer_block_reason=None,
         )
 
     result = bench._cell_result(plan, cell, arm, execute, meter, credentials)
@@ -740,7 +740,7 @@ def test_search_arm_failure_reaches_the_saved_cell(inputs, monkeypatch):
             query,
             None,
             None,
-            writer_blocked=False,
+            writer_block_reason=None,
         )
 
     result = bench._cell_result(plan, cell, arm, execute, meter, credentials)
@@ -779,7 +779,7 @@ def _saved_cell(inputs, task, arm, *, cap=None, accounts=None):
             query,
             None,
             None,
-            writer_blocked=False,
+            writer_block_reason=None,
         )
 
     return bench._cell_result(plan, cell, arm, execute, meter, credentials)
@@ -1470,6 +1470,52 @@ def test_research_writer_run_controls_are_not_retried(inputs, monkeypatch, error
     assert not transport.calls
 
 
+@pytest.mark.parametrize("flow", ["run", "research"])
+@pytest.mark.parametrize("arm", [WRITER_ARM, "exa.search"], ids=["writer", "extractor"])
+def test_injected_codex_approval_is_blocked_without_retry(inputs, flow, arm):
+    _, directory, _, _ = inputs
+    plan = plan_for(inputs)
+    plan.pin["arms"] = [arm]
+    cell = next(cell for cell in plan.cells if cell.task == "discovery")
+    resolver = CredentialResolver(
+        environ={"SEW_EXA_API_KEY": EXA_KEY, "SEW_PARALLEL_WEB_API_KEY": "fixture-key"}
+    )
+    fake = TextHarness([JudgeTransportError("approval_requested")])
+    model = billing.HarnessModel(fake, "codex", MODEL)
+    transport = BenchTransport()
+
+    if flow == "run":
+        bench.run(
+            replace(plan, cells=(cell,)),
+            approved=plan.pin,
+            resolver=resolver,
+            transport=transport,
+            model=model,
+        )
+        outcomes = bench.read_json(bench.cell_path(directory, cell, arm))["steps"]
+    else:
+        execution = research._Execution(
+            plan.optouts, plan.profiles, plan.tools, MODEL, DAY
+        )
+        recipe = Recipe("test", None, "", {"discovery": (arm,)})
+        ledger = research._PackLedger(
+            directory.parent / "research-ledger.json", plan.cap
+        )
+        credentials = bench.credentials_for(resolver, plan.profiles)
+        runner = research._Research(
+            execution, recipe, ledger, plan.cap, credentials, transport, model, None
+        )
+        assert runner.cell(cell) == []
+        outcomes = runner.outcomes[cell.task]
+
+    assert outcomes == [
+        {"arm": arm, "status": "blocked", "reason": "approval_requested"}
+    ]
+    assert len(fake.seen) == 1
+    if arm == WRITER_ARM:
+        assert not transport.calls
+
+
 def _write(inputs, replies):
     plan, credentials, cell, fake, model, _ = _writer_setup(inputs, replies)
     meter = billing.Meter(None, WRITER_ARM, plan.arm_cap, DAY)
@@ -1642,7 +1688,7 @@ def _search_cell(inputs, transport, model, arm="exa.search"):
             query,
             None,
             None,
-            writer_blocked=False,
+            writer_block_reason=None,
         )
 
     return bench._cell_result(plan, cell, arm, execute, meter, credentials)
@@ -1754,7 +1800,7 @@ def test_structured_http_error_preserves_the_poll_stage(inputs):
             query,
             None,
             lambda _: None,
-            writer_blocked=False,
+            writer_block_reason=None,
         )
 
     result = bench._cell_result(plan, cell, arm, execute, meter, credentials)

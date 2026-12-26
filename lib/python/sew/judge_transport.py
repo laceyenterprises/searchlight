@@ -49,6 +49,7 @@ PRELAUNCH_RETRY_ERRNOS = frozenset({errno.EAGAIN, errno.ENOMEM})
 MAX_BOOT_RETRIES = 2
 MAX_BROKER_RETRIES = 3
 MAX_BROKER_ATTEMPT_SECONDS = 30
+APPROVAL_REQUESTED = "approval_requested"
 # A harness call that ends in one of these may pass on another try. Insight and
 # topic ``_ask`` give it one more attempt; the grade sweeps try a failed step once more.
 HARNESS_RETRY_REASONS = frozenset({"timed_out", "process_failed"})
@@ -246,6 +247,12 @@ def _claude_usage_limit(
     return None
 
 
+_CODEX_RESUME_HINT = re.compile(r"\bcodex\s+exec\s+resume\b", re.IGNORECASE)
+_CODEX_APPROVAL_HINT = re.compile(
+    r"\bapproval_policy\b|\bapproval\s+(?:prompts?|requests?|requested|required)\b"
+    r"|\b(?:request(?:ed|ing|s)?|requires?|needs?|awaiting)\s+approval\b",
+    re.IGNORECASE,
+)
 _CODEX_LIMIT = re.compile(
     r"\busage limit (?:has been )?(?:reached|exceeded)\b"
     r"|\b(?:hit|reached|exceeded) (?:your |the )?usage limit\b"
@@ -668,7 +675,14 @@ class HarnessJudgeTransport:
             else:
                 # The arm spawn surface disables shell, browser and computer
                 # features and uses a fresh CODEX_HOME with no MCP servers.
-                argv[-1:-1] = ["-c", "mcp_servers={}", "-c", 'web_search="disabled"']
+                argv[-1:-1] = [
+                    "-c",
+                    "mcp_servers={}",
+                    "-c",
+                    'web_search="disabled"',
+                    "-c",
+                    'approval_policy="never"',
+                ]
             prompt = (
                 "Score the following blinded payload. Reply with only one JSON object, "
                 "with a dimensions object mapping every named dimension to {score, reason}. "
@@ -856,19 +870,25 @@ class HarnessJudgeTransport:
         if outcome.timed_out:
             self._fail("timed_out", secrets)
         if outcome.exit_code != 0 or summary.reported_error:
-            detail = None
-            if self.work_unit:
-                diagnostics = "\n".join((*summary.error_messages, outcome.stderr_tail))
+            diagnostics = "\n".join((*summary.error_messages, outcome.stderr_tail))
+            approval_stopped = (
+                self.harness_id == "codex"
+                and _CODEX_RESUME_HINT.search(diagnostics)
+                and _CODEX_APPROVAL_HINT.search(diagnostics)
+            )
+            if self.work_unit and not approval_stopped:
                 if AUTH_ERROR_RE.search(diagnostics):
                     self._fail("harness_auth_failed", secrets)
                 if _WORK_UNIT_QUOTA.search(diagnostics):
                     raise HarnessUsageLimit()
                 if PROVIDER_ERROR_RE.search(diagnostics):
                     self._fail("provider_unavailable", secrets)
+            detail = None
+            if self.work_unit:
                 scrubbed = scrub_text(_redact_tokens(diagnostics, secrets))
                 detail = normalize_diagnostic_detail(scrubbed)
             self._fail(
-                "process_failed",
+                APPROVAL_REQUESTED if approval_stopped else "process_failed",
                 secrets,
                 exit_code=outcome.exit_code if self.work_unit else None,
                 detail=detail,

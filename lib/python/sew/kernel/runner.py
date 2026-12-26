@@ -17,7 +17,11 @@ from threading import Event
 
 from ..catalog import module_root
 from ..insight.run import write_json
-from ..judge_transport import JudgeTransportError, normalize_diagnostic_detail
+from ..judge_transport import (
+    APPROVAL_REQUESTED,
+    JudgeTransportError,
+    normalize_diagnostic_detail,
+)
 from .contract import (
     EXIT_CODES,
     bundle_snapshot,
@@ -88,9 +92,12 @@ def _report_adapter_error(exc: Exception) -> None:
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", code):
             code = "unrecognised"
         diagnostic += f" reason={code}"
-        if code == "process_failed" and type(exc.exit_code) is int:
+        if (
+            code in {"process_failed", APPROVAL_REQUESTED}
+            and type(exc.exit_code) is int
+        ):
             diagnostic += f" exit={exc.exit_code}"
-        if reason == "process_failed":
+        if reason in {"process_failed", APPROVAL_REQUESTED}:
             detail = normalize_diagnostic_detail(exc.detail)
             if detail:
                 diagnostic += f" detail={detail}"
@@ -257,7 +264,7 @@ def execute_program(
                 else model(payload, remaining_tokens, remaining_seconds)
             )
         except RunnerStop as stop:
-            if stop.reason == "runner_failure":
+            if stop.reason in {"runner_failure", APPROVAL_REQUESTED}:
                 _report_adapter_error(stop.__cause__ or stop)
             raise
         except Exception as exc:
