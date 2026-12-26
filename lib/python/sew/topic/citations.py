@@ -13,6 +13,7 @@ _TRAILING = re.compile(rf"(?:\s*{MARKER.pattern})+\s*[.!?。！？]?$")
 _LEADING = re.compile(rf"(?:\s*{MARKER.pattern})+")
 _REMOVE_MARKERS = re.compile(rf"\s*{MARKER.pattern}")
 _BOUNDARY = re.compile(r"([.!?。！？]+)[\"'’”»)\]]*(?=\s|$)|[。！？]+(?=\S)")
+_ET_SEQ = re.compile(r"\bet\s+seq$", re.IGNORECASE)
 _PERIOD_TOKEN = re.compile(r"\b\w+(?:[.'’]\w+)*\Z")
 _CASE_INSENSITIVE_ABBREVIATIONS = frozenset(
     "al cf e.g est etc fig i.e sect v vs".split()
@@ -23,7 +24,9 @@ _CAPITALIZED_ABBREVIATIONS = frozenset(
         "cir dist sec art ch pub no nos vol pt cl ass'n dep't dept "
         "inc corp co ltd bros mr ms mrs dr jr sr st "
         "ala ariz ark cal calif colo conn del fla ga ill ind kan ky la mass md me mich "
-        "minn miss mo mont neb nev okla or ore pa tenn tex va vt wash wis wyo"
+        "minn miss mo mont neb nev okla or ore pa tenn tex va vt wash wis wyo haw "
+        "bd rel emp admin ins hosp univ sch cnty mun indus mfg prods servs sys tech "
+        "transp comm rep sess legis subd rptr ed so super misc"
     ).split()
 )
 _URL_PUNCTUATION = ".,;:!?)]}。！？"
@@ -50,7 +53,14 @@ SUPPORT = (
 
 
 class CitationError(ValueError):
-    pass
+    def __init__(self, rule, detail=""):
+        super().__init__(rule)
+        self.detail = detail
+
+
+def _quote(text, limit=160):
+    text = " ".join(text.split())
+    return repr(text if len(text) <= limit else text[: limit - 1] + "…")
 
 
 def _fold(text):
@@ -117,7 +127,11 @@ def _is_internal_boundary(prose, boundary):
         return True
     token = match.group()
     abbreviation = token.casefold().replace("’", "'")
-    if abbreviation in _CASE_INSENSITIVE_ABBREVIATIONS:
+    if (
+        token == "Id"
+        or abbreviation in _CASE_INSENSITIVE_ABBREVIATIONS
+        or (abbreviation == "seq" and _ET_SEQ.search(prose, 0, boundary.start()))
+    ):
         return False
     if token[0].isupper() and abbreviation in _CAPITALIZED_ABBREVIATIONS:
         return False
@@ -128,7 +142,7 @@ def _is_internal_boundary(prose, boundary):
     return not is_initials
 
 
-def _sentence_parts(text):
+def _sentence_boundaries(text):
     # Map boundaries back to the original text so links and punctuation survive.
     prose, offsets = [], []
     end = 0
@@ -149,15 +163,35 @@ def _sentence_parts(text):
         ),
         plain,
     )
-    start = 0
     for boundary in _BOUNDARY.finditer(masked):
         if _is_internal_boundary(masked, boundary):
             end = original_offsets[boundary.end() - 1] + 1
             if markers := _LEADING.match(text, end):
                 end = markers.end()
-            yield text[start:end].strip()
-            start = end
+            first = original_offsets[boundary.start()]
+            punctuation_end = boundary.end(1) if boundary.group(1) else boundary.end()
+            last = original_offsets[punctuation_end - 1] + 1
+            yield first, last, end
+
+
+def _sentence_parts(text):
+    start = 0
+    for _, _, end in _sentence_boundaries(text):
+        yield text[start:end].strip()
+        start = end
     yield text[start:].strip()
+
+
+def _join_item(item):
+    fragments = []
+    start = 0
+    for first, last, _ in _sentence_boundaries(item):
+        fragments.extend((item[start:first], ";"))
+        start = last
+    fragments.append(item[start:])
+    joined = "".join(fragments)
+    ids = MARKER.findall(item)
+    return _with_markers(joined, ids) if ids else joined
 
 
 def _with_markers(text, ids):
@@ -173,11 +207,20 @@ def _with_markers(text, ids):
 
 def repair_answer(answer):
     """Repair sentence layout without validating or changing the cited evidence."""
-    parts_by_item = [list(_sentence_parts(item)) for item in answer]
-    can_split = sum(map(len, parts_by_item)) <= 6
+    split_budget = max(0, 6 - len(answer))
     repaired, repairs = [], []
-    for item, parts in zip(answer, parts_by_item, strict=True):
-        if len(parts) > 1 and can_split:
+    for item in answer:
+        if not _is_answer_item(item):
+            repaired.append(item)
+            continue
+        item = item.strip()
+        parts = list(_sentence_parts(item))
+        extra = len(parts) - 1
+        if extra > split_budget:
+            repaired.append(_join_item(item))
+            repairs.append("join_answer_item")
+        elif extra:
+            split_budget -= extra
             citations = []
             # Inherit only from a following sentence in the same answer item.
             split = []
@@ -185,7 +228,9 @@ def repair_answer(answer):
                 own = MARKER.findall(part)
                 citations = own or citations
                 tail = _TRAILING.search(part)
-                if not citations or (own and tail and "[c:" not in part[: tail.start()]):
+                if not citations or (
+                    own and tail and "[c:" not in part[: tail.start()]
+                ):
                     split.append(part)
                 else:
                     split.append(_with_markers(part, citations))
@@ -193,7 +238,7 @@ def repair_answer(answer):
                         repairs.append("move_citation_markers")
             repaired.extend(reversed(split))
             repairs.append("split_answer_item")
-        elif len(parts) == 1 and (ids := MARKER.findall(item)):
+        elif ids := MARKER.findall(item):
             tail = _TRAILING.search(item)
             if not tail or "[c:" in item[: tail.start()]:
                 item = _with_markers(item, ids)
@@ -204,19 +249,34 @@ def repair_answer(answer):
     return repaired, list(dict.fromkeys(repairs))
 
 
+def _is_answer_item(text):
+    return isinstance(text, str) and bool(text.strip()) and len(text.splitlines()) == 1
+
+
 def split_cited_sentence(text):
     """Return the sentence body, its citation IDs and punctuation after the markers."""
+    if not _is_answer_item(text):
+        raise CitationError("write one nonempty line per answer item")
     match = _TRAILING.search(text)
     if not match or not (body := text[: match.start()].strip()):
-        raise CitationError("end every sentence with a citation marker")
+        marker = MARKER.search(text)
+        raise CitationError(
+            "end every sentence with a citation marker",
+            f"Mid-sentence marker: {marker.group()}." if marker and not match else "",
+        )
     if "[c:" in body:
-        raise CitationError("put citation markers together at the end of the sentence")
+        marker = MARKER.search(body)
+        raise CitationError(
+            "put citation markers together at the end of the sentence",
+            f"Mid-sentence marker: {marker.group() if marker else '[c:'}.",
+        )
     # Ignore dots and question marks inside links when checking for sentence boundaries.
     prose = _without_links(body)
-    if any(
-        _is_internal_boundary(prose, boundary) for boundary in _BOUNDARY.finditer(prose)
-    ):
-        raise CitationError("supply one cited sentence per answer item")
+    if boundary := next(_sentence_boundaries(body), None):
+        raise CitationError(
+            "supply one cited sentence per answer item",
+            f"Second sentence starts at {_quote(body[boundary[2] :], 60)}.",
+        )
     if not any(char.isalnum() for char in prose):
         raise CitationError("a citation must follow sentence text")
     tail = match.group()
@@ -245,13 +305,17 @@ def _sentence(text, clusters):
     check_urls(body, allowed)
     prose = _without_links(body)
     claim_prose = [_without_links(claim) for claim in claims]
-    if set(_NUMBER.findall(_fold(prose))) - {
+    if missing := set(_NUMBER.findall(_fold(prose))) - {
         number for claim in claim_prose for number in _NUMBER.findall(_fold(claim))
     }:
-        raise CitationError("a number is absent from the cited claims")
-    if _modalities(prose) - set().union(*map(_modalities, claim_prose)):
         raise CitationError(
-            "a modality or polarity marker is absent from the cited claims"
+            "a number is absent from the cited claims",
+            f"Unsupported numbers: {', '.join(sorted(missing))}.",
+        )
+    if missing := _modalities(prose) - set().union(*map(_modalities, claim_prose)):
+        raise CitationError(
+            "a modality or polarity marker is absent from the cited claims",
+            f"Unsupported markers: {', '.join(sorted(missing))}.",
         )
     return body, claims, allowed
 
@@ -283,18 +347,31 @@ def _blind_evidence(body, claims, allowed, redact):
     return result
 
 
-def check_answer(answer, clusters, *, judge, arms, guidance=""):
-    """Return sentence judgments and the first rejection, if any."""
+def check_answer(answer, clusters, *, judge, arms, guidance="", failures=None):
+    """Return sentence judgments and the first rejection, if any.
+
+    When given a failures list, collect deterministic failures there and judge
+    the surviving items only if at least two remain.
+    """
     inputs = []
     for index, text in enumerate(answer, 1):
         try:
-            inputs.append(_sentence(text, clusters))
+            inputs.append((index, _sentence(text, clusters)))
         except CitationError as exc:
-            return [], f"Sentence {index}: {exc}"
+            rule = f"Sentence {index}: {exc}"
+            excerpt = _quote(text if isinstance(text, str) else repr(text))
+            feedback = " ".join(
+                filter(None, (f"{rule}.", exc.detail, f"Item: {excerpt}"))
+            )
+            if failures is None:
+                return [], feedback
+            failures.append({"sentence": index, "reason": rule, "feedback": feedback})
+    if failures and len(inputs) < 2:
+        return [], failures[0]["feedback"]
 
     redact = _redact_stance_text(arms)
     judgments = []
-    for index, (body, claims, allowed) in enumerate(inputs, 1):
+    for index, (body, claims, allowed) in inputs:
         payload = {
             "instructions": SUPPORT + guidance,
             **_blind_evidence(body, claims, allowed, redact),
@@ -326,4 +403,7 @@ def check_answer(answer, clusters, *, judge, arms, guidance=""):
         judgments.append({"sentence": index, "label": label, "reason": reason})
         if label != "supported":
             return judgments, f"Sentence {index}: {label}. {reason}"
+    if failures:
+        for index, judgment in enumerate(judgments, 1):
+            judgment["sentence"] = index
     return judgments, None

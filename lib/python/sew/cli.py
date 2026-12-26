@@ -1459,6 +1459,7 @@ def _topic_brief(args):
         out=args.out,
         style=args.style,
         attempts=args.attempts,
+        keep_rejected=args.keep_rejected,
         questions=(
             [part.strip() for part in args.questions.split(",") if part.strip()]
             if args.questions is not None
@@ -3374,6 +3375,12 @@ def build_parser() -> argparse.ArgumentParser:
         choices=range(1, 5),
         default=2,
         help="writer attempts per answer (default: 2)",
+    )
+    topic_brief.add_argument(
+        "--keep-rejected",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="save rejected answer writer replies in a local JSONL sidecar (default: on)",
     )
     topic_brief.add_argument(
         "--questions",

@@ -108,7 +108,7 @@ def _stage_artifacts(directory, names, locked_run):
 
 
 def write_artifacts(destinations, contents, *, private, locked_run=None):
-    """Stage all representations before replacing them in the supplied order."""
+    """Stage representations before replacing them. None removes a destination."""
     directory = destinations[0].parent
     names = [path.name for path in destinations]
     if private:
@@ -117,8 +117,12 @@ def write_artifacts(destinations, contents, *, private, locked_run=None):
     with _stage_artifacts(directory, names, locked_run) as staging:
         staged = [staging / name for name in names]
         for path, content in zip(staged, contents, strict=True):
-            write_artifact(path, content)
+            if content is not None:
+                write_artifact(path, content)
         if artifact_destinations(directory, names, private=private) != destinations:
             raise TopicError("topic output directory changed during the write")
         for path, target in zip(staged, destinations, strict=True):
-            path.replace(target)
+            if path.exists():
+                path.replace(target)
+            else:
+                target.unlink(missing_ok=True)
