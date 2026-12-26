@@ -2167,6 +2167,7 @@
       "status, raw, hits = outcome",
       "status, reason = ('blocked', 'billing_shape_unpinned')",
       "status, reason = ('blocked', 'call_blocked')",
+      "status, reason = ('blocked', APPROVAL_REQUESTED)",
       "status, reason = ('blocked', reason or 'tool_not_approved')",
       "status, reason = ('failed', 'arm_error')",
       "status, reason = ('unavailable', 'credential_unavailable')",
