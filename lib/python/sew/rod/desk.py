@@ -127,6 +127,9 @@ class Desk:
         self._expansions = ThreadPoolExecutor(
             max_workers=2, thread_name_prefix="desk-topic"
         )
+        self._recovery_cancellations = ThreadPoolExecutor(
+            max_workers=1, thread_name_prefix="desk-recovery-cancel"
+        )
         self._active = {}
         self._closing = Event()
         try:
@@ -284,6 +287,7 @@ class Desk:
 
     def close(self):
         self._closing.set()
+        self._recovery_cancellations.shutdown(wait=False, cancel_futures=True)
         with self.store.lock:
             for control in self._active.values():
                 control.stopping.set()
@@ -293,8 +297,7 @@ class Desk:
 
     def _recover(self):
         ready = []
-        job_cancellations = []
-        topic_cancellations = []
+        cancellations = []
         with self.store.transaction():
             jobs = self.store.rows("jobs")
             self.store.interrupt_calls(
@@ -307,7 +310,7 @@ class Desk:
             )
             for identifier, owner, record, document in jobs:
                 if record["state"] in TERMINAL and record.get("cancel_units"):
-                    job_cancellations.append(identifier)
+                    cancellations.append(("jobs", identifier))
                 if (
                     record["retention"] != "standard"
                     and record["state"] not in TERMINAL
@@ -325,7 +328,7 @@ class Desk:
                         owner, record, document
                     ):
                         if record.get("cancel_units"):
-                            job_cancellations.append(identifier)
+                            cancellations.append(("jobs", identifier))
                         continue
                     if (
                         record["keys"] == "host"
@@ -341,17 +344,15 @@ class Desk:
                     self.store.put_job(owner, record, document)
             for identifier, owner, record, document in self.store.rows("topics"):
                 if record.get("cancel_units"):
-                    topic_cancellations.append(identifier)
+                    cancellations.append(("topics", identifier))
                 if record["state"] == "expanding" and record["reason"] is None:
                     record["reason"] = "not_resumable"
                     self.store.put_topic(owner, record, document)
                     self.store.hooks("expansion", owner, identifier).settle()
         for args in ready:
             self._queue(*args)
-        for identifier in job_cancellations:
-            self._executor.submit(self._cancel_units, "jobs", identifier)
-        for identifier in topic_cancellations:
-            self._expansions.submit(self._cancel_units, "topics", identifier)
+        for table, identifier in cancellations:
+            self._recovery_cancellations.submit(self._cancel_units, table, identifier)
 
     def _draft(self, owner, identifier):
         rows = self.store.rows("topics", identifier)
@@ -379,7 +380,11 @@ class Desk:
 
     @staticmethod
     def _public_topic(record):
-        return {key: value for key, value in record.items() if key != "cancel_units"}
+        return {
+            key: value
+            for key, value in record.items()
+            if key not in {"kernel", "cancel_units"}
+        }
 
     def _draft_for(self, owner, request):
         if request.topic_draft is None:
@@ -514,11 +519,13 @@ class Desk:
                     if replay is not None:
                         return replay
                 context = self.store.budget_context(owner)
-                decision = evaluate(options, self.deployment, context)
+                deployment = self.deployment
+                record["kernel"] = deployment.kernel
+                decision = evaluate(options, deployment, context)
                 if not decision["available"]:
                     raise RodError(decision["reason"])
-                if self.expander is None and pooled(self.deployment, retention, keys):
-                    self.unit_kernel()
+                if self.expander is None and pooled(deployment, retention, keys):
+                    self.unit_kernel(record["kernel"])
                 if not hooks.admit(cap):
                     raise Refusal(409, "The budget did not admit the expansion cap.")
                 self.store.put_topic(owner, record, document)
@@ -534,7 +541,7 @@ class Desk:
                 record.copy(),
                 context,
             )
-        return record
+        return self._public_topic(record)
 
     def _expand(self, owner, draft, options, byok, hooks, record, context):
         receipt = record["receipt"]
@@ -572,7 +579,7 @@ class Desk:
                 )
                 deployment = replace(deployment, expansion=route.model_route)
                 model = unit_expansion(
-                    self.unit_kernel(),
+                    self.unit_kernel(record["kernel"]),
                     self.store.root / "units",
                     route,
                     f"rod-topic:{draft.id}",
@@ -639,7 +646,7 @@ class Desk:
                 ttl = max(0, (frozen.expires_at - datetime.now(UTC)).total_seconds())
                 self.store.artifacts.put(owner, f"topic:{identifier}", frozen, ttl=ttl)
         return {
-            **{key: value for key, value in record.items() if key != "cancel_units"},
+            **self._public_topic(record),
             **_draft_document(frozen),
         }
 
@@ -978,21 +985,31 @@ class Desk:
             )
 
     def _cancel_units(self, table, identifier):
-        rows = self.store.rows(table, identifier)
+        with self.store.lock:
+            if self._closing.is_set():
+                return
+            rows = self.store.rows(table, identifier)
         if not rows:
             return
         _, _, record, document = rows[0]
         units = record.get("cancel_units", ())
         if not units:
             return
+        name = (
+            self._run_kernel(record, document)
+            if table == "jobs"
+            else record.get("kernel")
+        )
+        if self._closing.is_set():
+            return
         try:
-            kernel = self.unit_kernel(
-                self._run_kernel(record, document) if table == "jobs" else None
-            )
+            kernel = self.unit_kernel(name)
         except TransportError:
             return
         confirmed = set()
         for uid in units:
+            if self._closing.is_set():
+                return
             try:
                 if kernel.cancel(APP, uid)["status"] in TERMINAL:
                     confirmed.add(uid)
@@ -1000,17 +1017,23 @@ class Desk:
                 if exc.code == "unknown_unit":
                     confirmed.add(uid)
         if confirmed:
-            with self.store.transaction():
-                rows = self.store.rows(table, identifier)
-                if rows:
-                    _, owner, record, document = rows[0]
-                    record["cancel_units"] = sorted(
-                        set(record.get("cancel_units", ())) - confirmed
-                    )
-                    put = (
-                        self.store.put_job if table == "jobs" else self.store.put_topic
-                    )
-                    put(owner, record, document)
+            # A recovery call can return after close has shut the store.
+            with self.store.lock:
+                if self._closing.is_set():
+                    return
+                with self.store.transaction():
+                    rows = self.store.rows(table, identifier)
+                    if rows:
+                        _, owner, record, document = rows[0]
+                        record["cancel_units"] = sorted(
+                            set(record.get("cancel_units", ())) - confirmed
+                        )
+                        put = (
+                            self.store.put_job
+                            if table == "jobs"
+                            else self.store.put_topic
+                        )
+                        put(owner, record, document)
 
     def _expire_hold(self, owner, record, document):
         remaining = seconds_until_deadline(document, record)

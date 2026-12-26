@@ -20,6 +20,7 @@ from .contract import (
     CONTRACT,
     DIGEST,
     EXIT_CODES,
+    MATERIALIZATION_FAILED,
     MAX_BUNDLE_BYTES,
     TERMINAL,
     KernelError,
@@ -620,9 +621,11 @@ class LocalKernel:
             destinations = {name: output_path(out, name) for name in outputs}
             for name, data in outputs.items():
                 _write_atomic(destinations[name], data, private=True)
-        except (OSError, ValueError):
+        except OSError:
+            raise KernelError("result_unavailable", MATERIALIZATION_FAILED) from None
+        except ValueError:
             raise KernelError(
-                "invalid_request", "Unable to materialize outputs under out_dir."
+                "invalid_request", "Invalid destination under out_dir."
             ) from None
         return result
 

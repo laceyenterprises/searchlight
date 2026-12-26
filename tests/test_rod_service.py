@@ -166,7 +166,7 @@ class Queue:
             func, args = self.tasks.pop(0)
             func(*args)
 
-    def shutdown(self, *, wait):
+    def shutdown(self, *, wait, cancel_futures=False):
         self.tasks.clear()
 
 

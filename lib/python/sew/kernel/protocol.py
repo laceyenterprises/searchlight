@@ -13,7 +13,14 @@ from typing import Protocol
 
 from ..host import get_host
 from ..live_harness import scrub_text
-from .contract import CONTRACT, ERROR_CODES, KernelError, decode_json, validate
+from .contract import (
+    CONTRACT,
+    ERROR_CODES,
+    MATERIALIZATION_FAILED,
+    KernelError,
+    decode_json,
+    validate,
+)
 
 
 class Kernel(Protocol):
@@ -24,6 +31,10 @@ class Kernel(Protocol):
     def collect(self, app: str, unit_id: str, out_dir: Path) -> dict: ...
     def cancel(self, app: str, unit_id: str) -> dict: ...
     def describe(self, app: str | None = None) -> dict: ...
+
+
+def _legacy_materialization_failure(code, message):
+    return code == "invalid_request" and message == MATERIALIZATION_FAILED
 
 
 class HostKernel:
@@ -49,7 +60,15 @@ class HostKernel:
         return self._kernel.observe(app=app, unit_id=unit_id)
 
     def collect(self, app, unit_id, out_dir):
-        return self._kernel.collect(app=app, unit_id=unit_id, out_dir=out_dir)
+        try:
+            return self._kernel.collect(app=app, unit_id=unit_id, out_dir=out_dir)
+        except KernelError as exc:
+            # Older kernels used invalid_request for output write failures.
+            if _legacy_materialization_failure(exc.code, str(exc)):
+                raise KernelError(
+                    "result_unavailable", MATERIALIZATION_FAILED
+                ) from None
+            raise
 
     def cancel(self, app, unit_id):
         return self._kernel.cancel(app=app, unit_id=unit_id)
@@ -126,6 +145,8 @@ class CommandKernel:
                     or (delay is not None and (type(delay) is not int or delay < 0))
                 ):
                     raise ValueError
+                if op == "collect" and _legacy_materialization_failure(code, message):
+                    raise KernelError("result_unavailable", MATERIALIZATION_FAILED)
                 raise KernelError(
                     code,
                     f"Command kernel returned {code} for {op}.",

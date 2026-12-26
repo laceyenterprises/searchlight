@@ -16,7 +16,11 @@ from ..insight.queries import write_queries
 from ..judge_transport import JudgeTransportError
 from ..kernel import KernelError, run_units
 from ..kernel.contract import parse_timestamp
-from ..kernel.submission import UnitSubmissionRejected, retry_internal_error
+from ..kernel.submission import (
+    TRANSIENT_READ_ERRORS,
+    UnitSubmissionRejected,
+    retry_internal_error,
+)
 from ..topic.artifacts import json_bytes, sha256, write_artifact
 from ..topic.catalog import TopicError, parse_topic
 from ..topic.brief import _question_brief
@@ -40,9 +44,6 @@ from .runtime import (
 )
 from .team import AgreementJudgeUnavailable, TeamUnits, UnitOutputLimit
 from .transport import RunTransport, TransportError, model_target, profile_targets
-
-
-_TRANSIENT_UNIT_READ = {"internal_error", "result_unavailable"}
 
 
 class _QueryStop(Exception):
@@ -205,10 +206,10 @@ class RunControl:
                             app,
                             uid,
                             sleep=pause,
-                            codes=_TRANSIENT_UNIT_READ,
+                            codes=TRANSIENT_READ_ERRORS,
                         )
                     except KernelError as exc:
-                        if exc.code in _TRANSIENT_UNIT_READ:
+                        if exc.code in TRANSIENT_READ_ERRORS:
                             raise attachment_unavailable(item) from exc
                         if exc.code != "unknown_unit" or not allow_submit:
                             raise
@@ -238,8 +239,12 @@ class RunControl:
         except TransportError as exc:
             expired = exc.reason == "deadline_exceeded"
             raise
+        except OSError as exc:
+            if reattach or admitted:
+                raise attachment_unavailable(planned[0]) from exc
+            raise
         except KernelError as exc:
-            if exc.code in _TRANSIENT_UNIT_READ and (
+            if exc.code in TRANSIENT_READ_ERRORS and (
                 reattach
                 or admitted
                 or all(item.observed is not None for item in planned)

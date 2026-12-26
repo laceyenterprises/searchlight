@@ -12,6 +12,7 @@ import json
 import math
 import time
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -163,10 +164,27 @@ def build_unit(route, stage, role, job, files, budget, ref):
     return unit
 
 
-def submit_unit(root, unit, files, output, drive):
+@contextmanager
+def _unit_scratch(root):
+    hold = None
+    try:
+        with TemporaryDirectory(dir=root) as scratch:
+            try:
+                yield scratch
+            except UnitAttachmentUnavailable as exc:
+                # Defer the hold until scratch cleanup has finished.
+                hold = exc
+    except OSError:
+        if hold is None:
+            raise
+    if hold is not None:
+        raise hold
+
+
+def submit_unit(root, unit, files, output, drive, *, attachment_unavailable=None):
     """Submit or reattach to one unit and read its terminal output."""
     Path(root).mkdir(mode=0o700, parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=root) as scratch:
+    with _unit_scratch(root) as scratch:
         bundle, out = Path(scratch) / "bundle", Path(scratch) / "out"
 
         def prepare_bundle(_):
@@ -190,7 +208,11 @@ def submit_unit(root, unit, files, output, drive):
                 if output not in result["outputs"]:
                     raise ValueError("missing unit output")
                 value = decode_json(read_file(out, output))
-        except (OSError, ValueError):
+        except OSError as exc:
+            if attachment_unavailable is not None:
+                raise attachment_unavailable() from exc
+            raise ModelCallFailed("model_call_failed") from None
+        except ValueError:
             raise ModelCallFailed("model_call_failed") from None
     return unit, result, value
 
@@ -348,7 +370,11 @@ class TeamUnits:
                 )
 
             def send():
+                collected = False
+
                 def drive(item, prepare_bundle):
+                    nonlocal collected
+
                     def prepare_submit(item):
                         if uid in pending:
                             if vendor is None:
@@ -362,7 +388,7 @@ class TeamUnits:
                                 native_files(unit["model"])
                         prepare_bundle(item)
 
-                    return self.control.run_units(
+                    results = self.control.run_units(
                         APP,
                         [item],
                         stage=self.control.phase,
@@ -370,11 +396,20 @@ class TeamUnits:
                         allow_submit=not recorded,
                         before_submit=prepare_submit,
                     )
+                    collected = True
+                    return results
 
                 try:
-                    return submit_unit(self.root, unit, original_files, output, drive)
+                    return submit_unit(
+                        self.root,
+                        unit,
+                        original_files,
+                        output,
+                        drive,
+                        attachment_unavailable=attachment_unavailable,
+                    )
                 except OSError as exc:
-                    if reattach:
+                    if reattach or collected:
                         raise attachment_unavailable() from exc
                     raise
 
