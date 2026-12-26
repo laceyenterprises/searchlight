@@ -35,7 +35,20 @@ APP = "searchlight"
 INPUT = "rubric.json"
 OUTPUT = "rubric-replies.json"
 BATCH_SIZE = 4
+# Mirrors the host default in agent-os app_unit_host.py:79.
+MAX_DEADLINE_SECONDS = 3600
 ROLES = {"writer": "writer", "primary": "judge", "agreement": "agreement"}
+
+
+class RubricDeadlineError(InsightError):
+    """A single rubric task cannot fit within the unit deadline cap."""
+
+
+def _calls_per_task(stage):
+    per_task = grade.ASK_REPLY_ATTEMPTS + grade.ASK_HARNESS_RETRIES
+    if stage == "claim_inventory":
+        per_task += rubric.CLAIM_REPAIR_TURNS
+    return per_task
 
 
 @dataclass(frozen=True)
@@ -47,6 +60,14 @@ class RubricKernel:
     def __post_init__(self):
         if not math.isfinite(self.call_timeout) or self.call_timeout <= 0:
             raise InsightError("Rubric call timeout must be positive and finite")
+        # Check the most expensive stage before any earlier stage submits work.
+        per_task = _calls_per_task("claim_inventory")
+        if self.call_timeout * per_task > MAX_DEADLINE_SECONDS:
+            raise RubricDeadlineError(
+                f"Rubric call timeout of {self.call_timeout} seconds with "
+                f"{per_task} calls per task exceeds the {MAX_DEADLINE_SECONDS}-second "
+                "unit deadline cap"
+            )
 
 
 def _encoded(value):
@@ -305,10 +326,7 @@ class RubricUnits:
         )
 
     def _budget(self, stage, count):
-        per_task = grade.ASK_REPLY_ATTEMPTS + grade.ASK_HARNESS_RETRIES
-        if stage == "claim_inventory":
-            per_task += rubric.CLAIM_REPAIR_TURNS
-        calls = count * per_task
+        calls = count * _calls_per_task(stage)
         return {
             "max_calls": calls,
             "max_tokens": 10_000_000,
@@ -316,6 +334,15 @@ class RubricUnits:
         }
 
     def _plan(self, role, stage, tasks, generations):
+        size = min(BATCH_SIZE, len(tasks))
+        while self._budget(stage, size)["deadline_seconds"] > MAX_DEADLINE_SECONDS:
+            size -= 1
+        for start in range(0, len(tasks), size):
+            yield from self._plan_chunk(
+                role, stage, tasks[start : start + size], generations
+            )
+
+    def _plan_chunk(self, role, stage, tasks, generations):
         config = self.roles[role]
         reason = config.model_change_reason
         rules = {}
@@ -353,7 +380,9 @@ class RubricUnits:
         while True:
             content = _encoded(inputs)
             unit["bundle"] = {
-                "files": [{"path": INPUT, "sha256": hashlib.sha256(content).hexdigest()}]
+                "files": [
+                    {"path": INPUT, "sha256": hashlib.sha256(content).hexdigest()}
+                ]
             }
             unit["unit_id"] = unit_id(unit)
             if unit["unit_id"] not in self.meter.units:
@@ -363,8 +392,8 @@ class RubricUnits:
             if len(tasks) == 1:
                 raise InsightError("Rubric call exceeds the work-unit bundle limit")
             split = len(tasks) // 2
-            yield from self._plan(role, stage, tasks[:split], generations)
-            yield from self._plan(role, stage, tasks[split:], generations)
+            yield from self._plan_chunk(role, stage, tasks[:split], generations)
+            yield from self._plan_chunk(role, stage, tasks[split:], generations)
             return
         root = self.root / unit["unit_id"]
         write_bundle(root / "bundle", unit, {INPUT: content})
@@ -445,6 +474,9 @@ class RubricUnits:
             budget = self._budget(stage, len(inputs["tasks"]))
             if budget["max_calls"] > unit["budget"]["max_calls"]:
                 unit["budget"] = budget
+            if unit["budget"]["deadline_seconds"] > MAX_DEADLINE_SECONDS:
+                rmtree(item.bundle_dir.parent)
+                continue
             input_path = item.bundle_dir / "files" / INPUT
             write_bundle(item.bundle_dir, unit, {INPUT: input_path.read_bytes()})
             yield (
@@ -455,10 +487,7 @@ class RubricUnits:
         for key, task in pending.items():
             groups[task.role, task.stage].append((key, task))
         for (role, stage), tasks in groups.items():
-            for start in range(0, len(tasks), BATCH_SIZE):
-                yield from self._plan(
-                    role, stage, tasks[start : start + BATCH_SIZE], generations
-                )
+            yield from self._plan(role, stage, tasks, generations)
 
     def batch(self, tasks):
         ordered = [(task.key(self.pins[task.role]), task) for task in tasks]
@@ -499,7 +528,9 @@ class RubricUnits:
                     try:
                         entries = decode_json(read_file(item.out_dir, OUTPUT))
                     except (OSError, ValueError):
-                        raise InsightError("Rubric unit reply file is unreadable") from None
+                        raise InsightError(
+                            "Rubric unit reply file is unreadable"
+                        ) from None
                     original = {
                         task["key"]
                         for task in read_json(item.bundle_dir / "files" / INPUT)[

@@ -2364,3 +2364,170 @@ def test_rubric_resume_reaps_unsubmitted_bundle_without_receipt(tmp_path, monkey
     monkeypatch.setattr(units, '_plan', lambda *args: iter(()))
     assert not list(units._plans({'key': SimpleNamespace(role='judge', stage='verify')}))
     assert bundle.exists() is has_receipt
+
+
+@pytest.fixture
+def rubric_deadline_stage(tmp_path, monkeypatch):
+    from functools import partial
+
+    from sew.insight import rubric_units
+    from sew.kernel import LocalKernel, run_units
+    from sew.kernel.runner import Reply
+    from sew.worker_classes import WorkerClassRole
+
+    monkeypatch.setattr(
+        rubric_units, "run_units", partial(run_units, poll_seconds=0.01)
+    )
+    submissions = []
+    role = WorkerClassRole(("fixture-judge",), "synthetic-model")
+
+    class FixtureKernel(LocalKernel):
+        metadata = {"name": "Fixture", "version": "1"}
+
+        def submit(self, unit, bundle_dir, retry_after_attempt=None):
+            submissions.append(unit)
+            assert (
+                unit["budget"]["deadline_seconds"] <= rubric_units.MAX_DEADLINE_SECONDS
+            )
+            return super().submit(unit, bundle_dir, retry_after_attempt)
+
+    def model_factory(_unit, _cancelled):
+        def reply(payload, *_):
+            [label] = payload["response_contract"]["present"]
+            return Reply({"present": {label: 1}}, 2, 1, billing_basis="local")
+
+        return reply
+
+    with FixtureKernel(
+        model_factory=model_factory, worker_models={role.candidates[0]: {role.model}}
+    ) as kernel:
+
+        def stage(timeout, count, name="split"):
+            config = rubric_units.RubricKernel(kernel, {"judge": "fixture"}, timeout)
+            run = tmp_path / name
+            checkpoint = run / "checkpoint"
+            checkpoint.mkdir(parents=True)
+            pins = {"primary": {"harness": "fixture"}}
+            schedule = {"plan_id": "plan", "models": pins}
+            units = rubric_units.RubricUnits(
+                config,
+                {"primary": role},
+                run,
+                checkpoint,
+                schedule,
+                pins,
+                write_json,
+                [],
+                rubric_units.RubricMeter(schedule, {}, lambda: None),
+            )
+            tasks = [
+                rubric.RubricTask(
+                    "primary",
+                    "coverage",
+                    (index,),
+                    {"response_contract": {"present": [f"fact-{index}"]}},
+                )
+                for index in range(count)
+            ]
+            return units, tasks
+
+        yield stage, kernel, submissions
+
+
+def test_rubric_deadline_split_preserves_results_and_reuses_completed_chunk(
+    rubric_deadline_stage, monkeypatch
+):
+    from sew.insight import rubric_units
+    from sew.kernel import run_units
+
+    stage, kernel, submissions = rubric_deadline_stage
+    units, tasks = stage(400, 8)
+    pending = {task.key(units.pins[task.role]): task for task in tasks}
+    plans = list(units._plans(pending.copy()))
+    ids = [item.unit["unit_id"] for item, _ in plans]
+    assert [len(chunk) for _, chunk in plans] == [3, 3, 2]
+    assert [item.unit["budget"]["deadline_seconds"] for item, _ in plans] == [
+        3600,
+        3600,
+        2400,
+    ]
+    replanned = list(units._plans(pending.copy()))
+    assert [item.unit["unit_id"] for item, _ in replanned] == ids
+
+    # Finish a chunk in the kernel before any rubric reply checkpoint is published.
+    [(_, result)] = run_units(
+        kernel, "searchlight", [replanned[0][0]], poll_seconds=0.01
+    )
+    assert result["status"] == "succeeded"
+    merged = list(units.batch(tasks))
+    assert [unit["unit_id"] for unit in submissions] == ids
+
+    monkeypatch.setattr(rubric_units, "BATCH_SIZE", len(tasks))
+    monkeypatch.setattr(rubric_units, "MAX_DEADLINE_SECONDS", 10_000)
+    reference, reference_tasks = stage(400, len(tasks), name="single")
+    assert merged == list(reference.batch(reference_tasks))
+    assert merged == [{f"fact-{index}": 1} for index in range(len(tasks))]
+    assert len(submissions) == 4
+
+
+@pytest.mark.parametrize("count, sizes", [(3, [3]), (4, [3, 1])])
+def test_rubric_deadline_boundary(rubric_deadline_stage, count, sizes):
+    stage, _, submissions = rubric_deadline_stage
+    units, tasks = stage(400, count)
+    assert len(list(units.batch(tasks))) == count
+    assert [unit["budget"]["max_calls"] // 3 for unit in submissions] == sizes
+    assert submissions[0]["budget"]["deadline_seconds"] == 3600
+
+
+def test_rubric_deadline_preserves_existing_unit_identity(rubric_deadline_stage):
+    from sew.insight.rubric_units import INPUT
+    from sew.kernel import unit_id
+
+    stage, _, _ = rubric_deadline_stage
+    units, tasks = stage(300, 4)
+    pending = {task.key(units.pins[task.role]): task for task in tasks}
+    [(item, _)] = units._plans(pending.copy())
+    legacy_inputs = {
+        "call_timeout": 300,
+        "harness": "fixture",
+        "arm_ids": [],
+        "tasks": [
+            {"key": key, "payload": task.payload} for key, task in pending.items()
+        ],
+        "repair_rules": {},
+        "generation": 0,
+    }
+    content = json.dumps(legacy_inputs, separators=(",", ":")).encode()
+    assert (item.bundle_dir / "files" / INPUT).read_bytes() == content
+    assert item.unit["unit_id"] == unit_id(
+        {
+            "allow_model_change": False,
+            "bundle": {
+                "files": [
+                    {"path": INPUT, "sha256": hashlib.sha256(content).hexdigest()}
+                ]
+            },
+            "code_ref": units.ref,
+            "command": "insight-unit",
+            "job": units.job,
+            "model": "synthetic-model",
+            "model_change_reason": None,
+            "role": "judge",
+            "stage": "rubric-coverage",
+        }
+    )
+
+
+def test_rubric_deadline_refuses_impossible_task_before_submission(
+    rubric_deadline_stage,
+):
+    from sew.insight.rubric_units import RubricDeadlineError
+
+    stage, _, submissions = rubric_deadline_stage
+    with pytest.raises(
+        RubricDeadlineError,
+        match=r"601 seconds with 6 calls per task exceeds the 3600-second",
+    ):
+        units, tasks = stage(601, 4)
+        list(units.batch(tasks))
+    assert submissions == []
