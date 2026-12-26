@@ -16,6 +16,19 @@
     "arms_count": {"type": "integer", "minimum": 0},
     "freshness_days": {"type": "integer", "minimum": 1},
     "model_calls": {"type": "integer", "minimum": 0},
+    "reruns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["questions", "model_calls", "judge_model"],
+        "properties": {
+          "questions": {"$ref": "#/$defs/texts", "minItems": 1, "uniqueItems": true},
+          "model_calls": {"type": "integer", "minimum": 0},
+          "judge_model": {"$ref": "#/$defs/text"}
+        },
+        "additionalProperties": false
+      }
+    },
     "limits": {"$ref": "#/$defs/text"},
     "questions": {"type": "array", "items": {"$ref": "#/$defs/question"}},
     "clusters": {"type": "array", "items": {"$ref": "#/$defs/cluster"}},
@@ -93,7 +106,8 @@
       "required": ["judgments", "reason"],
       "properties": {
         "judgments": {"type": "array", "items": {"$ref": "#/$defs/judgment"}},
-        "reason": {"type": ["string", "null"]}
+        "reason": {"type": ["string", "null"]},
+        "repairs": {"$ref": "#/$defs/texts"}
       },
       "additionalProperties": false
     },

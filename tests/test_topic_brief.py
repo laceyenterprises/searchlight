@@ -32,6 +32,7 @@ from sew.topic.citations import (
     SUPPORT,
     CitationError,
     check_answer,
+    repair_answer,
     split_cited_sentence,
 )
 from sew.topic.freeze import freeze_topic
@@ -533,10 +534,15 @@ def test_inventory_urls_without_question_evidence_cannot_reach_judge(
     }
     writer, judge = stub_models(replies=[reply, grounded_reply])
     q = _brief(graded_run, writer, judge)["questions"][0]
-    rejected, accepted = q["attempts"]
-    assert rejected["judgments"] == []
-    assert "URL" in rejected["reason"]
-    assert writer.seen[1]["check_failure"] == rejected["reason"]
+    if field == "answer":
+        rejected, accepted = q["attempts"]
+        assert rejected["judgments"] == []
+        assert "URL" in rejected["reason"]
+        assert writer.seen[1]["check_failure"] == rejected["reason"]
+    else:
+        (accepted,) = q["attempts"]
+        assert accepted["repairs"] == [f"drop_{field}_item"]
+        assert q[field] == []
     assert accepted["reason"] is None and q["answer"] == grounded_reply["answer"]
     assert URL not in judge.seen[0]["sentence"]
     assert judge.seen[0]["sentence"] == judge.seen[0]["claims"][0]
@@ -747,6 +753,196 @@ def test_retry_uses_checker_reason_and_writes_validated_brief(
     assert URL in markdown and "## For an expert" in markdown
     assert "Fixture conflict." in markdown and result["limits"] in markdown
     _check_phone_layout((output / "brief.html").read_text())
+
+
+@pytest.mark.parametrize(
+    ("item", "expected", "repair"),
+    [
+        (
+            "Section 1 covers employees [c:1] and section 2 covers contractors [c:2].",
+            [
+                "Section 1 covers employees and section 2 covers contractors [c:1] [c:2]."
+            ],
+            "move_citation_markers",
+        ),
+        (
+            "The rule applies to employees. It also covers contractors [c:1].",
+            [
+                "The rule applies to employees [c:1].",
+                "It also covers contractors [c:1].",
+            ],
+            "split_answer_item",
+        ),
+        (
+            "The rule applies to employees [c:1]. It also covers contractors [c:2].",
+            [
+                "The rule applies to employees [c:1].",
+                "It also covers contractors [c:2].",
+            ],
+            "split_answer_item",
+        ),
+        (
+            "The rule applies to employees under Sec. 1. It covers contractors. [c:2]",
+            [
+                "The rule applies to employees under Sec. 1 [c:2].",
+                "It covers contractors. [c:2]",
+            ],
+            "split_answer_item",
+        ),
+        (
+            "Employees [c:2] and contractors [c:1] are covered [c:2].",
+            ["Employees and contractors are covered [c:2] [c:1]."],
+            "move_citation_markers",
+        ),
+    ],
+)
+def test_citation_repairs_pass_checks(item, expected, repair, stub_models):
+    answer, repairs = repair_answer([item])
+    assert answer == expected
+    assert repairs == [repair]
+    _, judge = stub_models()
+    claims = {
+        key: [
+            {
+                "text": "Section 1 covers employees and section 2 covers contractors.",
+                "url": URL,
+            }
+        ]
+        for key in ("1", "2")
+    }
+    judgments, reason = check_answer(answer, claims, judge=judge, arms=[])
+    assert reason is None
+    assert len(judgments) == len(expected)
+
+
+def test_brief_records_format_repairs(graded_run, stub_models):
+    reply = {
+        "answer": [f"{NEGATIVE} {ANSWER[1]}"],
+        "gaps": "When does filing open?\nFiling is open",
+        "for_an_expert": "Which notices describe our garden?",
+    }
+    writer, judge = stub_models(replies=[reply])
+    q = _brief(graded_run, writer, judge)["questions"][0]
+    assert q["answer"] == [
+        f"{NEGATIVE[:-1]} [c:{IDS[1]}].",
+        ANSWER[1],
+    ]
+    assert q["gaps"] == ["When does filing open?"]
+    assert q["for_an_expert"] == ["Which notices describe our garden?"]
+    (attempt,) = q["attempts"]
+    assert attempt["reason"] is None
+    assert attempt["repairs"] == [
+        "split_answer_item",
+        "normalize_gaps",
+        "drop_gaps_item",
+        "normalize_for_an_expert",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        ("Some garden providers file 99 notices.", "number"),
+        ("Some garden providers must file notices.", "modality"),
+    ],
+)
+def test_repaired_answer_still_requires_supported_details(
+    graded_run, stub_models, text, reason
+):
+    reply = {**REPLY, "answer": [f"{text} {ANSWER[0]}"]}
+    writer, judge = stub_models(replies=[reply])
+    q = _brief(graded_run, writer, judge, attempts=1)["questions"][0]
+    assert reason in q["unanswered_reason"]
+    assert q["attempts"][0]["repairs"] == ["split_answer_item"]
+    assert not judge.seen
+
+
+def test_split_over_six_keeps_original_error(graded_run, stub_models):
+    reply = {**REPLY, "answer": [f"{CLAIM} " * 5 + ANSWER[0], ANSWER[1]]}
+    writer, judge = stub_models(replies=[reply])
+    q = _brief(graded_run, writer, judge, attempts=1)["questions"][0]
+    assert "supply one cited sentence per answer item" in q["unanswered_reason"]
+    assert not q["attempts"][0].get("repairs")
+    assert not judge.seen
+
+
+def test_cli_attempts_carries_previous_reply(graded_run, stub_models, monkeypatch):
+    first = {**REPLY, "answer": [CLAIM, ANSWER[1]]}
+    second = {**REPLY, "answer": [ANSWER[0], NEGATIVE]}
+    writer, judge = stub_models(replies=[first, second])
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setattr(
+        cli, "_topic_model_factories", lambda *_: (lambda: writer, lambda: judge)
+    )
+    assert cli.main(_brief_argv(graded_run, "--attempts", "3")) == 0
+    assert len(writer.seen) == 3
+    for retry, previous in zip(writer.seen[1:], (first, second), strict=True):
+        assert retry["previous_reply"] == previous
+        assert "citation marker" in retry["check_failure"]
+    assert (
+        read_json(graded_run / "brief/brief.json")["questions"][0]["answer"] == ANSWER
+    )
+
+
+def test_cli_question_rerun_merges_and_rebuilds(graded_run, stub_models, monkeypatch):
+    _add_visitor_evidence(graded_run)
+    visitor_reply = {**REPLY, "answer": [f"{VISITOR_CLAIM} [c:garden-02-k1]"] * 2}
+    original = _brief(graded_run, *stub_models(replies=[REPLY, visitor_reply]))
+    directory = graded_run / "brief"
+    before = (directory / "brief.json").read_bytes()
+    changed = f"Some garden providers may file notices [c:{IDS[0]}]."
+    writer, judge = stub_models(replies=[{**REPLY, "answer": [changed, ANSWER[1]]}])
+    monkeypatch.setenv("SEW_HARNESS_LIVE", "1")
+    monkeypatch.setattr(
+        cli, "_topic_model_factories", lambda *_: (lambda: writer, lambda: judge)
+    )
+    assert cli.main(_brief_argv(graded_run, "--questions", "garden-01")) == 0
+    assert [payload["question"] for payload in writer.seen] == [
+        original["questions"][0]["question"]
+    ]
+    after = (directory / "brief.json").read_bytes()
+    assert (
+        before.split(b'\n      "id": "garden-02"', 1)[1].split(b"\n  ],", 1)[0]
+        == (after.split(b'\n      "id": "garden-02"', 1)[1].split(b"\n  ],", 1)[0])
+    )
+    for name in ("BRIEF.md", "brief.html"):
+        rendered = (directory / name).read_text()
+        assert changed.split(" [c:")[0] in rendered and VISITOR_CLAIM in rendered
+    merged = json.loads(after)
+    calls = len(writer.seen) + len(judge.seen)
+    assert merged["reruns"] == [
+        {"questions": ["garden-01"], "model_calls": calls, "judge_model": "fake-2"}
+    ]
+    assert merged["model_calls"] == original["model_calls"] + calls
+
+
+@pytest.mark.parametrize(
+    ("setup", "qid", "message"),
+    [
+        ("missing", "garden-01", "requires an existing brief.json"),
+        ("different", "garden-01", "different run"),
+        ("valid", "unknown", "unknown question IDs"),
+    ],
+)
+def test_question_rerun_preflight(graded_run, stub_models, setup, qid, message):
+    if setup != "missing":
+        prior = _brief(graded_run, *stub_models())
+        if setup == "different":
+            prior["run_id"] = "different-run"
+            write_json(graded_run / "brief/brief.json", prior)
+
+    def unexpected_factory():
+        pytest.fail("model initialized during rerun preflight")
+
+    with pytest.raises(TopicError, match=message):
+        brief_topic_run(
+            graded_run,
+            extractor=unexpected_factory,
+            judge=unexpected_factory,
+            extractor_model="fake-1",
+            judge_model="fake-2",
+            questions=[qid],
+        )
 
 
 def _check_phone_layout(html):

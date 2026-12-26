@@ -1458,6 +1458,12 @@ def _topic_brief(args):
         max_model_calls=args.max_model_calls,
         out=args.out,
         style=args.style,
+        attempts=args.attempts,
+        questions=(
+            [part.strip() for part in args.questions.split(",") if part.strip()]
+            if args.questions is not None
+            else None
+        ),
     )
     unanswered = sum(q["strength"] == "unanswered" for q in brief["questions"])
     print(
@@ -3362,6 +3368,17 @@ def build_parser() -> argparse.ArgumentParser:
     _add_load_flags(topic_grade)
     topic_grade.set_defaults(func=_gated(_topic_grade))
     topic_brief.add_argument("--out", help="output directory (default: <run>/brief)")
+    topic_brief.add_argument(
+        "--attempts",
+        type=int,
+        choices=range(1, 5),
+        default=2,
+        help="writer attempts per answer (default: 2)",
+    )
+    topic_brief.add_argument(
+        "--questions",
+        help="comma-separated question IDs to rerun in an existing answer brief",
+    )
     topic_brief.add_argument(
         "--style",
         choices=("answers", "playbook"),
