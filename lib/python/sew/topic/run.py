@@ -461,11 +461,36 @@ def _ledger(plan):
     )
 
 
+def _arm_cap_shortfalls(plan, ledger):
+    estimates = {}
+    for cell in plan["cells"]:
+        if not cell["done"]:
+            arm = cell["arm_id"]
+            estimates[arm] = estimates.get(arm, 0.0) + cell["est_usd"]
+    shortfalls = []
+    for arm, estimate in estimates.items():
+        cap = ledger.arm_caps[arm]
+        spent = ledger.spent.get(arm, 0.0)
+        held = ledger.reserved.get(arm, 0.0)
+        if spent + held + estimate > cap + 1e-9:
+            shortfalls.append(
+                {
+                    "arm_id": arm,
+                    "cap_usd": cap,
+                    "spent_usd": spent,
+                    "held_usd": held,
+                    "est_usd": round(estimate, 10),
+                }
+            )
+    return shortfalls
+
+
 def topic_dry_run(plan):
     queries = QueryWriter(plan)
     covered, pending = queries.coverage()
     questions = [plan["set"].question(qid) for qid in plan["questions"]]
     ledger = _ledger(plan)
+    shortfalls = _arm_cap_shortfalls(plan, ledger)
     view = dry_run_view(plan)
     view.update(
         **plan["identity"],
@@ -478,6 +503,8 @@ def topic_dry_run(plan):
         spent_usd=round(sum(ledger.spent.values()), 4),
         held_usd=round(sum(ledger.reserved.values()), 4),
         fits_cap=ledger.total() + plan["est_usd_total"] <= plan["max_usd"] + 1e-9,
+        fits_arm_caps=not shortfalls,
+        arm_cap_shortfalls=shortfalls,
         max_model_calls=plan["max_model_calls"],
         model_calls_used=queries.calls,
         outbound_guard={
@@ -509,6 +536,20 @@ def _check_cap(plan):
             f"exceeds --max-usd ${cap:.2f}. "
             "Drop generated questions first, then low-priority questions using --questions."
         )
+    shortfalls = _arm_cap_shortfalls(plan, ledger)
+    if shortfalls:
+        details = []
+        for item in shortfalls:
+            held = item["held_usd"]
+            across_resumes = (
+                f" plus ${held:g} held for interrupted requests" if held else ""
+            )
+            details.append(
+                f"{item['arm_id']}: estimated ${item['est_usd']:g} plus "
+                f"${item['spent_usd']:g} already spent{across_resumes} "
+                f"exceeds arm cap ${item['cap_usd']:g}"
+            )
+        raise TopicError("\n".join(details))
 
 
 def release_topic_hold(plan, release):
