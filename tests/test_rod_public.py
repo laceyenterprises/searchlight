@@ -108,11 +108,16 @@ def test_public_refuses_agent_route_and_host_keys(public_config):
     # The pipeline gate also covers persisted plans when a desk restarts.
     with pytest.raises(RodError, match="agent route is disabled"):
         validate_execution(
-            {"keys": "byok", "cells": [{"arm_id": "grok-native.search"}]},
+            {"retention": "standard", "keys": "byok", "cells": [{"arm_id": "grok-native.search"}]},
             cfg.deployment,
         )
     with pytest.raises(RodError, match="requires your own API keys"):
-        validate_execution({"keys": "host"}, cfg.deployment)
+        validate_execution({"retention": "standard", "keys": "host"}, cfg.deployment)
+    with pytest.raises(RodError, match="retention mode is disabled"):
+        validate_execution(
+            {"retention": "standard", "keys": "byok", "cells": []},
+            replace(cfg.deployment, retention_modes=("zdr",)),
+        )
 
 
 def test_public_rate_limit_is_per_authenticated_identity(public_config, monkeypatch):
@@ -215,6 +220,7 @@ def test_container_recipe_is_loopback_only_without_published_ports():
     assert desk["network_mode"] == "service:proxy" and "proxy" in services
     assert not desk.keys() & {"ports", "expose", "networks", "entrypoint", "command"}
     assert desk["build"] == {"context": "../..", "dockerfile": "deploy/rod/Dockerfile"}
+    assert desk["tmpfs"] == ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
     assert "SEW_CONFIG=/etc/research-desk/desk.yaml" in desk["environment"]
     assert any(
         mount.endswith(":/etc/research-desk/desk.yaml:ro") for mount in desk["volumes"]
@@ -227,6 +233,10 @@ def test_container_recipe_is_loopback_only_without_published_ports():
     assert cfg.socket is None and cfg.port == 8765
     dockerfile = (recipe / "Dockerfile").read_text().splitlines()
     assert not any(line.upper().startswith("EXPOSE ") for line in dockerfile)
+    runtime = dockerfile[dockerfile.index("FROM ${PYTHON_IMAGE}") + 1 :]
+    assert [line for line in runtime if line.startswith("COPY")] == [
+        "COPY --from=builder /install/ /usr/local/"
+    ]
     (entrypoint,) = (line for line in dockerfile if line.startswith("ENTRYPOINT "))
     assert json.loads(entrypoint.removeprefix("ENTRYPOINT ")) == [
         "sew",

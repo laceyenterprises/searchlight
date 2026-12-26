@@ -381,6 +381,8 @@ class LeasedTransport:
             if scratch is not None:
                 shutil.rmtree(scratch, ignore_errors=True)
         error = reply.get("error") if isinstance(reply, Mapping) else "invalid"
+        if error == "not_sent":
+            raise LeaseNotSent("The credential child did not send the request.")
         if error == "timeout":
             raise TimeoutError("provider request timed out")
         if error is not None:

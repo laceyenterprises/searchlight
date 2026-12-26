@@ -346,7 +346,12 @@ class CollectionUnits:
                     )
             if observed and observed["status"] in {"failed", "cancelled"}:
                 if not retry_terminal and account is None:
-                    return observed, None
+                    try:
+                        return self._terminal_result(uid, observed, out), None
+                    except KernelError as exc:
+                        if exc.code != "result_unavailable":
+                            raise
+                        return observed, None
                 if account is not None:
                     try:
                         previous = self._terminal_result(uid, observed, out)

@@ -39,7 +39,7 @@ from .jobs import cli_audit, prepare_state_root
 from .options import ExpansionOptions, catalog, kit_catalog
 from .planner import plan
 from .request import RodError, decode_json, load_request, read_json
-from .transport import CallAdmissionRefused, RunTransport, TransportError, model_target
+from .transport import CallAdmissionRefused, RequestBlocked, RequestNotSent, RunTransport, TransportError, model_target
 
 
 def _state_dir(kind: str) -> Path:
@@ -165,6 +165,8 @@ def _direct_expansion(
                 )
             except CallAdmissionRefused as exc:
                 raise ExpansionNotSent(str(exc)) from None
+            except (RequestNotSent, RequestBlocked):
+                raise ExpansionNotSent("The expansion request was not sent.") from None
             except TransportError as exc:
                 raise ExpansionFailure(str(exc)) from None
             if response.status_code == 429:

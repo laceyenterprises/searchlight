@@ -120,8 +120,10 @@ def _spawn(
             calls.append((prompt, model))
             if subscription:
                 assert "CODEX_API_KEY" not in env and "OPENAI_API_KEY" not in env
+                assert "WORK_UNIT_CODEX_AUTH_JSON" not in env
                 home = Path(env["CODEX_HOME"])
                 assert home.is_relative_to(cwd)
+                assert 'cli_auth_credentials_store = "file"' in (home / "config.toml").read_text()
                 assert read_json(home / "auth.json")["tokens"] == {
                     "access_token": "fixture-oauth"
                 }
@@ -750,6 +752,35 @@ def test_billed_quota_error_settles_without_retry(tmp_path, monkeypatch, arm, ha
             collection.run(_plan(tmp_path, arm), **options)["spent_usd_total"] == spent
         )
         assert len(kernel.submitted) == len(calls) == 1
+
+
+@pytest.mark.parametrize("subscription", [True, False])
+def test_failed_codex_unit_settles_using_terminal_billing_basis(tmp_path, monkeypatch, subscription):
+    from sew.kernel import runner
+
+    _spawn(monkeypatch, "codex", subscription=subscription)
+    if subscription:
+        monkeypatch.setenv("WORK_UNIT_CODEX_AUTH_JSON", json.dumps({"tokens": {"access_token": "fixture-oauth"}}))
+    write_json = runner.write_json
+
+    def fail_output(path, value, **kwargs):
+        if Path(path).name == collection_units.OUTPUT:
+            raise OSError("fixture output write failure")
+        return write_json(path, value, **kwargs)
+
+    monkeypatch.setattr(runner, "write_json", fail_output)
+    plan = _plan(tmp_path, CODEX, harness_auth="api-key" if subscription else "broker")
+    with FixtureKernel() as kernel:
+        result = collection.run(plan, progress=None, collection_kernel=_config(kernel))
+    ledger = read_json(Path(plan["run_dir"]) / "ledger.json")
+    if subscription:
+        assert result["stopped"]["reason"] == "unit_failed"
+        assert not ledger.get("unreconciled")
+        assert ledger["spent"].get(CODEX, 0) == 0
+    else:
+        assert result["stopped"]["reason"] == "unreconciled_submission"
+        assert ledger["unreconciled"]["reason"] == "unreconciled_submission"
+        assert ledger["spent"][CODEX] == ledger["unreconciled"]["estimated_usd"] > 0
 
 
 def test_unknown_acknowledged_metered_unit_reconciles(tmp_path, monkeypatch):

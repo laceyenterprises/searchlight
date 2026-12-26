@@ -260,6 +260,46 @@ test("a stale frozen response cannot approve questions that differ from the edit
   assert.equal(app.requests.filter(([, path]) => path === "/v1/plans").length, 1);
 });
 
+test("re-freeze submits reverted edits with the current revision and surfaces desk refusals", async (t) => {
+  const original = proposal.reviewed.questions[0];
+  const edited = "Which revision applies?";
+  let saved = { ...proposal, revision: 1 };
+  let rejection;
+  const writes = [];
+  const app = await browser(t, (_, path, body) => {
+    if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+    if (path === "/v1/topics/draft") return reply(saved);
+    if (path === "/v1/topics/draft/questions") {
+      writes.push(body);
+      if (rejection) return reply({ error: rejection === 400 ? "Invalid questions." : "Draft revision changed." }, rejection);
+      saved = { ...frozen(body.questions), reviewed: proposal.reviewed, revision: saved.revision + 1 };
+      return reply(saved);
+    }
+  });
+  const edit = (value) => app.emit("proposal-table", "input", { dataset: { question: "0" }, value });
+  beginTopic(app);
+  await setImmediate();
+  edit(edited);
+  app.action("freeze");
+  await setImmediate();
+  assert.equal(app.get("review-next").disabled, false);
+  assert.deepEqual(writes[0], { expected_revision: 1, questions: [edited] });
+  edit(original);
+  for (const [status, message] of [[400, /Invalid questions/], [409, /Draft revision changed/]]) {
+    rejection = status;
+    app.action("freeze");
+    await setImmediate();
+    assert.match(app.get("error").textContent, message);
+    assert.equal(app.get("review-next").disabled, true);
+    assert.deepEqual(writes.at(-1), { expected_revision: 2, questions: [original] });
+  }
+  rejection = null;
+  app.action("freeze");
+  await setImmediate();
+  assert.deepEqual(writes.at(-1), { expected_revision: 2, questions: [original] });
+  assert.equal(app.get("review-next").disabled, false);
+});
+
 test("a different frozen question in the plan sends the user back to review", async (t) => {
   let saved = proposal;
   const app = await browser(t, (_, path, body) => {
@@ -793,6 +833,32 @@ test("a lost launch response can be recovered without planning a second run", as
   const requests = app.requests.filter(([method, path]) => method === "POST" && path === "/v1/runs");
   assert.equal(requests.length, 2);
   assert.deepEqual(requests[0][2], requests[1][2]);
+});
+
+test("empty launch recovery restores the inline planning control", async (t) => {
+  let launches = 0;
+  const app = await browser(t, (_, path) => {
+    if (path === "/v1/plans") return reply(planned({ key_providers: [] }, { retention: "standard", keys: "host" }));
+    if (path === "/v1/runs") {
+      if (++launches === 1) throw new TypeError("Response lost.");
+      return reply({ error: "Confirmation expired." }, 409);
+    }
+    if (path === "/v1/runs/recover") return reply({ run: null });
+  });
+  app.input("question", "First?");
+  await app.evaluate();
+  app.action("review");
+  await setImmediate();
+  app.action("launch");
+  await setImmediate();
+  app.action("launch");
+  await setImmediate();
+  assert.equal(app.get("plan-again").disabled, true);
+  app.click(elements(app.get("admitted-run")).find((node) => node.tagName === "BUTTON" && node.textContent === "Recover launch"));
+  await setImmediate();
+  assert.match(app.get("status").textContent, /can start a new plan/);
+  assert.equal(app.get("plan-again").disabled, false);
+  assert.doesNotMatch(app.get("confirm-body").textContent, /Planning/);
 });
 
 for (const timing of ["before starting the next request", "after leaving confirmation", "after replacing the key"]) {

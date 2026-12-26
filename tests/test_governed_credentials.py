@@ -309,7 +309,7 @@ def test_child_refuses_line_endings_only_credential(tmp_path, delivery):
         == 2
     )
     assert transport.calls == []
-    assert json.loads(response.read_text()) == {"error": "refused"}
+    assert json.loads(response.read_text()) == {"error": "not_sent"}
 
 
 @pytest.mark.parametrize("size_delta", [-1, 0, 1])
@@ -380,7 +380,7 @@ def test_child_refuses_any_other_destination_or_placement(tmp_path, overrides):
         transport=transport,
     )
     assert code == 2 and transport.calls == []
-    assert json.loads((tmp_path / "response.json").read_text()) == {"error": "refused"}
+    assert json.loads((tmp_path / "response.json").read_text()) == {"error": "not_sent"}
 
 
 def test_child_subprocess_reads_only_the_passed_fd(tmp_path):
@@ -413,7 +413,7 @@ def test_child_subprocess_reads_only_the_passed_fd(tmp_path):
     out, err = proc.communicate(timeout=60)
     assert proc.returncode == 2
     assert key.encode() not in out + err
-    assert json.loads((tmp_path / "response.json").read_text()) == {"error": "refused"}
+    assert json.loads((tmp_path / "response.json").read_text()) == {"error": "not_sent"}
 
 
 # Independent expectations for the checked-in profiles and the legacy Brave adapter.
@@ -616,7 +616,7 @@ def test_child_refuses_bad_requests_and_redirects(
             )
             == 2
         )
-        assert json.loads(response.read_text()) == {"error": "refused"}
+        assert json.loads(response.read_text()) == {"error": "not_sent"}
         response.unlink()
 
     visited = []
@@ -781,8 +781,23 @@ def _topic(tmp_path, arms):
     return topic
 
 
-@pytest.mark.parametrize("blocked", [False, True])
-def test_topic_guard_wraps_lease_transport(governed, tmp_path, blocked):
+@pytest.mark.parametrize("case", ["ordinary", "blocked", "unsent_extract"])
+def test_topic_guard_wraps_lease_transport(governed, tmp_path, monkeypatch, case):
+    blocked = case == "blocked"
+    vend_count = 0
+    if case == "unsent_extract":
+        original = governed.plugin.credential
+
+        @contextmanager
+        def deny_first_extract(name, **kwargs):
+            nonlocal vend_count
+            vend_count += 1
+            if vend_count == 2:
+                raise HostUnavailable("synthetic lease refusal")
+            with original(name, **kwargs) as lease:
+                yield lease
+
+        monkeypatch.setattr(governed.plugin, "credential", deny_first_extract)
     plan = plan_topic_run(
         _topic(tmp_path, ["parallel.search"]),
         extractor_model="fake-1",
@@ -804,12 +819,14 @@ def test_topic_guard_wraps_lease_transport(governed, tmp_path, blocked):
     if not blocked:
         expected.append("https://api.parallel.ai/v1/extract")
     assert [request["url"] for request in governed.plugin.requests] == expected
+    if case == "unsent_extract":
+        assert vend_count == 3
     assert result["status_counts"] == {"ok": 1}
     assert governed.key not in repr(result) + repr(governed.plugin.requests)
 
 
 @pytest.mark.parametrize("runner", ["insight", "topic"])
-@pytest.mark.parametrize("failure", ["acquisition", "host", "off-table"])
+@pytest.mark.parametrize("failure", ["acquisition", "host", "off-table", "connect"])
 def test_unsent_lease_keeps_collection_running(governed, tmp_path, monkeypatch, runner, failure):
     arm = "exa.research" if failure == "off-table" else "exa.search"
     arms = [arm, "parallel.search"]
@@ -841,6 +858,15 @@ def test_unsent_lease_keeps_collection_running(governed, tmp_path, monkeypatch, 
                 yield lease
 
         monkeypatch.setattr(plugin, "credential", refuse_exa)
+    elif failure == "connect":
+        request = plugin.provider.request
+
+        def connect(method, url, **kwargs):
+            if url.startswith("https://api.exa.ai/"):
+                raise urllib.error.URLError(ConnectionRefusedError())
+            return request(method, url, **kwargs)
+
+        plugin.provider = SimpleNamespace(request=connect)
     elif failure == "host":
         def get_host(_environ):
             monkeypatch.setattr("sew.host.get_host", lambda _: plugin)
@@ -868,7 +894,8 @@ def test_unsent_lease_keeps_collection_running(governed, tmp_path, monkeypatch, 
     assert ledger["spent"].get(arm, 0) == 0
     assert ledger["spent"]["parallel.search"] > 0
     assert "stopped" not in result
-    assert [doc["url"] for doc in plugin.requests] == [
+    urls = [doc["url"] for doc in plugin.requests]
+    assert urls == (["https://api.exa.ai/search"] if failure == "connect" else []) + [
         "https://api.parallel.ai/v1/search", "https://api.parallel.ai/v1/extract",
     ]
 

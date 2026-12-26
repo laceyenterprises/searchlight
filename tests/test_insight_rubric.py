@@ -2012,6 +2012,23 @@ def test_host_rubric_previews_and_pins_role_models(
     assert not class_host.auth
 
 
+def test_host_rubric_reports_sdk_service_failure(host_rubric_args, class_host, monkeypatch, capsys):
+    import sys
+    from types import ModuleType
+
+    sdk_host = ModuleType("agent_os_app_sdk.host")
+    sdk_host.HostUnavailable = type("HostUnavailable", (RuntimeError,), {})
+    monkeypatch.setitem(sys.modules, sdk_host.__name__, sdk_host)
+
+    def unavailable(*_, **__):
+        raise sdk_host.HostUnavailable("Worker class host service unavailable")
+
+    monkeypatch.setattr(class_host, "resolve_worker_class", unavailable)
+    assert main(host_rubric_args) == 2
+    assert capsys.readouterr().err == "sew: error: The worker class host service is unavailable.\n"
+    assert not class_host.capacity and not class_host.auth
+
+
 def test_host_rubric_reports_all_refusals_when_sdk_cannot_resolve_fallback(
     host_rubric_args, class_host, monkeypatch, capsys
 ):

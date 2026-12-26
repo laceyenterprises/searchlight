@@ -12,7 +12,7 @@ from ..insight.catalog import load_set_file
 from ..insight.grade import load_claims, supported_claims
 from ..insight.report import validate
 from ..insight.run import read_json, write_json
-from ..judge_transport import HarnessJudgeTransport, JudgeTransportError
+from ..judge_transport import APPROVAL_REQUESTED, HarnessJudgeTransport, JudgeTransportError
 from .artifacts import (
     artifact_destinations, decode_topic, json_bytes, sha256, topic_bytes, write_artifacts,
 )
@@ -326,13 +326,18 @@ def _question_brief(
             fields = _reply_lists(writer(payload), allowed_links)
         except CitationError as exc:
             reason = str(exc)
-        except JudgeTransportError:
-            reason = "Brief writer returned no usable reply."
+        except JudgeTransportError as exc:
+            reason = (
+                APPROVAL_REQUESTED if str(exc) == APPROVAL_REQUESTED
+                else "Brief writer returned no usable reply."
+            )
         else:
             judgments, reason = checker(fields["answer"], clusters)
         result["attempts"].append({"judgments": judgments, "reason": reason})
         if reason is None:
             return {**result, **fields, "unanswered_reason": None}
+        if reason == APPROVAL_REQUESTED:
+            break
         payload["check_failure"] = reason
     return {**result, "strength": "unanswered", "unanswered_reason": reason}
 

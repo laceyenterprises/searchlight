@@ -9,13 +9,15 @@ from pathlib import Path
 
 import pytest
 
-from sew.judge_transport import JudgeTransportError
+from sew.judge_transport import HarnessJudgeTransport, JudgeTransportError
 from sew.kernel.contract import read_json, unit_id, validate, write_bundle
-from sew.kernel.runner import _report_adapter_error
+from sew.kernel.codex_auth import CodexUnitAuth
+from sew.kernel.runner import RunnerStop, _report_adapter_error, code_ref, execute_program
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTH = {
     "auth_mode": "chatgpt",
+    "OPENAI_API_KEY": "fixture-embedded-key",
     "tokens": {
         "access_token": "fixture-access",
         "refresh_token": "fixture-refresh",
@@ -65,8 +67,16 @@ if {failure} == "approval":
         file=sys.stderr,
     )
     sys.exit(1)
+if {failure} == "mixed":
+    print("service unavailable", {approval_hint}, file=sys.stderr)
+    sys.exit(1)
+if {failure} == "protocol":
+    print(json.dumps({{"type": "turn.failed", "error": {{"message": "Response failed"}}}}))
+    sys.exit(0)
+if {failure} == "signal":
+    os.kill(os.getpid(), 15)
 if {failure} == "credentials":
-    print("credential diagnostic", *json.loads(login)["tokens"].values(), file=sys.stderr)
+    print("credential diagnostic", *json.loads(login)["tokens"].values(), json.loads(login)["OPENAI_API_KEY"], file=sys.stderr)
     sys.exit(1)
 if {failure} == "empty":
     sys.exit(1)
@@ -78,6 +88,39 @@ print(json.dumps({{
     "usage": {{"input_tokens": 12, "cached_input_tokens": 3, "output_tokens": 4}},
 }}))
 """
+
+
+def test_subscription_only_codex_refuses_unit_api_key(monkeypatch):
+    def unused_spawn(*args, **kwargs):
+        pytest.fail("subscription-only unit API key reached the harness")
+
+    monkeypatch.setattr("sew.judge_transport.spawn_and_capture", unused_spawn)
+    judge = HarnessJudgeTransport(
+        "codex", harness_auth="account", environment={}, subscription_only=True,
+        codex_unit_auth=CodexUnitAuth(api_key="fixture-only"), work_unit=True,
+    )
+    with pytest.raises(JudgeTransportError, match="subscription_login_required"):
+        judge({"instructions": "Fixture"})
+
+
+def test_runner_stop_discards_raw_adapter_exception(tmp_path, capsys):
+    def model(*args):
+        try:
+            raise JudgeTransportError("process_failed: fixture private detail")
+        except JudgeTransportError as exc:
+            raise RunnerStop("failed", "runner_failure") from exc
+
+    def program(call):
+        with pytest.raises(RunnerStop) as stop:
+            call("fixture", {})
+        assert stop.value.__cause__ is None
+        assert stop.value.__context__ is None
+        raise stop.value
+
+    unit = {"budget": {"deadline_seconds": 1, "max_calls": 1, "max_tokens": 1}}
+    assert execute_program(unit, 1, tmp_path, {}, [], model, program, "out.json",
+                           started=0, clock=lambda: 0) == 1
+    assert "reason=process_failed" in capsys.readouterr().err
 
 
 def _run_codex_rubric(tmp_path, *, ascii_locale=False, failure=None):
@@ -97,13 +140,15 @@ def _run_codex_rubric(tmp_path, *, ascii_locale=False, failure=None):
     home.mkdir()
     env = {
         "HOME": str(home),
-        "PATH": os.pathsep.join([str(Path(sys.executable).parent), os.defpath]),
+        "PATH": os.pathsep.join([str(Path(sys.executable).parent), os.environ.get("PATH", os.defpath)]),
         "HQ_PYTHON3": sys.executable,
         "HTTPS_PROXY": "fixture-proxy",
         "SEW_CODEX_BIN": str(stub),
         "WORK_UNIT_HARNESS": "codex",
         "WORK_UNIT_CODEX_AUTH_JSON": json.dumps(AUTH),
     }
+    ref = code_ref() or "0" * 40
+    env["WORK_UNIT_RUNNER_CODE_REF"] = ref
     if ascii_locale:
         env.update(LC_ALL="C", PYTHONUTF8="0")
     bundle = tmp_path / "bundle"
@@ -135,9 +180,7 @@ def _run_codex_rubric(tmp_path, *, ascii_locale=False, failure=None):
         "allow_model_change": False,
         "model_change_reason": None,
         "worker_classes": ["fixture"],
-        "code_ref": subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, env=env, text=True
-        ).strip(),
+        "code_ref": ref,
         "command": "insight-unit",
         "budget": {"max_calls": 2, "max_tokens": 50, "deadline_seconds": 15},
         "bundle": {
@@ -210,6 +253,21 @@ def test_codex_rubric_unit_with_vended_login(tmp_path, ascii_locale):
             f" detail={APPROVAL_HINT} <redacted:broker-token>",
         ),
         (
+            "mixed",
+            "provider_unavailable",
+            None,
+        ),
+        (
+            "protocol",
+            "runner_failure",
+            "JudgeTransportError at judge_transport:_fail reason=process_failed exit=0 detail=Response failed",
+        ),
+        (
+            "signal",
+            "runner_failure",
+            "JudgeTransportError at judge_transport:_fail reason=process_failed exit=-15",
+        ),
+        (
             "empty",
             "runner_failure",
             "JudgeTransportError at judge_transport:_fail reason=process_failed exit=1",
@@ -218,7 +276,7 @@ def test_codex_rubric_unit_with_vended_login(tmp_path, ascii_locale):
             "credentials",
             "runner_failure",
             "JudgeTransportError at judge_transport:_fail reason=process_failed exit=1"
-            " detail=credential diagnostic" + " <redacted:broker-token>" * 3,
+            " detail=credential diagnostic" + " <redacted:broker-token>" * 4,
         ),
     ],
 )
@@ -234,8 +292,8 @@ def test_codex_rubric_unit_failure_diagnostic(tmp_path, failure, reason, diagnos
         "checkpoint": {},
         "usage": [],
     }
-    assert completed.stderr == f"sew-unit: adapter error {diagnostic}\n"
-    for secret in AUTH["tokens"].values():
+    assert completed.stderr == (f"sew-unit: adapter error {diagnostic}\n" if diagnostic else "")
+    for secret in (*AUTH["tokens"].values(), AUTH["OPENAI_API_KEY"]):
         assert secret not in completed.stderr
 
 

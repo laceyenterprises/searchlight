@@ -713,6 +713,23 @@ def _check_phone_layout(html):
         assert int(width) <= 360
 
 
+def test_question_writer_reports_approval_without_retry(graded_run, stub_models):
+    from sew.judge_transport import JudgeTransportError
+
+    _, judge = stub_models(judgments=[])
+    calls = []
+
+    def writer(payload):
+        calls.append(payload)
+        raise JudgeTransportError("approval_requested")
+
+    result = _brief(graded_run, writer, judge)
+    question = result["questions"][0]
+    assert question["unanswered_reason"] == "approval_requested"
+    assert question["attempts"] == [{"judgments": [], "reason": "approval_requested"}]
+    assert len(calls) == 1
+
+
 def test_double_failure_is_unanswered_with_judge_audit(graded_run, stub_models):
     writer, judge = stub_models(
         judgments=[

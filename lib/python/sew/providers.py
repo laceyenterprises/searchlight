@@ -7,11 +7,13 @@ live network access part of normal tests. Real HTTP behavior is injected through
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import os
 import re
 import socket
+import ssl
 import urllib.error
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
@@ -1984,6 +1986,16 @@ def extract_items(
         if isinstance(value, Mapping):
             return (value,)
     return ()
+
+
+def is_connection_setup_error(exc: BaseException) -> bool:
+    cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+    return isinstance(
+        cause, (socket.gaierror, ConnectionRefusedError, ssl.SSLCertVerificationError)
+    ) or (
+        isinstance(cause, OSError)
+        and cause.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
+    )
 
 
 def is_timeout_error(exc: BaseException) -> bool:

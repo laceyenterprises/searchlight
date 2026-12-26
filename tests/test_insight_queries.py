@@ -19,7 +19,7 @@ from sew.insight.catalog import (
     request_body,
 )
 from sew.insight.publish import sanitize_cell
-from sew.insight.queries import merge_rounds
+from sew.insight.queries import WriterReplyError, merge_rounds
 from sew.insight.run import QueryModel, cell_path, read_json, run, write_queries
 from sew.judge_transport import JudgeTransportError
 from sew.providers import CredentialResolver, HttpResponse
@@ -95,6 +95,18 @@ def _results(*urls, cost=None):
             **({"costDollars": {"total": cost}} if cost is not None else {}),
         },
     )
+
+
+def test_writer_reports_approval_without_retry():
+    calls = []
+
+    def approval_required(payload):
+        calls.append(payload)
+        raise JudgeTransportError("approval_requested")
+
+    with pytest.raises(WriterReplyError, match="approval_requested"):
+        write_queries(approval_required, load_shared(), QUESTION)
+    assert len(calls) == 1
 
 
 def test_writer_accepts_exact_limits_and_records_version():
