@@ -459,6 +459,37 @@ def test_failed_reference_extraction_is_shared_within_pass(tmp_path, study):
         assert row["grading_cost_usd"] == pytest.approx(0.005)
 
 
+def test_approval_stop_is_preserved_when_another_arm_needs_a_retry(tmp_path, study):
+    arms = ["exa.search", "parallel.task"]
+    cells, _ = make_run(tmp_path, study, arms, {"discovery"})
+    for arm in arms:
+        make_cell(tmp_path, cells["discovery"], arm, [("followers", 1, PROFILE_A)])
+    attempts = []
+
+    def transport(payload, *, before_dispatch):
+        before_dispatch()
+        attempts.append(payload)
+        if len(attempts) == 1:
+            raise JudgeTransportError("approval_requested")
+        if len(attempts) == 2:
+            raise JudgeTransportError("process_failed")
+        return {"verified": True, "relevance": 3, "followers": 1}
+
+    result, _ = run_grade(
+        tmp_path,
+        study,
+        judge_harness="codex",
+        judge_model="fixture-model",
+        harness_transport=lambda *_: transport,
+        read_page=lambda _: "public profile",
+    )
+
+    assert len(attempts) == 3
+    assert sorted(row["status"] for row in result["cells"]) == ["graded", "ungraded"]
+    [ungraded] = [row for row in result["cells"] if row["status"] == "ungraded"]
+    assert ungraded["reason"] == "approval_requested"
+
+
 @pytest.mark.parametrize("legacy_null", [False, True])
 def test_unavailable_profile_recovers_on_same_day_resume(tmp_path, study, legacy_null):
     arm = "exa.search"

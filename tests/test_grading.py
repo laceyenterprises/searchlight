@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -8,8 +9,10 @@ import pytest
 from conftest import MODULE_ROOT
 from sew.cli import main as cli_main
 from sew.grading import grade_run
+from sew.insight.catalog import InsightError
+from sew.insight.grade import _ask, _transient_failure
 from sew.judge import Judge
-from sew.judge_transport import HarnessJudgeTransport
+from sew.judge_transport import HarnessJudgeTransport, JudgeTransportError
 from sew.metrics import normalize_run_metrics
 from sew.production_catalog import load_production_catalog
 from sew.schema import validate_evaluation_record
@@ -178,7 +181,7 @@ def test_cli_dry_run_gate_and_published_bundle(tmp_path: Path, monkeypatch, caps
     assert _evaluation(root)["outcome"] == "not_applicable"
 
 
-def test_transport_argv_has_no_mcp_or_search(monkeypatch, tmp_path: Path) -> None:
+def test_transport_argv_disables_tools_and_codex_approvals(monkeypatch) -> None:
     from sew import judge_transport
 
     seen = []
@@ -199,6 +202,67 @@ def test_transport_argv_has_no_mcp_or_search(monkeypatch, tmp_path: Path) -> Non
     assert "mcp_servers={}" in seen[1]
     assert 'web_search="disabled"' in seen[1]
     assert seen[1][seen[1].index("--disable") + 1] == "shell_tool"
+    assert seen[1][-1] == "-"
+    approval = 'approval_policy="never"'
+    assert seen[1].count(approval) == 1
+    assert seen[1][seen[1].index(approval) - 1] == "-c"
+    assert seen[1][seen[1].index("--sandbox") + 1] == "read-only"
+
+
+@pytest.mark.parametrize(
+    ("diagnostic", "stream", "reason", "attempts"),
+    [
+        (
+            "Run `codex exec resume` with --config 'approval_policy=\"never\"'.",
+            "stderr",
+            "approval_requested",
+            1,
+        ),
+        (
+            "An approval prompt interrupted the turn. Run `codex exec resume`.",
+            "event",
+            "approval_requested",
+            1,
+        ),
+        ("Run `codex exec resume`.", "stderr", "process_failed", 2),
+        ("An approval prompt interrupted the turn.", "stderr", "process_failed", 2),
+    ],
+)
+def test_codex_approval_failure_is_not_retried(
+    monkeypatch, tmp_path, diagnostic, stream, reason, attempts
+):
+    stub = tmp_path / "codex"
+    output = (
+        f"print({json.dumps({'type': 'error', 'message': diagnostic})!r})"
+        if stream == "event"
+        else f"print({diagnostic!r}, file=sys.stderr)"
+    )
+    stub.write_text(
+        f"#!{sys.executable}\n"
+        "import sys\n"
+        "sys.stdin.read()\n"
+        'print(\'{"type": "thread.started"}\')\n'
+        f"{output}\n"
+        "sys.exit(1)\n",
+        encoding="utf-8",
+    )
+    stub.chmod(0o700)
+    monkeypatch.setenv("SEW_CODEX_BIN", str(stub))
+    transport = HarnessJudgeTransport("codex", harness_auth="account")
+    launches = []
+
+    def model(payload):
+        return transport(payload, record_attempt=launches.append)
+
+    with pytest.raises(InsightError, match=reason) as failure:
+        _ask(model, {"instructions": "Check coverage."}, pytest.fail)
+
+    cause = failure.value.__cause__
+    assert isinstance(cause, JudgeTransportError)
+    assert str(cause) == transport.last_error == reason
+    assert not cause.retryable_reply
+    assert _transient_failure(failure.value) == (reason == "process_failed")
+    assert launches == [1] * attempts
 
 
 def test_codex_judge_uses_source_model_and_records_it(monkeypatch, tmp_path: Path) -> None:
