@@ -247,9 +247,6 @@ test("a stale frozen response cannot approve questions that differ from the edit
   editQuestion(original);
   pending.resolve(reply(saved));
   await setImmediate();
-  app.action("freeze");
-  await setImmediate();
-  assert.match(app.get("error").textContent, /different frozen questions/);
   assert.equal(app.get("review-next").disabled, true);
   app.action("freeze");
   await setImmediate();
@@ -385,23 +382,71 @@ test("a lost freeze response recovers the saved proposals without replacing them
   assert.equal(app.requests.filter(([, path]) => path.endsWith("/questions")).length, 1);
 });
 
+test("a revision conflict refreshes the draft after a lost freeze response and failed read", async (t) => {
+  let saved = { ...proposal, revision: 1 };
+  let failRead = false;
+  const writes = [];
+  const app = await browser(t, (_, path, body) => {
+    if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
+    if (path === "/v1/topics/draft") {
+      if (failRead) {
+        failRead = false;
+        return reply({ error: "Desk unavailable." }, 503);
+      }
+      return reply(saved);
+    }
+    if (path === "/v1/topics/draft/questions") {
+      writes.push(body);
+      if (body.expected_revision !== saved.revision) {
+        return reply({ error: "The topic draft changed. Review its current revision." }, 409);
+      }
+      saved = { ...frozen(body.questions), revision: saved.revision + 1 };
+      if (writes.length === 1) {
+        failRead = true;
+        throw new TypeError("Response lost after commit");
+      }
+      return reply(saved);
+    }
+  });
+  beginTopic(app);
+  await setImmediate();
+  app.action("freeze");
+  await setImmediate();
+  assert.match(app.get("error").textContent, /Desk unavailable/);
+  const edited = "Which revision applies?";
+  app.emit("proposal-table", "input", { dataset: { question: "0" }, value: edited });
+  app.action("freeze");
+  await setImmediate();
+  assert.match(app.get("error").textContent, /draft changed/);
+  assert.equal(app.get("review-next").disabled, true);
+  app.action("freeze");
+  await setImmediate();
+  assert.deepEqual(writes.map(({ expected_revision }) => expected_revision), [1, 1, 2]);
+  assert.deepEqual(saved.frozen_set.questions, [{ text: edited }]);
+  assert.equal(app.get("review-next").disabled, false);
+  assert.equal(app.requests.filter(([, path]) => path === "/v1/topics").length, 1);
+});
+
 for (const edit of ["topic", "row"]) {
   test(`a delayed freeze cannot confirm a superseded ${edit}`, async (t) => {
     const pending = deferred();
     const reevaluation = deferred();
     let writes = 0;
+    let saved = { ...proposal, revision: 1 };
     const app = await browser(t, (_, path, body) => {
       if (path === "/v1/topics") return reply({ id: "draft", state: "expanding" });
-      if (path === "/v1/topics/draft") return reply(proposal);
+      if (path === "/v1/topics/draft") return reply(saved);
       if (path === "/v1/topics/draft/questions") {
-        return ++writes === 1 ? pending.promise : reply(frozen(body.questions));
+        if (body.expected_revision !== saved.revision) return reply({ error: "Draft revision changed." }, 409);
+        saved = { ...frozen(body.questions), revision: saved.revision + 1 };
+        return ++writes === 1 ? pending.promise : reply(saved);
       }
       if (path === "/v1/options/evaluate" && body.request.input.topic_draft) return reevaluation.promise;
     });
     beginTopic(app);
     await setImmediate();
     app.action("freeze");
-    assert.deepEqual(app.requests.findLast(([, path]) => path.endsWith("/questions"))[2], {});
+    assert.deepEqual(app.requests.findLast(([, path]) => path.endsWith("/questions"))[2], { expected_revision: 1 });
     if (edit === "topic") {
       app.action("back-new");
       app.input("question", "A different topic");
@@ -410,7 +455,7 @@ for (const edit of ["topic", "row"]) {
       app.emit("proposal-table", "input", { dataset: { question: "0" }, value: "Which revision applies?" });
       assert.equal(app.get("freeze-questions").disabled, true);
     }
-    pending.resolve(reply(frozen(proposal.reviewed.questions)));
+    pending.resolve(reply(saved));
     await setImmediate();
     assert.equal(app.get("review-next").disabled, true);
     assert.ok(!app.requests.some(([, path, body]) => path === "/v1/options/evaluate" && body.request.input.topic_draft));
@@ -420,7 +465,10 @@ for (const edit of ["topic", "row"]) {
     } else {
       app.action("freeze");
       await setImmediate();
-      assert.deepEqual(app.requests.findLast(([, path]) => path.endsWith("/questions"))[2].questions, ["Which revision applies?"]);
+      assert.deepEqual(app.requests.findLast(([, path]) => path.endsWith("/questions"))[2], {
+        expected_revision: 2,
+        questions: ["Which revision applies?"],
+      });
       assert.equal(app.get("review-next").disabled, true);
       reevaluation.resolve(reply(accepted()));
       await setImmediate();

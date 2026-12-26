@@ -50,7 +50,7 @@ from ..backoff import (
 from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost, pricing_date
-from ..governed_credentials import LeaseNotSent, LeasedTransport
+from ..governed_credentials import LeaseNotSent, LeaseRequestRefused, LeasedTransport
 from ..harnesses import grok as grok_harness
 from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from ..harnesses.codex import SPEC as CODEX_SPEC
@@ -673,6 +673,8 @@ def send_http_request(
                 error = "pre_send_error"
                 if on_submission is not None:
                     on_submission(False)
+                if isinstance(exc, LeaseRequestRefused):
+                    return None, error
             else:
                 error = "timeout" if is_timeout_error(exc) else "transport_error"
         if response is not None:

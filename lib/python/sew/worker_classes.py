@@ -392,6 +392,8 @@ class WorkerClassRouter:
         def credentials():
             try:
                 receipt = self._auth(binding["worker_class"], binding["model"])
+            except WorkerClassHostFailure:
+                raise
             except Exception as exc:
                 if stop_on_limit and type(exc).__name__ == "WorkerClassUnavailable":
                     name = binding["worker_class"]

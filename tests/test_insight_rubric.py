@@ -2099,6 +2099,48 @@ def test_worker_class_bind_propagates_sdk_host_failure(
     assert not class_host.auth
 
 
+def test_worker_class_dispatch_preserves_binding_on_sdk_host_failure(
+    class_host, monkeypatch
+):
+    from threading import RLock
+    from types import SimpleNamespace
+
+    from sew.worker_classes import (
+        WorkerClassHostFailure,
+        WorkerClassRole,
+        WorkerClassRouter,
+    )
+
+    metadata = {}
+    router = WorkerClassRouter(
+        {"judge": WorkerClassRole(("class-a", "class-b"), "shared", "operator reason")},
+        "fixture",
+        RLock(),
+        metadata,
+        lambda: None,
+        max_switches=1,
+    )
+    binding = router.bind("judge")
+    failure = WorkerClassHostFailure("The worker class host service is unavailable.")
+
+    def unavailable(*args, **kwargs):
+        raise failure
+
+    monkeypatch.setattr(class_host, "worker_class_auth", unavailable)
+
+    def dispatch(current):
+        transport = router.transport("judge", current, SimpleNamespace)
+        return transport.worker_class_auth()
+
+    with pytest.raises(WorkerClassHostFailure) as caught:
+        router.call("judge", dispatch)
+    assert caught.value is failure
+    assert router.bind("judge") is binding
+    assert router.auth_failures["judge"] == 0
+    assert not router.refused["judge"]
+    assert not metadata.get("worker_class_switches")
+
+
 def test_host_rubric_reports_all_refusals_when_sdk_cannot_resolve_fallback(
     host_rubric_args, class_host, monkeypatch, capsys
 ):

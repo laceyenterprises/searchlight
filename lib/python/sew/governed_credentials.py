@@ -193,7 +193,11 @@ class LeaseUnavailable(OSError):
 
 
 class LeaseNotSent(LeaseUnavailable):
-    """The provider request was refused before credential child launch."""
+    """The provider request was not sent."""
+
+
+class LeaseRequestRefused(LeaseNotSent):
+    """The local request or lease configuration must change before retrying."""
 
 
 class Refused(Exception):
@@ -286,7 +290,7 @@ class LeasedTransport:
             or (json_body is not None and PLACEHOLDER in json.dumps(json_body))
             or any(PLACEHOLDER in name for name in headers)
         ):
-            raise LeaseNotSent("invalid credential placeholder placement")
+            raise LeaseRequestRefused("invalid credential placeholder placement")
         if not any(PLACEHOLDER in value for value in headers.values()):
             return self.inner.request(
                 method,
@@ -300,16 +304,18 @@ class LeasedTransport:
             try:
                 parts = urlsplit(url)
             except ValueError:
-                raise LeaseNotSent("invalid credential lease destination") from None
+                raise LeaseRequestRefused("invalid credential lease destination") from None
             provider_id = ORIGIN_PROVIDERS.get(f"{parts.scheme}://{parts.netloc}")
             if provider_id is None:
-                raise LeaseNotSent("invalid credential lease destination")
+                raise LeaseRequestRefused("invalid credential lease destination")
         try:
             config = lease_config(provider_id, self.environ)
-        except (GovernedCredentialError, HostUnavailable):
+        except GovernedCredentialError:
+            raise LeaseRequestRefused("credential lease configuration unavailable") from None
+        except HostUnavailable:
             raise LeaseNotSent("credential lease configuration unavailable") from None
         if config is None:
-            raise LeaseNotSent("credential lease not configured")
+            raise LeaseRequestRefused("credential lease not configured")
         document = {
             "provider": config.provider_id,
             "method": method,
@@ -321,7 +327,7 @@ class LeasedTransport:
         try:
             validate_request(document, config.provider_id)
         except (Refused, ValueError):
-            raise LeaseNotSent("request outside governed credential contract") from None
+            raise LeaseRequestRefused("request outside governed credential contract") from None
         return self._leased(config, document)
 
     def _leased(self, config: LeaseConfig, document: Mapping[str, Any]):

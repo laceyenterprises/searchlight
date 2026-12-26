@@ -37,7 +37,7 @@ from sew.governed_credentials import (
     lease_config,
 )
 from sew.host import HostUnavailable
-from sew.insight.run import _completed, cell_path, plan_run, run
+from sew.insight.run import _completed, cell_path, plan_run, run, send_http_request
 from sew.providers import (
     PROVIDER_CREDENTIALS,
     CredentialResolver,
@@ -723,6 +723,27 @@ def test_leased_transport_refuses_placeholder_outside_header_value(governed, pla
     }
     with pytest.raises(LeaseNotSent, match="invalid credential placeholder placement"):
         transport.request("POST", **(options | placement))
+    assert not governed.plugin.argv
+
+
+def test_post_does_not_retry_an_invalid_governed_path(governed):
+    transport = LeasedTransport(
+        SimpleNamespace(request=_unexpected_request), "brave", _lease_env("brave")
+    )
+    submissions = []
+    result = send_http_request(
+        transport,
+        "POST",
+        "https://api.search.brave.com/invalid",
+        {"X-Subscription-Token": PLACEHOLDER},
+        {},
+        timeout=5,
+        sleep=lambda delay: pytest.fail(f"Unexpected backoff of {delay}s"),
+        retry_pre_send=True,
+        on_submission=submissions.append,
+    )
+    assert result == (None, "pre_send_error")
+    assert submissions == [True, False]
     assert not governed.plugin.argv
 
 
