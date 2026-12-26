@@ -2993,8 +2993,8 @@ def recover_topic_cells(plan, *, private: bool = False) -> list[str]:
 def _run_plan(
     plan,
     writer,
-    transport,
-    resolver,
+    transport: HttpTransport,
+    resolver: CredentialResolver,
     sleep,
     progress,
     manifest_fields,

@@ -131,7 +131,7 @@ def test_dry_run_cli_defaults_and_wire_coverage(
     monkeypatch.setattr(
         cli, "HarnessJudgeTransport", lambda **_: pytest.fail("model was built")
     )
-    monkeypatch.setattr("sew.topic.run.UrllibTransport", lambda: transport)
+    monkeypatch.setattr("sew.insight.run.UrllibTransport", lambda: transport)
     args = [
         "topic",
         "run",

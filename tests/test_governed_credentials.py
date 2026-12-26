@@ -592,6 +592,8 @@ def test_child_refuses_bad_requests_and_redirects(
         {"method": "GET"},
         {"headers": {header: "wrong " + PLACEHOLDER}},
         {"headers": {**headers, header.swapcase(): "duplicate"}},
+        {"headers": {**headers, "Host": "example.invalid"}},
+        {"headers": {**headers, PLACEHOLDER: "unexpected"}},
     ):
         document = {"provider": provider, "url": url, "headers": headers} | override
         assert (
@@ -686,6 +688,57 @@ def test_direct_reader_and_lease_refusal(
         adapter, credential_resolver=resolver, transport=inner, live_enabled=True
     ).call(request)
     assert result.error_class == "transport_error"
+    assert governed.key not in repr(result)
+
+
+@pytest.mark.parametrize(
+    "placement",
+    [
+        {"url": f"https://api.search.brave.com/{PLACEHOLDER}"},
+        {"json_body": {"query": PLACEHOLDER}},
+        {"headers": {PLACEHOLDER: "unexpected"}},
+    ],
+    ids=["url", "body", "header-name"],
+)
+def test_leased_transport_refuses_placeholder_outside_header_value(governed, placement):
+    transport = LeasedTransport(
+        SimpleNamespace(request=_unexpected_request), "brave", _lease_env("brave")
+    )
+    options = {
+        "url": "https://api.search.brave.com/res/v1/web/search",
+        "json_body": {},
+        "headers": {"X-Subscription-Token": PLACEHOLDER},
+        "timeout_seconds": 5,
+    }
+    with pytest.raises(LeaseUnavailable, match="invalid credential placeholder placement"):
+        transport.request("POST", **(options | placement))
+    assert not governed.plugin.argv
+
+
+@pytest.mark.parametrize(
+    "provider,adapter,arm,origin,path,post,header,prefix",
+    SEARCH_CASES,
+    ids=[case[0] for case in SEARCH_CASES],
+)
+def test_leased_adapter_uses_governed_child(
+    governed, provider, adapter, arm, origin, path, post, header, prefix
+):
+    governed.plugin.provider = _echo_transport(governed, header, prefix)
+    live = make_provider(
+        adapter,
+        credential_resolver=CredentialResolver(environ=_lease_env(provider)),
+        transport=SimpleNamespace(request=_unexpected_request),
+        live_enabled=True,
+    )
+    result = live.call(ProviderRequest(
+        operation="search", run_id="synthetic", query="synthetic query"
+    ))
+    caller_path = "/res/v1/web/search" if provider == "brave" else path
+    assert result.status == "ok"
+    assert [(doc["method"], doc["url"]) for doc in governed.plugin.requests] == [
+        ("POST", origin + caller_path)
+    ]
+    assert governed.plugin.exit_codes == [0]
     assert governed.key not in repr(result)
 
 
