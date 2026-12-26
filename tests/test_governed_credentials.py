@@ -1,4 +1,4 @@
-"""KEY-21 governed Brave key via Agent OS host.credential, synthetic only.
+"""KEY-21 governed search keys via Agent OS host.credential, synthetic only.
 
 The fake host stands in for the Agent OS broker child launcher: it delivers a
 unique synthetic key on a private pipe FD to ``sew.credential_child`` and
@@ -9,27 +9,45 @@ file, argv, call record, sources, health detail or captured output.
 from __future__ import annotations
 
 import importlib.metadata
+import io
 import json
 import os
 import subprocess
 import sys
+import urllib.request
+from contextlib import contextmanager
+from datetime import date
+from email.message import Message
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 from uuid import uuid4
 
 import pytest
+import yaml
 
-from conftest import LIB_PYTHON
-from sew import credential_child
-from sew.governed_credentials import PLACEHOLDER, SOURCE, lease_config
+from conftest import LIB_PYTHON, SET_ID, WRITTEN, _set
+from sew import agent_lane, credential_child
+from sew.governed_credentials import (
+    PLACEHOLDER,
+    SOURCE,
+    LeaseNotSent,
+    LeaseUnavailable,
+    LeasedTransport,
+    lease_config,
+)
+from sew.host import HostUnavailable
+from sew.insight.run import _completed, cell_path, plan_run, run
 from sew.providers import (
+    PROVIDER_CREDENTIALS,
     CredentialResolver,
     CredentialUnavailable,
     HttpResponse,
     ProviderRequest,
     make_provider,
 )
+from sew.topic.freeze import freeze_topic
+from sew.topic.run import execute_topic_run, plan_topic_run
 
 
 def synthetic_key() -> str:
@@ -78,6 +96,7 @@ class Lease:
     def launch(self, argv):
         """Stand-in for the broker child launcher: key on a private pipe FD."""
         self.host.argv.append(list(argv))
+        self.host.requests.append(json.loads(Path(argv[-3]).read_text()))
         if self.host.refuse:
             raise RuntimeError("synthetic refusal " + self.host.key)
         read_end, write_end = os.pipe()
@@ -99,7 +118,7 @@ class Plugin:
     def __init__(self, key):
         self.key = key
         self.provider = FakeProviderTransport(key)
-        self.events, self.argv, self.exit_codes = [], [], []
+        self.events, self.argv, self.exit_codes, self.requests = [], [], [], []
         self.refuse = False
 
     def detect(self):
@@ -132,7 +151,7 @@ def governed(monkeypatch, tmp_path):
         "SEW_MODE": "agent-os",
         "SEW_BRAVE_CREDENTIAL_LEASE": "search-example",
         # Old direct copies must be ignored, never used as a fallback.
-        "SEW_BRAVE_API_KEY": "direct-copy-" + key,
+        "SEW_BRAVE_API_KEY": "synthetic-direct-key",
         "SEW_BRAVE_API_KEY_REF": "op://fixture/brave",
     }
     return SimpleNamespace(key=key, plugin=plugin, env=env)
@@ -155,12 +174,14 @@ def test_disabled_by_default_preserves_direct_reader(monkeypatch, tmp_path):
         "fixture-direct",
         "SEW_BRAVE_API_KEY",
     )
-    # Other providers are not migrated and keep their readers.
-    assert lease_config("tavily", {"SEW_TAVILY_CREDENTIAL_LEASE": "x"}) is None
+    assert lease_config("brave-answers", {}) is None
 
 
 def test_lease_replaces_direct_reader_without_reading_it(governed):
-    assert CredentialResolver(environ=governed.env).resolve("brave") == (PLACEHOLDER, SOURCE)
+    assert CredentialResolver(environ=governed.env).resolve("brave") == (
+        PLACEHOLDER,
+        SOURCE,
+    )
 
 
 def test_synthetic_provider_call_through_host_credential(governed, capfd):
@@ -181,7 +202,8 @@ def test_synthetic_provider_call_through_host_credential(governed, capfd):
     # Scratch request/response files are removed after the call.
     assert not Path(argv[argv.index("--request") + 1]).parent.exists()
     surfaces = json.dumps(
-        [result.call_record, list(result.sources), argv, result.error_class], default=str
+        [result.call_record, list(result.sources), argv, result.error_class],
+        default=str,
     )
     captured = capfd.readouterr()
     assert governed.key not in surfaces + captured.out + captured.err
@@ -202,7 +224,9 @@ def test_standalone_mode_refuses_configured_lease(governed):
         CredentialResolver(environ=env).resolve("brave")
 
 
-@pytest.mark.parametrize("value", ["SYNTH-KEY21-RAW-VALUE", "op://fixture/brave", "a b"])
+@pytest.mark.parametrize(
+    "value", ["SYNTH-KEY21-RAW-VALUE", "op://fixture/brave", "a b"]
+)
 def test_reference_only_config_refuses_values_without_echo(governed, value):
     env = dict(governed.env, SEW_BRAVE_CREDENTIAL_LEASE=value)
     with pytest.raises(CredentialUnavailable) as caught:
@@ -216,7 +240,11 @@ def test_yaml_reference_config(monkeypatch, tmp_path):
         "credential_leases:\n  brave:\n    name: search-example\n    ttl_seconds: 30\n"
     )
     config = lease_config("brave", {"SEW_MODE": "agent-os"})
-    assert config is not None and config.name == "search-example" and config.ttl_seconds == 30
+    assert (
+        config is not None
+        and config.name == "search-example"
+        and config.ttl_seconds == 30
+    )
 
 
 def _request(tmp_path, **overrides):
@@ -246,11 +274,17 @@ def test_child_normalizes_delivered_line_endings(tmp_path, delivery, ending):
         os.close(write_end)
         env = {"AGENT_OS_CREDENTIAL_FD": str(read_end)}
     else:
-        env = {"AGENT_OS_CREDENTIAL_AUDIENCE": "DELIVERED_KEY", "DELIVERED_KEY": delivered}
+        env = {
+            "AGENT_OS_CREDENTIAL_AUDIENCE": "DELIVERED_KEY",
+            "DELIVERED_KEY": delivered,
+        }
     response = tmp_path / "response.json"
-    assert credential_child.run(
-        "brave", _request(tmp_path), response, environ=env, transport=transport
-    ) == 0
+    assert (
+        credential_child.run(
+            "brave", _request(tmp_path), response, environ=env, transport=transport
+        )
+        == 0
+    )
     reply = json.loads(response.read_text())
     assert reply["status_code"] == 200
     assert key not in response.read_text()
@@ -268,32 +302,45 @@ def test_child_refuses_line_endings_only_credential(tmp_path, delivery):
         env = {"AGENT_OS_CREDENTIAL_AUDIENCE": "DELIVERED_KEY", "DELIVERED_KEY": "\r\n"}
     transport = FakeProviderTransport(synthetic_key())
     response = tmp_path / "response.json"
-    assert credential_child.run(
-        "brave", _request(tmp_path), response, environ=env, transport=transport
-    ) == 2
+    assert (
+        credential_child.run(
+            "brave", _request(tmp_path), response, environ=env, transport=transport
+        )
+        == 2
+    )
     assert transport.calls == []
     assert json.loads(response.read_text()) == {"error": "refused"}
 
 
 @pytest.mark.parametrize("size_delta", [-1, 0, 1])
-def test_child_writes_encoded_response_at_size_boundary(tmp_path, monkeypatch, size_delta):
+def test_child_writes_encoded_response_at_size_boundary(
+    tmp_path, monkeypatch, size_delta
+):
     limit = 4096
     monkeypatch.setattr(credential_child, "MAX_RESPONSE_BYTES", limit)
     reply = {"status_code": 200, "body": "", "headers": {}}
     # Non-ASCII text exercises JSON escaping as well as the serialized size cap.
     reply["body"] = "\u2603" + "x" * (limit + size_delta - len(json.dumps(reply)) - 6)
     assert len(json.dumps(reply)) == limit + size_delta
-    transport = SimpleNamespace(request=lambda *args, **kwargs: HttpResponse(200, reply["body"], {}))
+    transport = SimpleNamespace(
+        request=lambda *args, **kwargs: HttpResponse(200, reply["body"], {})
+    )
     request = _request(tmp_path)
     response = tmp_path / "response.json"
-    env = {"AGENT_OS_CREDENTIAL_AUDIENCE": "DELIVERED_KEY", "DELIVERED_KEY": synthetic_key()}
+    env = {
+        "AGENT_OS_CREDENTIAL_AUDIENCE": "DELIVERED_KEY",
+        "DELIVERED_KEY": synthetic_key(),
+    }
     with (
         patch.object(json, "loads", wraps=json.loads) as loads,
         patch.object(json, "dump", wraps=json.dump) as dump,
     ):
-        assert credential_child.run(
-            "brave", request, response, environ=env, transport=transport
-        ) == 0
+        assert (
+            credential_child.run(
+                "brave", request, response, environ=env, transport=transport
+            )
+            == 0
+        )
         # Only the input request is parsed; the encoded response is written as-is.
         assert loads.call_count == 1
         dump.assert_not_called()
@@ -340,7 +387,9 @@ def test_child_subprocess_reads_only_the_passed_fd(tmp_path):
     """Real child process: FD delivery, clean env, refusal before any network."""
     key = synthetic_key()
     read_end, write_end = os.pipe()
-    request = _request(tmp_path, url="https://attacker.example.invalid/res/v1/web/search")
+    request = _request(
+        tmp_path, url="https://attacker.example.invalid/res/v1/web/search"
+    )
     proc = subprocess.Popen(
         [
             sys.executable,
@@ -365,3 +414,468 @@ def test_child_subprocess_reads_only_the_passed_fd(tmp_path):
     assert proc.returncode == 2
     assert key.encode() not in out + err
     assert json.loads((tmp_path / "response.json").read_text()) == {"error": "refused"}
+
+
+# Independent expectations for the checked-in profiles and the legacy Brave adapter.
+SEARCH_CASES = [
+    (
+        "brave",
+        "brave",
+        "brave.search",
+        "https://api.search.brave.com",
+        "/res/v1/llm/context",
+        None,
+        "X-Subscription-Token",
+        "",
+    ),
+    (
+        "exa",
+        "exa",
+        "exa.search",
+        "https://api.exa.ai",
+        "/search",
+        None,
+        "x-api-key",
+        "",
+    ),
+    (
+        "firecrawl",
+        "firecrawl",
+        "firecrawl.search",
+        "https://api.firecrawl.dev",
+        "/v2/search",
+        None,
+        "Authorization",
+        "Bearer ",
+    ),
+    (
+        "parallel",
+        "parallel-web",
+        "parallel.search",
+        "https://api.parallel.ai",
+        "/v1/search",
+        "/v1/extract",
+        "x-api-key",
+        "",
+    ),
+    (
+        "perplexity",
+        "perplexity",
+        "perplexity.search.context",
+        "https://api.perplexity.ai",
+        "/search",
+        "/v1/context",
+        "Authorization",
+        "Bearer ",
+    ),
+    (
+        "tavily",
+        "tavily",
+        "tavily.search",
+        "https://api.tavily.com",
+        "/search",
+        "/extract",
+        "Authorization",
+        "Bearer ",
+    ),
+]
+
+
+def _lease_env(provider):
+    return {
+        "SEW_MODE": "agent-os",
+        f"SEW_{provider.upper()}_CREDENTIAL_LEASE": "search-example",
+    }
+
+
+def _unexpected_request(*args, **kwargs):
+    pytest.fail("request bypassed the credential child")
+
+
+def _echo_transport(governed, header, prefix, url="https://example.invalid/a"):
+    def request(method, endpoint, *, headers, json_body, timeout_seconds):
+        assert method == "POST"
+        assert headers[header] == prefix + governed.key
+        assert sum(governed.key in value for value in headers.values()) == 1
+        return HttpResponse(
+            200,
+            {"results": [{"url": url, "text": "Synthetic " + governed.key}]},
+            {"x-echo": governed.key},
+        )
+
+    return SimpleNamespace(request=request)
+
+
+@pytest.mark.parametrize(
+    "provider,adapter,arm,origin,path,post,header,prefix",
+    [
+        *SEARCH_CASES,
+        *[
+            ("exa", "exa", arm, "https://api.exa.ai", "/search", "/contents", "x-api-key", "")
+            for arm in ("exa.search.std", "exa.search.lite")
+        ],
+    ],
+)
+def test_insight_profile_requests_through_child(
+    governed,
+    tmp_path,
+    caplog,
+    capsys,
+    provider,
+    adapter,
+    arm,
+    origin,
+    path,
+    post,
+    header,
+    prefix,
+):
+    governed.plugin.provider = _echo_transport(governed, header, prefix)
+    _set(tmp_path)
+    plan = plan_run(
+        SET_ID,
+        set_root=tmp_path,
+        state_root=tmp_path / "state",
+        arms=[arm],
+        question_ids=["Q1"],
+        today=date(2026, 11, 11),
+        extractor_model="fake-1",
+    )
+    env = _lease_env(provider)
+    result = run(
+        plan,
+        transport=SimpleNamespace(request=_unexpected_request),
+        resolver=CredentialResolver(environ=env),
+        writer=lambda: lambda payload: WRITTEN,
+        sleep=lambda _: None,
+    )
+    expected = [origin + path] + ([origin + post] if post else [])
+    assert [doc["url"] for doc in governed.plugin.requests] == expected
+    assert governed.plugin.exit_codes == [0] * len(expected)
+    for document, event in zip(governed.plugin.requests, governed.plugin.events[::2], strict=True):
+        assert event[2]["ttl_seconds"] >= document["timeout_seconds"] + 10
+    assert all(
+        doc["headers"][header] == prefix + PLACEHOLDER
+        for doc in governed.plugin.requests
+    )
+    assert result["status_counts"] == {"ok": 1}
+    surfaces = [
+        result,
+        env,
+        dict(os.environ),
+        governed.plugin.argv,
+        governed.plugin.requests,
+    ]
+    for artifact in Path(plan["run_dir"]).rglob("*.json"):
+        surfaces.append(artifact.read_text())
+    assert governed.key not in repr(surfaces) + caplog.text + repr(capsys.readouterr())
+
+
+@pytest.mark.parametrize(
+    "provider,adapter,arm,origin,path,post,header,prefix",
+    SEARCH_CASES,
+    ids=[case[0] for case in SEARCH_CASES],
+)
+def test_child_refuses_bad_requests_and_redirects(
+    governed,
+    monkeypatch,
+    tmp_path,
+    provider,
+    adapter,
+    arm,
+    origin,
+    path,
+    post,
+    header,
+    prefix,
+):
+    url = origin + path
+    headers = {header: prefix + PLACEHOLDER}
+    env = {
+        "AGENT_OS_CREDENTIAL_AUDIENCE": "DELIVERED_KEY",
+        "DELIVERED_KEY": governed.key,
+    }
+    response = tmp_path / "response.json"
+    for override in (
+        {"url": "https://example.invalid" + path},
+        {"url": origin + "/unlisted"},
+        {"method": "GET"},
+        {"headers": {header: "wrong " + PLACEHOLDER}},
+        {"headers": {**headers, header.swapcase(): "duplicate"}},
+        {"headers": {**headers, "Host": "example.invalid"}},
+        {"headers": {**headers, PLACEHOLDER: "unexpected"}},
+    ):
+        document = {"provider": provider, "url": url, "headers": headers} | override
+        assert (
+            credential_child.run(
+                provider,
+                _request(tmp_path, **document),
+                response,
+                environ=env,
+                transport=SimpleNamespace(request=_unexpected_request),
+            )
+            == 2
+        )
+        assert json.loads(response.read_text()) == {"error": "refused"}
+        response.unlink()
+
+    visited = []
+
+    def redirect(self, request):
+        visited.append(request.full_url)
+        assert request.get_header(header.capitalize()) == prefix + governed.key
+        reply = urllib.response.addinfourl(
+            io.BytesIO(), Message(), request.full_url, 302
+        )
+        reply.msg = "Found"
+        reply.headers["Location"] = "https://example.invalid/redirect"
+        return reply
+
+    monkeypatch.setattr(urllib.request.HTTPSHandler, "https_open", redirect)
+    request = _request(tmp_path, provider=provider, url=url, headers=headers)
+    assert credential_child.run(provider, request, response, environ=env) == 2
+    assert visited == [url]
+    assert json.loads(response.read_text()) == {"error": "refused"}
+
+
+@pytest.mark.parametrize(
+    "provider,adapter,arm,origin,path,post,header,prefix",
+    SEARCH_CASES,
+    ids=[case[0] for case in SEARCH_CASES],
+)
+def test_direct_reader_and_lease_refusal(
+    governed, provider, adapter, arm, origin, path, post, header, prefix
+):
+    value_env, ref_env = PROVIDER_CREDENTIALS[adapter]
+    env = {"SEW_MODE": "standalone", value_env: "synthetic-direct-key"}
+    assert CredentialResolver(environ=env).resolve(adapter) == (
+        env[value_env],
+        value_env,
+    )
+    ref = {
+        "SEW_MODE": "standalone",
+        ref_env: "env:FIXTURE_KEY",
+        "FIXTURE_KEY": env[value_env],
+    }
+    assert CredentialResolver(environ=ref).resolve(adapter) == (env[value_env], ref_env)
+    direct_calls = []
+
+    def direct_request(method, url, *, headers, json_body, timeout_seconds):
+        direct_calls.append(headers[header])
+        return HttpResponse(200, {})
+
+    direct = make_provider(
+        adapter,
+        credential_resolver=CredentialResolver(environ=env),
+        transport=SimpleNamespace(request=direct_request),
+        live_enabled=True,
+    )
+    request = ProviderRequest(
+        operation="search", run_id="synthetic", query="synthetic query"
+    )
+    direct.call(request)
+    assert direct_calls == [prefix + env[value_env]]
+    assert not governed.plugin.argv
+
+    env.update(_lease_env(provider))
+    resolver = CredentialResolver(environ=env)
+    assert resolver.resolve(adapter) == (PLACEHOLDER, SOURCE)
+    governed.plugin.refuse = True
+    inner = SimpleNamespace(request=_unexpected_request)
+    for configured in (env, {"SEW_MODE": "agent-os"}):
+        with pytest.raises(LeaseUnavailable) as exc:
+            LeasedTransport(inner, None, configured).request(
+                "POST",
+                origin + path,
+                headers={header: prefix + PLACEHOLDER},
+                json_body={},
+                timeout_seconds=5,
+            )
+        assert isinstance(exc.value, LeaseNotSent) == (configured is not env)
+        assert governed.key not in str(exc.value)
+        assert exc.value.__context__ is None
+    assert len(governed.plugin.argv) == 1
+    result = make_provider(
+        adapter, credential_resolver=resolver, transport=inner, live_enabled=True
+    ).call(request)
+    assert result.error_class == "transport_error"
+    assert governed.key not in repr(result)
+
+
+@pytest.mark.parametrize(
+    "placement",
+    [
+        {"url": f"https://api.search.brave.com/{PLACEHOLDER}"},
+        {"json_body": {"query": PLACEHOLDER}},
+        {"headers": {PLACEHOLDER: "unexpected"}},
+    ],
+    ids=["url", "body", "header-name"],
+)
+def test_leased_transport_refuses_placeholder_outside_header_value(governed, placement):
+    transport = LeasedTransport(
+        SimpleNamespace(request=_unexpected_request), "brave", _lease_env("brave")
+    )
+    options = {
+        "url": "https://api.search.brave.com/res/v1/web/search",
+        "json_body": {},
+        "headers": {"X-Subscription-Token": PLACEHOLDER},
+        "timeout_seconds": 5,
+    }
+    with pytest.raises(LeaseNotSent, match="invalid credential placeholder placement"):
+        transport.request("POST", **(options | placement))
+    assert not governed.plugin.argv
+
+
+@pytest.mark.parametrize(
+    "provider,adapter,arm,origin,path,post,header,prefix",
+    SEARCH_CASES,
+    ids=[case[0] for case in SEARCH_CASES],
+)
+def test_leased_adapter_uses_governed_child(
+    governed, provider, adapter, arm, origin, path, post, header, prefix
+):
+    governed.plugin.provider = _echo_transport(governed, header, prefix)
+    live = make_provider(
+        adapter,
+        credential_resolver=CredentialResolver(environ=_lease_env(provider)),
+        transport=SimpleNamespace(request=_unexpected_request),
+        live_enabled=True,
+    )
+    result = live.call(ProviderRequest(
+        operation="search", run_id="synthetic", query="synthetic query"
+    ))
+    caller_path = "/res/v1/web/search" if provider == "brave" else path
+    assert result.status == "ok"
+    assert [(doc["method"], doc["url"]) for doc in governed.plugin.requests] == [
+        ("POST", origin + caller_path)
+    ]
+    assert governed.plugin.exit_codes == [0]
+    assert governed.key not in repr(result)
+
+
+def _topic(tmp_path, arms):
+    topic = tmp_path / "topic.yaml"
+    topic.write_text(
+        yaml.safe_dump(
+            {
+                "topic": "example-topic",
+                "title": "Example topic",
+                "context": "Plan a visit.",
+                "arms": arms,
+                "max_usd": 1,
+                "never_send": ["restricted-turnip"],
+                "clusters": [
+                    {
+                        "id": "hours",
+                        "label": "Hours",
+                        "description": "Schedules.",
+                        "questions": [
+                            {"id": "hours-01", "text": "When does the garden open?"}
+                        ],
+                    }
+                ],
+            }
+        )
+    )
+    freeze_topic(topic)
+    return topic
+
+
+@pytest.mark.parametrize("blocked", [False, True])
+def test_topic_guard_wraps_lease_transport(governed, tmp_path, blocked):
+    plan = plan_topic_run(
+        _topic(tmp_path, ["parallel.search"]),
+        extractor_model="fake-1",
+        state_root=tmp_path / "state",
+    )
+    suffix = "restricted-turnip" if blocked else "public-page"
+    governed.plugin.provider = _echo_transport(
+        governed, "x-api-key", "", url=f"https://example.invalid/{suffix}"
+    )
+    result = execute_topic_run(
+        plan,
+        transport=SimpleNamespace(request=_unexpected_request),
+        resolver=CredentialResolver(environ=_lease_env("parallel")),
+        writer=lambda: lambda payload: WRITTEN,
+        sleep=lambda _: None,
+        progress=None,
+    )
+    expected = ["https://api.parallel.ai/v1/search"]
+    if not blocked:
+        expected.append("https://api.parallel.ai/v1/extract")
+    assert [request["url"] for request in governed.plugin.requests] == expected
+    assert result["status_counts"] == {"ok": 1}
+    assert governed.key not in repr(result) + repr(governed.plugin.requests)
+
+
+@pytest.mark.parametrize("runner", ["insight", "topic"])
+@pytest.mark.parametrize("failure", ["acquisition", "host", "off-table"])
+def test_unsent_lease_keeps_collection_running(governed, tmp_path, monkeypatch, runner, failure):
+    arm = "exa.research" if failure == "off-table" else "exa.search"
+    arms = [arm, "parallel.search"]
+    state_root = tmp_path / "state"
+    if runner == "insight":
+        _set(tmp_path)
+        plan = plan_run(
+            SET_ID, set_root=tmp_path, state_root=state_root, arms=arms,
+            question_ids=["Q1"], today=date(2026, 11, 11), extractor_model="fake-1",
+        )
+        execute, qid = run, "Q1"
+    else:
+        plan = plan_topic_run(
+            _topic(tmp_path, arms), extractor_model="fake-1", state_root=state_root,
+        )
+        execute, qid = execute_topic_run, "hours-01"
+
+    env = _lease_env("parallel") | {"SEW_EXA_CREDENTIAL_LEASE": "exa-example"}
+    plugin = governed.plugin
+    plugin.provider = _echo_transport(governed, "x-api-key", "")
+    if failure == "acquisition":
+        credential = plugin.credential
+
+        @contextmanager
+        def refuse_exa(name, **options):
+            if name == "exa-example":
+                raise HostUnavailable("synthetic lease refusal")
+            with credential(name, **options) as lease:
+                yield lease
+
+        monkeypatch.setattr(plugin, "credential", refuse_exa)
+    elif failure == "host":
+        def get_host(_environ):
+            monkeypatch.setattr("sew.host.get_host", lambda _: plugin)
+            raise HostUnavailable("synthetic host outage")
+
+        monkeypatch.setattr("sew.host.get_host", get_host)
+
+    result = execute(
+        plan,
+        transport=SimpleNamespace(request=_unexpected_request),
+        resolver=CredentialResolver(environ=env),
+        writer=lambda: lambda payload: WRITTEN,
+        sleep=lambda _: None,
+        progress=None,
+    )
+    run_dir = Path(plan["run_dir"])
+    denied_path = cell_path(run_dir, qid, arm)
+    denied = json.loads(denied_path.read_text())
+    ledger = json.loads((run_dir / "ledger.json").read_text())
+    assert denied["status"] == denied["error_class"] == "pre_send_error"
+    assert denied["cost"]["usd"] == denied.get("billed_calls", 0) == 0
+    assert not denied.get("uncertain_submission")
+    assert not _completed(denied_path, plan["completed_statuses"])
+    assert not ledger.get("unreconciled")
+    assert ledger["spent"].get(arm, 0) == 0
+    assert ledger["spent"]["parallel.search"] > 0
+    assert "stopped" not in result
+    assert [doc["url"] for doc in plugin.requests] == [
+        "https://api.parallel.ai/v1/search", "https://api.parallel.ai/v1/extract",
+    ]
+
+
+def test_agent_lane_refuses_governed_placeholder(governed, monkeypatch):
+    for name, value in _lease_env("exa").items():
+        monkeypatch.setenv(name, value)
+    with pytest.raises(CredentialUnavailable, match="does not cover agent requests"):
+        agent_lane._credential("exa-agent")
+    assert not governed.plugin.argv

@@ -40,7 +40,13 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 from .catalog import module_root
-from .providers import CredentialResolver, ProviderRequest, make_provider
+from .governed_credentials import SOURCE
+from .providers import (
+    CredentialResolver,
+    CredentialUnavailable,
+    ProviderRequest,
+    make_provider,
+)
 from .retrieval_lane import pct, wilson
 
 AGENT_ARMS = (
@@ -264,7 +270,9 @@ def _credential(arm: str) -> str:
         "brave-answers": "brave-answers",
         "tavily-research": "tavily",
     }[arm]
-    value, _ = CredentialResolver().resolve(provider)
+    value, source = CredentialResolver().resolve(provider)
+    if source == SOURCE:
+        raise CredentialUnavailable("credential lease does not cover agent requests")
     return value
 
 

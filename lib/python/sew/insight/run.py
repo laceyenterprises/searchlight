@@ -53,6 +53,7 @@ from ..backoff import (
 from ..bakeoff_report import _priceable_usage
 from ..catalog import module_root
 from ..cost_model import PriceTable, PriceTableError, load_price_table, model_cost, pricing_date
+from ..governed_credentials import LeaseNotSent, LeasedTransport
 from ..harnesses import grok as grok_harness
 from ..harnesses.claude_code import SPEC as CLAUDE_CODE_SPEC
 from ..harnesses.codex import SPEC as CODEX_SPEC
@@ -620,7 +621,8 @@ def request_target(method, url, body):
 def is_pre_send_error(exc):
     cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc
     return isinstance(
-        cause, (socket.gaierror, ConnectionRefusedError, ssl.SSLCertVerificationError)
+        cause,
+        (LeaseNotSent, socket.gaierror, ConnectionRefusedError, ssl.SSLCertVerificationError),
     ) or (
         isinstance(cause, OSError)
         and cause.errno in {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN}
@@ -2783,6 +2785,7 @@ def _execute_plan(
     writer: Callable[[], Model] | None = None,
     transport: HttpTransport | None = None,
     resolver: CredentialResolver | None = None,
+    wrap_transport: Callable[[HttpTransport], HttpTransport] | None = None,
     sleep: Callable[[float], None] = time.sleep,
     progress: Callable[[str], None] | None = print,
     manifest_fields: Mapping[str, Any] | None = None,
@@ -2806,6 +2809,14 @@ def _execute_plan(
         claude_broker_provider = broker_auth.require_claude_provider(
             claude_broker_provider
         )
+    resolver = resolver or CredentialResolver()
+    transport = LeasedTransport(
+        transport or UrllibTransport(),
+        None,
+        getattr(resolver, "_host_environ", os.environ),
+    )
+    if wrap_transport is not None:
+        transport = wrap_transport(transport)
     return _run_plan(
         plan,
         writer,
@@ -2983,8 +2994,8 @@ def recover_topic_cells(plan, *, private: bool = False) -> list[str]:
 def _run_plan(
     plan,
     writer,
-    transport,
-    resolver,
+    transport: HttpTransport,
+    resolver: CredentialResolver,
     sleep,
     progress,
     manifest_fields,
@@ -3306,8 +3317,6 @@ def _run_plan(
 
     if pending_unit is None and any(not cell["done"] for cell in plan["cells"]):
         check_study_day()
-    transport = transport or UrllibTransport()
-    resolver = resolver or CredentialResolver()
     table = load_price_table()
     save_json(manifest_path, manifest)
     statuses = plan.get("completed_statuses", COMPLETE)
