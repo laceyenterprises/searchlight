@@ -2029,6 +2029,76 @@ def test_host_rubric_reports_sdk_service_failure(host_rubric_args, class_host, m
     assert not class_host.capacity and not class_host.auth
 
 
+@pytest.mark.parametrize(
+    ("sdk_error", "message"),
+    [
+        (
+            "Worker class host service unavailable",
+            "The worker class host service is unavailable.",
+        ),
+        (
+            "Invalid worker class host response",
+            "The worker class host returned an invalid response.",
+        ),
+    ],
+)
+@pytest.mark.parametrize("phase", ["chain", "initial", "pinned_fallback"])
+def test_worker_class_bind_propagates_sdk_host_failure(
+    class_host, monkeypatch, phase, sdk_error, message
+):
+    import sys
+    from threading import Lock
+    from types import ModuleType
+
+    from sew.worker_classes import (
+        WorkerClassHostFailure,
+        WorkerClassRole,
+        WorkerClassRouter,
+    )
+
+    sdk_host = ModuleType("agent_os_app_sdk.host")
+    sdk_host.HostUnavailable = type("HostUnavailable", (RuntimeError,), {})
+    monkeypatch.setitem(sys.modules, sdk_host.__name__, sdk_host)
+    resolve = class_host.resolve_worker_class
+    metadata = {}
+    if phase == "pinned_fallback":
+        class_host.states["class-a"] = "exhausted"
+        metadata["worker_class_roles"] = {
+            "judge": {
+                "worker_class": "class-a",
+                "model": "shared",
+                "initial_model": "shared",
+            }
+        }
+
+    def resolve_with_failure(name, *, model=None):
+        if (phase == "initial" and name == "class-a" and model is None) or (
+            phase == "pinned_fallback" and name == "class-b" and model == "shared"
+        ):
+            raise sdk_host.HostUnavailable(sdk_error)
+        return resolve(name, model=model)
+
+    def chain_with_failure(name):
+        raise sdk_host.HostUnavailable(sdk_error)
+
+    monkeypatch.setattr(class_host, "resolve_worker_class", resolve_with_failure)
+    if phase == "chain":
+        monkeypatch.setattr(class_host, "worker_class_chain", chain_with_failure)
+    router = WorkerClassRouter(
+        {"judge": WorkerClassRole(("class-a", "class-b"), "shared", "operator reason")},
+        "fixture",
+        Lock(),
+        metadata,
+        lambda: pytest.fail("Host failure must not persist a selection or refusal"),
+        max_switches=1,
+    )
+
+    with pytest.raises(WorkerClassHostFailure) as failure:
+        router.bind("judge")
+    assert str(failure.value) == message
+    assert not class_host.auth
+
+
 def test_host_rubric_reports_all_refusals_when_sdk_cannot_resolve_fallback(
     host_rubric_args, class_host, monkeypatch, capsys
 ):

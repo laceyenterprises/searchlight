@@ -131,6 +131,8 @@ class WorkerClassRouter:
         for name in config.candidates:
             try:
                 candidates.extend(self._sdk_call(self.sdk.worker_class_chain, name))
+            except WorkerClassHostFailure:
+                raise
             except (LookupError, ValueError, HostUnavailable):
                 # Keep unknown candidates in the list so selection records the refusal.
                 pass
@@ -214,6 +216,8 @@ class WorkerClassRouter:
                 continue
             try:
                 facts = self._sdk_call(self.sdk.resolve_worker_class, name)
+            except WorkerClassHostFailure:
+                raise
             except (LookupError, ValueError, HostUnavailable):
                 reasons[name] = "class unavailable or unknown"
                 continue
@@ -224,6 +228,8 @@ class WorkerClassRouter:
             if pin:
                 try:
                     self._sdk_call(self.sdk.resolve_worker_class, name, model=pin)
+                except WorkerClassHostFailure:
+                    raise
                 except (LookupError, ValueError, HostUnavailable):
                     if (
                         not config.model_change_reason

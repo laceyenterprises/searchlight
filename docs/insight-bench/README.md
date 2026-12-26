@@ -813,7 +813,9 @@ consecutive `--auth-failure-threshold`, or Agent OS reporting `at_floor` or
 `exhausted` can move the affected role to the next eligible class. The refused
 request is retried there. `--max-account-switches` limits the total swaps per
 invocation. If no candidate can serve the role, grading pauses at its checkpoint
-with the candidate reasons and the earliest known reset.
+with the candidate reasons and the earliest known reset. If the worker-class
+host service is unavailable or returns invalid data during class or model
+resolution, routing reports the host failure and keeps the saved model pin.
 
 The model pin normally applies to every swap. To allow a change for a specific
 role, pass `--allow-model-change ROLE` with `--model-change-reason TEXT`.

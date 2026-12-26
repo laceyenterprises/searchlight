@@ -213,6 +213,17 @@ def test_public_http_caps_csrf_and_security_headers(public_config, monkeypatch):
         )
 
 
+def test_json_response_precheck_stops_at_cumulative_string_budget():
+    class Items(list):
+        def __iter__(self):
+            yield {"first": ["a" * 45]}
+            yield ("b" * 45,)
+            pytest.fail("JSON precheck scanned past the response budget")
+
+    with pytest.raises(service.ResponseTooLarge):
+        service._bounded_body(Items(), is_json=True, limit=100)
+
+
 def test_container_recipe_is_loopback_only_without_published_ports():
     recipe = Path(__file__).resolve().parents[1] / "deploy" / "rod"
     services = yaml.safe_load((recipe / "compose.yaml").read_text())["services"]

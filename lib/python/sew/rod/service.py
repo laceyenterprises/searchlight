@@ -97,26 +97,29 @@ class ResponseTooLarge(Exception):
     pass
 
 
-def _check_json_strings(value, limit):
+def _check_json_strings(value, remaining):
     # JSONEncoder yields a whole quoted string at once. Check its minimum
     # encoded length before asking the encoder to allocate that chunk.
     if isinstance(value, str):
-        if len(value) + 2 > limit:
+        minimum = len(value) + 2
+        if minimum > remaining:
             raise ResponseTooLarge
         # Non-BMP characters can each produce two six-byte escape sequences.
-        if 12 * len(value) + 2 > limit:
-            encoded_size = 2
-            for start in range(0, len(value), 8192):
-                encoded_size += len(json.dumps(value[start : start + 8192])) - 2
-                if encoded_size > limit:
-                    raise ResponseTooLarge
+        if 12 * len(value) + 2 <= remaining:
+            return remaining - minimum
+        remaining -= 2
+        for start in range(0, len(value), 8192):
+            remaining -= len(json.dumps(value[start : start + 8192])) - 2
+            if remaining < 0:
+                raise ResponseTooLarge
     elif isinstance(value, dict):
         for key, item in value.items():
-            _check_json_strings(key, limit)
-            _check_json_strings(item, limit)
+            remaining = _check_json_strings(key, remaining)
+            remaining = _check_json_strings(item, remaining)
     elif isinstance(value, (tuple, list)):
         for item in value:
-            _check_json_strings(item, limit)
+            remaining = _check_json_strings(item, remaining)
+    return remaining
 
 
 def _bounded_body(value, is_json, limit):
