@@ -10,7 +10,20 @@ from .grade import _LINK, _redact_stance_text, _source_location
 
 MARKER = re.compile(r"\[c:([A-Za-z0-9_-]+)\]")
 _TRAILING = re.compile(rf"(?:\s*{MARKER.pattern})+\s*[.!?。！？]?$")
-_BOUNDARY = re.compile(r"[.!?。！？]+(?:[\"'’”»)\]]*)(?=\s|$)|[。！？]+(?=\S)")
+_BOUNDARY = re.compile(r"([.!?。！？]+)[\"'’”»)\]]*(?=\s|$)|[。！？]+(?=\S)")
+_PERIOD_TOKEN = re.compile(r"\b\w+(?:[.'’]\w+)*\Z")
+_CASE_INSENSITIVE_ABBREVIATIONS = frozenset(
+    "al cf e.g est etc fig i.e sect v vs".split()
+)
+_CAPITALIZED_ABBREVIATIONS = frozenset(
+    (
+        "stat rev ann comp gen bus prof civ proc pen gov lab ct app supp fed reg "
+        "cir dist sec art ch pub no nos vol pt cl ass'n dep't dept "
+        "inc corp co ltd bros mr ms mrs dr jr sr st "
+        "ala ariz ark cal calif colo conn del fla ga ill ind kan ky la mass md me mich "
+        "minn miss mo mont neb nev okla or ore pa tenn tex va vt wash wis wyo"
+    ).split()
+)
 _URL_PUNCTUATION = ".,;:!?)]}。！？"
 _LINK_OR_TOKEN_START = re.compile(rf"{_LINK.pattern}|⟦", _LINK.flags)
 _NUMBER = re.compile(r"[-+−]?\d+(?:[.,]\d+)*(?:[eE][-+]?\d+)?%?")
@@ -92,6 +105,27 @@ def _without_links(text):
     ).strip()
 
 
+def _is_internal_boundary(prose, boundary):
+    if boundary.end() == len(prose):
+        return False
+    if boundary.group(1) != ".":
+        return True
+    match = _PERIOD_TOKEN.search(prose, 0, boundary.start())
+    if not match:
+        return True
+    token = match.group()
+    abbreviation = token.casefold().replace("’", "'")
+    if abbreviation in _CASE_INSENSITIVE_ABBREVIATIONS:
+        return False
+    if token[0].isupper() and abbreviation in _CAPITALIZED_ABBREVIATIONS:
+        return False
+    # A standalone "I" can end a sentence as a pronoun.
+    is_initials = token != "I" and all(
+        len(part) == 1 and part.isupper() for part in token.split(".")
+    )
+    return not is_initials
+
+
 def split_cited_sentence(text):
     """Return the sentence body, its citation IDs and punctuation after the markers."""
     match = _TRAILING.search(text)
@@ -101,7 +135,9 @@ def split_cited_sentence(text):
         raise CitationError("put citation markers together at the end of the sentence")
     # Ignore dots and question marks inside links when checking for sentence boundaries.
     prose = _without_links(body)
-    if any(boundary.end() < len(prose) for boundary in _BOUNDARY.finditer(prose)):
+    if any(
+        _is_internal_boundary(prose, boundary) for boundary in _BOUNDARY.finditer(prose)
+    ):
         raise CitationError("supply one cited sentence per answer item")
     if not any(char.isalnum() for char in prose):
         raise CitationError("a citation must follow sentence text")

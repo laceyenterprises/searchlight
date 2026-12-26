@@ -35,6 +35,7 @@ WRITE = (
     "Answer the question using the supplied verified claim clusters as evidence. "
     "Write 2 to 6 sentences, one per answer item. End each with one or more "
     "[c:<cluster id>] markers. Put sentence punctuation before the markers. "
+    "Standard abbreviations are fine. "
     "Preserve the evidence's scope, numbers, modality, negations and exceptions. "
     "If verified claims conflict, describe each position separately with its citations. "
     "List gaps as questions the evidence leaves open. List for_an_expert as questions "

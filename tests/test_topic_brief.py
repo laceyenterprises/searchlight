@@ -28,7 +28,12 @@ from sew.topic.brief import (
     strength,
 )
 from sew.topic.catalog import TopicError
-from sew.topic.citations import SUPPORT, check_answer
+from sew.topic.citations import (
+    SUPPORT,
+    CitationError,
+    check_answer,
+    split_cited_sentence,
+)
 from sew.topic.freeze import freeze_topic
 
 URL = "https://regulator.example.gov/rule"
@@ -88,6 +93,65 @@ def _check(text, judge):
         judge=judge,
         arms=["exa.search"],
     )
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Cal. Lab. Code § 2870 limits invention assignment",
+        "Minnesota (Minn. Stat. § 181.78) has a similar statute",
+        "The U.S. Copyright Act treats works made for hire differently",
+        "Courts, e.g. in Delaware, apply it narrowly",
+        "Under 17 U.S.C. Chapter 1, works made for hire qualify",
+        "The A. Division handles these notices",
+        "The ASS’N. Code governs membership",
+        "The guide lists leaves, flowers, and so on, etc.",
+        "The guide refers to fig. eight",
+        "The guide refers to fig. 8",
+        "The guide refers to sect. § 8",
+        "The guide refers to fig. (B)",
+        "The guide lists est. , a label for estimates",
+        "Works made for hire (under 17 U.S.C.) are excluded",
+        "The employer (Acme Inc.) must provide notice",
+        'The term "U.S." includes territories',
+        "The examples [flowers, leaves, etc.] are illustrative",
+        "These appeals (Nos. 1–3) use the same form",
+        "The court cited Me. Rev. Stat. in its decision",
+    ],
+)
+def test_split_cited_sentence_accepts_abbreviations(body):
+    assert split_cited_sentence(f"{body} [c:1].") == (body, ["1"], ".")
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "It applies. It also covers contractors",
+        "Yes! It does",
+        "See Cal. Lab. Code § 2870. Washington is similar",
+        "Does it apply? it does",
+        "適用する。契約者も対象です",
+        "The rule took effect in January. 2026 filings must use the new form",
+        "It applies to employees. (Contractors are excluded under a separate rule.)",
+        "The rule took effect in January. § 2 sets the deadline",
+        "The registry updated token rules. npm now requires granular scopes",
+        "It applies. it also covers contractors",
+        f"The rule is at {URL}. 2026 filings must use the new form",
+        "The patch updates the code. Users must rebuild before running",
+        "The setting lives in the app. Administrators can disable it",
+        "The answer is no. Appeals take 30 days",
+        "The rule applies to me. Other employees are exempt",
+        "So did I. Other employees are exempt",
+        "It was the Code. The rule changed",
+        "The court said it applies (as written.) Exceptions are rare",
+        "The court cited U.S.C... Exceptions are rare",
+    ],
+)
+def test_split_cited_sentence_rejects_multiple_sentences(body):
+    with pytest.raises(
+        CitationError, match="^supply one cited sentence per answer item$"
+    ):
+        split_cited_sentence(f"{body} [c:1].")
 
 
 @pytest.mark.parametrize(
