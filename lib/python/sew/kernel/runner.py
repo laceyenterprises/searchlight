@@ -17,7 +17,7 @@ from threading import Event
 
 from ..catalog import module_root
 from ..insight.run import write_json
-from ..judge_transport import JudgeTransportError
+from ..judge_transport import JudgeTransportError, normalize_diagnostic_detail
 from .contract import (
     EXIT_CODES,
     bundle_snapshot,
@@ -83,12 +83,17 @@ def _report_adapter_error(exc: Exception) -> None:
         trace = trace.tb_next
     diagnostic = f"sew-unit: adapter error {type(exc).__name__} at {location}"
     if isinstance(exc, JudgeTransportError):
-        code = str(exc).partition(":")[0]
+        reason = str(exc)
+        code = reason.partition(":")[0]
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", code):
             code = "unrecognised"
         diagnostic += f" reason={code}"
         if code == "process_failed" and type(exc.exit_code) is int:
             diagnostic += f" exit={exc.exit_code}"
+        if reason == "process_failed":
+            detail = normalize_diagnostic_detail(exc.detail)
+            if detail:
+                diagnostic += f" detail={detail}"
     print(diagnostic, file=sys.stderr)
 
 

@@ -825,10 +825,131 @@ def test_enomem_on_spawn_is_retried_without_counting_an_attempt(monkeypatch):
 
 
 def test_a_post_launch_failure_is_not_retried_by_the_transport(monkeypatch):
-    calls = scripted_spawn(monkeypatch, ProcessOutcome(exit_code=1))
-    with pytest.raises(JudgeTransportError, match="process_failed"):
+    calls = scripted_spawn(
+        monkeypatch, ProcessOutcome(exit_code=1, stderr_tail="fixture CLI error")
+    )
+    with pytest.raises(JudgeTransportError, match="process_failed") as caught:
         harness()({"instructions": "x"})
     assert len(calls) == 1
+    assert caught.value.exit_code is None
+    assert caught.value.detail is None
+
+
+@pytest.mark.usefixtures("agent_os_host")
+def test_work_unit_process_failure_detail_redacts_credentials(monkeypatch):
+    broker_token = "fixture-broker-token"
+    monkeypatch.setattr(
+        judge_transport.broker_auth,
+        "claude_code_env",
+        lambda *args, **kwargs: {"ANTHROPIC_AUTH_TOKEN": broker_token},
+    )
+    scripted_spawn(
+        monkeypatch,
+        ProcessOutcome(
+            events=[
+                {
+                    "event": {
+                        "type": "result",
+                        "subtype": "error",
+                        "is_error": True,
+                        "result": "fixture CLI error",
+                    }
+                }
+            ],
+            exit_code=0,
+            stderr_tail=(
+                "Bearer synthetic-credential-value\n"
+                "Authorization: Basic fixture-header-value\n"
+                f"broker diagnostic {broker_token}\n"
+            ),
+        ),
+    )
+    transport = HarnessJudgeTransport(
+        "claude-code", harness_auth="broker", work_unit=True
+    )
+    with pytest.raises(JudgeTransportError) as caught:
+        transport({"instructions": "x"})
+
+    assert str(caught.value) == transport.last_error == "process_failed"
+    assert str(caught.value) in judge_transport.HARNESS_RETRY_REASONS
+    assert caught.value.exit_code == 0
+    assert caught.value.detail == (
+        "fixture CLI error Bearer <redacted:Bearer-opaque>"
+        " Authorization: <redacted:Authorization-header>"
+        " broker diagnostic <redacted:broker-token>"
+    )
+
+
+@pytest.mark.usefixtures("agent_os_host")
+def test_codex_broker_work_unit_detail_redacts_all_auth_values(monkeypatch):
+    tokens = {
+        "access_token": "fixture-access",
+        "id_token": "fixture-identity",
+        "refresh_token": "fixture-refresh",
+    }
+    api_key = "fixture-key"
+
+    def write_auth(home, *args, **kwargs):
+        (home / "auth.json").write_text(
+            json.dumps({"tokens": tokens, "OPENAI_API_KEY": api_key}),
+            encoding="utf-8",
+        )
+        return {}
+
+    monkeypatch.setattr(judge_transport.broker_auth, "codex_home_auth", write_auth)
+    scripted_spawn(
+        monkeypatch,
+        ProcessOutcome(
+            exit_code=1,
+            stderr_tail="CLI diagnostic " + " ".join((*tokens.values(), api_key)),
+        ),
+    )
+    transport = HarnessJudgeTransport("codex", harness_auth="broker", work_unit=True)
+
+    with pytest.raises(JudgeTransportError, match="^process_failed$") as caught:
+        transport({"instructions": "x"})
+
+    assert caught.value.detail == "CLI diagnostic" + " <redacted:broker-token>" * 4
+
+
+def test_work_unit_process_failure_detail_keeps_the_printable_tail(monkeypatch):
+    scripted_spawn(
+        monkeypatch,
+        ProcessOutcome(
+            exit_code=1,
+            stderr_tail="early line\n\n"
+            + "x" * 300
+            + "\t last\x00 \u202eerror\u0085text\n\n",
+        ),
+    )
+    with pytest.raises(JudgeTransportError) as caught:
+        harness(work_unit=True)({"instructions": "x"})
+
+    ending = " last error text"
+    assert caught.value.detail == "x" * (300 - len(ending)) + ending
+
+
+@pytest.mark.parametrize(
+    ("stderr", "timed_out", "reason"),
+    [
+        ("fixture CLI error", True, "timed_out"),
+        ("invalid api key", False, "harness_auth_failed"),
+        ("service unavailable", False, "provider_unavailable"),
+        ("insufficient_quota", False, "usage_limit"),
+    ],
+)
+def test_classified_work_unit_failures_have_no_detail(
+    monkeypatch, stderr, timed_out, reason
+):
+    scripted_spawn(
+        monkeypatch,
+        ProcessOutcome(exit_code=1, timed_out=timed_out, stderr_tail=stderr),
+    )
+    with pytest.raises(JudgeTransportError) as caught:
+        harness(work_unit=True)({"instructions": "x"})
+
+    assert str(caught.value) == reason
+    assert caught.value.detail is None
 
 
 @pytest.mark.usefixtures("agent_os_host")

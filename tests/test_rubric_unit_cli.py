@@ -48,8 +48,12 @@ assert json.loads(payload)["instructions"] == "Check coverage."
 last_message = Path(args[args.index("--output-last-message") + 1])
 print(json.dumps({{"type": "thread.started"}}))
 if {failure} == "process":
-    print(json.dumps({{"type": "error", "message": login}}))
-    print(login, file=sys.stderr)
+    print("error: model gpt-x not supported", file=sys.stderr)
+    sys.exit(1)
+if {failure} == "credentials":
+    print("credential diagnostic", *json.loads(login)["tokens"].values(), file=sys.stderr)
+    sys.exit(1)
+if {failure} == "empty":
     sys.exit(1)
 last_message.write_text(json.dumps({reply}, ensure_ascii=False), encoding="utf-8")
 if {failure} == "encoding":
@@ -171,11 +175,21 @@ def test_codex_rubric_unit_with_vended_login(tmp_path, ascii_locale):
         ("encoding", "UnicodeDecodeError at judge_transport:_call_once"),
         (
             "process",
+            "JudgeTransportError at judge_transport:_fail reason=process_failed exit=1"
+            " detail=error: model gpt-x not supported",
+        ),
+        (
+            "empty",
             "JudgeTransportError at judge_transport:_fail reason=process_failed exit=1",
+        ),
+        (
+            "credentials",
+            "JudgeTransportError at judge_transport:_fail reason=process_failed exit=1"
+            " detail=credential diagnostic" + " <redacted:broker-token>" * 3,
         ),
     ],
 )
-def test_codex_rubric_unit_failure_stderr_is_private(tmp_path, failure, diagnostic):
+def test_codex_rubric_unit_failure_diagnostic(tmp_path, failure, diagnostic):
     completed, result, _ = _run_codex_rubric(tmp_path, failure=failure)
 
     assert completed.returncode == 1
@@ -193,23 +207,52 @@ def test_codex_rubric_unit_failure_stderr_is_private(tmp_path, failure, diagnost
 
 
 @pytest.mark.parametrize(
-    ("reason", "exit_code", "expected"),
+    ("reason", "exit_code", "detail", "expected"),
     [
-        ("process_failed", None, "reason=process_failed"),
-        ("process_failed", "1", "reason=process_failed"),
-        ("process_failed", True, "reason=process_failed"),
-        ("provider_unavailable", 1, "reason=provider_unavailable"),
+        ("process_failed", None, None, "reason=process_failed"),
+        ("process_failed", "1", None, "reason=process_failed"),
+        ("process_failed", True, None, "reason=process_failed"),
+        (
+            "process_failed",
+            1,
+            "fixture diagnostic",
+            "reason=process_failed exit=1 detail=fixture diagnostic",
+        ),
+        (
+            "process_failed",
+            None,
+            "fixture\n\x00diagnostic\u202e",
+            "reason=process_failed detail=fixture diagnostic",
+        ),
+        ("process_failed", 1, 123, "reason=process_failed exit=1"),
+        (
+            "process_failed: raw suffix",
+            1,
+            "fixture diagnostic",
+            "reason=process_failed exit=1",
+        ),
+        (
+            "provider_unavailable",
+            1,
+            "fixture diagnostic",
+            "reason=provider_unavailable",
+        ),
+        ("timed_out", 1, "fixture diagnostic", "reason=timed_out"),
+        ("usage_limit", 1, "fixture diagnostic", "reason=usage_limit"),
         (
             "harness_auth_failed: Authorization: Bearer fixture-secret",
             None,
+            "fixture diagnostic",
             "reason=harness_auth_failed",
         ),
-        ("response_not_json\n", None, "reason=unrecognised"),
-        ("a" * 65, None, "reason=unrecognised"),
+        ("response_not_json\n", None, "fixture diagnostic", "reason=unrecognised"),
+        ("a" * 65, None, "fixture diagnostic", "reason=unrecognised"),
     ],
 )
-def test_judge_transport_diagnostic(capsys, reason, exit_code, expected):
-    _report_adapter_error(JudgeTransportError(reason, exit_code=exit_code))
+def test_judge_transport_diagnostic(capsys, reason, exit_code, detail, expected):
+    _report_adapter_error(
+        JudgeTransportError(reason, exit_code=exit_code, detail=detail)
+    )
 
     assert capsys.readouterr().err == (
         f"sew-unit: adapter error JudgeTransportError at runner:call {expected}\n"
