@@ -250,7 +250,7 @@ def _claude_usage_limit(
 _CODEX_RESUME_HINT = re.compile(r"\bcodex\s+exec\s+resume\b", re.IGNORECASE)
 _CODEX_APPROVAL_HINT = re.compile(
     r"\bapproval_policy\b|\bapproval\s+(?:prompts?|requests?|requested|required)\b"
-    r"|\b(?:request(?:ed|ing|s)?|requires?)\s+approval\b",
+    r"|\b(?:request(?:ed|ing|s)?|requires?|needs?|awaiting)\s+approval\b",
     re.IGNORECASE,
 )
 _CODEX_LIMIT = re.compile(

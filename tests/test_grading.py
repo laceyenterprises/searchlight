@@ -224,6 +224,18 @@ def test_transport_argv_disables_tools_and_codex_approvals(monkeypatch) -> None:
             "approval_requested",
             1,
         ),
+        (
+            "The next action needs approval. Run `codex exec resume`.",
+            "stderr",
+            "approval_requested",
+            1,
+        ),
+        (
+            "The turn is awaiting approval. Run `codex exec resume`.",
+            "event",
+            "approval_requested",
+            1,
+        ),
         ("Run `codex exec resume`.", "stderr", "process_failed", 2),
         ("An approval prompt interrupted the turn.", "stderr", "process_failed", 2),
     ],

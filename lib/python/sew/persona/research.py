@@ -13,6 +13,7 @@ import time
 
 from ..catalog import module_root
 from ..insight.run import Ledger
+from ..judge_transport import APPROVAL_REQUESTED
 from ..providers import CredentialResolver, UrllibTransport
 from .arms.evidence import _URL_IN_VALUE
 from .arms.records import post_link, profile
@@ -24,6 +25,7 @@ from .billing import (
     JsonModel,
     Meter,
     MODEL_RATES,
+    ModelApprovalRequested,
     SubscriptionLoginError,
     search_bounds,
     today,
@@ -209,7 +211,7 @@ class _Research:
         written = None
         writer_failure = None
         writer_attempted = False
-        writer_blocked = False
+        writer_block_reason = None
 
         def safe(raw):
             return not unsafe_text(raw, self.credentials, self.plan.optouts)
@@ -233,7 +235,7 @@ class _Research:
             )
 
         def execute(step):
-            nonlocal written, writer_failure, writer_attempted, writer_blocked
+            nonlocal written, writer_failure, writer_attempted, writer_block_reason
             prof = self.plan.profiles.get(step)
             credential = prof.credential if prof else _CREDENTIALS[step]
             if credential not in self.credentials.credentials:
@@ -255,7 +257,11 @@ class _Research:
                     def write(payload):
                         try:
                             return self.model.ask(payload, meter)
-                        except (CallBlocked, SubscriptionLoginError) as exc:
+                        except (
+                            CallBlocked,
+                            ModelApprovalRequested,
+                            SubscriptionLoginError,
+                        ) as exc:
                             raise _WriterInterrupted from exc
 
                     try:
@@ -269,9 +275,13 @@ class _Research:
                     except _WriterInterrupted as exc:
                         if isinstance(exc.__cause__, SubscriptionLoginError):
                             raise exc.__cause__ from None
-                        writer_blocked = True
-                if writer_blocked:
-                    return step_result("blocked", [], [], "call_blocked")
+                        writer_block_reason = (
+                            APPROVAL_REQUESTED
+                            if isinstance(exc.__cause__, ModelApprovalRequested)
+                            else "call_blocked"
+                        )
+                if writer_block_reason:
+                    return step_result("blocked", [], [], writer_block_reason)
                 if written is None:
                     if writer_failure is not None:
                         return writer_failure.result("blocked")
@@ -287,7 +297,7 @@ class _Research:
                 query,
                 written,
                 self.sleep,
-                writer_blocked=False,
+                writer_block_reason=None,
                 current_day=today,
                 source_allowed=source_allowed,
                 source_text_allowed=safe,
