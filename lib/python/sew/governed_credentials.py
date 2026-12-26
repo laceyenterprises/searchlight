@@ -25,6 +25,7 @@ never fall back to direct readers.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import shutil
@@ -42,6 +43,7 @@ CHILD_MODULE = "sew.credential_child"
 IDENTIFIER = re.compile(r"[a-z][a-z0-9_-]{0,63}\Z")
 DEFAULT_TTL_SECONDS = 60
 MAX_TTL_SECONDS = 300
+LEASE_STARTUP_MARGIN_SECONDS = 10
 MAX_RESPONSE_BYTES = 20 * 1024 * 1024
 
 
@@ -61,7 +63,9 @@ GOVERNED_PROVIDERS: Mapping[str, GovernedProvider] = {
         paths=frozenset({"/res/v1/web/search", "/res/v1/llm/context"}),
         header="X-Subscription-Token",
     ),
-    "exa": GovernedProvider("https://api.exa.ai", frozenset({"/search"}), "x-api-key"),
+    "exa": GovernedProvider(
+        "https://api.exa.ai", frozenset({"/search", "/contents"}), "x-api-key"
+    ),
     "firecrawl": GovernedProvider(
         "https://api.firecrawl.dev",
         frozenset({"/v2/search"}),
@@ -188,6 +192,69 @@ class LeaseUnavailable(OSError):
     """The governed delivery refused or failed; surfaces as a transport error."""
 
 
+class LeaseNotSent(LeaseUnavailable):
+    """The provider request was refused before credential child launch."""
+
+
+class Refused(Exception):
+    """The request is outside the governed provider contract."""
+
+
+def validate_request(document: Any, provider_id: str) -> dict[str, Any]:
+    governed = GOVERNED_PROVIDERS.get(provider_id)
+    if governed is None or not isinstance(document, dict):
+        raise Refused("provider")
+    if set(document) != {
+        "provider",
+        "method",
+        "url",
+        "headers",
+        "json_body",
+        "timeout_seconds",
+    }:
+        raise Refused("shape")
+    if document["provider"] != provider_id or document["method"] != "POST":
+        raise Refused("provider")
+    if not isinstance(document["url"], str):
+        raise Refused("destination")
+    parts = urlsplit(document["url"])
+    origin = f"{parts.scheme}://{parts.netloc}"
+    if (
+        origin != governed.origin
+        or parts.path not in governed.paths
+        or parts.username
+        or parts.password
+        or parts.fragment
+    ):
+        raise Refused("destination")
+    headers = document["headers"]
+    if not isinstance(headers, dict) or any(
+        not isinstance(k, str) or not isinstance(v, str) for k, v in headers.items()
+    ):
+        raise Refused("headers")
+    carriers = [k for k, v in headers.items() if PLACEHOLDER in v]
+    if (
+        carriers != [governed.header]
+        or headers[governed.header] != governed.prefix + PLACEHOLDER
+        or sum(name.lower() == governed.header.lower() for name in headers) != 1
+        or any(name.lower() == "host" or PLACEHOLDER in name for name in headers)
+    ):
+        raise Refused("headers")
+    if (
+        PLACEHOLDER in json.dumps(document["json_body"])
+        or PLACEHOLDER in document["url"]
+    ):
+        raise Refused("placement")
+    timeout = document["timeout_seconds"]
+    if (
+        isinstance(timeout, bool)
+        or not isinstance(timeout, (int, float))
+        or not 0 < timeout <= 300
+    ):
+        raise Refused("timeout")
+    return document
+
+
 class LeasedTransport:
     """Runs placeholder-bearing requests through the Agent OS child launcher.
 
@@ -212,12 +279,14 @@ class LeasedTransport:
         json_body: Mapping[str, Any] | None,
         timeout_seconds: float,
     ):
+        from .host import HostUnavailable
+
         if (
             PLACEHOLDER in url
             or (json_body is not None and PLACEHOLDER in json.dumps(json_body))
             or any(PLACEHOLDER in name for name in headers)
         ):
-            raise LeaseUnavailable("invalid credential placeholder placement")
+            raise LeaseNotSent("invalid credential placeholder placement")
         if not any(PLACEHOLDER in value for value in headers.values()):
             return self.inner.request(
                 method,
@@ -231,64 +300,75 @@ class LeasedTransport:
             try:
                 parts = urlsplit(url)
             except ValueError:
-                raise LeaseUnavailable("invalid credential lease destination") from None
+                raise LeaseNotSent("invalid credential lease destination") from None
             provider_id = ORIGIN_PROVIDERS.get(f"{parts.scheme}://{parts.netloc}")
             if provider_id is None:
-                raise LeaseUnavailable("invalid credential lease destination")
-        config = lease_config(provider_id, self.environ)
+                raise LeaseNotSent("invalid credential lease destination")
+        try:
+            config = lease_config(provider_id, self.environ)
+        except (GovernedCredentialError, HostUnavailable):
+            raise LeaseNotSent("credential lease configuration unavailable") from None
         if config is None:
-            raise LeaseUnavailable("credential lease not configured")
-        return self._leased(config, method, url, headers, json_body, timeout_seconds)
+            raise LeaseNotSent("credential lease not configured")
+        document = {
+            "provider": config.provider_id,
+            "method": method,
+            "url": url,
+            "headers": dict(headers),
+            "json_body": json_body,
+            "timeout_seconds": timeout_seconds,
+        }
+        try:
+            validate_request(document, config.provider_id)
+        except (Refused, ValueError):
+            raise LeaseNotSent("request outside governed credential contract") from None
+        return self._leased(config, document)
 
-    def _leased(self, config, method, url, headers, json_body, timeout_seconds):
+    def _leased(self, config: LeaseConfig, document: Mapping[str, Any]):
         from .host import get_host
         from .providers import HttpResponse
 
-        scratch = Path(tempfile.mkdtemp(prefix="sew-lease-"))
+        scratch = None
+        launch_started = False
+        failure = None
         try:
-            os.chmod(scratch, 0o700)
-            request_path, response_path = (
-                scratch / "request.json",
-                scratch / "response.json",
-            )
-            write_private_json(
-                request_path,
-                {
-                    "provider": config.provider_id,
-                    "method": method,
-                    "url": url,
-                    "headers": dict(headers),
-                    "json_body": json_body,
-                    "timeout_seconds": timeout_seconds,
-                },
-            )
-            host = get_host(self.environ)
-            credential = getattr(host, "credential", None)
-            if credential is None:
-                raise LeaseUnavailable("host has no governed credential service")
-            argv = config.argv_prefix() + [
-                "--provider",
-                config.provider_id,
-                "--request",
-                str(request_path),
-                "--response",
-                str(response_path),
-            ]
             try:
-                with credential(
+                scratch = Path(tempfile.mkdtemp(prefix="sew-lease-"))
+                os.chmod(scratch, 0o700)
+                request_path = scratch / "request.json"
+                response_path = scratch / "response.json"
+                write_private_json(request_path, document)
+                argv = config.argv_prefix() + [
+                    "--provider",
+                    config.provider_id,
+                    "--request",
+                    str(request_path),
+                    "--response",
+                    str(response_path),
+                ]
+                ttl_seconds = min(
+                    MAX_TTL_SECONDS,
+                    max(
+                        config.ttl_seconds,
+                        math.ceil(document["timeout_seconds"])
+                        + LEASE_STARTUP_MARGIN_SECONDS,
+                    ),
+                )
+                host = get_host(self.environ)
+                with host.credential(
                     config.name,
                     kind="api-key",
                     purpose=config.purpose,
-                    ttl_seconds=config.ttl_seconds,
+                    ttl_seconds=ttl_seconds,
                     delivery=config.delivery,
                 ) as lease:
+                    launch_started = True
                     lease.launch(argv)
             except Exception:
-                launched = False
-            else:
-                launched = True
-            if not launched:
-                raise LeaseUnavailable("credential lease refused or unavailable")
+                # A launch or context-exit error cannot prove the child sent nothing.
+                failure = LeaseUnavailable if launch_started else LeaseNotSent
+            if failure is not None:
+                raise failure("credential lease refused or unavailable")
             try:
                 if response_path.stat().st_size > MAX_RESPONSE_BYTES:
                     raise ValueError
@@ -298,7 +378,8 @@ class LeasedTransport:
                     "credential child produced no response"
                 ) from None
         finally:
-            shutil.rmtree(scratch, ignore_errors=True)
+            if scratch is not None:
+                shutil.rmtree(scratch, ignore_errors=True)
         error = reply.get("error") if isinstance(reply, Mapping) else "invalid"
         if error == "timeout":
             raise TimeoutError("provider request timed out")

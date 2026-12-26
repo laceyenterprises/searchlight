@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import urllib.request
+from contextlib import contextmanager
 from datetime import date
 from email.message import Message
 from pathlib import Path
@@ -30,11 +31,13 @@ from sew import agent_lane, credential_child
 from sew.governed_credentials import (
     PLACEHOLDER,
     SOURCE,
+    LeaseNotSent,
     LeaseUnavailable,
     LeasedTransport,
     lease_config,
 )
-from sew.insight.run import plan_run, run
+from sew.host import HostUnavailable
+from sew.insight.run import _completed, cell_path, plan_run, run
 from sew.providers import (
     PROVIDER_CREDENTIALS,
     CredentialResolver,
@@ -505,8 +508,13 @@ def _echo_transport(governed, header, prefix, url="https://example.invalid/a"):
 
 @pytest.mark.parametrize(
     "provider,adapter,arm,origin,path,post,header,prefix",
-    SEARCH_CASES,
-    ids=[case[0] for case in SEARCH_CASES],
+    [
+        *SEARCH_CASES,
+        *[
+            ("exa", "exa", arm, "https://api.exa.ai", "/search", "/contents", "x-api-key", "")
+            for arm in ("exa.search.std", "exa.search.lite")
+        ],
+    ],
 )
 def test_insight_profile_requests_through_child(
     governed,
@@ -544,6 +552,8 @@ def test_insight_profile_requests_through_child(
     expected = [origin + path] + ([origin + post] if post else [])
     assert [doc["url"] for doc in governed.plugin.requests] == expected
     assert governed.plugin.exit_codes == [0] * len(expected)
+    for document, event in zip(governed.plugin.requests, governed.plugin.events[::2], strict=True):
+        assert event[2]["ttl_seconds"] >= document["timeout_seconds"] + 10
     assert all(
         doc["headers"][header] == prefix + PLACEHOLDER
         for doc in governed.plugin.requests
@@ -681,6 +691,7 @@ def test_direct_reader_and_lease_refusal(
                 json_body={},
                 timeout_seconds=5,
             )
+        assert isinstance(exc.value, LeaseNotSent) == (configured is not env)
         assert governed.key not in str(exc.value)
         assert exc.value.__context__ is None
     assert len(governed.plugin.argv) == 1
@@ -710,7 +721,7 @@ def test_leased_transport_refuses_placeholder_outside_header_value(governed, pla
         "headers": {"X-Subscription-Token": PLACEHOLDER},
         "timeout_seconds": 5,
     }
-    with pytest.raises(LeaseUnavailable, match="invalid credential placeholder placement"):
+    with pytest.raises(LeaseNotSent, match="invalid credential placeholder placement"):
         transport.request("POST", **(options | placement))
     assert not governed.plugin.argv
 
@@ -742,8 +753,7 @@ def test_leased_adapter_uses_governed_child(
     assert governed.key not in repr(result)
 
 
-@pytest.mark.parametrize("blocked", [False, True])
-def test_topic_guard_wraps_lease_transport(governed, tmp_path, blocked):
+def _topic(tmp_path, arms):
     topic = tmp_path / "topic.yaml"
     topic.write_text(
         yaml.safe_dump(
@@ -751,7 +761,7 @@ def test_topic_guard_wraps_lease_transport(governed, tmp_path, blocked):
                 "topic": "example-topic",
                 "title": "Example topic",
                 "context": "Plan a visit.",
-                "arms": ["parallel.search"],
+                "arms": arms,
                 "max_usd": 1,
                 "never_send": ["restricted-turnip"],
                 "clusters": [
@@ -768,8 +778,15 @@ def test_topic_guard_wraps_lease_transport(governed, tmp_path, blocked):
         )
     )
     freeze_topic(topic)
+    return topic
+
+
+@pytest.mark.parametrize("blocked", [False, True])
+def test_topic_guard_wraps_lease_transport(governed, tmp_path, blocked):
     plan = plan_topic_run(
-        topic, extractor_model="fake-1", state_root=tmp_path / "state"
+        _topic(tmp_path, ["parallel.search"]),
+        extractor_model="fake-1",
+        state_root=tmp_path / "state",
     )
     suffix = "restricted-turnip" if blocked else "public-page"
     governed.plugin.provider = _echo_transport(
@@ -789,6 +806,71 @@ def test_topic_guard_wraps_lease_transport(governed, tmp_path, blocked):
     assert [request["url"] for request in governed.plugin.requests] == expected
     assert result["status_counts"] == {"ok": 1}
     assert governed.key not in repr(result) + repr(governed.plugin.requests)
+
+
+@pytest.mark.parametrize("runner", ["insight", "topic"])
+@pytest.mark.parametrize("failure", ["acquisition", "host", "off-table"])
+def test_unsent_lease_keeps_collection_running(governed, tmp_path, monkeypatch, runner, failure):
+    arm = "exa.research" if failure == "off-table" else "exa.search"
+    arms = [arm, "parallel.search"]
+    state_root = tmp_path / "state"
+    if runner == "insight":
+        _set(tmp_path)
+        plan = plan_run(
+            SET_ID, set_root=tmp_path, state_root=state_root, arms=arms,
+            question_ids=["Q1"], today=date(2026, 11, 11), extractor_model="fake-1",
+        )
+        execute, qid = run, "Q1"
+    else:
+        plan = plan_topic_run(
+            _topic(tmp_path, arms), extractor_model="fake-1", state_root=state_root,
+        )
+        execute, qid = execute_topic_run, "hours-01"
+
+    env = _lease_env("parallel") | {"SEW_EXA_CREDENTIAL_LEASE": "exa-example"}
+    plugin = governed.plugin
+    plugin.provider = _echo_transport(governed, "x-api-key", "")
+    if failure == "acquisition":
+        credential = plugin.credential
+
+        @contextmanager
+        def refuse_exa(name, **options):
+            if name == "exa-example":
+                raise HostUnavailable("synthetic lease refusal")
+            with credential(name, **options) as lease:
+                yield lease
+
+        monkeypatch.setattr(plugin, "credential", refuse_exa)
+    elif failure == "host":
+        def get_host(_environ):
+            monkeypatch.setattr("sew.host.get_host", lambda _: plugin)
+            raise HostUnavailable("synthetic host outage")
+
+        monkeypatch.setattr("sew.host.get_host", get_host)
+
+    result = execute(
+        plan,
+        transport=SimpleNamespace(request=_unexpected_request),
+        resolver=CredentialResolver(environ=env),
+        writer=lambda: lambda payload: WRITTEN,
+        sleep=lambda _: None,
+        progress=None,
+    )
+    run_dir = Path(plan["run_dir"])
+    denied_path = cell_path(run_dir, qid, arm)
+    denied = json.loads(denied_path.read_text())
+    ledger = json.loads((run_dir / "ledger.json").read_text())
+    assert denied["status"] == denied["error_class"] == "pre_send_error"
+    assert denied["cost"]["usd"] == denied.get("billed_calls", 0) == 0
+    assert not denied.get("uncertain_submission")
+    assert not _completed(denied_path, plan["completed_statuses"])
+    assert not ledger.get("unreconciled")
+    assert ledger["spent"].get(arm, 0) == 0
+    assert ledger["spent"]["parallel.search"] > 0
+    assert "stopped" not in result
+    assert [doc["url"] for doc in plugin.requests] == [
+        "https://api.parallel.ai/v1/search", "https://api.parallel.ai/v1/extract",
+    ]
 
 
 def test_agent_lane_refuses_governed_placeholder(governed, monkeypatch):

@@ -21,22 +21,19 @@ import urllib.error
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
 
 from .governed_credentials import (
     GOVERNED_PROVIDERS,
     MAX_RESPONSE_BYTES,
     PLACEHOLDER,
+    Refused,
+    validate_request,
     write_private_json,
     write_private_text,
 )
 
 REDACTED = "[redacted]"
 MAX_REQUEST_BYTES = 1024 * 1024
-
-
-class Refused(Exception):
-    """The request is outside the governed provider contract."""
 
 
 def read_delivered(environ: Mapping[str, str]) -> str:
@@ -51,61 +48,6 @@ def read_delivered(environ: Mapping[str, str]) -> str:
     if not value or len(value) > 65536:
         raise Refused("no delivered credential")
     return value
-
-
-def _validated(document: Any, provider_id: str) -> dict[str, Any]:
-    governed = GOVERNED_PROVIDERS.get(provider_id)
-    if governed is None or not isinstance(document, dict):
-        raise Refused("provider")
-    if set(document) != {
-        "provider",
-        "method",
-        "url",
-        "headers",
-        "json_body",
-        "timeout_seconds",
-    }:
-        raise Refused("shape")
-    if document["provider"] != provider_id or document["method"] != "POST":
-        raise Refused("provider")
-    if not isinstance(document["url"], str):
-        raise Refused("destination")
-    parts = urlsplit(document["url"])
-    origin = f"{parts.scheme}://{parts.netloc}"
-    if (
-        origin != governed.origin
-        or parts.path not in governed.paths
-        or parts.username
-        or parts.password
-        or parts.fragment
-    ):
-        raise Refused("destination")
-    headers = document["headers"]
-    if not isinstance(headers, dict) or any(
-        not isinstance(k, str) or not isinstance(v, str) for k, v in headers.items()
-    ):
-        raise Refused("headers")
-    carriers = [k for k, v in headers.items() if PLACEHOLDER in v]
-    if (
-        carriers != [governed.header]
-        or headers[governed.header] != governed.prefix + PLACEHOLDER
-        or sum(name.lower() == governed.header.lower() for name in headers) != 1
-        or any(name.lower() == "host" or PLACEHOLDER in name for name in headers)
-    ):
-        raise Refused("headers")
-    if (
-        PLACEHOLDER in json.dumps(document["json_body"])
-        or PLACEHOLDER in document["url"]
-    ):
-        raise Refused("placement")
-    timeout = document["timeout_seconds"]
-    if (
-        isinstance(timeout, bool)
-        or not isinstance(timeout, (int, float))
-        or not 0 < timeout <= 300
-    ):
-        raise Refused("timeout")
-    return document
 
 
 def _scrub(value: Any, secret: str) -> Any:
@@ -132,7 +74,7 @@ def run(
     try:
         if request_path.stat().st_size > MAX_REQUEST_BYTES:
             raise Refused("size")
-        document = _validated(
+        document = validate_request(
             json.loads(request_path.read_text(encoding="utf-8")), provider_id
         )
         secret = read_delivered(environ)

@@ -33,7 +33,7 @@ and redacts echoed keys from replies.
 | Provider | Origin | Allowed paths | Lease variable |
 | --- | --- | --- | --- |
 | Brave | `https://api.search.brave.com` | `/res/v1/llm/context`, `/res/v1/web/search` | `SEW_BRAVE_CREDENTIAL_LEASE` |
-| Exa | `https://api.exa.ai` | `/search` | `SEW_EXA_CREDENTIAL_LEASE` |
+| Exa | `https://api.exa.ai` | `/search`, `/contents` | `SEW_EXA_CREDENTIAL_LEASE` |
 | Firecrawl | `https://api.firecrawl.dev` | `/v2/search` | `SEW_FIRECRAWL_CREDENTIAL_LEASE` |
 | Parallel | `https://api.parallel.ai` | `/v1/search`, `/v1/extract` | `SEW_PARALLEL_CREDENTIAL_LEASE` |
 | Perplexity | `https://api.perplexity.ai` | `/search`, `/v1/context` | `SEW_PERPLEXITY_CREDENTIAL_LEASE` |
@@ -51,7 +51,15 @@ and redacts echoed keys from replies.
 
 Without a lease, Searchlight uses the existing key readers, subject to any
 migration fence. With a configured lease, requests outside the table and refused
-leases fail without using those readers.
+leases fail without using those readers. Insight and topic collection record refusals
+before launch as `pre_send_error`. An unsent initial request costs $0, creates no
+reconciliation hold, and remains eligible on resume. Collection continues with
+other cells. Failures during or after launch can require reconciliation because
+the provider may have received the request.
+
+The requested lease lifetime is at least the configured `ttl_seconds` (60 by
+default) or the request timeout plus 10 seconds, whichever is longer, capped at
+300 seconds.
 
 ## Governed provider migration
 
