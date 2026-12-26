@@ -189,11 +189,19 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
    - the judge, reading the sentence beside the claims it cites and blind to arms and URLs, labels it `supported`
      rather than `overstated`, `contradicted` or `unsupported`.
 
-   A failed answer is retried once with the checker's message. A second failure marks the question `unanswered` with
+   Before checking the answer, the brief writer repairs misplaced citations and splits items that contain several
+   sentences. It converts advisory strings to lists and drops malformed advisory questions. Each attempt records
+   the repairs it applied. A retry includes the previous reply and the checker's message. Use `--attempts N` to set
+   the limit from 1 to 4 attempts per answer (default 2). The final failure marks the question `unanswered` with
    the reason. Up to 3 sentences per cluster summarize its answers, checked the same way. The brief is written to
    `<run>/brief/` or to `--out` as `brief.json` (validated by
    [`config/topic/brief.schema.json`](../../config/topic/brief.schema.json)), `BRIEF.md` and `brief.html`, a
    phone-first page with one card per question and a closing "For an expert" list.
+
+   Use `--questions ID,ID` with the answers style to rewrite selected questions in an existing brief from the
+   same run. Use the same output directory as the original brief. The command preserves the other question
+   entries, refreshes affected summaries, and rebuilds the Markdown and HTML. `brief.json` records each rerun
+   and adds its model calls to the brief total.
 
 ## Private topics
 

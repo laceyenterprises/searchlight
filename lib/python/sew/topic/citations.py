@@ -10,6 +10,8 @@ from .grade import _LINK, _redact_stance_text, _source_location
 
 MARKER = re.compile(r"\[c:([A-Za-z0-9_-]+)\]")
 _TRAILING = re.compile(rf"(?:\s*{MARKER.pattern})+\s*[.!?。！？]?$")
+_LEADING = re.compile(rf"(?:\s*{MARKER.pattern})+")
+_REMOVE_MARKERS = re.compile(rf"\s*{MARKER.pattern}")
 _BOUNDARY = re.compile(r"([.!?。！？]+)[\"'’”»)\]]*(?=\s|$)|[。！？]+(?=\S)")
 _PERIOD_TOKEN = re.compile(r"\b\w+(?:[.'’]\w+)*\Z")
 _CASE_INSENSITIVE_ABBREVIATIONS = frozenset(
@@ -124,6 +126,82 @@ def _is_internal_boundary(prose, boundary):
         len(part) == 1 and part.isupper() for part in token.split(".")
     )
     return not is_initials
+
+
+def _sentence_parts(text):
+    # Map boundaries back to the original text so links and punctuation survive.
+    prose, offsets = [], []
+    end = 0
+    for marker in _REMOVE_MARKERS.finditer(text):
+        offsets.extend(range(end, marker.start()))
+        end = marker.end()
+    offsets.extend(range(end, len(text)))
+    original_offsets = []
+    for index in offsets:
+        normalized = unicodedata.normalize("NFKC", text[index])
+        prose.append(normalized)
+        original_offsets.extend([index] * len(normalized))
+    plain = "".join(prose).rstrip()
+    masked = _LINK.sub(
+        lambda m: (
+            "x" * len(m.group().rstrip(_URL_PUNCTUATION))
+            + m.group()[len(m.group().rstrip(_URL_PUNCTUATION)) :]
+        ),
+        plain,
+    )
+    start = 0
+    for boundary in _BOUNDARY.finditer(masked):
+        if _is_internal_boundary(masked, boundary):
+            end = original_offsets[boundary.end() - 1] + 1
+            if markers := _LEADING.match(text, end):
+                end = markers.end()
+            yield text[start:end].strip()
+            start = end
+    yield text[start:].strip()
+
+
+def _with_markers(text, ids):
+    body = _REMOVE_MARKERS.sub(
+        lambda m: " " if text[m.end() : m.end() + 1].isalnum() else "", text
+    ).strip()
+    punctuation = body[-1:] if body.endswith(tuple(".!?。！？")) else ""
+    if punctuation:
+        body = body[:-1].rstrip()
+    markers = " ".join(f"[c:{key}]" for key in dict.fromkeys(ids))
+    return f"{body} {markers}{punctuation}"
+
+
+def repair_answer(answer):
+    """Repair sentence layout without validating or changing the cited evidence."""
+    parts_by_item = [list(_sentence_parts(item)) for item in answer]
+    can_split = sum(map(len, parts_by_item)) <= 6
+    repaired, repairs = [], []
+    for item, parts in zip(answer, parts_by_item, strict=True):
+        if len(parts) > 1 and can_split:
+            citations = []
+            # Inherit only from a following sentence in the same answer item.
+            split = []
+            for part in reversed(parts):
+                own = MARKER.findall(part)
+                citations = own or citations
+                tail = _TRAILING.search(part)
+                if not citations or (own and tail and "[c:" not in part[: tail.start()]):
+                    split.append(part)
+                else:
+                    split.append(_with_markers(part, citations))
+                    if own:
+                        repairs.append("move_citation_markers")
+            repaired.extend(reversed(split))
+            repairs.append("split_answer_item")
+        elif len(parts) == 1 and (ids := MARKER.findall(item)):
+            tail = _TRAILING.search(item)
+            if not tail or "[c:" in item[: tail.start()]:
+                item = _with_markers(item, ids)
+                repairs.append("move_citation_markers")
+            repaired.append(item)
+        else:
+            repaired.append(item)
+    return repaired, list(dict.fromkeys(repairs))
 
 
 def split_cited_sentence(text):
