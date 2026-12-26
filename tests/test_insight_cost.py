@@ -1114,11 +1114,24 @@ def test_zero_estimate_cannot_submit_paid_search(tmp_path):
 
 def test_omitting_cap_flags_on_resume_keeps_the_run_budget(tmp_path):
     options = {"arms": ["exa.search"]}
-    _run(tmp_path, question_ids=["Q1"], max_usd=0.02, arm_cap_multiplier=1.3, **options)
+    first, _ = _run(
+        tmp_path, question_ids=["Q1"], max_usd=0.02, arm_cap_multiplier=1.3, **options
+    )
+    manifest_path = Path(first["run_dir"]) / "manifest.json"
+    manifest = read_json(manifest_path)
+    assert manifest["assignments"] == {"exa.search": ["Q1"]}
+    assert manifest["budget"] == {
+        "max_usd": 0.02,
+        "arm_cap_multiplier": 1.3,
+        "arm_max_usd": None,
+    }
     transport = Transport()
     _, result = _run(tmp_path, question_ids=["Q2"], transport=transport, **options)
     assert not transport.calls and result["status_counts"] == {"skipped_cap": 1}
     assert result["spent_usd_total"] == 0.015
+    resumed = read_json(manifest_path)
+    assert resumed["assignments"] == {"exa.search": ["Q1", "Q2"]}
+    assert resumed["budget"] == manifest["budget"]
 
 
 def test_crash_after_cell_write_settles_the_saved_receipt_once(tmp_path):

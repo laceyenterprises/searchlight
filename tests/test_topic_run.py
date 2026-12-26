@@ -311,6 +311,97 @@ def test_resume_skips_finished_cells_and_keeps_manifest(topic_file, offline):
         execute(plan(path, max_usd=0))
 
 
+def test_subset_resume_keeps_whole_run_arm_caps(topic_file, offline):
+    arms = ["exa.search", "tavily.search"]
+    questions = [f"hours-{i:02d}" for i in range(1, 6)]
+    path, _ = topic_file(
+        arms=arms,
+        clusters=[
+            {
+                "id": "hours",
+                "label": "Hours",
+                "description": "Opening schedules.",
+                "questions": [
+                    {"id": qid, "text": f"What are the opening hours on day {i}?"}
+                    for i, qid in enumerate(questions, 1)
+                ],
+            }
+        ],
+    )
+    plan, execute, _, transport, _ = offline
+    fresh = plan(path)
+    first = plan(path, questions=questions[:-1])
+    remaining = plan(path, questions=questions[-1:])
+    estimates = remaining["est_usd_by_arm"]
+    expected_caps = {
+        arm: round(max(2 * estimates[arm] * len(questions), 0.05), 4) for arm in arms
+    }
+    assert fresh["arm_caps_usd"] == expected_caps
+    assert first["arm_caps_usd"] == {
+        arm: round(max(2 * estimates[arm] * (len(questions) - 1), 0.05), 4)
+        for arm in arms
+    }
+    initial = execute(first)
+    assert initial["status_counts"] == {"ok": 8}
+    run_dir = Path(first["run_dir"])
+    spent = read_json(run_dir / "ledger.json")["spent"]
+    assert all(
+        spent[arm] + estimates[arm] > remaining["arm_caps_usd"][arm] for arm in arms
+    )
+
+    resume = {"run_id": first["run_id"]}
+    assert plan(path, **resume)["arm_caps_usd"] == expected_caps
+    selected = plan(path, questions=questions[-1:], **resume)
+    assert selected["arm_caps_usd"] == expected_caps
+    before = len(transport.calls)
+    result = execute(selected)
+    assert result["status_counts"] == {"ok": 2}
+    assert result["spent_usd_total"] < selected["max_usd"]
+    assert len(transport.calls) > before
+    for arm in arms:
+        assert read_json(cell_path(run_dir, questions[-1], arm))["status"] == "ok"
+
+
+def test_arm_cap_shortfall_refuses_before_any_calls(topic_file, offline):
+    arm = "parallel.search"
+    path, _ = topic_file(arms=["exa.search", arm])
+    plan, execute, writer, transport, _ = offline
+    first = plan(path, questions=["hours-01"])
+    execute(first, CLEAN)
+    run_dir = Path(first["run_dir"])
+    ledger_path = run_dir / "ledger.json"
+    ledger = read_json(ledger_path)
+    ledger["spent"][arm] = 0.049
+    ledger["reserved"] = {arm: 0.001}
+    write_json(ledger_path, ledger, private=True)
+
+    selected = plan(path, run_id=first["run_id"], questions=["access-01"])
+    before = len(transport.calls), len(writer.seen)
+    preview = topic_dry_run(selected)
+    assert preview["fits_cap"] and not preview["fits_arm_caps"]
+    estimate = selected["est_usd_by_arm"][arm]
+    assert preview["arm_cap_shortfalls"] == [
+        {
+            "arm_id": arm,
+            "cap_usd": 0.05,
+            "spent_usd": 0.049,
+            "held_usd": 0.001,
+            "est_usd": estimate,
+        }
+    ]
+    with pytest.raises(TopicError) as error:
+        execute(selected)
+    assert str(error.value) == (
+        f"{arm}: estimated ${estimate:g} plus $0.049 already spent "
+        "plus $0.001 held for interrupted requests exceeds arm cap $0.05"
+    )
+    assert (len(transport.calls), len(writer.seen)) == before
+    assert all(
+        not cell_path(run_dir, "access-01", candidate).exists()
+        for candidate in selected["profiles"]
+    )
+
+
 def test_explicit_resume_across_utc_midnight(topic_file, offline, capsys, monkeypatch):
     path, _ = topic_file(arms=["parallel.search", "exa.search"])
     plan, execute, writer, transport, state = offline

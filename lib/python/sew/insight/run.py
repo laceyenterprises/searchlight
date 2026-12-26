@@ -2589,6 +2589,9 @@ def plan_run(
     }
     assignments.update({arm: qids for arm, p in every.items() if p.terms_pending})
     previous = saved.get("assignments", {})
+    if saved.get("topic"):
+        # Topic runs assign every saved question to every pinned arm.
+        previous = dict.fromkeys(saved["arms"], saved["questions"])
     assigned = {
         arm: len(set(questions) | set(previous.get(arm, ())))
         for arm, questions in assignments.items()
