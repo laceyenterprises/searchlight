@@ -699,8 +699,10 @@ explains strict credit and cluster values and leaves the breadth-versus-synthesi
 ### 7c. Grok CLI and other arms
 
 - **Grok CLI** runs `grok-4.6` with the operator's login under `GROK_HOME`. The headless runner records
-  the reported model, usage, search and fetch calls, and final answer citations. Web search and fetch are
-  enabled. Subagents are disabled. [Grok CLI](https://www.npmjs.com/package/@xai-official/grok)
+  the reported model, usage totals, search and fetch calls, and final answer citations. When the stream
+  supplies complete per-message usage, the cell also saves `request_usage` with inclusive input, cached
+  input, output, optional reasoning tokens, and prompt size. Web search and fetch are enabled. Subagents
+  are disabled. [Grok CLI](https://www.npmjs.com/package/@xai-official/grok)
 
 - **OpenAI Responses** (`openai-responses.research`) runs `gpt-6.3-astra` in background mode with required
   `web_search`, high search context and a 30-call tool budget. Raw output retains consulted sources and

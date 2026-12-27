@@ -318,20 +318,22 @@ class QueryWriter:
             return None, {"status": "blocked_term", "model_calls": 0}
         return self.model.gap(payload)
 
-    def _guarded_writer(self, payload):
+    def _guarded_writer(self, payload, write):
         hit = self.guard.match(payload)
         if hit is not None:
             raise WriterReplyError(
                 f"query-writer request blocked by never_send term at index {hit}"
             )
-        return self.model(payload)
+        return write(payload)
 
     def _write(self, path, question, *, rewrite=False):
         if self.model.writer is None:
             raise TopicError("this topic requires a query writer")
+        usage = []
+        write = self.model.planner(usage)
         try:
             out = write_queries(
-                self._guarded_writer,
+                lambda payload: self._guarded_writer(payload, write),
                 self.plan["shared"],
                 question,
                 blocked_text=lambda text: self.guard.match(text) is not None,
@@ -360,6 +362,7 @@ class QueryWriter:
                 path,
                 {
                     **out,
+                    "usage": usage,
                     "question_id": question["id"],
                     "shared_sha256": self.plan["shared"].sha256,
                     "model": {

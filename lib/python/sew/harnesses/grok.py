@@ -5,6 +5,37 @@ from .registry import HarnessSpec
 UNAVAILABLE = "unavailable: Grok 1.0.70 search-arm tool isolation is not qualified"
 
 
+def request_usage(usage):
+    """Normalize one Messages usage record. Input excludes cache reads/writes."""
+    if any(
+        type(usage.get(key)) is not int or usage[key] < 0
+        for key in (
+            "input_tokens",
+            "output_tokens",
+        )
+    ):
+        return None
+    cached = usage.get("cache_read_input_tokens", 0)
+    writes = usage.get("cache_creation_input_tokens", 0)
+    if any(type(value) is not int or value < 0 for value in (cached, writes)):
+        return None
+    prompt = usage["input_tokens"] + cached + writes
+    row = {
+        "tokens_in": prompt,
+        "tokens_cached": cached,
+        "tokens_cache_write": writes,
+        "tokens_out": usage["output_tokens"],
+        "prompt_tokens": prompt,
+    }
+    details = usage.get("output_tokens_details")
+    reasoning = usage.get("reasoning_tokens")
+    if reasoning is None and isinstance(details, dict):
+        reasoning = details.get("reasoning_tokens", details.get("thinking_tokens"))
+    if type(reasoning) is int and reasoning >= 0:
+        row["reasoning_tokens"] = reasoning
+    return row
+
+
 def arm_spawn(*args, **kwargs):
     from sew.schema import SchemaError
 

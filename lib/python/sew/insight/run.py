@@ -331,7 +331,7 @@ class QueryModel:
         self._save(self.calls + 1)
         self.calls += 1
 
-    def _call(self, payload):
+    def _call(self, payload, *, record_attempt=None):
         from ..judge_transport import HarnessJudgeTransport
 
         if self.calls >= self.limit:
@@ -343,7 +343,11 @@ class QueryModel:
         self._count_call()
         try:
             if isinstance(self.model, HarnessJudgeTransport):
-                return self.model(payload, before_retry=self._count_call)
+                return self.model(
+                    payload,
+                    before_retry=self._count_call,
+                    record_attempt=record_attempt,
+                )
             return self.model(payload)
         finally:
             if calls := getattr(self.model, "claude_calls_by_provider", None):
@@ -353,6 +357,37 @@ class QueryModel:
     def __call__(self, payload):
         with self.lock:
             return self._call(payload)
+
+    def planner(self, calls):
+        """Return a query writer that collects usage for its saved query receipt."""
+        from ..judge_transport import HarnessJudgeTransport
+        from .cost import harness_usage_call
+
+        def record(launched):
+            served = getattr(self.model, "reported_models", ())
+            model = served[0] if len(served) == 1 else self.model_id
+            if launched:
+                calls.append(
+                    harness_usage_call(getattr(self.model, "usage", None) or {}, model)
+                )
+                calls.extend([None] * (launched - 1))
+
+        def write(payload):
+            with self.lock:
+                before, measured = self.calls, len(calls)
+                try:
+                    return self._call(payload, record_attempt=record)
+                finally:
+                    if (
+                        not isinstance(self.model, HarnessJudgeTransport)
+                        and self.calls > before
+                    ):
+                        record(1)
+                    calls.extend(
+                        [None] * max(0, self.calls - before - (len(calls) - measured))
+                    )
+
+        return write
 
     @cached_property
     def price_table(self):
@@ -3706,9 +3741,10 @@ def _run_plan(
         if path.is_file():
             continue  # The plan may predate a concurrent invocation that completed.
         check_study_day()
+        usage = []
         try:
             if units is None:
-                out = write_queries(model, shared, iset.question(qid))
+                out = write_queries(model.planner(usage), shared, iset.question(qid))
             else:
                 result, reply = units.writer(shared, iset.question(qid), model)
                 if reply is None or "writer_error" in reply:
@@ -3722,6 +3758,7 @@ def _run_plan(
                 if "writer_error" in reply:
                     raise WriterReplyError(reply["writer_error"])
                 out = reply["written"]
+                usage = result["usage"]
         except ModelCallLimit:
             raise InsightError(
                 "query writer reached --max-model-calls for this run"
@@ -3742,6 +3779,7 @@ def _run_plan(
             path,
             {
                 **out,
+                "usage": usage,
                 "question_id": qid,
                 "shared_sha256": shared.sha256,
                 "model": reply["model"]

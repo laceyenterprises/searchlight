@@ -2199,6 +2199,7 @@ def _insight_cost_receipt(args):
             reference_model=args.reference_model,
             price_table=args.price_table,
             plan_prices=args.plan_prices,
+            include_collection=args.include_collection,
         )
     except (OSError, PriceTableError, yaml.YAMLError) as exc:
         detail = str(exc) if isinstance(exc, PriceTableError) else type(exc).__name__
@@ -3190,6 +3191,11 @@ def build_parser() -> argparse.ArgumentParser:
     receipt.add_argument("--reference-model", default=REFERENCE_MODEL)
     receipt.add_argument("--price-table", type=Path)
     receipt.add_argument("--plan-prices", type=Path)
+    receipt.add_argument(
+        "--include-collection",
+        action="store_true",
+        help="show collection and cost per finished report",
+    )
     receipt.set_defaults(func=_insight_cost_receipt)
     spot = insight_sub.add_parser(
         "spot-check", help="measure reference-model agreement"
