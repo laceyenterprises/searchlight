@@ -16,7 +16,7 @@ _BOUNDARY = re.compile(r"([.!?。！？]+)[\"'’”»)\]]*(?=\s|$)|[。！？]+
 _ET_SEQ = re.compile(r"\bet\s+seq$", re.IGNORECASE)
 _PERIOD_TOKEN = re.compile(r"\b\w+(?:[.'’]\w+)*\Z")
 _CASE_INSENSITIVE_ABBREVIATIONS = frozenset(
-    "al cf e.g est etc fig i.e sect v vs".split()
+    "a.m al cf e.g etc i.e p.m v vs".split()
 )
 _CAPITALIZED_ABBREVIATIONS = frozenset(
     (
@@ -133,6 +133,10 @@ def _is_internal_boundary(prose, boundary):
         or (abbreviation == "seq" and _ET_SEQ.search(prose, 0, boundary.start()))
     ):
         return False
+    if abbreviation in {"est", "fig", "sect"} and token != "EST":
+        following = prose[boundary.end():].lstrip()[:1]
+        if following.islower() or following.isdigit() or following in {"§", "(", ","}:
+            return False
     if token[0].isupper() and abbreviation in _CAPITALIZED_ABBREVIATIONS:
         return False
     # A standalone "I" can end a sentence as a pronoun.
@@ -144,17 +148,22 @@ def _is_internal_boundary(prose, boundary):
 
 def _sentence_boundaries(text):
     # Map boundaries back to the original text so links and punctuation survive.
-    prose, offsets = [], []
+    prose, original_offsets = [], []
+
+    def append_segment(start, end):
+        for index in range(start, end):
+            normalized = unicodedata.normalize("NFKC", text[index])
+            prose.append(normalized)
+            original_offsets.extend([index] * len(normalized))
+
     end = 0
     for marker in _REMOVE_MARKERS.finditer(text):
-        offsets.extend(range(end, marker.start()))
+        append_segment(end, marker.start())
         end = marker.end()
-    offsets.extend(range(end, len(text)))
-    original_offsets = []
-    for index in offsets:
-        normalized = unicodedata.normalize("NFKC", text[index])
-        prose.append(normalized)
-        original_offsets.extend([index] * len(normalized))
+        if text[end : end + 1].isalnum():
+            prose.append(" ")
+            original_offsets.append(marker.start())
+    append_segment(end, len(text))
     plain = "".join(prose).rstrip()
     masked = _LINK.sub(
         lambda m: (
@@ -217,10 +226,11 @@ def repair_answer(answer):
         parts = list(_sentence_parts(item))
         extra = len(parts) - 1
         if extra > split_budget:
-            repaired.append(_join_item(item))
+            overflow = item if not split_budget else " ".join(parts[split_budget:])
+            parts[split_budget:] = [_join_item(overflow)]
             repairs.append("join_answer_item")
-        elif extra:
-            split_budget -= extra
+        if len(parts) > 1:
+            split_budget -= len(parts) - 1
             citations = []
             # Inherit only from a following sentence in the same answer item.
             split = []
@@ -238,6 +248,8 @@ def repair_answer(answer):
                         repairs.append("move_citation_markers")
             repaired.extend(reversed(split))
             repairs.append("split_answer_item")
+        elif extra:
+            repaired.extend(parts)
         elif ids := MARKER.findall(item):
             tail = _TRAILING.search(item)
             if not tail or "[c:" in item[: tail.start()]:
@@ -347,11 +359,13 @@ def _blind_evidence(body, claims, allowed, redact):
     return result
 
 
-def check_answer(answer, clusters, *, judge, arms, guidance="", failures=None):
+def check_answer(
+    answer, clusters, *, judge, arms, guidance="", failures=None, drop_failed_items=True
+):
     """Return sentence judgments and the first rejection, if any.
 
     When given a failures list, collect deterministic failures there and judge
-    the surviving items only if at least two remain.
+    surviving items only if recovery is enabled and at least two remain.
     """
     inputs = []
     for index, text in enumerate(answer, 1):
@@ -366,8 +380,8 @@ def check_answer(answer, clusters, *, judge, arms, guidance="", failures=None):
             if failures is None:
                 return [], feedback
             failures.append({"sentence": index, "reason": rule, "feedback": feedback})
-    if failures and len(inputs) < 2:
-        return [], failures[0]["feedback"]
+    if failures and (not drop_failed_items or len(inputs) < 2):
+        return [], "\n".join(failure["feedback"] for failure in failures)
 
     redact = _redact_stance_text(arms)
     judgments = []

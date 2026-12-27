@@ -16,11 +16,18 @@ class WorkerClassHostFailure(HostUnavailable):
     """The SDK could not obtain valid worker-class data from the host."""
 
 
-_SDK_HOST_FAILURES = {
-    "Worker class host service unavailable": "The worker class host service is unavailable.",
-    "Invalid worker class host response": "The worker class host returned an invalid response.",
-    "Invalid worker class route response": "The worker class host returned an invalid route.",
-}
+_SDK_SERVICE_UNAVAILABLE = "Worker class host service unavailable"
+# The SDK exposes credential refusals as a type, but resolution refusals as
+# these messages. Match only the known refusals and fail closed on other errors.
+_SDK_RESOLUTION_REFUSALS = (
+    "is unknown, disabled, or unavailable in the live registry",
+    "has conflicting or incomplete runtime profile policy",
+    "uses a harness this SDK cannot serve",
+    "does not declare a supported OAuth broker route",
+    "requires an API key or another forbidden fallback",
+    "has no matching token account declaration",
+    "does not allow the requested model",
+)
 
 
 def worker_class_sdk():
@@ -113,18 +120,37 @@ class WorkerClassRouter:
         self.switches = 0
 
     def _sdk_call(self, operation, *args, **kwargs):
-        try:
-            return operation(*args, **kwargs)
-        except self._sdk_host_unavailable as exc:
-            # Keep credential refusals with their per-class reasons and reset time.
-            if (
-                isinstance(exc, HostUnavailable)
-                or type(exc).__name__ == "WorkerClassUnavailable"
-            ):
-                raise
-            if message := _SDK_HOST_FAILURES.get(str(exc)):
-                raise WorkerClassHostFailure(message) from None
-            raise HostUnavailable("worker class host request unavailable") from None
+        for delay in (0, 0.1, 0.2):
+            if delay:
+                sleep(delay)
+            try:
+                return operation(*args, **kwargs)
+            except (TimeoutError, ConnectionError):
+                continue
+            except self._sdk_host_unavailable as exc:
+                if (
+                    isinstance(exc, WorkerClassHostFailure)
+                    or type(exc).__name__ == "WorkerClassUnavailable"
+                    or getattr(exc, "worker_class", None)
+                ):
+                    raise
+                message = str(exc)
+                if isinstance(args[0], str):
+                    prefix = f"Worker class {args[0]!r} "
+                    if (
+                        message.startswith(prefix)
+                        and message[len(prefix) :] in _SDK_RESOLUTION_REFUSALS
+                    ):
+                        raise HostUnavailable(
+                            "worker class host request unavailable"
+                        ) from None
+                if not message.startswith(_SDK_SERVICE_UNAVAILABLE):
+                    raise WorkerClassHostFailure(
+                        "The worker class host returned an invalid route."
+                        if message == "Invalid worker class route response"
+                        else "The worker class host returned an invalid response."
+                    ) from None
+        raise WorkerClassHostFailure("The worker class host service is unavailable.")
 
     def _order(self, config):
         candidates = list(config.candidates)
@@ -141,20 +167,14 @@ class WorkerClassRouter:
     def _capacity(self, candidates):
         if not candidates:
             return {}
-        return self._host_call(self.sdk.worker_class_capacity, candidates)
+        return self._sdk_call(
+            self.sdk.worker_class_capacity, candidates, consumer=self.consumer
+        )
 
     def _auth(self, name, model):
-        return self._host_call(self.sdk.worker_class_auth, [name], model=model)
-
-    def _host_call(self, operation, candidates, **options):
-        for delay in (0.1, 0.2):
-            try:
-                return self._sdk_call(
-                    operation, candidates, consumer=self.consumer, **options
-                )
-            except (TimeoutError, ConnectionError):
-                sleep(delay)
-        return self._sdk_call(operation, candidates, consumer=self.consumer, **options)
+        return self._sdk_call(
+            self.sdk.worker_class_auth, [name], consumer=self.consumer, model=model
+        )
 
     def _harness_refusal(self, role, harness):
         if harness not in HarnessJudgeTransport.SUPPORTED_HARNESSES:

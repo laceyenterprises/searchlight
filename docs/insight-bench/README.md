@@ -1046,9 +1046,17 @@ sew insight cost-receipt --run RUN --reference-model claude-fable-5-2
 ```
 
 The offline command reads grading unit usage and report rubric schedules. It
-excludes collection and writes `cost-receipt.json` and `cost-receipt.md` under
+writes `cost-receipt.json` and `cost-receipt.md` under
 `<run>/report/`. `--run` accepts a run directory or run ID. `--state-root`
 selects the state directory used to resolve an ID.
+
+Use `--include-collection` to add acquisition costs and a cost-per-finished-report
+table for each rubric plan. API totals use ledger spend when available. Native
+harness totals value the latest saved attempt per cell at API list rates.
+`band: unknown` means the saved token counts cannot identify the pricing band.
+The receipt shows an upper multiplier when the price table supplies one. Costs
+show as unavailable when usage or rates are missing, charges are unsettled, or
+API ledger spend cannot be attributed to the selected subset of cells.
 
 `--reference-model` defaults to `claude-fable-5-2`. The receipt prices the
 recorded tokens at each model's own rates and at the reference rate using

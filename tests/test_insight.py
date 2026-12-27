@@ -1282,3 +1282,34 @@ def test_cluster_valuation_context_digest_is_checked_after_supported_texts_disap
     assert not stale_valuation(judge, surviving, original)
     assert stale_valuation(judge, surviving, SimpleNamespace(context="New scope", baseline=original.baseline))
     assert stale_valuation(judge, surviving, SimpleNamespace(context=original.context, baseline={}))
+
+
+def test_query_writer_preserves_invalid_attempt_usage_on_resume(tmp_path):
+    class Writer:
+        usage = {"input": 10, "output": 2}
+
+        def __init__(self, reply):
+            self.reply = reply
+
+        def __call__(self, payload):
+            return self.reply
+
+    options = {
+        "arms": ["parallel.search"],
+        "question_ids": ["Q1"],
+        "extractor_model": "m-1",
+        "max_model_calls": 3,
+    }
+    plan, failed = _run(tmp_path, writer=lambda: Writer({}), **options)
+    assert failed["status_counts"] == {"failed": 1}
+    _, resumed = _run(
+        tmp_path,
+        writer=lambda: Writer(WRITTEN),
+        completed_statuses=frozenset({"ok", "empty", "refused"}),
+        **options,
+    )
+    assert resumed["status_counts"] == {"ok": 1}
+    directory = Path(plan["run_dir"]) / "query-writer"
+    usage = read_json(directory / "Q1.json")["usage"]
+    assert [call["tokens_in"] for call in usage] == [10, 10, 10]
+    assert not (directory / "Q1.failed-usage.json").exists()

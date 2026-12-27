@@ -961,8 +961,8 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
                     conflicts,
                     sources,
                     writer=brief_writer,
-                    checker=lambda answer, evidence: check_answer(
-                        answer, evidence, judge=citation_check, arms=arms
+                    checker=lambda answer, evidence, **options: check_answer(
+                        answer, evidence, judge=citation_check, arms=arms, **options
                     ),
                 )
 
@@ -988,8 +988,8 @@ def _run_steps(control, local, checkpoints, document, deployment, topic, units=N
                         if (url := claim["url"])
                     },
                     writer=brief_writer,
-                    checker=lambda answer, claims: check_answer(
-                        answer, claims, judge=citation_check, arms=arms
+                    checker=lambda answer, claims, **options: check_answer(
+                        answer, claims, judge=citation_check, arms=arms, **options
                     ),
                 )
 

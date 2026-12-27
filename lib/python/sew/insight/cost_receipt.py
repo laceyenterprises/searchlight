@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
-from math import fsum, isfinite
+from math import fsum, isclose, isfinite
 
 import yaml
 
@@ -517,14 +517,25 @@ def _collection(run_dir, table, on_date):
         arm: entry.get("profile", {})
         for arm, entry in manifest.get("profiles", {}).items()
     }
-    rows = [
-        _collection_cell(cell, profiles.get(cell["arm_id"], {}), ledger, table, on_date)
-        for _, cell in read_cells(run_dir, manifest)
-    ]
+    rows, subscription_gaps = [], {}
+    for _, cell in read_cells(run_dir, manifest):
+        row = _collection_cell(
+            cell, profiles.get(cell["arm_id"], {}), ledger, table, on_date
+        )
+        rows.append(row)
+        gap = cell.get("gap_call") or {}
+        if (
+            gap.get("model_calls")
+            and (gap.get("cost") or {}).get("basis") == "subscription"
+        ):
+            call = harness_usage_call(gap.get("usage") or {}, gap.get("model"))
+            subscription_gaps[row["question"], row["arm"]] = _model_work(
+                [call], table, on_date
+            )
     by_arm = defaultdict(list)
     for row in rows:
         by_arm[row["arm"]].append(row)
-    totals = {}
+    totals, unattributed_arms = {}, set()
     for arm in sorted(set(profiles) | by_arm.keys() | ledger.get("spent", {}).keys()):
         cells = by_arm[arm]
         native = profiles.get(arm, {}).get("harness") or any(
@@ -535,14 +546,17 @@ def _collection(run_dir, table, on_date):
             for key in ("pending", "unreconciled")
         )
         recorded = number(ledger.get("spent", {}).get(arm)) if not native else None
+        cell_total = _complete_sum(row["usd"] for row in cells) if cells else None
+        if recorded is not None and (
+            cell_total is None or not isclose(recorded, cell_total, abs_tol=1e-8)
+        ):
+            unattributed_arms.add(arm)
         totals[arm] = {
             "usd": None
             if unsettled
             else recorded
             if recorded is not None
-            else _complete_sum(row["usd"] for row in cells)
-            if cells
-            else None,
+            else cell_total,
             "basis": "ledger"
             if recorded is not None
             else "native list equivalent"
@@ -565,8 +579,15 @@ def _collection(run_dir, table, on_date):
     planner = {}
     for row in rows:
         question, arm = row["question"], row["arm"]
-        rewrite = _optional_json(run_dir / "query-writer" / question / f"{arm}.json")
-        amount = _model_work(rewrite.get("usage"), table, on_date) if rewrite else 0.0
+        rewrite_path = run_dir / "query-writer" / question / f"{arm}.json"
+        rewrite = _optional_json(rewrite_path)
+        failed_rewrite = rewrite_path.with_suffix(".failed-usage.json")
+        if rewrite:
+            amount = _model_work(rewrite.get("usage"), table, on_date)
+        elif failed_rewrite.is_file():
+            amount = _model_work(_optional_json(failed_rewrite), table, on_date)
+        else:
+            amount = 0.0
         if arm in needs_writer:
             if question not in planner:
                 shared = _optional_json(run_dir / "query-writer" / f"{question}.json")
@@ -578,7 +599,9 @@ def _collection(run_dir, table, on_date):
                     None if shared_usd is None else shared_usd / consumers[question],
                 )
             )
-        row["planner_usd"] = amount
+        row["planner_usd"] = _complete_sum(
+            (amount, subscription_gaps.get((question, arm), 0.0))
+        )
 
     finished = []
     schedules = {path: read_json(path) for path in _rubric_schedules(run_dir)}
@@ -611,9 +634,14 @@ def _collection(run_dir, table, on_date):
                 manifest.get("assignments", {}).get(arm, questions)
             )
             covering = planned <= {row["question"] for row in selected}
+            unattributed = (
+                len(selected) != len(by_arm[arm]) and arm in unattributed_arms
+            )
             collection = (
                 totals[arm]["usd"]
                 if len(selected) == len(by_arm[arm]) and arm in totals
+                else None
+                if unattributed
                 else _complete_sum(row["usd"] for row in selected)
             )
             planner_usd = _complete_sum(row["planner_usd"] for row in selected)
@@ -645,6 +673,13 @@ def _collection(run_dir, table, on_date):
                     "collection_usd": collection if covering else None,
                     "planner_usd": planner_usd if covering else None,
                     "writer_usd": writer_usd,
+                    **(
+                        {
+                            "collection_reason": "ledger spend cannot be attributed to the selected cells"
+                        }
+                        if unattributed
+                        else {}
+                    ),
                     "usd_per_finished_report": total / len(produced)
                     if produced and total is not None
                     else None,
@@ -655,6 +690,7 @@ def _collection(run_dir, table, on_date):
         "cells": rows,
         "by_arm": totals,
         "finished_reports": finished,
+        "native_attempt_basis": "latest saved attempt per cell",
         "native_rates": {
             model: _rates(table, model, on_date) for model in sorted(models)
         },
@@ -676,7 +712,7 @@ def _collection_markdown(collection):
         "",
         "## Collection",
         "",
-        "API figures use recorded spend. Native harness figures price recorded model tokens at API list rates.",
+        "API figures use recorded spend. Native harness figures price the latest saved attempt per cell at API list rates.",
         "",
         "| Setup | Collection USD | Basis |",
         "| --- | ---: | --- |",
@@ -696,7 +732,7 @@ def _collection_markdown(collection):
         "",
         "## Cost per finished report",
         "",
-        "Each rubric plan divides setup costs for its selected questions by the number of reports produced. Shared query planning is split equally across the cells that use it.",
+        "Each rubric plan divides setup costs for its selected questions by the number of reports produced. Shared query planning is split equally across the cells that use it. API subset costs are unavailable when the ledger does not reconcile with the saved cells.",
         "",
         "| Plan | Setup | Reports | Collection | Query planner | Fixed writer | Cost per finished report |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: |",

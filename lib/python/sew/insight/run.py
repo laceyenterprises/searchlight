@@ -3741,7 +3741,8 @@ def _run_plan(
         if path.is_file():
             continue  # The plan may predate a concurrent invocation that completed.
         check_study_day()
-        usage = []
+        failed_usage = path.with_suffix(".failed-usage.json")
+        usage = read_json(failed_usage) if failed_usage.is_file() else []
         try:
             if units is None:
                 out = write_queries(model.planner(usage), shared, iset.question(qid))
@@ -3756,9 +3757,11 @@ def _run_plan(
                         {"reason": "unit_" + result["status"], "question_id": qid}
                     )
                 if "writer_error" in reply:
+                    # A later run may recollect the same terminal unit.
+                    usage = [None]
                     raise WriterReplyError(reply["writer_error"])
+                usage.extend(result["usage"])
                 out = reply["written"]
-                usage = result["usage"]
         except ModelCallLimit:
             raise InsightError(
                 "query writer reached --max-model-calls for this run"
@@ -3773,6 +3776,7 @@ def _run_plan(
                 }
             )
         except WriterReplyError as exc:
+            save_json(failed_usage, usage)
             invalid_questions[qid] = str(exc)
             continue
         save_json(
@@ -3797,6 +3801,7 @@ def _run_plan(
                 },
             },
         )
+        failed_usage.unlink(missing_ok=True)
         if units is not None:
             model.set_active_writer(None)
 
