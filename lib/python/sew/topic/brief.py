@@ -919,7 +919,7 @@ def brief_topic_run(
             write_json(manifest_path, manifest, private=private)
         return brief
     except (ModelCallLimit, TopicError) as exc:
-        if rejected is not None and (rejected or destinations[-1].is_file()):
+        if rejected:
             try:
                 write_artifacts(
                     destinations[-1:],

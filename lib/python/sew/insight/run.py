@@ -3763,10 +3763,14 @@ def _run_plan(
                 usage.extend(result["usage"])
                 out = reply["written"]
         except ModelCallLimit:
+            if usage:
+                save_json(failed_usage, usage)
             raise InsightError(
                 "query writer reached --max-model-calls for this run"
             ) from None
         except WorkerClassStop as exc:
+            if usage:
+                save_json(failed_usage, usage)
             return summary(
                 {
                     "reason": "worker_class_stopped",

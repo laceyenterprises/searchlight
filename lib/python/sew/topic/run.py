@@ -350,6 +350,8 @@ class QueryWriter:
                 ),
             )
         except ModelCallLimit:
+            if usage:
+                write_json(failed_usage, usage, private=self.private, durable=True)
             raise TopicError(
                 "query writer reached --max-model-calls for this run"
             ) from None

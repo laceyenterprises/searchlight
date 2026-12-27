@@ -162,6 +162,8 @@ def test_split_cited_sentence_accepts_abbreviations(body):
         "The rule applies. It has exceptions",
         "The entry is ID. It has exceptions",
         "The entry is id. It has exceptions",
+        "The window closes at 5 p.m. Late filings are rejected",
+        "The office opens at 8 a.m. Visitors must sign in",
     ],
 )
 def test_split_cited_sentence_rejects_multiple_sentences(body):
@@ -1958,3 +1960,17 @@ def test_brief_keeps_rejected_replies_when_model_budget_aborts(graded_run, stub_
     sidecar = graded_run / "brief" / "rejected-replies.jsonl"
     assert json.loads(sidecar.read_text())["reply"] == replay
     assert not (sidecar.parent / "brief.json").exists()
+
+
+def test_brief_keeps_prior_rejected_replies_when_rerun_aborts(graded_run, stub_models):
+    replay = {**REPLY, "answer": ["Uncited.", ANSWER[1]]}
+    _brief(graded_run, *stub_models(replies=[replay]))
+    brief = graded_run / "brief" / "brief.json"
+    sidecar = brief.with_name("rejected-replies.jsonl")
+    prior_brief, prior_replies = brief.read_bytes(), sidecar.read_bytes()
+
+    with pytest.raises(TopicError, match="--max-model-calls"):
+        _brief(graded_run, *stub_models(), max_model_calls=1)
+
+    assert brief.read_bytes() == prior_brief
+    assert sidecar.read_bytes() == prior_replies

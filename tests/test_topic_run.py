@@ -982,23 +982,27 @@ def test_query_writer_boot_relaunch_respects_the_persisted_cap(topic_file, offli
     assert read_json(Path(prepared["run_dir"]) / "model-calls.json")["calls"] == 1
 
 
-def test_topic_query_writer_preserves_invalid_attempt_usage_on_resume(
-    topic_file, offline
-):
+@pytest.mark.parametrize("limited", [False, True])
+def test_topic_query_writer_preserves_invalid_attempt_usage_on_resume(topic_file, offline, limited):
     path, _ = topic_file()
     plan, execute, writer, _, _ = offline
     writer.usage = {"input": 10, "output": 2}
-    prepared = plan(path, questions=["hours-01"])
-    failed = execute(prepared, {}, {})
-    assert failed["status_counts"] == {"failed": 1}
+    prepared = plan(path, questions=["hours-01"], max_model_calls=1 if limited else 3)
     run_dir = Path(prepared["run_dir"])
-    # Retry the failed cell explicitly. An ordinary resume keeps it.
-    cell_path(run_dir, "hours-01", "parallel.search").unlink()
+    if limited:
+        with pytest.raises(TopicError, match="query writer reached --max-model-calls"):
+            execute(prepared, {})
+    else:
+        failed = execute(prepared, {}, {})
+        assert failed["status_counts"] == {"failed": 1}
+        # Retry the failed cell explicitly. An ordinary resume keeps it.
+        cell_path(run_dir, "hours-01", "parallel.search").unlink()
     resumed = execute(
-        plan(path, questions=["hours-01"], run_id=prepared["run_id"]), CLEAN
+        plan(path, questions=["hours-01"], run_id=prepared["run_id"], max_model_calls=3),
+        CLEAN,
     )
     assert resumed["status_counts"] == {"ok": 1}
     directory = run_dir / "query-writer"
     usage = read_json(directory / "hours-01.json")["usage"]
-    assert [call["tokens_in"] for call in usage] == [10, 10, 10]
+    assert [call["tokens_in"] for call in usage] == [10] * (2 if limited else 3)
     assert not (directory / "hours-01.failed-usage.json").exists()

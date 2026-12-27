@@ -325,7 +325,8 @@ def test_null_request_usage_prices_short_aggregate_without_band_warning():
 
 
 @pytest.mark.parametrize(
-    "writer_source", ["current-plan", "unmeasured", "reused", "reused-unmeasured"]
+    "writer_source",
+    ["current-plan", "unmeasured", "reused", "reused-unmeasured", "failed-shared"],
 )
 def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source):
     reuse_writer = writer_source.startswith("reused")
@@ -383,7 +384,11 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source)
         )
     planner = _unit("claude-fable-5-2", "a")["usage"]
     for question in ("q1", "q2"):
-        write_json(run / "query-writer" / f"{question}.json", {"usage": planner})
+        path = run / "query-writer" / f"{question}.json"
+        if writer_source == "failed-shared":
+            write_json(path.with_suffix(".failed-usage.json"), planner)
+        else:
+            write_json(path, {"usage": planner})
     plan = run / "report-rubric" / "report-quality-v1" / "plan"
     writer = _unit("claude-fable-5-2", "b", role="writer")
     writer["writer_jobs"] = {"b" * 64: ["q1", search]}
@@ -466,15 +471,19 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source)
 
 
 @pytest.mark.parametrize("gap_basis", ["subscription", "api", "missing usage"])
+@pytest.mark.parametrize("unsettled", [None, "pending", "unreconciled"])
 def test_subscription_gap_is_priced_and_unattributed_ledger_subset_is_unavailable(
-    fixture, capsys, gap_basis
+    fixture, capsys, gap_basis, unsettled
 ):
     run, _ = fixture
     arm = "exa.search"
     write_json(
         run / "manifest.json", {"profiles": {arm: {"profile": {"followup": True}}}}
     )
-    write_json(run / "ledger.json", {"spent": {arm: 0.30}})
+    ledger = {"spent": {arm: 0.30}}
+    if unsettled:
+        ledger = {"spent": {arm: 0.20}, unsettled: {"arm_id": arm}}
+    write_json(run / "ledger.json", ledger)
     for question in ("q1", "q2"):
         write_json(
             run / "cells" / question / f"{arm}.json",
@@ -518,11 +527,12 @@ def test_subscription_gap_is_priced_and_unattributed_ledger_subset_is_unavailabl
         == 0
     )
     receipt = read_json(run / "report" / "cost-receipt.json")["collection"]
-    assert receipt["by_arm"][arm]["usd"] == 0.30
+    assert receipt["by_arm"][arm]["usd"] == (None if unsettled else 0.30)
     assert "latest saved attempt per cell" in capsys.readouterr().out
     [report] = receipt["finished_reports"]
     assert report["collection_usd"] is None
-    assert "ledger spend" in report["collection_reason"]
+    if not unsettled:
+        assert "ledger spend" in report["collection_reason"]
     assert report["usd_per_finished_report"] is None
     planner = 4 + 0.04 + 3 + 8
     if gap_basis == "missing usage":

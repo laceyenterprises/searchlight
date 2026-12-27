@@ -16,7 +16,10 @@ _BOUNDARY = re.compile(r"([.!?。！？]+)[\"'’”»)\]]*(?=\s|$)|[。！？]+
 _ET_SEQ = re.compile(r"\bet\s+seq$", re.IGNORECASE)
 _PERIOD_TOKEN = re.compile(r"\b\w+(?:[.'’]\w+)*\Z")
 _CASE_INSENSITIVE_ABBREVIATIONS = frozenset(
-    "a.m al cf e.g etc i.e p.m v vs".split()
+    "al cf e.g etc i.e v vs".split()
+)
+_TIME_ZONE = re.compile(
+    r"(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii|UTC|GMT|[ECMP][DS]T)\b"
 )
 _CAPITALIZED_ABBREVIATIONS = frozenset(
     (
@@ -127,6 +130,13 @@ def _is_internal_boundary(prose, boundary):
         return True
     token = match.group()
     abbreviation = token.casefold().replace("’", "'")
+    if abbreviation in {"a.m", "p.m"}:
+        following = prose[boundary.end():].lstrip()
+        return not (
+            following[:1].islower()
+            or following[:1] in {"(", ","}
+            or _TIME_ZONE.match(following)
+        )
     if (
         token == "Id"
         or abbreviation in _CASE_INSENSITIVE_ABBREVIATIONS

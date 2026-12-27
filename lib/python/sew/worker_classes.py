@@ -135,7 +135,7 @@ class WorkerClassRouter:
                 ):
                     raise
                 message = str(exc)
-                if isinstance(args[0], str):
+                if args and isinstance(args[0], str):
                     prefix = f"Worker class {args[0]!r} "
                     if (
                         message.startswith(prefix)

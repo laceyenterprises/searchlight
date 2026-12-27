@@ -1284,7 +1284,8 @@ def test_cluster_valuation_context_digest_is_checked_after_supported_texts_disap
     assert stale_valuation(judge, surviving, SimpleNamespace(context=original.context, baseline={}))
 
 
-def test_query_writer_preserves_invalid_attempt_usage_on_resume(tmp_path):
+@pytest.mark.parametrize("limited", [False, True])
+def test_query_writer_preserves_invalid_attempt_usage_on_resume(tmp_path, limited):
     class Writer:
         usage = {"input": 10, "output": 2}
 
@@ -1298,18 +1299,23 @@ def test_query_writer_preserves_invalid_attempt_usage_on_resume(tmp_path):
         "arms": ["parallel.search"],
         "question_ids": ["Q1"],
         "extractor_model": "m-1",
-        "max_model_calls": 3,
     }
-    plan, failed = _run(tmp_path, writer=lambda: Writer({}), **options)
-    assert failed["status_counts"] == {"failed": 1}
+    if limited:
+        plan = _plan(tmp_path, max_model_calls=1, **options)
+        with pytest.raises(InsightError, match="query writer reached --max-model-calls"):
+            _run(tmp_path, writer=lambda: Writer({}), max_model_calls=1, **options)
+    else:
+        plan, failed = _run(tmp_path, writer=lambda: Writer({}), max_model_calls=3, **options)
+        assert failed["status_counts"] == {"failed": 1}
     _, resumed = _run(
         tmp_path,
         writer=lambda: Writer(WRITTEN),
         completed_statuses=frozenset({"ok", "empty", "refused"}),
+        max_model_calls=3,
         **options,
     )
     assert resumed["status_counts"] == {"ok": 1}
     directory = Path(plan["run_dir"]) / "query-writer"
     usage = read_json(directory / "Q1.json")["usage"]
-    assert [call["tokens_in"] for call in usage] == [10, 10, 10]
+    assert [call["tokens_in"] for call in usage] == [10] * (2 if limited else 3)
     assert not (directory / "Q1.failed-usage.json").exists()

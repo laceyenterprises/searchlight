@@ -1965,6 +1965,20 @@ def test_worker_class_call_retries_transient_capacity_errors(class_host, monkeyp
     assert delays == [0.1, 0.2]
 
 
+def test_worker_class_sdk_classifies_keyword_only_host_errors(class_host):
+    from threading import RLock
+
+    from sew.worker_classes import WorkerClassHostFailure, WorkerClassRouter
+
+    router = WorkerClassRouter({}, "fixture", RLock(), {}, lambda: None)
+
+    def operation(*, worker_class):
+        raise router._sdk_host_unavailable("Invalid worker class route response")
+
+    with pytest.raises(WorkerClassHostFailure, match="returned an invalid route"):
+        router._sdk_call(operation, worker_class="class-a")
+
+
 @pytest.mark.parametrize("live", [False, True])
 def test_persona_run_refuses_codex_worker_before_auth(class_host, monkeypatch, capsys, live):
     from sew.persona import catalog

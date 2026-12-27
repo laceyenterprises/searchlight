@@ -535,15 +535,14 @@ def _collection(run_dir, table, on_date):
     by_arm = defaultdict(list)
     for row in rows:
         by_arm[row["arm"]].append(row)
+    unsettled_arms = {
+        (ledger.get(key) or {}).get("arm_id") for key in ("pending", "unreconciled")
+    }
     totals, unattributed_arms = {}, set()
     for arm in sorted(set(profiles) | by_arm.keys() | ledger.get("spent", {}).keys()):
         cells = by_arm[arm]
         native = profiles.get(arm, {}).get("harness") or any(
             row["basis"] == "native list equivalent" for row in cells
-        )
-        unsettled = any(
-            (ledger.get(key) or {}).get("arm_id") == arm
-            for key in ("pending", "unreconciled")
         )
         recorded = number(ledger.get("spent", {}).get(arm)) if not native else None
         cell_total = _complete_sum(row["usd"] for row in cells) if cells else None
@@ -553,7 +552,7 @@ def _collection(run_dir, table, on_date):
             unattributed_arms.add(arm)
         totals[arm] = {
             "usd": None
-            if unsettled
+            if arm in unsettled_arms
             else recorded
             if recorded is not None
             else cell_total,
@@ -590,8 +589,14 @@ def _collection(run_dir, table, on_date):
             amount = 0.0
         if arm in needs_writer:
             if question not in planner:
-                shared = _optional_json(run_dir / "query-writer" / f"{question}.json")
-                planner[question] = _model_work(shared.get("usage"), table, on_date)
+                shared_path = run_dir / "query-writer" / f"{question}.json"
+                shared = _optional_json(shared_path)
+                calls = (
+                    shared.get("usage")
+                    if shared
+                    else _optional_json(shared_path.with_suffix(".failed-usage.json"))
+                )
+                planner[question] = _model_work(calls, table, on_date)
             shared_usd = planner[question]
             amount = _complete_sum(
                 (
@@ -638,7 +643,9 @@ def _collection(run_dir, table, on_date):
                 len(selected) != len(by_arm[arm]) and arm in unattributed_arms
             )
             collection = (
-                totals[arm]["usd"]
+                None
+                if arm in unsettled_arms
+                else totals[arm]["usd"]
                 if len(selected) == len(by_arm[arm]) and arm in totals
                 else None
                 if unattributed
