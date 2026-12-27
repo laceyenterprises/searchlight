@@ -2045,6 +2045,8 @@ def test_host_rubric_reports_sdk_service_failure(host_rubric_args, class_host, m
             "Invalid worker class host response",
             "The worker class host returned an invalid response.",
         ),
+        ("worker class endpoint returned a malformed document",
+         "The worker class host returned an invalid response."),
     ],
 )
 @pytest.mark.parametrize("phase", ["chain", "initial", "pinned_fallback"])
@@ -2163,7 +2165,7 @@ def test_host_rubric_reports_all_refusals_when_sdk_cannot_resolve_fallback(
 
     def resolve_with_unsupported_fallback(name, *, model=None):
         if name == "class-c":
-            raise sdk_host.HostUnavailable("unsupported harness")
+            raise sdk_host.HostUnavailable("Worker class 'class-c' uses a harness this SDK cannot serve")
         return resolve(name, model=model)
 
     monkeypatch.setattr(
@@ -2407,7 +2409,7 @@ def rubric_deadline_stage(tmp_path, monkeypatch):
         model_factory=model_factory, worker_models={role.candidates[0]: {role.model}}
     ) as kernel:
 
-        def stage(timeout, count, name="split"):
+        def stage(timeout, count, name="split", stage_name="coverage"):
             config = rubric_units.RubricKernel(kernel, {"judge": "fixture"}, timeout)
             run = tmp_path / name
             checkpoint = run / "checkpoint"
@@ -2428,7 +2430,7 @@ def rubric_deadline_stage(tmp_path, monkeypatch):
             tasks = [
                 rubric.RubricTask(
                     "primary",
-                    "coverage",
+                    stage_name,
                     (index,),
                     {"response_contract": {"present": [f"fact-{index}"]}},
                 )
@@ -2536,3 +2538,100 @@ def test_rubric_deadline_refuses_impossible_task_before_submission(
         units, tasks = stage(601, 4)
         list(units.batch(tasks))
     assert submissions == []
+
+
+@pytest.mark.parametrize("timeout, sizes", [(300, [2, 1]), (600, [1, 1, 1])])
+def test_rubric_deadline_chunks_claim_inventory(rubric_deadline_stage, timeout, sizes):
+    stage, _, _ = rubric_deadline_stage
+    units, tasks = stage(timeout, 3, stage_name="claim_inventory")
+    pending = {task.key(units.pins[task.role]): task for task in tasks}
+    plans = list(units._plans(pending))
+    assert [len(chunk) for _, chunk in plans] == sizes
+    assert [item.unit["budget"]["max_calls"] for item, _ in plans] == [
+        6 * size for size in sizes
+    ]
+    assert plans[0][0].unit["budget"]["deadline_seconds"] == 3600
+
+
+def test_rubric_deadline_replans_failed_oversized_bundle(
+    rubric_deadline_stage, monkeypatch
+):
+    from sew.insight import rubric_units
+    from sew.kernel import run_units
+
+    stage, kernel, _ = rubric_deadline_stage
+    units, tasks = stage(400, 4)
+    pending = {task.key(units.pins[task.role]): task for task in tasks}
+
+    def fail_model(*_):
+        raise RuntimeError("fixture failure")
+
+    with monkeypatch.context() as old:
+        old.setattr(rubric_units, "MAX_DEADLINE_SECONDS", 4800)
+        [(oversized, _)] = units._plans(pending.copy())
+        old.setattr(kernel, "_model_factory", fail_model)
+        [(_, result)] = run_units(kernel, "searchlight", [oversized], poll_seconds=0.01)
+    assert result["status"] == "failed"
+    plans = list(units._plans(pending.copy()))
+    assert not oversized.bundle_dir.parent.exists()
+    assert units.meter.units[oversized.unit["unit_id"]]["status"] == "failed"
+    assert [len(chunk) for _, chunk in plans] == [3, 1]
+    assert [key for _, chunk in plans for key in chunk] == list(pending)
+    assert all(item.unit["budget"]["deadline_seconds"] <= 3600 for item, _ in plans)
+
+
+def test_rubric_deadline_refuses_cap_below_budget_floor(
+    rubric_deadline_stage, monkeypatch
+):
+    from sew.insight import rubric_units
+
+    stage, _, _ = rubric_deadline_stage
+    units, tasks = stage(100, 1)
+    monkeypatch.setattr(rubric_units, "MAX_DEADLINE_SECONDS", 1799)
+    with pytest.raises(rubric_units.RubricDeadlineError, match="single coverage task"):
+        list(units.batch(tasks))
+
+
+@pytest.mark.parametrize(
+    "operation",
+    [
+        "worker_class_chain",
+        "resolve_worker_class",
+        "worker_class_capacity",
+        "worker_class_auth",
+    ],
+)
+def test_worker_class_retries_transient_sdk_failure(class_host, monkeypatch, operation):
+    import sys
+    from threading import RLock
+    from types import SimpleNamespace
+
+    from sew.worker_classes import WorkerClassRole, WorkerClassRouter
+
+    class SDKUnavailable(RuntimeError):
+        pass
+
+    monkeypatch.setitem(
+        sys.modules,
+        "agent_os_app_sdk.host",
+        SimpleNamespace(HostUnavailable=SDKUnavailable),
+    )
+    delays = []
+    monkeypatch.setattr("sew.worker_classes.sleep", delays.append)
+    original = getattr(class_host, operation)
+
+    def temporarily_unavailable(*args, **kwargs):
+        if len(delays) < 2:
+            raise SDKUnavailable("Worker class host service unavailable (restarting)")
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(class_host, operation, temporarily_unavailable)
+    router = WorkerClassRouter(
+        {"judge": WorkerClassRole(("class-a",), "shared")},
+        "fixture",
+        RLock(),
+        {},
+        lambda: None,
+    )
+    assert router.bind("judge")["worker_class"] == "class-a"
+    assert delays == [0.1, 0.2]

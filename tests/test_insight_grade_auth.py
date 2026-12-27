@@ -1378,6 +1378,61 @@ def test_codex_resumes_partial_per_result_extraction(
     assert all(resumed.count(prompt) == 1 for prompt in refused)
 
 
+def test_worker_class_host_pause_resumes_partial_extraction(
+    tmp_path, codex_grade, class_host, monkeypatch, capsys
+):
+    from sew.worker_classes import WorkerClassHostFailure
+
+    broker, command = codex_grade
+    command = command[:6] + [
+        "--extraction",
+        "extract-v2",
+        "--extractor-worker-class",
+        "class-b",
+        "--judge-worker-class",
+        "class-a",
+    ]
+    cell_path = min((tmp_path / "cells").glob("*/*.json"))
+    cell = read_json(cell_path)
+    first = cell["items"][0]
+    cell["items"].append({**first, "url": first["url"] + "?part=2"})
+    write_json(cell_path, cell)
+    select = class_host.worker_class_auth
+    pause = True
+
+    def auth(candidates, **options):
+        if pause and candidates == ["class-b"] and broker.launches:
+            raise WorkerClassHostFailure("Fixture worker class host outage.")
+        binding = select(candidates, **options)
+        return {
+            **broker.auth(
+                binding["harness"], model=binding["model"], provider=binding["provider"]
+            ),
+            **binding,
+        }
+
+    monkeypatch.setattr(class_host, "worker_class_auth", auth)
+    assert cli.main(command) == 2
+    assert "Fixture worker class host outage." in capsys.readouterr().err
+    [(_, stage, completed)] = broker.launches
+    assert stage == "extract"
+    tree = tmp_path / "grading-extract-v2"
+    assert len(list(tree.glob("**/pending/*.json"))) == 1
+    assert (
+        read_json(tree / "grading.json")["grading_cost"]["by_role"]["extractor"][
+            "calls"
+        ]
+        == 1
+    )
+    pause = False
+    broker.launches.clear()
+    assert cli.main([*command, "--resume"]) == 0
+    resumed = [prompt for _, stage, prompt in broker.launches if stage == "extract"]
+    assert len(resumed) == 3
+    assert completed not in resumed
+    assert not list(tree.glob("**/pending/*.json"))
+
+
 @pytest.mark.parametrize("interruption", [None, "timed_out", "budget_killed"])
 def test_codex_refusal_ignores_transient_stderr_429(interruption):
     reconnect = {"event": {"type": "error", "message": "Reconnecting..."}}
@@ -1908,6 +1963,45 @@ def test_worker_class_call_retries_transient_capacity_errors(class_host, monkeyp
     monkeypatch.setattr(class_host, "worker_class_capacity", capacity)
     assert router.call("judge", lambda current: current) is binding
     assert delays == [0.1, 0.2]
+
+
+def test_worker_class_sdk_classifies_keyword_only_host_errors(class_host):
+    from threading import RLock
+
+    from sew.worker_classes import WorkerClassHostFailure, WorkerClassRouter
+
+    router = WorkerClassRouter({}, "fixture", RLock(), {}, lambda: None)
+
+    def operation(*, worker_class):
+        raise router._sdk_host_unavailable("Invalid worker class route response")
+
+    with pytest.raises(WorkerClassHostFailure, match="returned an invalid route"):
+        router._sdk_call(operation, worker_class="class-a")
+
+
+def test_worker_class_auth_resolution_refusal_is_a_credential_failure(class_host, monkeypatch):
+    from threading import RLock
+    from types import SimpleNamespace
+
+    from sew.judge_transport import JudgeTransportError
+    from sew.worker_classes import WorkerClassRole, WorkerClassRouter
+
+    router = WorkerClassRouter(
+        {"judge": WorkerClassRole(("class-a",), None)},
+        "fixture", RLock(), {}, lambda: None,
+    )
+    binding = router.bind("judge")
+
+    def auth(names, **kwargs):
+        assert names == ["class-a"]
+        raise router._sdk_host_unavailable(
+            "Worker class 'class-a' is unknown, disabled, or unavailable in the live registry"
+        )
+
+    monkeypatch.setattr(class_host, "worker_class_auth", auth)
+    transport = router.transport("judge", binding, SimpleNamespace)
+    with pytest.raises(JudgeTransportError, match="harness_auth_failed"):
+        transport.worker_class_auth()
 
 
 @pytest.mark.parametrize("live", [False, True])

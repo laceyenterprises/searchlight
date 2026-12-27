@@ -16,12 +16,15 @@ _BOUNDARY = re.compile(r"([.!?。！？]+)[\"'’”»)\]]*(?=\s|$)|[。！？]+
 _ET_SEQ = re.compile(r"\bet\s+seq$", re.IGNORECASE)
 _PERIOD_TOKEN = re.compile(r"\b\w+(?:[.'’]\w+)*\Z")
 _CASE_INSENSITIVE_ABBREVIATIONS = frozenset(
-    "al cf e.g est etc fig i.e sect v vs".split()
+    "al cf e.g etc i.e v vs".split()
+)
+_TIME_ZONE = re.compile(
+    r"(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii|UTC|GMT|[ECMP][DS]?T|AK[DS]?T|HS?T)\b"
 )
 _CAPITALIZED_ABBREVIATIONS = frozenset(
     (
         "stat rev ann comp gen bus prof civ proc pen gov lab ct app supp fed reg "
-        "cir dist sec art ch pub no nos vol pt cl ass'n dep't dept "
+        "cir dist sec art ch pub no nos vol pt cl ass'n dep't dept fig sect "
         "inc corp co ltd bros mr ms mrs dr jr sr st "
         "ala ariz ark cal calif colo conn del fla ga ill ind kan ky la mass md me mich "
         "minn miss mo mont neb nev okla or ore pa tenn tex va vt wash wis wyo haw "
@@ -127,12 +130,23 @@ def _is_internal_boundary(prose, boundary):
         return True
     token = match.group()
     abbreviation = token.casefold().replace("’", "'")
+    if abbreviation in {"a.m", "p.m"}:
+        following = prose[boundary.end():].lstrip()
+        return not (
+            following[:1].islower()
+            or following[:1] in {"(", ","}
+            or _TIME_ZONE.match(following)
+        )
     if (
         token == "Id"
         or abbreviation in _CASE_INSENSITIVE_ABBREVIATIONS
         or (abbreviation == "seq" and _ET_SEQ.search(prose, 0, boundary.start()))
     ):
         return False
+    if abbreviation in {"est", "fig", "sect"} and token != "EST":
+        following = prose[boundary.end():].lstrip()[:1]
+        if following.islower() or following.isdigit() or following in {"§", "(", ","}:
+            return False
     if token[0].isupper() and abbreviation in _CAPITALIZED_ABBREVIATIONS:
         return False
     # A standalone "I" can end a sentence as a pronoun.
@@ -144,17 +158,22 @@ def _is_internal_boundary(prose, boundary):
 
 def _sentence_boundaries(text):
     # Map boundaries back to the original text so links and punctuation survive.
-    prose, offsets = [], []
+    prose, original_offsets = [], []
+
+    def append_segment(start, end):
+        for index in range(start, end):
+            normalized = unicodedata.normalize("NFKC", text[index])
+            prose.append(normalized)
+            original_offsets.extend([index] * len(normalized))
+
     end = 0
     for marker in _REMOVE_MARKERS.finditer(text):
-        offsets.extend(range(end, marker.start()))
+        append_segment(end, marker.start())
         end = marker.end()
-    offsets.extend(range(end, len(text)))
-    original_offsets = []
-    for index in offsets:
-        normalized = unicodedata.normalize("NFKC", text[index])
-        prose.append(normalized)
-        original_offsets.extend([index] * len(normalized))
+        if text[end : end + 1].isalnum():
+            prose.append(" ")
+            original_offsets.append(marker.start())
+    append_segment(end, len(text))
     plain = "".join(prose).rstrip()
     masked = _LINK.sub(
         lambda m: (
@@ -217,10 +236,11 @@ def repair_answer(answer):
         parts = list(_sentence_parts(item))
         extra = len(parts) - 1
         if extra > split_budget:
-            repaired.append(_join_item(item))
+            overflow = item if not split_budget else " ".join(parts[split_budget:])
+            parts[split_budget:] = [_join_item(overflow)]
             repairs.append("join_answer_item")
-        elif extra:
-            split_budget -= extra
+        if len(parts) > 1:
+            split_budget -= len(parts) - 1
             citations = []
             # Inherit only from a following sentence in the same answer item.
             split = []
@@ -238,6 +258,8 @@ def repair_answer(answer):
                         repairs.append("move_citation_markers")
             repaired.extend(reversed(split))
             repairs.append("split_answer_item")
+        elif extra:
+            repaired.extend(parts)
         elif ids := MARKER.findall(item):
             tail = _TRAILING.search(item)
             if not tail or "[c:" in item[: tail.start()]:
@@ -347,11 +369,13 @@ def _blind_evidence(body, claims, allowed, redact):
     return result
 
 
-def check_answer(answer, clusters, *, judge, arms, guidance="", failures=None):
+def check_answer(
+    answer, clusters, *, judge, arms, guidance="", failures=None, drop_failed_items=True
+):
     """Return sentence judgments and the first rejection, if any.
 
     When given a failures list, collect deterministic failures there and judge
-    the surviving items only if at least two remain.
+    surviving items only if recovery is enabled and at least two remain.
     """
     inputs = []
     for index, text in enumerate(answer, 1):
@@ -366,8 +390,8 @@ def check_answer(answer, clusters, *, judge, arms, guidance="", failures=None):
             if failures is None:
                 return [], feedback
             failures.append({"sentence": index, "reason": rule, "feedback": feedback})
-    if failures and len(inputs) < 2:
-        return [], failures[0]["feedback"]
+    if failures and (not drop_failed_items or len(inputs) < 2):
+        return [], "\n".join(failure["feedback"] for failure in failures)
 
     redact = _redact_stance_text(arms)
     judgments = []

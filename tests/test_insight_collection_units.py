@@ -1243,6 +1243,9 @@ def test_terminal_collection_retries_use_current_checkout(
     if stage == "query-writer":
         saved = read_json(run_dir / "model-calls.json")
         assert saved["collection_units"][old["unit_id"]]["unconfirmed"] == [1]
+        usage = read_json(run_dir / "query-writer" / "Q01.json")["usage"]
+        assert usage[0] is None
+        assert usage[1]["tokens_in"] == 10
     else:
         retired = read_json(
             run_dir / ".collection-units" / f"retired-{old['unit_id']}.json"

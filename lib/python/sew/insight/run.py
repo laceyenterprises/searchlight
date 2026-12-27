@@ -3741,12 +3741,21 @@ def _run_plan(
         if path.is_file():
             continue  # The plan may predate a concurrent invocation that completed.
         check_study_day()
-        usage = []
+        failed_usage = path.with_suffix(".failed-usage.json")
+        usage = read_json(failed_usage) if failed_usage.is_file() else []
+
+        def record_retired_usage():
+            if None not in usage:
+                usage.append(None)
+                save_json(failed_usage, usage)
+
         try:
             if units is None:
                 out = write_queries(model.planner(usage), shared, iset.question(qid))
             else:
-                result, reply = units.writer(shared, iset.question(qid), model)
+                result, reply = units.writer(
+                    shared, iset.question(qid), model, on_retired_usage=record_retired_usage
+                )
                 if reply is None or "writer_error" in reply:
                     model.set_active_writer(None)
                 if result.get("reason") == "max_calls_exhausted":
@@ -3756,14 +3765,20 @@ def _run_plan(
                         {"reason": "unit_" + result["status"], "question_id": qid}
                     )
                 if "writer_error" in reply:
+                    # A later run may recollect the same terminal unit.
+                    usage = [None]
                     raise WriterReplyError(reply["writer_error"])
+                usage.extend(result["usage"])
                 out = reply["written"]
-                usage = result["usage"]
         except ModelCallLimit:
+            if usage:
+                save_json(failed_usage, usage)
             raise InsightError(
                 "query writer reached --max-model-calls for this run"
             ) from None
         except WorkerClassStop as exc:
+            if usage:
+                save_json(failed_usage, usage)
             return summary(
                 {
                     "reason": "worker_class_stopped",
@@ -3773,8 +3788,13 @@ def _run_plan(
                 }
             )
         except WriterReplyError as exc:
+            save_json(failed_usage, usage)
             invalid_questions[qid] = str(exc)
             continue
+        except BaseException:
+            if usage:
+                save_json(failed_usage, usage)
+            raise
         save_json(
             path,
             {
@@ -3797,6 +3817,7 @@ def _run_plan(
                 },
             },
         )
+        failed_usage.unlink(missing_ok=True)
         if units is not None:
             model.set_active_writer(None)
 

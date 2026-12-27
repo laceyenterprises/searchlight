@@ -419,7 +419,7 @@ class CollectionUnits:
                 )
             return result, decode_json(read_file(out, OUTPUT))
 
-    def writer(self, shared, question, model, *, replace_stale=False):
+    def writer(self, shared, question, model, *, on_retired_usage, replace_stale=False):
         if not model.model_id:
             raise InsightError("Kernel collection requires --extractor-model")
         plan = self.plan(
@@ -441,9 +441,13 @@ class CollectionUnits:
         )
         if self.needs_new_ref(plan):
             if plan[2] is not None:
-                self.collect(plan, account=model, retry_terminal=False)
+                result, _ = self.collect(plan, account=model, retry_terminal=False)
+                if result["usage"] or plan[0]["unit_id"] in model.unit_calls:
+                    on_retired_usage()
             model.set_active_writer(None)
-            return self.writer(shared, question, model, replace_stale=True)
+            return self.writer(
+                shared, question, model, on_retired_usage=on_retired_usage, replace_stale=True
+            )
         return self.collect(plan, account=model, question_id=question["id"])
 
     def cell(self, profile, question, values, auth_mode, legacy_content, pending_id):

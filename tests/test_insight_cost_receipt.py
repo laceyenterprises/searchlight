@@ -325,7 +325,8 @@ def test_null_request_usage_prices_short_aggregate_without_band_warning():
 
 
 @pytest.mark.parametrize(
-    "writer_source", ["current-plan", "unmeasured", "reused", "reused-unmeasured"]
+    "writer_source",
+    ["current-plan", "unmeasured", "reused", "reused-unmeasured", "failed-shared"],
 )
 def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source):
     reuse_writer = writer_source.startswith("reused")
@@ -383,7 +384,12 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source)
         )
     planner = _unit("claude-fable-5-2", "a")["usage"]
     for question in ("q1", "q2"):
-        write_json(run / "query-writer" / f"{question}.json", {"usage": planner})
+        path = run / "query-writer" / f"{question}.json"
+        if writer_source == "failed-shared":
+            write_json(path.with_suffix(".failed-usage.json"), planner)
+        else:
+            write_json(path, {"usage": planner})
+    write_json(run / "query-writer" / "q1" / f"{search}.failed-usage.json", [])
     plan = run / "report-rubric" / "report-quality-v1" / "plan"
     writer = _unit("claude-fable-5-2", "b", role="writer")
     writer["writer_jobs"] = {"b" * 64: ["q1", search]}
@@ -463,3 +469,74 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source)
     assert native_report["planner_usd"] == native_report["writer_usd"] == 0
     assert native_report["usd_per_finished_report"] == pytest.approx(0.00141)
     assert receipt["total"]["reference_usd"] == pytest.approx(2 * writer_usd)
+
+
+@pytest.mark.parametrize("gap_basis", ["subscription", "api", "missing usage"])
+@pytest.mark.parametrize("unsettled", [None, "pending", "unreconciled"])
+def test_subscription_gap_is_priced_and_unattributed_ledger_subset_is_unavailable(
+    fixture, capsys, gap_basis, unsettled
+):
+    run, _ = fixture
+    arm = "exa.search"
+    write_json(
+        run / "manifest.json", {"profiles": {arm: {"profile": {"followup": True}}}}
+    )
+    ledger = {"spent": {arm: 0.30}}
+    if unsettled:
+        ledger = {"spent": {arm: 0.20}, unsettled: {"arm_id": arm}}
+    write_json(run / "ledger.json", ledger)
+    for question in ("q1", "q2"):
+        write_json(
+            run / "cells" / question / f"{arm}.json",
+            {
+                "question_id": question,
+                "arm_id": arm,
+                "status": "ok",
+                "cost": {"usd": 0.10, "basis": "measured"},
+                "gap_call": {
+                    "model_calls": 1,
+                    "model": "claude-fable-5-2",
+                    "cost": {"basis": "api" if gap_basis == "api" else "subscription"},
+                    "usage": None
+                    if gap_basis == "missing usage"
+                    else {
+                        "input": 1_000_000,
+                        "output": 0,
+                    },
+                },
+            },
+        )
+        write_json(
+            run / "query-writer" / f"{question}.json",
+            {"usage": _unit("claude-fable-5-2", "a")["usage"]},
+        )
+    plan = run / "report-rubric" / "report-quality-v1" / "plan"
+    write_json(
+        plan / "schedule.json", {"plan_id": "plan", "questions": ["q1"], "arms": [arm]}
+    )
+    write_json(
+        plan / "reports.json",
+        {
+            "plan_id": "plan",
+            "reports": [
+                {"question": "q1", "arm": arm, "origin": "native"},
+            ],
+        },
+    )
+    assert (
+        cli.main(["insight", "cost-receipt", "--run", str(run), "--include-collection"])
+        == 0
+    )
+    receipt = read_json(run / "report" / "cost-receipt.json")["collection"]
+    assert receipt["by_arm"][arm]["usd"] == (None if unsettled else 0.30)
+    assert "latest saved attempt per cell" in capsys.readouterr().out
+    [report] = receipt["finished_reports"]
+    assert report["collection_usd"] is None
+    if not unsettled:
+        assert "ledger spend" in report["collection_reason"]
+    assert report["usd_per_finished_report"] is None
+    planner = 4 + 0.04 + 3 + 8
+    if gap_basis == "missing usage":
+        assert report["planner_usd"] is None
+    else:
+        assert report["planner_usd"] == pytest.approx(planner + (8 if gap_basis == "subscription" else 0))

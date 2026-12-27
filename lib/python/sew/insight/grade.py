@@ -45,7 +45,7 @@ from ..judge_transport import (
     HarnessJudgeTransport,
     JudgeTransportError,
 )
-from ..worker_classes import WorkerClassRouter, WorkerClassStop
+from ..worker_classes import WorkerClassHostFailure, WorkerClassRouter, WorkerClassStop
 from . import answers
 from .accounts import (
     AUTH_FAILURE as _AUTH_FAILURE,
@@ -2291,6 +2291,13 @@ def grade_run(
                     provider_stop = exc
                     stopped.set()
                 raise _GradePaused from exc
+            except WorkerClassHostFailure:
+                refused = True
+                if isinstance(instance, HarnessJudgeTransport):
+                    instance.attempts -= 1
+                with lock:
+                    stats["model_calls"] -= 1
+                raise
             except JudgeTransportError as exc:
                 auth_failed = _auth_failure(exc)
                 if auth_failed and worker_binding is not None:
@@ -2365,6 +2372,11 @@ def grade_run(
                     pool_stop = stop
                     stopped.set()
                 raise ClaudeUsageLimit(stop.reset_at) from None
+            except WorkerClassHostFailure as exc:
+                with lock:
+                    pool_stop = exc
+                    stopped.set()
+                raise _GradePaused from exc
             except InsightError as exc:
                 if kind not in prepared:
                     with lock:

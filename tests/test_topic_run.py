@@ -980,3 +980,53 @@ def test_query_writer_boot_relaunch_respects_the_persisted_cap(topic_file, offli
         execute_topic_run(prepared, writer=lambda: model, transport=transport)
     assert len(launches) == 1
     assert read_json(Path(prepared["run_dir"]) / "model-calls.json")["calls"] == 1
+
+
+@pytest.mark.parametrize("stop", ["invalid", "limit", "worker-stop", "host-failure"])
+def test_topic_query_writer_preserves_invalid_attempt_usage_on_resume(
+    topic_file, offline, monkeypatch, stop
+):
+    from sew.worker_classes import WorkerClassHostFailure, WorkerClassStop
+
+    path, _ = topic_file()
+    plan, execute, writer, _, _ = offline
+    writer.usage = {"input": 10, "output": 2}
+    prepared = plan(path, questions=["hours-01"], max_model_calls=1 if stop == "limit" else 3)
+    run_dir = Path(prepared["run_dir"])
+    if stop == "limit":
+        with pytest.raises(TopicError, match="query writer reached --max-model-calls"):
+            execute(prepared, {})
+    elif stop == "invalid":
+        failed = execute(prepared, {}, {})
+        assert failed["status_counts"] == {"failed": 1}
+        # Retry the failed cell explicitly. An ordinary resume keeps it.
+        cell_path(run_dir, "hours-01", "parallel.search").unlink()
+    else:
+        failure = (
+            WorkerClassStop("extractor", {"fixture": "exhausted"}, None)
+            if stop == "worker-stop"
+            else WorkerClassHostFailure("fixture host failed")
+        )
+        original = type(writer).__call__
+
+        def interrupt_on_retry(self, payload):
+            if self.seen:
+                self.usage = {"input": 20, "output": 4}
+                raise failure
+            return original(self, payload)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(type(writer), "__call__", interrupt_on_retry)
+            with pytest.raises(type(failure)):
+                execute(prepared, {})
+        writer.usage = {"input": 10, "output": 2}
+    resumed = execute(
+        plan(path, questions=["hours-01"], run_id=prepared["run_id"], max_model_calls=3),
+        CLEAN,
+    )
+    assert resumed["status_counts"] == {"ok": 1}
+    directory = run_dir / "query-writer"
+    usage = read_json(directory / "hours-01.json")["usage"]
+    expected = [10, 10] if stop == "limit" else [10, 10 if stop == "invalid" else 20, 10]
+    assert [call["tokens_in"] for call in usage] == expected
+    assert not (directory / "hours-01.failed-usage.json").exists()

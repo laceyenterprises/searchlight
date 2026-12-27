@@ -360,8 +360,13 @@ class RubricUnits:
 
     def _plan(self, role, stage, tasks, generations):
         size = min(BATCH_SIZE, len(tasks))
-        while self._budget(stage, size)["deadline_seconds"] > MAX_DEADLINE_SECONDS:
+        while size > 1 and self._budget(stage, size)["deadline_seconds"] > MAX_DEADLINE_SECONDS:
             size -= 1
+        if size == 1 and self._budget(stage, size)["deadline_seconds"] > MAX_DEADLINE_SECONDS:
+            raise RubricDeadlineError(
+                f"A single {stage} task exceeds the {MAX_DEADLINE_SECONDS}-second "
+                "unit deadline cap"
+            )
         for start in range(0, len(tasks), size):
             yield from self._plan_chunk(
                 role, stage, tasks[start : start + size], generations

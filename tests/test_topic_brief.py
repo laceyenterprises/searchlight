@@ -108,6 +108,15 @@ def _check(text, judge):
         "The ASS’N. Code governs membership",
         "The guide lists leaves, flowers, and so on, etc.",
         "The guide refers to fig. eight",
+        "The filing window closes at 5 p.m. Eastern time",
+        "The filing window opens at 8 a.m. Eastern time",
+        "The filing window closes at 5 p.m. ET",
+        "The filing window opens at 8 a.m. PT on Friday",
+        "The call starts at 8 a.m. CT and ends at 9 a.m. MT",
+        "The filing window closes at 5 p.m. AKDT",
+        "The filing window closes at 5 p.m. HST",
+        "The guide refers to Fig. A",
+        "The guide refers to Sect. IV",
         "The guide refers to fig. 8",
         "The guide refers to sect. § 8",
         "The guide refers to fig. (B)",
@@ -132,7 +141,9 @@ def _check(text, judge):
     ],
 )
 def test_split_cited_sentence_accepts_abbreviations(body):
-    assert split_cited_sentence(f"{body} [c:1].") == (body, ["1"], ".")
+    item = f"{body} [c:1]."
+    assert split_cited_sentence(item) == (body, ["1"], ".")
+    assert repair_answer([item]) == ([item], [])
 
 
 @pytest.mark.parametrize(
@@ -160,6 +171,8 @@ def test_split_cited_sentence_accepts_abbreviations(body):
         "The rule applies. It has exceptions",
         "The entry is ID. It has exceptions",
         "The entry is id. It has exceptions",
+        "The window closes at 5 p.m. Late filings are rejected",
+        "The office opens at 8 a.m. Visitors must sign in",
     ],
 )
 def test_split_cited_sentence_rejects_multiple_sentences(body):
@@ -967,6 +980,7 @@ def test_final_attempt_drops_invalid_sentences_before_judging(graded_run, stub_m
     assert q["unanswered_reason"] is None
     assert q["attempts"][0]["judgments"] == []
     assert "Item: 'Synthetic rejected item" in writer.seen[1]["check_failure"]
+    assert all(f"Item: {text!r}" in writer.seen[1]["check_failure"] for text in bad)
     attempt = q["attempts"][1]
     assert attempt["repairs"] == ["drop_answer_item"]
     assert [row["sentence"] for row in attempt["judgments"]] == [1, 2]
@@ -1090,16 +1104,16 @@ def test_question_writer_retry_error_does_not_relog_prior_reply(
             "approval_requested" if failure == "approval" else "timed_out"
         )
 
-    sidecar = graded_run / "brief/rejected-replies.jsonl"
     if failure == "topic":
+        sidecar = graded_run / "brief/aborted-rejected-replies.jsonl"
         with pytest.raises(TopicError, match="fixture writer error"):
             _brief(graded_run, writer, judge)
-        assert not sidecar.exists()
     else:
+        sidecar = graded_run / "brief/rejected-replies.jsonl"
         result = _brief(graded_run, writer, judge)
         assert len(result["questions"][0]["attempts"]) == 2
-        entries = [json.loads(line) for line in sidecar.read_text().splitlines()]
-        assert [(entry["attempt"], entry["reply"]) for entry in entries] == [(1, reply)]
+    entries = [json.loads(line) for line in sidecar.read_text().splitlines()]
+    assert [(entry["attempt"], entry["reply"]) for entry in entries] == [(1, reply)]
 
 
 def test_cli_attempts_carries_previous_reply(graded_run, stub_models, monkeypatch):
@@ -1848,7 +1862,7 @@ def test_measurement_must_have_strong_cluster_sources(measured_tier, expected):
         [],
         sources,
         writer=lambda _: REPLY,
-        checker=lambda *_: ([], None),
+        checker=lambda *_, **__: ([], None),
         kinds=kinds,
     )
     assert result["strength"] == expected
@@ -1872,3 +1886,114 @@ def test_brief_boot_relaunch_respects_the_persisted_cap(graded_run, stub_models,
         _brief(graded_run, writer, judge, max_model_calls=1)
     assert len(launches) == 1
     assert read_json(graded_run / "model-calls.json")["calls"] == 1
+
+
+@pytest.mark.parametrize("ending", ["a religious sect", "a fig", "5 PM EST"])
+def test_ambiguous_abbreviation_can_end_a_sentence(ending):
+    with pytest.raises(CitationError, match="one cited sentence"):
+        split_cited_sentence(
+            f"The record ends with {ending}. Members were exempt [c:one]."
+        )
+
+
+def test_repair_splits_after_unspaced_citation_and_joins_only_overflow():
+    first = "The rule covers employees. [c:one]"
+    second = "It also covers contractors [c:two]."
+    assert repair_answer([first + second])[0] == [first, second]
+    answer, repairs = repair_answer([" ".join([first, second, *([second] * 5)])])
+    assert answer[:5] == [first, *([second] * 4)]
+    assert (
+        answer[5] == "It also covers contractors; It also covers contractors [c:two]."
+    )
+    assert repairs == ["join_answer_item", "split_answer_item"]
+
+
+def test_brief_strips_advisory_edge_newlines(graded_run, stub_models):
+    reply = {
+        **REPLY,
+        "gaps": ["When does filing open?\n", "When\ndoes filing open?"],
+        "for_an_expert": ["\nWhich notices apply?\n"],
+    }
+    q = _brief(graded_run, *stub_models(replies=[reply]))["questions"][0]
+    assert q["gaps"] == ["When does filing open?"]
+    assert q["for_an_expert"] == ["Which notices apply?"]
+
+
+@pytest.mark.parametrize("attempts", [True, 2.5])
+def test_brief_rejects_noninteger_attempts_before_preflight(
+    tmp_path, stub_models, attempts
+):
+    with pytest.raises(TopicError, match="--attempts"):
+        _brief(tmp_path / "missing", *stub_models(), attempts=attempts)
+
+
+def test_brief_displays_short_refusal_without_recovery():
+    from sew.topic.brief import _question_brief
+
+    bad = f"Some garden providers file 99 notices [c:{IDS[0]}]."
+    next_bad = "Uncited statement."
+    prompted = []
+
+    def writer(payload):
+        prompted.append(payload)
+        return {**REPLY, "answer": [bad + " " + next_bad, ANSWER[1]]}
+
+    result = _question_brief(
+        {"id": "q", "text": "What applies?", "cluster": None, "generated": False},
+        {
+            IDS[0]: [{"text": CLAIM, "url": URL}],
+            IDS[1]: [{"text": NEGATIVE, "url": URL}],
+        },
+        [],
+        {URL: {"domain": "example.gov", "tier": "official", "capture_status": "ok"}},
+        writer=writer,
+        checker=lambda answer, claims, **options: check_answer(
+            answer,
+            claims,
+            judge=lambda _: pytest.fail("invalid answer reached judge"),
+            arms=[],
+            **options,
+        ),
+    )
+    assert (
+        result["unanswered_reason"]
+        == "Sentence 1: a number is absent from the cited claims"
+    )
+    assert prompted[1]["previous_reply"]["answer"] == [bad, next_bad, ANSWER[1]]
+    assert "Sentence 2: end every sentence" in prompted[1]["check_failure"]
+
+
+def test_brief_keeps_rejected_replies_when_model_budget_aborts(graded_run, stub_models):
+    replay = {**REPLY, "answer": ["Uncited.", ANSWER[1]]}
+    with pytest.raises(TopicError, match="--max-model-calls"):
+        _brief(graded_run, *stub_models(replies=[replay]), max_model_calls=1)
+    sidecar = graded_run / "brief" / "aborted-rejected-replies.jsonl"
+    assert json.loads(sidecar.read_text())["reply"] == replay
+    assert not (sidecar.parent / "brief.json").exists()
+
+
+@pytest.mark.parametrize("rejected", [False, True])
+def test_brief_keeps_prior_rejected_replies_when_rerun_aborts(graded_run, stub_models, rejected):
+    replay = {**REPLY, "answer": ["Uncited.", ANSWER[1]]}
+    _brief(graded_run, *stub_models(replies=[replay]))
+    brief = graded_run / "brief" / "brief.json"
+    sidecar = brief.with_name("rejected-replies.jsonl")
+    prior_brief, prior_replies = brief.read_bytes(), sidecar.read_bytes()
+
+    new_reply = {**REPLY, "answer": ["Another uncited answer.", ANSWER[1]]}
+    used = read_json(graded_run / "model-calls.json")["calls"]
+    with pytest.raises(TopicError, match="--max-model-calls"):
+        _brief(
+            graded_run,
+            *stub_models(replies=[new_reply] if rejected else []),
+            questions=["garden-01"],
+            max_model_calls=used + int(rejected),
+        )
+
+    assert brief.read_bytes() == prior_brief
+    assert sidecar.read_bytes() == prior_replies
+    aborted = brief.with_name("aborted-rejected-replies.jsonl")
+    if rejected:
+        assert json.loads(aborted.read_text())["reply"] == new_reply
+        _brief(graded_run, *stub_models())
+    assert not aborted.exists()

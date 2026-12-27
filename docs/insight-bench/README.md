@@ -439,6 +439,9 @@ replies, cells that need that question's writer output end with `writer_invalid`
 `error` holds the final violation text. Other cells continue.
 A final transport failure records `writer_transport_failed` in the local cell. Published
 `writer_invalid` cells retain their error class and omit the free-form error text.
+Interrupted local writer attempts retain accrued usage for resume. If resuming after a checkout
+change replaces a kernel writer with accounted calls, the planner receipt marks the retired
+usage as unmeasured so its cost is reported as unavailable.
 
 Malformed JSON gets a fixed response-contract correction. Public bundles retain
 the field, index, and reason for dropped phrases. The rejected text stays in the local run.
@@ -1046,9 +1049,17 @@ sew insight cost-receipt --run RUN --reference-model claude-fable-5-2
 ```
 
 The offline command reads grading unit usage and report rubric schedules. It
-excludes collection and writes `cost-receipt.json` and `cost-receipt.md` under
+writes `cost-receipt.json` and `cost-receipt.md` under
 `<run>/report/`. `--run` accepts a run directory or run ID. `--state-root`
 selects the state directory used to resolve an ID.
+
+Use `--include-collection` to add acquisition costs and a cost-per-finished-report
+table for each rubric plan. API totals use ledger spend when available. Native
+harness totals value the latest saved attempt per cell at API list rates.
+`band: unknown` means the saved token counts cannot identify the pricing band.
+The receipt shows an upper multiplier when the price table supplies one. Costs
+show as unavailable when usage or rates are missing, charges are unsettled, or
+API ledger spend cannot be attributed to the selected subset of cells.
 
 `--reference-model` defaults to `claude-fable-5-2`. The receipt prices the
 recorded tokens at each model's own rates and at the reference rate using

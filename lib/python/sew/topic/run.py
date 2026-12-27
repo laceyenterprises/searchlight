@@ -329,7 +329,8 @@ class QueryWriter:
     def _write(self, path, question, *, rewrite=False):
         if self.model.writer is None:
             raise TopicError("this topic requires a query writer")
-        usage = []
+        failed_usage = path.with_suffix(".failed-usage.json")
+        usage = read_json(failed_usage) if failed_usage.is_file() else []
         write = self.model.planner(usage)
         try:
             out = write_queries(
@@ -349,9 +350,15 @@ class QueryWriter:
                 ),
             )
         except ModelCallLimit:
+            if usage:
+                write_json(failed_usage, usage, private=self.private, durable=True)
             raise TopicError(
                 "query writer reached --max-model-calls for this run"
             ) from None
+        except BaseException:
+            if usage:
+                write_json(failed_usage, usage, private=self.private, durable=True)
+            raise
         baseline = {key: value for key, value in out.items() if key != "facets"}
         if self.guard.match(baseline) is None:
             facet_hit = self.guard.match(out.get("facets", []))
@@ -373,6 +380,9 @@ class QueryWriter:
                 },
                 private=self.private,
             )
+            failed_usage.unlink(missing_ok=True)
+        elif usage:
+            write_json(failed_usage, usage, private=self.private, durable=True)
         return out
 
     def _paths(self, profile, question):
