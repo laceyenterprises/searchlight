@@ -143,9 +143,11 @@ def _price_usage(call, rate, *, allow_standard_estimate):
             None,
             {"band": next(iter(bands)) if len(bands) == 1 else "mixed"},
         )
-    if limit is None or not allow_standard_estimate:
+    if limit is None or not allow_standard_estimate or call["tokens_in"] <= limit:
         return (*_price(call, rate), {})
     amount, reason = _price(call, rate, check_limit=False)
+    if reason is not None:
+        return None, reason, {}
     ratios = [1.0]
     if long:
         for field in _TOKEN_RATE_FIELDS:
@@ -156,7 +158,7 @@ def _price_usage(call, rate, *, allow_standard_estimate):
                 break
     return (
         amount,
-        reason,
+        None,
         {"band": "unknown", "max_band_ratio": max(ratios) if long and ratios else None},
     )
 
@@ -407,7 +409,8 @@ def _collection_cell(cell, profile, ledger, table, on_date):
     cost = cell.get("cost") or {}
     row = {"arm": arm, "question": question, "status": cell.get("status")}
     harness = profile.get("harness") or cell.get("harness")
-    if harness or cell.get("auth") == "subscription" or "request_usage" in cell:
+    requests = cell.get("request_usage")
+    if harness or cell.get("auth") == "subscription" or requests is not None:
         usage = cell.get("usage") or {}
         model = cell.get("model")
         if not model:
@@ -418,8 +421,8 @@ def _collection_cell(cell, profile, ledger, table, on_date):
             call = grok_request_usage(usage)
             if call is not None:
                 del call["prompt_tokens"]
-        if "request_usage" in cell:
-            call = {"request_usage": cell["request_usage"]}
+        if requests is not None:
+            call = {"request_usage": requests}
         if call is not None:
             usd, reason, band = _price_usage(call, rate, allow_standard_estimate=True)
         elif cost.get("basis") == "none" and cell.get("status") != "ok":
@@ -456,6 +459,8 @@ def _writer_usage(plan, units, *, reuse_keys=None):
     for uid, unit in units.items():
         if unit["role"] != "writer":
             continue
+        if reuse_keys is not None and unit.get("status", "succeeded") != "succeeded":
+            continue
         calls = unit["usage"][unit.get("carried_calls", 0) :]
         job = unit.get("writer_job")
         if uid.startswith("local-"):
@@ -470,15 +475,23 @@ def _writer_usage(plan, units, *, reuse_keys=None):
                 [*calls, *([None] * unit.get("unmeasured_calls", 0))]
             )
         else:
+            writer_keys = unit.get("writer_keys", {})
+            writer_jobs = {
+                digest: tuple(job)
+                for digest, job in unit.get("writer_jobs", {}).items()
+                if reuse_keys is None
+                or (
+                    writer_keys.get(digest) in reuse_keys
+                    and writer_keys[digest] not in unit.get("unusable_calls", ())
+                )
+            }
             for call in calls:
-                digest = call["call_digest"]
-                if (
-                    reuse_keys is not None
-                    and unit.get("writer_keys", {}).get(digest) not in reuse_keys
-                ):
-                    continue
-                if job := unit.get("writer_jobs", {}).get(digest):
-                    jobs[tuple(job)].append(call)
+                if job := writer_jobs.get(call["call_digest"]):
+                    jobs[job].append(call)
+            if unit.get("unmeasured_calls", 0):
+                # The unit total cannot attribute missing calls to individual jobs.
+                for job in set(writer_jobs.values()):
+                    jobs[job].append(None)
     return jobs
 
 

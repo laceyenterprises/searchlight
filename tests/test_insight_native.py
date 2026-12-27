@@ -1781,7 +1781,11 @@ def test_grok_request_usage_survives_cell_round_trip(monkeypatch, tmp_path):
             "type": "message_start",
             "message": {
                 "model": "grok-4.6",
-                "usage": {"input_tokens": 100_000, "cache_read_input_tokens": 100_000},
+                "usage": {
+                    "input_tokens": 100_000,
+                    "cache_read_input_tokens": 99_000,
+                    "cache_creation_input_tokens": 1000,
+                },
             },
         },
         {"type": "message_delta", "usage": {"output_tokens": 4}},
@@ -1793,7 +1797,9 @@ def test_grok_request_usage_survives_cell_round_trip(monkeypatch, tmp_path):
             },
         },
         {"type": "message_stop"},
-        _grok_result(result="Synthetic answer."),
+        _grok_result(
+            result="Synthetic answer.", usage={"cache_creation_input_tokens": 1000}
+        ),
     ]
     cell = _grok_whole_cell(monkeypatch, tmp_path, events)
     path = tmp_path / "cell.json"
@@ -1801,15 +1807,16 @@ def test_grok_request_usage_survives_cell_round_trip(monkeypatch, tmp_path):
     saved = read_cell(path)
     assert saved["usage"] == {
         "input_tokens": 100_000,
-        "cache_read_input_tokens": 100_000,
+        "cache_read_input_tokens": 99_000,
+        "cache_creation_input_tokens": 1000,
         "output_tokens": 8,
     }
     assert saved["request_usage"] == [
         {
             "prompt_tokens": 200_000,
             "tokens_in": 200_000,
-            "tokens_cached": 100_000,
-            "tokens_cache_write": 0,
+            "tokens_cached": 99_000,
+            "tokens_cache_write": 1000,
             "tokens_out": 8,
             "reasoning_tokens": 3,
         }

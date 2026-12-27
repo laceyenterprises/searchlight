@@ -7,8 +7,14 @@ import yaml
 
 from sew import cli
 from sew.cost_model import load_price_table
-from sew.insight.cost_receipt import _read_units, cost_receipt, price_units
+from sew.insight.cost_receipt import (
+    _collection_cell,
+    _read_units,
+    cost_receipt,
+    price_units,
+)
 from sew.insight.run import read_json, write_json
+from sew.live_harness import _claude_usage_row
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -277,8 +283,53 @@ def test_request_prompt_size_selects_band(prompt, rate_factor, band):
     assert row["bands"][0]["band"] == band
 
 
-@pytest.mark.parametrize("reuse_writer", [False, True])
-def test_collection_and_cost_per_finished_report(fixture, capsys, reuse_writer):
+@pytest.mark.parametrize("plain", [1000, 5000])
+def test_collection_prices_claude_cache_writes_once(fixture, plain):
+    _, price = fixture
+    cell = {
+        "arm_id": "claude",
+        "question_id": "q1",
+        "status": "ok",
+        "auth": "subscription",
+        "model": "production",
+        "usage": _claude_usage_row(
+            {
+                "input_tokens": plain,
+                "cache_read_input_tokens": 200,
+                "cache_creation_input_tokens": 3000,
+                "output_tokens": 100,
+            }
+        ),
+    }
+    row = _collection_cell(cell, {}, {}, load_price_table(price), "2026-01-01")
+    assert row["usd"] == pytest.approx((plain * 2 + 12_700) / 1_000_000)
+
+
+def test_null_request_usage_prices_short_aggregate_without_band_warning():
+    cell = {
+        "arm_id": "grok-native.research",
+        "question_id": "q1",
+        "status": "ok",
+        "auth": "subscription",
+        "model": "grok-4.6",
+        "request_usage": None,
+        "usage": {
+            "input_tokens": 80,
+            "cache_read_input_tokens": 20,
+            "output_tokens": 50,
+        },
+    }
+    row = _collection_cell(cell, {}, {}, load_price_table(), None)
+    assert row["usd"] == pytest.approx(0.00047)
+    assert "band" not in row
+
+
+@pytest.mark.parametrize(
+    "writer_source", ["current-plan", "unmeasured", "reused", "reused-unmeasured"]
+)
+def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source):
+    reuse_writer = writer_source.startswith("reused")
+    unmeasured = writer_source.endswith("unmeasured")
     run, _ = fixture
     search, native, legacy = "exa.search", "grok-native.research", "grok-native.search"
     profiles = {
@@ -337,7 +388,17 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, reuse_writer):
     writer = _unit("claude-fable-5-2", "b", role="writer")
     writer["writer_jobs"] = {"b" * 64: ["q1", search]}
     writer["writer_keys"] = {"b" * 64: "writer-key"}
+    writer["status"] = "succeeded"
+    if unmeasured:
+        writer["unmeasured_calls"] = 1
     if reuse_writer:
+        failed = {**writer, "status": "failed", "unmeasured_calls": 1}
+        unusable = {**writer, "unusable_calls": ["writer-key"], "unmeasured_calls": 1}
+        for directory, attempt in (("a-failed", failed), ("b-unusable", unusable)):
+            write_json(
+                plan.parent / directory / "schedule.json",
+                {"units": {"writer": attempt}},
+            )
         write_json(
             plan.parent / "prior" / "schedule.json", {"units": {"writer": writer}}
         )
@@ -391,10 +452,14 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, reuse_writer):
     assert search_report["finished_reports"] == native_report["finished_reports"] == 1
     writer_usd = 4 + 0.04 + 3 + 8
     assert search_report["planner_usd"] == pytest.approx(writer_usd * 1.5)
-    assert search_report["writer_usd"] == pytest.approx(writer_usd)
-    assert search_report["usd_per_finished_report"] == pytest.approx(
-        0.18 + writer_usd * 2.5
-    )
+    if unmeasured:
+        assert search_report["writer_usd"] is None
+        assert search_report["usd_per_finished_report"] is None
+    else:
+        assert search_report["writer_usd"] == pytest.approx(writer_usd)
+        assert search_report["usd_per_finished_report"] == pytest.approx(
+            0.18 + writer_usd * 2.5
+        )
     assert native_report["planner_usd"] == native_report["writer_usd"] == 0
     assert native_report["usd_per_finished_report"] == pytest.approx(0.00141)
     assert receipt["total"]["reference_usd"] == pytest.approx(2 * writer_usd)
