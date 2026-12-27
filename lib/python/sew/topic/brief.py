@@ -54,6 +54,7 @@ WRITE = (
     "and keep the others unchanged."
 )
 _REJECTED_REPLIES = "rejected-replies.jsonl"
+_ABORTED_REPLIES = "aborted-rejected-replies.jsonl"
 _OUTPUTS = ("BRIEF.md", "brief.html", "brief.json")
 _PLAYBOOK_OUTPUTS = ("PLAYBOOK.md", "playbook.html", "playbook.json")
 PLAYBOOK_WRITE = (
@@ -710,7 +711,8 @@ def brief_topic_run(
         )
         destinations = artifact_destinations(
             directory,
-            _OUTPUTS + (_PLAYBOOK_OUTPUTS if playbook else ()) + (_REJECTED_REPLIES,),
+            _OUTPUTS + (_PLAYBOOK_OUTPUTS if playbook else ())
+            + (_REJECTED_REPLIES, _ABORTED_REPLIES),
             private=private,
             kind="brief",
         )
@@ -912,7 +914,8 @@ def brief_topic_run(
             markdown, html = render_playbook(report)
             shown += (markdown.encode(), html.encode(), json_bytes(report))
         write_artifacts(
-            destinations, (*shown, _rejected_jsonl(rejected)), private=private, locked_run=run_dir
+            destinations, (*shown, _rejected_jsonl(rejected), None),
+            private=private, locked_run=run_dir,
         )
         if out is not None or "brief_dir" in manifest:
             manifest["brief_dir"] = str(destinations[0].parent)

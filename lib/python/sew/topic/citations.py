@@ -19,12 +19,12 @@ _CASE_INSENSITIVE_ABBREVIATIONS = frozenset(
     "al cf e.g etc i.e v vs".split()
 )
 _TIME_ZONE = re.compile(
-    r"(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii|UTC|GMT|[ECMP][DS]T)\b"
+    r"(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii|UTC|GMT|[ECMP][DS]?T|AK[DS]?T|HS?T)\b"
 )
 _CAPITALIZED_ABBREVIATIONS = frozenset(
     (
         "stat rev ann comp gen bus prof civ proc pen gov lab ct app supp fed reg "
-        "cir dist sec art ch pub no nos vol pt cl ass'n dep't dept "
+        "cir dist sec art ch pub no nos vol pt cl ass'n dep't dept fig sect "
         "inc corp co ltd bros mr ms mrs dr jr sr st "
         "ala ariz ark cal calif colo conn del fla ga ill ind kan ky la mass md me mich "
         "minn miss mo mont neb nev okla or ore pa tenn tex va vt wash wis wyo haw "

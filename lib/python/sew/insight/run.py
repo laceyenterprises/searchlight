@@ -3743,11 +3743,19 @@ def _run_plan(
         check_study_day()
         failed_usage = path.with_suffix(".failed-usage.json")
         usage = read_json(failed_usage) if failed_usage.is_file() else []
+
+        def record_retired_usage():
+            if None not in usage:
+                usage.append(None)
+                save_json(failed_usage, usage)
+
         try:
             if units is None:
                 out = write_queries(model.planner(usage), shared, iset.question(qid))
             else:
-                result, reply = units.writer(shared, iset.question(qid), model)
+                result, reply = units.writer(
+                    shared, iset.question(qid), model, on_retired_usage=record_retired_usage
+                )
                 if reply is None or "writer_error" in reply:
                     model.set_active_writer(None)
                 if result.get("reason") == "max_calls_exhausted":
@@ -3783,6 +3791,10 @@ def _run_plan(
             save_json(failed_usage, usage)
             invalid_questions[qid] = str(exc)
             continue
+        except BaseException:
+            if usage:
+                save_json(failed_usage, usage)
+            raise
         save_json(
             path,
             {

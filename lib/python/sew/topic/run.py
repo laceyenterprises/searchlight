@@ -355,8 +355,9 @@ class QueryWriter:
             raise TopicError(
                 "query writer reached --max-model-calls for this run"
             ) from None
-        except WriterReplyError:
-            write_json(failed_usage, usage, private=self.private, durable=True)
+        except BaseException:
+            if usage:
+                write_json(failed_usage, usage, private=self.private, durable=True)
             raise
         baseline = {key: value for key, value in out.items() if key != "facets"}
         if self.guard.match(baseline) is None:
@@ -380,7 +381,7 @@ class QueryWriter:
                 private=self.private,
             )
             failed_usage.unlink(missing_ok=True)
-        else:
+        elif usage:
             write_json(failed_usage, usage, private=self.private, durable=True)
         return out
 

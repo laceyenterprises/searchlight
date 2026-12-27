@@ -1979,6 +1979,31 @@ def test_worker_class_sdk_classifies_keyword_only_host_errors(class_host):
         router._sdk_call(operation, worker_class="class-a")
 
 
+def test_worker_class_auth_resolution_refusal_is_a_credential_failure(class_host, monkeypatch):
+    from threading import RLock
+    from types import SimpleNamespace
+
+    from sew.judge_transport import JudgeTransportError
+    from sew.worker_classes import WorkerClassRole, WorkerClassRouter
+
+    router = WorkerClassRouter(
+        {"judge": WorkerClassRole(("class-a",), None)},
+        "fixture", RLock(), {}, lambda: None,
+    )
+    binding = router.bind("judge")
+
+    def auth(names, **kwargs):
+        assert names == ["class-a"]
+        raise router._sdk_host_unavailable(
+            "Worker class 'class-a' is unknown, disabled, or unavailable in the live registry"
+        )
+
+    monkeypatch.setattr(class_host, "worker_class_auth", auth)
+    transport = router.transport("judge", binding, SimpleNamespace)
+    with pytest.raises(JudgeTransportError, match="harness_auth_failed"):
+        transport.worker_class_auth()
+
+
 @pytest.mark.parametrize("live", [False, True])
 def test_persona_run_refuses_codex_worker_before_auth(class_host, monkeypatch, capsys, live):
     from sew.persona import catalog

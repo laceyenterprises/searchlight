@@ -119,7 +119,9 @@ class WorkerClassRouter:
         self.auth_failures = dict.fromkeys(roles, 0)
         self.switches = 0
 
-    def _sdk_call(self, operation, *args, **kwargs):
+    def _sdk_call(self, operation, *args, refusal_name=None, **kwargs):
+        if refusal_name is None and args and isinstance(args[0], str):
+            refusal_name = args[0]
         for delay in (0, 0.1, 0.2):
             if delay:
                 sleep(delay)
@@ -135,8 +137,8 @@ class WorkerClassRouter:
                 ):
                     raise
                 message = str(exc)
-                if args and isinstance(args[0], str):
-                    prefix = f"Worker class {args[0]!r} "
+                if refusal_name is not None:
+                    prefix = f"Worker class {refusal_name!r} "
                     if (
                         message.startswith(prefix)
                         and message[len(prefix) :] in _SDK_RESOLUTION_REFUSALS
@@ -173,7 +175,8 @@ class WorkerClassRouter:
 
     def _auth(self, name, model):
         return self._sdk_call(
-            self.sdk.worker_class_auth, [name], consumer=self.consumer, model=model
+            self.sdk.worker_class_auth, [name], refusal_name=name,
+            consumer=self.consumer, model=model,
         )
 
     def _harness_refusal(self, role, harness):

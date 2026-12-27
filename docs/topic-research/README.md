@@ -204,9 +204,10 @@ Quote YAML values that could read as a number, date or boolean, such as `"NO"` f
    `<run>/brief/` or to `--out` as `brief.json` (validated by
    [`config/topic/brief.schema.json`](../../config/topic/brief.schema.json)), `BRIEF.md` and `brief.html`, a
    phone-first page with one card per question and a closing "For an expert" list. By default, the output directory
-   also holds `rejected-replies.jsonl` when the current invocation rejects an answer writer reply. Each line includes
+   also holds `rejected-replies.jsonl` when the published brief's invocation rejects an answer writer reply. Each line includes
    the original reply, question ID, attempt number, reason and repairs. Use `--no-keep-rejected` to disable the
-   sidecar and remove any previous copy from the output directory on a successful write.
+   sidecars. When an invocation aborts with rejected replies, it writes `aborted-rejected-replies.jsonl`.
+   A successful write clears the aborted-run sidecar and removes `rejected-replies.jsonl` if there are no replies to keep.
 
    Use `--questions ID,ID` with the answers style to rewrite selected questions in an existing brief from the
    same run. Use the same output directory as the original brief. The command preserves the other question

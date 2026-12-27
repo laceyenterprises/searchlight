@@ -584,7 +584,8 @@ def _collection(run_dir, table, on_date):
         if rewrite:
             amount = _model_work(rewrite.get("usage"), table, on_date)
         elif failed_rewrite.is_file():
-            amount = _model_work(_optional_json(failed_rewrite), table, on_date)
+            calls = _optional_json(failed_rewrite)
+            amount = 0.0 if calls == [] else _model_work(calls, table, on_date)
         else:
             amount = 0.0
         if arm in needs_writer:

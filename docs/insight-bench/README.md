@@ -439,6 +439,9 @@ replies, cells that need that question's writer output end with `writer_invalid`
 `error` holds the final violation text. Other cells continue.
 A final transport failure records `writer_transport_failed` in the local cell. Published
 `writer_invalid` cells retain their error class and omit the free-form error text.
+Interrupted local writer attempts retain accrued usage for resume. If resuming after a checkout
+change replaces a kernel writer with accounted calls, the planner receipt marks the retired
+usage as unmeasured so its cost is reported as unavailable.
 
 Malformed JSON gets a fixed response-contract correction. Public bundles retain
 the field, index, and reason for dropped phrases. The rejected text stays in the local run.

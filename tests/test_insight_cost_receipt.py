@@ -389,6 +389,7 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source)
             write_json(path.with_suffix(".failed-usage.json"), planner)
         else:
             write_json(path, {"usage": planner})
+    write_json(run / "query-writer" / "q1" / f"{search}.failed-usage.json", [])
     plan = run / "report-rubric" / "report-quality-v1" / "plan"
     writer = _unit("claude-fable-5-2", "b", role="writer")
     writer["writer_jobs"] = {"b" * 64: ["q1", search]}
