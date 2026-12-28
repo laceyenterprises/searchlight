@@ -326,7 +326,10 @@ def test_null_request_usage_prices_short_aggregate_without_band_warning():
 
 @pytest.mark.parametrize(
     "writer_source",
-    ["current-plan", "unmeasured", "reused", "reused-unmeasured", "failed-shared"],
+    [
+        "current-plan", "unmeasured", "reused", "reused-unmeasured",
+        "failed-shared", "failed-shared-by-unit",
+    ],
 )
 def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source):
     reuse_writer = writer_source.startswith("reused")
@@ -387,6 +390,11 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source)
         path = run / "query-writer" / f"{question}.json"
         if writer_source == "failed-shared":
             write_json(path.with_suffix(".failed-usage.json"), planner)
+        elif writer_source == "failed-shared-by-unit":
+            write_json(
+                path.with_suffix(".failed-usage.json"),
+                {"usage": [], "units": [{"unit_id": "a" * 64, "usage": planner}]},
+            )
         else:
             write_json(path, {"usage": planner})
     write_json(run / "query-writer" / "q1" / f"{search}.failed-usage.json", [])

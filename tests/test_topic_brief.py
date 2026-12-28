@@ -120,6 +120,7 @@ def _check(text, judge):
         "The filing window closes at 5 p.m. CET",
         "The filing window opens at 8 A.M. JST",
         "The filing window closes at 5 p.m. November 5",
+        "The filing window opens at 8 a.m. May 5",
         "The guide refers to Fig. A",
         "The guide refers to Sect. IV",
         "The guide refers to fig. 8",
@@ -178,6 +179,9 @@ def test_split_cited_sentence_accepts_abbreviations(body):
         "The entry is id. It has exceptions",
         "The window closes at 5 p.m. Late filings are rejected",
         "The office opens at 8 a.m. Visitors must sign in",
+        "The hearing ended at 5 p.m. Monday brought new filings",
+        "The hearing ended at 5 p.m. November was the busiest month",
+        "The window closed at 5 p.m. May the panel reconsider?",
     ],
 )
 def test_split_cited_sentence_rejects_multiple_sentences(body):

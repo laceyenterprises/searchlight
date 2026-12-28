@@ -442,6 +442,9 @@ A final transport failure records `writer_transport_failed` in the local cell. P
 Interrupted local writer attempts retain accrued usage for resume. If resuming after a checkout
 change replaces a kernel writer with accounted calls, the planner receipt marks the retired
 usage as unmeasured so its cost is reported as unavailable.
+Handled kernel writer failures store usage by unit ID in `query-writer/<Q>.failed-usage.json`.
+Recollecting a unit refreshes its rows, and a distinct unit adds its own rows. Once the writer
+succeeds, the final receipt includes the accumulated calls in its flat `usage` list.
 
 Malformed JSON gets a fixed response-contract correction. Public bundles retain
 the field, index, and reason for dropped phrases. The rejected text stays in the local run.
