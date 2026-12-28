@@ -1138,16 +1138,37 @@ def test_handled_invalid_writer_reply_allows_new_unit(tmp_path, monkeypatch):
             profile_dir=profiles,
             extractor_model=EXTRACTOR,
             max_model_calls=limit,
+            completed_statuses=frozenset({"ok", "empty", "refused"}),
         )
 
     with FixtureKernel(writer=writer) as kernel:
         options = {"progress": None, "collection_kernel": _config(kernel)}
-        assert collection.run(plan(CLAUDE, 2), **options)["model_calls_used"] == 2
+        initial = plan(CLAUDE, 2)
+        directory = Path(initial["run_dir"]) / "query-writer"
+        failed = directory / "Q01.failed-usage.json"
+        assert collection.run(initial, **options)["model_calls_used"] == 2
+        assert [row["tokens_in"] for row in read_json(failed)] == [10, 10]
+
+        run_dir = directory.parent
+        counters_path = run_dir / "model-calls.json"
+        counters = read_json(counters_path)
+        unit, _ = kernel.submitted[0]
+        counters["active_collection_writer"] = {
+            "question_id": "Q01",
+            "unit_id": unit["unit_id"],
+            "max_calls": unit["budget"]["max_calls"],
+        }
+        collection.write_json(counters_path, counters)
+        assert collection.run(plan(CLAUDE, 3), **options)["model_calls_used"] == 2
+        assert [row["tokens_in"] for row in read_json(failed)] == [10, 10]
         assert collection.run(plan(variant, 3), **options)["model_calls_used"] == 3
         first, second = [
             unit for unit, _ in kernel.submitted if unit["stage"] == "query-writer"
         ]
         assert first["unit_id"] != second["unit_id"]
+        assert [row["tokens_in"] for row in read_json(directory / "Q01.json")["usage"]] == [
+            10, 10, 10
+        ]
     assert len(attempts) == 3
 
 

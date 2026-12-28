@@ -378,14 +378,12 @@ class QueryModel:
                 try:
                     return self._call(payload, record_attempt=record)
                 finally:
-                    if (
-                        not isinstance(self.model, HarnessJudgeTransport)
-                        and self.calls > before
-                    ):
-                        record(1)
-                    calls.extend(
-                        [None] * max(0, self.calls - before - (len(calls) - measured))
-                    )
+                    if self.calls > before:
+                        if isinstance(self.model, HarnessJudgeTransport):
+                            unmeasured = self.model.launched_attempts - (len(calls) - measured)
+                            calls.extend([None] * unmeasured)
+                        else:
+                            record(1)
 
         return write
 
@@ -3765,8 +3763,9 @@ def _run_plan(
                         {"reason": "unit_" + result["status"], "question_id": qid}
                     )
                 if "writer_error" in reply:
-                    # A later run may recollect the same terminal unit.
-                    usage = [None]
+                    # Replace the terminal unit's rows on recollection, keeping
+                    # the marker for any unit retired after a checkout change.
+                    usage = ([None] if None in usage else []) + result["usage"]
                     raise WriterReplyError(reply["writer_error"])
                 usage.extend(result["usage"])
                 out = reply["written"]
