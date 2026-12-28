@@ -220,6 +220,8 @@ def failed_writer_usage_rows(receipt):
     """Read both legacy flat receipts and unit-attributed failure receipts."""
     if not isinstance(receipt, dict):
         return receipt
+    if not receipt:
+        return []
     return [
         *receipt["usage"],
         *(row for unit in receipt["units"] for row in unit["usage"]),

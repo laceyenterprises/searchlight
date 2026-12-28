@@ -328,12 +328,13 @@ def test_null_request_usage_prices_short_aggregate_without_band_warning():
     "writer_source",
     [
         "current-plan", "unmeasured", "reused", "reused-unmeasured",
-        "failed-shared", "failed-shared-by-unit",
+        "failed-shared", "failed-shared-by-unit", "missing-shared",
     ],
 )
 def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source):
     reuse_writer = writer_source.startswith("reused")
     unmeasured = writer_source.endswith("unmeasured")
+    missing_shared = writer_source == "missing-shared"
     run, _ = fixture
     search, native, legacy = "exa.search", "grok-native.research", "grok-native.search"
     profiles = {
@@ -387,6 +388,8 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source)
         )
     planner = _unit("claude-fable-5-2", "a")["usage"]
     for question in ("q1", "q2"):
+        if missing_shared and question == "q2":
+            continue
         path = run / "query-writer" / f"{question}.json"
         if writer_source == "failed-shared":
             write_json(path.with_suffix(".failed-usage.json"), planner)
@@ -465,12 +468,19 @@ def test_collection_and_cost_per_finished_report(fixture, capsys, writer_source)
     search_report, native_report = collection["finished_reports"]
     assert search_report["finished_reports"] == native_report["finished_reports"] == 1
     writer_usd = 4 + 0.04 + 3 + 8
-    assert search_report["planner_usd"] == pytest.approx(writer_usd * 1.5)
+    if missing_shared:
+        assert rows[search, "q2"]["planner_usd"] is None
+        assert rows[search, "q1"]["planner_usd"] == pytest.approx(writer_usd / 2)
+        assert search_report["planner_usd"] is None
+    else:
+        assert search_report["planner_usd"] == pytest.approx(writer_usd * 1.5)
     if unmeasured:
         assert search_report["writer_usd"] is None
-        assert search_report["usd_per_finished_report"] is None
     else:
         assert search_report["writer_usd"] == pytest.approx(writer_usd)
+    if unmeasured or missing_shared:
+        assert search_report["usd_per_finished_report"] is None
+    else:
         assert search_report["usd_per_finished_report"] == pytest.approx(
             0.18 + writer_usd * 2.5
         )
