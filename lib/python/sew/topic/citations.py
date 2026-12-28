@@ -18,8 +18,14 @@ _PERIOD_TOKEN = re.compile(r"\b\w+(?:[.'’]\w+)*\Z")
 _CASE_INSENSITIVE_ABBREVIATIONS = frozenset(
     "al cf e.g etc i.e v vs".split()
 )
-_TIME_ZONE = re.compile(
-    r"(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii|UTC|GMT|[ECMP][DS]?T|AK[DS]?T|HS?T)\b"
+_WEEKDAY = r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b"
+_CLOCK_CONTINUATION = re.compile(
+    r"(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii|UTC|GMT|[ECMP][DS]?T|AK[DS]?T|HS?T"
+    r"|CES?T|BST|IST|JST|AEST|AEDT|AWST)\b"
+    rf"|{_WEEKDAY}(?:\s+(?:through|to|and|or)\s+{_WEEKDAY})?"
+    r"(?=\s*(?:[,.!?。！？)]|$))"
+    r"|(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"\s+[0-9]{1,2}\b"
 )
 _CAPITALIZED_ABBREVIATIONS = frozenset(
     (
@@ -135,7 +141,7 @@ def _is_internal_boundary(prose, boundary):
         return not (
             following[:1].islower()
             or following[:1] in {"(", ","}
-            or _TIME_ZONE.match(following)
+            or _CLOCK_CONTINUATION.match(following)
         )
     if (
         token == "Id"

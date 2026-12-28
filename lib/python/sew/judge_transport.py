@@ -387,6 +387,7 @@ class HarnessJudgeTransport:
         self.harness_auth = None if harness_auth == "litellm" else harness_auth
         self.usage: dict[str, int] | None = None
         self._launched_attempts = 0
+        self.launched_attempts = 0
         self.claude_calls_by_provider: dict[str, int] = {}
         self.attempts = 0
         self.last_error: str | None = None
@@ -461,6 +462,7 @@ class HarnessJudgeTransport:
         # attempt count, and the retry only gets the budget the first left, so
         # a cell never exceeds the configured judge budget or wall clock.
         self.attempts = 1
+        self.launched_attempts = 0
         self.claude_calls_by_provider.clear()
         started = time.monotonic()
         reply_options = {}
@@ -777,6 +779,7 @@ class HarnessJudgeTransport:
                 )
                 if outcome.spawn_error is None and outcome.spawn_errno is None:
                     self._launched_attempts += 1
+                    self.launched_attempts += 1
                 if self.cancel_event is not None and outcome.cancelled:
                     self._fail("cancelled")
                 if outcome.spawn_errno is not None and on_dispatch_skipped is not None:

@@ -1121,15 +1121,16 @@ def test_query_writer_cap_counts_checkpoints_once_across_questions(
 def test_handled_invalid_writer_reply_allows_new_unit(tmp_path, monkeypatch):
     _spawn(monkeypatch, "claude-code")
     profiles = _writer_profiles(tmp_path / "profiles")
-    variant = f"{CLAUDE}.fixture"
     doc = read_json(profiles / f"{CLAUDE}.json")
-    doc["variant"] = "fixture"
-    collection.write_json(profiles / f"{variant}.json", doc)
+    variants = [f"{CLAUDE}.{name}" for name in ("second", "third")]
+    for variant in variants:
+        doc["variant"] = variant.rsplit(".", 1)[1]
+        collection.write_json(profiles / f"{variant}.json", doc)
     attempts = []
 
     def writer(payload, _tokens, _seconds):
         attempts.append(payload)
-        return Reply({} if len(attempts) <= 2 else WRITTEN, 10, 4)
+        return Reply({} if len(attempts) <= 4 else WRITTEN, 10 * len(attempts), 4)
 
     def plan(arm, limit):
         return _plan(
@@ -1138,17 +1139,47 @@ def test_handled_invalid_writer_reply_allows_new_unit(tmp_path, monkeypatch):
             profile_dir=profiles,
             extractor_model=EXTRACTOR,
             max_model_calls=limit,
+            completed_statuses=frozenset({"ok", "empty", "refused"}),
         )
 
     with FixtureKernel(writer=writer) as kernel:
         options = {"progress": None, "collection_kernel": _config(kernel)}
-        assert collection.run(plan(CLAUDE, 2), **options)["model_calls_used"] == 2
-        assert collection.run(plan(variant, 3), **options)["model_calls_used"] == 3
-        first, second = [
+        initial = plan(CLAUDE, 2)
+        directory = Path(initial["run_dir"]) / "query-writer"
+        failed = directory / "Q01.failed-usage.json"
+        assert collection.run(initial, **options)["model_calls_used"] == 2
+        assert [
+            row["tokens_in"] for row in collection.failed_writer_usage_rows(read_json(failed))
+        ] == [10, 20]
+
+        run_dir = directory.parent
+        counters_path = run_dir / "model-calls.json"
+        counters = read_json(counters_path)
+        unit, _ = kernel.submitted[0]
+        counters["active_collection_writer"] = {
+            "question_id": "Q01",
+            "unit_id": unit["unit_id"],
+            "max_calls": unit["budget"]["max_calls"],
+        }
+        collection.write_json(counters_path, counters)
+        assert collection.run(plan(CLAUDE, 3), **options)["model_calls_used"] == 2
+        assert [
+            row["tokens_in"] for row in collection.failed_writer_usage_rows(read_json(failed))
+        ] == [10, 20]
+        assert collection.run(plan(variants[0], 4), **options)["model_calls_used"] == 4
+        assert [
+            row["tokens_in"] for row in collection.failed_writer_usage_rows(read_json(failed))
+        ] == [10, 20, 30, 40]
+        assert collection.run(plan(variants[1], 5), **options)["model_calls_used"] == 5
+        writers = [
             unit for unit, _ in kernel.submitted if unit["stage"] == "query-writer"
         ]
-        assert first["unit_id"] != second["unit_id"]
-    assert len(attempts) == 3
+        assert len({unit["unit_id"] for unit in writers}) == len(writers) == 3
+        assert [row["tokens_in"] for row in read_json(directory / "Q01.json")["usage"]] == [
+            10, 20, 30, 40, 50
+        ]
+        assert not failed.exists()
+    assert len(attempts) == 5
 
 
 def test_zero_cost_claude_refusal_holds_without_settlement(tmp_path, monkeypatch):

@@ -216,6 +216,18 @@ def read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def failed_writer_usage_rows(receipt):
+    """Read both legacy flat receipts and unit-attributed failure receipts."""
+    if not isinstance(receipt, dict):
+        return receipt
+    if not receipt:
+        return []
+    return [
+        *receipt["usage"],
+        *(row for unit in receipt["units"] for row in unit["usage"]),
+    ]
+
+
 def runs_root(state_root: Path | None = None) -> Path:
     return (state_root or default_state_root()) / "insight" / "runs"
 
@@ -378,14 +390,12 @@ class QueryModel:
                 try:
                     return self._call(payload, record_attempt=record)
                 finally:
-                    if (
-                        not isinstance(self.model, HarnessJudgeTransport)
-                        and self.calls > before
-                    ):
-                        record(1)
-                    calls.extend(
-                        [None] * max(0, self.calls - before - (len(calls) - measured))
-                    )
+                    if self.calls > before:
+                        if isinstance(self.model, HarnessJudgeTransport):
+                            unmeasured = self.model.launched_attempts - (len(calls) - measured)
+                            calls.extend([None] * unmeasured)
+                        else:
+                            record(1)
 
         return write
 
@@ -3742,21 +3752,30 @@ def _run_plan(
             continue  # The plan may predate a concurrent invocation that completed.
         check_study_day()
         failed_usage = path.with_suffix(".failed-usage.json")
-        usage = read_json(failed_usage) if failed_usage.is_file() else []
+        receipt = read_json(failed_usage) if failed_usage.is_file() else []
+        legacy_active_writer = None
+        if isinstance(receipt, list):
+            if receipt and units is not None:
+                legacy_active_writer = model.active_writer
+            receipt = {"usage": receipt, "units": []}
+        usage = receipt["usage"]
 
-        def record_retired_usage():
+        def save_failed_usage():
+            save_json(failed_usage, receipt if receipt["units"] else usage)
+
+        def record_unmeasured_usage():
             if None not in usage:
                 usage.append(None)
-                save_json(failed_usage, usage)
+                save_failed_usage()
 
         try:
             if units is None:
                 out = write_queries(model.planner(usage), shared, iset.question(qid))
             else:
                 result, reply = units.writer(
-                    shared, iset.question(qid), model, on_retired_usage=record_retired_usage
+                    shared, iset.question(qid), model, on_retired_usage=record_unmeasured_usage
                 )
-                if reply is None or "writer_error" in reply:
+                if reply is None:
                     model.set_active_writer(None)
                 if result.get("reason") == "max_calls_exhausted":
                     raise ModelCallLimit
@@ -3764,21 +3783,28 @@ def _run_plan(
                     return summary(
                         {"reason": "unit_" + result["status"], "question_id": qid}
                     )
+                unit_id = model.active_writer["unit_id"]
+                if legacy_active_writer and unit_id == legacy_active_writer["unit_id"]:
+                    # Legacy rows cannot distinguish a recollection from new usage.
+                    record_unmeasured_usage()
+                for prior in receipt["units"]:
+                    if prior["unit_id"] == unit_id:
+                        prior["usage"] = result["usage"]
+                        break
+                else:
+                    receipt["units"].append({"unit_id": unit_id, "usage": result["usage"]})
                 if "writer_error" in reply:
-                    # A later run may recollect the same terminal unit.
-                    usage = [None]
                     raise WriterReplyError(reply["writer_error"])
-                usage.extend(result["usage"])
                 out = reply["written"]
         except ModelCallLimit:
             if usage:
-                save_json(failed_usage, usage)
+                save_failed_usage()
             raise InsightError(
                 "query writer reached --max-model-calls for this run"
             ) from None
         except WorkerClassStop as exc:
             if usage:
-                save_json(failed_usage, usage)
+                save_failed_usage()
             return summary(
                 {
                     "reason": "worker_class_stopped",
@@ -3788,18 +3814,20 @@ def _run_plan(
                 }
             )
         except WriterReplyError as exc:
-            save_json(failed_usage, usage)
+            save_failed_usage()
+            if units is not None:
+                model.set_active_writer(None)
             invalid_questions[qid] = str(exc)
             continue
         except BaseException:
             if usage:
-                save_json(failed_usage, usage)
+                save_failed_usage()
             raise
         save_json(
             path,
             {
                 **out,
-                "usage": usage,
+                "usage": failed_writer_usage_rows(receipt),
                 "question_id": qid,
                 "shared_sha256": shared.sha256,
                 "model": reply["model"]

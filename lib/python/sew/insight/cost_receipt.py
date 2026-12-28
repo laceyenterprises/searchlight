@@ -17,7 +17,7 @@ from ..harnesses.grok import request_usage as grok_request_usage
 from .catalog import WRITER_SLOTS, InsightError, slots
 from .cost import harness_usage_call, number
 from .receipts import _write_atomic
-from .run import read_cells, read_json, write_json
+from .run import failed_writer_usage_rows, read_cells, read_json, write_json
 
 REFERENCE_MODEL = "claude-fable-5-2"
 SCOPE = "Grading and rubric only. Collection excluded."
@@ -595,7 +595,9 @@ def _collection(run_dir, table, on_date):
                 calls = (
                     shared.get("usage")
                     if shared
-                    else _optional_json(shared_path.with_suffix(".failed-usage.json"))
+                    else failed_writer_usage_rows(
+                        _optional_json(shared_path.with_suffix(".failed-usage.json"))
+                    )
                 )
                 planner[question] = _model_work(calls, table, on_date)
             shared_usd = planner[question]

@@ -1284,7 +1284,7 @@ def test_cluster_valuation_context_digest_is_checked_after_supported_texts_disap
     assert stale_valuation(judge, surviving, SimpleNamespace(context=original.context, baseline={}))
 
 
-@pytest.mark.parametrize("stop", ["invalid", "limit", "host-failure"])
+@pytest.mark.parametrize("stop", ["invalid", "limit", "host-failure", "unmeasured"])
 def test_query_writer_preserves_invalid_attempt_usage_on_resume(tmp_path, stop):
     from sew.worker_classes import WorkerClassHostFailure
 
@@ -1296,8 +1296,8 @@ def test_query_writer_preserves_invalid_attempt_usage_on_resume(tmp_path, stop):
             self.called = False
 
         def __call__(self, payload):
-            if self.called and stop == "host-failure":
-                self.usage = {"input": 20, "output": 4}
+            if self.called and stop in {"host-failure", "unmeasured"}:
+                self.usage = None if stop == "unmeasured" else {"input": 20, "output": 4}
                 raise WorkerClassHostFailure("fixture host failed")
             self.called = True
             return self.reply
@@ -1328,6 +1328,50 @@ def test_query_writer_preserves_invalid_attempt_usage_on_resume(tmp_path, stop):
     assert resumed["status_counts"] == {"ok": 1}
     directory = Path(plan["run_dir"]) / "query-writer"
     usage = read_json(directory / "Q1.json")["usage"]
-    expected = [10, 10] if stop == "limit" else [10, 10 if stop == "invalid" else 20, 10]
-    assert [call["tokens_in"] for call in usage] == expected
+    expected = {
+        "limit": [10, 10],
+        "invalid": [10, 10, 10],
+        "host-failure": [10, 20, 10],
+        "unmeasured": [10, None, 10],
+    }
+    assert [call["tokens_in"] if call is not None else None for call in usage] == expected[stop]
     assert not (directory / "Q1.failed-usage.json").exists()
+
+
+@pytest.mark.parametrize("stopped", [False, True])
+def test_query_writer_resume_skips_unlaunched_credential_failure(tmp_path, stopped):
+    from sew.judge_transport import HarnessJudgeTransport
+    from sew.worker_classes import WorkerClassHostFailure, WorkerClassStop
+
+    def auth():
+        if stopped:
+            raise WorkerClassStop("extractor", {"fixture": "usage limit"}, None)
+        raise WorkerClassHostFailure("fixture credential unavailable")
+
+    transport = HarnessJudgeTransport(
+        "claude-code", model_id="m-1", worker_class_auth=auth, environment={}
+    )
+    options = {
+        "arms": ["parallel.search"],
+        "question_ids": ["Q1"],
+        "extractor_model": "m-1",
+        "max_model_calls": 3,
+    }
+    plan = _plan(tmp_path, **options)
+    if stopped:
+        _, result = _run(tmp_path, writer=lambda: transport, **options)
+        assert result["stopped"]["reason"] == "worker_class_stopped"
+    else:
+        with pytest.raises(WorkerClassHostFailure, match="fixture credential unavailable"):
+            _run(tmp_path, writer=lambda: transport, **options)
+    directory = Path(plan["run_dir"]) / "query-writer"
+    assert transport.launched_attempts == 0
+    assert not (directory / "Q1.failed-usage.json").exists()
+
+    def writer(payload):
+        return WRITTEN
+
+    writer.usage = {"input": 10, "output": 2}
+    _, resumed = _run(tmp_path, writer=lambda: writer, **options)
+    assert resumed["status_counts"] == {"ok": 1}
+    assert [row["tokens_in"] for row in read_json(directory / "Q1.json")["usage"]] == [10]

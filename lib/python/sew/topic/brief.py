@@ -9,6 +9,7 @@ from fcntl import LOCK_EX, flock
 from pathlib import Path
 
 from ..catalog import module_root
+from ..host import HostUnavailable
 from ..insight.catalog import load_set_file
 from ..insight.grade import load_claims, supported_claims
 from ..insight.report import validate
@@ -921,7 +922,7 @@ def brief_topic_run(
             manifest["brief_dir"] = str(destinations[0].parent)
             write_json(manifest_path, manifest, private=private)
         return brief
-    except (ModelCallLimit, TopicError) as exc:
+    except (HostUnavailable, ModelCallLimit, TopicError) as exc:
         if rejected:
             try:
                 write_artifacts(

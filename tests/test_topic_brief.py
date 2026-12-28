@@ -115,6 +115,14 @@ def _check(text, judge):
         "The call starts at 8 a.m. CT and ends at 9 a.m. MT",
         "The filing window closes at 5 p.m. AKDT",
         "The filing window closes at 5 p.m. HST",
+        "The filing window closes at 5 P.M. Friday",
+        "The filing window opens at 8 a.m. Monday",
+        "The window closes at 5 p.m. Friday, November 5",
+        "The office is open until 5 p.m. Monday through Friday",
+        "The filing window closes at 5 p.m. CET",
+        "The filing window opens at 8 A.M. JST",
+        "The filing window closes at 5 p.m. November 5",
+        "The filing window opens at 8 a.m. May 5",
         "The guide refers to Fig. A",
         "The guide refers to Sect. IV",
         "The guide refers to fig. 8",
@@ -173,6 +181,10 @@ def test_split_cited_sentence_accepts_abbreviations(body):
         "The entry is id. It has exceptions",
         "The window closes at 5 p.m. Late filings are rejected",
         "The office opens at 8 a.m. Visitors must sign in",
+        "The hearing ended at 5 p.m. Monday brought new filings",
+        "The hearing ended at 5 p.m. Monday and Tuesday brought new filings",
+        "The hearing ended at 5 p.m. November was the busiest month",
+        "The window closed at 5 p.m. May the panel reconsider?",
     ],
 )
 def test_split_cited_sentence_rejects_multiple_sentences(body):
@@ -1967,6 +1979,29 @@ def test_brief_keeps_rejected_replies_when_model_budget_aborts(graded_run, stub_
     replay = {**REPLY, "answer": ["Uncited.", ANSWER[1]]}
     with pytest.raises(TopicError, match="--max-model-calls"):
         _brief(graded_run, *stub_models(replies=[replay]), max_model_calls=1)
+    sidecar = graded_run / "brief" / "aborted-rejected-replies.jsonl"
+    assert json.loads(sidecar.read_text())["reply"] == replay
+    assert not (sidecar.parent / "brief.json").exists()
+
+
+@pytest.mark.parametrize("stopped", [False, True])
+def test_brief_keeps_rejected_replies_when_worker_class_aborts(graded_run, stub_models, stopped):
+    from sew.worker_classes import WorkerClassHostFailure, WorkerClassStop
+
+    failure = (
+        WorkerClassStop("extractor", {"fixture": "usage limit"}, None)
+        if stopped
+        else WorkerClassHostFailure("fixture host unavailable")
+    )
+    replay = {**REPLY, "answer": ["Uncited.", ANSWER[1]]}
+
+    def replies():
+        yield replay
+        raise failure
+
+    with pytest.raises(type(failure)) as raised:
+        _brief(graded_run, *stub_models(replies=replies()))
+    assert raised.value is failure
     sidecar = graded_run / "brief" / "aborted-rejected-replies.jsonl"
     assert json.loads(sidecar.read_text())["reply"] == replay
     assert not (sidecar.parent / "brief.json").exists()
