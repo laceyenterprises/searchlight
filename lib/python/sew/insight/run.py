@@ -3761,7 +3761,7 @@ def _run_plan(
         usage = receipt["usage"]
 
         def save_failed_usage():
-            save_json(failed_usage, receipt if receipt["units"] else usage)
+            save_json(failed_usage, receipt)
 
         def record_unmeasured_usage():
             if None not in usage:

@@ -1118,6 +1118,48 @@ def test_query_writer_cap_counts_checkpoints_once_across_questions(
     )
 
 
+def test_measured_local_writer_failure_survives_interrupted_kernel_resume(
+    tmp_path, monkeypatch
+):
+    _spawn(monkeypatch, "claude-code")
+    profiles = _writer_profiles(tmp_path / "profiles")
+
+    def plan(limit):
+        return _plan(
+            tmp_path,
+            profile_dir=profiles,
+            extractor_model=EXTRACTOR,
+            max_model_calls=limit,
+        )
+
+    def local_writer(_payload):
+        return {}
+
+    local_writer.usage = {"input": 10, "output": 2}
+    with pytest.raises(InsightError, match="query writer reached --max-model-calls"):
+        collection.run(plan(1), writer=lambda: local_writer, progress=None)
+
+    run_dir = Path(plan(2)["run_dir"])
+
+    def interrupt(line):
+        if line.startswith("unit query-writer ") and line.endswith(" succeeded"):
+            raise KeyboardInterrupt
+
+    with FixtureKernel(writer=lambda *_: Reply(WRITTEN, 20, 4)) as kernel:
+        options = {"collection_kernel": _config(kernel)}
+        with pytest.raises(KeyboardInterrupt):
+            collection.run(plan(2), progress=interrupt, **options)
+        unit, _ = kernel.submitted[0]
+        active = read_json(run_dir / "model-calls.json")["active_collection_writer"]
+        assert active["unit_id"] == unit["unit_id"]
+        result = collection.run(plan(2), progress=None, **options)
+
+    assert result["status_counts"] == {"ok": 1}
+    assert result["model_calls_used"] == 2
+    usage = read_json(run_dir / "query-writer" / "Q01.json")["usage"]
+    assert [row["tokens_in"] if row is not None else None for row in usage] == [10, 20]
+
+
 def test_handled_invalid_writer_reply_allows_new_unit(tmp_path, monkeypatch):
     _spawn(monkeypatch, "claude-code")
     profiles = _writer_profiles(tmp_path / "profiles")
