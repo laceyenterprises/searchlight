@@ -19,13 +19,18 @@ _CASE_INSENSITIVE_ABBREVIATIONS = frozenset(
     "al cf e.g etc i.e v vs".split()
 )
 _WEEKDAY = r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b"
+_WEEKDAYS = rf"{_WEEKDAY}(?:(?:\s+(?:through|to|and|or)\s+|\s*[-–]\s*){_WEEKDAY})?"
+_MONTH_ABBREVIATION = r"(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)"
+_MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+_DAY = r"[0-9]{1,2}\b"
+_MONTH_DAY = rf"(?:{_MONTH}|{_MONTH_ABBREVIATION}\.)\s+{_DAY}"
+_CLOCK_DATE_PREFIX = re.compile(rf"\b[aApP]\.[mM]\.\s+(?:{_WEEKDAYS},\s*)?\Z")
+_DOTTED_MONTH_DAY = re.compile(rf"\.\s+{_DAY}")
 _CLOCK_CONTINUATION = re.compile(
     r"(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii|UTC|GMT|[ECMP][DS]?T|AK[DS]?T|HS?T"
     r"|CES?T|BST|IST|JST|AEST|AEDT|AWST)\b"
-    rf"|{_WEEKDAY}(?:\s+(?:through|to|and|or)\s+{_WEEKDAY})?"
-    r"(?=\s*(?:[,.!?。！？)]|$))"
-    r"|(?:January|February|March|April|May|June|July|August|September|October|November|December)"
-    r"\s+[0-9]{1,2}\b"
+    rf"|{_WEEKDAYS}(?=\s*(?:[;.!?。！？)]|,\s*{_MONTH_DAY}|$)|\s+(?:unless|except)\b)"
+    rf"|{_MONTH_DAY}"
 )
 _CAPITALIZED_ABBREVIATIONS = frozenset(
     (
@@ -143,6 +148,12 @@ def _is_internal_boundary(prose, boundary):
             or following[:1] in {"(", ","}
             or _CLOCK_CONTINUATION.match(following)
         )
+    if (
+        re.fullmatch(_MONTH_ABBREVIATION, token)
+        and _DOTTED_MONTH_DAY.match(prose, boundary.start())
+        and _CLOCK_DATE_PREFIX.search(prose, 0, match.start())
+    ):
+        return False
     if (
         token == "Id"
         or abbreviation in _CASE_INSENSITIVE_ABBREVIATIONS
