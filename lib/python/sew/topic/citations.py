@@ -24,12 +24,18 @@ _MONTH_ABBREVIATION = r"(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)"
 _MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
 _DAY = r"[0-9]{1,2}\b"
 _MONTH_DAY = rf"(?:{_MONTH}|{_MONTH_ABBREVIATION}\.)\s+{_DAY}"
-_CLOCK_DATE_PREFIX = re.compile(rf"\b[aApP]\.[mM]\.\s+(?:{_WEEKDAYS},\s*)?\Z")
-_DOTTED_MONTH_DAY = re.compile(rf"\.\s+{_DAY}")
-_CLOCK_CONTINUATION = re.compile(
+_CLOCK_TIMEZONE = (
     r"(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii|UTC|GMT|[ECMP][DS]?T|AK[DS]?T|HS?T"
     r"|CES?T|BST|IST|JST|AEST|AEDT|AWST)\b"
-    rf"|{_WEEKDAYS}(?=\s*(?:[;.!?。！？)]|,\s*{_MONTH_DAY}|$)|\s+(?:unless|except)\b)"
+)
+_CLOCK_DATE_PREFIX = re.compile(
+    rf"\b[aApP]\.[mM]\.\s+(?:{_CLOCK_TIMEZONE},?\s+)?(?:{_WEEKDAYS},\s*)?\Z"
+)
+_DOTTED_MONTH_DAY = re.compile(rf"\.\s+{_DAY}")
+_CLOCK_CONTINUATION = re.compile(
+    rf"{_CLOCK_TIMEZONE}"
+    rf"|{_WEEKDAYS}(?=\s*(?:[;.!?。！？)]|,\s*{_MONTH_DAY}|$)"
+    r"|(?:\s+|\s*,\s*)(?:unless|except)\b)"
     rf"|{_MONTH_DAY}"
 )
 _CAPITALIZED_ABBREVIATIONS = frozenset(
