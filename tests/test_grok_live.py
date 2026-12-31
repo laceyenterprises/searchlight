@@ -770,13 +770,29 @@ def test_pending_step_counts_only_beyond_counter_slack():
     assert _settled([_init(), _assistant("m1", {}, [_step("s1")])]) == (1, 1)
 
 
-@pytest.mark.parametrize(("action", "status"), [("open_page", "succeeded"), ("search", "budget_exhausted")])
+def test_reused_step_id_does_not_hide_a_search():
+    # A malformed stream reuses a pending step's id for a fetch: the id is a fetch, no longer pending,
+    # so the counter's slack cannot absorb the confirmed search beside it.
+    reuse = [
+        {"type": "server_tool_use", "id": "s2", "name": "web_search", "input": {"query": "q"}},
+        {"type": "server_tool_use", "id": "s1", "name": "web_fetch", "input": {"url": "https://example.com/page"}},
+    ]
+    events = [_init(), _assistant("m1", {}, [_step("s1")]),
+              _assistant("m2", {"server_tool_use": {"web_fetch_requests": 2}}, reuse)]
+    assert _settled(events) == (3, 3)
+
+
+@pytest.mark.parametrize(
+    ("action", "status"), [("open_page", "succeeded"), ("search", "budget_exhausted"), (None, "budget_exhausted")]
+)
 def test_live_runner_does_not_double_count_a_pending_page_read(tmp_path, login_home, monkeypatch, action, status):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
     step_turn = _assistant("m1", {"server_tool_use": {"web_fetch_requests": 1}}, [_step("s1")])
     # One page read under a cap of one call succeeds; a search beside the counted read is a second call.
-    _fake_grok(tmp_path, [_init(), step_turn, _step_result("s1", action), _answer(), _result()])
+    # A step that never gets a result settles as a search when the stream ends, so the cap holds there too.
+    results = [_step_result("s1", action)] if action else []
+    _fake_grok(tmp_path, [_init(), step_turn, *results, _answer(), _result()])
     env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".", "GROK_HOME": str(login_home)}
     config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5, max_provider_calls=1)
     assert run_live_harness(config, tmp_path / "runs", environ=env).status == status

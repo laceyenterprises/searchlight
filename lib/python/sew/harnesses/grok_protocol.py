@@ -70,12 +70,15 @@ class ProviderCallMeter:
     def __init__(self):
         self._kinds = {}  # call id -> "search", "fetch" or "call"
         self._steps, self._opened, self._resolved = set(), set(), set()
+        self._pending = set()  # steps filed as searches whose result has not arrived
         self._counts = {"search": 0, "fetch": 0, "call": 0}
         self._reported = {"search": 0, "fetch": 0}
         self._turns = {"search": {}, "fetch": {}}  # turn -> its latest counter
         self._turn_sums = {"search": 0, "fetch": 0}
 
     def _assign(self, call_id, kind):
+        if kind != "search":
+            self._pending.discard(call_id)
         previous = self._kinds.get(call_id)
         if previous != kind:
             if previous is not None:
@@ -96,12 +99,16 @@ class ProviderCallMeter:
             elif kind == "step":
                 self._steps.add(value)
                 self._assign(value, "fetch" if value in self._opened else "search")
+                if value not in self._opened and value not in self._resolved:
+                    self._pending.add(value)
             elif kind == "opened":
                 self._opened.add(value)
+                self._pending.discard(value)
                 if value in self._steps:
                     self._assign(value, "fetch")
             elif kind == "resolved":
                 self._resolved.add(value)
+                self._pending.discard(value)
             else:
                 self._assign(value, kind)
         return self.lower_bound
@@ -112,8 +119,8 @@ class ProviderCallMeter:
     @property
     def lower_bound(self):
         """The fewest calls the observations so far allow: a pending step may be a call a counter covers."""
-        pending = len(self._steps - self._opened - self._resolved)
-        searches = self._counts["search"] - pending  # pending steps are filed as searches
+        pending = len(self._pending)
+        searches = self._counts["search"] - pending  # each pending step is filed as a search
         slack = max(0, self._counter("search") - searches) + max(0, self._counter("fetch") - self._counts["fetch"])
         return (
             max(searches, self._counter("search"))
