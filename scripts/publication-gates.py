@@ -7,6 +7,7 @@ import json
 import tarfile
 import zipfile
 import importlib.metadata as metadata
+import importlib.util
 import os
 import re
 import subprocess
@@ -31,6 +32,13 @@ SECRETS = {
     'aws-key': r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',
     'credential-assignment': r'''(?i)(?:api[_-]?key|secret|password|access[_-]?token)["']?\s*[=:]\s*["']?([A-Za-z0-9+/=_-]{24,})(?:["']|\s|$)''',
 }
+# A citation URL slug that starts with the generic key prefix is not a key. The
+# scrubber's own rule decides, loaded from its file so the two cannot disagree.
+_PE = importlib.util.spec_from_file_location(
+    'sew_provider_errors', Path(__file__).resolve().parents[1] / 'lib/python/sew/provider_errors.py')
+_pe = importlib.util.module_from_spec(_PE)
+_PE.loader.exec_module(_pe)
+CITATION_SLUG = _pe.CITATION_SLUG
 PERMISSIVE = {'MIT', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', 'ISC', '0BSD',
               'Unlicense', 'CC0-1.0', 'Python-2.0', 'PSF-2.0'}
 LEGACY = {'MIT License': 'MIT', 'BSD License': 'BSD-3-Clause',
@@ -98,6 +106,9 @@ def findings(data, patterns, *, depth=0, budget=None):
         for match in re.finditer(pattern, text):
             # Exact synthetic scrub values do not exempt adjacent real keys.
             if name == 'provider-key' and match.group() == 'sk-' + 'ant-api03-' + 'SECRET' * 4:
+                continue
+            if (name == 'provider-key' and match.start() and text[match.start() - 1] == '/'
+                    and CITATION_SLUG.match(text, match.start())):
                 continue
             if name == 'bearer-token' and match.group().lower() in {
                     'bearer sk-' + 'ant-api03-' + 'secret' * 4,

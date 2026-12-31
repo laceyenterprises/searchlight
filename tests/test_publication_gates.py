@@ -76,6 +76,17 @@ def test_secret_gate_clean_and_planted(repo, location):
     assert token not in result.stdout
 
 
+def test_citation_slug_after_a_slash_is_not_a_provider_key():
+    # Built at runtime: the history scan reads every committed blob.
+    slug = 'sk' + '-square-executed-investment-in-hammerspace'
+    assert gates.findings(('https://news.example.org/' + slug + '/').encode(), gates.SECRETS) == []
+    assert gates.findings(('token ' + slug).encode(), gates.SECRETS) == ['provider-key']
+    uuid_body = 'sk' + '-' + '-'.join(('2b8be9af', '613f', '4a8d', 'bf16', 'ba6f017ed476'))
+    assert gates.findings(('https://x.example.org/' + uuid_body + '/v1').encode(), gates.SECRETS) == ['provider-key']
+    mixed = 'sk' + '-' + 'Ab19' * 12
+    assert gates.findings(('https://x.example.org/' + mixed).encode(), gates.SECRETS) == ['provider-key']
+
+
 def test_synthetic_scrub_values_do_not_hide_real_keys():
     synthetic = ('sk-' + 'ant-api03-' + 'SECRET' * 4).encode()
     assert gates.findings(synthetic, gates.SECRETS) == []

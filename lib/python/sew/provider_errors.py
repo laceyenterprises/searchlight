@@ -7,6 +7,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 __all__ = [
+    "CITATION_SLUG",
     "FALLBACK_SCRUB_CONTRACT",
     "SMOKE_SECRET_PATTERNS",
     "build_scrub_state",
@@ -17,13 +18,32 @@ __all__ = [
 ]
 
 _TOKEN_VALUE_CHARS = r"[A-Za-z0-9_\-]"
+# Citation URL slugs that begin with the generic key prefix (a news article
+# about a company named SK). A slug is lowercase words: a word counts only when
+# it is letters alone, so hex and UUID segments, which carry digits, never
+# qualify, and a UUID-shaped body never passes.
 _SLUG_SEGMENT = r"-[a-z0-9]+(?![a-z0-9])"
-_SLUG_WORD = r"-(?:[0-9]*[a-z]){3}[a-z0-9]*(?![a-z0-9])"
-_SLUG_GUARD = (
-    r"(?!(?<=/)"
+_SLUG_WORD = r"-[a-z]{3,}(?![a-z0-9])"
+# Long slugs: two or more segments of up to 24 characters, two of them words.
+_SLUG_LONG = (
     rf"(?=sk(?:{_SLUG_SEGMENT})*?{_SLUG_WORD}(?:{_SLUG_SEGMENT})*?{_SLUG_WORD})"
-    r"sk(?:-[a-z0-9]{1,24}(?![a-z0-9])){2,}-?(?![A-Za-z0-9_\-]))"
+    r"sk(?:-[a-z0-9]{1,24}(?![a-z0-9])){2,}-?(?![A-Za-z0-9_\-])"
 )
+# Short slugs (a company name and a topic): the whole token at most 24
+# characters, the first segment a word of four or more letters, and every
+# other segment letters or at most four characters.
+_SLUG_SHORT = (
+    r"(?=sk[a-z0-9\-]{2,22}(?![A-Za-z0-9_\-]))"
+    r"(?=sk-[a-z]{4,}(?![a-z0-9]))"
+    r"sk(?:-(?:[a-z]{1,24}|[a-z0-9]{1,4})(?![a-z0-9]))+-?(?![A-Za-z0-9_\-])"
+)
+_SLUG_NOT_UUID = (
+    r"(?!sk(?:-[a-z0-9]+)*?-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![a-z0-9]))"
+)
+# Matches a citation slug at the position it is tried (the token, not the
+# "/" before it). The publication secret scan shares it.
+CITATION_SLUG = re.compile(rf"{_SLUG_NOT_UUID}(?:{_SLUG_LONG}|{_SLUG_SHORT})")
+_SLUG_GUARD = rf"(?!(?<=/){_SLUG_NOT_UUID}(?:{_SLUG_LONG}|{_SLUG_SHORT}))"
 _BEARER_PATTERN = re.compile(r"Bearer\s+([A-Za-z0-9_\-.]{20,})")
 
 # The checked-in HRR-09 secret-scrub vocabulary. `cwp_dispatch.provider_errors`
@@ -121,13 +141,13 @@ _FALLBACK_SCRUB_STATE: dict[str, Any] | None = None
 def token_prefix_patterns(prefixes: Iterable[str]) -> list[tuple[re.Pattern[str], str]]:
     patterns: list[tuple[re.Pattern[str], str]] = []
     for prefix in sorted(prefixes, key=len, reverse=True):
-        # The generic prefix also starts citation URL slugs (a news article
-        # about a company named SK). Preserve a token only directly after "/"
-        # and only when the whole token is lowercase words: three or more
-        # hyphen-separated [a-z0-9] segments of up to 24 characters, two or
-        # more of them with three letters, an optional trailing hyphen, and
-        # nothing token-like after it. Provider keys are mixed case, so they
-        # still redact, and a bare, query or JSON value always redacts.
+        # The generic prefix also starts citation URL slugs. A token is kept
+        # only when the character before it is "/" (wherever that is: a URL
+        # path, or a path inside a query value) and the token is a citation
+        # slug (CITATION_SLUG above): lowercase segments whose words are
+        # letters alone, not UUID-shaped, with nothing token-like after it.
+        # A token with an uppercase letter, a UUID or hex body, or no "/"
+        # before it redacts.
         slug_guard = _SLUG_GUARD if prefix == "sk-" else ""
         patterns.append(
             (
