@@ -24,9 +24,13 @@ _MONTH_ABBREVIATION = r"(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)"
 _MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
 _DAY = r"[0-9]{1,2}\b"
 _MONTH_DAY = rf"(?:{_MONTH}|{_MONTH_ABBREVIATION}\.)\s+{_DAY}"
+# A spelled-out zone ending in "Time" matches in any case ("eastern standard
+# time"). A bare region name must be capitalized, so an ordinary adjective
+# such as "central" never counts as a zone.
 _CLOCK_TIMEZONE = (
-    r"(?:(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii)"
-    r"(?i:(?:\s+(?:Standard|Daylight))?\s+Time)?"
+    r"(?:(?i:(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii)"
+    r"(?:\s+(?:Standard|Daylight))?\s+Time)"
+    r"|(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii)"
     r"|UTC|GMT|[ECMP][DS]?T|AK[DS]?T|HS?T|CES?T|BST|IST|JST|AEST|AEDT|AWST)\b"
 )
 _CLOCK_DATE_PREFIX = re.compile(
