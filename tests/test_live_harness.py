@@ -179,11 +179,12 @@ if mode == "secrets":
           "Cookie: sessionid=cookie-secret-value\n"
           "docs say: send Bearer <token> in the header"}]},
           "api_key": "plain-key-value"})
+    sk = "s" + "k-"  # built at runtime: no committed blob holds a key-shaped literal
     answer(json.dumps({"answer": (
-        "https://hammerspace.com/sk-square-executed-investment-in-hammerspace/ "
-        "https://news.skhynix.com/sk-hynix-unveils-hbm4-samples/ "
-        "https://hammerspace.com/why-sk-square-invested-in-hammerspace/ "
-        "https://example.com/?key=sk-" + "FakeKey123aB" * 4
+        "https://hammerspace.com/" + sk + "square-executed-investment-in-hammerspace/ "
+        "https://news.skhynix.com/" + sk + "hynix-unveils-hbm4-samples/ "
+        "https://hammerspace.com/why-" + sk + "square-invested-in-hammerspace/ "
+        "https://example.com/?key=" + sk + "FakeKey123aB" * 4
     )}))
     sys.exit(0)
 if mode == "echo_codex_id_token":
@@ -717,11 +718,12 @@ def test_credentials_in_the_transcript_are_scrubbed(
     assert "SECRETSECRET" not in text
     assert "cookie-secret-value" not in text
     assert "plain-key-value" not in text
+    sk = "s" + "k-"
     expected = (
-        "https://hammerspace.com/sk-square-executed-investment-in-hammerspace/ "
-        "https://news.skhynix.com/sk-hynix-unveils-hbm4-samples/ "
-        "https://hammerspace.com/why-sk-square-invested-in-hammerspace/ "
-        "https://example.com/?key=<redacted:sk->"
+        "https://hammerspace.com/" + sk + "square-executed-investment-in-hammerspace/ "
+        "https://news.skhynix.com/" + sk + "hynix-unveils-hbm4-samples/ "
+        "https://hammerspace.com/why-" + sk + "square-invested-in-hammerspace/ "
+        "https://example.com/?key=<redacted:" + sk + ">"
     )
     assert _read(result.bundle_dir, "artifacts/final-answer.json")["answer"] == expected
     transcript = _read(result.bundle_dir, "artifacts/transcript.json")

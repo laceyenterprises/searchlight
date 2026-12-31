@@ -17,6 +17,13 @@ __all__ = [
 ]
 
 _TOKEN_VALUE_CHARS = r"[A-Za-z0-9_\-]"
+_SLUG_SEGMENT = r"-[a-z0-9]+(?![a-z0-9])"
+_SLUG_WORD = r"-(?:[0-9]*[a-z]){3}[a-z0-9]*(?![a-z0-9])"
+_SLUG_GUARD = (
+    r"(?!(?<=/)"
+    rf"(?=sk(?:{_SLUG_SEGMENT})*?{_SLUG_WORD}(?:{_SLUG_SEGMENT})*?{_SLUG_WORD})"
+    r"sk(?:-[a-z0-9]{1,24}(?![a-z0-9])){2,}-?(?![A-Za-z0-9_\-]))"
+)
 _BEARER_PATTERN = re.compile(r"Bearer\s+([A-Za-z0-9_\-.]{20,})")
 
 # The checked-in HRR-09 secret-scrub vocabulary. `cwp_dispatch.provider_errors`
@@ -114,15 +121,14 @@ _FALLBACK_SCRUB_STATE: dict[str, Any] | None = None
 def token_prefix_patterns(prefixes: Iterable[str]) -> list[tuple[re.Pattern[str], str]]:
     patterns: list[tuple[re.Pattern[str], str]] = []
     for prefix in sorted(prefixes, key=len, reverse=True):
-        # The generic prefix also starts citation slugs. In paths, a word can
-        # carry a version digit (such as hbm4). Check the entire candidate so
-        # a key with a slug-like start still redacts.
-        slug_guard = (
-            r"(?!(?:(?<=/)sk-(?:[a-z]+[0-9]*-)+|sk-(?:[a-z]+-)+)"
-            r"[a-z]+(?![A-Za-z0-9_\-]))"
-            if prefix == "sk-"
-            else ""
-        )
+        # The generic prefix also starts citation URL slugs (a news article
+        # about a company named SK). Preserve a token only directly after "/"
+        # and only when the whole token is lowercase words: three or more
+        # hyphen-separated [a-z0-9] segments of up to 24 characters, two or
+        # more of them with three letters, an optional trailing hyphen, and
+        # nothing token-like after it. Provider keys are mixed case, so they
+        # still redact, and a bare, query or JSON value always redacts.
+        slug_guard = _SLUG_GUARD if prefix == "sk-" else ""
         patterns.append(
             (
                 re.compile(
