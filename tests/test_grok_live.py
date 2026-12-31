@@ -13,6 +13,7 @@ from sew.doctor import _reported_version
 from sew.harness import HarnessRunConfig
 from sew.harnesses import grok
 from sew.harnesses.grok_protocol import PROMPT_FILE, GrokProtocol
+from sew.live_harness import HarnessSummary, ProcessOutcome, classify_live_outcome
 from sew.schema import SchemaError
 
 NATIVE = ArmContract("native", "grok")
@@ -161,10 +162,29 @@ def test_summarize_reads_the_closing_result():
         ({**_init(), "tools": None}, "did not list its tools"),
     ],
 )
-def test_summarize_refuses_a_surface_outside_the_native_arm(init, message):
-    summary = GrokProtocol().summarize([init, _result()], None)
+@pytest.mark.parametrize("prior_inits", [[], [_init()]], ids=["first-init", "later-init"])
+def test_summarize_refuses_a_surface_outside_the_native_arm(init, message, prior_inits):
+    summary = GrokProtocol().summarize([*prior_inits, init, _result()], None)
     assert summary.reported_error and summary.final_text is None
     assert message in summary.error_messages[0]
+
+
+def test_summarize_refuses_a_result_without_init():
+    result = _result()
+    summary = GrokProtocol().summarize([result], None)
+    assert summary == HarnessSummary(
+        None,
+        grok.usage_row(result["usage"]),
+        ("Grok stream did not emit a system/init event",),
+        True,
+        False,
+    )
+    assert classify_live_outcome(ProcessOutcome(exit_code=0), summary).status == "harness_boot_failed"
+
+
+@pytest.mark.parametrize("events", [[], [_init()]])
+def test_summarize_incomplete_stream(events):
+    assert GrokProtocol().summarize(events, None) == HarnessSummary(None, None, (), False, False)
 
 
 def test_summarize_failed_result_and_turn_budget():
@@ -181,9 +201,18 @@ def test_running_usage_counts_each_turn_once():
     protocol.running_usage(turn, seen)
     protocol.running_usage(turn, seen)
     protocol.running_usage(_assistant("m2", {"input_tokens": 1, "output_tokens": 1}), seen)
-    assert seen == {"m1": 105, "m2": 2}
+    assert len(seen) == 2 and sum(seen.values()) == 107
     assert protocol.is_ready(_init()) and not protocol.is_ready(turn)
     assert protocol.is_output(turn) and protocol.is_output(_result())
+
+
+def test_running_usage_keeps_anonymous_turns_separate_from_message_ids():
+    protocol, seen = GrokProtocol(), {}
+    protocol.running_usage(_assistant(None, {"input_tokens": 10}), seen)
+    protocol.running_usage(_assistant("0", {"input_tokens": 20}), seen)
+    protocol.running_usage(_assistant("anon:0", {"input_tokens": 30}), seen)
+    protocol.running_usage(_assistant("", {"input_tokens": 40}), seen)
+    assert len(seen) == 4 and sum(seen.values()) == 100
 
 
 def test_native_search_steps_are_not_contamination():

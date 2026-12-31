@@ -84,22 +84,23 @@ class GrokProtocol(HarnessProtocol):
         if not isinstance(message, Mapping):
             return
         key = message.get("id")
-        seen[str(key) if isinstance(key, str) and key else str(len(seen))] = _total(
-            message.get("usage")
-        )
+        usage_key = f"id:{key}" if isinstance(key, str) and key else f"anon:{len(seen)}"
+        seen[usage_key] = _total(message.get("usage"))
 
     def summarize(self, events, last_message):
-        init = next(
-            (e for e in events if e.get("type") == "system" and e.get("subtype") == "init"),
-            None,
-        )
+        inits = [event for event in events if self.is_ready(event)]
         result = next((e for e in reversed(events) if e.get("type") == "result"), None)
-        refusal = init_refusal(init) if init is not None else None
-        if refusal is not None:
-            usage = usage_row(result.get("usage")) if result is not None else None
-            return HarnessSummary(None, usage, (refusal,), True, False)
+        usage = usage_row(result.get("usage")) if result is not None else None
+        for init in inits:
+            refusal = init_refusal(init)
+            if refusal is not None:
+                return HarnessSummary(None, usage, (refusal,), True, False)
         if result is None:
             return HarnessSummary(None, None, (), False, False)
+        if not inits:
+            return HarnessSummary(
+                None, usage, ("Grok stream did not emit a system/init event",), True, False
+            )
         subtype = result.get("subtype")
         is_error = bool(result.get("is_error")) or subtype != "success"
         text = result.get("result") if isinstance(result.get("result"), str) else None
@@ -111,7 +112,7 @@ class GrokProtocol(HarnessProtocol):
             errors.append(str(text or subtype or "error"))
         return HarnessSummary(
             final_text=None if is_error else text,
-            usage=usage_row(result.get("usage")),
+            usage=usage,
             error_messages=tuple(errors),
             reported_error=is_error,
             harness_budget_hit=subtype == "error_max_turns",

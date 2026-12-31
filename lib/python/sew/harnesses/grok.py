@@ -21,7 +21,8 @@ UNAVAILABLE = "unavailable: Grok 1.0.70 search-arm tool isolation is not qualifi
 NATIVE_TOOLS = frozenset({"web_search", "web_fetch"})
 # Every other 1.0.70 built-in, removed by name. `--tools web_search,web_fetch`
 # would also drop the backend's X search, so the arm denies instead of allows.
-# A tool a later CLI adds is caught at init (GrokProtocol), not let through.
+# GrokProtocol checks the reported tool surface after the process exits.
+# The launch-time denylist covers the built-ins known to 1.0.70.
 DENIED_TOOLS = (
     "run_terminal_command", "read_file", "search_replace", "list_dir", "grep", "write",
     "kill_command_or_subagent", "get_command_or_subagent_output", "monitor", "todo_write",
