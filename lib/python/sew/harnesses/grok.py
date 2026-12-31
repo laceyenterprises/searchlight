@@ -56,7 +56,7 @@ VERSION_PROBE_TIMEOUT = 5
 VERSION_PROBE_ATTEMPTS = 3
 # OS errors a busy host can raise for a moment; anything else is final.
 TRANSIENT_ERRNOS = frozenset(
-    {errno.EAGAIN, errno.EINTR, errno.ETXTBSY, errno.ENOMEM, errno.EMFILE, errno.ENFILE}
+    {errno.EAGAIN, errno.EINTR, errno.EIO, errno.ETXTBSY, errno.ENOMEM, errno.EMFILE, errno.ENFILE}
 )
 _sleep = time.sleep
 
@@ -185,6 +185,17 @@ def spawn_refusal(arm, *, harness_auth="account", model_id=None, harness_args=()
     return None
 
 
+def login_home_refusal(env):
+    """Why ``env`` names no usable account login home; the launch and the dry-run plan share it."""
+    login_home = (env or {}).get("GROK_HOME", "")
+    if not login_home or not Path(login_home).is_absolute() or not Path(login_home).is_dir():
+        return (
+            "unavailable: GROK_HOME must name an account login home; "
+            "`hq grok bench-home` builds one and sets it"
+        )
+    return None
+
+
 # The Grok process gets runtime settings and its own homes, nothing else. Its
 # account login home (GROK_HOME) is its only credential, so any key, inherited or
 # caller-supplied, stays out.
@@ -222,12 +233,9 @@ def arm_spawn(config=None, contract=None, server_config=None, scratch=None, sour
     )
     if refusal:
         raise SchemaError(refusal)
-    login_home = (source_env or {}).get("GROK_HOME", "")
-    if not login_home or not Path(login_home).is_absolute() or not Path(login_home).is_dir():
-        raise SchemaError(
-            "unavailable: GROK_HOME must name an account login home; "
-            "`hq grok bench-home` builds one and sets it"
-        )
+    if refusal := login_home_refusal(source_env):
+        raise SchemaError(refusal)
+    login_home = source_env["GROK_HOME"]
     from sew.arms import SpawnSurface
 
     home = Path(scratch) / "grok-user"

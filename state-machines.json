@@ -1731,6 +1731,7 @@
       "outcome.provider_budget_killed = True",
       "outcome.provider_calls = len(calls_seen)",
       "outcome.provider_calls = observe(seen_now)",
+      "outcome.provider_calls = settle()",
       "outcome.provider_calls > limits.max_provider_calls",
       "outcome.ready = True",
       "outcome.ready_at = received_at",

@@ -60,11 +60,16 @@ class ProviderCallMeter:
     count as the largest of their ids, their turn sum and their closing counter;
     any other search-reaching call (an ``X search:``) adds one per id. Totals are
     kept as observations arrive, so each costs the same however long the stream is.
+
+    While the stream runs, a step whose result has not arrived may yet be a fetch a
+    counter already covers, so ``observe`` returns a lower bound: pending steps
+    count only beyond the counters' slack. ``settle`` returns the final count,
+    in which a step that never got a result is a search.
     """
 
     def __init__(self):
         self._kinds = {}  # call id -> "search", "fetch" or "call"
-        self._steps, self._opened = set(), set()
+        self._steps, self._opened, self._resolved = set(), set(), set()
         self._counts = {"search": 0, "fetch": 0, "call": 0}
         self._reported = {"search": 0, "fetch": 0}
         self._turns = {"search": {}, "fetch": {}}  # turn -> its latest counter
@@ -79,7 +84,7 @@ class ProviderCallMeter:
             self._counts[kind] += 1
 
     def observe(self, observations):
-        """Take one event's observations; return the run's call count so far."""
+        """Take one event's observations; return the lower bound on the run's calls so far."""
         for kind, value in observations:
             if kind in ("reported-search", "reported-fetch"):
                 group = kind.removeprefix("reported-")
@@ -95,16 +100,36 @@ class ProviderCallMeter:
                 self._opened.add(value)
                 if value in self._steps:
                     self._assign(value, "fetch")
+            elif kind == "resolved":
+                self._resolved.add(value)
             else:
                 self._assign(value, kind)
-        return self.total
+        return self.lower_bound
+
+    def _counter(self, group):
+        return max(self._turn_sums[group], self._reported[group])
+
+    @property
+    def lower_bound(self):
+        """The fewest calls the observations so far allow: a pending step may be a call a counter covers."""
+        pending = len(self._steps - self._opened - self._resolved)
+        searches = self._counts["search"] - pending  # pending steps are filed as searches
+        slack = max(0, self._counter("search") - searches) + max(0, self._counter("fetch") - self._counts["fetch"])
+        return (
+            max(searches, self._counter("search"))
+            + max(self._counts["fetch"], self._counter("fetch"))
+            + max(0, pending - slack)
+            + self._counts["call"]
+        )
 
     @property
     def total(self):
-        return sum(
-            max(self._counts[group], self._turn_sums[group], self._reported[group])
-            for group in ("search", "fetch")
-        ) + self._counts["call"]
+        """The final count: a step without a result is a search."""
+        return sum(max(self._counts[group], self._counter(group)) for group in ("search", "fetch")) + self._counts["call"]
+
+    def settle(self):
+        """The stream has ended: return the final count."""
+        return self.total
 
 
 def _final_answer_text(events) -> str:
@@ -190,13 +215,9 @@ class GrokProtocol(HarnessProtocol):
         if kind == "user" and isinstance(message, Mapping):
             for block in _blocks(message):
                 call_id = block.get("tool_use_id")
-                if (
-                    block.get("type") == "tool_result"
-                    and isinstance(call_id, str)
-                    and call_id
-                    and _result_action(block.get("content")) == "open_page"
-                ):
-                    observations.append(("opened", call_id))
+                if block.get("type") == "tool_result" and isinstance(call_id, str) and call_id:
+                    opened = _result_action(block.get("content")) == "open_page"
+                    observations.append(("opened" if opened else "resolved", call_id))
         elif kind == "assistant" and isinstance(message, Mapping):
             for index, block in enumerate(_blocks(message)):
                 if block.get("type") not in ("tool_use", "server_tool_use"):
@@ -223,17 +244,24 @@ class GrokProtocol(HarnessProtocol):
         return observations
 
     def served_model_refusal(self, events, model_id):
-        """Why the answer is not from ``model_id``: a turn reports another served model.
+        """Why the answer is not verified as ``model_id``'s: a turn reports another
+        served model, or no turn reports one.
 
-        Uses the alias-aware pin check of the Grok Insight adapter.
+        Uses the alias-aware pin check of the Grok Insight adapter. The init event's
+        model is the configured one, not the served one, so it does not count.
         """
         from ..kernel.runner import model_matches_pin
 
+        seen = False
         for event in events:
             message = event.get("message") if event.get("type") in ("assistant", "message_start") else None
             served = message.get("model") if isinstance(message, Mapping) else None
-            if isinstance(served, str) and served.strip() and not model_matches_pin(model_id, served):
-                return f"Grok served {served.strip()[:128]}, not the requested {model_id}"
+            if isinstance(served, str) and served.strip():
+                seen = True
+                if not model_matches_pin(model_id, served):
+                    return f"Grok served {served.strip()[:128]}, not the requested {model_id}"
+        if not seen:
+            return f"Grok reported no served model, so the answer is not verified as {model_id}"
         return None
 
     def summarize(self, events, last_message):

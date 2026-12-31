@@ -1195,8 +1195,14 @@ def run_live_harness(
     events = [captured["event"] for captured in outcome.events]
     summary = protocol.summarize(events, last_message)
     served_model = getattr(protocol, "served_model_refusal", None)
-    if served_model is not None and config.model_id and (refusal := served_model(events, config.model_id)):
-        # An answer from another model never enters a comparison that holds the model fixed.
+    if (
+        served_model is not None
+        and config.model_id
+        and summary.final_text
+        and (refusal := served_model(events, config.model_id))
+    ):
+        # An answer not shown to come from the requested model never enters a
+        # comparison that holds the model fixed.
         summary = replace(
             summary, final_text=None, reported_error=True, error_messages=(*summary.error_messages, refusal)
         )
@@ -1380,6 +1386,10 @@ def spawn_and_capture(
                 break
             if item is not None:
                 _absorb_line(outcome, protocol, item[1], item[0], usage_seen, contract, calls_seen)
+        # The stream is over: a meter that capped the stream on a lower bound gives its final count.
+        settle = getattr(calls_seen, "settle", None)
+        if settle is not None:
+            outcome.provider_calls = settle()
         outcome.exit_code = proc.returncode
         outcome.stderr_tail = b"".join(stderr_chunks)[-STDERR_TAIL_BYTES:].decode(
             "utf-8", errors="replace"
