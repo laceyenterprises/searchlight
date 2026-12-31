@@ -12,6 +12,19 @@ from . import harnesses as harness_registry
 from .host import config_path, credential_environment, resolve_host
 
 
+def _reported_version(line: str) -> Version:
+    """The first token of a ``--version`` line that parses as a version.
+
+    Some CLIs print a bare version; Grok prints ``grok 1.0.70 (<build>)``.
+    """
+    for token in line.split():
+        try:
+            return Version(token)
+        except InvalidVersion:
+            continue
+    raise InvalidVersion(line)
+
+
 def doctor(env: Mapping[str, str] | None = None) -> str:
     env = os.environ if env is None else env
     resolution = resolve_host(env)
@@ -31,7 +44,10 @@ def doctor(env: Mapping[str, str] | None = None) -> str:
     harnesses = []
     for spec in harness_registry.specs(live=True):
         command = env.get(spec.bin_env, spec.default_bin) if spec.bin_env else spec.default_bin
-        binary = shutil.which(command, path=env.get("PATH", ""))
+        if spec.id == "grok":
+            binary = shutil.which(command or spec.default_bin, path=env.get("PATH", os.defpath))
+        else:
+            binary = shutil.which(command, path=env.get("PATH", ""))
         status = "CLI available; account login unverified" if binary else "CLI unavailable"
         if (
             host.mode == "agent-os"
@@ -46,11 +62,15 @@ def doctor(env: Mapping[str, str] | None = None) -> str:
                     status = "version check failed"
                 else:
                     lines = result.stdout.strip().splitlines()
-                    version = Version(lines[-1].strip() if lines else "")
+                    version = _reported_version(lines[-1] if lines else "")
                     status = (f"ok {version}" if version >= Version(spec.minimum_version)
                               else f"unsupported version; requires >= {spec.minimum_version}")
             except (OSError, subprocess.TimeoutExpired, InvalidVersion):
                 status = f"version unverified; requires >= {spec.minimum_version}"
+        if spec.id == "grok" and binary:
+            from .harnesses.grok import QUALIFIED_VERSION, version_refusal
+
+            status = version_refusal(os.path.abspath(binary), env) or f"ok {QUALIFIED_VERSION}"
         if spec.id == "hermes" and binary:
             from .harnesses.hermes import QUALIFIED_VERSION, version_refusal
 

@@ -145,21 +145,21 @@ def _result_action(content):
     return action if isinstance(action, str) else None
 
 
+def _citation_urls(block):
+    """A text block's citation links. Malformed optional metadata adds none."""
+    urls = block.get("citation_urls")
+    if isinstance(urls, list):
+        yield from (url for url in urls if isinstance(url, str) and url)
+    for item in _objects(block.get("citations")):
+        if isinstance(item.get("url"), str) and item["url"]:
+            yield item["url"]
+
+
 def _answer_text(blocks):
     """Join the text blocks of one message, each followed by its citation links."""
     return "".join(
         block.get("text", "")
-        + "".join(
-            f" [source]({url})"
-            for url in [
-                *block.get("citation_urls", []),
-                *(
-                    item["url"]
-                    for item in _objects(block.get("citations"))
-                    if item.get("url")
-                ),
-            ]
-        )
+        + "".join(f" [source]({url})" for url in _citation_urls(block))
         for block in blocks
         if block.get("type") == "text"
         and isinstance(block.get("text"), str)
@@ -441,13 +441,7 @@ def grok_cell(profile, record, *, prompt, clock, unit_budget=None, cancelled=Non
         scratch = Path(directory)
         prompt_file = scratch / "prompt.txt"
         prompt_file.write_text(prompt, encoding="utf-8")
-        env = child_environment(config, os.environ)
-        for name in list(env):
-            if name.startswith(("ANTHROPIC_", "OPENAI_")) or name in (
-                "CLAUDE_CONFIG_DIR",
-                "CODEX_HOME",
-            ):
-                del env[name]
+        env = child_environment(config, os.environ)  # Grok's own allowlist
         env.update(HOME=directory, TMPDIR=directory, GROK_HOME=login_home)
         if unit_budget is None:
             load_gate.wait()  # With --max-load, start only when the host is quiet.

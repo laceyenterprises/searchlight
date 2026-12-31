@@ -165,6 +165,13 @@ def cell_plan(harness: str, model: str | None, arm: str, *, requested_auth=None,
     if model and not valid_model_id(model):
         raise HostUnavailable('model must be an explicit, safe model identifier')
     source = broker_auth.auth_source(requested_auth, env, model_id=model)
+    if harness == 'grok':
+        from .harnesses.grok import spawn_refusal
+
+        # The live adapter's own checks, on the auth the launch resolves: a plan
+        # never shows a cell the launch refuses.
+        if refusal := spawn_refusal(arm, harness_auth=source, model_id=model):
+            raise HostUnavailable(refusal)
     oss_model = bool(model and model.startswith('litellm/'))
     endpoint = f' via {settings.base_url}' if oss_model else ''
     label = ' (OSS harness)' if (spec and spec.oss) or harness in {'hermes', 'pi', 'opencode'} else ''
@@ -183,6 +190,7 @@ def cell_plan(harness: str, model: str | None, arm: str, *, requested_auth=None,
         'hermes': '$SEW_CELL/hermes-home/config.yaml (isolated HERMES_HOME)',
         'opencode': '$SEW_CELL/opencode/opencode.json (isolated XDG_* and OPENCODE_CONFIG)',
         'pi': '$SEW_CELL/pi-agent/cell.json (isolated PI_CODING_AGENT_DIR; provider + MCP bridge)',
+        'grok': 'scratch HOME and TMPDIR; account GROK_HOME from `hq grok bench-home`',
     }.get(harness, 'provided by harness adapter (pending)')
     auth_text = f'litellm key from {settings.api_key_env} (OAuth/account credentials not forwarded)' if source == 'litellm' else source
     native = 'unavailable on OSS models' if oss_model and arm == 'native' and not (spec and spec.oss and spec.native_search) else 'harness web tools enabled' if arm == 'native' else 'harness web tools disabled'

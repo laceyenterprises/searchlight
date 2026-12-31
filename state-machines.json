@@ -1730,6 +1730,7 @@
       "outcome.prompt_sent_at is not None",
       "outcome.provider_budget_killed = True",
       "outcome.provider_calls = len(calls_seen)",
+      "outcome.provider_calls = observe(seen_now)",
       "outcome.provider_calls > limits.max_provider_calls",
       "outcome.ready = True",
       "outcome.ready_at = received_at",
@@ -1899,6 +1900,7 @@
       "status = f'version unverified; requires >= {spec.minimum_version}'",
       "status = response.status",
       "status = version_refusal([os.path.abspath(binary)], env) or f'ok (Hermes Agent {QUALIFIED_VERSION})'",
+      "status = version_refusal(os.path.abspath(binary), env) or f'ok {QUALIFIED_VERSION}'",
       "status = version_status(command, env)"
     ],
     "evaluator.py": [

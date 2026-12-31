@@ -586,6 +586,12 @@ def child_environment(config: HarnessRunConfig, environ: Mapping[str, str]) -> d
         for key in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY"):
             if not config.env.get("SEW_LITELLM_API_KEY") or env.get(key) != config.env["SEW_LITELLM_API_KEY"]:
                 env.pop(key, None)
+    if config.harness_id == "grok":
+        # Grok authenticates with its account login home: its process gets an
+        # explicit allowlist, applied after the caller's values are merged.
+        from .harnesses.grok import task_environment
+
+        env = task_environment(env)
     return env
 
 
@@ -887,6 +893,18 @@ def run_live_harness(
                             if isinstance(value := tokens.get(key), str) and value
                         )
                 child_env = child_environment(spawn_config, source_env)
+                if config.harness_id == "grok":
+                    from .harnesses.grok import version_refusal
+
+                    executable = shutil.which(binary, path=child_env.get("PATH", os.defpath))
+                    if executable is None:
+                        raise LiveHarnessRefused("Grok executable unavailable; set SEW_GROK_BIN")
+                    # Resolve the install symlink before the version probe, so a
+                    # retargeted link cannot launch a release the probe never saw.
+                    binary = os.path.realpath(executable)
+                    if refusal := version_refusal(binary, child_env):
+                        raise LiveHarnessRefused(f"Grok launch refused: {refusal}")
+                    argv[0] = binary
                 if config.harness_id == "hermes":
                     from .harnesses.hermes import version_refusal
 
@@ -1174,7 +1192,14 @@ def run_live_harness(
                     # Retain no evidence we could not sanitize, and finish
                     # sweeping the remaining artifacts before bundling.
                     artifact.unlink(missing_ok=True)
-    summary = protocol.summarize([captured["event"] for captured in outcome.events], last_message)
+    events = [captured["event"] for captured in outcome.events]
+    summary = protocol.summarize(events, last_message)
+    served_model = getattr(protocol, "served_model_refusal", None)
+    if served_model is not None and config.model_id and (refusal := served_model(events, config.model_id)):
+        # An answer from another model never enters a comparison that holds the model fixed.
+        summary = replace(
+            summary, final_text=None, reported_error=True, error_messages=(*summary.error_messages, refusal)
+        )
     if terminal is None:
         terminal = classify_live_outcome(outcome, summary, limits)
     if arm_audit.contaminated:
@@ -1279,7 +1304,10 @@ def spawn_and_capture(
         thread.start()
 
     usage_seen: dict[str, int] = {}
-    calls_seen: set[str] = set()
+    # A protocol whose CLI runs searches server-side brings its own meter;
+    # otherwise the tally is the distinct call ids seen.
+    meter = getattr(protocol, "provider_call_meter", None)
+    calls_seen: Any = meter() if meter is not None else set()
     stdout_done = False
     session_seen: set = set()
     session_bytes = 0
@@ -1395,7 +1423,7 @@ def _absorb_line(
     received_at: datetime,
     usage_seen: dict[str, int],
     contract: ArmContract | None = None,
-    calls_seen: set[str] | None = None,
+    calls_seen: Any = None,
 ) -> None:
     text = raw.decode("utf-8", errors="replace").strip()
     if not text:
@@ -1416,10 +1444,16 @@ def _absorb_line(
     protocol.running_usage(event, usage_seen)
     outcome.running_tokens = sum(usage_seen.values())
     if contract is not None and calls_seen is not None:
-        for index, (call_id, _) in enumerate(provider_tool_calls(contract, event)):
-            # An id-less call is its own call; an id seen before is the same one.
-            calls_seen.add(call_id or f"event-{len(outcome.events)}-{index}")
-        outcome.provider_calls = len(calls_seen)
+        observe = getattr(calls_seen, "observe", None)
+        if observe is not None:
+            # The protocol's meter, which keeps its totals as calls arrive.
+            seen_now = protocol.provider_calls_in(contract, event, len(outcome.events))
+            outcome.provider_calls = observe(seen_now)
+        else:
+            for index, (call_id, _) in enumerate(provider_tool_calls(contract, event)):
+                # An id-less call is its own call; an id seen before is the same one.
+                calls_seen.add(call_id or f"event-{len(outcome.events)}-{index}")
+            outcome.provider_calls = len(calls_seen)
 
 
 def _leader_exited(proc: subprocess.Popen[bytes]) -> bool:

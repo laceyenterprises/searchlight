@@ -48,7 +48,9 @@ NATIVE_TOOLS = {"search", "websearch", "web_search", "web.search", "web-search"}
 # exact native web tools, names that pair search/fetch with a web token, and
 # named web-search engines count as network-capable native tools.
 WEB_FETCH_TOOLS = {"webfetch", "web_fetch", "web.fetch", "web-fetch"}
-WEB_SEARCH_ENGINES = {"bing", "brave", "duckduckgo", "google", "kagi"}
+# "x": Grok Build reports its backend X search as the tool `X search:`. Like a
+# web search, it reaches the network and spends a provider call.
+WEB_SEARCH_ENGINES = {"bing", "brave", "duckduckgo", "google", "kagi", "x"}
 # Built-in harness tools whose names contain a web stem but never reach the
 # network. Claude Code's ToolSearch only loads deferred tool schemas.
 LOCAL_TOOLS = frozenset({"toolsearch"})

@@ -205,6 +205,11 @@ class CellBudgets:
         )
 
 
+def _supports_live_suite(harness_id: str) -> bool:
+    # Grok requires an explicit model and account home through the single-cell command.
+    return harness_id in HOSTED_HARNESSES and harness_id != "grok"
+
+
 class LiveCellExecutor:
     """Runs hosted-harness cells for real, each under its own manifest budgets.
 
@@ -258,7 +263,7 @@ class LiveCellExecutor:
                 f"live suite execution is operator-gated; set {LIVE_ENV}=1 to spawn real "
                 "harnesses (CI never sets it)"
             )
-        hosted = [c for c in cells if c.applicable and c.harness_id in HOSTED_HARNESSES]
+        hosted = [c for c in cells if c.applicable and _supports_live_suite(c.harness_id)]
         problems = []
         for harness_id in sorted({cell.harness_id for cell in hosted}):
             binary = environ.get(BIN_ENV[harness_id]) or DEFAULT_BIN[harness_id]
@@ -327,7 +332,7 @@ class LiveCellExecutor:
             require_enabled(cell.harness_id, cell.model_profile if cell.model_profile.startswith("litellm/") else None, self._source_environ())
         except HostUnavailable as exc:
             raise RunnerError(str(exc)) from None
-        if cell.harness_id not in HOSTED_HARNESSES:
+        if not _supports_live_suite(cell.harness_id):
             # Emit the terminal contract status directly rather than relying on
             # normalize_runner_status to map "unsupported" at record time.
             return CellExecution(
