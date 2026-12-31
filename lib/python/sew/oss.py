@@ -162,15 +162,16 @@ def cell_plan(harness: str, model: str | None, arm: str, *, requested_auth=None,
 
     settings = require_enabled(harness, model, env)
     spec = harnesses.find(harness)
-    if harness == 'grok':
-        from .harnesses.grok import spawn_refusal
-
-        # The live adapter's own checks: a plan never shows a cell the launch refuses.
-        if refusal := spawn_refusal(arm, harness_auth=requested_auth or 'account', model_id=model):
-            raise HostUnavailable(refusal)
     if model and not valid_model_id(model):
         raise HostUnavailable('model must be an explicit, safe model identifier')
     source = broker_auth.auth_source(requested_auth, env, model_id=model)
+    if harness == 'grok':
+        from .harnesses.grok import spawn_refusal
+
+        # The live adapter's own checks, on the auth the launch resolves: a plan
+        # never shows a cell the launch refuses.
+        if refusal := spawn_refusal(arm, harness_auth=source, model_id=model):
+            raise HostUnavailable(refusal)
     oss_model = bool(model and model.startswith('litellm/'))
     endpoint = f' via {settings.base_url}' if oss_model else ''
     label = ' (OSS harness)' if (spec and spec.oss) or harness in {'hermes', 'pi', 'opencode'} else ''

@@ -154,12 +154,27 @@ def spawn_refusal(arm, *, harness_auth="account", model_id=None, harness_args=()
     return None
 
 
-def drop_foreign_credentials(env):
-    """Remove other harnesses' credentials: a Grok cell runs on its account login home only."""
-    for name in list(env):
-        if name.startswith(("ANTHROPIC_", "OPENAI_")) or name in ("CLAUDE_CONFIG_DIR", "CODEX_HOME"):
-            del env[name]
-    return env
+# The Grok process gets runtime settings and its own homes, nothing else. Its
+# account login home (GROK_HOME) is its only credential, so any key, inherited or
+# caller-supplied, stays out.
+TASK_ENV = frozenset(
+    {
+        "PATH", "HOME", "USER", "LOGNAME", "SHELL", "TMPDIR", "LANG", "TERM", "TZ",
+        "SSL_CERT_FILE", "SSL_CERT_DIR", "NODE_EXTRA_CA_CERTS",
+        "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
+        "GROK_HOME",
+    }
+)
+TASK_ENV_PREFIXES = ("LC_",)
+
+
+def task_environment(env):
+    """The Grok task's environment: only the :data:`TASK_ENV` settings of ``env``."""
+    return {
+        name: value
+        for name, value in env.items()
+        if name in TASK_ENV or name.startswith(TASK_ENV_PREFIXES)
+    }
 
 
 def arm_spawn(config=None, contract=None, server_config=None, scratch=None, source_env=None,

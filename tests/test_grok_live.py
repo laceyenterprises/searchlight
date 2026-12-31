@@ -326,10 +326,11 @@ def test_x_search_spends_provider_calls(tmp_path):
 
     events = [x_search("x1"), x_search("x2"), x_search("x1"), x_search("x3")]
     assert [name for _, name in provider_tool_calls(NATIVE, events)] == ["X search:"] * 4
-    outcome, seen, calls = ProcessOutcome(), {}, set()
+    protocol = GrokProtocol()
+    outcome, seen, calls = ProcessOutcome(), {}, protocol.provider_call_meter()
     for event in events:
         live_harness._absorb_line(
-            outcome, GrokProtocol(), json.dumps(event).encode(), datetime.now(UTC), seen, NATIVE, calls
+            outcome, protocol, json.dumps(event).encode(), datetime.now(UTC), seen, NATIVE, calls
         )
     # A repeated id is one call: three distinct X searches exceed a two-call budget.
     assert outcome.provider_calls == 3 and outcome.provider_calls > 2
@@ -346,6 +347,9 @@ def test_summarize_keeps_the_assistant_answer_without_result_text(result_text):
     lookup["message"]["stop_reason"] = "tool_use"
     events = [_init(), lookup, _assistant("m2", {}, [answer]), result]
     assert GrokProtocol().summarize(events, None).final_text == "Synthetic answer."
+    # A later assistant event without text does not hide the answer.
+    trailing = [_init(), _assistant("m1", {}, [answer]), _assistant("m2", {}, []), result]
+    assert GrokProtocol().summarize(trailing, None).final_text == "Synthetic answer."
     # A failed result never takes the assistant text as an answer.
     failed = GrokProtocol().summarize([*events[:-1], _result(is_error=True, result=result_text)], None)
     assert failed.final_text is None and failed.reported_error
@@ -417,12 +421,52 @@ def _meter(events):
 
     from sew import live_harness
 
-    outcome, seen, calls = ProcessOutcome(), {}, set()
+    protocol = GrokProtocol()
+    outcome, seen, calls = ProcessOutcome(), {}, protocol.provider_call_meter()
     for event in events:
         live_harness._absorb_line(
-            outcome, GrokProtocol(), json.dumps(event).encode(), datetime.now(UTC), seen, NATIVE, calls
+            outcome, protocol, json.dumps(event).encode(), datetime.now(UTC), seen, NATIVE, calls
         )
     return outcome.provider_calls
+
+
+def _step(call_id):
+    return {"type": "tool_use", "id": call_id, "name": "Web search:", "input": {"variant": "WebSearch", "backend": True}}
+
+
+def _step_result(call_id, action):
+    content = {"id": call_id, "status": "completed", "action": {"type": action, "url": "https://example.com/page"}}
+    return {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": call_id, "content": json.dumps(content)}]}}
+
+
+def _page_reads():
+    """Two server searches, then three backend steps that each open a page."""
+    search = [
+        {"type": "server_tool_use", "id": f"ws_s_call-1-{n}", "name": "web_search", "input": {"query": "q"}}
+        for n in (0, 1)
+    ]
+    events = [_init(), _assistant("m1", {}, [*search, _step("ws_s_call-1-2")]), _step_result("ws_s_call-1-2", "open_page")]
+    for n in (3, 4):
+        events += [_assistant(f"m{n}", {}, [_step(f"ws_s_call-1-{n}")]), _step_result(f"ws_s_call-1-{n}", "open_page")]
+    usage = {**_result()["usage"], "server_tool_use": {"web_search_requests": 2}}
+    answer = _assistant("m5", {}, [{"type": "text", "text": "Synthetic answer."}])
+    return [*events, answer, _result(usage=usage)]
+
+
+def _fake_grok(tmp_path, events, env_dump=None):
+    """A qualified Grok binary that prints ``events`` (and its environment, if asked)."""
+    transcript = tmp_path / "transcript.jsonl"
+    transcript.write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
+    binary = tmp_path / "grok"
+    binary.write_text(
+        "#!/bin/sh\n"
+        'if [ "$1" = "--version" ]; then printf \'%s\\n\' \'grok 1.0.70 (f00dfeed)\'; exit 0; fi\n'
+        + (f"/usr/bin/env > {shlex.quote(str(env_dump))}\n" if env_dump else "")
+        + f"/bin/cat {shlex.quote(str(transcript))}\n",
+        encoding="utf-8",
+    )
+    binary.chmod(0o700)
+    return binary
 
 
 def test_server_search_and_fetch_exceed_a_one_call_cap():
@@ -432,9 +476,42 @@ def test_server_search_and_fetch_exceed_a_one_call_cap():
     events = [_init(), _assistant("m1", {}, [search, fetch]), _assistant("m2", {}, [search]), _result()]
     # The server search counts, and its repeated block is the same search.
     assert _meter(events) == 2 > 1
-    # The backend's page step belongs to that search; it is not a third call.
+    # A backend step is a call of its own, as in the Grok Insight adapter: a
+    # search until its result reports a page read.
     events[2] = _assistant("m2", {}, [search, step])
-    assert _meter(events) == 2
+    assert _meter(events) == 3
+    assert _meter([*events[:3], _step_result("w1", "open_page"), events[3]]) == 3
+
+
+def test_backend_page_reads_count_as_fetches():
+    # Two searches (ids and counter agree) and three page reads: five calls.
+    assert _meter(_page_reads()) == 5
+    # A step whose result reports another action stays a search.
+    events = _page_reads()
+    events[2] = _step_result("ws_s_call-1-2", "search")
+    assert _meter(events) == 5
+
+
+@pytest.mark.parametrize(("cap", "status"), [(3, "budget_exhausted"), (5, "succeeded")])
+def test_live_runner_caps_backend_page_reads(tmp_path, login_home, monkeypatch, cap, status):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
+    _fake_grok(tmp_path, _page_reads())
+    env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".", "GROK_HOME": str(login_home)}
+    config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5, max_provider_calls=cap)
+    assert run_live_harness(config, tmp_path / "runs", environ=env).status == status
+
+
+def test_meter_keeps_its_totals_as_calls_arrive():
+    from sew.harnesses.grok_protocol import ProviderCallMeter
+
+    meter = ProviderCallMeter()
+    assert meter.observe([("search", f"s{n}") for n in range(3)]) == 3
+    assert meter.observe([("step", "p1"), ("reported-search", 2)]) == 4
+    # A page read moves its step from searches to fetches.
+    assert meter.observe([("opened", "p1")]) == 4
+    assert (meter._counts, meter._reported) == ({"search": 3, "fetch": 1, "call": 0}, {"search": 2, "fetch": 0})
+    assert meter.observe([("reported-fetch", 4), ("call", "x1"), ("call", "x1")]) == 3 + 4 + 1
 
 
 def test_closing_counters_reconcile_server_calls_without_events():
@@ -453,14 +530,31 @@ def test_grok_environment_drops_other_providers_credentials():
         "OPENAI_API_KEY": "synthetic", "ANTHROPIC_AUTH_TOKEN": "synthetic",
         "ANTHROPIC_API_KEY": "synthetic", "CODEX_HOME": "/synthetic", "CLAUDE_CONFIG_DIR": "/synthetic",
     }
-    inherited = {**foreign, "PATH": "/usr/bin"}
-    config = replace(_config(harness_auth="account"), env={"OPENAI_API_KEY": "caller", "GROK_HOME": "/home"})
+    inherited = {**foreign, "PATH": "/usr/bin", "LC_ALL": "C", "SEW_LITELLM_API_KEY": "synthetic"}
+    supplied = {"OPENAI_API_KEY": "caller", "SEW_LITELLM_API_KEY": "caller", "XAI_API_KEY": "caller",
+                "SYNTHETIC_SERVICE_TOKEN": "caller", "GROK_HOME": "/home"}
+    config = replace(_config(harness_auth="account"), env=supplied)
     env = child_environment(config, inherited)
-    assert not set(foreign) & set(env)
+    assert set(env) == {"PATH", "LC_ALL", "GROK_HOME"}
     assert env["PATH"] == "/usr/bin" and env["GROK_HOME"] == "/home"
     # Other harnesses keep their own credentials.
     claude = replace(config, harness_id="claude-code", env={})
     assert child_environment(claude, inherited)["ANTHROPIC_API_KEY"] == "synthetic"
+
+
+def test_launched_grok_sees_only_its_allowlist(tmp_path, login_home, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
+    dump = tmp_path / "grok-env.txt"
+    _fake_grok(tmp_path, [_init(), _result()], env_dump=dump)
+    env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".",
+           "GROK_HOME": str(login_home), "OPENAI_API_KEY": "synthetic", "ANTHROPIC_AUTH_TOKEN": "synthetic"}
+    config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5,
+                     env={"SEW_LITELLM_API_KEY": "synthetic", "XAI_API_KEY": "synthetic"})
+    assert run_live_harness(config, tmp_path / "runs", environ=env).status == "succeeded"
+    seen = {line.split("=", 1)[0] for line in dump.read_text(encoding="utf-8").splitlines() if "=" in line}
+    assert {"HOME", "TMPDIR", "GROK_HOME"} <= seen
+    assert seen <= set(grok.TASK_ENV) | {"PWD", "SHLVL", "_", "OLDPWD"}
 
 
 @pytest.mark.parametrize(
@@ -472,11 +566,25 @@ def test_grok_environment_drops_other_providers_credentials():
         ("grok-4.6", "native", "litellm", "account login home"),
     ],
 )
-def test_dry_run_refuses_what_the_launch_refuses(model, arm, auth, message):
+def test_dry_run_refuses_what_the_launch_refuses(tmp_path, model, arm, auth, message):
     from sew import oss
     from sew.host import HostUnavailable
 
+    standalone = {"SEW_MODE": "standalone", "HOME": str(tmp_path)}
     with pytest.raises(HostUnavailable, match=message):
-        oss.cell_plan("grok", model, arm, requested_auth=auth, env={})
-    plan = oss.cell_plan("grok", "grok-4.6", "native", requested_auth="account", env={})
+        oss.cell_plan("grok", model, arm, requested_auth=auth, env=standalone)
+    plan = oss.cell_plan("grok", "grok-4.6", "native", requested_auth="account", env=standalone)
     assert "grok-4.6" in plan and "GROK_HOME" in plan
+
+
+def test_dry_run_resolves_omitted_auth_like_the_launch(tmp_path, monkeypatch):
+    from sew import broker_auth, oss
+    from sew.host import HostUnavailable
+
+    standalone = {"SEW_MODE": "standalone", "HOME": str(tmp_path)}
+    # A standalone host resolves omitted auth to the account login home.
+    assert "auth      account" in oss.cell_plan("grok", "grok-4.6", "native", env=standalone)
+    # A host whose default is broker auth refuses the plan, as the launch does.
+    monkeypatch.setattr(broker_auth, "auth_source", lambda requested, env, model_id=None: requested or "broker")
+    with pytest.raises(HostUnavailable, match="account login home"):
+        oss.cell_plan("grok", "grok-4.6", "native", env=standalone)

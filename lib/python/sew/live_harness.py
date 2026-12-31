@@ -587,11 +587,11 @@ def child_environment(config: HarnessRunConfig, environ: Mapping[str, str]) -> d
             if not config.env.get("SEW_LITELLM_API_KEY") or env.get(key) != config.env["SEW_LITELLM_API_KEY"]:
                 env.pop(key, None)
     if config.harness_id == "grok":
-        # Grok authenticates with its account login home. Other providers' keys,
-        # inherited or caller-supplied, never reach its process.
-        from .harnesses.grok import drop_foreign_credentials
+        # Grok authenticates with its account login home: its process gets an
+        # explicit allowlist, applied after the caller's values are merged.
+        from .harnesses.grok import task_environment
 
-        drop_foreign_credentials(env)
+        env = task_environment(env)
     return env
 
 
@@ -1297,7 +1297,10 @@ def spawn_and_capture(
         thread.start()
 
     usage_seen: dict[str, int] = {}
-    calls_seen: set[str] = set()
+    # A protocol whose CLI runs searches server-side brings its own meter;
+    # otherwise the tally is the distinct call ids seen.
+    meter = getattr(protocol, "provider_call_meter", None)
+    calls_seen: Any = meter() if meter is not None else set()
     stdout_done = False
     session_seen: set = set()
     session_bytes = 0
@@ -1413,7 +1416,7 @@ def _absorb_line(
     received_at: datetime,
     usage_seen: dict[str, int],
     contract: ArmContract | None = None,
-    calls_seen: set[str] | None = None,
+    calls_seen: Any = None,
 ) -> None:
     text = raw.decode("utf-8", errors="replace").strip()
     if not text:
@@ -1434,11 +1437,11 @@ def _absorb_line(
     protocol.running_usage(event, usage_seen)
     outcome.running_tokens = sum(usage_seen.values())
     if contract is not None and calls_seen is not None:
-        keyed = getattr(protocol, "provider_call_keys", None)
-        if keyed is not None:
-            # A protocol whose CLI runs searches server-side meters them itself.
-            calls_seen.update(keyed(contract, event, len(outcome.events)))
-            outcome.provider_calls = protocol.count_provider_calls(calls_seen)
+        observe = getattr(calls_seen, "observe", None)
+        if observe is not None:
+            # The protocol's meter, which keeps its totals as calls arrive.
+            seen_now = protocol.provider_calls_in(contract, event, len(outcome.events))
+            outcome.provider_calls = observe(seen_now)
         else:
             for index, (call_id, _) in enumerate(provider_tool_calls(contract, event)):
                 # An id-less call is its own call; an id seen before is the same one.

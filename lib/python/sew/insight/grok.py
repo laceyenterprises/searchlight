@@ -441,7 +441,7 @@ def grok_cell(profile, record, *, prompt, clock, unit_budget=None, cancelled=Non
         scratch = Path(directory)
         prompt_file = scratch / "prompt.txt"
         prompt_file.write_text(prompt, encoding="utf-8")
-        env = grok_harness.drop_foreign_credentials(child_environment(config, os.environ))
+        env = child_environment(config, os.environ)  # Grok's own allowlist
         env.update(HOME=directory, TMPDIR=directory, GROK_HOME=login_home)
         if unit_budget is None:
             load_gate.wait()  # With --max-load, start only when the host is quiet.

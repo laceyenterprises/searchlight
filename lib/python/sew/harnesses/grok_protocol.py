@@ -38,14 +38,68 @@ def _blocks(message: Mapping) -> list:
     return [block for block in content if isinstance(block, Mapping)] if isinstance(content, list) else []
 
 
+class ProviderCallMeter:
+    """Grok's provider calls, counted as the Grok Insight adapter counts them.
+
+    Grok runs web search on its backend. Each search or fetch is a call with an
+    id: a ``server_tool_use`` or ``tool_use`` block named for the tool, or a
+    backend ``Web search:`` step, which is a fetch when its result reports
+    ``open_page`` and a search otherwise. The closing result's
+    ``usage.server_tool_use`` counters cover calls no event showed. Searches and
+    fetches each count as the larger of their ids and their counter; any other
+    search-reaching call (an ``X search:``) adds one per id. Totals are kept as
+    observations arrive, so each costs the same however long the stream is.
+    """
+
+    def __init__(self):
+        self._kinds = {}  # call id -> "search", "fetch" or "call"
+        self._steps, self._opened = set(), set()
+        self._counts = {"search": 0, "fetch": 0, "call": 0}
+        self._reported = {"search": 0, "fetch": 0}
+
+    def _assign(self, call_id, kind):
+        previous = self._kinds.get(call_id)
+        if previous != kind:
+            if previous is not None:
+                self._counts[previous] -= 1
+            self._kinds[call_id] = kind
+            self._counts[kind] += 1
+
+    def observe(self, observations):
+        """Take one event's observations; return the run's call count so far."""
+        for kind, value in observations:
+            if kind in ("reported-search", "reported-fetch"):
+                group = kind.removeprefix("reported-")
+                self._reported[group] = max(self._reported[group], value)
+            elif kind == "step":
+                self._steps.add(value)
+                self._assign(value, "fetch" if value in self._opened else "search")
+            elif kind == "opened":
+                self._opened.add(value)
+                if value in self._steps:
+                    self._assign(value, "fetch")
+            else:
+                self._assign(value, kind)
+        return self.total
+
+    @property
+    def total(self):
+        return (
+            max(self._counts["search"], self._reported["search"])
+            + max(self._counts["fetch"], self._reported["fetch"])
+            + self._counts["call"]
+        )
+
+
 def _final_answer_text(events) -> str:
-    """Text of the last assistant turn that did not stop for a tool, with its citation links."""
+    """Text of the last assistant turn with text that did not stop for a tool, citations included."""
     from ..insight.grok import _answer_text
 
     for event in reversed(events):
         message = event.get("message") if event.get("type") == "assistant" else None
         if isinstance(message, Mapping) and message.get("stop_reason") != "tool_use":
-            return _answer_text(_blocks(message))
+            if answer := _answer_text(_blocks(message)):
+                return answer
     return ""
 
 
@@ -106,68 +160,52 @@ class GrokProtocol(HarnessProtocol):
         usage_key = f"id:{key}" if isinstance(key, str) and key else f"anon:{len(seen)}"
         seen[usage_key] = _total(message.get("usage"))
 
-    def provider_call_keys(self, contract, event, ordinal=0):
-        """Meter keys for one event; :meth:`count_provider_calls` turns them into calls.
+    def provider_call_meter(self):
+        """A fresh meter for one run; live_harness feeds it :meth:`provider_calls_in`."""
+        return ProviderCallMeter()
 
-        Grok runs web search server-side: an ``assistant`` message carries a
-        ``server_tool_use`` block per search, and the closing ``result`` reports
-        ``usage.server_tool_use`` counters. A ``Web search:`` step is a page the
-        backend opened for one of those searches, so it is not a second call.
-        """
+    def provider_calls_in(self, contract, event, ordinal=0):
+        """What one event tells the meter: calls by id, page reads, closing counters."""
         from ..arms import provider_tool_calls
-        from ..insight.grok import _is_search_step
+        from ..insight.grok import _META_TOOLS, _is_search_step, _result_action, _tool_name, _use_tool_target
 
-        keys = set()
-        message = event.get("message") if event.get("type") == "assistant" else None
-        for index, block in enumerate(_blocks(message) if isinstance(message, Mapping) else []):
-            kind, name = block.get("type"), block.get("name")
-            if kind not in ("tool_use", "server_tool_use") or not isinstance(name, str):
-                continue
-            if not provider_tool_calls(contract, [{**block, "type": "tool_use"}]):
-                continue
-            call_id = block.get("id") if isinstance(block.get("id"), str) and block["id"] else (
-                f"event-{ordinal}-{index}"
-            )
-            if kind == "tool_use" and _is_search_step(block):
-                group = "step"
-            elif "fetch" in name.casefold():
-                group = "fetch"
-            elif kind == "server_tool_use":
-                group = "search"
-            else:
-                group = "call"
-            keys.add(f"{group}:{call_id}")
-        usage = event.get("usage") if event.get("type") == "result" else None
-        server = usage.get("server_tool_use") if isinstance(usage, Mapping) else None
-        if isinstance(server, Mapping):
-            counts = {
-                key: value
-                for key, value in server.items()
-                if isinstance(key, str) and key.endswith("_requests") and type(value) is int and value > 0
-            }
-            if fetches := counts.pop("web_fetch_requests", 0):
-                keys.add(f"usage-fetch:{fetches}")
-            if counts:
-                keys.add(f"usage-search:{sum(counts.values())}")
-        return keys
-
-    @staticmethod
-    def count_provider_calls(keys):
-        """Searches, fetches and other search-reaching calls, each counted once.
-
-        A search is seen up to three ways (its server block, the backend's page
-        steps, the closing counter), so the search count is the largest of them.
-        """
-
-        def seen(group):
-            return sum(1 for key in keys if key.startswith(group + ":"))
-
-        def reported(group):
-            return max((int(key.rsplit(":", 1)[1]) for key in keys if key.startswith(group + ":")), default=0)
-
-        searches = max(seen("search"), seen("step"), reported("usage-search"))
-        fetches = max(seen("fetch"), reported("usage-fetch"))
-        return searches + fetches + seen("call")
+        observations = []
+        kind, message = event.get("type"), event.get("message")
+        if kind == "user" and isinstance(message, Mapping):
+            for block in _blocks(message):
+                call_id = block.get("tool_use_id")
+                if (
+                    block.get("type") == "tool_result"
+                    and isinstance(call_id, str)
+                    and call_id
+                    and _result_action(block.get("content")) == "open_page"
+                ):
+                    observations.append(("opened", call_id))
+        elif kind == "assistant" and isinstance(message, Mapping):
+            for index, block in enumerate(_blocks(message)):
+                if block.get("type") not in ("tool_use", "server_tool_use"):
+                    continue
+                call_id = block.get("id")
+                if not isinstance(call_id, str) or not call_id:
+                    call_id = f"event-{ordinal}-{index}"
+                name = _tool_name(block)
+                target = _use_tool_target(block) if name == "use_tool" else name
+                if _is_search_step(block):
+                    observations.append(("step", call_id))
+                elif target == "web_search":
+                    observations.append(("search", call_id))
+                elif target == "web_fetch":
+                    observations.append(("fetch", call_id))
+                elif name not in _META_TOOLS and provider_tool_calls(contract, [{**block, "type": "tool_use"}]):
+                    observations.append(("call", call_id))
+        elif kind == "result":
+            usage = event.get("usage")
+            server = usage.get("server_tool_use") if isinstance(usage, Mapping) else None
+            for counter, group in (("web_search_requests", "search"), ("web_fetch_requests", "fetch")):
+                value = server.get(counter) if isinstance(server, Mapping) else None
+                if type(value) is int and value > 0:
+                    observations.append((f"reported-{group}", value))
+        return observations
 
     def summarize(self, events, last_message):
         inits = [event for event in events if self.is_ready(event)]

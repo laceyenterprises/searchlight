@@ -18,11 +18,12 @@ SEW_HARNESS_LIVE=1 hq grok bench-home --account "$GROK_ACCOUNT_ID" --model grok-
 
 The native arm uses Grok's own web search, web fetch, and X search. The CLI runs
 with a private scratch `HOME` and `TMPDIR` and the account's `GROK_HOME`.
-Other providers' credentials are removed from its environment, whether inherited
-or passed by the caller. Its provider-call meter counts each server-side search
-once (its `server_tool_use` block, the backend's `Web search:` page steps and the
-closing `server_tool_use` counters are three views of one search), plus each fetch
-and each X search.
+Its environment is an explicit allowlist (runtime settings, `HOME`, `TMPDIR` and
+`GROK_HOME`), applied after the caller's values are merged, so no other key,
+inherited or caller-supplied, reaches it. Its provider-call meter counts as the
+Grok Insight adapter does: searches and fetches by call id, where a backend
+`Web search:` step is a fetch when its result reports `open_page`, each reconciled
+with the closing `server_tool_use` counters, plus each X search.
 Searchlight disables the other built-in tools known to 1.0.70 and checks
 the init events after the process exits. Provider MCP, no-search, floor,
 ceiling, and GAP workspace arms are unavailable. A live suite run records
