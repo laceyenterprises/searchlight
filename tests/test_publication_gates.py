@@ -95,6 +95,19 @@ def test_credential_fixture_fingerprints_match_only_the_exact_value(monkeypatch)
     ]
 
 
+def test_provider_key_fixture_fingerprints_match_only_the_exact_value(monkeypatch):
+    slug = b'sk-' + b'synthetic-fixture-' * 2 + b'example'
+    monkeypatch.setattr(
+        gates, 'PROVIDER_KEY_FIXTURE_SHA256', frozenset({hashlib.sha256(slug).hexdigest()})
+    )
+    url_prefix = b'https://example.org/news/'
+    allowed_url = url_prefix + slug
+    flagged_url = url_prefix + slug + b'x'
+    assert gates.findings(allowed_url, gates.SECRETS) == []
+    assert gates.findings(flagged_url, gates.SECRETS) == ['provider-key']
+    assert gates.findings(allowed_url + b'\n' + flagged_url, gates.SECRETS) == ['provider-key']
+
+
 @pytest.mark.parametrize('expression,allowed', [
     ('MIT', True), ('Apache-2.0 AND BSD-3-Clause', True),
     ('MIT OR GPL-3.0-only', False), ('GPL-3.0-only', False),

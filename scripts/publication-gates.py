@@ -49,6 +49,10 @@ CREDENTIAL_FIXTURE_SHA256 = frozenset({
     # Historical Parallel harness spawn golden fixture value.
     '156fc5246e354caa4c2d2d29431cea154f7cb5383079b4ac89baa226d6215cfb',
 })
+PROVIDER_KEY_FIXTURE_SHA256 = frozenset({
+    # A public news-URL path slug from the historical fixtures.
+    'dbf0183d10f30ab0b2613ece76b3ac3cf04a82a75f669c820cd0e35acc7beba8',
+})
 
 
 def findings(data, patterns, *, depth=0, budget=None):
@@ -98,6 +102,10 @@ def findings(data, patterns, *, depth=0, budget=None):
         for match in re.finditer(pattern, text):
             # Exact synthetic scrub values do not exempt adjacent real keys.
             if name == 'provider-key' and match.group() == 'sk-' + 'ant-api03-' + 'SECRET' * 4:
+                continue
+            if name == 'provider-key' and (
+                    hashlib.sha256(match.group().encode()).hexdigest()
+                    in PROVIDER_KEY_FIXTURE_SHA256):
                 continue
             if name == 'bearer-token' and match.group().lower() in {
                     'bearer sk-' + 'ant-api03-' + 'secret' * 4,
