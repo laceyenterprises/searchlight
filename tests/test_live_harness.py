@@ -179,7 +179,12 @@ if mode == "secrets":
           "Cookie: sessionid=cookie-secret-value\n"
           "docs say: send Bearer <token> in the header"}]},
           "api_key": "plain-key-value"})
-    answer(json.dumps({"answer": "ok"}))
+    answer(json.dumps({"answer": (
+        "https://hammerspace.com/sk-square-executed-investment-in-hammerspace/ "
+        "https://news.skhynix.com/sk-hynix-unveils-hbm4-samples/ "
+        "https://hammerspace.com/why-sk-square-invested-in-hammerspace/ "
+        "https://example.com/?key=sk-" + "FakeKey123aB" * 4
+    )}))
     sys.exit(0)
 if mode == "echo_codex_id_token":
     with open(os.path.join(os.environ["CODEX_HOME"], "auth.json")) as handle:
@@ -700,14 +705,31 @@ def test_child_env_is_an_allowlist_and_values_are_never_recorded(
     assert spawn["env"]["EXA_API_KEY"] == "<redacted>"
 
 
-def test_credentials_in_the_transcript_are_scrubbed(tmp_path: Path, fake_harness: Path) -> None:
-    result = run_live_harness(_config(fake_harness, "secrets"), tmp_path, environ=_live_env())
+def test_credentials_in_the_transcript_are_scrubbed(
+    tmp_path: Path, fake_harness: Path
+) -> None:
+    result = run_live_harness(
+        _config(fake_harness, "secrets"), tmp_path, environ=_live_env()
+    )
 
     assert result.status == "succeeded"
     text = _bundle_text(result.bundle_dir)
     assert "SECRETSECRET" not in text
     assert "cookie-secret-value" not in text
     assert "plain-key-value" not in text
+    expected = (
+        "https://hammerspace.com/sk-square-executed-investment-in-hammerspace/ "
+        "https://news.skhynix.com/sk-hynix-unveils-hbm4-samples/ "
+        "https://hammerspace.com/why-sk-square-invested-in-hammerspace/ "
+        "https://example.com/?key=<redacted:sk->"
+    )
+    assert _read(result.bundle_dir, "artifacts/final-answer.json")["answer"] == expected
+    transcript = _read(result.bundle_dir, "artifacts/transcript.json")
+    final_event = next(
+        event for event in transcript if event.get("event") == "final_answer"
+    )
+    assert json.loads(final_event["content"])["answer"] == expected
+    assert "FakeKey123aB" not in text
     validate_fixture_run(result.bundle_dir)
 
 

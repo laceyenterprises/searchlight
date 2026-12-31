@@ -114,9 +114,20 @@ _FALLBACK_SCRUB_STATE: dict[str, Any] | None = None
 def token_prefix_patterns(prefixes: Iterable[str]) -> list[tuple[re.Pattern[str], str]]:
     patterns: list[tuple[re.Pattern[str], str]] = []
     for prefix in sorted(prefixes, key=len, reverse=True):
+        # The generic prefix also starts citation slugs. In paths, a word can
+        # carry a version digit (such as hbm4). Check the entire candidate so
+        # a key with a slug-like start still redacts.
+        slug_guard = (
+            r"(?!(?:(?<=/)sk-(?:[a-z]+[0-9]*-)+|sk-(?:[a-z]+-)+)"
+            r"[a-z]+(?![A-Za-z0-9_\-]))"
+            if prefix == "sk-"
+            else ""
+        )
         patterns.append(
             (
-                re.compile(rf"(?<![A-Za-z0-9_<:\-]){re.escape(prefix)}{_TOKEN_VALUE_CHARS}{{10,}}"),
+                re.compile(
+                    rf"(?<![A-Za-z0-9_<:\-]){slug_guard}{re.escape(prefix)}{_TOKEN_VALUE_CHARS}{{10,}}"
+                ),
                 prefix,
             )
         )
