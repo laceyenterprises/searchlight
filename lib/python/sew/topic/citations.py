@@ -25,8 +25,9 @@ _MONTH = r"(?:January|February|March|April|May|June|July|August|September|Octobe
 _DAY = r"[0-9]{1,2}\b"
 _MONTH_DAY = rf"(?:{_MONTH}|{_MONTH_ABBREVIATION}\.)\s+{_DAY}"
 _CLOCK_TIMEZONE = (
-    r"(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii|UTC|GMT|[ECMP][DS]?T|AK[DS]?T|HS?T"
-    r"|CES?T|BST|IST|JST|AEST|AEDT|AWST)\b"
+    r"(?:(?:Eastern|Central|Mountain|Pacific|Alaska|Hawaii)"
+    r"(?i:(?:\s+(?:Standard|Daylight))?\s+Time)?"
+    r"|UTC|GMT|[ECMP][DS]?T|AK[DS]?T|HS?T|CES?T|BST|IST|JST|AEST|AEDT|AWST)\b"
 )
 _CLOCK_DATE_PREFIX = re.compile(
     rf"\b[aApP]\.[mM]\.\s+(?:{_CLOCK_TIMEZONE},?\s+)?(?:{_WEEKDAYS},\s*)?\Z"
