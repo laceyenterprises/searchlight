@@ -342,12 +342,9 @@ def test_summarize_keeps_the_assistant_answer_without_result_text(result_text):
     result = _result(result=result_text)
     if result_text is None:
         del result["result"]
-    events = [
-        _init(),
-        _assistant("m1", {}, [answer]),
-        _assistant("m2", {}, []),
-        result,
-    ]
+    lookup = _assistant("m1", {}, [{"type": "text", "text": "Let me look this up."}])
+    lookup["message"]["stop_reason"] = "tool_use"
+    events = [_init(), lookup, _assistant("m2", {}, [answer]), result]
     assert GrokProtocol().summarize(events, None).final_text == "Synthetic answer."
     # A failed result never takes the assistant text as an answer.
     failed = GrokProtocol().summarize([*events[:-1], _result(is_error=True, result=result_text)], None)
@@ -395,3 +392,91 @@ def test_launch_uses_the_probed_release_when_the_install_link_moves(tmp_path, lo
     assert link.resolve() == releases["1.0.71"].resolve()
     assert (tmp_path / "started-1.0.70").exists()
     assert not (tmp_path / "started-1.0.71").exists()
+
+
+def test_summarize_prefers_the_cited_assistant_answer_to_the_result_text():
+    source = "https://example.com/synthetic"
+    answer = {"type": "text", "text": "Synthetic answer.", "citations": [{"url": source}]}
+    events = [_init(), _assistant("m1", {}, [answer]), _result(result="Synthetic answer.")]
+    summary = GrokProtocol().summarize(events, None)
+    assert summary.final_text == f"Synthetic answer. [source]({source})"
+    # A closing turn without text leaves the result string as the answer.
+    events[1] = _assistant("m1", {}, [])
+    assert GrokProtocol().summarize(events, None).final_text == "Synthetic answer."
+
+
+@pytest.mark.parametrize("tools", [[], ["web_search"], ["web_fetch"]])
+def test_summarize_refuses_an_incomplete_native_surface(tools):
+    summary = GrokProtocol().summarize([_init(tools=tuple(tools)), _result()], None)
+    assert summary.final_text is None and summary.reported_error
+    assert "did not offer the native tools" in summary.error_messages[0]
+
+
+def _meter(events):
+    from datetime import UTC, datetime
+
+    from sew import live_harness
+
+    outcome, seen, calls = ProcessOutcome(), {}, set()
+    for event in events:
+        live_harness._absorb_line(
+            outcome, GrokProtocol(), json.dumps(event).encode(), datetime.now(UTC), seen, NATIVE, calls
+        )
+    return outcome.provider_calls
+
+
+def test_server_search_and_fetch_exceed_a_one_call_cap():
+    search = {"type": "server_tool_use", "id": "srvtoolu_1", "name": "web_search", "input": {"query": "q"}}
+    fetch = {"type": "tool_use", "id": "toolu_1", "name": "web_fetch", "input": {"url": "https://example.com"}}
+    step = {"type": "tool_use", "id": "w1", "name": "Web search:", "input": {"variant": "WebSearch", "backend": True}}
+    events = [_init(), _assistant("m1", {}, [search, fetch]), _assistant("m2", {}, [search]), _result()]
+    # The server search counts, and its repeated block is the same search.
+    assert _meter(events) == 2 > 1
+    # The backend's page step belongs to that search; it is not a third call.
+    events[2] = _assistant("m2", {}, [search, step])
+    assert _meter(events) == 2
+
+
+def test_closing_counters_reconcile_server_calls_without_events():
+    usage = {**_result()["usage"], "server_tool_use": {"web_search_requests": 3, "web_fetch_requests": 1}}
+    assert _meter([_init(), _assistant("m1", {}, []), _result(usage=usage)]) == 4
+    # Counters and events are two views of the same calls: the larger one counts.
+    search = {"type": "server_tool_use", "id": "srvtoolu_1", "name": "web_search", "input": {}}
+    usage["server_tool_use"] = {"web_search_requests": 1}
+    assert _meter([_init(), _assistant("m1", {}, [search]), _result(usage=usage)]) == 1
+
+
+def test_grok_environment_drops_other_providers_credentials():
+    from sew.live_harness import child_environment
+
+    foreign = {
+        "OPENAI_API_KEY": "synthetic", "ANTHROPIC_AUTH_TOKEN": "synthetic",
+        "ANTHROPIC_API_KEY": "synthetic", "CODEX_HOME": "/synthetic", "CLAUDE_CONFIG_DIR": "/synthetic",
+    }
+    inherited = {**foreign, "PATH": "/usr/bin"}
+    config = replace(_config(harness_auth="account"), env={"OPENAI_API_KEY": "caller", "GROK_HOME": "/home"})
+    env = child_environment(config, inherited)
+    assert not set(foreign) & set(env)
+    assert env["PATH"] == "/usr/bin" and env["GROK_HOME"] == "/home"
+    # Other harnesses keep their own credentials.
+    claude = replace(config, harness_id="claude-code", env={})
+    assert child_environment(claude, inherited)["ANTHROPIC_API_KEY"] == "synthetic"
+
+
+@pytest.mark.parametrize(
+    ("model", "arm", "auth", "message"),
+    [
+        (None, "native", None, "explicit --model"),
+        ("grok-4.6", "exa", None, "unavailable"),
+        ("grok-4.6", "no-search", None, "unavailable"),
+        ("grok-4.6", "native", "litellm", "account login home"),
+    ],
+)
+def test_dry_run_refuses_what_the_launch_refuses(model, arm, auth, message):
+    from sew import oss
+    from sew.host import HostUnavailable
+
+    with pytest.raises(HostUnavailable, match=message):
+        oss.cell_plan("grok", model, arm, requested_auth=auth, env={})
+    plan = oss.cell_plan("grok", "grok-4.6", "native", requested_auth="account", env={})
+    assert "grok-4.6" in plan and "GROK_HOME" in plan

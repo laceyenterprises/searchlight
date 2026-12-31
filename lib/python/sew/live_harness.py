@@ -586,6 +586,12 @@ def child_environment(config: HarnessRunConfig, environ: Mapping[str, str]) -> d
         for key in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY"):
             if not config.env.get("SEW_LITELLM_API_KEY") or env.get(key) != config.env["SEW_LITELLM_API_KEY"]:
                 env.pop(key, None)
+    if config.harness_id == "grok":
+        # Grok authenticates with its account login home. Other providers' keys,
+        # inherited or caller-supplied, never reach its process.
+        from .harnesses.grok import drop_foreign_credentials
+
+        drop_foreign_credentials(env)
     return env
 
 
@@ -1428,10 +1434,16 @@ def _absorb_line(
     protocol.running_usage(event, usage_seen)
     outcome.running_tokens = sum(usage_seen.values())
     if contract is not None and calls_seen is not None:
-        for index, (call_id, _) in enumerate(provider_tool_calls(contract, event)):
-            # An id-less call is its own call; an id seen before is the same one.
-            calls_seen.add(call_id or f"event-{len(outcome.events)}-{index}")
-        outcome.provider_calls = len(calls_seen)
+        keyed = getattr(protocol, "provider_call_keys", None)
+        if keyed is not None:
+            # A protocol whose CLI runs searches server-side meters them itself.
+            calls_seen.update(keyed(contract, event, len(outcome.events)))
+            outcome.provider_calls = protocol.count_provider_calls(calls_seen)
+        else:
+            for index, (call_id, _) in enumerate(provider_tool_calls(contract, event)):
+                # An id-less call is its own call; an id seen before is the same one.
+                calls_seen.add(call_id or f"event-{len(outcome.events)}-{index}")
+            outcome.provider_calls = len(calls_seen)
 
 
 def _leader_exited(proc: subprocess.Popen[bytes]) -> bool:

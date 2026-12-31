@@ -134,22 +134,48 @@ def usage_row(usage):
     return row
 
 
+def spawn_refusal(arm, *, harness_auth="account", model_id=None, harness_args=(), workspace_profile=None):
+    """Why a Grok cell cannot launch, from its arguments alone (no files, no subprocess).
+
+    The live adapter and ``run-live-harness --dry-run`` share these checks, so a
+    plan never shows a cell the launch would refuse.
+    """
+    if arm != "native" or workspace_profile:
+        return UNAVAILABLE
+    if harness_auth != "account":
+        return (
+            "unavailable: Grok cells run on an account login home; run the cell under "
+            "`hq grok bench-home` with --harness-auth account"
+        )
+    if harness_args:
+        return "Grok native cells do not accept caller harness arguments"
+    if not model_id:
+        return "Grok native cells need an explicit --model"
+    return None
+
+
+def drop_foreign_credentials(env):
+    """Remove other harnesses' credentials: a Grok cell runs on its account login home only."""
+    for name in list(env):
+        if name.startswith(("ANTHROPIC_", "OPENAI_")) or name in ("CLAUDE_CONFIG_DIR", "CODEX_HOME"):
+            del env[name]
+    return env
+
+
 def arm_spawn(config=None, contract=None, server_config=None, scratch=None, source_env=None,
               *, harness_auth="account"):
     """The native arm's surface: Grok's own search tools, an empty HOME, the login home."""
     from sew.schema import SchemaError
 
-    if contract is None or contract.kind != "native" or contract.workspace_profile:
-        raise SchemaError(UNAVAILABLE)
-    if harness_auth != "account":
-        raise SchemaError(
-            "unavailable: Grok cells run on an account login home; run the cell under "
-            "`hq grok bench-home` with --harness-auth account"
-        )
-    if config.harness_args:
-        raise SchemaError("Grok native cells do not accept caller harness arguments")
-    if not config.model_id:
-        raise SchemaError("Grok native cells need an explicit --model")
+    refusal = spawn_refusal(
+        contract.kind if contract is not None else None,
+        harness_auth=harness_auth,
+        model_id=config.model_id if config is not None else None,
+        harness_args=config.harness_args if config is not None else (),
+        workspace_profile=contract.workspace_profile if contract is not None else None,
+    )
+    if refusal:
+        raise SchemaError(refusal)
     login_home = (source_env or {}).get("GROK_HOME", "")
     if not login_home or not Path(login_home).is_absolute() or not Path(login_home).is_dir():
         raise SchemaError(
