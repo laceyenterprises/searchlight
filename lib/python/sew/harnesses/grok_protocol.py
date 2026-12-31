@@ -33,6 +33,11 @@ def _total(usage: object) -> int:
     )
 
 
+def _blocks(message: Mapping) -> list:
+    content = message.get("content")
+    return [block for block in content if isinstance(block, Mapping)] if isinstance(content, list) else []
+
+
 def init_refusal(event: Mapping) -> str | None:
     """Why an init event's tool surface or auth source is outside the native arm."""
     tools = event.get("tools")
@@ -104,6 +109,21 @@ class GrokProtocol(HarnessProtocol):
         subtype = result.get("subtype")
         is_error = bool(result.get("is_error")) or subtype != "success"
         text = result.get("result") if isinstance(result.get("result"), str) else None
+        if not is_error and not (text or "").strip():
+            # The result string is optional; the whole-message adapter reads the
+            # answer from the last assistant message that has one.
+            from ..insight.grok import _answer_text
+
+            text = next(
+                (
+                    answer
+                    for event in reversed(events)
+                    if event.get("type") == "assistant"
+                    and isinstance(event.get("message"), Mapping)
+                    and (answer := _answer_text(_blocks(event["message"])))
+                ),
+                text,
+            )
         errors: list[str] = []
         if is_error:
             reported = result.get("errors")

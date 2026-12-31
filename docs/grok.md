@@ -20,8 +20,10 @@ The native arm uses Grok's own web search, web fetch, and X search. The CLI runs
 with a private scratch `HOME` and `TMPDIR` and the account's `GROK_HOME`.
 Searchlight disables the other built-in tools known to 1.0.70 and checks
 the init events after the process exits. Provider MCP, no-search, floor,
-ceiling, and GAP workspace arms are unavailable. Suite execution records Grok
-cells as `not_applicable`.
+ceiling, and GAP workspace arms are unavailable. A live suite run records
+Grok cells as `not_applicable`. A fixture suite run treats Grok like the other
+hosted harnesses: an applicable Grok cell writes the synthetic fixture bundle
+and can pass. A fixture pass does not exercise the Grok CLI.
 
 On an entitled fleet host, `sew.harnesses.grok.fleet_cells(opt_in=True)`
 delegates native smoke to the shared fleet adapter. Its lock is

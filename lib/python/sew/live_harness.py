@@ -893,7 +893,9 @@ def run_live_harness(
                     executable = shutil.which(binary, path=child_env.get("PATH", os.defpath))
                     if executable is None:
                         raise LiveHarnessRefused("Grok executable unavailable; set SEW_GROK_BIN")
-                    binary = os.path.abspath(executable)
+                    # Resolve the install symlink before the version probe, so a
+                    # retargeted link cannot launch a release the probe never saw.
+                    binary = os.path.realpath(executable)
                     if refusal := version_refusal(binary, child_env):
                         raise LiveHarnessRefused(f"Grok launch refused: {refusal}")
                     argv[0] = binary

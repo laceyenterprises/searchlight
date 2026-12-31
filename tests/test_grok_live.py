@@ -312,3 +312,86 @@ def test_live_suite_skips_grok_and_preflights_supported_cell(tmp_path, monkeypat
 
     assert seen == ["codex"]
     assert (result.status, result.failure_category) == ("not_applicable", LIVE_HARNESS_UNSUPPORTED)
+
+
+def test_x_search_spends_provider_calls(tmp_path):
+    from datetime import UTC, datetime
+
+    from sew import live_harness
+    from sew.arms import provider_tool_calls
+
+    def x_search(call_id):
+        step = {"type": "tool_use", "id": call_id, "name": "X search:", "input": {"variant": "XSearch", "backend": True}}
+        return _assistant(f"m-{call_id}", {}, [step])
+
+    events = [x_search("x1"), x_search("x2"), x_search("x1"), x_search("x3")]
+    assert [name for _, name in provider_tool_calls(NATIVE, events)] == ["X search:"] * 4
+    outcome, seen, calls = ProcessOutcome(), {}, set()
+    for event in events:
+        live_harness._absorb_line(
+            outcome, GrokProtocol(), json.dumps(event).encode(), datetime.now(UTC), seen, NATIVE, calls
+        )
+    # A repeated id is one call: three distinct X searches exceed a two-call budget.
+    assert outcome.provider_calls == 3 and outcome.provider_calls > 2
+    assert not audit_transcript(NATIVE, events).contaminated
+
+
+@pytest.mark.parametrize("result_text", [None, "", "  "])
+def test_summarize_keeps_the_assistant_answer_without_result_text(result_text):
+    answer = {"type": "text", "text": "Synthetic answer."}
+    result = _result(result=result_text)
+    if result_text is None:
+        del result["result"]
+    events = [
+        _init(),
+        _assistant("m1", {}, [answer]),
+        _assistant("m2", {}, []),
+        result,
+    ]
+    assert GrokProtocol().summarize(events, None).final_text == "Synthetic answer."
+    # A failed result never takes the assistant text as an answer.
+    failed = GrokProtocol().summarize([*events[:-1], _result(is_error=True, result=result_text)], None)
+    assert failed.final_text is None and failed.reported_error
+
+
+def test_launch_uses_the_probed_release_when_the_install_link_moves(tmp_path, login_home, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
+    bin_dir, link = tmp_path / "bin", tmp_path / "bin" / "grok"
+    bin_dir.mkdir()
+    releases = {}
+    for version in ("1.0.70", "1.0.71"):
+        release = tmp_path / "versions" / version / "grok"
+        release.parent.mkdir(parents=True)
+        releases[version] = release
+    for version, release in releases.items():
+        # The qualified release retargets the install link as its probe exits,
+        # as an upgrade landing between probe and launch would.
+        upgrade = (
+            f"  /bin/ln -sfn {shlex.quote(str(releases['1.0.71']))} {shlex.quote(str(link))}\n"
+            if version == "1.0.70"
+            else ""
+        )
+        release.write_text(
+            "#!/bin/sh\n"
+            'if [ "$1" = "--version" ]; then\n'
+            f"  printf '%s\\n' 'grok {version} (f00dfeed)'\n"
+            f"{upgrade}"
+            "  exit 0\n"
+            "fi\n"
+            f": > {shlex.quote(str(tmp_path / ('started-' + version)))}\n"
+            f"printf '%s\\n' {shlex.quote(json.dumps(_init()))} {shlex.quote(json.dumps(_result()))}\n",
+            encoding="utf-8",
+        )
+        release.chmod(0o700)
+    link.symlink_to(releases["1.0.70"])
+    env = {
+        LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path),
+        "PATH": str(bin_dir), "GROK_HOME": str(login_home),
+    }
+    config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5)
+
+    assert run_live_harness(config, tmp_path / "runs", environ=env).status == "succeeded"
+    assert link.resolve() == releases["1.0.71"].resolve()
+    assert (tmp_path / "started-1.0.70").exists()
+    assert not (tmp_path / "started-1.0.71").exists()
