@@ -1,8 +1,47 @@
-"""Grok native fleet cells; search arms stay unavailable until isolation is proven."""
+"""Grok Build CLI 1.0.70: live native-search cells and the fleet smoke.
+
+The native arm runs Grok's own web search, web fetch and X search. Provider
+(MCP), no-search and GAP code arms stay unavailable until their tool
+isolation is qualified.
+
+A native cell runs on an account login home. ``hq grok bench-home`` builds one
+and runs the command with ``GROK_HOME`` set to it; the cell gets its own empty
+``HOME`` so the CLI's sessions and leader socket stay in the cell's scratch.
+"""
+
+import json
+from pathlib import Path
 
 from .registry import HarnessSpec
 
 UNAVAILABLE = "unavailable: Grok 1.0.70 search-arm tool isolation is not qualified"
+
+# The tools a native cell's init event may offer. X search runs inside the
+# search backend: the CLI reports it as an "X search:" step, never as a tool.
+NATIVE_TOOLS = frozenset({"web_search", "web_fetch"})
+# Every other 1.0.70 built-in, removed by name. `--tools web_search,web_fetch`
+# would also drop the backend's X search, so the arm denies instead of allows.
+# A tool a later CLI adds is caught at init (GrokProtocol), not let through.
+DENIED_TOOLS = (
+    "run_terminal_command", "read_file", "search_replace", "list_dir", "grep", "write",
+    "kill_command_or_subagent", "get_command_or_subagent_output", "monitor", "todo_write",
+    "workflow", "enter_plan_mode", "exit_plan_mode", "ask_user_question", "send_feedback",
+    "image_gen", "image_edit", "image_to_video", "reference_to_video",
+    "search_tool", "use_tool",
+)
+# Arguments the arm owns. Native cells refuse every caller argument; this set
+# also guards the shared tool-override check.
+FORBIDDEN_FLAGS = frozenset(
+    {
+        "--tools", "--disallowed-tools", "--allow", "--allowed-tools", "--allowedTools",
+        "--deny", "--disallowedTools", "--disable-web-search", "--permission-mode",
+        "--always-approve", "--agent", "--agents", "--system-prompt-override",
+        "--system-prompt", "--rules", "--sandbox", "--add-dir", "--cwd", "-m", "--model",
+        "--prompt-file", "--prompt-json", "-p", "--single", "--output-format",
+        "-r", "--resume", "-c", "--continue", "-s", "--session-id", "-w", "--worktree",
+        "--oauth", "--leader-socket",
+    }
+)
 
 
 def request_usage(usage):
@@ -36,10 +75,86 @@ def request_usage(usage):
     return row
 
 
-def arm_spawn(*args, **kwargs):
+def usage_row(usage):
+    """Disjoint live-bundle buckets from a Messages usage record.
+
+    Grok's input_tokens excludes cache reads and writes, as Claude's does.
+    """
+    if not isinstance(usage, dict) or type(usage.get("output_tokens")) is not int:
+        return None
+
+    def count(value):
+        return value if type(value) is int and value >= 0 else 0
+
+    details = usage.get("output_tokens_details")
+    reasoning = usage.get("reasoning_tokens")
+    if reasoning is None and isinstance(details, dict):
+        reasoning = details.get("reasoning_tokens", details.get("thinking_tokens"))
+    output = count(usage["output_tokens"])
+    reasoning = min(count(reasoning), output)
+    cache_write = count(usage.get("cache_creation_input_tokens"))
+    row = {
+        "input": count(usage.get("input_tokens")) + cache_write,
+        "cached_input": count(usage.get("cache_read_input_tokens")),
+        "output": output - reasoning,
+        "reasoning": reasoning,
+    }
+    row["total_billable"] = sum(row.values())
+    row["cache_write"] = cache_write
+    return row
+
+
+def arm_spawn(config=None, contract=None, server_config=None, scratch=None, source_env=None,
+              *, harness_auth="account"):
+    """The native arm's surface: Grok's own search tools, an empty HOME, the login home."""
     from sew.schema import SchemaError
 
-    raise SchemaError(UNAVAILABLE)
+    if contract is None or contract.kind != "native" or contract.workspace_profile:
+        raise SchemaError(UNAVAILABLE)
+    if harness_auth != "account":
+        raise SchemaError(
+            "unavailable: Grok cells run on an account login home; run the cell under "
+            "`hq grok bench-home` with --harness-auth account"
+        )
+    if config.harness_args:
+        raise SchemaError("Grok native cells do not accept caller harness arguments")
+    if not config.model_id:
+        raise SchemaError("Grok native cells need an explicit --model")
+    login_home = (source_env or {}).get("GROK_HOME", "")
+    if not login_home or not Path(login_home).is_absolute() or not Path(login_home).is_dir():
+        raise SchemaError(
+            "unavailable: GROK_HOME must name an account login home; "
+            "`hq grok bench-home` builds one and sets it"
+        )
+    from sew.arms import SpawnSurface
+
+    home = Path(scratch) / "grok-user"
+    home.mkdir(mode=0o700)
+    policy = Path(scratch) / "grok-arm.json"
+    policy.write_text(
+        json.dumps(
+            {
+                "arm": "native",
+                "tools": sorted(NATIVE_TOOLS),
+                "backend_search": ["web", "x"],
+                "disallowed_tools": list(DENIED_TOOLS),
+            },
+            indent=2,
+            sort_keys=True,
+        ),
+        encoding="utf-8",
+    )
+    policy.chmod(0o600)
+    args = (
+        "--always-approve",
+        "--no-auto-update",
+        "--no-subagents",
+        "--no-memory",
+        "--disallowed-tools",
+        ",".join(DENIED_TOOLS),
+    )
+    env = {"HOME": str(home), "TMPDIR": str(home), "GROK_HOME": login_home}
+    return SpawnSurface(contract, args, env, policy)
 
 
 def fleet_cells(*, opt_in=False, timeout=240):
@@ -62,7 +177,15 @@ def fleet_cells(*, opt_in=False, timeout=240):
 
 SPEC = HarnessSpec(
     id="grok",
-    label="Grok Build (fleet smoke; search arms unavailable)",
-    arm_spawn=arm_spawn,
+    label="Grok Build (native arm; search arms unavailable)",
+    live=True,
+    bin_env="SEW_GROK_BIN",
+    default_bin="grok",
+    protocol="sew.harnesses.grok_protocol:GrokProtocol",
+    arm_spawn="sew.harnesses.grok:arm_spawn",
+    forbidden_flags=FORBIDDEN_FLAGS,
+    native_search=True,
+    usage_parser="sew.harnesses.grok:usage_row",
+    pricing_key="price-table",
     minimum_version="1.0.70",
 )

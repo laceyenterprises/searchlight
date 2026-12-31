@@ -12,6 +12,19 @@ from . import harnesses as harness_registry
 from .host import config_path, credential_environment, resolve_host
 
 
+def _reported_version(line: str) -> Version:
+    """The first token of a ``--version`` line that parses as a version.
+
+    Some CLIs print a bare version; Grok prints ``grok 1.0.70 (<build>)``.
+    """
+    for token in line.split():
+        try:
+            return Version(token)
+        except InvalidVersion:
+            continue
+    raise InvalidVersion(line)
+
+
 def doctor(env: Mapping[str, str] | None = None) -> str:
     env = os.environ if env is None else env
     resolution = resolve_host(env)
@@ -46,7 +59,7 @@ def doctor(env: Mapping[str, str] | None = None) -> str:
                     status = "version check failed"
                 else:
                     lines = result.stdout.strip().splitlines()
-                    version = Version(lines[-1].strip() if lines else "")
+                    version = _reported_version(lines[-1] if lines else "")
                     status = (f"ok {version}" if version >= Version(spec.minimum_version)
                               else f"unsupported version; requires >= {spec.minimum_version}")
             except (OSError, subprocess.TimeoutExpired, InvalidVersion):

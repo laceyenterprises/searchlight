@@ -43,13 +43,14 @@ def test_registry_derives_every_harness_table() -> None:
         "opencode",
         "grok",
     ]
-    assert set(HOSTED_HARNESSES) == {"claude-code", "codex", "pi", "hermes", "opencode"}
+    assert set(HOSTED_HARNESSES) == {"claude-code", "codex", "pi", "hermes", "opencode", "grok"}
     assert dict(BIN_ENV) == {
         "claude-code": "SEW_CLAUDE_CODE_BIN",
         "codex": "SEW_CODEX_BIN",
         "pi": "SEW_PI_BIN",
         "hermes": "SEW_HERMES_BIN",
         "opencode": "SEW_OPENCODE_BIN",
+        "grok": "SEW_GROK_BIN",
     }
     assert dict(DEFAULT_BIN) == {
         "claude-code": "claude",
@@ -57,6 +58,7 @@ def test_registry_derives_every_harness_table() -> None:
         "pi": "pi",
         "hermes": "hermes",
         "opencode": "opencode",
+        "grok": "grok",
     }
     assert {h: type(p).__name__ for h, p in PROTOCOLS.items()} == {
         "claude-code": "ClaudeCodeProtocol",
@@ -64,6 +66,7 @@ def test_registry_derives_every_harness_table() -> None:
         "pi": "PiProtocol",
         "hermes": "HermesProtocol",
         "opencode": "OpencodeProtocol",
+        "grok": "GrokProtocol",
     }
     assert PROTOCOLS["codex"] is PROTOCOLS["codex"]
     assert HARNESSES - {"fixture", "grok"} == {
@@ -105,7 +108,8 @@ def test_cli_harness_choices_are_the_live_harnesses() -> None:
         "sew run-live-harness",
     ]
     for command, action in options.items():
-        expected = ["claude-code", "codex", "pi", "hermes", "opencode"]
+        # GAP commands list Grok too; its arm refuses floor, ceiling and workspace cells.
+        expected = ["claude-code", "codex", "pi", "hermes", "opencode", "grok"]
         assert list(action.choices) == expected
 
 
@@ -427,7 +431,8 @@ def test_unregistered_harness_is_refused_everywhere(tmp_path: Path) -> None:
 def test_grok_registry_and_arm_unavailable_lock():
     from sew.harnesses import grok
 
-    assert not harnesses.get("grok").live
+    # GROKLIVE-01: the native arm is live; every other arm stays unavailable.
+    assert harnesses.get("grok").live and harnesses.get("grok").native_search
     with pytest.raises(SchemaError, match="unavailable: Grok"):
         grok.arm_spawn()
     lock = json.loads((REPO / "config/locks/grok.json").read_text())
