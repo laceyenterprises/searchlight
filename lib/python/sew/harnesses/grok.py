@@ -9,11 +9,13 @@ and runs the command with ``GROK_HOME`` set to it; the cell gets its own empty
 ``HOME`` so the CLI's sessions and leader socket stay in the cell's scratch.
 """
 
+import errno
 import json
 import os
 import re
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from .registry import HarnessSpec
@@ -50,23 +52,52 @@ FORBIDDEN_FLAGS = frozenset(
 )
 
 
+VERSION_PROBE_TIMEOUT = 5
+VERSION_PROBE_ATTEMPTS = 3
+# OS errors a busy host can raise for a moment; anything else is final.
+TRANSIENT_ERRNOS = frozenset(
+    {errno.EAGAIN, errno.EINTR, errno.ETXTBSY, errno.ENOMEM, errno.EMFILE, errno.ENFILE}
+)
+_sleep = time.sleep
+
+
+def _probe_version(binary, env):
+    with tempfile.TemporaryDirectory(prefix="sew-grok-version-") as home:
+        return subprocess.run(
+            [binary, "--version"],
+            cwd=home,
+            env={"PATH": env.get("PATH", os.defpath), "HOME": home, "TMPDIR": home},
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=VERSION_PROBE_TIMEOUT,
+            check=True,
+        )
+
+
 def version_refusal(binary, env):
-    """Probe the resolved executable without the account home or task environment."""
+    """Probe the resolved executable without the account home or task environment.
+
+    A probe that times out or meets a transient OS error is retried against the
+    same executable, with a short backoff. A probe that ran and exited nonzero,
+    or reported another version, is final.
+    """
     requirement = f"Grok Build {QUALIFIED_VERSION} required; set SEW_GROK_BIN to its executable"
-    try:
-        with tempfile.TemporaryDirectory(prefix="sew-grok-version-") as home:
-            result = subprocess.run(
-                [binary, "--version"],
-                cwd=home,
-                env={"PATH": env.get("PATH", os.defpath), "HOME": home, "TMPDIR": home},
-                capture_output=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=5,
-                check=True,
-            )
-    except (OSError, subprocess.SubprocessError):
-        return f"version check failed; {requirement}"
+    for attempt in range(VERSION_PROBE_ATTEMPTS):
+        try:
+            result = _probe_version(binary, env)
+            break
+        except subprocess.TimeoutExpired:
+            pass
+        except OSError as error:
+            if error.errno not in TRANSIENT_ERRNOS:
+                return f"version check failed; {requirement}"
+        except subprocess.SubprocessError:
+            return f"version check failed; {requirement}"
+        if attempt + 1 < VERSION_PROBE_ATTEMPTS:
+            _sleep(0.5 * 2**attempt)
+    else:
+        return f"version check failed after {VERSION_PROBE_ATTEMPTS} attempts; {requirement}"
     lines = result.stdout.strip().splitlines()
     match = re.fullmatch(r"(?:grok )?(\S+)(?: \([^)]+\))?", lines[-1]) if lines else None
     if not match or match[1] != QUALIFIED_VERSION:

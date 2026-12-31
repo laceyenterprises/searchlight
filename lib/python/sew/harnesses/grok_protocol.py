@@ -38,17 +38,28 @@ def _blocks(message: Mapping) -> list:
     return [block for block in content if isinstance(block, Mapping)] if isinstance(content, list) else []
 
 
+def _counters(record):
+    """The ``usage.server_tool_use`` search and fetch counts a message or result reports."""
+    usage = record.get("usage")
+    server = usage.get("server_tool_use") if isinstance(usage, Mapping) else None
+    for counter, group in (("web_search_requests", "search"), ("web_fetch_requests", "fetch")):
+        value = server.get(counter) if isinstance(server, Mapping) else None
+        if type(value) is int and value > 0:
+            yield group, value
+
+
 class ProviderCallMeter:
     """Grok's provider calls, counted as the Grok Insight adapter counts them.
 
     Grok runs web search on its backend. Each search or fetch is a call with an
     id: a ``server_tool_use`` or ``tool_use`` block named for the tool, or a
     backend ``Web search:`` step, which is a fetch when its result reports
-    ``open_page`` and a search otherwise. The closing result's
-    ``usage.server_tool_use`` counters cover calls no event showed. Searches and
-    fetches each count as the larger of their ids and their counter; any other
-    search-reaching call (an ``X search:``) adds one per id. Totals are kept as
-    observations arrive, so each costs the same however long the stream is.
+    ``open_page`` and a search otherwise. ``usage.server_tool_use`` counters
+    cover calls no event showed: each assistant turn's (by message id) add up,
+    and the closing result's is a floor on that sum. Searches and fetches each
+    count as the largest of their ids, their turn sum and their closing counter;
+    any other search-reaching call (an ``X search:``) adds one per id. Totals are
+    kept as observations arrive, so each costs the same however long the stream is.
     """
 
     def __init__(self):
@@ -56,6 +67,8 @@ class ProviderCallMeter:
         self._steps, self._opened = set(), set()
         self._counts = {"search": 0, "fetch": 0, "call": 0}
         self._reported = {"search": 0, "fetch": 0}
+        self._turns = {"search": {}, "fetch": {}}  # turn -> its latest counter
+        self._turn_sums = {"search": 0, "fetch": 0}
 
     def _assign(self, call_id, kind):
         previous = self._kinds.get(call_id)
@@ -71,6 +84,10 @@ class ProviderCallMeter:
             if kind in ("reported-search", "reported-fetch"):
                 group = kind.removeprefix("reported-")
                 self._reported[group] = max(self._reported[group], value)
+            elif kind in ("turn-search", "turn-fetch"):
+                group, (turn, count) = kind.removeprefix("turn-"), value
+                self._turn_sums[group] += count - self._turns[group].get(turn, 0)
+                self._turns[group][turn] = count
             elif kind == "step":
                 self._steps.add(value)
                 self._assign(value, "fetch" if value in self._opened else "search")
@@ -84,11 +101,10 @@ class ProviderCallMeter:
 
     @property
     def total(self):
-        return (
-            max(self._counts["search"], self._reported["search"])
-            + max(self._counts["fetch"], self._reported["fetch"])
-            + self._counts["call"]
-        )
+        return sum(
+            max(self._counts[group], self._turn_sums[group], self._reported[group])
+            for group in ("search", "fetch")
+        ) + self._counts["call"]
 
 
 def _final_answer_text(events) -> str:
@@ -198,14 +214,27 @@ class GrokProtocol(HarnessProtocol):
                     observations.append(("fetch", call_id))
                 elif name not in _META_TOOLS and provider_tool_calls(contract, [{**block, "type": "tool_use"}]):
                     observations.append(("call", call_id))
+            turn = message.get("id")
+            if not isinstance(turn, str) or not turn:
+                turn = f"event-{ordinal}"
+            observations += [(f"turn-{group}", (turn, count)) for group, count in _counters(message)]
         elif kind == "result":
-            usage = event.get("usage")
-            server = usage.get("server_tool_use") if isinstance(usage, Mapping) else None
-            for counter, group in (("web_search_requests", "search"), ("web_fetch_requests", "fetch")):
-                value = server.get(counter) if isinstance(server, Mapping) else None
-                if type(value) is int and value > 0:
-                    observations.append((f"reported-{group}", value))
+            observations += [(f"reported-{group}", count) for group, count in _counters(event)]
         return observations
+
+    def served_model_refusal(self, events, model_id):
+        """Why the answer is not from ``model_id``: a turn reports another served model.
+
+        Uses the alias-aware pin check of the Grok Insight adapter.
+        """
+        from ..kernel.runner import model_matches_pin
+
+        for event in events:
+            message = event.get("message") if event.get("type") in ("assistant", "message_start") else None
+            served = message.get("model") if isinstance(message, Mapping) else None
+            if isinstance(served, str) and served.strip() and not model_matches_pin(model_id, served):
+                return f"Grok served {served.strip()[:128]}, not the requested {model_id}"
+        return None
 
     def summarize(self, events, last_message):
         inits = [event for event in events if self.is_ready(event)]

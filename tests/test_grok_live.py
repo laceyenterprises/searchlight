@@ -588,3 +588,110 @@ def test_dry_run_resolves_omitted_auth_like_the_launch(tmp_path, monkeypatch):
     monkeypatch.setattr(broker_auth, "auth_source", lambda requested, env, model_id=None: requested or "broker")
     with pytest.raises(HostUnavailable, match="account login home"):
         oss.cell_plan("grok", "grok-4.6", "native", env=standalone)
+
+
+def _probe_binary(tmp_path, *, slow_first=0, exit_code=0):
+    """A Grok binary whose first ``slow_first`` probes hang; each probe is counted."""
+    probes = tmp_path / "probes"
+    binary = tmp_path / "grok"
+    binary.write_text(
+        "#!/bin/sh\n"
+        'if [ "$1" = "--version" ]; then\n'
+        f"  printf 'x\\n' >> {shlex.quote(str(probes))}\n"
+        f"  if [ \"$(/usr/bin/wc -l < {shlex.quote(str(probes))})\" -le {slow_first} ]; then exec /bin/sleep 5; fi\n"
+        "  printf '%s\\n' 'grok 1.0.70 (f00dfeed)'\n"
+        f"  exit {exit_code}\n"
+        "fi\n"
+        f"printf '%s\\n' {shlex.quote(json.dumps(_init()))} {shlex.quote(json.dumps(_result()))}\n",
+        encoding="utf-8",
+    )
+    binary.chmod(0o700)
+    return binary, probes
+
+
+def _count(path):
+    return len(path.read_text(encoding="utf-8").splitlines()) if path.exists() else 0
+
+
+@pytest.fixture
+def quick_probe(monkeypatch):
+    monkeypatch.setattr(grok, "VERSION_PROBE_TIMEOUT", 0.5)
+    monkeypatch.setattr(grok, "_sleep", lambda seconds: None)
+
+
+def test_launch_retries_a_version_probe_that_times_out(tmp_path, login_home, monkeypatch, quick_probe):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
+    _, probes = _probe_binary(tmp_path, slow_first=1)
+    env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".", "GROK_HOME": str(login_home)}
+    config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5)
+    assert run_live_harness(config, tmp_path / "runs", environ=env).status == "succeeded"
+    assert _count(probes) == 2
+
+
+def test_version_probe_retries_are_bounded_and_failures_are_final(tmp_path, quick_probe):
+    binary, probes = _probe_binary(tmp_path, slow_first=99)
+    assert "after 3 attempts" in grok.version_refusal(str(binary), {"PATH": "/usr/bin:/bin"})
+    assert _count(probes) == 3
+    # A probe that ran and exited nonzero is not retried.
+    probes.unlink()
+    binary, probes = _probe_binary(tmp_path, exit_code=1)
+    assert grok.version_refusal(str(binary), {"PATH": "/usr/bin:/bin"}).startswith("version check failed;")
+    assert _count(probes) == 1
+
+
+def test_version_probe_retries_only_transient_os_errors(monkeypatch, quick_probe):
+    import errno as errnos
+
+    calls = []
+
+    def probe(binary, env):
+        calls.append(binary)
+        raise OSError(errnos.ETXTBSY if len(calls) == 1 else errnos.ENOENT, "synthetic")
+
+    monkeypatch.setattr(grok, "_probe_version", probe)
+    assert grok.version_refusal("/synthetic/grok", {}).startswith("version check failed;")
+    assert calls == ["/synthetic/grok"] * 2
+
+
+def test_summarize_keeps_an_answer_with_malformed_citation_metadata():
+    blocks = [
+        {"type": "text", "text": "Synthetic answer.", "citation_urls": None, "citations": None},
+        {"type": "text", "text": " More.", "citation_urls": ["https://example.com/a", None, 3], "citations": [{"url": None}]},
+    ]
+    events = [_init(), _assistant("m1", {}, blocks), _result()]
+    assert GrokProtocol().summarize(events, None).final_text == "Synthetic answer. More. [source](https://example.com/a)"
+
+
+def test_turn_counters_spend_provider_calls():
+    turn = {"server_tool_use": {"web_fetch_requests": 2}}
+    # A turn's counter covers calls no event showed, once per message id.
+    assert _meter([_init(), _assistant("m1", turn, []), _assistant("m1", turn, []), _result()]) == 2
+    # Distinct turns add up, and the closing counter is a floor on the sum.
+    assert _meter([_init(), _assistant("m1", turn, []), _assistant("m2", turn, []), _result()]) == 4
+    closing = {**_result()["usage"], "server_tool_use": {"web_fetch_requests": 2}}
+    assert _meter([_init(), _assistant("m1", turn, []), _result(usage=closing)]) == 2
+
+
+def test_live_runner_caps_turn_counted_calls(tmp_path, login_home, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
+    answer = _assistant("m1", {"server_tool_use": {"web_fetch_requests": 2}}, [{"type": "text", "text": "Synthetic answer."}])
+    _fake_grok(tmp_path, [_init(), answer, _result()])
+    env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".", "GROK_HOME": str(login_home)}
+    config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5, max_provider_calls=1)
+    assert run_live_harness(config, tmp_path / "runs", environ=env).status == "budget_exhausted"
+
+
+def test_live_runner_refuses_an_answer_from_another_served_model(tmp_path, login_home, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
+    answer = _assistant("m1", {}, [{"type": "text", "text": "Synthetic answer."}])
+    answer["message"]["model"] = "grok-4.7"
+    _fake_grok(tmp_path, [_init(), answer, _result()])
+    env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".", "GROK_HOME": str(login_home)}
+    config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5)
+    result = run_live_harness(config, tmp_path / "runs", environ=env)
+    assert (result.status, result.failure_category) == ("failed", "harness_reported_error")
+    assert GrokProtocol().served_model_refusal([answer], "grok-4.6") == "Grok served grok-4.7, not the requested grok-4.6"
+    assert GrokProtocol().served_model_refusal([_assistant("m1", {}, [])], "grok-4.6") is None

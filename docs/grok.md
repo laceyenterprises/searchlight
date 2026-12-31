@@ -4,7 +4,8 @@ Searchlight supports single-cell native search with Grok Build **1.0.70**.
 Install that release on `PATH` or select its executable with `SEW_GROK_BIN`.
 `sew doctor` and the live runner check the executable's reported version.
 The live runner requires the qualified version before starting the task and
-probes it without the account login home.
+probes it without the account login home. A probe that times out or meets a
+transient OS error is retried, up to three times, against the same executable.
 
 Use an entitled OAuth account. On an Agent OS host, `hq grok bench-home` sets
 `GROK_HOME` to a temporary account login home for the command. If you already
@@ -23,7 +24,9 @@ Its environment is an explicit allowlist (runtime settings, `HOME`, `TMPDIR` and
 inherited or caller-supplied, reaches it. Its provider-call meter counts as the
 Grok Insight adapter does: searches and fetches by call id, where a backend
 `Web search:` step is a fetch when its result reports `open_page`, each reconciled
-with the closing `server_tool_use` counters, plus each X search.
+with the `server_tool_use` counters that assistant turns and the closing result
+report, plus each X search. An answer from a served model other than the
+requested one is recorded as a failed cell.
 Searchlight disables the other built-in tools known to 1.0.70 and checks
 the init events after the process exits. Provider MCP, no-search, floor,
 ceiling, and GAP workspace arms are unavailable. A live suite run records

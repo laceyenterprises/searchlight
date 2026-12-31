@@ -1192,7 +1192,14 @@ def run_live_harness(
                     # Retain no evidence we could not sanitize, and finish
                     # sweeping the remaining artifacts before bundling.
                     artifact.unlink(missing_ok=True)
-    summary = protocol.summarize([captured["event"] for captured in outcome.events], last_message)
+    events = [captured["event"] for captured in outcome.events]
+    summary = protocol.summarize(events, last_message)
+    served_model = getattr(protocol, "served_model_refusal", None)
+    if served_model is not None and config.model_id and (refusal := served_model(events, config.model_id)):
+        # An answer from another model never enters a comparison that holds the model fixed.
+        summary = replace(
+            summary, final_text=None, reported_error=True, error_messages=(*summary.error_messages, refusal)
+        )
     if terminal is None:
         terminal = classify_live_outcome(outcome, summary, limits)
     if arm_audit.contaminated:
