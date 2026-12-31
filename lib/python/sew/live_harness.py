@@ -265,6 +265,10 @@ class HarnessSummary:
     reported_error: bool
     harness_budget_hit: bool
 
+    @property
+    def has_answer(self) -> bool:
+        return bool(self.final_text and self.final_text.strip())
+
 
 def reported_model_ids(events: list[dict[str, Any]]) -> list[str]:
     """Model identities carried by harness metadata, when the CLI exposes them."""
@@ -596,14 +600,18 @@ def child_environment(config: HarnessRunConfig, environ: Mapping[str, str]) -> d
 
 
 def classify_live_outcome(
-    outcome: ProcessOutcome, summary: HarnessSummary, limits: LiveLimits | None = None
+    outcome: ProcessOutcome,
+    summary: HarnessSummary,
+    limits: LiveLimits | None = None,
+    *,
+    model_refusal: str | None = None,
 ) -> TerminalStatus:
     """Map a finished child process to exactly one terminal status.
 
     Order matters: operator actions (cancel) and driver-enforced limits are
     facts about the run, so they win over anything the harness said. A clean
-    answer wins over incidental error text. Only then is error text read, and
-    auth is checked before provider availability because an expired login
+    answer or an explicit model refusal wins over incidental error text.
+    Auth is checked before provider availability because an expired login
     often also surfaces as a transport error.
 
     A budget is also exhausted when the cell finished but its final usage is
@@ -637,13 +645,19 @@ def classify_live_outcome(
             outcome.provider_calls > limits.max_provider_calls
         ):
             return TerminalStatus(STATUS_BUDGET_EXHAUSTED, CATEGORY_PROVIDER_CALL_BUDGET)
-    answered = bool(summary.final_text and summary.final_text.strip())
-    if outcome.exit_code == 0 and answered and not summary.reported_error:
+    if (
+        outcome.exit_code == 0
+        and summary.has_answer
+        and not summary.reported_error
+        and model_refusal is None
+    ):
         if summary.usage is None:
             return TerminalStatus(STATUS_SUCCEEDED, TERMINAL_TOKEN_USAGE_UNKNOWN)
         return TerminalStatus(STATUS_SUCCEEDED, TERMINAL_COMPLETED)
     if summary.harness_budget_hit:
         return TerminalStatus(STATUS_BUDGET_EXHAUSTED, CATEGORY_HARNESS_BUDGET)
+    if model_refusal is not None:
+        return TerminalStatus(STATUS_FAILED, CATEGORY_REPORTED_ERROR)
     error_text = "\n".join((*summary.error_messages, outcome.stderr_tail))
     if AUTH_ERROR_RE.search(error_text):
         return TerminalStatus(STATUS_HARNESS_BOOT_FAILED, CATEGORY_AUTH_FAILED)
@@ -1195,19 +1209,12 @@ def run_live_harness(
     events = [captured["event"] for captured in outcome.events]
     summary = protocol.summarize(events, last_message)
     served_model = getattr(protocol, "served_model_refusal", None)
-    if (
-        served_model is not None
-        and config.model_id
-        and summary.final_text
-        and (refusal := served_model(events, config.model_id))
-    ):
-        # An answer not shown to come from the requested model never enters a
-        # comparison that holds the model fixed.
-        summary = replace(
-            summary, final_text=None, reported_error=True, error_messages=(*summary.error_messages, refusal)
-        )
+    model_refusal = None
+    # An answer must come from the requested model to enter a fixed-model comparison.
+    if served_model is not None and config.model_id and summary.has_answer:
+        model_refusal = served_model(events, config.model_id)
     if terminal is None:
-        terminal = classify_live_outcome(outcome, summary, limits)
+        terminal = classify_live_outcome(outcome, summary, limits, model_refusal=model_refusal)
     if arm_audit.contaminated:
         terminal = TerminalStatus("contaminated", CATEGORY_CONTAMINATED)
     return _write_live_bundle(

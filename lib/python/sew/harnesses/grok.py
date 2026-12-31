@@ -187,13 +187,19 @@ def spawn_refusal(arm, *, harness_auth="account", model_id=None, harness_args=()
 
 def login_home_refusal(env):
     """Why ``env`` names no usable account login home; the launch and the dry-run plan share it."""
-    login_home = (env or {}).get("GROK_HOME", "")
-    if not login_home or not Path(login_home).is_absolute() or not Path(login_home).is_dir():
+    login_home = Path((env or {}).get("GROK_HOME") or "")
+    try:
+        if login_home.is_absolute() and login_home.is_dir():
+            return None
+    except OSError as exc:
         return (
-            "unavailable: GROK_HOME must name an account login home; "
-            "`hq grok bench-home` builds one and sets it"
+            f"unavailable: cannot check the GROK_HOME account login home ({exc.strerror or type(exc).__name__}); "
+            "check directory access or use `hq grok bench-home`"
         )
-    return None
+    return (
+        "unavailable: GROK_HOME must name an account login home; "
+        "`hq grok bench-home` builds one and sets it"
+    )
 
 
 # The Grok process gets runtime settings and its own homes, nothing else. Its

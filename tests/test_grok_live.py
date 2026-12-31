@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import json
 import shlex
 import stat
@@ -459,7 +460,7 @@ def _page_reads():
     return [*events, answer, _result(usage=usage)]
 
 
-def _fake_grok(tmp_path, events, env_dump=None):
+def _fake_grok(tmp_path, events, env_dump=None, *, stderr=None):
     """A qualified Grok binary that prints ``events`` (and its environment, if asked)."""
     transcript = tmp_path / "transcript.jsonl"
     transcript.write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
@@ -468,6 +469,7 @@ def _fake_grok(tmp_path, events, env_dump=None):
         "#!/bin/sh\n"
         'if [ "$1" = "--version" ]; then printf \'%s\\n\' \'grok 1.0.70 (f00dfeed)\'; exit 0; fi\n'
         + (f"/usr/bin/env > {shlex.quote(str(env_dump))}\n" if env_dump else "")
+        + (f"printf '%s\\n' {shlex.quote(stderr)} >&2\n" if stderr else "")
         + f"/bin/cat {shlex.quote(str(transcript))}\n",
         encoding="utf-8",
     )
@@ -608,6 +610,30 @@ def test_dry_run_refuses_a_login_home_the_launch_refuses(tmp_path, login):
         oss.cell_plan("grok", "grok-4.6", "native", requested_auth="account", env=standalone)
 
 
+def test_cli_dry_run_refuses_an_inaccessible_login_home(login_home, monkeypatch, capsys):
+    from sew.cli import main
+
+    monkeypatch.setenv("SEW_MODE", "standalone")
+    monkeypatch.setenv("GROK_HOME", str(login_home))
+    path_type = type(login_home)
+    is_dir = path_type.is_dir
+
+    def check_directory(path, *args, **kwargs):
+        if path == login_home:
+            raise PermissionError(errno.EACCES, "Permission denied", str(path))
+        return is_dir(path, *args, **kwargs)
+
+    monkeypatch.setattr(path_type, "is_dir", check_directory)
+    assert main([
+        "run-live-harness", "--harness", "grok", "--model", "grok-4.6",
+        "--arm", "native", "--harness-auth", "account", "--dry-run",
+    ]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.startswith("sew: error: unavailable: cannot check the GROK_HOME")
+    assert "Permission denied" in captured.err and "`hq grok bench-home`" in captured.err
+
+
 def _probe_binary(tmp_path, *, slow_first=0, exit_code=0):
     """A Grok binary whose first ``slow_first`` probes hang; each probe is counted."""
     probes = tmp_path / "probes"
@@ -731,18 +757,32 @@ def test_live_runner_refuses_an_answer_from_another_served_model(tmp_path, login
     assert GrokProtocol().served_model_refusal([_assistant("m1", {}, [])], "grok-4.6") is None
 
 
-@pytest.mark.parametrize("stream", ["no-model-turn", "result-only"])
-def test_live_runner_refuses_an_answer_without_a_served_model(tmp_path, login_home, monkeypatch, stream):
+@pytest.mark.parametrize(
+    ("stream", "stderr", "category"),
+    [
+        ("no-model-turn", None, "harness_reported_error"),
+        ("result-only", None, "harness_reported_error"),
+        ("result-only", "recovered from network error", "harness_reported_error"),
+        ("blank-result", None, "empty_final_answer"),
+    ],
+)
+def test_live_runner_classifies_results_without_a_served_model(
+    tmp_path, login_home, monkeypatch, stream, stderr, category
+):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
     answer = _answer()
     del answer["message"]["model"]
     # The init event names the configured model, not the served one, so it does not verify the answer.
-    _fake_grok(tmp_path, [_init(), answer, _result()] if stream == "no-model-turn" else [_init(), _result()])
+    events = [_init()]
+    if stream == "no-model-turn":
+        events.append(answer)
+    events.append(_result(result="   ") if stream == "blank-result" else _result())
+    _fake_grok(tmp_path, events, stderr=stderr)
     env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".", "GROK_HOME": str(login_home)}
     config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5)
     result = run_live_harness(config, tmp_path / "runs", environ=env)
-    assert (result.status, result.failure_category) == ("failed", "harness_reported_error")
+    assert (result.status, result.failure_category) == ("failed", category)
     assert GrokProtocol().served_model_refusal([_init(), answer], "grok-4.6") == (
         "Grok reported no served model, so the answer is not verified as grok-4.6"
     )

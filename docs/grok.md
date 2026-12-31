@@ -11,7 +11,8 @@ Use an entitled OAuth account. On an Agent OS host, `hq grok bench-home` sets
 `GROK_HOME` to a temporary account login home for the command. If you already
 have a prepared account login home, set `GROK_HOME` to its absolute directory
 path. Supply an explicit model and use account authentication. `--dry-run` refuses a
-plan when `GROK_HOME` is unset, relative or not a directory, as the launch does.
+plan when `GROK_HOME` is unset, relative, inaccessible to the directory lookup,
+or not a directory, as the launch does.
 
 ```sh
 SEW_HARNESS_LIVE=1 hq grok bench-home --account "$GROK_ACCOUNT_ID" --model grok-4.6 -- \

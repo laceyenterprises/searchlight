@@ -5,7 +5,8 @@
       "id": "searchlight.run",
       "owner": "tools/searchlight",
       "codeSources": [
-        "lib/python/sew/schema.py:RUN_STATUSES;harness.py:classify_terminal;runner.py:_mark_provider_unavailable;gap/runner.py:run"
+        "lib/python/sew/schema.py:RUN_STATUSES;harness.py:classify_terminal;runner.py:_mark_provider_unavailable;gap/runner.py:run",
+        "lib/python/sew/live_harness.py:classify_live_outcome"
       ],
       "states": [
         {
@@ -55,7 +56,7 @@
           "from": "[*]",
           "to": "budget_exhausted",
           "trigger": "budget_exhausted",
-          "codeSource": "lib/python/sew/schema.py:RUN_STATUSES;harness.py:classify_terminal;runner.py:_mark_provider_unavailable;gap/runner.py:run"
+          "codeSource": "lib/python/sew/schema.py:RUN_STATUSES;harness.py:classify_terminal;runner.py:_mark_provider_unavailable;gap/runner.py:run;live_harness.py:classify_live_outcome"
         },
         {
           "id": "searchlight.run.cancelled",
@@ -76,7 +77,7 @@
           "from": "[*]",
           "to": "failed",
           "trigger": "failed",
-          "codeSource": "lib/python/sew/schema.py:RUN_STATUSES;harness.py:classify_terminal;runner.py:_mark_provider_unavailable;gap/runner.py:run"
+          "codeSource": "lib/python/sew/schema.py:RUN_STATUSES;harness.py:classify_terminal;runner.py:_mark_provider_unavailable;gap/runner.py:run;live_harness.py:classify_live_outcome"
         },
         {
           "id": "searchlight.run.harness_boot_failed",
