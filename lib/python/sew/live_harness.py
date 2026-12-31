@@ -887,6 +887,16 @@ def run_live_harness(
                             if isinstance(value := tokens.get(key), str) and value
                         )
                 child_env = child_environment(spawn_config, source_env)
+                if config.harness_id == "grok":
+                    from .harnesses.grok import version_refusal
+
+                    executable = shutil.which(binary, path=child_env.get("PATH", os.defpath))
+                    if executable is None:
+                        raise LiveHarnessRefused("Grok executable unavailable; set SEW_GROK_BIN")
+                    binary = os.path.abspath(executable)
+                    if refusal := version_refusal(binary, child_env):
+                        raise LiveHarnessRefused(f"Grok launch refused: {refusal}")
+                    argv[0] = binary
                 if config.harness_id == "hermes":
                     from .harnesses.hermes import version_refusal
 

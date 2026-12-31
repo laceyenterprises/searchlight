@@ -44,7 +44,10 @@ def doctor(env: Mapping[str, str] | None = None) -> str:
     harnesses = []
     for spec in harness_registry.specs(live=True):
         command = env.get(spec.bin_env, spec.default_bin) if spec.bin_env else spec.default_bin
-        binary = shutil.which(command, path=env.get("PATH", ""))
+        if spec.id == "grok":
+            binary = shutil.which(command or spec.default_bin, path=env.get("PATH", os.defpath))
+        else:
+            binary = shutil.which(command, path=env.get("PATH", ""))
         status = "CLI available; account login unverified" if binary else "CLI unavailable"
         if (
             host.mode == "agent-os"
@@ -64,6 +67,10 @@ def doctor(env: Mapping[str, str] | None = None) -> str:
                               else f"unsupported version; requires >= {spec.minimum_version}")
             except (OSError, subprocess.TimeoutExpired, InvalidVersion):
                 status = f"version unverified; requires >= {spec.minimum_version}"
+        if spec.id == "grok" and binary:
+            from .harnesses.grok import QUALIFIED_VERSION, version_refusal
+
+            status = version_refusal(os.path.abspath(binary), env) or f"ok {QUALIFIED_VERSION}"
         if spec.id == "hermes" and binary:
             from .harnesses.hermes import QUALIFIED_VERSION, version_refusal
 

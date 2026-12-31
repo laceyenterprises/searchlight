@@ -1899,6 +1899,7 @@
       "status = f'version unverified; requires >= {spec.minimum_version}'",
       "status = response.status",
       "status = version_refusal([os.path.abspath(binary)], env) or f'ok (Hermes Agent {QUALIFIED_VERSION})'",
+      "status = version_refusal(os.path.abspath(binary), env) or f'ok {QUALIFIED_VERSION}'",
       "status = version_status(command, env)"
     ],
     "evaluator.py": [

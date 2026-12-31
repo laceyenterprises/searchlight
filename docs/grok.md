@@ -1,0 +1,32 @@
+# Grok Build search harness
+
+Searchlight supports single-cell native search with Grok Build **1.0.70**.
+Install that release on `PATH` or select its executable with `SEW_GROK_BIN`.
+`sew doctor` and the live runner check the executable's reported version.
+The live runner requires the qualified version before starting the task and
+probes it without the account login home.
+
+Use an entitled OAuth account. On an Agent OS host, `hq grok bench-home` sets
+`GROK_HOME` to a temporary account login home for the command. If you already
+have a prepared account login home, set `GROK_HOME` to its absolute directory
+path. Supply an explicit model and use account authentication.
+
+```sh
+SEW_HARNESS_LIVE=1 hq grok bench-home --account "$GROK_ACCOUNT_ID" --model grok-4.6 -- \
+  sew run-live-harness --harness grok --arm native --model grok-4.6 --harness-auth account
+```
+
+The native arm uses Grok's own web search, web fetch, and X search. The CLI runs
+with a private scratch `HOME` and `TMPDIR` and the account's `GROK_HOME`.
+Searchlight disables the other built-in tools known to 1.0.70 and checks
+the init events after the process exits. Provider MCP, no-search, floor,
+ceiling, and GAP workspace arms are unavailable. Suite execution records Grok
+cells as `not_applicable`.
+
+On an entitled fleet host, `sew.harnesses.grok.fleet_cells(opt_in=True)`
+delegates native smoke to the shared fleet adapter. Its lock is
+[`config/locks/grok.json`](../config/locks/grok.json). Every fleet role/auth cell
+requires opt-in. If the adapter or its dependencies cannot be imported,
+`fleet_cells()` raises `sew.schema.SchemaError`. Operator provisioning and
+MODEL-TURN receipts belong to GRK-16. Hammer remains pending GRK-17. Fleet smoke
+does not qualify additional arms or native resume.

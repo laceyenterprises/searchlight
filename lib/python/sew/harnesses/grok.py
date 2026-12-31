@@ -10,10 +10,15 @@ and runs the command with ``GROK_HOME`` set to it; the cell gets its own empty
 """
 
 import json
+import os
+import re
+import subprocess
+import tempfile
 from pathlib import Path
 
 from .registry import HarnessSpec
 
+QUALIFIED_VERSION = "1.0.70"
 UNAVAILABLE = "unavailable: Grok 1.0.70 search-arm tool isolation is not qualified"
 
 # The tools a native cell's init event may offer. X search runs inside the
@@ -43,6 +48,30 @@ FORBIDDEN_FLAGS = frozenset(
         "--oauth", "--leader-socket",
     }
 )
+
+
+def version_refusal(binary, env):
+    """Probe the resolved executable without the account home or task environment."""
+    requirement = f"Grok Build {QUALIFIED_VERSION} required; set SEW_GROK_BIN to its executable"
+    try:
+        with tempfile.TemporaryDirectory(prefix="sew-grok-version-") as home:
+            result = subprocess.run(
+                [binary, "--version"],
+                cwd=home,
+                env={"PATH": env.get("PATH", os.defpath), "HOME": home, "TMPDIR": home},
+                capture_output=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=5,
+                check=True,
+            )
+    except (OSError, subprocess.SubprocessError):
+        return f"version check failed; {requirement}"
+    lines = result.stdout.strip().splitlines()
+    match = re.fullmatch(r"(?:grok )?(\S+)(?: \([^)]+\))?", lines[-1]) if lines else None
+    if not match or match[1] != QUALIFIED_VERSION:
+        return f"unsupported or unverified version; {requirement}"
+    return None
 
 
 def request_usage(usage):
@@ -188,5 +217,4 @@ SPEC = HarnessSpec(
     native_search=True,
     usage_parser="sew.harnesses.grok:usage_row",
     pricing_key="price-table",
-    minimum_version="1.0.70",
 )

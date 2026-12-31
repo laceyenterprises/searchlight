@@ -522,16 +522,8 @@ flowchart LR
 GAP calibration and batteries accept `claude-code` and `codex`; code cells on the OSS
 harnesses are refused.
 
-Grok is registered as a non-live harness. Search arms explicitly report
-unavailable until their tool isolation is qualified. On an entitled fleet host,
-`sew.harnesses.grok.fleet_cells(opt_in=True)` delegates native smoke to the
-shared fleet adapter; the lock is `config/locks/grok.json`. With the adapter
-installed, every role/auth cell is unavailable without opt-in. If the adapter
-or its dependencies cannot be imported, `fleet_cells()` raises a descriptive
-`sew.schema.SchemaError`; importing Searchlight does not require the adapter.
-Operator provisioning and MODEL-TURN
-receipts belong to GRK-16; hammer remains pending GRK-17. These cells do not
-qualify search arms or native resume.
+See the [Grok Build guide](docs/grok.md) for single-cell native search, account
+setup, and fleet smoke.
 
 ### Setup
 

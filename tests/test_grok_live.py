@@ -3,17 +3,27 @@
 from __future__ import annotations
 
 import json
+import shlex
 import stat
+from dataclasses import replace
 
 import pytest
 from packaging.version import InvalidVersion, Version
 
 from sew.arms import ArmContract, audit_transcript
-from sew.doctor import _reported_version
+from sew.doctor import _reported_version, doctor
 from sew.harness import HarnessRunConfig
 from sew.harnesses import grok
 from sew.harnesses.grok_protocol import PROMPT_FILE, GrokProtocol
-from sew.live_harness import HarnessSummary, ProcessOutcome, classify_live_outcome
+from sew.live_harness import (
+    LIVE_ENV,
+    HarnessSummary,
+    LiveHarnessRefused,
+    ProcessOutcome,
+    classify_live_outcome,
+    run_live_harness,
+)
+from sew.runner import LIVE_HARNESS_UNSUPPORTED, LiveCellExecutor, MatrixCell
 from sew.schema import SchemaError
 
 NATIVE = ArmContract("native", "grok")
@@ -234,3 +244,71 @@ def test_doctor_reads_the_version_token():
     assert _reported_version("1.17.3") == Version("1.17.3")
     with pytest.raises(InvalidVersion):
         _reported_version("grok dev-build")
+
+
+@pytest.mark.parametrize(
+    ("banner", "probe_exit", "qualified"),
+    [
+        ("grok 1.0.70 (f00dfeed)", 0, True),
+        ("grok 1.0.71 (f00dfeed)", 0, False),
+        ("grok 1.0.70-rc1", 0, False),
+        ("grok dev-build (1.0.70)", 0, False),
+        ("grok 1.0.70", 1, False),
+    ],
+)
+def test_live_and_doctor_require_qualified_binary(
+    tmp_path, login_home, monkeypatch, banner, probe_exit, qualified,
+):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
+    task_started = tmp_path / "task-started"
+    binary = tmp_path / "grok"
+    binary.write_text(
+        "#!/bin/sh\n"
+        'if [ "$1" = "--version" ]; then\n'
+        '  [ -z "${GROK_HOME:-}" ] || exit 2\n'
+        f"  printf '%s\\n' {shlex.quote(banner)}\n"
+        f"  exit {probe_exit}\n"
+        "fi\n"
+        f": > {shlex.quote(str(task_started))}\n"
+        f"printf '%s\\n' {shlex.quote(json.dumps(_init()))} {shlex.quote(json.dumps(_result()))}\n",
+        encoding="utf-8",
+    )
+    binary.chmod(0o700)
+    env = {
+        LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path),
+        "PATH": ".", "GROK_HOME": str(login_home),
+    }
+    config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5)
+
+    assert ("grok: ok 1.0.70" in doctor(env)) is qualified
+    assert not task_started.exists()
+    if qualified:
+        assert run_live_harness(config, tmp_path / "runs", environ=env).status == "succeeded"
+    else:
+        with pytest.raises(LiveHarnessRefused, match=r"Grok Build 1\.0\.70 required"):
+            run_live_harness(config, tmp_path / "runs", environ=env)
+    assert task_started.exists() is qualified
+
+
+def test_live_suite_skips_grok_and_preflights_supported_cell(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(
+        "sew.runner.prepare_arm_spawn", lambda config, *args, **kw: seen.append(config.harness_id)
+    )
+    codex = MatrixCell(
+        suite_id="mixed", suite_version="1", task_id="current-fact-lookup-v1",
+        provider_id="native", harness_id="codex", model_profile="default",
+        repetition=1, run_id="codex-cell", required_operation="search", applicable=True,
+    )
+    grok_cell = replace(codex, harness_id="grok", run_id="grok-cell")
+    executor = LiveCellExecutor(
+        environ={LIVE_ENV: "1", "SEW_CODEX_BIN": "/bin/sh", "PATH": ""},
+        harness_auth="account",
+    )
+
+    executor.preflight([grok_cell, codex], mode="live")
+    result = executor.execute(grok_cell, tmp_path, mode="live")
+
+    assert seen == ["codex"]
+    assert (result.status, result.failure_category) == ("not_applicable", LIVE_HARNESS_UNSUPPORTED)
