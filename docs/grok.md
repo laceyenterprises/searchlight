@@ -5,12 +5,14 @@ Install that release on `PATH` or select its executable with `SEW_GROK_BIN`.
 `sew doctor` and the live runner check the executable's reported version.
 The live runner requires the qualified version before starting the task and
 probes it without the account login home. A probe that times out or meets a
-transient OS error is retried, up to three times, against the same executable.
+transient OS error (I/O errors included) is retried, up to three times, against the same executable.
 
 Use an entitled OAuth account. On an Agent OS host, `hq grok bench-home` sets
 `GROK_HOME` to a temporary account login home for the command. If you already
 have a prepared account login home, set `GROK_HOME` to its absolute directory
-path. Supply an explicit model and use account authentication.
+path. Supply an explicit model and use account authentication. `--dry-run` refuses a
+plan when `GROK_HOME` is unset, relative, inaccessible to the directory lookup,
+or not a directory, as the launch does.
 
 ```sh
 SEW_HARNESS_LIVE=1 hq grok bench-home --account "$GROK_ACCOUNT_ID" --model grok-4.6 -- \
@@ -25,8 +27,12 @@ inherited or caller-supplied, reaches it. Its provider-call meter counts as the
 Grok Insight adapter does: searches and fetches by call id, where a backend
 `Web search:` step is a fetch when its result reports `open_page`, each reconciled
 with the `server_tool_use` counters that assistant turns and the closing result
-report, plus each X search. An answer from a served model other than the
-requested one is recorded as a failed cell.
+report, plus each X search. While the stream runs, the call cap is checked
+against a lower bound, since a step whose result has not arrived may be a fetch a
+counter already covers; when the stream ends the final count applies, with a step
+that never got a result counted as a search. An answer from a served model other
+than the requested one, or one no assistant turn shows a served model for, is
+recorded as a failed cell.
 Searchlight disables the other built-in tools known to 1.0.70 and checks
 the init events after the process exits. Provider MCP, no-search, floor,
 ceiling, and GAP workspace arms are unavailable. A live suite run records

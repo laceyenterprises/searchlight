@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import errno
 import json
 import shlex
 import stat
+import subprocess
 from dataclasses import replace
 
 import pytest
@@ -64,6 +66,11 @@ def _assistant(message_id, usage, content=()):
         "type": "assistant",
         "message": {"id": message_id, "model": "grok-4.6", "usage": usage, "content": list(content)},
     }
+
+
+def _answer():
+    """The final assistant turn: its text, and the served model a real stream reports."""
+    return _assistant("m-answer", {}, [{"type": "text", "text": "BEGIN-JSONL\n{\"ok\": true}\nEND-JSONL"}])
 
 
 def _result(**overrides):
@@ -271,7 +278,7 @@ def test_live_and_doctor_require_qualified_binary(
         f"  exit {probe_exit}\n"
         "fi\n"
         f": > {shlex.quote(str(task_started))}\n"
-        f"printf '%s\\n' {shlex.quote(json.dumps(_init()))} {shlex.quote(json.dumps(_result()))}\n",
+        f"printf '%s\\n' {shlex.quote(json.dumps(_init()))} {shlex.quote(json.dumps(_answer()))} {shlex.quote(json.dumps(_result()))}\n",
         encoding="utf-8",
     )
     binary.chmod(0o700)
@@ -381,7 +388,7 @@ def test_launch_uses_the_probed_release_when_the_install_link_moves(tmp_path, lo
             "  exit 0\n"
             "fi\n"
             f": > {shlex.quote(str(tmp_path / ('started-' + version)))}\n"
-            f"printf '%s\\n' {shlex.quote(json.dumps(_init()))} {shlex.quote(json.dumps(_result()))}\n",
+            f"printf '%s\\n' {shlex.quote(json.dumps(_init()))} {shlex.quote(json.dumps(_answer()))} {shlex.quote(json.dumps(_result()))}\n",
             encoding="utf-8",
         )
         release.chmod(0o700)
@@ -453,7 +460,7 @@ def _page_reads():
     return [*events, answer, _result(usage=usage)]
 
 
-def _fake_grok(tmp_path, events, env_dump=None):
+def _fake_grok(tmp_path, events, env_dump=None, *, stderr=None):
     """A qualified Grok binary that prints ``events`` (and its environment, if asked)."""
     transcript = tmp_path / "transcript.jsonl"
     transcript.write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
@@ -462,6 +469,7 @@ def _fake_grok(tmp_path, events, env_dump=None):
         "#!/bin/sh\n"
         'if [ "$1" = "--version" ]; then printf \'%s\\n\' \'grok 1.0.70 (f00dfeed)\'; exit 0; fi\n'
         + (f"/usr/bin/env > {shlex.quote(str(env_dump))}\n" if env_dump else "")
+        + (f"printf '%s\\n' {shlex.quote(stderr)} >&2\n" if stderr else "")
         + f"/bin/cat {shlex.quote(str(transcript))}\n",
         encoding="utf-8",
     )
@@ -546,7 +554,7 @@ def test_launched_grok_sees_only_its_allowlist(tmp_path, login_home, monkeypatch
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
     dump = tmp_path / "grok-env.txt"
-    _fake_grok(tmp_path, [_init(), _result()], env_dump=dump)
+    _fake_grok(tmp_path, [_init(), _answer(), _result()], env_dump=dump)
     env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".",
            "GROK_HOME": str(login_home), "OPENAI_API_KEY": "synthetic", "ANTHROPIC_AUTH_TOKEN": "synthetic"}
     config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5,
@@ -566,28 +574,64 @@ def test_launched_grok_sees_only_its_allowlist(tmp_path, login_home, monkeypatch
         ("grok-4.6", "native", "litellm", "account login home"),
     ],
 )
-def test_dry_run_refuses_what_the_launch_refuses(tmp_path, model, arm, auth, message):
+def test_dry_run_refuses_what_the_launch_refuses(tmp_path, login_home, model, arm, auth, message):
     from sew import oss
     from sew.host import HostUnavailable
 
-    standalone = {"SEW_MODE": "standalone", "HOME": str(tmp_path)}
+    standalone = {"SEW_MODE": "standalone", "HOME": str(tmp_path), "GROK_HOME": str(login_home)}
     with pytest.raises(HostUnavailable, match=message):
         oss.cell_plan("grok", model, arm, requested_auth=auth, env=standalone)
     plan = oss.cell_plan("grok", "grok-4.6", "native", requested_auth="account", env=standalone)
     assert "grok-4.6" in plan and "GROK_HOME" in plan
 
 
-def test_dry_run_resolves_omitted_auth_like_the_launch(tmp_path, monkeypatch):
+def test_dry_run_resolves_omitted_auth_like_the_launch(tmp_path, login_home, monkeypatch):
     from sew import broker_auth, oss
     from sew.host import HostUnavailable
 
-    standalone = {"SEW_MODE": "standalone", "HOME": str(tmp_path)}
+    standalone = {"SEW_MODE": "standalone", "HOME": str(tmp_path), "GROK_HOME": str(login_home)}
     # A standalone host resolves omitted auth to the account login home.
     assert "auth      account" in oss.cell_plan("grok", "grok-4.6", "native", env=standalone)
     # A host whose default is broker auth refuses the plan, as the launch does.
     monkeypatch.setattr(broker_auth, "auth_source", lambda requested, env, model_id=None: requested or "broker")
     with pytest.raises(HostUnavailable, match="account login home"):
         oss.cell_plan("grok", "grok-4.6", "native", env=standalone)
+
+
+@pytest.mark.parametrize("login", [None, "relative/login-home", "absent"])
+def test_dry_run_refuses_a_login_home_the_launch_refuses(tmp_path, login):
+    from sew import oss
+    from sew.host import HostUnavailable
+
+    standalone = {"SEW_MODE": "standalone", "HOME": str(tmp_path)}
+    if login is not None:
+        standalone["GROK_HOME"] = str(tmp_path / login) if login == "absent" else login
+    with pytest.raises(HostUnavailable, match="GROK_HOME must name an account login home"):
+        oss.cell_plan("grok", "grok-4.6", "native", requested_auth="account", env=standalone)
+
+
+def test_cli_dry_run_refuses_an_inaccessible_login_home(login_home, monkeypatch, capsys):
+    from sew.cli import main
+
+    monkeypatch.setenv("SEW_MODE", "standalone")
+    monkeypatch.setenv("GROK_HOME", str(login_home))
+    path_type = type(login_home)
+    is_dir = path_type.is_dir
+
+    def check_directory(path, *args, **kwargs):
+        if path == login_home:
+            raise PermissionError(errno.EACCES, "Permission denied", str(path))
+        return is_dir(path, *args, **kwargs)
+
+    monkeypatch.setattr(path_type, "is_dir", check_directory)
+    assert main([
+        "run-live-harness", "--harness", "grok", "--model", "grok-4.6",
+        "--arm", "native", "--harness-auth", "account", "--dry-run",
+    ]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.startswith("sew: error: unavailable: cannot check the GROK_HOME")
+    assert "Permission denied" in captured.err and "`hq grok bench-home`" in captured.err
 
 
 def _probe_binary(tmp_path, *, slow_first=0, exit_code=0):
@@ -602,7 +646,7 @@ def _probe_binary(tmp_path, *, slow_first=0, exit_code=0):
         "  printf '%s\\n' 'grok 1.0.70 (f00dfeed)'\n"
         f"  exit {exit_code}\n"
         "fi\n"
-        f"printf '%s\\n' {shlex.quote(json.dumps(_init()))} {shlex.quote(json.dumps(_result()))}\n",
+        f"printf '%s\\n' {shlex.quote(json.dumps(_init()))} {shlex.quote(json.dumps(_answer()))} {shlex.quote(json.dumps(_result()))}\n",
         encoding="utf-8",
     )
     binary.chmod(0o700)
@@ -654,6 +698,22 @@ def test_version_probe_retries_only_transient_os_errors(monkeypatch, quick_probe
     assert calls == ["/synthetic/grok"] * 2
 
 
+def test_version_probe_retries_an_io_error(monkeypatch, quick_probe):
+    import errno as errnos
+
+    calls = []
+
+    def probe(binary, env):
+        calls.append(binary)
+        if len(calls) == 1:
+            raise OSError(errnos.EIO, "synthetic")
+        return subprocess.CompletedProcess([binary, "--version"], 0, stdout="grok 1.0.70 (f00dfeed)\n", stderr="")
+
+    monkeypatch.setattr(grok, "_probe_version", probe)
+    assert grok.version_refusal("/synthetic/grok", {}) is None
+    assert calls == ["/synthetic/grok"] * 2
+
+
 def test_summarize_keeps_an_answer_with_malformed_citation_metadata():
     blocks = [
         {"type": "text", "text": "Synthetic answer.", "citation_urls": None, "citations": None},
@@ -695,3 +755,84 @@ def test_live_runner_refuses_an_answer_from_another_served_model(tmp_path, login
     assert (result.status, result.failure_category) == ("failed", "harness_reported_error")
     assert GrokProtocol().served_model_refusal([answer], "grok-4.6") == "Grok served grok-4.7, not the requested grok-4.6"
     assert GrokProtocol().served_model_refusal([_assistant("m1", {}, [])], "grok-4.6") is None
+
+
+@pytest.mark.parametrize(
+    ("stream", "stderr", "category"),
+    [
+        ("no-model-turn", None, "harness_reported_error"),
+        ("result-only", None, "harness_reported_error"),
+        ("result-only", "recovered from network error", "harness_reported_error"),
+        ("blank-result", None, "empty_final_answer"),
+    ],
+)
+def test_live_runner_classifies_results_without_a_served_model(
+    tmp_path, login_home, monkeypatch, stream, stderr, category
+):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
+    answer = _answer()
+    del answer["message"]["model"]
+    # The init event names the configured model, not the served one, so it does not verify the answer.
+    events = [_init()]
+    if stream == "no-model-turn":
+        events.append(answer)
+    events.append(_result(result="   ") if stream == "blank-result" else _result())
+    _fake_grok(tmp_path, events, stderr=stderr)
+    env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".", "GROK_HOME": str(login_home)}
+    config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5)
+    result = run_live_harness(config, tmp_path / "runs", environ=env)
+    assert (result.status, result.failure_category) == ("failed", category)
+    assert GrokProtocol().served_model_refusal([_init(), answer], "grok-4.6") == (
+        "Grok reported no served model, so the answer is not verified as grok-4.6"
+    )
+
+
+def _settled(events):
+    """The meter's streaming lower bound after ``events``, and its final count."""
+    protocol, meter = GrokProtocol(), GrokProtocol().provider_call_meter()
+    bound = 0
+    for ordinal, event in enumerate(events):
+        bound = meter.observe(protocol.provider_calls_in(NATIVE, event, ordinal))
+    return bound, meter.settle()
+
+
+def test_pending_step_counts_only_beyond_counter_slack():
+    fetched = {"server_tool_use": {"web_fetch_requests": 1}}
+    step_turn = _assistant("m1", fetched, [_step("s1")])
+    # The turn's fetch counter may be the pending step's own page read: one call, not two.
+    assert _settled([_init(), step_turn]) == (1, 2)
+    # Its result shows the page read, so the final count agrees.
+    assert _settled([_init(), step_turn, _step_result("s1", "open_page")]) == (1, 1)
+    # A step that turns out to be a search is a second call.
+    assert _settled([_init(), step_turn, _step_result("s1", "search")]) == (2, 2)
+    # Without a counter to absorb it, a pending step counts at once.
+    assert _settled([_init(), _assistant("m1", {}, [_step("s1")])]) == (1, 1)
+
+
+def test_reused_step_id_does_not_hide_a_search():
+    # A malformed stream reuses a pending step's id for a fetch: the id is a fetch, no longer pending,
+    # so the counter's slack cannot absorb the confirmed search beside it.
+    reuse = [
+        {"type": "server_tool_use", "id": "s2", "name": "web_search", "input": {"query": "q"}},
+        {"type": "server_tool_use", "id": "s1", "name": "web_fetch", "input": {"url": "https://example.com/page"}},
+    ]
+    events = [_init(), _assistant("m1", {}, [_step("s1")]),
+              _assistant("m2", {"server_tool_use": {"web_fetch_requests": 2}}, reuse)]
+    assert _settled(events) == (3, 3)
+
+
+@pytest.mark.parametrize(
+    ("action", "status"), [("open_page", "succeeded"), ("search", "budget_exhausted"), (None, "budget_exhausted")]
+)
+def test_live_runner_does_not_double_count_a_pending_page_read(tmp_path, login_home, monkeypatch, action, status):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
+    step_turn = _assistant("m1", {"server_tool_use": {"web_fetch_requests": 1}}, [_step("s1")])
+    # One page read under a cap of one call succeeds; a search beside the counted read is a second call.
+    # A step that never gets a result settles as a search when the stream ends, so the cap holds there too.
+    results = [_step_result("s1", action)] if action else []
+    _fake_grok(tmp_path, [_init(), step_turn, *results, _answer(), _result()])
+    env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".", "GROK_HOME": str(login_home)}
+    config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5, max_provider_calls=1)
+    assert run_live_harness(config, tmp_path / "runs", environ=env).status == status

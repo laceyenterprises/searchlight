@@ -10,6 +10,19 @@ Private runs skip transient collection outages and can finish when another cell 
 
 The shared submission poller observes work-unit state and collects results. It backs off and retries `internal_error` and `result_unavailable` without requiring the last observed state to be terminal. After an uncertain submission, the poller preserves a transient recovery-read error so the caller can retry later. The Local kernel reports a filesystem error during output materialization as `result_unavailable`. These errors leave the work unit's lifecycle state to the kernel.
 
+### Grok live run terminal conditions
+
+For `searchlight.run`, Grok checks the provider-call cap against a lower bound
+while streaming. At end of stream, it counts a step whose result never arrived
+as a search. A final count above the cap records `budget_exhausted` with
+`provider_call_budget_exceeded`, even when the process exited normally.
+
+After cancellation and limit checks, an answer with missing served-model
+metadata or a served model that differs from the requested model records
+`failed` with `harness_reported_error`. Incidental authentication or provider
+errors on stderr cannot override that refusal. See the [Grok Build guide](../grok.md)
+for the stream and model metadata details.
+
 <!-- smv:state-machines:start -->
 
 ### State machine contracts

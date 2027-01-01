@@ -166,11 +166,14 @@ def cell_plan(harness: str, model: str | None, arm: str, *, requested_auth=None,
         raise HostUnavailable('model must be an explicit, safe model identifier')
     source = broker_auth.auth_source(requested_auth, env, model_id=model)
     if harness == 'grok':
-        from .harnesses.grok import spawn_refusal
+        from .harnesses.grok import login_home_refusal, spawn_refusal
 
-        # The live adapter's own checks, on the auth the launch resolves: a plan
-        # never shows a cell the launch refuses.
-        if refusal := spawn_refusal(arm, harness_auth=source, model_id=model):
+        # The live adapter's own checks, on the auth the launch resolves and the
+        # caller's environment: a plan never shows a cell the launch refuses.
+        refusal = spawn_refusal(arm, harness_auth=source, model_id=model) or login_home_refusal(
+            os.environ if env is None else env
+        )
+        if refusal:
             raise HostUnavailable(refusal)
     oss_model = bool(model and model.startswith('litellm/'))
     endpoint = f' via {settings.base_url}' if oss_model else ''
