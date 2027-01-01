@@ -610,7 +610,7 @@ def classify_live_outcome(
 
     Order matters: operator actions (cancel) and driver-enforced limits are
     facts about the run, so they win over anything the harness said. A clean
-    answer or an explicit model refusal wins over incidental error text.
+    answer or an explicit model refusal on a clean exit wins over incidental error text.
     Auth is checked before provider availability because an expired login
     often also surfaces as a transport error.
 
@@ -656,7 +656,7 @@ def classify_live_outcome(
         return TerminalStatus(STATUS_SUCCEEDED, TERMINAL_COMPLETED)
     if summary.harness_budget_hit:
         return TerminalStatus(STATUS_BUDGET_EXHAUSTED, CATEGORY_HARNESS_BUDGET)
-    if model_refusal is not None:
+    if outcome.exit_code == 0 and model_refusal is not None:
         return TerminalStatus(STATUS_FAILED, CATEGORY_REPORTED_ERROR)
     error_text = "\n".join((*summary.error_messages, outcome.stderr_tail))
     if AUTH_ERROR_RE.search(error_text):

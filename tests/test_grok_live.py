@@ -460,7 +460,7 @@ def _page_reads():
     return [*events, answer, _result(usage=usage)]
 
 
-def _fake_grok(tmp_path, events, env_dump=None, *, stderr=None):
+def _fake_grok(tmp_path, events, env_dump=None, *, stderr=None, exit_code=0):
     """A qualified Grok binary that prints ``events`` (and its environment, if asked)."""
     transcript = tmp_path / "transcript.jsonl"
     transcript.write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
@@ -470,7 +470,7 @@ def _fake_grok(tmp_path, events, env_dump=None, *, stderr=None):
         'if [ "$1" = "--version" ]; then printf \'%s\\n\' \'grok 1.0.70 (f00dfeed)\'; exit 0; fi\n'
         + (f"/usr/bin/env > {shlex.quote(str(env_dump))}\n" if env_dump else "")
         + (f"printf '%s\\n' {shlex.quote(stderr)} >&2\n" if stderr else "")
-        + f"/bin/cat {shlex.quote(str(transcript))}\n",
+        + f"/bin/cat {shlex.quote(str(transcript))}\nexit {exit_code}\n",
         encoding="utf-8",
     )
     binary.chmod(0o700)
@@ -754,20 +754,24 @@ def test_live_runner_refuses_an_answer_from_another_served_model(tmp_path, login
     result = run_live_harness(config, tmp_path / "runs", environ=env)
     assert (result.status, result.failure_category) == ("failed", "harness_reported_error")
     assert GrokProtocol().served_model_refusal([answer], "grok-4.6") == "Grok served grok-4.7, not the requested grok-4.6"
-    assert GrokProtocol().served_model_refusal([_assistant("m1", {}, [])], "grok-4.6") is None
+    assert GrokProtocol().served_model_refusal([_answer()], "grok-4.6") is None
 
 
 @pytest.mark.parametrize(
-    ("stream", "stderr", "category"),
+    ("stream", "stderr", "exit_code", "status", "category"),
     [
-        ("no-model-turn", None, "harness_reported_error"),
-        ("result-only", None, "harness_reported_error"),
-        ("result-only", "recovered from network error", "harness_reported_error"),
-        ("blank-result", None, "empty_final_answer"),
+        ("no-model-turn", None, 0, "failed", "harness_reported_error"),
+        ("tool-then-answer", None, 0, "failed", "harness_reported_error"),
+        ("tool-then-result", None, 0, "failed", "harness_reported_error"),
+        ("result-only", None, 0, "failed", "harness_reported_error"),
+        ("result-only", "recovered from network error", 0, "failed", "harness_reported_error"),
+        ("result-only", "invalid API key", 1, "harness_boot_failed", "harness_auth_failed"),
+        ("result-only", "network error", 1, "provider_unavailable", "provider_unavailable"),
+        ("blank-result", None, 0, "failed", "empty_final_answer"),
     ],
 )
 def test_live_runner_classifies_results_without_a_served_model(
-    tmp_path, login_home, monkeypatch, stream, stderr, category
+    tmp_path, login_home, monkeypatch, stream, stderr, exit_code, status, category
 ):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("sew.gap.sandbox.qualify_backend", lambda *a, **kw: None)
@@ -775,17 +779,32 @@ def test_live_runner_classifies_results_without_a_served_model(
     del answer["message"]["model"]
     # The init event names the configured model, not the served one, so it does not verify the answer.
     events = [_init()]
-    if stream == "no-model-turn":
+    if stream in ("tool-then-answer", "tool-then-result"):
+        tool_turn = _assistant("m-tool", {}, [_step("tool-1")])
+        tool_turn["message"]["stop_reason"] = "tool_use"
+        events.append(tool_turn)
+    if stream in ("no-model-turn", "tool-then-answer"):
         events.append(answer)
     events.append(_result(result="   ") if stream == "blank-result" else _result())
-    _fake_grok(tmp_path, events, stderr=stderr)
+    _fake_grok(tmp_path, events, stderr=stderr, exit_code=exit_code)
     env = {LIVE_ENV: "1", "SEW_MODE": "standalone", "HOME": str(tmp_path), "PATH": ".", "GROK_HOME": str(login_home)}
     config = _config(harness_auth="account", prompt_text="Test prompt", timeout_seconds=5)
     result = run_live_harness(config, tmp_path / "runs", environ=env)
-    assert (result.status, result.failure_category) == ("failed", category)
+    assert (result.status, result.failure_category) == (status, category)
+    artifact = result.bundle_dir / "artifacts" / "final-answer.json"
+    assert json.loads(artifact.read_text())["answer"] is None
     assert GrokProtocol().served_model_refusal([_init(), answer], "grok-4.6") == (
-        "Grok reported no served model, so the answer is not verified as grok-4.6"
+        "Grok reported no served model for the answer turn, so the answer is not verified as grok-4.6"
     )
+
+
+@pytest.mark.parametrize(("start_id", "verified"), [("m-answer", True), ("m-tool", False), (None, False)])
+def test_message_start_only_verifies_its_own_answer_turn(start_id, verified):
+    answer = _answer()
+    del answer["message"]["model"]
+    start = {"type": "message_start", "message": {"id": start_id, "model": "grok-4.6"}}
+    refusal = GrokProtocol().served_model_refusal([_init(), start, answer], "grok-4.6")
+    assert (refusal is None) == verified
 
 
 def _settled(events):

@@ -213,6 +213,7 @@ def test_split_cited_sentence_accepts_abbreviations(body):
         "The window closed at 5 p.m. Eastern Time. Nov. 5 was the final day",
         "The window closed at 5 p.m. eastern time. Nov. 5 was the final day",
         "The window closed at 5 p.m. central. Nov. 5 was the final day",
+        "The window closed at 5 p.m. central, Nov. 5",
     ],
 )
 def test_split_cited_sentence_rejects_multiple_sentences(body):

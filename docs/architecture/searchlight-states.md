@@ -17,11 +17,10 @@ while streaming. At end of stream, it counts a step whose result never arrived
 as a search. A final count above the cap records `budget_exhausted` with
 `provider_call_budget_exceeded`, even when the process exited normally.
 
-After cancellation and limit checks, an answer with missing served-model
-metadata or a served model that differs from the requested model records
-`failed` with `harness_reported_error`. Incidental authentication or provider
-errors on stderr cannot override that refusal. See the [Grok Build guide](../grok.md)
-for the stream and model metadata details.
+After cancellation and limit checks, a clean exit with an unverified answer
+records `failed` with `harness_reported_error`. On a nonzero exit, the runner
+classifies authentication and provider errors from the failed run.
+See the [Grok Build guide](../grok.md) for the stream and model metadata details.
 
 <!-- smv:state-machines:start -->
 

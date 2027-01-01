@@ -19,8 +19,10 @@ __all__ = [
 _TOKEN_VALUE_CHARS = r"[A-Za-z0-9_\-]"
 _SLUG_SEGMENT = r"-[a-z0-9]+(?![a-z0-9])"
 _SLUG_WORD = r"-(?:[0-9]*[a-z]){3}[a-z0-9]*(?![a-z0-9])"
+_UUID_BODY = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 _SLUG_GUARD = (
     r"(?!(?<=/)"
+    rf"(?!sk-(?:[a-z0-9]+-)*{_UUID_BODY}-?(?![A-Za-z0-9_\-]))"
     rf"(?=sk(?:{_SLUG_SEGMENT})*?{_SLUG_WORD}(?:{_SLUG_SEGMENT})*?{_SLUG_WORD})"
     r"sk(?:-[a-z0-9]{1,24}(?![a-z0-9])){2,}-?(?![A-Za-z0-9_\-]))"
 )
@@ -126,8 +128,8 @@ def token_prefix_patterns(prefixes: Iterable[str]) -> list[tuple[re.Pattern[str]
         # and only when the whole token is lowercase words: three or more
         # hyphen-separated [a-z0-9] segments of up to 24 characters, two or
         # more of them with three letters, an optional trailing hyphen, and
-        # nothing token-like after it. Provider keys are mixed case, so they
-        # still redact, and a bare, query or JSON value always redacts.
+        # nothing token-like after it. UUID-shaped bodies still redact.
+        # The slash check also applies inside query and JSON values.
         slug_guard = _SLUG_GUARD if prefix == "sk-" else ""
         patterns.append(
             (
