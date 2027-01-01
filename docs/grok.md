@@ -30,9 +30,10 @@ with the `server_tool_use` counters that assistant turns and the closing result
 report, plus each X search. While the stream runs, the call cap is checked
 against a lower bound, since a step whose result has not arrived may be a fetch a
 counter already covers; when the stream ends the final count applies, with a step
-that never got a result counted as a search. An answer from a served model other
-than the requested one, or one no assistant turn shows a served model for, is
-recorded as a failed cell.
+that never got a result counted as a search. A scored answer requires matching
+served-model metadata from its assistant turn or a `message_start` with the same
+message ID. A different served model reported anywhere in the stream also
+disqualifies the answer.
 Searchlight disables the other built-in tools known to 1.0.70 and checks
 the init events after the process exits. Provider MCP, no-search, floor,
 ceiling, and GAP workspace arms are unavailable. A live suite run records

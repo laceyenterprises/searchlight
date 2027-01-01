@@ -46,11 +46,13 @@ def git(root, *args):
 MAX_SCAN_BYTES = 64 * 1024 * 1024
 MAX_ARCHIVE_MEMBERS = 256
 CREDENTIAL_FIXTURE_SHA256 = frozenset({
-    # Historical Parallel harness spawn golden fixture value.
+    # Parallel harness spawn golden at tests/fixtures/harness-spawn-golden.json
+    # in historical blob 432cfbe5de5143625816dd4e4605f06c8cb294a5.
     '156fc5246e354caa4c2d2d29431cea154f7cb5383079b4ac89baa226d6215cfb',
 })
 PROVIDER_KEY_FIXTURE_SHA256 = frozenset({
-    # A public news-URL path slug from the historical fixtures.
+    # Public Hammerspace article URL in tests/test_live_harness.py from PR #245
+    # (historical blob cbc39bcea52add2af2a34cd18d8e7acbc4ed18af).
     'dbf0183d10f30ab0b2613ece76b3ac3cf04a82a75f669c820cd0e35acc7beba8',
 })
 

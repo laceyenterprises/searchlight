@@ -58,6 +58,8 @@ def test_trailing_hyphen_slug_is_preserved() -> None:
         "https://example.com/" + SK + "-word-word-under_score",
         "https://example.com/" + SK + "-ab-cd-efghijklmnop",
         "https://example.com/" + SK + "-" + "a" * 25 + "-word-word",
+        "https://example.com/" + SK + "-de485aa0-3dc8-4abd-81a9-81a5bfa26a3b/v1",
+        "https://example.com/" + SK + "-bf-de485aa0-3dc8-4abd-81a9-81a5bfa26a3b/v1",
     ],
 )
 def test_key_shaped_path_tokens_still_redact(text: str) -> None:
@@ -78,3 +80,16 @@ def test_key_shaped_path_tokens_still_redact(text: str) -> None:
 )
 def test_lowercase_or_bare_values_off_a_path_still_redact(text: str) -> None:
     assert REDACTED in scrub_provider_error_text(text)
+
+
+@pytest.mark.parametrize("body", [
+    "telecom-ai", "on-ev-battery", "hynix-q3-up", "hynix-2026", "innovation",
+])
+def test_short_citation_slugs_still_redact(body: str) -> None:
+    text = f"https://example.com/{SK}-{body}/"
+    assert scrub_provider_error_text(text) == f"https://example.com/{REDACTED}/"
+
+
+def test_slug_shaped_query_value_after_slash_is_preserved() -> None:
+    text = "https://example.com/callback?next=/" + SK + "-word-another-word"
+    assert scrub_provider_error_text(text) == text

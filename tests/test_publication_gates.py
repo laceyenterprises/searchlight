@@ -3,6 +3,7 @@ import email.message
 import hashlib
 import importlib.util
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -93,6 +94,13 @@ def test_credential_fixture_fingerprints_match_only_the_exact_value(monkeypatch)
     assert gates.findings(assignment + b'\n' + assignment + b'x', gates.SECRETS) == [
         'credential-assignment'
     ]
+
+
+@pytest.mark.parametrize('fingerprint', sorted(
+    gates.PROVIDER_KEY_FIXTURE_SHA256 | gates.CREDENTIAL_FIXTURE_SHA256
+))
+def test_committed_fixture_fingerprints_are_lowercase_sha256_hex(fingerprint):
+    assert re.fullmatch(r'[0-9a-f]{64}', fingerprint)
 
 
 def test_provider_key_fixture_fingerprints_match_only_the_exact_value(monkeypatch):

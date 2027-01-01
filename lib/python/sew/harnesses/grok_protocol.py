@@ -139,16 +139,16 @@ class ProviderCallMeter:
         return self.total
 
 
-def _final_answer_text(events) -> str:
-    """Text of the last assistant turn with text that did not stop for a tool, citations included."""
+def _final_answer_turn(events) -> tuple[Mapping, str] | None:
+    """The last answer-bearing assistant turn and its rendered text, citations included."""
     from ..insight.grok import _answer_text
 
     for event in reversed(events):
         message = event.get("message") if event.get("type") == "assistant" else None
         if isinstance(message, Mapping) and message.get("stop_reason") != "tool_use":
             if answer := _answer_text(_blocks(message)):
-                return answer
-    return ""
+                return message, answer
+    return None
 
 
 def init_refusal(event: Mapping) -> str | None:
@@ -252,23 +252,32 @@ class GrokProtocol(HarnessProtocol):
 
     def served_model_refusal(self, events, model_id):
         """Why the answer is not verified as ``model_id``'s: a turn reports another
-        served model, or no turn reports one.
+        served model, or the answer turn has no served-model metadata.
 
         Uses the alias-aware pin check of the Grok Insight adapter. The init event's
         model is the configured one, not the served one, so it does not count.
         """
         from ..kernel.runner import model_matches_pin
 
-        seen = False
+        answer = _final_answer_turn(events)
+        answer_message = answer[0] if answer is not None else None
+        answer_id = answer_message.get("id") if answer_message is not None else None
+        verified = False
         for event in events:
             message = event.get("message") if event.get("type") in ("assistant", "message_start") else None
             served = message.get("model") if isinstance(message, Mapping) else None
             if isinstance(served, str) and served.strip():
-                seen = True
                 if not model_matches_pin(model_id, served):
                     return f"Grok served {served.strip()[:128]}, not the requested {model_id}"
-        if not seen:
-            return f"Grok reported no served model, so the answer is not verified as {model_id}"
+                if message is answer_message or (
+                    event.get("type") == "message_start"
+                    and isinstance(answer_id, str)
+                    and answer_id
+                    and message.get("id") == answer_id
+                ):
+                    verified = True
+        if not verified:
+            return f"Grok reported no served model for the answer turn, so the answer is not verified as {model_id}"
         return None
 
     def summarize(self, events, last_message):
@@ -288,10 +297,10 @@ class GrokProtocol(HarnessProtocol):
         subtype = result.get("subtype")
         is_error = bool(result.get("is_error")) or subtype != "success"
         text = result.get("result") if isinstance(result.get("result"), str) else None
-        if not is_error and (answer := _final_answer_text(events)):
+        if not is_error and (answer := _final_answer_turn(events)):
             # The closing assistant turn is the deliverable, citations included, as
             # in the whole-message adapter. The result string is the fallback.
-            text = answer
+            text = answer[1]
         errors: list[str] = []
         if is_error:
             reported = result.get("errors")
