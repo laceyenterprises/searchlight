@@ -68,6 +68,14 @@ def test_key_shaped_path_tokens_still_redact(text: str) -> None:
     assert KEY not in scrubbed
 
 
+@pytest.mark.parametrize(("prefix", "suffix"), [("", "-v1"), ("bf-", "-v1-prod-")])
+def test_uuid_path_token_with_suffix_is_fully_redacted(prefix: str, suffix: str) -> None:
+    token = f"{SK}-{prefix}de485aa0-3dc8-4abd-81a9-81a5bfa26a3b{suffix}"
+    assert scrub_provider_error_text(f"https://example.com/{token}/details") == (
+        f"https://example.com/{REDACTED}/details"
+    )
+
+
 @pytest.mark.parametrize(
     "text",
     [

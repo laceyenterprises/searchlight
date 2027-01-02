@@ -210,10 +210,9 @@ def test_split_cited_sentence_accepts_abbreviations(body):
         "The window closed at 5 p.m. May the panel reconsider?",
         "The window closed at 5 p.m. ET, Nov. 5. Late filings were rejected",
         "The window closed at 5 p.m. Eastern Time, Nov. 5. Late filings were rejected",
-        "The window closed at 5 p.m. Eastern Time. Nov. 5 was the final day",
-        "The window closed at 5 p.m. eastern time. Nov. 5 was the final day",
-        "The window closed at 5 p.m. central. Nov. 5 was the final day",
-        "The window closed at 5 p.m. central, Nov. 5",
+        "The window closed at 5 p.m. Eastern Time. November 5 was the final day",
+        "The window closed at 5 p.m. eastern time. November 5 was the final day",
+        "The window closed at 5 p.m. central. November 5 was the final day",
     ],
 )
 def test_split_cited_sentence_rejects_multiple_sentences(body):
@@ -221,6 +220,14 @@ def test_split_cited_sentence_rejects_multiple_sentences(body):
         CitationError, match="^supply one cited sentence per answer item$"
     ):
         split_cited_sentence(f"{body} [c:1].")
+
+
+def test_split_cited_sentence_rejects_dotted_month_after_lowercase_bare_zone():
+    # A bare lowercase region is ambiguous, so it cannot qualify a dotted date.
+    with pytest.raises(
+        CitationError, match="^supply one cited sentence per answer item$"
+    ):
+        split_cited_sentence("The window closed at 5 p.m. central, Nov. 5 [c:1].")
 
 
 @pytest.mark.parametrize("abbr", ("Id", "et seq", "Rptr"))

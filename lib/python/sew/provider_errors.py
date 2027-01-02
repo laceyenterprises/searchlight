@@ -22,7 +22,7 @@ _SLUG_WORD = r"-(?:[0-9]*[a-z]){3}[a-z0-9]*(?![a-z0-9])"
 _UUID_BODY = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 _SLUG_GUARD = (
     r"(?!(?<=/)"
-    rf"(?!sk-(?:[a-z0-9]+-)*{_UUID_BODY}-?(?![A-Za-z0-9_\-]))"
+    rf"(?!sk-(?:[a-z0-9]+-)*{_UUID_BODY}(?:-[a-z0-9]+)*-?(?![A-Za-z0-9_\-]))"
     rf"(?=sk(?:{_SLUG_SEGMENT})*?{_SLUG_WORD}(?:{_SLUG_SEGMENT})*?{_SLUG_WORD})"
     r"sk(?:-[a-z0-9]{1,24}(?![a-z0-9])){2,}-?(?![A-Za-z0-9_\-]))"
 )
